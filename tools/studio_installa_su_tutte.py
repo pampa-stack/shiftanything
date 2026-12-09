@@ -11,19 +11,22 @@ cerca in tre fonti pubbliche:
 Misura anche, senza rete, quante app passano già lo standard con un formato che il launcher non installa ancora (pkg, tar Mac,
 deb/rpm, msix) leggendo `esiti.json`.
 
-    python3 tools/studio_installa_su_tutte.py --cache CARTELLA [--out docs/proposte/installa-su-tutte.md]
+    python3 tools/studio_installa_su_tutte.py --cache CARTELLA [--out docs/proposte/installa-su-tutte.md] [--max-richieste 1500]
 
-Come si decide. Una fonte «copre» un'app quando il suo pacchetto è dello stesso progetto, e lo è:
-- **certo**: l'indirizzo del pacchetto o della pagina è dentro il repository della scheda (cask, winget), oppure sta sul
-  dominio del sito dichiarato nella scheda (`website`, esclusi GitHub e simili) E il nome è lo stesso (un dominio da solo non
-  basta: apache.org, frappe.io, grafana.com hanno molti prodotti); su Flathub: l'identificativo è
-  `io.github.<proprietario>.<repo>`, o l'indirizzo del progetto nella scheda Flathub è quel repository o quel sito;
-- **per nome**: lo stesso nome senza spazi né trattini, ma niente prova di indirizzo: da confermare a mano, non si conta.
-L'app **passa lo standard** su quella fonte (stelle e release già viste dallo standard, che qui sono già verificate) se la
-copertura è certa e il pacchetto ha un SHA-256 di file pubblicato dalla fonte. Flathub non lo ha: l'installazione è un
-commit OSTree firmato, non un file con SHA-256 (le «sources» del manifesto hanno quello del codice sorgente, non del
-pacchetto): su Flathub si conta la copertura, mai il passaggio dello standard. Un cask con `no_check`, deprecato o disabilitato non passa.
-Gli indirizzi dei pacchetti restano dei loro editori: qui si legge e non si scarica nessun pacchetto.
+Come si decide. «Certo» guarda l'indirizzo del FILE (mai la homepage): una fonte copre un'app quando il file del suo pacchetto sta
+- dentro `github.com/<autore>/<repo>` della scheda (host github.com e i primi due segmenti del percorso), oppure
+- sul sito dell'autore dichiarato nella scheda (`website`): lo stesso host o un suo sottodominio, E con lo stesso nome (un dominio da
+  solo non basta: apache.org, frappe.io, grafana.com hanno molti prodotti). Mai un dominio accorciato: `mio.gitlab.io` e `altro.gitlab.io`
+  sono due autori, e github.io, gitlab.io, sourceforge.net, pages.dev e simili non valgono come sito dell'autore.
+Lo stesso nome senza un file dell'autore è «per nome»: da confermare a mano, non si conta.
+L'app **passa lo standard** su una fonte (stelle e release fresca sono già verificate dallo standard) se la copertura è certa e il pacchetto
+è per il sistema giusto (Mac: non «solo Intel», letto come parole intere; winget: solo l'installer x64 o neutro, mai arm64) e ha un SHA-256
+di file pubblicato dalla fonte. Il formato è un'altra domanda: «installabile oggi» = passa e il formato è uno che il launcher installa
+(Mac dmg/zip, Windows exe NSIS/Inno e zip). Flathub non ha l'hash di un file (l'installazione è un commit OSTree firmato): lì si conta
+solo la copertura, certa se l'id è verificato da Flathub E l'indirizzo letto nella sua scheda è nel repository (o sul sito dell'autore);
+l'id `io.github.<autore>.<repo>` da solo non basta. Una richiesta che fallisce (429, rete, tetto `--max-richieste`) non abbassa un numero
+in silenzio: la riga è «non misurata» e il totale delle non misurate è nel rapporto. Gli indirizzi dei pacchetti restano dei loro editori:
+qui si legge e non si scarica nessun pacchetto.
 """
 
 import argparse
@@ -37,6 +40,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from http.client import HTTPException
 from urllib.parse import quote
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -72,6 +76,50 @@ def scarica(url, destinazione, giorni=3):
     return corpo
 
 
+class Rete:
+    """Le richieste di Flathub e winget: in cache, con un tetto, e un 429 si aspetta una volta. Una richiesta che non riesce torna NON_LETTO
+    (mai None: None vuol dire «non c'è», 404), così un fallimento non abbassa un numero in silenzio."""
+
+    def __init__(self, cache, tetto, pausa=0.3):
+        self.cache, self.tetto, self.pausa, self.fatte, self.fallite = cache, tetto, pausa, 0, 0
+
+    @staticmethod
+    def json(grezzo):
+        try:
+            return json.loads(grezzo)
+        except ValueError:
+            return NON_LETTO
+
+    def leggi(self, url, nome_file, giorni=7, dati=None):
+        percorso = self.cache / nome_file
+        if percorso.is_file() and time.time() - percorso.stat().st_mtime < giorni * 86400:
+            return percorso.read_bytes()
+        if self.fatte >= self.tetto:
+            self.fallite += 1
+            return NON_LETTO
+        self.fatte += 1
+        for tentativo in (0, 1):
+            time.sleep(self.pausa)
+            intestazioni = {"User-Agent": USER_AGENT, **({"Content-Type": "application/json"} if dati else {})}
+            try:
+                with urlopen(Request(url, data=dati, headers=intestazioni), timeout=60) as risposta:
+                    corpo = risposta.read(4 * 1024 * 1024)
+                percorso.write_bytes(corpo)
+                return corpo
+            except HTTPError as errore:
+                if errore.code == 404:
+                    return None
+                if errore.code in (429, 503) and tentativo == 0:
+                    attesa = errore.headers.get("Retry-After", "5") if errore.headers else "5"
+                    time.sleep(min(int(attesa) if attesa.isdigit() else 5, 30))
+                    continue
+                break
+            except (OSError, HTTPException, ValueError):
+                break
+        self.fallite += 1
+        return NON_LETTO
+
+
 def squash(testo):
     return re.sub(r"[^a-z0-9]", "", str(testo).lower())
 
@@ -86,7 +134,9 @@ def nomi_di(scheda):
 
 
 SITI_GENERICI = {"github.com", "gitlab.com", "codeberg.org", "sourceforge.net", "bitbucket.org", "githubusercontent.com", "github.io",
-                 "apps.apple.com", "microsoft.com", "play.google.com", "flathub.org", "brew.sh"}
+                 "apps.apple.com", "microsoft.com", "play.google.com", "flathub.org", "brew.sh", "gitlab.io", "pages.dev", "netlify.app",
+                 "vercel.app", "web.app", "herokuapp.com", "workers.dev"}
+NON_LETTO = object()  # una richiesta fallita (429, rete, tetto): non è «assente», e il numero non si abbassa in silenzio
 
 
 def host_di(url):
@@ -94,23 +144,26 @@ def host_di(url):
     return trovato.group(1).lower().removeprefix("www.") if trovato else ""
 
 
-def dominio(host):
-    """Il dominio che si registra: `cdn.openttd.org` e `www.openttd.org` sono lo stesso sito (`bbc.co.uk` ha tre parti)."""
-    parti = host.split(".")
-    return ".".join(parti[-3:] if len(parti) >= 3 and len(parti[-1]) == 2 and parti[-2] in ("co", "com", "org", "net", "ac") else parti[-2:])
-
-
-def stesso_sito(scheda, *indirizzi):
-    """True se un indirizzo è sul dominio del progetto dichiarato nella scheda (`website`), purché non sia una piattaforma generica."""
-    sito = host_di(scheda.get("website"))
-    if not sito or sito in SITI_GENERICI or sito.endswith(".github.io"):
+def sito_sul_dominio_dell_autore(scheda, url_del_file):
+    """True se il FILE sta sul sito dichiarato nella scheda (`website`): lo stesso host o un suo sottodominio (`cdn.openttd.org` per
+    `openttd.org`). Mai un dominio accorciato: `mio.gitlab.io` e `altro.gitlab.io` sono due autori, e un sito su una piattaforma
+    condivisa (github.io, gitlab.io, sourceforge.net, pages.dev...) non vale come dominio dell'autore se non è esattamente quell'host."""
+    sito, file = host_di(scheda.get("website")), host_di(url_del_file)
+    if not sito or not file or sito in SITI_GENERICI or sito.count(".") < 1:
         return False
-    return any(host_di(i) and dominio(host_di(i)) == dominio(sito) for i in indirizzi)
+    return file == sito or file.endswith("." + sito)
 
 
-def dentro_il_repo(testo, repo):
-    """True se un indirizzo (o più) cita github.com/<proprietario>/<repo> proprio di quel repository."""
-    return any(m.group(1).lower() == repo[0] and m.group(2).lower().removesuffix(".git") == repo[1] for m in GITHUB.finditer(str(testo)))
+def url_nel_repo(url, repo):
+    """True se l'indirizzo è DENTRO github.com/<proprietario>/<repo> della scheda: host github.com e i primi due segmenti del percorso."""
+    trovato = re.match(r"https?://(?:www\.)?github\.com/([^/?#]+)/([^/?#]+)", str(url or "").strip(), re.I)
+    return bool(trovato) and bool(repo) and trovato.group(1).lower() == repo[0] and trovato.group(2).lower().removesuffix(".git") == repo[1]
+
+
+def file_dell_autore(scheda, url_del_file, stesso_nome):
+    """La definizione di «certo»: l'indirizzo DEL FILE è nel repository della scheda, oppure sta sul sito dell'autore E il nome è lo stesso
+    (un dominio da solo non basta: apache.org, frappe.io, grafana.com hanno molti prodotti). La homepage non conta."""
+    return url_nel_repo(url_del_file, repo_di(scheda)) or (stesso_nome and sito_sul_dominio_dell_autore(scheda, url_del_file))
 
 
 def bloccate(esiti):
@@ -118,6 +171,29 @@ def bloccate(esiti):
 
 
 # ---- Homebrew cask (Mac) --------------------------------------------------------------------------------------------
+INTEL = re.compile(r"(?<![a-z0-9])(?:x86[-_]64|x64|amd64|intel)(?![a-z0-9])")
+BRACCIO = re.compile(r"(?<![a-z0-9])(?:arm64|aarch64|arm|apple[-_ ]?silicon|universal2?)(?![a-z0-9])")
+
+
+def solo_intel(url):
+    """Il file è solo per Intel: un'indicazione Intel e nessuna di Apple Silicon, come parole intere (`charmbracelet` non contiene `arm`)."""
+    basso = str(url or "").lower().split("?")[0]
+    return bool(INTEL.search(basso)) and not BRACCIO.search(basso)
+
+
+def valuta_cask(scheda, cask, stesso_nome):
+    url, sha = cask.get("url") or "", cask.get("sha256") or ""
+    livello = "certo" if file_dell_autore(scheda, url, stesso_nome) else "per nome"
+    difetto = ("deprecato" if cask.get("deprecated") else "disabilitato" if cask.get("disabled") else
+               "senza sha256 (no_check)" if not SHA.fullmatch(sha) else "solo Intel" if solo_intel(url) else
+               "non https" if not url.startswith("https://") else "")
+    suffisso = standard.suffix_of(url.split("?")[0].rsplit("/", 1)[-1], "macos/arm64") or "(altro)"
+    passa = livello == "certo" and not difetto
+    return {"token": cask["token"], "versione": cask.get("version"), "livello": livello, "url": url,
+            "sha256": sha if SHA.fullmatch(sha) else None, "formato": suffisso, "passa": passa, "difetto": difetto,
+            "installabile_oggi": passa and suffisso in FORMATI_INSTALLATI["macos/arm64"]}
+
+
 def cerca_cask(schede, casks):
     per_nome: dict[str, list[dict]] = {}
     for cask in casks:
@@ -125,70 +201,87 @@ def cerca_cask(schede, casks):
             per_nome.setdefault(nome, []).append(cask)
     risultati = {}
     for scheda in schede:
-        repo, certi, per_nome_trovati = repo_di(scheda), [], []
-        nomi = nomi_di(scheda)
-        for cask in casks:
-            stesso_nome = bool({squash(cask["token"]), *(squash(n) for n in cask.get("name") or [])} & nomi)
-            # Il solo dominio non basta (apache.org, frappe.io, grafana.com hanno molti prodotti): serve anche lo stesso nome.
-            if (repo and (dentro_il_repo(cask.get("url"), repo) or dentro_il_repo(cask.get("homepage"), repo))) \
-                    or (stesso_nome and stesso_sito(scheda, cask.get("homepage"), cask.get("url"))):
-                certi.append(cask)
-        for nome in nomi_di(scheda):
-            per_nome_trovati += [c for c in per_nome.get(nome, []) if c not in certi]
-        scelta, livello = (certi[0], "certo") if certi else ((per_nome_trovati[0], "per nome") if per_nome_trovati else (None, None))
-        if not scelta:
-            continue
-        url, sha = scelta.get("url") or "", scelta.get("sha256") or ""
-        solo_intel = re.search(r"(?<![a-z0-9])(?:x86[-_]64|x64|intel|amd64)(?![a-z0-9])", url.lower()) and not re.search(r"arm|aarch|universal|apple", url.lower())
-        difetto = ("deprecato" if scelta.get("deprecated") else "disabilitato" if scelta.get("disabled") else
-                   "senza sha256 (no_check)" if not SHA.fullmatch(sha) else "solo Intel" if solo_intel else
-                   "non https" if not url.startswith("https://") else "")
-        suffisso = standard.suffix_of(url.split("?")[0].rsplit("/", 1)[-1], "macos/arm64") or "(altro)"
-        risultati[scheda["id"]] = {"token": scelta["token"], "versione": scelta.get("version"), "livello": livello, "url": url,
-                                   "sha256": sha if SHA.fullmatch(sha) else None, "formato": suffisso,
-                                   "passa": livello == "certo" and not difetto, "difetto": difetto}
+        repo, nomi = repo_di(scheda), nomi_di(scheda)
+        candidati = {c["token"]: c for c in per_nome_unici(nomi, per_nome)}
+        for cask in casks:  # un cask il cui file (o la cui pagina) cita il repository è un candidato, anche con un altro nome
+            if repo and (url_nel_repo(cask.get("url"), repo) or url_nel_repo(cask.get("homepage"), repo)):
+                candidati[cask["token"]] = cask
+        valutati = [valuta_cask(scheda, c, bool({squash(c["token"]), *(squash(n) for n in c.get("name") or [])} & nomi)) for c in candidati.values()]
+        if valutati:
+            # Il migliore tra tutti i cask dello stesso programma, non il primo dell'elenco: `foo` deprecato non nasconde `foo-bin` valido.
+            risultati[scheda["id"]] = max(valutati, key=lambda v: (v["livello"] == "certo", v["passa"], v["installabile_oggi"], not v["difetto"]))
     return risultati
+
+
+def per_nome_unici(nomi, per_nome):
+    visti, fuori = set(), []
+    for nome in nomi:
+        for cask in per_nome.get(nome, []):
+            if cask["token"] not in visti:
+                visti.add(cask["token"])
+                fuori.append(cask)
+    return fuori
 
 
 # ---- Flathub (Linux) ------------------------------------------------------------------------------------------------
 def cerca_flathub(schede, ids, dettaglio, ricerca=lambda nome: []):
-    """`dettaglio(id)` torna la scheda appstream (dict) o None; `ricerca(nome)` gli id che la ricerca di Flathub dà per quel nome.
-    Solo le candidate costano una richiesta."""
+    """`dettaglio(id)` torna la scheda appstream (dict), None (assente) o NON_LETTO; `ricerca(nome)` gli id che la ricerca di Flathub dà.
+    «Certo» solo se l'id è verificato da Flathub E l'indirizzo letto nella sua scheda è nel repository della scheda (o sul sito
+    dell'autore, con lo stesso nome). L'id `io.github.<proprietario>.<repo>` da solo non basta: va letto. Mai «passa»: non c'è un hash di file."""
     per_ultimo: dict[str, list[str]] = {}
     for app_id in ids:
         per_ultimo.setdefault(squash(app_id.rsplit(".", 1)[-1]), []).append(app_id)
     minuscole = {i.lower(): i for i in ids}
     risultati = {}
     for scheda in schede:
-        repo = repo_di(scheda)
+        repo, nomi = repo_di(scheda), nomi_di(scheda)
+        candidati = []
         if repo:
-            for prefisso in ("io.github", "com.github"):
-                trovato = minuscole.get(f"{prefisso}.{repo[0]}.{repo[1]}".lower())
-                if trovato:
-                    risultati[scheda["id"]] = {"flathub_id": trovato, "livello": "certo", "passa": False}
-                    break
-            if scheda["id"] in risultati:
+            candidati += [minuscole[i] for i in (f"io.github.{repo[0]}.{repo[1]}".lower(), f"com.github.{repo[0]}.{repo[1]}".lower()) if i in minuscole]
+        candidati += sorted({i for n in nomi for i in per_ultimo.get(n, [])})[:3]
+        candidati += list(ricerca(scheda.get("name") or scheda["id"])[:3])
+        migliore = None
+        for app_id in list(dict.fromkeys(candidati))[:5]:
+            dati = dettaglio(app_id)
+            if dati is NON_LETTO:
+                migliore = migliore or {"flathub_id": app_id, "livello": "non misurato", "passa": False, "non_misurato": True}
                 continue
-        candidati = sorted({i for n in nomi_di(scheda) for i in per_ultimo.get(n, [])})[:3]
-        candidati += [i for i in ricerca(scheda.get("name") or scheda["id"])[:3] if i not in candidati]
-        for app_id in candidati:
-            dati = dettaglio(app_id) or {}
-            urls = " ".join(str(v) for v in (dati.get("urls") or {}).values() if v)
-            stesso_nome = bool({squash(app_id.rsplit(".", 1)[-1]), squash(dati.get("name") or "")} & nomi_di(scheda))
-            livello = "certo" if (repo and dentro_il_repo(urls, repo)) or (stesso_nome and stesso_sito(scheda, (dati.get("urls") or {}).get("homepage"))) else "per nome"
-            if livello == "per nome" and not stesso_nome:
-                continue  # un risultato della ricerca senza prova di indirizzo né lo stesso nome non è una copertura
-            if scheda["id"] not in risultati or livello == "certo":
-                risultati[scheda["id"]] = {"flathub_id": app_id, "livello": livello, "passa": False,
-                                           "verificata": bool((dati.get("metadata") or {}).get("flathub::verification::verified"))}
-            if livello == "certo":
-                break
+            if not dati:
+                continue
+            indirizzi = [v for v in (dati.get("urls") or {}).values() if v]
+            stesso_nome = bool({squash(app_id.rsplit(".", 1)[-1]), squash(dati.get("name") or "")} & nomi)
+            indirizzo_ok = any(url_nel_repo(u, repo) for u in indirizzi) or (stesso_nome and any(sito_sul_dominio_dell_autore(scheda, u) for u in indirizzi))
+            verificata = str((dati.get("metadata") or {}).get("flathub::verification::verified")).lower() == "true"
+            if indirizzo_ok and verificata:
+                livello = "certo"
+            elif indirizzo_ok:
+                livello = "indirizzo giusto, id non verificato"
+            elif stesso_nome:
+                livello = "per nome"
+            else:
+                continue
+            voce = {"flathub_id": app_id, "livello": livello, "passa": False, "verificata": verificata}
+            ordine = ("certo", "indirizzo giusto, id non verificato", "per nome")
+            if migliore is None or migliore.get("non_misurato") or ordine.index(livello) < ordine.index(migliore["livello"]):
+                migliore = voce
+        if migliore:
+            risultati[scheda["id"]] = migliore
     return risultati
 
 
 # ---- winget (Windows) -----------------------------------------------------------------------------------------------
+PRE = re.compile(r"(?i)(?:alpha|beta|rc|pre|preview|dev|nightly|snapshot|canary)")
+
+
 def versione_chiave(versione):
-    return [(0, int(p)) if p.isdigit() else (1, p) for p in re.findall(r"\d+|[A-Za-z]+", versione)]
+    """Ordine delle versioni: i numeri iniziali (anche con una `v` davanti), poi una versione finale prima di una pre-release
+    (`1.2.3` dopo `1.2.3-rc1`), poi il resto. Una versione senza numeri iniziali viene prima di tutte."""
+    testo = str(versione).strip()
+    numeri = re.match(r"[vV]?(\d+(?:\.\d+)*)(.*)$", testo)
+    if not numeri:
+        return ((), 0, testo)
+    resto = numeri.group(2)
+    return (tuple(int(p) for p in numeri.group(1).split(".")), 0 if PRE.search(resto) else 1, resto)
 
 
 def indice_winget(percorso_db):
@@ -226,32 +319,46 @@ def leggi_installer(testo):
             for i in documento.get("Installers") or []]
 
 
+TIPI_INSTALLABILI = ("nullsoft", "inno", "exe", "zip", "portable")  # exe NSIS/Inno e zip: quelli che il launcher installa oggi
+TIPI_NON_INSTALLABILI = ("msi", "wix", "msix", "appx")
+
+
 def cerca_winget(schede, indice, installer):
-    """`installer(cartella, id)` torna il testo del file installer o None."""
+    """`installer(cartella, id)` torna il testo del file installer, None (assente) o NON_LETTO.
+
+    Si guarda solo l'installer x64 o neutro (mai arm64) con un SHA-256 pubblicato, e il suo FILE deve stare nel repository della scheda o
+    sul sito dell'autore (con lo stesso nome). Tra più installer si sceglie il migliore: prima quelli dell'autore, poi un exe/zip prima di un msi."""
     per_nome: dict[str, list[tuple]] = {}
     for voce in indice:
         for chiave in {squash(voce[1]), squash(voce[0].rsplit(".", 1)[-1])}:
             per_nome.setdefault(chiave, []).append(voce)
     risultati = {}
     for scheda in schede:
-        repo = repo_di(scheda)
         candidati = sorted({v for n in nomi_di(scheda) for v in per_nome.get(n, [])})[:3]
+        migliore = None
         for id_, nome, versione, cartella in candidati:
-            righe = leggi_installer(installer(cartella, id_) or "")
-            x64 = [r for r in righe if r["architettura"] in ("x64", "neutral")]
-            certo = (bool(repo) and any(dentro_il_repo(r["url"], repo) for r in righe)) or stesso_sito(scheda, *[r["url"] for r in righe])
-            scelto = next((r for r in x64 if SHA.fullmatch(r["sha256"])), None)
-            tipo = (scelto or (x64[0] if x64 else {})).get("tipo", "")
-            suffisso = standard.suffix_of((scelto or {}).get("url", "").split("?")[0].rsplit("/", 1)[-1], "windows/x64") or ""
-            ok_tipo = tipo in ("nullsoft", "inno", "exe", "zip", "portable") or suffisso in (".exe", ".zip")
-            livello = "certo" if certo else "per nome"
-            voce = {"winget_id": id_, "versione": versione, "livello": livello, "tipo": tipo or "?", "url": scelto["url"] if scelto else "",
-                    "sha256": scelto["sha256"] if scelto else None, "passa": certo and bool(scelto) and tipo not in ("msi", "wix", "msix", "appx"),
-                    "installabile_oggi": certo and bool(scelto) and ok_tipo}
-            if scheda["id"] not in risultati or livello == "certo":
-                risultati[scheda["id"]] = voce
-            if livello == "certo":
-                break
+            testo = installer(cartella, id_)
+            if testo is NON_LETTO:
+                migliore = migliore or {"winget_id": id_, "versione": versione, "livello": "non misurato", "tipo": "?", "url": "", "sha256": None,
+                                        "passa": False, "installabile_oggi": False, "non_misurato": True}
+                continue
+            if not testo:
+                continue
+            x64 = [r for r in leggi_installer(testo) if r["architettura"] in ("x64", "neutral") and SHA.fullmatch(r["sha256"])]
+            # stesso_nome è vero per costruzione: i candidati vengono dal nome
+            valutati = [{"r": r, "certo": file_dell_autore(scheda, r["url"], True), "ok": r["tipo"] in TIPI_INSTALLABILI} for r in x64]
+            valutati.sort(key=lambda v: (v["certo"], v["ok"], v["r"]["tipo"] not in TIPI_NON_INSTALLABILI), reverse=True)
+            scelto = valutati[0] if valutati else None
+            certo = bool(scelto and scelto["certo"])
+            voce = {"winget_id": id_, "versione": versione, "livello": "certo" if certo else "per nome",
+                    "tipo": scelto["r"]["tipo"] if scelto else "?", "url": scelto["r"]["url"] if scelto else "",
+                    "sha256": scelto["r"]["sha256"] if scelto else None,
+                    "passa": certo,  # lo standard: file dell'autore, x64, hash pubblicato; il formato è un'altra domanda
+                    "installabile_oggi": certo and scelto["ok"]}
+            if migliore is None or migliore.get("non_misurato") or (voce["livello"], voce["passa"]) > (migliore["livello"], migliore["passa"]):
+                migliore = voce
+        if migliore:
+            risultati[scheda["id"]] = migliore
     return risultati
 
 
@@ -286,19 +393,24 @@ def scrivi(percorso, dati, oggi):
              "`tools/studio_installa_su_tutte.py`. Si rilancia con:", "",
              "```bash", "python3 tools/studio_installa_su_tutte.py --cache CARTELLA_DI_LAVORO", "```", "",
              "Le app di partenza sono quelle che lo standard ferma con «nessun pacchetto dell'autore per questo sistema» "
-             "(`docs/verification/standard-installabile/esiti.json`). «Certo» = l'indirizzo è dentro il repository della scheda; "
-             "«per nome» = stesso nome, da confermare a mano, non si conta.", "", "## Totali per sistema", "",
-             "| Sistema | App senza pacchetto | Fonte | Copertura certa | Per nome (da confermare) | Passano lo standard (hash di file) |",
-             "|---|---:|---|---:|---:|---:|"]
+             "(`docs/verification/standard-installabile/esiti.json`). «Certo» = l'indirizzo del FILE (non la homepage) è dentro "
+             "`github.com/<autore>/<repo>` della scheda, oppure sul sito dell'autore (host esatto o sottodominio) con lo stesso nome; "
+             "Flathub: id verificato E indirizzo letto nella sua scheda. «Per nome» = stesso nome, niente prova: non si conta.", "",
+             "## Totali per sistema", "",
+             "| Sistema | App senza pacchetto | Fonte | Copertura certa | Per nome / non verificata (non contate) | Passano lo standard (hash di file) | "
+             "Installabili oggi | Non misurate |", "|---|---:|---|---:|---:|---:|---:|---:|"]
     for sistema in SISTEMI:
         fonte, nome = dati["fonti"][sistema], {"macos/arm64": "Homebrew cask", "linux/x64": "Flathub", "windows/x64": "winget"}[sistema]
         certi = sum(1 for r in fonte.values() if r["livello"] == "certo")
+        non_misurate = sum(1 for r in fonte.values() if r.get("non_misurato"))
         passano = sum(1 for r in fonte.values() if r["passa"])
-        righe.append(f"| {NOMI[sistema]} | {len(dati['bloccate'][sistema])} | {nome} | {certi} | {len(fonte) - certi} | "
-                     f"{passano if sistema != 'linux/x64' else '0 (nessun hash di file su Flathub)'} |")
-    wg = dati["fonti"]["windows/x64"]
-    righe += ["", f"Di quelle di winget che passano, il launcher installa già oggi (exe NSIS/Inno, zip): "
-                  f"{sum(1 for r in wg.values() if r.get('installabile_oggi'))}; gli altri tipi (msi, msix) no.", "",
+        installabili = sum(1 for r in fonte.values() if r.get("installabile_oggi"))
+        righe.append(f"| {NOMI[sistema]} | {len(dati['bloccate'][sistema])} | {nome} | {certi} | {len(fonte) - certi - non_misurate} | "
+                     f"{passano if sistema != 'linux/x64' else '0 (nessun hash di file su Flathub)'} | "
+                     f"{installabili if sistema != 'linux/x64' else '—'} | {non_misurate} |")
+    richieste = dati.get("richieste", {})
+    righe += ["", f"Richieste di rete per Flathub e winget: {richieste.get('fatte', 0)} (tetto {richieste.get('tetto', 0)}), fallite o oltre il tetto: "
+                  f"{richieste.get('fallite', 0)}. «Installabili oggi» = passano E il formato è uno che il launcher installa (Mac dmg/zip, Windows exe NSIS/Inno e zip).", "",
               "## App che passano lo standard con un formato che il launcher non installa ancora", "",
               "Da `esiti.json`, senza rete: l'app ha già un pacchetto dell'autore con hash, ma in un formato senza «Installa».", "",
               "| Sistema | Formato | App |", "|---|---|---:|"]
@@ -315,27 +427,29 @@ def scrivi(percorso, dati, oggi):
     righe += ["", "Le app Linux con un `.deb` che passano ma non hanno il tasto sono ferme per un'altra ragione (root, servizio, porta aperta: "
                   "`LINUX_ARCHIVE_WINDOWED` in `controllo_automatico.py`), non per il formato.", ""]
     righe += ["", "## Limiti di questo studio", "",
-              "- «Certo» è una regola automatica (indirizzo nel repository o stesso dominio e stesso nome), non una verifica a mano: "
-              "prima di costruire un'installazione su una fonte, le righe che interessano vanno guardate una per una.",
-              "- Homebrew: il cask mette l'architettura nell'indirizzo, non in un campo; «solo Intel» è letto dal nome del file. "
+              "- «Certo» è una regola automatica sull'indirizzo del file (repository della scheda, o sito dell'autore con lo stesso nome), non una "
+              "verifica a mano: prima di costruire un'installazione su una fonte, le righe che interessano vanno guardate una per una.",
+              "- Homebrew: il cask mette l'architettura nell'indirizzo, non in un campo; «solo Intel» è letto dall'indirizzo come parole intere. "
+              "Tra più cask dello stesso programma si tiene il migliore, non il primo. "
               "Un cask ha un solo hash per file e aggiorna il suo indirizzo a ogni versione: un esito vale come quello dello standard (30 giorni).",
               "- Flathub: la copertura c'è, l'hash di un file no (OSTree). Per usarlo serve un modo di installare che lo "
               "firmi per conto suo (`flatpak`), cioè una scelta nuova, non un'altra riga del dato.",
-              "- winget: la versione più alta è letta dai numeri, e dei tipi di installer solo exe (NSIS, Inno) e zip sono già "
-              "installabili; msi e msix no. Gli indirizzi sono dei produttori: lo studio non scarica nessun pacchetto.",
+              "- winget: la versione più alta è letta dai numeri (una finale batte la sua pre-release, `v1.0.0` non batte `2.0.0`); si guarda solo l'installer x64 o "
+              "neutro e, tra più installer, quello dell'autore e installabile prima. Dei tipi di installer solo exe (NSIS, Inno) e zip sono già "
+              "installabili; msi e msix passano lo standard ma non hanno il tasto. Gli indirizzi sono dei produttori: lo studio non scarica nessun pacchetto.",
               "- Le app «senza pacchetto» sono quelle che lo standard ha già fermato per quel solo motivo: stelle e release fresca sono già a posto.",
               "- Non provato dal vivo: nessuna installazione, nessun download dei pacchetti."]
     for sistema in SISTEMI:
         righe += ["", f"## {NOMI[sistema]}: app per app", ""]
         fonte = dati["fonti"][sistema]
         if sistema == "macos/arm64":
-            righe += ["| App | Cask | Versione | Copertura | Formato | Passa | Note |", "|---|---|---|---|---|---|---|"]
+            righe += ["| App | Cask | Versione | Copertura | Formato | Passa | Installabile oggi | Note |", "|---|---|---|---|---|---|---|---|"]
             for i in dati["bloccate"][sistema]:
                 r = fonte.get(i)
-                righe.append(f"| {i} | `{r['token']}` | {r['versione']} | {r['livello']} | `{r['formato']}` | {'sì' if r['passa'] else 'no'} | {r['difetto']} |" if r
-                             else f"| {i} | — | | nessuna | | no | |")
+                righe.append(f"| {i} | `{r['token']}` | {r['versione']} | {r['livello']} | `{r['formato']}` | {'sì' if r['passa'] else 'no'} | {'sì' if r['installabile_oggi'] else 'no'} | {r['difetto']} |" if r
+                             else f"| {i} | — | | nessuna | | no | no | |")
         elif sistema == "linux/x64":
-            righe += ["| App | Id Flathub | Copertura | Verificata da Flathub |", "|---|---|---|---|"]
+            righe += ["| App | Id Flathub | Copertura | Id verificato da Flathub |", "|---|---|---|---|"]
             for i in dati["bloccate"][sistema]:
                 r = fonte.get(i)
                 righe.append(f"| {i} | `{r['flathub_id']}` | {r['livello']} | {'sì' if r.get('verificata') else 'no'} |" if r else f"| {i} | — | nessuna | |")
@@ -352,6 +466,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cache", required=True, type=Path)
     parser.add_argument("--out", type=Path, default=USCITA)
+    parser.add_argument("--max-richieste", type=int, default=1500, help="tetto alle richieste di rete per Flathub e winget (una ogni 0,3 secondi)")
     argomenti = parser.parse_args(argv)
     cache = argomenti.cache
     cache.mkdir(parents=True, exist_ok=True)
@@ -362,12 +477,7 @@ def main(argv=None):
     casks = json.loads(scarica(URL_CASK, cache / "cask.json"))
     ids_flathub = json.loads(scarica(URL_FLATHUB, cache / "flathub-lista.json"))
 
-    def dettaglio(app_id):
-        try:
-            return json.loads(scarica(f"{URL_FLATHUB}/{app_id}", cache / f"flathub-{app_id}.json", giorni=7))
-        except (OSError, HTTPException, ValueError):
-            return None
-
+    rete = Rete(cache, argomenti.max_richieste)
     msix = cache / "winget-source.msix"
     scarica(URL_WINGET, msix)
     lavoro = cache / "winget-index"
@@ -376,29 +486,25 @@ def main(argv=None):
         archivio.extract("Public/index.db", lavoro)
     indice = indice_winget(lavoro / "Public" / "index.db")
 
+    def dettaglio(app_id):
+        grezzo = rete.leggi(f"{URL_FLATHUB}/{app_id}", f"flathub-{app_id}.json")
+        return grezzo if grezzo is None or grezzo is NON_LETTO else rete.json(grezzo)
+
     def installer(cartella, id_):
-        try:
-            return scarica(f"{RAW_WINGET}{quote(cartella)}/{quote(id_)}.installer.yaml", cache / f"winget-{id_}.yaml", giorni=7).decode("utf-8", "replace")
-        except (OSError, HTTPException, ValueError):
-            return None
+        grezzo = rete.leggi(f"{RAW_WINGET}{quote(cartella)}/{quote(id_)}.installer.yaml", f"winget-{id_}.yaml")
+        return grezzo if grezzo is None or grezzo is NON_LETTO else grezzo.decode("utf-8", "replace")
 
     def ricerca(nome):
-        percorso = cache / f"flathub-cerca-{squash(nome)[:60]}.json"
-        try:
-            if not (percorso.is_file() and time.time() - percorso.stat().st_mtime < 7 * 86400):
-                time.sleep(0.3)
-                richiesta = Request(f"{URL_FLATHUB.rsplit('/', 1)[0]}/search", data=json.dumps({"query": nome, "hits_per_page": 3}).encode(),
-                                    headers={"User-Agent": USER_AGENT, "Content-Type": "application/json"})
-                with urlopen(richiesta, timeout=60) as risposta:
-                    percorso.write_bytes(risposta.read(2 * 1024 * 1024))
-            return [h["app_id"] for h in json.loads(percorso.read_text(encoding="utf-8")).get("hits", []) if h.get("app_id")]
-        except (OSError, HTTPException, ValueError):
-            return []
+        corpo = json.dumps({"query": nome, "hits_per_page": 3}).encode()
+        grezzo = rete.leggi(f"{URL_FLATHUB.rsplit('/', 1)[0]}/search", f"flathub-cerca-{squash(nome)[:60]}.json", dati=corpo)
+        letto = rete.json(grezzo) if isinstance(grezzo, bytes) else None
+        return [h["app_id"] for h in letto.get("hits", []) if h.get("app_id")] if isinstance(letto, dict) else []
 
     dati = {"bloccate": senza, "formati": formati_non_installati(esiti), "tutti_i_formati": pacchetti_per_formato(esiti), "fonti": {
         "macos/arm64": cerca_cask([schede[i] for i in senza["macos/arm64"]], casks),
         "linux/x64": cerca_flathub([schede[i] for i in senza["linux/x64"]], ids_flathub, dettaglio, ricerca),
-        "windows/x64": cerca_winget([schede[i] for i in senza["windows/x64"]], indice, installer)}}
+        "windows/x64": cerca_winget([schede[i] for i in senza["windows/x64"]], indice, installer)},
+        "richieste": {"fatte": rete.fatte, "fallite": rete.fallite, "tetto": rete.tetto}}
     scrivi(argomenti.out, dati, oggi)
     argomenti.out.with_suffix(".json").write_text(json.dumps(dati, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     for sistema in SISTEMI:

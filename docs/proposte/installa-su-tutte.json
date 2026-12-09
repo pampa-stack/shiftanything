@@ -631,15 +631,15 @@
   "linux/x64": {
    "ghidra": {
     "flathub_id": "org.ghidra_sre.Ghidra",
-    "livello": "certo",
+    "livello": "indirizzo giusto, id non verificato",
     "passa": false,
     "verificata": false
    },
    "github-desktop": {
-    "flathub_id": "io.github.shiftey.Desktop",
-    "livello": "certo",
+    "flathub_id": "app.organicmaps.desktop",
+    "livello": "per nome",
     "passa": false,
-    "verificata": false
+    "verificata": true
    },
    "jellyfin": {
     "flathub_id": "org.jellyfin.JellyfinServer",
@@ -661,7 +661,7 @@
    },
    "signal-desktop": {
     "flathub_id": "org.signal.Signal",
-    "livello": "certo",
+    "livello": "indirizzo giusto, id non verificato",
     "passa": false,
     "verificata": false
    },
@@ -679,7 +679,7 @@
    },
    "tigervnc": {
     "flathub_id": "org.tigervnc.vncviewer",
-    "livello": "certo",
+    "livello": "indirizzo giusto, id non verificato",
     "passa": false,
     "verificata": false
    }
@@ -688,6 +688,7 @@
    "amnezia-vpn": {
     "difetto": "solo Intel",
     "formato": ".pkg",
+    "installabile_oggi": false,
     "livello": "certo",
     "passa": false,
     "sha256": "fb68f3818ee32ceb8a8d83988cbbd86a063e55bb93fbbc81cc67cfb28be5d2bb",
@@ -698,6 +699,7 @@
    "angryip": {
     "difetto": "disabilitato",
     "formato": ".zip",
+    "installabile_oggi": false,
     "livello": "certo",
     "passa": false,
     "sha256": "e8997d2ff12f7322ecb3dd0b4c4a410187aa8a26ad89772c833af6de781dfd29",
@@ -708,6 +710,7 @@
    "apache-superset": {
     "difetto": "",
     "formato": ".dmg",
+    "installabile_oggi": false,
     "livello": "per nome",
     "passa": false,
     "sha256": "78dd0b537f402cf341e2203c22d13a5ea3982f5a9320893157f654a9f79971cc",
@@ -718,6 +721,7 @@
    "cloudcompare": {
     "difetto": "",
     "formato": ".dmg",
+    "installabile_oggi": false,
     "livello": "per nome",
     "passa": false,
     "sha256": "490f16a203f2196e64d562750bd815d1bb3e1ba5a206dcebfd32ecc882dfd554",
@@ -728,6 +732,7 @@
    "ganttproject": {
     "difetto": "",
     "formato": ".dmg",
+    "installabile_oggi": true,
     "livello": "certo",
     "passa": true,
     "sha256": "1a3c1431a90268453fa0c37981087f5dff2fc5c789196a7e5889ee34f98f9375",
@@ -738,8 +743,9 @@
    "home-assistant": {
     "difetto": "",
     "formato": ".zip",
-    "livello": "certo",
-    "passa": true,
+    "installabile_oggi": false,
+    "livello": "per nome",
+    "passa": false,
     "sha256": "64aa2762e2092e339f153c0d3dc4bedbee11cc76e382d2140fd5599891b503fb",
     "token": "home-assistant",
     "url": "https://github.com/home-assistant/iOS/releases/download/release%2F2026.12.0%2F2026.3418/home-assistant-mac.zip",
@@ -748,6 +754,7 @@
    "hydrus": {
     "difetto": "deprecato",
     "formato": ".zip",
+    "installabile_oggi": false,
     "livello": "certo",
     "passa": false,
     "sha256": "08d9ba060c090f513d66ff89da50767260726327fdfbc3d7a70ad8fc90c79b89",
@@ -758,8 +765,9 @@
    "hyperframes": {
     "difetto": "",
     "formato": ".zip",
-    "livello": "certo",
-    "passa": true,
+    "installabile_oggi": false,
+    "livello": "per nome",
+    "passa": false,
     "sha256": "4e83139798f0bcf83a8a6daaad6ce577b6272257f90d7b30f4f7ba7f835434c4",
     "token": "hyperframes",
     "url": "https://static.heygen.ai/hyperframes-oss/desktop/HyperFrames-b1597-01f2f10fc-arm64.zip",
@@ -768,6 +776,7 @@
    "jellyfin": {
     "difetto": "",
     "formato": ".dmg",
+    "installabile_oggi": true,
     "livello": "certo",
     "passa": true,
     "sha256": "504c0e201e4d9374403300622317b9a6b8b86f860a2a52eea5734f9abf70769d",
@@ -778,6 +787,7 @@
    "langflow": {
     "difetto": "",
     "formato": ".dmg",
+    "installabile_oggi": true,
     "livello": "certo",
     "passa": true,
     "sha256": "00e01924c59196eddac8d427e6a1100be3727bad3fb85808c71d405aa8583acd",
@@ -788,6 +798,7 @@
    "mixxx-dj-software": {
     "difetto": "",
     "formato": ".dmg",
+    "installabile_oggi": true,
     "livello": "certo",
     "passa": true,
     "sha256": "f724cd8b0048a60963f11694acbffb2438a89c1cf732117559ac3031f8486e27",
@@ -798,6 +809,7 @@
    "mumble": {
     "difetto": "disabilitato",
     "formato": ".dmg",
+    "installabile_oggi": false,
     "livello": "certo",
     "passa": false,
     "sha256": "9618a7abf0da3743e1d8c13ddb45ea6524fcfff001e844d9bb95a86867aa6f47",
@@ -808,16 +820,18 @@
    "openinterminal": {
     "difetto": "",
     "formato": ".zip",
+    "installabile_oggi": true,
     "livello": "certo",
     "passa": true,
-    "sha256": "40db3a781bee2da0f24cc17a9da5a59162ec4ca1d6f17e0504874f41c326106f",
-    "token": "openineditor-lite",
-    "url": "https://github.com/Ji4n1ng/OpenInTerminal/releases/download/v1.2.8/OpenInEditor-Lite.zip",
-    "versione": "1.2.8"
+    "sha256": "14df8720783492fb430237e221604ac332f1025b1d51019e230b796daa387765",
+    "token": "openinterminal",
+    "url": "https://github.com/Ji4n1ng/OpenInTerminal/releases/download/v2.3.9/OpenInTerminal.zip",
+    "versione": "2.3.9"
    },
    "openshot-video-editor": {
     "difetto": "solo Intel",
     "formato": ".dmg",
+    "installabile_oggi": false,
     "livello": "certo",
     "passa": false,
     "sha256": "8d250eec15ce39630e3e01734ebc221604437ce8752bd54af5affeb47f42ba67",
@@ -828,6 +842,7 @@
    "pangolin": {
     "difetto": "",
     "formato": "(altro)",
+    "installabile_oggi": false,
     "livello": "certo",
     "passa": true,
     "sha256": "a94458a3557bed165f836a6ff5fc695a89d24ded8c4a4127946efd0e746323e1",
@@ -838,8 +853,9 @@
    "plane": {
     "difetto": "",
     "formato": ".dmg",
-    "livello": "certo",
-    "passa": true,
+    "installabile_oggi": false,
+    "livello": "per nome",
+    "passa": false,
     "sha256": "1383594ca0f9c133d6d73d5723b1e03ca7b2f1a0a990ff556f7c844d0f1f9018",
     "token": "plane",
     "url": "https://download.todesktop.com/260130r75i625/Plane%203.0.4%20-%20Build%20261118mx4cwkker-arm64.dmg",
@@ -848,7 +864,8 @@
    "qbittorrent": {
     "difetto": "disabilitato",
     "formato": ".dmg",
-    "livello": "certo",
+    "installabile_oggi": false,
+    "livello": "per nome",
     "passa": false,
     "sha256": "9e37f6c7ff848c7bdd3c10167614c0cb78c00e2ddcc323f1ad3ac6c008a0481f",
     "token": "qbittorrent",
@@ -858,6 +875,7 @@
    "qgis": {
     "difetto": "",
     "formato": ".dmg",
+    "installabile_oggi": true,
     "livello": "certo",
     "passa": true,
     "sha256": "0c87c163ab6d797479fc13957b0ecc80a3a5f78da99da2bd1219368f480a51cb",
@@ -868,8 +886,9 @@
    "rnote": {
     "difetto": "",
     "formato": ".dmg",
-    "livello": "certo",
-    "passa": true,
+    "installabile_oggi": false,
+    "livello": "per nome",
+    "passa": false,
     "sha256": "6db9e55b9a2c7ca19f4f02f779f930926da289ead4f6086915dc48e70159410b",
     "token": "rnote",
     "url": "https://gitlab.com/api/v4/projects/44053427/packages/generic/rnote_macos/0.14.2+239/Rnote-0.14.2+239_arm64.dmg",
@@ -878,6 +897,7 @@
    "shutter-encoder": {
     "difetto": "senza sha256 (no_check)",
     "formato": ".pkg",
+    "installabile_oggi": false,
     "livello": "certo",
     "passa": false,
     "sha256": null,
@@ -888,6 +908,7 @@
    "strawberry-music-player": {
     "difetto": "",
     "formato": ".dmg",
+    "installabile_oggi": false,
     "livello": "per nome",
     "passa": false,
     "sha256": "b40731762ad612a184d0f0a17cce3e801cb5931ecded66edfdc9c61c0029736c",
@@ -898,6 +919,7 @@
    "tailscale-linux": {
     "difetto": "",
     "formato": ".pkg",
+    "installabile_oggi": false,
     "livello": "certo",
     "passa": true,
     "sha256": "0e8ab6ee2a00ac3263e3b8fd4aa4e37fac2dda0ebf4989b69e3daf2e16518c12",
@@ -908,6 +930,7 @@
    "taskexplorer": {
     "difetto": "",
     "formato": ".zip",
+    "installabile_oggi": false,
     "livello": "per nome",
     "passa": false,
     "sha256": "5a7304eb195da7c935f4f5fc01c77e87c72de3a3c499fe78d0ca728a22627cae",
@@ -918,6 +941,7 @@
    "ungoogled-chromium": {
     "difetto": "",
     "formato": ".dmg",
+    "installabile_oggi": false,
     "livello": "per nome",
     "passa": false,
     "sha256": "c8c208fb19c3deeb5d04249e269fd636990af18bd5bc12ae3d3afa375dc191e7",
@@ -928,6 +952,7 @@
    "yubico-authenticator": {
     "difetto": "",
     "formato": ".dmg",
+    "installabile_oggi": true,
     "livello": "certo",
     "passa": true,
     "sha256": "551fdf19e17a7848ad45837b90896327c7fd0449d569e781db8627fc06a1540b",
@@ -938,6 +963,7 @@
    "zeal": {
     "difetto": "solo Intel",
     "formato": "(altro)",
+    "installabile_oggi": false,
     "livello": "certo",
     "passa": false,
     "sha256": "fd622cfc209b5bb9a6cd71892ad0ab129fd9889a3e90f539599a81e1e2afe452",
@@ -1050,7 +1076,7 @@
    "grafana": {
     "installabile_oggi": false,
     "livello": "certo",
-    "passa": false,
+    "passa": true,
     "sha256": "1c928ee22d7240dce6690262496ea58a2cce057259867d1aa5ac44ae996709d6",
     "tipo": "wix",
     "url": "https://dl.grafana.com/grafana/release/13.4.0/grafana_13.4.0_47910217634_windows_amd64.msi",
@@ -1110,7 +1136,7 @@
    "langflow": {
     "installabile_oggi": false,
     "livello": "certo",
-    "passa": false,
+    "passa": true,
     "sha256": "cbe8ba2a02a82c39c02eade8067586445b73b5c9179b32d18c72c6bfc712867e",
     "tipo": "wix",
     "url": "https://github.com/langflow-ai/langflow/releases/download/v1.13.1/Langflow_1.13.1_x64_en-US.msi",
@@ -1140,7 +1166,7 @@
    "mixxx-dj-software": {
     "installabile_oggi": false,
     "livello": "certo",
-    "passa": false,
+    "passa": true,
     "sha256": "0d1f01a1f5c2e4d4180cd462e60365d0230b405808e7bd2b6625b62a53a29c72",
     "tipo": "wix",
     "url": "https://downloads.mixxx.org/releases/2.5.6/mixxx-2.5.6-win64.msi",
@@ -1210,7 +1236,7 @@
    "qgis": {
     "installabile_oggi": false,
     "livello": "certo",
-    "passa": false,
+    "passa": true,
     "sha256": "c9b4b837350d00eecb77ae5c965219b3f74776e1921f7460b3859c898f38b1cf",
     "tipo": "wix",
     "url": "https://qgis.org/downloads/QGIS-OSGeo4W-4.2.3-2.msi",
@@ -1219,7 +1245,7 @@
    },
    "scummvm": {
     "installabile_oggi": false,
-    "livello": "certo",
+    "livello": "per nome",
     "passa": false,
     "sha256": null,
     "tipo": "?",
@@ -1258,7 +1284,7 @@
     "winget_id": "SumatraPDF.SumatraPDF"
    },
    "tailscale-linux": {
-    "installabile_oggi": true,
+    "installabile_oggi": false,
     "livello": "certo",
     "passa": true,
     "sha256": "39e8af8aed110cef5a47c269d94870302cc9ba62b0c3d3473efb547c279e1e25",
@@ -1363,6 +1389,11 @@
     "vikunja"
    ]
   }
+ },
+ "richieste": {
+  "fallite": 0,
+  "fatte": 4,
+  "tetto": 1500
  },
  "tutti_i_formati": {
   "linux/x64": {

@@ -38,7 +38,7 @@ def edition_of(cards, verified, stale=False, auto=None):
     return base
 
 
-def commit(root, version, windows, stale_edition=False, proven=None, auto=None):
+def commit(root, version, windows, stale_edition=False, proven=None, auto=None, consent=None):
     """`proven`: sistema → {id: versione provata} al posto di quella uguale alla scheda (v1.0) per ogni app verificata (#385);
     `False` lascia `verified-versions.json` fuori dal commit."""
     ids = [f"app-{n}" for n in range(30)]
@@ -65,6 +65,10 @@ def commit(root, version, windows, stale_edition=False, proven=None, auto=None):
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data), encoding="utf-8")
+    if consent is not None:
+        path = root / "crates/core/src/mac_consent.rs"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(consent, encoding="utf-8")
     git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
     subprocess.run([*git, "add", "-A"], check=True)
     subprocess.run([*git, "commit", "-qm", version], check=True)
@@ -119,16 +123,19 @@ class ReleaseNotesTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             subprocess.run(["git", "init", "-q", str(root)], check=True)
-            ref = commit(root, "0.1.0", windows=2, auto=auto)
+            # A consent recipe of the launcher lights the key on the Mac too, with no verification or automatic check (#474).
+            ref = commit(root, "0.1.0", windows=2, auto=auto, consent='    ..dmg(\n        "app-25",\n')
             code, out, err = self.run_notes(notes, root, ref)
             verified = json.loads((root / TAURI / "verified-platforms.json").read_text(encoding="utf-8"))
+            consent = controllo_automatico.consent_ids(root / "crates/core/src/mac_consent.rs")
         self.assertEqual(code, 0, err)
-        rows = controllo_automatico.counts(verified, auto)
+        rows = controllo_automatico.counts(verified, auto, consent=consent)
         line = next(row for row in out.splitlines() if row.startswith("Si installano con un clic:"))
         said = dict(part.rsplit(" ", 1) for part in line.removeprefix("Si installano con un clic: ").rstrip(".").split(", "))
         self.assertEqual({label: int(count) for label, count in said.items()},
                          {"Mac": rows["macos/arm64"]["dopo"], "Linux": rows["linux/x64"]["dopo"], "Windows": rows["windows/x64"]["dopo"]})
         self.assertGreater(int(said["Linux"]), len(verified["linux"]["x64"]), "a fresh automatic check adds an app")
+        self.assertGreater(int(said["Mac"]), len(verified["macos"]["arm64"]), "a consent recipe adds an app")
 
     def test_a_release_without_the_proven_versions_or_with_other_apps_than_the_list_is_stopped(self):
         notes = load_script()

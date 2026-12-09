@@ -481,6 +481,10 @@ impl NativeBackend {
         crate::screenshots::CatalogMedia::new(self.http.clone(), self.paths.clone())
     }
 
+    pub fn creator_media(&self) -> crate::screenshots::CreatorMedia {
+        crate::screenshots::CreatorMedia::new(self.http.clone(), self.paths.clone())
+    }
+
     /// Installs that stopped to ask the person something (macOS, see [`crate::mac_consent`]).
     pub fn consent_questions(&self) -> Vec<artcraft_launcher_core::mac_consent::Question> {
         crate::mac_consent::load(&self.paths).pending

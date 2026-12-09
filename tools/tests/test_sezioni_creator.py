@@ -114,9 +114,11 @@ class Creator(unittest.TestCase):
                 originale = attesi_per_id[voce["id"]]
                 self.assertEqual(
                     set(voce.keys()),
-                    {"id", "name", "country", "country_source", "languages", "content_types", "topics", "level", "description", "channels"},
+                    {"id", "name", "country", "country_source", "languages", "content_types", "topics", "level", "description", "channels", "has_image"},
                     voce["id"],
                 )
+                # Al pannello non va l'indirizzo dell'immagine, solo se esiste (#433).
+                self.assertEqual(voce["has_image"], originale.get("image") is not None, voce["id"])
                 self.assertEqual(voce["name"], originale["name"])
                 self.assertEqual(voce["country"], originale["country"])
                 self.assertEqual(voce["country_source"], originale["country_source"])

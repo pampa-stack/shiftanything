@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "crates" / "core" / "creator.json"
 SCHEMA = ROOT / "crates" / "core" / "creator.schema.json"
 MIN_SEGUACI = 10000  # oltre: 10.000 esatti non bastano
-MESI = 3
+MESI = 6
 
 
 def mesi_prima(giorno, mesi):
@@ -48,7 +48,7 @@ class TestCreator(unittest.TestCase):
             self.assertNotIn(voce["id"], ids)
             ids.add(voce["id"])
             self.assertTrue(any(c["followers"] > MIN_SEGUACI for c in voce["channels"]), voce["id"])
-            # Allineato al Rust (#227): basta un canale attivo negli ultimi 3 mesi.
+            # Allineato al Rust (#433): basta un canale attivo negli ultimi 6 mesi.
             self.assertTrue(
                 any(mesi_prima(self.oggi, MESI) <= datetime.date.fromisoformat(c["last_content_on"]) <= self.oggi for c in voce["channels"]),
                 voce["id"],
@@ -70,7 +70,8 @@ class TestCreator(unittest.TestCase):
 
                 self.assertNotEqual(norm(canale["followers_source"]), norm(canale["url"]), voce["id"])  # E_FONTE
                 # E_ARROTONDATI: tondo sotto 100.000 solo da pagine statistiche/editore.
-                if canale["followers"] % 1000 == 0 and canale["followers"] < 100000 and "vidiq.com" not in canale["followers_source"]:
+                fonte_statistica = ("vidiq.com" in canale["followers_source"]) or ("googleapis.com" in canale["followers_source"])
+                if canale["followers"] % 1000 == 0 and canale["followers"] < 100000 and not fonte_statistica:
                     self.fail(f"{voce['id']}: numero tondo da fonte non statistica")
                 ultimo = datetime.date.fromisoformat(canale["last_content_on"])
                 letto = datetime.date.fromisoformat(canale["followers_checked_on"])
@@ -78,6 +79,21 @@ class TestCreator(unittest.TestCase):
                 self.assertLessEqual(letto, self.oggi, voce["id"])
             self.assertTrue(voce["description"]["it"].strip(), voce["id"])
             self.assertTrue(voce["description"]["en"].strip(), voce["id"])
+
+    def test_immagini_con_provenienza(self):
+        # #433: ogni immagine dichiara URL ufficiale, pagina di lettura e data (mai copie nel repo).
+        host_immagini = ("https://yt3.googleusercontent.com/", "https://yt3.ggpht.com/")
+        con_immagine = 0
+        for voce in self.doc["entries"]:
+            immagine = voce.get("image")
+            if immagine is None:
+                continue
+            con_immagine += 1
+            self.assertTrue(immagine["url"].startswith(host_immagini), voce["id"])
+            self.assertTrue(immagine["source"].startswith("https://www.googleapis.com/"), voce["id"])
+            letta = datetime.date.fromisoformat(immagine["checked_on"])
+            self.assertLessEqual(letta, self.oggi, voce["id"])
+        self.assertEqual(con_immagine, sum(1 for v in self.doc["entries"] if v.get("image")))
 
     def test_varieta(self):
         voci = self.doc["entries"]

@@ -1,0 +1,7 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+LAUNCHED pid=8340 at 2026-12-09T08:37:03.4393291-08:00
+PROC 8340 path=C:\Users\W7Std\AppData\Local\ShiftAnything\ShiftAnything.exe started=2026-12-09T08:37:03.4125490-08:00
+PROC_VERSION v=0.25.0 window=[Sh*ftAnything] session=1
+### window
+WINDOW 7 0 1293 813 Sh*ftAnything
+SHOT p497-a.png 1273 x 752 sha256=8e18f30d18e12866c2ffe8710138ccd4c3facfae12bc5c0559e60c9a4ab647d4

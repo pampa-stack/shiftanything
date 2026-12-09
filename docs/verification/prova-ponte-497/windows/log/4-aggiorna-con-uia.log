@@ -1,0 +1,27 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+BEFORE t=0s exe_version=0.25.0 launchers=8340:started 08:37:03 setup_running=0
+BANNER text=[Sh*ftAnything 0.26.0 update] y=86; button y=87
+INVOKE Install button (UI Automation InvokePattern, no mouse) at 2026-12-09T08:37:57.4506374-08:00
+t=8s exe_version= launchers= setup_running=1
+t=16s exe_version=0.26.0 launchers= setup_running=1
+t=30s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=38s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=46s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=54s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=62s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=71s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=79s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=87s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=95s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=103s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=113s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+SHOT p497-up.png 1273 x 752 sha256=da0c72b6612218c9fd2157bc0f90869caeb95a21633b9f144ab6998f7dc5c9c3
+t=128s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=148s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=156s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=167s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=182s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=192s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=225s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=240s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0
+t=248s exe_version=0.26.0 launchers=5092:started 08:38:21 setup_running=0

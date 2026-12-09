@@ -1160,6 +1160,13 @@ mod tests {
         assert!(check.contains("trusted_download(&channel.endpoint, &update.download_url)"), "a package from another host must be refused");
         assert!(check.contains("update.signature.trim().is_empty()"), "a release without a signature must be refused");
         assert!(check.contains(".pubkey") || source.contains("pubkey"), "the channel's key must reach the plugin");
+        // #497: no silent failure. A missing file and a signature of another key are both the manual message, before any download.
+        assert!(
+            check.contains("file_is_missing(") && check.contains("signature_key_id(&update.signature)"),
+            "the check must tell a missing file and a foreign signature"
+        );
+        assert_eq!(check.matches("code: MANUAL_UPDATE").count(), 2, "both ways to be unable to update end in the manual message");
+        assert!(check.contains("channel.key_id"), "the signature is compared with the compiled key, not with another one");
     }
 
     /// The local API runs the very functions the window's buttons run: if either side stopped calling `check` or `install`

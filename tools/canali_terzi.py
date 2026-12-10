@@ -154,16 +154,17 @@ def _hop_ok(url, card, initial_host):
     return initial_host == "github.com" and host.lower() in GITHUB_CDN
 
 
-def resolve_chain(url, card, limit=6):
+def resolve_chain(url, card, limit=6, opener=None):
     """La catena dei redirect senza scaricare, salto per salto.
 
     Ritorna `(finale, byte_totali_o_None, errore_o_None)`. Ogni salto deve
     restare https e dentro l'autore (stessa regola dell'indirizzo iniziale);
     l'unica eccezione e' la CDN di GitHub dopo un indirizzo github.com (e'
     l'infrastruttura di GitHub stessa). Il finale deve rispondere 2xx. Il nome
-    del file resta quello dell'indirizzo del manifest.
+    del file resta quello dell'indirizzo del manifest. `opener` finto solo per
+    i test (registra gli indirizzi chiesti).
     """
-    opener = build_opener(_NoRedirect)
+    opener = opener or build_opener(_NoRedirect)
     try:
         initial_host = (urlparse(url).hostname or "").lower()
     except ValueError:
@@ -365,14 +366,40 @@ def _numeric_core(text):
     return found.group(1) if found else None
 
 
-def evaluate(card, stars, release, system, today, third, preferred=None, former=()):
+URL_VERSION = re.compile(r"[vV]?(\d+(?:\.\d+)+)")
+
+
+def _url_version_matches(url, version):
+    """Ogni versione scritta nell'indirizzo deve essere quella del file.
+
+    Solo i pezzi che sono interamente una versione contano (`v2.13.2`, `20.5`):
+    `64bits` o `win-x64` non sono versioni. Un indirizzo senza versioni scritte
+    passa comunque qui (la versione del file resta legata alla release).
+    """
+    try:
+        segments = unquote(urlparse(url).path).split("/")
+    except ValueError:
+        return False
+    wanted = _numeric_core(version)
+    if not wanted:
+        return False
+    for segment in segments:
+        found = URL_VERSION.fullmatch(segment.strip())
+        if found and found.group(1) != wanted:
+            return False
+    return True
+
+
+def evaluate(card, stars, release, system, today, third, former=()):
     """Lo standard per un file di winget/Homebrew: come `standard.evaluate`.
 
     `third` e' `file_record(source, url, sha256)` con versione dal manifest.
     Rifiuta l'indirizzo fuori dall'autore, l'hash mancante, i formati e i tipi
     fuori elenco, gli scope da macchina, il file di un'altra versione o
-    architettura e le voci "per nome". Il resto (stelle, release stabile e
-    recente, componente per sistema e chip) e' quello dello standard, riusato.
+    architettura e le voci "per nome". Il nome del file deve dire da solo
+    l'architettura giusta ed essere del componente della scheda (niente
+    rinomina da fuori) e ogni versione scritta nell'indirizzo deve essere
+    quella del file. Il resto e' dello standard, riusato.
     """
     def no(why, **extra):
         return {"passes": False, "why": why, **extra}
@@ -401,6 +428,8 @@ def evaluate(card, stars, release, system, today, third, preferred=None, former=
     wanted, tagged = _numeric_core(third["version"]), _numeric_core(tag)
     if not wanted or not tagged or wanted != tagged:
         return no("il file del canale terzo non è della versione della release")
+    if not _url_version_matches(third["url"], third["version"]):
+        return no("il tag nell'indirizzo non è della versione del file")
     raw = third["url"].rsplit("/", 1)[-1].split("?", 1)[0].split("#", 1)[0]
     try:
         name = unquote(raw)
@@ -424,10 +453,7 @@ def evaluate(card, stars, release, system, today, third, preferred=None, former=
         return no("release più vecchia di 1095 giorni")
     names = standard.aliases(card, former)
     if standard.platform_fit(name, system) is None or not standard.same_component(name, names):
-        picked = preferred or ""
-        if not picked or standard.suffix_of(picked, system) != suffix or not standard.same_component(picked, names):
-            return no("solo pacchetti di un altro componente")
-        name = picked
+        return no("il nome del file non dice l'architettura giusta o è di un altro componente")
     if not third.get("size"):
         return no("lunghezza del file sconosciuta")
     kind = THIRD_KINDS[".zip-windows" if suffix == ".zip" and system == "windows/x64"

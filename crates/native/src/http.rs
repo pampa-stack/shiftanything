@@ -78,6 +78,19 @@ pub fn is_loopback(url: &str) -> bool {
     matches!(host, "127.0.0.1" | "localhost" | "[::1]") && !port.is_empty() && port.parse::<u16>().is_ok()
 }
 
+/// One download and how it follows redirects: the bytes' target, their receipt, and
+/// whether the client may follow a redirect on its own (`false` only after the caller
+/// walked the chain hop by hop and pinned the address to fetch).
+struct Download<'a> {
+    url: &'a str,
+    dest: &'a Path,
+    size: u64,
+    sha256: &'a str,
+    stop: &'a Stop,
+    progress: &'a mut dyn FnMut(Transfer),
+    no_follow: bool,
+}
+
 /// Only a debug build explicitly enabling `local-mirror` constructs this transport. Logical
 /// GitHub URLs stay intact for descriptor checks; physical requests go to this one-app fixture.
 #[derive(Clone)]
@@ -634,30 +647,49 @@ impl Http {
     /// giving up. When the connection stays down, the download ends paused (`PAUSED`), never
     /// losing what it has. `stop` pauses or cancels it between reads.
     pub fn download(&self, url: &str, dest: &Path, size: u64, sha256: &str, stop: &Stop, progress: &mut dyn FnMut(Transfer)) -> Result<(), String> {
-        if let Some(dir) = dest.parent() {
+        self.download_inner(Download { url, dest, size, sha256, stop, progress, no_follow: false })
+    }
+
+    /// [`download`](Self::download), but the client follows no redirect on its own: a
+    /// download an automatic check binds already walked its chain hop by hop, so the bytes
+    /// must come from the checked address — anything else refuses instead of fetching.
+    pub(crate) fn download_without_redirects(
+        &self,
+        url: &str,
+        dest: &Path,
+        size: u64,
+        sha256: &str,
+        stop: &Stop,
+        progress: &mut dyn FnMut(Transfer),
+    ) -> Result<(), String> {
+        self.download_inner(Download { url, dest, size, sha256, stop, progress, no_follow: true })
+    }
+
+    fn download_inner(&self, mut download: Download<'_>) -> Result<(), String> {
+        if let Some(dir) = download.dest.parent() {
             std::fs::create_dir_all(dir).map_err(|e| format!("couldn't create {} ({e})", dir.display()))?;
         }
         // A finished copy from an earlier attempt that never got installed. Marking it as just
         // used, before checking it, keeps `clean_downloads` away from it while it's installed.
-        if dest.is_file() && touch(dest) && matches_published(dest, sha256) {
-            progress(Transfer::Bytes { done: size, total: size });
+        if download.dest.is_file() && touch(download.dest) && matches_published(download.dest, download.sha256) {
+            (download.progress)(Transfer::Bytes { done: download.size, total: download.size });
             return Ok(());
         }
         // The partial file is named after the release file and its size; if it still turns out
         // to belong to something else, the checksum catches it and the download starts over.
-        let part = part_path(dest, size);
+        let part = part_path(download.dest, download.size);
         let mut fresh_start_used = false;
         loop {
-            if let Err(e) = self.fetch_resuming(url, &part, size, stop, progress) {
+            if let Err(e) = self.fetch_resuming(&part, &mut download) {
                 if e == CANCELLED {
                     let _ = std::fs::remove_file(&part);
                 } else if e != PAUSED {
-                    log::warn!("download of {url} failed: {e}");
+                    log::warn!("download of {} failed: {e}", download.url);
                 }
                 return Err(e);
             }
-            if matches_published(&part, sha256) {
-                if let Err(e) = rename_retrying(&part, dest, stop) {
+            if matches_published(&part, download.sha256) {
+                if let Err(e) = rename_retrying(&part, download.dest, download.stop) {
                     if e == CANCELLED {
                         let _ = std::fs::remove_file(&part);
                     }
@@ -670,7 +702,7 @@ impl Http {
                 return Err("the download doesn't match its published checksum, so it wasn't installed".into());
             }
             // A resumed file can be spliced wrongly by a misbehaving proxy: try once from zero.
-            log::warn!("checksum mismatch for {url}; downloading again from the start");
+            log::warn!("checksum mismatch for {}; downloading again from the start", download.url);
             fresh_start_used = true;
         }
     }
@@ -678,38 +710,38 @@ impl Http {
     /// Fetches `url` into `part`, resuming from whatever `part` already holds. Retries while the
     /// transfer keeps making progress; after several attempts in a row get nowhere, it stops and
     /// reports `PAUSED` so the user can resume later.
-    fn fetch_resuming(&self, url: &str, part: &Path, size: u64, stop: &Stop, progress: &mut dyn FnMut(Transfer)) -> Result<(), String> {
+    fn fetch_resuming(&self, part: &Path, download: &mut Download<'_>) -> Result<(), String> {
         let mut fruitless = 0u32;
         loop {
-            stop.check()?;
+            download.stop.check()?;
             let have = std::fs::metadata(part).map(|m| m.len()).unwrap_or(0);
             if fruitless >= MAX_FRUITLESS_ATTEMPTS {
-                log::warn!("{url}: no progress after {fruitless} attempts; pausing");
+                log::warn!("{}: no progress after {fruitless} attempts; pausing", download.url);
                 return Err(PAUSED.into());
             }
             if fruitless > 0 {
-                progress(Transfer::Reconnecting { done: have, total: size });
+                (download.progress)(Transfer::Reconnecting { done: have, total: download.size });
                 // 1 s, 2 s, 4 s … 30 s, staying responsive to Pause and Cancel.
                 let wait = Duration::from_secs((1u64 << (fruitless - 1).min(5)).min(30));
                 let until = std::time::Instant::now() + wait;
                 while std::time::Instant::now() < until {
-                    stop.check()?;
+                    download.stop.check()?;
                     std::thread::sleep(Duration::from_millis(100));
                 }
             }
-            if size > 0 && have == size {
+            if download.size > 0 && have == download.size {
                 return Ok(());
             }
-            if size > 0 && have > size {
+            if download.size > 0 && have > download.size {
                 std::fs::remove_file(part).map_err(|e| format!("couldn't save the download ({e})"))?;
                 continue;
             }
-            match self.attempt(url, part, have, size, stop, progress) {
+            match self.attempt(part, have, download) {
                 Ok(()) => return Ok(()),
                 Err(AttemptError::Stopped(e)) => return Err(e),
                 Err(AttemptError::Fatal(e)) => return Err(e),
                 Err(AttemptError::Retry { error, progressed }) => {
-                    log::info!("{url}: {error}; retrying");
+                    log::info!("{}: {error}; retrying", download.url);
                     fruitless = if progressed { 1 } else { fruitless + 1 };
                 }
             }
@@ -717,7 +749,12 @@ impl Http {
     }
 
     /// One request: appends to `part` from byte `have`.
-    fn attempt(&self, url: &str, part: &Path, have: u64, size: u64, stop: &Stop, progress: &mut dyn FnMut(Transfer)) -> Result<(), AttemptError> {
+    fn attempt(&self, part: &Path, have: u64, download: &mut Download<'_>) -> Result<(), AttemptError> {
+        let url = download.url;
+        let size = download.size;
+        let no_follow = download.no_follow;
+        let stop: &Stop = download.stop;
+        let progress: &mut dyn FnMut(Transfer) = &mut *download.progress;
         let retry = |error: String, progressed: bool| AttemptError::Retry { error, progressed };
         // Binaries are already compressed; ask for the bytes exactly as published.
         let agent = if is_loopback(url) { &self.direct_download } else { &self.download };
@@ -760,6 +797,13 @@ impl Http {
         {
             req = req.config().https_only(true).build();
         }
+        if no_follow {
+            // A checked chain is followed by hand, hop by hop, before fetching — over https
+            // only, every address validated. The fetch itself goes to the checked address and
+            // never follows a redirect the check has not seen: redirects come back as answers
+            // so the status below can refuse them instead of erroring blindly on them.
+            req = req.config().max_redirects(0).max_redirects_will_error(false).build();
+        }
         if have > 0 {
             req = req.header("Range", &format!("bytes={have}-"));
         }
@@ -770,6 +814,9 @@ impl Http {
         let status = resp.status().as_u16();
         let header = |name: &str| resp.headers().get(name).and_then(|v| v.to_str().ok()).map(str::to_string);
         let (start, total) = match status {
+            s if no_follow && (300..400).contains(&s) => {
+                return Err(AttemptError::Fatal("the download moved while fetching, so it wasn't installed".into()));
+            }
             200 => (0, header("content-length").and_then(|v| v.parse::<u64>().ok()).filter(|n| *n > 0).unwrap_or(size)),
             206 => match header("content-range").as_deref().and_then(parse_content_range) {
                 Some((start, Some(total))) => (start, total),
@@ -1644,6 +1691,25 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn a_checked_fetch_takes_only_the_checked_address() {
+        let (body, sha) = body();
+        let len = body.len() as u64;
+        let (url, _) = serve(body.clone(), vec![Reply::Moved, Reply::Full, Reply::Moved]);
+        let dir = tempfile::tempdir().unwrap();
+        let dest = dir.path().join("file.bin");
+        let http = Http::new().unwrap();
+        // The ordinary download follows the server where it points...
+        http.download(&url, &dest, len, &sha, &Stop::default(), &mut |_| {}).unwrap();
+        assert_eq!(std::fs::read(&dest).unwrap(), body);
+        // ...but a checked fetch only takes the checked address, refusing a redirect
+        // nobody walked instead of following it.
+        std::fs::remove_file(&dest).unwrap();
+        let err = http.download_without_redirects(&url, &dest, len, &sha, &Stop::default(), &mut |_| {}).unwrap_err();
+        assert!(err.contains("moved while fetching"), "{err}");
+        assert!(!dest.exists());
+    }
+
+    #[test]
     fn reads_content_ranges() {
         assert_eq!(parse_content_range("bytes 100-199/1000"), Some((100, Some(1000))));
         assert_eq!(parse_content_range("bytes 5-9/*"), Some((5, None)));
@@ -1670,6 +1736,8 @@ pub(crate) mod tests {
         Missing,
         /// The whole body, already a gzip stream, announced as `Content-Encoding: gzip`.
         Gzipped,
+        /// 302 to a second path on the same server (served like any other reply).
+        Moved,
     }
 
     /// Serves `body` over plain HTTP following `script`, one reply per connection; records the
@@ -1677,6 +1745,7 @@ pub(crate) mod tests {
     pub(crate) fn serve(body: Vec<u8>, script: Vec<Reply>) -> (String, Arc<Mutex<Vec<Option<String>>>>) {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let url = format!("http://{}/file.bin", listener.local_addr().unwrap());
+        let target = format!("{url}/target");
         let ranges = Arc::new(Mutex::new(Vec::new()));
         let seen = ranges.clone();
         std::thread::spawn(move || {
@@ -1707,6 +1776,9 @@ pub(crate) mod tests {
                     Reply::Gzipped => {
                         write!(stream, "HTTP/1.1 200 OK\r\nContent-Length: {len}\r\nContent-Encoding: gzip\r\nConnection: close\r\n\r\n")
                             .and_then(|()| stream.write_all(&body))
+                    }
+                    Reply::Moved => {
+                        write!(stream, "HTTP/1.1 302 Found\r\nLocation: {target}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
                     }
                     Reply::Ranged => {
                         let from = range.unwrap_or(0);
@@ -1904,7 +1976,16 @@ pub(crate) mod tests {
                     watchdog_stop.cancel();
                 }
             });
-            let result = http.fetch_resuming("http://127.0.0.1:9/file.bin", &part, 1, &stop, &mut |_| {});
+            let mut download = Download {
+                url: "http://127.0.0.1:9/file.bin",
+                dest: &part,
+                size: 1,
+                sha256: "",
+                stop: &stop,
+                progress: &mut |_| {},
+                no_follow: false,
+            };
+            let result = http.fetch_resuming(&part, &mut download);
             let _ = finished.send(());
             result.unwrap_err()
         });

@@ -272,6 +272,161 @@ class ThirdChannel(unittest.TestCase):
             server.shutdown()
             server.server_close()
 
+    def test_ogni_indirizzo_si_controlla_anche_quello_github(self):
+        # GRAVE: niente scorciatoie, nemmeno per github.com: il secondo salto
+        # che esce dall'autore rifiuta, e l'indirizzo ladro non si chiede mai.
+        seen = []
+
+        class FakeResponse:
+            def __init__(self, status, headers):
+                self.status = status
+                self.headers = headers
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        class FakeOpener:
+            def open(self, req, timeout=None):
+                seen.append(req.full_url)
+                if req.full_url == "https://github.com/x/gimlet/releases/download/v1.2.3/gimlet.exe":
+                    return FakeResponse(302, {"Location": "https://evil.example/stolen.exe"})
+                raise AssertionError(f"mai chiesto: {req.full_url}")
+
+        url = "https://github.com/x/gimlet/releases/download/v1.2.3/gimlet.exe"
+        final, total, error = third.resolve_chain(url, card(), opener=FakeOpener())
+        self.assertIsNotNone(error)
+        self.assertIn("autore", error)
+        self.assertEqual(seen, [url])
+
+    def test_errore_del_controllo_e_rifiuto(self):
+        # GRAVE: se un salto non risponde, niente Installa.
+        from urllib.error import HTTPError
+
+        class Unreachable:
+            def open(self, req, timeout=None):
+                raise OSError("connessione caduta")
+
+        url = "https://github.com/x/gimlet/releases/download/v1.2.3/gimlet.exe"
+        final, total, error = third.resolve_chain(url, card(), opener=Unreachable())
+        self.assertIsNotNone(error)
+
+        class Broken:
+            def open(self, req, timeout=None):
+                raise HTTPError(url, 500, "guasto", {}, None)
+
+        final, total, error = third.resolve_chain(url, card(), opener=Broken())
+        self.assertIsNotNone(error)
+
+        class Downgrade:
+            def open(self, req, timeout=None):
+                class Response:
+                    status = 302
+                    headers = {"Location": req.full_url.replace("https://", "http://", 1)}
+                return Response()
+
+        start = "https://gimlet.example/gimlet-1.2.3-win-x64.exe"
+        final, total, error = third.resolve_chain(start, card(), opener=Downgrade())
+        self.assertIsNotNone(error, "http al posto di https non vale")
+
+    def test_catena_https_locale_vera(self):
+        # Server https vero in locale: la catena dentro l'autore si percorre,
+        # il salto ladro si rifiuta prima di chiederlo.
+        import os
+        import shutil
+        import ssl
+        import subprocess
+        import tempfile
+        from urllib.parse import urlparse
+
+        if shutil.which("openssl") is None:
+            self.skipTest("serve openssl per il server https di prova")
+        tmp = tempfile.mkdtemp(prefix="terzi-https-")
+        try:
+            key = os.path.join(tmp, "chiave.pem")
+            crt = os.path.join(tmp, "cert.pem")
+            subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-keyout", key,
+                            "-out", crt, "-days", "1", "-nodes", "-subj", "/CN=127.0.0.1",
+                            "-addext", "subjectAltName=IP:127.0.0.1"], check=True,
+                           capture_output=True, timeout=60)
+
+            class Handler(http.server.BaseHTTPRequestHandler):
+                def _send(self, status, headers, body=b""):
+                    self.send_response(status)
+                    for name, value in headers:
+                        self.send_header(name, value)
+                    self.end_headers()
+                    if self.command == "GET":
+                        self.wfile.write(body)
+
+                def do_HEAD(self):
+                    self.do_GET()
+
+                def do_GET(self):
+                    if self.path == "/partenza.exe":
+                        self._send(302, [("Location", f"https://127.0.0.1:{self.server.server_address[1]}/finale.exe")])
+                    elif self.path == "/ladra.exe":
+                        self._send(302, [("Location", "https://evil.example/rubato.exe")])
+                    else:
+                        self._send(200, [("Content-Length", "10")], b"0123456789")
+
+                def log_message(self, *args):
+                    pass
+
+            server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+            context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            context.load_cert_chain(crt, key)
+            server.socket = context.wrap_socket(server.socket, server_side=True)
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            try:
+                port = server.server_address[1]
+                local = card(website="https://127.0.0.1/")
+                old = os.environ.get("SSL_CERT_FILE")
+                os.environ["SSL_CERT_FILE"] = crt
+                try:
+                    final, total, error = third.resolve_chain(f"https://127.0.0.1:{port}/partenza.exe", local)
+                    self.assertIsNone(error, error)
+                    self.assertEqual(urlparse(final).path, "/finale.exe")
+                    self.assertEqual(total, 10)
+                    final, total, error = third.resolve_chain(f"https://127.0.0.1:{port}/ladra.exe", local)
+                    self.assertIsNotNone(error)
+                finally:
+                    if old is None:
+                        del os.environ["SSL_CERT_FILE"]
+                    else:
+                        os.environ["SSL_CERT_FILE"] = old
+            finally:
+                server.shutdown()
+                server.server_close()
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_nome_file_ambiguo_non_si_rinomina(self):
+        # GRAVE: se il nome non dice l'architettura giusta o è di un altro
+        # componente, niente Installa (niente scelta da fuori).
+        arch = record("winget", "https://gimlet.example/gimlet-1.2.3-win-x86.exe")
+        row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, arch)
+        self.assertFalse(row["passes"])
+        other = record("winget", "https://gimlet.example/veans-1.2.3-win-x64.exe")
+        row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, other)
+        self.assertFalse(row["passes"])
+        self.assertIn("architettura", row["why"])
+
+    def test_tag_nell_indirizzo_deve_essere_quella_del_file(self):
+        # GRAVE: l'indirizzo che nomina un'altra versione non vale.
+        stale = record("winget", "https://gimlet.example/releases/2.0.0/gimlet-1.2.3-win-x64.exe")
+        row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, stale)
+        self.assertFalse(row["passes"])
+        self.assertIn("tag", row["why"])
+        fresh = record("winget", "https://gimlet.example/releases/1.2.3/gimlet-1.2.3-win-x64.exe")
+        row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, fresh)
+        self.assertTrue(row["passes"], row)
+        nodots = record("winget", "https://gimlet.example/latest/win64/gimlet-setup.exe")
+        row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, nodots)
+        self.assertTrue(row["passes"], row)
+
 
 class ThirdFlow(unittest.TestCase):
     def test_terzo_canale_accende_il_tasto_dove_il_digest_manca(self):

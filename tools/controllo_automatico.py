@@ -227,7 +227,7 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
                 candidate = (third_party or {}).get(card["id"], {}).get(system)
                 if candidate is not None:
                     row = third.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
-                                         candidate, preferred=picks.get(card["id"], {}).get(system))
+                                         candidate)
             if row["passes"]:
                 if row.get("source") in ("winget", "homebrew"):
                     final, total, error = resolve(row["url"], card)

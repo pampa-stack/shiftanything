@@ -9,12 +9,9 @@
    "license": "GPL-3.0",
    "releases": "https://github.com/codexu/note-gen/releases",
    "stars": 13116,
-   "description": {
-    "en": "Capture first. Organize later. A local-first Markdown app that turns scattered records into clear notes with AI. - codexu/note-gen",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
+    "description.en",
     "level",
     "category",
     "alternatives",
@@ -64,12 +61,9 @@
    "license": "LGPL-3.0",
    "releases": "https://github.com/vnotex/vnote/releases",
    "stars": 13094,
-   "description": {
-    "en": "A pleasant note-taking platform with native speed, majoring in Markdown, MindMap, Typst, and plain text. - vnotex/vnote",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
+    "description.en",
     "level",
     "category",
     "alternatives",
@@ -119,12 +113,9 @@
    "license": "AGPL-3.0",
    "releases": "https://github.com/koodo-reader/koodo-reader/releases",
    "stars": 29128,
-   "description": {
-    "en": "A modern ebook manager and reader with sync and backup capacities for Windows, macOS, Linux, Android, iOS and Web - koodo-reader/koodo-reader",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
+    "description.en",
     "level",
     "category",
     "alternatives",
@@ -174,12 +165,9 @@
    "license": "AGPL-3.0",
    "releases": "https://github.com/readest/readest/releases",
    "stars": 27182,
-   "description": {
-    "en": "Readest is a modern, feature-rich ebook reader designed for avid readers offering seamless cross-platform access, powerful tools, and an intuitive interface to elevate your reading experience. - reade",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
+    "description.en",
     "level",
     "category",
     "alternatives",
@@ -229,12 +217,9 @@
    "license": "MIT",
    "releases": "https://github.com/antonycourtney/tad/releases",
    "stars": 3518,
-   "description": {
-    "en": "A desktop application for viewing and analyzing tabular data - antonycourtney/tad",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
+    "description.en",
     "level",
     "category",
     "alternatives",
@@ -278,12 +263,9 @@
    "license": "MIT",
    "releases": "https://github.com/0-AI-UG/cate/releases",
    "stars": 2276,
-   "description": {
-    "en": "An infinite zoomable canvas for coding. Editor, terminal, and browser panels in a spatial workspace. - 0-AI-UG/cate",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
+    "description.en",
     "level",
     "category",
     "alternatives",
@@ -333,12 +315,9 @@
    "license": "MIT",
    "releases": "https://github.com/traycerai/traycer/releases",
    "stars": 1892,
-   "description": {
-    "en": "Traycer: Nerve Center for Agentic Coding.",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
+    "description.en",
     "level",
     "category",
     "alternatives",
@@ -388,12 +367,9 @@
    "license": "GPL-3.0",
    "releases": "https://github.com/cameroncooke/AXe/releases",
    "stars": 2443,
-   "description": {
-    "en": "AXe is a CLI tool for interacting with Simulators using Apple&#39;s Private Accessibility APIs. - cameroncooke/AXe",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
+    "description.en",
     "level",
     "category",
     "alternatives",
@@ -430,12 +406,9 @@
    "license": "MIT",
    "releases": "https://github.com/farion1231/cc-switch/releases",
    "stars": 160228,
-   "description": {
-    "en": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io - farion1231/cc-switch",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
+    "description.en",
     "level",
     "category",
     "alternatives",

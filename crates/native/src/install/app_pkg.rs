@@ -261,6 +261,22 @@ pub fn single_app(payloads: &[PathBuf]) -> Result<PathBuf, String> {
     }
 }
 
+/// The payload's top-level entries besides the app itself: the companions an install must also
+/// put in `/Applications`, so an app that needs them works. They passed the same checks as the
+/// app; listing is the only step left.
+pub fn payload_companions(payload: &Path, app_dir: &Path) -> Result<Vec<PathBuf>, String> {
+    let unreadable = |e: std::io::Error| format!("The package content cannot be read ({e}).");
+    let mut companions = Vec::new();
+    for entry in std::fs::read_dir(payload).map_err(unreadable)? {
+        let path = entry.map_err(unreadable)?.path();
+        if path != *app_dir {
+            companions.push(path);
+        }
+    }
+    companions.sort();
+    Ok(companions)
+}
+
 fn collect(home: &Path, dir: &Path, apps: &mut Vec<PathBuf>) -> Result<(), String> {
     let entries = std::fs::read_dir(dir).map_err(|e| format!("The package content cannot be read ({e})."))?;
     for entry in entries {
@@ -445,6 +461,15 @@ mod tests {
         std::os::unix::fs::symlink("Foo.app/Contents", folder.join("docs")).unwrap();
         check_destinations(&location, &folder).unwrap();
         assert_eq!(single_app(&[folder]).unwrap().file_name().unwrap(), "Foo.app");
+    }
+
+    #[test]
+    fn payload_companions_are_everything_but_the_app() {
+        let (_root, expanded) = scratch();
+        component(&expanded, Some("/Applications"), &[], &["Foo.app", "Read me.txt", "docs/guide.txt"]);
+        let (_, folder) = checked(&expanded);
+        let app_dir = single_app(std::slice::from_ref(&folder)).unwrap();
+        assert_eq!(payload_companions(&folder, &app_dir).unwrap(), vec![folder.join("Read me.txt"), folder.join("docs")]);
     }
 
     #[test]

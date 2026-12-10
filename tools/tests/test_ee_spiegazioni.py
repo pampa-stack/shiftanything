@@ -1030,7 +1030,7 @@ class GenerazioneDocsTests(Fixture):
         self.assertFalse((work / "repo").exists())
         prompt = (work / "prompt.md").read_text()
         self.assertIn("solo dalla documentazione", prompt)
-        self.assertIn(str(work / "pagine"), prompt)
+        self.assertIn(os.path.realpath(work / "pagine"), prompt)
         self.assertIn("conta le mele nel cestino", (work / "pagine" / "01.txt").read_text())
         self.assertNotIn("x=1", (work / "pagine" / "01.txt").read_text())
 

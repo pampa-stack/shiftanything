@@ -104,7 +104,7 @@ fn install_location(info: &str) -> Result<Option<String>, String> {
             break;
         }
     }
-    tag = tag.get(..end.ok_or_else(&bad)?).ok_or_else(&bad)?;
+    tag = tag.get(..end.ok_or_else(bad)?).ok_or_else(bad)?;
     let mut location = None;
     let mut attrs = tag;
     loop {

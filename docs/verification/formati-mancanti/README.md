@@ -63,3 +63,14 @@ non scarica i pacchetti e non può leggere le proprietà. Dal vivo,
 su questa VM, nessuno dei 10 si installa come utente standard: 9
 rifiutati prima di girare, Vikunja dopo aver girato, sempre con frase
 e senza tenere niente.
+
+## Prova7: dopo la revisione Copilot 2 (punta `ab465485`)
+
+Harness ricompilato dalla punta (SHA-256
+`4f4ec40a…cd7ae773c`, verificato nel guest). Log in
+`log/prova7-source-msi-2byte.log`, script in `log/f517-prova7.ps1`.
+La nuova lettura (`Source=ALLUSERS` per il tipo 51, numeri a 2 byte)
+conferma dal vivo gli stessi verdetti: Vikunja per utente alle
+proprietà e rifiutato dopo aver girato, NormCap e Sniffnet per macchina
+e rifiutati prima di girare, Zulip per utente solo identificato.
+Niente resta, nessuno scarto macchina o utente.

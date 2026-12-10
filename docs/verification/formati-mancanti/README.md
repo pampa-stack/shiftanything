@@ -1,11 +1,13 @@
 # Prova dal vivo #517: MSI per utente e per macchina nella VM A (W7Std)
 
-Punta `b042759f` (harness `verify_windows_generic` cross-compilato per
-`x86_64-pc-windows-gnu` dalla punta, SHA-256 `4116296c…813257e103` verificato
+Punta `17c1461e` (harness `verify_windows_generic` cross-compilato per
+`x86_64-pc-windows-gnu` dalla punta, SHA-256 `03963832…ad2c529c` verificato
 nel guest prima di girare). Relay locale, ogni sessione sotto
 `flock ~/lavori/vm-a.lock`; macchina `DESKTOP-36VK9R3`, utente `W7Std`
 (non amministratore, scrittura su HKLM negata). Log in `log/`, script in
-`log/f517-prova.ps1` e `log/f517-coda.ps1`.
+`log/f517-prova.ps1` e `log/f517-coda.ps1`; il giro buono è
+`log/prova6-grave-rifiuti-proprieta-e-macchina.log`, gli altri restano per
+confronto.
 
 ## Perimetro letto dal contenuto (identify, proprietà MSI)
 
@@ -38,8 +40,9 @@ per utente.
   («installer wrote for the whole computer (the machine's list of
   programs: {DF7C1EEA…}), which the launcher does not do. Nothing was
   kept»), cartella sparita, nessuno scarto macchina o utente.
-- NormCap (due corse): stesso rifiuto a macchina
-  («{30FCDD4D…} … Nothing was kept»).
+- NormCap: dopo il fix Copilot GRAVE (azione schedulata elevata letta
+  dalle tabelle `CustomAction`/`InstallExecuteSequence`) rifiutato con
+  frase **prima di girare** («did not run it»), niente resta.
 - Zulip: solo identificato per utente (terzo install non provato,
   regola dei due tentativi).
 

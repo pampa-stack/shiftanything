@@ -8,11 +8,11 @@ if ($env:COMPUTERNAME -ne 'DESKTOP-36VK9R3' -or -not (Test-Path -LiteralPath 'C:
 'GUARD_OK vm-a ' + $env:COMPUTERNAME
 $W = 'C:\sq\w7'
 $Exe = "$W\f517-generic.exe"
-$ExpectBuilt = 'f517 b042759f launcher-binary-sha256=4116296cd8d61860a30c4f61e449c9e97291bb5f0314d3f5d1bc3e813257e103'
+$ExpectBuilt = 'f517 17c1461e launcher-binary-sha256=0396383267975ba1c1c60f59c355fe8ccaa6ede50bc617fa6aba4467ad2c529c'
 if ((Get-FileHash 'C:\sq\w7\w7common.ps1' -Algorithm SHA256).Hash.ToLower() -ne 'c1f4824fd9e652e01bc7801f614a348ea32e90c74e0d0ceaeb82b9d5e1da9611') { throw 'COMMON_SHA_MISMATCH' }
 . ([scriptblock]::Create([IO.File]::ReadAllText('C:\sq\w7\w7common.ps1')))
 $Files = @(
-  @('f517-generic.exe', '4116296cd8d61860a30c4f61e449c9e97291bb5f0314d3f5d1bc3e813257e103'),
+  @('f517-generic.exe', '0396383267975ba1c1c60f59c355fe8ccaa6ede50bc617fa6aba4467ad2c529c'),
   @('Vikunja.Desktop-v2.8.0.msi', '799544a17624f130eb8892405ad4dbd7c49fe60a01826367a867e3798c968ca6'),
   @('NormCap-0.6.0-x86_64-Windows.msi', '3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e'),
   @('Sniffnet_Windows_x64.msi', '37da7e813f75a9881a3a7133d60b7e634ac0c97edf7df66e9fc94022ad4f2f00'),
@@ -48,7 +48,7 @@ $StdApps = "$StdLocal\ShiftAnything\apps"
 Gen-Ok "identify $W\Vikunja.Desktop-v2.8.0.msi" 'IDENTIFIED'
 if ($global:LastText -notmatch 'PER_MACHINE False') { throw 'VIKUNJA_SHOULD_BE_PER_USER' }
 Gen-Ok "identify $W\NormCap-0.6.0-x86_64-Windows.msi" 'IDENTIFIED'
-if ($global:LastText -notmatch 'PER_MACHINE False') { throw 'NORMCAP_SHOULD_BE_PER_USER' }
+if ($global:LastText -notmatch 'PER_MACHINE True') { throw 'NORMCAP_SHOULD_BE_PER_MACHINE' }
 Gen-Ok "identify $W\Sniffnet_Windows_x64.msi" 'IDENTIFIED'
 if ($global:LastText -notmatch 'PER_MACHINE True') { throw 'SNIFFNET_SHOULD_BE_PER_MACHINE' }
 "### 2 vikunja (controllo automatico, promette per utente ma scrive per macchina) rifiutato dopo aver girato, niente resta"
@@ -60,14 +60,16 @@ if ($global:LastText -notmatch 'wrote for the whole computer') { throw 'MACHINE_
 "VIKUNJA_FOLDER_LEFT=$(Test-Path -LiteralPath $StdApps\vikunja)"
 Snap f517-after-vikunja
 Scope f517-before-vikunja f517-after-vikunja
-"### 3 normcap (ricetta, per utente) si installa e si rimuove"
+"### 3 normcap (azione schedulata elevata: Copilot GRAVE) rifiutato con frase prima di girare, niente resta"
 Snap f517-before-normcap
-Gen-Ok "install normcap NormCap msi $W\NormCap-0.6.0-x86_64-Windows.msi v0.6.0 3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e 118881634" 'PASS install '
-"NORMCAP_FOLDER_AFTER_INSTALL=$(Test-Path -LiteralPath $StdApps\normcap)"
+Gen "install normcap NormCap msi $W\NormCap-0.6.0-x86_64-Windows.msi v0.6.0 3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e 118881634"
+if ($global:LastCode -eq 0) { throw 'PER_MACHINE_MSI_INSTALLED' }
+if ($global:LastText -notmatch 'whole computer') { throw 'PER_MACHINE_REFUSAL_WITHOUT_SENTENCE' }
+if ($global:LastText -notmatch 'did not run it') { throw 'PER_MACHINE_MSI_RAN' }
+"NORMCAP_REFUSED_AS_EXPECTED"
+"NORMCAP_FOLDER_LEFT=$(Test-Path -LiteralPath $StdApps\normcap)"
 Snap f517-after-normcap
 Scope f517-before-normcap f517-after-normcap
-Gen-Ok 'remove normcap NormCap' 'PASS remove '
-"NORMCAP_FOLDER_AFTER_REMOVE=$(Test-Path -LiteralPath $StdApps\normcap)"
 "### 4 zulip (ricetta, per utente alle proprieta) solo identificato: secondo la regola dei due tentativi non si prova un terzo install"
 Gen-Ok "identify $W\Zulip-5.14.3-x64.msi" 'IDENTIFIED'
 if ($global:LastText -notmatch 'PER_MACHINE False') { throw 'ZULIP_SHOULD_BE_PER_USER' }

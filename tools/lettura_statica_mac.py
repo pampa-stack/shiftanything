@@ -218,17 +218,21 @@ def link_stays_inside(root, path):
     return os.path.realpath(base).startswith(os.path.realpath(root) + os.sep)
 
 
+PACKAGE_INFO_MAX_BYTES = 1_000_000
+
+
 def package_location(path):
     """The `install-location` of a real `PackageInfo` (`<pkg-info install-location="…">`), `/` when
     the element names none, `None` when malformed. Parsed as XML, never searched as text; entity
-    declarations are refused outright, so a hostile file cannot blow up the reading."""
+    declarations are refused outright, so a hostile file cannot blow up the reading. A file past
+    the size cap is never read, not even partially."""
     try:
-        if path.stat().st_size > 1_000_000:
+        if path.stat().st_size > PACKAGE_INFO_MAX_BYTES:
             return None
         text = path.read_bytes()
     except OSError:
         return None
-    if len(text) > 1_000_000 or b"<!doctype" in text.lower():
+    if len(text) > PACKAGE_INFO_MAX_BYTES or b"<!doctype" in text.lower():
         return None
     try:
         root = ET.fromstring(text)
@@ -278,6 +282,12 @@ def expand_and_read_pkg(package, folder, found, run=command):
                 return "script di installazione nel pacchetto: " + ", ".join(bad[:4])
         info = component / "PackageInfo"
         if info.is_file() and not info.is_symlink():
+            try:
+                too_big = info.stat().st_size > PACKAGE_INFO_MAX_BYTES
+            except OSError:
+                too_big = False
+            if too_big:
+                return "PackageInfo troppo grande"
             location = package_location(info)
             if location is None:
                 return "PackageInfo illeggibile"
@@ -310,8 +320,10 @@ def expand_and_read_pkg(package, folder, found, run=command):
                 if installed_under_applications(location, here) is None:
                     return "installa fuori da /Applications: " + str(here)[:100]
                 if name.endswith(".app"):
-                    bundles.append(path)
-                    dirs.remove(name)
+                    # Solo l'app in alto conta come bundle, ma si scende anche dentro:
+                    # un collegamento dentro l'app che esce dal Payload va visto.
+                    if path.parent == payload:
+                        bundles.append(path)
             for name in files:
                 path = Path(parent) / name
                 if path.is_symlink() and not link_stays_inside(payload, path):

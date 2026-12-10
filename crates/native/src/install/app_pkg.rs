@@ -17,35 +17,41 @@ pub struct Component {
     pub payload: PathBuf,
 }
 
-/// `path` resolved lexically (`.` dropped, `..` climbing), without touching the disk: a target
-/// that cannot be read still cannot point outside.
-pub(super) fn normalize_lexically(path: &Path) -> PathBuf {
-    let mut normal = PathBuf::new();
-    for part in path.components() {
-        match part {
-            PathComponent::CurDir => {}
-            PathComponent::ParentDir => {
-                normal.pop();
-            }
-            _ => normal.push(part),
-        }
-    }
-    normal
-}
-
-/// Whether the link at `path` names something inside `root`: an absolute target, or one climbing
-/// past the root, never counts. A link the launcher accepts is metadata, never followed blindly.
+/// Whether the link at `path` names something inside `root`, resolved on the disk like the
+/// tar extraction does: chains and platform spellings are decided by the filesystem, never by
+/// the target as written. A link the launcher accepts is metadata, never followed blindly,
+/// and a dangling one names nothing inside.
 fn link_stays_inside(root: &Path, path: &Path) -> bool {
     let Ok(target) = std::fs::read_link(path) else { return false };
     let parent = path.parent().unwrap_or(Path::new(""));
     link_target_stays_inside(root, parent, &target)
 }
 
-/// Whether `target` (as written in a link sitting in `parent`) stays inside `root`, resolved
-/// lexically so a target that cannot be read still cannot point outside.
-pub(super) fn link_target_stays_inside(root: &Path, parent: &Path, target: &Path) -> bool {
+/// Whether `target` (as written in a link sitting in `parent`) stays inside `root` once the
+/// filesystem resolves it. A target that resolves nowhere, or outside, never counts.
+fn link_target_stays_inside(root: &Path, parent: &Path, target: &Path) -> bool {
     let joined = if target.is_absolute() { target.to_path_buf() } else { parent.join(target) };
-    normalize_lexically(&joined).starts_with(root)
+    let Ok(home) = root.canonicalize() else { return false };
+    // The disk decides, through links already on it: `b -> dir/a/../..` only escapes once
+    // `a` exists, and no spelling of the target can show that. The tail past the longest
+    // part already on disk cannot hold a link (it is not there), so it is only spelling.
+    let mut existing = joined.as_path();
+    let mut tail = Vec::new();
+    while !existing.exists() {
+        let (Some(above), Some(name)) = (existing.parent(), existing.file_name()) else {
+            return false;
+        };
+        existing = above;
+        tail.push(name);
+    }
+    let Ok(mut resolved) = std::fs::canonicalize(existing) else { return false };
+    for name in tail.iter().rev() {
+        if *name == std::ffi::OsStr::new(".") {
+            continue;
+        }
+        resolved.push(name);
+    }
+    resolved.starts_with(&home)
 }
 
 /// Whether `install-location` puts `relative` (in the payload) in `/Applications`. A location
@@ -412,6 +418,22 @@ mod tests {
         let (_, folder) = checked(&expanded);
         std::os::unix::fs::symlink("../escape", folder.join("up")).unwrap();
         assert!(single_app(std::slice::from_ref(&folder)).unwrap_err().contains("link"));
+    }
+
+    #[test]
+    fn a_link_resolved_through_another_link_is_refused() {
+        // `dir/a -> ..` resolves inside on its own; `b -> dir/a/../..` resolves outside only
+        // once `a` exists. The filesystem decides, never the target as written.
+        let (_root, expanded) = scratch();
+        component(&expanded, Some("/Applications"), &[], &["Foo.app/dir/file"]);
+        let (location, folder) = checked(&expanded);
+        let dir = folder.join("Foo.app/dir");
+        std::os::unix::fs::symlink("..", dir.join("a")).unwrap();
+        std::os::unix::fs::symlink("dir/a/../..", folder.join("Foo.app/b")).unwrap();
+        // check_destinations walks everywhere, single_app stops at the bundle: the refusal
+        // fires where the launcher checks first.
+        let refused = check_destinations(&location, &folder).unwrap_err();
+        assert!(refused.contains("link"), "{refused}");
     }
 
     #[test]

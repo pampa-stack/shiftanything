@@ -106,6 +106,16 @@ class PkgExpansion(unittest.TestCase):
             reason, _ = self.expand(expanded)
         self.assertIn("/Applications", reason)
 
+    def test_collegamento_dentro_app_che_esce_rifiutato(self):
+        with tempfile.TemporaryDirectory() as raw:
+            expanded = Path(raw)
+            load = component(expanded, payload=("Foo.app/x",)) / "Payload"
+            app_bundle(load, "Foo.app")
+            (load / "Foo.app" / "Contents").mkdir(parents=True, exist_ok=True)
+            (load / "Foo.app" / "Contents" / "up").symlink_to("../../../../escape")
+            reason, _ = self.expand(expanded)
+        self.assertIn("collegamento", reason)
+
     def test_piu_di_un_app_resta_senza_tasto(self):
         with tempfile.TemporaryDirectory() as raw:
             expanded = Path(raw)
@@ -187,7 +197,27 @@ class PkgExpansion(unittest.TestCase):
                 stream.write(b"<?xml version=\"1.0\"?><pkg-info install-location=\"/Applications\">")
                 stream.write(b"x" * 1_000_001)
             reason, _ = self.expand(expanded)
-        self.assertIn("PackageInfo", reason)
+        self.assertIn("troppo grande", reason)
+
+    def test_packageinfo_enorme_mai_letto(self):
+        with tempfile.TemporaryDirectory() as raw:
+            expanded = Path(raw)
+            load = component(expanded, payload=("Foo.app/x",))
+            with (load / "PackageInfo").open("wb") as stream:
+                stream.write(b"<?xml version=\"1.0\"?><pkg-info install-location=\"/Applications\">")
+                stream.write(b"x" * 1_000_001)
+            real_read_bytes = Path.read_bytes
+
+            def spy(self):
+                data = real_read_bytes(self)
+                if (self.name == "PackageInfo" and len(data) > lettura.PACKAGE_INFO_MAX_BYTES
+                        and expanded not in self.parents):
+                    raise AssertionError("PackageInfo oltre 1 MB letto dal codice")
+                return data
+
+            with mock.patch.object(Path, "read_bytes", autospec=True, side_effect=spy):
+                reason, _ = self.expand(expanded)
+        self.assertIn("troppo grande", reason)
 
     def test_packageinfo_non_pkginfo_rifiutato(self):
         with tempfile.TemporaryDirectory() as raw:
@@ -197,7 +227,7 @@ class PkgExpansion(unittest.TestCase):
                 b'<?xml version="1.0"?><plist><dict><key>install-location</key>'
                 b'<string>/Applications</string></dict></plist>')
             reason, _ = self.expand(expanded)
-        self.assertIn("PackageInfo", reason)
+        self.assertIn("illeggibile", reason)
 
     def test_packageinfo_senza_destinazione_installa_alla_radice(self):
         with tempfile.TemporaryDirectory() as raw:

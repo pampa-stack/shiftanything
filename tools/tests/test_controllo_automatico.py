@@ -111,22 +111,6 @@ class Standard(unittest.TestCase):
         for other in ("open-webui-cli-1.2.0-linux-amd64.tar.gz", "pipelines-1.2.0-linux-amd64.zip", "open-webui-server.AppImage"):
             self.assertFalse(standard.same_component(other, names), other)
 
-    def test_voce_mac_dietro_versione_lega_il_file_del_canale(self):
-        # Decisione 10 dic: il cask indietro installa la sua versione, e la lettura
-        # deve confermare quella, non la release.
-        row = {"passes": True, "why": "", "tag": "v1.14.0", "asset": "Langflow_1.13.1_aarch64.dmg", "suffix": ".dmg",
-               "sha256": SHA, "bytes": 10, "url": "https://github.com/langflow-ai/langflow/releases/download/v1.13.1/Langflow_1.13.1_aarch64.dmg",
-               "source": "homebrew", "file_version": "1.13.1", "release_date": "2026-12-08"}
-        app = {"bundle_id": "com.LangflowDesktop", "bundle_name": "Langflow", "team": "PETKK2G752",
-               "minimum_macos": "13.0", "version": "1.13.1"}
-        reading = {"sha256": SHA, "rule": "nessuna", "why": "", "app": app}
-        entry, note = tool.entry_of("langflow", "macos/arm64", row, {"langflow": reading}, DAY)
-        self.assertTrue(entry, note)
-        self.assertEqual(entry.get("file_version"), "1.13.1")
-        self.assertIn("mac", entry)
-        bad = dict(reading, app={**app, "version": "9.9.9"})
-        self.assertIsNone(tool.entry_of("langflow", "macos/arm64", row, {"langflow": bad}, DAY)[0])
-
     def test_il_nome_del_file_puo_avere_spazi_dentro_come_nel_launcher(self):
         # Come `valid_file_name` in Rust: spazi dentro, mai ai bordi, niente `..` ne' nomi da Windows.
         self.assertTrue(tool.asset_name_ok("Shutter Encoder 20.5 Windows 64bits.exe"))

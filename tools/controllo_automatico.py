@@ -322,11 +322,9 @@ def entry_of(app_id, system, row, mac, today, linux=None):
     if rule == "nessuna" and not row["asset"].endswith((".dmg", ".zip")):
         return None, "estensione del file che il launcher non riconosce"
     # The launcher installs only a bundle whose version is the release's own, with or without a consent.
-    # A channel behind the release installs its own version instead: the file the check binds.
-    wanted = row.get("file_version") or row["tag"]
-    if app and (plain_version(wanted) is None or plain_version(wanted) != plain_version(app.get("version"))):
-        if rule == "nessuna" or (rule in CONSENT_RULES and plain_version(wanted) is not None):
-            return None, f"la versione dentro l'app ({app.get('version')}) non è quella installata ({wanted})"
+    if app and (plain_version(row["tag"]) is None or plain_version(row["tag"]) != plain_version(app.get("version"))):
+        if rule == "nessuna" or (rule in CONSENT_RULES and plain_version(row["tag"]) is not None):
+            return None, f"la versione dentro l'app ({app.get('version')}) non è quella della release ({row['tag']})"
     # Found installing LibreCAD v2.2.1.6: a tag the launcher cannot read is never installed. Furnace has its own reader.
     if rule in CONSENT_RULES and plain_version(row["tag"]) is None and app_id != "furnace":
         return None, f"il launcher non legge il numero di versione della release ({row['tag']})"

@@ -337,6 +337,14 @@
       "tag": "v3.13.1"
     },
     {
+      "id": "dbx",
+      "kind": "Msi",
+      "name": "DBX_0.6.76_x64_en-US.msi",
+      "platform": "windows",
+      "size": 45981696,
+      "tag": "v0.6.76"
+    },
+    {
       "id": "deckcraft",
       "kind": "AppImage",
       "name": "deckcraft-0.19.1-linux-x86_64.AppImage",
@@ -657,6 +665,14 @@
       "tag": "ganttproject-3.4.3400"
     },
     {
+      "id": "geolibre",
+      "kind": "Msi",
+      "name": "GeoLibre.Desktop_3.11.0_x64_en-US.msi",
+      "platform": "windows",
+      "size": 49660692,
+      "tag": "v3.11.0"
+    },
+    {
       "id": "gmpublisher",
       "kind": "Msi",
       "name": "gmpublisher_3.0.0_x64_en-US.msi",
@@ -937,6 +953,14 @@
       "tag": "v2.35.5"
     },
     {
+      "id": "markflowy",
+      "kind": "Msi",
+      "name": "MarkFlowy_v1.4.1_x64.msi",
+      "platform": "windows",
+      "size": 30261248,
+      "tag": "v1.4.1"
+    },
+    {
       "id": "mattermost",
       "kind": "Deb",
       "name": "mattermost-desktop_6.4.0-1_amd64.deb",
@@ -1033,6 +1057,14 @@
       "tag": "v35.0.5"
     },
     {
+      "id": "nightingale",
+      "kind": "Msi",
+      "name": "Nightingale_1.4.1_x64_en-US.msi",
+      "platform": "windows",
+      "size": 38293504,
+      "tag": "v1.4.1"
+    },
+    {
       "id": "nomacs",
       "kind": "Msi",
       "name": "nomacs-setup-x64.msi",
@@ -1087,6 +1119,14 @@
       "platform": "windows",
       "size": 34390016,
       "tag": "v2.14.3"
+    },
+    {
+      "id": "owncloud-client",
+      "kind": "Msi",
+      "name": "ownCloud-7.2.0.20063.x64.msi",
+      "platform": "windows",
+      "size": 39469056,
+      "tag": "v7.2.0"
     },
     {
       "id": "pdf4qt",
@@ -1559,6 +1599,14 @@
       "platform": "windows",
       "size": 98742272,
       "tag": "v2.8.5"
+    },
+    {
+      "id": "wealthfolio",
+      "kind": "Msi",
+      "name": "Wealthfolio_3.13.1_x64_en-US.msi",
+      "platform": "windows",
+      "size": 65777664,
+      "tag": "v3.13.1"
     },
     {
       "id": "wordcraft",

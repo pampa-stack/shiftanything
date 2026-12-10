@@ -317,6 +317,58 @@ class TestPercorsiPersonali(unittest.TestCase):
                 (r / "apps/shiftanything-tauri-proof/frontend" / nome).unlink()
             self.assertEqual(lancia("--repo", str(r))[0], 0)
 
+    def test_note_e_catalogo_in_utf16_le_be_con_e_senza_bom(self):
+        # Ticket #514: le note e il catalogo firmato in UTF-16 passavano in UTF-8.
+        contenuti = {"release-notes.md": "## Novità\npercorso /Users/pampa/progetti/x\n",
+                     "shift-catalog-v2.signed": "firma\n" + json.dumps({"p": "/Users/pampa/x"}) + "\n"}
+        for codifica in ("utf-16-le", "utf-16-be"):
+            for con_bom in (False, True):
+                with tempfile.TemporaryDirectory() as cartella:
+                    r = Path(cartella)
+                    for nome, testo in contenuti.items():
+                        dati = b""
+                        if con_bom:
+                            dati += b"\xff\xfe" if codifica == "utf-16-le" else b"\xfe\xff"
+                        dati += testo.encode(codifica)
+                        scrivi(r, {nome: dati})
+                        codice, errori = lancia("--solo-assets", "--file", str(r / nome))
+                        self.assertEqual(codice, 1, (codifica, con_bom, nome))
+                        self.assertIn(nome, errori)
+                        self.assertNotIn("pampa", errori)
+                    scrivi(r, {"pulite.md": ("## Novità\n- corretto\n").encode(codifica)})
+                    self.assertEqual(lancia("--solo-assets", "--file", str(r / "pulite.md"))[0], 0, (codifica, con_bom))
+
+    def test_nomi_con_apostrofo_e_trattino_nei_percorsi_windows(self):
+        # Ticket #514: `C:\Users\Mario D'Angelo\...` in UTF-16 si fermava all'apostrofo; il trattino c'era già.
+        casi = ["C:\\Users\\Mario D'Angelo\\AppData\\Local", "C:\\Users\\Anne-Marie\\AppData\\Local",
+                "C:\\Users\\Mario D’Angelo\\AppData\\Local", "/Users/Mario D'Angelo/Documents/x"]
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            for i, testo in enumerate(casi):
+                for codifica in ("utf-8", "utf-16-le", "utf-16-be"):
+                    scrivi(r, {f"w{i}.{codifica}.exe": b"MZ\x00zz" + testo.encode(codifica) + b"\x00"})
+                    codice, errori = lancia("--solo-assets", "--file", str(r / f"w{i}.{codifica}.exe"), nomi="zzzzqq")
+                    self.assertEqual(codice, 1, (testo, codifica))
+                    for segreto in ("Mario", "Angelo", "Anne", "Marie"):
+                        self.assertNotIn(segreto, errori)
+            # Un apostrofo nel testo normale non è un percorso.
+            for testo in ("l'utente ha scritto una nota", "l'app si apre", "d'amore e d'accordo"):
+                self.assertEqual(trovati(testo), [], testo)
+            scrivi(r, {"nota.md": "l'utente ha scritto una nota\n"})
+            self.assertEqual(lancia("--solo-assets", "--file", str(r / "nota.md"), nomi="zzzzqq")[0], 0)
+
+    def test_map_webmanifest_csv_senza_barra_finale_si_leggono_come_testo(self):
+        # Ticket #514: `.map`, `.webmanifest` e `.csv` si leggevano come binari e senza `/` dopo il nome passavano.
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            for nome, contenuto in (("mappa.js.map", '{"file":"/Users/pampa"}'),
+                                    ("x.webmanifest", '{"name":"/Users/pampa"}'),
+                                    ("dati.csv", "percorso,/Users/pampa")):
+                scrivi(r, {f"apps/shiftanything-tauri-proof/frontend/{nome}": contenuto})
+                self.assertEqual(lancia("--repo", str(r), nomi="Mario Rossi")[0], 1, nome)
+                (r / "apps/shiftanything-tauri-proof/frontend" / nome).unlink()
+            self.assertEqual(lancia("--repo", str(r), nomi="Mario Rossi")[0], 0)
+
 
 @unittest.skipUnless(shutil.which("bash"), "serve bash")
 class TestRemap(unittest.TestCase):

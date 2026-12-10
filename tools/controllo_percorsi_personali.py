@@ -12,17 +12,18 @@ si ferma con 2: senza l'elenco la metà dei nomi non si cercherebbe e un «OK» 
 
 Cosa cerca, dopo aver tolto le scritture protette (`\\/`, `\\uXXXX`, `%2F`, barre rovesciate raddoppiate):
 - `/Users/<nome>` e `/home/<nome>`, anche con `file:///`, `//`, `/mnt/c/` e `/c/` davanti, `C:\\Users\\<nome>`, maiuscole o minuscole,
-  nomi con lettere non ASCII (`Nicolò`);
+  nomi con lettere non ASCII (`Nicolò`), con apostrofo (`D'Angelo`) o trattino (`Anne-Marie`);
 - ogni nome dell'elenco come parola intera, senza distinguere maiuscole;
 - nei binari, i percorsi di build che il compilatore lascia: `.../cargo/registry/`, `.../cargo/git/`, `.../rustup/toolchains/` e i file `.rs` sotto una
   radice della macchina (`C:\\sq\\cargo\\registry\\...`, `/home/x/.cargo/registry/...`): anche senza un nome di persona mostrano che `--remap-path-prefix` non c'era.
 Sono nomi finti, non persone: `testuser`, `a`, `A B`. NON è un nome finto `runner`: `/home/runner/work/...` è il percorso di una build.
 
 Dove guarda:
-- file di testo (riga per riga): `crates/core/*.json`, tutto ciò che entra nell'app da `apps/shiftanything-tauri-proof/` (i `*.json` e
-  `frontend/` per intero: html, js, css, json, svg, txt, md, xml, map), `assets/catalog-media/manifest.json` (entra nel binario con `include_str!`),
-  `packaging/*.json`; nella cartella di release: `*.json`, `*.txt`, `*.md`, `*.signed`;
-- binari (byte grezzi, UTF-8 e UTF-16LE: il percorso di un setup NSIS o di un `.exe` è in UTF-16): ogni altro file, e ciò che sta DENTRO
+- file di testo (riga per riga, in UTF-8 o UTF-16 LE/BE con o senza BOM): `crates/core/*.json`, tutto ciò che entra nell'app da
+  `apps/shiftanything-tauri-proof/` (i `*.json` e `frontend/` per intero: html, js, css, json, svg, txt, md, xml, map, webmanifest, csv),
+  `assets/catalog-media/manifest.json` (entra nel binario con `include_str!`), `packaging/*.json`;
+  nella cartella di release: `*.json`, `*.txt`, `*.md`, `*.signed` (note e catalogo anche in UTF-16);
+- binari (byte grezzi, UTF-8 e UTF-16 LE/BE: il percorso di un setup NSIS o di un `.exe` è in UTF-16): ogni altro file, e ciò che sta DENTRO
   `.tar.gz/.tgz/.tar.xz/.tar.bz2/.zip/.deb` (anche l'archivio dell'aggiornamento Mac con l'app dentro);
 - il setup NSIS (`*-setup.exe`) si apre con `7zz` (`brew install sevenzip`; senza, il controllo si ferma) e si leggono i file dentro;
 - `.dmg` e AppImage sono compressi: di quelli si leggono solo i byte grezzi. I binari che contengono si controllano con
@@ -58,12 +59,13 @@ VARIABILE_NOMI = "SHIFT_NOMI_PERSONE"
 NOMI_FINTI = {"testuser", "a", "a b", "public", "default", "default user", "all users", "shared"}
 ESTENSIONI_WEB = r"webp|png|jpe?g|svg|gif|ico|css|js|mjs|json|html?|woff2?|mp4|webm"
 
-NOME = r"[^\s/\\\"'<>|:*?%{}$()\[\]@;,]+"
+NOME = r"[^\s/\\\"<>|:*?%{}$()\[\]@;,]+"
 UNIX = re.compile(rf"(?<![A-Za-z0-9._~-])(?P<radice>(?:/cygdrive/[a-z]|/mnt/[a-z]|/[a-z])?/(?:users|home))/(?P<nome>{NOME})(?=[/\\]|$|[\s\"'<>,;)\]}}])", re.I)
 WINDOWS = re.compile(rf"(?<![A-Za-z0-9])[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME}(?: [A-Z](?![\w]))?)", re.I)
 # Nei binari i percorsi sono attaccati ad altre stringhe (nessun carattere prima da guardare) e finiscono sempre in un'altra cartella.
-# Nei binari il nome può avere spazi (`C:\\Users\\Mario Rossi\\AppData`): si legge fino alla barra che segue.
-NOME_BIN = r"[^\x00-\x1f/\\\"'<>|:*?%{}$()\[\]@;,]{1,64}"
+# Nei binari il nome può avere spazi e apostrofi (`C:\\Users\\Mario Rossi\\AppData`, `C:\\Users\\Mario D'Angelo\\AppData`):
+# si legge fino alla barra che segue. Il trattino c'era già (`Anne-Marie`).
+NOME_BIN = r"[^\x00-\x1f/\\\"<>|:*?%{}$()\[\]@;,]{1,64}"
 UNIX_BIN = re.compile(rf"(?:/cygdrive/[a-z]|/mnt/[a-z]|/[a-z])?/(?:users|home)/(?P<nome>{NOME_BIN})/", re.I)
 WINDOWS_BIN = re.compile(rf"[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME_BIN})[\\/]", re.I)
 
@@ -74,7 +76,8 @@ WINDOWS_BIN = re.compile(rf"[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME_BIN})[\\/]"
 RADICI_MACCHINA = r"(?:[A-Za-z]:[\\/]|/(?:Users|home|root|opt|var|mnt|tmp|private|Volumes|builds?|srv)/)"
 PERCORSO_BUILD = re.compile(RADICI_MACCHINA + r"[^\x00\r\n\"'<>|*?]{0,300}?(?:[\\/]\.?cargo[\\/](?:registry|git)[\\/]|[\\/]\.?rustup[\\/]toolchains[\\/]|\.rs\b)", re.I)
 
-SUFFISSI_TESTO = {".json", ".html", ".htm", ".js", ".mjs", ".css", ".txt", ".md", ".svg", ".signed", ".toml", ".yml", ".yaml", ".xml"}
+SUFFISSI_TESTO = {".json", ".html", ".htm", ".js", ".mjs", ".css", ".txt", ".md", ".svg", ".signed", ".toml", ".yml", ".yaml", ".xml",
+                  ".map", ".webmanifest", ".csv"}
 CONTENITORI_TAR = (".tar.gz", ".tgz", ".tar.xz", ".tar.bz2", ".tar")
 MAX_BYTE = 2 << 30
 BLOCCO = 8 << 20
@@ -105,7 +108,9 @@ def normalizza(riga: str) -> str:
 
 
 def e_finto(nome: str, radice: str = "", seguito_da_separatore: bool = True) -> bool:
-    nome = nome.strip()
+    nome = nome.strip().strip("'’")
+    if not re.search(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9]", nome):
+        return True
     if nome.casefold() in NOMI_FINTI:
         return True
     # `/home/logo.png`, `/home/index.html`: un indirizzo di una pagina, non una cartella personale. Con una cartella dopo, no.
@@ -139,6 +144,33 @@ def cerca(testo: str, nomi: list[str]) -> list[tuple[int, str]]:
     return [(n, tipo) for n, riga in enumerate(testo.splitlines(), 1) for tipo in cerca_riga(riga, modelli)]
 
 
+def _leggi_testo(percorso: Path) -> str:
+    """Un file di testo in UTF-8 o in UTF-16 (LE e BE, con o senza BOM)."""
+    dati = percorso.read_bytes()
+    if dati.startswith(b"\xff\xfe"):
+        return dati[2:].decode("utf-16-le", errors="replace")
+    if dati.startswith(b"\xfe\xff"):
+        return dati[2:].decode("utf-16-be", errors="replace")
+    if dati.startswith(b"\xef\xbb\xbf"):
+        return dati[3:].decode("utf-8", errors="replace")
+    if b"\x00" in dati:
+        campione = dati[:4096]
+        nul_pari = sum(1 for i in range(0, len(campione), 2) if campione[i] == 0)
+        nul_dispari = sum(1 for i in range(1, len(campione), 2) if campione[i] == 0)
+        if nul_dispari > nul_pari and nul_dispari > 5:
+            return dati.decode("utf-16-le", errors="replace").lstrip("\ufeff")
+        if nul_pari > nul_dispari and nul_pari > 5:
+            return dati.decode("utf-16-be", errors="replace").lstrip("\ufeff")
+        le = dati.decode("utf-16-le", errors="replace")
+        be = dati.decode("utf-16-be", errors="replace")
+
+        def punteggio(testo: str) -> int:
+            return testo.count(" ") + testo.count("\n") + testo.count("/") + testo.count("\\")
+
+        return (le if punteggio(le) >= punteggio(be) else be).lstrip("\ufeff")
+    return dati.decode("utf-8", errors="replace")
+
+
 def cerca_binario_testo(testo: str, modelli_nomi) -> list[tuple[int, str]]:
     """(posizione, tipo) in un pezzo di un binario già decodificato."""
     trovati = []
@@ -158,7 +190,7 @@ def cerca_binario_testo(testo: str, modelli_nomi) -> list[tuple[int, str]]:
 
 
 def controlla_flusso(flusso, etichetta: str, modelli_nomi) -> list[str]:
-    """Un binario a blocchi, in UTF-8 e in UTF-16LE (le due allineature)."""
+    """Un binario a blocchi, in UTF-8 e in UTF-16 (LE e BE, le due allineature)."""
     problemi, inizio, coda = [], 0, b""
     while True:
         blocco = flusso.read(BLOCCO)
@@ -167,7 +199,8 @@ def controlla_flusso(flusso, etichetta: str, modelli_nomi) -> list[str]:
         dati = coda + blocco
         base = inizio - len(coda)
         letture = (("UTF-8", dati.decode("utf-8", "replace"), 1, 0), ("UTF-16", dati.decode("utf-16-le", "ignore"), 2, 0),
-                   ("UTF-16", dati[1:].decode("utf-16-le", "ignore"), 2, 1))
+                   ("UTF-16", dati[1:].decode("utf-16-le", "ignore"), 2, 1),
+                   ("UTF-16", dati.decode("utf-16-be", "ignore"), 2, 0), ("UTF-16", dati[1:].decode("utf-16-be", "ignore"), 2, 1))
         for nome_codifica, testo, passo, scarto in letture:
             for posizione, tipo in cerca_binario_testo(testo, modelli_nomi):
                 # La stessa posizione trovata due volte (sovrapposizione fra blocchi) è una riga sola: l'insieme finale la unisce.
@@ -271,7 +304,7 @@ def controlla_file(percorso: Path, etichetta: str, nomi: list[str]) -> list[str]
         if dentro is not None:
             return dentro
         if percorso.suffix.lower() in SUFFISSI_TESTO:
-            testo = percorso.read_text(encoding="utf-8", errors="replace")
+            testo = _leggi_testo(percorso)
             return [f"{etichetta}:{riga}: {tipo}" for riga, tipo in cerca(testo, nomi)]
         with percorso.open("rb") as flusso:
             return controlla_flusso(flusso, etichetta, modelli)

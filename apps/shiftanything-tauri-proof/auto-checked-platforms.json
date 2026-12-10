@@ -542,24 +542,6 @@
         "source": "digest",
         "tag": "v17.0.0"
       },
-      "langflow": {
-        "date": "2026-12-10",
-        "tag": "v1.14.0",
-        "asset": "Langflow_1.13.1_aarch64.dmg",
-        "sha256": "00e01924c59196eddac8d427e6a1100be3727bad3fb85808c71d405aa8583acd",
-        "size": 97306155,
-        "source": "homebrew",
-        "url": "https://github.com/langflow-ai/langflow/releases/download/v1.13.1/Langflow_1.13.1_aarch64.dmg",
-        "file_version": "1.13.1",
-        "kind": "Dmg",
-        "sample": false,
-        "mac": {
-          "bundle_id": "com.LangflowDesktop",
-          "bundle_name": "Langflow ",
-          "team": "PETKK2G752",
-          "minimum_macos": "13.0"
-        }
-      },
       "lap": {
         "asset": "Lap_0.4.1_aarch64.dmg",
         "date": "2026-12-09",

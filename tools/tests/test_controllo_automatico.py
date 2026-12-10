@@ -127,6 +127,27 @@ class Standard(unittest.TestCase):
         bad = dict(reading, app={**app, "version": "9.9.9"})
         self.assertIsNone(tool.entry_of("langflow", "macos/arm64", row, {"langflow": bad}, DAY)[0])
 
+    def test_voce_mac_dietro_versione_rifiuta_gli_altri_casi(self):
+        # La regola allargata non attenua gli altri vincoli: digest diverso,
+        # versione reale diversa dal file, file_version assente o incoerente.
+        row = {"passes": True, "why": "", "tag": "v1.14.0", "asset": "Langflow_1.13.1_aarch64.dmg", "suffix": ".dmg",
+               "sha256": SHA, "bytes": 10, "url": "https://github.com/langflow-ai/langflow/releases/download/v1.13.1/Langflow_1.13.1_aarch64.dmg",
+               "source": "homebrew", "file_version": "1.13.1", "release_date": "2026-12-08"}
+        app = {"bundle_id": "com.LangflowDesktop", "bundle_name": "Langflow", "team": "PETKK2G752",
+               "minimum_macos": "13.0", "version": "1.13.1"}
+        reading = {"sha256": SHA, "rule": "nessuna", "why": "", "app": app}
+        mac = {"langflow": reading}
+        # Digest della lettura diverso da quello del file: non letto.
+        wrong = dict(reading, sha256=OTHER)
+        self.assertIsNone(tool.entry_of("langflow", "macos/arm64", row, {"langflow": wrong}, DAY)[0])
+        # file_version assente: vale la release, e 1.13.1 non e' v1.14.0.
+        plain = {k: v for k, v in row.items() if k != "file_version"}
+        self.assertIsNone(tool.entry_of("langflow", "macos/arm64", plain, mac, DAY)[0])
+        # file_version non numerica o piu' nuova della release: niente voce.
+        for incoerente in ("ultima", "9.9.9"):
+            odd = dict(row, file_version=incoerente)
+            self.assertIsNone(tool.entry_of("langflow", "macos/arm64", odd, mac, DAY)[0], incoerente)
+
     def test_il_nome_del_file_puo_avere_spazi_dentro_come_nel_launcher(self):
         # Come `valid_file_name` in Rust: spazi dentro, mai ai bordi, niente `..` ne' nomi da Windows.
         self.assertTrue(tool.asset_name_ok("Shutter Encoder 20.5 Windows 64bits.exe"))

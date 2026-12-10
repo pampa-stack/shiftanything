@@ -1430,16 +1430,6 @@
         "source": "digest",
         "tag": "v1.7.5"
       },
-      "deskflow": {
-        "asset": "deskflow-1.27.0-win-x64.msi",
-        "date": "2026-12-09",
-        "kind": "Msi",
-        "sample": false,
-        "sha256": "0ca5668c4731f5477d0b189bdb11196a2ca51281985d9d8c0757bf7f3b782d64",
-        "size": 15953799,
-        "source": "digest",
-        "tag": "v1.27.0"
-      },
       "doop": {
         "asset": "doop_0.15.2_x64-setup.exe",
         "date": "2026-12-09",
@@ -1590,16 +1580,6 @@
         "source": "digest",
         "tag": "v1.0.0"
       },
-      "ganttproject": {
-        "asset": "ganttproject-3.4.3400.msi",
-        "date": "2026-12-09",
-        "kind": "Msi",
-        "sample": false,
-        "sha256": "5e93d3fc8ac603867b197e932305bf885aec61dcc1025dee80c27f7a8ede9e69",
-        "size": 176370116,
-        "source": "digest",
-        "tag": "ganttproject-3.4.3400"
-      },
       "geany": {
         "asset": "geany-2.1_setup.exe",
         "date": "2026-12-09",
@@ -1619,16 +1599,6 @@
         "size": 38434584,
         "source": "digest",
         "tag": "v4.6.6"
-      },
-      "github-desktop": {
-        "asset": "GitHubDesktopSetup-x64.msi",
-        "date": "2026-12-09",
-        "kind": "Msi",
-        "sample": false,
-        "sha256": "0eff41bcee2223b921731dfccb3ab40ddfbcf3237976c40b9bc08c3081c72539",
-        "size": 288923648,
-        "source": "digest",
-        "tag": "release-3.7.2"
       },
       "gnucash": {
         "asset": "gnucash-5.17.setup.exe",
@@ -1819,26 +1789,6 @@
         "size": 64953120,
         "source": "digest",
         "tag": "release-3.0.6"
-      },
-      "navidrome": {
-        "asset": "navidrome_0.65.0_windows_amd64_installer.msi",
-        "date": "2026-12-09",
-        "kind": "Msi",
-        "sample": false,
-        "sha256": "06936edfd69ab0cf9f2d806678d1dffcdebc111fa75ba8716003f889bc8aa31a",
-        "size": 133390848,
-        "source": "digest",
-        "tag": "v0.65.0"
-      },
-      "netbird": {
-        "asset": "netbird_installer_0.85.0_windows_amd64.msi",
-        "date": "2026-12-09",
-        "kind": "Msi",
-        "sample": false,
-        "sha256": "c42e765c1f7531a0087a64be2238fd63274b8781dc6dc42166f2b1f3060bd1b3",
-        "size": 24244224,
-        "source": "digest",
-        "tag": "v0.85.0"
       },
       "nicotine": {
         "asset": "windows-x86_64-package.zip",
@@ -2230,16 +2180,6 @@
         "source": "digest",
         "tag": "v3.8.12"
       },
-      "sniffnet": {
-        "asset": "Sniffnet_Windows_x64.msi",
-        "date": "2026-12-09",
-        "kind": "Msi",
-        "sample": true,
-        "sha256": "37da7e813f75a9881a3a7133d60b7e634ac0c97edf7df66e9fc94022ad4f2f00",
-        "size": 18268160,
-        "source": "digest",
-        "tag": "v1.6.0"
-      },
       "solvespace": {
         "asset": "solvespace_x64.exe",
         "date": "2026-12-09",
@@ -2269,16 +2209,6 @@
         "size": 61690303,
         "source": "digest",
         "tag": "v5.4.0"
-      },
-      "sunshine": {
-        "asset": "Sunshine-Windows-AMD64-installer.msi",
-        "date": "2026-12-09",
-        "kind": "Msi",
-        "sample": false,
-        "sha256": "1d7fed8beecd5889dc7ff14cf9f42d6d38f37c3066c13c6c2a5f4e91847e0ccf",
-        "size": 33710080,
-        "source": "digest",
-        "tag": "v2026.914.233613"
       },
       "syncthing": {
         "asset": "syncthing-windows-amd64-v2.2.0.zip",
@@ -2360,16 +2290,6 @@
         "source": "digest",
         "tag": "v0.108.0"
       },
-      "ultimaker-cura": {
-        "asset": "UltiMaker-Cura-5.14.1-win64-X64.msi",
-        "date": "2026-12-09",
-        "kind": "Msi",
-        "sample": false,
-        "sha256": "499fd8d5fafcbc20745cdc40202422e2a429093d4eeede49f7f1816ffa1437ce",
-        "size": 193929216,
-        "source": "digest",
-        "tag": "5.14.1"
-      },
       "v2raya": {
         "asset": "v2raya_windows_x64_2.5.17.exe",
         "date": "2026-12-09",
@@ -2380,16 +2300,6 @@
         "source": "digest",
         "tag": "v2.5.17"
       },
-      "velociraptor": {
-        "asset": "velociraptor-v0.77.4-windows-amd64.msi",
-        "date": "2026-12-09",
-        "kind": "Msi",
-        "sample": false,
-        "sha256": "c8d5705157a752c9b9ed8bf08769a30030e30766b998cedb7436a2be2b5bf76f",
-        "size": 29097984,
-        "source": "digest",
-        "tag": "v0.77.4"
-      },
       "vibe-kanban": {
         "asset": "windows-x64-vibe-kanban.zip",
         "date": "2026-12-09",
@@ -2399,16 +2309,6 @@
         "size": 50880523,
         "source": "digest",
         "tag": "v0.1.48.1796459290"
-      },
-      "vikunja": {
-        "asset": "Vikunja.Desktop-v2.8.0.msi",
-        "date": "2026-12-09",
-        "kind": "Msi",
-        "sample": false,
-        "sha256": "799544a17624f130eb8892405ad4dbd7c49fe60a01826367a867e3798c968ca6",
-        "size": 129032192,
-        "source": "digest",
-        "tag": "v2.8.0"
       },
       "voice-studio": {
         "asset": "VoiceStudio-0.5.10-win-x64.exe",

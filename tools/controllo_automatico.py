@@ -227,10 +227,21 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None):
 # crates/core/src/windows_generic.rs. Numeri sempre a 2 byte, testi a 2 o 3 con pool largo.
 MSI_MAX_BYTES = 512 * 1024 * 1024
 MSI_MAX_STREAM = 64 * 1024 * 1024
+# Le tabelle FAT in byte, non in settori: un MSI da 512 byte a settore ne usa molti di più a
+# parità di contenuto (navidrome ne ha 2036), e il limite di prima li scartava tutti.
+MSI_MAX_TABLE = 4 * 1024 * 1024
 MSI_NOADMIN = 0x800
 MSI_PROPERTY_SET = 51
 FAT_END = 0xFFFFFFFA
 FAT_FREE = 0xFFFFFFFF
+
+# Pacchetti che nelle proprietà promettono per utente ma, girando da utente standard, scrivono
+# per macchina: gli stessi byte della prova dal vivo (l'identità è tag e hash), niente tasto
+# finché una nuova prova sugli stessi byte non dice altro. La prova resta nel referto citato.
+MSI_LIVE_MACHINE_WRITES = {
+    ("vikunja", "799544a17624f130eb8892405ad4dbd7c49fe60a01826367a867e3798c968ca6"):
+        "l'installazione scrive per macchina (prova7, docs/verification/formati-mancanti/log/prova7-source-msi-2byte.log)",
+}
 
 
 def _ole_follow(table, total, start):
@@ -303,7 +314,7 @@ def _ole_streams(data):
     fat_count, dir_start = struct.unpack_from("<II", data, 44)
     (cutoff,) = struct.unpack_from("<I", data, 56)
     minifat_start, minifat_count = struct.unpack_from("<II", data, 60)
-    if fat_count > 1024 or minifat_count > 4096:
+    if fat_count * sector > MSI_MAX_TABLE or minifat_count * sector > MSI_MAX_TABLE:
         raise ValueError("tabelle OLE troppo grandi")
     table = _ole_fat(data[:512], sectors, total, fat_count, struct.unpack_from("<I", data, 68)[0])
     directory = b"".join(sectors[number] for number in _ole_follow(table, total, dir_start))
@@ -803,6 +814,9 @@ def windows_da_esiti(esiti, cards, verified, auto, today, fetch=None):
             per_user, why = (fetch or fetch_msi_reading)(app_id, repos.get(app_id), row)
         except (OSError, ValueError) as error:
             per_user, why = False, f"MSI non ancora letto: {str(error)[:120]}"
+        live = MSI_LIVE_MACHINE_WRITES.get((app_id, row["sha256"]))
+        if live is not None:
+            per_user, why = False, live
         readings[app_id] = {"sha256": row["sha256"], "per_user": per_user, "why": why}
     entries = {}
     for app_id, row in sorted(rows.items()):

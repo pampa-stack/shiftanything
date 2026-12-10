@@ -280,6 +280,17 @@ class Flusso(unittest.TestCase):
         self.assertEqual(esiti["systems"]["windows/x64"]["p"]["note"], "ALLUSERS=1: installazione per macchina")
         self.assertEqual(esiti["systems"]["windows/x64"]["q"]["note"], "MSI non ancora letto: rete assente")
 
+    def test_windows_da_esiti_scarta_il_pacchetto_che_dal_vivo_scrive_per_macchina(self):
+        vivo = "799544a17624f130eb8892405ad4dbd7c49fe60a01826367a867e3798c968ca6"
+        row = {"passes": True, "asset": "Vikunja.Desktop-v2.8.0.msi", "tag": "v2.8.0",
+               "sha256": vivo, "bytes": 129032192, "why": ""}
+        esiti = {"summary": {"windows/x64": {}}, "systems": {"windows/x64": {"vikunja": dict(row)}}}
+        merged = tool.windows_da_esiti(esiti, [card("vikunja")], {}, {}, DAY,
+                                       fetch=lambda app_id, repo, row: (True, ""))
+        self.assertNotIn("vikunja", merged["windows"]["x64"], "promette per utente ma dal vivo scrive per macchina")
+        self.assertEqual(esiti["systems"]["windows/x64"]["vikunja"]["offered"], False)
+        self.assertIn("prova7", esiti["systems"]["windows/x64"]["vikunja"]["note"])
+
     def test_la_scelta_del_launcher_si_chiede_una_volta_e_solo_per_le_release_stabili(self):
         asked = []
 
@@ -460,6 +471,25 @@ class Msi(unittest.TestCase):
             per_user, why = tool.msi_scope(data)
             self.assertFalse(per_user)
             self.assertIn("illeggibili", why)
+
+    def test_fat_grande_a_settori_piccoli_resta_leggibile(self):
+        base = msi_bytes(properties=[("ProductCode", "X")])
+        head, body = bytearray(base[:512]), base[512:]
+        total = len(body) // 512
+        extra, free, end = 1024, 0xFFFFFFFF, 0xFFFFFFFE
+        fats = list(range(total, total + extra))
+        chain = [fats[108 + order:108 + order + 127] for order in range(0, len(fats) - 108, 127)]
+        first_chain = total + extra
+        struct.pack_into("<I", head, 44, 1 + extra)
+        struct.pack_into("<I", head, 68, first_chain)
+        struct.pack_into(f"<109I", head, 76, 0, *fats[:108])
+        out = bytes(head) + body + b"\xff" * 512 * extra
+        for position, numbers in enumerate(chain):
+            link = first_chain + position + 1 if position + 1 < len(chain) else end
+            out += struct.pack(f"<128I", *(numbers + [free] * (127 - len(numbers)) + [link]))
+        self.assertEqual(len(out) // 512 - 1 - total, extra + len(chain))
+        per_user, why = tool.msi_scope(out)
+        self.assertEqual((per_user, why), (True, ""), "navidrome ha 2036 settori FAT da 512 byte")
 
 
 class Lettura(unittest.TestCase):

@@ -2513,10 +2513,12 @@ pub(crate) mod linux {
         stop: &Stop,
         phase: &mut dyn FnMut(JobPhase),
     ) -> Result<(), String> {
-        let missing = if kind == PackageKind::Deb && system_tool("apt-get").is_none() {
-            Some("this system has no apt-get to install a Debian package with")
+        let missing: Option<String> = if kind == PackageKind::Deb && system_tool("apt-get").is_none() {
+            Some("this system has no apt-get to install a Debian package with".into())
         } else if kind == PackageKind::ArchPkg && system_tool("pacman").is_none() {
-            Some("this system has no pacman to install an Arch package with")
+            Some("this system has no pacman to install an Arch package with".into())
+        } else if kind == PackageKind::Flatpak && !process::is_flatpak_available() {
+            Some(crate::flatpak::missing_message())
         } else {
             None
         };
@@ -2526,7 +2528,7 @@ pub(crate) mod linux {
             if let Some(gather) = batch {
                 gather.leave();
             }
-            return Err(error.into());
+            return Err(error);
         }
         install_package_via(&SYSTEM, kind, file, installation, batch, stop, phase)
     }
@@ -2551,14 +2553,18 @@ pub(crate) mod linux {
         }
         match kind {
             PackageKind::Flatpak => {
-                let scope = installation.map_or_else(|| "--user".to_string(), |name| crate::packages::flatpak_scope(Some(name)));
+                // Flathub installs are always per-user: never root, sudo, polkit or --system.
+                let _ = installation;
+                if !process::is_flatpak_available() {
+                    return Err(crate::flatpak::missing_message());
+                }
                 let install_one = || {
                     log::info!("executing flatpak install --reinstall --bundle for {}", file.display());
                     let output = process::flatpak_command()
-                        .args(["install", &scope, "-y", "--noninteractive", "--reinstall", "--bundle"])
+                        .args(["install", "--user", "-y", "--noninteractive", "--reinstall", "--bundle"])
                         .arg(f)
                         .output()
-                        .map_err(|e| format!("couldn't start Flatpak ({e})"))?;
+                        .map_err(|_| crate::flatpak::missing_message())?;
                     if output.status.success() {
                         log::info!("flatpak install succeeded for {}", file.display());
                         Ok(())
@@ -2597,22 +2603,16 @@ pub(crate) mod linux {
             // The package detected (photocraft, photocraft-bin or photocraft-git).
             InstallSource::Pacman => remove(&["pacman", "-R", "--noconfirm"], package),
             InstallSource::Flatpak => {
+                // Flathub removals are always per-user: never root, sudo, polkit or --system.
+                if !process::is_flatpak_available() {
+                    return Err(crate::flatpak::missing_message());
+                }
                 let id = installed.package.clone().unwrap_or_else(|| app.bundle_id());
-                let user = process::flatpak_command().args(["uninstall", "--user", "-y", "--noninteractive", &id]).status();
-                if user.is_ok_and(|s| s.success()) {
-                    return Ok(());
+                match process::flatpak_command().args(["uninstall", "--user", "-y", "--noninteractive", &id]).status() {
+                    Ok(status) if status.success() => Ok(()),
+                    Ok(_) => Err(format!("couldn't uninstall the user Flatpak {id}")),
+                    Err(_) => Err(crate::flatpak::missing_message()),
                 }
-                if app.id == artcraft_launcher_core::curated::NAPS2.id {
-                    return Err(format!("couldn't uninstall the user Flatpak {id}"));
-                }
-                if process::in_sandbox() {
-                    let system = process::flatpak_command().args(["uninstall", "--system", "-y", "--noninteractive", &id]).status();
-                    if system.is_ok_and(|s| s.success()) {
-                        return Ok(());
-                    }
-                    return Err(format!("couldn't uninstall {id}"));
-                }
-                remove(&["flatpak", "uninstall", "--system", "-y", "--noninteractive"], &id)
             }
             other => Err(format!("{} isn't a system package", other.label())),
         }
@@ -2620,7 +2620,9 @@ pub(crate) mod linux {
 
     /// Configure signature verification for a bundle-created ArtCraft OCI origin.
     pub fn configure_bundle_lookaside(app: &CraftApp, installation: Option<&str>) {
-        let scope = installation.map_or_else(|| "--user".to_string(), |name| crate::packages::flatpak_scope(Some(name)));
+        // Flathub operations are always per-user: never --system.
+        let _ = installation;
+        let scope = "--user".to_string();
         let id = app.bundle_id();
         let Some(origin) = process::capture_flatpak(&["info", &scope, "--show-origin", &id], std::time::Duration::from_secs(10)) else { return };
         let origin = origin.trim();
@@ -2652,8 +2654,12 @@ pub(crate) mod linux {
     ) -> Result<(), String> {
         phase(JobPhase::Installing);
         stop.check()?;
-        let scope_arg = crate::packages::flatpak_scope(installation);
-        // Let Flatpak's system helper authorize system updates through polkit.
+        // Flathub updates are always per-user: never root, sudo, polkit or --system.
+        let _ = installation;
+        if !process::is_flatpak_available() {
+            return Err(crate::flatpak::missing_message());
+        }
+        let scope_arg = "--user".to_string();
         // watch-bus also terminates the host command if the sandbox proxy exits.
         let flatpak = |args: &[&str]| {
             let mut cmd = if process::in_sandbox() {
@@ -2707,11 +2713,10 @@ pub(crate) mod linux {
     /// first launch.
     pub fn retire_former_flatpak(app: &CraftApp, existing: Option<&Installed>) {
         let Some(old) = former_flatpak(app, existing) else { return };
-        for scope in ["--user", "--system"] {
-            if process::flatpak_command().args(["uninstall", scope, "-y", "--noninteractive", old]).status().is_ok_and(|s| s.success()) {
-                log::info!("{}: removed the old Flatpak {old}; its data stays for the new app", app.name);
-                return;
-            }
+        // Flathub removals are always per-user: never --system.
+        if process::flatpak_command().args(["uninstall", "--user", "-y", "--noninteractive", old]).status().is_ok_and(|s| s.success()) {
+            log::info!("{}: removed the old Flatpak {old}; its data stays for the new app", app.name);
+            return;
         }
         log::warn!("{}: couldn't remove the old Flatpak {old}; `flatpak uninstall {old}` removes it", app.name);
     }

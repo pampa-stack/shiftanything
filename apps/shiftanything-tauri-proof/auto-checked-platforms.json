@@ -143,6 +143,16 @@
         "size": 206825976,
         "source": "digest",
         "tag": "v13.50"
+      },
+      "speech-note": {
+        "asset": "net.mkiol.SpeechNote",
+        "date": "2026-12-09",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "00253bfe0ac61122ce13e1d53f5937a4e130c3775cc26abaf5c6ed8d1d3426fb",
+        "size": 1204232892,
+        "source": "flathub",
+        "tag": "v4.9.0"
       }
     }
   },

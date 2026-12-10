@@ -1,7 +1,7 @@
 //! Reviewed Flathub identity and target scope for the launcher.
 use crate::{Arch, Os, Platform, curated::App};
 
-pub const RECIPES: [(&str, &str); 225] = [
+pub const RECIPES: [(&str, &str); 226] = [
     ("kopia", "io.kopia.KopiaUI"),
     ("parabolic", "org.nickvision.tubeconverter"),
     ("siyuan", "org.b3log.siyuan"),
@@ -227,6 +227,7 @@ pub const RECIPES: [(&str, &str); 225] = [
     ("wireshark", "org.wireshark.Wireshark"),
     ("openrgb", "org.openrgb.OpenRGB"),
     ("yubico-authenticator", "com.yubico.yubioath"),
+    ("speech-note", "net.mkiol.SpeechNote"),
 ];
 
 pub const IDS: [&str; RECIPES.len()] = {
@@ -473,6 +474,7 @@ pub fn approved_catalog_identity(app: &App) -> bool {
         "wireshark" => "https://gitlab.com/wireshark/wireshark",
         "openrgb" => "https://gitlab.com/CalcProgrammer1/OpenRGB",
         "yubico-authenticator" => "https://github.com/Yubico/yubioath-flutter",
+        "speech-note" => "https://github.com/mkiol/dsnote",
         _ => return false,
     };
     RECIPES.iter().any(|(id, flatpak_id)| {

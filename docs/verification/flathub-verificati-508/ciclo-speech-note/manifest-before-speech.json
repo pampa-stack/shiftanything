@@ -1,0 +1,14 @@
+{
+  "apps": {},
+  "flathub": {
+    "speech-note": {
+      "reference": "app/net.mkiol.SpeechNote/x86_64/stable",
+      "origin": "flathub",
+      "commit": "00253bfe0ac61122ce13e1d53f5937a4e130c3775cc26abaf5c6ed8d1d3426fb",
+      "device": 64769,
+      "inode": 1319336,
+      "modified_seconds": 1796857103,
+      "modified_nanos": 293320681
+    }
+  }
+}

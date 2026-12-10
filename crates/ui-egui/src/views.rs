@@ -142,7 +142,7 @@ fn out_of_reach_tip(newer: Option<String>, no_package: bool) -> Option<String> {
         // An older release stands in for it (#105).
         tl!("{latest} has no package for this system yet.")
     } else {
-        tl!("{latest} is out, but ArtCraft Launcher can't install it over this copy.")
+        tl!("{latest} is out, but Sh*ftAnything can't install it over this copy.")
     };
     Some(fmt(why, &[("latest", &newer?)]))
 }
@@ -240,7 +240,7 @@ impl LauncherUi {
         }
     }
 
-    /// A banner over the toolbar when a newer ArtCraft Launcher release is known: either the
+    /// A banner over the toolbar when a newer Sh*ftAnything release is known: either the
     /// update-in-place controls, or a plain link when this build can't update itself.
     fn launcher_update_banner(&mut self, ui: &mut Ui, t: &Tokens, r: &artcraft_launcher_core::Release) {
         egui::Frame::new()
@@ -252,7 +252,7 @@ impl LauncherUi {
                     widgets::tag(ui, tl!("Update"), t.accent, Color32::WHITE);
                     ui.add_space(4.0);
                     ui.label(
-                        RichText::new(fmt(tl!("ArtCraft Launcher {version} is available."), &[("version", &r.version_label())]))
+                        RichText::new(fmt(tl!("Sh*ftAnything {version} is available."), &[("version", &r.version_label())]))
                             .family(theme::medium())
                             .color(t.ink_strong),
                     );
@@ -1742,7 +1742,7 @@ mod tests {
         Release {
             tag: "v0.4.1".into(),
             version: None,
-            name: "ArtCraft Launcher v0.4.1".into(),
+            name: "Sh*ftAnything v0.4.1".into(),
             published_at: None,
             html_url: "https://github.com/storytold/craft-launcher/releases/tag/v0.4.1".into(),
             notes: String::new(),

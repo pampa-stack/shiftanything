@@ -1,4 +1,4 @@
-# Hungarian (hu) catalog for ArtCraft Launcher.
+# Hungarian (hu) catalog for Sh*ftAnything.
 # Format: context<TAB>source<TAB>translation
 # Empty context = plain UI string (tl!, t).
 # @id = command-id keyed (tr_id).
@@ -6,12 +6,12 @@
 # @msg = status/error message template (message, msg).
 # Other context = disambiguation for tr_ctx.
 #
-# Clean-room: written from the meaning of ArtCraft Launcher's English labels in neutral Hungarian,
+# Clean-room: written from the meaning of Sh*ftAnything's English labels in neutral Hungarian,
 # using the terms Hungarian-speaking users of creative software know. The user is addressed with
 # the informal "te", as in most current creative and community software.
 #
 # Coverage: the whole interface — every menu string and tl! literal (complete_menus = true).
-# Left in English on purpose: product name "ArtCraft Launcher" (and its "Launcher" tag), suite
+# Left in English on purpose: product name "Sh*ftAnything" (and its "Launcher" tag), suite
 # name "Craft App Suite",
 # app names (PhotoCraft, LightCraft, FilmCraft, DesignCraft, VectorCraft, PdfCraft, EffectCraft,
 # WordCraft, DeckCraft, GridCraft, CADCraft, SoundCraft, FigCraft), "GitHub", "Discord".
@@ -52,9 +52,9 @@
 	Open	Megnyitás
 	Open {version}	{version} megnyitása
 	Open {installed} without updating. {latest} stays available.	{installed} megnyitása frissítés nélkül. A(z) {latest} továbbra is elérhető.
-	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Megjelent a(z) {latest}, de az ArtCraft Launcher nem tudja ennek a példánynak a helyére telepíteni.
+	{latest} is out, but Sh*ftAnything can't install it over this copy.	Megjelent a(z) {latest}, de az Sh*ftAnything nem tudja ennek a példánynak a helyére telepíteni.
 	{latest} has no package for this system yet.	A(z) {latest} verzióhoz még nincs csomag erre a rendszerre.
-	ArtCraft Launcher can't install version {version} over this copy.	Az ArtCraft Launcher nem tudja a(z) {version} verziót ennek a példánynak a helyére telepíteni.
+	Sh*ftAnything can't install version {version} over this copy.	Az Sh*ftAnything nem tudja a(z) {version} verziót ennek a példánynak a helyére telepíteni.
 	Download for {os}	Letöltés {os} rendszerre
 	Download	Letöltés
 	Coming soon	Hamarosan
@@ -87,7 +87,7 @@
 	{name} wasn't opened: a quote in its launch options isn't closed.	A(z) {name} nem nyílt meg: az indítási beállításaiban egy idézőjel nincs lezárva.
 	Save	Mentés
 	All releases	Minden kiadás
-	ArtCraft Launcher {version} is available.	Elérhető az ArtCraft Launcher új verziója: {version}.
+	Sh*ftAnything {version} is available.	Elérhető az Sh*ftAnything új verziója: {version}.
 	Dismiss	Elrejtés
 	Update and restart	Frissítés és újraindítás
 	A new version is available. Would you like to relaunch with the updated version?	Új verzió érhető el. Újraindítod az alkalmazást a frissítéshez?
@@ -98,7 +98,7 @@
 	Released {date}	Megjelent: {date}
 	Open on GitHub	Megnyitás a GitHubon
 	Close	Bezárás
-	ArtCraft Launcher {version}	ArtCraft Launcher {version}
+	Sh*ftAnything {version}	Sh*ftAnything {version}
 	Only when I ask	Csak kézi kereséskor
 	Automatically download and install updates	Frissítések automatikus letöltése és telepítése
 	Ask for permission once when updating all apps	Engedély kérése csak egyszer az összes alkalmazás frissítésekor
@@ -111,15 +111,15 @@
 	Updates always use the format an app was installed with.	A frissítések mindig az eredeti telepítés csomagformátumát használják.
 	Running in the background	Futtatás a háttérben
 	Keep running in the tray when the window is closed	Az ablak bezárásakor kerüljön a tálcára
-	Hide ArtCraft Launcher from the Dock while in the background	ArtCraft Launcher elrejtése a Dockból a háttérben
-	ArtCraft Launcher is still running	Az ArtCraft Launcher továbbra is fut
+	Hide Sh*ftAnything from the Dock while in the background	Sh*ftAnything elrejtése a Dockból a háttérben
+	Sh*ftAnything is still running	Az Sh*ftAnything továbbra is fut
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	A tálcára került: az ikonjáról megnyitható vagy bezárható, vagy kapcsolja ki ezt a beállításokban.
 	Show the window on the current desktop	Ablak megjelenítése az aktuális asztalon
-	Start ArtCraft Launcher when I log in	ArtCraft Launcher indítása bejelentkezéskor
+	Start Sh*ftAnything when I log in	Sh*ftAnything indítása bejelentkezéskor
 	Community	Közösség
 	Questions, ideas and news from the ArtCraft team	Kérdések, ötletek és hírek az ArtCraft csapatától
 	Appearance	Megjelenés
-	Quit ArtCraft Launcher	Kilépés az ArtCraft Launcherből
+	Quit Sh*ftAnything	Kilépés az Sh*ftAnythingből
 	Done	Kész
 	Uninstall {name}?	{name} eltávolítása?
 	The app will be moved to the Trash. Your documents and settings stay.	Az alkalmazás a Kukába kerül. A dokumentumaid és beállításaid megmaradnak.
@@ -162,7 +162,7 @@
 	Open link	Hivatkozás megnyitása
 	Update	Frissítés
 	{name} icon	{name} ikonja
-	Loading ArtCraft Launcher…	ArtCraft Launcher betöltése…
+	Loading Sh*ftAnything…	Sh*ftAnything betöltése…
 	Cancel update	Frissítés megszakítása
 	Stop waiting; the update can be started again later	Megszakítja a várakozást. A frissítést később újra elindíthatod.
 	Download again	Újbóli letöltés
@@ -251,7 +251,7 @@ month	Dec	dec.
 	Version {version} installed	Telepített verzió: {version}
 	Version {latest}	Verzió: {latest}
 	No release published yet	Még nem jelent meg kiadás
-	ArtCraft Launcher	ArtCraft Launcher
+	Sh*ftAnything	Sh*ftAnything
 	App	Alkalmazás
 	Latest	Legújabb
 	Released	Megjelent
@@ -286,11 +286,11 @@ month	Dec	dec.
 	Full changelog	Teljes változásnapló
 	link	hivatkozás
 	No apps match	Nincs találat
-	Open ArtCraft Launcher to update.	Nyisd meg az ArtCraft Launchert a frissítéshez.
+	Open Sh*ftAnything to update.	Nyisd meg az Sh*ftAnythingt a frissítéshez.
 	{name} {v} is available	Elérhető: {name} {v}
 	{count} updates are available	{count} frissítés elérhető
 	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	A kiadási információkat nem sikerült betölteni, mert elértük a GitHub lekérdezési korlátját. A kiadás oldalán megtalálod őket.
-	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Ha be van kapcsolva, a menüsorból megnyitott ArtCraft Launcher ablaka az aktuális asztalon jelenik meg. Ha ki van kapcsolva, a macOS arra az asztalra vált, ahol az ablak található.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Ha be van kapcsolva, a menüsorból megnyitott Sh*ftAnything ablaka az aktuális asztalon jelenik meg. Ha ki van kapcsolva, a macOS arra az asztalra vált, ahol az ablak található.
 	Couldn't change the login item: {e}	Az automatikus indítás beállítását nem sikerült módosítani: {e}
 
 # Contextual: table column headers
@@ -325,7 +325,7 @@ filter	Installed	Telepítve
 
 # Message templates (@msg): toasts from the backend. {placeholders} match any text.
 @msg	Couldn't open {name}: {e}	{name} nem nyitható meg: {e}
-@msg	ArtCraft Launcher couldn't start its window on {backend}: {e}	Nem sikerült elindítani az ArtCraft Launcher ablakát ({backend}): {e}
+@msg	Sh*ftAnything couldn't start its window on {backend}: {e}	Nem sikerült elindítani az Sh*ftAnything ablakát ({backend}): {e}
 @msg	Download cancelled	Letöltés megszakítva
 @msg	{name} updated to {version}	{name} frissítve. Verzió: {version}
 @msg	{name} installed: {version}	{name} telepítve: {version}
@@ -356,7 +356,7 @@ filter	Installed	Telepítve
 @id	launcher.notes	Újdonságok
 @id	launcher.dismiss	Elrejtés
 @id	settings.open	Beállítások
-@id	settings.quit	Kilépés az ArtCraft Launcherből
+@id	settings.quit	Kilépés az Sh*ftAnythingből
 @id	view.grid	Rács
 @id	view.table	Táblázat
 @id	filter.all	Összes
@@ -380,16 +380,16 @@ filter	Installed	Telepítve
 @id	linux.preferred_kind	Új alkalmazások csomagformátuma
 @id	tray.close_to_tray	Az ablak bezárásakor kerüljön a tálcára
 @id	tray.show_on_current_desktop	Ablak megjelenítése az aktuális asztalon
-@id	tray.login_item	ArtCraft Launcher indítása bejelentkezéskor
+@id	tray.login_item	Sh*ftAnything indítása bejelentkezéskor
 @id	appearance.theme	Megjelenés
 
 # Tray (menu bar) menu and tooltip
-	Show ArtCraft Launcher	ArtCraft Launcher megjelenítése
+	Show Sh*ftAnything	Sh*ftAnything megjelenítése
 	Check for Updates	Frissítések keresése
 	Visit getartcraft.com	getartcraft.com megnyitása
 	ArtCraft on GitHub	ArtCraft a GitHubon
 	Join the ArtCraft Discord	Csatlakozás az ArtCraft Discord-közösségéhez
-@plural	ArtCraft Launcher · {n} update available|ArtCraft Launcher · {n} updates available	ArtCraft Launcher · {n} frissítés elérhető|ArtCraft Launcher · {n} frissítés elérhető
+@plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · {n} frissítés elérhető|Sh*ftAnything · {n} frissítés elérhető
 
 	Download size: {size}	Letöltési méret: {size}
 	Install folder	Telepítési mappa
@@ -404,7 +404,7 @@ filter	Installed	Telepítve
 @msg	couldn't use install folder {path}: {reason}	a(z) {path} telepítési mappa nem használható: {reason}
 @msg	this release has no AppImage for a custom install folder	ez a kiadás nem tartalmaz AppImage-fájlt egyéni telepítési mappához
 @msg	custom install folders aren't supported on this system	ezen a rendszeren nem támogatottak az egyéni telepítési mappák
-@msg	{path} already exists and wasn't installed by ArtCraft Launcher	a(z) {path} már létezik, és nem az ArtCraft Launcher telepítette
+@msg	{path} already exists and wasn't installed by Sh*ftAnything	a(z) {path} már létezik, és nem az Sh*ftAnything telepítette
 @msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	a(z) {path} nem helyezhető a Kukába ({reason}). Távolítsa el a Finderben.
 @msg	Desktop shortcut created for {name}	Asztali parancsikon létrehozva: {name}
 @msg	Couldn't create the desktop shortcut: {e}	Nem sikerült létrehozni az asztali parancsikont: {e}
@@ -716,11 +716,11 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Remove from favorites	Eltávolítás a kedvencek közül
 	From your system's software sources	A rendszer szoftverforrásaiból
 	Origin can't be told	A forrás nem állapítható meg
-	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	A(z) {app} a rendszer szoftverforrásaiból van telepítve ({origin}). Az ArtCraft Launcher az aptra hagyja: ott frissítsd vagy távolítsd el.
-	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	A(z) {app} rendszercsomagként van telepítve, de az aptnak itt nincs csomaglistája (az apt update nem futott le), ezért az ArtCraft Launcher nem tudja megmondani, honnan származik, és nem nyúl hozzá. Futtasd az apt update parancsot, majd ellenőrizz újra.
-	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	A(z) {app} olyan rendszercsomagként van telepítve, amelynek verzióját egyetlen szoftverforrás sem kínálja, miközben a források más verzióit listázzák. Az ArtCraft Launcher nem tudja megmondani, hogy onnan származik-e, vagy kézzel telepítették, ezért nem nyúl hozzá. Frissítsd vagy távolítsd el az apttal.
-	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	A(z) {app} rendszercsomagként van telepítve, de az apt nem mondta meg, honnan származik, ezért az ArtCraft Launcher nem nyúl hozzá. Próbáld újra, vagy frissítsd, illetve távolítsd el az apttal.
-	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	A(z) {app} olyan rendszercsomagként van telepítve, amelynek pontos verzióját egyetlen szoftverforrás sem kínálja, de az egyik forrás ugyanazt a verziószámot más revízióval listázza. Az ArtCraft Launcher nem tudja megmondani, melyik az, ezért nem nyúl hozzá. Frissítsd vagy távolítsd el az apttal.
+	{app} is installed from your system's software sources ({origin}). Sh*ftAnything leaves it to apt: update or remove it there.	A(z) {app} a rendszer szoftverforrásaiból van telepítve ({origin}). Az Sh*ftAnything az aptra hagyja: ott frissítsd vagy távolítsd el.
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so Sh*ftAnything can't tell where it came from and leaves it alone. Run apt update, then check again.	A(z) {app} rendszercsomagként van telepítve, de az aptnak itt nincs csomaglistája (az apt update nem futott le), ezért az Sh*ftAnything nem tudja megmondani, honnan származik, és nem nyúl hozzá. Futtasd az apt update parancsot, majd ellenőrizz újra.
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. Sh*ftAnything can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	A(z) {app} olyan rendszercsomagként van telepítve, amelynek verzióját egyetlen szoftverforrás sem kínálja, miközben a források más verzióit listázzák. Az Sh*ftAnything nem tudja megmondani, hogy onnan származik-e, vagy kézzel telepítették, ezért nem nyúl hozzá. Frissítsd vagy távolítsd el az apttal.
+	{app} is installed as a system package, but apt didn't say where it came from, so Sh*ftAnything leaves it alone. Try again, or update or remove it with apt.	A(z) {app} rendszercsomagként van telepítve, de az apt nem mondta meg, honnan származik, ezért az Sh*ftAnything nem nyúl hozzá. Próbáld újra, vagy frissítsd, illetve távolítsd el az apttal.
+	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. Sh*ftAnything can't tell which one it is, so it leaves it alone. Update or remove it with apt.	A(z) {app} olyan rendszercsomagként van telepítve, amelynek pontos verzióját egyetlen szoftverforrás sem kínálja, de az egyik forrás ugyanazt a verziószámot más revízióval listázza. Az Sh*ftAnything nem tudja megmondani, melyik az, ezért nem nyúl hozzá. Frissítsd vagy távolítsd el az apttal.
 @msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	A(z) {name} telepítőjének rendszergazdai jogra van szüksége, hogy az egész számítógépre telepítsen. Az indító csak a saját fiókodra telepít, ezért nem futtatta.
 @msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	Az indító rendszergazdai joggal fut, így a telepítőprogram is úgy futna, és az egész számítógépre telepítene. Indítsd az indítót hétköznapi felhasználóként a(z) {name} telepítéséhez vagy eltávolításához.
 @msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	A letöltött telepítő {found} típusú, nem {expected} típusú, amellyel ezt az alkalmazást ellenőrizték. Nem futtattam.

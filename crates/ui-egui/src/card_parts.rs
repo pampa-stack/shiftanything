@@ -44,7 +44,7 @@ pub(crate) fn left_alone_note(e: &AppEntry) -> Option<(String, String)> {
             tl!("From your system's software sources").to_string(),
             fmt(
                 tl!(
-                    "{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there."
+                    "{app} is installed from your system's software sources ({origin}). Sh*ftAnything leaves it to apt: update or remove it there."
                 ),
                 &[("app", app), ("origin", origin)],
             ),
@@ -53,7 +53,7 @@ pub(crate) fn left_alone_note(e: &AppEntry) -> Option<(String, String)> {
             tl!("Origin can't be told").to_string(),
             fmt(
                 tl!(
-                    "{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again."
+                    "{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so Sh*ftAnything can't tell where it came from and leaves it alone. Run apt update, then check again."
                 ),
                 &[("app", app)],
             ),
@@ -62,7 +62,7 @@ pub(crate) fn left_alone_note(e: &AppEntry) -> Option<(String, String)> {
             tl!("Origin can't be told").to_string(),
             fmt(
                 tl!(
-                    "{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt."
+                    "{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. Sh*ftAnything can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt."
                 ),
                 &[("app", app)],
             ),
@@ -71,7 +71,7 @@ pub(crate) fn left_alone_note(e: &AppEntry) -> Option<(String, String)> {
             tl!("Origin can't be told").to_string(),
             fmt(
                 tl!(
-                    "{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt."
+                    "{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. Sh*ftAnything can't tell which one it is, so it leaves it alone. Update or remove it with apt."
                 ),
                 &[("app", app)],
             ),
@@ -80,7 +80,7 @@ pub(crate) fn left_alone_note(e: &AppEntry) -> Option<(String, String)> {
             tl!("Origin can't be told").to_string(),
             fmt(
                 tl!(
-                    "{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt."
+                    "{app} is installed as a system package, but apt didn't say where it came from, so Sh*ftAnything leaves it alone. Try again, or update or remove it with apt."
                 ),
                 &[("app", app)],
             ),

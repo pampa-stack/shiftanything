@@ -429,16 +429,26 @@ class ThirdChannel(unittest.TestCase):
 
     def test_versione_nel_nome_del_file_deve_essere_quella_del_file(self):
         # GRAVE: il nome che nomina un'altra versione non vale, anche con hash giusto.
-        stale = record("winget", "https://gimlet.example/gimlet-2.0.0-win-x64.exe")
-        row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, stale)
-        self.assertFalse(row["passes"])
-        self.assertIn("un'altra versione", row["why"])
+        # Il punto dell'estensione non deve bloccare il match: il nome si legge senza
+        # estensione, in qualsiasi posizione tra trattini o underscore.
+        for name in ["gimlet-win-x64-2.0.0.exe", "gimlet-2.0.0-win-x64.exe", "2.0.0-gimlet-win-x64.exe",
+                     "gimlet-v2.0.0-win-x64.exe", "gimlet-1.2.3.4-win-x64.exe"]:
+            stale = record("winget", f"https://gimlet.example/{name}")
+            row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, stale)
+            self.assertFalse(row["passes"], name)
+            self.assertIn("un'altra versione", row["why"])
         latest = record("winget", "https://gimlet.example/latest/win64/gimlet-setup.exe", version="1.2.3")
         row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, latest)
         self.assertTrue(row["passes"], row)
         nodots = record("winget", "https://gimlet.example/gimlet-win-x64.exe")
         row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, nodots)
         self.assertTrue(row["passes"], row)
+        for name, version in [("gimlet-win-x64-1.2.3.exe", "1.2.3"), ("1.2.3-gimlet-win-x64.exe", "1.2.3"),
+                              ("gimlet-v1.2.3-win-x64.exe", "1.2.3"), ("gimlet-1.2.3.4-win-x64.exe", "1.2.3.4")]:
+            matching = record("winget", f"https://gimlet.example/{name}", version=version)
+            this = release(tag=f"v{version}")
+            row = third.evaluate(card(), 5000, this, "windows/x64", DAY, matching)
+            self.assertTrue(row["passes"], (name, row))
 
     def test_nome_ambiguo_non_si_rinomina_neanche_con_preferred(self):
         # La scelta da fuori non salva un nome di un altro componente: niente tasto.

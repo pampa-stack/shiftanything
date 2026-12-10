@@ -369,15 +369,18 @@ def _numeric_core(text):
 
 
 URL_VERSION = re.compile(r"[vV]?(\d+(?:\.\d+)+)")
-FILE_VERSION = re.compile(r"(?<![\d.])[vV]?(\d+(?:\.\d+)+)(?![\d.])")
+FILE_VERSION = re.compile(r"(?:^|[-_])[vV]?(\d+(?:\.\d+)+)(?=[-_]|$)")
+FILE_EXTENSION = re.compile(r"[A-Za-z]{1,10}")
 
 
 def _file_version_matches(url, version):
     """Ogni versione scritta nel nome del file deve essere quella del file.
 
-    `gimlet-2.0.0-win-x64.exe` con versione `1.2.3` non vale, anche se il resto
-    dell'indirizzo è a posto; `x64` e `64bits` non sono versioni. Un nome senza
-    versioni scritte passa comunque qui.
+    Il nome si legge senza estensione e in qualsiasi posizione tra trattini o
+    underscore: `gimlet-2.0.0-win-x64.exe` o `gimlet-win-x64-2.0.0.exe` con
+    versione `1.2.3` non valgono, anche se il resto dell'indirizzo è a posto;
+    `x64` e `64bits` non sono versioni. Un nome senza versioni scritte passa
+    comunque qui.
     """
     try:
         name = unquote(urlparse(url).path).rsplit("/", 1)[-1]
@@ -386,7 +389,13 @@ def _file_version_matches(url, version):
     wanted = _numeric_core(version)
     if not wanted:
         return False
-    for found in FILE_VERSION.finditer(name):
+    stem = name
+    while "." in stem:
+        head, _, tail = stem.rpartition(".")
+        if not (head and FILE_EXTENSION.fullmatch(tail)):
+            break
+        stem = head
+    for found in FILE_VERSION.finditer(stem):
         if found.group(1) != wanted:
             return False
     return True

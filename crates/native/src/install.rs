@@ -8295,6 +8295,9 @@ mod checked_update_tests {
             sha256: "a".repeat(64),
             size: 1,
             source: Source::Digest,
+            url: None,
+            scope: None,
+            file_version: None,
             sample: false,
             mac: Some(MacIdentity {
                 bundle_id: Some("io.handy.Handy".into()),

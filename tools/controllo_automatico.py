@@ -57,24 +57,39 @@ def version_core(text):
     """I numeri iniziali della versione (`1.13.1` da `1.13.1,v1.13.1`), o None se illeggibile.
 
     Il resto (suffissi di build, virgole) resta dov'è: qui si confronta solo il nucleo.
+    Oltre tre componenti non si legge (`parse_package` in Rust ne tiene tre, e un tag oltre
+    tre componenti resta senza versione lì): niente voce.
     """
     found = re.match(r"[vV]?(\d+(?:\.\d+)+)", str(text or "").strip())
     if not found:
         return None
-    return tuple(int(part) for part in found.group(1).split("."))
+    parts = tuple(int(part) for part in found.group(1).split("."))
+    return parts if len(parts) <= 3 else None
 
 
 def same_core(left, right):
     """True solo se i nuclei numerici coincidono (zeri finali ammessi, il resto no).
 
-    Quattro componenti contro tre (`1.2.3.1` contro `1.2.3`) non coincidono: senza una regola
-    dell'autore che li leghi, il confronto resta indeterminato e la voce non entra.
+    Oltre tre componenti da un lato o dall'altro (`1.2.3.1`, pure uguali) non si confrontano:
+    il confronto fedele non c'è e la voce non entra.
     """
     old, new = version_core(left), version_core(right)
     if old is None or new is None:
         return False
     size = max(len(old), len(new))
     return old + (0,) * (size - len(old)) == new + (0,) * (size - len(new))
+
+
+def core_newer(left, right):
+    """True se il nucleo di `left` è più nuovo di quello di `right` (stessa lunghezza prima).
+
+    Niente nucleo da un lato o dall'altro: non si sa, e la risposta è no.
+    """
+    old, new = version_core(left), version_core(right)
+    if old is None or new is None:
+        return False
+    size = max(len(old), len(new))
+    return old + (0,) * (size - len(old)) > new + (0,) * (size - len(new))
 
 
 def asset_name_ok(value):
@@ -348,7 +363,11 @@ def entry_of(app_id, system, row, mac, today, linux=None):
     # The launcher installs only a bundle whose version is the release's own, with or without a consent.
     # A channel behind the release installs its own version instead: the file the check binds, compared
     # by numeric core (build suffixes stay unread). Anything else is refused, never guessed.
+    # A file version ahead of the release is incoherent here (the check refuses it upstream):
+    # with no faithful reading on either side, nothing enters.
     wanted = row.get("file_version") or row["tag"]
+    if row.get("file_version") and core_newer(wanted, row["tag"]):
+        return None, f"la versione del file ({wanted}) è più nuova della release ({row['tag']})"
     if app and not same_core(wanted, app.get("version")):
         if rule == "nessuna" or (rule in CONSENT_RULES and version_core(wanted) is not None):
             return None, f"la versione dentro l'app ({app.get('version')}) non è quella installata ({wanted})"

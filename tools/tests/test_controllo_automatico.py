@@ -147,14 +147,22 @@ class Standard(unittest.TestCase):
         for incoerente in ("ultima", "9.9.9"):
             odd = dict(row, file_version=incoerente)
             self.assertIsNone(tool.entry_of("langflow", "macos/arm64", odd, mac, DAY)[0], incoerente)
-        # Quattro componenti uguali passano, quattro contro tre restano indeterminati: niente voce.
+        # Quattro componenti non si leggono (`parse_package` in Rust ne tiene tre): niente voce,
+        # pure uguali, e pure senza versione del file (il tag oltre tre componenti resta senza versione).
         same4 = dict(row, asset="Langflow_1.2.3.1_aarch64.dmg", file_version="1.2.3.1",
                      url="https://github.com/langflow-ai/langflow/releases/download/v1.2.3.1/Langflow_1.2.3.1_aarch64.dmg")
         app4 = dict(app, version="1.2.3.1")
-        entry4, note4 = tool.entry_of("langflow", "macos/arm64", same4, {"langflow": dict(reading, app=app4)}, DAY)
-        self.assertTrue(entry4, note4)
+        self.assertIsNone(tool.entry_of("langflow", "macos/arm64", same4, {"langflow": dict(reading, app=app4)}, DAY)[0])
         short = dict(reading, app={**app, "version": "1.2.3"})
         self.assertIsNone(tool.entry_of("langflow", "macos/arm64", same4, {"langflow": short}, DAY)[0])
+        tag4 = {k: v for k, v in row.items() if k != "file_version"}
+        tag4 = dict(tag4, tag="v1.2.3.1")
+        app41 = dict(app, version="1.2.3.1")
+        self.assertIsNone(tool.entry_of("langflow", "macos/arm64", tag4, {"langflow": dict(reading, app=app41)}, DAY)[0])
+        # Versione del file più nuova della release: incoerente, niente voce (pure col programma uguale).
+        ahead = dict(row, file_version="1.15.0")
+        appahead = dict(app, version="1.15.0")
+        self.assertIsNone(tool.entry_of("langflow", "macos/arm64", ahead, {"langflow": dict(reading, app=appahead)}, DAY)[0])
 
     def test_il_nome_del_file_puo_avere_spazi_dentro_come_nel_launcher(self):
         # Come `valid_file_name` in Rust: spazi dentro, mai ai bordi, niente `..` ne' nomi da Windows.
@@ -551,6 +559,7 @@ class Valida(unittest.TestCase):
         winget = self.entry(source="winget", kind="SetupExe", url="https://x.example/a.exe")
         self.accepted({**winget, "file_version": "1.13.1,v1.13.1"}, system="windows", arch="x64")
         self.refused({**winget, "file_version": "ultima"}, "versione del file", system="windows", arch="x64")
+        self.refused({**winget, "file_version": "1.2.3.1"}, "versione del file", system="windows", arch="x64")
         self.refused(self.entry(), "senza scheda", app="sconosciuta")
         self.refused(self.entry(), "già provata", verified={"linux": {"x64": ["alpha"]}})
 

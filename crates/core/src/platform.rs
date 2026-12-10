@@ -1218,6 +1218,142 @@ pub fn offered_on(app_id: &str, stems: &[&str], platform: Platform) -> bool {
     recipe_platform_verified(stems, platform) || crate::flathub::supported(app_id, platform)
 }
 
+/// The install variant a card weighs on one system: the file-name shape of the package the
+/// launcher takes there, with the version masked (`CodeNomad-Tauri-linux-x64-*.AppImage`).
+/// Built from the receipts of `linux_lot`, `linux_receipts` and `mac_receipts`: the launcher
+/// itself keeps installing only a file with a receipt for its version, while the card of a newer
+/// release weighs the file of the same variant. The `card_variants` example writes them to
+/// `crates/core/card-variants.json`, which the release watcher reads; a test fails when the file
+/// drifts from the receipts. No entry for an app whose receipts name no single variant: there
+/// the card keeps its interval (#324).
+pub struct CardVariant {
+    pub id: &'static str,
+    /// The card's platform: `"linux"` or `"macos"`.
+    pub system: &'static str,
+    /// The file name starts with this and ends with [`CardVariant::suffix`].
+    pub prefix: String,
+    pub suffix: String,
+    pub kind: PackageKind,
+}
+
+/// Masks the release tag (else the bare version) in every receipt file name: `Some` when every
+/// name carries the same variant, so a newer release's file of that variant is the card's weight.
+fn variant_pattern(pairs: &[(&str, &str)]) -> Option<(String, String)> {
+    let mut pattern: Option<(String, String)> = None;
+    for &(tag, name) in pairs {
+        let bare = tag.trim_start_matches(|c: char| !c.is_ascii_digit());
+        let version =
+            name.find(tag).map(|at| (at, tag)).or_else(|| (!bare.is_empty() && bare != tag).then(|| name.find(bare)).flatten().map(|at| (at, bare)));
+        let (at, used) = version?;
+        let current = (name[..at].to_string(), name[at + used.len()..].to_string());
+        if pattern.as_ref().is_some_and(|found| *found != current) {
+            return None;
+        }
+        pattern = Some(current);
+    }
+    pattern
+}
+
+/// A receipted file a card weighs exactly: the package the launcher installs for that
+/// version on that system, by name and size. The `card_variants` example writes them to
+/// `crates/core/card-variants.json` next to the variants; a test fails when the file drifts.
+pub struct CardExact {
+    pub id: &'static str,
+    /// The card's platform: `"linux"` or `"macos"`.
+    pub system: &'static str,
+    pub tag: String,
+    pub name: String,
+    pub size: u64,
+    pub kind: PackageKind,
+}
+
+/// Every receipted file the cards weigh exactly: the lot's third-party packages on Linux x64,
+/// the reviewed AppImages on Linux x64 and the reviewed disk images on macOS.
+/// Sorted by id, system, tag.
+pub fn card_exact() -> Vec<CardExact> {
+    let mut out = Vec::new();
+    for recipe in crate::linux_lot::RECIPES {
+        for receipt in crate::linux_lot::receipts_of(recipe.id) {
+            out.push(CardExact { id: recipe.id, system: "linux", tag: receipt.tag, name: receipt.name, size: receipt.size, kind: recipe.kind });
+        }
+    }
+    for &(id, repo) in crate::linux_receipts::APPS {
+        for receipt in crate::linux_receipts::RECEIPTS.iter().filter(|receipt| receipt.repo == repo) {
+            out.push(CardExact {
+                id,
+                system: "linux",
+                tag: receipt.tag.to_string(),
+                name: receipt.name.to_string(),
+                size: receipt.size,
+                kind: PackageKind::AppImage,
+            });
+        }
+    }
+    for &(id, repo) in crate::mac_receipts::APPS {
+        for receipt in crate::mac_receipts::RECEIPTS.iter().filter(|receipt| receipt.repo == repo) {
+            out.push(CardExact {
+                id,
+                system: "macos",
+                tag: receipt.tag.to_string(),
+                name: receipt.name.to_string(),
+                size: receipt.size,
+                kind: PackageKind::Dmg,
+            });
+        }
+    }
+    out.sort_by(|a, b| (a.id, a.system, a.tag.as_str()).cmp(&(b.id, b.system, b.tag.as_str())));
+    out
+}
+
+/// Every install variant the cards weigh: the lot's third-party packages on Linux x64, the
+/// reviewed AppImages on Linux x64 and the reviewed disk images on macOS. Sorted by id, system.
+pub fn card_variants() -> Vec<CardVariant> {
+    let mut out = Vec::new();
+    let mut add = |id: &'static str, system: &'static str, kind: PackageKind, pairs: Vec<(&str, &str)>| {
+        if let Some((prefix, suffix)) = variant_pattern(&pairs) {
+            out.push(CardVariant { id, system, prefix, suffix, kind });
+        }
+    };
+    for recipe in crate::linux_lot::RECIPES {
+        let receipts: Vec<_> = crate::linux_lot::receipts_of(recipe.id).collect();
+        let pairs: Vec<(&str, &str)> = receipts.iter().map(|receipt| (receipt.tag.as_str(), receipt.name.as_str())).collect();
+        add(recipe.id, "linux", recipe.kind, pairs);
+    }
+    for &(id, repo) in crate::linux_receipts::APPS {
+        let pairs: Vec<(&str, &str)> =
+            crate::linux_receipts::RECEIPTS.iter().filter(|receipt| receipt.repo == repo).map(|receipt| (receipt.tag, receipt.name)).collect();
+        add(id, "linux", PackageKind::AppImage, pairs);
+    }
+    for &(id, repo) in crate::mac_receipts::APPS {
+        let pairs: Vec<(&str, &str)> =
+            crate::mac_receipts::RECEIPTS.iter().filter(|receipt| receipt.repo == repo).map(|receipt| (receipt.tag, receipt.name)).collect();
+        add(id, "macos", PackageKind::Dmg, pairs);
+    }
+    out.sort_by(|a, b| (a.id, a.system).cmp(&(b.id, b.system)));
+    out
+}
+
+/// The file a card weighs for `release` on `system` (`"linux"`, `"macos"`, `"windows"`):
+/// the receipted file when the release has one, else the single asset of the install variant
+/// when exactly one matches, else `None`, and the card keeps its interval. The release watcher
+/// applies the same rule from `card-variants.json` (#324).
+pub fn card_asset<'a>(release: &'a Release, id: &str, system: &str) -> Option<(&'a Asset, PackageKind)> {
+    if let Some(exact) = card_exact().into_iter().find(|exact| exact.id == id && exact.system == system && exact.tag == release.tag)
+        && let Some(found) = release.assets.iter().find(|asset| asset.name == exact.name && asset.size == exact.size)
+    {
+        return Some((found, exact.kind));
+    }
+    let variant = card_variants().into_iter().find(|variant| variant.id == id && variant.system == system)?;
+    let mut matches = release.assets.iter().filter(|asset| {
+        asset.size > 0
+            && asset.name.len() > variant.prefix.len() + variant.suffix.len()
+            && asset.name.starts_with(variant.prefix.as_str())
+            && asset.name.ends_with(variant.suffix.as_str())
+    });
+    let found = matches.next()?;
+    matches.next().is_none().then_some((found, variant.kind))
+}
+
 const VERIFIED_ON_WINDOWS: Platform = Platform { os: Os::Windows, arch: Arch::X64 };
 const VERIFIED_ON_MAC: Platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
 const VERIFIED_ON_LINUX: Platform = Platform { os: Os::Linux, arch: Arch::X64 };
@@ -3702,5 +3838,102 @@ mod tests {
         for kind in [PackageKind::AppImage, PackageKind::Deb, PackageKind::Rpm, PackageKind::ArchPkg, PackageKind::Flatpak, PackageKind::TarGz] {
             assert_eq!(pick_asset(&arm_only_release, &[EXAMPLE], p_x64, &[kind]), None, "x86_64 must never match an aarch64 asset for {kind:?}");
         }
+    }
+
+    /// The install variants the cards weigh come from the receipts: one entry per app and system
+    /// whose receipts name a single variant, well formed and matching its own receipts (#324).
+    #[test]
+    fn card_variants_come_from_single_variant_receipts() {
+        let variants = card_variants();
+        assert!(!variants.is_empty());
+        let mut seen = std::collections::BTreeSet::new();
+        for variant in &variants {
+            assert!(seen.insert((variant.id, variant.system)), "duplicate card variant");
+            assert!(!variant.suffix.is_empty(), "{} {}", variant.id, variant.system);
+        }
+        let codenomad = variants.iter().find(|variant| variant.id == "codenomad" && variant.system == "linux").expect("codenomad linux");
+        assert_eq!((codenomad.prefix.as_str(), codenomad.suffix.as_str()), ("CodeNomad-Tauri-linux-x64-", ".AppImage"));
+        assert_eq!(codenomad.kind, PackageKind::AppImage);
+    }
+
+    /// The checked-in variants are the receipts' own: the watcher reads the file, so it must not drift (#324).
+    #[test]
+    fn card_variants_file_matches_the_receipts() {
+        let file: serde_json::Value = serde_json::from_str(include_str!("../card-variants.json")).expect("card variants file reads");
+        assert_eq!(file["schema"], serde_json::Value::from(1));
+        let rows: Vec<serde_json::Value> = card_variants()
+            .into_iter()
+            .map(|variant| serde_json::json!({"id": variant.id, "platform": variant.system, "prefix": variant.prefix, "suffix": variant.suffix}))
+            .collect();
+        let filed: Vec<serde_json::Value> = file["variants"]
+            .as_array()
+            .expect("variants array")
+            .iter()
+            .map(|row| serde_json::json!({"id": row["id"], "platform": row["platform"], "prefix": row["prefix"], "suffix": row["suffix"]}))
+            .collect();
+        assert_eq!(filed, rows);
+        let rows: Vec<serde_json::Value> = card_exact()
+            .into_iter()
+            .map(|receipt| serde_json::json!({"id": receipt.id, "platform": receipt.system, "tag": receipt.tag, "name": receipt.name, "size": receipt.size}))
+            .collect();
+        let filed: Vec<serde_json::Value> = file["exact"]
+            .as_array()
+            .expect("exact array")
+            .iter()
+            .map(|row| serde_json::json!({"id": row["id"], "platform": row["platform"], "tag": row["tag"], "name": row["name"], "size": row["size"]}))
+            .collect();
+        assert_eq!(filed, rows);
+    }
+
+    /// A release with a receipt weighs the receipted file even when the variant matches several
+    /// files: Beekeeper Studio v6.3.5 ships x64 and arm64 AppImages of the same shape, and the
+    /// launcher installs the receipted x64 one (#324).
+    #[test]
+    fn card_weighs_the_receipted_file() {
+        let repo = "beekeeper-studio/beekeeper-studio";
+        let tag = "v6.3.5";
+        let sha = "89ddb6e274e04432a33341e7db0e5e81cecef4a387cffd9f32c4a44e6c3c4985";
+        let assets: Vec<Asset> = [("Beekeeper-Studio-6.3.5-arm64.AppImage", 363_233_178), ("Beekeeper-Studio-6.3.5.AppImage", 364_281_356)]
+            .into_iter()
+            .map(|(name, size)| Asset {
+                name: name.into(),
+                size,
+                url: format!("https://github.com/{repo}/releases/download/{tag}/{name}"),
+                sha256: Some(sha.into()),
+            })
+            .collect();
+        let release = Release { tag: tag.into(), version: crate::release::release_tag_version(repo, tag), assets, ..Release::default() };
+        let (asset, kind) = card_asset(&release, "beekeeper-studio", "linux").expect("the receipted x64 AppImage");
+        assert_eq!(asset.name, "Beekeeper-Studio-6.3.5.AppImage");
+        assert_eq!(asset.size, 364_281_356);
+        assert_eq!(kind, PackageKind::AppImage);
+    }
+
+    /// CodeNomad v1.3.0 (ticket #324): three app builds per system plus a server (#299). On Linux
+    /// x64 the card weighs the Tauri AppImage the receipts point at (213.7 MB), not the 58.8 MB
+    /// Rune arm64 minimum; where the launcher takes nothing the choice stays unknown.
+    #[test]
+    fn card_weighs_the_installed_variant_not_the_interval() {
+        let repo = crate::curated::CODENOMAD.repo;
+        let tag = "v1.3.0";
+        let assets: Vec<Asset> = [
+            ("CodeNomad-Electron-linux-x64-1.3.0.deb", 162_418_992),
+            ("CodeNomad-Rune-linux-arm64-1.3.0.AppImage", 58_812_936),
+            ("CodeNomad-Rune-linux-x64-1.3.0.AppImage", 61_467_128),
+            ("CodeNomad-Server-linux-arm64-1.3.0.tar.gz", 25_827_174),
+            ("CodeNomad-Server-linux-x64-1.3.0.tar.gz", 26_710_638),
+            ("CodeNomad-Tauri-linux-x64-1.3.0.AppImage", 213_727_736),
+        ]
+        .into_iter()
+        .map(|(name, size)| Asset { name: name.into(), size, url: format!("https://github.com/{repo}/releases/download/{tag}/{name}"), sha256: None })
+        .collect();
+        let release = Release { tag: tag.into(), version: crate::release::release_tag_version(repo, tag), assets, ..Release::default() };
+        let (asset, kind) = card_asset(&release, "codenomad", "linux").expect("the Tauri AppImage of the receipts");
+        assert_eq!(asset.name, "CodeNomad-Tauri-linux-x64-1.3.0.AppImage");
+        assert_eq!(asset.size, 213_727_736);
+        assert_eq!(kind, PackageKind::AppImage);
+        assert!(card_asset(&release, "codenomad", "macos").is_none());
+        assert!(card_asset(&release, "codenomad", "windows").is_none());
+        assert!(card_asset(&release, "unknown-app", "linux").is_none());
     }
 }

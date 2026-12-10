@@ -1,0 +1,1419 @@
+{
+  "exact": [
+    {
+      "id": "anicraft",
+      "kind": "AppImage",
+      "name": "anicraft-0.2.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 19024376,
+      "tag": "v0.2.1"
+    },
+    {
+      "id": "anicraft",
+      "kind": "AppImage",
+      "name": "anicraft-0.3.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 33978872,
+      "tag": "v0.3.0"
+    },
+    {
+      "id": "anicraft",
+      "kind": "Dmg",
+      "name": "anicraft-0.2.1-macos-universal.dmg",
+      "platform": "macos",
+      "size": 35683097,
+      "tag": "v0.2.1"
+    },
+    {
+      "id": "anicraft",
+      "kind": "Dmg",
+      "name": "anicraft-0.3.0-macos-universal.dmg",
+      "platform": "macos",
+      "size": 68429994,
+      "tag": "v0.3.0"
+    },
+    {
+      "id": "anythingllm",
+      "kind": "AppImage",
+      "name": "AnythingLLMDesktop.AppImage",
+      "platform": "linux",
+      "size": 905441828,
+      "tag": "v1.19.0"
+    },
+    {
+      "id": "anythingllm",
+      "kind": "AppImage",
+      "name": "AnythingLLMDesktop.AppImage",
+      "platform": "linux",
+      "size": 951055817,
+      "tag": "v1.20.0"
+    },
+    {
+      "id": "beekeeper-studio",
+      "kind": "AppImage",
+      "name": "Beekeeper-Studio-6.3.4.AppImage",
+      "platform": "linux",
+      "size": 364281357,
+      "tag": "v6.3.4"
+    },
+    {
+      "id": "beekeeper-studio",
+      "kind": "AppImage",
+      "name": "Beekeeper-Studio-6.3.5.AppImage",
+      "platform": "linux",
+      "size": 364281356,
+      "tag": "v6.3.5"
+    },
+    {
+      "id": "blinko",
+      "kind": "AppImage",
+      "name": "Blinko_1.8.8_amd64.AppImage",
+      "platform": "linux",
+      "size": 100865216,
+      "tag": "1.8.8"
+    },
+    {
+      "id": "blinko",
+      "kind": "AppImage",
+      "name": "Blinko_1.8.9_amd64.AppImage",
+      "platform": "linux",
+      "size": 101377216,
+      "tag": "1.8.9"
+    },
+    {
+      "id": "cadcraft",
+      "kind": "AppImage",
+      "name": "cadcraft-0.20.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 71125496,
+      "tag": "v0.20.1"
+    },
+    {
+      "id": "cadcraft",
+      "kind": "AppImage",
+      "name": "cadcraft-0.21.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 85723640,
+      "tag": "v0.21.0"
+    },
+    {
+      "id": "cadcraft",
+      "kind": "Dmg",
+      "name": "cadcraft-0.20.1-macos-universal.dmg",
+      "platform": "macos",
+      "size": 84807713,
+      "tag": "v0.20.1"
+    },
+    {
+      "id": "cadcraft",
+      "kind": "Dmg",
+      "name": "cadcraft-0.21.0-macos-universal.dmg",
+      "platform": "macos",
+      "size": 109605795,
+      "tag": "v0.21.0"
+    },
+    {
+      "id": "capptivo",
+      "kind": "AppImage",
+      "name": "Capptivo_1.0.3_amd64.AppImage",
+      "platform": "linux",
+      "size": 191093240,
+      "tag": "v1.0.3"
+    },
+    {
+      "id": "capptivo",
+      "kind": "AppImage",
+      "name": "Capptivo_1.0.4_amd64.AppImage",
+      "platform": "linux",
+      "size": 169228792,
+      "tag": "v1.0.4"
+    },
+    {
+      "id": "chainner",
+      "kind": "Deb",
+      "name": "chaiNNer_0.26.0-x64-linux-debian.deb",
+      "platform": "linux",
+      "size": 105398956,
+      "tag": "v0.26.0"
+    },
+    {
+      "id": "chainner",
+      "kind": "Deb",
+      "name": "chaiNNer_0.26.1-x64-linux-debian.deb",
+      "platform": "linux",
+      "size": 105493614,
+      "tag": "v0.26.1"
+    },
+    {
+      "id": "clash-verge-rev",
+      "kind": "Deb",
+      "name": "Clash.Verge_2.5.10_amd64.deb",
+      "platform": "linux",
+      "size": 103408266,
+      "tag": "v2.5.10"
+    },
+    {
+      "id": "clash-verge-rev",
+      "kind": "Deb",
+      "name": "Clash.Verge_2.5.9_amd64.deb",
+      "platform": "linux",
+      "size": 103358910,
+      "tag": "v2.5.9"
+    },
+    {
+      "id": "clypra",
+      "kind": "AppImage",
+      "name": "Clypra_1.9.0_amd64.AppImage",
+      "platform": "linux",
+      "size": 176597496,
+      "tag": "v1.9.0"
+    },
+    {
+      "id": "clypra",
+      "kind": "AppImage",
+      "name": "Clypra_1.9.1_amd64.AppImage",
+      "platform": "linux",
+      "size": 176581112,
+      "tag": "v1.9.1"
+    },
+    {
+      "id": "codenomad",
+      "kind": "AppImage",
+      "name": "CodeNomad-Tauri-linux-x64-1.1.0.AppImage",
+      "platform": "linux",
+      "size": 186120696,
+      "tag": "v1.1.0"
+    },
+    {
+      "id": "codenomad",
+      "kind": "AppImage",
+      "name": "CodeNomad-Tauri-linux-x64-1.2.0.AppImage",
+      "platform": "linux",
+      "size": 229386744,
+      "tag": "v1.2.0"
+    },
+    {
+      "id": "craft-anything",
+      "kind": "AppImage",
+      "name": "craft-anything-0.6.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 65829368,
+      "tag": "v0.6.0"
+    },
+    {
+      "id": "craft-anything",
+      "kind": "AppImage",
+      "name": "craft-anything-0.6.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 66660856,
+      "tag": "v0.6.1"
+    },
+    {
+      "id": "dashbeam",
+      "kind": "AppImage",
+      "name": "DashBeam_0.7.2_amd64.AppImage",
+      "platform": "linux",
+      "size": 96737784,
+      "tag": "v0.7.2"
+    },
+    {
+      "id": "dashbeam",
+      "kind": "AppImage",
+      "name": "DashBeam_0.7.3_amd64.AppImage",
+      "platform": "linux",
+      "size": 97417720,
+      "tag": "v0.7.3"
+    },
+    {
+      "id": "deckcraft",
+      "kind": "AppImage",
+      "name": "deckcraft-0.19.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 100628984,
+      "tag": "v0.19.1"
+    },
+    {
+      "id": "deckcraft",
+      "kind": "AppImage",
+      "name": "deckcraft-0.20.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 104925688,
+      "tag": "v0.20.0"
+    },
+    {
+      "id": "deckcraft",
+      "kind": "Dmg",
+      "name": "deckcraft-0.19.1-macos-universal.dmg",
+      "platform": "macos",
+      "size": 114480941,
+      "tag": "v0.19.1"
+    },
+    {
+      "id": "deckcraft",
+      "kind": "Dmg",
+      "name": "deckcraft-0.20.0-macos-universal.dmg",
+      "platform": "macos",
+      "size": 124264814,
+      "tag": "v0.20.0"
+    },
+    {
+      "id": "deepchat",
+      "kind": "AppImage",
+      "name": "DeepChat-1.1.3-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 408276328,
+      "tag": "v1.1.3"
+    },
+    {
+      "id": "deepchat",
+      "kind": "AppImage",
+      "name": "DeepChat-1.1.4-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 401749554,
+      "tag": "v1.1.4"
+    },
+    {
+      "id": "designcraft",
+      "kind": "AppImage",
+      "name": "designcraft-0.21.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 130423288,
+      "tag": "v0.21.1"
+    },
+    {
+      "id": "designcraft",
+      "kind": "AppImage",
+      "name": "designcraft-0.22.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 130800120,
+      "tag": "v0.22.0"
+    },
+    {
+      "id": "designcraft",
+      "kind": "Dmg",
+      "name": "designcraft-0.21.1-macos-universal.dmg",
+      "platform": "macos",
+      "size": 276940818,
+      "tag": "v0.21.1"
+    },
+    {
+      "id": "designcraft",
+      "kind": "Dmg",
+      "name": "designcraft-0.22.0-macos-universal.dmg",
+      "platform": "macos",
+      "size": 277520533,
+      "tag": "v0.22.0"
+    },
+    {
+      "id": "doop",
+      "kind": "AppImage",
+      "name": "doop_0.15.1_amd64.AppImage",
+      "platform": "linux",
+      "size": 84290040,
+      "tag": "desktop-v0.15.1"
+    },
+    {
+      "id": "doop",
+      "kind": "AppImage",
+      "name": "doop_0.15.2_amd64.AppImage",
+      "platform": "linux",
+      "size": 84302328,
+      "tag": "desktop-v0.15.2"
+    },
+    {
+      "id": "effectcraft",
+      "kind": "AppImage",
+      "name": "effectcraft-0.25.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 82725368,
+      "tag": "v0.25.1"
+    },
+    {
+      "id": "effectcraft",
+      "kind": "AppImage",
+      "name": "effectcraft-0.26.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 93252088,
+      "tag": "v0.26.0"
+    },
+    {
+      "id": "effectcraft",
+      "kind": "Dmg",
+      "name": "effectcraft-0.25.1-macos-universal.dmg",
+      "platform": "macos",
+      "size": 90485479,
+      "tag": "v0.25.1"
+    },
+    {
+      "id": "effectcraft",
+      "kind": "Dmg",
+      "name": "effectcraft-0.26.0-macos-universal.dmg",
+      "platform": "macos",
+      "size": 102578691,
+      "tag": "v0.26.0"
+    },
+    {
+      "id": "esearch",
+      "kind": "AppImage",
+      "name": "eSearch-15.7.1-linux-x64.AppImage",
+      "platform": "linux",
+      "size": 380012185,
+      "tag": "15.7.1"
+    },
+    {
+      "id": "esearch",
+      "kind": "AppImage",
+      "name": "eSearch-15.8.0-linux-x64.AppImage",
+      "platform": "linux",
+      "size": 381275079,
+      "tag": "15.8.0"
+    },
+    {
+      "id": "figcraft",
+      "kind": "AppImage",
+      "name": "figcraft-0.18.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 95820280,
+      "tag": "v0.18.0"
+    },
+    {
+      "id": "figcraft",
+      "kind": "AppImage",
+      "name": "figcraft-0.18.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 95914488,
+      "tag": "v0.18.1"
+    },
+    {
+      "id": "figcraft",
+      "kind": "Dmg",
+      "name": "figcraft-0.18.0-macos-universal.dmg",
+      "platform": "macos",
+      "size": 111451767,
+      "tag": "v0.18.0"
+    },
+    {
+      "id": "figcraft",
+      "kind": "Dmg",
+      "name": "figcraft-0.18.1-macos-universal.dmg",
+      "platform": "macos",
+      "size": 111559702,
+      "tag": "v0.18.1"
+    },
+    {
+      "id": "filmcraft",
+      "kind": "AppImage",
+      "name": "filmcraft-0.20.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 106338808,
+      "tag": "v0.20.1"
+    },
+    {
+      "id": "filmcraft",
+      "kind": "AppImage",
+      "name": "filmcraft-0.21.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 114694648,
+      "tag": "v0.21.0"
+    },
+    {
+      "id": "frpc-desktop",
+      "kind": "Deb",
+      "name": "Frpc-Desktop_2.0.2_amd64.deb",
+      "platform": "linux",
+      "size": 9006454,
+      "tag": "v2.0.2"
+    },
+    {
+      "id": "frpc-desktop",
+      "kind": "Deb",
+      "name": "Frpc-Desktop_2.0.3_amd64.deb",
+      "platform": "linux",
+      "size": 9040896,
+      "tag": "v2.0.3"
+    },
+    {
+      "id": "ganttproject",
+      "kind": "AppImage",
+      "name": "ganttproject-3.3.3330.AppImage",
+      "platform": "linux",
+      "size": 184543736,
+      "tag": "ganttproject-3.3.3330"
+    },
+    {
+      "id": "ganttproject",
+      "kind": "AppImage",
+      "name": "ganttproject-3.4.3400.AppImage",
+      "platform": "linux",
+      "size": 170699256,
+      "tag": "ganttproject-3.4.3400"
+    },
+    {
+      "id": "gridcraft",
+      "kind": "AppImage",
+      "name": "gridcraft-0.19.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 50297336,
+      "tag": "v0.19.1"
+    },
+    {
+      "id": "gridcraft",
+      "kind": "AppImage",
+      "name": "gridcraft-0.20.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 60115448,
+      "tag": "v0.20.0"
+    },
+    {
+      "id": "hula",
+      "kind": "Deb",
+      "name": "HuLa_3.0.8_amd64.deb",
+      "platform": "linux",
+      "size": 38436438,
+      "tag": "v3.0.8"
+    },
+    {
+      "id": "hula",
+      "kind": "Deb",
+      "name": "HuLa_3.0.9_amd64.deb",
+      "platform": "linux",
+      "size": 38428628,
+      "tag": "v3.0.9"
+    },
+    {
+      "id": "kensaku",
+      "kind": "AppImage",
+      "name": "kensaku_1.0.19_amd64.AppImage",
+      "platform": "linux",
+      "size": 103860728,
+      "tag": "v1.0.19"
+    },
+    {
+      "id": "kensaku",
+      "kind": "AppImage",
+      "name": "kensaku_1.0.20_amd64.AppImage",
+      "platform": "linux",
+      "size": 103856632,
+      "tag": "v1.0.20"
+    },
+    {
+      "id": "koboldcpp",
+      "kind": "LinuxExecutable",
+      "name": "koboldcpp-linux-x64-nocuda",
+      "platform": "linux",
+      "size": 110715296,
+      "tag": "v1.125.1"
+    },
+    {
+      "id": "koboldcpp",
+      "kind": "LinuxExecutable",
+      "name": "koboldcpp-linux-x64-nocuda",
+      "platform": "linux",
+      "size": 109352008,
+      "tag": "v1.126.2"
+    },
+    {
+      "id": "koharu",
+      "kind": "AppImage",
+      "name": "Koharu_0.116.3_amd64.AppImage",
+      "platform": "linux",
+      "size": 202131960,
+      "tag": "0.116.3"
+    },
+    {
+      "id": "koharu",
+      "kind": "AppImage",
+      "name": "Koharu_0.117.0_amd64.AppImage",
+      "platform": "linux",
+      "size": 202193400,
+      "tag": "0.117.0"
+    },
+    {
+      "id": "lap",
+      "kind": "AppImage",
+      "name": "Lap_0.4.0_amd64.AppImage",
+      "platform": "linux",
+      "size": 288688632,
+      "tag": "v0.4.0"
+    },
+    {
+      "id": "lap",
+      "kind": "AppImage",
+      "name": "Lap_0.4.1_amd64.AppImage",
+      "platform": "linux",
+      "size": 288700920,
+      "tag": "v0.4.1"
+    },
+    {
+      "id": "lightcraft",
+      "kind": "AppImage",
+      "name": "lightcraft-0.21.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 115673592,
+      "tag": "v0.21.1"
+    },
+    {
+      "id": "lightcraft",
+      "kind": "AppImage",
+      "name": "lightcraft-0.22.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 125008376,
+      "tag": "v0.22.0"
+    },
+    {
+      "id": "lrcget",
+      "kind": "AppImage",
+      "name": "lrcget_2.2.1_amd64.AppImage",
+      "platform": "linux",
+      "size": 148118008,
+      "tag": "2.2.1"
+    },
+    {
+      "id": "lrcget",
+      "kind": "AppImage",
+      "name": "lrcget_2.2.2_amd64.AppImage",
+      "platform": "linux",
+      "size": 148130296,
+      "tag": "2.2.2"
+    },
+    {
+      "id": "mailcraft",
+      "kind": "AppImage",
+      "name": "mailcraft-0.14.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 37480952,
+      "tag": "v0.14.0"
+    },
+    {
+      "id": "mailcraft",
+      "kind": "AppImage",
+      "name": "mailcraft-0.15.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 38500856,
+      "tag": "v0.15.0"
+    },
+    {
+      "id": "mattermost",
+      "kind": "Deb",
+      "name": "mattermost-desktop_6.4.0-1_amd64.deb",
+      "platform": "linux",
+      "size": 106859748,
+      "tag": "v6.4.0"
+    },
+    {
+      "id": "mattermost",
+      "kind": "Deb",
+      "name": "mattermost-desktop_6.4.1-1_amd64.deb",
+      "platform": "linux",
+      "size": 107154220,
+      "tag": "v6.4.1"
+    },
+    {
+      "id": "mimi",
+      "kind": "AppImage",
+      "name": "mimi_1.7.15_amd64.AppImage",
+      "platform": "linux",
+      "size": 85412344,
+      "tag": "v1.7.15"
+    },
+    {
+      "id": "mimi",
+      "kind": "AppImage",
+      "name": "mimi_1.7.16_amd64.AppImage",
+      "platform": "linux",
+      "size": 85883384,
+      "tag": "v1.7.16"
+    },
+    {
+      "id": "opendeck",
+      "kind": "Deb",
+      "name": "opendeck_2.14.2_amd64.deb",
+      "platform": "linux",
+      "size": 39682718,
+      "tag": "v2.14.2"
+    },
+    {
+      "id": "opendeck",
+      "kind": "Deb",
+      "name": "opendeck_2.14.3_amd64.deb",
+      "platform": "linux",
+      "size": 39526008,
+      "tag": "v2.14.3"
+    },
+    {
+      "id": "pdfcraft",
+      "kind": "AppImage",
+      "name": "pdfcraft-0.21.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 115087864,
+      "tag": "v0.21.1"
+    },
+    {
+      "id": "pdfcraft",
+      "kind": "AppImage",
+      "name": "pdfcraft-0.22.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 123992568,
+      "tag": "v0.22.0"
+    },
+    {
+      "id": "pdfcraft",
+      "kind": "Dmg",
+      "name": "pdfcraft-0.21.1-macos-universal.dmg",
+      "platform": "macos",
+      "size": 135468910,
+      "tag": "v0.21.1"
+    },
+    {
+      "id": "pdfcraft",
+      "kind": "Dmg",
+      "name": "pdfcraft-0.22.0-macos-universal.dmg",
+      "platform": "macos",
+      "size": 145835486,
+      "tag": "v0.22.0"
+    },
+    {
+      "id": "pdfsam-basic",
+      "kind": "Deb",
+      "name": "pdfsam-basic_6.0.10-1_amd64.deb",
+      "platform": "linux",
+      "size": 99564780,
+      "tag": "v6.0.10"
+    },
+    {
+      "id": "pdfsam-basic",
+      "kind": "Deb",
+      "name": "pdfsam-basic_6.0.11-1_amd64.deb",
+      "platform": "linux",
+      "size": 99754854,
+      "tag": "v6.0.11"
+    },
+    {
+      "id": "photocraft",
+      "kind": "AppImage",
+      "name": "photocraft-0.23.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 132078072,
+      "tag": "v0.23.0"
+    },
+    {
+      "id": "photocraft",
+      "kind": "AppImage",
+      "name": "photocraft-0.23.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 132164088,
+      "tag": "v0.23.1"
+    },
+    {
+      "id": "photocraft",
+      "kind": "Dmg",
+      "name": "photocraft-0.23.0-macos-universal.dmg",
+      "platform": "macos",
+      "size": 274134041,
+      "tag": "v0.23.0"
+    },
+    {
+      "id": "photocraft",
+      "kind": "Dmg",
+      "name": "photocraft-0.23.1-macos-universal.dmg",
+      "platform": "macos",
+      "size": 274188048,
+      "tag": "v0.23.1"
+    },
+    {
+      "id": "readany",
+      "kind": "AppImage",
+      "name": "ReadAny_1.3.6_amd64.AppImage",
+      "platform": "linux",
+      "size": 100186616,
+      "tag": "v1.3.6"
+    },
+    {
+      "id": "readany",
+      "kind": "AppImage",
+      "name": "ReadAny_1.3.7_amd64.AppImage",
+      "platform": "linux",
+      "size": 101374456,
+      "tag": "v1.3.7"
+    },
+    {
+      "id": "rescuezilla",
+      "kind": "Deb",
+      "name": "rescuezilla_2.6.1-1_all.deb",
+      "platform": "linux",
+      "size": 544874,
+      "tag": "2.6.1"
+    },
+    {
+      "id": "rescuezilla",
+      "kind": "Deb",
+      "name": "rescuezilla_2.6.2-1_all.deb",
+      "platform": "linux",
+      "size": 571846,
+      "tag": "2.6.2"
+    },
+    {
+      "id": "rocketchat",
+      "kind": "Deb",
+      "name": "rocketchat-4.19.3-linux-amd64.deb",
+      "platform": "linux",
+      "size": 98373952,
+      "tag": "4.19.3"
+    },
+    {
+      "id": "rocketchat",
+      "kind": "Deb",
+      "name": "rocketchat-4.19.4-linux-amd64.deb",
+      "platform": "linux",
+      "size": 98392656,
+      "tag": "4.19.4"
+    },
+    {
+      "id": "solidcraft",
+      "kind": "AppImage",
+      "name": "solidcraft-0.51.2-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 215984632,
+      "tag": "v0.51.2"
+    },
+    {
+      "id": "solidcraft",
+      "kind": "AppImage",
+      "name": "solidcraft-0.52.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 226462200,
+      "tag": "v0.52.0"
+    },
+    {
+      "id": "solomd",
+      "kind": "Deb",
+      "name": "SoloMD_5.4.6_amd64.deb",
+      "platform": "linux",
+      "size": 17418730,
+      "tag": "v5.4.6"
+    },
+    {
+      "id": "solomd",
+      "kind": "Deb",
+      "name": "SoloMD_5.4.7_amd64.deb",
+      "platform": "linux",
+      "size": 17447216,
+      "tag": "v5.4.7"
+    },
+    {
+      "id": "sonic-visualiser",
+      "kind": "Deb",
+      "name": "sonic-visualiser_5.2_amd64.deb",
+      "platform": "linux",
+      "size": 4978208,
+      "tag": "sv_v5.2"
+    },
+    {
+      "id": "sonic-visualiser",
+      "kind": "Deb",
+      "name": "sonic-visualiser_5.2.1_amd64.deb",
+      "platform": "linux",
+      "size": 4975082,
+      "tag": "sv_v5.2.1"
+    },
+    {
+      "id": "soundcraft",
+      "kind": "AppImage",
+      "name": "soundcraft-0.20.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 20916728,
+      "tag": "v0.20.1"
+    },
+    {
+      "id": "soundcraft",
+      "kind": "AppImage",
+      "name": "soundcraft-0.21.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 27711992,
+      "tag": "v0.21.0"
+    },
+    {
+      "id": "texturecraft",
+      "kind": "AppImage",
+      "name": "texturecraft-0.6.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 41224696,
+      "tag": "v0.6.0"
+    },
+    {
+      "id": "texturecraft",
+      "kind": "AppImage",
+      "name": "texturecraft-0.6.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 41236984,
+      "tag": "v0.6.1"
+    },
+    {
+      "id": "texturecraft",
+      "kind": "Dmg",
+      "name": "texturecraft-0.6.0-macos-universal.dmg",
+      "platform": "macos",
+      "size": 64983981,
+      "tag": "v0.6.0"
+    },
+    {
+      "id": "texturecraft",
+      "kind": "Dmg",
+      "name": "texturecraft-0.6.1-macos-universal.dmg",
+      "platform": "macos",
+      "size": 65066767,
+      "tag": "v0.6.1"
+    },
+    {
+      "id": "ueli",
+      "kind": "AppImage",
+      "name": "Ueli-9.29.1.AppImage",
+      "platform": "linux",
+      "size": 217256937,
+      "tag": "v9.29.1"
+    },
+    {
+      "id": "ueli",
+      "kind": "AppImage",
+      "name": "Ueli-9.29.2.AppImage",
+      "platform": "linux",
+      "size": 219115309,
+      "tag": "v9.29.2"
+    },
+    {
+      "id": "vectorcraft",
+      "kind": "AppImage",
+      "name": "vectorcraft-0.24.0-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 147462648,
+      "tag": "v0.24.0"
+    },
+    {
+      "id": "vectorcraft",
+      "kind": "AppImage",
+      "name": "vectorcraft-0.24.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 148195832,
+      "tag": "v0.24.1"
+    },
+    {
+      "id": "vectorcraft",
+      "kind": "Dmg",
+      "name": "vectorcraft-0.24.0-macos-universal.dmg",
+      "platform": "macos",
+      "size": 177522295,
+      "tag": "v0.24.0"
+    },
+    {
+      "id": "vectorcraft",
+      "kind": "Dmg",
+      "name": "vectorcraft-0.24.1-macos-universal.dmg",
+      "platform": "macos",
+      "size": 178405039,
+      "tag": "v0.24.1"
+    },
+    {
+      "id": "vibe-transcribe",
+      "kind": "Deb",
+      "name": "vibe_3.3.5_amd64.deb",
+      "platform": "linux",
+      "size": 35838562,
+      "tag": "v3.3.5"
+    },
+    {
+      "id": "vibe-transcribe",
+      "kind": "Deb",
+      "name": "vibe_3.3.8_amd64.deb",
+      "platform": "linux",
+      "size": 35774670,
+      "tag": "v3.3.8"
+    },
+    {
+      "id": "wasabi-wallet",
+      "kind": "AppImage",
+      "name": "Wasabi-2.8.4.AppImage",
+      "platform": "linux",
+      "size": 80587256,
+      "tag": "v2.8.4"
+    },
+    {
+      "id": "wasabi-wallet",
+      "kind": "AppImage",
+      "name": "Wasabi-2.8.5.AppImage",
+      "platform": "linux",
+      "size": 80583160,
+      "tag": "v2.8.5"
+    },
+    {
+      "id": "wordcraft",
+      "kind": "AppImage",
+      "name": "wordcraft-0.18.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 112032248,
+      "tag": "v0.18.1"
+    },
+    {
+      "id": "wordcraft",
+      "kind": "AppImage",
+      "name": "wordcraft-0.19.1-linux-x86_64.AppImage",
+      "platform": "linux",
+      "size": 122628600,
+      "tag": "v0.19.1"
+    },
+    {
+      "id": "wordcraft",
+      "kind": "Dmg",
+      "name": "wordcraft-0.18.1-macos-universal.dmg",
+      "platform": "macos",
+      "size": 132189627,
+      "tag": "v0.18.1"
+    },
+    {
+      "id": "wordcraft",
+      "kind": "Dmg",
+      "name": "wordcraft-0.19.1-macos-universal.dmg",
+      "platform": "macos",
+      "size": 144499906,
+      "tag": "v0.19.1"
+    },
+    {
+      "id": "zeal",
+      "kind": "AppImage",
+      "name": "Zeal-0.9.1-x86_64.AppImage",
+      "platform": "linux",
+      "size": 135678456,
+      "tag": "v0.9.1"
+    },
+    {
+      "id": "zeal",
+      "kind": "AppImage",
+      "name": "Zeal-0.9.2-x86_64.AppImage",
+      "platform": "linux",
+      "size": 134593016,
+      "tag": "v0.9.2"
+    }
+  ],
+  "schema": 1,
+  "variants": [
+    {
+      "id": "anicraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "anicraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "anicraft",
+      "kind": "Dmg",
+      "platform": "macos",
+      "prefix": "anicraft-",
+      "suffix": "-macos-universal.dmg"
+    },
+    {
+      "id": "beekeeper-studio",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "Beekeeper-Studio-",
+      "suffix": ".AppImage"
+    },
+    {
+      "id": "blinko",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "Blinko_",
+      "suffix": "_amd64.AppImage"
+    },
+    {
+      "id": "cadcraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "cadcraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "cadcraft",
+      "kind": "Dmg",
+      "platform": "macos",
+      "prefix": "cadcraft-",
+      "suffix": "-macos-universal.dmg"
+    },
+    {
+      "id": "capptivo",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "Capptivo_",
+      "suffix": "_amd64.AppImage"
+    },
+    {
+      "id": "chainner",
+      "kind": "Deb",
+      "platform": "linux",
+      "prefix": "chaiNNer_",
+      "suffix": "-x64-linux-debian.deb"
+    },
+    {
+      "id": "clash-verge-rev",
+      "kind": "Deb",
+      "platform": "linux",
+      "prefix": "Clash.Verge_",
+      "suffix": "_amd64.deb"
+    },
+    {
+      "id": "clypra",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "Clypra_",
+      "suffix": "_amd64.AppImage"
+    },
+    {
+      "id": "codenomad",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "CodeNomad-Tauri-linux-x64-",
+      "suffix": ".AppImage"
+    },
+    {
+      "id": "craft-anything",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "craft-anything-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "dashbeam",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "DashBeam_",
+      "suffix": "_amd64.AppImage"
+    },
+    {
+      "id": "deckcraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "deckcraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "deckcraft",
+      "kind": "Dmg",
+      "platform": "macos",
+      "prefix": "deckcraft-",
+      "suffix": "-macos-universal.dmg"
+    },
+    {
+      "id": "deepchat",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "DeepChat-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "designcraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "designcraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "designcraft",
+      "kind": "Dmg",
+      "platform": "macos",
+      "prefix": "designcraft-",
+      "suffix": "-macos-universal.dmg"
+    },
+    {
+      "id": "doop",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "doop_",
+      "suffix": "_amd64.AppImage"
+    },
+    {
+      "id": "effectcraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "effectcraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "effectcraft",
+      "kind": "Dmg",
+      "platform": "macos",
+      "prefix": "effectcraft-",
+      "suffix": "-macos-universal.dmg"
+    },
+    {
+      "id": "esearch",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "eSearch-",
+      "suffix": "-linux-x64.AppImage"
+    },
+    {
+      "id": "figcraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "figcraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "figcraft",
+      "kind": "Dmg",
+      "platform": "macos",
+      "prefix": "figcraft-",
+      "suffix": "-macos-universal.dmg"
+    },
+    {
+      "id": "filmcraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "filmcraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "frpc-desktop",
+      "kind": "Deb",
+      "platform": "linux",
+      "prefix": "Frpc-Desktop_",
+      "suffix": "_amd64.deb"
+    },
+    {
+      "id": "ganttproject",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "",
+      "suffix": ".AppImage"
+    },
+    {
+      "id": "gridcraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "gridcraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "hula",
+      "kind": "Deb",
+      "platform": "linux",
+      "prefix": "HuLa_",
+      "suffix": "_amd64.deb"
+    },
+    {
+      "id": "kensaku",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "kensaku_",
+      "suffix": "_amd64.AppImage"
+    },
+    {
+      "id": "koharu",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "Koharu_",
+      "suffix": "_amd64.AppImage"
+    },
+    {
+      "id": "lap",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "Lap_",
+      "suffix": "_amd64.AppImage"
+    },
+    {
+      "id": "lightcraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "lightcraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "lrcget",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "lrcget_",
+      "suffix": "_amd64.AppImage"
+    },
+    {
+      "id": "mailcraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "mailcraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "mattermost",
+      "kind": "Deb",
+      "platform": "linux",
+      "prefix": "mattermost-desktop_",
+      "suffix": "-1_amd64.deb"
+    },
+    {
+      "id": "mimi",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "mimi_",
+      "suffix": "_amd64.AppImage"
+    },
+    {
+      "id": "opendeck",
+      "kind": "Deb",
+      "platform": "linux",
+      "prefix": "opendeck_",
+      "suffix": "_amd64.deb"
+    },
+    {
+      "id": "pdfcraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "pdfcraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "pdfcraft",
+      "kind": "Dmg",
+      "platform": "macos",
+      "prefix": "pdfcraft-",
+      "suffix": "-macos-universal.dmg"
+    },
+    {
+      "id": "pdfsam-basic",
+      "kind": "Deb",
+      "platform": "linux",
+      "prefix": "pdfsam-basic_",
+      "suffix": "-1_amd64.deb"
+    },
+    {
+      "id": "photocraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "photocraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "photocraft",
+      "kind": "Dmg",
+      "platform": "macos",
+      "prefix": "photocraft-",
+      "suffix": "-macos-universal.dmg"
+    },
+    {
+      "id": "readany",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "ReadAny_",
+      "suffix": "_amd64.AppImage"
+    },
+    {
+      "id": "rescuezilla",
+      "kind": "Deb",
+      "platform": "linux",
+      "prefix": "rescuezilla_",
+      "suffix": "-1_all.deb"
+    },
+    {
+      "id": "rocketchat",
+      "kind": "Deb",
+      "platform": "linux",
+      "prefix": "rocketchat-",
+      "suffix": "-linux-amd64.deb"
+    },
+    {
+      "id": "solidcraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "solidcraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "solomd",
+      "kind": "Deb",
+      "platform": "linux",
+      "prefix": "SoloMD_",
+      "suffix": "_amd64.deb"
+    },
+    {
+      "id": "sonic-visualiser",
+      "kind": "Deb",
+      "platform": "linux",
+      "prefix": "sonic-visualiser_",
+      "suffix": "_amd64.deb"
+    },
+    {
+      "id": "soundcraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "soundcraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "texturecraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "texturecraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "texturecraft",
+      "kind": "Dmg",
+      "platform": "macos",
+      "prefix": "texturecraft-",
+      "suffix": "-macos-universal.dmg"
+    },
+    {
+      "id": "ueli",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "Ueli-",
+      "suffix": ".AppImage"
+    },
+    {
+      "id": "vectorcraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "vectorcraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "vectorcraft",
+      "kind": "Dmg",
+      "platform": "macos",
+      "prefix": "vectorcraft-",
+      "suffix": "-macos-universal.dmg"
+    },
+    {
+      "id": "vibe-transcribe",
+      "kind": "Deb",
+      "platform": "linux",
+      "prefix": "vibe_",
+      "suffix": "_amd64.deb"
+    },
+    {
+      "id": "wasabi-wallet",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "Wasabi-",
+      "suffix": ".AppImage"
+    },
+    {
+      "id": "wordcraft",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "wordcraft-",
+      "suffix": "-linux-x86_64.AppImage"
+    },
+    {
+      "id": "wordcraft",
+      "kind": "Dmg",
+      "platform": "macos",
+      "prefix": "wordcraft-",
+      "suffix": "-macos-universal.dmg"
+    },
+    {
+      "id": "zeal",
+      "kind": "AppImage",
+      "platform": "linux",
+      "prefix": "Zeal-",
+      "suffix": "-x86_64.AppImage"
+    }
+  ]
+}

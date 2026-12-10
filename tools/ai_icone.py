@@ -215,6 +215,9 @@ def acquire(cache, pause, accept_avatar_change=False):
     SOURCES.json. When they differ, the id is returned and the registered icon
     is left in place until the change is accepted with ``accept_avatar_change``;
     the cache record is not stored, so the next run checks the avatar again.
+    When no download succeeds, the registered icon is kept instead of degrading
+    to generated initials. SOURCES.json is rewritten once at the end, so an
+    interrupted run leaves the full baseline for the resume to compare against.
     """
     cache.mkdir(parents=True, exist_ok=True)
     ASSETS.mkdir(parents=True, exist_ok=True)
@@ -267,6 +270,18 @@ def acquire(cache, pause, accept_avatar_change=False):
                               license='MIT OR Apache-2.0', license_note='Original script and letter forms by ShiftAnything contributors.',
                               fallback_reason='No usable repository logo or GitHub owner avatar after one attempt per source.')
             previous = registered.get(entry['id'])
+            if ('source_sha256' not in record and previous is not None
+                    and previous.get('kind') in ('repository-logo', 'owner-avatar')):
+                record['attempts'].append({'url': entry['repo'], 'purpose': 'icon review',
+                                           'error': 'No usable download; kept the registered icon.'})
+                record.update(kind=previous['kind'], source=previous['source'],
+                              source_sha256=previous.get('source_sha256'), file=previous['file'],
+                              sha256=previous['sha256'], bytes=previous['bytes'], size=previous['size'],
+                              license=previous.get('license'), license_note=previous.get('license_note'))
+                record.pop('fallback_reason', None)
+                records.append(record)
+                print(f'{index + 1}/{len(entries)} {record["id"]}: kept registered icon after download error', flush=True)
+                continue
             if (record.get('kind') == 'owner-avatar' and previous is not None
                     and previous.get('kind') == 'owner-avatar'
                     and previous.get('source_sha256') != record.get('source_sha256')):
@@ -282,7 +297,6 @@ def acquire(cache, pause, accept_avatar_change=False):
                                   sha256=previous['sha256'], bytes=previous['bytes'], size=previous['size'])
                     records.append(record)
                     print(f'{index + 1}/{len(entries)} {record["id"]}: owner-avatar change held for review', flush=True)
-                    MANIFEST.write_text(json.dumps({'format': 1, 'total_bytes': sum(r['bytes'] for r in records), 'icons': records}, indent=2, ensure_ascii=False) + '\n')
                     continue
             filename = f'{entry["id"]}.png'
             (ASSETS / filename).write_bytes(data)
@@ -291,7 +305,7 @@ def acquire(cache, pause, accept_avatar_change=False):
             record_file.write_text(json.dumps(record, indent=2, ensure_ascii=False) + '\n')
         records.append(record)
         print(f'{index + 1}/{len(entries)} {record["id"]}: {record["kind"]}', flush=True)
-        MANIFEST.write_text(json.dumps({'format': 1, 'total_bytes': sum(r['bytes'] for r in records), 'icons': records}, indent=2, ensure_ascii=False) + '\n')
+    MANIFEST.write_text(json.dumps({'format': 1, 'total_bytes': sum(r['bytes'] for r in records), 'icons': records}, indent=2, ensure_ascii=False) + '\n')
     return changed
 
 

@@ -90,8 +90,13 @@ class IconeAI(unittest.TestCase):
         self.assertEqual(hashlib.sha256(first).digest(), hashlib.sha256(ai_icone.initials('Example')).digest())
         self.assertNotEqual(first, ai_icone.initials('Other'))
 
-    def _finto_acquire(self, work, registrato, scaricato):
-        """Una voce di catalogo, un manifest registrato e un download finto (#338)."""
+    def _finto_acquire(self, work, coppie, errore_avatar=None, solleva=None):
+        """Voci di catalogo, manifest registrato e download finto (#338).
+
+        coppie: [(colore registrato, colore scaricato)] per voce, con
+        proprietari distinti; errore_avatar: fallimento del download avatar;
+        solleva: {frammento di URL: eccezione} per interrompere la prova a metà.
+        """
         from PIL import Image
 
         def raster(colore):
@@ -99,41 +104,57 @@ class IconeAI(unittest.TestCase):
             Image.new('RGBA', (100, 40), colore).save(liquido, 'PNG')
             return liquido.getvalue()
 
-        grezzo_registrato = raster(registrato)
-        grezzo_scaricato = raster(scaricato)
+        controllo = {'errore_avatar': errore_avatar, 'solleva': dict(solleva or {})}
         radice = Path(work) / 'radice'
         (radice / 'crates' / 'core').mkdir(parents=True)
-        voce = {'id': 'ai-test--demo', 'name': 'Demo', 'author': 'proprietario',
-                'repo': 'https://github.com/testowner/testrepo',
-                'license': {'spdx': 'MIT', 'declared': True}}
-        (radice / 'crates' / 'core' / 'ai.json').write_text(json.dumps({'entries': [voce]}))
+        voci, registrati = [], []
+        for indice, (registrato, scaricato) in enumerate(coppie):
+            proprietario = f'testowner-{indice}'
+            voci.append({'id': 'ai-test--demo' if indice == 0 else f'ai-test--demo-{indice + 1}',
+                         'name': 'Demo', 'author': 'proprietario',
+                         'repo': f'https://github.com/{proprietario}/testrepo',
+                         'license': {'spdx': 'MIT', 'declared': True}})
+            registrati.append((raster(registrato), raster(scaricato)))
+        (radice / 'crates' / 'core' / 'ai.json').write_text(json.dumps({'entries': voci}))
         icone = Path(work) / 'icone'
         icone.mkdir()
         manifest = icone / 'SOURCES.json'
-        avatar = 'https://github.com/testowner.png'
-        icona = icone / (voce['id'] + '.png')
-        icona.write_bytes(ai_icone.normalize(grezzo_registrato))
-        scheda = {'id': voce['id'], 'title': voce['name'], 'author': 'proprietario',
-                  'repo': voce['repo'], 'retrieved_at': '2026-01-01T00:00:00+00:00',
-                  'attempts': [{'url': voce['repo'], 'purpose': 'README image metadata', 'error': 'HTTP 404'},
-                               {'url': avatar, 'purpose': 'owner-avatar', 'error': None}],
-                  'license': None, 'license_note': 'Image licence not declared.',
-                  'use': 'test', 'commit': None, 'logo_discovery': 'none',
-                  'project_license': voce['license'], 'kind': 'owner-avatar', 'source': avatar,
-                  'source_sha256': ai_icone.digest(grezzo_registrato),
-                  'file': f'assets/ai-icons/{voce["id"]}.png',
-                  'sha256': ai_icone.digest(icona.read_bytes()),
-                  'bytes': len(icona.read_bytes()), 'size': [64, 64], 'transform': 'test'}
+        pagine = {voce['repo'] for voce in voci}
+        avatar = {f'https://github.com/testowner-{indice}.png': registrati[indice][1] for indice in range(len(voci))}
+        schede, file_icone, grezzi = [], [], []
+        for indice, voce in enumerate(voci):
+            avatar_url = f'https://github.com/testowner-{indice}.png'
+            grezzo_registrato = registrati[indice][0]
+            grezzi.append(registrati[indice][1])
+            icona = icone / (voce['id'] + '.png')
+            icona.write_bytes(ai_icone.normalize(grezzo_registrato))
+            file_icone.append(icona)
+            schede.append({'id': voce['id'], 'title': voce['name'], 'author': 'proprietario',
+                           'repo': voce['repo'], 'retrieved_at': '2026-01-01T00:00:00+00:00',
+                           'attempts': [{'url': voce['repo'], 'purpose': 'README image metadata', 'error': 'HTTP 404'},
+                                        {'url': avatar_url, 'purpose': 'owner-avatar', 'error': None}],
+                           'license': None, 'license_note': 'Image licence not declared.',
+                           'use': 'test', 'commit': None, 'logo_discovery': 'none',
+                           'project_license': voce['license'], 'kind': 'owner-avatar', 'source': avatar_url,
+                           'source_sha256': ai_icone.digest(grezzo_registrato),
+                           'file': f'assets/ai-icons/{voce["id"]}.png',
+                           'sha256': ai_icone.digest(icona.read_bytes()),
+                           'bytes': len(icona.read_bytes()), 'size': [64, 64], 'transform': 'test'})
 
         def finta_richiesta(url, pausa):
-            if url == voce['repo']:
+            for frammento, eccezione in controllo['solleva'].items():
+                if frammento in url:
+                    raise eccezione
+            if url in pagine:
                 return None, 'HTTP 404'
-            if url == avatar:
-                return grezzo_scaricato, None
+            if controllo['errore_avatar'] is not None and url in avatar:
+                return None, controllo['errore_avatar']
+            if url in avatar:
+                return avatar[url], None
             raise AssertionError(f'richiesta imprevista: {url}')
 
-        manifest.write_text(json.dumps({'format': 1, 'total_bytes': scheda['bytes'], 'icons': [scheda]}))
-        return radice, icone, manifest, voce, icona, grezzo_scaricato, finta_richiesta
+        manifest.write_text(json.dumps({'format': 1, 'total_bytes': sum(s['bytes'] for s in schede), 'icons': schede}))
+        return radice, icone, manifest, voci, file_icone, grezzi, finta_richiesta, controllo
 
     def _esegui_acquire(self, radice, icone, manifest, finta_richiesta, lavoro, accetta=False):
         cache = Path(lavoro) / 'cache'
@@ -145,37 +166,67 @@ class IconeAI(unittest.TestCase):
     @unittest.skipUnless(HAS_PILLOW, NEEDS_PILLOW)
     def test_avatar_uguale_nulla_cambia(self):
         with tempfile.TemporaryDirectory() as lavoro:
-            radice, icone, manifest, voce, icona, _, finta = self._finto_acquire(lavoro, '#3279cb', '#3279cb')
-            prima = icona.read_bytes()
+            radice, icone, manifest, voci, file_icone, _, finta, _ = self._finto_acquire(lavoro, [('#3279cb', '#3279cb')])
+            prima = file_icone[0].read_bytes()
             cambiati, _ = self._esegui_acquire(radice, icone, manifest, finta, lavoro)
             self.assertEqual(cambiati, [])
-            self.assertEqual(icona.read_bytes(), prima)
+            self.assertEqual(file_icone[0].read_bytes(), prima)
 
     @unittest.skipUnless(HAS_PILLOW, NEEDS_PILLOW)
     def test_avatar_diverso_segnalato_e_icona_invariata(self):
         with tempfile.TemporaryDirectory() as lavoro:
-            radice, icone, manifest, voce, icona, grezzo, finta = self._finto_acquire(lavoro, '#3279cb', '#cb3279')
-            prima = icona.read_bytes()
+            radice, icone, manifest, voci, file_icone, grezzi, finta, _ = self._finto_acquire(lavoro, [('#3279cb', '#cb3279')])
+            prima = file_icone[0].read_bytes()
             scheda_prima = json.loads(manifest.read_text())['icons'][0]['sha256']
             cambiati, cache = self._esegui_acquire(radice, icone, manifest, finta, lavoro)
-            self.assertEqual(cambiati, [voce['id']])
-            self.assertEqual(icona.read_bytes(), prima)
+            self.assertEqual(cambiati, [voci[0]['id']])
+            self.assertEqual(file_icone[0].read_bytes(), prima)
             scheda = json.loads(manifest.read_text())['icons'][0]
             self.assertEqual(scheda['sha256'], scheda_prima)
-            self.assertEqual(scheda['avatar_change_held']['source_sha256'], ai_icone.digest(grezzo))
-            self.assertFalse((cache / (voce['id'] + '.json')).exists())
+            self.assertEqual(scheda['avatar_change_held']['source_sha256'], ai_icone.digest(grezzi[0]))
+            self.assertFalse((cache / (voci[0]['id'] + '.json')).exists())
 
     @unittest.skipUnless(HAS_PILLOW, NEEDS_PILLOW)
     def test_avatar_diverso_con_opzione_esplicita_aggiornata(self):
         with tempfile.TemporaryDirectory() as lavoro:
-            radice, icone, manifest, voce, icona, grezzo, finta = self._finto_acquire(lavoro, '#3279cb', '#cb3279')
-            prima = icona.read_bytes()
+            radice, icone, manifest, voci, file_icone, grezzi, finta, _ = self._finto_acquire(lavoro, [('#3279cb', '#cb3279')])
+            prima = file_icone[0].read_bytes()
             cambiati, _ = self._esegui_acquire(radice, icone, manifest, finta, lavoro, accetta=True)
-            self.assertEqual(cambiati, [voce['id']])
-            self.assertNotEqual(icona.read_bytes(), prima)
-            self.assertEqual(icona.read_bytes(), ai_icone.normalize(grezzo))
+            self.assertEqual(cambiati, [voci[0]['id']])
+            self.assertNotEqual(file_icone[0].read_bytes(), prima)
+            self.assertEqual(file_icone[0].read_bytes(), ai_icone.normalize(grezzi[0]))
             scheda = json.loads(manifest.read_text())['icons'][0]
-            self.assertEqual(scheda['source_sha256'], ai_icone.digest(grezzo))
+            self.assertEqual(scheda['source_sha256'], ai_icone.digest(grezzi[0]))
+
+    @unittest.skipUnless(HAS_PILLOW, NEEDS_PILLOW)
+    def test_errore_download_conserva_icona_fissata(self):
+        with tempfile.TemporaryDirectory() as lavoro:
+            radice, icone, manifest, voci, file_icone, _, finta, _ = self._finto_acquire(
+                lavoro, [('#3279cb', '#cb3279')], errore_avatar='TimeoutError')
+            prima = file_icone[0].read_bytes()
+            scheda_prima = json.loads(manifest.read_text())['icons'][0]['sha256']
+            cambiati, cache = self._esegui_acquire(radice, icone, manifest, finta, lavoro)
+            self.assertEqual(cambiati, [])
+            self.assertEqual(file_icone[0].read_bytes(), prima)
+            scheda = json.loads(manifest.read_text())['icons'][0]
+            self.assertEqual(scheda['sha256'], scheda_prima)
+            self.assertFalse((cache / (voci[0]['id'] + '.json')).exists())
+
+    @unittest.skipUnless(HAS_PILLOW, NEEDS_PILLOW)
+    def test_interruzione_non_perde_il_confronto_alla_ripresa(self):
+        with tempfile.TemporaryDirectory() as lavoro:
+            coppie = [('#3279cb', '#3279cb'), ('#2279cb', '#cb2279')]
+            radice, icone, manifest, voci, file_icone, _, finta, controllo = self._finto_acquire(lavoro, coppie)
+            manifest_prima = manifest.read_text()
+            prima_seconda = file_icone[1].read_bytes()
+            controllo['solleva'] = {'testowner-1': RuntimeError('interruzione')}
+            with self.assertRaises(RuntimeError):
+                self._esegui_acquire(radice, icone, manifest, finta, lavoro)
+            self.assertEqual(manifest.read_text(), manifest_prima)
+            controllo['solleva'] = {}
+            cambiati, _ = self._esegui_acquire(radice, icone, manifest, finta, lavoro)
+            self.assertEqual(cambiati, [voci[1]['id']])
+            self.assertEqual(file_icone[1].read_bytes(), prima_seconda)
 
 
 if __name__ == '__main__':

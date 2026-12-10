@@ -28,7 +28,10 @@ fresh acquisition compares the downloaded bytes with the `source_sha256`
 registered in `SOURCES.json`. When they differ, the run reports the id, keeps
 the registered icon and its manifest entry, and stores nothing in the cache, so
 the next run checks that avatar again. Pass `--accept-avatar-change` to replace
-the registered icon with the newly downloaded avatar instead.
+the registered icon with the newly downloaded avatar instead. When no download
+succeeds, the registered icon is kept rather than degrading to generated
+initials. `SOURCES.json` is rewritten once at the end, so an interrupted run
+leaves the full baseline for the resume to compare against.
 
 `node --test tools/tests/test_sezioni_ai.mjs` checks that every card image can be
 decoded offline at 1440 and 900 pixels. To capture the app viewport on Linux,

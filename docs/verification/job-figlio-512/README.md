@@ -110,6 +110,18 @@ confermare che il runner installato onori valori oltre i 600 s (1500 è
 precedente versionato, 2100 no). Niente da cambiare da questa parte (runner,
 bot, policy e contenimento intoccati).
 
+## Giro 7: mezz'ora vera con la direttiva (autorizzato, finestra riservata)
+
+Eseguito su autorizzazione con `# runner-timeout-secs: 2100` in prima riga
+([log/caso-512-7.log](log/caso-512-7.log), [built-from-7-hung512.txt](built-from-7-hung512.txt),
+SHA-256 `0b935f36…bd05c12`, hash guest identico):
+caso A 1800 s → `REFUSED seconds=1865 ... the job was empty 5 seconds later`,
+18 dormienti + 50 ping vivi prima della fine, 0 superstiti; caso B 66 s,
+stesso rifiuto, 0 superstiti. Tempi reali: 1865,4 s il caso A (1800 + 5 di
+grazia + avvio dei figli), 66,8 s il controllo; nessuna scritta «Nothing was
+kept» o «taken back»; relay ripulito dai file del giro. La direttiva è onorata
+oltre i 600 s.
+
 Cosa è davvero provato: la lista PID e i nomi dal vivo (`MID ... ACT=true`);
 la fine del job intera porta via tutto (0 superstiti, anche con 65 processi e
 con l'uccisione esterna del runner); la grazia è attesa per intero; lista vuota

@@ -120,6 +120,14 @@ pub fn flatpak_scope(installation: Option<&str>) -> String {
     }
 }
 
+/// The scope a pre-existing Flatpak *bundle file* installs under: bundles keep the
+/// scope they recorded (`installation`), defaulting to per-user. Only the Flathub
+/// remote itself is always `--user` (see `UserFlatpak`): a bundle on disk is not
+/// the remote.
+pub fn flatpak_bundle_scope(installation: Option<&str>) -> String {
+    installation.map_or_else(|| "--user".to_string(), |name| flatpak_scope(Some(name)))
+}
+
 /// The `Version:` line of `flatpak info <id>`.
 pub fn parse_flatpak_info(text: &str) -> Option<String> {
     text.lines().find_map(|l| l.trim().strip_prefix("Version:").map(|v| v.trim().to_string())).filter(|v| !v.is_empty())
@@ -553,6 +561,10 @@ mod tests {
         assert_eq!(flatpak_scope(Some("extra")), "--installation=extra");
         assert_eq!(flatpak_scope(Some("user")), "--user");
         assert_eq!(flatpak_scope(None), "--system");
+        assert_eq!(flatpak_bundle_scope(None), "--user");
+        assert_eq!(flatpak_bundle_scope(Some("user")), "--user");
+        assert_eq!(flatpak_bundle_scope(Some("system")), "--system");
+        assert_eq!(flatpak_bundle_scope(Some("extra")), "--installation=extra");
         assert!(is_flatpark_origin("flatpark"));
         assert!(is_flatpark_origin("FlatPark"));
         assert!(!is_flatpark_origin("flatpark-origin"));

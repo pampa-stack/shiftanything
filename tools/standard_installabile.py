@@ -78,21 +78,28 @@ OWN_FILE_NAMES = {
 VERSION_WORD = r"v?\d+[a-z]?|(?=[a-f]*\d)[0-9a-f]{5,40}|[a-z]{0,2}\d+[a-z]{0,2}|(?:ubuntu|macos|osx|win|qt|glibc|fc|el|xcode|mac)\d+\w*"
 
 
-def flathub_verified_ids(root=None):
-    """Gli id Flathub che possono usare la firma Flathub al posto dello hash.
+def flathub_verificati(root=None):
+    """Gli id Flathub verificati con il repo dell'autore che devono pubblicare.
 
-    Solo dati già confermati a mano in tools/flathub_verificati.json («verificati»);
-    «da_confermare» non apre mai il cancello. Senza file o senza voci, nessuno passa.
+    Solo dati già confermati a mano in tools/flathub_verificati.json («verificati»,
+    id -> repo); «da_confermare» ed «escluse» non aprono mai il cancello.
+    Senza file o senza voci, nessuno passa.
     """
     import json as _json
     from pathlib import Path as _Path
-    base = _Path(root) if root else _Path(__file__).resolve().parents[1]
+    base = _Path(root) if root else ROOT
     path = base / FLATHUB_ALLOWLIST if not str(FLATHUB_ALLOWLIST).startswith("/") else _Path(FLATHUB_ALLOWLIST)
     try:
         data = _json.loads(path.read_text(encoding="utf-8"))
     except OSError:
-        return frozenset()
-    return frozenset(data.get("verificati") or [])
+        return {}
+    verificati = data.get("verificati") or {}
+    return dict(verificati) if isinstance(verificati, dict) else {i: "" for i in verificati}
+
+
+def flathub_verified_ids(root=None):
+    """I soli id di `flathub_verificati` (senza il repo: per i controlli di riga)."""
+    return frozenset(flathub_verificati(root))
 
 
 def flathub_id_of(card):
@@ -111,18 +118,30 @@ def flathub_id_of(card):
 
 
 def flathub_gate(card, system, verified_ids=None):
-    """True solo per linux/x64 quando la scheda ha un id Flathub ufficiale e verificato.
+    """True solo per linux/x64 quando la scheda dichiara un id Flathub ufficiale e verificato
+    che pubblica il repo della scheda stessa.
 
-    Lo hash del file non serve: al suo posto vale la firma OSTree/GPG di Flathub,
-    verificata dal launcher sul remote ufficiale prima di ogni operazione.
+    Non basta l'id: la scheda deve avere come repo quello registrato per l'id
+    in tools/flathub_verificati.json, altrimenti un'altra scheda potrebbe
+    intestarsi un id verificato. Lo hash del file non serve: al suo posto vale la
+    firma OSTree/GPG di Flathub, verificata dal launcher sul remote ufficiale
+    prima di ogni operazione.
     """
     if system != "linux/x64":
         return False
     flatpak_id = flathub_id_of(card)
     if not flatpak_id:
         return False
-    allowed = verified_ids if verified_ids is not None else flathub_verified_ids()
-    return flatpak_id in allowed
+    if isinstance(verified_ids, dict):
+        allowed = verified_ids
+    elif verified_ids is not None:
+        allowed = {i: "" for i in verified_ids}
+    else:
+        allowed = flathub_verificati()
+    if flatpak_id not in allowed:
+        return False
+    want = (allowed[flatpak_id] or "").rstrip("/")
+    return not want or str(card.get("repo") or "").rstrip("/") == want
 
 
 def flathub_commit(flatpak_id, reader=None):
@@ -178,8 +197,7 @@ def evaluate_flathub(card, stars, release, system, today, verified_ids=None, com
     if age is None or age > RELEASE_MAX_DAYS:
         return no(f"release più vecchia di {RELEASE_MAX_DAYS} giorni")
     flatpak_id = flathub_id_of(card)
-    allowed = verified_ids if verified_ids is not None else flathub_verified_ids()
-    if system != "linux/x64" or not flatpak_id or flatpak_id not in allowed:
+    if not flathub_gate(card, system, verified_ids):
         return no("nessun id Flathub verificato per questo sistema")
     if commit is None or not re.fullmatch(r"[0-9a-f]{64}", commit):
         return no("Flathub non ha restituito il commit per questa app")

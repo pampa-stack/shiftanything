@@ -314,7 +314,7 @@ def evaluate_flathub(cards, verified, found, today, commits=None):
     viene letto dal ref ufficiale. Senza commit non passa niente.
     """
     rows = {}
-    allowed = standard.flathub_verified_ids()
+    allowed = standard.flathub_verificati()
     fetch = commits.__getitem__ if isinstance(commits, dict) else None
     for card in cards:
         if not repository(card) or proven(verified, "linux/x64", card["id"]):
@@ -475,6 +475,8 @@ def validate(auto, card_ids, verified):
                         raise Refused(f"{where}: {field} non valido")
                 if entry["source"] not in SOURCES:
                     raise Refused(f"{where}: fonte dell'hash non valida")
+                if (entry["kind"] == "Flatpak") != (entry["source"] == "flathub"):
+                    raise Refused(f"{where}: Flatpak va solo con fonte flathub e viceversa")
                 if entry["sample"] != (in_sample(app_id) or entry["kind"] in FIRST_TIME_KINDS):
                     raise Refused(f"{where}: il campione non è quello della regola scritta")
     return True

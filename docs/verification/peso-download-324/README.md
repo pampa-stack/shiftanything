@@ -152,12 +152,14 @@ righe cambiate (app/piattaforma): 71
 
 ## Windows: righe esatte dai tag reali (correzione #533)
 
-La rigenerazione aggiunge **77 righe windows** al file (**40 schede** del catalogo
+La rigenerazione aggiunge **79 righe windows** al file (**41 schede** del catalogo
 passano all'esatto, es. `anicraft` v0.3.0 29,5 MB, `capptivo` v1.0.4 82,5 MB,
-`gmpublisher` 3.0.0 6,8 MB): 40 dai tag correnti di `curated.json`, 37 dai tag
-provati di `verified-versions.json`. **54 candidati** restano intervallo perché il tag
+`gmpublisher` 3.0.0 6,8 MB, `duplicati` v2.4.1.1 110,2 MB): 41 dai tag correnti di
+`curated.json`, 38 dai tag provati di `verified-versions.json`. Verifica indipendente:
+ognuna delle 79 righe sta per nome e taglia dentro il proprio braccio di
+`reviewed_assets` con sha a 64 cifre. **53 candidati** restano intervallo perché il tag
 reale non ha ricevuta (es. `mailcraft` v0.17.0, `beekeeper-studio` v6.3.5): corretto,
-nessun file installabile. **103 tag storici** con ricevuta restano fuori dal file
+nessun file installabile. **105 tag storici** con ricevuta restano fuori dal file
 (es. `mailcraft` v0.15.0, `lightcraft` v0.21.0): follow-up dedicato; a runtime la scheda
 li pesa lo stesso via `card_asset`. Un orfano preesistente (`kovidgoyal/calibre`
 v9.19.0: ricevuta senza ricetta, Install non lo prende) resta fuori, fuori scope.

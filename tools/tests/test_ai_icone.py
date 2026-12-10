@@ -8,6 +8,7 @@ import hashlib
 import json
 from io import BytesIO
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import unittest
@@ -83,6 +84,18 @@ class IconeAI(unittest.TestCase):
             self.assertGreater(bounds[1], 0)
             self.assertLess(bounds[3], result.height)
             self.assertLessEqual(result.width, ai_icone.SIZE)
+
+    @unittest.skipUnless(HAS_PILLOW and shutil.which('convert'),
+                         'Serve convert di ImageMagick per la prova SVG (#338)')
+    def test_normalizzazione_svg_geometrico_su_canvas_quadrata(self):
+        from PIL import Image
+        # Fixture geometrica propria: nessun riferimento esterno, script o entità.
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="40">'
+               '<rect width="100" height="40" fill="#3279cb"/>'
+               '<circle cx="20" cy="20" r="10" fill="#ffffff"/></svg>').encode('utf-8')
+        with Image.open(BytesIO(ai_icone.normalize(svg))) as result:
+            self.assertEqual(result.width, result.height)
+            self.assertEqual(result.width, ai_icone.SIZE)
 
     @unittest.skipUnless(HAS_PILLOW, NEEDS_PILLOW)
     def test_ripiego_rigenerabile_senza_font_o_servizi(self):

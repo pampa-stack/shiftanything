@@ -20,6 +20,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import time
 from urllib.parse import quote, unquote, urlparse
 from urllib.request import Request, urlopen
@@ -132,12 +133,21 @@ def normalize(data, cache=None):
         text = data.decode('utf-8')
         if re.search(r'<!ENTITY|<!DOCTYPE|<script|(?:href|url)\s*[=(]\s*["\']?(?!#)', text, re.I):
             raise ValueError('SVG with external resources or declarations')
-        environment = dict(os.environ, TMPDIR=str((cache or ASSETS).resolve()))
-        result = subprocess.run(['convert', '-limit', 'memory', '256MiB', '-limit', 'map', '256MiB',
-                                 '-limit', 'area', '16MP', '-limit', 'disk', '256MB',
-                                 '-background', 'none', 'svg:-', '-resize', '64x64', 'png:-'],
-                                input=data, capture_output=True, timeout=15, check=True, env=environment)
-        data = result.stdout
+        # File input: the convert SVG delegate cannot find its temporary file
+        # when the image arrives on stdin (#338); limits, timeout and TMPDIR stay.
+        directory = str((cache or ASSETS).resolve())
+        fd, svg_path = tempfile.mkstemp(dir=directory, prefix='icona-', suffix='.svg')
+        try:
+            with os.fdopen(fd, 'wb') as svg_file:
+                svg_file.write(data)
+            environment = dict(os.environ, TMPDIR=directory)
+            result = subprocess.run(['convert', '-limit', 'memory', '256MiB', '-limit', 'map', '256MiB',
+                                     '-limit', 'area', '16MP', '-limit', 'disk', '256MB',
+                                     '-background', 'none', f'svg:{svg_path}', '-resize', '64x64', 'png:-'],
+                                    capture_output=True, timeout=15, check=True, env=environment)
+            data = result.stdout
+        finally:
+            os.unlink(svg_path)
     with Image.open(BytesIO(data)) as original:
         if original.width * original.height > 16_000_000:
             raise ValueError('image pixel budget exceeded')

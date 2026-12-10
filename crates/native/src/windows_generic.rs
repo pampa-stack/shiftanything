@@ -174,7 +174,8 @@ fn plain_id(id: &str) -> bool {
     !id.is_empty() && id != "." && id != ".." && id.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.'))
 }
 
-/// The copy of the package the launcher checked and will run: a folder of its own, removed when this is dropped.
+/// The copy of the package the launcher checked and will run: a folder of its own, left for the startup sweep.
+/// Nothing here removes anything: the sweep takes old folders, and only the sweep.
 struct Staged {
     dir: PathBuf,
     file: PathBuf,
@@ -230,20 +231,10 @@ fn verify_held(file: &mut std::fs::File, package: &Package) -> Result<(), String
     Ok(())
 }
 
-impl Staged {
-    /// Closes what the setup may still have open and removes the staging folder, with the sweep's same check first:
-    /// while the setup or anything it started may still be running from here, nothing is taken and the whole folder
-    /// is left for the sweep. The handles go first (our own would trip the gate); what is left and cannot go is
-    /// logged and retried at the next startup.
-    fn remove_dir(&mut self) {
+impl Drop for Staged {
+    /// Closes the held handle and nothing else: the staging folder stays, whatever holds it, for the startup sweep.
+    fn drop(&mut self) {
         drop(self.held.take());
-        if folder_in_use(&self.dir) {
-            log::warn!("{} may still be in use; it will be removed at the next startup", self.dir.display());
-            return;
-        }
-        if let Err(error) = remove_staged_dir(&self.dir) {
-            log::warn!("couldn't remove {} ({error}); it will be removed at the next startup", self.dir.display());
-        }
     }
 }
 
@@ -267,27 +258,22 @@ fn remove_staged_dir(dir: &Path) -> std::io::Result<()> {
     std::fs::remove_dir(dir)
 }
 
-impl Drop for Staged {
-    fn drop(&mut self) {
-        self.remove_dir();
-    }
-}
-
-/// Opens `path` with no sharing: on Windows nobody else may have it open in any way, so a setup still running from
-/// it (its image, a file it holds) refuses this and the folder stays.
+/// Opens `path` for reading with no sharing: on Windows nobody else may have it open in any way, so a setup
+/// still running from it (its image, a file it holds) refuses this and the folder stays. Reading only means a
+/// read-only file opens fine and never blocks its folder.
 fn exclusive_open(path: &Path) -> std::io::Result<()> {
     #[cfg(windows)]
     {
         // share_mode(0) refuses while anyone else has the file open, whatever sharing they asked for.
         use std::os::windows::fs::OpenOptionsExt;
-        std::fs::OpenOptions::new().read(true).write(true).share_mode(0).open(path).map(drop)
+        std::fs::OpenOptions::new().read(true).share_mode(0).open(path).map(drop)
     }
     #[cfg(all(unix, not(windows)))]
     {
         // The launcher's setups run on Windows only; here an exclusive lock stands in for "in use", so the tests
         // exercise the same gate with real calls: a file locked this way refuses it like a running setup's file
         // refuses it on Windows.
-        let file = std::fs::OpenOptions::new().read(true).write(true).open(path)?;
+        let file = std::fs::OpenOptions::new().read(true).open(path)?;
         rustix::fs::flock(&file, rustix::fs::FlockOperation::NonBlockingLockExclusive).map_err(std::io::Error::from)?;
         Ok(())
     }
@@ -298,11 +284,12 @@ fn exclusive_open(path: &Path) -> std::io::Result<()> {
     }
 }
 
-/// Whether a setup may still be running from `dir`: every plain file in it, at any depth, must open with no
-/// sharing, and no entry may be a link. A single file that refuses the exclusive open for any reason (in use,
-/// locked, no permission, gone under us), an entry that cannot be read, or a reparse point anywhere — a symlink,
-/// a junction, anything the directory entry reports as a link — counts the whole folder as in use: it is left for
-/// the next startup, never touched. Links are never opened nor followed.
+/// Whether a setup may still be running from `dir`: every plain file in it, at any depth, must open for reading
+/// with no sharing, and no entry may be a link. A single file that refuses the read-only exclusive open for any
+/// reason (in use, locked, unreadable, gone under us), an entry that cannot be read, or a reparse point anywhere —
+/// a symlink, a junction, anything the directory entry reports as a link, even on a file — counts the whole folder
+/// as in use: it is left for the next startup, never touched. A merely read-only file opens fine and never blocks.
+/// Links are never opened nor followed.
 fn folder_in_use(dir: &Path) -> bool {
     let mut stack = vec![dir.to_path_buf()];
     while let Some(current) = stack.pop() {

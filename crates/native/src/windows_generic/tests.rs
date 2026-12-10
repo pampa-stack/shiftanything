@@ -358,7 +358,7 @@ fn an_nsis_setup_installs_for_the_user_into_the_apps_folder_and_is_removed_by_it
     assert_eq!(record.path, world.folder().join("Demo.exe"), "the program the entry's icon names");
     assert_eq!(record.version, "1.2.3");
     assert_eq!(record.dirs, vec![world.folder()]);
-    assert_eq!(left_in_staging(&world), 0, "the staged copy is gone");
+    assert_eq!(left_in_staging(&world), 1, "the staged copy stays for the startup sweep");
     assert!(load(&world.paths).contains_key(APP.id));
     remove(&APP, &record, &world.paths, &fake).unwrap();
     let calls = fake.calls.borrow();
@@ -431,7 +431,7 @@ fn the_file_that_runs_is_the_file_that_was_checked() {
     let refused = install(&APP, &short, &world.file(&bytes), &world.paths, &fake, None, &mut accept_all).unwrap_err();
     assert!(refused.contains("bytes") && refused.ends_with("It was not run."), "{refused}");
     assert_eq!(fake.ran(), 0);
-    assert_eq!(left_in_staging(&world), 0);
+    assert_eq!(left_in_staging(&world), 1, "the refused staged copy stays for the startup sweep too");
 }
 
 #[cfg(unix)]
@@ -954,39 +954,18 @@ fn backdate(dir: &Path) {
 }
 
 #[test]
-fn the_staged_folder_is_removed_after_its_handles_are_closed() {
+fn the_staged_folder_is_left_for_the_startup_sweep() {
     let world = World::new();
     let bytes = nsis_bytes();
     let package = entry(&bytes, Kind::Nsis);
     let mut staged = stage(&world.file(&bytes), &package, &world.paths, APP.id).unwrap();
     staged.finalize("setup.exe", &package).unwrap();
     assert!(staged.held.is_some(), "the checked file is held while the setup runs");
-    // The handle goes first (our own would trip the gate), then the real removal runs.
-    staged.remove_dir();
-    assert!(staged.held.is_none(), "the handle is closed by the removal");
-    assert!(!staged.dir.exists(), "the staged folder is gone");
-}
-
-#[cfg(unix)]
-#[test]
-fn remove_dir_takes_nothing_while_a_file_is_in_use() {
-    let world = World::new();
-    let bytes = nsis_bytes();
-    let package = entry(&bytes, Kind::Nsis);
-    let mut staged = stage(&world.file(&bytes), &package, &world.paths, APP.id).unwrap();
-    staged.finalize("setup.exe", &package).unwrap();
-    // A setup still running from the staged file, like the stay program in the live proof: the owner's removal
-    // runs the sweep's same check first and takes nothing, not even the files nobody holds.
-    std::fs::write(staged.dir.join("data.cab"), b"data").unwrap();
-    let guard = std::fs::OpenOptions::new().read(true).write(true).open(staged.dir.join("setup.exe")).unwrap();
-    rustix::fs::flock(&guard, rustix::fs::FlockOperation::LockExclusive).unwrap();
-    staged.remove_dir();
-    assert!(staged.dir.join("data.cab").exists(), "nothing is taken while a file is in use");
-    assert!(staged.dir.join("setup.exe").exists(), "not even the file that is free until the owner is gone");
-    drop(guard);
-    // Its owner is gone now: the same call retries the whole folder and takes it.
-    staged.remove_dir();
-    assert!(!staged.dir.exists(), "the retry removes the folder");
+    // Nothing here removes anything: dropping the staged copy only closes the held handle, and the folder stays
+    // for the startup sweep, whatever holds it.
+    let dir = staged.dir.clone();
+    drop(staged);
+    assert!(dir.join("setup.exe").exists(), "the staged folder stays for the startup sweep");
 }
 
 #[test]
@@ -1114,24 +1093,21 @@ fn the_startup_sweep_needs_an_absolute_cache_even_when_it_resolves() {
 
 #[cfg(unix)]
 #[test]
-fn the_startup_sweep_leaves_a_file_it_cannot_open() {
+fn the_startup_sweep_takes_a_read_only_file() {
     let world = World::new();
     let staging = world.paths.cache.join("staging");
     std::fs::create_dir_all(&staging).unwrap();
-    // A file an old setup left unreadable for writing (an ACL from an elevated setup): any refusal of the
-    // exclusive open, denial included, counts the whole folder as in use, so the folder stays for the next startup.
+    // A file an old setup left read-only (an ACL from an elevated setup): the sweep opens for reading only, so a
+    // read-only file opens fine and never blocks its folder.
     let blocked = staging.join("generic-kopia-135-790");
     std::fs::create_dir(&blocked).unwrap();
     std::fs::write(blocked.join("setup.exe"), b"program").unwrap();
     let mut permissions = std::fs::metadata(blocked.join("setup.exe")).unwrap().permissions();
     permissions.set_readonly(true);
     std::fs::set_permissions(blocked.join("setup.exe"), permissions).unwrap();
-    if std::fs::OpenOptions::new().read(true).write(true).open(blocked.join("setup.exe")).is_ok() {
-        return; // running as root: no permission refuses nothing here, so there is nothing to prove.
-    }
     backdate(&blocked);
     sweep_staging(&world.paths);
-    assert!(blocked.join("setup.exe").exists(), "a file no open takes is left for the next startup");
+    assert!(!blocked.exists(), "a read-only file does not strand its folder");
 }
 
 #[cfg(unix)]

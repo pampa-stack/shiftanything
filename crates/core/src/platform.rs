@@ -522,11 +522,13 @@ pub fn pick_asset_for_update_from<'a>(
     installed: Option<&crate::version::Version>,
 ) -> Option<(&'a Asset, PackageKind)> {
     let auto = crate::auto_check::active();
-    // A copy that already reports the third-party file's own version is current:
+    // A copy that already reports a current third-party file's own version is current:
     // with a manifest or cask behind the release, the same file must not come
     // back as an update until the manifest or cask catches up.
     if let Some(installed) = installed
         && let Some(entry) = crate::auto_check::entry_of(&auto, stems, platform)
+        && !entry.expired
+        && entry.tag == release.tag
         && crate::auto_check::file_version_is_current(entry, release.version.as_ref(), installed)
     {
         return None;
@@ -2569,6 +2571,68 @@ mod tests {
             pick_asset_for_update_from(&release, &["gimlet"], windows, &[PackageKind::SetupExe], Some(&older)).is_some(),
             "an older copy still takes the checked file"
         );
+        crate::auto_check::reset_for_test(AutoChecked::new());
+    }
+
+    #[test]
+    fn an_old_channel_file_version_does_not_hide_the_authors_newer_package() {
+        use crate::auto_check::{AutoCheck, AutoChecked, Source};
+        use std::collections::BTreeMap;
+
+        // Synthetic offline fixture: a channel at 1.14.0 reported file version 1.13.1,
+        // but the author's release now has its own independently hashed 1.15.0 package.
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let app = crate::CraftApp::by_id("localsend").unwrap();
+        let repo = app.release_repository();
+        let name = "localsend-1.15.0-win-x64.exe";
+        let release = Release {
+            version: crate::version::parse("1.15.0"),
+            tag: "v1.15.0".into(),
+            assets: vec![Asset {
+                name: name.into(),
+                size: 10,
+                url: format!("https://github.com/{repo}/releases/download/v1.15.0/{name}"),
+                sha256: Some("b".repeat(64)),
+            }],
+            ..Release::default()
+        };
+        let entry = AutoCheck {
+            date: "2026-10-01".into(),
+            tag: "v1.14.0".into(),
+            asset: "localsend-1.14.0-win-x64.exe".into(),
+            kind: PackageKind::SetupExe,
+            sha256: "a".repeat(64),
+            size: 9,
+            source: Source::Winget,
+            url: Some(format!("https://github.com/{repo}/releases/download/v1.14.0/localsend-1.14.0-win-x64.exe")),
+            scope: None,
+            file_version: None,
+            sample: false,
+            mac: None,
+            rule: None,
+            archive: None,
+            expired: true,
+        };
+        let installed = crate::version::parse("1.13.1").unwrap();
+        let pick = |release: &Release, kinds: &[PackageKind]| {
+            pick_asset_for_update_from(release, &["localsend"], windows, kinds, Some(&installed)).map(|(asset, _)| asset.name.clone())
+        };
+        for expired in [true, false] {
+            for file_version in [None, Some("1.13.1".to_string())] {
+                let entry = AutoCheck { expired, file_version, ..entry.clone() };
+                let auto: AutoChecked =
+                    BTreeMap::from([("windows".into(), BTreeMap::from([("x64".into(), BTreeMap::from([("localsend".into(), entry)]))]))]);
+                crate::auto_check::reset_for_test(auto);
+                assert_eq!(pick(&release, &[PackageKind::SetupExe]).as_deref(), Some(name), "old channel: expired={expired}");
+                let mut invalid = release.clone();
+                invalid.assets[0].sha256 = None;
+                assert!(pick(&invalid, &[PackageKind::SetupExe]).is_none(), "a published hash is still required");
+                invalid = release.clone();
+                invalid.assets[0].url = "https://mirror.example/setup.exe".into();
+                assert!(pick(&invalid, &[PackageKind::SetupExe]).is_none(), "the author's canonical URL is still required");
+                assert!(pick(&release, &[PackageKind::PortableZip]).is_none(), "the installed package format must still match");
+            }
+        }
         crate::auto_check::reset_for_test(AutoChecked::new());
     }
 

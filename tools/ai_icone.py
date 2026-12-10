@@ -5,6 +5,9 @@ Only repository-page image metadata is inspected, never source files. Each page
 and each selected image is requested once, with a pause and a persistent cache;
 there are no API calls, retries or polling. Do not rerun acquisition to retry
 failures. Existing records are reused. Pillow is needed only for normalization.
+Owner avatars are pinned by hash (#338): a fresh acquisition that downloads an
+avatar differing from the registered one keeps the registered icon and reports
+the id until --accept-avatar-change is given.
 """
 import argparse
 from datetime import datetime, timezone
@@ -130,7 +133,9 @@ def normalize(data, cache=None):
         if re.search(r'<!ENTITY|<!DOCTYPE|<script|(?:href|url)\s*[=(]\s*["\']?(?!#)', text, re.I):
             raise ValueError('SVG with external resources or declarations')
         environment = dict(os.environ, TMPDIR=str((cache or ASSETS).resolve()))
-        result = subprocess.run(['convert', '-background', 'none', 'svg:-', '-resize', '64x64', 'png:-'],
+        result = subprocess.run(['convert', '-limit', 'memory', '256MiB', '-limit', 'map', '256MiB',
+                                 '-limit', 'area', '16MP', '-limit', 'disk', '256MB',
+                                 '-background', 'none', 'svg:-', '-resize', '64x64', 'png:-'],
                                 input=data, capture_output=True, timeout=15, check=True, env=environment)
         data = result.stdout
     with Image.open(BytesIO(data)) as original:
@@ -202,10 +207,23 @@ def initials(name):
     return out.getvalue()
 
 
-def acquire(cache, pause):
+def acquire(cache, pause, accept_avatar_change=False):
+    """Download icons for entries missing a cache record; return changed avatar ids.
+
+    Owner avatars are not pinned to a version upstream (#338), so a fresh
+    acquisition compares the downloaded avatar hash with the registered one in
+    SOURCES.json. When they differ, the id is returned and the registered icon
+    is left in place until the change is accepted with ``accept_avatar_change``;
+    the cache record is not stored, so the next run checks the avatar again.
+    """
     cache.mkdir(parents=True, exist_ok=True)
     ASSETS.mkdir(parents=True, exist_ok=True)
     entries = json.loads((ROOT / 'crates/core/ai.json').read_text())['entries']
+    try:
+        registered = {record['id']: record for record in json.loads(MANIFEST.read_text())['icons']}
+    except OSError:
+        registered = {}
+    changed = []
     records = []
     for index, entry in enumerate(entries):
         record_file = cache / (entry['id'] + '.json')
@@ -248,6 +266,24 @@ def acquire(cache, pause):
                 record.update(kind='generated-initials', source='tools/ai_icone.py:initials',
                               license='MIT OR Apache-2.0', license_note='Original script and letter forms by ShiftAnything contributors.',
                               fallback_reason='No usable repository logo or GitHub owner avatar after one attempt per source.')
+            previous = registered.get(entry['id'])
+            if (record.get('kind') == 'owner-avatar' and previous is not None
+                    and previous.get('kind') == 'owner-avatar'
+                    and previous.get('source_sha256') != record.get('source_sha256')):
+                changed.append(entry['id'])
+                if not accept_avatar_change:
+                    record['attempts'].append({'url': record['source'], 'purpose': 'owner-avatar review',
+                                               'error': 'Avatar differs from the registered hash; kept the registered icon.'})
+                    record['avatar_change_held'] = {'source': record['source'],
+                                                    'source_sha256': record['source_sha256'],
+                                                    'retrieved_at': record['retrieved_at']}
+                    record.update(kind=previous['kind'], source=previous['source'],
+                                  source_sha256=previous['source_sha256'], file=previous['file'],
+                                  sha256=previous['sha256'], bytes=previous['bytes'], size=previous['size'])
+                    records.append(record)
+                    print(f'{index + 1}/{len(entries)} {record["id"]}: owner-avatar change held for review', flush=True)
+                    MANIFEST.write_text(json.dumps({'format': 1, 'total_bytes': sum(r['bytes'] for r in records), 'icons': records}, indent=2, ensure_ascii=False) + '\n')
+                    continue
             filename = f'{entry["id"]}.png'
             (ASSETS / filename).write_bytes(data)
             record.update(file=f'assets/ai-icons/{filename}', sha256=digest(data), bytes=len(data), size=[SIZE, SIZE],
@@ -256,6 +292,7 @@ def acquire(cache, pause):
         records.append(record)
         print(f'{index + 1}/{len(entries)} {record["id"]}: {record["kind"]}', flush=True)
         MANIFEST.write_text(json.dumps({'format': 1, 'total_bytes': sum(r['bytes'] for r in records), 'icons': records}, indent=2, ensure_ascii=False) + '\n')
+    return changed
 
 
 def install():
@@ -313,13 +350,18 @@ def main():
     parser.add_argument('command', choices=('acquire', 'install', 'verify'))
     parser.add_argument('--cache', type=Path)
     parser.add_argument('--pause', type=float, default=0.5)
+    parser.add_argument('--accept-avatar-change', action='store_true',
+                        help='Replace registered owner avatars whose download differs from the registered hash (#338).')
     args = parser.parse_args()
     if args.command == 'acquire':
         if args.cache is None or not args.cache.resolve().is_relative_to(ROOT):
             parser.error('--cache must be inside this worktree')
         if args.pause < 0.5:
             parser.error('--pause must be at least 0.5 seconds')
-        acquire(args.cache, args.pause)
+        changed = acquire(args.cache, args.pause, args.accept_avatar_change)
+        if changed:
+            outcome = 'avatar updated' if args.accept_avatar_change else 'avatar change held for review'
+            print(f'{len(changed)} {outcome}: {", ".join(changed)}')
     elif args.command == 'install':
         install()
     else:

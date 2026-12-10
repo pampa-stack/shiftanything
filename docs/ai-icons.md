@@ -23,6 +23,13 @@ never part of a build or test. A 0.5-second pause precedes each source request.
 Each repository page is read once for metadata, then each needed image source
 is attempted once; failed sources are recorded rather than retried.
 
+Owner avatars are pinned by hash (#338): the avatar URL is not versioned, so a
+fresh acquisition compares the downloaded bytes with the `source_sha256`
+registered in `SOURCES.json`. When they differ, the run reports the id, keeps
+the registered icon and its manifest entry, and stores nothing in the cache, so
+the next run checks that avatar again. Pass `--accept-avatar-change` to replace
+the registered icon with the newly downloaded avatar instead.
+
 `node --test tools/tests/test_sezioni_ai.mjs` checks that every card image can be
 decoded offline at 1440 and 900 pixels. To capture the app viewport on Linux,
 run under Xvfb with `AI_ICONS_XVFB=1` and `AI_ICON_CAPTURE_DIR` set to a directory

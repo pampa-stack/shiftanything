@@ -152,7 +152,79 @@ def version_key(value):
     return components
 
 
-def github_release(repo, data):
+def card_variants():
+    """Install variants the cards weigh, from the receipts (`crates/core/card-variants.json`).
+
+    Generated from `linux_lot`, `linux_receipts` and `mac_receipts` by
+    `cargo run -q -p artcraft-launcher-core --example card_variants`; the launcher itself keeps
+    installing only a file with a receipt. Missing or unreadable file: no card narrows (#324).
+    """
+    global _CARD_VARIANTS
+    try:
+        return _CARD_VARIANTS
+    except NameError:
+        pass
+    variants = {}
+    try:
+        document = json.loads((ROOT / "crates/core/card-variants.json").read_text(encoding="utf-8"))
+        if isinstance(document, dict) and document.get("schema") == 1 and isinstance(document.get("variants"), list):
+            for entry in document["variants"]:
+                if (isinstance(entry, dict) and isinstance(entry.get("id"), str) and isinstance(entry.get("platform"), str)
+                        and isinstance(entry.get("prefix"), str) and isinstance(entry.get("suffix"), str)):
+                    variants[(entry["id"], entry["platform"])] = (entry["prefix"], entry["suffix"])
+    except (OSError, ValueError):
+        variants = {}
+    _CARD_VARIANTS = variants
+    return variants
+
+
+def card_exact():
+    """Receipted files the cards weigh exactly, by app, platform and release tag.
+
+    Same source as `card_variants`: `crates/core/card-variants.json`. Missing or unreadable
+    file: no card narrows (#324).
+    """
+    global _CARD_EXACT
+    try:
+        return _CARD_EXACT
+    except NameError:
+        pass
+    exact = {}
+    try:
+        document = json.loads((ROOT / "crates/core/card-variants.json").read_text(encoding="utf-8"))
+        if isinstance(document, dict) and document.get("schema") == 1 and isinstance(document.get("exact"), list):
+            for entry in document["exact"]:
+                if (isinstance(entry, dict) and isinstance(entry.get("id"), str) and isinstance(entry.get("platform"), str)
+                        and isinstance(entry.get("tag"), str) and isinstance(entry.get("name"), str)
+                        and type(entry.get("size")) is int):
+                    exact[(entry["id"], entry["platform"], entry["tag"])] = (entry["name"], entry["size"])
+    except (OSError, ValueError):
+        exact = {}
+    _CARD_EXACT = exact
+    return exact
+
+
+def card_choice(app_id, platform, tag, items):
+    """The weight the card shows for one platform: the receipted file when the release has one
+    and carries it, else the single file of the install variant when exactly one of
+    `[(name, size)]` matches, else every size, and the card keeps its interval.
+    Same rule as `platform::card_asset` in `crates/core`, from the same receipt data (#324).
+    """
+    if app_id:
+        exact = card_exact().get((app_id, platform, tag))
+        if exact is not None and exact in items:
+            return [exact[1]]
+        variant = card_variants().get((app_id, platform))
+        if variant is not None:
+            prefix, suffix = variant
+            matches = [size for name, size in items
+                       if len(name) > len(prefix) + len(suffix) and name.startswith(prefix) and name.endswith(suffix)]
+            if len(matches) == 1:
+                return matches
+    return [size for _, size in items]
+
+
+def github_release(repo, data, app_id=None):
     if not data or data.get("draft") or data.get("prerelease"):
         return None
     version = data["tag_name"]
@@ -195,17 +267,21 @@ def github_release(repo, data):
             # Companion tools widen the download interval of the real packages (#299), but they
             # still count for a platform the release cannot reach any other way, because some
             # catalog apps are themselves a server or a command-line program.
-            (companions if companion_tool(name, repo) else packages)[platform].append(size)
-    for platform, sizes in companions.items():
+            (companions if companion_tool(name, repo) else packages)[platform].append((name, size))
+    for platform, items in companions.items():
         if platform not in packages:
-            packages[platform].extend(sizes)
+            packages[platform].extend(items)
     notes = list(markdown_lines(data.get("body") or "", repo))
     return {
         "version": version, "date": date.fromisoformat(data["published_at"][:10]).isoformat(),
         "source": data["html_url"],
         "packages": [
+            # Where the launcher takes one file, the card weighs that file; elsewhere the
+            # interval stays, from the same receipt data as `platform::card_asset` (#324).
             {"platform": platform, "size_min": min(sizes), "size_max": max(sizes)}
-            for platform, sizes in sorted(packages.items())
+            for platform, sizes in sorted(
+                (platform, card_choice(app_id, platform, version, items)) for platform, items in packages.items()
+            )
         ],
     }, notes
 
@@ -295,7 +371,7 @@ def update_flatpak_size(app, app_id, as_of):
         channel.update(download_size=size, download_size_source=source, download_size_checked=as_of)
 
 
-def opencode_release():
+def opencode_release(app_id=None):
     manifest = https_json(OPENCODE_FEED, 32 * 1024)
     if not isinstance(manifest, dict) or manifest.get("active") is not True:
         return None
@@ -307,7 +383,7 @@ def opencode_release():
     release = github(OPENCODE_REPO, tag=tag)
     if not release or release.get("tag_name") != tag:
         return None
-    return github_release(OPENCODE_REPO, release)
+    return github_release(OPENCODE_REPO, release, app_id)
 
 
 def release_for(app):
@@ -316,11 +392,11 @@ def release_for(app):
         return flatpak_release(flatpak[1])
     repo = REPO.fullmatch(app.get("repo") or "")
     if repo and app.get("id") == "opencode" and repo[1].lower() == OPENCODE_REPO:
-        return opencode_release()
+        return opencode_release(app.get("id"))
     if repo and (release_repo := RELEASE_REPOSITORIES.get((app.get("id"), repo[1].lower()))):
-        return github_release(release_repo, github(release_repo))
+        return github_release(release_repo, github(release_repo), app.get("id"))
     if repo and (not source or source.lower().startswith(f"https://github.com/{repo[1]}/releases/".lower())):
-        if published := github_release(repo[1], github(repo[1])):
+        if published := github_release(repo[1], github(repo[1]), app.get("id")):
             return published
     for channel in app.get("distribution") or []:
         if channel.get("manager") == "flatpak" and (package := FLATPAK.fullmatch(channel.get("source") or "")):

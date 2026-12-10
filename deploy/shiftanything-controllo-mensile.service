@@ -1,0 +1,20 @@
+[Unit]
+# Solo su un Mac (launchd: deploy/it.promptica.shiftanything-controllo-mensile.plist). Non installarlo su AX42: le letture Mac vogliono un Mac (docs/giri-automatici.md).
+# Solo come servizio dell'utente (systemctl --user): da root il giro non parte (nessun User= qui: nel manager dell'utente non servirebbe).
+ConditionUser=!root
+Description=Rinnova gli esiti del controllo automatico (PR, il giorno 1 e il 15 di ogni mese)
+StartLimitIntervalSec=2h
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+# Va installato su una macchina con gh loggato dove `gh pr create` è permesso (AX42 o un Mac con launchd: stesso comando). Copia dedicata: vedi giro-con-pr.sh.
+ExecStart=%h/shiftanything-automatico/deploy/giro-con-pr.sh controllo-mensile
+Environment=PATH=/usr/local/bin:/usr/bin:/bin:%h/.cargo/bin
+Environment=PYTHONDONTWRITEBYTECODE=1
+TimeoutStartSec=3h
+# Rete non ancora su dopo un riavvio: ritenta dopo 10 minuti, 3 avvii in tutto in 2 ore.
+# Copia mancante (2), giro già in corso (3), copia modificata a mano (5) o avvio da root (6) non passano aspettando.
+Restart=on-failure
+RestartSec=10min
+RestartPreventExitStatus=2 3 5 6

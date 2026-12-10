@@ -4,10 +4,10 @@
   "release_max_days": 1095,
   "summary": {
     "linux/x64": {
-      "nessun pacchetto per questo sistema e chip": 198,
+      "nessun pacchetto per questo sistema e chip": 197,
       "nessuna release": 21,
       "non_provate": 265,
-      "passa, con tasto": 10,
+      "passa, con tasto": 11,
       "passa, senza tasto": 22,
       "release pi\u00f9 vecchia di 1095 giorni": 7,
       "solo pacchetti di un altro componente": 1,
@@ -1090,8 +1090,14 @@
         "why": "solo pacchetti di un altro componente"
       },
       "speech-note": {
-        "passes": false,
-        "why": "nessun pacchetto per questo sistema e chip"
+        "asset": "net.mkiol.SpeechNote",
+        "bytes": 1204232892,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-06-28",
+        "sha256": "00253bfe0ac61122ce13e1d53f5937a4e130c3775cc26abaf5c6ed8d1d3426fb",
+        "tag": "v4.9.0",
+        "why": ""
       },
       "stats": {
         "passes": false,

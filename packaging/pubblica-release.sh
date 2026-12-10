@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# L'unico modo di mettere online una release o il catalogo firmato: prima il controllo dei percorsi personali (#507), poi `gh`.
+# Il catalogo firmato e le note di release non passano da `package-tauri-updater.sh`: questo script li controlla insieme ai file che
+# carica, e se il controllo non passa NON chiama `gh`. Nessun comando a mano da ricordare.
+#
+#   pubblica-release.sh release TAG CARTELLA_FILE NOTE.md COMMIT      bozza GitHub con tutti i file della cartella, le note e `--target COMMIT`
+#   pubblica-release.sh catalogo FILE.signed [FILE.signed ...]        carica i file firmati nella release `catalogo` (la crea se manca)
+#
+# `SHIFT_NOMI_PERSONE` è obbligatoria (nomi di persona, virgola o a capo, da 1Password, mai nel repo): senza, il controllo non è valido
+# e lo script si ferma. Per i test: SHIFT_GH è il comando al posto di `gh`, SHIFT_PYTHON quello al posto di `python3`.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+gh_bin="${SHIFT_GH:-gh}"
+py="${SHIFT_PYTHON:-python3}"
+fail() { printf 'error: %s\n' "$1" >&2; exit 1; }
+usage() { printf 'uso: pubblica-release.sh release TAG CARTELLA NOTE.md COMMIT | catalogo FILE.signed...\n' >&2; exit 64; }
+
+# Lo stesso controllo, con gli stessi argomenti, per tutto ciò che sta per uscire. Qualunque esito diverso da 0 ferma lo script prima di `gh`.
+controlla() {
+  "$py" "$here/../tools/controllo_percorsi_personali.py" "$@" >&2 \
+    || fail 'Un percorso locale o un nome di persona sta in ciò che stai per pubblicare (o manca SHIFT_NOMI_PERSONE): non si pubblica niente.'
+}
+
+comando="${1:-}"
+[[ $# -ge 1 ]] || usage
+shift
+case "$comando" in
+  release)
+    [[ $# = 4 ]] || usage
+    tag="$1"; cartella="$2"; note="$3"; commit="$4"
+    [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$ ]] || fail 'TAG deve essere come v0.27.2.'
+    [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || fail 'COMMIT deve essere il commit completo (40 caratteri).'
+    [[ -d "$cartella" && -f "$note" ]] || fail 'La cartella dei file e le note devono esistere.'
+    controlla --assets "$cartella" --file "$note"
+    files=()
+    while IFS= read -r -d '' file; do files+=("$file"); done < <(find "$cartella" -maxdepth 1 -type f -print0 | sort -z)
+    [[ ${#files[@]} -ge 1 ]] || fail 'La cartella dei file è vuota.'
+    "$gh_bin" release create "$tag" --draft --target "$commit" --title "Sh*ftAnything ${tag#v}" --notes-file "$note" "${files[@]}"
+    ;;
+  catalogo)
+    [[ $# -ge 1 ]] || usage
+    for file in "$@"; do
+      [[ -f "$file" && "$file" == *.signed ]] || fail 'Si caricano solo file .signed che esistono.'
+    done
+    args=(--solo-assets)
+    for file in "$@"; do args+=(--file "$file"); done
+    controlla "${args[@]}"
+    "$gh_bin" release view catalogo >/dev/null 2>&1 \
+      || "$gh_bin" release create catalogo --latest=false --title "Elenco delle app verificate" --notes "File firmati letti dall'app all'avvio. Non è una versione."
+    "$gh_bin" release upload catalogo "$@" --clobber
+    ;;
+  *) usage ;;
+esac

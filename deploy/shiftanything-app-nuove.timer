@@ -1,0 +1,10 @@
+[Unit]
+Description=Cerca ogni giorno app desktop open source nuove e prepara le schede proposte (PR), Ogni giorno alle 06:41
+
+[Timer]
+OnCalendar=*-*-* 06:41:00
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

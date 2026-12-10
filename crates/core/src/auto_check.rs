@@ -26,10 +26,14 @@ pub const STALE_AFTER_DAYS: i64 = 30;
 /// Where the hash of a checked package was published: only GitHub's digest of
 /// the stored file, from the release API — the hash the launcher reads again
 /// at install time. A `SHA256SUMS.txt`-only entry would never be accepted.
+/// `Flathub` is the reviewed Flathub commit (OSTree) of an app whose id is verified
+/// or published by its author: the launcher re-reads it from the official Flathub
+/// remote and installs it only when its GPG signature verifies.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Source {
     Digest,
+    Flathub,
 }
 
 /// One passed automatic check, as signed in the v2 catalog file.
@@ -159,10 +163,21 @@ pub type AutoChecked = BTreeMap<String, BTreeMap<String, BTreeMap<String, AutoCh
 /// computer) is never run. The other systems have no proven cycle, so the check stays off there.
 pub fn proven_kinds(platform: Platform) -> &'static [PackageKind] {
     match (platform.os, platform.arch) {
-        (Os::Linux, Arch::X64) => &[PackageKind::AppImage, PackageKind::TarGzFolder],
+        (Os::Linux, Arch::X64) => &[PackageKind::AppImage, PackageKind::TarGzFolder, PackageKind::Flatpak],
         (Os::MacOs, Arch::Arm64) => &[PackageKind::Dmg, PackageKind::MacZip, PackageKind::MacTarGz, PackageKind::MacPkg],
         (Os::Windows, Arch::X64) => &[PackageKind::PortableZip, PackageKind::SetupExe, PackageKind::Msi],
         _ => &[],
+    }
+}
+
+/// Whether a checked entry's source can vouch for its kind: a Flatpak install is only
+/// ever verified through the Flathub signature, never through a file digest, and a
+/// Flathub signature never vouches for a plain file.
+#[must_use]
+pub fn source_carries_kind(source: Source, kind: PackageKind) -> bool {
+    match source {
+        Source::Digest => kind != PackageKind::Flatpak,
+        Source::Flathub => kind == PackageKind::Flatpak,
     }
 }
 
@@ -236,6 +251,12 @@ pub fn mark_expired(auto: &mut AutoChecked, today: Option<Date>) {
 fn entries_of<'a>(auto: &'a AutoChecked, stems: &'a [&str], platform: Platform) -> impl Iterator<Item = &'a AutoCheck> {
     let entries = names(platform).and_then(|(system, architecture)| auto.get(system).and_then(|architectures| architectures.get(architecture)));
     stems.iter().filter_map(move |id| entries.and_then(|entries| entries.get(*id))).filter(move |entry| crate::standard::installable(entry, platform))
+}
+
+/// The app's entry here, of any tag, expired or not: what an update of an installed copy carries over
+/// ([`crate::live_update`]).
+pub fn entry_of<'a>(auto: &'a AutoChecked, stems: &'a [&str], platform: Platform) -> Option<&'a AutoCheck> {
+    entries_of(auto, stems, platform).next()
 }
 
 /// Whether the app goes by an automatic check here, expired or not: then only the checked package is
@@ -668,5 +689,14 @@ mod tests {
             "a consent rule with no readable bundle"
         );
         assert_eq!(reason(&on_mac(entry(PackageKind::Dmg, DAY)), mac), Some(NotOffered::NoIdentity));
+    }
+
+    #[test]
+    fn a_flatpak_is_only_ever_vouched_by_flathub_and_vice_versa() {
+        assert!(source_carries_kind(Source::Flathub, PackageKind::Flatpak));
+        assert!(source_carries_kind(Source::Digest, PackageKind::AppImage));
+        assert!(!source_carries_kind(Source::Digest, PackageKind::Flatpak));
+        assert!(!source_carries_kind(Source::Flathub, PackageKind::AppImage));
+        assert!(!source_carries_kind(Source::Flathub, PackageKind::Dmg));
     }
 }

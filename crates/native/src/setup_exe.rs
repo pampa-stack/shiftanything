@@ -17,7 +17,7 @@ use crate::paths::Paths;
 
 /// How long a setup or an uninstaller may run before the launcher stops waiting for it.
 #[cfg(windows)]
-const LONGEST_RUN: Duration = Duration::from_secs(30 * 60);
+pub(crate) const LONGEST_RUN: Duration = Duration::from_secs(30 * 60);
 /// How long the files of an uninstalled copy may take to disappear after its uninstaller has returned (the Inno
 /// uninstaller finishes in a copy of itself).
 const SETTLE: Duration = Duration::from_secs(90);
@@ -251,18 +251,9 @@ pub(crate) fn run_program(program: &Path, family: Installer, folder: &Path, mode
 /// privileged as the launcher and no more, and waits for it.
 #[cfg(windows)]
 pub(crate) fn run_command(program: &Path, args: &[String]) -> Result<i32, String> {
-    use std::os::windows::process::CommandExt;
     let mut command = crate::process::command(program);
-    // The program stays as privileged as the launcher: one that needs more fails instead of asking Windows.
-    command.env("__COMPAT_LAYER", "RunAsInvoker");
-    for argument in args {
-        command.raw_arg(argument);
-    }
-    // 740 is ERROR_ELEVATION_REQUIRED: the program insists on administrator rights, which the launcher does not give it.
-    let mut child = command.spawn().map_err(|e| match e.raw_os_error() {
-        Some(740) => "The installer needs administrator rights to run, which the launcher does not give it. It was not run.".to_string(),
-        _ => format!("couldn't start the installer ({e})"),
-    })?;
+    prepare_command(&mut command, args);
+    let mut child = command.spawn().map_err(start_error)?;
     let started = Instant::now();
     loop {
         match child.try_wait().map_err(|e| e.to_string())? {
@@ -273,6 +264,27 @@ pub(crate) fn run_command(program: &Path, args: &[String]) -> Result<i32, String
             }
             None => std::thread::sleep(Duration::from_millis(250)),
         }
+    }
+}
+
+/// Sets `args` on `command`, each written as given, and keeps the program as privileged as the launcher: one that needs more fails
+/// instead of asking Windows.
+#[cfg(windows)]
+pub(crate) fn prepare_command(command: &mut std::process::Command, args: &[String]) {
+    use std::os::windows::process::CommandExt;
+    command.env("__COMPAT_LAYER", "RunAsInvoker");
+    for argument in args {
+        command.raw_arg(argument);
+    }
+}
+
+/// The sentence for a program that could not be started. 740 is ERROR_ELEVATION_REQUIRED: the program insists on administrator
+/// rights, which the launcher does not give it.
+#[cfg(windows)]
+pub(crate) fn start_error(error: std::io::Error) -> String {
+    match error.raw_os_error() {
+        Some(740) => "The installer needs administrator rights to run, which the launcher does not give it. It was not run.".to_string(),
+        _ => format!("couldn't start the installer ({error})"),
     }
 }
 

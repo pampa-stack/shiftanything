@@ -1068,6 +1068,35 @@ pub(crate) mod tests {
         assert_eq!(std::fs::read(parent.join("photocraft/settings.json")).unwrap(), b"personal");
     }
 
+    /// #495 review: an update of a reviewed portable ZIP keeps what the person put beside the program, in a folder too, and
+    /// replaces only the files the launcher recorded.
+    #[test]
+    fn an_update_keeps_the_users_folder_and_files_beside_the_program() {
+        let dir = tempfile::tempdir().unwrap();
+        let app = CraftApp::by_id("photocraft").unwrap();
+        let paths = Paths::under(dir.path());
+        let parent = dir.path().join("My Tools");
+        let zip = |version: &str| {
+            archive(
+                dir.path(),
+                "app.zip",
+                &[("PhotoCraft.exe", version.as_bytes()), ("photocraft-cli.exe", b"cli"), ("lib/runtime.dll", version.as_bytes())],
+            )
+        };
+        let first = install(app, &zip("0.12.0"), "0.12.0", None, &paths, Some(&parent), false, &mut |_| Ok(())).unwrap();
+        let root = std::fs::canonicalize(parent.join(app.id)).unwrap();
+        std::fs::create_dir_all(root.join("data/profiles")).unwrap();
+        std::fs::write(root.join("data/settings.json"), b"mine").unwrap();
+        std::fs::write(root.join("data/profiles/a.json"), b"mine too").unwrap();
+        std::fs::write(root.join("lib/plugin-of-mine.dll"), b"plugin").unwrap();
+        let second = install(app, &zip("0.13.0"), "0.13.0", Some(&first), &paths, Some(&parent), false, &mut |_| Ok(())).unwrap();
+        assert_eq!(std::fs::read(&second.path).unwrap(), b"0.13.0");
+        assert_eq!(std::fs::read(root.join("data/settings.json")).unwrap(), b"mine");
+        assert_eq!(std::fs::read(root.join("data/profiles/a.json")).unwrap(), b"mine too");
+        assert_eq!(std::fs::read(root.join("lib/plugin-of-mine.dll")).unwrap(), b"plugin", "a file of the person in a folder of the program stays");
+        assert_eq!(std::fs::read(root.join("lib/runtime.dll")).unwrap(), b"0.13.0");
+    }
+
     #[test]
     fn rejects_missing_executables_and_ambiguous_or_deep_wrappers() {
         let dir = tempfile::tempdir().unwrap();

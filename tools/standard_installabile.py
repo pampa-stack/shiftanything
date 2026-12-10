@@ -17,6 +17,9 @@ cache su disco; nessun ciclo di attesa.
 import json
 import re
 from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 MIN_STARS = 1000
 RELEASE_MAX_DAYS = 3 * 365
@@ -30,7 +33,13 @@ SUFFIXES = {
     "windows/x64": (".msi", ".exe", ".msix", ".msixbundle", ".zip", ".7z"),
 }
 KINDS = {".dmg": "Dmg", ".zip": "MacZip", ".pkg": "MacPkg", ".tar.gz": "MacTarGz", ".tgz": "MacTarGz",
-         ".tar.xz": "MacTarXz", ".appimage": "AppImage"}
+         ".tar.xz": "MacTarXz", ".appimage": "AppImage", ".flatpak": "Flatpak"}
+# Flathub verificati: solo questi id Linux possono offrire «Installa» con la firma
+# OSTree/GPG di Flathub al posto dello hash del file. Lo studio ne dà 6 certi più 3
+# «per nome» da confermare a mano una per una; finché la conferma non è scritta in
+# tools/flathub_verificati.json, il cancello resta chiuso e niente cambia nei conteggi.
+FLATHUB_ALLOWLIST = "tools/flathub_verificati.json"
+FLATHUB_APPS = "https://flathub.org/apps/"
 OS_MARKS = {
     "macos/arm64": r"mac(?:os|osx)?|darwin|osx|apple",
     "linux/x64": r"linux|ubuntu|debian|fedora",
@@ -67,6 +76,138 @@ OWN_FILE_NAMES = {
 }
 # Version numbers, build numbers, hashes and system versions: no component name in them.
 VERSION_WORD = r"v?\d+[a-z]?|(?=[a-f]*\d)[0-9a-f]{5,40}|[a-z]{0,2}\d+[a-z]{0,2}|(?:ubuntu|macos|osx|win|qt|glibc|fc|el|xcode|mac)\d+\w*"
+
+
+def flathub_verificati(root=None):
+    """Gli id Flathub verificati con il repo dell'autore che devono pubblicare.
+
+    Solo dati già confermati a mano in tools/flathub_verificati.json («verificati»,
+    id -> repo); «da_confermare» ed «escluse» non aprono mai il cancello.
+    Senza file o senza voci, nessuno passa.
+    """
+    import json as _json
+    from pathlib import Path as _Path
+    base = _Path(root) if root else ROOT
+    path = base / FLATHUB_ALLOWLIST if not str(FLATHUB_ALLOWLIST).startswith("/") else _Path(FLATHUB_ALLOWLIST)
+    try:
+        data = _json.loads(path.read_text(encoding="utf-8"))
+    except OSError:
+        return {}
+    verificati = data.get("verificati") or {}
+    return dict(verificati) if isinstance(verificati, dict) else {i: "" for i in verificati}
+
+
+def flathub_verified_ids(root=None):
+    """I soli id di `flathub_verificati` (senza il repo: per i controlli di riga)."""
+    return frozenset(flathub_verificati(root))
+
+
+def flathub_id_of(card):
+    """L'id Flathub della scheda su Linux, o None se non ne dichiara uno ufficiale.
+
+    Solo il canale `distribution` con platform linux, manager flatpak e source
+    `https://flathub.org/apps/<id>`; un remote diverso da quello ufficiale non vale.
+    """
+    for channel in card.get("distribution") or []:
+        if channel.get("platform") == "linux" and channel.get("manager") == "flatpak":
+            source = str(channel.get("source") or "")
+            flatpak_id = str(channel.get("id") or "")
+            if flatpak_id and source == FLATHUB_APPS + flatpak_id:
+                return flatpak_id
+    return None
+
+
+def flathub_gate(card, system, verified_ids=None):
+    """True solo per linux/x64 quando la scheda dichiara un id Flathub ufficiale e verificato
+    che pubblica il repo della scheda stessa.
+
+    Non basta l'id: la scheda deve avere come repo quello registrato per l'id
+    in tools/flathub_verificati.json, altrimenti un'altra scheda potrebbe
+    intestarsi un id verificato. Lo hash del file non serve: al suo posto vale la
+    firma OSTree/GPG di Flathub, verificata dal launcher sul remote ufficiale
+    prima di ogni operazione.
+    """
+    if system != "linux/x64":
+        return False
+    flatpak_id = flathub_id_of(card)
+    if not flatpak_id:
+        return False
+    if isinstance(verified_ids, dict):
+        allowed = verified_ids
+    elif verified_ids is not None:
+        allowed = {i: "" for i in verified_ids}
+    else:
+        allowed = flathub_verificati()
+    if flatpak_id not in allowed:
+        return False
+    want = (allowed[flatpak_id] or "").rstrip("/")
+    return not want or str(card.get("repo") or "").rstrip("/") == want
+
+
+def flathub_commit(flatpak_id, reader=None):
+    """Il commit OSTree corrente del ref stabile su Flathub, o None.
+
+    E la firma Flathub al posto dello hash: 64 hex letti dal ref ufficiale
+    `https://dl.flathub.org/repo/refs/heads/app/<id>/x86_64/stable`. Il launcher
+    lo rilegge dal remote ufficiale prima di ogni operazione e installa solo un
+    commit con firma GPG valida.
+    """
+    import re as _re
+    from urllib.request import Request as _Request, urlopen as _urlopen
+    if reader is None:
+        def reader(url):
+            with _urlopen(_Request(url, headers={"User-Agent": "ShiftAnything-Catalog/1.0"}), timeout=30) as response:
+                return response.read(100).decode("ascii", "replace")
+    try:
+        commit = reader(f"https://dl.flathub.org/repo/refs/heads/app/{flatpak_id}/x86_64/stable").strip()
+    except (OSError, ValueError):
+        return None
+    return commit if _re.fullmatch(r"[0-9a-f]{64}", commit) else None
+
+
+def flathub_bytes(card, flatpak_id):
+    """La dimensione dichiarata dal canale flatpak della scheda, o None."""
+    for channel in card.get("distribution") or []:
+        if channel.get("platform") == "linux" and channel.get("manager") == "flatpak" \
+                and channel.get("id") == flatpak_id and channel.get("source") == FLATHUB_APPS + flatpak_id:
+            size = channel.get("download_size")
+            return size if type(size) is int and size > 0 else None
+    return None
+
+
+def evaluate_flathub(card, stars, release, system, today, verified_ids=None, commit=None):
+    """Lo standard per una scheda con id Flathub verificato: come `evaluate`,
+    ma la firma OSTree/GPG di Flathub vale al posto dello hash del file.
+
+    Stelle, release stabile e fresca restano obbligatorie; il pacchetto e lo hash
+    del file no: al loro posto ci sono l'id verificato e il commit del ref stabile.
+    """
+    def no(why, **extra):
+        return {"passes": False, "why": why, **extra}
+
+    if type(stars) is not int:
+        return no("stelle sconosciute")
+    if stars <= MIN_STARS:
+        return no("stelle non oltre 1000")
+    if not release or release.get("missing"):
+        return no("nessuna release")
+    if not stable_release(release):
+        return no("ultima release non stabile")
+    age = age_days(release, today)
+    if age is None or age > RELEASE_MAX_DAYS:
+        return no(f"release più vecchia di {RELEASE_MAX_DAYS} giorni")
+    flatpak_id = flathub_id_of(card)
+    if not flathub_gate(card, system, verified_ids):
+        return no("nessun id Flathub verificato per questo sistema")
+    if commit is None or not re.fullmatch(r"[0-9a-f]{64}", commit):
+        return no("Flathub non ha restituito il commit per questa app")
+    size = flathub_bytes(card, flatpak_id)
+    if size is None:
+        return no("dimensione Flathub sconosciuta per questa app")
+    tag = release.get("tag_name")
+    return {"passes": True, "why": "", "tag": tag, "asset": flatpak_id, "suffix": ".flatpak",
+            "sha256": commit, "bytes": size, "url": FLATHUB_APPS + flatpak_id,
+            "release_date": release["published_at"][:10], "source": "flathub"}
 
 
 def squash(text):

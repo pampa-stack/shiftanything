@@ -1,7 +1,7 @@
 //! Reviewed Flathub identity and target scope for the launcher.
 use crate::{Arch, Os, Platform, curated::App};
 
-pub const RECIPES: [(&str, &str); 225] = [
+pub const RECIPES: [(&str, &str); 226] = [
     ("kopia", "io.kopia.KopiaUI"),
     ("parabolic", "org.nickvision.tubeconverter"),
     ("siyuan", "org.b3log.siyuan"),
@@ -227,6 +227,7 @@ pub const RECIPES: [(&str, &str); 225] = [
     ("wireshark", "org.wireshark.Wireshark"),
     ("openrgb", "org.openrgb.OpenRGB"),
     ("yubico-authenticator", "com.yubico.yubioath"),
+    ("speech-note", "net.mkiol.SpeechNote"),
 ];
 
 pub const IDS: [&str; RECIPES.len()] = {
@@ -473,6 +474,7 @@ pub fn approved_catalog_identity(app: &App) -> bool {
         "wireshark" => "https://gitlab.com/wireshark/wireshark",
         "openrgb" => "https://gitlab.com/CalcProgrammer1/OpenRGB",
         "yubico-authenticator" => "https://github.com/Yubico/yubioath-flutter",
+        "speech-note" => "https://github.com/mkiol/dsnote",
         _ => return false,
     };
     RECIPES.iter().any(|(id, flatpak_id)| {
@@ -504,5 +506,20 @@ mod tests {
             assert!(!supported(id, mac), "{id} macOS");
         }
         assert!(!supported("sioyek", linux));
+    }
+
+    #[test]
+    fn catalog_identity_rejects_a_repo_that_is_not_the_author_project() {
+        // La scheda vera di speech-note passa; la stessa scheda con il repo
+        // puntato altrove no: senza il confronto del repo, una scheda che dichiara
+        // il canale giusto basterebbe a superare il cancello.
+        let catalog: Vec<serde_json::Value> = serde_json::from_str(include_str!("../curated.json")).unwrap();
+        let card = catalog.iter().find(|card| card["id"] == "speech-note").unwrap().clone();
+        let app: App = serde_json::from_value(card.clone()).unwrap();
+        assert!(approved_catalog_identity(&app));
+        let mut wrong_repo = card;
+        wrong_repo["repo"] = serde_json::Value::from("https://github.com/qualcun-altro/dsnote");
+        let app: App = serde_json::from_value(wrong_repo).unwrap();
+        assert!(!approved_catalog_identity(&app));
     }
 }

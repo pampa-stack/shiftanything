@@ -1,0 +1,48 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+BUILT-FROM commit=87da17227ddcbd05771a8f1f2e98634d6056d865 launcher-binary-sha256=c34e5a332da2c0d2d4364753a2672e8f77f0bcc6eb6c3955fd05a5ab109f95d3
+### standard user
+STD_USER=W7Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+HOSTILE_SETUP_MISSING: building it in the guest
+STAND_IN_SETUP sha256=0cce6184a76ff13d704920ef02a4221a71c3b4fd645187d51356e3ab5674a82e bytes=259600
+STAGING BASELINE COUNT=0 (no dir) MINE=0
+### 1 the clean setup installs
+  | ACCEPT kind=SetupExe path=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\w7staging\w7app.exe registered_version=-
+  | PASS install W7Staging NSIS setup version=w7-1 path=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\w7staging\w7app.exe
+  EXIT=0 SECONDS=0.6
+OUTCOME install-1 => INSTALLED
+STAGING AFTER_INSTALL COUNT=0 MINE=0
+### 2 installing again is refused (already installed)
+  | Error: "W7Staging is already installed by the launcher. Remove it first."
+  EXIT=1 SECONDS=0.2
+OUTCOME install-2 => REFUSED
+STAGING AFTER_REFUSAL COUNT=0 MINE=0
+### 3 removal takes it back
+  | PASS remove W7Staging
+  EXIT=0 SECONDS=0.5
+OUTCOME remove => REMOVED
+ACCOUNT_FOLDER_LEFT=False
+STAGING AFTER_REMOVE COUNT=0 MINE=0
+### 4 a zip with two programs at its root is refused after it was checked
+AMBIGUOUS_ZIP sha256=a9e178d5baa045231d06aed1f74753fcb615323e5cf4af0dd315a72bededa86a bytes=256
+  | Error: "W7Zip's ZIP does not have one program at its root the launcher can name, so it was not unpacked."
+  EXIT=1 SECONDS=0.2
+OUTCOME zip => REFUSED
+STAGING AFTER_ZIP_REFUSAL COUNT=0 MINE=0
+### 5 the installer leaves an app open (a detached program that waits 200 s)
+  | started detached app that stays 200 s: 9140
+  | ACCEPT kind=SetupExe path=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\w7staging\w7app.exe registered_version=-
+  | PASS install W7Staging NSIS setup version=w7-1 path=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\w7staging\w7app.exe
+  EXIT=0 SECONDS=0.5
+OUTCOME stay => INSTALLED
+STAGING AFTER_STAY_REFUSAL COUNT=1 MINE=1
+STAGING AFTER_STAY_REFUSAL ITEM generic-w7staging-9160-1796847364917167400
+STAY_PROCESSES_FROM_STAGING (must be mine: owner W7Std, --stay 200, image under staging):
+STAY pid=9140 owner=W7Std path=C:\Users\W7Std\AppData\Local\ShiftAnything\staging\generic-w7staging-9160-1796847364917167400\setup.exe cmd="C:\Users\W7Std\AppData\Local\ShiftAnything\staging\generic-w7staging-9160-1796847364917167400\setup.exe" --stay 200
+STOPPED_MY_STAY 9140
+### the next startup takes the folder the open file kept
+  | SWEEP staging=C:\Users\W7Std\AppData\Local\ShiftAnything\staging before=1 after=0
+  EXIT=0 SECONDS=0.2
+STAGING AFTER_SWEEP COUNT=0 MINE=0
+ACCOUNT_FOLDER_LEFT=True
+### done

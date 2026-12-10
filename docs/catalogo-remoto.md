@@ -214,8 +214,8 @@ SHIFT_CATALOG_SIGNING_KEY="$(op document get 'Sh*ftAnything firma catalogo' --va
   python3 tools/catalogo_remoto.py sign --in /tmp/catalogo/shift-catalog-v1.json --out /tmp/catalogo/shift-catalog-v1.signed
   python3 tools/catalogo_remoto.py sign --in /tmp/catalogo/shift-catalog-v2.json --out /tmp/catalogo/shift-catalog-v2.signed'
 for f in v1 v2; do python3 tools/catalogo_remoto.py verify --in /tmp/catalogo/shift-catalog-$f.signed --public-key crates/core/assets/shift-catalog-public-key.pem; done
-gh release view catalogo >/dev/null 2>&1 || gh release create catalogo --latest=false --title "Elenco delle app verificate" --notes "File firmati letti dall'app all'avvio. Non è una versione."
-gh release upload catalogo /tmp/catalogo/shift-catalog-v1.signed /tmp/catalogo/shift-catalog-v2.signed --clobber
+# Si carica solo così: prima controlla che nei file firmati non ci siano percorsi locali né nomi di persona (SHIFT_NOMI_PERSONE obbligatoria), poi chiama gh.
+packaging/pubblica-release.sh catalogo /tmp/catalogo/shift-catalog-v1.signed /tmp/catalogo/shift-catalog-v2.signed
 ```
 
 - `release` fa `build --release` (che scrive `catalog-edition.json`) e subito `check --release`; se l'edizione è cambiata dice di committarla.

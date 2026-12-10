@@ -6,7 +6,7 @@ use artcraft_launcher_core::{
     ai_install::AiRequest,
     automation::{InventoryEntry, LauncherUpdate, Operation, Request, Snapshot as Inventory},
     curated::{NAPS2, UMI_OCR, verified_linux_appimage},
-    platform::{official_craft_suite, pick_asset_for_update, pick_asset_with},
+    platform::{pick_asset_for_update_from, pick_asset_with},
     protocol::{
         Backend, BackendOptions, CANCELLED, Command, Event, INSTALL_CANCELLED, InstallLocations, JobPhase, LatestRelease, PERMISSION_DECLINED,
     },
@@ -164,7 +164,7 @@ fn compatible_asset_with<'a>(
     release: &'a Release,
     auto: &artcraft_launcher_core::auto_check::AutoChecked,
 ) -> Option<&'a Asset> {
-    compatible_asset_inner(app, platform, release, false, auto)
+    compatible_asset_inner(app, platform, release, false, None, auto)
 }
 
 /// Whether the session offers «Installa» for a new copy of `app` now (#208): offered on this
@@ -196,8 +196,13 @@ fn note_unchecked_update(entry: &mut InventoryEntry, unchecked: bool) {
 }
 
 /// [`compatible_asset`] for a copy that is already installed (#204): the offer gate does not apply.
-fn compatible_asset_for_installed<'a>(app: &CraftApp, platform: Platform, release: &'a Release) -> Option<&'a Asset> {
-    compatible_asset_inner(app, platform, release, true, &artcraft_launcher_core::auto_check::active())
+fn compatible_asset_for_installed<'a>(
+    app: &CraftApp,
+    platform: Platform,
+    release: &'a Release,
+    version: Option<&artcraft_launcher_core::version::Version>,
+) -> Option<&'a Asset> {
+    compatible_asset_inner(app, platform, release, true, version, &artcraft_launcher_core::auto_check::active())
 }
 
 fn compatible_asset_inner<'a>(
@@ -205,9 +210,10 @@ fn compatible_asset_inner<'a>(
     platform: Platform,
     release: &'a Release,
     installed: bool,
+    version: Option<&artcraft_launcher_core::version::Version>,
     auto: &artcraft_launcher_core::auto_check::AutoChecked,
 ) -> Option<&'a Asset> {
-    let allowed = match platform.os {
+    let allowed: &[PackageKind] = match platform.os {
         Os::Linux if (app.id, app.repo) == (NAPS2.id, NAPS2.repo) => &[PackageKind::Flatpak],
         Os::Linux if (app.id, app.repo) == (UMI_OCR.id, UMI_OCR.repo) => &[PackageKind::TarXz],
         Os::Linux if artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).is_some() => &[PackageKind::TarGzFolder],
@@ -220,6 +226,8 @@ fn compatible_asset_inner<'a>(
         // Passed the automatic check (#208): an AppImage needs nothing written for the app.
         Os::Linux if artcraft_launcher_core::auto_check::checked(auto, &app.stems().collect::<Vec<_>>(), platform) => &[PackageKind::AppImage],
         Os::Linux if verified_linux_appimage(app, platform) => &[PackageKind::AppImage],
+        // An installed copy follows its author (#495): any format an update follows on Linux; the update itself asks for the recipe.
+        Os::Linux if installed => &[PackageKind::AppImage, PackageKind::TarGzFolder, PackageKind::Deb],
         Os::Linux => return None,
         _ => platform.download_kinds(),
     };
@@ -232,7 +240,7 @@ fn compatible_asset_inner<'a>(
     // a new install goes through `pick_asset`, which itself applies the offer rule: proven here, or
     // the exact package that passed the automatic check of this run (#208). Without either, nothing.
     if installed {
-        pick_asset_for_update(release, &stems, platform, &kinds).map(|(asset, _)| asset)
+        pick_asset_for_update_from(release, &stems, platform, &kinds, version).map(|(asset, _)| asset)
     } else {
         pick_asset_with(release, &stems, platform, &kinds, auto).map(|(asset, _)| asset)
     }
@@ -440,18 +448,18 @@ impl NativeState {
                     .zip(release)
                     .and_then(|(platform, release)| {
                         if installed.is_some() {
-                            compatible_asset_for_installed(app, platform, release)
+                            compatible_asset_for_installed(app, platform, release, installed.and_then(|copy| copy.version.as_ref()))
                         } else {
                             compatible_asset(app, platform, release)
                         }
                     })
                     .is_some();
                 let naps2_linux = app.id == NAPS2.id && platform.is_some_and(|platform| platform.os == Os::Linux);
-                // An installed copy counts as installable only for the 15 official Craft apps (#204).
-                let installed_suite_copy = installed.is_some() && official_craft_suite(&app.stems().collect::<Vec<_>>());
+                // An installed copy follows its author (#495): whether its newer release has a package is asked below
+                // (`has_asset`, then the backend's own plan), not whether the app is on a list.
                 let installable = self.enabled
                     && (verified.contains(app.id)
-                        || installed_suite_copy
+                        || installed.is_some()
                         || (installed.is_none()
                             && platform.zip(release).is_some_and(|(platform, release)| {
                                 session_installable(
@@ -625,9 +633,12 @@ impl NativeState {
             .iter()
             .filter_map(|app| {
                 let LatestRelease::Found(release) = self.latest.get(app.id)? else { return None };
-                let installed = self.detected.get(app.id).and_then(Option::as_ref).is_some();
-                let asset =
-                    if installed { compatible_asset_for_installed(app, platform?, release)? } else { compatible_asset(app, platform?, release)? };
+                let copy = self.detected.get(app.id).and_then(Option::as_ref);
+                let asset = if let Some(copy) = copy {
+                    compatible_asset_for_installed(app, platform?, release, copy.version.as_ref())?
+                } else {
+                    compatible_asset(app, platform?, release)?
+                };
                 let metadata = ReleaseAsset {
                     tag: release.tag.clone(),
                     version: release.version_label(),
@@ -1385,7 +1396,7 @@ mod tests {
             ..Release::default()
         };
         assert!(compatible_asset(photo, freebsd, &tarball).is_none(), "no new install on FreeBSD");
-        assert!(compatible_asset_for_installed(photo, freebsd, &tarball).is_some(), "an installed copy still updates");
+        assert!(compatible_asset_for_installed(photo, freebsd, &tarball, None).is_some(), "an installed copy still updates");
     }
 
     #[test]
@@ -1434,7 +1445,7 @@ mod tests {
         let photo = CraftApp::by_id("photocraft").unwrap();
         let release = artcraft_launcher_core::release::release_from_sums(photo.repo, "v0.23.1", &[]);
         assert!(compatible_asset(photo, intel, &release).is_none(), "no new install on Mac Intel");
-        assert!(compatible_asset_for_installed(photo, intel, &release).is_some(), "an installed copy still updates");
+        assert!(compatible_asset_for_installed(photo, intel, &release, None).is_some(), "an installed copy still updates");
     }
 
     #[test]

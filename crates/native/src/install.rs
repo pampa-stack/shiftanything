@@ -439,6 +439,44 @@ fn install_standard(
     crate::windows_generic::install(app, package, file, paths, &crate::windows_generic::RealSystem, previous, accept).map(Some)
 }
 
+/// A Linux executable or app folder installs only the file its recipe has a receipt for, or, for a copy already
+/// installed, the author's newer release that passes the checks now (#495).
+#[cfg_attr(not(target_os = "linux"), allow(unused_variables))]
+fn check_reviewed_linux_package(
+    app: &CraftApp,
+    release: &Release,
+    asset: &Asset,
+    kind: PackageKind,
+    installed: Option<&Installed>,
+    paths: &Paths,
+) -> Result<(), String> {
+    let followed = || live_update_bound(app, release, asset, kind, installed);
+    if kind == PackageKind::LinuxExecutable {
+        let recipe = artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo);
+        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
+            || !recipe
+                .is_some_and(|recipe| recipe.kind == kind && (artcraft_launcher_core::linux_lot::asset_matches(recipe, release, asset) || followed()))
+        {
+            return Err("This executable has not been verified for this system.".into());
+        }
+    }
+    if kind == PackageKind::TarGzFolder {
+        // Only the reviewed `.tar.gz` of an app with a recipe gets through (see `artcraft_launcher_core::archivi_linux`).
+        let recipe = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo);
+        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
+            || !recipe.is_some_and(|recipe| artcraft_launcher_core::archivi_linux::asset_matches(recipe, release, asset) || followed())
+        {
+            return Err("This archive has not been verified for this system.".into());
+        }
+        // Before the download: an app that couldn't start here is not worth hundreds of megabytes.
+        #[cfg(target_os = "linux")]
+        if let Some(recipe) = recipe {
+            archivi_gz::check_system(app, recipe, paths)?;
+        }
+    }
+    Ok(())
+}
+
 fn install_at_with_profile(
     request: InstallRequest<'_>,
     job: &mut Job<'_>,
@@ -462,28 +500,7 @@ fn install_at_with_profile(
             archive_tree::check_system(app, layout, job.paths)?;
         }
     }
-    if kind == PackageKind::LinuxExecutable {
-        let recipe = artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo);
-        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
-            || !recipe.is_some_and(|recipe| recipe.kind == kind && artcraft_launcher_core::linux_lot::asset_matches(recipe, release, asset))
-        {
-            return Err("This executable has not been verified for this system.".into());
-        }
-    }
-    if kind == PackageKind::TarGzFolder {
-        // Only the reviewed `.tar.gz` of an app with a recipe gets through (see `artcraft_launcher_core::archivi_linux`).
-        let recipe = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo);
-        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
-            || !recipe.is_some_and(|recipe| artcraft_launcher_core::archivi_linux::asset_matches(recipe, release, asset))
-        {
-            return Err("This archive has not been verified for this system.".into());
-        }
-        // Before the download: an app that couldn't start here is not worth hundreds of megabytes.
-        #[cfg(target_os = "linux")]
-        if let Some(recipe) = recipe {
-            archivi_gz::check_system(app, recipe, job.paths)?;
-        }
-    }
+    check_reviewed_linux_package(app, release, asset, kind, existing, job.paths)?;
     if kind == PackageKind::MacTarGz {
         let ruffle = artcraft_launcher_core::curated::RUFFLE;
         if !cfg!(all(target_os = "macos", target_arch = "aarch64"))
@@ -554,7 +571,8 @@ fn install_at_with_profile(
             profile.admit_new()?.bind_release(release, asset)?;
         }
         None => {
-            bind_artifact_version(app, release, asset)?;
+            // An installed copy follows its author's newer release when that package passes the checks now (#495).
+            bind_or_follow_author(app, release, asset, kind, existing, job.http)?;
             #[cfg(windows)]
             if release::reviewed_windows_msi_repo(app.id).is_some() {
                 if kind != PackageKind::Msi {
@@ -659,7 +677,7 @@ fn install_at_with_profile(
     // A package the signed list's automatic check passed, for an app with no reviewed recipe of its own: installed for the
     // person's own account by the generic install, whatever its format.
     #[cfg(windows)]
-    let standard = crate::windows_generic::standard_package(app, release, asset, kind);
+    let standard = crate::windows_generic::standard_package(app, release, asset, kind, existing);
     let result = match kind {
         #[cfg(windows)]
         PackageKind::Msi | PackageKind::PortableZip | PackageKind::SetupExe if standard.is_some() => {
@@ -1013,6 +1031,74 @@ fn reviewed_windows_zip_bound(app: &CraftApp, release: &Release, asset: &Asset, 
     Some(windows_x64 && predicate(release, asset))
 }
 
+/// Whether this install is the update of a copy already installed to the package its author's release now passes
+/// ([`artcraft_launcher_core::live_update`]): the same question the offer asked, asked again before anything is fetched.
+fn live_update_bound(app: &CraftApp, release: &Release, asset: &Asset, kind: PackageKind, copy: Option<&Installed>) -> bool {
+    let stems: Vec<&str> = app.stems().collect();
+    copy.is_some()
+        && artcraft_launcher_core::Platform::current().is_some_and(|platform| {
+            let target = artcraft_launcher_core::live_update::Copy {
+                repo: app.release_repository(),
+                stems: &stems,
+                platform,
+                installed: copy.and_then(|copy| copy.version.as_ref()),
+            };
+            artcraft_launcher_core::live_update::accepts(&artcraft_launcher_core::auto_check::active(), target, release, asset, kind)
+        })
+}
+/// The package must be one the app's recipes bind, or the update of an installed copy that follows its author. An update goes
+/// through the checks of an install: name, tag and version agree, GitHub publishes the SHA-256 in hand for this very file, and on a
+/// Mac the copy on the disk carries the team the new package is checked against (the package itself passes codesign and
+/// notarization in the install, with that team pinned).
+fn bind_or_follow_author(
+    app: &CraftApp,
+    release: &Release,
+    asset: &Asset,
+    kind: PackageKind,
+    existing: Option<&Installed>,
+    http: &Http,
+) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    mac_publisher::expect_signer(None);
+    if !live_update_bound(app, release, asset, kind, existing) {
+        return bind_artifact_version(app, release, asset);
+    }
+    bind_coherence(app, release, asset)?;
+    confirm_digest_with_github(app, release, asset, http)?;
+    match existing {
+        Some(copy) if matches!(kind, PackageKind::Dmg | PackageKind::MacZip) => update_keeps_the_signer(app, release, copy),
+        _ => Ok(()),
+    }
+}
+
+/// On a Mac: the installed copy must be signed by the team the new package will be checked against; that team is then expected of
+/// the new package itself, read from it after the download (`check_and_swap`).
+#[cfg(target_os = "macos")]
+fn update_keeps_the_signer(app: &CraftApp, release: &Release, copy: &Installed) -> Result<(), String> {
+    let team = macos::Expect::release(app, release).team.map(str::to_string);
+    let installed = mac_publisher::same_publisher_as_installed(app, team.as_deref(), Path::new(&copy.location), process::run_with_output)?;
+    mac_publisher::expect_signer(Some(installed));
+    Ok(())
+}
+
+#[cfg(not(target_os = "macos"))]
+fn update_keeps_the_signer(_app: &CraftApp, _release: &Release, _copy: &Installed) -> Result<(), String> {
+    Ok(())
+}
+
+/// The SHA-256 the download is checked against is the one GitHub publishes for this file: asked again of GitHub, for this tag.
+fn confirm_digest_with_github(app: &CraftApp, release: &Release, asset: &Asset, http: &Http) -> Result<(), String> {
+    let repo = app.release_repository();
+    let url = format!("https://api.github.com/repos/{repo}/releases/tags/{}", release.tag);
+    let json = http
+        .get_text(&url)
+        .map_err(|why| format!("couldn't confirm {}'s checksum with GitHub ({why}), so it wasn't updated.", app.name))?
+        .ok_or_else(|| format!("GitHub has no release {} of {}, so it wasn't updated.", release.tag, app.name))?;
+    artcraft_launcher_core::live_update::digest_is_published(&json, repo, asset)
+        .then_some(())
+        .ok_or_else(|| format!("GitHub does not publish the checksum in hand for {}, so it wasn't updated.", asset.name))
+}
+
 pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
     let mismatch = || format!("{}'s download does not match the advertised version {}.", app.name, release.version_label());
     if let Some(platform) = artcraft_launcher_core::Platform::current()
@@ -1228,6 +1314,13 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
             .then_some(())
             .ok_or_else(mismatch);
     }
+    bind_coherence(app, release, asset)
+}
+
+/// Name, tag and version agree: the version in the file's name and the tag in its address are the release's, and the file's name is
+/// the address's. What every install and every update of a package passes (#495).
+pub(crate) fn bind_coherence(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
+    let mismatch = || format!("{}'s download does not match the advertised version {}.", app.name, release.version_label());
     let release_version = release.version.as_ref();
 
     // The version in the asset filename (`<stem>-<version>-<os>-<arch>.<ext>`), when it carries one.
@@ -2422,10 +2515,12 @@ pub(crate) mod linux {
         stop: &Stop,
         phase: &mut dyn FnMut(JobPhase),
     ) -> Result<(), String> {
-        let missing = if kind == PackageKind::Deb && system_tool("apt-get").is_none() {
-            Some("this system has no apt-get to install a Debian package with")
+        let missing: Option<String> = if kind == PackageKind::Deb && system_tool("apt-get").is_none() {
+            Some("this system has no apt-get to install a Debian package with".into())
         } else if kind == PackageKind::ArchPkg && system_tool("pacman").is_none() {
-            Some("this system has no pacman to install an Arch package with")
+            Some("this system has no pacman to install an Arch package with".into())
+        } else if kind == PackageKind::Flatpak && !process::is_flatpak_available() {
+            Some(crate::flatpak::missing_message())
         } else {
             None
         };
@@ -2435,7 +2530,7 @@ pub(crate) mod linux {
             if let Some(gather) = batch {
                 gather.leave();
             }
-            return Err(error.into());
+            return Err(error);
         }
         install_package_via(&SYSTEM, kind, file, installation, batch, stop, phase)
     }
@@ -2460,14 +2555,19 @@ pub(crate) mod linux {
         }
         match kind {
             PackageKind::Flatpak => {
-                let scope = installation.map_or_else(|| "--user".to_string(), |name| crate::packages::flatpak_scope(Some(name)));
+                // A pre-existing bundle file keeps its recorded scope; only the
+                // Flathub remote itself installs `--user` (see `UserFlatpak`).
+                let scope = crate::packages::flatpak_bundle_scope(installation);
+                if !process::is_flatpak_available() {
+                    return Err(crate::flatpak::missing_message());
+                }
                 let install_one = || {
                     log::info!("executing flatpak install --reinstall --bundle for {}", file.display());
                     let output = process::flatpak_command()
                         .args(["install", &scope, "-y", "--noninteractive", "--reinstall", "--bundle"])
                         .arg(f)
                         .output()
-                        .map_err(|e| format!("couldn't start Flatpak ({e})"))?;
+                        .map_err(|_| crate::flatpak::missing_message())?;
                     if output.status.success() {
                         log::info!("flatpak install succeeded for {}", file.display());
                         Ok(())
@@ -2506,22 +2606,16 @@ pub(crate) mod linux {
             // The package detected (photocraft, photocraft-bin or photocraft-git).
             InstallSource::Pacman => remove(&["pacman", "-R", "--noconfirm"], package),
             InstallSource::Flatpak => {
+                // Flathub removals are always per-user: never root, sudo, polkit or --system.
+                if !process::is_flatpak_available() {
+                    return Err(crate::flatpak::missing_message());
+                }
                 let id = installed.package.clone().unwrap_or_else(|| app.bundle_id());
-                let user = process::flatpak_command().args(["uninstall", "--user", "-y", "--noninteractive", &id]).status();
-                if user.is_ok_and(|s| s.success()) {
-                    return Ok(());
+                match process::flatpak_command().args(["uninstall", "--user", "-y", "--noninteractive", &id]).status() {
+                    Ok(status) if status.success() => Ok(()),
+                    Ok(_) => Err(format!("couldn't uninstall the user Flatpak {id}")),
+                    Err(_) => Err(crate::flatpak::missing_message()),
                 }
-                if app.id == artcraft_launcher_core::curated::NAPS2.id {
-                    return Err(format!("couldn't uninstall the user Flatpak {id}"));
-                }
-                if process::in_sandbox() {
-                    let system = process::flatpak_command().args(["uninstall", "--system", "-y", "--noninteractive", &id]).status();
-                    if system.is_ok_and(|s| s.success()) {
-                        return Ok(());
-                    }
-                    return Err(format!("couldn't uninstall {id}"));
-                }
-                remove(&["flatpak", "uninstall", "--system", "-y", "--noninteractive"], &id)
             }
             other => Err(format!("{} isn't a system package", other.label())),
         }
@@ -2529,7 +2623,7 @@ pub(crate) mod linux {
 
     /// Configure signature verification for a bundle-created ArtCraft OCI origin.
     pub fn configure_bundle_lookaside(app: &CraftApp, installation: Option<&str>) {
-        let scope = installation.map_or_else(|| "--user".to_string(), |name| crate::packages::flatpak_scope(Some(name)));
+        let scope = crate::packages::flatpak_bundle_scope(installation);
         let id = app.bundle_id();
         let Some(origin) = process::capture_flatpak(&["info", &scope, "--show-origin", &id], std::time::Duration::from_secs(10)) else { return };
         let origin = origin.trim();
@@ -2561,8 +2655,10 @@ pub(crate) mod linux {
     ) -> Result<(), String> {
         phase(JobPhase::Installing);
         stop.check()?;
+        if !process::is_flatpak_available() {
+            return Err(crate::flatpak::missing_message());
+        }
         let scope_arg = crate::packages::flatpak_scope(installation);
-        // Let Flatpak's system helper authorize system updates through polkit.
         // watch-bus also terminates the host command if the sandbox proxy exits.
         let flatpak = |args: &[&str]| {
             let mut cmd = if process::in_sandbox() {
@@ -2905,6 +3001,9 @@ mod archive_tree;
 mod archivi_gz;
 #[cfg(target_os = "linux")]
 pub(crate) mod servizio;
+
+#[cfg(any(target_os = "macos", test))]
+pub(crate) mod mac_publisher;
 
 #[cfg(target_os = "macos")]
 pub(crate) mod macos_verify;
@@ -4343,6 +4442,10 @@ pub mod macos {
     ) -> Result<(), String> {
         if let Some(team) = required_team(expect.team, cfg!(test))? {
             super::macos_verify::verify_with(app, bundle, team, run)?;
+        }
+        // An update: the team read from the NEW package must be the installed copy's (#495).
+        if let Some(installed_team) = super::mac_publisher::take_expected_signer() {
+            super::mac_publisher::new_package_signed_by(app, bundle, &installed_team, process::run_with_output)?;
         }
         if let Some(want) = expect.version {
             let exact_version = [artcraft_launcher_core::curated::DBEAVER_CE, artcraft_launcher_core::curated::KARING]
@@ -7549,6 +7652,26 @@ mod checked_update_tests {
     use std::collections::BTreeMap;
 
     use super::*;
+
+    /// #495 review: an update passes the same name/tag/version coherence as an install: a feed that says 2.0.0 while the file and
+    /// its address are the 1.0.0 release is refused.
+    #[test]
+    fn an_update_passes_the_coherence_of_an_install() {
+        let app = *CraftApp::by_id("photocraft").unwrap();
+        let release = Release { tag: "v2.0.0".into(), version: artcraft_launcher_core::version::parse("2.0.0"), ..Default::default() };
+        let asset = |name: &str, tag: &str| Asset {
+            name: name.into(),
+            size: 5,
+            url: format!("{}{tag}/{name}", release::download_prefix(app.repo)),
+            sha256: Some("e".repeat(64)),
+        };
+        assert!(bind_coherence(&app, &release, &asset("photocraft-2.0.0-linux-x86_64.AppImage", "v2.0.0")).is_ok());
+        assert!(bind_coherence(&app, &release, &asset("photocraft-1.0.0-linux-x86_64.AppImage", "v2.0.0")).is_err(), "the name is another version");
+        assert!(
+            bind_coherence(&app, &release, &asset("photocraft-2.0.0-linux-x86_64.AppImage", "v1.0.0")).is_err(),
+            "the address is another release"
+        );
+    }
 
     /// An installed copy of a checked app: only the checked tag, file and hash pass, and nothing once the
     /// check has expired (security review of #455).

@@ -106,12 +106,12 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 191011320,
-          "size_max": 191011320
+          "size_min": 130629576,
+          "size_max": 208187482
         },
         {
           "platform": "macos",
-          "size_min": 405325922,
+          "size_min": 151409154,
           "size_max": 405325922
         },
         {
@@ -1793,8 +1793,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 70179320,
-          "size_max": 70179320
+          "size_min": 50168816,
+          "size_max": 75222834
         },
         {
           "platform": "macos",
@@ -2546,24 +2546,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v0.60.0",
+      "version": "v0.60.1",
       "date": "2026-12-10",
-      "source": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.60.0",
+      "source": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.60.1",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 169380344,
-          "size_max": 169380344
+          "size_min": 102798976,
+          "size_max": 186162153
         },
         {
           "platform": "macos",
-          "size_min": 124455333,
-          "size_max": 266969179
+          "size_min": 124699215,
+          "size_max": 267429101
         },
         {
           "platform": "windows",
-          "size_min": 125374464,
-          "size_max": 140333056
+          "size_min": 125558784,
+          "size_max": 140595200
         }
       ]
     }
@@ -2990,8 +2990,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 231315960,
-          "size_max": 231315960
+          "size_min": 154233056,
+          "size_max": 253279860
         },
         {
           "platform": "macos",
@@ -3159,8 +3159,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 114760184,
-          "size_max": 114760184
+          "size_min": 83507000,
+          "size_max": 123171272
         },
         {
           "platform": "macos",
@@ -3421,8 +3421,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 151304696,
-          "size_max": 151304696
+          "size_min": 104508776,
+          "size_max": 164427498
         },
         {
           "platform": "macos",
@@ -3878,8 +3878,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 118143480,
-          "size_max": 118143480
+          "size_min": 81917272,
+          "size_max": 128617270
         },
         {
           "platform": "macos",
@@ -3991,12 +3991,12 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 161446392,
-          "size_max": 161446392
+          "size_min": 105262088,
+          "size_max": 176692880
         },
         {
           "platform": "macos",
-          "size_min": 352929542,
+          "size_min": 120442534,
           "size_max": 352929542
         },
         {
@@ -4436,12 +4436,12 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 67111416,
-          "size_max": 67111416
+          "size_min": 45490784,
+          "size_max": 72634560
         },
         {
           "platform": "macos",
-          "size_min": 137871157,
+          "size_min": 53553704,
           "size_max": 137871157
         },
         {
@@ -4508,8 +4508,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 49498616,
-          "size_max": 49498616
+          "size_min": 30246744,
+          "size_max": 54271026
         },
         {
           "platform": "macos",
@@ -34054,7 +34054,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 36107084,
+          "size_min": 31838084,
           "size_max": 36107084
         },
         {
@@ -35504,7 +35504,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 496321922,
+          "size_min": 343488100,
           "size_max": 496321922
         },
         {
@@ -38623,7 +38623,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 213727736,
+          "size_min": 58812936,
           "size_max": 213727736
         },
         {
@@ -61273,7 +61273,7 @@
         {
           "platform": "linux",
           "size_min": 97911686,
-          "size_max": 97911686
+          "size_max": 149793323
         },
         {
           "platform": "macos",
@@ -61681,8 +61681,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 17758802,
-          "size_max": 17758802
+          "size_min": 13836784,
+          "size_max": 95111672
         },
         {
           "platform": "macos",
@@ -62657,8 +62657,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 202336760,
-          "size_max": 202336760
+          "size_min": 168812538,
+          "size_max": 221907562
         },
         {
           "platform": "macos",
@@ -62925,8 +62925,8 @@
         },
         {
           "platform": "linux",
-          "size_min": 11483598,
-          "size_max": 11483598
+          "size_min": 11482865,
+          "size_max": 94206456
         }
       ]
     }

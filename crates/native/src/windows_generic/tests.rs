@@ -937,7 +937,7 @@ fn public_is_one_of_the_areas_and_only_programdata_has_quiet_folders() {
 }
 
 /// A job with two programs, the installer (`setup.exe`) and one it started (`helper.exe`). Only [`Started::end_job`] ends both:
-/// ending only the installer ([`FakeJob::kill_setup_only`], the bug #512 guards against) leaves `helper.exe` in the job.
+/// ending only the installer (`end_kills_setup_only`, the bug #512 guards against) leaves `helper.exe` in the job.
 struct FakeJob {
     looks: usize,
     /// The look on which `setup.exe` ends by itself.
@@ -951,6 +951,9 @@ struct FakeJob {
     ended: bool,
     /// Only `setup.exe` was ended, not the job: `helper.exe` is still in it.
     setup_killed: bool,
+    /// `end_job` ends only `setup.exe`, not the job: what a launcher that kills the installer's process instead of the whole job
+    /// would do (#512, review).
+    end_kills_setup_only: bool,
     looks_since_end: usize,
     /// `helper.exe` is still there after the job is ended.
     survives_end: bool,
@@ -958,6 +961,9 @@ struct FakeJob {
     empty_then_seen: bool,
     /// `helper.exe` is seen halfway through the grace but is gone at the last look.
     mid_grace: bool,
+    /// After the job is ended no names are ever seen, but the job still counts a process as stopping (the list is cleaned
+    /// synchronously while the count lags): the job is not empty (#512, review).
+    stops_quietly: bool,
     end_fails: bool,
 }
 
@@ -971,17 +977,14 @@ impl FakeJob {
             unreadable_from: None,
             ended: false,
             setup_killed: false,
+            end_kills_setup_only: false,
             looks_since_end: 0,
             survives_end: false,
             empty_then_seen: false,
             mid_grace: false,
+            stops_quietly: false,
             end_fails: false,
         }
-    }
-
-    /// Ends only `setup.exe`, not the job: what a launcher that kills the installer's process instead of the whole job does (#512).
-    fn kill_setup_only(&mut self) {
-        self.setup_killed = true;
     }
 
     fn setup_alive(&self) -> bool {
@@ -990,12 +993,20 @@ impl FakeJob {
 
     fn helper_alive(&self) -> bool {
         if self.ended {
+            if self.stops_quietly {
+                return false;
+            }
             if self.mid_grace {
                 return (2..=4).contains(&self.looks_since_end);
             }
             return self.survives_end || (self.empty_then_seen && self.looks_since_end > 1);
         }
         self.helper_ends_at.is_none_or(|at| self.looks < at)
+    }
+
+    /// Whether the job counts a process as its own: whoever is alive, or a process still stopping after the end.
+    fn active(&self) -> bool {
+        self.setup_alive() || self.helper_alive() || (self.ended && self.stops_quietly && (1..=4).contains(&self.looks_since_end))
     }
 
     /// One look at the job: the programs in it by file name, like the PID list of a real job object.
@@ -1031,12 +1042,23 @@ impl Started for FakeJob {
         if self.end_fails {
             return Err("access denied".into());
         }
-        self.ended = true;
+        if self.end_kills_setup_only {
+            self.setup_killed = true;
+        } else {
+            self.ended = true;
+        }
         Ok(())
     }
 
     fn job_processes(&mut self) -> Result<Vec<String>, String> {
         self.look()
+    }
+
+    fn job_active(&mut self) -> Result<bool, String> {
+        if self.unreadable_from.is_some_and(|from| self.looks >= from) {
+            return Err("access denied".into());
+        }
+        Ok(self.active())
     }
 }
 
@@ -1126,16 +1148,32 @@ fn a_child_seen_halfway_through_the_grace_is_still_running() {
     assert_eq!(slept, Duration::from_secs(10) + STOP_GRACE, "the whole grace is looked at");
 }
 
-/// #512: ending only `setup.exe` is not ending the job: `helper.exe` is still in it, so the job is not empty. A launcher that kills
-/// the installer's process instead of the whole job would leave it behind.
+/// #512, review: ending only `setup.exe` is not ending the job. Through `wait_for_job`, a hung installer whose end kills only
+/// the installer leaves `helper.exe` behind, and the grace sees it by name: a launcher that stopped ending the whole job would
+/// fail here.
 #[test]
-fn killing_only_the_setup_is_not_ending_the_job() {
+fn ending_only_the_setup_leaves_the_job_running_through_wait_for_job() {
     let mut job = FakeJob::new(usize::MAX, None);
-    job.kill_setup_only();
-    assert!(job.installer_ended().unwrap(), "setup.exe is gone");
-    let names = job.job_processes().unwrap();
-    assert!(names.contains(&"helper.exe".to_string()), "helper.exe is still in the job: {names:?}");
-    assert!(job.finished().unwrap().is_none(), "the job is not empty");
+    job.end_kills_setup_only = true;
+    let (answer, slept) = waited_on(&mut job, Duration::from_secs(10));
+    let refused = answer.unwrap_err();
+    assert!(!job.ended, "only setup.exe was ended, not the job");
+    assert!(refused.contains(STILL_RUNNING) && refused.contains("helper.exe"), "{refused}");
+    assert!(!refused.contains("job was empty"), "{refused}");
+    assert_eq!(slept, Duration::from_secs(10) + STOP_GRACE, "the whole grace is looked at");
+}
+
+/// #512, review: the PID list alone is not proof that the processes ended. After the end no names are ever seen, but the job
+/// still counts a process as stopping: the job is not empty, so nothing may be called kept or gone.
+#[test]
+fn a_job_with_no_names_but_processes_still_stopping_is_not_empty() {
+    let mut job = FakeJob::new(usize::MAX, None);
+    job.stops_quietly = true;
+    let (answer, slept) = waited_on(&mut job, Duration::from_secs(10));
+    let refused = answer.unwrap_err();
+    assert!(job.ended && refused.contains(STILL_RUNNING), "{refused}");
+    assert!(!refused.contains("job was empty"), "an empty list is not proof of termination: {refused}");
+    assert_eq!(slept, Duration::from_secs(10) + STOP_GRACE, "the whole grace is looked at");
 }
 
 /// #445, review 6: a look at the job that fails, even the first one, ends the job and says "still running".

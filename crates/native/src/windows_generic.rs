@@ -322,6 +322,10 @@ pub trait Started {
     /// job is empty. This is the PID list of the job (`JobObjectBasicProcessIdList`, #512), not only its process count: right after
     /// the job is ended the count can read as zero while a program of it is still going.
     fn job_processes(&mut self) -> Result<Vec<String>, String>;
+    /// Whether the job still counts processes as its own (`ActiveProcesses` of `JOBOBJECT_BASIC_ACCOUNTING_INFORMATION`): a
+    /// process can be stopping while the PID list already reads as empty, so an empty list alone is not proof that everything
+    /// ended (#512, review).
+    fn job_active(&mut self) -> Result<bool, String>;
 }
 
 /// Waits for the installer, named `installer`, and everything it started, looking every `step`.
@@ -392,17 +396,19 @@ fn unseen(job: &mut dyn Started, installer: &str, why: &str) -> String {
 
 /// The refusal for an installer that did not end in time: its whole job is ended, and the job is looked at for [`STOP_GRACE`] after
 /// that, because a job that has just been ended can read as empty while a program of it is still going. Every look in the grace
-/// counts, not only the last one: a program seen at any moment, by the PID list of the job, is still running (#512).
+/// counts, not only the last one: a program seen at any moment, by the PID list of the job, is still running; and a process can
+/// be stopping while the list already reads as empty, so the count of the job has to read as ended too (#512, review).
 fn hung(job: &mut dyn Started, installer: &str, step: Duration, sleep: &dyn Fn(Duration)) -> String {
     const HALF_AN_HOUR: &str = "did not finish in half an hour, so the launcher ended it and the programs it started";
     if let Err(why) = job.end_job() {
         return format!("The installer {installer} {HALF_AN_HOUR}; it could not (\"{why}\"), so they may be {STILL_RUNNING}.");
     }
     let mut waited = Duration::ZERO;
-    // A look that failed during the grace, and a program seen in any look, are never forgotten: the job is not known to be empty
-    // whatever the next look says.
+    // A look that failed during the grace, a program seen in any look, and a job counted as active in any look are never
+    // forgotten: the job is not known to be empty whatever the next look says.
     let mut unread: Option<String> = None;
     let mut seen: Vec<String> = Vec::new();
+    let mut stopping = false;
     loop {
         match job.job_processes() {
             Err(why) => {
@@ -411,7 +417,18 @@ fn hung(job: &mut dyn Started, installer: &str, step: Duration, sleep: &dyn Fn(D
                 }
             }
             Ok(names) => {
-                if !names.is_empty() {
+                if names.is_empty() {
+                    match job.job_active() {
+                        Err(why) => {
+                            if unread.is_none() {
+                                unread = Some(why);
+                            }
+                        }
+                        Ok(active) => {
+                            stopping = stopping || active;
+                        }
+                    }
+                } else {
                     seen = names;
                 }
             }
@@ -424,6 +441,9 @@ fn hung(job: &mut dyn Started, installer: &str, step: Duration, sleep: &dyn Fn(D
                 None if !seen.is_empty() => {
                     format!("The installer {installer} {HALF_AN_HOUR}, and some of them are {STILL_RUNNING} ({}).", seen.join(", "))
                 }
+                None if stopping => format!(
+                    "The installer {installer} {HALF_AN_HOUR}, and some of them may still be {STILL_RUNNING}: the job still counted processes while its list of programs read as empty."
+                ),
                 None => format!("The installer {installer} {HALF_AN_HOUR}; the job was empty {} seconds later.", STOP_GRACE.as_secs()),
             };
         }
@@ -464,6 +484,10 @@ impl Started for RealJob {
         self.0.start_kill().map_err(|error| error.to_string())
     }
 
+    fn job_active(&mut self) -> Result<bool, String> {
+        job_active(self).map_err(|why| format!("couldn't look at the programs the installer started ({why})"))
+    }
+
     fn job_processes(&mut self) -> Result<Vec<String>, String> {
         let mut names: Vec<String> = job_pids(self)
             .map_err(|why| format!("couldn't look at the programs the installer started ({why})"))?
@@ -476,15 +500,29 @@ impl Started for RealJob {
     }
 }
 
-/// The PIDs in the job the installer's child runs in (#512). The count alone is not trusted: right after the job is ended it can
-/// read as zero while a program of it is still going, so the caller looks at this list for the whole grace.
+/// The job object the installer's child runs in, downcast from the wrapped child.
 #[cfg(windows)]
-fn job_pids(child: &RealJob) -> Result<Vec<u32>, String> {
+fn job_handle_of(child: &RealJob) -> Result<&process_wrap::std::JobObjectHandle, String> {
     use process_wrap::std::JobObjectChild;
     use std::any::Any;
     let any: &dyn Any = &*child.0;
-    let batch = any.downcast_ref::<JobObjectChild>().ok_or_else(|| "the installer's job has no job object".to_string())?;
-    job_object_pids(batch.job_handle())
+    any.downcast_ref::<JobObjectChild>()
+        .map(process_wrap::std::JobObjectChild::job_handle)
+        .ok_or_else(|| "the installer's job has no job object".to_string())
+}
+
+/// The PIDs in the job the installer's child runs in (#512). The list alone is not trusted: right after the job is ended it can
+/// read as empty while a program of it is still stopping, so the caller looks at this list for the whole grace and at the
+/// count of the job too.
+#[cfg(windows)]
+fn job_pids(child: &RealJob) -> Result<Vec<u32>, String> {
+    job_object_pids(job_handle_of(child)?)
+}
+
+/// Whether the job still counts processes as its own: the list can already read as empty while one is still stopping.
+#[cfg(windows)]
+fn job_active(child: &RealJob) -> Result<bool, String> {
+    job_object_active(job_handle_of(child)?)
 }
 
 /// The PIDs in `handle`'s job, through `QueryInformationJobObject` with `JobObjectBasicProcessIdList`.
@@ -535,6 +573,30 @@ fn job_object_pids(handle: &process_wrap::std::JobObjectHandle) -> Result<Vec<u3
             }
             Err(error) => return Err(error.to_string()),
         }
+    }
+}
+
+/// Whether `handle`'s job still counts processes as its own, through `QueryInformationJobObject` with
+/// `JobObjectBasicAccountingInformation`.
+#[cfg(windows)]
+#[allow(unsafe_code)]
+fn job_object_active(handle: &process_wrap::std::JobObjectHandle) -> Result<bool, String> {
+    use std::os::windows::io::{AsHandle, AsRawHandle};
+    use windows::Win32::System::JobObjects::{
+        JOBOBJECT_BASIC_ACCOUNTING_INFORMATION, JobObjectBasicAccountingInformation, QueryInformationJobObject,
+    };
+    // SAFETY: `handle` is borrowed from the installer's own running child, so the job object outlives this call.
+    let raw = windows::Win32::Foundation::HANDLE(handle.as_handle().as_raw_handle());
+    let mut info = JOBOBJECT_BASIC_ACCOUNTING_INFORMATION::default();
+    let size = u32::try_from(size_of::<JOBOBJECT_BASIC_ACCOUNTING_INFORMATION>())
+        .map_err(|_| "the job's list of programs is too large to read".to_string())?;
+    // SAFETY: `info` is a live value of exactly the queried struct type; the call writes it and only while it runs.
+    let looked = unsafe {
+        QueryInformationJobObject(Some(raw), JobObjectBasicAccountingInformation, &mut info as *mut _ as *mut core::ffi::c_void, size, None)
+    };
+    match looked {
+        Ok(()) => Ok(info.ActiveProcesses > 0),
+        Err(error) => Err(error.to_string()),
     }
 }
 

@@ -1511,14 +1511,14 @@
         "tag": "v2.2.0"
       },
       "filee": {
-        "asset": "Filee-2.5.0-win-Setup.exe",
+        "asset": "Filee-2.6.0-win-Setup.exe",
         "date": "2026-12-09",
         "kind": "SetupExe",
         "sample": false,
-        "sha256": "08d7f5519f32e3d6635312745164d4cb18836010129108ce1a65e55bd7c781a5",
-        "size": 149573856,
+        "sha256": "0c65b1ca3a73ae07a5030ec725e9ccccd48fc2fd0162f421cff25727950854e2",
+        "size": 140755608,
         "source": "digest",
-        "tag": "v2.5.0"
+        "tag": "v2.6.0"
       },
       "floorp": {
         "asset": "floorp-windows-x86_64.installer.exe",
@@ -1715,10 +1715,10 @@
         "date": "2026-12-09",
         "kind": "SetupExe",
         "sample": false,
-        "sha256": "412225105943584e385fac244d082ab73cfd7cd2080961acb19f74c8c5974944",
-        "size": 119284736,
+        "sha256": "04712c1021a6398edc7e61b1d23ef462ed8a115cdf20a4758ff3a30cb08b4f7e",
+        "size": 119404032,
         "source": "digest",
-        "tag": "v0.1.5973"
+        "tag": "v0.1.6004"
       },
       "mandelbulber": {
         "asset": "Mandelbulber2-v2.35-Setup.exe",
@@ -1865,10 +1865,10 @@
         "date": "2026-12-09",
         "kind": "SetupExe",
         "sample": false,
-        "sha256": "20f979e4451d8cf7077875a6dcb88c0b73b3083636ff5ef9d3902ed97abde75d",
-        "size": 277473584,
+        "sha256": "71892e4272629e03dad663fa2ef412d57a672e94b357e9f2b685785c6e2af850",
+        "size": 277539792,
         "source": "digest",
-        "tag": "v2.4.6"
+        "tag": "v2.5.0"
       },
       "openhands-canvas": {
         "asset": "OpenHands-Agent-Canvas-Setup-1.51.0.exe",
@@ -2311,14 +2311,14 @@
         "tag": "v0.1.48.1796459290"
       },
       "voice-studio": {
-        "asset": "VoiceStudio-0.5.10-win-x64.exe",
+        "asset": "VoiceStudio-0.6.0-win-x64.exe",
         "date": "2026-12-09",
         "kind": "SetupExe",
         "sample": false,
-        "sha256": "8d4233e91e7b96f301ceee94bb004ed87a54fe99aa4e41fadcab056de77399a7",
-        "size": 159508655,
+        "sha256": "72051699ef31298fcd46ec36555875c4612c3c8fd86c410234231374c9bb86ec",
+        "size": 159602139,
         "source": "digest",
-        "tag": "v0.5.10"
+        "tag": "v0.6.0"
       },
       "webodm": {
         "asset": "WebODM_Setup.exe",

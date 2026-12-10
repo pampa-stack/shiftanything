@@ -70,12 +70,24 @@ fn list() {
         }
     };
     std::thread::sleep(std::time::Duration::from_secs(8));
-    println!("MID {}", job.job_processes().unwrap_or_else(|why| vec![format!("UNREADABLE {why}")]).join(","));
+    println!(
+        "MID {} ACT={}",
+        job.job_processes().unwrap_or_else(|why| vec![format!("UNREADABLE {why}")]).join(","),
+        job.job_active().map_or_else(|why| format!("UNREADABLE {why}"), |active| active.to_string())
+    );
     match job.end_job() {
         Ok(()) => println!("ENDED ok"),
         Err(why) => println!("ENDED FAILED {why}"),
     }
-    println!("AFTER {}", job.job_processes().unwrap_or_else(|why| vec![format!("UNREADABLE {why}")]).join(","));
+    println!(
+        "AFTER {} ACT={}",
+        job.job_processes().unwrap_or_else(|why| vec![format!("UNREADABLE {why}")]).join(","),
+        job.job_active().map_or_else(|why| format!("UNREADABLE {why}"), |active| active.to_string())
+    );
     std::thread::sleep(std::time::Duration::from_secs(2));
-    println!("AFTER2 {}", job.job_processes().unwrap_or_else(|why| vec![format!("UNREADABLE {why}")]).join(","));
+    println!(
+        "AFTER2 {} ACT={}",
+        job.job_processes().unwrap_or_else(|why| vec![format!("UNREADABLE {why}")]).join(","),
+        job.job_active().map_or_else(|why| format!("UNREADABLE {why}"), |active| active.to_string())
+    );
 }

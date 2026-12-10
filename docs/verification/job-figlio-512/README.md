@@ -1,6 +1,8 @@
 # Prova dal vivo della #512 nella VM A (grazia dopo la fine del job)
 
-Punta provata: codice `38d36611` (ramo `f/job-figlio-512`), driver di prova
+Punta provata: codice `38d36611` (ramo `f/job-figlio-512`), poi punta `66486d13`
+con la correzione della revisione (conteggio `ActiveProcesses` oltre alla lista;
+giri 5 e LIST-5). Driver di prova
 `strumenti/verify_windows_hung512.rs` (sorgente nel referto, mai nel codice spedito:
 copiato in `crates/native/examples` solo per la build e tolto dopo).
 Binari `hung1..4.exe` costruiti su AX42
@@ -56,6 +58,24 @@ chiusure lente o parziali, provata con i finti; dal vivo la strada percorsa è
 - [log/caso-512-3.log](log/caso-512-3.log): 200 figli con `start /b` (nascono davvero: lo provano la sonda 3 e il giro LIST con lo stesso file) ma contati 0; rifiuto «job was empty».
 - [log/caso-512-list.log](log/caso-512-list.log): `MID PING.EXE,cmd.exe,conhost.exe` con 200 ping vivi nel job, `ENDED ok`, `AFTER` e `AFTER2` vuoti, 0 superstiti.
 - [log/caso-512-4.log](log/caso-512-4.log): 15 dormienti CLR + 50 ping contati vivi prima della fine; rifiuto «job was empty», 0 superstiti.
+
+## Aggiunta alla punta (correzione della revisione)
+
+Giro 5 e LIST-5 con il binario costruito dalla punta (`66486d13`,
+[built-from-5-hung512.txt](built-from-5-hung512.txt), SHA-256 `933ca265…f13f95533`,
+driver [built-from-5-driver.txt](built-from-5-driver.txt),
+[log/caso-512-5.log](log/caso-512-5.log) e [log/caso-512-list5.log](log/caso-512-list5.log)):
+
+- Casi A e B identici al giro 4 (figli vivi prima della fine, 0 superstiti,
+  «job was empty»): ora «vuoto» vuol dire lista vuota E conteggio a 0.
+- LIST-5: `MID PING.EXE,cmd.exe,conhost.exe,find.exe,powershell.exe,tasklist.exe
+  ACT=true`, `ENDED ok`, `AFTER ACT=false`, `AFTER2 ACT=false`. Il conteggio
+  (`ActiveProcesses`) funziona dal vivo ed è d'accordo con la lista: pieno a
+  metà corsa, zero dopo la fine. I nomi `tasklist.exe` e `find.exe` nel MID sono
+  la conta stessa del setup, nata dentro il job.
+- La riga della conta (`hung-children.txt`) manca in LIST-5: a 8 secondi il
+  setup generava ancora i dormienti e la fine l'ha ucciso prima che scrivesse
+  il file; il MID resta la prova dei figli vivi. Nessun dialogo, tutto testo.
 
 ## Non provato
 

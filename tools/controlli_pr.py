@@ -124,6 +124,7 @@ output=$(python3 -I tools/controllo_catture.py albero 2>&1); code=$?
 printf '%s\\n' "$output"
 if [ $code -ne 0 ]; then
   first=$(printf '%s\\n' "$output" | grep -m1 -E '^  .*: \\[(schermo|macos|nome|sconosciuta)\\] ' | sed 's/^ *//')
+  if [ -z "$first" ]; then first=$(printf '%s\\n' "$output" | grep -m1 -v '^$' | sed 's/^ *//'); fi
   echo "SENZA-CONFRONTO: catture: ${first:-uscita $code}"
 fi
 exit $code"""

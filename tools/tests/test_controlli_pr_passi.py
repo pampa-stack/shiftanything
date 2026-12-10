@@ -114,6 +114,15 @@ raise SystemExit(1)
         self.assertIn("docs/verification/x/intera.png", line[0])
         self.assertIn("catture", checks.NO_COMPARE_STEPS)
 
+    def test_an_error_without_an_image_line_still_says_what_broke(self):
+        self.write("tools/controllo_catture.py", 'import sys\nprint("controllo delle immagini: ElencoNonValido: rotto", file=sys.stderr)\nraise SystemExit(1)\n')
+        result = self.run_step()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        line = [item for item in result.stdout.splitlines() if item.startswith("SENZA-CONFRONTO: catture: ")]
+        self.assertEqual(len(line), 1, result.stdout)
+        self.assertIn("rotto", line[0])
+        self.assertNotIn("uscita 1", line[0])
+
     def test_a_missing_script_is_red_not_green(self):
         (self.work / "tools" / "controllo_catture.py").unlink()
         result = self.run_step()

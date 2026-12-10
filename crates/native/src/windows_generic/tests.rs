@@ -421,7 +421,7 @@ fn an_nsis_setup_installs_for_the_user_into_the_apps_folder_and_is_removed_by_it
     assert_eq!(record.path, world.folder().join("Demo.exe"), "the program the entry's icon names");
     assert_eq!(record.version, "1.2.3");
     assert_eq!(record.dirs, vec![world.folder()]);
-    assert_eq!(left_in_staging(&world), 0, "the staged copy is gone");
+    assert_eq!(left_in_staging(&world), 1, "the staged copy stays for the startup sweep");
     assert!(load(&world.paths).contains_key(APP.id));
     remove(&APP, &record, &world.paths, &fake).unwrap();
     let calls = fake.calls.borrow();
@@ -518,7 +518,7 @@ fn the_file_that_runs_is_the_file_that_was_checked() {
     let refused = install(&APP, &short, &world.file(&bytes), &world.paths, &fake, None, &mut accept_all).unwrap_err();
     assert!(refused.contains("bytes") && refused.ends_with("It was not run."), "{refused}");
     assert_eq!(fake.ran(), 0);
-    assert_eq!(left_in_staging(&world), 0);
+    assert_eq!(left_in_staging(&world), 1, "the refused staged copy stays for the startup sweep too");
 }
 
 #[cfg(unix)]
@@ -1886,6 +1886,286 @@ fn lists_that_cannot_be_read_after_a_run_are_said_and_nothing_is_called_kept_or_
     fake.reads_fail_after_run.set(true);
     let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
     assert!(refused.contains("could not be taken back") && !refused.contains("Nothing was kept"), "{refused}");
+}
+
+/// Marks `dir` as changed two days ago, so the startup sweep counts it as an old folder. Only the folder's own
+/// stamp matters: adding or removing children afterwards stamps it fresh again, so this runs last.
+#[cfg(unix)]
+fn backdate(dir: &Path) {
+    let old = std::time::SystemTime::now() - std::time::Duration::from_secs(2 * 24 * 3600);
+    std::fs::File::options().read(true).open(dir).unwrap().set_modified(old).unwrap();
+}
+
+#[test]
+fn the_staged_folder_is_left_for_the_startup_sweep() {
+    let world = World::new();
+    let bytes = nsis_bytes();
+    let package = entry(&bytes, Kind::Nsis);
+    let mut staged = stage(&world.file(&bytes), &package, &world.paths, APP.id).unwrap();
+    staged.finalize("setup.exe", &package).unwrap();
+    assert!(staged.held.is_some(), "the checked file is held while the setup runs");
+    // Nothing here removes anything: dropping the staged copy only closes the held handle, and the folder stays
+    // for the startup sweep, whatever holds it.
+    let dir = staged.dir.clone();
+    drop(staged);
+    assert!(dir.join("setup.exe").exists(), "the staged folder stays for the startup sweep");
+}
+
+#[test]
+fn the_startup_sweep_keeps_a_folder_from_today() {
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    // A setup that ran today, however dead it looks: the sweep never touches it, whatever is in it, because a
+    // setup started hours ago may still be running.
+    let fresh = staging.join("generic-kopia-123-456");
+    std::fs::create_dir(&fresh).unwrap();
+    std::fs::write(fresh.join("setup.exe"), b"leftover").unwrap();
+    sweep_staging(&world.paths);
+    assert!(fresh.join("setup.exe").exists(), "a folder from today stays for a later startup");
+}
+
+#[cfg(unix)]
+#[test]
+fn the_startup_sweep_removes_only_old_generic_folders_inside_staging() {
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    // A leftover of a setup whose owner is gone: old, and every file opens with no sharing.
+    let leftover = staging.join("generic-kopia-123-456");
+    std::fs::create_dir(&leftover).unwrap();
+    std::fs::write(leftover.join("setup.exe"), b"leftover").unwrap();
+    let kept_folder = staging.join("downloads");
+    std::fs::create_dir(&kept_folder).unwrap();
+    std::fs::write(kept_folder.join("keep.bin"), b"keep").unwrap();
+    let kept_file = staging.join("generic-note.txt");
+    std::fs::write(&kept_file, b"not a folder").unwrap();
+    // A generic-* folder outside staging is not the sweep's: it stays, whatever is in it.
+    let outside = world.paths.cache.join("generic-elsewhere");
+    std::fs::create_dir(&outside).unwrap();
+    backdate(&leftover);
+    sweep_staging(&world.paths);
+    assert!(!leftover.exists(), "an old leftover generic-* folder is gone");
+    assert!(kept_folder.join("keep.bin").exists(), "anything else stays");
+    assert!(kept_file.exists(), "a generic-* file is not a folder and stays");
+    assert!(outside.exists(), "a generic-* folder outside staging stays");
+    // A missing staging folder is nothing to do, not an error.
+    let empty = World::new();
+    sweep_staging(&empty.paths);
+}
+
+/// The `cache` dir as a relative path that still resolves to it, without changing directory: `..` for every
+/// part of the current dir past the common root, then the rest of `cache`. Returns `None` past different roots.
+#[cfg(unix)]
+fn relative_to_here(target: &Path) -> Option<std::path::PathBuf> {
+    use std::path::Component;
+    let here = std::env::current_dir().ok()?;
+    let mut here_parts: Vec<Component> = here.components().collect();
+    let mut target_parts: Vec<Component> = target.components().collect();
+    while !here_parts.is_empty() && !target_parts.is_empty() && here_parts[0] == target_parts[0] {
+        here_parts.remove(0);
+        target_parts.remove(0);
+    }
+    if matches!(here_parts.first(), Some(Component::Prefix(_))) || matches!(target_parts.first(), Some(Component::Prefix(_))) {
+        return None;
+    }
+    let mut relative = std::path::PathBuf::new();
+    for _ in &here_parts {
+        relative.push("..");
+    }
+    for part in target_parts {
+        if let Component::Normal(name) = part {
+            relative.push(name);
+        } else {
+            return None;
+        }
+    }
+    Some(relative)
+}
+
+#[test]
+fn the_startup_sweep_needs_the_launcher_own_cache() {
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    let leftover = staging.join("generic-kopia-789-012");
+    std::fs::create_dir(&leftover).unwrap();
+    // The launcher always has an absolute cache; a relative one is never swept, even resolving.
+    let mut relative = world.paths.clone();
+    relative.cache = std::path::PathBuf::from("..").join("no-such-dir-504");
+    assert!(!relative.cache.is_absolute());
+    assert!(staging_root(&relative.cache).is_none(), "a relative cache is never the launcher's own");
+    sweep_staging(&relative);
+    assert!(leftover.exists(), "with a relative cache the sweep touches nothing");
+    // The real cache resolves to itself with its own staging child.
+    let root = staging_root(&world.paths.cache).unwrap();
+    assert_eq!(root.1, root.0.join("staging"));
+    // A cache dir that resolves but has no staging child, and one that does not even exist.
+    for missing in [true, false] {
+        let mut elsewhere = world.paths.clone();
+        elsewhere.cache = world.root.path().join(if missing { "missing" } else { "bare" });
+        if !missing {
+            std::fs::create_dir(&elsewhere.cache).unwrap();
+        }
+        assert!(staging_root(&elsewhere.cache).is_none(), "a cache without its own staging is not swept");
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn the_startup_sweep_needs_an_absolute_cache_even_when_it_resolves() {
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    let leftover = staging.join("generic-kopia-345-678");
+    std::fs::create_dir(&leftover).unwrap();
+    // A relative cache that still points at the real one (`..` past the common root): removing the absolute
+    // check would resolve and sweep it, so the sweep must refuse it before resolving.
+    let Some(relative) = relative_to_here(&world.paths.cache) else {
+        return;
+    };
+    assert!(!relative.is_absolute() && staging_root(&relative).is_none());
+    let mut paths = world.paths.clone();
+    paths.cache = relative;
+    // Old enough to go: only the absolute-cache refusal keeps it.
+    std::fs::write(leftover.join("setup.exe"), b"leftover").unwrap();
+    backdate(&leftover);
+    sweep_staging(&paths);
+    assert!(leftover.exists(), "a relative cache is never swept, even resolving");
+}
+
+#[cfg(unix)]
+#[test]
+fn the_startup_sweep_takes_a_read_only_file() {
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    // A file an old setup left read-only (an ACL from an elevated setup): the sweep opens for reading only, so a
+    // read-only file opens fine and never blocks its folder.
+    let blocked = staging.join("generic-kopia-135-790");
+    std::fs::create_dir(&blocked).unwrap();
+    std::fs::write(blocked.join("setup.exe"), b"program").unwrap();
+    let mut permissions = std::fs::metadata(blocked.join("setup.exe")).unwrap().permissions();
+    permissions.set_readonly(true);
+    std::fs::set_permissions(blocked.join("setup.exe"), permissions).unwrap();
+    backdate(&blocked);
+    sweep_staging(&world.paths);
+    assert!(!blocked.exists(), "a read-only file does not strand its folder");
+}
+
+#[cfg(unix)]
+#[test]
+fn the_startup_sweep_keeps_a_folder_with_a_file_in_use() {
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    // A setup running from this old folder right now: one of its files refuses the exclusive open,
+    // the same refusal a running setup's file gives on Windows, so the whole folder stays.
+    let running = staging.join("generic-kopia-901-234");
+    std::fs::create_dir(&running).unwrap();
+    std::fs::write(running.join("data.cab"), b"data").unwrap();
+    std::fs::write(running.join("setup.exe"), b"program").unwrap();
+    let guard = std::fs::OpenOptions::new().read(true).write(true).open(running.join("setup.exe")).unwrap();
+    rustix::fs::flock(&guard, rustix::fs::FlockOperation::LockExclusive).unwrap();
+    backdate(&running);
+    sweep_staging(&world.paths);
+    assert!(running.join("setup.exe").exists(), "a folder with a file in use is left whole");
+    assert!(running.join("data.cab").exists(), "nothing is taken from it, not even what would go");
+    drop(guard);
+    // Its owner is gone now: every file opens with no sharing and the old folder goes.
+    backdate(&running);
+    sweep_staging(&world.paths);
+    assert!(!running.exists(), "a folder no setup uses anymore is gone");
+}
+
+#[cfg(unix)]
+#[test]
+fn the_startup_sweep_skips_a_folder_with_a_link_in_it() {
+    use std::os::unix::fs::symlink;
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    let outside = world.root.path().join("outside");
+    std::fs::create_dir(&outside).unwrap();
+    std::fs::write(outside.join("keep.exe"), b"keep").unwrap();
+    // An old folder with free files and a link planted in it, the junction case in the live proof: the reparse
+    // point alone refuses the whole folder, which stays with its link and its target untouched.
+    let mixed = staging.join("generic-kopia-567-890");
+    std::fs::create_dir(&mixed).unwrap();
+    std::fs::write(mixed.join("gone.dat"), b"gone").unwrap();
+    symlink(outside.join("keep.exe"), mixed.join("link.exe")).unwrap();
+    backdate(&mixed);
+    sweep_staging(&world.paths);
+    assert!(mixed.join("gone.dat").exists(), "a folder with a link in it is left whole");
+    assert!(mixed.join("link.exe").is_symlink(), "its link is left alone too");
+    assert!(outside.join("keep.exe").exists(), "what the link points to is untouched");
+    // With the link gone the folder is an ordinary old leftover again: stamping it old retries the whole folder.
+    std::fs::remove_file(mixed.join("link.exe")).unwrap();
+    backdate(&mixed);
+    sweep_staging(&world.paths);
+    assert!(!mixed.exists(), "without its link the folder goes");
+    assert!(outside.join("keep.exe").exists(), "what the link pointed to is still untouched");
+}
+
+#[cfg(unix)]
+#[test]
+fn the_startup_sweep_retries_a_half_removed_folder() {
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    // What a removal stopped halfway leaves: some files, no owner. The next sweep
+    // takes the rest instead of stranding it.
+    let half = staging.join("generic-kopia-345-678");
+    std::fs::create_dir(&half).unwrap();
+    std::fs::write(half.join("setup.exe"), b"program").unwrap();
+    backdate(&half);
+    sweep_staging(&world.paths);
+    assert!(!half.exists(), "the retry removes a half-removed folder");
+}
+
+#[cfg(unix)]
+#[test]
+fn removing_a_link_takes_it_by_itself_and_never_follows_it() {
+    use std::os::unix::fs::symlink;
+    let world = World::new();
+    let outside = world.root.path().join("outside");
+    std::fs::create_dir(&outside).unwrap();
+    std::fs::write(outside.join("keep.txt"), b"keep").unwrap();
+    let folder = world.root.path().join("folder");
+    std::fs::create_dir(&folder).unwrap();
+    symlink(outside.join("keep.txt"), folder.join("link.txt")).unwrap();
+    remove_staged_link(&folder.join("link.txt")).unwrap();
+    assert!(!folder.join("link.txt").exists() && outside.join("keep.txt").exists(), "the link goes, its target stays");
+}
+
+#[test]
+fn staging_target_only_names_a_plain_child_of_the_staging_folder() {
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    let staging_canon = canonical(&staging).unwrap();
+    for hostile in ["..", ".", "", "a/b", "a\\b", "/abs", "C:\\win", "generic-..\\x"] {
+        assert!(staging_target(&staging_canon, &staging, std::ffi::OsStr::new(hostile)).is_none(), "{hostile:?} is not a child");
+    }
+    let plain = staging.join("generic-kopia-111-222");
+    std::fs::create_dir(&plain).unwrap();
+    assert_eq!(staging_target(&staging_canon, &staging, std::ffi::OsStr::new("generic-kopia-111-222")), Some(canonical(&plain).unwrap()));
+}
+
+#[cfg(unix)]
+#[test]
+fn the_startup_sweep_never_follows_links() {
+    use std::os::unix::fs::symlink;
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    let outside = world.root.path().join("outside");
+    std::fs::create_dir(&outside).unwrap();
+    std::fs::write(outside.join("keep.exe"), b"keep").unwrap();
+    symlink(&outside, staging.join("generic-link")).unwrap();
+    sweep_staging(&world.paths);
+    assert!(staging.join("generic-link").is_symlink(), "a link named generic-* is not followed nor removed");
+    assert!(outside.join("keep.exe").exists(), "what the link points to is untouched");
 }
 
 #[cfg(unix)]

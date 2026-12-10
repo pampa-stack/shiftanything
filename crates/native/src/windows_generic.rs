@@ -669,7 +669,8 @@ fn plain_id(id: &str) -> bool {
     !id.is_empty() && id != "." && id != ".." && id.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.'))
 }
 
-/// The copy of the package the launcher checked and will run: a folder of its own, removed when this is dropped.
+/// The copy of the package the launcher checked and will run: a folder of its own, left for the startup sweep.
+/// Nothing here removes anything: the sweep takes old folders, and only the sweep.
 struct Staged {
     dir: PathBuf,
     file: PathBuf,
@@ -726,8 +727,196 @@ fn verify_held(file: &mut std::fs::File, package: &Package) -> Result<(), String
 }
 
 impl Drop for Staged {
+    /// Closes the held handle and nothing else: the staging folder stays, whatever holds it, for the startup sweep.
     fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.dir);
+        drop(self.held.take());
+    }
+}
+
+/// Removes the staging folder `dir` with everything in it. Anything that cannot go (a file a setup left open)
+/// stops the removal with an error, so the startup sweep retries the rest instead of leaving half a folder behind.
+/// Links are taken by themselves and never followed into another folder: a junction or symlink swapped in on the
+/// way is still unlinked, not descended into, because every folder is re-checked here and not only at the gate.
+fn remove_staged_dir(dir: &Path) -> std::io::Result<()> {
+    if !is_real_folder(dir) {
+        return remove_staged_link(dir);
+    }
+    for child in std::fs::read_dir(dir)? {
+        let child = child?;
+        let path = child.path();
+        if child.file_type()?.is_dir() {
+            remove_staged_dir(&path)?;
+        } else {
+            std::fs::remove_file(&path)?;
+        }
+    }
+    std::fs::remove_dir(dir)
+}
+
+/// Opens `path` for reading with no sharing: on Windows nobody else may have it open in any way, so a setup
+/// still running from it (its image, a file it holds) refuses this and the folder stays. Reading only means a
+/// read-only file opens fine and never blocks its folder.
+fn exclusive_open(path: &Path) -> std::io::Result<()> {
+    #[cfg(windows)]
+    {
+        // share_mode(0) refuses while anyone else has the file open, whatever sharing they asked for.
+        use std::os::windows::fs::OpenOptionsExt;
+        std::fs::OpenOptions::new().read(true).share_mode(0).open(path).map(drop)
+    }
+    #[cfg(all(unix, not(windows)))]
+    {
+        // The launcher's setups run on Windows only; here an exclusive lock stands in for "in use", so the tests
+        // exercise the same gate with real calls: a file locked this way refuses it like a running setup's file
+        // refuses it on Windows.
+        let file = std::fs::OpenOptions::new().read(true).open(path)?;
+        rustix::fs::flock(&file, rustix::fs::FlockOperation::NonBlockingLockExclusive).map_err(std::io::Error::from)?;
+        Ok(())
+    }
+    #[cfg(not(any(unix, windows)))]
+    {
+        let _ = path;
+        Err(std::io::Error::new(std::io::ErrorKind::Unsupported, "the exclusive open is not supported here"))
+    }
+}
+
+/// Whether a setup may still be running from `dir`: every plain file in it, at any depth, must open for reading
+/// with no sharing, and no entry may be a link. A single file that refuses the read-only exclusive open for any
+/// reason (in use, locked, unreadable, gone under us), an entry that cannot be read, or a reparse point anywhere —
+/// a symlink, a junction, anything the directory entry reports as a link, even on a file — counts the whole folder
+/// as in use: it is left for the next startup, never touched. A merely read-only file opens fine and never blocks.
+/// Links are never opened nor followed.
+fn folder_in_use(dir: &Path) -> bool {
+    let mut stack = vec![dir.to_path_buf()];
+    while let Some(current) = stack.pop() {
+        let items = match std::fs::read_dir(&current) {
+            Ok(items) => items,
+            Err(_) => return true,
+        };
+        for item in items {
+            let item = match item {
+                Ok(item) => item,
+                Err(_) => return true,
+            };
+            let kind = match item.file_type() {
+                Ok(kind) => kind,
+                Err(_) => return true,
+            };
+            if kind.is_symlink() || (kind.is_dir() && !is_real_folder(&item.path())) {
+                return true;
+            }
+            if kind.is_dir() {
+                stack.push(item.path());
+            } else if kind.is_file() && exclusive_open(&item.path()).is_err() {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// Takes back one link without following it: a symlink, junction or special file goes by itself and its target is
+/// never touched. Junctions report as directories but delete as files (verified live in the VM: removing one as a
+/// directory fails and strands the folder with everything after it); `remove_file` unlinks without touching the
+/// target. `Err` when even that fails: the folder stays for the next startup.
+fn remove_staged_link(path: &Path) -> std::io::Result<()> {
+    std::fs::remove_file(path)
+}
+
+/// A folder of a previous setup is taken only when it is older than this: setups of today, however dead they
+/// look, stay for a later startup.
+const STALE_STAGING_AGE: Duration = Duration::from_secs(24 * 3600);
+
+/// How long ago `dir` was changed. `None` when it cannot be told: the folder is then not old.
+fn staging_age(dir: &Path) -> Option<Duration> {
+    let modified = std::fs::metadata(dir).and_then(|meta| meta.modified()).ok()?;
+    std::time::SystemTime::now().duration_since(modified).ok()
+}
+
+/// The exact folder `name` names inside `staging`, or `None` when it is not one: `name` must be a single plain name
+/// (never `..` or a path), and the resolved folder must be the direct child of the resolved `staging` with that same
+/// name, a real folder and not a link. Resolving both sides first sees through `..` and through a junction or link
+/// on any ancestor, and through one in place of the entry itself.
+fn staging_target(staging_canon: &Path, staging: &Path, name: &std::ffi::OsStr) -> Option<PathBuf> {
+    let mut parts = std::path::Path::new(name).components();
+    if !matches!(parts.next(), Some(Component::Normal(_))) || parts.next().is_some() {
+        return None;
+    }
+    let target = canonical(&staging.join(name))?;
+    if target.parent() != Some(staging_canon) || target.file_name() != Some(name) {
+        return None;
+    }
+    if !is_real_folder(&target) {
+        return None;
+    }
+    Some(target)
+}
+
+/// The canonical staging folder for `cache`, or `None` when `cache` is not the launcher's own: the cache must be
+/// absolute, and the staging folder must resolve to exactly its `staging` child. A cache that resolves elsewhere
+/// (relative to wherever the process runs, or pointing at another folder) is never swept.
+fn staging_root(cache: &Path) -> Option<(PathBuf, PathBuf)> {
+    let staging = cache.join("staging");
+    if !staging.is_absolute() {
+        return None;
+    }
+    let (cache_canon, staging_canon) = (canonical(cache)?, canonical(&staging)?);
+    if staging_canon != cache_canon.join("staging") {
+        return None;
+    }
+    Some((cache_canon, staging_canon))
+}
+
+/// Removes the folders of previous setups (`generic-*`) left in the launcher's own staging folder, for example when
+/// a folder could not be removed because a file was still open. Only folders older than a day go: today's folders
+/// stay whatever they hold, because a setup started hours ago may still be running. Past that age a folder a setup
+/// may still be running from is never touched either: every file in it must open with no sharing, or the folder
+/// stays for the next startup. So does anything that cannot be read, resolved, or removed: the sweep retries it
+/// instead of leaving half a folder behind.
+pub fn sweep_staging(paths: &Paths) {
+    let staging = paths.cache.join("staging");
+    let Some((_, staging_canon)) = staging_root(&paths.cache) else {
+        log::warn!("the staging folder is not the launcher's own ({})", staging.display());
+        return;
+    };
+    if !is_real_folder(&staging) {
+        return;
+    }
+    let items = match std::fs::read_dir(&staging) {
+        Ok(items) => items,
+        Err(error) => {
+            log::warn!("couldn't read {} ({error})", staging.display());
+            return;
+        }
+    };
+    for item in items {
+        let item = match item {
+            Ok(item) => item,
+            Err(error) => {
+                log::warn!("couldn't read an entry of {} ({error})", staging.display());
+                continue;
+            }
+        };
+        let name = item.file_name();
+        if !name.to_string_lossy().starts_with("generic-") {
+            continue;
+        }
+        let Some(target) = staging_target(&staging_canon, &staging, &name) else {
+            continue;
+        };
+        // Only yesterday's folders go: a setup that started hours ago may still be running, and the
+        // in-use check below is its second guard, not a reason to touch anything fresh.
+        if staging_age(&target).is_none_or(|age| age <= STALE_STAGING_AGE) {
+            continue;
+        }
+        if folder_in_use(&target) {
+            continue;
+        }
+        if !is_real_folder(&staging) {
+            continue;
+        }
+        if let Err(error) = remove_staged_dir(&target) {
+            log::warn!("couldn't remove {} ({error}); it will be removed at the next startup", target.display());
+        }
     }
 }
 

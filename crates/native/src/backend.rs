@@ -610,6 +610,9 @@ impl NativeBackend {
         lifecycle: Arc<ProcessLifecycle>,
         host: HostDetection,
     ) -> Self {
+        // Folders of setups that could not be removed because a file was still open go now (#504).
+        #[cfg(windows)]
+        crate::windows_generic::sweep_staging(&paths);
         let waker: Waker = Arc::new(waker);
         let limit = if channel == artcraft_launcher_core::nightly::InstallChannel::Nightly {
             crate::github_budget::DEVELOPER_BUILDS

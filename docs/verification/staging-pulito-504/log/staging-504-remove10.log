@@ -1,0 +1,14 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+BUILT-FROM commit=ced0dd297943234b2eb12f2bd503d5877493d13d launcher-binary-sha256=ce8aabc8e352f1ee9183c84fe5ca4de90d64194377b616ad5ebb92fc1c47fa0e
+  | PASS remove W7Staging
+  EXIT=0 SECONDS=0.9
+OUTCOME remove => REMOVED
+### the next startup retries the folder the open file kept
+  | SWEEP staging=C:\Users\W7Std\AppData\Local\ShiftAnything\staging before=1 after=1
+  | SWEEP_LEFT generic-portmaster-1468-1796850357660458600
+  EXIT=0 SECONDS=0.1
+CHECK account-folder-exists=False
+CHECK record-has-w7staging=False
+CHECK staging-generic-count=1
+CHECK staging-entry generic-portmaster-1468-1796850357660458600
+### done

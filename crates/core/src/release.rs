@@ -2188,6 +2188,15 @@ pub fn reviewed_windows_msi_repo(id: &str) -> Option<&'static str> {
     windows_msi_recipe(id).map(|recipe| recipe.repo)
 }
 
+/// The receipted Windows installers for (`id`, `tag`): the MSI files Install takes on
+/// Windows x64, by name and size. Empty when the recipe has no Windows receipt for the
+/// tag; without a receipt no file is installable, so the card keeps its interval (#324,
+/// review of #533). Queries the reviewed receipts directly: no second index, no copy.
+pub fn reviewed_windows_msi_exact(id: &str, tag: &str) -> Vec<Asset> {
+    let Some(repo) = reviewed_windows_msi_repo(id) else { return Vec::new() };
+    reviewed_assets_of(repo, tag).into_iter().filter(|asset| asset.name.ends_with(".msi") && asset.size > 0).collect()
+}
+
 /// Admit only the exact official x64 MSI whose signed package was reviewed.
 pub fn reviewed_windows_msi_asset(repo: &str, release: &Release, asset: &Asset) -> bool {
     if repo == crate::curated::LIBREOFFICE.repo {

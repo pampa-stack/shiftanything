@@ -8,6 +8,8 @@
 
 use serde::{Deserialize, Serialize};
 
+use std::collections::BTreeSet;
+
 use crate::release::{Asset, Release};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -1227,6 +1229,101 @@ fn has_package_for_inner(
 /// Whether the card may offer an install on `platform`: a verified GitHub recipe or a Flathub route.
 pub fn offered_on(app_id: &str, stems: &[&str], platform: Platform) -> bool {
     recipe_platform_verified(stems, platform) || crate::flathub::supported(app_id, platform)
+}
+
+/// A receipted file a card weighs exactly: the package Install takes for that version on
+/// that system, by name and size. The `card_weights` example writes them to
+/// `crates/core/card-weights.json`; a test fails when the file drifts from the receipts.
+pub struct CardExact {
+    pub id: &'static str,
+    /// The card's platform: `"linux"`, `"macos"` or `"windows"`.
+    pub system: &'static str,
+    pub tag: String,
+    pub name: String,
+    pub size: u64,
+    pub kind: PackageKind,
+}
+
+/// Every receipted file the cards weigh exactly: the lot's third-party packages on Linux x64,
+/// the reviewed AppImages on Linux x64, the reviewed disk images on macOS, and the reviewed
+/// Windows installers for the real tags of the catalog and of the verified versions.
+/// Sorted by id, system, tag.
+pub fn card_exact() -> Vec<CardExact> {
+    let mut out = Vec::new();
+    for recipe in crate::linux_lot::RECIPES {
+        for receipt in crate::linux_lot::receipts_of(recipe.id) {
+            out.push(CardExact { id: recipe.id, system: "linux", tag: receipt.tag, name: receipt.name, size: receipt.size, kind: recipe.kind });
+        }
+    }
+    for &(id, repo) in crate::linux_receipts::APPS {
+        for receipt in crate::linux_receipts::RECEIPTS.iter().filter(|receipt| receipt.repo == repo) {
+            out.push(CardExact {
+                id,
+                system: "linux",
+                tag: receipt.tag.to_string(),
+                name: receipt.name.to_string(),
+                size: receipt.size,
+                kind: PackageKind::AppImage,
+            });
+        }
+    }
+    for &(id, repo) in crate::mac_receipts::APPS {
+        for receipt in crate::mac_receipts::RECEIPTS.iter().filter(|receipt| receipt.repo == repo) {
+            out.push(CardExact {
+                id,
+                system: "macos",
+                tag: receipt.tag.to_string(),
+                name: receipt.name.to_string(),
+                size: receipt.size,
+                kind: PackageKind::Dmg,
+            });
+        }
+    }
+    // The reviewed Windows installers: the real tags of the catalog (`curated.json`) and
+    // of the verified versions, resolved against the reviewed receipts. Receipt tags older
+    // than both files stay out until a follow-up enumerates them; at runtime `card_asset`
+    // still resolves any receipted tag directly.
+    let mut windows: BTreeSet<(&'static str, String, String, u64)> = BTreeSet::new();
+    for app in crate::curated::bundled() {
+        if let Some(release) = &app.release {
+            for asset in crate::release::reviewed_windows_msi_exact(&app.id, &release.version) {
+                windows.insert((app.id.as_str(), release.version.clone(), asset.name, asset.size));
+            }
+        }
+    }
+    if let Some(rows) = crate::verified_versions::bundled().get("windows").and_then(|architectures| architectures.get("x64")) {
+        for (id, tag) in rows {
+            if tag.as_str() == crate::verified_versions::UNKNOWN {
+                continue;
+            }
+            for asset in crate::release::reviewed_windows_msi_exact(id, tag) {
+                windows.insert((id.as_str(), tag.clone(), asset.name, asset.size));
+            }
+        }
+    }
+    for (id, tag, name, size) in windows {
+        out.push(CardExact { id, system: "windows", tag, name, size, kind: PackageKind::Msi });
+    }
+    out.sort_by(|a, b| (a.id, a.system, a.tag.as_str()).cmp(&(b.id, b.system, b.tag.as_str())));
+    out
+}
+
+/// The file a card weighs for `release` on `system` (`"linux"`, `"macos"`, `"windows"`):
+/// the receipted file when the release carries it, the one Install takes, else `None`, and the
+/// card keeps its interval (or nothing) as before. On Windows the core already has the tag and
+/// the id, so it verifies the recipe and queries the reviewed receipts directly, for any
+/// receipted tag. Without a receipt no file is installable, so a newer release never weighs
+/// a file the launcher cannot install (review of #533). The release watcher applies the same
+/// rule from `card-weights.json` (#324).
+pub fn card_asset<'a>(release: &'a Release, id: &str, system: &str) -> Option<(&'a Asset, PackageKind)> {
+    if system == "windows" {
+        let receipted = crate::release::reviewed_windows_msi_exact(id, &release.tag);
+        let found = release.assets.iter().find(|asset| receipted.iter().any(|receipt| receipt.name == asset.name && receipt.size == asset.size))?;
+        return Some((found, PackageKind::Msi));
+    }
+    let exact = card_exact().into_iter().find(|exact| exact.id == id && exact.system == system && exact.tag == release.tag)?;
+    let found = release.assets.iter().find(|asset| asset.name == exact.name && asset.size == exact.size)?;
+    Some((found, exact.kind))
 }
 
 const VERIFIED_ON_WINDOWS: Platform = Platform { os: Os::Windows, arch: Arch::X64 };
@@ -3853,5 +3950,147 @@ mod tests {
         for kind in [PackageKind::AppImage, PackageKind::Deb, PackageKind::Rpm, PackageKind::ArchPkg, PackageKind::Flatpak, PackageKind::TarGz] {
             assert_eq!(pick_asset(&arm_only_release, &[EXAMPLE], p_x64, &[kind]), None, "x86_64 must never match an aarch64 asset for {kind:?}");
         }
+    }
+
+    /// The checked-in weights are the receipts' own: the watcher reads the file, so it must not drift (#324).
+    #[test]
+    fn card_weights_file_matches_the_receipts() {
+        let file: serde_json::Value = serde_json::from_str(include_str!("../card-weights.json")).expect("card weights file reads");
+        assert_eq!(file["schema"], serde_json::Value::from(1));
+        let rows: Vec<serde_json::Value> = card_exact()
+            .into_iter()
+            .map(|receipt| serde_json::json!({"id": receipt.id, "platform": receipt.system, "tag": receipt.tag, "name": receipt.name, "size": receipt.size}))
+            .collect();
+        let filed: Vec<serde_json::Value> = file["exact"]
+            .as_array()
+            .expect("exact array")
+            .iter()
+            .map(|row| serde_json::json!({"id": row["id"], "platform": row["platform"], "tag": row["tag"], "name": row["name"], "size": row["size"]}))
+            .collect();
+        assert_eq!(filed, rows);
+    }
+
+    /// A release with a receipt weighs the receipted file: Beekeeper Studio v6.3.5 ships x64
+    /// and arm64 AppImages, and the launcher installs the receipted x64 one (#324).
+    #[test]
+    fn card_weighs_the_receipted_file() {
+        let repo = "beekeeper-studio/beekeeper-studio";
+        let tag = "v6.3.5";
+        let sha = "89ddb6e274e04432a33341e7db0e5e81cecef4a387cffd9f32c4a44e6c3c4985";
+        let assets: Vec<Asset> = [("Beekeeper-Studio-6.3.5-arm64.AppImage", 363_233_178), ("Beekeeper-Studio-6.3.5.AppImage", 364_281_356)]
+            .into_iter()
+            .map(|(name, size)| Asset {
+                name: name.into(),
+                size,
+                url: format!("https://github.com/{repo}/releases/download/{tag}/{name}"),
+                sha256: Some(sha.into()),
+            })
+            .collect();
+        let release = Release { tag: tag.into(), version: crate::release::release_tag_version(repo, tag), assets, ..Release::default() };
+        let (asset, kind) = card_asset(&release, "beekeeper-studio", "linux").expect("the receipted x64 AppImage");
+        assert_eq!(asset.name, "Beekeeper-Studio-6.3.5.AppImage");
+        assert_eq!(asset.size, 364_281_356);
+        assert_eq!(kind, PackageKind::AppImage);
+    }
+
+    /// CodeNomad v1.3.0 (ticket #324) has no receipt on Linux: the launcher installs nothing
+    /// of it, so the card keeps the interval instead of weighing the Tauri file it cannot
+    /// install (review of #533). Where the launcher takes nothing the choice stays unknown.
+    #[test]
+    fn card_without_receipt_keeps_the_interval() {
+        let repo = crate::curated::CODENOMAD.repo;
+        let tag = "v1.3.0";
+        let assets: Vec<Asset> = [
+            ("CodeNomad-Electron-linux-x64-1.3.0.deb", 162_418_992),
+            ("CodeNomad-Rune-linux-arm64-1.3.0.AppImage", 58_812_936),
+            ("CodeNomad-Rune-linux-x64-1.3.0.AppImage", 61_467_128),
+            ("CodeNomad-Server-linux-arm64-1.3.0.tar.gz", 25_827_174),
+            ("CodeNomad-Server-linux-x64-1.3.0.tar.gz", 26_710_638),
+            ("CodeNomad-Tauri-linux-x64-1.3.0.AppImage", 213_727_736),
+        ]
+        .into_iter()
+        .map(|(name, size)| Asset { name: name.into(), size, url: format!("https://github.com/{repo}/releases/download/{tag}/{name}"), sha256: None })
+        .collect();
+        let release = Release { tag: tag.into(), version: crate::release::release_tag_version(repo, tag), assets, ..Release::default() };
+        assert!(card_asset(&release, "codenomad", "linux").is_none());
+        assert!(card_asset(&release, "codenomad", "macos").is_none());
+        assert!(card_asset(&release, "codenomad", "windows").is_none());
+        assert!(card_asset(&release, "unknown-app", "linux").is_none());
+    }
+
+    /// A Windows release with a receipt weighs the receipted MSI, decoys aside: Mailcraft's
+    /// verified tag resolves the installer Install takes on Windows x64 (#324).
+    #[test]
+    fn card_weighs_the_receipted_windows_msi() {
+        let id = "mailcraft";
+        let tag = crate::verified_versions::bundled()["windows"]["x64"][id].clone();
+        let receipted = crate::release::reviewed_windows_msi_exact(id, &tag);
+        assert!(!receipted.is_empty(), "the verified tag keeps its Windows receipt");
+        let receipt = &receipted[0];
+        let repo = crate::release::reviewed_windows_msi_repo(id).expect("a Windows recipe");
+        let mut assets = vec![Asset {
+            name: receipt.name.clone(),
+            size: receipt.size,
+            url: format!("https://github.com/{repo}/releases/download/{tag}/{}", receipt.name),
+            sha256: receipt.sha256.clone(),
+        }];
+        assets.push(Asset {
+            name: receipt.name.replace(".msi", "-portable.zip"),
+            size: receipt.size + 1,
+            url: format!("https://github.com/{repo}/releases/download/{tag}/portable.zip"),
+            sha256: None,
+        });
+        let release = Release { tag: tag.clone(), version: crate::release::release_tag_version(repo, &tag), assets, ..Release::default() };
+        let (asset, kind) = card_asset(&release, id, "windows").expect("the receipted MSI");
+        assert_eq!(asset.name, receipt.name);
+        assert_eq!(asset.size, receipt.size);
+        assert_eq!(kind, PackageKind::Msi);
+    }
+
+    /// Without a Windows receipt the card keeps the interval even where a recipe exists:
+    /// a tag the receipts do not know resolves nothing, like an id without a recipe.
+    #[test]
+    fn card_without_windows_receipt_keeps_the_interval() {
+        let id = "mailcraft";
+        let tag = "v99.99.99";
+        let known = crate::verified_versions::bundled()["windows"]["x64"][id].clone();
+        let receipted = crate::release::reviewed_windows_msi_exact(id, &known);
+        assert!(!receipted.is_empty(), "the test tag below stays unknown");
+        let receipt = &receipted[0];
+        let repo = crate::release::reviewed_windows_msi_repo(id).expect("a Windows recipe");
+        let release = Release {
+            tag: tag.into(),
+            version: crate::release::release_tag_version(repo, tag),
+            assets: vec![Asset {
+                name: receipt.name.clone(),
+                size: receipt.size,
+                url: format!("https://github.com/{repo}/releases/download/{tag}/{}", receipt.name),
+                sha256: receipt.sha256.clone(),
+            }],
+            ..Release::default()
+        };
+        assert!(card_asset(&release, id, "windows").is_none());
+    }
+
+    /// A receipted release weighs the receipted file, the one Install takes: CodeNomad v1.2.0
+    /// on Linux x64 weighs the Tauri AppImage, not the Rune minimum (#324).
+    #[test]
+    fn card_weighs_the_receipted_codenomad() {
+        let repo = crate::curated::CODENOMAD.repo;
+        let tag = "v1.2.0";
+        let assets: Vec<Asset> = [("CodeNomad-Rune-linux-x64-1.2.0.AppImage", 61_000_000), ("CodeNomad-Tauri-linux-x64-1.2.0.AppImage", 229_386_744)]
+            .into_iter()
+            .map(|(name, size)| Asset {
+                name: name.into(),
+                size,
+                url: format!("https://github.com/{repo}/releases/download/{tag}/{name}"),
+                sha256: None,
+            })
+            .collect();
+        let release = Release { tag: tag.into(), version: crate::release::release_tag_version(repo, tag), assets, ..Release::default() };
+        let (asset, kind) = card_asset(&release, "codenomad", "linux").expect("the receipted Tauri AppImage");
+        assert_eq!(asset.name, "CodeNomad-Tauri-linux-x64-1.2.0.AppImage");
+        assert_eq!(asset.size, 229_386_744);
+        assert_eq!(kind, PackageKind::AppImage);
     }
 }

@@ -1034,6 +1034,15 @@ class GenerazioneDocsTests(Fixture):
         self.assertIn("conta le mele nel cestino", (work / "pagine" / "01.txt").read_text())
         self.assertNotIn("x=1", (work / "pagine" / "01.txt").read_text())
 
+    def test_pagine_riconosciute_dietro_cartella_collegata(self):
+        self.prepare()
+        collegata = self.root / "lav-collegata"
+        os.symlink(self.root / "lav", collegata)
+        lavoro = collegata / "alfa"
+        prompt = (lavoro / "prompt.md").read_text()
+        self.assertNotIn(str(lavoro / "pagine"), prompt)
+        self.assertIn(os.path.realpath(lavoro / "pagine"), prompt)
+
     def test_il_prompt_non_porta_il_codice_ne_chiede_di_leggerlo(self):
         self.prepare()
         prompt = (self.root / "lav" / "alfa" / "prompt.md").read_text()

@@ -129,9 +129,57 @@ E conteggio a 0 danno «job was empty», senza «Nothing was kept» né «taken
 back»; ogni ramo «still running» (nomi, fermo, lista illeggibile, fine
 fallita) è provato con i finti, che falliscono senza la modifica.
 
+## Percorsi MSI e ZIP (giri 8-9, solo funzione; ammissione a parte)
+
+Giro 8: entrambi i casi falliscono subito (`Run only in the disposable Windows
+verification VM`) perché l'esempio vuole `SHIFT_WINDOWS_MSI_QA=disposable-vm`
+nel proprio ambiente e `w7common.ps1` la mette solo nella shell elevata che
+lo legge, non nel figlio W7Std ([log/caso-512-zip-8.log](log/caso-526-zip-8.log),
+[log/caso-512-msi-8.log](log/caso-526-msi-8.log)). Primo errore registrato.
+Niente installato, nessuno stato. Correzione con il modello del giro 504
+(`set ...&` in riga) senza toccare i guard.
+
+Giro 9 ([log/caso-512-zip-9.log](log/caso-526-zip-9.log),
+[log/caso-512-msi-9.log](log/caso-526-msi-9.log)): lo ZIP installa e rimuove
+(`PASS install LocalSend ... version=1.19.0`, `PASS remove LocalSend`);
+l'MSI DeskFlow rifiuta per utente (`Windows Installer stopped with code 1603`)
+e la rimozione non trova niente. Entrambi passano per `verify_windows_generic`,
+che costruisce il pacchetto dai parametri: provano la FUNZIONE
+(`install_zip`, `install_msi`, macchina condivisa con la #512), non
+l'ammissione. DeskFlow+MSI e LocalSend+ZIP non sono coppie ammesse in questo
+albero (nessuna ricetta/recevuta MSI per DeskFlow, nessuna voce ZIP firmata):
+i byte genuini non autorizzano l'offerta.
+
+Verifica in sola lettura della catena ammessa (nessun invio, nessuna build,
+nessun contatto con relay/VM oltre la lettura):
+- ZIP: nessuna voce offerta. `windows_zips.rs` ha `APPS` e `RECEIPTS` vuoti;
+  il percorso per-app richiede `reviewed_assets` e per LocalSend non c'è voce
+  firmata in-tree per alcuno zip (solo il json 026, non versionato). Prerequisito
+  mancante: ricette+ricevute ZIP firmate (lotto C non unito). Con questo albero
+  nessun collaudo ZIP dal launcher reale rientra nel mandato.
+- MSI: voci offerte con digest esatto in-tree per handy (v0.10.2, `Handy_...msi`
+  + SHA-256, ricetta `publisher(cjpais/Handy)`), duplicati e normcap; digest
+  confermato a monte per handy (release v0.10.2 non-prerelease con l'asset,
+  32_935_936 byte). Manca solo il file: nessun MSI ammesso è presente nel
+  relay (ci sono solo DeskFlow/GanttProject, non ammessi). Prerequisito
+  mancante: il pacchetto (nuovo scaricamento a monte, fuori dai «pacchetti già
+  presenti»).
+Pulizia: file relay dei giri rimossi dagli script; nel guest la rimozione ZIP
+ha tolto record e cartella, l'MSI non ha installato niente, sweep eseguito.
+
+Attestazione pulizia giro 9 (sonda sola lettura+rimozione mirata, nessun nuovo
+install): prima 9 cartelle staging (2 mie + 7 altrui), nessun `msiexec`
+attivo; rimosse per percorso esatto solo
+`generic-localsend-9504-1796934545480746400` e
+`generic-deskflow-2036-1796934555846947500`; dopo restano esattamente le 7
+altrui (normcap, portmaster, sniffnet, vikunja) e nessun
+`generic-proof-*.json`. Residui altrui intatti, nessuna pulizia
+indiscriminata.
+
 ## Non provato
 
-MSI e ZIP (il driver non passa da `install`: l'incarto è coperto dai test);
+MSI e ZIP dal launcher reale (ammissione documentata sopra ma invio non
+autorizzato; il driver non passa da `install`: l'incarto è coperto dai test);
 il caso «ancora vivo» nominato nel rifiuto (dal vivo irraggiungibile di
 proposito: niente nel job sopravvive alla fine del job; i rami sono provati
 con i finti `survives_end`, `empty_then_seen`, `mid_grace`, `unreadable_from`,

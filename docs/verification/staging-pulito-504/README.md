@@ -1,14 +1,17 @@
 # Prova dal vivo della #504 nella VM A (staging dei setup)
 
-Punta provata: `eeb913b1` (ramo `f/staging-pulito-504`), dopo la seconda revisione #511:
-niente lucchetti né soglie di età. Prima di cancellare una cartella `generic-*`
-lo sweep apre OGNI file al suo interno con `share_mode(0)`: se anche uno solo
-non si apre (setup ancora vivo), la cartella non si tocca e si riprova al
-prossimo avvio. Solo cartelle `generic-*` dentro il proprio staging, per
-percorso canonico esatto (staging assoluto sotto la cache del launcher, niente
-`..`, niente junction sugli antenati o al posto della voce); le junction non
-si seguono mai (controllo reparse point su ogni voce) e lo sweep non le toglie:
-la prova toglie le sue per percorso esatto, con `rmdir`.
+Disegno dopo la quarta revisione #511 (quella che conta, tre regole): a fine
+setup non si cancella più nulla mentre il setup può essere vivo (la rimozione
+del proprietario usa lo stesso controllo dello sweep e lascia tutto allo sweep
+se un file è in uso); lo sweep all'avvio tocca solo cartelle `generic-*` più
+vecchie di 24 ore, e qualsiasi errore di apertura esclusiva (`share_mode(0)`,
+diniego compreso) vale «in uso: non toccare»; se una voce è un reparse point
+la cartella intera si salta, senza provare a rimuoverla. Solo cartelle
+`generic-*` dentro il proprio staging, per percorso canonico esatto (staging
+assoluto sotto la cache del launcher, niente `..`, niente junction sugli
+antenati); le junction non si seguono mai e una cartella che ne contiene una
+resta intatta (la prova toglie le sue per percorso esatto, con `rmdir`). Niente
+lucchetti né codice per altro: tolto ciò che non serviva più.
 Binario `verify_windows_generic` costruito su AX42
 (`cargo build --release --example verify_windows_generic
 --target x86_64-pc-windows-gnu`, `CARGO_TARGET_DIR` nel worktree, dentro
@@ -34,12 +37,12 @@ cartelle `generic-*` prima e dopo ogni esito ([log/staging-504-7.log](log/stagin
 | Caso | Esito | Staging dopo |
 |---|---|---|
 | base | cartelle straniere di un altro lavoro in corso (`portmaster`, `cloudcompare`, `librepcb`); mie 0 | mie 0 |
-| 1 installa (setup NSIS onesto) | INSTALLATO in 0,4 s | mie 0 |
-| 2 installa di nuovo | RIFIUTATO (`already installed`) | mie 0 |
-| 3 rimuovi | RIMOSSO, cartella e record tolti | mie 0 |
-| 3.5 junction `generic-junction` in staging + avanzo vero con lock libero | sweep `before=3 after=2`: junction intatta (`LinkType=Junction` prima e dopo), destinazione intatta, avanzo tolto | junction intatta |
-| 4 zip con due programmi in radice | RIFIUTATO dopo il controllo (`does not have one program at its root`), a handle tenuto aperto | mie 0 |
-| 5 setup che lascia un'app aperta (`--stay 200`, gira dall'immagine in staging) | INSTALLATO (su main non c'è il rifiuto per app aperta: è della #484, non mergiata); sweep mentre gira: `before=3 after=3`, cartella intatta (PID 2492, proprietario `W7Std`, throw se la toglie); dopo lo stop + `sweep` (throw se resta): `before=3 after=2` | 1 mentre gira, **0 dopo** |
+| 1 installa (setup NSIS onesto) | INSTALLATO (throw se resta una mia) | mie 0 |
+| 2 installa di nuovo | RIFIUTATO (`already installed`, throw se resta una mia) | mie 0 |
+| 3 rimuovi | RIMOSSO, cartella e record tolti (throw se resta una mia) | mie 0 |
+| 3.5 avanzo vero backdatato di 2 giorni + junction `generic-junction` in staging (destinazione backdatata) | sweep: avanzo tolto (throw se resta), junction sganciata come link senza seguire la destinazione (throw se resta o se la destinazione è toccata) | mie 0, destinazione intatta |
+| 4 zip con due programmi in radice | RIFIUTATO dopo il controllo (`does not have one program at its root`, throw se resta una mia) | mie 0 |
+| 5 setup che lascia un'app aperta (`--stay 200`, gira dall'immagine in staging) | INSTALLATO; cartella viva lasciata dal proprietario (throw se manca: a fine setup non si toglie nulla mentre è vivo); sweep da fresca: intatta; backdatata di 2 giorni mentre gira: intatta (regola in-uso, throw se la toglie); dopo lo stop con la junction dentro: intatta (regola reparse, throw se la toglie o tocca); tolta la junction e ribackdatata: via al primo sweep (throw se resta) | 1 mentre gira o con junction, **0 dopo** |
 
 Pulizia finale ([log/staging-504-remove6.log](log/staging-504-remove6.log)):
 `remove` RIMOSSO, cartella e record tolti; resta solo la cartella straniera
@@ -50,14 +53,12 @@ residui della prova.
 
 - Il caso 4 discrimina la chiusura degli handle: il rifiuto arriva dopo
   `finalize`, con `held` aperto; senza la correzione la cartella resterebbe.
-- Il caso 5 con la punta precedente (build 5) ha mostrato il buco GRAVE dal
-  vivo: `remove_dir_all` ha tolto `lock` e fallito su `setup.exe` ancora in uso,
-  lasciando una cartella senza lucchetto che lo sweep doveva tenere per età.
-  La punta provata tiene il `lock` per ultimo: cartella intatta mentre gira,
-  tolta al primo sweep dopo lo stop.
-- La cartella senza lucchetto della punta 5 è stata tolta per percorso esatto
-  nel pre-clean (era mia, nessun processo la usava più); senza quell'intervento
-  sarebbe andata via da sola oltre l'ora di età.
+- Il caso 5 prova la regola 1 dal vivo: la rimozione del proprietario trova il
+  file in uso e lascia l'intera cartella (throw se manca dopo l'installazione).
+- Il caso 5 backdatato mentre gira prova la regola 2 dal vivo: l'età da sola
+  non basta, il `share_mode(0)` negato tiene la cartella.
+- Il caso 5 dopo lo stop con la junction dentro prova la regola 3 dal vivo:
+  cartella vecchia e file liberi, ma il reparse point la tiene intera.
 - Le cartelle straniere vive (`portmaster`, `cloudcompare`) non sono mai state
   toccate dagli sweep: la prova conviveva con un altro lavoro nello stesso staging.
 - `log/staging-504-cleanup.log` è un tentativo di pulizia malformato (quoting

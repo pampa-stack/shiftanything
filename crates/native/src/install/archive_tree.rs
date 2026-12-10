@@ -882,17 +882,17 @@ fn carry_user_data(dest: &Path, top: &Path, layout: &ArchiveLayout) -> Result<()
 /// only the person can tell which one stays.
 fn carry_user_entry(old: &Path, new: &Path, display: &Path, depth: usize) -> Result<(), String> {
     let failed = |error: std::io::Error| format!("couldn't keep {} ({error})", display.display());
-    let old_meta = std::fs::symlink_metadata(old).map_err(&failed)?;
+    let old_meta = std::fs::symlink_metadata(old).map_err(failed)?;
     match std::fs::symlink_metadata(new) {
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => carry_tree(old, new, depth).map_err(&failed),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => carry_tree(old, new, depth).map_err(failed),
         Err(error) => Err(failed(error)),
         Ok(new_meta) => {
             if old_meta.is_dir() && new_meta.is_dir() {
                 if depth >= MAX_CARRY_DEPTH {
                     return Err(format!("couldn't keep {} (folders nested deeper than {MAX_CARRY_DEPTH} levels can't be kept)", display.display()));
                 }
-                for entry in std::fs::read_dir(old).map_err(&failed)? {
-                    let name = entry.map_err(&failed)?.file_name();
+                for entry in std::fs::read_dir(old).map_err(failed)? {
+                    let name = entry.map_err(failed)?.file_name();
                     carry_user_entry(&old.join(&name), &new.join(&name), &display.join(&name), depth + 1)?;
                 }
                 Ok(())

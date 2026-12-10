@@ -102,9 +102,12 @@ fn plain_text_path(path: &Path) -> bool {
     path.to_str().is_some_and(|text| !text.chars().any(|c| c.is_whitespace() || matches!(c, '*' | '?' | '[')))
 }
 
-/// Whether the symbolic link `name`, pointing at `target`, resolves (by its text alone, without
-/// touching the disk) to a place inside the app folder: the archive's single top folder, or the
-/// whole archive when it is `flat`. Absolute targets, and any `..` that climbs above that folder, are refused.
+/// Whether the symbolic link `name`, pointing at `target`, stays inside the app folder by its text
+/// alone: the archive's single top folder, or the whole archive when it is `flat`. Absolute targets,
+/// and any `..` that climbs above that folder, are refused. This is only a first sieve on the spelling:
+/// links in a chain are decided on the disk once everything is unpacked ([`link_target_stays_inside`]),
+/// because one link can reach outside through another while each text stays inside (`dir/a -> ..`
+/// together with `b -> dir/a/../..`).
 fn link_stays_inside(name: &Path, target: &Path, flat: bool) -> bool {
     let mut here: Vec<&OsStr> = Vec::new();
     for part in name.parent().into_iter().flat_map(Path::components) {
@@ -132,6 +135,46 @@ fn link_stays_inside(name: &Path, target: &Path, flat: bool) -> bool {
         }
     }
     here.len() >= root
+}
+
+/// Whether no piece of `output` at or below `staging` is a link on the disk: the filesystem
+/// decides, never a comparison of names, so chains and platform spellings cannot slip through.
+fn no_link_on_disk(staging: &Path, output: &Path) -> bool {
+    let Ok(relative) = output.strip_prefix(staging) else { return false };
+    let mut prefix = staging.to_path_buf();
+    for part in relative.components() {
+        prefix.push(part);
+        if std::fs::symlink_metadata(&prefix).is_ok_and(|meta| meta.is_symlink()) {
+            return false;
+        }
+    }
+    true
+}
+
+/// Whether `target` (as written in a link sitting in `parent`) stays inside `root` once the
+/// filesystem resolves it. A chain is decided by the links already on the disk: `b -> dir/a/../..`
+/// only escapes once `a` exists, and no spelling of the target can show that. The tail past the
+/// longest part already on the disk cannot hold a link (it is not there), so it is only spelling.
+fn link_target_stays_inside(root: &Path, parent: &Path, target: &Path) -> bool {
+    let joined = if target.is_absolute() { target.to_path_buf() } else { parent.join(target) };
+    let Ok(home) = root.canonicalize() else { return false };
+    let mut existing = joined.as_path();
+    let mut tail = Vec::new();
+    while !existing.exists() {
+        let (Some(above), Some(name)) = (existing.parent(), existing.file_name()) else {
+            return false;
+        };
+        existing = above;
+        tail.push(name);
+    }
+    let Ok(mut resolved) = std::fs::canonicalize(existing) else { return false };
+    for name in tail.iter().rev() {
+        if *name == OsStr::new(".") {
+            continue;
+        }
+        resolved.push(name);
+    }
+    resolved.starts_with(&home)
 }
 
 fn plain_relative(path: &Path) -> bool {
@@ -631,6 +674,8 @@ fn unpack_entries(stream: &mut impl Read, staged: &Path, options: Options) -> Re
     let mut bytes = 0u64;
     let mut directories = Vec::new();
     let mut seen = std::collections::HashSet::new();
+    // The links the archive carries, created only once every file is on the disk (see below).
+    let mut pending: Vec<(PathBuf, PathBuf)> = Vec::new();
     for entry in archive.entries().map_err(|e| format!("couldn't read archive entries ({e})"))? {
         let mut entry = entry.map_err(|e| format!("invalid tar entry ({e})"))?;
         entries += 1;
@@ -668,17 +713,26 @@ fn unpack_entries(stream: &mut impl Read, staged: &Path, options: Options) -> Re
             return Err("the package's app folder is not a folder".into());
         }
         match kind {
-            tar::EntryType::Regular => {}
+            tar::EntryType::Regular => {
+                // Nothing is ever written through a link: every piece of the path already on the
+                // disk is checked, never compared as a string.
+                if !no_link_on_disk(staged, &staged.join(name)) {
+                    return Err("the archive contains a path outside its folder".into());
+                }
+            }
             tar::EntryType::Directory => {
                 directories.push(entry);
                 continue;
             }
             tar::EntryType::Symlink => {
-                // A relative link that stays inside the app folder: it can never point out of it.
+                // A link that stays inside the app folder by its text: chains are judged on the disk
+                // once every file is unpacked (see below), never from the spelling.
                 let target = entry.link_name().map_err(|e| e.to_string())?.ok_or("the archive contains a link without a target")?;
                 if !link_stays_inside(inside, &target, options.flat || options.deb_root.is_some()) {
                     return Err("the archive contains a link that leaves its folder".into());
                 }
+                pending.push((name.to_path_buf(), target.into_owned()));
+                continue;
             }
             _ => return Err("the archive contains an entry type the launcher doesn't accept".into()),
         }
@@ -690,8 +744,42 @@ fn unpack_entries(stream: &mut impl Read, staged: &Path, options: Options) -> Re
     directories.sort_by(|a, b| b.path_bytes().cmp(&a.path_bytes()));
     for mut dir in directories {
         let name = dir.path().map_err(|e| e.to_string())?.into_owned();
+        if !no_link_on_disk(staged, &staged.join(&name)) {
+            return Err("the archive contains a path outside its folder".into());
+        }
         dir.unpack_in(staged).map_err(|e| format!("couldn't unpack an archive folder ({e})"))?;
         make_owner_writable(&staged.join(name))?;
+    }
+    // The recorded links are created now that their targets exist, each resolved by the
+    // filesystem: a target outside the app folder refuses the archive, so a refusal never leaves
+    // files reachable through an escaped link. A link never meets another entry: its name is still
+    // free and no piece of its parent is a link, or the archive names it twice or through a link.
+    for (name, target) in &pending {
+        let output = staged.join(name);
+        let Some(parent) = output.parent() else {
+            return Err("the archive contains a link that leaves its folder".into());
+        };
+        if !no_link_on_disk(staged, parent) || std::fs::symlink_metadata(&output).is_ok() {
+            return Err("the archive contains a link that leaves its folder".into());
+        }
+        std::fs::create_dir_all(parent).map_err(|e| format!("couldn't unpack an archive folder ({e})"))?;
+        std::os::unix::fs::symlink(target, &output).map_err(|e| format!("couldn't unpack an archive entry ({e})"))?;
+    }
+    for (name, target) in &pending {
+        let output = staged.join(name);
+        let Some(parent) = output.parent() else {
+            return Err("the archive contains a link that leaves its folder".into());
+        };
+        // The folder every link of the archive has to stay in: the first component of its own
+        // name, or the whole staging folder when the archive has no folder around its files.
+        let root = match options.deb_root {
+            Some(root) => staged.join(root),
+            None if options.flat => staged.to_path_buf(),
+            None => name.components().next().map_or_else(|| staged.to_path_buf(), |first| staged.join(first)),
+        };
+        if !link_target_stays_inside(&root, parent, target) {
+            return Err("the archive contains a link that leaves its folder".into());
+        }
     }
     Ok(())
 }
@@ -742,8 +830,15 @@ fn carry_user_data(dest: &Path, top: &Path, layout: &ArchiveLayout) -> Result<()
         }
         carry_tree(&old, &new, 0).map_err(|e| format!("couldn't keep the settings ({e})"))?;
     }
-    for folder in layout.user_folders {
+    // Parents first, so a folder the user keeps elsewhere as a link is carried before anything
+    // under it is looked at: what sits under such a link came with it and is never read or changed.
+    let mut folders: Vec<_> = layout.user_folders.iter().collect();
+    folders.sort_by_key(|folder| Path::new(folder.path).components().count());
+    for folder in folders {
         let relative = Path::new(folder.path);
+        if under_link(top, relative) {
+            continue;
+        }
         let old_folder = dest.join(relative);
         let Ok(old_meta) = std::fs::symlink_metadata(&old_folder) else {
             continue;
@@ -774,15 +869,75 @@ fn carry_user_data(dest: &Path, top: &Path, layout: &ArchiveLayout) -> Result<()
         }
         for name in mine {
             make_parents(top, &relative.join(&name))?;
-            let new = top.join(relative).join(&name);
-            // The new copy ships this name: its own file wins over one the user happens to have.
-            if std::fs::symlink_metadata(&new).is_ok() {
-                continue;
-            }
-            carry_tree(&old_folder.join(&name), &new, 0).map_err(|e| format!("couldn't keep {} ({e})", relative.join(&name).display()))?;
+            carry_user_entry(&old_folder.join(&name), &top.join(relative).join(&name), &relative.join(&name), 0)?;
         }
     }
     Ok(())
+}
+
+/// Carries one entry the user added (`old`) into the staged copy (`new`). What the new release
+/// doesn't ship is linked or copied over; a folder the new release ships too is merged, so the
+/// user's files inside it land next to the new ones. A file the new release ships under the same
+/// name stops the update instead of silently replacing the user's data or dropping the release's:
+/// only the person can tell which one stays.
+fn carry_user_entry(old: &Path, new: &Path, display: &Path, depth: usize) -> Result<(), String> {
+    let failed = |error: std::io::Error| format!("couldn't keep {} ({error})", display.display());
+    let old_meta = std::fs::symlink_metadata(old).map_err(&failed)?;
+    match std::fs::symlink_metadata(new) {
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => carry_tree(old, new, depth).map_err(&failed),
+        Err(error) => Err(failed(error)),
+        Ok(new_meta) => {
+            if old_meta.is_dir() && new_meta.is_dir() {
+                if depth >= MAX_CARRY_DEPTH {
+                    return Err(format!("couldn't keep {} (folders nested deeper than {MAX_CARRY_DEPTH} levels can't be kept)", display.display()));
+                }
+                for entry in std::fs::read_dir(old).map_err(&failed)? {
+                    let name = entry.map_err(&failed)?.file_name();
+                    carry_user_entry(&old.join(&name), &new.join(&name), &display.join(&name), depth + 1)?;
+                }
+                Ok(())
+            } else if same_file_content(old, new) {
+                // Byte-identical: nothing differs, so there is nothing to decide.
+                Ok(())
+            } else {
+                Err(format!(
+                    "couldn't keep {}: the new release ships this name, so the update stops instead of replacing what you added",
+                    display.display()
+                ))
+            }
+        }
+    }
+}
+
+/// Whether `old` and `new` are the same kind of file entry with the same content: two regular
+/// files with the same bytes, or two links to the same target. Anything else answers no, so the
+/// caller stops instead of deciding.
+fn same_file_content(old: &Path, new: &Path) -> bool {
+    let (Ok(old_meta), Ok(new_meta)) = (std::fs::symlink_metadata(old), std::fs::symlink_metadata(new)) else {
+        return false;
+    };
+    if old_meta.file_type().is_symlink() || new_meta.file_type().is_symlink() {
+        return old_meta.file_type().is_symlink()
+            && new_meta.file_type().is_symlink()
+            && std::fs::read_link(old).is_ok_and(|target| std::fs::read_link(new).is_ok_and(|other| target == other));
+    }
+    if !old_meta.is_file() || !new_meta.is_file() || old_meta.len() != new_meta.len() {
+        return false;
+    }
+    std::fs::read(old).is_ok_and(|old_bytes| std::fs::read(new).is_ok_and(|new_bytes| old_bytes == new_bytes))
+}
+
+/// Whether `relative` sits under a link already carried into `top`: its content came with that
+/// link and is never read or changed entry by entry.
+fn under_link(top: &Path, relative: &Path) -> bool {
+    let mut here = top.to_path_buf();
+    for part in relative.components() {
+        here.push(part);
+        if std::fs::symlink_metadata(&here).is_ok_and(|meta| meta.file_type().is_symlink()) {
+            return true;
+        }
+    }
+    false
 }
 
 /// Creates the folders above `relative` inside `top`; refuses a link or a file where the recipe
@@ -1273,7 +1428,7 @@ mod tests {
     }
 
     #[test]
-    fn the_new_release_wins_over_a_user_entry_with_the_same_name() {
+    fn a_folder_the_new_release_ships_too_is_merged_and_a_file_with_the_same_name_stops_the_update() {
         let (root, paths) = setup();
         let data = paths.apps().join("umi-ocr/UmiOCR-data");
         install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
@@ -1283,8 +1438,19 @@ mod tests {
         items.push(Item::Dir("Umi-OCR/UmiOCR-data/plugins/extra/", 0o755));
         items.push(Item::File("Umi-OCR/UmiOCR-data/plugins/extra/shipped.txt", b"shipped", 0o644));
         install(&app(), &archive(root.path(), "v2.tar.xz", &items), &UMI_OCR_LAYOUT, &paths).unwrap();
-        assert!(data.join("plugins/extra/shipped.txt").is_file() && !data.join("plugins/extra/mine.txt").exists());
+        assert_eq!(std::fs::read_to_string(data.join("plugins/extra/mine.txt")).unwrap(), "mine", "the user's file lands next to the new one");
+        assert!(data.join("plugins/extra/shipped.txt").is_file());
         assert!(data.join("plugins/other/mine.txt").is_file(), "the other entry is carried");
+        // A file the new release ships under the same name as the user's: neither replaces the
+        // other in silence; the update stops and names it, and the installed copy is as it was.
+        write(&data.join("plugins/single.txt"), "mine");
+        let mut clashing = umi_items("engine 3");
+        clashing.push(Item::File("Umi-OCR/UmiOCR-data/plugins/single.txt", b"shipped", 0o644));
+        let error = install(&app(), &archive(root.path(), "v3.tar.xz", &clashing), &UMI_OCR_LAYOUT, &paths).unwrap_err();
+        assert!(error.contains("plugins/single.txt") && error.contains("the new release ships this name"), "{error}");
+        assert!(std::fs::read_to_string(data.join("plugins/linux_x64_PaddleOCR-json_v141/run.sh")).unwrap().contains("engine 2"));
+        assert_eq!(std::fs::read_to_string(data.join("plugins/single.txt")).unwrap(), "mine");
+        assert!(!paths.apps().join(".umi-ocr.new").exists());
     }
 
     #[test]
@@ -1352,6 +1518,78 @@ mod tests {
         assert_eq!(std::fs::read_to_string(disk.join("my_engine/model.bin")).unwrap(), "model");
         assert!(data.join("themes.json").exists());
         assert!(!data.join("py_src").exists() && !paths.apps().join("umi-ocr/umi-ocr.sh").exists(), "the program is gone");
+    }
+
+    #[test]
+    fn a_user_folder_kept_elsewhere_as_a_link_carries_what_is_under_it_without_reading_it() {
+        let (root, paths) = setup();
+        let disk = root.path().join("other-disk-data");
+        write(&disk.join("characters/mine.txt"), "mine");
+        write(&disk.join("presets/Creative.yaml"), "mine");
+        let layout = ArchiveLayout {
+            entry: "run.sh",
+            keep: &[],
+            user_folders: &[
+                UserFolder { path: "user_data", shipped: &["characters", "presets"] },
+                UserFolder { path: "user_data/characters", shipped: &["Example.yaml"] },
+                UserFolder { path: "user_data/presets", shipped: &["Creative.yaml"] },
+            ],
+            libraries: &[],
+            plain_path_only: false,
+        };
+        let items = |version: &str| {
+            let script: &'static [u8] = Box::leak(format!("#!/bin/sh\necho {version}\n").into_bytes().into_boxed_slice());
+            vec![
+                Item::Dir("demo/", 0o755),
+                Item::File("demo/run.sh", script, 0o755),
+                Item::Dir("demo/user_data/", 0o755),
+                Item::Dir("demo/user_data/characters/", 0o755),
+                Item::File("demo/user_data/characters/Example.yaml", b"shipped", 0o644),
+                Item::Dir("demo/user_data/presets/", 0o755),
+                Item::File("demo/user_data/presets/Creative.yaml", b"shipped", 0o644),
+            ]
+        };
+        install(&app(), &archive(root.path(), "v1.tar.xz", &items("1")), &layout, &paths).unwrap();
+        let folder = paths.apps().join("umi-ocr");
+        // The user moves the whole folder to another disk and adds entries in the subfolders.
+        std::fs::remove_dir_all(folder.join("user_data")).unwrap();
+        std::os::unix::fs::symlink(&disk, folder.join("user_data")).unwrap();
+        install(&app(), &archive(root.path(), "v2.tar.xz", &items("2")), &layout, &paths)
+            .expect("a folder the user keeps elsewhere as a link updates through the link, not against it");
+        assert!(std::fs::read_to_string(folder.join("run.sh")).unwrap().contains("echo 2"), "the program is updated");
+        assert_eq!(std::fs::read_link(folder.join("user_data")).unwrap(), disk, "the folder is still where the user put it");
+        assert_eq!(std::fs::read_to_string(disk.join("characters/mine.txt")).unwrap(), "mine", "nothing under the link was read or changed");
+        assert_eq!(std::fs::read_to_string(disk.join("presets/Creative.yaml")).unwrap(), "mine");
+        assert!(!paths.apps().join(".umi-ocr.new").exists());
+    }
+
+    #[test]
+    fn chained_links_that_leave_the_folder_only_together_are_refused() {
+        let (root, paths) = setup();
+        install(&app(), &archive(root.path(), "good.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
+        let entry = paths.apps().join("umi-ocr/run.sh");
+        // Each link stays inside by its own text; together `b` reaches outside through `a`.
+        let chained = |first: Item<'static>, second: Item<'static>| {
+            vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::Dir("demo/dir/", 0o755), first, second]
+        };
+        let a = || Item::Symlink("demo/dir/a", "..");
+        let b = || Item::Symlink("demo/b", "dir/a/../..");
+        for (label, items) in [("a then b", chained(a(), b())), ("b then a", chained(b(), a()))] {
+            let mut before = everything_under(root.path());
+            before.retain(|path| path != &root.path().join("bad.tar.gz"));
+            let error = install(&app(), &gzip(root.path(), "bad.tar.gz", &tar_bytes(&items)), &LAYOUT, &paths).unwrap_err();
+            assert!(error.contains("leaves its folder"), "{label}: {error}");
+            assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 1"), "{label} disturbed the installed copy");
+            assert!(!root.path().join("escape").exists(), "{label} wrote outside the folder");
+            let mut now = everything_under(root.path());
+            now.retain(|path| path != &root.path().join("bad.tar.gz"));
+            assert_eq!(now, before, "{label} left something behind");
+            assert!(!paths.apps().join(".umi-ocr.new").exists(), "{label} left the staging folder");
+        }
+        // A chain that stays inside is still accepted: `c` reaches the program through `a`.
+        let inside = chained(a(), Item::Symlink("demo/c", "dir/a/run.sh"));
+        install(&app(), &gzip(root.path(), "ok.tar.gz", &tar_bytes(&inside)), &LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read(paths.apps().join("umi-ocr/c")).unwrap(), b"x");
     }
 
     #[test]

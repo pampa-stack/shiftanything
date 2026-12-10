@@ -301,12 +301,16 @@ struct Failure {
 }
 
 /// Whether `app`, installed with `entry` as its program, is running. For an app folder from a `.tar.gz`
-/// a process that runs from the folder counts (see `archivi_gz::folder_in_use`), not only one with the
-/// entry in its command line: the app's script often ends in a `java` or `python`.
+/// a process whose program is inside the folder counts, not only one with the entry in its command
+/// line. A process merely working inside the folder (a terminal left open in it) counts too, but only
+/// for apps that start through a program from the system (a `java` or `python` the recipe names,
+/// which runs with neither its entry nor its program inside the folder): for the other apps it is
+/// too wide.
 fn is_app_running(app: &CraftApp, entry: &Path) -> bool {
     #[cfg(target_os = "linux")]
     if let Some(folder) = archivi_gz::app_folder(app, entry) {
-        return archivi_gz::folder_in_use(&folder);
+        let wide = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).is_some_and(|recipe| !recipe.programs.is_empty());
+        return if wide { archivi_gz::folder_in_use(&folder) } else { archivi_gz::exe_in_use(&folder) };
     }
     #[cfg(not(target_os = "linux"))]
     let _ = app;
@@ -5630,15 +5634,35 @@ mod tests {
 
     #[cfg(target_os = "linux")]
     #[test]
-    fn an_app_folder_counts_as_running_when_a_process_runs_from_it_whatever_its_command_line_says() {
-        let app = CraftApp::by_id("filee").unwrap();
+    fn an_app_folder_counts_a_working_folder_only_where_the_app_runs_through_the_system() {
         let dir = tempfile::tempdir().unwrap();
+        // Filee starts its own program: a terminal left open in its folder is not the app, but a
+        // program running from inside it is.
+        let app = CraftApp::by_id("filee").unwrap();
         let folder = dir.path().join("filee");
         std::fs::create_dir(&folder).unwrap();
         let entry = folder.join("Filee");
         std::fs::write(&entry, b"").unwrap();
         assert!(!is_app_running(app, &entry));
-        // What the app's script ends in (a `java` or a `python`) has neither the entry nor the folder in its command line.
+        let mut terminal = std::process::Command::new("sleep").arg("30").current_dir(&folder).spawn().unwrap();
+        assert!(!is_app_running(app, &entry), "a working folder inside the app folder is not the app");
+        terminal.kill().unwrap();
+        terminal.wait().unwrap();
+        let program = folder.join("sleep");
+        std::fs::copy("/bin/sleep", &program).unwrap();
+        let mut inside = std::process::Command::new(&program).arg("30").spawn().unwrap();
+        assert!(is_app_running(app, &entry), "a program inside the app folder is the app");
+        inside.kill().unwrap();
+        inside.wait().unwrap();
+        assert!(!is_app_running(app, &entry));
+        // OpenRefine starts as a `java` from the system's runtime, with neither its entry nor its
+        // program inside the folder: a process working inside the folder counts there.
+        let app = CraftApp::by_id("openrefine").unwrap();
+        let folder = dir.path().join("openrefine");
+        std::fs::create_dir(&folder).unwrap();
+        let entry = folder.join("refine");
+        std::fs::write(&entry, b"").unwrap();
+        assert!(!is_app_running(app, &entry));
         let mut child = std::process::Command::new("sleep").arg("30").current_dir(&folder).spawn().unwrap();
         assert!(is_app_running(app, &entry), "a process whose working folder is the app folder is the app");
         child.kill().unwrap();

@@ -1,0 +1,16 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+BUILT-FROM commit=66486d13361867ae278bf122f83adb86c0d1e1e1 launcher-binary-sha256=933ca26581debdf2c1c5c5d340ce44f2a280315f8a435970bfd0071f13f95533
+STD_USER=W7Std IN_ADMINISTRATORS=False
+### LIST: names mid-run, right after the end, 2 s later
+  | MID PING.EXE,cmd.exe,conhost.exe,find.exe,powershell.exe,tasklist.exe ACT=true
+  | ENDED ok
+  | AFTER  ACT=false
+  | AFTER2  ACT=false
+  EXIT=0
+
+ERROR: You cannot call a method on a null-valued expression.
+At C:\\sq\\runner-jobs\\w7-512-list5.ps1:18 char:1
++ 'CHILDREN_ALIVE_BEFORE_END ping_count=' + ((Get-Content \"$W\\out\\hung- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull

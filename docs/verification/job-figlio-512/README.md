@@ -77,9 +77,21 @@ driver [built-from-5-driver.txt](built-from-5-driver.txt),
   setup generava ancora i dormienti e la fine l'ha ucciso prima che scrivesse
   il file; il MID resta la prova dei figli vivi. Nessun dialogo, tutto testo.
 
+## Tentativo a tempo reale (1800 s): tetto del runner
+
+Binario dalla punta (`a5007aa8`, SHA-256 `40e9b778…3c37b226`, hash guest
+identico), caso A con limite 1800 s e figli più lunghi della mezz'ora
+(`w7hung-real.cmd`, `caso-512-real.ps1`, [log/caso-512-6.log](log/caso-512-6.log)):
+il runner della VM ferma ogni job dopo 600 s (`TIMEOUT: job ... did not finish
+in 600 s`) e ha ucciso tutto l'albero (65 processi elencati: `hung6.exe`,
+`cmd.exe`, `conhost.exe`, ping e dormienti). Controllo dopo: 0 ping ovunque,
+nessun superstite della prova (resta solo il noto 2612 di un altro lotto).
+La mezz'ora in un solo job non passa da questo relay: valgono i giri a tempo
+ridotto (stessa strada, solo il limite cambia).
+
 ## Non provato
 
-La mezz'ora vera (stessa strada, solo il limite cambia); MSI e ZIP (il driver
+La mezz'ora vera (bloccata dal tetto 600 s del runner, vedi sopra); MSI e ZIP (il driver
 non passa da `install`: l'incarto è coperto dai test); il caso «ancora vivo»
 nominato nel rifiuto (dal vivo irraggiungibile di proposito: niente nel job
 sopravvive alla fine del job; i due rami sono provati con i finti

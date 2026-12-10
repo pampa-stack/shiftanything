@@ -119,6 +119,11 @@ class ThirdChannel(unittest.TestCase):
                              record("winget", url))
         self.assertTrue(row["passes"], row)
         self.assertEqual((row["source"], row["url"], row["sha256"]), ("winget", url, SHA))
+        # `owner/repo` non distingue maiuscole, il resto del percorso sì.
+        mixed = "https://github.com/OpenTTD/OpenTTD/releases/download/15.3/openttd-15.3-windows-win64.exe"
+        card_ot = {"id": "openttd", "name": "OpenTTD", "repo": "https://github.com/OpenTTD/OpenTTD",
+                   "website": "https://www.openttd.org", "stars": {"count": 5000}}
+        self.assertTrue(third.url_inside_author(mixed, card_ot))
 
     def test_dominio_esatto_del_sito_con_hash_passa(self):
         url = "https://gimlet.example/files/gimlet-1.2.3-win-x64.exe"
@@ -136,6 +141,10 @@ class ThirdChannel(unittest.TestCase):
         row = third.evaluate(card, 5000, release(), "windows/x64", DAY, record("winget", url))
         self.assertFalse(row["passes"])
         self.assertIn("fuori", row["why"])
+        shared = {"id": "normcap", "name": "normcap", "repo": "https://github.com/dynobo/normcap",
+                  "website": "https://dynobo.github.io/normcap/", "stars": {"count": 5000}}
+        self.assertTrue(third.url_inside_author("https://dynobo.github.io/normcap/NormCap.exe", shared))
+        self.assertFalse(third.url_inside_author("https://dynobo.github.io/other/NormCap.exe", shared))
 
     def test_nome_con_escape_si_legge_e_un_escape_strano_no(self):
         url = "https://gimlet.example/files/Gimlet%20Setup%201.2.3.exe"

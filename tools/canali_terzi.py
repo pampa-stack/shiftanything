@@ -53,9 +53,14 @@ def _site_parts(card):
     return parsed.hostname.lower(), normalized_path(parsed.path or "/")
 
 
-# Host condivisi tra progetti diversi: qui conta anche il percorso del
-# progetto (il sito della scheda), mai il solo host.
+# Host condivisi tra progetti diversi, sito o suoi sottodomini: qui conta anche
+# il percorso del progetto (il sito della scheda), mai il solo host.
 SHARED_HOSTS = frozenset({"github.io", "gitlab.io", "sourceforge.net", "sourceforge.io", "gitlab.com", "github.com"})
+
+
+def _is_shared(site):
+    site = _strip_www(site)
+    return any(site == shared or site.endswith(f".{shared}") for shared in SHARED_HOSTS)
 
 
 def _strip_www(host):
@@ -110,10 +115,11 @@ def url_inside_author(url, card):
     found = standard.GITHUB_REPO.fullmatch(card.get("repo") or "")
     repo = found[1].lower() if found else None
     if found and host == "github.com":
-        return path.startswith(f"/{repo}/releases/download/")
+        # `owner/repo` non distingue maiuscole su GitHub; il resto del percorso sì.
+        return path.lower().startswith(f"/{repo}/releases/download/")
     site, site_path = _site_parts(card)
     if site and host != "github.com":
-        if _strip_www(site) in SHARED_HOSTS:
+        if _is_shared(site):
             if site_path is not None and site_path != "/":
                 return host == site and (path == site_path or path.startswith(site_path + "/"))
         # Uguaglianza esatta a meno del `www.` iniziale da entrambi i lati:

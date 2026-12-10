@@ -932,14 +932,8 @@ fn portable_version_matches(
 }
 
 /// What an app that goes by an automatic check (#208) may install: exactly the tag, file and hash the
-/// Every redirect hop of a third-party download must satisfy the same author
-/// rule as the signed entry's own URL, before anything is fetched; the hash
-/// still decides the bytes. Official release downloads skip this: their host
-/// is the repository itself. `resolve` answers each hop the way
-/// `Http::redirect_target` does.
-/// GitHub's own release CDN: the only hop allowed off the author's exact
-/// address, and only right after a `github.com` address (it is GitHub's own
-/// infrastructure serving the same bytes the hash still checks).
+/// signed entry names, also after the check expired, so an update nobody checked is refused and said.
+/// `None` when the app has no check here. The file name needs no rule of its own.
 fn github_cdn(host: &str) -> bool {
     ["release-assets.githubusercontent.com", "objects.githubusercontent.com"].contains(&host)
 }
@@ -958,6 +952,13 @@ fn hop_stays_inside(app: &CraftApp, url: &str, previous_host: &str) -> bool {
     previous_host == "github.com" && github_cdn(&host.to_ascii_lowercase())
 }
 
+/// Every redirect hop of a download an automatic check binds must satisfy the same author
+/// rule as the signed entry's own URL, before anything is fetched; the hash still decides the
+/// bytes. Official release downloads skip this: their host is the repository itself. `resolve`
+/// answers each hop the way `Http::redirect_target` does.
+/// GitHub's own release CDN: the only hop allowed off the author's exact address, and only
+/// right after a `github.com` address (it is GitHub's own infrastructure serving the same
+/// bytes the hash still checks).
 fn third_party_hops_ok(app: &CraftApp, asset: &Asset, resolve: &dyn Fn(&str) -> Result<Option<String>, String>) -> Result<(), String> {
     if asset.url.starts_with(&release::download_prefix(app.release_repository())) {
         return Ok(());
@@ -1685,9 +1686,16 @@ fn download_turn(app: &CraftApp, asset: &Asset, job: &mut Job<'_>) -> Result<Opt
         drop(place);
         return Ok(None);
     }
-    // A third-party file's whole redirect chain must stay inside the author's
-    // own exact address before anything is fetched; the hash still decides the bytes.
-    third_party_hops_ok(app, asset, &|url| job.http.redirect_target(url))?;
+    // A download an automatic check binds walks its whole redirect chain before anything is
+    // fetched: every hop must stay inside the author's own exact address (`third_party_hops_ok`),
+    // and the hash still decides the bytes. Other installs skip this: official release downloads
+    // come from the repository itself, and their tests stand in for it with a local server.
+    let stems: Vec<&str> = app.stems().collect();
+    let bound = artcraft_launcher_core::Platform::current()
+        .is_some_and(|platform| artcraft_launcher_core::auto_check::checked(&artcraft_launcher_core::auto_check::active(), &stems, platform));
+    if bound {
+        third_party_hops_ok(app, asset, &|url| job.http.redirect_target(url))?;
+    }
     let dest = download_path(job.paths, asset);
     let phase = &mut *job.phase;
     let mut queued = false;
@@ -7345,6 +7353,80 @@ mod checked_update_tests {
         // Too many redirects are refused rather than followed forever.
         let looping = |_: &str| Ok(Some("https://handy.computer/Handy-1.0.exe".into()));
         assert!(third_party_hops_ok(&app, &same, &looping).is_err());
+    }
+
+    /// Only a download an automatic check binds walks its redirect chain: anything else —
+    /// an official release download, or a local server standing in for it — takes its turn
+    /// without a hop check.
+    #[test]
+    fn only_a_checked_download_walks_its_redirects_before_fetching() {
+        use artcraft_launcher_core::auto_check::{self as auto, MacIdentity};
+        let app = artcraft_launcher_core::curated::HANDY;
+        let platform = Platform::current().expect("tests run on a known platform");
+        let (system, architecture) = auto::names(platform).expect("tests run on a known architecture");
+        let kind = auto::proven_kinds(platform)[0];
+        // Outside the author's domain, so a check-bound download refuses it before fetching.
+        let asset = Asset { name: "Handy-1.0".into(), size: 1, url: "https://localhost/Handy-1.0".into(), sha256: Some("a".repeat(64)) };
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let http = Http::new().unwrap();
+        let stop = Stop::default();
+        let locations = InstallLocations::default();
+        macro_rules! job {
+            ($phase:expr) => {
+                Job {
+                    http: &http,
+                    paths: &paths,
+                    stop: &stop,
+                    phase: $phase,
+                    install_locations: &locations,
+                    replace: false,
+                    approved_path: None,
+                    downgrade: None,
+                    batch: None,
+                    place: None,
+                    put_back: None,
+                }
+            };
+        }
+        // No check binds anything here: the download takes its turn, no hop walked.
+        auto::reset_for_test(AutoChecked::new());
+        let mut phase = |_: JobPhase| ();
+        let mut job = job!(&mut phase);
+        assert!(download_turn(&app, &asset, &mut job).unwrap().is_some(), "nothing is here yet");
+        // Bound by a third-party entry, the same address is refused before anything is fetched.
+        let entry = AutoCheck {
+            date: "2026-12-08".into(),
+            tag: "v1.0".into(),
+            asset: asset.name.clone(),
+            kind,
+            sha256: "a".repeat(64),
+            size: 1,
+            source: Source::Winget,
+            url: Some(asset.url.clone()),
+            sample: false,
+            mac: (platform.os == Os::MacOs).then(|| MacIdentity {
+                bundle_id: Some("computer.handy.Handy".into()),
+                bundle_name: Some("Handy".into()),
+                team: Some("ABCDEFGHIJ".into()),
+                ..Default::default()
+            }),
+            rule: None,
+            archive: None,
+            expired: false,
+        };
+        auto::reset_for_test(BTreeMap::from([(
+            system.to_string(),
+            BTreeMap::from([(architecture.to_string(), BTreeMap::from([(app.id.to_string(), entry)]))]),
+        )]));
+        let mut phase = |_: JobPhase| ();
+        let mut job = job!(&mut phase);
+        let err = match download_turn(&app, &asset, &mut job) {
+            Ok(_) => panic!("a bound download never takes a rogue turn"),
+            Err(err) => err,
+        };
+        assert!(err.contains("author's own download address"), "{err}");
+        auto::reset_for_test(AutoChecked::new());
     }
 
     /// An installed copy of a checked app: only the checked tag, file and hash pass, and nothing once the

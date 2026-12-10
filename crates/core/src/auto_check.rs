@@ -376,7 +376,8 @@ pub fn third_party_url_ok(app: &crate::CraftApp, url: &str) -> bool {
     if let Some(repo) = app_repo(app)
         && host == "github.com"
     {
-        return path.starts_with(&format!("/{repo}/releases/download/"));
+        // `owner/repo` non distingue maiuscole su GitHub; il resto del percorso sì.
+        return path.to_ascii_lowercase().starts_with(&format!("/{repo}/releases/download/"));
     }
     let Some((site, site_path)) = site_parts(app) else { return false };
     if host == "github.com" {
@@ -415,10 +416,14 @@ fn site_parts(app: &crate::CraftApp) -> Option<(String, String)> {
     Some((host.to_ascii_lowercase(), normalized_path(&rest)?))
 }
 
-/// Hosts shared between unrelated projects: only the exact site host plus the
-/// card's own project path on it ever count.
+/// Hosts shared between unrelated projects — the site itself and its
+/// subdomains: only the exact site host plus the card's own project path on
+/// it ever count.
 fn is_shared_host(site: &str) -> bool {
-    ["github.io", "gitlab.io", "sourceforge.net", "sourceforge.io", "gitlab.com", "github.com"].contains(&bare_host(site))
+    let site = bare_host(site);
+    ["github.io", "gitlab.io", "sourceforge.net", "sourceforge.io", "gitlab.com", "github.com"]
+        .iter()
+        .any(|shared| site == *shared || site.ends_with(&format!(".{shared}")))
 }
 
 /// The path (with query and fragment) of an `https://` URL.

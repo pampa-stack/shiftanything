@@ -111,6 +111,23 @@ class Standard(unittest.TestCase):
         for other in ("open-webui-cli-1.2.0-linux-amd64.tar.gz", "pipelines-1.2.0-linux-amd64.zip", "open-webui-server.AppImage"):
             self.assertFalse(standard.same_component(other, names), other)
 
+    def test_il_nome_del_file_puo_avere_spazi_dentro_come_nel_launcher(self):
+        # Come `valid_file_name` in Rust: spazi dentro, mai ai bordi, niente `..` ne' nomi da Windows.
+        self.assertTrue(tool.asset_name_ok("Shutter Encoder 20.5 Windows 64bits.exe"))
+        self.assertTrue(tool.asset_name_ok("gimlet-1.2.3-win-x64.exe"))
+        for bad in ("", " condotto.exe", "condotto.exe ", ".condotto.exe", "-condotto.exe", "condotto..exe",
+                    "CON.exe", "prn.txt", "a" * 201, "condotto\xe9.exe", "condotto/c.exe"):
+            self.assertFalse(tool.asset_name_ok(bad), bad)
+
+    def test_64bits_e_32bits_sono_parole_di_architettura(self):
+        # Il nome scritto dall'autore dice "64bits": e' il programma, non un altro componente.
+        names = standard.aliases(card("shutter-encoder", name="Shutter Encoder"))
+        self.assertTrue(standard.same_component("Shutter Encoder 20.5 Windows 64bits.exe", names))
+        self.assertTrue(standard.same_component("shutter-encoder-20.5-linux-64bits.AppImage", names))
+        self.assertTrue(standard.same_component("app-1.0-win-32bits.exe", standard.aliases(card("app", name="App"))))
+        other = standard.aliases(card("open-webui", name="Open WebUI"))
+        self.assertFalse(standard.same_component("open-webui-64bits-cli-1.2.0-linux-amd64.tar.gz", other))
+
     def test_sistema_e_chip_giusti(self):
         files = ["gimlet-linux-arm64.AppImage", "gimlet-windows-x64.exe", "gimlet-macos-x64.dmg", "gimlet-1.0.tar.gz"]
         data = release("x/gimlet", "v1.0", *[asset("x/gimlet", "v1.0", name) for name in files])
@@ -481,8 +498,8 @@ class Valida(unittest.TestCase):
         self.refused(self.entry(date="domani"), "data")
         self.refused(self.entry(tag="../x"), "tag")
         self.refused(self.entry(tag=".nascosto"), "tag")
-        self.refused(self.entry(asset="CON"), "asset") if False else self.accepted(self.entry(asset="CON"))
-        self.refused(self.entry(asset="con nome spazi"), "asset")
+        self.refused(self.entry(asset="CON"), "asset")
+        self.accepted(self.entry(asset="con nome spazi"))
         self.refused(self.entry(source="download"), "fonte")
         self.refused(self.entry(sample=not tool.in_sample("alpha")), "campione")
         self.refused(self.entry(version="1.2.3"), "chiavi")

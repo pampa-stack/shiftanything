@@ -441,6 +441,11 @@ impl LauncherUi {
                 }
             });
         }
+        if let Some((install, remove)) = self.machine_scope_warnings(entry) {
+            ui.add_space(4.0);
+            ui.add(egui::Label::new(RichText::new(install).color(t.warn)).wrap());
+            ui.add(egui::Label::new(RichText::new(remove).color(t.warn)).wrap());
+        }
         ui.add_space(8.0);
         crate::notes::show(ui, &r.notes);
     }

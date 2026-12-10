@@ -51,6 +51,23 @@ SHA256_RULE = re.compile(r"[0-9a-f]{64}")
 DATE_RULE = re.compile(r"\d{4}-\d{2}-\d{2}")
 # Le stesse di `valid_tag` e `valid_file_name` in crates/core/src/release.rs.
 NAME_RULE = re.compile(r"[A-Za-z0-9._+-]{1,200}")
+
+
+def asset_name_ok(value):
+    """Lo stesso `valid_file_name` del launcher: spazi dentro, mai ai bordi.
+
+    Niente `..`, niente nomi da Windows (`CON`, `PRN`, `AUX`, `NUL`), al massimo
+    200 lettere: un nome che il launcher non accetta non entra nel dato.
+    """
+    if not isinstance(value, str) or not 0 < len(value) <= 200:
+        return False
+    if value[0] in ".- " or value[-1] in ". ":
+        return False
+    if ".." in value:
+        return False
+    if not all(char.isascii() and (char.isalnum() or char in "._-+ ") for char in value):
+        return False
+    return value.split(".")[0].upper() not in ("CON", "PRN", "AUX", "NUL")
 SYSTEMS = (("macos", "arm64"), ("macos", "x64"), ("linux", "x64"), ("linux", "arm64"), ("windows", "x64"), ("freebsd", "x64"))
 # I formati che il launcher installa senza niente scritto per l'app: `proven_kinds` in crates/core/src/auto_check.rs.
 PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder", "Flatpak"}), "macos/arm64": frozenset({"Dmg", "MacZip"}),
@@ -68,7 +85,9 @@ FIRST_TIME_KINDS = frozenset()
 CONSENT_RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso"})
 SOURCES = frozenset({"digest", "winget", "homebrew", "flathub"})
 ENTRY_KEYS = frozenset({"date", "tag", "asset", "kind", "sha256", "size", "source", "sample"})
-EXTRA_KEYS = frozenset({"url"})
+# Solo per i canali terzi: l'ambito del manifest (`machine`, quando lo dice) e la versione del
+# manifest o del cask (quando e' indietro rispetto alla release, quella che si installa).
+EXTRA_KEYS = frozenset({"url", "scope", "file_version"})
 ARCHIVE_KEYS = frozenset({"program", "flat", "deb_root"})
 ARCHIVE_SUFFIXES = (".tar.gz", ".tgz", ".zip", ".deb")  # un archivio di un'app Linux: `TarGzFolder` (un .deb solo con `deb_root`)
 # Gli archivi Linux che il tasto offre: app con una finestra, che parte dalla sua cartella da sola. Le altre 19 che
@@ -251,9 +270,16 @@ def entry_of(app_id, system, row, mac, today, linux=None):
             "source": row.get("source", "digest")}
     if row.get("source") in ("winget", "homebrew") and row.get("url"):
         base["url"] = row["url"]
+        if row.get("scope"):
+            base["scope"] = row["scope"]
+        if row.get("file_version"):
+            base["file_version"] = row["file_version"]
     for field in ("tag", "asset"):
         value = base[field]
-        if not NAME_RULE.fullmatch(value) or value.startswith(".") or value.endswith("."):
+        if field == "asset":
+            if not asset_name_ok(value):
+                return None, f"nome di {field} che il launcher non accetta"
+        elif not NAME_RULE.fullmatch(value) or value.startswith(".") or value.endswith("."):
             return None, f"nome di {field} che il launcher non accetta"
     kind = standard.KINDS.get(row["suffix"])
     if system == "linux/x64":
@@ -448,7 +474,7 @@ def write_report(directory, results, listed, mac, today):
             why[key] = why.get(key, 0) + 1
         summary[system] = {"non_provate": len(rows), **dict(sorted(why.items()))}
     keep = ("passes", "why", "offered", "note", "tag", "asset", "sha256", "bytes", "release_date", "others",
-            "source", "url")
+            "source", "url", "scope", "file_version")
     document = {"date": today.isoformat(), "min_stars": standard.MIN_STARS, "release_max_days": standard.RELEASE_MAX_DAYS,
                 "summary": summary,
                 "systems": {system: {app_id: {k: row[k] for k in keep if k in row} for app_id, row in sorted(rows.items())}
@@ -499,7 +525,10 @@ def validate(auto, card_ids, verified):
                     raise Refused(f"{where}: data non valida")
                 for field in ("tag", "asset"):
                     value = entry[field]
-                    if not isinstance(value, str) or not NAME_RULE.fullmatch(value) or value.startswith(".") or value.endswith("."):
+                    if field == "asset":
+                        if not asset_name_ok(value):
+                            raise Refused(f"{where}: {field} non valido")
+                    elif not isinstance(value, str) or not NAME_RULE.fullmatch(value) or value.startswith(".") or value.endswith("."):
                         raise Refused(f"{where}: {field} non valido")
                 if entry["source"] not in SOURCES:
                     raise Refused(f"{where}: fonte dell'hash non valida")
@@ -509,6 +538,17 @@ def validate(auto, card_ids, verified):
                         raise Refused(f"{where}: indirizzo del canale terzo non valido")
                 elif url is not None:
                     raise Refused(f"{where}: l'indirizzo sta solo in un esito da canale terzo")
+                if entry["source"] in ("winget", "homebrew"):
+                    scope = entry.get("scope")
+                    if scope is not None and scope != "machine":
+                        raise Refused(f"{where}: ambito del canale terzo non valido")
+                    file_version = entry.get("file_version")
+                    if file_version is not None and (not isinstance(file_version, str) or not 0 < len(file_version) <= 100
+                            or not any(c.isdigit() for c in file_version)
+                            or any(c.isspace() or c in "/\\" or ord(c) < 32 for c in file_version)):
+                        raise Refused(f"{where}: versione del file del canale terzo non valida")
+                elif entry.get("scope") is not None or entry.get("file_version") is not None:
+                    raise Refused(f"{where}: ambito e versione del file stanno solo in un esito da canale terzo")
                 if (entry["kind"] == "Flatpak") != (entry["source"] == "flathub"):
                     raise Refused(f"{where}: Flatpak va solo con fonte flathub e viceversa")
                 if entry["sample"] != (in_sample(app_id) or entry["kind"] in FIRST_TIME_KINDS):

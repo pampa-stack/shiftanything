@@ -63,6 +63,17 @@ pub struct AutoCheck {
     /// digest entry; an install takes exactly this URL when it is set.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
+    /// Third-party channels only: the manifest's scope when it says `machine`.
+    /// The card says so before the click and Windows is asked for permission;
+    /// declining it is [`crate::protocol::PERMISSION_DECLINED`].
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scope: Option<String>,
+    /// Third-party channels only: the version of the manifest or cask file,
+    /// when it is behind the release the entry is bound to. The launcher
+    /// installs exactly this version and offers nothing newer until the
+    /// manifest or cask catches up (or the author's own file passes).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub file_version: Option<String>,
     /// In the repeatable sample that also gets a full proof (about 1 in 10).
     pub sample: bool,
     /// macOS only: what the static reading of the package found, so the launcher can pin the
@@ -410,6 +421,31 @@ pub fn third_party_url_ok(app: &crate::CraftApp, url: &str) -> bool {
     bare_host(&host) == bare_host(&site)
 }
 
+/// Whether the entry asks Windows for permission: a winget manifest with a
+/// machine scope. Anything else — another source, another scope, no scope —
+/// installs and removes without asking.
+#[must_use]
+pub fn machine_scope(entry: &AutoCheck) -> bool {
+    matches!(entry.source, Source::Winget) && entry.scope.as_deref() == Some("machine")
+}
+
+/// Whether `installed` already has the third-party file's own version: with a
+/// manifest or cask behind the release, the copy is current once it reports
+/// the file's version, and no newer package is offered until the manifest or
+/// cask catches up (or the author's own file passes, as a digest entry).
+#[must_use]
+pub fn file_version_is_current(entry: &AutoCheck, release_version: Option<&crate::version::Version>, installed: &crate::version::Version) -> bool {
+    if !matches!(entry.source, Source::Winget | Source::Homebrew) {
+        return false;
+    }
+    let (Some(wanted), Some(tagged)) = (entry.file_version.as_deref().and_then(crate::version::parse_package), release_version) else {
+        return false;
+    };
+    // Behind means the file's version reads older than the release: current
+    // is the installed copy reporting the file's version (or newer).
+    crate::version::is_newer(tagged, &wanted) && crate::version::compare(installed, &wanted) != std::cmp::Ordering::Less
+}
+
 /// The `owner/name` release repository when the card names one on GitHub.
 fn app_repo(app: &crate::CraftApp) -> Option<String> {
     let repo = app.release_repository();
@@ -595,6 +631,8 @@ mod tests {
             size: 1,
             source: Source::Digest,
             url: None,
+            scope: None,
+            file_version: None,
             sample: false,
             mac: None,
             rule: None,
@@ -883,6 +921,37 @@ mod tests {
             "a consent rule with no readable bundle"
         );
         assert_eq!(reason(&on_mac(entry(PackageKind::Dmg, DAY)), mac), Some(NotOffered::NoIdentity));
+    }
+
+    #[test]
+    fn only_a_winget_manifest_with_a_machine_scope_asks_windows_for_permission() {
+        let winget_machine = AutoCheck { source: Source::Winget, scope: Some("machine".into()), ..entry(PackageKind::SetupExe, DAY) };
+        assert!(machine_scope(&winget_machine));
+        let winget_user = AutoCheck { source: Source::Winget, scope: None, ..entry(PackageKind::SetupExe, DAY) };
+        assert!(!machine_scope(&winget_user));
+        let winget_other = AutoCheck { source: Source::Winget, scope: Some("user".into()), ..entry(PackageKind::SetupExe, DAY) };
+        assert!(!machine_scope(&winget_other));
+        let digest_machine = AutoCheck { source: Source::Digest, scope: Some("machine".into()), ..entry(PackageKind::SetupExe, DAY) };
+        assert!(!machine_scope(&digest_machine));
+        let homebrew_machine = AutoCheck { source: Source::Homebrew, scope: Some("machine".into()), ..entry(PackageKind::Dmg, DAY) };
+        assert!(!machine_scope(&homebrew_machine));
+    }
+
+    #[test]
+    fn a_copy_reporting_the_behind_file_version_is_current_until_the_channel_catches_up() {
+        let behind = AutoCheck { source: Source::Winget, scope: None, file_version: Some("1.13.1".into()), ..entry(PackageKind::SetupExe, DAY) };
+        let release = crate::version::parse("1.14.0").unwrap();
+        assert!(file_version_is_current(&behind, Some(&release), &crate::version::parse("1.13.1").unwrap()));
+        assert!(file_version_is_current(&behind, Some(&release), &crate::version::parse("1.13.5").unwrap()));
+        assert!(!file_version_is_current(&behind, Some(&release), &crate::version::parse("1.12.0").unwrap()));
+        let caught_up = AutoCheck { file_version: Some("1.14.0".into()), ..behind.clone() };
+        assert!(!file_version_is_current(&caught_up, Some(&release), &crate::version::parse("1.14.0").unwrap()));
+        let digest = AutoCheck { source: Source::Digest, file_version: None, ..entry(PackageKind::SetupExe, DAY) };
+        assert!(!file_version_is_current(&digest, Some(&release), &crate::version::parse("1.14.0").unwrap()));
+        assert!(!file_version_is_current(&behind, None, &crate::version::parse("1.13.1").unwrap()));
+        let two_part = AutoCheck { file_version: Some("2025.4".into()), ..behind.clone() };
+        let tagged = crate::version::parse("2025.12.0").unwrap();
+        assert!(file_version_is_current(&two_part, Some(&tagged), &crate::version::parse("2025.4.0").unwrap()));
     }
 
     #[test]

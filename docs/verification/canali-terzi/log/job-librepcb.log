@@ -1,0 +1,26 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+STD_USER_READY W7Std
+BEFORE keys: 
+DETECT_BEFORE_EXIT: 0
+RECIPE LibrePCB repo=LibrePCB/LibrePCB entry: tag=2.1.1 file=librepcb-installer-2.1.1-windows-x86_64.exe kind=SetupExe bytes=55907744 sha256=3fb0e9316d144c9ac52d7042c688c9b2c576856110916aadfcf443cea29630ab
+BEFORE none
+
+INSTALL_EXIT: 1
+RECIPE LibrePCB repo=LibrePCB/LibrePCB entry: tag=2.1.1 file=librepcb-installer-2.1.1-windows-x86_64.exe kind=SetupExe bytes=55907744 sha256=3fb0e9316d144c9ac52d7042c688c9b2c576856110916aadfcf443cea29630ab
+BEFORE none
+AFTER version=2.1.1 source=Launcher location=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\librepcb\bin\librepcb.exe package=
+Error: "the downloaded package could not be opened to measure it"
+
+AFTER_INSTALL keys: librepcb_is1/LibrePCB 2.1.1
+DETECT_AFTER_EXIT: 0
+RECIPE LibrePCB repo=LibrePCB/LibrePCB entry: tag=2.1.1 file=librepcb-installer-2.1.1-windows-x86_64.exe kind=SetupExe bytes=55907744 sha256=3fb0e9316d144c9ac52d7042c688c9b2c576856110916aadfcf443cea29630ab
+BEFORE version=2.1.1 source=Launcher location=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\librepcb\bin\librepcb.exe package=
+
+UNINSTALL_EXIT: 0
+RECIPE LibrePCB repo=LibrePCB/LibrePCB entry: tag=2.1.1 file=librepcb-installer-2.1.1-windows-x86_64.exe kind=SetupExe bytes=55907744 sha256=3fb0e9316d144c9ac52d7042c688c9b2c576856110916aadfcf443cea29630ab
+BEFORE version=2.1.1 source=Launcher location=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\librepcb\bin\librepcb.exe package=
+AFTER none
+PASS uninstall 1.5s: LibrePCB was removed
+
+AFTER_UNINSTALL keys: 
+== DONE librepcb

@@ -1209,6 +1209,14 @@ mod tests {
             let mut ready = String::new();
             BufReader::new(probe.0.stdout.take().unwrap()).read_line(&mut ready).unwrap();
             assert_eq!(ready, "ready\n");
+            // The process list can lag behind a fresh spawn under load (#390): wait until
+            // the probe is actually visible there instead of checking it once. The deadline
+            // bounds the wait; every assertion below stays exactly as it was.
+            let start = Instant::now();
+            while !is_running(Path::new(path)) {
+                assert!(start.elapsed() < Duration::from_secs(10), "probe {path} never became visible in the process list");
+                std::thread::sleep(Duration::from_millis(25));
+            }
             probe
         }
     }

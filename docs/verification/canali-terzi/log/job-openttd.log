@@ -1,0 +1,24 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+STD_USER_READY W7Std
+BEFORE keys: 
+DETECT_BEFORE_EXIT: 0
+RECIPE OpenTTD repo=OpenTTD/OpenTTD entry: tag=15.3 file=openttd-15.3-windows-win64.exe kind=SetupExe bytes=8916160 sha256=f061a7fd16ebe682edd45b02d048f068735a4a296c2b2b325246b10e01c748bf
+BEFORE none
+
+INSTALL_EXIT: 1
+RECIPE OpenTTD repo=OpenTTD/OpenTTD entry: tag=15.3 file=openttd-15.3-windows-win64.exe kind=SetupExe bytes=8916160 sha256=f061a7fd16ebe682edd45b02d048f068735a4a296c2b2b325246b10e01c748bf
+BEFORE none
+Error: "install failed after 1.3s: OpenTTD's installer asks Windows for administrator rights, to install for the whole computer. The launcher installs only for your own account and never asks for those rights, so it did not run it."
+
+AFTER_INSTALL keys: 
+DETECT_AFTER_EXIT: 0
+RECIPE OpenTTD repo=OpenTTD/OpenTTD entry: tag=15.3 file=openttd-15.3-windows-win64.exe kind=SetupExe bytes=8916160 sha256=f061a7fd16ebe682edd45b02d048f068735a4a296c2b2b325246b10e01c748bf
+BEFORE none
+
+UNINSTALL_EXIT: 1
+RECIPE OpenTTD repo=OpenTTD/OpenTTD entry: tag=15.3 file=openttd-15.3-windows-win64.exe kind=SetupExe bytes=8916160 sha256=f061a7fd16ebe682edd45b02d048f068735a4a296c2b2b325246b10e01c748bf
+BEFORE none
+Error: "nothing installed"
+
+AFTER_UNINSTALL keys: 
+== DONE openttd

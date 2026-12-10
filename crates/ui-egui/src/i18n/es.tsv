@@ -111,15 +111,12 @@
 	Updates always use the format an app was installed with.	Las actualizaciones siempre usan el formato con el que se instaló cada aplicación.
 	Running in the background	En segundo plano
 	Keep running in the tray when the window is closed	Seguir abierto en la bandeja del sistema al cerrar la ventana
-	Hide Sh*ftAnything from the Dock while in the background	Ocultar Sh*ftAnything del Dock en segundo plano
 	Sh*ftAnything is still running	Sh*ftAnything sigue abierto
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Está en la bandeja del sistema: ábrelo o ciérralo desde su icono, o desactiva esto en los ajustes.
 	Show the window on the current desktop	Mostrar la ventana en el escritorio actual
-	Start Sh*ftAnything when I log in	Abrir Sh*ftAnything al iniciar sesión
 	Community	Comunidad
 	Questions, ideas and news from the ArtCraft team	Preguntas, ideas y noticias del equipo de ArtCraft
 	Appearance	Apariencia
-	Quit Sh*ftAnything	Salir de Sh*ftAnything
 	Done	Listo
 	Uninstall {name}?	¿Desinstalar {name}?
 	The app will be moved to the Trash. Your documents and settings stay.	La aplicación se moverá a la Papelera. Tus documentos y ajustes se conservan.
@@ -364,12 +361,10 @@ filter	Installed	Instaladas
 @id	tray.show_on_current_desktop	Mostrar la ventana en el escritorio actual
 @id	tray.login_item	Abrir Sh*ftAnything al iniciar sesión
 @id	appearance.theme	Apariencia
-	Show Sh*ftAnything	Mostrar Sh*ftAnything
 	Check for Updates	Buscar actualizaciones
 	Visit getartcraft.com	Visitar getartcraft.com
 	ArtCraft on GitHub	ArtCraft en GitHub
 	Join the ArtCraft Discord	Únete al Discord de ArtCraft
-@plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · {n} actualización disponible|Sh*ftAnything · {n} actualizaciones disponibles
 
 	Download size: {size}	Tamaño de descarga: {size}
 	Install folder	Carpeta de instalación

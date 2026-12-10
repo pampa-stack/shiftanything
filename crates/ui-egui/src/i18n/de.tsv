@@ -111,15 +111,12 @@
 	Updates always use the format an app was installed with.	Updates verwenden immer das Format, mit dem eine App installiert wurde.
 	Running in the background	Im Hintergrund ausführen
 	Keep running in the tray when the window is closed	Beim Schließen des Fensters im Infobereich weiterlaufen
-	Hide Sh*ftAnything from the Dock while in the background	Sh*ftAnything im Hintergrund aus dem Dock ausblenden
 	Sh*ftAnything is still running	Sh*ftAnything läuft weiter
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Er ist im Infobereich: dort über das Symbol öffnen oder beenden, oder das in den Einstellungen abschalten.
 	Show the window on the current desktop	Fenster auf dem aktuellen Schreibtisch zeigen
-	Start Sh*ftAnything when I log in	Sh*ftAnything bei der Anmeldung starten
 	Community	Community
 	Questions, ideas and news from the ArtCraft team	Fragen, Ideen und Neuigkeiten vom ArtCraft-Team
 	Appearance	Erscheinungsbild
-	Quit Sh*ftAnything	Sh*ftAnything beenden
 	Done	Fertig
 	Uninstall {name}?	{name} deinstallieren?
 	The app will be moved to the Trash. Your documents and settings stay.	Die App wird in den Papierkorb verschoben. Deine Dokumente und Einstellungen bleiben erhalten.
@@ -369,7 +366,6 @@ filter	Installed	Installiert
 @id	appearance.theme	Erscheinungsbild
 
 # Tray (menu bar) menu and tooltip
-	Show Sh*ftAnything	Sh*ftAnything anzeigen
 	Check for Updates	Nach Updates suchen
 	Visit getartcraft.com	getartcraft.com besuchen
 	ArtCraft on GitHub	ArtCraft auf GitHub
@@ -388,7 +384,6 @@ filter	Installed	Installiert
 	Next picture (→)	Nächstes Bild (→)
 	Loading pictures…	Bilder werden geladen…
 	Pictures couldn't be loaded. Reopen this page to try again.	Die Bilder konnten nicht geladen werden. Beim erneuten Öffnen der Seite wird es noch einmal versucht.
-@plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · {n} Update verfügbar|Sh*ftAnything · {n} Updates verfügbar
 
 	Download size: {size}	Downloadgröße: {size}
 	Install folder	Installationsordner

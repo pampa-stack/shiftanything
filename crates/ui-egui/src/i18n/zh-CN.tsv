@@ -93,15 +93,12 @@
 	Updates always use the format an app was installed with.	更新时始终使用应用原来的安装格式。
 	Running in the background	后台运行
 	Keep running in the tray when the window is closed	关闭窗口后继续在系统托盘中运行
-	Hide Sh*ftAnything from the Dock while in the background	在后台运行时从 Dock 中隐藏 Sh*ftAnything
 	Sh*ftAnything is still running	Sh*ftAnything 仍在运行
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	它已进入系统托盘：可通过托盘图标打开或退出，也可在设置中关闭此行为。
 	Show the window on the current desktop	在当前桌面显示窗口
-	Start Sh*ftAnything when I log in	登录时启动 Sh*ftAnything
 	Community	社区
 	Questions, ideas and news from the ArtCraft team	与 ArtCraft 团队交流问题、想法和动态
 	Appearance	外观
-	Quit Sh*ftAnything	退出 Sh*ftAnything
 	Done	完成
 	Uninstall {name}?	卸载 {name}？
 	The app will be moved to the Trash. Your documents and settings stay.	应用将移到废纸篓。你的文档和设置会保留。
@@ -248,12 +245,10 @@ filter	Installed	已安装
 	Restore	还原
 	Show in Finder	在访达中显示
 	Show in Explorer	在资源管理器中显示
-	Show Sh*ftAnything	显示 Sh*ftAnything
 	Check for Updates	检查更新
 	Visit getartcraft.com	访问 getartcraft.com
 	ArtCraft on GitHub	ArtCraft 的 GitHub 主页
 	Join the ArtCraft Discord	加入 ArtCraft Discord 社区
-@plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · 有 {n} 个可用更新
 @plural	{n} app|{n} apps	{n} 个应用
 artcraft	AI image and video creation	AI 图像与视频创作
 photocraft	Image editing	图像编辑

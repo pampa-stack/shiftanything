@@ -109,15 +109,12 @@
 	Updates always use the format an app was installed with.	Les mises à jour utilisent toujours le format avec lequel l'application a été installée.
 	Running in the background	Exécution en arrière-plan
 	Keep running in the tray when the window is closed	Rester actif dans la zone de notification à la fermeture de la fenêtre
-	Hide Sh*ftAnything from the Dock while in the background	Masquer Sh*ftAnything du Dock en arrière-plan
 	Sh*ftAnything is still running	Sh*ftAnything est toujours en cours
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Il est dans la zone de notification : ouvrez-le ou quittez-le depuis son icône, ou désactivez ceci dans les réglages.
 	Show the window on the current desktop	Afficher la fenêtre sur le bureau actuel
-	Start Sh*ftAnything when I log in	Lancer Sh*ftAnything à l'ouverture de session
 	Community	Communauté
 	Questions, ideas and news from the ArtCraft team	Questions, idées et actualités de l'équipe ArtCraft
 	Appearance	Apparence
-	Quit Sh*ftAnything	Quitter Sh*ftAnything
 	Done	Terminé
 	Uninstall {name}?	Désinstaller {name} ?
 	The app will be moved to the Trash. Your documents and settings stay.	L'application sera placée dans la Corbeille. Vos documents et réglages sont conservés.
@@ -367,7 +364,6 @@ filter	Installed	Installées
 @id	appearance.theme	Apparence
 
 # Tray (menu bar) menu and tooltip
-	Show Sh*ftAnything	Afficher Sh*ftAnything
 	Check for Updates	Rechercher des mises à jour
 	Visit getartcraft.com	Visiter getartcraft.com
 	ArtCraft on GitHub	ArtCraft sur GitHub
@@ -386,7 +382,6 @@ filter	Installed	Installées
 	Next picture (→)	Image suivante (→)
 	Loading pictures…	Chargement des images…
 	Pictures couldn't be loaded. Reopen this page to try again.	Impossible de charger les images. Rouvrir la page permet de réessayer.
-@plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · {n} mise à jour disponible|Sh*ftAnything · {n} mises à jour disponibles
 
 	Download size: {size}	Taille du téléchargement : {size}
 	Install folder	Dossier d’installation

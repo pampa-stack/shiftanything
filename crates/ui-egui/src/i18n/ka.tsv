@@ -107,15 +107,12 @@
 	Updates always use the format an app was installed with.	განახლება ყოველთვის იმ ფორმატს იყენებს, რომლითაც აპლიკაცია დაინსტალირდა.
 	Running in the background	ფონურ რეჟიმში მუშაობა
 	Keep running in the tray when the window is closed	ფანჯრის დახურვის შემდეგ მუშაობის გაგრძელება შეტყობინებების არეში
-	Hide Sh*ftAnything from the Dock while in the background	ფონურ რეჟიმში Sh*ftAnything-ის Dock-იდან დამალვა
 	Sh*ftAnything is still running	Sh*ftAnything კვლავ მუშაობს
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	ის შეტყობინებების არეშია: გახსენით ან დახურეთ მისი ხატულით, ან გამორთეთ ეს ფუნქცია პარამეტრებში.
 	Show the window on the current desktop	ფანჯრის ჩვენება მიმდინარე სამუშაო მაგიდაზე
-	Start Sh*ftAnything when I log in	Sh*ftAnything-ის გაშვება სისტემაში შესვლისას
 	Community	საზოგადოება
 	Questions, ideas and news from the ArtCraft team	კითხვები, იდეები და სიახლეები ArtCraft-ის გუნდისგან
 	Appearance	იერსახე
-	Quit Sh*ftAnything	Sh*ftAnything-იდან გასვლა
 	Done	მზადაა
 	Uninstall {name}?	{name}-ის დეინსტალაცია?
 	The app will be moved to the Trash. Your documents and settings stay.	აპლიკაცია ნაგავში გადავა. თქვენი დოკუმენტები და პარამეტრები შენარჩუნდება.
@@ -387,12 +384,10 @@ filter	Installed	დაინსტალირებული
 @id	appearance.theme	იერსახე
 
 # Tray (menu bar) menu and tooltip
-	Show Sh*ftAnything	Sh*ftAnything-ის ჩვენება
 	Check for Updates	განახლებების შემოწმება
 	Visit getartcraft.com	getartcraft.com-ის გახსნა
 	ArtCraft on GitHub	ArtCraft GitHub-ზე
 	Join the ArtCraft Discord	შემოუერთდით ArtCraft-ის Discord-ს
-@plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · ხელმისაწვდომია {n} განახლება|Sh*ftAnything · ხელმისაწვდომია {n} განახლება
 	Install folder	ინსტალაციის საქაღალდე
 	Default install folder	ნაგულისხმევი ინსტალაციის საქაღალდე
 	System default	სისტემის ნაგულისხმევი

@@ -112,15 +112,12 @@
 	Updates always use the format an app was installed with.	Aktualizacje zawsze używają formatu, w jakim pierwotnie zainstalowano aplikację.
 	Running in the background	Działanie w tle
 	Keep running in the tray when the window is closed	Po zamknięciu okna działaj w zasobniku systemowym
-	Hide Sh*ftAnything from the Dock while in the background	Ukrywaj Sh*ftAnything w Docku podczas działania w tle
 	Sh*ftAnything is still running	Sh*ftAnything nadal działa
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Jest w zasobniku systemowym: otwórz go lub zamknij z jego ikony, albo wyłącz to w ustawieniach.
 	Show the window on the current desktop	Pokaż okno na bieżącym pulpicie
-	Start Sh*ftAnything when I log in	Uruchom Sh*ftAnything po zalogowaniu
 	Community	Społeczność
 	Questions, ideas and news from the ArtCraft team	Pytania, pomysły i nowości od zespołu ArtCraft
 	Appearance	Motyw
-	Quit Sh*ftAnything	Wyjdź z Sh*ftAnything
 	Done	Gotowe
 	Uninstall {name}?	Odinstalować {name}?
 	The app will be moved to the Trash. Your documents and settings stay.	Aplikacja zostanie przeniesiona do kosza. Twoje dokumenty i ustawienia pozostaną.
@@ -385,12 +382,10 @@ filter	Installed	Zainstalowane
 @id	appearance.theme	Wygląd
 
 # Tray (menu bar) menu and tooltip
-	Show Sh*ftAnything	Pokaż Sh*ftAnything
 	Check for Updates	Sprawdź dostępność aktualizacji
 	Visit getartcraft.com	Odwiedź getartcraft.com
 	ArtCraft on GitHub	ArtCraft na GitHubie
 	Join the ArtCraft Discord	Dołącz do Discorda ArtCraft
-@plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · {n} dostępna aktualizacja|Sh*ftAnything · {n} dostępne aktualizacje|Sh*ftAnything · {n} dostępnych aktualizacji
 
 	Download size: {size}	Rozmiar pobierania: {size}
 	Install folder	Folder instalacji

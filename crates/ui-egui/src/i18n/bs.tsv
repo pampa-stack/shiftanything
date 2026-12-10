@@ -87,11 +87,9 @@
 	Sh*ftAnything is still running	Sh*ftAnything i dalje radi
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Nalazi se u sistemskoj traci: otvorite ga ili zatvorite preko ikone u traci ili ovo isključite u postavkama.
 	Show the window on the current desktop	Prikaži prozor na trenutnoj radnoj površini
-	Start Sh*ftAnything when I log in	Pokreni Sh*ftAnything pri prijavi
 	Community	Zajednica
 	Questions, ideas and news from the ArtCraft team	Pitanja, ideje i novosti od ArtCraft tima
 	Appearance	Izgled
-	Quit Sh*ftAnything	Zatvori Sh*ftAnything
 	Done	Gotovo
 	Uninstall {name}?	Deinstalirati {name}?
 	The app will be moved to the Trash. Your documents and settings stay.	Aplikacija će biti premještena u Smeće. Vaši dokumenti i postavke ostaju.
@@ -327,12 +325,10 @@ filter	Installed	Instalirano
 @id	tray.show_on_current_desktop	Prikaži prozor na trenutnoj radnoj površini
 @id	tray.login_item	Pokreni Sh*ftAnything pri prijavi
 @id	appearance.theme	Izgled
-	Show Sh*ftAnything	Prikaži Sh*ftAnything
 	Check for Updates	Provjeri ažuriranja
 	Visit getartcraft.com	Posjetite getartcraft.com
 	ArtCraft on GitHub	ArtCraft na GitHubu
 	Join the ArtCraft Discord	Pridružite se ArtCraft Discordu
-@plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · dostupno {n} ažuriranje|Sh*ftAnything · dostupna {n} ažuriranja|Sh*ftAnything · dostupno {n} ažuriranja
 	Install folder	Folder za instalaciju
 	Default install folder	Zadani folder za instalaciju
 	System default	Zadano sistemom
@@ -461,7 +457,6 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 # Pinning apps to the top and the macOS Dock setting.
 	Pin {name} to top	Prikači {name} na vrh
 	Unpin {name}	Otkači {name}
-	Hide Sh*ftAnything from the Dock while in the background	Sakrij Sh*ftAnything iz Docka dok radi u pozadini
 # The page toggle (Apps, Fonts), the Fonts page and its download switch in Settings.
 	Fonts	Fontovi
 	Allow font downloads	Dozvoli preuzimanje fontova

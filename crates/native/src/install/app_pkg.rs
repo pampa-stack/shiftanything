@@ -56,16 +56,25 @@ fn installed_in_applications(location: &str, relative: &Path) -> bool {
 
 /// The `install-location` of a real `PackageInfo` (`<pkg-info install-location="…">`), or `None`
 /// when the element names none (which installs at `/`). A tiny attribute reader for that one
-/// element instead of a substring search, so whitespace and comments where the machine writer
-/// puts them cannot hide or forge a destination. Anything else is an error, never a guess.
+/// element instead of a substring search, so whitespace, comments and processing instructions
+/// where the machine writer puts them cannot hide or forge a destination. Anything else is an
+/// error, never a guess.
 fn install_location(info: &str) -> Result<Option<String>, String> {
     let bad = || "The package names an install destination the launcher cannot read.".to_string();
-    // XML comments cannot hide or forge the element.
+    // XML comments and processing instructions cannot hide or forge the element.
     let mut text = String::with_capacity(info.len());
     let mut rest = info;
-    while let Some((before, after)) = rest.split_once("<!--") {
-        text.push_str(before);
-        let Some((_, after)) = after.split_once("-->") else { return Err(bad()) };
+    loop {
+        let comment = rest.find("<!--").map(|at| (at, "-->"));
+        let instruction = rest.find("<?").map(|at| (at, "?>"));
+        let (at, shut) = match (comment, instruction) {
+            (Some(first), Some(second)) => first.min(second),
+            (Some(first), None) => first,
+            (None, Some(second)) => second,
+            (None, None) => break,
+        };
+        let Some((_, after)) = rest.split_at(at).1.split_once(shut) else { return Err(bad()) };
+        text.push_str(rest.split_at(at).0);
         rest = after;
     }
     text.push_str(rest);
@@ -483,6 +492,15 @@ mod tests {
             install_location("<?xml version=\"1.0\"?><pkg-info install-location=\"/A&amp;B\">").unwrap().is_some_and(|location| location == "/A&B")
         );
         assert!(install_location("<?xml version=\"1.0\"?><pkg-info install-location=\"/A&B\">").is_err());
+        // A decoy element inside a processing instruction is stripped: the real one is read.
+        assert!(
+            install_location(
+                "<?xml version=\"1.0\"?><?decoy <pkg-info install-location=\"/Applications\">?><pkg-info install-location=\"/usr/local\">"
+            )
+            .unwrap()
+            .is_some_and(|location| location == "/usr/local")
+        );
+        assert!(install_location("<?xml version=\"1.0\"?><?decoy <pkg-info install-location=\"/Applications\">").is_err());
         // A file without the element, a doubled attribute and an unterminated comment are malformed.
         assert!(
             install_location("<?xml version=\"1.0\"?><plist><dict><key>install-location</key><string>/Applications</string></dict></plist>").is_err()

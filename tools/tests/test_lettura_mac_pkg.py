@@ -123,7 +123,7 @@ class PkgExpansion(unittest.TestCase):
     def test_app_singola_in_applications_si_legge(self):
         with tempfile.TemporaryDirectory() as raw:
             expanded = Path(raw)
-            load = component(expanded, payload=("Foo.app/x",))
+            load = component(expanded, payload=("Foo.app/x",)) / "Payload"
             app = app_bundle(load, "Foo.app")
             (load / "Foo.app" / "x").write_bytes(b"data")
             read = {}
@@ -178,6 +178,16 @@ class PkgExpansion(unittest.TestCase):
             component(expanded, location="/Applications/../Library", payload=("Foo.app/x",))
             reason, _ = self.expand(expanded)
         self.assertIn("destinazione", reason)
+
+    def test_packageinfo_enorme_rifiutato_senza_leggerlo(self):
+        with tempfile.TemporaryDirectory() as raw:
+            expanded = Path(raw)
+            load = component(expanded, payload=("Foo.app/x",))
+            with (load / "PackageInfo").open("wb") as stream:
+                stream.write(b"<?xml version=\"1.0\"?><pkg-info install-location=\"/Applications\">")
+                stream.write(b"x" * 1_000_001)
+            reason, _ = self.expand(expanded)
+        self.assertIn("PackageInfo", reason)
 
     def test_packageinfo_non_pkginfo_rifiutato(self):
         with tempfile.TemporaryDirectory() as raw:

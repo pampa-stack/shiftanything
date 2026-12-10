@@ -223,6 +223,8 @@ def package_location(path):
     the element names none, `None` when malformed. Parsed as XML, never searched as text; entity
     declarations are refused outright, so a hostile file cannot blow up the reading."""
     try:
+        if path.stat().st_size > 1_000_000:
+            return None
         text = path.read_bytes()
     except OSError:
         return None

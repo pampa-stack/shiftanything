@@ -885,15 +885,49 @@ pub mod test_support {
         msi_with_tables(rows, &[], &[], wide)
     }
 
+    fn push_unique<'a>(texts: &mut Vec<&'a str>, text: &'a str) {
+        if !texts.contains(&text) {
+            texts.push(text);
+        }
+    }
+
+    /// The string pool and data for `texts`, with the pool header marking the wide width.
+    fn string_pool(texts: &[&str], wide: bool) -> (Vec<u8>, Vec<u8>) {
+        let mut pool = (if wide { 0x8000_04e4u32 } else { 0x04e4 }).to_le_bytes().to_vec();
+        let mut data = Vec::new();
+        for text in texts {
+            pool.extend((text.len() as u16).to_le_bytes());
+            pool.extend(1u16.to_le_bytes());
+            data.extend(text.as_bytes());
+        }
+        (pool, data)
+    }
+
+    /// A synthetic package with only `rows` in `Property`: no `CustomAction` or
+    /// `InstallExecuteSequence` streams, for the branch that schedules nothing.
+    pub fn msi_without_extra_tables(rows: &[(&str, &str)], wide: bool) -> Vec<u8> {
+        let mut texts: Vec<&str> = Vec::new();
+        for (key, value) in rows {
+            push_unique(&mut texts, key);
+            push_unique(&mut texts, value);
+        }
+        let width = if wide { 3 } else { 2 };
+        let (pool, data) = string_pool(&texts, wide);
+        let index = |text: &str| texts.iter().position(|t| *t == text).map_or(0, |at| at as u32 + 1);
+        let mut property = Vec::new();
+        for (key, _) in rows {
+            property.extend(&index(key).to_le_bytes()[..width]);
+        }
+        for (_, value) in rows {
+            property.extend(&index(value).to_le_bytes()[..width]);
+        }
+        compound(&[(stream_name("_StringPool"), pool), (stream_name("_StringData"), data), (stream_name("Property"), property)], false)
+    }
+
     /// A synthetic package with `rows` in `Property`, `customs` as `(action, type, source, target)` in
     /// `CustomAction`, and `sequences` as scheduled action names in `InstallExecuteSequence`.
     pub fn msi_with_tables(rows: &[(&str, &str)], customs: &[(&str, u16, &str, &str)], sequences: &[&str], wide: bool) -> Vec<u8> {
         let mut texts: Vec<&str> = Vec::new();
-        fn push_unique<'a>(texts: &mut Vec<&'a str>, text: &'a str) {
-            if !texts.contains(&text) {
-                texts.push(text);
-            }
-        }
         for (key, value) in rows {
             push_unique(&mut texts, key);
             push_unique(&mut texts, value);
@@ -906,14 +940,8 @@ pub mod test_support {
         for action in sequences {
             push_unique(&mut texts, action);
         }
-        let mut pool = (if wide { 0x8000_04e4u32 } else { 0x04e4 }).to_le_bytes().to_vec();
-        let mut data = Vec::new();
-        for text in &texts {
-            pool.extend((text.len() as u16).to_le_bytes());
-            pool.extend(1u16.to_le_bytes());
-            data.extend(text.as_bytes());
-        }
         let width = if wide { 3 } else { 2 };
+        let (pool, data) = string_pool(&texts, wide);
         let index = |text: &str| texts.iter().position(|t| *t == text).map_or(0, |at| at as u32 + 1);
         let mut property = Vec::new();
         for (key, _) in rows {
@@ -1206,8 +1234,13 @@ mod tests {
         }
         let full = msi_with(&[("ProductCode", CODE), ("ALLUSERS", "1")], false);
         assert!(msi_is_per_machine(io::Cursor::new(full[..600].to_vec())).is_err(), "a cut file stays an error");
-        // A package without the extra tables schedules no administrator action.
-        assert!(!msi_is_per_machine(io::Cursor::new(msi_with(&[("ProductCode", CODE)], false))).unwrap());
+        // A package without the CustomAction and InstallExecuteSequence streams schedules
+        // nothing: the branch for missing streams, not empty tables, decides.
+        for wide in [false, true] {
+            use super::test_support::msi_without_extra_tables;
+            let bytes = msi_without_extra_tables(&[("ProductCode", CODE)], wide);
+            assert!(!msi_is_per_machine(io::Cursor::new(&bytes)).unwrap(), "no streams schedule nothing, wide={wide}");
+        }
     }
 
     #[test]

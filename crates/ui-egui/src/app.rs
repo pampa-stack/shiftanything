@@ -847,6 +847,18 @@ impl LauncherUi {
         }
     }
 
+    /// The words every startup failure carries on the control channel (see
+    /// `artcraft_launcher_native::process::CLOSED_AT_STARTUP`): the card looks for them to
+    /// explain a launch that died during the startup watch (#289).
+    const CLOSED_AT_STARTUP_MARK: &str = "closed right after it started";
+
+    /// Whether a finished job's success message reports an opening: the current
+    /// "{name} is open", a service's longer running note, or the older sent-request text,
+    /// which is never shown as an opening any more (#289).
+    fn is_launch_opening(message: &str) -> bool {
+        message == "Launch request accepted" || message.ends_with(" is open") || message.contains("is running without a window and answers on")
+    }
+
     /// Summarizes a job's end as a toast; cancellations have their own messages.
     fn on_job_finished(&mut self, app: String, result: Result<String, String>) {
         self.automation_expected.remove(&app);
@@ -872,9 +884,21 @@ impl LauncherUi {
             self.chosen_installs.remove(&app);
         }
         match result {
+            // An opening says whether the app is up, never that a request was sent: the
+            // startup watch already kept back early failures, so this is a real opening (#289).
+            Ok(msg) if Self::is_launch_opening(&msg) => {
+                let name = self.entry(&app).map(|e| e.app.name.to_string()).unwrap_or(app);
+                self.toast(crate::i18n::fmt(tl!("{app} is open"), &[("app", &name)]), false);
+            }
             Ok(msg) => self.toast(msg, false),
             // The paused card says it all.
             Err(e) if e == PAUSED => {}
+            // An app that died during the startup watch failed to open: said plainly with
+            // the app's own last words, never as a sent request (#289).
+            Err(e) if e.contains(Self::CLOSED_AT_STARTUP_MARK) => {
+                let name = self.entry(&app).map(|e| e.app.name.to_string()).unwrap_or(app);
+                self.toast(crate::i18n::fmt(tl!("{app} closed right after it started: {details}"), &[("app", &name), ("details", &e)]), true);
+            }
             Err(e) if e == CANCELLED && launcher => self.toast(tl!("Update cancelled"), false),
             // An install's own cancellations end as INSTALL_CANCELLED, so past the
             // download this is a removal called off while it waited for the installer.
@@ -1716,6 +1740,34 @@ mod tests {
         launcher.toast("PhotoCraft updated", false);
         launcher.attach(&ctx);
         assert_eq!(launcher.pending_toasts.len(), 1, "a message from logic is not tied to the old window");
+    }
+
+    #[test]
+    /// A launch that stayed up says the app is open: the older sent-request text is never
+    /// shown as an opening (#289).
+    fn a_launch_success_says_the_app_is_open_never_that_a_request_was_sent() {
+        let (mut launcher, _sent, _ctx) = launcher();
+        let name = launcher.entries[0].app.name.to_string();
+        let id = launcher.entries[0].app.id.to_string();
+        launcher.handle(Event::JobFinished { app: id, result: Ok("Launch request accepted".into()) });
+        let texts: Vec<String> = launcher.pending_toasts.iter().map(|(text, _)| text.clone()).collect();
+        assert!(texts.iter().any(|text| text.contains(&format!("{name} is open"))), "{texts:?}");
+        assert!(!texts.iter().any(|text| text.contains("request")), "{texts:?}");
+    }
+
+    #[test]
+    /// A launch that died during the startup watch says it failed to open, with the app's
+    /// own last words, instead of a success (#289).
+    fn a_launch_that_dies_at_startup_says_it_failed_to_open() {
+        let (mut launcher, _sent, _ctx) = launcher();
+        let name = launcher.entries[0].app.name.to_string();
+        let id = launcher.entries[0].app.id.to_string();
+        let error = format!("Couldn't open {name}: it closed right after it started (exit code 1). It said:\nFATAL:sandbox");
+        launcher.handle(Event::JobFinished { app: id, result: Err(error) });
+        let texts: Vec<String> = launcher.pending_toasts.iter().map(|(text, error)| format!("{error}:{text}")).collect();
+        assert!(texts.iter().any(|text| text.contains(&format!("{name} closed right after it started"))), "{texts:?}");
+        assert!(texts.iter().any(|text| text.contains("FATAL:sandbox")), "{texts:?}");
+        assert!(texts.iter().all(|text| text.starts_with("true:")), "{texts:?}");
     }
 
     /// A UI driven through the real toolbar → Settings → language picker path, with the test-only

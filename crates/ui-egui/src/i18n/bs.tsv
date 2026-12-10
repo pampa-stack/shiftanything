@@ -715,3 +715,9 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Pokretač nije mogao sačuvati zapis o onome što je ostalo ({e}).
 	Start without a window	Pokreni bez prozora
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Radi bez prozora, samo na ovom računaru ({address}) i zaustavlja se kada zatvorite launcher.
+	{app} is open	{app} is open
+	{app} closed right after it started: {details}	{app} closed right after it started: {details}
+@msg	{name} is open	{name} is open
+@msg	{name} is running without a window and answers on 127.0.0.1:{port}	{name} is running without a window and answers on 127.0.0.1:{port}
+@msg	it closed right after it started ({how}).	it closed right after it started ({how}).
+@msg	it closed right after it started ({how}). It said:\n{said}	it closed right after it started ({how}). It said:\n{said}

@@ -1622,7 +1622,9 @@ fn run_flathub(shared: &Shared, paths: &Paths, app: &str, work: FlatpakWork, sto
                 flatpak.open_command(app, args)
             })?;
             crate::process::check_desktop_start(command, crate::process::DESKTOP_START_GRACE, Some(&paths.launch_log(app)))?;
-            return Ok("Launch request accepted".into());
+            // What the card shows is the opening itself, never the sent request (#289).
+            let name = CraftApp::by_id(app).map(|def| def.name).unwrap_or(app);
+            return Ok(format!("{name} is open"));
         }
     };
     with_flathub(shared, app, |flatpak| {
@@ -3592,12 +3594,13 @@ impl Backend for NativeBackend {
                 };
                 // On Linux the launch watches the app's first seconds for a failed start; this
                 // runs on the caller's (UI) thread, so the watching happens on a thread of its own.
+                // What the card shows is the opening itself, never the sent request (#289).
                 let (shared, paths) = (self.shared.clone(), self.paths.clone());
                 std::thread::spawn(move || {
                     let result = install::launch(def, &inst, &paths, &args);
                     let accepted = match artcraft_launcher_core::archivi_linux::service_of(def.id, def.repo) {
                         Some(service) => format!("{} is running without a window and answers on 127.0.0.1:{}", def.name, service.port),
-                        None => "Launch request accepted".into(),
+                        None => format!("{} is open", def.name),
                     };
                     shared.emit(Event::JobFinished { app, result: result.map(|()| accepted) });
                 });
@@ -4309,8 +4312,25 @@ mod tests {
         backend.send(Command::Launch { app: APP.into(), args: vec![] });
         // `send` runs on the UI thread: it is back while the app is still in its first seconds.
         assert!(!backend.poll().iter().any(|event| matches!(event, Event::JobFinished { .. })));
-        assert!(launch_result(&mut backend).is_ok());
+        // Staying up says the app is open: never that a request was sent (#289).
+        let opened = launch_result(&mut backend).unwrap();
+        assert!(opened.contains("is open"), "{opened}");
+        assert!(!opened.contains("request"), "{opened}");
         assert!(started.exists());
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn an_app_that_closes_after_a_slow_start_is_still_a_failed_launch() {
+        let root = tempfile::tempdir().unwrap();
+        let mut backend = backend(root.path(), Platform { os: Os::Linux, arch: Arch::X64 }, None);
+        // Dies after six seconds: past the old five-second watch, inside the longer one (#289).
+        let copy = program_copy(root.path(), "sleep 6\necho 'Error: the window never came up' >&2\nexit 1");
+        backend.shared.installed.lock().unwrap().insert(APP.into(), copy);
+        backend.send(Command::Launch { app: APP.into(), args: vec![] });
+        let error = launch_result(&mut backend).unwrap_err();
+        assert!(error.contains(crate::process::CLOSED_AT_STARTUP), "{error}");
+        assert!(error.contains("window never came up"), "{error}");
     }
 
     fn published() -> Vec<Release> {

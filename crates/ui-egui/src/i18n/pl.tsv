@@ -749,3 +749,5 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Launcher nie zdołał zapisać informacji o tym, co zostało ({e}).
 	Start without a window	Uruchom bez okna
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Działa bez okna, tylko na tym komputerze ({address}) i zatrzymuje się po zamknięciu launchera.
+
+	{name} is running. Quit it, then try again.	{name} jest uruchomiona. Zamknij ją i spróbuj ponownie.

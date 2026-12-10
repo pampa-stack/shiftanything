@@ -709,3 +709,5 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} 启动器无法保存遗留内容的记录（{e}）。
 	Start without a window	无窗口启动
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	无窗口运行，仅限本机（{address}），关闭启动器时会停止。
+
+	{name} is running. Quit it, then try again.	{name} 正在运行。请先退出，然后重试。

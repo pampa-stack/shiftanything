@@ -1,0 +1,12 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+BUILT-FROM commit=7b35bcf96bb89d62a38db2222c2d4daef1dc521d launcher-binary-sha256=f3ed05258839d6c8c6dbc615c62489c258a44da06fe31e5d2482aba89ea47eb4
+CHECK account-folder-exists=False
+CHECK record-has-w7staging=False
+CHECK kept-w7staging-json=False
+CHECK kept-w7zip-json=False
+CHECK staging-entries=4
+CHECK staging-entry generic-normcap-2872-1796865209514008000 dir=True
+CHECK staging-entry generic-portmaster-1468-1796850357660458600 dir=True
+CHECK staging-entry generic-sniffnet-5672-1796865215619183100 dir=True
+CHECK staging-entry generic-vikunja-5780-1796865197000681500 dir=True
+### done

@@ -1,76 +1,70 @@
 # Prova dal vivo della #504 nella VM A (staging dei setup)
 
-Disegno dopo la quarta revisione #511 (quella che conta, tre regole): a fine
-setup non si cancella più nulla mentre il setup può essere vivo (la rimozione
-del proprietario usa lo stesso controllo dello sweep e lascia tutto allo sweep
-se un file è in uso); lo sweep all'avvio tocca solo cartelle `generic-*` più
-vecchie di 24 ore, e qualsiasi errore di apertura esclusiva (`share_mode(0)`,
-diniego compreso) vale «in uso: non toccare»; se una voce è un reparse point
-la cartella intera si salta, senza provare a rimuoverla. Solo cartelle
-`generic-*` dentro il proprio staging, per percorso canonico esatto (staging
-assoluto sotto la cache del launcher, niente `..`, niente junction sugli
-antenati); le junction non si seguono mai e una cartella che ne contiene una
-resta intatta (la prova toglie le sue per percorso esatto, con `rmdir`). Niente
-lucchetti né codice per altro: tolto ciò che non serviva più.
+Versione minima dopo la quinta revisione #511: a fine setup non si cancella
+più niente (né codice né lucchetti da togliere: tolti); resta solo lo sweep
+all'avvio, solo cartelle `generic-*` più vecchie di 24 ore, apertura in sola
+lettura con `share_mode(0)` (un file a sola lettura non blocca), qualsiasi
+errore o reparse point — anche su file — e la cartella intera si salta. Solo
+cartelle `generic-*` dentro il proprio staging, per percorso canonico esatto
+(staging assoluto sotto la cache del launcher, niente `..`, niente junction
+sugli antenati); le junction non si seguono mai (la prova toglie le sue per
+percorso esatto, con `rmdir`).
 
-Punta provata: codice `ced0dd29`, script `a51c2016`, binario build 10
-(`built-from-10-generic.txt`, SHA-256 `ce8aabc8…fc1c47fa0e`).
+Punta provata: codice `7b35bcf9`, script `4c8e4062`, binario build 12
+(`built-from-12-generic.txt`, SHA-256 `f3ed0525…47eb4`).
 Binario `verify_windows_generic` costruito su AX42
 (`cargo build --release --example verify_windows_generic
 --target x86_64-pc-windows-gnu`, `CARGO_TARGET_DIR` nel worktree, dentro
 `systemd-run --user --scope`, `flock ~/lavori/cargo.lock` e `nice -n 10`),
 consegna con [strumenti/ship-504.sh](strumenti/ship-504.sh) (`ship N`),
-SHA-256 controllato nel guest ([built-from-7-generic.txt](built-from-7-generic.txt)).
+SHA-256 controllato nel guest ([built-from-12-generic.txt](built-from-12-generic.txt)).
 Ogni sessione di prova dentro `flock ~/lavori/vm-a.lock`, una alla volta;
 nessun dialogo cliccato, nessuna cattura. Lo script fallisce (throw) se resta
-qualcosa di mio o se la junction viene toccata.
+qualcosa di mio o se una junction viene toccata. La prova gira solo sweep:
+nessun setup, solo cartelle piantate per percorso esatto e backdatate.
 
 Come la prova della #484 (bozza #499, cartella `punta-2dd4cbec`): stesse
-istruzioni d'accesso, console Administrator elevata, launcher girato come utente
-standard `W7Std` (creato dalla prova, `reg add HKLM` gli è negato). Solo
-l'installatore di prova `hostile_setup.rs` (compilato nel guest, con la marca
-NSIS), nessun pacchetto reale, nessuna GUI.
+istruzioni d'accesso, console Administrator elevata, verificatore girato come
+utente standard `W7Std` (creato dalla prova, `reg add HKLM` gli è negato).
+Nessun pacchetto reale, nessuna GUI.
 
 ## Esito
 
 Staging contato: `C:\Users\W7Std\AppData\Local\ShiftAnything\staging`,
-cartelle `generic-*` prima e dopo ogni esito ([log/staging-504-10.log](log/staging-504-10.log);
-[log/staging-504-7.log](log/staging-504-7.log), [log/staging-504-6.log](log/staging-504-6.log)
-e [log/staging-504-5.log](log/staging-504-5.log) le punte precedenti).
+solo sweep ([log/staging-504-12.log](log/staging-504-12.log);
+[log/staging-504-10.log](log/staging-504-10.log) e precedenti le punte con gli esiti).
 
 | Caso | Esito | Staging dopo |
 |---|---|---|
-| base | cartelle straniere di un altro lavoro in corso (`portmaster`, `cloudcompare`, `librepcb`); mie 0 | mie 0 |
-| 1 installa (setup NSIS onesto) | INSTALLATO (throw se resta una mia) | mie 0 |
-| 2 installa di nuovo | RIFIUTATO (`already installed`, throw se resta una mia) | mie 0 |
-| 3 rimuovi | RIMOSSO, cartella e record tolti (throw se resta una mia) | mie 0 |
-| 3.5 avanzo vero backdatato di 2 giorni + junction `generic-junction` in staging (destinazione backdatata) | sweep `before=3 after=2`: avanzo tolto (throw se resta), junction saltata intera senza seguirla (throw se tolta o se la destinazione è toccata); la prova la toglie poi per percorso esatto con `rmdir` | mie 0, destinazione intatta |
-| 4 zip con due programmi in radice | RIFIUTATO dopo il controllo (`does not have one program at its root`, throw se resta una mia) | mie 0 |
-| 5 setup che lascia un'app aperta (`--stay 200`, gira dall'immagine in staging) | INSTALLATO; cartella viva lasciata dal proprietario (throw se manca: a fine setup non si toglie nulla mentre è vivo); sweep da fresca: intatta; backdatata di 2 giorni mentre gira: intatta (regola in-uso, throw se la toglie); dopo lo stop con la junction dentro: intatta (regola reparse, throw se la toglie o tocca); tolta la junction e ribackdatata: via al primo sweep (`before=2 after=1`, throw se resta) | 1 mentre gira o con junction, **0 dopo** |
+| base | 4 cartelle straniere vive di altri lavori (`normcap`, `portmaster`, `sniffnet`, `vikunja`); mie 0 | mie 0, straniere intatte |
+| sweep 1 (`before=10 after=8`) | `504a` libera e vecchia tolta; `504b` a sola lettura tolta (non blocca); `504c` con junction dentro, `504d` con file tenuto aperto senza condivisione, `504e` fresca e `generic-junction` in cima: intatte; straniere intatte (throw a ogni violazione) | mie 4 |
+| sweep 2 (`before=8 after=6`) | tolta la junction interna e ribackdatata, chiuso l'handle: `504c` e `504d` via (destinazioni intatte); `504e` fresca e `generic-junction` intatte | mie 2 |
+| sweep 3 (`before=6 after=5`) | `504e` backdatata: via; `generic-junction` ancora saltata a destinazione intatta, poi tolta per percorso esatto con `rmdir` | mie 0 |
 
-Pulizia finale ([log/staging-504-remove10.log](log/staging-504-remove10.log),
-controllo in sola lettura [log/staging-504-check10.log](log/staging-504-check10.log)):
-`remove` RIMOSSO, cartella e record tolti; resta solo la cartella straniera
-viva (`portmaster`, di un altro lavoro: non si tocca). La VM resta senza
-residui della prova.
+Controllo in sola lettura ([log/staging-504-check12.log](log/staging-504-check12.log)):
+restano solo le 4 cartelle straniere vive (di altri lavori: non si toccano).
+La VM resta senza residui della prova.
 
 ## Note
 
-- Il caso 4 discrimina la chiusura degli handle: il rifiuto arriva dopo
-  `finalize`, con `held` aperto; senza la correzione la cartella resterebbe.
-- Il caso 5 prova la regola 1 dal vivo: la rimozione del proprietario trova il
-  file in uso e lascia l'intera cartella (throw se manca dopo l'installazione).
-- Il caso 5 backdatato mentre gira prova la regola 2 dal vivo: l'età da sola
-  non basta, il `share_mode(0)` negato tiene la cartella.
-- Il caso 5 dopo lo stop con la junction dentro prova la regola 3 dal vivo:
-  cartella vecchia e file liberi, ma il reparse point la tiene intera.
-- La junction in cima allo staging (caso 3.5) non è una cartella vera e lo
-  sweep la salta per disegno (`staging_target` scarta le voci non reali): il
-  primo giro di prova se l'aspettava tolta ed è fallito con `JUNCTION_STRANDED`
-  a destinazione intatta, il che prova il rilevamento; la prova la toglie poi
-  per percorso esatto.
-- Le cartelle straniere vive (`portmaster`, `cloudcompare`) non sono mai state
-  toccate dagli sweep: la prova conviveva con un altro lavoro nello stesso staging.
+- La versione minima non cancella più niente a fine setup: i casi di esito
+  (installa, rifiuto, rimozione) non si provano più dal vivo, resta solo lo
+  sweep su cartelle piantate.
+- Il `504b` a sola lettura prova dal vivo che l'apertura in sola lettura non
+  blocca: senza, il diniego terrebbe la cartella.
+- Il `504d` col file tenuto aperto senza condivisione prova la regola in-uso
+  dal vivo: l'età da sola non basta, il `share_mode(0)` negato tiene la cartella.
+- Il `504c` con la junction dentro prova la regola reparse dal vivo: cartella
+  vecchia e file liberi, ma il reparse point la tiene intera.
+- La junction in cima allo staging non è una cartella vera e lo sweep la salta
+  per disegno (`staging_target` scarta le voci non reali); la prova la toglie
+  poi per percorso esatto.
+- I primi due giri di questa punta sono falliti con `COMMON_SHA_MISMATCH` per
+  un refuso di un carattere nell'hash atteso nello script (colpa mia, già
+  corretto e committato); nessun effetto nel guest.
+- Le cartelle straniere vive (`normcap`, `portmaster`, `sniffnet`, `vikunja`)
+  non sono mai state toccate dagli sweep: la prova conviveva con altri lavori
+  nello stesso staging.
 - `log/staging-504-cleanup.log` è un tentativo di pulizia malformato (quoting
   dell'invio, nessun effetto nel guest); sostituito dal controllo in sola
   lettura ([log/staging-504-check.log](log/staging-504-check.log)) e dalle

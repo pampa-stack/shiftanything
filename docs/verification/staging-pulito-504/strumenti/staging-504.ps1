@@ -119,12 +119,13 @@ Gen 'remove w7staging W7Staging'
 Staging-Count AFTER_REMOVE
 $mineNow = @(Get-ChildItem -LiteralPath $Staging -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -like 'generic-w7staging-*' -or $_.Name -like 'generic-w7zip-*' })
 if ($mineNow.Count -ne 0) { throw "REMOVE_LEFT_STAGING count=$($mineNow.Count)" }
-"### 3.5 backdated leftovers: an old free folder goes, an old junction is unlinked but never followed"
+"### 3.5 backdated leftovers: an old free folder goes, an old junction is skipped but never followed"
 New-Item -ItemType Directory -Force "$W\junction-target" | Out-Null
 Set-Content "$W\junction-target\keep.txt" 'do not touch' -Encoding ASCII
 & cmd.exe /c mklink /J "$Staging\generic-junction" "$W\junction-target" | Out-Null
 "JUNCTION_LINKTYPE=$((Get-Item -LiteralPath "$Staging\generic-junction" -Force).LinkType)"
-# A genuine old leftover with only free files goes in the same sweep.
+# A genuine old leftover with only free files goes in the same sweep; the junction entry is not a real folder,
+# so the sweep skips it whole instead of touching it or what it points to.
 New-Item -ItemType Directory -Force "$Staging\generic-504old-1" | Out-Null
 Set-Content "$Staging\generic-504old-1\setup.exe" 'leftover' -Encoding ASCII
 # Two days back: the sweep reads the stamp on the folder itself (for the junction path it reads the target it
@@ -135,9 +136,11 @@ Gen 'sweep'
 "JUNCTION_AFTER_SWEEP_LEFT=$(Test-Path -LiteralPath "$Staging\generic-junction")"
 "JUNCTION_TARGET_LEFT=$(Test-Path -LiteralPath "$W\junction-target\keep.txt")"
 "REAL_LEFTOVER_LEFT=$(Test-Path -LiteralPath "$Staging\generic-504old-1")"
-if (Test-Path -LiteralPath "$Staging\generic-junction") { throw 'JUNCTION_STRANDED' }
+if (-not (Test-Path -LiteralPath "$Staging\generic-junction")) { throw 'JUNCTION_TAKEN' }
 if (-not (Test-Path -LiteralPath "$W\junction-target\keep.txt")) { throw 'JUNCTION_TARGET_TOUCHED' }
 if (Test-Path -LiteralPath "$Staging\generic-504old-1") { throw 'REAL_LEFTOVER_STAYS' }
+"### the skipped junction goes away by its exact path (mine, made by this proof)"
+& cmd.exe /c rmdir "$Staging\generic-junction"
 "### 4 a zip with two programs at its root is refused after it was checked"
 New-Item -ItemType Directory -Force "$W\zip-src" | Out-Null
 Set-Content "$W\zip-src\helper1.exe" 'MZ stand-in one' -Encoding ASCII

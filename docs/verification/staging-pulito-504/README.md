@@ -40,7 +40,7 @@ cartelle `generic-*` prima e dopo ogni esito ([log/staging-504-7.log](log/stagin
 | 1 installa (setup NSIS onesto) | INSTALLATO (throw se resta una mia) | mie 0 |
 | 2 installa di nuovo | RIFIUTATO (`already installed`, throw se resta una mia) | mie 0 |
 | 3 rimuovi | RIMOSSO, cartella e record tolti (throw se resta una mia) | mie 0 |
-| 3.5 avanzo vero backdatato di 2 giorni + junction `generic-junction` in staging (destinazione backdatata) | sweep: avanzo tolto (throw se resta), junction sganciata come link senza seguire la destinazione (throw se resta o se la destinazione è toccata) | mie 0, destinazione intatta |
+| 3.5 avanzo vero backdatato di 2 giorni + junction `generic-junction` in staging (destinazione backdatata) | sweep: avanzo tolto (throw se resta), junction saltata intera senza seguirla (throw se tolta o se la destinazione è toccata); la prova la toglie poi per percorso esatto con `rmdir` | mie 0, destinazione intatta |
 | 4 zip con due programmi in radice | RIFIUTATO dopo il controllo (`does not have one program at its root`, throw se resta una mia) | mie 0 |
 | 5 setup che lascia un'app aperta (`--stay 200`, gira dall'immagine in staging) | INSTALLATO; cartella viva lasciata dal proprietario (throw se manca: a fine setup non si toglie nulla mentre è vivo); sweep da fresca: intatta; backdatata di 2 giorni mentre gira: intatta (regola in-uso, throw se la toglie); dopo lo stop con la junction dentro: intatta (regola reparse, throw se la toglie o tocca); tolta la junction e ribackdatata: via al primo sweep (throw se resta) | 1 mentre gira o con junction, **0 dopo** |
 

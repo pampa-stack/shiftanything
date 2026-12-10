@@ -1,5 +1,6 @@
 """Offline: the daily command with a fake `gh` on PATH."""
 
+import fcntl
 import json
 import os
 import re
@@ -223,7 +224,7 @@ class DailyCommandTests(unittest.TestCase):
     def test_a_second_run_at_the_same_time_stops_with_a_clear_message(self):
         lock = Path(self.git(self.copy, "rev-parse", "--absolute-git-dir")) / "sentinella.lock"
         with lock.open("w") as held:
-            subprocess.run(["flock", "-n", str(held.fileno())], pass_fds=[held.fileno()], check=True)
+            fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
             result, log = self.run_command(self.observed)
         self.assertEqual(result.returncode, 3)
         self.assertIn("già in corso", result.stderr)

@@ -5,6 +5,7 @@
 //! `verify_windows_generic identify <file>` says what the file is, from its bytes;
 //! `verify_windows_generic install <id> <name> <kind> <file> <tag> <sha256> <size>` installs it for this account;
 //! `verify_windows_generic remove <id> <name>` removes what `install` put (the record it printed is kept beside the data).
+//! `verify_windows_generic sweep` removes the leftover `generic-*` staging folders, as the launcher does at startup;
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 #[cfg(not(all(windows, target_arch = "x86_64")))]
@@ -24,7 +25,7 @@ fn main() -> Result<(), String> {
         return Err("Run only in the disposable Windows verification VM (SHIFT_WINDOWS_MSI_QA=disposable-vm)".into());
     }
     let mut args = std::env::args().skip(1);
-    let phase = args.next().ok_or("expected identify, install or remove")?;
+    let phase = args.next().ok_or("expected identify, install, remove or sweep")?;
     let app_of = |id: &str, name: &str| {
         // An app of the signed list is data: this one is the launcher's own description with the id and name of the entry.
         let (id, name): (&'static str, &'static str) = (Box::leak(id.to_string().into_boxed_str()), Box::leak(name.to_string().into_boxed_str()));
@@ -44,6 +45,20 @@ fn main() -> Result<(), String> {
                 }
             }
             Err(problem) => println!("NOT_RUN {}", problem.sentence()),
+        }
+        return Ok(());
+    }
+    if phase == "sweep" {
+        // What the launcher does at startup: takes away the `generic-*` folders a previous run could not
+        // remove (a file was still open), by exact path and never through a link.
+        let paths = Paths::new()?;
+        let staging = paths.cache.join("staging");
+        let before = generic_folders(&staging);
+        artcraft_launcher_native::windows_generic::sweep_staging(&paths);
+        let after = generic_folders(&staging);
+        println!("SWEEP staging={} before={} after={}", staging.display(), before.len(), after.len());
+        for folder in &after {
+            println!("SWEEP_LEFT {folder}");
         }
         return Ok(());
     }
@@ -74,7 +89,19 @@ fn main() -> Result<(), String> {
             std::fs::remove_file(&kept).map_err(|e| e.to_string())?;
             println!("PASS remove {}", app.name);
         }
-        _ => return Err("expected identify, install or remove".into()),
+        _ => return Err("expected identify, install, remove or sweep".into()),
     }
     Ok(())
+}
+
+/// The names of the `generic-*` entries directly inside `staging`, for the proof log.
+#[cfg(all(windows, target_arch = "x86_64"))]
+fn generic_folders(staging: &std::path::Path) -> Vec<String> {
+    let mut names: Vec<String> = std::fs::read_dir(staging)
+        .map(|items| {
+            items.flatten().map(|item| item.file_name().to_string_lossy().into_owned()).filter(|name| name.starts_with("generic-")).collect()
+        })
+        .unwrap_or_default();
+    names.sort();
+    names
 }

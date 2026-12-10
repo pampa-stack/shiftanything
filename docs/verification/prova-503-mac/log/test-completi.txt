@@ -1,0 +1,42 @@
+inizio 2026-12-09T18:41:10Z
+failed manifest barrier: exact sealed journal retained=true, all actual backup bytes retained=true
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 808 filtered out; finished in 0.05s
+failed manifest barrier: exact sealed journal retained=true, all actual backup bytes retained=true
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 808 filtered out; finished in 0.05s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 808 filtered out; finished in 0.12s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 808 filtered out; finished in 0.09s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 808 filtered out; finished in 0.02s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 808 filtered out; finished in 0.27s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 808 filtered out; finished in 0.40s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 808 filtered out; finished in 0.05s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 808 filtered out; finished in 0.01s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 808 filtered out; finished in 0.09s
+test notices::tests::a_newer_file_replaces_the_cache_and_survives_a_failed_write ... ok
+test portable::tests::a_failed_install_leaves_no_folder_it_made ... ok
+test portable::tests::a_failed_manifest_commit_restores_the_previous_program ... ok
+test portable::tests::a_self_update_keeps_the_previous_files_of_a_failed_one ... ok
+test portable::tests::failed_fresh_commit_preserves_preexisting_unrecorded_folders_and_files ... ok
+test portable::tests::failed_fresh_commit_retains_a_new_program_folder_if_an_unrecorded_file_arrives ... ok
+test portable::tests::failed_fresh_nightly_commit_removes_its_empty_program_folder_and_allows_retry ... ok
+test portable::tests::wrapped_update_keeps_collision_checks_and_rolls_back_failed_commits ... ok
+test setup_exe::tests::a_failed_setup_that_cannot_be_taken_back_says_so_and_leaves_a_record ... ok
+test source::tests::a_failed_lookup_is_not_retried_under_the_former_name ... ok
+test windows_generic::tests::a_failed_msi_run_is_taken_back_for_real_before_anything_is_said_about_what_was_kept ... ok
+test windows_generic::tests::a_setup_that_failed_is_taken_back_and_the_answer_says_what_was_checked ... ok
+test windows_generic::tests::an_nsis_setup_installs_for_the_user_into_the_apps_folder_and_is_removed_by_its_own_uninstaller ... FAILED
+failures:
+thread 'windows_generic::tests::an_nsis_setup_installs_for_the_user_into_the_apps_folder_and_is_removed_by_its_own_uninstaller' (11410148) panicked at crates/native/src/windows_generic/tests.rs:366:5:
+assertion `left == right` failed: the registered uninstaller, inside the app's folder
+failures:
+test result: FAILED. 799 passed; 1 failed; 9 ignored; 0 measured; 0 filtered out; finished in 151.55s
+error: test failed, to rerun pass `-p artcraft-launcher-native --lib`
+     Running tests/it/main.rs (<home>/lavori/prova-503/target/debug/deps/it-6b05449276277f45)
+test explain::a_key_the_engine_echoes_in_an_error_is_not_repeated_and_one_failed_answer_does_not_end_the_run ... ok
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.66s
+     Running tests/windows_msi_context.rs (<home>/lavori/prova-503/target/debug/deps/windows_msi_context-d016e038392e744f)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests examples/verify_windows_msi.rs (<home>/lavori/prova-503/target/debug/examples/verify_windows_msi-074b77a9e9a60049)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+rc=101 fine 2026-12-09T18:43:52Z

@@ -298,7 +298,7 @@ def homebrew_files(cask_text, _depth=0):
         return []
     try:
         data = json.loads(cask_text) if isinstance(cask_text, str) else cask_text
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, RecursionError):
         return []
     if isinstance(data, list):
         if _depth > 2:
@@ -310,9 +310,11 @@ def homebrew_files(cask_text, _depth=0):
     rows = []
     if isinstance(data.get("url"), str) and data.get("url"):
         rows.append({"url": data["url"], "sha256": data.get("sha256"), "version": version})
-    for variant in (data.get("variations") or {}).values():
-        if isinstance(variant, dict) and isinstance(variant.get("url"), str) and variant.get("url"):
-            rows.append({"url": variant["url"], "sha256": variant.get("sha256"), "version": variant.get("version", version)})
+    variants = data.get("variations")
+    if isinstance(variants, dict):
+        for variant in variants.values():
+            if isinstance(variant, dict) and isinstance(variant.get("url"), str) and variant.get("url"):
+                rows.append({"url": variant["url"], "sha256": variant.get("sha256"), "version": variant.get("version", version)})
     return rows
 
 
@@ -369,18 +371,18 @@ def _numeric_core(text):
 
 
 URL_VERSION = re.compile(r"[vV]?(\d+(?:\.\d+)+)")
-FILE_VERSION = re.compile(r"(?:^|[-_])[vV]?(\d+(?:\.\d+)+)(?=[-_]|$)")
+FILE_VERSION = re.compile(r"\d+(?:\.\d+)+")
 FILE_EXTENSION = re.compile(r"[A-Za-z]{1,10}")
+PRE_RELEASE = re.compile(r"(?<![a-z])(?:alpha|beta|preview|pre|canary|nightly|snapshot|dev|rc)(?![a-z])\d*", re.IGNORECASE)
 
 
 def _file_version_matches(url, version):
     """Ogni versione scritta nel nome del file deve essere quella del file.
 
-    Il nome si legge senza estensione e in qualsiasi posizione tra trattini o
-    underscore: `gimlet-2.0.0-win-x64.exe` o `gimlet-win-x64-2.0.0.exe` con
-    versione `1.2.3` non valgono, anche se il resto dell'indirizzo è a posto;
-    `x64` e `64bits` non sono versioni. Un nome senza versioni scritte passa
-    comunque qui.
+    Dal nome (senza estensione) si prendono TUTTE le sequenze `numero.numero...`:
+    se una qualsiasi è diversa dalla versione, niente Installa — `x64` e
+    `64bits` non sono versioni perché senza punto. Un nome senza versioni
+    scritte passa comunque qui.
     """
     try:
         name = unquote(urlparse(url).path).rsplit("/", 1)[-1]
@@ -396,7 +398,7 @@ def _file_version_matches(url, version):
             break
         stem = head
     for found in FILE_VERSION.finditer(stem):
-        if found.group(1) != wanted:
+        if found.group(0) != wanted:
             return False
     return True
 
@@ -450,6 +452,8 @@ def evaluate(card, stars, release, system, today, third, former=()):
         return no("installer di un'altra architettura")
     if not third.get("version"):
         return no("il manifest non dice la versione del file")
+    if PRE_RELEASE.search(str(third["version"])):
+        return no("il file del canale terzo è una versione di prova, non quella stabile della release")
     tag = release.get("tag_name")
     if tag is None:
         return no("nessuna release")

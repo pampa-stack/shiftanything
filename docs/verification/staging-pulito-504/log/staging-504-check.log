@@ -1,0 +1,8 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+BUILT-FROM commit=87da17227ddcbd05771a8f1f2e98634d6056d865 launcher-binary-sha256=c34e5a332da2c0d2d4364753a2672e8f77f0bcc6eb6c3955fd05a5ab109f95d3
+CHECK account-folder-exists=True
+CHECK record-has-w7staging=True
+CHECK kept-w7staging-json=True
+CHECK kept-w7zip-json=False
+CHECK staging-entries=0
+### done

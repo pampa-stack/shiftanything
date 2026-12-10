@@ -428,7 +428,7 @@ fn read_auto_entries(value: &serde_json::Value, file_day: Date) -> crate::auto_c
                     && crate::release::is_hex64(&entry.sha256)
                     && entry.sha256.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
                     && match entry.source {
-                        auto::Source::Digest => entry.url.is_none(),
+                        auto::Source::Digest | auto::Source::Flathub => entry.url.is_none(),
                         auto::Source::Winget | auto::Source::Homebrew => entry.url.as_deref().is_some_and(|url| {
                             url.starts_with("https://")
                                 && !url.contains([' ', '\\', '?', '#'])
@@ -437,6 +437,7 @@ fn read_auto_entries(value: &serde_json::Value, file_day: Date) -> crate::auto_c
                                 && !url.contains("/./")
                         }),
                     }
+                    && auto::source_carries_kind(entry.source, entry.kind)
                     && parse_date(&entry.date).is_ok_and(|checked| checked <= file_day)
                     && entry.mac.as_ref().is_none_or(auto::MacIdentity::well_formed)
                     && entry.archive.as_ref().is_none_or(auto::ArchiveShape::well_formed)

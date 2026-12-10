@@ -36,11 +36,47 @@ OUT = "fuori"
 # What `codesign` says of a program signed only by the linker, in a bundle nobody sealed: macOS runs
 # it, and the launcher installs it with the person's consent (`install/macos_consent.rs`).
 UNSEALED = "code has no resources but signature indicates they must be present"
+# What `codesign --strict` refuses and the signature never seals (#503). The launcher takes only these off its private copy,
+# before verifying it (`copy_bundle` in `crates/native/src/install.rs`); the reading does the same, on a copy of its own.
+FINDER_ATTRIBUTES = ("com.apple.FinderInfo", "com.apple.ResourceFork")
+APPLE_DOUBLE_MAGIC = b"\x00\x05\x16\x07"
 
 
 def command(args, timeout=300):
     result = subprocess.run(args, capture_output=True, timeout=timeout, check=False)
     return result.returncode, result.stdout.decode("utf-8", "replace"), result.stderr.decode("utf-8", "replace")
+
+
+def strip_finder_metadata(bundle, run=command):
+    """Toglie dalla COPIA `bundle` solo `com.apple.FinderInfo` e `com.apple.ResourceFork`, i file AppleDouble `._*` e le cartelle
+    `__MACOSX`, come il launcher: mai altri attributi, mai un link seguito."""
+    for name in FINDER_ATTRIBUTES:
+        code, _, why = run(["/usr/bin/xattr", "-d", "-r", "-s", name, str(bundle)], 600)
+        if code:
+            raise RuntimeError(f"pulizia della copia non riuscita: {why.strip()[-200:]}")
+    for parent, dirs, files in os.walk(bundle, followlinks=False):
+        for name in list(dirs):
+            path = Path(parent) / name
+            if name == "__MACOSX" and not path.is_symlink():
+                shutil.rmtree(path)
+                dirs.remove(name)
+        for name in files:
+            path = Path(parent) / name
+            if name.startswith("._") and path.is_file() and not path.is_symlink():
+                with path.open("rb") as stream:
+                    if stream.read(4) == APPLE_DOUBLE_MAGIC:
+                        path.unlink()
+
+
+def staged_copy(bundle, stage, run=command):
+    """La copia privata che il launcher verificherebbe: `ditto` come lui, poi `strip_finder_metadata`. La firma si legge su questa."""
+    stage.mkdir(parents=True, exist_ok=True)
+    target = stage / bundle.name
+    code, _, why = run(["/usr/bin/ditto", "--rsrc", "--extattr", "--noacl", str(bundle), str(target)], 900)
+    if code:
+        raise RuntimeError(f"copia dell'app non riuscita: {why.strip()[-200:]}")
+    strip_finder_metadata(target, run)
+    return target
 
 
 def signature_of(bundle, run=command):
@@ -81,7 +117,9 @@ def load_plist(data):
         return plistlib.loads(b'<?xml version="1.0" encoding="UTF-8"?>\n' + body)
 
 
-def read_bundle(bundle, run=command):
+def read_bundle(bundle, run=command, stage=None):
+    """`stage`: una cartella dove fare la copia privata su cui si verifica la firma, come fa il launcher (il pacchetto aperto è in sola lettura e può
+    portare attributi del Finder che `codesign --strict` rifiuta). Senza, si verifica il bundle così com'è."""
     info_path = bundle / "Contents/Info.plist"
     if not info_path.is_file() or not info_path.resolve().is_relative_to(bundle.resolve()):
         return {"error": "Info.plist assente o fuori dal bundle"}
@@ -96,7 +134,7 @@ def read_bundle(bundle, run=command):
         return {**found, "error": "eseguibile principale assente"}
     code, archs, _ = run(["/usr/bin/lipo", "-archs", str(executable)])
     found["archs"] = archs.split() if not code else ["script"]
-    found["signature"], found["team"] = signature_of(bundle, run)
+    found["signature"], found["team"] = signature_of(staged_copy(bundle, stage, run) if stage else bundle, run)
     return found
 
 
@@ -236,8 +274,10 @@ def inspect(item, work, plan):
                     # The bare programs the launcher could wrap in a bundle of its own.
                     found["programs"] = sorted(str(b.relative_to(directory)) for b in binaries
                                                if os.access(b, os.X_OK) and b.suffix not in (".dylib", ".so"))[:20]
-                    for bundle in bundles:
-                        found["bundles"].append({**read_bundle(bundle), "depth": len(bundle.relative_to(directory).parts)})
+                    for number, bundle in enumerate(bundles):
+                        reading = read_bundle(bundle, stage=folder / "copie" / f"{level}-{number}")
+                        found["bundles"].append({**reading, "depth": len(bundle.relative_to(directory).parts)})
+                        shutil.rmtree(folder / "copie" / f"{level}-{number}", ignore_errors=True)
                     break
                 if nested[0].name.lower().endswith(".pkg"):
                     found["pkg"] = True

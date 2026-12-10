@@ -53,7 +53,7 @@ DATE_RULE = re.compile(r"\d{4}-\d{2}-\d{2}")
 NAME_RULE = re.compile(r"[A-Za-z0-9._+-]{1,200}")
 SYSTEMS = (("macos", "arm64"), ("macos", "x64"), ("linux", "x64"), ("linux", "arm64"), ("windows", "x64"), ("freebsd", "x64"))
 # I formati che il launcher installa senza niente scritto per l'app: `proven_kinds` in crates/core/src/auto_check.rs.
-PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder"}), "macos/arm64": frozenset({"Dmg", "MacZip"}),
+PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder", "Flatpak"}), "macos/arm64": frozenset({"Dmg", "MacZip"}),
                 "windows/x64": frozenset({"PortableZip", "SetupExe"})}
 # Il formato di un pacchetto Windows dal suffisso del file: l'installazione generica per utente (crates/native/src/windows_generic.rs)
 # ne riconosce il tipo dal contenuto e rifiuta, con una frase, quello che chiede più dell'utente. Gli MSI non si offrono: provati
@@ -66,7 +66,7 @@ RULE_KINDS = {"macos/arm64": frozenset({"Dmg", "MacZip", "MacPkg", "MacTarGz", "
 FIRST_TIME_KINDS = frozenset()
 # Le regole che il launcher ha (crates/core/src/standard.rs): con queste il tasto c'è, dietro il sì della persona.
 CONSENT_RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso"})
-SOURCES = frozenset({"digest", "winget", "homebrew"})
+SOURCES = frozenset({"digest", "winget", "homebrew", "flathub"})
 ENTRY_KEYS = frozenset({"date", "tag", "asset", "kind", "sha256", "size", "source", "sample"})
 EXTRA_KEYS = frozenset({"url"})
 ARCHIVE_KEYS = frozenset({"program", "flat", "deb_root"})
@@ -226,16 +226,20 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
             if not row["passes"]:
                 candidate = (third_party or {}).get(card["id"], {}).get(system)
                 if candidate is not None:
-                    row = third.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
-                                         candidate)
-            if row["passes"]:
-                if row.get("source") in ("winget", "homebrew"):
-                    final, total, error = resolve(row["url"], card)
+                    # I manifest e i cask non dicono la lunghezza: la misura il canale stesso,
+                    # una sola volta, e solo per un indirizzo che ha passato i controlli.
+                    _, total, error = resolve(candidate["url"], card)
                     if error is not None:
                         row = {"passes": False, "why": error}
-                    elif total is not None and total != row["bytes"]:
-                        row = {"passes": False, "why": "il canale terzo annuncia un'altra lunghezza"}
-                elif not head(row["url"]):
+                    else:
+                        if not candidate.get("size") and total:
+                            candidate = dict(candidate, size=total)
+                        row = third.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
+                                             candidate)
+                        if row["passes"] and total is not None and total != row["bytes"]:
+                            row = {"passes": False, "why": "il canale terzo annuncia un'altra lunghezza"}
+            if row["passes"]:
+                if row.get("source") not in ("winget", "homebrew") and not head(row["url"]):
                     row = {"passes": False, "why": "il file non si scarica"}
             result[system][card["id"]] = row
     return result
@@ -253,6 +257,10 @@ def entry_of(app_id, system, row, mac, today, linux=None):
             return None, f"nome di {field} che il launcher non accetta"
     kind = standard.KINDS.get(row["suffix"])
     if system == "linux/x64":
+        if base["source"] == "flathub":
+            if kind != "Flatpak" or row["asset"] not in standard.flathub_verified_ids():
+                return None, "id Flathub non verificato: nessun tasto"
+            return {**base, "kind": "Flatpak", "sample": in_sample(app_id)}, ""
         if row["asset"].endswith(ARCHIVE_SUFFIXES):
             if app_id not in LINUX_ARCHIVE_WINDOWED:
                 return None, "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
@@ -324,11 +332,46 @@ def mac_identity(reading, app_id):
     return kept
 
 
+def evaluate_flathub(cards, verified, found, today, commits=None):
+    """Lo standard con la firma Flathub al posto dello hash, solo per gli id verificati.
+
+    `{id: esito}` per linux/x64: passa solo una scheda non provata il cui id Flathub
+    e verificato (tools/flathub_verificati.json), con stelle, release stabile e fresca
+    come le altre. `commits` e `{flatpak_id: commit}` (nei test); senza, il commit
+    viene letto dal ref ufficiale. Senza commit non passa niente.
+    """
+    rows = {}
+    allowed = standard.flathub_verificati()
+    fetch = commits.__getitem__ if isinstance(commits, dict) else None
+    for card in cards:
+        if not repository(card) or proven(verified, "linux/x64", card["id"]):
+            continue
+        flatpak_id = standard.flathub_id_of(card)
+        if not flatpak_id or flatpak_id not in allowed:
+            continue
+        if fetch is not None:
+            try:
+                commit = fetch(flatpak_id)
+            except KeyError:
+                commit = None
+        else:
+            commit = standard.flathub_commit(flatpak_id)
+            if not commit or not re.fullmatch(r"[0-9a-f]{64}", commit):
+                commit = None
+        release = found.get(card["id"])
+        rows[card["id"]] = standard.evaluate_flathub(card, (card.get("stars") or {}).get("count"), release,
+                                                     "linux/x64", today, allowed, commit)
+    return rows
+
+
 def build(cards, verified, found, picks=None, mac=None, previous=None, today=None, fetcher=None, head=None, linux=None,
-          third_party=None, resolve=None):
+          third_party=None, resolve=None, flathub=None):
     """Il dato `{os: {arch: {id: voce}}}` e gli esiti dello standard con, per chi passa, perché il tasto non c'è."""
     today = today or datetime.now(timezone.utc).date()
     results = evaluate(cards, verified, found, picks or {}, today, fetcher, head, third_party, resolve)
+    for app_id, row in evaluate_flathub(cards, verified, found, today, flathub).items():
+        if not results["linux/x64"].get(app_id, {}).get("passes"):
+            results["linux/x64"][app_id] = row
     # Le identità delle ricette compilate sono già di qualcuno: il launcher non le dà a un'altra scheda.
     auto, taken = {}, dict((picks or {}).get("_bundles", {}))
     for system, rows in results.items():
@@ -466,6 +509,8 @@ def validate(auto, card_ids, verified):
                         raise Refused(f"{where}: indirizzo del canale terzo non valido")
                 elif url is not None:
                     raise Refused(f"{where}: l'indirizzo sta solo in un esito da canale terzo")
+                if (entry["kind"] == "Flatpak") != (entry["source"] == "flathub"):
+                    raise Refused(f"{where}: Flatpak va solo con fonte flathub e viceversa")
                 if entry["sample"] != (in_sample(app_id) or entry["kind"] in FIRST_TIME_KINDS):
                     raise Refused(f"{where}: il campione non è quello della regola scritta")
     return True

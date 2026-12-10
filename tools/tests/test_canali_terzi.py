@@ -88,6 +88,37 @@ class ThirdChannel(unittest.TestCase):
         self.assertIn("mancante", third.evaluate(card(), 5000, release(), "windows/x64", DAY,
                                                 {"source": "winget", "url": good, "size": 10})["why"])
 
+    def test_versione_di_prova_non_lega_la_release_stabile(self):
+        # Il manifest 1.2.3-beta non vale per la release stabile v1.2.3.
+        beta = record("winget", "https://gimlet.example/gimlet-1.2.3-beta-win-x64.exe", version="1.2.3-beta")
+        row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, beta)
+        self.assertFalse(row["passes"])
+        self.assertIn("prova", row["why"])
+        tagged = record("winget", "https://gimlet.example/gimlet-1.2.3-win-x64.exe", version="1.2.3")
+        row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, tagged)
+        self.assertTrue(row["passes"], row)
+
+    def test_json_annidato_e_varianti_strane_non_abortiscono(self):
+        self.assertEqual(third.homebrew_files("[" * 500), [])
+        self.assertEqual(third.homebrew_files({"url": 42, "variations": [1, 2]}), [])
+        rows = third.homebrew_files({"version": "1.2.3", "url": "https://gimlet.example/a.dmg",
+                                     "variations": {"x": "no", "y": {"url": 7}}})
+        self.assertEqual(len(rows), 1)
+
+    def test_la_lunghezza_misurata_dal_canale_vale_come_taglia(self):
+        # I manifest e i cask non dicono la lunghezza: la misura il redirect.
+        no_digest = release()
+        no_digest["assets"][0].pop("digest")
+        bare = record("winget", "https://gimlet.example/gimlet-1.2.3-win-x64.exe")
+        bare["size"] = 0
+        candidate = {"gimlet": {"windows/x64": bare}}
+        results = tool.evaluate([card()], {}, {"gimlet": no_digest}, {}, DAY,
+                                head=lambda url: True, resolve=resolve_ok(size=10),
+                                third_party=candidate)
+        row = results["windows/x64"]["gimlet"]
+        self.assertTrue(row["passes"], row)
+        self.assertEqual(row["bytes"], 10)
+
     def test_hash_dell_altra_arch_non_finisce_nella_voce(self):
         # Il manifest nomina x86 (H1) e x64 (H2): la voce x64 lega H2, non H1.
         manifest = ("PackageVersion: 1.2.3\nInstallers:\n"
@@ -365,6 +396,8 @@ class ThirdChannel(unittest.TestCase):
                             "-addext", "subjectAltName=IP:127.0.0.1"], check=True,
                            capture_output=True, timeout=60)
 
+            seen = []
+
             class Handler(http.server.BaseHTTPRequestHandler):
                 def _send(self, status, headers, body=b""):
                     self.send_response(status)
@@ -378,6 +411,7 @@ class ThirdChannel(unittest.TestCase):
                     self.do_GET()
 
                 def do_GET(self):
+                    seen.append(self.path)
                     if self.path == "/partenza.exe":
                         self._send(302, [("Location", f"https://127.0.0.1:{self.server.server_address[1]}/finale.exe")])
                     elif self.path == "/ladra.exe":
@@ -403,8 +437,11 @@ class ThirdChannel(unittest.TestCase):
                     self.assertIsNone(error, error)
                     self.assertEqual(urlparse(final).path, "/finale.exe")
                     self.assertEqual(total, 10)
+                    self.assertEqual(seen, ["/partenza.exe", "/finale.exe"], "ogni salto si chiede davvero")
+                    seen.clear()
                     final, total, error = third.resolve_chain(f"https://127.0.0.1:{port}/ladra.exe", local)
                     self.assertIsNotNone(error)
+                    self.assertEqual(seen, ["/ladra.exe"], "il salto ladro non si chiede")
                 finally:
                     if old is None:
                         del os.environ["SSL_CERT_FILE"]
@@ -432,7 +469,8 @@ class ThirdChannel(unittest.TestCase):
         # Il punto dell'estensione non deve bloccare il match: il nome si legge senza
         # estensione, in qualsiasi posizione tra trattini o underscore.
         for name in ["gimlet-win-x64-2.0.0.exe", "gimlet-2.0.0-win-x64.exe", "2.0.0-gimlet-win-x64.exe",
-                     "gimlet-v2.0.0-win-x64.exe", "gimlet-1.2.3.4-win-x64.exe"]:
+                     "gimlet-v2.0.0-win-x64.exe", "gimlet-1.2.3.4-win-x64.exe", "gimlet-2.0.0win-x64.exe",
+                     "gimlet-2.0.0.-win-x64.exe", "gimlet-v2.0.0_-win-x64.exe", "gimlet-2.0.0.1-win-x64.exe"]:
             stale = record("winget", f"https://gimlet.example/{name}")
             row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, stale)
             self.assertFalse(row["passes"], name)

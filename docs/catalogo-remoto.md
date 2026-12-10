@@ -133,7 +133,10 @@ scarica) dice tag, nome del file, SHA-256 e formato. È l'unico dato del file ch
 - solo per una **scheda incorporata** nell'app; repository, nome e autore sono quelli della scheda;
 - si scarica solo quel file di quella release di quel repository, e solo con quell'hash;
 - solo AppImage su Linux x64; DMG o zip su Mac arm64, con una sola app **Developer ID notarizzata** il cui bundle
-  id, nome e team stanno nel dato e vengono ricontrollati all'installazione. Windows non ha tasti dal controllo;
+  id, nome e team stanno nel dato e vengono ricontrollati all'installazione. La firma, sul Mac, si verifica su una copia privata dell'app da cui si
+  tolgono solo `com.apple.FinderInfo`, `com.apple.ResourceFork`, i file `._*` che cominciano con il numero magico AppleDouble (`00 05 16 07`) e le cartelle `__MACOSX` (un link non si segue, un `._*` che non è AppleDouble resta) (che la firma non sigilla e che
+  `codesign --strict` rifiuta: PhotoCraft 0.24.4, #503): lo stesso passo del launcher prima della verifica, mai altri attributi.
+  Windows non ha tasti dal controllo;
 - non sostituisce una ricetta compilata di un altro repository né il team di firma di una ricetta compilata;
 - l'esito scade dopo 30 giorni (il tasto sparisce); la voce resta e continua a vincolare l'app: quella installata
   si apre e si rimuove, ma non si aggiorna a un tag, file o hash diverso da quello controllato, e lo dice;
@@ -211,8 +214,8 @@ SHIFT_CATALOG_SIGNING_KEY="$(op document get 'Sh*ftAnything firma catalogo' --va
   python3 tools/catalogo_remoto.py sign --in /tmp/catalogo/shift-catalog-v1.json --out /tmp/catalogo/shift-catalog-v1.signed
   python3 tools/catalogo_remoto.py sign --in /tmp/catalogo/shift-catalog-v2.json --out /tmp/catalogo/shift-catalog-v2.signed'
 for f in v1 v2; do python3 tools/catalogo_remoto.py verify --in /tmp/catalogo/shift-catalog-$f.signed --public-key crates/core/assets/shift-catalog-public-key.pem; done
-gh release view catalogo >/dev/null 2>&1 || gh release create catalogo --latest=false --title "Elenco delle app verificate" --notes "File firmati letti dall'app all'avvio. Non è una versione."
-gh release upload catalogo /tmp/catalogo/shift-catalog-v1.signed /tmp/catalogo/shift-catalog-v2.signed --clobber
+# Si carica solo così: prima controlla che nei file firmati non ci siano percorsi locali né nomi di persona (SHIFT_NOMI_PERSONE obbligatoria), poi chiama gh.
+packaging/pubblica-release.sh catalogo /tmp/catalogo/shift-catalog-v1.signed /tmp/catalogo/shift-catalog-v2.signed
 ```
 
 - `release` fa `build --release` (che scrive `catalog-edition.json`) e subito `check --release`; se l'edizione è cambiata dice di committarla.

@@ -439,6 +439,44 @@ fn install_standard(
     crate::windows_generic::install(app, package, file, paths, &crate::windows_generic::RealSystem, previous, accept).map(Some)
 }
 
+/// A Linux executable or app folder installs only the file its recipe has a receipt for, or, for a copy already
+/// installed, the author's newer release that passes the checks now (#495).
+#[cfg_attr(not(target_os = "linux"), allow(unused_variables))]
+fn check_reviewed_linux_package(
+    app: &CraftApp,
+    release: &Release,
+    asset: &Asset,
+    kind: PackageKind,
+    installed: Option<&Installed>,
+    paths: &Paths,
+) -> Result<(), String> {
+    let followed = || live_update_bound(app, release, asset, kind, installed);
+    if kind == PackageKind::LinuxExecutable {
+        let recipe = artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo);
+        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
+            || !recipe
+                .is_some_and(|recipe| recipe.kind == kind && (artcraft_launcher_core::linux_lot::asset_matches(recipe, release, asset) || followed()))
+        {
+            return Err("This executable has not been verified for this system.".into());
+        }
+    }
+    if kind == PackageKind::TarGzFolder {
+        // Only the reviewed `.tar.gz` of an app with a recipe gets through (see `artcraft_launcher_core::archivi_linux`).
+        let recipe = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo);
+        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
+            || !recipe.is_some_and(|recipe| artcraft_launcher_core::archivi_linux::asset_matches(recipe, release, asset) || followed())
+        {
+            return Err("This archive has not been verified for this system.".into());
+        }
+        // Before the download: an app that couldn't start here is not worth hundreds of megabytes.
+        #[cfg(target_os = "linux")]
+        if let Some(recipe) = recipe {
+            archivi_gz::check_system(app, recipe, paths)?;
+        }
+    }
+    Ok(())
+}
+
 fn install_at_with_profile(
     request: InstallRequest<'_>,
     job: &mut Job<'_>,
@@ -462,28 +500,7 @@ fn install_at_with_profile(
             archive_tree::check_system(app, layout, job.paths)?;
         }
     }
-    if kind == PackageKind::LinuxExecutable {
-        let recipe = artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo);
-        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
-            || !recipe.is_some_and(|recipe| recipe.kind == kind && artcraft_launcher_core::linux_lot::asset_matches(recipe, release, asset))
-        {
-            return Err("This executable has not been verified for this system.".into());
-        }
-    }
-    if kind == PackageKind::TarGzFolder {
-        // Only the reviewed `.tar.gz` of an app with a recipe gets through (see `artcraft_launcher_core::archivi_linux`).
-        let recipe = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo);
-        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
-            || !recipe.is_some_and(|recipe| artcraft_launcher_core::archivi_linux::asset_matches(recipe, release, asset))
-        {
-            return Err("This archive has not been verified for this system.".into());
-        }
-        // Before the download: an app that couldn't start here is not worth hundreds of megabytes.
-        #[cfg(target_os = "linux")]
-        if let Some(recipe) = recipe {
-            archivi_gz::check_system(app, recipe, job.paths)?;
-        }
-    }
+    check_reviewed_linux_package(app, release, asset, kind, existing, job.paths)?;
     if kind == PackageKind::MacTarGz {
         let ruffle = artcraft_launcher_core::curated::RUFFLE;
         if !cfg!(all(target_os = "macos", target_arch = "aarch64"))
@@ -554,7 +571,8 @@ fn install_at_with_profile(
             profile.admit_new()?.bind_release(release, asset)?;
         }
         None => {
-            bind_artifact_version(app, release, asset)?;
+            // An installed copy follows its author's newer release when that package passes the checks now (#495).
+            bind_or_follow_author(app, release, asset, kind, existing, job.http)?;
             #[cfg(windows)]
             if release::reviewed_windows_msi_repo(app.id).is_some() {
                 if kind != PackageKind::Msi {
@@ -659,7 +677,7 @@ fn install_at_with_profile(
     // A package the signed list's automatic check passed, for an app with no reviewed recipe of its own: installed for the
     // person's own account by the generic install, whatever its format.
     #[cfg(windows)]
-    let standard = crate::windows_generic::standard_package(app, release, asset, kind);
+    let standard = crate::windows_generic::standard_package(app, release, asset, kind, existing);
     let result = match kind {
         #[cfg(windows)]
         PackageKind::Msi | PackageKind::PortableZip | PackageKind::SetupExe if standard.is_some() => {
@@ -1076,6 +1094,74 @@ fn reviewed_windows_zip_bound(app: &CraftApp, release: &Release, asset: &Asset, 
     Some(windows_x64 && predicate(release, asset))
 }
 
+/// Whether this install is the update of a copy already installed to the package its author's release now passes
+/// ([`artcraft_launcher_core::live_update`]): the same question the offer asked, asked again before anything is fetched.
+fn live_update_bound(app: &CraftApp, release: &Release, asset: &Asset, kind: PackageKind, copy: Option<&Installed>) -> bool {
+    let stems: Vec<&str> = app.stems().collect();
+    copy.is_some()
+        && artcraft_launcher_core::Platform::current().is_some_and(|platform| {
+            let target = artcraft_launcher_core::live_update::Copy {
+                repo: app.release_repository(),
+                stems: &stems,
+                platform,
+                installed: copy.and_then(|copy| copy.version.as_ref()),
+            };
+            artcraft_launcher_core::live_update::accepts(&artcraft_launcher_core::auto_check::active(), target, release, asset, kind)
+        })
+}
+/// The package must be one the app's recipes bind, or the update of an installed copy that follows its author. An update goes
+/// through the checks of an install: name, tag and version agree, GitHub publishes the SHA-256 in hand for this very file, and on a
+/// Mac the copy on the disk carries the team the new package is checked against (the package itself passes codesign and
+/// notarization in the install, with that team pinned).
+fn bind_or_follow_author(
+    app: &CraftApp,
+    release: &Release,
+    asset: &Asset,
+    kind: PackageKind,
+    existing: Option<&Installed>,
+    http: &Http,
+) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    mac_publisher::expect_signer(None);
+    if !live_update_bound(app, release, asset, kind, existing) {
+        return bind_artifact_version(app, release, asset);
+    }
+    bind_coherence(app, release, asset)?;
+    confirm_digest_with_github(app, release, asset, http)?;
+    match existing {
+        Some(copy) if matches!(kind, PackageKind::Dmg | PackageKind::MacZip) => update_keeps_the_signer(app, release, copy),
+        _ => Ok(()),
+    }
+}
+
+/// On a Mac: the installed copy must be signed by the team the new package will be checked against; that team is then expected of
+/// the new package itself, read from it after the download (`check_and_swap`).
+#[cfg(target_os = "macos")]
+fn update_keeps_the_signer(app: &CraftApp, release: &Release, copy: &Installed) -> Result<(), String> {
+    let team = macos::Expect::release(app, release).team.map(str::to_string);
+    let installed = mac_publisher::same_publisher_as_installed(app, team.as_deref(), Path::new(&copy.location), process::run_with_output)?;
+    mac_publisher::expect_signer(Some(installed));
+    Ok(())
+}
+
+#[cfg(not(target_os = "macos"))]
+fn update_keeps_the_signer(_app: &CraftApp, _release: &Release, _copy: &Installed) -> Result<(), String> {
+    Ok(())
+}
+
+/// The SHA-256 the download is checked against is the one GitHub publishes for this file: asked again of GitHub, for this tag.
+fn confirm_digest_with_github(app: &CraftApp, release: &Release, asset: &Asset, http: &Http) -> Result<(), String> {
+    let repo = app.release_repository();
+    let url = format!("https://api.github.com/repos/{repo}/releases/tags/{}", release.tag);
+    let json = http
+        .get_text(&url)
+        .map_err(|why| format!("couldn't confirm {}'s checksum with GitHub ({why}), so it wasn't updated.", app.name))?
+        .ok_or_else(|| format!("GitHub has no release {} of {}, so it wasn't updated.", release.tag, app.name))?;
+    artcraft_launcher_core::live_update::digest_is_published(&json, repo, asset)
+        .then_some(())
+        .ok_or_else(|| format!("GitHub does not publish the checksum in hand for {}, so it wasn't updated.", asset.name))
+}
+
 pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
     let mismatch = || format!("{}'s download does not match the advertised version {}.", app.name, release.version_label());
     if let Some(platform) = artcraft_launcher_core::Platform::current()
@@ -1291,6 +1377,13 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
             .then_some(())
             .ok_or_else(mismatch);
     }
+    bind_coherence(app, release, asset)
+}
+
+/// Name, tag and version agree: the version in the file's name and the tag in its address are the release's, and the file's name is
+/// the address's. What every install and every update of a package passes (#495).
+pub(crate) fn bind_coherence(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
+    let mismatch = || format!("{}'s download does not match the advertised version {}.", app.name, release.version_label());
     let release_version = release.version.as_ref();
 
     // The version in the asset filename (`<stem>-<version>-<os>-<arch>.<ext>`), when it carries one.
@@ -1699,7 +1792,14 @@ fn download_turn(app: &CraftApp, asset: &Asset, job: &mut Job<'_>) -> Result<Opt
     // and the hash still decides the bytes. Other installs skip this: official release downloads
     // come from the repository itself, and their tests stand in for it with a local server.
     if bound_here(app) {
-        third_party_hops_ok(app, asset, &|url| job.http.redirect_target(url))?;
+        // A copy already verified against its own checksum needs no fetch — and so no
+        // walk either: the turn queue skips the check when there is nothing to fetch.
+        // Only the entry's own hash counts here; a checksum read from the network would
+        // defeat the offline install this shortcut exists for.
+        let verified = asset.sha256.as_deref().is_some_and(|sha| job.http.cached_copy(&download_path(job.paths, asset), sha));
+        if !verified {
+            third_party_hops_ok(app, asset, &|url| job.http.redirect_target(url))?;
+        }
     }
     let dest = download_path(job.paths, asset);
     let phase = &mut *job.phase;
@@ -2508,10 +2608,12 @@ pub(crate) mod linux {
         stop: &Stop,
         phase: &mut dyn FnMut(JobPhase),
     ) -> Result<(), String> {
-        let missing = if kind == PackageKind::Deb && system_tool("apt-get").is_none() {
-            Some("this system has no apt-get to install a Debian package with")
+        let missing: Option<String> = if kind == PackageKind::Deb && system_tool("apt-get").is_none() {
+            Some("this system has no apt-get to install a Debian package with".into())
         } else if kind == PackageKind::ArchPkg && system_tool("pacman").is_none() {
-            Some("this system has no pacman to install an Arch package with")
+            Some("this system has no pacman to install an Arch package with".into())
+        } else if kind == PackageKind::Flatpak && !process::is_flatpak_available() {
+            Some(crate::flatpak::missing_message())
         } else {
             None
         };
@@ -2521,7 +2623,7 @@ pub(crate) mod linux {
             if let Some(gather) = batch {
                 gather.leave();
             }
-            return Err(error.into());
+            return Err(error);
         }
         install_package_via(&SYSTEM, kind, file, installation, batch, stop, phase)
     }
@@ -2546,14 +2648,19 @@ pub(crate) mod linux {
         }
         match kind {
             PackageKind::Flatpak => {
-                let scope = installation.map_or_else(|| "--user".to_string(), |name| crate::packages::flatpak_scope(Some(name)));
+                // A pre-existing bundle file keeps its recorded scope; only the
+                // Flathub remote itself installs `--user` (see `UserFlatpak`).
+                let scope = crate::packages::flatpak_bundle_scope(installation);
+                if !process::is_flatpak_available() {
+                    return Err(crate::flatpak::missing_message());
+                }
                 let install_one = || {
                     log::info!("executing flatpak install --reinstall --bundle for {}", file.display());
                     let output = process::flatpak_command()
                         .args(["install", &scope, "-y", "--noninteractive", "--reinstall", "--bundle"])
                         .arg(f)
                         .output()
-                        .map_err(|e| format!("couldn't start Flatpak ({e})"))?;
+                        .map_err(|_| crate::flatpak::missing_message())?;
                     if output.status.success() {
                         log::info!("flatpak install succeeded for {}", file.display());
                         Ok(())
@@ -2592,22 +2699,16 @@ pub(crate) mod linux {
             // The package detected (photocraft, photocraft-bin or photocraft-git).
             InstallSource::Pacman => remove(&["pacman", "-R", "--noconfirm"], package),
             InstallSource::Flatpak => {
+                // Flathub removals are always per-user: never root, sudo, polkit or --system.
+                if !process::is_flatpak_available() {
+                    return Err(crate::flatpak::missing_message());
+                }
                 let id = installed.package.clone().unwrap_or_else(|| app.bundle_id());
-                let user = process::flatpak_command().args(["uninstall", "--user", "-y", "--noninteractive", &id]).status();
-                if user.is_ok_and(|s| s.success()) {
-                    return Ok(());
+                match process::flatpak_command().args(["uninstall", "--user", "-y", "--noninteractive", &id]).status() {
+                    Ok(status) if status.success() => Ok(()),
+                    Ok(_) => Err(format!("couldn't uninstall the user Flatpak {id}")),
+                    Err(_) => Err(crate::flatpak::missing_message()),
                 }
-                if app.id == artcraft_launcher_core::curated::NAPS2.id {
-                    return Err(format!("couldn't uninstall the user Flatpak {id}"));
-                }
-                if process::in_sandbox() {
-                    let system = process::flatpak_command().args(["uninstall", "--system", "-y", "--noninteractive", &id]).status();
-                    if system.is_ok_and(|s| s.success()) {
-                        return Ok(());
-                    }
-                    return Err(format!("couldn't uninstall {id}"));
-                }
-                remove(&["flatpak", "uninstall", "--system", "-y", "--noninteractive"], &id)
             }
             other => Err(format!("{} isn't a system package", other.label())),
         }
@@ -2615,7 +2716,7 @@ pub(crate) mod linux {
 
     /// Configure signature verification for a bundle-created ArtCraft OCI origin.
     pub fn configure_bundle_lookaside(app: &CraftApp, installation: Option<&str>) {
-        let scope = installation.map_or_else(|| "--user".to_string(), |name| crate::packages::flatpak_scope(Some(name)));
+        let scope = crate::packages::flatpak_bundle_scope(installation);
         let id = app.bundle_id();
         let Some(origin) = process::capture_flatpak(&["info", &scope, "--show-origin", &id], std::time::Duration::from_secs(10)) else { return };
         let origin = origin.trim();
@@ -2647,8 +2748,10 @@ pub(crate) mod linux {
     ) -> Result<(), String> {
         phase(JobPhase::Installing);
         stop.check()?;
+        if !process::is_flatpak_available() {
+            return Err(crate::flatpak::missing_message());
+        }
         let scope_arg = crate::packages::flatpak_scope(installation);
-        // Let Flatpak's system helper authorize system updates through polkit.
         // watch-bus also terminates the host command if the sandbox proxy exits.
         let flatpak = |args: &[&str]| {
             let mut cmd = if process::in_sandbox() {
@@ -2986,6 +3089,9 @@ mod archivi_gz;
 #[cfg(target_os = "linux")]
 pub(crate) mod servizio;
 
+#[cfg(any(target_os = "macos", test))]
+pub(crate) mod mac_publisher;
+
 #[cfg(target_os = "macos")]
 pub(crate) mod macos_verify;
 
@@ -3126,6 +3232,7 @@ pub mod macos {
     /// `PATH`, and nothing earlier on it should stand in for these.
     const HDIUTIL: &str = "/usr/bin/hdiutil";
     const DITTO: &str = "/usr/bin/ditto";
+    const XATTR: &str = "/usr/bin/xattr";
     const CODESIGN: &str = "/usr/bin/codesign";
 
     /// Mounts `dmg`, copies and verifies the `.app` bundle inside, and places it in Applications.
@@ -4019,6 +4126,58 @@ pub mod macos {
         if !std::fs::symlink_metadata(staged).is_ok_and(|m| m.is_dir()) {
             return Err("the copied app is not an app directory".into());
         }
+        strip_finder_metadata(staged)
+    }
+
+    /// The Finder metadata a signature never seals and `codesign --strict` refuses (#503): the
+    /// `com.apple.FinderInfo` and `com.apple.ResourceFork` attributes, AppleDouble `._*` files and
+    /// `__MACOSX` folders that a disk image or an archive built on another Mac can carry. They are
+    /// taken off the private copy only, before it is verified, so what is checked is exactly what
+    /// gets installed. No other attribute is touched (a detached signature of a non-Mach-O file
+    /// lives in `com.apple.cs.*` ones), and nothing the copy links to is followed.
+    fn strip_finder_metadata(staged: &Path) -> Result<(), String> {
+        let path = staged.to_str().ok_or("unusual characters in a path")?;
+        // `-r` walks the bundle, `-s` acts on a link itself; a file without the attribute is not an error.
+        for name in ["com.apple.FinderInfo", "com.apple.ResourceFork"] {
+            process::run(XATTR, &["-d", "-r", "-s", name, path], Duration::from_secs(600))
+                .map_err(|reason| format!("couldn't clean the copied app: {reason}"))?;
+        }
+        let mut seen = 0;
+        remove_apple_double(staged, &mut seen)
+    }
+
+    /// First bytes of an AppleDouble file (RFC 1740): the magic number `0x00051607`.
+    const APPLE_DOUBLE_MAGIC: [u8; 4] = [0x00, 0x05, 0x16, 0x07];
+
+    fn remove_apple_double(dir: &Path, seen: &mut usize) -> Result<(), String> {
+        const MAX_ENTRIES: usize = 500_000;
+        let unreadable = |error: std::io::Error| format!("couldn't clean the copied app: {error}");
+        for entry in std::fs::read_dir(dir).map_err(unreadable)? {
+            let entry = entry.map_err(unreadable)?;
+            *seen += 1;
+            if *seen > MAX_ENTRIES {
+                return Err("the app has too many files, so it wasn't installed".into());
+            }
+            let path = entry.path();
+            let kind = entry.file_type().map_err(unreadable)?;
+            let name = entry.file_name();
+            let name = name.to_string_lossy();
+            if kind.is_dir() {
+                if name == "__MACOSX" {
+                    std::fs::remove_dir_all(&path).map_err(unreadable)?;
+                } else {
+                    remove_apple_double(&path, seen)?;
+                }
+            } else if kind.is_file() && name.starts_with("._") {
+                use std::io::Read;
+                let mut head = [0u8; 4];
+                let is_apple_double =
+                    std::fs::File::open(&path).and_then(|mut file| file.read_exact(&mut head)).is_ok() && head == APPLE_DOUBLE_MAGIC;
+                if is_apple_double {
+                    std::fs::remove_file(&path).map_err(unreadable)?;
+                }
+            }
+        }
         Ok(())
     }
 
@@ -4136,14 +4295,38 @@ pub mod macos {
         );
     }
 
+    /// A value `FinderInfo` really keeps: APFS drops an all-zero one as if it were never set.
+    #[cfg(test)]
+    const FINDER_INFO: &str = "4142434400000000000000000000000000000000000000000000000000000000";
+
+    #[cfg(test)]
+    fn set_finder_info(path: &Path) {
+        process::run(XATTR, &["-w", "-x", "com.apple.FinderInfo", FINDER_INFO, path.to_str().unwrap()], Duration::from_secs(60)).unwrap();
+    }
+
+    /// Every `path: attribute` line `xattr` reports under `path`, links not followed.
+    #[cfg(test)]
+    fn attributes_under(path: &Path) -> String {
+        process::run(XATTR, &["-r", "-s", path.to_str().unwrap()], Duration::from_secs(60)).unwrap()
+    }
+
+    #[cfg(test)]
+    fn strict_verification_passes(bundle: &Path) -> bool {
+        std::process::Command::new(CODESIGN).args(["--verify", "--deep", "--strict"]).arg(bundle).output().unwrap().status.success()
+    }
+
+    /// The shape of PhotoCraft 0.24.4's disk image (#503): Finder information on the executables
+    /// and the folder around them, and a resource fork, none of which the signature seals.
     #[test]
-    fn mac_copy_preserves_resource_forks_without_accepting_their_invalid_signature() {
+    fn mac_copy_takes_off_finder_metadata_so_the_sealed_bundle_verifies() {
         let root = tempfile::tempdir().unwrap();
         let (app, source) = detached_fixture(root.path());
-        let nested = source.join("Contents/MacOS/owned.dll");
-        std::fs::write(nested.join("..namedfork/rsrc"), "our resource fork\n").unwrap();
-        // The test-only unsigned-fixture route lets us inspect what was copied. The
-        // production signature gate must still reject this deliberately invalid bundle.
+        let macos = source.join("Contents/MacOS");
+        for path in [macos.clone(), macos.join("PhotoCraft"), macos.join("owned.dll")] {
+            set_finder_info(&path);
+        }
+        std::fs::write(macos.join("owned.dll/..namedfork/rsrc"), "our resource fork\n").unwrap();
+        assert!(!strict_verification_passes(&source), "the fixture must reproduce what Apple refuses");
         let copied = copy_app(
             app,
             &root.path().join("mount"),
@@ -4153,12 +4336,121 @@ pub mod macos {
             &Expect { team: None, version: Some(&Version::new(1, 0, 0)) },
         )
         .unwrap();
-        assert_eq!(
-            std::fs::read(copied.join("Contents/MacOS/owned.dll/..namedfork/rsrc")).unwrap(),
-            std::fs::read(nested.join("..namedfork/rsrc")).unwrap()
-        );
-        assert!(!signed_by(&copied, app.mac_team.unwrap()));
-        assert!(!std::process::Command::new(CODESIGN).args(["--verify", "--deep", "--strict"]).arg(&copied).output().unwrap().status.success());
+        let left = attributes_under(&copied);
+        assert!(!left.contains("com.apple.FinderInfo") && !left.contains("com.apple.ResourceFork"), "{left}");
+        assert!(strict_verification_passes(&copied), "Apple's check must pass on the cleaned copy");
+        // The source is never written to.
+        assert!(attributes_under(&source).contains("com.apple.FinderInfo"));
+    }
+
+    /// Taking the Finder metadata off must not turn a bundle the production gate refuses into one it
+    /// accepts: a copy signed ad hoc (no Developer ID, so not the catalog's Team) still stops at the
+    /// identity check, after the cleaned copy passed the integrity one, and nothing is placed.
+    #[test]
+    fn mac_copy_with_finder_metadata_still_fails_for_a_signature_that_is_not_the_teams() {
+        let root = tempfile::tempdir().unwrap();
+        let (app, source) = detached_fixture(root.path());
+        let macos = source.join("Contents/MacOS");
+        for path in [macos.clone(), macos.join("PhotoCraft")] {
+            set_finder_info(&path);
+        }
+        let applications = root.path().join("Applications");
+        let error = copy_app(
+            app,
+            &root.path().join("mount"),
+            None,
+            Some(&applications),
+            None,
+            &Expect { team: app.mac_team, version: Some(&Version::new(1, 0, 0)) },
+        )
+        .unwrap_err();
+        assert!(error.contains("developer identity"), "the integrity check passes after the cleanup, the identity one must refuse: {error}");
+        assert!(std::fs::read_dir(&applications).unwrap().next().is_none(), "nothing may be placed");
+    }
+
+    /// The cleanup hides no tampering: a sealed file changed in a bundle that also carries Finder
+    /// information is still refused by the signature check, which runs on the cleaned copy.
+    #[test]
+    fn mac_copy_with_finder_metadata_still_refuses_a_changed_sealed_file() {
+        let root = tempfile::tempdir().unwrap();
+        let (app, source) = detached_fixture(root.path());
+        let nested = source.join("Contents/MacOS/owned.dll");
+        set_finder_info(&source.join("Contents/MacOS"));
+        std::fs::write(&nested, "a changed payload\n").unwrap();
+        let applications = root.path().join("Applications");
+        let error = copy_app(
+            app,
+            &root.path().join("mount"),
+            None,
+            Some(&applications),
+            None,
+            &Expect { team: app.mac_team, version: Some(&Version::new(1, 0, 0)) },
+        )
+        .unwrap_err();
+        assert!(error.contains("signature integrity"), "{error}");
+        assert!(std::fs::read_dir(&applications).unwrap().next().is_none(), "nothing may be placed");
+    }
+
+    /// Only the attributes the signature never seals go: any other one stays, and a link inside
+    /// the bundle never leads the removal to a file outside it.
+    #[test]
+    fn mac_copy_keeps_other_attributes_and_never_follows_links_out_of_the_bundle() {
+        let root = tempfile::tempdir().unwrap();
+        let (app, source) = detached_fixture(root.path());
+        let nested = source.join("Contents/MacOS/owned.dll");
+        process::run(XATTR, &["-w", "com.example.keep", "kept", nested.to_str().unwrap()], Duration::from_secs(60)).unwrap();
+        let outside = root.path().join("outside.txt");
+        std::fs::write(&outside, "not part of the app\n").unwrap();
+        set_finder_info(&outside);
+        std::os::unix::fs::symlink(&outside, source.join("Contents/link-out")).unwrap();
+        let copied = copy_app(
+            app,
+            &root.path().join("mount"),
+            None,
+            Some(&root.path().join("Applications")),
+            None,
+            &Expect { team: None, version: Some(&Version::new(1, 0, 0)) },
+        )
+        .unwrap();
+        let left = attributes_under(&copied);
+        assert!(left.contains("com.example.keep") && left.contains("com.apple.cs."), "{left}");
+        assert!(attributes_under(&outside).contains("com.apple.FinderInfo"), "a link target outside the bundle was touched");
+    }
+
+    /// A `__MACOSX` or `._*` that is a link is left alone and never followed: what it points to, outside
+    /// the bundle, stays whole.
+    #[test]
+    fn finder_cleanup_never_follows_a_macosx_or_apple_double_link() {
+        let root = tempfile::tempdir().unwrap();
+        let outside = root.path().join("outside");
+        std::fs::create_dir_all(outside.join("folder")).unwrap();
+        std::fs::write(outside.join("folder/keep"), "kept").unwrap();
+        let apple_double = outside.join("._real");
+        std::fs::write(&apple_double, APPLE_DOUBLE_MAGIC.iter().chain(&[0, 2, 0, 0]).copied().collect::<Vec<u8>>()).unwrap();
+        let resources = root.path().join("App.app/Contents/Resources");
+        std::fs::create_dir_all(&resources).unwrap();
+        std::os::unix::fs::symlink(outside.join("folder"), resources.join("__MACOSX")).unwrap();
+        std::os::unix::fs::symlink(&apple_double, resources.join("._link")).unwrap();
+        strip_finder_metadata(&root.path().join("App.app")).unwrap();
+        assert!(outside.join("folder/keep").exists() && apple_double.exists(), "a link target outside the bundle was touched");
+        assert!(std::fs::symlink_metadata(resources.join("__MACOSX")).is_ok() && std::fs::symlink_metadata(resources.join("._link")).is_ok());
+    }
+
+    /// AppleDouble files and `__MACOSX` folders go; a file that only looks like one stays. (`ditto`
+    /// already folds `._*` files of a disk image into attributes; an unpacked archive can still bring them.)
+    #[test]
+    fn finder_cleanup_removes_apple_double_files_and_macosx_folders_only() {
+        let root = tempfile::tempdir().unwrap();
+        let bundle = root.path().join("App.app");
+        let resources = bundle.join("Contents/Resources");
+        std::fs::create_dir_all(resources.join("__MACOSX/nested")).unwrap();
+        std::fs::write(resources.join("__MACOSX/nested/x"), "x").unwrap();
+        std::fs::write(resources.join("._icon"), APPLE_DOUBLE_MAGIC.iter().chain(&[0, 2, 0, 0]).copied().collect::<Vec<u8>>()).unwrap();
+        std::fs::write(resources.join("._plain"), "plain text, not AppleDouble").unwrap();
+        std::fs::write(resources.join("icon.png"), "kept").unwrap();
+        strip_finder_metadata(&bundle).unwrap();
+        assert!(!resources.join("__MACOSX").exists() && !resources.join("._icon").exists());
+        assert!(resources.join("._plain").exists() && resources.join("icon.png").exists());
     }
 
     /// Unsigned fixtures are allowed only in test builds, never in production installs.
@@ -4180,6 +4472,10 @@ pub mod macos {
     ) -> Result<(), String> {
         if let Some(team) = required_team(expect.team, cfg!(test))? {
             super::macos_verify::verify_with(app, bundle, team, run)?;
+        }
+        // An update: the team read from the NEW package must be the installed copy's (#495).
+        if let Some(installed_team) = super::mac_publisher::take_expected_signer() {
+            super::mac_publisher::new_package_signed_by(app, bundle, &installed_team, process::run_with_output)?;
         }
         if let Some(want) = expect.version {
             let exact_version = [artcraft_launcher_core::curated::DBEAVER_CE, artcraft_launcher_core::curated::KARING]
@@ -7249,6 +7545,48 @@ mod tests {
             let app = std::env::var("CRAFT_APP").expect("set CRAFT_APP to a Craft App bundle");
             assert!(signed_by(Path::new(&app), TEAM_ID), "{app} isn't signed by {TEAM_ID}");
         }
+
+        /// The disk image of a real release goes through the production install, signing checks
+        /// included (#503: PhotoCraft 0.24.4's image carries Finder information). With
+        /// `CRAFT_OLD_DMG` and `CRAFT_OLD_VERSION` the older release is installed first and the
+        /// newer one replaces it, as an update does. Run with
+        /// `CRAFT_DMG=/path/photocraft-0.24.4-macos-universal.dmg CRAFT_VERSION=0.24.4 cargo test -p
+        /// artcraft-launcher-native -- --ignored a_real_craft_disk_image`.
+        #[test]
+        #[ignore = "needs the PhotoCraft disk image of a real release"]
+        fn a_real_craft_disk_image_installs_through_the_production_checks() {
+            let dmg = std::env::var("CRAFT_DMG").expect("set CRAFT_DMG to a PhotoCraft disk image");
+            let version_text = std::env::var("CRAFT_VERSION").expect("set CRAFT_VERSION to its version");
+            let dir = tempfile::tempdir().unwrap();
+            let applications = dir.path().join("Applications");
+            std::fs::create_dir(&applications).unwrap();
+            let release_of = |text: &str| Release { tag: format!("v{text}"), version: version::parse(text), ..Release::default() };
+            let mut existing = None;
+            if let (Ok(old_dmg), Ok(old_version)) = (std::env::var("CRAFT_OLD_DMG"), std::env::var("CRAFT_OLD_VERSION")) {
+                let old = release_of(&old_version);
+                let placed =
+                    install_dmg(photocraft(), Path::new(&old_dmg), None, Some(&applications), None, &Expect::release(photocraft(), &old)).unwrap();
+                println!("INSTALLED OLD {old_version} at {}", placed.display());
+                existing = Some(Installed {
+                    version: version::parse(&old_version),
+                    source: InstallSource::MacApp,
+                    location: placed.display().to_string(),
+                    package: None,
+                    externally_managed: false,
+                    left_alone: None,
+                    origin: None,
+                    installation: None,
+                });
+            }
+            let release = release_of(&version_text);
+            let placed =
+                install_dmg(photocraft(), Path::new(&dmg), existing.as_ref(), Some(&applications), None, &Expect::release(photocraft(), &release))
+                    .unwrap();
+            let strict = std::process::Command::new("/usr/bin/codesign").args(["--verify", "--deep", "--strict"]).arg(&placed).output().unwrap();
+            assert!(strict.status.success(), "{}", String::from_utf8_lossy(&strict.stderr));
+            let plist = std::fs::read_to_string(placed.join("Contents/Info.plist")).unwrap();
+            println!("INSTALLED {} (Info.plist names {version_text}: {})", placed.display(), plist.contains(&version_text));
+        }
     }
 }
 
@@ -7345,6 +7683,26 @@ mod checked_update_tests {
     use std::collections::BTreeMap;
 
     use super::*;
+
+    /// #495 review: an update passes the same name/tag/version coherence as an install: a feed that says 2.0.0 while the file and
+    /// its address are the 1.0.0 release is refused.
+    #[test]
+    fn an_update_passes_the_coherence_of_an_install() {
+        let app = *CraftApp::by_id("photocraft").unwrap();
+        let release = Release { tag: "v2.0.0".into(), version: artcraft_launcher_core::version::parse("2.0.0"), ..Default::default() };
+        let asset = |name: &str, tag: &str| Asset {
+            name: name.into(),
+            size: 5,
+            url: format!("{}{tag}/{name}", release::download_prefix(app.repo)),
+            sha256: Some("e".repeat(64)),
+        };
+        assert!(bind_coherence(&app, &release, &asset("photocraft-2.0.0-linux-x86_64.AppImage", "v2.0.0")).is_ok());
+        assert!(bind_coherence(&app, &release, &asset("photocraft-1.0.0-linux-x86_64.AppImage", "v2.0.0")).is_err(), "the name is another version");
+        assert!(
+            bind_coherence(&app, &release, &asset("photocraft-2.0.0-linux-x86_64.AppImage", "v1.0.0")).is_err(),
+            "the address is another release"
+        );
+    }
 
     /// Every address is walked, even the repository's own: a hop outside the author's
     /// own exact address is refused before anything is fetched — even when the entry
@@ -7580,6 +7938,98 @@ mod checked_update_tests {
         let (file, _) = download(&app, &release, &asset, &mut job).unwrap();
         assert_eq!(std::fs::read(&file).unwrap(), body);
         auto::reset_for_test(AutoChecked::new());
+    }
+
+    /// The turn queue also skips the walk when the copy is already verified: a bound
+    /// download whose address would refuse the check still takes its turn offline.
+    #[test]
+    fn a_checked_turn_is_skipped_for_a_verified_copy() {
+        use artcraft_launcher_core::auto_check::{self as auto, MacIdentity};
+        let app = artcraft_launcher_core::curated::HANDY;
+        let platform = Platform::current().expect("tests run on a known platform");
+        let (system, architecture) = auto::names(platform).expect("tests run on a known architecture");
+        let kind = auto::proven_kinds(platform)[0];
+        let (body, sha) = crate::http::tests::body();
+        let asset = Asset { name: "Handy-1.0".into(), size: body.len() as u64, url: "https://localhost/Handy-1.0".into(), sha256: Some(sha) };
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let dest = download_path(&paths, &asset);
+        std::fs::create_dir_all(dest.parent().unwrap()).unwrap();
+        std::fs::write(&dest, &body).unwrap();
+        let entry = AutoCheck {
+            date: "2026-12-08".into(),
+            tag: "v1.0".into(),
+            asset: asset.name.clone(),
+            kind,
+            sha256: asset.sha256.clone().unwrap(),
+            size: body.len() as u64,
+            source: Source::Winget,
+            url: Some(asset.url.clone()),
+            sample: false,
+            mac: (platform.os == Os::MacOs).then(|| MacIdentity {
+                bundle_id: Some("computer.handy.Handy".into()),
+                bundle_name: Some("Handy".into()),
+                team: Some("ABCDEFGHIJ".into()),
+                ..Default::default()
+            }),
+            rule: None,
+            archive: None,
+            expired: false,
+        };
+        auto::reset_for_test(BTreeMap::from([(
+            system.to_string(),
+            BTreeMap::from([(architecture.to_string(), BTreeMap::from([(app.id.to_string(), entry)]))]),
+        )]));
+        let http = Http::new().unwrap();
+        let mut phase = |_: JobPhase| ();
+        let mut job = Job {
+            http: &http,
+            paths: &paths,
+            stop: &Stop::default(),
+            phase: &mut phase,
+            install_locations: &InstallLocations::default(),
+            replace: false,
+            approved_path: None,
+            downgrade: None,
+            batch: None,
+            place: None,
+            put_back: None,
+        };
+        // The walk would refuse this address, and no server answers here — yet the
+        // verified copy needs no turn and no fetch at all.
+        let turn = download_turn(&app, &asset, &mut job).unwrap();
+        assert!(turn.is_none(), "everything is already here");
+        auto::reset_for_test(AutoChecked::new());
+    }
+
+    /// A different valid hash for the same file is refused: the published checksum decides.
+    #[test]
+    fn a_valid_hash_of_other_bytes_is_still_refused() {
+        use crate::http::tests::{Reply, body, serve};
+        let (body, _) = body();
+        let (url, _) = serve(body.clone(), vec![Reply::Full, Reply::Full]);
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let http = Http::new().unwrap();
+        let mut phase = |_: JobPhase| ();
+        let mut job = Job {
+            http: &http,
+            paths: &paths,
+            stop: &Stop::default(),
+            phase: &mut phase,
+            install_locations: &InstallLocations::default(),
+            replace: false,
+            approved_path: None,
+            downgrade: None,
+            batch: None,
+            place: None,
+            put_back: None,
+        };
+        let app = &artcraft_launcher_core::catalog::EXAMPLE_APP;
+        let asset = Asset { name: "examplecraft-0.3.1-test.pkg".into(), size: body.len() as u64, url, sha256: Some("f".repeat(64)) };
+        let release = Release::default();
+        let err = download(app, &release, &asset, &mut job).unwrap_err();
+        assert!(err.contains("checksum"), "{err}");
     }
 
     /// An installed copy of a checked app: only the checked tag, file and hash pass, and nothing once the

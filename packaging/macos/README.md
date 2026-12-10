@@ -6,6 +6,7 @@ Dalla radice del repo, con le tre variabili impostate:
 
 ```bash
 packaging/macos/release-dmg.sh --check
+. packaging/remap-paths.sh   # toglie dal binario i percorsi della macchina di build (#507)
 cargo build --locked --release -p shiftanything-tauri-proof
 packaging/macos/release-dmg.sh /percorso/nuova-cartella-release
 ```

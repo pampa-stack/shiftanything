@@ -1,0 +1,65 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+BUILT-FROM commit=7b35bcf96bb89d62a38db2222c2d4daef1dc521d launcher-binary-sha256=f3ed05258839d6c8c6dbc615c62489c258a44da06fe31e5d2482aba89ea47eb4
+### standard user
+STD_USER=W7Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+STAGING BASELINE COUNT=4 MINE=0
+STAGING BASELINE ITEM generic-normcap-2872-1796865209514008000
+STAGING BASELINE ITEM generic-portmaster-1468-1796850357660458600
+STAGING BASELINE ITEM generic-sniffnet-5672-1796865215619183100
+STAGING BASELINE ITEM generic-vikunja-5780-1796865197000681500
+### fixtures: five folders plus a top-level junction (all mine, exact paths)
+JUNCTION_LINKTYPE=Junction
+### sweep 1: old and free goes, the rest stays
+  | SWEEP staging=C:\Users\W7Std\AppData\Local\ShiftAnything\staging before=10 after=8
+  | SWEEP_LEFT generic-504c-link
+  | SWEEP_LEFT generic-504d-held
+  | SWEEP_LEFT generic-504e-fresh
+  | SWEEP_LEFT generic-junction
+  | SWEEP_LEFT generic-normcap-2872-1796865209514008000
+  | SWEEP_LEFT generic-portmaster-1468-1796850357660458600
+  | SWEEP_LEFT generic-sniffnet-5672-1796865215619183100
+  | SWEEP_LEFT generic-vikunja-5780-1796865197000681500
+  EXIT=0 SECONDS=1.2
+STAGING AFTER_SWEEP_1 COUNT=8 MINE=4
+STAGING AFTER_SWEEP_1 ITEM generic-504c-link
+STAGING AFTER_SWEEP_1 ITEM generic-504d-held
+STAGING AFTER_SWEEP_1 ITEM generic-504e-fresh
+STAGING AFTER_SWEEP_1 ITEM generic-junction
+STAGING AFTER_SWEEP_1 ITEM generic-normcap-2872-1796865209514008000
+STAGING AFTER_SWEEP_1 ITEM generic-portmaster-1468-1796850357660458600
+STAGING AFTER_SWEEP_1 ITEM generic-sniffnet-5672-1796865215619183100
+STAGING AFTER_SWEEP_1 ITEM generic-vikunja-5780-1796865197000681500
+### sweep 2: the link and the hold go away, their folders go at the next sweep
+  | SWEEP staging=C:\Users\W7Std\AppData\Local\ShiftAnything\staging before=8 after=6
+  | SWEEP_LEFT generic-504e-fresh
+  | SWEEP_LEFT generic-junction
+  | SWEEP_LEFT generic-normcap-2872-1796865209514008000
+  | SWEEP_LEFT generic-portmaster-1468-1796850357660458600
+  | SWEEP_LEFT generic-sniffnet-5672-1796865215619183100
+  | SWEEP_LEFT generic-vikunja-5780-1796865197000681500
+  EXIT=0 SECONDS=0.1
+STAGING AFTER_SWEEP_2 COUNT=6 MINE=2
+STAGING AFTER_SWEEP_2 ITEM generic-504e-fresh
+STAGING AFTER_SWEEP_2 ITEM generic-junction
+STAGING AFTER_SWEEP_2 ITEM generic-normcap-2872-1796865209514008000
+STAGING AFTER_SWEEP_2 ITEM generic-portmaster-1468-1796850357660458600
+STAGING AFTER_SWEEP_2 ITEM generic-sniffnet-5672-1796865215619183100
+STAGING AFTER_SWEEP_2 ITEM generic-vikunja-5780-1796865197000681500
+### sweep 3: the fresh folder goes once it is old
+  | SWEEP staging=C:\Users\W7Std\AppData\Local\ShiftAnything\staging before=6 after=5
+  | SWEEP_LEFT generic-junction
+  | SWEEP_LEFT generic-normcap-2872-1796865209514008000
+  | SWEEP_LEFT generic-portmaster-1468-1796850357660458600
+  | SWEEP_LEFT generic-sniffnet-5672-1796865215619183100
+  | SWEEP_LEFT generic-vikunja-5780-1796865197000681500
+  EXIT=0 SECONDS=2.9
+STAGING AFTER_SWEEP_3 COUNT=5 MINE=1
+STAGING AFTER_SWEEP_3 ITEM generic-junction
+STAGING AFTER_SWEEP_3 ITEM generic-normcap-2872-1796865209514008000
+STAGING AFTER_SWEEP_3 ITEM generic-portmaster-1468-1796850357660458600
+STAGING AFTER_SWEEP_3 ITEM generic-sniffnet-5672-1796865215619183100
+STAGING AFTER_SWEEP_3 ITEM generic-vikunja-5780-1796865197000681500
+### the skipped top-level junction goes away by its exact path (mine, made by this proof)
+JUNCTION_CLEANED=True
+### done

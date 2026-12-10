@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 
 use artcraft_launcher_core::catalog::{LAUNCHER, LAUNCHER_ID};
 use artcraft_launcher_core::feed::{Feed, FeedAnswer};
-use artcraft_launcher_core::platform::{Arch, Os, Platform, official_craft_suite, pick_asset, pick_asset_for_update};
+use artcraft_launcher_core::platform::{Arch, Os, Platform, pick_asset, pick_asset_for_update_from};
 use artcraft_launcher_core::protocol::{
     Backend, BackendOptions, CANCELLED, Capabilities, Command, Event, INSTALL_CANCELLED, JobPhase, LatestRelease, Origin, PAUSED_BY_CONNECTION,
     PERMISSION_DECLINED, PausedDownload, Source, VersionTrack, is_paused,
@@ -610,6 +610,9 @@ impl NativeBackend {
         lifecycle: Arc<ProcessLifecycle>,
         host: HostDetection,
     ) -> Self {
+        // Folders of setups that could not be removed because a file was still open go now (#504).
+        #[cfg(windows)]
+        crate::windows_generic::sweep_staging(&paths);
         let waker: Waker = Arc::new(waker);
         let limit = if channel == artcraft_launcher_core::nightly::InstallChannel::Nightly {
             crate::github_budget::DEVELOPER_BUILDS
@@ -2464,7 +2467,7 @@ fn planned_asset_on(
     // A copy that is already installed (or a kept download of one) keeps its updates where the
     // app is no longer offered (#204).
     if existing.is_some() || record.is_some() {
-        pick_asset_for_update(release, &stems, platform, &kinds).map(|(a, k)| (a.clone(), k))
+        pick_asset_for_update_from(release, &stems, platform, &kinds, existing.and_then(|copy| copy.version.as_ref())).map(|(a, k)| (a.clone(), k))
     } else {
         pick_asset(release, &stems, platform, &kinds).map(|(a, k)| (a.clone(), k))
     }
@@ -2953,17 +2956,18 @@ fn with_package_here(
 ) -> LatestRelease {
     let (LatestRelease::Found(release), Some(platform)) = (&latest, platform) else { return latest };
     let stems: Vec<&str> = app.stems().collect();
+    let installed_version = shared.installed.lock().unwrap_or_else(PoisonError::into_inner).get(app.id).and_then(|copy| copy.version.clone());
     if app.id == LAUNCHER_ID
         || shared.channel != artcraft_launcher_core::nightly::InstallChannel::Stable
         || routes_to_flathub(app.id, Some(platform), shared.channel)
-        || !((shared.has_copy(app) && official_craft_suite(&stems)) || artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform))
+        || !(shared.has_copy(app) || artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform))
         || !(shared.has_copy(app) || artcraft_launcher_core::platform::reviewed_recipe_on(&stems, platform))
         || {
             // An installed copy of the 15 keeps the latest release when it still has a package
             // for it here (#204); otherwise the stand-in below would swap in an older release.
-            let installed_suite_copy = shared.has_copy(app) && official_craft_suite(&stems);
-            if installed_suite_copy {
-                artcraft_launcher_core::platform::has_package_for_update(app, release, platform)
+            // An installed copy follows its author (#495), so it asks for the update, whatever the app.
+            if shared.has_copy(app) {
+                artcraft_launcher_core::platform::has_package_for_update_from(app, release, platform, installed_version.as_ref())
             } else {
                 artcraft_launcher_core::platform::has_package_for(app, release, platform)
             }
@@ -2983,7 +2987,7 @@ fn with_package_here(
         artcraft_launcher_core::release::stand_in_with_package(release, &releases, prereleases, |candidate| {
             // An installed copy keeps the stand-in search where the app is no longer offered (#204).
             if has_copy {
-                artcraft_launcher_core::platform::has_package_for_update(app, candidate, platform)
+                artcraft_launcher_core::platform::has_package_for_update_from(app, candidate, platform, installed_version.as_ref())
             } else {
                 artcraft_launcher_core::platform::has_package_for(app, candidate, platform)
             }

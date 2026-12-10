@@ -523,11 +523,11 @@ class ReleaseWatchTests(unittest.TestCase):
             self.assertEqual(result["packages"], [
                 {"platform": "windows", "size_min": min(real), "size_max": max(real)}])
 
-    def test_card_weighs_the_installed_variant_not_the_interval(self):
-        # CodeNomad v1.3.0 (ticket #324): three app builds per system plus a server (#299).
-        # On Linux x64 the launcher installs only the Tauri AppImage (receipts of 1.1.0 and
-        # 1.2.0 in crates/core/src/linux_lot.rs): the card weighs that file (213.7 MB), not the
-        # 58.8 MB Rune arm64 minimum. Elsewhere the choice is unknown and the interval stays.
+    def test_card_without_receipt_keeps_the_interval(self):
+        # CodeNomad v1.3.0 (ticket #324) has no receipt on Linux: the launcher installs
+        # nothing of it, so the card keeps the interval instead of weighing the Tauri file
+        # it cannot install (review of #533). Elsewhere the choice is unknown too.
+        # Three app builds per system plus a server (#299).
         repo = "NeuralNomadsAI/CodeNomad"
         base = f"https://github.com/{repo}/releases"
         tag = "v1.3.0"
@@ -560,7 +560,7 @@ class ReleaseWatchTests(unittest.TestCase):
         }
         result, _ = updater.github_release(repo, release, "codenomad")
         self.assertEqual(result["packages"], [
-            {"platform": "linux", "size_min": 213727736, "size_max": 213727736},
+            {"platform": "linux", "size_min": 58812936, "size_max": 213727736},
             {"platform": "macos", "size_min": 58441633, "size_max": 211445638},
             {"platform": "windows", "size_min": 62912512, "size_max": 233339954},
         ])
@@ -570,6 +570,26 @@ class ReleaseWatchTests(unittest.TestCase):
             {"platform": "linux", "size_min": 58812936, "size_max": 213727736},
             {"platform": "macos", "size_min": 58441633, "size_max": 211445638},
             {"platform": "windows", "size_min": 62912512, "size_max": 233339954},
+        ])
+
+    def test_card_weighs_the_receipted_codenomad(self):
+        # A receipted release weighs the receipted file, the one Install takes: CodeNomad
+        # v1.2.0 on Linux x64 weighs the Tauri AppImage, not the Rune minimum (#324).
+        repo = "NeuralNomadsAI/CodeNomad"
+        base = f"https://github.com/{repo}/releases"
+        tag = "v1.2.0"
+        sizes = {
+            "CodeNomad-Rune-linux-x64-1.2.0.AppImage": 61000000,
+            "CodeNomad-Tauri-linux-x64-1.2.0.AppImage": 229386744,
+        }
+        release = {
+            "tag_name": tag, "html_url": f"{base}/tag/{tag}", "published_at": "2026-12-05T00:00:00Z",
+            "assets": [{"name": name, "size": size, "browser_download_url": f"{base}/download/{tag}/{name}"}
+                       for name, size in sizes.items()],
+        }
+        result, _ = updater.github_release(repo, release, "codenomad")
+        self.assertEqual(result["packages"], [
+            {"platform": "linux", "size_min": 229386744, "size_max": 229386744},
         ])
 
     def test_card_weighs_the_receipted_file(self):

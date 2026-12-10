@@ -618,6 +618,27 @@ class ReleaseWatchTests(unittest.TestCase):
                 result, _ = updater.github_release(repo, release, app_id)
                 self.assertIn(package, result["packages"])
 
+    def test_card_weighs_the_receipted_windows_msi(self):
+        # A Windows release with a receipt weighs the receipted MSI, the one Install takes:
+        # Mailcraft v0.16.0 (verified on Windows x64) weighs its installer, not the interval
+        # with the setup sidecar (#324). The receipted name and size are the published ones;
+        # the exact row comes from crates/core/card-weights.json, regenerated from the receipts,
+        # so this test fails until the file carries the Windows rows.
+        repo = "UCSLabs/mailcraft"
+        base = f"https://github.com/{repo}/releases"
+        tag = "v0.16.0"
+        sizes = {
+            "mailcraft-0.16.0-windows-x64.msi": 32894976,
+            "mailcraft-0.16.0-windows-x64-setup.exe": 31000000,
+        }
+        release = {
+            "tag_name": tag, "html_url": f"{base}/tag/{tag}", "published_at": "2026-12-05T00:00:00Z",
+            "assets": [{"name": name, "size": size, "browser_download_url": f"{base}/download/{tag}/{name}"}
+                       for name, size in sizes.items()],
+        }
+        result, _ = updater.github_release(repo, release, "mailcraft")
+        self.assertIn({"platform": "windows", "size_min": 32894976, "size_max": 32894976}, result["packages"])
+
     def test_flathub_fallback_keeps_the_curated_source_link(self):
         # The card links the official downloads page; Flathub only supplies version and date (#379).
         curated = "https://example.org/downloads/"

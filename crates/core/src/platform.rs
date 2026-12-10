@@ -8,6 +8,8 @@
 
 use serde::{Deserialize, Serialize};
 
+use std::collections::BTreeSet;
+
 use crate::release::{Asset, Release};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -1223,7 +1225,7 @@ pub fn offered_on(app_id: &str, stems: &[&str], platform: Platform) -> bool {
 /// `crates/core/card-weights.json`; a test fails when the file drifts from the receipts.
 pub struct CardExact {
     pub id: &'static str,
-    /// The card's platform: `"linux"` or `"macos"`.
+    /// The card's platform: `"linux"`, `"macos"` or `"windows"`.
     pub system: &'static str,
     pub tag: String,
     pub name: String,
@@ -1232,7 +1234,8 @@ pub struct CardExact {
 }
 
 /// Every receipted file the cards weigh exactly: the lot's third-party packages on Linux x64,
-/// the reviewed AppImages on Linux x64 and the reviewed disk images on macOS.
+/// the reviewed AppImages on Linux x64, the reviewed disk images on macOS, and the reviewed
+/// Windows installers for the real tags of the catalog and of the verified versions.
 /// Sorted by id, system, tag.
 pub fn card_exact() -> Vec<CardExact> {
     let mut out = Vec::new();
@@ -1265,16 +1268,51 @@ pub fn card_exact() -> Vec<CardExact> {
             });
         }
     }
+    // The reviewed Windows installers: the real tags of the catalog (`curated.json`) and
+    // of the verified versions, resolved against the reviewed receipts. Receipt tags older
+    // than both files stay out until a follow-up enumerates them; at runtime `card_asset`
+    // still resolves any receipted tag directly.
+    let mut windows: BTreeSet<(&'static str, String, String, u64)> = BTreeSet::new();
+    for app in crate::curated::bundled() {
+        if let Some(release) = &app.release {
+            for asset in crate::release::reviewed_windows_msi_exact(&app.id, &release.version) {
+                windows.insert((app.id.as_str(), release.version.clone(), asset.name, asset.size));
+            }
+        }
+    }
+    if let Some(rows) = crate::verified_versions::bundled().get("windows").and_then(|architectures| architectures.get("x64")) {
+        for (id, tag) in rows {
+            if tag.as_str() == crate::verified_versions::UNKNOWN {
+                continue;
+            }
+            for asset in crate::release::reviewed_windows_msi_exact(id, tag) {
+                windows.insert((id.as_str(), tag.clone(), asset.name, asset.size));
+            }
+        }
+    }
+    for (id, tag, name, size) in windows {
+        out.push(CardExact { id, system: "windows", tag, name, size, kind: PackageKind::Msi });
+    }
     out.sort_by(|a, b| (a.id, a.system, a.tag.as_str()).cmp(&(b.id, b.system, b.tag.as_str())));
     out
 }
 
 /// The file a card weighs for `release` on `system` (`"linux"`, `"macos"`, `"windows"`):
 /// the receipted file when the release carries it, the one Install takes, else `None`, and the
-/// card keeps its interval (or nothing) as before. Without a receipt no file is installable,
-/// so a newer release never weighs a file the launcher cannot install (review of #533). The
-/// release watcher applies the same rule from `card-weights.json` (#324).
+/// card keeps its interval (or nothing) as before. On Windows the core already has the tag and
+/// the id, so it verifies the recipe and queries the reviewed receipts directly, for any
+/// receipted tag. Without a receipt no file is installable, so a newer release never weighs
+/// a file the launcher cannot install (review of #533). The release watcher applies the same
+/// rule from `card-weights.json` (#324).
 pub fn card_asset<'a>(release: &'a Release, id: &str, system: &str) -> Option<(&'a Asset, PackageKind)> {
+    if system == "windows" {
+        let receipted = crate::release::reviewed_windows_msi_exact(id, &release.tag);
+        let found = release
+            .assets
+            .iter()
+            .find(|asset| receipted.iter().any(|receipt| receipt.name == asset.name && receipt.size == asset.size))?;
+        return Some((found, PackageKind::Msi));
+    }
     let exact = card_exact().into_iter().find(|exact| exact.id == id && exact.system == system && exact.tag == release.tag)?;
     let found = release.assets.iter().find(|asset| asset.name == exact.name && asset.size == exact.size)?;
     Some((found, exact.kind))
@@ -3830,6 +3868,60 @@ mod tests {
         assert!(card_asset(&release, "codenomad", "macos").is_none());
         assert!(card_asset(&release, "codenomad", "windows").is_none());
         assert!(card_asset(&release, "unknown-app", "linux").is_none());
+    }
+
+    /// A Windows release with a receipt weighs the receipted MSI, decoys aside: Mailcraft's
+    /// verified tag resolves the installer Install takes on Windows x64 (#324).
+    #[test]
+    fn card_weighs_the_receipted_windows_msi() {
+        let id = "mailcraft";
+        let tag = crate::verified_versions::bundled()["windows"]["x64"][id].clone();
+        let receipted = crate::release::reviewed_windows_msi_exact(id, &tag);
+        assert!(!receipted.is_empty(), "the verified tag keeps its Windows receipt");
+        let receipt = &receipted[0];
+        let repo = crate::release::reviewed_windows_msi_repo(id).expect("a Windows recipe");
+        let mut assets = vec![Asset {
+            name: receipt.name.clone(),
+            size: receipt.size,
+            url: format!("https://github.com/{repo}/releases/download/{tag}/{}", receipt.name),
+            sha256: receipt.sha256.clone(),
+        }];
+        assets.push(Asset {
+            name: receipt.name.replace(".msi", "-portable.zip"),
+            size: receipt.size + 1,
+            url: format!("https://github.com/{repo}/releases/download/{tag}/portable.zip"),
+            sha256: None,
+        });
+        let release = Release { tag: tag.clone(), version: crate::release::release_tag_version(repo, &tag), assets, ..Release::default() };
+        let (asset, kind) = card_asset(&release, id, "windows").expect("the receipted MSI");
+        assert_eq!(asset.name, receipt.name);
+        assert_eq!(asset.size, receipt.size);
+        assert_eq!(kind, PackageKind::Msi);
+    }
+
+    /// Without a Windows receipt the card keeps the interval even where a recipe exists:
+    /// a tag the receipts do not know resolves nothing, like an id without a recipe.
+    #[test]
+    fn card_without_windows_receipt_keeps_the_interval() {
+        let id = "mailcraft";
+        let tag = "v99.99.99";
+        let known = crate::verified_versions::bundled()["windows"]["x64"][id].clone();
+        let receipted = crate::release::reviewed_windows_msi_exact(id, &known);
+        assert!(!receipted.is_empty(), "the test tag below stays unknown");
+        let receipt = &receipted[0];
+        let repo = crate::release::reviewed_windows_msi_repo(id).expect("a Windows recipe");
+        let release = Release {
+            tag: tag.into(),
+            version: crate::release::release_tag_version(repo, tag),
+            assets: vec![Asset {
+                name: receipt.name.clone(),
+                size: receipt.size,
+                url: format!("https://github.com/{repo}/releases/download/{tag}/{}", receipt.name),
+                sha256: receipt.sha256.clone(),
+            }],
+            ..Release::default()
+        };
+        assert!(card_asset(&release, id, "windows").is_none());
     }
 
     /// A receipted release weighs the receipted file, the one Install takes: CodeNomad v1.2.0

@@ -12,6 +12,12 @@ La scelta dell'asset sta in `crates/core` e l'intervallo si calcolava dalle rele
 
 - `platform::card_exact()` elenca dalle ricevute (`linux_lot`, `linux_receipts`,
   `mac_receipts`) i file che Install installa per app, sistema e versione.
+- Su Windows non esiste una tabella piatta: `release::reviewed_windows_msi_exact(id, tag)`
+  verifica la ricetta e interroga direttamente `reviewed_assets_of(repo, tag)` (nessuna
+  seconda grammatica, nessuna copia); `card_exact()` lo valuta sui tag reali di
+  `curated.json` e di `verified-versions.json`, `card_asset()` su qualunque tag con
+  ricevuta. I tag con ricevuta più vecchi di entrambi i file restano fuori dal file
+  (follow-up dedicato) ma la scheda a runtime li pesa lo stesso.
 - L'example `card_weights` li scrive in `crates/core/card-weights.json`; il watcher legge
   il file e non chiama cargo. Un test fallisce se il file scivola dalle ricevute.
 - `github_release(..., app_id)` applica la stessa regola di `platform::card_asset`: solo il
@@ -30,6 +36,13 @@ La scelta dell'asset sta in `crates/core` e l'intervallo si calcolava dalle rele
 - `cargo clippy -p artcraft-launcher-core --locked --all-targets -- -D warnings`: pulito
   (restano solo gli avvisi preesistenti del workspace: campo `repository`, patch inutilizzate).
 - `cargo fmt --all --check`: pulito. `cargo xtask wasm`: ok core e web.
+- Windows (correzione #533): `cargo test -p artcraft-launcher-core` con i nuovi test
+  (`card_weighs_the_receipted_windows_msi`,
+  `card_without_windows_receipt_keeps_the_interval`); il primo fallisce senza la modifica
+  (la scheda non pesa il MSI). `test_card_weighs_the_receipted_windows_msi` in
+  `tools/tests/test_aggiorna_release.py` fallisce finché `card-weights.json` non viene
+  rigenerato con le righe Windows (comando sotto): ora dà l'intervallo 31,0–32,9 MB
+  invece dei 32,9 MB esatti di Mailcraft v0.16.0.
 - Pagine rigenerate con `export_tauri_proof.py … --catalog-only` (618 app, 460 voci AI);
   `sezioni_tauri.py` non riscrive nulla, `--check` dà `stale: []`; `catalogo_remoto.py build`
   (senza `--release`, l'edizione resta la 34) e `check`: ok. La pagina `it.html` mostra per
@@ -136,3 +149,36 @@ righe cambiate (app/piattaforma): 71
 | wordcraft v0.21.0 | v0.21.0 | windows | 125.4–133.1 | 127.9–136.2 |
 | zeal v0.9.2 | v0.9.2 | linux | — | 134.6 |
 | zeal v0.9.2 | v0.9.2 | windows | 110.1 | 92.5–110.1 |
+
+## Windows: righe esatte dai tag reali (correzione #533)
+
+La rigenerazione aggiunge **77 righe windows** al file (**40 schede** del catalogo
+passano all'esatto, es. `anicraft` v0.3.0 29,5 MB, `capptivo` v1.0.4 82,5 MB,
+`gmpublisher` 3.0.0 6,8 MB): 40 dai tag correnti di `curated.json`, 37 dai tag
+provati di `verified-versions.json`. **54 candidati** restano intervallo perché il tag
+reale non ha ricevuta (es. `mailcraft` v0.17.0, `beekeeper-studio` v6.3.5): corretto,
+nessun file installabile. **103 tag storici** con ricevuta restano fuori dal file
+(es. `mailcraft` v0.15.0, `lightcraft` v0.21.0): follow-up dedicato; a runtime la scheda
+li pesa lo stesso via `card_asset`. Un orfano preesistente (`kovidgoyal/calibre`
+v9.19.0: ricevuta senza ricetta, Install non lo prende) resta fuori, fuori scope.
+
+Comandi VPS (regia, `~/lavori/cargo-slot` un comando alla volta, 2 build max; al primo
+giro solo `card_weights_file_matches_the_receipts` è rosso — prova che il codice emette
+le nuove righe — dopo la rigenerazione tutto verde):
+
+```sh
+~/lavori/cargo-slot cargo test -p artcraft-launcher-core --no-fail-fast
+~/lavori/cargo-slot cargo clippy -p artcraft-launcher-core --all-targets -- -D warnings
+~/lavori/cargo-slot cargo fmt --all --check
+~/lavori/cargo-slot cargo run -q -p artcraft-launcher-core --example card_weights > crates/core/card-weights.json
+~/lavori/cargo-slot cargo test -p artcraft-launcher-core --no-fail-fast
+~/lavori/cargo-slot cargo xtask wasm
+python3 tools/sezioni_tauri.py --check
+python3 -m unittest tools.tests.test_aggiorna_release
+```
+
+Relazione con #552 (sei app Windows, ramo separato): questa correzione non tocca
+`reviewed_assets` né l'elenco dei test MSI, quindi `git apply --check` del diff #552 su
+questo ramo resta pulito; le sue 6 righe atterrano nel `match` e nei test esistenti senza
+conflitti di merge sulla parte pesi. Nessuna risoluzione automatica: se #552 entra prima,
+le sue righe restano dovute anche qui per i nuovi tag.

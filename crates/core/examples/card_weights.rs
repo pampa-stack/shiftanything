@@ -1,7 +1,9 @@
 //! The receipted files the cards weigh (#324), from the receipts in `linux_lot`,
-//! `linux_receipts` and `mac_receipts`: the card of a release with a receipt weighs that file,
-//! the one Install takes; without a receipt no file is installable and the card keeps its
-//! interval. `tools/aggiorna_release.py` reads the file; a test fails when it drifts.
+//! `linux_receipts` and `mac_receipts` plus the reviewed Windows installers resolved from
+//! the real tags of `curated.json` and `verified-versions.json`: the card of a release with
+//! a receipt weighs that file, the one Install takes; without a receipt no file is
+//! installable and the card keeps its interval. `tools/aggiorna_release.py` reads the file;
+//! a test fails when it drifts.
 //!
 //! ```sh
 //! cargo run -q -p artcraft-launcher-core --example card_weights > crates/core/card-weights.json

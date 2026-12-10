@@ -721,3 +721,4 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 @msg	{name} is running without a window and answers on 127.0.0.1:{port}	{name} is running without a window and answers on 127.0.0.1:{port}
 @msg	it closed right after it started ({how}).	it closed right after it started ({how}).
 @msg	it closed right after it started ({how}). It said:\n{said}	it closed right after it started ({how}). It said:\n{said}
+@msg	Launch request accepted	Launch request accepted

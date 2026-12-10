@@ -852,13 +852,6 @@ impl LauncherUi {
     /// explain a launch that died during the startup watch (#289).
     const CLOSED_AT_STARTUP_MARK: &str = "closed right after it started";
 
-    /// Whether a finished job's success message reports an opening: the current
-    /// "{name} is open", a service's longer running note, or the older sent-request text,
-    /// which is never shown as an opening any more (#289).
-    fn is_launch_opening(message: &str) -> bool {
-        message == "Launch request accepted" || message.ends_with(" is open") || message.contains("is running without a window and answers on")
-    }
-
     /// Summarizes a job's end as a toast; cancellations have their own messages.
     fn on_job_finished(&mut self, app: String, result: Result<String, String>) {
         self.automation_expected.remove(&app);
@@ -884,12 +877,8 @@ impl LauncherUi {
             self.chosen_installs.remove(&app);
         }
         match result {
-            // An opening says whether the app is up, never that a request was sent: the
-            // startup watch already kept back early failures, so this is a real opening (#289).
-            Ok(msg) if Self::is_launch_opening(&msg) => {
-                let name = self.entry(&app).map(|e| e.app.name.to_string()).unwrap_or(app);
-                self.toast(crate::i18n::fmt(tl!("{app} is open"), &[("app", &name)]), false);
-            }
+            // Preserve the backend's evidence, including a service's address. A launch
+            // request or a running process does not prove that a window appeared.
             Ok(msg) => self.toast(msg, false),
             // The paused card says it all.
             Err(e) if e == PAUSED => {}
@@ -1743,16 +1732,24 @@ mod tests {
     }
 
     #[test]
-    /// A launch that stayed up says the app is open: the older sent-request text is never
-    /// shown as an opening (#289).
-    fn a_launch_success_says_the_app_is_open_never_that_a_request_was_sent() {
+    /// A sent request does not prove that a window appeared.
+    fn a_launch_request_stays_a_request() {
         let (mut launcher, _sent, _ctx) = launcher();
-        let name = launcher.entries[0].app.name.to_string();
         let id = launcher.entries[0].app.id.to_string();
-        launcher.handle(Event::JobFinished { app: id, result: Ok("Launch request accepted".into()) });
-        let texts: Vec<String> = launcher.pending_toasts.iter().map(|(text, _)| text.clone()).collect();
-        assert!(texts.iter().any(|text| text.contains(&format!("{name} is open"))), "{texts:?}");
-        assert!(!texts.iter().any(|text| text.contains("request")), "{texts:?}");
+        let message = "Launch request accepted";
+        launcher.handle(Event::JobFinished { app: id.clone(), result: Ok(message.into()) });
+        assert!(launcher.pending_toasts.iter().any(|(text, error)| text == message && !error));
+        assert!(launcher.automation_results[&format!("app:{id}")].contains(message));
+    }
+
+    #[test]
+    /// Synthetic service event, authored here: the returned address must reach the user.
+    fn a_service_launch_keeps_its_address_and_windowless_status() {
+        let (mut launcher, _sent, _ctx) = launcher();
+        let message = "Memos is running without a window and answers on 127.0.0.1:5230";
+        launcher.handle(Event::JobFinished { app: "memos".into(), result: Ok(message.into()) });
+        assert!(launcher.pending_toasts.iter().any(|(text, error)| text == message && !error), "{:?}", launcher.pending_toasts);
+        assert!(launcher.automation_results["app:memos"].contains(message));
     }
 
     #[test]

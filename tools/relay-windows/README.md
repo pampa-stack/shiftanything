@@ -5,3 +5,5 @@
 Il server relay è un processo root e il suo avvio è fuori dal repository. La regia ha trasferito la proprietà del relay e delle sue sottocartelle a `ubuntu:ubuntu` il 10 dicembre 2026 alle 08:05 UTC. Questo client non modifica proprietà o permessi e non cambia l'utente del server.
 
 Il client richiede che il server pubblichi `out/<id>` solo quando il risultato è completo. Il server attualmente in esecuzione scrive prima `out/.<id>.part` e poi lo rinomina con `os.replace`; altri server relay devono rispettare lo stesso protocollo.
+
+Se l'attesa locale scade, il client termina con codice 1 e non cancella il job né un eventuale risultato tardivo. Il timeout non dice se il guest abbia eseguito o annullato il job: il job può essere ancora in attesa, in esecuzione o terminato. Non inviare di nuovo lo stesso ID per cercare l'esito; quando il relay pubblica il risultato completo, leggerlo direttamente con `cat -- "$R/out/ID"`, dove `R` è il percorso del relay e `ID` è l'identificativo originale. L'assenza del file non prova che il job sia stato annullato.

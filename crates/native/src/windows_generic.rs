@@ -385,10 +385,11 @@ fn folder_in_use(dir: &Path) -> bool {
 }
 
 /// Takes back one link without following it: a symlink, junction or special file goes by itself and its target is
-/// never touched. `Err` when even that fails: the folder stays for the next startup.
+/// never touched. Junctions report as directories but delete as files (verified live in the VM: removing one as a
+/// directory fails and strands the folder with everything after it); `remove_file` unlinks without touching the
+/// target. `Err` when even that fails: the folder stays for the next startup.
 fn remove_staged_link(path: &Path) -> std::io::Result<()> {
-    let kind = std::fs::symlink_metadata(path)?.file_type();
-    if kind.is_dir() && !kind.is_symlink() { std::fs::remove_dir(path) } else { std::fs::remove_file(path) }
+    std::fs::remove_file(path)
 }
 
 /// The exact folder `name` names inside `staging`, or `None` when it is not one: `name` must be a single plain name

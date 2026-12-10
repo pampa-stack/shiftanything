@@ -1168,6 +1168,21 @@ fn the_startup_sweep_retries_a_half_removed_folder() {
     assert!(!half.exists(), "the retry removes a half-removed folder");
 }
 
+#[cfg(unix)]
+#[test]
+fn removing_a_link_takes_it_by_itself_and_never_follows_it() {
+    use std::os::unix::fs::symlink;
+    let world = World::new();
+    let outside = world.root.path().join("outside");
+    std::fs::create_dir(&outside).unwrap();
+    std::fs::write(outside.join("keep.txt"), b"keep").unwrap();
+    let folder = world.root.path().join("folder");
+    std::fs::create_dir(&folder).unwrap();
+    symlink(outside.join("keep.txt"), folder.join("link.txt")).unwrap();
+    remove_staged_link(&folder.join("link.txt")).unwrap();
+    assert!(!folder.join("link.txt").exists() && outside.join("keep.txt").exists(), "the link goes, its target stays");
+}
+
 #[test]
 fn staging_target_only_names_a_plain_child_of_the_staging_folder() {
     let world = World::new();

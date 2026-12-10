@@ -176,10 +176,29 @@ altrui (normcap, portmaster, sniffnet, vikunja) e nessun
 `generic-proof-*.json`. Residui altrui intatti, nessuna pulizia
 indiscriminata.
 
+## Solo controllo sui banchi Shift: MSI ammesso senza file, ZIP senza voce
+
+Su ordine regia, cercati solo nei registri/cache del progetto Shift su AX42
+(checkout main, `~/.cache`, `~/.local/share`, `/var/tmp/shift-024-serve`,
+worktree; relay escluso, niente invii, niente build): nessun file MSI del
+progetto. I file dei lotti non sono sul banco (le VM usa-e-getta li hanno
+portati via; in `/tmp` ci sono solo sonde di altri lotti, intoccate).
+
+Le sei voci MSI dei cicli #552 sono firmate in-tree con digest esatto
+(`reviewed_assets` in `crates/core/src/release.rs`, ricette e curated presenti):
+WordCraft 0.18.0/0.19.1, KeePassXC 2.7.12/2.8.0, draw.io 31.5.2/32.7.4. La
+catena è intera tranne il file: per un collaudo dal launcher reale manca solo
+il pacchetto sul banco (nuovo scaricamento a monte non autorizzato).
+
+Per ZIP non c'è voce offerta da verificare: `windows_zips.rs` ha ricette e
+ricevute vuote, nessun digest in-tree. Prerequisito mancante: ricette+ricevute
+ZIP firmate (lotto C non unito).
+
 ## Non provato
 
-MSI e ZIP dal launcher reale (ammissione documentata sopra ma invio non
-autorizzato; il driver non passa da `install`: l'incarto è coperto dai test);
+MSI e ZIP dal launcher reale (catena documentata sopra ma file assente per MSI
+e voce assente per ZIP, invio non autorizzato; il driver non passa da
+`install`: l'incarto è coperto dai test);
 il caso «ancora vivo» nominato nel rifiuto (dal vivo irraggiungibile di
 proposito: niente nel job sopravvive alla fine del job; i rami sono provati
 con i finti `survives_end`, `empty_then_seen`, `mid_grace`, `unreadable_from`,

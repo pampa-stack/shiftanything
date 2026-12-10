@@ -184,11 +184,16 @@ worktree; relay escluso, niente invii, niente build): nessun file MSI del
 progetto. I file dei lotti non sono sul banco (le VM usa-e-getta li hanno
 portati via; in `/tmp` ci sono solo sonde di altri lotti, intoccate).
 
-Le sei voci MSI dei cicli #552 sono firmate in-tree con digest esatto
-(`reviewed_assets` in `crates/core/src/release.rs`, ricette e curated presenti):
-WordCraft 0.18.0/0.19.1, KeePassXC 2.7.12/2.8.0, draw.io 31.5.2/32.7.4. La
-catena è intera tranne il file: per un collaudo dal launcher reale manca solo
-il pacchetto sul banco (nuovo scaricamento a monte non autorizzato).
+Rettifica del lotto (20:41Z): WordCraft/KeePassXC/draw.io NON sono il lotto
+#552; i loro pin in `reviewed_assets` sono esempi di ricette già presenti a
+`592f4a20`, non prove del ramo. Le sei del lotto, per `5ffd27c4` (lotto
+`a908e119`, AX42-3 «sei cicli chiusi», fuori da questo ramo e da `main`),
+sono dbx (v0.6.76), geolibre (v3.11.0), markflowy (v1.4.1), nightingale
+(v1.4.1), owncloud-client (v7.2.0) e wealthfolio (v3.13.1), con ricette e
+ricevute MSI, voci di test e referti di ciclo. Un digest in-tree non equivale
+alla firma di una nuova edizione.
+La catena è intera tranne il file: per un collaudo dal launcher reale manca
+solo il pacchetto sul banco (nuovo scaricamento a monte non autorizzato).
 
 Per ZIP non c'è voce offerta da verificare: `windows_zips.rs` ha ricette e
 ricevute vuote, nessun digest in-tree. Prerequisito mancante: ricette+ricevute

@@ -650,6 +650,12 @@ impl Http {
         self.download_inner(Download { url, dest, size, sha256, stop, progress, no_follow: false })
     }
 
+    /// Whether `dest` already holds exactly the published bytes: verified, so there is
+    /// nothing to fetch — and nothing to walk — even with no network at all.
+    pub(crate) fn cached_copy(&self, dest: &Path, sha256: &str) -> bool {
+        dest.is_file() && matches_published(dest, sha256)
+    }
+
     /// [`download`](Self::download), but the client follows no redirect on its own: a
     /// download an automatic check binds already walked its chain hop by hop, so the bytes
     /// must come from the checked address — anything else refuses instead of fetching.
@@ -1707,6 +1713,21 @@ pub(crate) mod tests {
         let err = http.download_without_redirects(&url, &dest, len, &sha, &Stop::default(), &mut |_| {}).unwrap_err();
         assert!(err.contains("moved while fetching"), "{err}");
         assert!(!dest.exists());
+    }
+
+    #[test]
+    fn a_verified_copy_installs_with_no_network_at_all() {
+        let (body, sha) = body();
+        let len = body.len() as u64;
+        let (url, requests) = serve(body.clone(), vec![]);
+        let dir = tempfile::tempdir().unwrap();
+        let dest = dir.path().join("file.bin");
+        std::fs::write(&dest, &body).unwrap();
+        let http = Http::new().unwrap();
+        http.download(&url, &dest, len, &sha, &Stop::default(), &mut |_| {}).unwrap();
+        assert_eq!(std::fs::read(&dest).unwrap(), body);
+        http.download_without_redirects(&url, &dest, len, &sha, &Stop::default(), &mut |_| {}).unwrap();
+        assert!(requests.lock().unwrap().is_empty(), "nothing was fetched");
     }
 
     #[test]

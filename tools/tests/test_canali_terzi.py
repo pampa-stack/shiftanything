@@ -320,16 +320,29 @@ class ThirdChannel(unittest.TestCase):
         final, total, error = third.resolve_chain(url, card(), opener=Broken())
         self.assertIsNotNone(error)
 
+        class FakeResponse:
+            def __init__(self, status, headers):
+                self.status = status
+                self.headers = headers
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        seen = []
+
         class Downgrade:
             def open(self, req, timeout=None):
-                class Response:
-                    status = 302
-                    headers = {"Location": req.full_url.replace("https://", "http://", 1)}
-                return Response()
+                seen.append(req.full_url)
+                return FakeResponse(302, {"Location": req.full_url.replace("https://", "http://", 1)})
 
         start = "https://gimlet.example/gimlet-1.2.3-win-x64.exe"
         final, total, error = third.resolve_chain(start, card(), opener=Downgrade())
         self.assertIsNotNone(error, "http al posto di https non vale")
+        self.assertIn("autore", error)
+        self.assertEqual(seen, [start], "l'indirizzo http non si chiede mai")
 
     def test_catena_https_locale_vera(self):
         # Server https vero in locale: la catena dentro l'autore si percorre,
@@ -412,6 +425,31 @@ class ThirdChannel(unittest.TestCase):
         other = record("winget", "https://gimlet.example/veans-1.2.3-win-x64.exe")
         row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, other)
         self.assertFalse(row["passes"])
+        self.assertIn("architettura", row["why"])
+
+    def test_versione_nel_nome_del_file_deve_essere_quella_del_file(self):
+        # GRAVE: il nome che nomina un'altra versione non vale, anche con hash giusto.
+        stale = record("winget", "https://gimlet.example/gimlet-2.0.0-win-x64.exe")
+        row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, stale)
+        self.assertFalse(row["passes"])
+        self.assertIn("un'altra versione", row["why"])
+        latest = record("winget", "https://gimlet.example/latest/win64/gimlet-setup.exe", version="1.2.3")
+        row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, latest)
+        self.assertTrue(row["passes"], row)
+        nodots = record("winget", "https://gimlet.example/gimlet-win-x64.exe")
+        row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, nodots)
+        self.assertTrue(row["passes"], row)
+
+    def test_nome_ambiguo_non_si_rinomina_neanche_con_preferred(self):
+        # La scelta da fuori non salva un nome di un altro componente: niente tasto.
+        no_digest = release()
+        no_digest["assets"][0].pop("digest")
+        candidate = {"gimlet": {"windows/x64": record("winget", "https://gimlet.example/other-1.2.3-win-x64.exe")}}
+        picks = {"gimlet": {"windows/x64": "gimlet-1.2.3-win-x64.exe"}}
+        results = tool.evaluate([card()], {}, {"gimlet": no_digest}, picks, DAY,
+                                head=lambda url: True, resolve=resolve_ok(), third_party=candidate)
+        row = results["windows/x64"]["gimlet"]
+        self.assertFalse(row["passes"], row)
         self.assertIn("architettura", row["why"])
 
     def test_tag_nell_indirizzo_deve_essere_quella_del_file(self):

@@ -145,6 +145,8 @@ GITHUB_CDN = frozenset({"release-assets.githubusercontent.com", "objects.githubu
 
 def _hop_ok(url, card, initial_host):
     """Il salto rispetta la regola dell'autore, o e' la CDN di GitHub dopo github.com."""
+    if not url.startswith("https://"):
+        return False
     if url_inside_author(url, card):
         return True
     try:
@@ -367,6 +369,27 @@ def _numeric_core(text):
 
 
 URL_VERSION = re.compile(r"[vV]?(\d+(?:\.\d+)+)")
+FILE_VERSION = re.compile(r"(?<![\d.])[vV]?(\d+(?:\.\d+)+)(?![\d.])")
+
+
+def _file_version_matches(url, version):
+    """Ogni versione scritta nel nome del file deve essere quella del file.
+
+    `gimlet-2.0.0-win-x64.exe` con versione `1.2.3` non vale, anche se il resto
+    dell'indirizzo è a posto; `x64` e `64bits` non sono versioni. Un nome senza
+    versioni scritte passa comunque qui.
+    """
+    try:
+        name = unquote(urlparse(url).path).rsplit("/", 1)[-1]
+    except ValueError:
+        return False
+    wanted = _numeric_core(version)
+    if not wanted:
+        return False
+    for found in FILE_VERSION.finditer(name):
+        if found.group(1) != wanted:
+            return False
+    return True
 
 
 def _url_version_matches(url, version):
@@ -430,6 +453,8 @@ def evaluate(card, stars, release, system, today, third, former=()):
         return no("il file del canale terzo non è della versione della release")
     if not _url_version_matches(third["url"], third["version"]):
         return no("il tag nell'indirizzo non è della versione del file")
+    if not _file_version_matches(third["url"], third["version"]):
+        return no("il nome del file nomina un'altra versione")
     raw = third["url"].rsplit("/", 1)[-1].split("?", 1)[0].split("#", 1)[0]
     try:
         name = unquote(raw)

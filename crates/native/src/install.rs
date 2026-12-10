@@ -1743,7 +1743,13 @@ pub(crate) fn download(app: &CraftApp, release: &Release, asset: &Asset, job: &m
     let dest = download_path(job.paths, asset);
     let phase = &mut *job.phase;
     if bound_here(app) {
-        let checked = follow_checked_chain(app, &asset.url, &|url| job.http.redirect_target(url))?;
+        // A copy already verified against this very checksum needs no fetch — and so no
+        // walk either: the bytes it holds are the checked ones, even with no network.
+        let checked = if job.http.cached_copy(&dest, &sha) {
+            asset.url.clone()
+        } else {
+            follow_checked_chain(app, &asset.url, &|url| job.http.redirect_target(url))?
+        };
         job.http.download_without_redirects(&checked, &dest, asset.size, &sha, job.stop, &mut |t| match t {
             Transfer::Bytes { done, total } => phase(JobPhase::Downloading { done, total }),
             Transfer::Reconnecting { done, total } => phase(JobPhase::Reconnecting { done, total }),
@@ -7510,6 +7516,69 @@ mod checked_update_tests {
             Err(err) => err,
         };
         assert!(err.contains("author's own download address"), "{err}");
+        auto::reset_for_test(AutoChecked::new());
+    }
+
+    /// A copy already verified against the checked hash installs with no network at all:
+    /// with nothing to fetch, there is no chain to walk — even when the address would
+    /// refuse a walk.
+    #[test]
+    fn a_verified_copy_installs_bound_without_any_network() {
+        use artcraft_launcher_core::auto_check::{self as auto, MacIdentity};
+        let app = artcraft_launcher_core::curated::HANDY;
+        let platform = Platform::current().expect("tests run on a known platform");
+        let (system, architecture) = auto::names(platform).expect("tests run on a known architecture");
+        let kind = auto::proven_kinds(platform)[0];
+        let (body, sha) = crate::http::tests::body();
+        let asset = Asset { name: "Handy-1.0".into(), size: body.len() as u64, url: "https://localhost/Handy-1.0".into(), sha256: Some(sha) };
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let dest = download_path(&paths, &asset);
+        std::fs::create_dir_all(dest.parent().unwrap()).unwrap();
+        std::fs::write(&dest, &body).unwrap();
+        let entry = AutoCheck {
+            date: "2026-12-08".into(),
+            tag: "v1.0".into(),
+            asset: asset.name.clone(),
+            kind,
+            sha256: asset.sha256.clone().unwrap(),
+            size: body.len() as u64,
+            source: Source::Winget,
+            url: Some(asset.url.clone()),
+            sample: false,
+            mac: (platform.os == Os::MacOs).then(|| MacIdentity {
+                bundle_id: Some("computer.handy.Handy".into()),
+                bundle_name: Some("Handy".into()),
+                team: Some("ABCDEFGHIJ".into()),
+                ..Default::default()
+            }),
+            rule: None,
+            archive: None,
+            expired: false,
+        };
+        auto::reset_for_test(BTreeMap::from([(
+            system.to_string(),
+            BTreeMap::from([(architecture.to_string(), BTreeMap::from([(app.id.to_string(), entry)]))]),
+        )]));
+        let http = Http::new().unwrap();
+        let mut phase = |_: JobPhase| ();
+        let mut job = Job {
+            http: &http,
+            paths: &paths,
+            stop: &Stop::default(),
+            phase: &mut phase,
+            install_locations: &InstallLocations::default(),
+            replace: false,
+            approved_path: None,
+            downgrade: None,
+            batch: None,
+            place: None,
+            put_back: None,
+        };
+        // The walk would refuse this address, but there is nothing to fetch.
+        let release = Release { tag: "v1.0".into(), assets: vec![asset.clone()], ..Release::default() };
+        let (file, _) = download(&app, &release, &asset, &mut job).unwrap();
+        assert_eq!(std::fs::read(&file).unwrap(), body);
         auto::reset_for_test(AutoChecked::new());
     }
 

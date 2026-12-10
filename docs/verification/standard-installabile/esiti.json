@@ -19,8 +19,8 @@
       "nessun pacchetto per questo sistema e chip": 201,
       "nessuna release": 25,
       "non_provate": 366,
-      "passa, con tasto": 11,
-      "passa, senza tasto": 93,
+      "passa, con tasto": 12,
+      "passa, senza tasto": 92,
       "release pi\u00f9 vecchia di 1095 giorni": 10,
       "solo pacchetti di un altro componente": 4,
       "stelle non oltre 1000": 13,
@@ -1420,7 +1420,7 @@
       "background-music": {
         "asset": "BackgroundMusic-0.5.0.pkg",
         "bytes": 806818,
-        "note": "installatore .pkg, non un'app da copiare",
+        "note": "script di installazione nel pacchetto: postinstall, preinstall",
         "offered": false,
         "passes": true,
         "release_date": "2026-06-10",
@@ -1538,7 +1538,7 @@
       "cardinal": {
         "asset": "Cardinal-macOS-universal-26.02.pkg",
         "bytes": 974061970,
-        "note": "installatore .pkg, non un'app da copiare",
+        "note": "installa fuori da /Applications: Cardinal.clap",
         "offered": false,
         "passes": true,
         "release_date": "2026-02-28",
@@ -1871,8 +1871,7 @@
       "everywhere": {
         "asset": "Everywhere-macOS-arm64-v0.9.0.pkg",
         "bytes": 94867861,
-        "note": "installatore .pkg, non un'app da copiare",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-25",
         "sha256": "97b7231b545db3777a3ccde4d7c0b702f2c5ef3a572d06658e89d71b71b6e155",
@@ -2563,7 +2562,7 @@
       "netbird": {
         "asset": "netbird_0.85.0_darwin_arm64.pkg",
         "bytes": 23639240,
-        "note": "installatore .pkg, non un'app da copiare",
+        "note": "script di installazione nel pacchetto: postinstall, preinstall",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-07",
@@ -2800,7 +2799,7 @@
       "opentoonz": {
         "asset": "OpenToonz.pkg",
         "bytes": 110493957,
-        "note": "installatore .pkg, non un'app da copiare",
+        "note": "solo programmi da terminale, nessuna .app",
         "offered": false,
         "passes": true,
         "release_date": "2026-06-19",

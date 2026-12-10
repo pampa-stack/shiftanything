@@ -196,27 +196,57 @@ def open_package(package, directory, mounts, found):
 
 
 def installed_under_applications(location, relative):
-    """Where `relative` (in a component's Payload) lands with `install-location`; `None` outside `/Applications`."""
-    installed = PurePosixPath(location or "/").joinpath(*relative.parts)
+    """Where `relative` (in a component's Payload) lands with `install-location`; `None` outside `/Applications`.
+    A location naming `..` never lands anywhere: it is refused wherever it points."""
+    place = PurePosixPath(location or "/")
+    if not place.is_absolute() or ".." in place.parts or ".." in relative.parts:
+        return None
+    installed = place.joinpath(*relative.parts)
+    if ".." in installed.parts:
+        return None
     return str(installed) if installed == PurePosixPath("/Applications") or PurePosixPath("/Applications") in installed.parents else None
+
+
+def link_stays_inside(root, path):
+    """A link the package carries is only metadata when what it names stays inside `root`."""
+    try:
+        target = os.readlink(path)
+    except OSError:
+        return False
+    base = Path(target) if os.path.isabs(target) else path.parent / target
+    return os.path.realpath(base).startswith(os.path.realpath(root) + os.sep)
 
 
 def expand_and_read_pkg(package, folder, found, run=command):
     """Expands a `.pkg` and reads the app it installs in `/Applications`: `None` when it does, or the reason it
     has no «Installa» (scripts, destinations outside `/Applications`, no app or more than one)."""
     expanded = folder / "espanso"
-    expanded.mkdir()
+    # `pkgutil` makes the destination itself: a leftover from an earlier run would mix two packages.
+    shutil.rmtree(expanded, ignore_errors=True)
     code, _, err = run(["/usr/sbin/pkgutil", "--expand-full", str(package), str(expanded)], 600)
     if code:
         return "pacchetto non espandibile: " + err.strip()[-200:]
-    components = sorted(path for path in expanded.iterdir() if path.is_dir() and path.name.endswith(".pkg"))
-    if not components:
+    if expanded.is_symlink() or not expanded.is_dir():
+        return "contenuto espanso illeggibile"
+    wrappers = sorted(path for path in expanded.iterdir() if path.is_dir() and not path.is_symlink() and path.name.endswith(".pkg"))
+    if wrappers:
+        components = wrappers
+    elif (
+        (expanded / "PackageInfo").is_file()
+        and not (expanded / "PackageInfo").is_symlink()
+        and (expanded / "Payload").is_dir()
+        and not (expanded / "Payload").is_symlink()
+    ):
+        components = [expanded]
+    else:
         return "nessun componente nel pacchetto"
     bundles, binaries = [], []
     payload = None
     for component in components:
         scripts = component / "Scripts"
-        if scripts.is_dir():
+        if scripts.is_symlink():
+            return "collegamento nel contenuto installato"
+        if scripts.is_dir() and any(True for _ in scripts.iterdir()):
             try:
                 present = sorted(path.name for path in scripts.iterdir() if path.is_file() or path.is_symlink())
             except OSError:
@@ -225,22 +255,29 @@ def expand_and_read_pkg(package, folder, found, run=command):
             if bad:
                 return "script di installazione nel pacchetto: " + ", ".join(bad[:4])
         info = component / "PackageInfo"
-        if info.is_file():
+        if info.is_file() and not info.is_symlink():
             try:
                 location = plistlib.loads(info.read_bytes()).get("install-location", "/")
             except (ValueError, OSError):
                 return "PackageInfo illeggibile"
-            if not isinstance(location, str) or not location.startswith("/"):
+            if not isinstance(location, str) or not location.startswith("/") or ".." in PurePosixPath(location).parts:
                 return "destinazione di installazione illeggibile"
         else:
             location = "/"
         payload = component / "Payload"
+        if payload.is_symlink():
+            return "collegamento nel contenuto installato"
         if not payload.is_dir():
             return "contenuto mancante nel componente"
         for parent, dirs, files in os.walk(payload, followlinks=False):
             for name in list(dirs):
                 path = Path(parent) / name
-                if path.is_symlink() or not path.is_dir():
+                if path.is_symlink():
+                    if link_stays_inside(payload, path):
+                        dirs.remove(name)
+                        continue
+                    return "collegamento nel contenuto installato"
+                if not path.is_dir():
                     return "collegamento nel contenuto installato"
                 here = path.relative_to(payload)
                 if installed_under_applications(location, here) is None:
@@ -250,7 +287,9 @@ def expand_and_read_pkg(package, folder, found, run=command):
                     dirs.remove(name)
             for name in files:
                 path = Path(parent) / name
-                if path.is_symlink() or not path.is_file():
+                if path.is_symlink() and not link_stays_inside(payload, path):
+                    return "collegamento nel contenuto installato"
+                if not path.is_symlink() and not path.is_file():
                     return "collegamento nel contenuto installato"
                 here = path.relative_to(payload)
                 if installed_under_applications(location, here) is None:

@@ -432,10 +432,16 @@ pub fn msi_package_code<R: Read + io::Seek>(file: R) -> Result<String, String> {
 }
 
 /// Whether the package installs for the whole computer whoever starts it: its own `Property` table pins
-/// `ALLUSERS` to `1`. Anything else (no such property, empty, `2`) leaves the scope to the install, which asks
+/// `ALLUSERS` to `1`, or an action its `InstallExecuteSequence` table schedules asks for administrator
+/// rights (a custom action running without impersonation) or pins `ALLUSERS` to `1`. Anything else
+/// (no such property, empty, `2`, no such action) leaves the scope to the install, which asks
 /// Windows Installer for the user's own account (`ALLUSERS=2 MSIINSTALLPERUSER=1`).
 pub fn msi_is_per_machine<R: Read + io::Seek>(file: R) -> Result<bool, String> {
-    Ok(msi_property(file, b"ALLUSERS")?.is_some_and(|value| value == "1"))
+    let mut found = Compound::open(file)?;
+    if msi_property_in(&mut found, b"ALLUSERS")?.is_some_and(|value| value == "1") {
+        return Ok(true);
+    }
+    msi_schedules_admin_action(&mut found)
 }
 
 /// The value of `name` in the package's own `Property` table, or `None` when the table names no such property.
@@ -443,9 +449,47 @@ pub fn msi_is_per_machine<R: Read + io::Seek>(file: R) -> Result<bool, String> {
 /// as it is written.
 fn msi_property<R: Read + io::Seek>(file: R, name: &[u8]) -> Result<Option<String>, String> {
     let mut found = Compound::open(file)?;
+    msi_property_in(&mut found, name)
+}
+
+fn msi_property_in<R: Read + io::Seek>(found: &mut Compound<R>, name: &[u8]) -> Result<Option<String>, String> {
+    for row in msi_table(found, "Property", &[MsiColumn::Text, MsiColumn::Text])? {
+        let [MsiCell::Text(key), value] = row.as_slice() else { continue };
+        if key.as_bytes() == name {
+            let text = match value {
+                MsiCell::Text(text) => text.clone(),
+                MsiCell::Null => String::new(),
+                MsiCell::Number(_) => return Err("The package's property is not in its string table.".into()),
+            };
+            return Ok(Some(if name == b"ProductCode" { text.to_ascii_uppercase() } else { text }));
+        }
+    }
+    Ok(None)
+}
+
+/// A column of a database table: text from the string pool, or a number stored as it is.
+#[derive(Clone, Copy)]
+enum MsiColumn {
+    Text,
+    Number,
+}
+
+/// A cell of a database table row.
+#[derive(Clone)]
+enum MsiCell {
+    Text(String),
+    Number(u32),
+    Null,
+}
+
+/// The rows of the database `table` with the platform's fixed `columns` (Windows Installer keeps these
+/// schemas: `Property` is property, value; `CustomAction` is action, type, source, target;
+/// `InstallExecuteSequence` is action, condition, sequence). The tables are stored column by column,
+/// every size and chain is bounded, and a file that is not as expected gives an error, never a guess.
+fn msi_table<R: Read + io::Seek>(found: &mut Compound<R>, table: &str, columns: &[MsiColumn]) -> Result<Vec<Vec<MsiCell>>, String> {
     let pool = found.stream("_StringPool")?;
     let data = found.stream("_StringData")?;
-    let table = found.stream("Property")?;
+    let bytes = found.stream(table)?;
     let header = u32_at(&pool, 0).ok_or("The package's string table is cut short.")?;
     // A pool of more than 65535 strings refers to its strings with 3 bytes instead of 2.
     let width = if header & 0x8000_0000 != 0 { 3 } else { 2 };
@@ -459,20 +503,58 @@ fn msi_property<R: Read + io::Seek>(file: R, name: &[u8]) -> Result<Option<Strin
         offset += length;
         entry += 4;
     }
-    let rows = table.len() / (2 * width);
-    let reference = |at: usize| -> Option<usize> {
-        let bytes = table.get(at..at + width)?;
-        Some(bytes.iter().rev().fold(0usize, |value, byte| (value << 8) | usize::from(*byte)))
-    };
+    let rows = bytes.len() / (columns.len() * width);
+    let mut out = Vec::with_capacity(rows);
     for row in 0..rows {
-        let (Some(key), Some(value)) = (reference(row * width), reference(rows * width + row * width)) else { break };
-        if strings.get(key) == Some(&name) {
-            let text = strings.get(value).ok_or("The package's property is not in its string table.")?;
-            let value = String::from_utf8_lossy(text);
-            return Ok(Some(if name == b"ProductCode" { value.to_ascii_uppercase() } else { value.into_owned() }));
+        let mut cells = Vec::with_capacity(columns.len());
+        for (column, kind) in columns.iter().enumerate() {
+            let at = (column * rows + row) * width;
+            let raw = bytes.get(at..at + width).ok_or("The package's string table is cut short.")?;
+            let raw = raw.iter().rev().fold(0u32, |value, byte| (value << 8) | u32::from(*byte));
+            cells.push(match kind {
+                MsiColumn::Number => MsiCell::Number(raw),
+                MsiColumn::Text if raw == 0 => MsiCell::Null,
+                MsiColumn::Text => match strings.get(raw as usize) {
+                    Some(text) => MsiCell::Text(String::from_utf8_lossy(text).into_owned()),
+                    None => return Err("The package's string table is cut short.".into()),
+                },
+            });
+        }
+        out.push(cells);
+    }
+    Ok(out)
+}
+
+/// Whether an action the install runs asks for administrator rights: a custom action running without
+/// impersonation (its type carries `msidbCustomActionTypeNoImpersonate`, elevated, or as SYSTEM when
+/// deferred), or one setting `ALLUSERS` to `1` (type 51 sets the property its action names to its
+/// target). Only actions the `InstallExecuteSequence` table schedules count; a table the package
+/// does not have schedules nothing, and conditions are not evaluated: a scheduled action counts.
+fn msi_schedules_admin_action<R: Read + io::Seek>(found: &mut Compound<R>) -> Result<bool, String> {
+    use MsiCell as Cell;
+    use MsiColumn as Column;
+    if !found.has_stream("InstallExecuteSequence") || !found.has_stream("CustomAction") {
+        return Ok(false);
+    }
+    let mut scheduled = std::collections::BTreeSet::new();
+    for row in msi_table(found, "InstallExecuteSequence", &[Column::Text, Column::Text, Column::Number])? {
+        if let [Cell::Text(action), ..] = row.as_slice() {
+            scheduled.insert(action.clone());
         }
     }
-    Ok(None)
+    for row in msi_table(found, "CustomAction", &[Column::Text, Column::Number, Column::Text, Column::Text])? {
+        let [Cell::Text(action), Cell::Number(kind), _, target] = row.as_slice() else { continue };
+        if !scheduled.contains(action) {
+            continue;
+        }
+        if kind & 0x800 != 0 {
+            return Ok(true);
+        }
+        if action == "ALLUSERS" && matches!(target, Cell::Text(value) if value.trim() == "1") {
+            return Ok(true);
+        }
+    }
+    Ok(false)
 }
 
 fn u16_at(bytes: &[u8], at: usize) -> Option<u16> {
@@ -621,6 +703,10 @@ impl<R: Read + io::Seek> Compound<R> {
     }
 
     /// The bytes of the stream called `name` (as the database names it, without the table mark).
+    fn has_stream(&self, name: &str) -> bool {
+        self.streams.iter().any(|(found, ..)| found == name)
+    }
+
     fn stream(&mut self, name: &str) -> Result<Vec<u8>, String> {
         let &(_, start, size) = self.streams.iter().find(|(found, ..)| found == name).ok_or_else(|| format!("The package has no {name}."))?;
         if size as usize > MAX_STREAM {
@@ -772,13 +858,29 @@ pub mod test_support {
 
     /// A package whose Property table holds `rows`, as `(property, value)`.
     pub fn msi_with(rows: &[(&str, &str)], wide: bool) -> Vec<u8> {
+        msi_with_tables(rows, &[], &[], wide)
+    }
+
+    /// A synthetic package with `rows` in `Property`, `customs` as `(action, type, source, target)` in
+    /// `CustomAction`, and `sequences` as scheduled action names in `InstallExecuteSequence`.
+    pub fn msi_with_tables(rows: &[(&str, &str)], customs: &[(&str, u16, &str, &str)], sequences: &[&str], wide: bool) -> Vec<u8> {
         let mut texts: Vec<&str> = Vec::new();
-        for (key, value) in rows {
-            for text in [*key, *value] {
-                if !texts.contains(&text) {
-                    texts.push(text);
-                }
+        fn push_unique<'a>(texts: &mut Vec<&'a str>, text: &'a str) {
+            if !texts.contains(&text) {
+                texts.push(text);
             }
+        }
+        for (key, value) in rows {
+            push_unique(&mut texts, key);
+            push_unique(&mut texts, value);
+        }
+        for (action, _, source, target) in customs {
+            push_unique(&mut texts, action);
+            push_unique(&mut texts, source);
+            push_unique(&mut texts, target);
+        }
+        for action in sequences {
+            push_unique(&mut texts, action);
         }
         let mut pool = (if wide { 0x8000_04e4u32 } else { 0x04e4 }).to_le_bytes().to_vec();
         let mut data = Vec::new();
@@ -789,14 +891,46 @@ pub mod test_support {
         }
         let width = if wide { 3 } else { 2 };
         let index = |text: &str| texts.iter().position(|t| *t == text).map_or(0, |at| at as u32 + 1);
-        let mut table = Vec::new();
+        let mut property = Vec::new();
         for (key, _) in rows {
-            table.extend(&index(key).to_le_bytes()[..width]);
+            property.extend(&index(key).to_le_bytes()[..width]);
         }
         for (_, value) in rows {
-            table.extend(&index(value).to_le_bytes()[..width]);
+            property.extend(&index(value).to_le_bytes()[..width]);
         }
-        compound(&[(stream_name("_StringPool"), pool), (stream_name("_StringData"), data), (stream_name("Property"), table)], false)
+        let mut custom = Vec::new();
+        for (action, _, _, _) in customs {
+            custom.extend(&index(action).to_le_bytes()[..width]);
+        }
+        for (_, kind, _, _) in customs {
+            custom.extend(&(*kind as u32).to_le_bytes()[..width]);
+        }
+        for (_, _, source, _) in customs {
+            custom.extend(&index(source).to_le_bytes()[..width]);
+        }
+        for (_, _, _, target) in customs {
+            custom.extend(&index(target).to_le_bytes()[..width]);
+        }
+        let mut sequence = Vec::new();
+        for action in sequences {
+            sequence.extend(&index(action).to_le_bytes()[..width]);
+        }
+        for _ in sequences {
+            sequence.extend(&0u32.to_le_bytes()[..width]);
+        }
+        for (order, _) in sequences.iter().enumerate() {
+            sequence.extend(&((order + 100) as u32).to_le_bytes()[..width]);
+        }
+        compound(
+            &[
+                (stream_name("_StringPool"), pool),
+                (stream_name("_StringData"), data),
+                (stream_name("Property"), property),
+                (stream_name("CustomAction"), custom),
+                (stream_name("InstallExecuteSequence"), sequence),
+            ],
+            false,
+        )
     }
 }
 
@@ -1046,6 +1180,27 @@ mod tests {
         }
         let full = msi_with(&[("ProductCode", CODE), ("ALLUSERS", "1")], false);
         assert!(msi_is_per_machine(io::Cursor::new(full[..600].to_vec())).is_err(), "a cut file stays an error");
+        // A package without the extra tables schedules no administrator action.
+        assert!(!msi_is_per_machine(io::Cursor::new(msi_with(&[("ProductCode", CODE)], false))).unwrap());
+    }
+
+    #[test]
+    fn a_scheduled_action_that_asks_for_rights_or_pins_all_users_counts_as_per_machine() {
+        use super::test_support::msi_with_tables;
+        let agent = |customs: &[(&str, u16, &str, &str)], sequences: &[&str]| {
+            msi_is_per_machine(io::Cursor::new(msi_with_tables(&[("ProductCode", CODE)], customs, sequences, false))).unwrap()
+        };
+        // A deferred action running without impersonation runs as SYSTEM: administrator rights.
+        assert!(agent(&[("ElevatedCA", 3073, "Binary", "")], &["ElevatedCA"]), "NoImpersonate runs elevated");
+        // Type 51 sets the property its action names: ALLUSERS=1 pins the whole computer.
+        assert!(agent(&[("ALLUSERS", 51, "", "1")], &["ALLUSERS"]), "a setter of ALLUSERS=1 pins the machine");
+        // An immediate action with impersonation asks for nothing more than the install.
+        assert!(!agent(&[("PlainCA", 1, "Binary", "")], &["PlainCA"]), "an impersonated action stays per user");
+        // An elevated action the sequence never schedules is not run.
+        assert!(!agent(&[("ElevatedCA", 3073, "Binary", "")], &["OtherCA"]), "an unscheduled action is not run");
+        // A setter of anything but ALLUSERS=1 leaves the scope to the install.
+        assert!(!agent(&[("ALLUSERS", 51, "", "2")], &["ALLUSERS"]), "ALLUSERS=2 stays per user");
+        assert!(!agent(&[("OTHER", 51, "", "1")], &["OTHER"]), "another property stays per user");
     }
 
     #[test]

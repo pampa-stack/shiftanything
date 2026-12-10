@@ -51,13 +51,17 @@ def component(expanded, name="org.own.pkg", location="/Applications", scripts=()
 
 
 def fake_pkgutil(fixture):
-    """Un pkgutil finto: copia la fixture già pronta nella cartella di espansione."""
+    """Un pkgutil finto: crea la cartella di espansione e copia la fixture già pronta."""
     def fake(args, timeout=300):
         dest = Path(args[-1])
+        assert not dest.exists(), "pkgutil crea la destinazione da se: non va pre-creata"
+        dest.mkdir(parents=True)
         for entry in fixture.iterdir():
             target = dest / entry.name
-            if entry.is_dir():
-                shutil.copytree(entry, target)
+            if entry.is_dir() and not entry.is_symlink():
+                shutil.copytree(entry, target, symlinks=True)
+            elif entry.is_symlink():
+                target.symlink_to(os.readlink(entry))
             else:
                 target.write_bytes(entry.read_bytes())
         return 0, "", ""
@@ -127,12 +131,58 @@ class PkgExpansion(unittest.TestCase):
         self.assertEqual(len(found["bundles"]), 1)
         self.assertEqual(found["bundles"][0]["bundle_id"], "org.own.foo")
 
+    def test_pacchetto_senza_sottocontenitore_si_legge(self):
+        with tempfile.TemporaryDirectory() as raw:
+            expanded = Path(raw)
+            (expanded / "PackageInfo").write_bytes(package_info("/Applications"))
+            load = expanded / "Payload"
+            load.mkdir()
+            app_bundle(load, "Foo.app")
+            with mock.patch.object(lettura, "read_bundle", return_value={"bundle_id": "org.own.foo"}):
+                reason, found = self.expand(expanded)
+        self.assertIsNone(reason)
+        self.assertEqual(len(found["bundles"]), 1)
+
+    def test_payload_con_collegamento_rifiutato(self):
+        with tempfile.TemporaryDirectory() as raw:
+            expanded = Path(raw)
+            load = component(expanded, payload=("Foo.app/x",)) / "Payload"
+            app_bundle(load, "Foo.app")
+            moved = load.parent / "Altro"
+            load.rename(moved)
+            load.symlink_to(moved, target_is_directory=True)
+            reason, _ = self.expand(expanded)
+        self.assertIn("collegamento", reason)
+
+    def test_collegamento_interno_resta(self):
+        with tempfile.TemporaryDirectory() as raw:
+            expanded = Path(raw)
+            load = component(expanded, payload=("Foo.app/x", "Frameworks/Versions/A/lib")) / "Payload"
+            app_bundle(load, "Foo.app")
+            (load / "Frameworks" / "Versions" / "Current").symlink_to("A")
+            (load / "docs").symlink_to("Foo.app/Contents")
+            read = {}
+            with mock.patch.object(lettura, "read_bundle", return_value={"bundle_id": "org.own.foo"}) as patched:
+                reason, found = self.expand(expanded)
+            patched.assert_called_once()
+        self.assertIsNone(reason)
+        self.assertEqual(len(found["bundles"]), 1)
+
+    def test_destinazione_con_puntini_rifiutata(self):
+        with tempfile.TemporaryDirectory() as raw:
+            expanded = Path(raw)
+            component(expanded, location="/Applications/../Library", payload=("Foo.app/x",))
+            reason, _ = self.expand(expanded)
+        self.assertIn("destinazione", reason)
+
     def test_destnazioni(self):
         self.assertEqual(lettura.installed_under_applications("/Applications", Path("Foo.app")), "/Applications/Foo.app")
         self.assertEqual(lettura.installed_under_applications("/", Path("Applications/Foo.app")), "/Applications/Foo.app")
         self.assertIsNone(lettura.installed_under_applications("/", Path("Library/Foo")))
         self.assertIsNone(lettura.installed_under_applications("/usr/local", Path("bin/tool")))
         self.assertIsNone(lettura.installed_under_applications("relativa", Path("Foo.app")))
+        self.assertIsNone(lettura.installed_under_applications("/Applications/../Library", Path("Foo.app")))
+        self.assertIsNone(lettura.installed_under_applications("/Applications", Path("../Foo.app")))
 
 
 if __name__ == "__main__":

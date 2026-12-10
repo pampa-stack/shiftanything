@@ -2445,10 +2445,10 @@ mod tests {
         }
     }
 
-    /// An MSI is not offered on Windows from the automatic check: tried alive as a normal user, three MSIs out of three were
-    /// refused, so an entry of that format installs nothing (and the file of such an entry is never taken).
+    /// A checked MSI is offered on Windows from the automatic check: the generic install runs it for the
+    /// user's own account, and refuses a per-machine package before running anything.
     #[test]
-    fn a_checked_windows_msi_is_not_offered() {
+    fn a_checked_windows_msi_is_offered() {
         use crate::auto_check::{AutoCheck, AutoChecked, Source};
         use std::collections::BTreeMap;
 
@@ -2476,10 +2476,11 @@ mod tests {
         };
         let auto: AutoChecked =
             BTreeMap::from([("windows".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("gimlet".to_string(), entry)]))]))]);
-        assert!(!crate::auto_check::proven_kinds(windows).contains(&PackageKind::Msi));
-        assert!(
-            pick_asset_with(&release, &["gimlet"], windows, &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe], &auto).is_none()
-        );
+        assert!(crate::auto_check::proven_kinds(windows).contains(&PackageKind::Msi));
+        let (asset, picked) =
+            pick_asset_with(&release, &["gimlet"], windows, &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe], &auto)
+                .expect("the checked package installs");
+        assert_eq!((asset.name.as_str(), picked), ("gimlet-x64.msi", PackageKind::Msi));
     }
 
     #[test]

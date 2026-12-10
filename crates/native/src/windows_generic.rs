@@ -1442,6 +1442,16 @@ fn install_msi(
     // The product this package installs, from the package itself: the only product the launcher ever takes back.
     let code =
         std::fs::File::open(&msi).map_err(|e| e.to_string()).and_then(generic::msi_package_code).map_err(|why| format!("{why} It was not run."))?;
+    // A package pinned for the whole computer is never run: it would install outside the user's own account
+    // whatever flags the launcher passes.
+    let per_machine =
+        std::fs::File::open(&msi).map_err(|e| e.to_string()).and_then(generic::msi_is_per_machine).map_err(|why| format!("{why} It was not run."))?;
+    if per_machine {
+        return Err(format!(
+            "{}'s package installs for the whole computer, even when started from your account. The launcher installs only for your own account, so it did not run it.",
+            app.name
+        ));
+    }
     let log = staged.dir.join("package.log");
     let (msi_text, log_text) =
         (msi.to_str().ok_or("The package's folder cannot be used.")?, log.to_str().ok_or("The package's folder cannot be used.")?);

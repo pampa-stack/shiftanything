@@ -30,8 +30,10 @@ import argparse
 import hashlib
 import json
 import re
+import struct
 import subprocess
 import sys
+import tempfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -53,12 +55,12 @@ DATE_RULE = re.compile(r"\d{4}-\d{2}-\d{2}")
 NAME_RULE = re.compile(r"[A-Za-z0-9._+-]{1,200}")
 SYSTEMS = (("macos", "arm64"), ("macos", "x64"), ("linux", "x64"), ("linux", "arm64"), ("windows", "x64"), ("freebsd", "x64"))
 # I formati che il launcher installa senza niente scritto per l'app: `proven_kinds` in crates/core/src/auto_check.rs.
-PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder", "Flatpak"}), "macos/arm64": frozenset({"Dmg", "MacZip"}),
-                "windows/x64": frozenset({"PortableZip", "SetupExe"})}
-# Il formato di un pacchetto Windows dal suffisso del file: l'installazione generica per utente (crates/native/src/windows_generic.rs)
-# ne riconosce il tipo dal contenuto e rifiuta, con una frase, quello che chiede più dell'utente. Gli MSI non si offrono: provati
-# dal vivo come utente normale, tre su tre sono stati rifiutati (1603 senza amministratore, o registrazione per macchina).
-WINDOWS_KINDS = {".exe": "SetupExe", ".zip": "PortableZip"}
+PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder", "Flatpak"}), "macos/arm64": frozenset({"Dmg", "MacZip", "MacTarGz", "MacPkg"}),
+                "windows/x64": frozenset({"PortableZip", "SetupExe", "Msi"})}
+# Il formato di un pacchetto Windows dal suffisso del file; un MSI riceve il tasto solo se la
+# lettura statica delle sue proprietà (`msi_scope`, come windows_generic.rs) dice per utente:
+# niente ALLUSERS=1, niente azioni da amministratore. Senza lettura non c'è tasto.
+WINDOWS_KINDS = {".exe": "SetupExe", ".zip": "PortableZip", ".msi": "Msi"}
 # Le regole che il launcher non ha ancora, e i formati che possono portarle: l'esito le registra e non offre niente.
 RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso", "eseguibile_senza_app",
                    "archivio_nell_archivio", "installatore_pkg", "archivio_tar"})
@@ -245,7 +247,238 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
     return result
 
 
-def entry_of(app_id, system, row, mac, today, linux=None):
+# Le proprietà lette da un MSI, senza eseguirlo: il launcher offre il tasto solo alle
+# installazioni per utente (niente ALLUSERS=1, niente azioni da amministratore), lette come in
+# crates/core/src/windows_generic.rs. Numeri sempre a 2 byte, testi a 2 o 3 con pool largo.
+MSI_MAX_BYTES = 512 * 1024 * 1024
+MSI_MAX_STREAM = 64 * 1024 * 1024
+# Le tabelle FAT in byte, non in settori: un MSI da 512 byte a settore ne usa molti di più a
+# parità di contenuto (navidrome ne ha 2036), e il limite di prima li scartava tutti.
+MSI_MAX_TABLE = 4 * 1024 * 1024
+MSI_NOADMIN = 0x800
+MSI_PROPERTY_SET = 51
+FAT_END = 0xFFFFFFFA
+FAT_FREE = 0xFFFFFFFF
+
+# Pacchetti che nelle proprietà promettono per utente ma, girando da utente standard, scrivono
+# per macchina: gli stessi byte della prova dal vivo (l'identità è tag e hash), niente tasto
+# finché una nuova prova sugli stessi byte non dice altro. La prova resta nel referto citato.
+MSI_LIVE_MACHINE_WRITES = {
+    ("vikunja", "799544a17624f130eb8892405ad4dbd7c49fe60a01826367a867e3798c968ca6"):
+        "l'installazione scrive per macchina (prova7, docs/verification/formati-mancanti/log/prova7-source-msi-2byte.log)",
+}
+
+
+def _ole_follow(table, total, start):
+    """I settori di una catena FAT o MiniFAT: finisce ai valori speciali, un giro è illeggibile."""
+    out, seen, at = [], set(), start
+    while at < FAT_END:
+        if at in seen or at >= total or len(out) >= total:
+            raise ValueError("catena OLE illeggibile")
+        if at >= len(table):
+            raise ValueError("tabella FAT incompleta")
+        seen.add(at)
+        out.append(at)
+        at = table[at]
+    return out
+
+
+def _ole_fat(header, sectors, total, fat_count, difat_start):
+    """La tabella FAT: i primi 109 settori stanno nell'intestazione, gli altri nella catena DIFAT."""
+    numbers = [number for number in struct.unpack("<109I", header[76:512]) if number != FAT_FREE]
+    seen, at = set(), difat_start
+    while at < FAT_END:
+        if at in seen or at >= total or len(numbers) > fat_count + 109:
+            raise ValueError("catena DIFAT illeggibile")
+        seen.add(at)
+        words = struct.unpack(f"<{len(sectors[at]) // 4}I", sectors[at])
+        numbers.extend(number for number in words[:-1] if number != FAT_FREE)
+        at = words[-1]
+    valid = [number for number in numbers if number < total][:fat_count]
+    if len(valid) < fat_count:
+        raise ValueError("tabella FAT incompleta")
+    table = []
+    for number in valid:
+        table.extend(struct.unpack(f"<{len(sectors[number]) // 4}I", sectors[number]))
+    return table
+
+
+def _msi_name(raw):
+    """Il nome di uno stream come lo scrive il database: 6 bit per carattere, U+4840 segna le tabelle."""
+    alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz._"
+    out = []
+    for char in raw:
+        code = ord(char)
+        if 0x3800 <= code < 0x4800:
+            value = code - 0x3800
+            out.append(alphabet[value & 63])
+            out.append(alphabet[value >> 6])
+        elif 0x4800 <= code < 0x4840:
+            out.append(alphabet[code - 0x4800])
+        elif code == 0x4840:
+            pass
+        else:
+            out.append(char)
+    return "".join(out)
+
+
+def _ole_streams(data):
+    """I flussi nominati di un contenitore OLE, dal settore alla catena alla directory."""
+    if len(data) < 512 or data[:8] != b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
+        raise ValueError("non è un contenitore OLE")
+    sector_shift, mini_shift = struct.unpack_from("<HH", data, 30)
+    sector = 1 << sector_shift
+    # Come il lettore Rust: il settore `id` sta a `(id + 1) * sector`, l'intestazione occupa i
+    # primi 512 byte e l'ultimo settore può essere corto.
+    if sector_shift < 9 or sector_shift > 12 or mini_shift != 6 or len(data) <= 512:
+        raise ValueError("settori OLE illeggibili")
+    total = (len(data) + sector - 1) // sector - 1
+    if total <= 0:
+        raise ValueError("settori OLE illeggibili")
+    sectors = [data[(index + 1) * sector:(index + 2) * sector].ljust(sector, b"\0") for index in range(total)]
+    fat_count, dir_start = struct.unpack_from("<II", data, 44)
+    (cutoff,) = struct.unpack_from("<I", data, 56)
+    minifat_start, minifat_count = struct.unpack_from("<II", data, 60)
+    if fat_count * sector > MSI_MAX_TABLE or minifat_count * sector > MSI_MAX_TABLE:
+        raise ValueError("tabelle OLE troppo grandi")
+    table = _ole_fat(data[:512], sectors, total, fat_count, struct.unpack_from("<I", data, 68)[0])
+    directory = b"".join(sectors[number] for number in _ole_follow(table, total, dir_start))
+    entries = {}
+    for at in range(0, len(directory) - 127, 128):
+        chunk = directory[at:at + 128]
+        name_len = struct.unpack_from("<H", chunk, 64)[0]
+        kind = chunk[66]
+        start, low, high = struct.unpack_from("<III", chunk, 116)
+        units = chunk[:name_len - 2].decode("utf-16-le") if 2 <= name_len <= 64 else ""
+        name = _msi_name(units)
+        entries.setdefault(name, (kind, start, low | (high << 32)))
+    if "Root Entry" not in entries:
+        raise ValueError("directory OLE illeggibile")
+    mini = _ole_read(sectors, table, total, b"", [], entries["Root Entry"], cutoff, True)
+    minifat = []
+    for at in _ole_follow(table, total, minifat_start):
+        minifat.extend(struct.unpack(f"<{sector // 4}I", sectors[at]))
+    # Solo i flussi delle tabelle lette: gli altri (CAB, icone) non servono e possono essere enormi.
+    wanted = ("_StringPool", "_StringData", "Property", "CustomAction", "InstallExecuteSequence")
+    streams = {}
+    for name in wanted:
+        entry = entries.get(name)
+        if entry is not None and entry[0] == 2:
+            streams[name] = _ole_read(sectors, table, total, mini, minifat, entry, cutoff)
+    return streams
+
+
+def _ole_read(sectors, table, total, mini, minifat, entry, cutoff, root=False):
+    """Il contenuto di uno stream: dal ministream sotto soglia, dalla FAT sopra."""
+    kind, start, size = entry
+    if kind not in ((2, 5) if root else (2,)) or size > MSI_MAX_STREAM:
+        raise ValueError("flusso OLE illeggibile")
+    if size < cutoff and mini:
+        chain = _ole_follow(minifat, len(mini) // 64, start)
+        raw = b"".join(mini[number * 64:(number + 1) * 64] for number in chain)
+    else:
+        raw = b"".join(sectors[number] for number in _ole_follow(table, total, start))
+    if len(raw) < size:
+        raise ValueError("flusso OLE troncato")
+    return raw[:size]
+
+
+def _msi_strings(streams):
+    """Il pool dei testi: intestazione con il bit di pool largo, poi (lunghezza, conteggio)."""
+    pool, sdata = streams["_StringPool"], streams["_StringData"]
+    (header,) = struct.unpack_from("<I", pool, 0)
+    width = 3 if header & 0x80000000 else 2
+    strings, offset, at = [b""], 0, 4
+    while at + 4 <= len(pool):
+        (length,) = struct.unpack_from("<H", pool, at)
+        if offset + length > len(sdata):
+            raise ValueError("testi MSI troncati")
+        strings.append(sdata[offset:offset + length])
+        offset += length
+        at += 4
+    return pool, strings, width
+
+
+def _msi_rows(streams, strings, width, name, columns):
+    """Le righe di una tabella, colonna per colonna: testo dal pool, numeri sempre a 2 byte."""
+    raw = streams.get(name)
+    if raw is None:
+        return []
+    widths = [width if text else 2 for text in columns]
+    stride = sum(widths)
+    count = len(raw) // stride if stride else 0
+    if count > 1_000_000:
+        raise ValueError("troppe righe MSI")
+    starts, at = [], 0
+    for size in widths:
+        starts.append(at)
+        at += count * size
+    rows = []
+    for row in range(count):
+        cells = []
+        for column, (text, size) in enumerate(zip(columns, widths)):
+            ref = int.from_bytes(raw[starts[column] + row * size:starts[column] + row * size + size], "little")
+            if not text:
+                cells.append(ref)
+            elif ref == 0:
+                cells.append(None)
+            elif ref < len(strings):
+                cells.append(strings[ref])
+            else:
+                raise ValueError("riferimento MSI fuori tabella")
+        rows.append(tuple(cells))
+    return rows
+
+
+def msi_scope(data):
+    """`(per_utente, motivo)`: la portata detta dalle proprietà di un MSI. Mai per utente nel dubbio."""
+    try:
+        streams = _ole_streams(data)
+        _, strings, width = _msi_strings(streams)
+        properties = _msi_rows(streams, strings, width, "Property", (True, True))
+    except (OSError, ValueError, KeyError, struct.error, IndexError, UnicodeDecodeError):
+        return False, "proprietà MSI illeggibili"
+    for key, value in properties:
+        if key == b"ALLUSERS" and (value or b"") == b"1":
+            return False, "ALLUSERS=1: installazione per macchina"
+    try:
+        customs = _msi_rows(streams, strings, width, "CustomAction", (True, False, True, True))
+        sequence = _msi_rows(streams, strings, width, "InstallExecuteSequence", (True, True, False))
+    except (OSError, ValueError, KeyError, struct.error, IndexError, UnicodeDecodeError):
+        return False, "proprietà MSI illeggibili"
+    scheduled = {action for action, _, _ in sequence if action is not None}
+    for action, kind, source, target in customs:
+        if action is None or action not in scheduled:
+            continue
+        if kind & MSI_NOADMIN:
+            return False, f"azione da amministratore: {action.decode('utf-8', 'replace')}"
+        if kind & 63 == MSI_PROPERTY_SET and source == b"ALLUSERS" and (target or b"").strip() == b"1":
+            return False, "ALLUSERS=1: installazione per macchina"
+    return True, ""
+
+
+def fetch_msi_reading(app_id, repo, row):
+    """La lettura delle proprietà di un MSI: `(per_utente, motivo)`, scaricando e verificando il file."""
+    _ = app_id
+    if not repo:
+        raise ValueError("repository sconosciuto")
+    url = f"https://github.com/{repo}/releases/download/{row['tag']}/{row['asset']}"
+    digest, size = hashlib.sha256(), 0
+    with tempfile.TemporaryDirectory() as work:
+        target = Path(work) / "package.msi"
+        with urlopen(Request(url, headers={"User-Agent": "ShiftAnything-Catalog/1.0"}), timeout=120) as response, open(target, "wb") as out:
+            while chunk := response.read(1 << 20):
+                size += len(chunk)
+                if size > min(MSI_MAX_BYTES, row["bytes"] + 1):
+                    raise ValueError("il file è più lungo di quello del dato")
+                digest.update(chunk)
+                out.write(chunk)
+        if size != row["bytes"] or digest.hexdigest() != row["sha256"]:
+            raise ValueError("lunghezza o hash diversi da quelli del dato")
+        return msi_scope(target.read_bytes())
+
+
+def entry_of(app_id, system, row, mac, today, linux=None, windows=None):
     """La voce del dato per un esito che passa lo standard, o `(None, motivo)` se il launcher non la prende."""
     base = {"date": today.isoformat(), "tag": row["tag"], "asset": row["asset"], "sha256": row["sha256"], "size": row["bytes"],
             "source": row.get("source", "digest")}
@@ -275,10 +508,15 @@ def entry_of(app_id, system, row, mac, today, linux=None):
         return {**base, "kind": kind, "sample": in_sample(app_id)}, ""
     if system == "windows/x64":
         windows_kind = WINDOWS_KINDS.get(row["suffix"])
-        if row["suffix"] == ".msi":
-            return None, "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)"
         if windows_kind is None or not row["asset"].lower().endswith(row["suffix"]):
             return None, f"il launcher non installa un pacchetto {row['suffix']} su Windows"
+        if windows_kind == "Msi":
+            reading = (windows or {}).get(app_id)
+            if not reading or reading.get("sha256") != row["sha256"]:
+                return None, "pacchetto Windows non ancora letto"
+            if not reading.get("per_user", False):
+                return None, reading.get("why") or "MSI per macchina"
+            return {**base, "kind": windows_kind, "sample": in_sample(app_id)}, ""
         return {**base, "kind": windows_kind, "sample": in_sample(app_id)}, ""
     if system != "macos/arm64":
         return None, "sistema senza installazione senza ricetta"
@@ -292,8 +530,8 @@ def entry_of(app_id, system, row, mac, today, linux=None):
     entry = {**base, "kind": kind, "sample": in_sample(app_id)}
     if rule == "nessuna" and kind not in PROVEN_KINDS[system]:
         rule = "archivio_tar"
-    # The launcher reads the file name's suffix as it is written: `.dmg` and `.zip` only.
-    if rule == "nessuna" and not row["asset"].endswith((".dmg", ".zip")):
+    # The launcher reads the file name's suffix as it is written: `.dmg`, `.zip`, `.tar.gz`, `.tgz` and `.pkg` only.
+    if rule == "nessuna" and not row["asset"].endswith((".dmg", ".zip", ".tar.gz", ".tgz", ".pkg")):
         return None, "estensione del file che il launcher non riconosce"
     # The launcher installs only a bundle whose version is the release's own, with or without a consent.
     if app and (plain_version(row["tag"]) is None or plain_version(row["tag"]) != plain_version(app.get("version"))):
@@ -562,7 +800,7 @@ def offers(entry):
     if "rule" not in entry:
         return True
     identity = entry.get("mac") or {}
-    return (entry["rule"] in CONSENT_RULES and entry["kind"] in ("Dmg", "MacZip") and "program" not in identity
+    return (entry["rule"] in CONSENT_RULES and entry["kind"] in ("Dmg", "MacZip", "MacTarGz") and "program" not in identity
             and identity.get("bundle_id") not in (None, "com.github.Electron") and bool(identity.get("bundle_name")))
 
 
@@ -592,18 +830,34 @@ def counts(verified, auto=None, today=None, consent=()):
     return rows
 
 
-def windows_da_esiti(esiti, cards, verified, auto, today):
-    """Le voci Windows x64 per gli esiti dello standard che passano, senza nuove richieste: tag, file, hash e byte sono quelli
-    già misurati (`esiti.json`). Tocca solo Windows x64 del dato e di `esiti`; i motivi per cui un esito che passa non offre il
-    tasto vanno nel suo `note`."""
+def windows_da_esiti(esiti, cards, verified, auto, today, fetch=None):
+    """Le voci Windows x64 per gli esiti dello standard che passano: tag, file, hash e byte sono quelli
+    già misurati (`esiti.json`); le proprietà degli MSI si leggono scaricando il file, come il launcher
+    le leggerebbe prima di girare. Tocca solo Windows x64 del dato e di `esiti`; i motivi per cui un esito
+    che passa non offre il tasto vanno nel suo `note`."""
     ids = {card["id"] for card in cards}
+    repos = {card["id"]: card.get("repo", "").removeprefix("https://github.com/").strip("/") for card in cards}
     rows = esiti["systems"]["windows/x64"]
+    readings = {}
+    for app_id, row in sorted(rows.items()):
+        if not row.get("passes") or app_id not in ids or proven(verified, "windows/x64", app_id):
+            continue
+        if Path(row["asset"].lower()).suffix != ".msi":
+            continue
+        try:
+            per_user, why = (fetch or fetch_msi_reading)(app_id, repos.get(app_id), row)
+        except (OSError, ValueError) as error:
+            per_user, why = False, f"MSI non ancora letto: {str(error)[:120]}"
+        live = MSI_LIVE_MACHINE_WRITES.get((app_id, row["sha256"]))
+        if live is not None:
+            per_user, why = False, live
+        readings[app_id] = {"sha256": row["sha256"], "per_user": per_user, "why": why}
     entries = {}
     for app_id, row in sorted(rows.items()):
         if not row.get("passes") or app_id not in ids or proven(verified, "windows/x64", app_id):
             continue
         suffix = Path(row["asset"].lower()).suffix
-        entry, note = entry_of(app_id, "windows/x64", {**row, "suffix": suffix}, {}, today)
+        entry, note = entry_of(app_id, "windows/x64", {**row, "suffix": suffix}, {}, today, windows=readings)
         row["offered"] = bool(entry)
         if note:
             row["note"] = note

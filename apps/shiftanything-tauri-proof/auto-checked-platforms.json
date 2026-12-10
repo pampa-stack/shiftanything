@@ -124,6 +124,16 @@
         "source": "digest",
         "tag": "0.1.576"
       },
+      "speech-note": {
+        "asset": "net.mkiol.SpeechNote",
+        "date": "2026-12-09",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "00253bfe0ac61122ce13e1d53f5937a4e130c3775cc26abaf5c6ed8d1d3426fb",
+        "size": 1204232892,
+        "source": "flathub",
+        "tag": "v4.9.0"
+      },
       "sunshine": {
         "asset": "Sunshine_2026.914.233613_x86_64.AppImage",
         "date": "2026-12-09",
@@ -143,16 +153,6 @@
         "size": 206825976,
         "source": "digest",
         "tag": "v13.50"
-      },
-      "speech-note": {
-        "asset": "net.mkiol.SpeechNote",
-        "date": "2026-12-09",
-        "kind": "Flatpak",
-        "sample": false,
-        "sha256": "00253bfe0ac61122ce13e1d53f5937a4e130c3775cc26abaf5c6ed8d1d3426fb",
-        "size": 1204232892,
-        "source": "flathub",
-        "tag": "v4.9.0"
       }
     }
   },
@@ -190,7 +190,7 @@
       },
       "background-music": {
         "asset": "BackgroundMusic-0.5.0.pkg",
-        "date": "2026-12-09",
+        "date": "2026-12-10",
         "kind": "MacPkg",
         "rule": "installatore_pkg",
         "sample": false,
@@ -294,7 +294,7 @@
       },
       "cardinal": {
         "asset": "Cardinal-macOS-universal-26.02.pkg",
-        "date": "2026-12-09",
+        "date": "2026-12-10",
         "kind": "MacPkg",
         "rule": "installatore_pkg",
         "sample": false,
@@ -429,9 +429,14 @@
       },
       "everywhere": {
         "asset": "Everywhere-macOS-arm64-v0.9.0.pkg",
-        "date": "2026-12-09",
+        "date": "2026-12-10",
         "kind": "MacPkg",
-        "rule": "installatore_pkg",
+        "mac": {
+          "bundle_id": "com.sylinko.everywhere",
+          "bundle_name": "Everywhere",
+          "minimum_macos": "14.0",
+          "team": "83M3UPNLH6"
+        },
         "sample": true,
         "sha256": "97b7231b545db3777a3ccde4d7c0b702f2c5ef3a572d06658e89d71b71b6e155",
         "size": 94867861,
@@ -716,7 +721,7 @@
       },
       "netbird": {
         "asset": "netbird_0.85.0_darwin_arm64.pkg",
-        "date": "2026-12-09",
+        "date": "2026-12-10",
         "kind": "MacPkg",
         "rule": "installatore_pkg",
         "sample": false,
@@ -822,9 +827,12 @@
       },
       "opentoonz": {
         "asset": "OpenToonz.pkg",
-        "date": "2026-12-09",
+        "date": "2026-12-10",
         "kind": "MacPkg",
-        "rule": "installatore_pkg",
+        "mac": {
+          "program": "Applications/OpenToonz.app/Contents/MacOS/OpenToonz"
+        },
+        "rule": "eseguibile_senza_app",
         "sample": false,
         "sha256": "6360efbde7739910d4eefe9d494b6b57e852a3f75bdbeb1e6d75abb84e609d13",
         "size": 110493957,

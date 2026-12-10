@@ -89,6 +89,21 @@ nessun superstite della prova (resta solo il noto 2612 di un altro lotto).
 La mezz'ora in un solo job non passa da questo relay: valgono i giri a tempo
 ridotto (stessa strada, solo il limite cambia).
 
+Interruzione registrata, senza ripetere la prova identica: il tetto di 600 s
+sta nel runner guest (il testo `TIMEOUT ... did not finish in 600 s` è scritto
+dal guest; nel relay host non c'è opzione di durata: `vmjob.sh` regola solo
+l'attesa host). Input richiesto per la mezz'ora vera: uno slot di job oltre i
+1800 s con supervisione e cleanup (decisione della regia, modifica al runner di
+chi lo gestisce) oppure una macchina idonea alternativa; niente da cambiare da
+questa parte (runner, bot, policy e contenimento intoccati).
+
+Cosa è davvero provato: la lista PID e i nomi dal vivo (`MID ... ACT=true`);
+la fine del job intera porta via tutto (0 superstiti, anche con 65 processi e
+con l'uccisione esterna del runner); la grazia è attesa per intero; lista vuota
+E conteggio a 0 danno «job was empty», senza «Nothing was kept» né «taken
+back»; ogni ramo «still running» (nomi, fermo, lista illeggibile, fine
+fallita) è provato con i finti, che falliscono senza la modifica.
+
 ## Non provato
 
 La mezz'ora vera (bloccata dal tetto 600 s del runner, vedi sopra); MSI e ZIP (il driver

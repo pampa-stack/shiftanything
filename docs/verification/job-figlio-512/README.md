@@ -1,0 +1,84 @@
+# Prova dal vivo della #512 nella VM A (grazia dopo la fine del job)
+
+Punta provata: codice `38d36611` (ramo `f/job-figlio-512`), driver di prova
+`strumenti/verify_windows_hung512.rs` (sorgente nel referto, mai nel codice spedito:
+copiato in `crates/native/examples` solo per la build e tolto dopo).
+Binari `hung1..4.exe` costruiti su AX42
+(`cargo build --release --example verify_windows_hung512 --target x86_64-pc-windows-gnu`,
+`CARGO_TARGET_DIR` nel worktree, dentro `systemd-run --user --scope`,
+`flock ~/lavori/cargo.lock` e `nice -n 10`), consegnati con
+[strumenti/run-512.sh](strumenti/run-512.sh), SHA-256 controllato nel guest
+([built-from-1-hung512.txt](built-from-1-hung512.txt),
+[built-from-2-hung512.txt](built-from-2-hung512.txt),
+[built-from-3-hung512.txt](built-from-3-hung512.txt),
+[built-from-4-hung512.txt](built-from-4-hung512.txt);
+sorgente driver in `built-from-*-driver.txt`, es.
+[built-from-4-driver.txt](built-from-4-driver.txt)).
+Ogni sessione di prova dentro `flock ~/lavori/vm-a.lock`, una alla volta;
+utente `W7Std`, fuori da Administrators (`reg add HKLM` → «Access is denied»).
+Nessun dialogo di sistema cliccato, nessuna cattura: tutto il dato è testo.
+
+Il driver fa la stessa strada di `RealSystem::run` (stesso job object, stessa
+lista PID con `QueryInformationJobObject`, stessa `hung` con gli stessi 5 secondi
+di grazia) ma con un limite ridotto invece della mezz'ora (90 e 60 s), come il
+mandato permette («un tempo ridotto in prova»). Il resto è il codice spedito.
+
+## Esito
+
+| Caso | Esito |
+|---|---|
+| A: setup finto appeso con figli vivi nel job (limite 90 s) | `REFUSED ... did not finish in half an hour, so the launcher ended it and the programs it started; the job was empty 5 seconds later.` in 98-99 s; nessun superstite ([log/caso-512-3.log](log/caso-512-3.log), [log/caso-512-4.log](log/caso-512-4.log)) |
+| B: setup appeso da solo (limite 60 s) | stesso rifiuto in 65-67 s ([log/caso-512-4.log](log/caso-512-4.log)) |
+| LIST: nomi nel job a metà corsa, subito dopo la fine, 2 s dopo | `MID PING.EXE,cmd.exe,conhost.exe`, `ENDED ok`, `AFTER` vuoto, `AFTER2` vuoto; 200 ping vivi prima della fine, 0 dopo ([log/caso-512-list.log](log/caso-512-list.log)) |
+
+In tutti i rifiuti dal vivo: niente «Nothing was kept», niente «taken back»
+(chi guarda non toglie niente: lo dice chi toglie). La grazia è attesa per
+intero (98 s ≈ 90+5, 66 s ≈ 60+5).
+
+## Cosa la prova dice sul sensore
+
+`MID PING.EXE,cmd.exe,conhost.exe` è la lista PID del job vero con i nomi veri
+dai PID veri, letta da utente standard: il sensore della #512 funziona su
+Windows vero, e la fine del job intero porta via tutto (0 superstiti).
+
+Subito dopo `TerminateJobObject` la lista PID è già vuota, anche con 200
+processi appena uccisi (giri 3 e 4) e con dormienti CLR: Windows la svuota
+quando avvia la fine, mentre il processo risulta ancora dentro (`IsProcessInJob`
+vero, come nel ticket). Di conseguenza un figlio in fine non si vede mai nella
+grazia: il fermo (ogni sguardo conta, non solo l'ultimo) è un'assicurazione per
+chiusure lente o parziali, provata con i finti; dal vivo la strada percorsa è
+«job vuoto» ed è quella giusta, perché niente è sfuggito alla fine.
+
+## Log
+
+- [log/caso-512-1.log](log/caso-512-1.log): 25 figli con `start /min` (non nascono in sessione nascosta) e senza conta.
+- [log/caso-512-2.log](log/caso-512-2.log): 200 figli con `start /min` (non nascono) e conta case-sensitive (sempre 0).
+- [log/caso-512-3.log](log/caso-512-3.log): 200 figli con `start /b` (nascono davvero: lo provano la sonda 3 e il giro LIST con lo stesso file) ma contati 0; rifiuto «job was empty».
+- [log/caso-512-list.log](log/caso-512-list.log): `MID PING.EXE,cmd.exe,conhost.exe` con 200 ping vivi nel job, `ENDED ok`, `AFTER` e `AFTER2` vuoti, 0 superstiti.
+- [log/caso-512-4.log](log/caso-512-4.log): 15 dormienti CLR + 50 ping contati vivi prima della fine; rifiuto «job was empty», 0 superstiti.
+
+## Non provato
+
+La mezz'ora vera (stessa strada, solo il limite cambia); MSI e ZIP (il driver
+non passa da `install`: l'incarto è coperto dai test); il caso «ancora vivo»
+nominato nel rifiuto (dal vivo irraggiungibile di proposito: niente nel job
+sopravvive alla fine del job; i due rami sono provati con i finti
+`survives_end`, `empty_then_seen`, `mid_grace`, `unreadable_from`).
+
+## Note
+
+- `start /min` non genera processi in sessione nascosta (conta 0 anche con
+  200 lanci); con `start /b` i figli nascono e stanno nel job (prova 3).
+- `ping_count=0` dei giri 2 e 3 era un errore di conta (`find` sensibile alle
+  maiuscole su `PING.EXE`); corretto con `find /i` nel giro 4. Nel giro 3 i
+  200 figli c'erano davvero (stesso file del giro LIST).
+- Il `ping -n 600` e i dormienti CLR muoiono tutti alla fine del job.
+- Resta un `powershell.exe` di `W7Std` (pid 2612, dal 12/09 ore 16:04, del lotto
+  `w7staging` della #511: toglie una junction): non è di questa prova e non è
+  stato toccato.
+- Il giro 1 con record `built-from` sbagliato è solo `BUILT_FROM_MISMATCH`
+  (nessun caso partito); il primo giro buono è sempre `BUILT-FROM` con lo SHA
+  del binario uguale a quello dell'host.
+- `LEFTOVER_W7STD count=1` del giro LIST è il pid 2612 di un altro lotto
+  (`w7staging` della #511, una `Remove-Item` appesa dal giorno prima):
+  non è di questa prova e non è stato toccato.

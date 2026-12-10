@@ -1,0 +1,32 @@
+{
+  "catture": [
+    {
+      "file": "chromium-dark.png",
+      "sha256": "b8b93a574282b437d05bfa142b3789694c754dcc387284e177c544edf6864396",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Playwright headless su Linux, screenshot della sola pagina in un contesto isolato"
+    },
+    {
+      "file": "chromium-light.png",
+      "sha256": "b8b93a574282b437d05bfa142b3789694c754dcc387284e177c544edf6864396",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Playwright headless su Linux, screenshot della sola pagina in un contesto isolato"
+    },
+    {
+      "file": "webkit-dark.png",
+      "sha256": "40f77e6efc51bf30ce6f593fb12d6ebb927424ddff3166d4b79aa1434aaa8212",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Playwright headless su Linux, screenshot della sola pagina in un contesto isolato"
+    },
+    {
+      "file": "webkit-light.png",
+      "sha256": "40f77e6efc51bf30ce6f593fb12d6ebb927424ddff3166d4b79aa1434aaa8212",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Playwright headless su Linux, screenshot della sola pagina in un contesto isolato"
+    }
+  ]
+}

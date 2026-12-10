@@ -1,0 +1,9 @@
+# Verifica Linux dei pulsanti Installa (#266)
+
+Pagina generata su main `cf89542f43501955747279435629794bcf0f6c84`; ultimo commit nel foglio `proof.css`: `57abda146e20a5a39fe76c745e6259183370bc8e`. Le quattro immagini sono catture della sola pagina, prodotte su Linux con Playwright: Chromium 159.0.8154.6 e WebKit 27.2, con preferenza di sistema chiara e scura. Sono state lette prima del commit: entrambe le etichette sono visibili.
+
+La pagina ha un solo tema scuro: cambiare la preferenza del sistema non produce un tema chiaro dell'app. Non è stato eseguito il backend Tauri: `prova.py` mostra soltanto le due schede e imposta i loro pulsanti nello stato pronto (`solid`, abilitato, «Installa»), come farebbe il frontend dopo una risposta installabile. Non prova gli stati in corso o aggiornabile.
+
+Il controllo automatico in `prova.py` legge colore, text-fill, sfondo e opacità calcolati e verifica il contrasto WCAG: per entrambe le schede e tutte le combinazioni rileva testo rgb(8, 9, 10), sfondo rgb(255, 255, 255), opacità 1 e rapporto 19,93:1. Esecuzione dalla radice con `python3 docs/verification/installa-vuoto-266/prova.py`, con Playwright e i browser già installati. Le immagini sono generate da questo script dalla pagina del repository.
+
+Questa prova non dimostra che il difetto della finestra Tauri Mac in background sia risolto: WebKit su Linux e uno stato simulato non riproducono quel contesto. Lo stile corrente usa ancora `#fff` e `var(--bg)` per questi pulsanti; non si è cambiato il prodotto in questa verifica.

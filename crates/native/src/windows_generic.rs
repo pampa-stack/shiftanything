@@ -722,6 +722,12 @@ pub trait System {
     fn msiexec(&self) -> PathBuf;
     /// Runs `program` with the arguments as they are, never asking for elevation, and returns its exit code.
     fn run(&self, program: &Path, args: &[String]) -> Result<i32, String>;
+    /// Runs `program` like [`System::run`], but Windows may show its own permission prompt first
+    /// (for a manifest with a machine scope): declining it ends with [`artcraft_launcher_core::protocol::PERMISSION_DECLINED`].
+    /// The default never prompts, so fakes that do not care keep working.
+    fn run_elevated(&self, program: &Path, args: &[String]) -> Result<i32, String> {
+        self.run(program, args)
+    }
     /// The account's own uninstall entries. A list that cannot be read is an error, never an empty list: an answer that the program is
     /// not listed must mean the list was read.
     fn user_entries(&self) -> Result<Vec<Registered>, String>;
@@ -778,6 +784,10 @@ struct Stored {
     product_code: Option<String>,
     tag: String,
     sha256: String,
+    /// Whether the install ran letting Windows ask for permission (a manifest
+    /// with a machine scope): the removal asks too.
+    #[serde(default)]
+    machine_scope: bool,
 }
 
 fn sidecar(paths: &Paths) -> PathBuf {
@@ -1359,7 +1369,11 @@ pub fn install(
     let identified = std::fs::File::open(&staged.file).and_then(generic::identify).map_err(|e| format!("couldn't read the downloaded file ({e})"))?;
     let kind = identified.kind.map_err(|problem| problem.sentence().to_string())?;
     package.agrees_with(kind)?;
-    if let Some(refusal) = identified.elevation_refusal(app.name) {
+    // A manifest with a machine scope says so on the card before the click, and Windows itself asks for
+    // permission when the setup needs it: a setup that asks is run, not refused.
+    if !package.machine_scope
+        && let Some(refusal) = identified.elevation_refusal(app.name)
+    {
         return Err(refusal);
     }
     // A newer MSI is a new product as far as the launcher can tell: the one that was there goes first, by its own code.
@@ -1418,7 +1432,7 @@ fn install_setup(
     let setup = staged.finalize(kind.staged_name(), package)?;
     let before: BTreeSet<String> = readable(system.user_entries())?.into_iter().map(|entry| entry.key).collect();
     let before_machine = readable(system.machine())?;
-    let outcome = system.run(&setup, &args);
+    let outcome = if package.machine_scope { system.run_elevated(&setup, &args) } else { system.run(&setup, &args) };
     // What the run did to the lists is read again; a list that cannot be read now leaves what the setup did unknown, and nothing
     // may then be said to be gone.
     let mut unknown: Vec<String> = Vec::new();
@@ -1438,6 +1452,8 @@ fn install_setup(
     let failed = match outcome {
         Err(error) => Some(error),
         Ok(0) => None,
+        // Declining Windows' own permission prompt (a manifest with a machine scope) ends the install.
+        Ok(code) if code == 1223 && package.machine_scope => Some(artcraft_launcher_core::protocol::PERMISSION_DECLINED.into()),
         Ok(code) => Some(format!(
             "The {} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.",
             kind.label()
@@ -1456,7 +1472,7 @@ fn install_setup(
         let wrote = folder_has_files(&folder);
         let taken = match &wrote {
             Ok(false) => Ok(()),
-            Ok(true) | Err(_) => take_back_setup(kind, &folder, entry, system),
+            Ok(true) | Err(_) => take_back_setup(kind, &folder, entry, package.machine_scope, system),
         };
         let listed: Vec<String> = match system.user_entries() {
             Ok(now) => now
@@ -1512,6 +1528,14 @@ fn install_setup(
         told
     };
     if let Some(reason) = failed {
+        if reason == artcraft_launcher_core::protocol::PERMISSION_DECLINED {
+            // The prompt was declined before the setup ran, so nothing it did needs taking back:
+            // only the empty folder goes, so the next install does not read it as occupied.
+            if previous.is_none() && !folder_has_files(&folder).unwrap_or(true) {
+                let _ = std::fs::remove_dir(&folder);
+            }
+            return Err(reason);
+        }
         return Err(back_out(reason));
     }
     if !unknown.is_empty() {
@@ -1547,6 +1571,7 @@ fn install_setup(
             product_code: None,
             tag: package.tag.clone(),
             sha256: package.sha256.clone(),
+            machine_scope: package.machine_scope,
         },
     );
     if let Err(why) = saved {
@@ -1556,16 +1581,23 @@ fn install_setup(
 }
 
 /// Runs the uninstaller of a setup that is in `folder` and waits until its program is gone. `Err` says what stayed.
-fn take_back_setup(kind: Kind, folder: &Path, entry: Option<&Registered>, system: &dyn System) -> Result<(), String> {
+fn take_back_setup(kind: Kind, folder: &Path, entry: Option<&Registered>, machine_scope: bool, system: &dyn System) -> Result<(), String> {
     let uninstaller = find_uninstaller(folder, entry).ok_or_else(|| format!("There is no uninstaller in {}.", folder.display()))?;
-    uninstall_with(kind, folder, &uninstaller, None, system)
+    uninstall_with(kind, folder, &uninstaller, None, machine_scope, system)
 }
 
 /// Runs `uninstaller` (which must really be a plain file inside `folder`, whatever links its path goes through) and
 /// waits for it. It says the app is gone only when it is: `program`, if there is one to look for, and the Inno
 /// uninstaller's own file (which an Inno uninstaller deletes last, from a copy of itself) must both have disappeared
 /// within [`SETTLE`]; otherwise the answer is an error that says what is still there.
-fn uninstall_with(kind: Kind, folder: &Path, uninstaller: &Path, program: Option<&Path>, system: &dyn System) -> Result<(), String> {
+fn uninstall_with(
+    kind: Kind,
+    folder: &Path,
+    uninstaller: &Path,
+    program: Option<&Path>,
+    machine_scope: bool,
+    system: &dyn System,
+) -> Result<(), String> {
     let Some(real) = resolved_inside(folder, uninstaller) else {
         return Err(format!(
             "The uninstaller is not a plain file inside {}, so the launcher did not run it. Remove the app from Windows Settings, Apps.",
@@ -1574,7 +1606,11 @@ fn uninstall_with(kind: Kind, folder: &Path, uninstaller: &Path, program: Option
     };
     let home = real.parent().and_then(Path::to_str).ok_or("The uninstaller's folder cannot be used.")?;
     let args = uninstall_args(kind, home)?;
-    let code = system.run(&real, &args)?;
+    let code = if machine_scope { system.run_elevated(&real, &args)? } else { system.run(&real, &args)? };
+    // Declining Windows' own permission prompt removes nothing and is said exactly so.
+    if code == 1223 && machine_scope {
+        return Err(artcraft_launcher_core::protocol::PERMISSION_DECLINED.into());
+    }
     if code != 0 {
         return Err(format!("The uninstaller stopped with code {code}. The app was not removed."));
     }
@@ -1725,6 +1761,7 @@ fn install_msi(
             product_code: Some(code.clone()),
             tag: package.tag.clone(),
             sha256: package.sha256.clone(),
+            machine_scope: false,
         },
     );
     if let Err(why) = saved {
@@ -1833,6 +1870,7 @@ fn install_zip(
             product_code: None,
             tag: package.tag.clone(),
             sha256: package.sha256.clone(),
+            machine_scope: false,
         },
     );
     if let Err(why) = saved {
@@ -1928,7 +1966,7 @@ pub fn remove(app: &CraftApp, record: &Record, paths: &Paths, system: &dyn Syste
             }
             let uninstaller = saved.uninstaller.clone().ok_or("The launcher has no uninstaller on record for this app.")?;
             let program = Some(record.path.as_path()).filter(|program| program.extension().is_some() && inside(&folder, program));
-            uninstall_with(kind, &folder, &uninstaller, program, system)?;
+            uninstall_with(kind, &folder, &uninstaller, program, saved.machine_scope, system)?;
             if record.dirs.contains(&folder) {
                 let _ = std::fs::remove_dir(&folder);
             }
@@ -1975,6 +2013,15 @@ impl System for RealSystem {
         // the installer can still write). A program started through a service or COM is run by another process and is not in the job.
         let mut command = crate::process::command(program);
         crate::setup_exe::prepare_command(&mut command, args);
+        let mut job = RealJob::start(command).map_err(crate::setup_exe::start_error)?;
+        wait_for_job(&mut job, &program.to_string_lossy(), crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)
+    }
+
+    fn run_elevated(&self, program: &Path, args: &[String]) -> Result<i32, String> {
+        // Like [`System::run`], but without `RunAsInvoker`: a setup that asks for administrator rights shows
+        // Windows' own permission prompt. Declining it stops the start with 1223.
+        let mut command = crate::process::command(program);
+        crate::setup_exe::prepare_command_promptable(&mut command, args);
         let mut job = RealJob::start(command).map_err(crate::setup_exe::start_error)?;
         wait_for_job(&mut job, &program.to_string_lossy(), crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)
     }

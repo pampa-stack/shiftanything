@@ -8046,6 +8046,8 @@ mod checked_update_tests {
             size: 1,
             source: Source::Winget,
             url: Some(asset.url.clone()),
+            scope: None,
+            file_version: None,
             sample: false,
             mac: (platform.os == Os::MacOs).then(|| MacIdentity {
                 bundle_id: Some("computer.handy.Handy".into()),
@@ -8097,6 +8099,8 @@ mod checked_update_tests {
             size: body.len() as u64,
             source: Source::Winget,
             url: Some(asset.url.clone()),
+            scope: None,
+            file_version: None,
             sample: false,
             mac: (platform.os == Os::MacOs).then(|| MacIdentity {
                 bundle_id: Some("computer.handy.Handy".into()),
@@ -8159,6 +8163,8 @@ mod checked_update_tests {
             size: body.len() as u64,
             source: Source::Winget,
             url: Some(asset.url.clone()),
+            scope: None,
+            file_version: None,
             sample: false,
             mac: (platform.os == Os::MacOs).then(|| MacIdentity {
                 bundle_id: Some("computer.handy.Handy".into()),
@@ -8249,6 +8255,8 @@ mod checked_update_tests {
                 size: 1,
                 source: Source::Digest,
                 url: None,
+                scope: None,
+                file_version: None,
                 sample: false,
                 mac: None,
                 rule: None,

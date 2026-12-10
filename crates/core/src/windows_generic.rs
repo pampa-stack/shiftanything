@@ -181,6 +181,10 @@ pub struct Package {
     pub size: u64,
     /// The kind the entry declares.
     pub kind: Declared,
+    /// Whether the manifest named a machine scope: Windows is asked for
+    /// permission (declining it ends the install or removal) and the card
+    /// says so before the click.
+    pub machine_scope: bool,
 }
 
 impl Package {
@@ -214,6 +218,7 @@ impl Package {
             sha256: entry.sha256.clone(),
             size: entry.size,
             kind: Declared::of_format(entry.kind)?,
+            machine_scope: crate::auto_check::machine_scope(entry),
         })
     }
 
@@ -1011,7 +1016,7 @@ mod tests {
     }
 
     fn package() -> Package {
-        Package { tag: "v1.2.3".into(), file: "app-setup.exe".into(), sha256: "a".repeat(64), size: 10, kind: Declared::Nsis }
+        Package { tag: "v1.2.3".into(), file: "app-setup.exe".into(), sha256: "a".repeat(64), size: 10, kind: Declared::Nsis, machine_scope: false }
     }
 
     #[test]
@@ -1031,6 +1036,33 @@ mod tests {
         assert!(entry.agrees_with(Kind::Nsis).is_ok());
         let refused = entry.agrees_with(Kind::Inno).unwrap_err();
         assert!(refused.contains("NSIS") && refused.contains("Inno") && refused.ends_with("not run."));
+    }
+
+    #[test]
+    fn only_a_winget_machine_scope_entry_marks_the_package_for_a_prompt() {
+        use crate::PackageKind;
+        use crate::auto_check::{AutoCheck, Source};
+        let checked = |source: Source, scope: Option<&str>| AutoCheck {
+            date: "2026-12-10".into(),
+            tag: "v1.2.3".into(),
+            asset: "app-setup.exe".into(),
+            kind: PackageKind::SetupExe,
+            sha256: "a".repeat(64),
+            size: 10,
+            source,
+            url: Some("https://example.com/app-setup.exe".into()),
+            scope: scope.map(str::to_string),
+            file_version: None,
+            sample: false,
+            mac: None,
+            rule: None,
+            archive: None,
+            expired: false,
+        };
+        assert!(Package::from_check(&checked(Source::Winget, Some("machine"))).unwrap().machine_scope);
+        assert!(!Package::from_check(&checked(Source::Winget, None)).unwrap().machine_scope);
+        assert!(!Package::from_check(&checked(Source::Winget, Some("user"))).unwrap().machine_scope);
+        assert!(!Package::from_check(&checked(Source::Digest, Some("machine"))).unwrap().machine_scope);
     }
 
     #[test]

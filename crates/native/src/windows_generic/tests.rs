@@ -38,7 +38,19 @@ fn sha(bytes: &[u8]) -> String {
 
 /// The data of an entry for `bytes`, declared as `kind`.
 fn entry(bytes: &[u8], kind: Kind) -> Package {
-    Package { tag: "v1.2.3".into(), file: "demo-setup.exe".into(), sha256: sha(bytes), size: bytes.len() as u64, kind: kind.into() }
+    Package {
+        tag: "v1.2.3".into(),
+        file: "demo-setup.exe".into(),
+        sha256: sha(bytes),
+        size: bytes.len() as u64,
+        kind: kind.into(),
+        machine_scope: false,
+    }
+}
+
+/// The data of a machine-scope entry for `bytes`: Windows may ask for permission.
+fn machine_entry(bytes: &[u8], kind: Kind) -> Package {
+    Package { machine_scope: true, ..entry(bytes, kind) }
 }
 
 struct World {
@@ -129,6 +141,10 @@ struct Fake {
     slept: std::cell::Cell<Duration>,
     /// The SHA-256 every package given to a program must have when it is run.
     expected_sha: RefCell<Option<String>>,
+    /// Windows' own permission prompt is declined: runs that may prompt end with `PERMISSION_DECLINED`.
+    prompt_declined: std::cell::Cell<bool>,
+    /// How many programs ran on the route that may prompt.
+    elevated_runs: std::cell::Cell<usize>,
 }
 
 impl Fake {
@@ -150,6 +166,8 @@ impl Fake {
             expected_sha: RefCell::new(None),
             slept: std::cell::Cell::new(Duration::ZERO),
             staging_hint: RefCell::new(world.paths.cache.join("staging")),
+            prompt_declined: std::cell::Cell::new(false),
+            elevated_runs: std::cell::Cell::new(0),
         }
     }
 
@@ -378,6 +396,14 @@ impl System for Fake {
         }
     }
 
+    fn run_elevated(&self, program: &Path, args: &[String]) -> Result<i32, String> {
+        self.elevated_runs.set(self.elevated_runs.get() + 1);
+        if self.prompt_declined.get() {
+            return Err(artcraft_launcher_core::protocol::PERMISSION_DECLINED.into());
+        }
+        self.run(program, args)
+    }
+
     fn user_entries(&self) -> Result<Vec<Registered>, String> {
         if self.reads_fail.get() {
             return Err("couldn't read your list of programs (access denied)".into());
@@ -582,6 +608,55 @@ fn a_package_pinned_for_the_whole_computer_is_refused_before_it_runs() {
     assert!(refused.contains("whole computer") && refused.contains(APP.name) && refused.contains("did not run it"), "{refused}");
     assert_eq!(fake.ran(), 0, "msiexec never started");
     assert!(load(&world.paths).is_empty());
+}
+
+#[test]
+fn a_machine_scope_setup_that_asks_for_rights_runs_where_windows_may_prompt() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let admin = [nsis_bytes(), b"<requestedExecutionLevel level=\"requireAdministrator\" uiAccess=\"false\"/>".to_vec()].concat();
+    let record = install(&APP, &machine_entry(&admin, Kind::Nsis), &world.file(&admin), &world.paths, &fake, None, &mut accept_all).unwrap();
+    assert_eq!(fake.elevated_runs.get(), 1, "the setup ran where Windows may prompt");
+    assert_eq!(record.kind, PackageKind::SetupExe);
+    remove(&APP, &record, &world.paths, &fake).unwrap();
+    assert_eq!(fake.elevated_runs.get(), 2, "the removal asks too");
+    assert!(load(&world.paths).is_empty());
+}
+
+#[test]
+fn a_declined_permission_prompt_ends_the_install_saying_so_exactly() {
+    use artcraft_launcher_core::protocol::PERMISSION_DECLINED;
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    fake.prompt_declined.set(true);
+    let bytes = nsis_bytes();
+    let refused = install(&APP, &machine_entry(&bytes, Kind::Nsis), &world.file(&bytes), &world.paths, &fake, None, &mut accept_all).unwrap_err();
+    assert_eq!(refused, PERMISSION_DECLINED);
+    assert!(load(&world.paths).is_empty(), "nothing was kept");
+    assert!(!world.folder().exists() || std::fs::read_dir(world.folder()).unwrap().next().is_none());
+}
+
+#[test]
+fn a_declined_permission_prompt_ends_the_removal_saying_so_exactly_and_keeps_the_record() {
+    use artcraft_launcher_core::protocol::PERMISSION_DECLINED;
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let bytes = nsis_bytes();
+    let record = install(&APP, &machine_entry(&bytes, Kind::Nsis), &world.file(&bytes), &world.paths, &fake, None, &mut accept_all).unwrap();
+    fake.prompt_declined.set(true);
+    let refused = remove(&APP, &record, &world.paths, &fake).unwrap_err();
+    assert_eq!(refused, PERMISSION_DECLINED);
+    assert!(load(&world.paths).contains_key(APP.id), "the copy is still there");
+    assert!(world.folder().join("Demo.exe").exists(), "nothing was touched");
+}
+
+#[test]
+fn a_setup_without_machine_scope_never_takes_the_route_that_may_prompt() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let record = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap();
+    remove(&APP, &record, &world.paths, &fake).unwrap();
+    assert_eq!(fake.elevated_runs.get(), 0);
 }
 
 #[test]
@@ -1812,7 +1887,7 @@ fn an_uninstaller_that_is_inside_the_folder_only_through_a_link_is_never_run() {
     assert!(resolved_inside(&link_folder, &link_folder.join("unins000.exe")).is_none());
     // running it is refused with the sentence, and nothing starts
     let fake = Fake::new(Mode::Good, &world);
-    let refused = uninstall_with(Kind::Nsis, &folder, &through_folder, None, &fake).unwrap_err();
+    let refused = uninstall_with(Kind::Nsis, &folder, &through_folder, None, false, &fake).unwrap_err();
     assert!(refused.contains("not a plain file inside"), "{refused}");
     assert_eq!(fake.ran(), 0);
 }

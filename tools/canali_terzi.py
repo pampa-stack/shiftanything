@@ -143,6 +143,29 @@ class _NoRedirect(HTTPRedirectHandler):
 GITHUB_CDN = frozenset({"release-assets.githubusercontent.com", "objects.githubusercontent.com"})
 
 
+def _version_tuple(text):
+    """La versione come numeri confrontabili, o None se non si legge."""
+    try:
+        return tuple(int(part) for part in str(text or "").split("."))
+    except ValueError:
+        return None
+
+
+def _is_behind(wanted, tagged):
+    """La versione del manifest e' piu' vecchia di quella della release.
+
+    Solo indietro: una versione piu' nuova della release non e' ancora
+    uscita dall'autore, e senza numeri non si confronta niente.
+    """
+    old, new = _version_tuple(wanted), _version_tuple(tagged)
+    if old is None or new is None:
+        return False
+    size = max(len(old), len(new))
+    old = old + (0,) * (size - len(old))
+    new = new + (0,) * (size - len(new))
+    return old < new
+
+
 def _hop_ok(url, card, initial_host):
     """Il salto rispetta la regola dell'autore, o e' la CDN di GitHub dopo github.com."""
     if not url.startswith("https://"):
@@ -325,10 +348,11 @@ def _arch_match(arch, system):
 def pick(files, source, system):
     """Il file del canale terzo per questo sistema, o None.
 
-    Su Windows solo l'installer x64 con un tipo installabile e un ambito da
-    utente (niente `machine`, niente burn/wix/msi); su Mac il file arm64, o
-    l'unico file quando il cask ne offre uno solo (universale). L'hash e la
-    versione restano quelli letti dal manifest: niente sostituzioni.
+    Su Windows solo l'installer x64 di un tipo installabile, anche con ambito
+    da macchina (il launcher lo dice prima e chiede il permesso a Windows);
+    burn/wix/msi restano fuori. Su Mac il file arm64, o l'unico file quando il
+    cask ne offre uno solo (universale). L'hash e la versione restano quelli
+    letti dal manifest: niente sostituzioni.
     """
     if SOURCES.get(source) != system:
         return None
@@ -340,11 +364,10 @@ def pick(files, source, system):
         kind = str(row.get("kind") or "").strip().lower()
         if kind in INSTALLER_OUT:
             continue
-        if str(row.get("scope") or "").strip().lower() == "machine":
-            continue
+        scope = str(row.get("scope") or "").strip().lower() or None
         record = file_record(source, row["url"], sha, row.get("size") or 0,
                              kind=row.get("kind"), version=row.get("version"),
-                             arch=row.get("arch"), scope=row.get("scope"))
+                             arch=row.get("arch"), scope=scope)
         candidates.append(record)
     if system == "windows/x64":
         for record in candidates:
@@ -406,9 +429,12 @@ def _file_version_matches(url, version):
 def _url_version_matches(url, version):
     """Ogni versione scritta nell'indirizzo deve essere quella del file.
 
-    Solo i pezzi che sono interamente una versione contano (`v2.13.2`, `20.5`):
-    `64bits` o `win-x64` non sono versioni. Un indirizzo senza versioni scritte
-    passa comunque qui (la versione del file resta legata alla release).
+    Da ogni pezzo del percorso si prendono tutte le sequenze
+    `numero.numero...`, come nel nome del file: se una qualsiasi e' diversa
+    dalla versione, niente Installa (`64bits` o `win-x64` non sono versioni
+    perche' senza punto; `release-1.2.3` invece ne porta una). Un indirizzo
+    senza versioni scritte passa comunque qui (la versione del file resta
+    legata alla release).
     """
     try:
         segments = unquote(urlparse(url).path).split("/")
@@ -418,10 +444,28 @@ def _url_version_matches(url, version):
     if not wanted:
         return False
     for segment in segments:
-        found = URL_VERSION.fullmatch(segment.strip())
-        if found and found.group(1) != wanted:
-            return False
+        for found in FILE_VERSION.finditer(segment):
+            if found.group(0) != wanted:
+                return False
     return True
+
+
+def _release_digest(release, name):
+    """L'hash che la release pubblica per il file `name`, o None.
+
+    Il digest e' quello che l'API di GitHub calcola sul file salvato
+    (`sha256:...`): quando la release lo pubblica, il manifest deve dire
+    lo stesso, come il launcher chiede a ogni installazione.
+    """
+    for asset in release.get("assets") or []:
+        if not isinstance(asset, dict) or asset.get("name") != name:
+            continue
+        digest = str(asset.get("digest") or "")
+        if digest.startswith("sha256:"):
+            digest = digest[len("sha256:"):]
+        if clean_sha(digest):
+            return digest.strip().lower()
+    return None
 
 
 def evaluate(card, stars, release, system, today, third, former=()):
@@ -429,11 +473,15 @@ def evaluate(card, stars, release, system, today, third, former=()):
 
     `third` e' `file_record(source, url, sha256)` con versione dal manifest.
     Rifiuta l'indirizzo fuori dall'autore, l'hash mancante, i formati e i tipi
-    fuori elenco, gli scope da macchina, il file di un'altra versione o
-    architettura e le voci "per nome". Il nome del file deve dire da solo
-    l'architettura giusta ed essere del componente della scheda (niente
-    rinomina da fuori) e ogni versione scritta nell'indirizzo deve essere
-    quella del file. Il resto e' dello standard, riusato.
+    fuori elenco, il file di un'altra versione o architettura e le voci "per
+    nome". Un manifest indietro rispetto alla release passa con la sua
+    versione, il suo hash e il suo indirizzo; uno avanti (una versione che
+    l'autore non ha ancora pubblicato) no. L'ambito da macchina passa ma resta
+    scritto nell'esito: il launcher lo dice prima e chiede il permesso a
+    Windows. Il nome del file deve dire da solo l'architettura giusta ed essere
+    del componente della scheda (niente rinomina da fuori) e ogni versione
+    scritta nell'indirizzo deve essere quella del file. Il resto e' dello
+    standard, riusato.
     """
     def no(why, **extra):
         return {"passes": False, "why": why, **extra}
@@ -444,8 +492,7 @@ def evaluate(card, stars, release, system, today, third, former=()):
         return no("canale terzo di un altro sistema")
     if str(third.get("kind") or "").strip().lower() in INSTALLER_OUT:
         return no("il launcher non installa questo tipo di installer da canale terzo")
-    if str(third.get("scope") or "").strip().lower() == "machine":
-        return no("il launcher installa solo per l'utente, non per la macchina")
+    scope = str(third.get("scope") or "").strip().lower() or None
     if not url_inside_author(third["url"], card):
         return no("indirizzo fuori dal repository o dal dominio esatto dell'autore")
     if system == "windows/x64" and not _arch_match(third.get("arch"), system):
@@ -462,12 +509,12 @@ def evaluate(card, stars, release, system, today, third, former=()):
     if not re.fullmatch(r"[vV]?\d+(?:\.\d+){1,3}", str(tag)):
         return no("tag che il launcher non legge come versione")
     wanted, tagged = _numeric_core(third["version"]), _numeric_core(tag)
-    if not wanted or not tagged or wanted != tagged:
+    if not wanted or not tagged or (wanted != tagged and not _is_behind(wanted, tagged)):
         return no("il file del canale terzo non è della versione della release")
-    if not _url_version_matches(third["url"], third["version"]):
-        return no("il tag nell'indirizzo non è della versione del file")
     if not _file_version_matches(third["url"], third["version"]):
         return no("il nome del file nomina un'altra versione")
+    if not _url_version_matches(third["url"], third["version"]):
+        return no("il tag nell'indirizzo non è della versione del file")
     raw = third["url"].rsplit("/", 1)[-1].split("?", 1)[0].split("#", 1)[0]
     try:
         name = unquote(raw)
@@ -475,6 +522,9 @@ def evaluate(card, stars, release, system, today, third, former=()):
         return no("nome del file illeggibile")
     if "%" in name or not name or "/" in name:
         return no("nome del file illeggibile o con sequenze di escape")
+    published = _release_digest(release, name)
+    if published is not None and published != clean_sha(third["sha256"]):
+        return no("l'hash del canale terzo non coincide con quello pubblicato per questo file")
     suffix = standard.suffix_of(name, system)
     if suffix not in (THIRD_SUFFIXES.get(system) or ()):
         return no(f"il launcher non installa un pacchetto {suffix or 'sconosciuto'} da canale terzo")
@@ -496,6 +546,10 @@ def evaluate(card, stars, release, system, today, third, former=()):
         return no("lunghezza del file sconosciuta")
     kind = THIRD_KINDS[".zip-windows" if suffix == ".zip" and system == "windows/x64"
                        else ".zip-mac" if suffix == ".zip" else suffix]
-    return {"passes": True, "why": "", "tag": tag, "asset": name, "suffix": suffix, "sha256": clean_sha(third["sha256"]),
-            "bytes": third.get("size") or 0, "url": third["url"], "source": third["source"],
-            "release_date": (release.get("published_at") or "")[:10]}
+    row = {"passes": True, "why": "", "tag": tag, "asset": name, "suffix": suffix, "sha256": clean_sha(third["sha256"]),
+           "bytes": third.get("size") or 0, "url": third["url"], "source": third["source"],
+           "file_version": str(third["version"]).strip(),
+           "release_date": (release.get("published_at") or "")[:10]}
+    if scope is not None:
+        row["scope"] = scope
+    return row

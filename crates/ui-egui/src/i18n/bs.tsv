@@ -715,3 +715,5 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Pokretač nije mogao sačuvati zapis o onome što je ostalo ({e}).
 	Start without a window	Pokreni bez prozora
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Radi bez prozora, samo na ovom računaru ({address}) i zaustavlja se kada zatvorite launcher.
+	Windows will ask for administrator permission to install {name}.	Windows will ask for administrator permission to install {name}.
+	Removing {name} will ask Windows for administrator permission too.	Removing {name} will ask Windows for administrator permission too.

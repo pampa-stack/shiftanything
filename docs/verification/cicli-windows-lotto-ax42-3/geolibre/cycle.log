@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install v3.10.1
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\geolibre-v3.10.1.json
+OFFICIAL https://github.com/opengeos/GeoLibre/releases/download/v3.10.1/GeoLibre.Desktop_3.10.1_x64_en-US.msi bytes=49394719 sha256=c26fd300fc31ad097f20b7c7f8e887fd8d56df3a370d2b550a255f9b408efea5
+PINNED v3.10.1 from GitHub
+AFTER version=3.10.1 source=Msi location=C:\Program Files\GeoLibre Desktop\geolibre-desktop.exe package={F529155D-D72E-4228-8ED9-28D7CA0A210E}
+VERIFIED GeoLibre.Desktop_3.10.1_x64_en-US.msi v3.10.1 bytes=49394719 sha256=c26fd300fc31ad097f20b7c7f8e887fd8d56df3a370d2b550a255f9b408efea5
+PASS install 11.4s: GeoLibre installed: 3.10.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\geolibre.txt
+### launch
+BEFORE version=3.10.1 source=Msi location=C:\Program Files\GeoLibre Desktop\geolibre-desktop.exe package={F529155D-D72E-4228-8ED9-28D7CA0A210E}
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+### open old
+
+Name                Id MainWindowTitle  FileVersion Path                                                  
+----                -- ---------------  ----------- ----                                                  
+geolibre-desktop 13592 GeoLibre Desktop 3.10.1      C:\Program Files\GeoLibre Desktop\geolibre-desktop.exe
+
+
+
+### window
+WINDOW 7 0 1289 813 GeoLibre Desktop
+### close
+
+Name                Id MainWindowTitle  FileVersion Path                                                  
+----                -- ---------------  ----------- ----                                                  
+geolibre-desktop 13592 GeoLibre Desktop 3.10.1      C:\Program Files\GeoLibre Desktop\geolibre-desktop.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update v3.11.0
+BEFORE version=3.10.1 source=Msi location=C:\Program Files\GeoLibre Desktop\geolibre-desktop.exe package={F529155D-D72E-4228-8ED9-28D7CA0A210E}
+RELEASE_JSON C:\sq\wax\releases\geolibre-v3.11.0.json
+OFFICIAL https://github.com/opengeos/GeoLibre/releases/download/v3.11.0/GeoLibre.Desktop_3.11.0_x64_en-US.msi bytes=49660692 sha256=a00f66c3c1250eec7db67cfc0dbf189ace5b79ba217b21cd6133133e61f209b4
+AFTER version=3.11.0 source=Msi location=C:\Program Files\GeoLibre Desktop\geolibre-desktop.exe package={875EECF1-18BF-4F04-BBD7-6E3CC687375A}
+VERIFIED GeoLibre.Desktop_3.11.0_x64_en-US.msi v3.11.0 bytes=49660692 sha256=a00f66c3c1250eec7db67cfc0dbf189ace5b79ba217b21cd6133133e61f209b4
+PASS update 12.9s: GeoLibre updated to 3.11.0
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\GeoLibre Desktop\geolibre-desktop.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=3.11.0 source=Msi location=C:\Program Files\GeoLibre Desktop\geolibre-desktop.exe package={875EECF1-18BF-4F04-BBD7-6E3CC687375A}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name                Id MainWindowTitle  FileVersion Path                                                  
+----                -- ---------------  ----------- ----                                                  
+geolibre-desktop 14056 GeoLibre Desktop 3.11.0      C:\Program Files\GeoLibre Desktop\geolibre-desktop.exe
+
+
+
+### window
+WINDOW 7 0 1289 813 GeoLibre Desktop
+### close
+
+Name                Id MainWindowTitle  FileVersion Path                                                  
+----                -- ---------------  ----------- ----                                                  
+geolibre-desktop 14056 GeoLibre Desktop 3.11.0      C:\Program Files\GeoLibre Desktop\geolibre-desktop.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=3.11.0 source=Msi location=C:\Program Files\GeoLibre Desktop\geolibre-desktop.exe package={875EECF1-18BF-4F04-BBD7-6E3CC687375A}
+AFTER none
+PASS uninstall 6.1s: GeoLibre was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\geolibre.txt
+EXE_PRESENT C:\Program Files\GeoLibre Desktop\geolibre-desktop.exe = False
+FOLDER_LEFT C:\Program Files\GeoLibre Desktop = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

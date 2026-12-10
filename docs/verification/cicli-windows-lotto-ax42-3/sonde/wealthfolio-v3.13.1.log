@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE Wealthfolio_3.13.1_x64_en-US.msi bytes=65777664 sha256=cb836f2c9fe79bff8d9ee14cf78734038b5cdeaf3f2a4082edf03dd2bb444702
+PROP UpgradeCode={B27B3A55-E2E8-5B95-81FF-5672CA6949CF}
+PROP ALLUSERS=1
+PROP Manufacturer=(persona fisica, omesso)
+PROP ProductCode={BD38949E-8E75-4B65-99CA-DE37CADE83DF}
+PROP ProductName=Wealthfolio
+PROP ProductVersion=3.13.1
+MSIEXEC_INSTALL_EXIT=0
+REG {BD38949E-8E75-4B65-99CA-DE37CADE83DF} | DisplayName=Wealthfolio | Publisher=(persona fisica, omesso) | DisplayVersion=3.13.1 | InstallLocation=C:\Program Files\Wealthfolio\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Wealthfolio
+EXE Wealthfolio.exe FileVersion=3.13.1 Signed=Valid
+LNK Wealthfolio.lnk -> C:\Program Files\Wealthfolio\Wealthfolio.exe
+LNK Wealthfolio.lnk -> C:\Program Files\Wealthfolio\Wealthfolio.exe
+MSIEXEC_REMOVE {BD38949E-8E75-4B65-99CA-DE37CADE83DF} EXIT=0
+LEFT 0 uninstall records

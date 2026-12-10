@@ -12,6 +12,9 @@ assoluto sotto la cache del launcher, niente `..`, niente junction sugli
 antenati); le junction non si seguono mai e una cartella che ne contiene una
 resta intatta (la prova toglie le sue per percorso esatto, con `rmdir`). Niente
 lucchetti né codice per altro: tolto ciò che non serviva più.
+
+Punta provata: codice `ced0dd29`, script `a51c2016`, binario build 10
+(`built-from-10-generic.txt`, SHA-256 `ce8aabc8…fc1c47fa0e`).
 Binario `verify_windows_generic` costruito su AX42
 (`cargo build --release --example verify_windows_generic
 --target x86_64-pc-windows-gnu`, `CARGO_TARGET_DIR` nel worktree, dentro
@@ -31,8 +34,9 @@ NSIS), nessun pacchetto reale, nessuna GUI.
 ## Esito
 
 Staging contato: `C:\Users\W7Std\AppData\Local\ShiftAnything\staging`,
-cartelle `generic-*` prima e dopo ogni esito ([log/staging-504-7.log](log/staging-504-7.log);
-[log/staging-504-6.log](log/staging-504-6.log) e [log/staging-504-5.log](log/staging-504-5.log) le punte precedenti).
+cartelle `generic-*` prima e dopo ogni esito ([log/staging-504-10.log](log/staging-504-10.log);
+[log/staging-504-7.log](log/staging-504-7.log), [log/staging-504-6.log](log/staging-504-6.log)
+e [log/staging-504-5.log](log/staging-504-5.log) le punte precedenti).
 
 | Caso | Esito | Staging dopo |
 |---|---|---|
@@ -40,11 +44,12 @@ cartelle `generic-*` prima e dopo ogni esito ([log/staging-504-7.log](log/stagin
 | 1 installa (setup NSIS onesto) | INSTALLATO (throw se resta una mia) | mie 0 |
 | 2 installa di nuovo | RIFIUTATO (`already installed`, throw se resta una mia) | mie 0 |
 | 3 rimuovi | RIMOSSO, cartella e record tolti (throw se resta una mia) | mie 0 |
-| 3.5 avanzo vero backdatato di 2 giorni + junction `generic-junction` in staging (destinazione backdatata) | sweep: avanzo tolto (throw se resta), junction saltata intera senza seguirla (throw se tolta o se la destinazione è toccata); la prova la toglie poi per percorso esatto con `rmdir` | mie 0, destinazione intatta |
+| 3.5 avanzo vero backdatato di 2 giorni + junction `generic-junction` in staging (destinazione backdatata) | sweep `before=3 after=2`: avanzo tolto (throw se resta), junction saltata intera senza seguirla (throw se tolta o se la destinazione è toccata); la prova la toglie poi per percorso esatto con `rmdir` | mie 0, destinazione intatta |
 | 4 zip con due programmi in radice | RIFIUTATO dopo il controllo (`does not have one program at its root`, throw se resta una mia) | mie 0 |
-| 5 setup che lascia un'app aperta (`--stay 200`, gira dall'immagine in staging) | INSTALLATO; cartella viva lasciata dal proprietario (throw se manca: a fine setup non si toglie nulla mentre è vivo); sweep da fresca: intatta; backdatata di 2 giorni mentre gira: intatta (regola in-uso, throw se la toglie); dopo lo stop con la junction dentro: intatta (regola reparse, throw se la toglie o tocca); tolta la junction e ribackdatata: via al primo sweep (throw se resta) | 1 mentre gira o con junction, **0 dopo** |
+| 5 setup che lascia un'app aperta (`--stay 200`, gira dall'immagine in staging) | INSTALLATO; cartella viva lasciata dal proprietario (throw se manca: a fine setup non si toglie nulla mentre è vivo); sweep da fresca: intatta; backdatata di 2 giorni mentre gira: intatta (regola in-uso, throw se la toglie); dopo lo stop con la junction dentro: intatta (regola reparse, throw se la toglie o tocca); tolta la junction e ribackdatata: via al primo sweep (`before=2 after=1`, throw se resta) | 1 mentre gira o con junction, **0 dopo** |
 
-Pulizia finale ([log/staging-504-remove6.log](log/staging-504-remove6.log)):
+Pulizia finale ([log/staging-504-remove10.log](log/staging-504-remove10.log),
+controllo in sola lettura [log/staging-504-check10.log](log/staging-504-check10.log)):
 `remove` RIMOSSO, cartella e record tolti; resta solo la cartella straniera
 viva (`portmaster`, di un altro lavoro: non si tocca). La VM resta senza
 residui della prova.
@@ -59,6 +64,11 @@ residui della prova.
   non basta, il `share_mode(0)` negato tiene la cartella.
 - Il caso 5 dopo lo stop con la junction dentro prova la regola 3 dal vivo:
   cartella vecchia e file liberi, ma il reparse point la tiene intera.
+- La junction in cima allo staging (caso 3.5) non è una cartella vera e lo
+  sweep la salta per disegno (`staging_target` scarta le voci non reali): il
+  primo giro di prova se l'aspettava tolta ed è fallito con `JUNCTION_STRANDED`
+  a destinazione intatta, il che prova il rilevamento; la prova la toglie poi
+  per percorso esatto.
 - Le cartelle straniere vive (`portmaster`, `cloudcompare`) non sono mai state
   toccate dagli sweep: la prova conviveva con un altro lavoro nello stesso staging.
 - `log/staging-504-cleanup.log` è un tentativo di pulizia malformato (quoting

@@ -89,13 +89,26 @@ nessun superstite della prova (resta solo il noto 2612 di un altro lotto).
 La mezz'ora in un solo job non passa da questo relay: valgono i giri a tempo
 ridotto (stessa strada, solo il limite cambia).
 
-Interruzione registrata, senza ripetere la prova identica: il tetto di 600 s
-sta nel runner guest (il testo `TIMEOUT ... did not finish in 600 s` è scritto
-dal guest; nel relay host non c'è opzione di durata: `vmjob.sh` regola solo
-l'attesa host). Input richiesto per la mezz'ora vera: uno slot di job oltre i
-1800 s con supervisione e cleanup (decisione della regia, modifica al runner di
-chi lo gestisce) oppure una macchina idonea alternativa; niente da cambiare da
-questa parte (runner, bot, policy e contenimento intoccati).
+Interruzione registrata, senza ripetere la prova identica. Rettifica
+dell'enunciato precedente: l'opzione di durata esiste ed è documentata nei
+sorgenti versionati (`# runner-timeout-secs:` in prima riga dello script
+sottomesso: 1500 nei job canali-terzi, 60-900 nel ponte-497). Il job
+`w7-512-1796917010`, reso da `caso-512-real.ps1`, NON aveva la direttiva (prime
+8 righe: solo commenti): è scattato il default di 600 s, come prova il
+[log/caso-512-6.log](log/caso-512-6.log). La ricevuta conclusiva è quel log
+più i job versionati con la direttiva; sul runner installato non risulta
+(localmente) altra ricevuta e verificarlo è fuori portata (niente contatti).
+
+Richiesta da 2100 s preparata SOLO nei file, non inviata:
+`caso-512-real.ps1` ora apre con `# runner-timeout-secs: 2100` (1800 s + 5 s
+di grazia + margini); identità driver (`BUILT-FROM`/`.built-from` + SHA),
+cleanup dei file relay e attesa host (2700×3 s in `run-512-real.sh`, timeout
+guest 2000 s nel caso A) erano e restano adeguati.
+
+Autorizzazione della regia ancora richiesta: inviare il job da 2100 s, e
+confermare che il runner installato onori valori oltre i 600 s (1500 è
+precedente versionato, 2100 no). Niente da cambiare da questa parte (runner,
+bot, policy e contenimento intoccati).
 
 Cosa è davvero provato: la lista PID e i nomi dal vivo (`MID ... ACT=true`);
 la fine del job intera porta via tutto (0 superstiti, anche con 65 processi e

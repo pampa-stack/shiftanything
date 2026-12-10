@@ -1,3 +1,4 @@
+# runner-timeout-secs: 2100
 # Real-timing proof of #512 in the disposable VM A: the hung case with the true
 # half-hour limit (1800 s), same driver and job code as the reduced runs.
 # Case A (w7hung-real.cmd: heavy children longer than the half hour, then hangs):

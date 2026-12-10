@@ -33,6 +33,30 @@
       "tag": "v0.3.0"
     },
     {
+      "id": "anicraft",
+      "kind": "Msi",
+      "name": "anicraft-0.2.1-windows-x64.msi",
+      "platform": "windows",
+      "size": 15982592,
+      "tag": "v0.2.1"
+    },
+    {
+      "id": "anicraft",
+      "kind": "Msi",
+      "name": "anicraft-0.3.0-windows-x64.msi",
+      "platform": "windows",
+      "size": 29470720,
+      "tag": "v0.3.0"
+    },
+    {
+      "id": "anki",
+      "kind": "Msi",
+      "name": "anki-26.09.4-win-x64.msi",
+      "platform": "windows",
+      "size": 201621504,
+      "tag": "26.09.4"
+    },
+    {
       "id": "anythingllm",
       "kind": "AppImage",
       "name": "AnythingLLMDesktop.AppImage",
@@ -47,6 +71,14 @@
       "platform": "linux",
       "size": 951055817,
       "tag": "v1.20.0"
+    },
+    {
+      "id": "atomic-chat",
+      "kind": "Msi",
+      "name": "Atomic.Chat_2.5.2_x64_en-US.msi",
+      "platform": "windows",
+      "size": 257912832,
+      "tag": "v2.5.2"
     },
     {
       "id": "beekeeper-studio",
@@ -65,6 +97,14 @@
       "tag": "v6.3.5"
     },
     {
+      "id": "beekeeper-studio",
+      "kind": "Msi",
+      "name": "Beekeeper-Studio-6.3.3.msi",
+      "platform": "windows",
+      "size": 294379520,
+      "tag": "v6.3.3"
+    },
+    {
       "id": "blinko",
       "kind": "AppImage",
       "name": "Blinko_1.8.8_amd64.AppImage",
@@ -79,6 +119,22 @@
       "platform": "linux",
       "size": 101377216,
       "tag": "1.8.9"
+    },
+    {
+      "id": "blinko",
+      "kind": "Msi",
+      "name": "Blinko_1.8.9_x64_en-US.msi",
+      "platform": "windows",
+      "size": 13418496,
+      "tag": "1.8.9"
+    },
+    {
+      "id": "bruno",
+      "kind": "Msi",
+      "name": "bruno_4.4.0_x64_win.msi",
+      "platform": "windows",
+      "size": 157818880,
+      "tag": "v4.4.0"
     },
     {
       "id": "cadcraft",
@@ -113,6 +169,14 @@
       "tag": "v0.21.0"
     },
     {
+      "id": "cadcraft",
+      "kind": "Msi",
+      "name": "cadcraft-0.20.1-windows-x64.msi",
+      "platform": "windows",
+      "size": 59478016,
+      "tag": "v0.20.1"
+    },
+    {
       "id": "capptivo",
       "kind": "AppImage",
       "name": "Capptivo_1.0.3_amd64.AppImage",
@@ -126,6 +190,14 @@
       "name": "Capptivo_1.0.4_amd64.AppImage",
       "platform": "linux",
       "size": 169228792,
+      "tag": "v1.0.4"
+    },
+    {
+      "id": "capptivo",
+      "kind": "Msi",
+      "name": "Capptivo_1.0.4_x64_en-US.msi",
+      "platform": "windows",
+      "size": 82460672,
       "tag": "v1.0.4"
     },
     {
@@ -177,6 +249,14 @@
       "tag": "v1.9.1"
     },
     {
+      "id": "clypra",
+      "kind": "Msi",
+      "name": "Clypra_1.7.4_x64_en-US.msi",
+      "platform": "windows",
+      "size": 95567872,
+      "tag": "v1.7.4"
+    },
+    {
       "id": "codenomad",
       "kind": "AppImage",
       "name": "CodeNomad-Tauri-linux-x64-1.1.0.AppImage",
@@ -209,6 +289,22 @@
       "tag": "v0.6.1"
     },
     {
+      "id": "craft-anything",
+      "kind": "Msi",
+      "name": "craft-anything-0.6.1-windows-x64.msi",
+      "platform": "windows",
+      "size": 58265600,
+      "tag": "v0.6.1"
+    },
+    {
+      "id": "cryptomator",
+      "kind": "Msi",
+      "name": "Cryptomator-1.19.7-x64.msi",
+      "platform": "windows",
+      "size": 53231616,
+      "tag": "1.19.7"
+    },
+    {
       "id": "dashbeam",
       "kind": "AppImage",
       "name": "DashBeam_0.7.2_amd64.AppImage",
@@ -223,6 +319,22 @@
       "platform": "linux",
       "size": 97417720,
       "tag": "v0.7.3"
+    },
+    {
+      "id": "dashbeam",
+      "kind": "Msi",
+      "name": "DashBeam_0.7.2_x64_en-US.msi",
+      "platform": "windows",
+      "size": 15388672,
+      "tag": "v0.7.2"
+    },
+    {
+      "id": "db-browser-for-sqlite",
+      "kind": "Msi",
+      "name": "DB.Browser.for.SQLite-v3.13.1-win64.msi",
+      "platform": "windows",
+      "size": 19857408,
+      "tag": "v3.13.1"
     },
     {
       "id": "deckcraft",
@@ -255,6 +367,14 @@
       "platform": "macos",
       "size": 124264814,
       "tag": "v0.20.0"
+    },
+    {
+      "id": "deckcraft",
+      "kind": "Msi",
+      "name": "deckcraft-0.19.1-windows-x64.msi",
+      "platform": "windows",
+      "size": 84463616,
+      "tag": "v0.19.1"
     },
     {
       "id": "deepchat",
@@ -305,6 +425,14 @@
       "tag": "v0.22.0"
     },
     {
+      "id": "designcraft",
+      "kind": "Msi",
+      "name": "designcraft-0.21.1-windows-x64.msi",
+      "platform": "windows",
+      "size": 108253184,
+      "tag": "v0.21.1"
+    },
+    {
       "id": "doop",
       "kind": "AppImage",
       "name": "doop_0.15.1_amd64.AppImage",
@@ -319,6 +447,30 @@
       "platform": "linux",
       "size": 84302328,
       "tag": "desktop-v0.15.2"
+    },
+    {
+      "id": "drawio",
+      "kind": "Msi",
+      "name": "draw.io-32.7.4.msi",
+      "platform": "windows",
+      "size": 150347776,
+      "tag": "v32.7.4"
+    },
+    {
+      "id": "drawpile",
+      "kind": "Msi",
+      "name": "Drawpile-2.3.1-x86_64.msi",
+      "platform": "windows",
+      "size": 25268224,
+      "tag": "2.3.1"
+    },
+    {
+      "id": "duplicati",
+      "kind": "Msi",
+      "name": "duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.msi",
+      "platform": "windows",
+      "size": 110167552,
+      "tag": "v2.4.1.1_stable_2026-11-25"
     },
     {
       "id": "effectcraft",
@@ -351,6 +503,22 @@
       "platform": "macos",
       "size": 102578691,
       "tag": "v0.26.0"
+    },
+    {
+      "id": "effectcraft",
+      "kind": "Msi",
+      "name": "effectcraft-0.25.1-windows-x64.msi",
+      "platform": "windows",
+      "size": 70451200,
+      "tag": "v0.25.1"
+    },
+    {
+      "id": "epicenter-whispering",
+      "kind": "Msi",
+      "name": "Whispering_7.11.0_x64_en-US.msi",
+      "platform": "windows",
+      "size": 23764992,
+      "tag": "v7.11.0"
     },
     {
       "id": "esearch",
@@ -401,6 +569,14 @@
       "tag": "v0.18.1"
     },
     {
+      "id": "figcraft",
+      "kind": "Msi",
+      "name": "figcraft-0.18.1-windows-x64.msi",
+      "platform": "windows",
+      "size": 81408000,
+      "tag": "v0.18.1"
+    },
+    {
       "id": "filmcraft",
       "kind": "AppImage",
       "name": "filmcraft-0.20.1-linux-x86_64.AppImage",
@@ -415,6 +591,22 @@
       "platform": "linux",
       "size": 114694648,
       "tag": "v0.21.0"
+    },
+    {
+      "id": "filmcraft",
+      "kind": "Msi",
+      "name": "filmcraft-0.20.1-windows-x64.msi",
+      "platform": "windows",
+      "size": 93388800,
+      "tag": "v0.20.1"
+    },
+    {
+      "id": "flameshot",
+      "kind": "Msi",
+      "name": "Flameshot-15.0.0-win64.msi",
+      "platform": "windows",
+      "size": 19062784,
+      "tag": "v15.0.0"
     },
     {
       "id": "frpc-desktop",
@@ -433,6 +625,22 @@
       "tag": "v2.0.3"
     },
     {
+      "id": "frpc-desktop",
+      "kind": "Msi",
+      "name": "Frpc-Desktop_2.0.3_x64_en-US.msi",
+      "platform": "windows",
+      "size": 7000064,
+      "tag": "v2.0.3"
+    },
+    {
+      "id": "game-save-manager",
+      "kind": "Msi",
+      "name": "RGSM_1.8.0_x64_en-US.msi",
+      "platform": "windows",
+      "size": 12746752,
+      "tag": "v1.8.0"
+    },
+    {
       "id": "ganttproject",
       "kind": "AppImage",
       "name": "ganttproject-3.3.3330.AppImage",
@@ -447,6 +655,14 @@
       "platform": "linux",
       "size": 170699256,
       "tag": "ganttproject-3.4.3400"
+    },
+    {
+      "id": "gmpublisher",
+      "kind": "Msi",
+      "name": "gmpublisher_3.0.0_x64_en-US.msi",
+      "platform": "windows",
+      "size": 6795264,
+      "tag": "3.0.0"
     },
     {
       "id": "gridcraft",
@@ -465,6 +681,30 @@
       "tag": "v0.20.0"
     },
     {
+      "id": "gridcraft",
+      "kind": "Msi",
+      "name": "gridcraft-0.19.1-windows-x64.msi",
+      "platform": "windows",
+      "size": 41926656,
+      "tag": "v0.19.1"
+    },
+    {
+      "id": "gridcraft",
+      "kind": "Msi",
+      "name": "gridcraft-0.20.0-windows-x64.msi",
+      "platform": "windows",
+      "size": 50204672,
+      "tag": "v0.20.0"
+    },
+    {
+      "id": "handy",
+      "kind": "Msi",
+      "name": "Handy_0.10.2_x64_en-US.msi",
+      "platform": "windows",
+      "size": 32935936,
+      "tag": "v0.10.2"
+    },
+    {
       "id": "hula",
       "kind": "Deb",
       "name": "HuLa_3.0.8_amd64.deb",
@@ -481,6 +721,22 @@
       "tag": "v3.0.9"
     },
     {
+      "id": "hula",
+      "kind": "Msi",
+      "name": "HuLa_3.0.9_x64_zh-CN.msi",
+      "platform": "windows",
+      "size": 35225600,
+      "tag": "v3.0.9"
+    },
+    {
+      "id": "keepassxc",
+      "kind": "Msi",
+      "name": "KeePassXC-2.8.0-x64.msi",
+      "platform": "windows",
+      "size": 69419008,
+      "tag": "2.8.0"
+    },
+    {
       "id": "kensaku",
       "kind": "AppImage",
       "name": "kensaku_1.0.19_amd64.AppImage",
@@ -494,6 +750,14 @@
       "name": "kensaku_1.0.20_amd64.AppImage",
       "platform": "linux",
       "size": 103856632,
+      "tag": "v1.0.20"
+    },
+    {
+      "id": "kensaku",
+      "kind": "Msi",
+      "name": "kensaku_1.0.20_x64_en-US.msi",
+      "platform": "windows",
+      "size": 22020096,
       "tag": "v1.0.20"
     },
     {
@@ -529,6 +793,22 @@
       "tag": "0.117.0"
     },
     {
+      "id": "koharu",
+      "kind": "Msi",
+      "name": "koharu_0.102.2_x64_en-US.msi",
+      "platform": "windows",
+      "size": 240676864,
+      "tag": "0.102.2"
+    },
+    {
+      "id": "ksnip",
+      "kind": "Msi",
+      "name": "ksnip-1.10.1.msi",
+      "platform": "windows",
+      "size": 15753216,
+      "tag": "v1.10.1"
+    },
+    {
       "id": "lap",
       "kind": "AppImage",
       "name": "Lap_0.4.0_amd64.AppImage",
@@ -542,6 +822,14 @@
       "name": "Lap_0.4.1_amd64.AppImage",
       "platform": "linux",
       "size": 288700920,
+      "tag": "v0.4.1"
+    },
+    {
+      "id": "lap",
+      "kind": "Msi",
+      "name": "Lap_0.4.1_x64_en-US.msi",
+      "platform": "windows",
+      "size": 238100480,
       "tag": "v0.4.1"
     },
     {
@@ -561,6 +849,38 @@
       "tag": "v0.22.0"
     },
     {
+      "id": "lightcraft",
+      "kind": "Msi",
+      "name": "lightcraft-0.21.1-windows-x64.msi",
+      "platform": "windows",
+      "size": 99999744,
+      "tag": "v0.21.1"
+    },
+    {
+      "id": "lightcraft",
+      "kind": "Msi",
+      "name": "lightcraft-0.22.0-windows-x64.msi",
+      "platform": "windows",
+      "size": 108363776,
+      "tag": "v0.22.0"
+    },
+    {
+      "id": "linux-command-library",
+      "kind": "Msi",
+      "name": "LinuxCommandLibrary-4.9.2-windows.msi",
+      "platform": "windows",
+      "size": 66424512,
+      "tag": "v4.9.2"
+    },
+    {
+      "id": "logseq",
+      "kind": "Msi",
+      "name": "Logseq-win-x64-0.10.15.msi",
+      "platform": "windows",
+      "size": 237090540,
+      "tag": "0.10.15"
+    },
+    {
       "id": "lrcget",
       "kind": "AppImage",
       "name": "lrcget_2.2.1_amd64.AppImage",
@@ -574,6 +894,14 @@
       "name": "lrcget_2.2.2_amd64.AppImage",
       "platform": "linux",
       "size": 148130296,
+      "tag": "2.2.2"
+    },
+    {
+      "id": "lrcget",
+      "kind": "Msi",
+      "name": "LRCGET_2.2.2_x64_en-US.msi",
+      "platform": "windows",
+      "size": 80347136,
       "tag": "2.2.2"
     },
     {
@@ -593,6 +921,22 @@
       "tag": "v0.15.0"
     },
     {
+      "id": "mailcraft",
+      "kind": "Msi",
+      "name": "mailcraft-0.16.0-windows-x64.msi",
+      "platform": "windows",
+      "size": 32894976,
+      "tag": "v0.16.0"
+    },
+    {
+      "id": "markeron",
+      "kind": "Msi",
+      "name": "MarkerOn_2.35.5_x64_zh-CN.msi",
+      "platform": "windows",
+      "size": 4747264,
+      "tag": "v2.35.5"
+    },
+    {
       "id": "mattermost",
       "kind": "Deb",
       "name": "mattermost-desktop_6.4.0-1_amd64.deb",
@@ -607,6 +951,22 @@
       "platform": "linux",
       "size": 107154220,
       "tag": "v6.4.1"
+    },
+    {
+      "id": "mattermost",
+      "kind": "Msi",
+      "name": "mattermost-desktop-6.4.0-win-x64.msi",
+      "platform": "windows",
+      "size": 132722688,
+      "tag": "v6.4.0"
+    },
+    {
+      "id": "meetily",
+      "kind": "Msi",
+      "name": "meetily_0.5.0_x64_en-US.msi",
+      "platform": "windows",
+      "size": 68816896,
+      "tag": "v0.5.0"
     },
     {
       "id": "mimi",
@@ -625,6 +985,86 @@
       "tag": "v1.7.16"
     },
     {
+      "id": "mimi",
+      "kind": "Msi",
+      "name": "mimi_1.7.11_x64_en-US.msi",
+      "platform": "windows",
+      "size": 5459968,
+      "tag": "v1.7.11"
+    },
+    {
+      "id": "mouzi",
+      "kind": "Msi",
+      "name": "Mouzi_0.2.1_x64_en-US.msi",
+      "platform": "windows",
+      "size": 6848512,
+      "tag": "v0.2.1"
+    },
+    {
+      "id": "musescore",
+      "kind": "Msi",
+      "name": "MuseScore-Studio-4.7.7.261109195-x86_64.msi",
+      "platform": "windows",
+      "size": 135069696,
+      "tag": "v4.7.7"
+    },
+    {
+      "id": "naps2",
+      "kind": "Msi",
+      "name": "naps2-8.6.1-win-x64.msi",
+      "platform": "windows",
+      "size": 53944320,
+      "tag": "v8.6.1"
+    },
+    {
+      "id": "neovide",
+      "kind": "Msi",
+      "name": "neovide.msi",
+      "platform": "windows",
+      "size": 13066240,
+      "tag": "0.17.5"
+    },
+    {
+      "id": "nextcloud-desktop",
+      "kind": "Msi",
+      "name": "Nextcloud-35.0.5-x64.msi",
+      "platform": "windows",
+      "size": 62865408,
+      "tag": "v35.0.5"
+    },
+    {
+      "id": "nomacs",
+      "kind": "Msi",
+      "name": "nomacs-setup-x64.msi",
+      "platform": "windows",
+      "size": 48074752,
+      "tag": "3.22.5"
+    },
+    {
+      "id": "normcap",
+      "kind": "Msi",
+      "name": "NormCap-0.6.0-x86_64-Windows.msi",
+      "platform": "windows",
+      "size": 118881634,
+      "tag": "v0.6.0"
+    },
+    {
+      "id": "onionshare",
+      "kind": "Msi",
+      "name": "OnionShare-win64-2.7.3.msi",
+      "platform": "windows",
+      "size": 146554880,
+      "tag": "v2.7.3"
+    },
+    {
+      "id": "open-dronelog",
+      "kind": "Msi",
+      "name": "Open.DroneLog_3.4.0_x64_en-US.msi",
+      "platform": "windows",
+      "size": 17829888,
+      "tag": "3.4.0"
+    },
+    {
       "id": "opendeck",
       "kind": "Deb",
       "name": "opendeck_2.14.2_amd64.deb",
@@ -639,6 +1079,30 @@
       "platform": "linux",
       "size": 39526008,
       "tag": "v2.14.3"
+    },
+    {
+      "id": "opendeck",
+      "kind": "Msi",
+      "name": "OpenDeck_2.14.3_x64_en-US.msi",
+      "platform": "windows",
+      "size": 34390016,
+      "tag": "v2.14.3"
+    },
+    {
+      "id": "pdf4qt",
+      "kind": "Msi",
+      "name": "JakubMelka.PDF4QT_1.7.1.0.msi",
+      "platform": "windows",
+      "size": 54390784,
+      "tag": "v1.7.1.0"
+    },
+    {
+      "id": "pdfarranger",
+      "kind": "Msi",
+      "name": "pdfarranger-1.14.0-windows-installer.msi",
+      "platform": "windows",
+      "size": 63311360,
+      "tag": "1.14.0"
     },
     {
       "id": "pdfcraft",
@@ -673,6 +1137,14 @@
       "tag": "v0.22.0"
     },
     {
+      "id": "pdfcraft",
+      "kind": "Msi",
+      "name": "pdfcraft-0.22.0-windows-x64.msi",
+      "platform": "windows",
+      "size": 107872256,
+      "tag": "v0.22.0"
+    },
+    {
       "id": "pdfsam-basic",
       "kind": "Deb",
       "name": "pdfsam-basic_6.0.10-1_amd64.deb",
@@ -686,6 +1158,14 @@
       "name": "pdfsam-basic_6.0.11-1_amd64.deb",
       "platform": "linux",
       "size": 99754854,
+      "tag": "v6.0.11"
+    },
+    {
+      "id": "pdfsam-basic",
+      "kind": "Msi",
+      "name": "pdfsam-basic-6.0.11-windows-x64.msi",
+      "platform": "windows",
+      "size": 96948224,
       "tag": "v6.0.11"
     },
     {
@@ -721,6 +1201,14 @@
       "tag": "v0.23.1"
     },
     {
+      "id": "qownnotes",
+      "kind": "Msi",
+      "name": "QOwnNotes.msi",
+      "platform": "windows",
+      "size": 39235584,
+      "tag": "v26.11.16"
+    },
+    {
       "id": "readany",
       "kind": "AppImage",
       "name": "ReadAny_1.3.6_amd64.AppImage",
@@ -734,6 +1222,14 @@
       "name": "ReadAny_1.3.7_amd64.AppImage",
       "platform": "linux",
       "size": 101374456,
+      "tag": "v1.3.7"
+    },
+    {
+      "id": "readany",
+      "kind": "Msi",
+      "name": "ReadAny_1.3.7_x64_en-US.msi",
+      "platform": "windows",
+      "size": 22175744,
       "tag": "v1.3.7"
     },
     {
@@ -769,6 +1265,46 @@
       "tag": "4.19.4"
     },
     {
+      "id": "rocketchat",
+      "kind": "Msi",
+      "name": "rocketchat-4.19.4-win-x64.msi",
+      "platform": "windows",
+      "size": 130572288,
+      "tag": "4.19.4"
+    },
+    {
+      "id": "rustdesk",
+      "kind": "Msi",
+      "name": "rustdesk-1.5.3-x86_64.msi",
+      "platform": "windows",
+      "size": 26734592,
+      "tag": "1.5.3"
+    },
+    {
+      "id": "screentogif",
+      "kind": "Msi",
+      "name": "ScreenToGif.2.43.2.Setup.x64.msi",
+      "platform": "windows",
+      "size": 75137024,
+      "tag": "2.43.2"
+    },
+    {
+      "id": "simplex-chat",
+      "kind": "Msi",
+      "name": "simplex-desktop-windows-x86_64.msi",
+      "platform": "windows",
+      "size": 265969664,
+      "tag": "v7.1.4"
+    },
+    {
+      "id": "simplex-chat",
+      "kind": "Msi",
+      "name": "simplex-desktop-windows-x86_64.msi",
+      "platform": "windows",
+      "size": 224718848,
+      "tag": "v7.1.5"
+    },
+    {
       "id": "solidcraft",
       "kind": "AppImage",
       "name": "solidcraft-0.51.2-linux-x86_64.AppImage",
@@ -801,6 +1337,14 @@
       "tag": "v5.4.7"
     },
     {
+      "id": "solomd",
+      "kind": "Msi",
+      "name": "SoloMD_5.4.6_x64_en-US.msi",
+      "platform": "windows",
+      "size": 15261696,
+      "tag": "v5.4.6"
+    },
+    {
       "id": "sonic-visualiser",
       "kind": "Deb",
       "name": "sonic-visualiser_5.2_amd64.deb",
@@ -814,6 +1358,14 @@
       "name": "sonic-visualiser_5.2.1_amd64.deb",
       "platform": "linux",
       "size": 4975082,
+      "tag": "sv_v5.2.1"
+    },
+    {
+      "id": "sonic-visualiser",
+      "kind": "Msi",
+      "name": "sonic-visualiser-5.2.1-win64.msi",
+      "platform": "windows",
+      "size": 22614016,
       "tag": "sv_v5.2.1"
     },
     {
@@ -831,6 +1383,22 @@
       "platform": "linux",
       "size": 27711992,
       "tag": "v0.21.0"
+    },
+    {
+      "id": "soundcraft",
+      "kind": "Msi",
+      "name": "soundcraft-0.20.1-windows-x64.msi",
+      "platform": "windows",
+      "size": 15441920,
+      "tag": "v0.20.1"
+    },
+    {
+      "id": "termix",
+      "kind": "Msi",
+      "name": "termix_windows_x64_msi.msi",
+      "platform": "windows",
+      "size": 237563904,
+      "tag": "v26.11.3"
     },
     {
       "id": "texturecraft",
@@ -865,6 +1433,22 @@
       "tag": "v0.6.1"
     },
     {
+      "id": "texturecraft",
+      "kind": "Msi",
+      "name": "texturecraft-0.6.1-windows-x64.msi",
+      "platform": "windows",
+      "size": 35463168,
+      "tag": "v0.6.1"
+    },
+    {
+      "id": "transmission",
+      "kind": "Msi",
+      "name": "transmission-4.1.4-x64.msi",
+      "platform": "windows",
+      "size": 23457792,
+      "tag": "4.1.4"
+    },
+    {
       "id": "ueli",
       "kind": "AppImage",
       "name": "Ueli-9.29.1.AppImage",
@@ -879,6 +1463,14 @@
       "platform": "linux",
       "size": 219115309,
       "tag": "v9.29.2"
+    },
+    {
+      "id": "ueli",
+      "kind": "Msi",
+      "name": "Ueli-9.29.1.msi",
+      "platform": "windows",
+      "size": 198361088,
+      "tag": "v9.29.1"
     },
     {
       "id": "vectorcraft",
@@ -913,6 +1505,14 @@
       "tag": "v0.24.1"
     },
     {
+      "id": "vectorcraft",
+      "kind": "Msi",
+      "name": "vectorcraft-0.24.1-windows-x64.msi",
+      "platform": "windows",
+      "size": 130002944,
+      "tag": "v0.24.1"
+    },
+    {
       "id": "vibe-transcribe",
       "kind": "Deb",
       "name": "vibe_3.3.5_amd64.deb",
@@ -929,6 +1529,14 @@
       "tag": "v3.3.8"
     },
     {
+      "id": "vscodium",
+      "kind": "Msi",
+      "name": "VSCodium-x64-1.143.17232.msi",
+      "platform": "windows",
+      "size": 186118144,
+      "tag": "1.143.17232"
+    },
+    {
       "id": "wasabi-wallet",
       "kind": "AppImage",
       "name": "Wasabi-2.8.4.AppImage",
@@ -942,6 +1550,14 @@
       "name": "Wasabi-2.8.5.AppImage",
       "platform": "linux",
       "size": 80583160,
+      "tag": "v2.8.5"
+    },
+    {
+      "id": "wasabi-wallet",
+      "kind": "Msi",
+      "name": "Wasabi-2.8.5.msi",
+      "platform": "windows",
+      "size": 98742272,
       "tag": "v2.8.5"
     },
     {
@@ -977,6 +1593,14 @@
       "tag": "v0.19.1"
     },
     {
+      "id": "yubico-authenticator",
+      "kind": "Msi",
+      "name": "yubico-authenticator-7.5.1-win-x64.msi",
+      "platform": "windows",
+      "size": 21909504,
+      "tag": "7.5.1"
+    },
+    {
       "id": "zeal",
       "kind": "AppImage",
       "name": "Zeal-0.9.1-x86_64.AppImage",
@@ -990,6 +1614,14 @@
       "name": "Zeal-0.9.2-x86_64.AppImage",
       "platform": "linux",
       "size": 134593016,
+      "tag": "v0.9.2"
+    },
+    {
+      "id": "zeal",
+      "kind": "Msi",
+      "name": "zeal-0.9.2-windows-x64.msi",
+      "platform": "windows",
+      "size": 110084096,
       "tag": "v0.9.2"
     }
   ],

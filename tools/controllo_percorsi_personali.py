@@ -12,14 +12,14 @@ si ferma con 2: senza l'elenco la metà dei nomi non si cercherebbe e un «OK» 
 
 Cosa cerca, dopo aver tolto le scritture protette (`\\/`, `\\uXXXX`, `%2F`, barre rovesciate raddoppiate):
 - `/Users/<nome>` e `/home/<nome>`, anche con `file:///`, `//`, `/mnt/c/` e `/c/` davanti, `C:\\Users\\<nome>`, maiuscole o minuscole,
-  nomi con lettere non ASCII (`Nicolò`), con apostrofo (`D'Angelo`) o trattino (`Anne-Marie`);
+  nomi con lettere non ASCII (`Nicolò`), con apostrofo tra due lettere (`D'Angelo`) o trattino (`Anne-Marie`);
 - ogni nome dell'elenco come parola intera, senza distinguere maiuscole;
 - nei binari, i percorsi di build che il compilatore lascia: `.../cargo/registry/`, `.../cargo/git/`, `.../rustup/toolchains/` e i file `.rs` sotto una
   radice della macchina (`C:\\sq\\cargo\\registry\\...`, `/home/x/.cargo/registry/...`): anche senza un nome di persona mostrano che `--remap-path-prefix` non c'era.
 Sono nomi finti, non persone: `testuser`, `a`, `A B`. NON è un nome finto `runner`: `/home/runner/work/...` è il percorso di una build.
 
 Dove guarda:
-- file di testo (riga per riga, in UTF-8 o UTF-16 LE/BE con o senza BOM): `crates/core/*.json`, tutto ciò che entra nell'app da
+- file di testo (riga per riga, in UTF-8 e UTF-16 LE/BE con o senza BOM: si cerca in tutte le decodifiche): `crates/core/*.json`, tutto ciò che entra nell'app da
   `apps/shiftanything-tauri-proof/` (i `*.json` e `frontend/` per intero: html, js, css, json, svg, txt, md, xml, map, webmanifest, csv),
   `assets/catalog-media/manifest.json` (entra nel binario con `include_str!`), `packaging/*.json`;
   nella cartella di release: `*.json`, `*.txt`, `*.md`, `*.signed` (note e catalogo anche in UTF-16);
@@ -59,13 +59,15 @@ VARIABILE_NOMI = "SHIFT_NOMI_PERSONE"
 NOMI_FINTI = {"testuser", "a", "a b", "public", "default", "default user", "all users", "shared"}
 ESTENSIONI_WEB = r"webp|png|jpe?g|svg|gif|ico|css|js|mjs|json|html?|woff2?|mp4|webm"
 
-NOME = r"[^\s/\\\"<>|:*?%{}$()\[\]@;,]+"
+# L'apostrofo (dritto o tipografico) vale solo tra due lettere (`D'Angelo`): mai a inizio o fine nome
+# e mai davanti a un operatore, così `'/home/logo.png'+'/api'` resta codice e non diventa un percorso.
+NOME = r"(?:[^\s/\\\"<>|:*?%{}$()\[\]@;,'’]|(?<=[^\W\d_])['’](?=[^\W\d_]))+"
 UNIX = re.compile(rf"(?<![A-Za-z0-9._~-])(?P<radice>(?:/cygdrive/[a-z]|/mnt/[a-z]|/[a-z])?/(?:users|home))/(?P<nome>{NOME})(?=[/\\]|$|[\s\"'<>,;)\]}}])", re.I)
 WINDOWS = re.compile(rf"(?<![A-Za-z0-9])[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME}(?: [A-Z](?![\w]))?)", re.I)
 # Nei binari i percorsi sono attaccati ad altre stringhe (nessun carattere prima da guardare) e finiscono sempre in un'altra cartella.
-# Nei binari il nome può avere spazi e apostrofi (`C:\\Users\\Mario Rossi\\AppData`, `C:\\Users\\Mario D'Angelo\\AppData`):
-# si legge fino alla barra che segue. Il trattino c'era già (`Anne-Marie`).
-NOME_BIN = r"[^\x00-\x1f/\\\"<>|:*?%{}$()\[\]@;,]{1,64}"
+# Nei binari il nome può avere spazi e apostrofi tra due lettere (`C:\\Users\\Mario Rossi\\AppData`,
+# `C:\\Users\\Mario D'Angelo\\AppData`): si legge fino alla barra che segue. Il trattino c'era già (`Anne-Marie`).
+NOME_BIN = r"(?:[^\x00-\x1f/\\\"<>|:*?%{}$()\[\]@;,'’]|(?<=[^\W\d_])['’](?=[^\W\d_])){1,64}"
 UNIX_BIN = re.compile(rf"(?:/cygdrive/[a-z]|/mnt/[a-z]|/[a-z])?/(?:users|home)/(?P<nome>{NOME_BIN})/", re.I)
 WINDOWS_BIN = re.compile(rf"[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME_BIN})[\\/]", re.I)
 
@@ -74,7 +76,7 @@ WINDOWS_BIN = re.compile(rf"[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME_BIN})[\\/]"
 # ma sono il segno che `--remap-path-prefix` non c'era. Rimappati diventano `/cargo/registry/...`, `/shiftanything/...rs`, `/rustc/<hash>/...`: radici
 # che qui non compaiono.
 RADICI_MACCHINA = r"(?:[A-Za-z]:[\\/]|/(?:Users|home|root|opt|var|mnt|tmp|private|Volumes|builds?|srv)/)"
-PERCORSO_BUILD = re.compile(RADICI_MACCHINA + r"[^\x00\r\n\"'<>|*?]{0,300}?(?:[\\/]\.?cargo[\\/](?:registry|git)[\\/]|[\\/]\.?rustup[\\/]toolchains[\\/]|\.rs\b)", re.I)
+PERCORSO_BUILD = re.compile(RADICI_MACCHINA + r"[^\x00\r\n\"<>|*?]{0,300}?(?:[\\/]\.?cargo[\\/](?:registry|git)[\\/]|[\\/]\.?rustup[\\/]toolchains[\\/]|\.rs\b)", re.I)
 
 SUFFISSI_TESTO = {".json", ".html", ".htm", ".js", ".mjs", ".css", ".txt", ".md", ".svg", ".signed", ".toml", ".yml", ".yaml", ".xml",
                   ".map", ".webmanifest", ".csv"}
@@ -144,31 +146,21 @@ def cerca(testo: str, nomi: list[str]) -> list[tuple[int, str]]:
     return [(n, tipo) for n, riga in enumerate(testo.splitlines(), 1) for tipo in cerca_riga(riga, modelli)]
 
 
-def _leggi_testo(percorso: Path) -> str:
-    """Un file di testo in UTF-8 o in UTF-16 (LE e BE, con o senza BOM)."""
+def _letture_testo(percorso: Path) -> list[str]:
+    """Tutte le letture di un file di testo: UTF-8 e UTF-16 (LE e BE), con o senza BOM.
+
+    Un byte NUL non fa saltare la lettura UTF-8: si cerca in tutte le decodifiche e non
+    se ne sceglie una sola, così un UTF-8 con un NUL dentro e un UTF-16 senza BOM si trovano comunque.
+    """
     dati = percorso.read_bytes()
     if dati.startswith(b"\xff\xfe"):
-        return dati[2:].decode("utf-16-le", errors="replace")
-    if dati.startswith(b"\xfe\xff"):
-        return dati[2:].decode("utf-16-be", errors="replace")
-    if dati.startswith(b"\xef\xbb\xbf"):
-        return dati[3:].decode("utf-8", errors="replace")
-    if b"\x00" in dati:
-        campione = dati[:4096]
-        nul_pari = sum(1 for i in range(0, len(campione), 2) if campione[i] == 0)
-        nul_dispari = sum(1 for i in range(1, len(campione), 2) if campione[i] == 0)
-        if nul_dispari > nul_pari and nul_dispari > 5:
-            return dati.decode("utf-16-le", errors="replace").lstrip("\ufeff")
-        if nul_pari > nul_dispari and nul_pari > 5:
-            return dati.decode("utf-16-be", errors="replace").lstrip("\ufeff")
-        le = dati.decode("utf-16-le", errors="replace")
-        be = dati.decode("utf-16-be", errors="replace")
-
-        def punteggio(testo: str) -> int:
-            return testo.count(" ") + testo.count("\n") + testo.count("/") + testo.count("\\")
-
-        return (le if punteggio(le) >= punteggio(be) else be).lstrip("\ufeff")
-    return dati.decode("utf-8", errors="replace")
+        dati = dati[2:]
+    elif dati.startswith(b"\xfe\xff"):
+        dati = dati[2:]
+    elif dati.startswith(b"\xef\xbb\xbf"):
+        dati = dati[3:]
+    return [dati.decode("utf-8", errors="replace"), dati.decode("utf-16-le", errors="replace"),
+            dati.decode("utf-16-be", errors="replace")]
 
 
 def cerca_binario_testo(testo: str, modelli_nomi) -> list[tuple[int, str]]:
@@ -304,8 +296,10 @@ def controlla_file(percorso: Path, etichetta: str, nomi: list[str]) -> list[str]
         if dentro is not None:
             return dentro
         if percorso.suffix.lower() in SUFFISSI_TESTO:
-            testo = _leggi_testo(percorso)
-            return [f"{etichetta}:{riga}: {tipo}" for riga, tipo in cerca(testo, nomi)]
+            problemi = set()
+            for testo in _letture_testo(percorso):
+                problemi.update(f"{etichetta}:{riga}: {tipo}" for riga, tipo in cerca(testo, nomi))
+            return sorted(problemi)
         with percorso.open("rb") as flusso:
             return controlla_flusso(flusso, etichetta, modelli)
     except OSError as errore:

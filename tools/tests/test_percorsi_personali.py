@@ -369,6 +369,70 @@ class TestPercorsiPersonali(unittest.TestCase):
                 (r / "apps/shiftanything-tauri-proof/frontend" / nome).unlink()
             self.assertEqual(lancia("--repo", str(r), nomi="Mario Rossi")[0], 0)
 
+    def test_l_apostrofo_nel_codice_js_non_e_un_percorso(self):
+        # Revisione Gemini sulla #523: l'apostrofo vale solo tra due lettere, mai davanti a un operatore.
+        for testo in ("'/home/logo.png'+'/api'", "const x = '/home/logo.png' + '/api/v1';"):
+            self.assertEqual(trovati(testo), [], testo)
+        # Una virgoletta fuori non nasconde un vero percorso dentro la stringa.
+        self.assertTrue(trovati("'/Users/pampa'+'/x'"))
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            scrivi(r, {"apps/shiftanything-tauri-proof/frontend/a.js": "fetch('/home/logo.png'+'/api/v1');\n"})
+            self.assertEqual(lancia("--repo", str(r), nomi="Mario Rossi")[0], 0)
+
+    def test_un_nul_in_un_file_di_testo_non_nasconde_il_percorso(self):
+        # Revisione Gemini sulla #523: si cerca in UTF-8 e UTF-16 LE/BE, non in una sola decodifica.
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            scrivi(r, {"nota.md": b"ini\x00/Users/pampa/progetti\n"})
+            codice, errori = lancia("--solo-assets", "--file", str(r / "nota.md"))
+            self.assertEqual(codice, 1)
+            self.assertIn("nota.md", errori)
+            self.assertNotIn("pampa", errori)
+
+    def test_si_cerca_in_tutte_le_decodifiche(self):
+        # Revisione Gemini sulla #523: un file misto UTF-8 e UTF-16 BE si trova in entrambe le letture.
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            scrivi(r, {"mista.md": "visto /Users/pampa/qui\n".encode() + "fatto /home/anna/li\n".encode("utf-16-be")})
+            codice, errori = lancia("--solo-assets", "--file", str(r / "mista.md"))
+            self.assertEqual(codice, 1)
+            self.assertIn("mista.md:1: percorso", errori)
+            self.assertIn("mista.md:2: percorso", errori)
+            self.assertNotIn("pampa", errori)
+
+    def test_i_nomi_dell_elenco_si_trovano_anche_in_utf16(self):
+        # Revisione Gemini sulla #523: i nomi si cercano in UTF-16 LE e BE, nei binari e nei file di testo.
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            for codifica in ("utf-16-le", "utf-16-be"):
+                scrivi(r, {f"n-{codifica}.exe": b"MZ\x00zz" + "fatto da Mario Rossi".encode(codifica) + b"\x00"})
+                codice, errori = lancia("--solo-assets", "--file", str(r / f"n-{codifica}.exe"), nomi="Mario Rossi")
+                self.assertEqual(codice, 1, codifica)
+                self.assertNotIn("Rossi", errori)
+                scrivi(r, {f"nota-{codifica}.md": "fatto da Mario Rossi\n".encode(codifica)})
+                codice, errori = lancia("--solo-assets", "--file", str(r / f"nota-{codifica}.md"), nomi="Mario Rossi")
+                self.assertEqual(codice, 1, codifica)
+                self.assertNotIn("Rossi", errori)
+            # Un file misto UTF-8 e UTF-16 BE: si trovano i nomi di entrambe le letture.
+            scrivi(r, {"nomi.md": "di Mario Rossi\n".encode() + "di Anna Bianchi\n".encode("utf-16-be")})
+            codice, errori = lancia("--solo-assets", "--file", str(r / "nomi.md"), nomi="Mario Rossi,Anna Bianchi")
+            self.assertEqual(codice, 1)
+            self.assertIn("nomi.md:1: nome", errori)
+            self.assertIn("nomi.md:2: nome", errori)
+
+    def test_i_percorsi_di_build_con_apostrofo_si_trovano(self):
+        # Revisione Gemini sulla #523: `C:\Users\Mario D'Angelo\.cargo\...` è comunque un percorso di build.
+        sporco = "C:\\Users\\Mario D'Angelo\\.cargo\\registry\\src\\x-1.0\\src\\lib.rs"
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            for codifica in ("utf-8", "utf-16-le"):
+                scrivi(r, {f"b-{codifica}.exe": b"MZ\x00" + sporco.encode(codifica)})
+                codice, errori = lancia("--solo-assets", "--file", str(r / f"b-{codifica}.exe"), nomi="zzzzqq")
+                self.assertEqual(codice, 1, codifica)
+                self.assertIn("percorso di build", errori)
+                self.assertNotIn("Angelo", errori)
+
 
 @unittest.skipUnless(shutil.which("bash"), "serve bash")
 class TestRemap(unittest.TestCase):

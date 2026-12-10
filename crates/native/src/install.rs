@@ -2553,15 +2553,16 @@ pub(crate) mod linux {
         }
         match kind {
             PackageKind::Flatpak => {
-                // Flathub installs are always per-user: never root, sudo, polkit or --system.
-                let _ = installation;
+                // A pre-existing bundle file keeps its recorded scope; only the
+                // Flathub remote itself installs `--user` (see `UserFlatpak`).
+                let scope = crate::packages::flatpak_bundle_scope(installation);
                 if !process::is_flatpak_available() {
                     return Err(crate::flatpak::missing_message());
                 }
                 let install_one = || {
                     log::info!("executing flatpak install --reinstall --bundle for {}", file.display());
                     let output = process::flatpak_command()
-                        .args(["install", "--user", "-y", "--noninteractive", "--reinstall", "--bundle"])
+                        .args(["install", &scope, "-y", "--noninteractive", "--reinstall", "--bundle"])
                         .arg(f)
                         .output()
                         .map_err(|_| crate::flatpak::missing_message())?;
@@ -2620,9 +2621,7 @@ pub(crate) mod linux {
 
     /// Configure signature verification for a bundle-created ArtCraft OCI origin.
     pub fn configure_bundle_lookaside(app: &CraftApp, installation: Option<&str>) {
-        // Flathub operations are always per-user: never --system.
-        let _ = installation;
-        let scope = "--user".to_string();
+        let scope = crate::packages::flatpak_bundle_scope(installation);
         let id = app.bundle_id();
         let Some(origin) = process::capture_flatpak(&["info", &scope, "--show-origin", &id], std::time::Duration::from_secs(10)) else { return };
         let origin = origin.trim();
@@ -2654,12 +2653,10 @@ pub(crate) mod linux {
     ) -> Result<(), String> {
         phase(JobPhase::Installing);
         stop.check()?;
-        // Flathub updates are always per-user: never root, sudo, polkit or --system.
-        let _ = installation;
         if !process::is_flatpak_available() {
             return Err(crate::flatpak::missing_message());
         }
-        let scope_arg = "--user".to_string();
+        let scope_arg = crate::packages::flatpak_scope(installation);
         // watch-bus also terminates the host command if the sandbox proxy exits.
         let flatpak = |args: &[&str]| {
             let mut cmd = if process::in_sandbox() {
@@ -2713,10 +2710,11 @@ pub(crate) mod linux {
     /// first launch.
     pub fn retire_former_flatpak(app: &CraftApp, existing: Option<&Installed>) {
         let Some(old) = former_flatpak(app, existing) else { return };
-        // Flathub removals are always per-user: never --system.
-        if process::flatpak_command().args(["uninstall", "--user", "-y", "--noninteractive", old]).status().is_ok_and(|s| s.success()) {
-            log::info!("{}: removed the old Flatpak {old}; its data stays for the new app", app.name);
-            return;
+        for scope in ["--user", "--system"] {
+            if process::flatpak_command().args(["uninstall", scope, "-y", "--noninteractive", old]).status().is_ok_and(|s| s.success()) {
+                log::info!("{}: removed the old Flatpak {old}; its data stays for the new app", app.name);
+                return;
+            }
         }
         log::warn!("{}: couldn't remove the old Flatpak {old}; `flatpak uninstall {old}` removes it", app.name);
     }

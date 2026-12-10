@@ -171,6 +171,17 @@ pub fn proven_kinds(platform: Platform) -> &'static [PackageKind] {
     }
 }
 
+/// Whether a checked entry's source can vouch for its kind: a Flatpak install is only
+/// ever verified through the Flathub signature, never through a file digest, and a
+/// Flathub signature never vouches for a plain file.
+#[must_use]
+pub fn source_carries_kind(source: Source, kind: PackageKind) -> bool {
+    match source {
+        Source::Digest => kind != PackageKind::Flatpak,
+        Source::Flathub => kind == PackageKind::Flatpak,
+    }
+}
+
 /// The system and architecture names of `platform` in the catalog files.
 pub fn names(platform: Platform) -> Option<(&'static str, &'static str)> {
     let arch = match platform.arch {
@@ -679,5 +690,14 @@ mod tests {
             "a consent rule with no readable bundle"
         );
         assert_eq!(reason(&on_mac(entry(PackageKind::Dmg, DAY)), mac), Some(NotOffered::NoIdentity));
+    }
+
+    #[test]
+    fn a_flatpak_is_only_ever_vouched_by_flathub_and_vice_versa() {
+        assert!(source_carries_kind(Source::Flathub, PackageKind::Flatpak));
+        assert!(source_carries_kind(Source::Digest, PackageKind::AppImage));
+        assert!(!source_carries_kind(Source::Digest, PackageKind::Flatpak));
+        assert!(!source_carries_kind(Source::Flathub, PackageKind::AppImage));
+        assert!(!source_carries_kind(Source::Flathub, PackageKind::Dmg));
     }
 }

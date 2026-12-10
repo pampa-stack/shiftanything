@@ -116,13 +116,13 @@ class Standard(unittest.TestCase):
         # deve confermare quella, non la release.
         row = {"passes": True, "why": "", "tag": "v1.14.0", "asset": "Langflow_1.13.1_aarch64.dmg", "suffix": ".dmg",
                "sha256": SHA, "bytes": 10, "url": "https://github.com/langflow-ai/langflow/releases/download/v1.13.1/Langflow_1.13.1_aarch64.dmg",
-               "source": "homebrew", "file_version": "1.13.1", "release_date": "2026-12-08"}
+               "source": "homebrew", "file_version": "1.13.1,v1.13.1", "release_date": "2026-12-08"}
         app = {"bundle_id": "com.LangflowDesktop", "bundle_name": "Langflow", "team": "PETKK2G752",
                "minimum_macos": "13.0", "version": "1.13.1"}
         reading = {"sha256": SHA, "rule": "nessuna", "why": "", "app": app}
         entry, note = tool.entry_of("langflow", "macos/arm64", row, {"langflow": reading}, DAY)
         self.assertTrue(entry, note)
-        self.assertEqual(entry.get("file_version"), "1.13.1")
+        self.assertEqual(entry.get("file_version"), "1.13.1,v1.13.1")
         self.assertIn("mac", entry)
         bad = dict(reading, app={**app, "version": "9.9.9"})
         self.assertIsNone(tool.entry_of("langflow", "macos/arm64", row, {"langflow": bad}, DAY)[0])
@@ -147,6 +147,14 @@ class Standard(unittest.TestCase):
         for incoerente in ("ultima", "9.9.9"):
             odd = dict(row, file_version=incoerente)
             self.assertIsNone(tool.entry_of("langflow", "macos/arm64", odd, mac, DAY)[0], incoerente)
+        # Quattro componenti uguali passano, quattro contro tre restano indeterminati: niente voce.
+        same4 = dict(row, asset="Langflow_1.2.3.1_aarch64.dmg", file_version="1.2.3.1",
+                     url="https://github.com/langflow-ai/langflow/releases/download/v1.2.3.1/Langflow_1.2.3.1_aarch64.dmg")
+        app4 = dict(app, version="1.2.3.1")
+        entry4, note4 = tool.entry_of("langflow", "macos/arm64", same4, {"langflow": dict(reading, app=app4)}, DAY)
+        self.assertTrue(entry4, note4)
+        short = dict(reading, app={**app, "version": "1.2.3"})
+        self.assertIsNone(tool.entry_of("langflow", "macos/arm64", same4, {"langflow": short}, DAY)[0])
 
     def test_il_nome_del_file_puo_avere_spazi_dentro_come_nel_launcher(self):
         # Come `valid_file_name` in Rust: spazi dentro, mai ai bordi, niente `..` ne' nomi da Windows.
@@ -540,6 +548,9 @@ class Valida(unittest.TestCase):
         self.refused(self.entry(source="download"), "fonte")
         self.refused(self.entry(sample=not tool.in_sample("alpha")), "campione")
         self.refused(self.entry(version="1.2.3"), "chiavi")
+        winget = self.entry(source="winget", kind="SetupExe", url="https://x.example/a.exe")
+        self.accepted({**winget, "file_version": "1.13.1,v1.13.1"}, system="windows", arch="x64")
+        self.refused({**winget, "file_version": "ultima"}, "versione del file", system="windows", arch="x64")
         self.refused(self.entry(), "senza scheda", app="sconosciuta")
         self.refused(self.entry(), "già provata", verified={"linux": {"x64": ["alpha"]}})
 

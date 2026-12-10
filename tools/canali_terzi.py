@@ -548,7 +548,7 @@ def evaluate(card, stars, release, system, today, third, former=()):
                        else ".zip-mac" if suffix == ".zip" else suffix]
     row = {"passes": True, "why": "", "tag": tag, "asset": name, "suffix": suffix, "sha256": clean_sha(third["sha256"]),
            "bytes": third.get("size") or 0, "url": third["url"], "source": third["source"],
-           "file_version": wanted,
+           "file_version": str(third["version"]).strip(),
            "release_date": (release.get("published_at") or "")[:10]}
     if scope is not None:
         row["scope"] = scope

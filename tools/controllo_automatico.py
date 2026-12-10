@@ -53,6 +53,30 @@ DATE_RULE = re.compile(r"\d{4}-\d{2}-\d{2}")
 NAME_RULE = re.compile(r"[A-Za-z0-9._+-]{1,200}")
 
 
+def version_core(text):
+    """I numeri iniziali della versione (`1.13.1` da `1.13.1,v1.13.1`), o None se illeggibile.
+
+    Il resto (suffissi di build, virgole) resta dov'è: qui si confronta solo il nucleo.
+    """
+    found = re.match(r"[vV]?(\d+(?:\.\d+)+)", str(text or "").strip())
+    if not found:
+        return None
+    return tuple(int(part) for part in found.group(1).split("."))
+
+
+def same_core(left, right):
+    """True solo se i nuclei numerici coincidono (zeri finali ammessi, il resto no).
+
+    Quattro componenti contro tre (`1.2.3.1` contro `1.2.3`) non coincidono: senza una regola
+    dell'autore che li leghi, il confronto resta indeterminato e la voce non entra.
+    """
+    old, new = version_core(left), version_core(right)
+    if old is None or new is None:
+        return False
+    size = max(len(old), len(new))
+    return old + (0,) * (size - len(old)) == new + (0,) * (size - len(new))
+
+
 def asset_name_ok(value):
     """Lo stesso `valid_file_name` del launcher: spazi dentro, mai ai bordi.
 
@@ -322,10 +346,11 @@ def entry_of(app_id, system, row, mac, today, linux=None):
     if rule == "nessuna" and not row["asset"].endswith((".dmg", ".zip")):
         return None, "estensione del file che il launcher non riconosce"
     # The launcher installs only a bundle whose version is the release's own, with or without a consent.
-    # A channel behind the release installs its own version instead: the file the check binds.
+    # A channel behind the release installs its own version instead: the file the check binds, compared
+    # by numeric core (build suffixes stay unread). Anything else is refused, never guessed.
     wanted = row.get("file_version") or row["tag"]
-    if app and (plain_version(wanted) is None or plain_version(wanted) != plain_version(app.get("version"))):
-        if rule == "nessuna" or (rule in CONSENT_RULES and plain_version(wanted) is not None):
+    if app and not same_core(wanted, app.get("version")):
+        if rule == "nessuna" or (rule in CONSENT_RULES and version_core(wanted) is not None):
             return None, f"la versione dentro l'app ({app.get('version')}) non è quella installata ({wanted})"
     # Found installing LibreCAD v2.2.1.6: a tag the launcher cannot read is never installed. Furnace has its own reader.
     if rule in CONSENT_RULES and plain_version(row["tag"]) is None and app_id != "furnace":
@@ -547,7 +572,8 @@ def validate(auto, card_ids, verified):
                     file_version = entry.get("file_version")
                     if file_version is not None and (not isinstance(file_version, str) or not 0 < len(file_version) <= 100
                             or not any(c.isdigit() for c in file_version)
-                            or any(c.isspace() or c in "/\\" or ord(c) < 32 for c in file_version)):
+                            or any(c.isspace() or c in "/\\" or ord(c) < 32 for c in file_version)
+                            or version_core(file_version) is None):
                         raise Refused(f"{where}: versione del file del canale terzo non valida")
                 elif entry.get("scope") is not None or entry.get("file_version") is not None:
                     raise Refused(f"{where}: ambito e versione del file stanno solo in un esito da canale terzo")

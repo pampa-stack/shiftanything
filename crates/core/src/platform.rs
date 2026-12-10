@@ -1307,10 +1307,7 @@ pub fn card_exact() -> Vec<CardExact> {
 pub fn card_asset<'a>(release: &'a Release, id: &str, system: &str) -> Option<(&'a Asset, PackageKind)> {
     if system == "windows" {
         let receipted = crate::release::reviewed_windows_msi_exact(id, &release.tag);
-        let found = release
-            .assets
-            .iter()
-            .find(|asset| receipted.iter().any(|receipt| receipt.name == asset.name && receipt.size == asset.size))?;
+        let found = release.assets.iter().find(|asset| receipted.iter().any(|receipt| receipt.name == asset.name && receipt.size == asset.size))?;
         return Some((found, PackageKind::Msi));
     }
     let exact = card_exact().into_iter().find(|exact| exact.id == id && exact.system == system && exact.tag == release.tag)?;

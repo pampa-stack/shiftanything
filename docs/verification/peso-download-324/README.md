@@ -40,7 +40,9 @@ La scelta dell'asset sta in `crates/core` e l'intervallo si calcolava dalle rele
   (`card_weighs_the_receipted_windows_msi`,
   `card_without_windows_receipt_keeps_the_interval`); il primo fallisce senza la modifica
   (la scheda non pesa il MSI). Esito VPS1 18:43Z sul diff 01882bef (identico ai file di
-  02b173e8): `card_weighs_the_receipted_windows_msi` passato (1/1, resto filtrato). `test_card_weighs_the_receipted_windows_msi` in
+  02b173e8): `card_weighs_the_receipted_windows_msi` passato (1/1, resto filtrato).
+  Formattazione: unico scarto VPS2 (`platform.rs` catena `release.assets…` su più righe)
+  chiuso con il formatter in locale, `rustfmt --check` pulito sui tre file Rust. `test_card_weighs_the_receipted_windows_msi` in
   `tools/tests/test_aggiorna_release.py` fallisce finché `card-weights.json` non viene
   rigenerato con le righe Windows (comando sotto): ora dà l'intervallo 31,0–32,9 MB
   invece dei 32,9 MB esatti di Mailcraft v0.16.0.

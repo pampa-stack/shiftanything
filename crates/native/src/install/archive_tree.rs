@@ -924,7 +924,40 @@ fn same_file_content(old: &Path, new: &Path) -> bool {
     if !old_meta.is_file() || !new_meta.is_file() || old_meta.len() != new_meta.len() {
         return false;
     }
-    std::fs::read(old).is_ok_and(|old_bytes| std::fs::read(new).is_ok_and(|new_bytes| old_bytes == new_bytes))
+    let (Ok(old), Ok(new)) = (std::fs::File::open(old), std::fs::File::open(new)) else {
+        return false;
+    };
+    same_stream_content(old, new)
+}
+
+/// Compares to EOF with two fixed-size buffers, independent of the files' sizes. Short reads
+/// need not line up; interrupted reads are retried, and any other I/O error answers no.
+fn same_stream_content(old: impl Read, new: impl Read) -> bool {
+    use std::io::{BufRead, BufReader, ErrorKind};
+
+    let mut old = BufReader::with_capacity(8 * 1024, old);
+    let mut new = BufReader::with_capacity(8 * 1024, new);
+    loop {
+        let left = match old.fill_buf() {
+            Ok(bytes) => bytes,
+            Err(error) if error.kind() == ErrorKind::Interrupted => continue,
+            Err(_) => return false,
+        };
+        let right = match new.fill_buf() {
+            Ok(bytes) => bytes,
+            Err(error) if error.kind() == ErrorKind::Interrupted => continue,
+            Err(_) => return false,
+        };
+        if left.is_empty() || right.is_empty() {
+            return left.is_empty() && right.is_empty();
+        }
+        let count = left.len().min(right.len());
+        if left[..count] != right[..count] {
+            return false;
+        }
+        old.consume(count);
+        new.consume(count);
+    }
 }
 
 /// Whether `relative` sits under a link already carried into `top`: its content came with that
@@ -1054,6 +1087,66 @@ mod tests {
 
     const LAYOUT: ArchiveLayout =
         ArchiveLayout { entry: "run.sh", keep: &["data/.settings"], user_folders: &[], libraries: &[], plain_path_only: false };
+
+    #[test]
+    fn regular_file_comparison_checks_past_the_first_block_and_keeps_conflicts() {
+        // Original synthetic fixture: ordinary bytes, with a change past the 8 KiB buffer.
+        let root = tempfile::tempdir().unwrap();
+        let old = root.path().join("old");
+        let new = root.path().join("new");
+        let display = Path::new("plugins/model.bin");
+        let mut bytes = vec![b'a'; 24 * 1024 + 37];
+        std::fs::write(&old, &bytes).unwrap();
+        std::fs::write(&new, &bytes).unwrap();
+        assert!(same_file_content(&old, &new));
+        carry_user_entry(&old, &new, display, 0).unwrap();
+        bytes[16 * 1024 + 3] = b'b';
+        std::fs::write(&new, &bytes).unwrap();
+        assert!(!same_file_content(&old, &new));
+        let error = carry_user_entry(&old, &new, display, 0).unwrap_err();
+        assert!(error.contains("plugins/model.bin") && error.contains("the new release ships this name"), "{error}");
+        assert_eq!(std::fs::read(&old).unwrap()[16 * 1024 + 3], b'a');
+        bytes.pop();
+        std::fs::write(&new, &bytes).unwrap();
+        assert!(!same_file_content(&old, &new));
+        std::fs::write(&old, []).unwrap();
+        std::fs::write(&new, []).unwrap();
+        assert!(same_file_content(&old, &new));
+        std::fs::remove_file(&new).unwrap();
+        assert!(!same_file_content(&old, &new));
+    }
+
+    #[test]
+    fn stream_comparison_handles_short_reads_interruptions_and_io_errors() {
+        struct Chunked<'a> {
+            bytes: &'a [u8],
+            chunk: usize,
+            interrupted: bool,
+            fail_at_end: bool,
+        }
+        impl Read for Chunked<'_> {
+            fn read(&mut self, buffer: &mut [u8]) -> std::io::Result<usize> {
+                if self.interrupted {
+                    self.interrupted = false;
+                    return Err(std::io::ErrorKind::Interrupted.into());
+                }
+                if self.bytes.is_empty() && self.fail_at_end {
+                    return Err(std::io::Error::other("synthetic read failure"));
+                }
+                let count = buffer.len().min(self.chunk).min(self.bytes.len());
+                buffer[..count].copy_from_slice(&self.bytes[..count]);
+                self.bytes = &self.bytes[count..];
+                Ok(count)
+            }
+        }
+        let bytes: Vec<_> = (0u8..=250).cycle().take(24 * 1024 + 37).collect();
+        let reader = |chunk, fail_at_end| Chunked { bytes: &bytes, chunk, interrupted: true, fail_at_end };
+        assert!(same_stream_content(reader(73, false), reader(211, false)));
+        assert!(!same_stream_content(reader(73, true), reader(211, false)));
+        assert!(!same_stream_content(reader(73, false), reader(211, true)));
+        assert!(!same_stream_content(bytes.as_slice(), &bytes[..bytes.len() - 1]));
+        assert!(!same_stream_content(&bytes[..bytes.len() - 1], bytes.as_slice()));
+    }
 
     enum Item<'a> {
         File(&'a str, &'a [u8], u32),

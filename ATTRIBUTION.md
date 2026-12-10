@@ -221,3 +221,11 @@ The eSearch screenshots in `docs/verification/cicli-linux-a-7dic/esearch/` were 
 The Doop Linux screenshots in `docs/verification/cicli-linux-a-7dic/doop/` were captured from application windows in an Ubuntu guest on 2026-12-07 and read before commit; they document the package cycle. Doop's interface and marks belong to its authors. The captured releases are 0.15.1 and 0.15.2, from [the official repository](https://github.com/doop-design/doop); the project declares AGPL-3.0. The report records each release and package hash.
 
 The KoboldCpp Linux screenshots in `docs/verification/cicli-linux-a-7dic/koboldcpp/` were captured from application windows in an Ubuntu guest on 2026-12-07 and read before commit; they document the package cycle. KoboldCpp's interface and marks belong to its authors. The captured releases are 1.125.1 and 1.126.2, from [the official repository](https://github.com/LostRuins/koboldcpp); the project declares AGPL-3.0. The report records each release and package hash.
+
+The bounded file-comparison fixtures in `crates/native/src/install/archive_tree.rs`
+(`regular_file_comparison_checks_past_the_first_block_and_keeps_conflicts` and
+`stream_comparison_handles_short_reads_interruptions_and_io_errors`) are original
+work by the project contributors, MIT OR Apache-2.0, generated in those tests
+from repeated ASCII bytes and a cycling byte sequence. Files are created only
+in temporary directories; no external files, app data or third-party assets
+were used (2026-12-10, #541).

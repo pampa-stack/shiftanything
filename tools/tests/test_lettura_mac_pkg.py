@@ -15,8 +15,11 @@ import lettura_statica_mac as lettura
 
 
 def package_info(location="/Applications"):
-    return (b'<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict>'
-            b'<key>install-location</key><string>' + location.encode() + b'</string></dict></plist>')
+    return (b'<?xml version="1.0" encoding="UTF-8"?>\n'
+            b'<pkg-info format-version="2" identifier="org.own.pkg" version="1.0" install-location="'
+            + location.encode() + b'" auth="root">'
+            b'<payload installKBytes="1" numberOfFiles="1"/>'
+            b'</pkg-info>')
 
 
 def app_bundle(root, name="Foo.app", bundle_id="org.own.foo"):
@@ -36,11 +39,12 @@ def app_bundle(root, name="Foo.app", bundle_id="org.own.foo"):
 
 def component(expanded, name="org.own.pkg", location="/Applications", scripts=(), payload=()):
     comp = expanded / f"{name}.pkg"
-    (comp / "Scripts").mkdir(parents=True, exist_ok=True)
+    comp.mkdir(parents=True, exist_ok=True)
+    if scripts:
+        (comp / "Scripts").mkdir(parents=True, exist_ok=True)
     for script in scripts:
         (comp / "Scripts" / script).write_text("#!/bin/sh\n")
     (comp / "PackageInfo").write_bytes(package_info(location))
-    (comp / "Bom").write_bytes(b"bom")
     load = comp / "Payload"
     load.mkdir(parents=True, exist_ok=True)
     for entry in payload:
@@ -174,6 +178,27 @@ class PkgExpansion(unittest.TestCase):
             component(expanded, location="/Applications/../Library", payload=("Foo.app/x",))
             reason, _ = self.expand(expanded)
         self.assertIn("destinazione", reason)
+
+    def test_packageinfo_non_pkginfo_rifiutato(self):
+        with tempfile.TemporaryDirectory() as raw:
+            expanded = Path(raw)
+            load = component(expanded, payload=("Foo.app/x",))
+            (load / "PackageInfo").write_bytes(
+                b'<?xml version="1.0"?><plist><dict><key>install-location</key>'
+                b'<string>/Applications</string></dict></plist>')
+            reason, _ = self.expand(expanded)
+        self.assertIn("PackageInfo", reason)
+
+    def test_packageinfo_senza_destinazione_installa_alla_radice(self):
+        with tempfile.TemporaryDirectory() as raw:
+            expanded = Path(raw)
+            load = component(expanded, payload=("Foo.app/x",))
+            app_bundle(load / "Payload", "Foo.app")
+            (load / "PackageInfo").write_bytes(
+                b'<?xml version="1.0"?><pkg-info format-version="2" identifier="org.own.pkg" version="1.0">'
+                b'<payload installKBytes="1" numberOfFiles="1"/></pkg-info>')
+            reason, _ = self.expand(expanded)
+        self.assertIn("/Applications", reason)
 
     def test_destnazioni(self):
         self.assertEqual(lettura.installed_under_applications("/Applications", Path("Foo.app")), "/Applications/Foo.app")

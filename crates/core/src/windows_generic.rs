@@ -453,15 +453,22 @@ fn msi_property<R: Read + io::Seek>(file: R, name: &[u8]) -> Result<Option<Strin
 }
 
 fn msi_property_in<R: Read + io::Seek>(found: &mut Compound<R>, name: &[u8]) -> Result<Option<String>, String> {
-    for row in msi_table(found, "Property", &[MsiColumn::Text, MsiColumn::Text])? {
-        let [MsiCell::Text(key), value] = row.as_slice() else { continue };
-        if key.as_bytes() == name {
-            let text = match value {
-                MsiCell::Text(text) => text.clone(),
+    let pool = found.stream("_StringPool")?;
+    let data = found.stream("_StringData")?;
+    let bytes = found.stream("Property")?;
+    for row in msi_table(&pool, &data, &bytes, &[MsiColumn::Text, MsiColumn::Text])? {
+        let mut cells = row.into_iter();
+        let (Some(MsiCell::Text(key)), Some(value)) = (cells.next(), cells.next()) else { continue };
+        if key == name {
+            let mut text = match value {
+                MsiCell::Text(text) => String::from_utf8_lossy(text).into_owned(),
                 MsiCell::Null => String::new(),
                 MsiCell::Number(_) => return Err("The package's property is not in its string table.".into()),
             };
-            return Ok(Some(if name == b"ProductCode" { text.to_ascii_uppercase() } else { text }));
+            if name == b"ProductCode" {
+                text.make_ascii_uppercase();
+            }
+            return Ok(Some(text));
         }
     }
     Ok(None)
@@ -474,48 +481,57 @@ enum MsiColumn {
     Number,
 }
 
-/// A cell of a database table row.
-#[derive(Clone)]
-enum MsiCell {
-    Text(String),
+/// A cell of a database table row: text borrows the string pool, a number is read as it is.
+/// Nothing is allocated per cell; only the value the caller keeps is ever owned.
+enum MsiCell<'a> {
+    Text(&'a [u8]),
     Number(u32),
     Null,
 }
 
-/// The rows of the database `table` with the platform's fixed `columns` (Windows Installer keeps these
+/// The rows of a database table with the platform's fixed `columns` (Windows Installer keeps these
 /// schemas: `Property` is property, value; `CustomAction` is action, type, source, target;
-/// `InstallExecuteSequence` is action, condition, sequence). The tables are stored column by column,
-/// every size and chain is bounded, and a file that is not as expected gives an error, never a guess.
-fn msi_table<R: Read + io::Seek>(found: &mut Compound<R>, table: &str, columns: &[MsiColumn]) -> Result<Vec<Vec<MsiCell>>, String> {
-    let pool = found.stream("_StringPool")?;
-    let data = found.stream("_StringData")?;
-    let bytes = found.stream(table)?;
-    let header = u32_at(&pool, 0).ok_or("The package's string table is cut short.")?;
-    // A pool of more than 65535 strings refers to its strings with 3 bytes instead of 2.
+/// `InstallExecuteSequence` is action, condition, sequence). The tables are stored column by column:
+/// a text column refers to the pool with 2 bytes, or 3 when the pool holds more than 65535 strings,
+/// while a number column always reads 2 bytes. Every size and chain is bounded, and a file that is
+/// not as expected gives an error, never a guess.
+fn msi_table<'a>(pool: &'a [u8], data: &'a [u8], bytes: &'a [u8], columns: &[MsiColumn]) -> Result<Vec<Vec<MsiCell<'a>>>, String> {
+    let header = u32_at(pool, 0).ok_or("The package's string table is cut short.")?;
     let width = if header & 0x8000_0000 != 0 { 3 } else { 2 };
-    let mut strings: Vec<&[u8]> = vec![b""];
+    let mut strings: Vec<&'a [u8]> = vec![b""];
     let mut offset = 0usize;
     let mut entry = 4usize;
     while entry + 4 <= pool.len() {
-        let length = usize::from(u16_at(&pool, entry).ok_or("The package's string table is cut short.")?);
+        let length = usize::from(u16_at(pool, entry).ok_or("The package's string table is cut short.")?);
         let text = data.get(offset..offset + length).ok_or("The package's string data is cut short.")?;
         strings.push(text);
         offset += length;
         entry += 4;
     }
-    let rows = bytes.len() / (columns.len() * width);
+    let cell_width = |kind: &MsiColumn| match kind {
+        MsiColumn::Text => width,
+        MsiColumn::Number => 2,
+    };
+    let stride: usize = columns.iter().map(cell_width).sum();
+    let rows = bytes.len().checked_div(stride).unwrap_or_default();
+    let mut starts = Vec::with_capacity(columns.len());
+    let mut start = 0usize;
+    for kind in columns {
+        starts.push(start);
+        start += rows * cell_width(kind);
+    }
     let mut out = Vec::with_capacity(rows);
     for row in 0..rows {
         let mut cells = Vec::with_capacity(columns.len());
         for (column, kind) in columns.iter().enumerate() {
-            let at = (column * rows + row) * width;
-            let raw = bytes.get(at..at + width).ok_or("The package's string table is cut short.")?;
+            let at = starts[column] + row * cell_width(kind);
+            let raw = bytes.get(at..at + cell_width(kind)).ok_or("The package's string table is cut short.")?;
             let raw = raw.iter().rev().fold(0u32, |value, byte| (value << 8) | u32::from(*byte));
             cells.push(match kind {
                 MsiColumn::Number => MsiCell::Number(raw),
                 MsiColumn::Text if raw == 0 => MsiCell::Null,
                 MsiColumn::Text => match strings.get(raw as usize) {
-                    Some(text) => MsiCell::Text(String::from_utf8_lossy(text).into_owned()),
+                    Some(text) => MsiCell::Text(text),
                     None => return Err("The package's string table is cut short.".into()),
                 },
             });
@@ -527,8 +543,8 @@ fn msi_table<R: Read + io::Seek>(found: &mut Compound<R>, table: &str, columns: 
 
 /// Whether an action the install runs asks for administrator rights: a custom action running without
 /// impersonation (its type carries `msidbCustomActionTypeNoImpersonate`, elevated, or as SYSTEM when
-/// deferred), or one setting `ALLUSERS` to `1` (type 51 sets the property its action names to its
-/// target). Only actions the `InstallExecuteSequence` table schedules count; a table the package
+/// deferred), or one setting `ALLUSERS` to `1` (type 51 sets the property its `Source` names to its
+/// `Target`). Only actions the `InstallExecuteSequence` table schedules count; a table the package
 /// does not have schedules nothing, and conditions are not evaluated: a scheduled action counts.
 fn msi_schedules_admin_action<R: Read + io::Seek>(found: &mut Compound<R>) -> Result<bool, String> {
     use MsiCell as Cell;
@@ -536,21 +552,29 @@ fn msi_schedules_admin_action<R: Read + io::Seek>(found: &mut Compound<R>) -> Re
     if !found.has_stream("InstallExecuteSequence") || !found.has_stream("CustomAction") {
         return Ok(false);
     }
+    let pool = found.stream("_StringPool")?;
+    let data = found.stream("_StringData")?;
+    let sequence = found.stream("InstallExecuteSequence")?;
+    let custom = found.stream("CustomAction")?;
     let mut scheduled = std::collections::BTreeSet::new();
-    for row in msi_table(found, "InstallExecuteSequence", &[Column::Text, Column::Text, Column::Number])? {
+    for row in msi_table(&pool, &data, &sequence, &[Column::Text, Column::Text, Column::Number])? {
         if let [Cell::Text(action), ..] = row.as_slice() {
-            scheduled.insert(action.clone());
+            scheduled.insert(*action);
         }
     }
-    for row in msi_table(found, "CustomAction", &[Column::Text, Column::Number, Column::Text, Column::Text])? {
-        let [Cell::Text(action), Cell::Number(kind), _, target] = row.as_slice() else { continue };
+    for row in msi_table(&pool, &data, &custom, &[Column::Text, Column::Number, Column::Text, Column::Text])? {
+        let [Cell::Text(action), Cell::Number(kind), source, target] = row.as_slice() else { continue };
+        let action: &[u8] = action;
         if !scheduled.contains(action) {
             continue;
         }
         if kind & 0x800 != 0 {
             return Ok(true);
         }
-        if action == "ALLUSERS" && matches!(target, Cell::Text(value) if value.trim() == "1") {
+        if kind & 63 == 51
+            && matches!(source, Cell::Text(text) if *text == b"ALLUSERS")
+            && matches!(target, Cell::Text(text) if std::str::from_utf8(text).is_ok_and(|text| text.trim() == "1"))
+        {
             return Ok(true);
         }
     }
@@ -902,8 +926,9 @@ pub mod test_support {
         for (action, _, _, _) in customs {
             custom.extend(&index(action).to_le_bytes()[..width]);
         }
+        // A number column always reads 2 bytes, whatever the string pool's width.
         for (_, kind, _, _) in customs {
-            custom.extend(&(*kind as u32).to_le_bytes()[..width]);
+            custom.extend(&kind.to_le_bytes());
         }
         for (_, _, source, _) in customs {
             custom.extend(&index(source).to_le_bytes()[..width]);
@@ -916,10 +941,11 @@ pub mod test_support {
             sequence.extend(&index(action).to_le_bytes()[..width]);
         }
         for _ in sequences {
+            // The condition is a text column holding no string: a null reference at the pool's width.
             sequence.extend(&0u32.to_le_bytes()[..width]);
         }
         for (order, _) in sequences.iter().enumerate() {
-            sequence.extend(&((order + 100) as u32).to_le_bytes()[..width]);
+            sequence.extend(&((order + 100) as u16).to_le_bytes());
         }
         compound(
             &[
@@ -1187,20 +1213,25 @@ mod tests {
     #[test]
     fn a_scheduled_action_that_asks_for_rights_or_pins_all_users_counts_as_per_machine() {
         use super::test_support::msi_with_tables;
-        let agent = |customs: &[(&str, u16, &str, &str)], sequences: &[&str]| {
-            msi_is_per_machine(io::Cursor::new(msi_with_tables(&[("ProductCode", CODE)], customs, sequences, false))).unwrap()
+        let agent = |customs: &[(&str, u16, &str, &str)], sequences: &[&str], wide: bool| {
+            msi_is_per_machine(io::Cursor::new(msi_with_tables(&[("ProductCode", CODE)], customs, sequences, wide))).unwrap()
         };
-        // A deferred action running without impersonation runs as SYSTEM: administrator rights.
-        assert!(agent(&[("ElevatedCA", 3073, "Binary", "")], &["ElevatedCA"]), "NoImpersonate runs elevated");
-        // Type 51 sets the property its action names: ALLUSERS=1 pins the whole computer.
-        assert!(agent(&[("ALLUSERS", 51, "", "1")], &["ALLUSERS"]), "a setter of ALLUSERS=1 pins the machine");
-        // An immediate action with impersonation asks for nothing more than the install.
-        assert!(!agent(&[("PlainCA", 1, "Binary", "")], &["PlainCA"]), "an impersonated action stays per user");
-        // An elevated action the sequence never schedules is not run.
-        assert!(!agent(&[("ElevatedCA", 3073, "Binary", "")], &["OtherCA"]), "an unscheduled action is not run");
-        // A setter of anything but ALLUSERS=1 leaves the scope to the install.
-        assert!(!agent(&[("ALLUSERS", 51, "", "2")], &["ALLUSERS"]), "ALLUSERS=2 stays per user");
-        assert!(!agent(&[("OTHER", 51, "", "1")], &["OTHER"]), "another property stays per user");
+        for wide in [false, true] {
+            // A deferred action running without impersonation runs as SYSTEM: administrator rights.
+            assert!(agent(&[("ElevatedCA", 3073, "Binary", "")], &["ElevatedCA"], wide), "NoImpersonate runs elevated, wide={wide}");
+            // Type 51 sets the property its Source names: ALLUSERS=1 pins the whole computer.
+            assert!(agent(&[("SetAllUsers", 51, "ALLUSERS", "1")], &["SetAllUsers"], wide), "a setter of ALLUSERS=1 pins the machine, wide={wide}");
+            // An immediate action with impersonation asks for nothing more than the install.
+            assert!(!agent(&[("PlainCA", 1, "Binary", "")], &["PlainCA"], wide), "an impersonated action stays per user, wide={wide}");
+            // An elevated action the sequence never schedules is not run.
+            assert!(!agent(&[("ElevatedCA", 3073, "Binary", "")], &["OtherCA"], wide), "an unscheduled action is not run, wide={wide}");
+            // A setter of anything but ALLUSERS=1 leaves the scope to the install.
+            assert!(!agent(&[("SetAllUsers", 51, "ALLUSERS", "2")], &["SetAllUsers"], wide), "ALLUSERS=2 stays per user, wide={wide}");
+            assert!(!agent(&[("SetOther", 51, "OTHER", "1")], &["SetOther"], wide), "another property stays per user, wide={wide}");
+        }
+        // The property is read from Source, never from the action's own name.
+        assert!(!agent(&[("ALLUSERS", 51, "OTHER", "1")], &["ALLUSERS"], false), "an action merely named ALLUSERS pins nothing");
+        assert!(!agent(&[("SetAllUsers", 1, "ALLUSERS", "1")], &["SetAllUsers"], false), "only type 51 sets a property");
     }
 
     #[test]

@@ -17,6 +17,22 @@ pub struct Component {
     pub payload: PathBuf,
 }
 
+/// `path` resolved lexically (`.` dropped, `..` climbing), without touching the disk: a target
+/// that cannot be read still cannot point outside.
+pub(super) fn normalize_lexically(path: &Path) -> PathBuf {
+    let mut normal = PathBuf::new();
+    for part in path.components() {
+        match part {
+            PathComponent::CurDir => {}
+            PathComponent::ParentDir => {
+                normal.pop();
+            }
+            _ => normal.push(part),
+        }
+    }
+    normal
+}
+
 /// Whether the link at `path` names something inside `root`: an absolute target, or one climbing
 /// past the root, never counts. A link the launcher accepts is metadata, never followed blindly.
 fn link_stays_inside(root: &Path, path: &Path) -> bool {
@@ -29,17 +45,7 @@ fn link_stays_inside(root: &Path, path: &Path) -> bool {
 /// lexically so a target that cannot be read still cannot point outside.
 pub(super) fn link_target_stays_inside(root: &Path, parent: &Path, target: &Path) -> bool {
     let joined = if target.is_absolute() { target.to_path_buf() } else { parent.join(target) };
-    let mut normal = PathBuf::new();
-    for part in joined.components() {
-        match part {
-            PathComponent::CurDir => {}
-            PathComponent::ParentDir => {
-                normal.pop();
-            }
-            _ => normal.push(part),
-        }
-    }
-    normal.starts_with(root)
+    normalize_lexically(&joined).starts_with(root)
 }
 
 /// Whether `install-location` puts `relative` (in the payload) in `/Applications`. A location
@@ -48,33 +54,103 @@ fn installed_in_applications(location: &str, relative: &Path) -> bool {
     Path::new(location).join(relative).starts_with("/Applications")
 }
 
-/// The `install-location` of a `PackageInfo` plist, or `None` when it names none (which installs
-/// at `/`). A tiny dict reader (keys, strings, comments) instead of a substring search, so
-/// whitespace and comments where the machine writer puts them cannot hide a destination.
-/// Anything else is an error, never a guess.
+/// The `install-location` of a real `PackageInfo` (`<pkg-info install-location="…">`), or `None`
+/// when the element names none (which installs at `/`). A tiny attribute reader for that one
+/// element instead of a substring search, so whitespace and comments where the machine writer
+/// puts them cannot hide or forge a destination. Anything else is an error, never a guess.
 fn install_location(info: &str) -> Result<Option<String>, String> {
     let bad = || "The package names an install destination the launcher cannot read.".to_string();
+    // XML comments cannot hide or forge the element.
+    let mut text = String::with_capacity(info.len());
     let mut rest = info;
-    while let Some(keyed) = rest.split_once("<key>") {
-        rest = keyed.1;
-        let Some((name, after)) = rest.split_once("</key>") else { return Err(bad()) };
+    while let Some((before, after)) = rest.split_once("<!--") {
+        text.push_str(before);
+        let Some((_, after)) = after.split_once("-->") else { return Err(bad()) };
         rest = after;
-        if name.trim() != "install-location" {
-            continue;
-        }
-        let mut value = rest;
-        loop {
-            if let Some(stripped) = value.trim_start().strip_prefix("<!--") {
-                let Some((_, after)) = stripped.split_once("-->") else { return Err(bad()) };
-                value = after;
-                continue;
+    }
+    text.push_str(rest);
+    // A present file without the element is malformed, never `/` by guess.
+    let Some((_, mut tag)) = text.split_once("<pkg-info") else { return Err(bad()) };
+    if !tag.starts_with([' ', '\t', '\r', '\n', '/', '>']) {
+        return Err(bad());
+    }
+    // The tag ends at the first `>` outside quotes; the writer never nests tags in attributes.
+    let mut quoted = None;
+    let mut end = None;
+    for (at, cell) in tag.char_indices() {
+        if let Some(mark) = quoted {
+            if cell == mark {
+                quoted = None;
             }
-            let Some(stated) = value.trim_start().strip_prefix("<string>") else { return Err(bad()) };
-            let Some((text, _)) = stated.split_once("</string>") else { return Err(bad()) };
-            return check_location(text);
+        } else if cell == '"' || cell == '\'' {
+            quoted = Some(cell);
+        } else if cell == '>' {
+            end = Some(at);
+            break;
         }
     }
-    Ok(None)
+    tag = tag.get(..end.ok_or_else(&bad)?).ok_or_else(&bad)?;
+    let mut location = None;
+    let mut attrs = tag;
+    loop {
+        attrs = attrs.trim_start_matches([' ', '\t', '\r', '\n', '/']);
+        if attrs.is_empty() {
+            break;
+        }
+        let taken = attrs.find(|cell: char| !(cell.is_ascii_alphanumeric() || matches!(cell, '.' | '_' | ':' | '-'))).unwrap_or(attrs.len());
+        let (name, tail) = attrs.split_at(taken);
+        if name.is_empty() {
+            return Err(bad());
+        }
+        let tail = tail.trim_start_matches([' ', '\t', '\r', '\n']);
+        let Some(tail) = tail.strip_prefix('=') else { return Err(bad()) };
+        let tail = tail.trim_start_matches([' ', '\t', '\r', '\n']);
+        let Some(mark) = tail.chars().next().filter(|mark| *mark == '"' || *mark == '\'') else { return Err(bad()) };
+        let Some(shut) = tail[mark.len_utf8()..].find(mark) else { return Err(bad()) };
+        let value = &tail[mark.len_utf8()..mark.len_utf8() + shut];
+        if name == "install-location" {
+            if location.is_some() {
+                return Err(bad());
+            }
+            location = Some(decode_entities(value)?);
+        }
+        attrs = &tail[mark.len_utf8() + shut + mark.len_utf8()..];
+    }
+    match location {
+        None => Ok(None),
+        Some(value) => check_location(&value),
+    }
+}
+
+/// The attribute value with the five predefined XML entities decoded; a raw `<`, or a `&`
+/// opening anything but one of those entities, is malformed XML, never a destination.
+fn decode_entities(value: &str) -> Result<String, String> {
+    let bad = || "The package names an install destination the launcher cannot read.".to_string();
+    if value.contains('<') {
+        return Err(bad());
+    }
+    let mut decoded = String::with_capacity(value.len());
+    let mut rest = value;
+    while let Some((before, after)) = rest.split_once('&') {
+        decoded.push_str(before);
+        let (entity, tail) = if let Some(tail) = after.strip_prefix("lt;") {
+            ("<", tail)
+        } else if let Some(tail) = after.strip_prefix("gt;") {
+            (">", tail)
+        } else if let Some(tail) = after.strip_prefix("quot;") {
+            ("\"", tail)
+        } else if let Some(tail) = after.strip_prefix("apos;") {
+            ("'", tail)
+        } else if let Some(tail) = after.strip_prefix("amp;") {
+            ("&", tail)
+        } else {
+            return Err(bad());
+        };
+        decoded.push_str(entity);
+        rest = tail;
+    }
+    decoded.push_str(rest);
+    Ok(decoded)
 }
 
 /// The destination as written, accepted only when absolute, short, and without `..` or controls.
@@ -233,18 +309,25 @@ mod tests {
         (root, expanded)
     }
 
+    /// A component as `pkgutil --expand-full` leaves it: `<id>.pkg` holding a real `PackageInfo`
+    /// (`<pkg-info install-location="…">`, absent when the location is missing), `Scripts` only
+    /// when it runs scripts, and the `Payload`.
     fn component(expanded: &Path, location: Option<&str>, scripts: &[&str], files: &[&str]) -> PathBuf {
         let dir = expanded.join("org.own.pkg.pkg");
         std::fs::create_dir(&dir).unwrap();
-        let scripts_dir = dir.join("Scripts");
-        std::fs::create_dir(&scripts_dir).unwrap();
-        for script in scripts {
-            std::fs::write(scripts_dir.join(script), "#!/bin/sh\n").unwrap();
+        if !scripts.is_empty() {
+            let scripts_dir = dir.join("Scripts");
+            std::fs::create_dir(&scripts_dir).unwrap();
+            for script in scripts {
+                std::fs::write(scripts_dir.join(script), "#!/bin/sh\n").unwrap();
+            }
         }
         if let Some(location) = location {
             std::fs::write(
                 dir.join("PackageInfo"),
-                format!("<?xml version=\"1.0\"?><plist><dict><key>install-location</key><string>{location}</string></dict></plist>"),
+                format!(
+                    "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<pkg-info format-version=\"2\" identifier=\"org.own.pkg\" version=\"1.0\" install-location=\"{location}\" auth=\"root\">\n<payload installKBytes=\"1\" numberOfFiles=\"1\"/>\n</pkg-info>\n"
+                ),
             )
             .unwrap();
         }
@@ -262,6 +345,13 @@ mod tests {
         payload
     }
 
+    /// The folder and destination the checks run on are the ones `read_components` returns.
+    fn checked(expanded: &Path) -> (String, PathBuf) {
+        let components = read_components(expanded).unwrap();
+        assert_eq!(components.len(), 1);
+        (components[0].location.clone(), components[0].payload.clone())
+    }
+
     #[test]
     fn a_package_with_install_scripts_is_refused() {
         let (_root, expanded) = scratch();
@@ -276,47 +366,54 @@ mod tests {
     fn a_package_installing_outside_applications_is_refused() {
         let (_root, expanded) = scratch();
         let payload = component(&expanded, Some("/usr/local"), &[], &["bin/tool"]);
-        let refused = check_destinations("/usr/local", &payload).unwrap_err();
+        let (location, folder) = checked(&expanded);
+        assert_eq!((location.as_str(), folder.as_path()), ("/usr/local", payload.as_path()));
+        let refused = check_destinations(&location, &folder).unwrap_err();
         assert!(refused.contains("/Applications"), "{refused}");
     }
 
     #[test]
     fn a_single_app_in_applications_passes_but_none_or_two_do_not() {
         let (_root, expanded) = scratch();
-        let payload = component(&expanded, Some("/Applications"), &[], &["Foo.app"]);
-        let components = read_components(&expanded).unwrap();
-        assert_eq!((components[0].location.as_str(), components[0].payload.as_path()), ("/Applications", payload.as_path()));
-        check_destinations("/Applications", &payload).unwrap();
-        assert_eq!(single_app(&[payload]).unwrap().file_name().unwrap(), "Foo.app");
+        component(&expanded, Some("/Applications"), &[], &["Foo.app"]);
+        let (location, folder) = checked(&expanded);
+        assert_eq!(location.as_str(), "/Applications");
+        check_destinations(&location, &folder).unwrap();
+        assert_eq!(single_app(&[folder]).unwrap().file_name().unwrap(), "Foo.app");
         let (_root, expanded) = scratch();
-        let payload = component(&expanded, Some("/Applications"), &[], &["Doc.txt"]);
-        assert!(single_app(&[payload]).unwrap_err().contains("no app"));
+        component(&expanded, Some("/Applications"), &[], &["Doc.txt"]);
+        let (_, folder) = checked(&expanded);
+        assert!(single_app(&[folder]).unwrap_err().contains("no app"));
         let (_root, expanded) = scratch();
-        let payload = component(&expanded, Some("/Applications"), &[], &["Foo.app", "Bar.app"]);
-        assert!(single_app(&[payload]).unwrap_err().contains("more than one"));
+        component(&expanded, Some("/Applications"), &[], &["Foo.app", "Bar.app"]);
+        let (_, folder) = checked(&expanded);
+        assert!(single_app(&[folder]).unwrap_err().contains("more than one"));
     }
 
     #[test]
     fn a_link_pointing_outside_the_payload_is_refused() {
         let (_root, expanded) = scratch();
-        let payload = component(&expanded, Some("/Applications"), &[], &["Foo.app"]);
-        std::os::unix::fs::symlink("/etc", payload.join("etc")).unwrap();
-        assert!(single_app(std::slice::from_ref(&payload)).unwrap_err().contains("link"));
-        assert!(check_destinations("/Applications", &payload).unwrap_err().contains("link"));
+        component(&expanded, Some("/Applications"), &[], &["Foo.app"]);
+        let (location, folder) = checked(&expanded);
+        std::os::unix::fs::symlink("/etc", folder.join("etc")).unwrap();
+        assert!(single_app(std::slice::from_ref(&folder)).unwrap_err().contains("link"));
+        assert!(check_destinations(&location, &folder).unwrap_err().contains("link"));
         let (_root, expanded) = scratch();
-        let payload = component(&expanded, Some("/Applications"), &[], &["Foo.app"]);
-        std::os::unix::fs::symlink("../escape", payload.join("up")).unwrap();
-        assert!(single_app(std::slice::from_ref(&payload)).unwrap_err().contains("link"));
+        component(&expanded, Some("/Applications"), &[], &["Foo.app"]);
+        let (_, folder) = checked(&expanded);
+        std::os::unix::fs::symlink("../escape", folder.join("up")).unwrap();
+        assert!(single_app(std::slice::from_ref(&folder)).unwrap_err().contains("link"));
     }
 
     #[test]
     fn a_link_pointing_inside_the_payload_stays() {
         let (_root, expanded) = scratch();
-        let payload = component(&expanded, Some("/Applications"), &[], &["Foo.app", "Frameworks/Versions/A/lib"]);
-        std::os::unix::fs::symlink("A", payload.join("Frameworks/Versions/Current")).unwrap();
-        std::os::unix::fs::symlink("Foo.app/Contents", payload.join("docs")).unwrap();
-        check_destinations("/Applications", &payload).unwrap();
-        assert_eq!(single_app(&[payload]).unwrap().file_name().unwrap(), "Foo.app");
+        component(&expanded, Some("/Applications"), &[], &["Foo.app", "Frameworks/Versions/A/lib"]);
+        let (location, folder) = checked(&expanded);
+        std::os::unix::fs::symlink("A", folder.join("Frameworks/Versions/Current")).unwrap();
+        std::os::unix::fs::symlink("Foo.app/Contents", folder.join("docs")).unwrap();
+        check_destinations(&location, &folder).unwrap();
+        assert_eq!(single_app(&[folder]).unwrap().file_name().unwrap(), "Foo.app");
     }
 
     #[test]
@@ -324,7 +421,7 @@ mod tests {
         let (_root, expanded) = scratch();
         std::fs::write(
             expanded.join("PackageInfo"),
-            "<?xml version=\"1.0\"?><plist><dict><key>install-location</key><string>/Applications</string></dict></plist>",
+            "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<pkg-info format-version=\"2\" identifier=\"org.own.pkg\" version=\"1.0\" install-location=\"/Applications\" auth=\"root\">\n<payload installKBytes=\"1\" numberOfFiles=\"1\"/>\n</pkg-info>\n",
         )
         .unwrap();
         let payload = expanded.join("Payload");
@@ -332,7 +429,20 @@ mod tests {
         std::fs::create_dir(payload.join("Foo.app")).unwrap();
         let components = read_components(&expanded).unwrap();
         assert_eq!((components[0].location.as_str(), components.len()), ("/Applications", 1));
-        assert_eq!(single_app(&[payload]).unwrap().file_name().unwrap(), "Foo.app");
+        assert_eq!(single_app(&[components[0].payload.clone()]).unwrap().file_name().unwrap(), "Foo.app");
+    }
+
+    #[test]
+    fn a_package_without_an_install_location_installs_at_the_root() {
+        let (_root, expanded) = scratch();
+        component(&expanded, None, &[], &["Foo.app"]);
+        let (location, _) = checked(&expanded);
+        assert_eq!(location.as_str(), "/");
+        assert!(
+            install_location("<?xml version=\"1.0\"?><pkg-info format-version=\"2\" identifier=\"org.own.pkg\" version=\"1.0\"></pkg-info>")
+                .unwrap()
+                .is_none()
+        );
     }
 
     #[test]
@@ -356,13 +466,29 @@ mod tests {
         let (_root, expanded) = scratch();
         component(&expanded, Some("/Applications/../Library"), &[], &["Foo.app"]);
         assert!(read_components(&expanded).unwrap_err().contains("destination"));
+        // Whitespace, comments and single quotes where the machine writer puts them.
         assert!(
-            install_location(
-                "<?xml version=\"1.0\"?><plist><dict><!-- c --><key>\n install-location \n</key><string>/Applications</string></dict></plist>"
-            )
-            .unwrap()
-            .is_some_and(|location| location == "/Applications")
+            install_location("<?xml version=\"1.0\"?><!-- c --><pkg-info\n install-location = '/Applications'\n>")
+                .unwrap()
+                .is_some_and(|location| location == "/Applications")
         );
-        assert!(install_location("<?xml version=\"1.0\"?><plist><dict><key>other</key><string>/x</string></dict></plist>").unwrap().is_none());
+        // An attribute name is read whole: a longer name ending the same way does not match.
+        assert!(
+            install_location("<?xml version=\"1.0\"?><pkg-info xinstall-location=\"/x\" install-location=\"/Applications\">")
+                .unwrap()
+                .is_some_and(|location| location == "/Applications")
+        );
+        // The five predefined entities decode; a raw `&` is malformed.
+        assert!(
+            install_location("<?xml version=\"1.0\"?><pkg-info install-location=\"/A&amp;B\">").unwrap().is_some_and(|location| location == "/A&B")
+        );
+        assert!(install_location("<?xml version=\"1.0\"?><pkg-info install-location=\"/A&B\">").is_err());
+        // A file without the element, a doubled attribute and an unterminated comment are malformed.
+        assert!(
+            install_location("<?xml version=\"1.0\"?><plist><dict><key>install-location</key><string>/Applications</string></dict></plist>").is_err()
+        );
+        assert!(install_location("<?xml version=\"1.0\"?><pkg-info install-location=\"/a\" install-location=\"/b\">").is_err());
+        assert!(install_location("<?xml version=\"1.0\"?><!-- c <pkg-info install-location=\"/Applications\">").is_err());
+        assert!(install_location("<?xml version=\"1.0\"?><pkg-infofoo install-location=\"/Applications\">").is_err());
     }
 }

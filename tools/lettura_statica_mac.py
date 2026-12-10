@@ -23,6 +23,7 @@ import shutil
 import subprocess
 import sys
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path, PurePosixPath
 
 MIN_FREE = 6 * 1024**3
@@ -217,6 +218,25 @@ def link_stays_inside(root, path):
     return os.path.realpath(base).startswith(os.path.realpath(root) + os.sep)
 
 
+def package_location(path):
+    """The `install-location` of a real `PackageInfo` (`<pkg-info install-location="…">`), `/` when
+    the element names none, `None` when malformed. Parsed as XML, never searched as text; entity
+    declarations are refused outright, so a hostile file cannot blow up the reading."""
+    try:
+        text = path.read_bytes()
+    except OSError:
+        return None
+    if len(text) > 1_000_000 or b"<!doctype" in text.lower():
+        return None
+    try:
+        root = ET.fromstring(text)
+    except (ET.ParseError, RecursionError):
+        return None
+    if root.tag != "pkg-info":
+        return None
+    return root.get("install-location", "/")
+
+
 def expand_and_read_pkg(package, folder, found, run=command):
     """Expands a `.pkg` and reads the app it installs in `/Applications`: `None` when it does, or the reason it
     has no «Installa» (scripts, destinations outside `/Applications`, no app or more than one)."""
@@ -256,11 +276,16 @@ def expand_and_read_pkg(package, folder, found, run=command):
                 return "script di installazione nel pacchetto: " + ", ".join(bad[:4])
         info = component / "PackageInfo"
         if info.is_file() and not info.is_symlink():
-            try:
-                location = plistlib.loads(info.read_bytes()).get("install-location", "/")
-            except (ValueError, OSError):
+            location = package_location(info)
+            if location is None:
                 return "PackageInfo illeggibile"
-            if not isinstance(location, str) or not location.startswith("/") or ".." in PurePosixPath(location).parts:
+            if (
+                not isinstance(location, str)
+                or not location.startswith("/")
+                or len(location) > 300
+                or any(ord(cell) < 32 for cell in location)
+                or ".." in PurePosixPath(location).parts
+            ):
                 return "destinazione di installazione illeggibile"
         else:
             location = "/"

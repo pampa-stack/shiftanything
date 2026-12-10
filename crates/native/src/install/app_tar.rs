@@ -31,6 +31,9 @@ pub fn extract_app_tar(archive: &Path, staging: &Path, bundle: &str) -> Result<(
     let file = std::fs::File::open(archive).map_err(|e| e.to_string())?;
     let mut tar = tar::Archive::new(flate2::read::GzDecoder::new(file));
     let mut paths = std::collections::BTreeSet::new();
+    // The links already written, by bundle-relative lowercase path: nothing is ever written
+    // through one, and no new link may point at one.
+    let mut links = std::collections::BTreeSet::new();
     let mut bytes = 0u64;
     // Extended headers are read raw so they cannot allocate before the size and entry-type checks.
     for entry in tar.entries().map_err(|e| e.to_string())?.raw(true) {
@@ -53,19 +56,44 @@ pub fn extract_app_tar(archive: &Path, staging: &Path, bundle: &str) -> Result<(
             }
             continue;
         }
+        // The archive is extracted without ever following a link already on disk: every entry
+        // is refused when one of the folders leading to it is a link the archive itself carries,
+        // so a later file cannot be written outside through it. Keys are bundle-relative past
+        // the bundle root, like the link targets they are compared with.
+        if relative.strip_prefix(root).is_ok_and(|rest| passes_through_link(&links, rest)) {
+            return Err("The app archive contains an unsafe or duplicate entry.".into());
+        }
         // A link is only metadata when what it names stays inside the bundle (like
-        // `Frameworks/Versions/Current` pointing at `A`): it is written as it is, never followed.
+        // `Frameworks/Versions/Current` pointing at `A`) and names no link itself: a chain
+        // (`b` at `a`, `a` outside) resolves outside whatever the single step says.
         if kind.is_symlink() {
-            if bad_part || bad_char || relative.components().next() != Some(Component::Normal(root.as_os_str())) {
+            if bad_part || bad_char || relative.components().next() != Some(Component::Normal(root.as_os_str())) || relative == root {
                 return Err("The app archive contains an unsafe or duplicate entry.".into());
             }
             let target = entry.link_name().map_err(|e| e.to_string())?.ok_or("The app archive contains an unsafe or duplicate entry.")?;
             let output = staging.join(relative);
             let parent = output.parent().ok_or("The app archive has no bundle folder.")?;
-            if !super::app_pkg::link_target_stays_inside(&staging.join(root), parent, target.as_ref())
+            let home = staging.join(root);
+            let resolved = super::app_pkg::normalize_lexically(&if target.as_ref().is_absolute() {
+                target.as_ref().to_path_buf()
+            } else {
+                parent.join(target.as_ref())
+            });
+            let inside = resolved.starts_with(&home);
+            let relative_target = resolved.strip_prefix(&home).map(|rest| rest.to_string_lossy().to_lowercase()).ok();
+            let at_link = relative_target.as_deref().is_some_and(|target| links.contains(target));
+            let through_link = relative_target.as_deref().is_some_and(|target| passes_through_link(&links, Path::new(target)));
+            if !inside
+                || at_link
+                || through_link
+                || resolved == output
                 || !paths.insert(relative.to_string_lossy().to_lowercase())
+                || paths.len() > MAX_ENTRIES
             {
                 return Err("The app archive contains an unsafe or duplicate entry.".into());
+            }
+            if let Ok(key) = relative.strip_prefix(root) {
+                links.insert(key.to_string_lossy().to_lowercase());
             }
             std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
             std::os::unix::fs::symlink(target.as_ref(), output).map_err(|e| e.to_string())?;
@@ -86,6 +114,9 @@ pub fn extract_app_tar(archive: &Path, staging: &Path, bundle: &str) -> Result<(
         }
         let output = staging.join(relative);
         if kind.is_dir() {
+            if std::fs::symlink_metadata(&output).is_ok_and(|meta| meta.is_symlink()) {
+                return Err("The app archive contains an unsafe or duplicate entry.".into());
+            }
             std::fs::create_dir_all(output).map_err(|e| e.to_string())?;
             continue;
         }
@@ -102,6 +133,23 @@ pub fn extract_app_tar(archive: &Path, staging: &Path, bundle: &str) -> Result<(
         return Err("The app archive holds no app bundle to install.".into());
     }
     Ok(())
+}
+
+/// Whether writing `relative` (bundle-relative) would pass through a link the archive already
+/// carries: only proper ancestors count, never the entry itself.
+fn passes_through_link(links: &std::collections::BTreeSet<String>, relative: &Path) -> bool {
+    let mut prefix = std::path::PathBuf::new();
+    let mut parts = relative.components().peekable();
+    while let Some(part) = parts.next() {
+        if parts.peek().is_none() {
+            break;
+        }
+        prefix.push(part);
+        if links.contains(&prefix.to_string_lossy().to_lowercase()) {
+            return true;
+        }
+    }
+    false
 }
 
 #[cfg(test)]
@@ -168,6 +216,34 @@ mod tests {
             assert!(refused.contains("unsafe or duplicate"), "{name:?}: {refused}");
             assert_eq!(std::fs::read_dir(&output).unwrap().count(), 0, "{name:?} writes nothing");
         }
+    }
+
+    #[test]
+    fn a_chain_of_links_pointing_outside_is_refused() {
+        // `a` climbs out on its own; `b` only climbs out through `a`, or at `a` itself.
+        let chains: Vec<Vec<(&str, tar::EntryType, &[u8])>> = vec![
+            vec![("Foo.app/a", tar::EntryType::Symlink, b"../..")],
+            vec![("Foo.app/a", tar::EntryType::Symlink, b"sub"), ("Foo.app/b", tar::EntryType::Symlink, b"a/../..")],
+            vec![("Foo.app/a", tar::EntryType::Symlink, b"sub"), ("Foo.app/b", tar::EntryType::Symlink, b"a")],
+        ];
+        for mut entries in chains {
+            entries.push(("Foo.app/sub/file", tar::EntryType::Regular, b"x"));
+            let (root, output) = packed(&entries);
+            let archive = root.path().join("app.tar.gz");
+            let refused = extract_app_tar(&archive, &output, BUNDLE).unwrap_err();
+            assert!(refused.contains("unsafe or duplicate"), "{refused}");
+            let _ = (root, output);
+        }
+    }
+
+    #[test]
+    fn a_file_written_through_an_extracted_link_is_refused() {
+        let (root, output) = packed(&[("Foo.app/link", tar::EntryType::Symlink, b"sub"), ("Foo.app/link/evil", tar::EntryType::Regular, b"x")]);
+        let archive = root.path().join("app.tar.gz");
+        let refused = extract_app_tar(&archive, &output, BUNDLE).unwrap_err();
+        assert!(refused.contains("unsafe or duplicate"), "{refused}");
+        assert!(!output.join("Foo.app/sub/evil").exists());
+        let _ = (root, output);
     }
 
     #[test]

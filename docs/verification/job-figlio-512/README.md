@@ -131,11 +131,12 @@ fallita) è provato con i finti, che falliscono senza la modifica.
 
 ## Non provato
 
-La mezz'ora vera (bloccata dal tetto 600 s del runner, vedi sopra); MSI e ZIP (il driver
-non passa da `install`: l'incarto è coperto dai test); il caso «ancora vivo»
-nominato nel rifiuto (dal vivo irraggiungibile di proposito: niente nel job
-sopravvive alla fine del job; i due rami sono provati con i finti
-`survives_end`, `empty_then_seen`, `mid_grace`, `unreadable_from`).
+MSI e ZIP (il driver non passa da `install`: l'incarto è coperto dai test);
+il caso «ancora vivo» nominato nel rifiuto (dal vivo irraggiungibile di
+proposito: niente nel job sopravvive alla fine del job; i rami sono provati
+con i finti `survives_end`, `empty_then_seen`, `mid_grace`, `unreadable_from`,
+`stops_quietly`). La mezz'ora vera è provata nel giro 7 sopra (con la
+direttiva 2100 s, dopo il blocco del giro 6 senza direttiva).
 
 ## Note
 

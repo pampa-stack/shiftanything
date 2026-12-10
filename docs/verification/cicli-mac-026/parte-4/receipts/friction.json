@@ -1,0 +1,33 @@
+{
+  "id": "friction",
+  "attempts": [
+    {
+      "id": "friction",
+      "tag": "v1.0.0",
+      "url": "https://github.com/friction2d/friction/releases/download/v1.0.0/Friction-1.0.0.dmg",
+      "source": "https://github.com/friction2d/friction/releases/tag/v1.0.0",
+      "at": "2026-12-08T01:07:04+0100",
+      "checks": {
+        "bundles": [
+          "Friction.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "graphics.friction",
+          "CFBundleShortVersionString": "1.0",
+          "CFBundleVersion": "1.0.0",
+          "CFBundleExecutable": "friction"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=friction",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/mount/Friction.app: code object is not signed at all\n"
+      },
+      "bytes": 53984994,
+      "sha256": "f2313c6b15bc69a52db433be30bc6f38792d215e1b55ab3163fabad6bf4d1077",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

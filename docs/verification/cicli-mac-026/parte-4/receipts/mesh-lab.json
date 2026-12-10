@@ -1,0 +1,54 @@
+{
+  "id": "mesh-lab",
+  "attempts": [
+    {
+      "id": "mesh-lab",
+      "tag": "MeshLab-2025.07",
+      "url": "https://github.com/cnr-isti-vclab/meshlab/releases/download/MeshLab-2025.07/MeshLab2025.07-macos_arm64.dmg",
+      "source": "https://github.com/cnr-isti-vclab/meshlab/releases/tag/MeshLab-2025.07",
+      "at": "2026-12-08T00:43:42+0100",
+      "checks": {
+        "bundles": [
+          "MeshLab2025.07.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.vcg.meshlab",
+          "CFBundleShortVersionString": "2025.07",
+          "CFBundleVersion": "2025.07",
+          "CFBundleExecutable": "meshlab"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.vcg.meshlab",
+          "TeamIdentifier=UD5NTZR656"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Visual Computing Lab - ISTI - CNR (UD5NTZR656)"
+        ],
+        "permissions": "PERMISSION none",
+        "qt_frameworks": [
+          "QtCore.framework",
+          "QtDBus.framework",
+          "QtGui.framework",
+          "QtNetwork.framework",
+          "QtOpenGL.framework",
+          "QtPdf.framework",
+          "QtPrintSupport.framework",
+          "QtQml.framework",
+          "QtQmlModels.framework",
+          "QtQuick.framework",
+          "QtSvg.framework",
+          "QtVirtualKeyboard.framework",
+          "QtWidgets.framework",
+          "QtXml.framework"
+        ]
+      },
+      "bytes": 40203582,
+      "sha256": "9a29ff3dbc0bef74fdee0e47eb8201be2509b45c965ca1f1abdf49c1ea48dac0",
+      "stop": "Qt rilevato: destinazione CFPreferences privata non dimostrata, esclusione prudente",
+      "filter_version": "V1"
+    }
+  ]
+}

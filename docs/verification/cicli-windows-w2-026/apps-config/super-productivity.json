@@ -1,0 +1,27 @@
+{
+ "id": "super-productivity",
+ "repo": "super-productivity/super-productivity",
+ "proc": "Super Productivity",
+ "like": "uperProductivity",
+ "names": [
+  "Super Productivity"
+ ],
+ "exes": [
+  "C:\\Users\\W2Std\\AppData\\Local\\ShiftAnything\\apps\\super-productivity\\Super Productivity.exe"
+ ],
+ "build": 11,
+ "wait": 30,
+ "old": {
+  "tag": "v20.2.0",
+  "name": "Super-Productivity-Setup-x64.exe",
+  "size": 261884016,
+  "sha256": "bc6e4dda0aa10be93ad7014f49beb5673a29a2b42ad25e2341ec6c08e6c2b123"
+ },
+ "new": {
+  "tag": "v20.3.2",
+  "name": "Super-Productivity-Setup-x64.exe",
+  "size": 262305432,
+  "sha256": "e79cef55e563a16479b5c38b92e5e61d1a354b083ef5d4d8407567cdb63d0fc9"
+ },
+ "leftovers": []
+}

@@ -467,6 +467,47 @@ fn one_run_at_a_time_and_forget_waits_for_it() {
     assert!(RunLock::acquire(dir.path()).is_ok(), "the lock is released");
 }
 
+/// A process being started holds, until it has run `exec`, a copy of every descriptor the parent had open:
+/// with a `flock` that kept a released run lock "taken" and the next run said "another explanation is
+/// running" (#331). Here other threads start processes all the time, as the other tests of this binary do.
+#[cfg(unix)]
+#[test]
+fn a_released_run_lock_is_free_at_once_even_while_other_threads_start_processes() {
+    let dir = tempfile::tempdir().unwrap();
+    let busy = Arc::new(AtomicBool::new(true));
+    let spawners: Vec<_> = (0..4)
+        .map(|_| {
+            let busy = busy.clone();
+            std::thread::spawn(move || {
+                while busy.load(Ordering::SeqCst) {
+                    let _ = std::process::Command::new("true").status();
+                }
+            })
+        })
+        .collect();
+    let refused = (0..3000).filter(|_| RunLock::acquire(dir.path()).is_err()).count();
+    busy.store(false, Ordering::SeqCst);
+    for spawner in spawners {
+        spawner.join().unwrap();
+    }
+    assert_eq!(refused, 0);
+}
+
+/// Launchers already released take the same lock with a plain `flock` on `run.lock`: one of them that is
+/// still explaining must stop a newer one from running or forgetting on the same data.
+#[test]
+fn a_run_of_an_older_launcher_holding_the_flock_blocks_this_one() {
+    let dir = tempfile::tempdir().unwrap();
+    let old = std::fs::OpenOptions::new().write(true).create(true).truncate(false).open(dir.path().join("run.lock")).unwrap();
+    old.try_lock().unwrap();
+    assert!(RunLock::acquire(dir.path()).is_err());
+    assert!(forget(dir.path()).is_err());
+    // Closing the file is not enough: a process being started in another test holds a copy of it until `exec`.
+    old.unlock().unwrap();
+    drop(old);
+    assert!(RunLock::acquire(dir.path()).is_ok());
+}
+
 #[test]
 fn a_key_the_engine_echoes_in_an_error_is_not_repeated_and_one_failed_answer_does_not_end_the_run() {
     let setup = setup("echo-error", &[]);

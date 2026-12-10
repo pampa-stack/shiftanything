@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "d58fb9eb42f7216513868808ecd93661b17d0de1a8d59be4190afee6c3ff20a4",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi DWM della finestra PeaZip"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "d58fb9eb42f7216513868808ecd93661b17d0de1a8d59be4190afee6c3ff20a4",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi DWM della finestra PeaZip"
+    }
+  ]
+}

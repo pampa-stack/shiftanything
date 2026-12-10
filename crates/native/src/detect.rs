@@ -84,7 +84,10 @@ pub(crate) fn from_manifest(app: &CraftApp, manifest: &Manifest) -> Option<Insta
         left_alone: None,
         // Karing's record keeps its four numbers (`1.2.26.2933`), which only `parse_karing` reads.
         version: version::parse(&rec.version)
-            .or_else(|| (app.id == artcraft_launcher_core::curated::KARING.id).then(|| version::parse_karing(&rec.version)).flatten()),
+            .or_else(|| (app.id == artcraft_launcher_core::curated::KARING.id).then(|| version::parse_karing(&rec.version)).flatten())
+            .or_else(|| (app.id == "furnace").then(|| version::parse_furnace(&rec.version)).flatten())
+            // Duplicati's record keeps the four numbers of its stable releases (`2.4.1.2`).
+            .or_else(|| (app.id == artcraft_launcher_core::curated::DUPLICATI.id).then(|| version::parse_duplicati(&rec.version)).flatten()),
         source: InstallSource::Launcher,
         location: rec.path.display().to_string(),
         package: None,
@@ -632,6 +635,9 @@ fn newest_first(a: Option<&version::Version>, b: Option<&version::Version>) -> s
 
 #[cfg(any(windows, test))]
 fn msi_display_version(app: &CraftApp, text: &str) -> Option<version::Version> {
+    if app.id == artcraft_launcher_core::curated::DUPLICATI.id {
+        return version::parse_duplicati(text.trim());
+    }
     if app.uses_tdf_releases() {
         return libreoffice_msi_version(text);
     }
@@ -668,6 +674,24 @@ fn libreoffice_msi_version(raw: &str) -> Option<version::Version> {
     artcraft_launcher_core::release::libreoffice_stable_version(stable)
 }
 
+#[cfg(any(windows, test))]
+fn windows_product_version(app: &str, product: &str) -> Option<version::Version> {
+    if ["moonlight", "logseq-db", "material-maker", "kopia", "pixelorama"].contains(&app)
+        || artcraft_launcher_core::release::windows_zip_recipe(app).is_some_and(|recipe| recipe.zero_revision)
+        || artcraft_launcher_core::windows_setups::recipe_of(app).is_some_and(|setup| setup.zero_revision)
+    {
+        version::parse_zero_revision_windows(product)
+    } else if app == "godot-engine" {
+        let label = product.trim().strip_suffix(".stable.official")?;
+        let parsed = version::Version::parse(label).ok()?;
+        (parsed.pre.is_empty() && parsed.build.is_empty() && parsed.to_string() == label).then_some(parsed)
+    } else if app == "furnace" {
+        version::parse_furnace(product.trim())
+    } else {
+        version::parse(product.trim())
+    }
+}
+
 #[cfg(windows)]
 pub mod windows {
     use std::path::PathBuf;
@@ -677,6 +701,7 @@ pub mod windows {
 
     use super::{
         CraftApp, InstallSource, Installed, exe_candidates, install_dir_keys, is_installer_entry, msi_display_version, suite_folders, version,
+        windows_product_version,
     };
 
     const UNINSTALL: &str = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
@@ -684,11 +709,30 @@ pub mod windows {
     /// Reads the ProductVersion string from a program's VERSIONINFO, in the first language that
     /// has one, without running the program or any other process.
     pub fn executable_version(path: &std::path::Path) -> Option<artcraft_launcher_core::version::Version> {
+        executable_version_for("", path)
+    }
+
+    /// Applies a product-specific VERSIONINFO spelling only for the identified application.
+    pub fn executable_version_for(app: &str, path: &std::path::Path) -> Option<artcraft_launcher_core::version::Version> {
         let path = dunce::canonicalize(path).ok()?;
         let info = winsafe::HVERSIONINFO::GetFileVersionInfo(path.to_str()?).ok()?;
         let listed = info.langs_and_cps().map(<[_]>::to_vec).unwrap_or_default();
         let product = string_tables(&listed).into_iter().find_map(|table| info.str_val(table, "ProductVersion").ok())?;
-        version::parse(product.trim())
+        windows_product_version(app, &product)
+    }
+
+    /// The version a setup program registered for the copy in `folder`: the `DisplayVersion` of the user's own
+    /// uninstall entry whose `InstallLocation` is that folder. For the programs whose executable reports another
+    /// number. Only the account's own entries are read: the launcher never installs for the machine.
+    pub fn registered_version(app: &str, folder: &std::path::Path) -> Option<artcraft_launcher_core::version::Version> {
+        let root = RegKey::predef(HKEY_CURRENT_USER).open_subkey_with_flags(UNINSTALL, KEY_READ).ok()?;
+        root.enum_keys().flatten().find_map(|name| {
+            let key = root.open_subkey_with_flags(&name, KEY_READ).ok()?;
+            let location: String = key.get_value("InstallLocation").ok()?;
+            let same = crate::portable::same_windows_path(std::path::Path::new(location.trim().trim_matches('"')), folder);
+            let shown: String = key.get_value("DisplayVersion").ok()?;
+            same.then(|| windows_product_version(app, &shown)).flatten()
+        })
     }
 
     /// The string tables to look in: the languages the file lists, then U.S. English in UTF-16,
@@ -1466,8 +1510,44 @@ mod tests {
 
     use super::*;
 
+    #[test]
+    fn windows_product_versions_accept_zero_revision_only_for_reviewed_apps() {
+        for app in ["moonlight", "logseq-db", "material-maker", "kopia", "pixelorama"] {
+            assert_eq!(windows_product_version(app, "2.0.4.0"), version::parse("2.0.4"));
+            assert_eq!(windows_product_version(app, "2.0.4.1"), None);
+        }
+        assert_eq!(windows_product_version("pixelorama", "1.2.3.0"), version::parse("1.2.3"));
+        assert_eq!(windows_product_version("other", "2.0.4.0"), None);
+    }
+
+    #[test]
+    fn godot_windows_product_version_accepts_the_stable_official_spelling() {
+        assert_eq!(windows_product_version("godot-engine", "4.7.2.stable.official"), version::parse("4.7.2"));
+        assert_eq!(windows_product_version("godot-engine", "4.7.2.dev.official"), None);
+        assert_eq!(windows_product_version("other", "4.7.2.stable.official"), None);
+    }
+
+    #[test]
+    fn windows_product_version_preserves_furnace_revision_only_for_furnace() {
+        let old = windows_product_version("furnace", "0.6.8.2").unwrap();
+        let new = windows_product_version("furnace", "0.6.8.3").unwrap();
+        assert!(version::is_update(&new, &old));
+        assert_eq!(version::label(&new), "0.6.8.3");
+        assert_eq!(windows_product_version("other", "0.6.8.3"), None);
+    }
+
     /// Karing's records keep four version numbers; reading them back is what lets an update to
     /// the next revision be recognised as an update.
+    #[test]
+    fn duplicati_msi_version_preserves_the_update_revision() {
+        let app = artcraft_launcher_core::curated::DUPLICATI;
+        let old = msi_display_version(&app, "2.4.1.1").unwrap();
+        let new = msi_display_version(&app, "2.4.1.2").unwrap();
+        assert!(version::is_update(&new, &old));
+        assert!(!version::is_update(&old, &new));
+        assert!(msi_display_version(&app, "2.4.1.02").is_none());
+    }
+
     #[test]
     fn a_launcher_record_with_karing_four_numbers_reads_back_as_that_version() {
         let dir = std::env::temp_dir().join(format!("karing-record-{}", std::process::id()));
@@ -1481,6 +1561,7 @@ mod tests {
             installed_at: 0,
             files: Vec::new(),
             needs_root: false,
+            dirs: Vec::new(),
         };
         let karing = artcraft_launcher_core::curated::KARING;
         let read = |version: &str| {

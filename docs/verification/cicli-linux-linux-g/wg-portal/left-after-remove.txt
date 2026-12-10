@@ -1,0 +1,14 @@
+.
+./.archivi-ciclo-proof
+./data
+./data/shiftanything
+./data/shiftanything/apps
+./data/shiftanything/apps/wg-portal
+./data/shiftanything/apps/wg-portal/data
+./data/shiftanything/apps/wg-portal/data/sqlite.db
+./data/shiftanything/apps/wg-portal/data/synthetic-user.txt
+./data/shiftanything/installed.json
+./data/shiftanything/logs
+./data/shiftanything/logs/apps
+./data/shiftanything/logs/apps/wg-portal.log
+./synthetic.txt

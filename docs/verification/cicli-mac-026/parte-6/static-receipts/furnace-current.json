@@ -1,0 +1,50 @@
+{
+  "id": "furnace-current",
+  "url": "https://github.com/tildearrow/furnace/releases/download/v0.6.8.3/furnace-0.6.8.3-mac-arm64.dmg",
+  "filename": "furnace-0.6.8.3-mac-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T21:57:53+0100",
+  "checks": {
+    "bundles": [
+      "Furnace.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Furnace.app",
+        "identity": {
+          "CFBundleIdentifier": "org.tildearrow.furnace",
+          "CFBundleShortVersionString": "0.6.8.3",
+          "CFBundleVersion": "0.6.8.3",
+          "CFBundleExecutable": "Furnace"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=org.tildearrow.furnace",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 37097874,
+  "sha256": "3f2a925911c5e8babaedbee891bfda669305930a024af95b83a1103e55535755",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 37097874,
+    "sha256": "3f2a925911c5e8babaedbee891bfda669305930a024af95b83a1103e55535755"
+  },
+  "app_id": "furnace",
+  "pair_index": 1,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "0.6.8.3",
+    "tag": "v0.6.8.3",
+    "name": "furnace-0.6.8.3-mac-arm64.dmg",
+    "url": "https://github.com/tildearrow/furnace/releases/download/v0.6.8.3/furnace-0.6.8.3-mac-arm64.dmg",
+    "bytes": 37097874,
+    "sha256": "3f2a925911c5e8babaedbee891bfda669305930a024af95b83a1103e55535755",
+    "source": "https://github.com/tildearrow/furnace/releases/tag/v0.6.8.3",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2025-06-12T09:02:15Z"
+  }
+}

@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 
 use artcraft_launcher_core::catalog::{LAUNCHER, LAUNCHER_ID};
 use artcraft_launcher_core::feed::{Feed, FeedAnswer};
-use artcraft_launcher_core::platform::{Arch, Os, Platform, official_craft_suite, pick_asset, pick_asset_for_update};
+use artcraft_launcher_core::platform::{Arch, Os, Platform, pick_asset, pick_asset_for_update_from};
 use artcraft_launcher_core::protocol::{
     Backend, BackendOptions, CANCELLED, Capabilities, Command, Event, INSTALL_CANCELLED, JobPhase, LatestRelease, Origin, PAUSED_BY_CONNECTION,
     PERMISSION_DECLINED, PausedDownload, Source, VersionTrack, is_paused,
@@ -360,7 +360,24 @@ impl Shared {
     }
 }
 
+/// Dropped with the backend: the programs without a window that this launcher started stop with it.
+/// It holds the folder the backend unpacks apps into: only the programs started from there stop.
+#[cfg(target_os = "linux")]
+#[derive(Default)]
+struct ServicesGuard(Option<std::path::PathBuf>);
+
+#[cfg(target_os = "linux")]
+impl Drop for ServicesGuard {
+    fn drop(&mut self) {
+        if let Some(apps) = &self.0 {
+            crate::install::stop_services_under(apps);
+        }
+    }
+}
+
 pub struct NativeBackend {
+    #[cfg(target_os = "linux")]
+    _services: ServicesGuard,
     shared: Arc<Shared>,
     paths: Paths,
     http: Option<Http>,
@@ -462,6 +479,30 @@ impl Backend for RefusedNightlyBackend {
 impl NativeBackend {
     pub fn catalog_media(&self) -> crate::screenshots::CatalogMedia {
         crate::screenshots::CatalogMedia::new(self.http.clone(), self.paths.clone())
+    }
+
+    pub fn creator_media(&self) -> crate::screenshots::CreatorMedia {
+        crate::screenshots::CreatorMedia::new(self.http.clone(), self.paths.clone())
+    }
+
+    /// Installs that stopped to ask the person something (macOS, see [`crate::mac_consent`]).
+    pub fn consent_questions(&self) -> Vec<artcraft_launcher_core::mac_consent::Question> {
+        crate::mac_consent::load(&self.paths).pending
+    }
+
+    /// The person's own answer to a waiting question; `false` when none matches.
+    pub fn answer_consent(&self, app: &str, sha256: &str, yes: bool) -> Result<bool, String> {
+        crate::mac_consent::answer(&self.paths, app, sha256, yes)
+    }
+
+    /// Closes, in the background, the disk images an earlier run left open (macOS, #456).
+    pub fn close_images_left_open(&self) {
+        #[cfg(target_os = "macos")]
+        std::thread::spawn(install::macos_images::close_images_left_open);
+    }
+
+    pub fn forget_consent_questions(&self) {
+        crate::mac_consent::forget_questions(&self.paths);
     }
 
     /// Explicit verification context for macOS. Requires a redirected HOME/CF profile, uses
@@ -569,6 +610,9 @@ impl NativeBackend {
         lifecycle: Arc<ProcessLifecycle>,
         host: HostDetection,
     ) -> Self {
+        // Folders of setups that could not be removed because a file was still open go now (#504).
+        #[cfg(windows)]
+        crate::windows_generic::sweep_staging(&paths);
         let waker: Waker = Arc::new(waker);
         let limit = if channel == artcraft_launcher_core::nightly::InstallChannel::Nightly {
             crate::github_budget::DEVELOPER_BUILDS
@@ -652,7 +696,17 @@ impl NativeBackend {
         let spawn: Spawn = Arc::new(|work| {
             std::thread::spawn(work);
         });
-        let backend = Self { shared, paths, http, source, platform: native_platform(), pins, spawn };
+        let backend = Self {
+            #[cfg(target_os = "linux")]
+            _services: ServicesGuard(Some(paths.apps())),
+            shared,
+            paths,
+            http,
+            source,
+            platform: native_platform(),
+            pins,
+            spawn,
+        };
         backend.replay_cache();
         if channel == artcraft_launcher_core::nightly::InstallChannel::Nightly {
             backend.replay_nightly_status();
@@ -1913,6 +1967,12 @@ fn install_plan(
             && artcraft_launcher_core::archivi_linux::recipe(&[app.id]).is_none()
         {
             "this release has no AppImage for a custom install folder".to_string()
+        } else if artcraft_launcher_core::auto_check::checked(
+            &artcraft_launcher_core::auto_check::active(),
+            &app.stems().collect::<Vec<_>>(),
+            platform,
+        ) {
+            install::unchecked_update(app.name, &release.version_label())
         } else {
             format!("{} {} has no download for {}", app.name, release.version_label(), platform.label())
         }
@@ -2392,8 +2452,10 @@ fn planned_asset_on(
         && options.install_locations.folder(app.id).is_some()
         // An app that only comes as an app folder has no AppImage to put there: the choice doesn't apply to it.
         && artcraft_launcher_core::archivi_linux::recipe(&stems).is_none();
-    let kinds = if existing.is_none() && record.is_some_and(|r| r.kind == PackageKind::PortableZip) {
-        vec![PackageKind::PortableZip]
+    let kinds = if let Some(kept) =
+        record.map(|r| r.kind).filter(|kind| existing.is_none() && matches!(kind, PackageKind::PortableZip | PackageKind::SetupExe))
+    {
+        vec![kept]
     } else if custom_linux {
         vec![artcraft_launcher_core::PackageKind::AppImage]
     } else {
@@ -2405,7 +2467,7 @@ fn planned_asset_on(
     // A copy that is already installed (or a kept download of one) keeps its updates where the
     // app is no longer offered (#204).
     if existing.is_some() || record.is_some() {
-        pick_asset_for_update(release, &stems, platform, &kinds).map(|(a, k)| (a.clone(), k))
+        pick_asset_for_update_from(release, &stems, platform, &kinds, existing.and_then(|copy| copy.version.as_ref())).map(|(a, k)| (a.clone(), k))
     } else {
         pick_asset(release, &stems, platform, &kinds).map(|(a, k)| (a.clone(), k))
     }
@@ -2707,6 +2769,12 @@ fn source_used_of(sources: &[Source]) -> Source {
         Source::ITerm2
     } else if sources.contains(&Source::Itsycal) {
         Source::Itsycal
+    } else if sources.contains(&Source::SourceForge) {
+        Source::SourceForge
+    } else if sources.contains(&Source::Wireshark) {
+        Source::Wireshark
+    } else if sources.contains(&Source::Kde) {
+        Source::Kde
     } else if sources.contains(&Source::Kdenlive) {
         Source::Kdenlive
     } else if sources.contains(&Source::Krita) {
@@ -2888,17 +2956,18 @@ fn with_package_here(
 ) -> LatestRelease {
     let (LatestRelease::Found(release), Some(platform)) = (&latest, platform) else { return latest };
     let stems: Vec<&str> = app.stems().collect();
+    let installed_version = shared.installed.lock().unwrap_or_else(PoisonError::into_inner).get(app.id).and_then(|copy| copy.version.clone());
     if app.id == LAUNCHER_ID
         || shared.channel != artcraft_launcher_core::nightly::InstallChannel::Stable
         || routes_to_flathub(app.id, Some(platform), shared.channel)
-        || !((shared.has_copy(app) && official_craft_suite(&stems)) || artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform))
+        || !(shared.has_copy(app) || artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform))
         || !(shared.has_copy(app) || artcraft_launcher_core::platform::reviewed_recipe_on(&stems, platform))
         || {
             // An installed copy of the 15 keeps the latest release when it still has a package
             // for it here (#204); otherwise the stand-in below would swap in an older release.
-            let installed_suite_copy = shared.has_copy(app) && official_craft_suite(&stems);
-            if installed_suite_copy {
-                artcraft_launcher_core::platform::has_package_for_update(app, release, platform)
+            // An installed copy follows its author (#495), so it asks for the update, whatever the app.
+            if shared.has_copy(app) {
+                artcraft_launcher_core::platform::has_package_for_update_from(app, release, platform, installed_version.as_ref())
             } else {
                 artcraft_launcher_core::platform::has_package_for(app, release, platform)
             }
@@ -2918,7 +2987,7 @@ fn with_package_here(
         artcraft_launcher_core::release::stand_in_with_package(release, &releases, prereleases, |candidate| {
             // An installed copy keeps the stand-in search where the app is no longer offered (#204).
             if has_copy {
-                artcraft_launcher_core::platform::has_package_for_update(app, candidate, platform)
+                artcraft_launcher_core::platform::has_package_for_update_from(app, candidate, platform, installed_version.as_ref())
             } else {
                 artcraft_launcher_core::platform::has_package_for(app, candidate, platform)
             }
@@ -3095,6 +3164,9 @@ fn feed_for_app<'a>(feed: Option<&'a Feed>, app: &CraftApp) -> Option<&'a Feed> 
         || app.uses_vlc_releases()
         || app.uses_inkscape_releases()
         || app.uses_kdenlive_releases()
+        || app.uses_sourceforge_releases()
+        || app.uses_labplot_releases()
+        || app.uses_wireshark_releases()
         || app.uses_iterm2_releases()
         || app.uses_itsycal_releases()
         || app.uses_signal_releases()
@@ -3131,6 +3203,12 @@ fn release_origin(app: &CraftApp) -> Origin {
         Origin::ITerm2
     } else if app.uses_itsycal_releases() {
         Origin::Itsycal
+    } else if app.uses_sourceforge_releases() {
+        Origin::SourceForge
+    } else if app.uses_wireshark_releases() {
+        Origin::Wireshark
+    } else if app.uses_labplot_releases() {
+        Origin::Kde
     } else if app.uses_kdenlive_releases() {
         Origin::Kdenlive
     } else if app.uses_krita_releases() {
@@ -3517,7 +3595,11 @@ impl Backend for NativeBackend {
                 let (shared, paths) = (self.shared.clone(), self.paths.clone());
                 std::thread::spawn(move || {
                     let result = install::launch(def, &inst, &paths, &args);
-                    shared.emit(Event::JobFinished { app, result: result.map(|()| "Launch request accepted".into()) });
+                    let accepted = match artcraft_launcher_core::archivi_linux::service_of(def.id, def.repo) {
+                        Some(service) => format!("{} is running without a window and answers on 127.0.0.1:{}", def.name, service.port),
+                        None => "Launch request accepted".into(),
+                    };
+                    shared.emit(Event::JobFinished { app, result: result.map(|()| accepted) });
                 });
             }
             Command::Reveal { app } => {
@@ -3795,6 +3877,28 @@ mod tests {
     }
 
     #[test]
+    fn publisher_mac_recipes_use_real_sources_and_preserve_linux_flathub() {
+        use artcraft_launcher_core::{
+            Arch,
+            curated::{KID3, LABPLOT},
+            nightly::InstallChannel,
+        };
+        let feed = Feed::default();
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        for (app, origin) in [(KID3, Origin::SourceForge), (LABPLOT, Origin::Kde), (artcraft_launcher_core::curated::WIRESHARK, Origin::Wireshark)] {
+            assert!(feed_for_app(Some(&feed), &app).is_none());
+            assert_eq!(release_query(Some(&feed), &app).repo, app.repo);
+            assert_eq!(release_origin(&app), origin);
+            assert!(routes_to_flathub(app.id, Some(linux), InstallChannel::Stable));
+            assert!(!routes_to_flathub(app.id, Some(mac), InstallChannel::Stable));
+            assert!(!app.releases_url().contains("github.com"));
+            let foreign = CraftApp { repo: "own/foreign", ..app };
+            assert!(!foreign.uses_sourceforge_releases() && !foreign.uses_labplot_releases() && !foreign.uses_wireshark_releases());
+        }
+    }
+
+    #[test]
     fn zotero_uses_publisher_releases_on_macos_and_flathub_on_linux() {
         use artcraft_launcher_core::{Arch, curated::ZOTERO, nightly::InstallChannel};
 
@@ -3926,6 +4030,7 @@ mod tests {
                 installed_at: 0,
                 files: vec![],
                 needs_root: false,
+                dirs: Vec::new(),
             },
         );
         assert!(host.detect(app, &manifest, &host.snapshot()).is_none());
@@ -5222,6 +5327,8 @@ mod tests {
         shared.latest.lock().unwrap().insert(app.id.to_string(), release_of(app.id, "0.5.0"));
         let shared = Arc::new(shared);
         NativeBackend {
+            #[cfg(target_os = "linux")]
+            _services: Default::default(),
             shared,
             paths: Paths::under(root),
             http: None,
@@ -5301,8 +5408,14 @@ mod tests {
             asset: "ksnip-2.0-linux-x86_64.AppImage".into(),
             kind: PackageKind::AppImage,
             sha256: sha,
+            size: 1,
             source: Source::Digest,
+            url: None,
             sample: false,
+            mac: None,
+            rule: None,
+            archive: None,
+            expired: false,
         };
         let auto: AutoChecked =
             BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("ksnip".to_string(), entry)]))]))]);
@@ -5348,6 +5461,7 @@ mod tests {
             installed_at: 1,
             files: vec![],
             needs_root: false,
+            dirs: vec![],
         };
         let msi_options = BackendOptions { kinds: vec![PackageKind::Msi], ..Default::default() };
         assert_eq!(planned_asset(app, &release, platform, &msi_options, Some(&launcher), Some(&record)).unwrap().1, PackageKind::PortableZip);

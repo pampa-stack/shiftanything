@@ -1,0 +1,14 @@
+## GET http://127.0.0.1:8090/api/health
+HTTP/1.1 200 OK
+Content-Type: application/json
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Xss-Protection: 1; mode=block
+Date: Tue, 08 Dec 2026 15:59:22 GMT
+Content-Length: 51
+
+{"message":"API is healthy.","code":200,"data":{}}
+
+## listening
+LISTEN 0      4096       127.0.0.1:8090      0.0.0.0:*          

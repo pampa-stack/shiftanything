@@ -39,6 +39,16 @@ name = "verify_windows_msi"
 # Its tests run with the crate's on every platform; the lifecycle itself needs Windows x64.
 test = true
 
+[[example]]
+name = "verify_windows_standard"
+# Drives an install and a removal of an app from an entry of the signed list in a disposable VM.
+test = false
+
+[[example]]
+name = "verify_windows_generic"
+# Drives the generic per-user install in a disposable VM; the function's own tests are in the crate.
+test = false
+
 [dev-dependencies]
 # `catalog::EXAMPLE_APP`: the example app of the tests, compiled only for them (#172).
 artcraft-launcher-core = { workspace = true, features = ["test-support"] }
@@ -50,9 +60,12 @@ egui = { workspace = true, features = ["default_fonts"] }
 egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
 # The tests' fake server answers with real gzip streams (Reply::Gzipped), on every platform.
 flate2 = "1"
+# The portable-ZIP code runs its tests on every platform (it only ships on Windows).
+zip = { version = "9", default-features = false, features = ["deflate"] }
 
-# Existing ZIP reader, also needed for the dedicated macOS nightly bundle. No revision change.
-[target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
+# Existing ZIP reader, also needed for the dedicated macOS nightly bundle and, on Linux, for the reviewed `.zip` app
+# folders of `archivi_linux`. No revision change.
+[target.'cfg(any(target_os = "windows", target_os = "macos", target_os = "linux"))'.dependencies]
 zip = { version = "9", default-features = false, features = ["deflate"] }
 
 [target.'cfg(unix)'.dependencies]
@@ -73,5 +86,8 @@ mslnk = "0.1.8"
 # Safe wrappers for waiting for another process, reading a file's VERSIONINFO, this account's
 # SID and the one elevation prompt a batch of installs shares (ShellExecuteEx).
 winsafe = { version = "0.0.29", features = ["kernel", "version", "advapi", "shell"] }
+# Starts an installer inside a Windows job object, so every program it starts is known to the system (the generic install waits for them).
+# Apache-2.0 OR MIT, from the watchexec group; `windows` 0.62.2 and `nix` are already in Cargo.lock.
+process-wrap = { version = "11.1", default-features = false, features = ["std", "job-object", "creation-flags"] }
 # Authenticode checks through WinTrust: the update helper installs only files from the launcher's publisher.
 verifysign = "1"

@@ -1,0 +1,52 @@
+{
+  "id": "netbird",
+  "attempts": [
+    {
+      "id": "netbird",
+      "tag": "v0.84.1",
+      "url": "https://github.com/netbirdio/netbird/releases/download/v0.84.1/nblink_0.84.1_darwin_arm64.tar.gz",
+      "source": "https://github.com/netbirdio/netbird/releases/tag/v0.84.1",
+      "at": "2026-12-08T01:14:38+0100",
+      "checks": {
+        "bundles": []
+      },
+      "bytes": 12939813,
+      "sha256": "59bb48868e8e3b19a21e78d88b9d2f601ebad79e569b2fb51fe3b96f0522db26",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V1"
+    },
+    {
+      "id": "netbird",
+      "tag": "v0.85.0",
+      "url": "https://github.com/netbirdio/netbird/releases/download/v0.85.0/netbird-ui_0.85.0_darwin_arm64_signed.zip",
+      "source": "https://github.com/netbirdio/netbird/releases/tag/v0.85.0",
+      "at": "2026-12-08T01:32:14+0100",
+      "checks": {
+        "extractors": [
+          "ditto"
+        ],
+        "bundles": [],
+        "archive_entries": [
+          "netbird_ui_darwin",
+          "netbird_ui_darwin/Info.plist",
+          "netbird_ui_darwin/LICENSE",
+          "netbird_ui_darwin/LICENSES",
+          "netbird_ui_darwin/LICENSES/AGPL-3.0.txt",
+          "netbird_ui_darwin/LICENSES/BSD-3-Clause.txt",
+          "netbird_ui_darwin/LICENSES/REUSE.toml",
+          "netbird_ui_darwin/Netbird.icns",
+          "netbird_ui_darwin/README.md",
+          "netbird_ui_darwin/_CodeSignature",
+          "netbird_ui_darwin/_CodeSignature/CodeResources",
+          "netbird_ui_darwin/installer.sh",
+          "netbird_ui_darwin/netbird-ui",
+          "netbird_ui_darwin/uninstaller.sh"
+        ]
+      },
+      "bytes": 10206102,
+      "sha256": "7e7a00cb4396c8e2b5d89f98f7b3997194afa2d6b782245f703e15770398645c",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V2"
+    }
+  ]
+}

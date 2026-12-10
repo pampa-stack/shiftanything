@@ -1,0 +1,220 @@
+##### step r 2026-12-08T20:11:54Z
+REMOVED C:\sq\w3\data-zettlr
+##### step a 2026-12-08T20:13:21Z
+BUILT-FROM commit=c347a9517b4fbde0f8b00fb884dcf78e78a8c62a launcher-binary-sha256=48bb296add876fd5c30e5b41a6bd16e8241a18cd5aa82ccb1607a3f49ffd3a87
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+### standard user
+STD_USER=W3Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before-install 504
+### install v4.10.0
+BEFORE none
+RELEASE_JSON C:\sq\w3\releases\zettlr-v4.10.0.json
+OFFICIAL https://github.com/Zettlr/Zettlr/releases/download/v4.10.0/Zettlr-4.10.0-x64.exe bytes=166182008 sha256=80fe5a7ce88ce6b47bd71a669ac7a3cb63b2c0a868daddcfcd29e052056eb423
+PINNED v4.10.0 from GitHub
+AFTER version=4.10.0 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe package=
+VERIFIED Zettlr-4.10.0-x64.exe v4.10.0 bytes=166182008 sha256=80fe5a7ce88ce6b47bd71a669ac7a3cb63b2c0a868daddcfcd29e052056eb423
+PASS install 35.9s: Zettlr installed: 4.10.0
+EXIT=0
+SNAP after-install 505
+SCOPE_NEW HKCU-UNINSTALL d0629383-01b2-5ce9-b07a-220f17f8215a
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+INSTALL_FOLDER=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr
+
+Name                       Length
+----                       ------
+chrome_100_percent.pak     719677
+chrome_200_percent.pak    1269040
+d3dcompiler_47.dll        4741488
+dxcompiler.dll           25744384
+dxil.dll                  1509760
+ffmpeg.dll                3113472
+icudtl.dat               10824576
+LICENSE                      1096
+LICENSES.chromium.html   20477229
+resources.pak            12436164
+snapshot_blob.bin          369024
+Uninstall Zettlr.exe       207680
+v8_context_snapshot.bin    742456
+version                         7
+vk_swiftshader.dll        5520384
+vk_swiftshader_icd.json       106
+vulkan-1.dll               939520
+Zettlr.exe              246294016
+
+
+
+### launch
+BEFORE version=4.10.0 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name     Id MainWindowTitle FileVersion Path                                                             
+----     -- --------------- ----------- ----                                                             
+Zettlr 3508                 4.10.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+Zettlr 4396 Zettlr          4.10.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+Zettlr 9148                 4.10.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+Zettlr 9380                 4.10.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+
+
+
+### window
+WINDOW 239 76 1041 677 Zettlr
+SHOT zettlr-open-old.png 802 x 601 sha256=35dfb5f503b919e32defc94f2f8eb83c3256dc2dff11db254ff331a3b3cbf735
+### close
+
+Name     Id MainWindowTitle FileVersion Path                                                             
+----     -- --------------- ----------- ----                                                             
+Zettlr 3508                 4.10.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+Zettlr 4396 Zettlr          4.10.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+Zettlr 9148                 4.10.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+Zettlr 9380                 4.10.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+
+
+
+CLOSED 4 forced=5
+APP_DATA_FILES_1=78
+C:\Users\W3Std\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Zettlr.lnk 2451 0eb93b87e8984cd048d18be4d27330c524c2fc569fff62de08df74e9946337be
+C:\Users\W3Std\AppData\Roaming\Zettlr\config.json 9835 f69a98628312e9fd54e822fe277d1c8375d0c7b9aed7cd662f4814a39464a63b
+C:\Users\W3Std\AppData\Roaming\Zettlr\custom.css 34 b3d64954ec7fe12cdd24bd725c2e9d7f9da0ca0e023c09695b9a408ed5861c81
+C:\Users\W3Std\AppData\Roaming\Zettlr\declarative_performance_observer.db 32768 6b77b54313df8d759334819fdad7d879f15dce045017bd11bb557dd94ce52f66
+C:\Users\W3Std\AppData\Roaming\Zettlr\declarative_performance_observer.db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Zettlr\DIPS 4096 da63a52bdf62b3fc863995d79f497584be3ba97c1de4c55d1d301afbafab6cfc
+C:\Users\W3Std\AppData\Roaming\Zettlr\DIPS-wal 45352 50c0187d83e8201977f6b391fb0d4dbb44160319d987e50afb58717746691206
+C:\Users\W3Std\AppData\Roaming\Zettlr\documents.yaml 1231 dff7f91b945f9df9f428ec1c21c10fd98e7a0f8d03a8514460d04fbfb8372b4e
+C:\Users\W3Std\AppData\Roaming\Zettlr\Local State 490 5269192c8974366e3c1b5b6c4bb906f1ec58f11f2838420cd220257d32c50372
+C:\Users\W3Std\AppData\Roaming\Zettlr\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
+C:\Users\W3Std\AppData\Roaming\Zettlr\stats.json 59 d9658dd5de7c763a6d39ec9d64b8264beab3ffc5c4dc4cc5ae9a638b0e995033
+C:\Users\W3Std\AppData\Roaming\Zettlr\tags.json 2 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+C:\Users\W3Std\AppData\Roaming\Zettlr\targets.json 2 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+C:\Users\W3Std\AppData\Roaming\Zettlr\user.dic 6 9964a33f02630da5e1f5831a6e28d9e7ce7160a6766a01ccc29832715292cfd0
+C:\Users\W3Std\AppData\Roaming\Zettlr\window_state.yml 133 29be822961a3c7116c316835456489b222eb41f401c07a6f8fb4cc984032284d
+C:\Users\W3Std\AppData\Roaming\Zettlr\DawnGraphiteCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W3Std\AppData\Roaming\Zettlr\DawnGraphiteCache\data_1 270336 8e6bd2566dcf25e5c966e7214613d72cbdca93e8f30570bb98f256ce531f7033
+C:\Users\W3Std\AppData\Roaming\Zettlr\DawnGraphiteCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W3Std\AppData\Roaming\Zettlr\DawnGraphiteCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W3Std\AppData\Roaming\Zettlr\DawnGraphiteCache\index 262512 39d5ddbe3c0eed31cfc269dae6551089be37d0c1504abbee0a188b97004d3be8
+C:\Users\W3Std\AppData\Roaming\Zettlr\DawnWebGPUCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W3Std\AppData\Roaming\Zettlr\DawnWebGPUCache\data_1 270336 5af293f9166fcbb21d8e3e8c86f7cb8114ffd04dea296a40eb87ee4a437bf086
+C:\Users\W3Std\AppData\Roaming\Zettlr\DawnWebGPUCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W3Std\AppData\Roaming\Zettlr\DawnWebGPUCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W3Std\AppData\Roaming\Zettlr\DawnWebGPUCache\index 262512 e00dee92ced670683e42ec7644356e4f450f9582358644887e608f7d81ef86ba
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\HTML to Markdown.yaml 252 721d9a0cb4679dc06cfcf6a4a26da5d499b8a8e628134afc2c2de92c9fcaf6b8
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\HTML.yaml 838 6ee768134bcdc756bc6d2bd9b6e198af981e0390c0423f97febec68ab11f4b21
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\LaTeX to Markdown.yaml 254 9a1a42cc0f07c2fa42e6fe2ab1ab8d001c70082efa9911249ef7adceb9614c8b
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\LaTeX.yaml 710 90de85d14adda64e44928beb22d787a61fe676620f4aef6e07392d7682f4658e
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\Markdown.yaml 1061 200d004149c90b4b8fa729373dd2c8c3b433e1ee7ca321adf2954d587191957b
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\Microsoft Word to Markdown.yaml 457 17dac1f6b1af38a3ce6e6481f6aeb2061ef531d3edf5cfe0b76e4147a80275b2
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\Microsoft Word.yaml 407 13b570efede08a2af22461b922e29863786e70194cb9439f81b94d592819db88
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\Open Document Text to Markdown.yaml 346 4cc2fbd25de5c095efbeb644c61be95a04082bb1b55f0cc84839d7d5a28907d3
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\Open Document Text.yaml 651 21e13c950669e53fdfc552072f05463ab5e88465b378204f908bd17ceca30c2b
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\OPML to Markdown.yaml 252 1e21da0096e82eafc413bb5d302b973155e33a7dc50030cf941547901479f514
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\Orgmode to Markdown.yaml 254 fcb9bbfeb503404aa00d2c42f33e77939c157e3fd8b1e16940e0e4fdf1c356a1
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\Plain Text.yaml 610 4cc288edfccdf262e227d6cd3cb86ecc57476de135ef8b5e36525e2dcb3768b1
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\reStructuredText to Markdown.yaml 254 8e46922b0c020fc4820316db8571919b56756ef8472bdada3c3b430dd98c2e3a
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\Reveal.js.yaml 866 d72e0b689dcb094547faa2293cdb7c80bbffaa9ec957f1f5668a742564e58949
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\Rich Text Format.yaml 679 31fd6ef36a9dd14a7bd20e91eccda62f993835af65d1dcc0b8f18538c55d68d0
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\text2tags to Markdown.yaml 256 5f3c4f53bf0b557ad3d765d3cc331935ccb00d2e7ba32fd2b0bc60ff051901ad
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\Textile to Markdown.yaml 258 1dc5d5122028a883a16020ef5280098aab5ad8b6b6b9dc8b9983dfa25dd344fa
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\Wiki to Markdown.yaml 258 f1fb71b61fb73c5676fb6520fd51685f8d55c693bc079cbf113661c7b7e7ef04
+C:\Users\W3Std\AppData\Roaming\Zettlr\defaults\XeLaTeX PDF.yaml 1080 b64d0de02893f08e9aa7d93eb84a962a308c64c901fc54853da8b60b80e28d4e
+C:\Users\W3Std\AppData\Roaming\Zettlr\GPUPersistentCache\DawnGraphiteCache\KG3VXJOOYZRCGG7S44FUEWZKY7BLQYPI\cache.db 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Zettlr\GPUPersistentCache\DawnGraphiteCache\KG3VXJOOYZRCGG7S44FUEWZKY7BLQYPI\cache.db-wal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Zettlr\GPUPersistentCache\DawnGraphiteCache\KG3VXJOOYZRCGG7S44FUEWZKY7BLQYPI\cache.journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Zettlr\GrShaderCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W3Std\AppData\Roaming\Zettlr\GrShaderCache\data_1 270336 902f30c1fb0597d0734bc34b979ec5d131f8f39a4b71b338083821216ec8d61b
+C:\Users\W3Std\AppData\Roaming\Zettlr\GrShaderCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W3Std\AppData\Roaming\Zettlr\GrShaderCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W3Std\AppData\Roaming\Zettlr\GrShaderCache\index 262512 d29f6704ea558ee55e281a1885fcfda3ad5faa4515710ea1f55ff98e79eedeb2
+C:\Users\W3Std\AppData\Roaming\Zettlr\Local Storage\leveldb\000003.log 30 8bd2ea70a0b70c91de138a5b87c7936c6a6fa7c4275c54b97f4ef0ccc5b79bb4
+C:\Users\W3Std\AppData\Roaming\Zettlr\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Roaming\Zettlr\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Zettlr\Local Storage\leveldb\LOG 245 c2b58fd31d0b5f478ade6ab7c388a21be896058865139113dd42530239ffbae7
+C:\Users\W3Std\AppData\Roaming\Zettlr\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Roaming\Zettlr\logs\2026-12-08.log 7064 a3a504c81354cbb957027db46654763abfc578a5ca40d097dddf975acdd5be58
+C:\Users\W3Std\AppData\Roaming\Zettlr\lua-filter\links.lua 2529 ac71467575546e4a35983070e93bc2609e167a91b9fc6d0165ab92aefe5066a1
+C:\Users\W3Std\AppData\Roaming\Zettlr\lua-filter\pandoc-types-annotations.lua 49536 2b3f1ed7a5fe1b62fd734fc7f19a99e2c9cb53a3e741978ed645b79f1483e560
+C:\Users\W3Std\AppData\Roaming\Zettlr\lua-filter\tags.lua 2937 efd90eaf9b504356def06d7339a73423c443a2b6e70613a02e895aca083e3f62
+C:\Users\W3Std\AppData\Roaming\Zettlr\Network\Network Persistent State 59 226eec4486509917aa336afebd6ff65777b75b65f1fb06891d2a857a9421a974
+C:\Users\W3Std\AppData\Roaming\Zettlr\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Zettlr\Network\Trust Tokens 36864 48dc8b9acbedb0b7de6579f89e873e9434ca389b8c6ed986f705c86fd2819599
+C:\Users\W3Std\AppData\Roaming\Zettlr\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Zettlr\Session Storage\000003.log 49 ffd700cf04be6fe8d51e2ffb8a2e37bc3fa95a6679a4102fa35e8494c2350eae
+C:\Users\W3Std\AppData\Roaming\Zettlr\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Roaming\Zettlr\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Zettlr\Session Storage\LOG 231 f103f381dad5bc66368adbc9440067ac97aed41ac52d49fe4169d569f8574be2
+C:\Users\W3Std\AppData\Roaming\Zettlr\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Roaming\Zettlr\ShaderCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W3Std\AppData\Roaming\Zettlr\ShaderCache\data_1 270336 902f30c1fb0597d0734bc34b979ec5d131f8f39a4b71b338083821216ec8d61b
+C:\Users\W3Std\AppData\Roaming\Zettlr\ShaderCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W3Std\AppData\Roaming\Zettlr\ShaderCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W3Std\AppData\Roaming\Zettlr\ShaderCache\index 262512 9fe930a996a58701a63b7da56ecd1db1085ec040970bfb70ae88e44c28b6f3bd
+C:\Users\W3Std\AppData\Roaming\Zettlr\Shared Dictionary\db 45056 db9734c1e3001f7abd08bcc472a7b4f5daf8076eaee708f04ba98b11bd70131d
+C:\Users\W3Std\AppData\Roaming\Zettlr\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\zettlr-updater\installer.exe 166182008 80fe5a7ce88ce6b47bd71a669ac7a3cb63b2c0a868daddcfcd29e052056eb423
+##### step b 2026-12-08T20:14:36Z
+BUILT-FROM commit=c347a9517b4fbde0f8b00fb884dcf78e78a8c62a launcher-binary-sha256=48bb296add876fd5c30e5b41a6bd16e8241a18cd5aa82ccb1607a3f49ffd3a87
+### update v4.11.0
+BEFORE version=4.10.0 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe package=
+RELEASE_JSON C:\sq\w3\releases\zettlr-v4.11.0.json
+OFFICIAL https://github.com/Zettlr/Zettlr/releases/download/v4.11.0/Zettlr-4.11.0-x64.exe bytes=166195344 sha256=c2a1cdac2d8b80e188470ff7fbd9f51626cab3fa602d3b297b20110a561fb984
+AFTER version=4.11.0 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe package=
+VERIFIED Zettlr-4.11.0-x64.exe v4.11.0 bytes=166195344 sha256=c2a1cdac2d8b80e188470ff7fbd9f51626cab3fa602d3b297b20110a561fb984
+PASS update 25.8s: Zettlr updated to 4.11.0
+EXIT=0
+SNAP after-update 505
+SCOPE_NEW HKCU-UNINSTALL d0629383-01b2-5ce9-b07a-220f17f8215a
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+DATA_AFTER_UPDATE_SAME=False
+### launch
+BEFORE version=4.11.0 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name      Id MainWindowTitle FileVersion Path                                                             
+----      -- --------------- ----------- ----                                                             
+Zettlr  1632                 4.11.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+Zettlr  3460                 4.11.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+Zettlr  5300                 4.11.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+Zettlr 10832 Zettlr          4.11.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+
+
+
+### window
+WINDOW 239 76 1041 677 Zettlr
+SHOT zettlr-open-new.png 802 x 601 sha256=108e4e05dcc3771681f080087fb3f9cd660096afa5bc472cf775f11119797a71
+### close
+
+Name      Id MainWindowTitle FileVersion Path                                                             
+----      -- --------------- ----------- ----                                                             
+Zettlr  1632                 4.11.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+Zettlr  3460                 4.11.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+Zettlr  5300                 4.11.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+Zettlr 10832 Zettlr          4.11.0      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe
+
+
+
+CLOSED 4 forced=5
+DATA_AFTER_REOPEN_SAME=False
+##### step c 2026-12-08T20:14:48Z
+BUILT-FROM commit=c347a9517b4fbde0f8b00fb884dcf78e78a8c62a launcher-binary-sha256=48bb296add876fd5c30e5b41a6bd16e8241a18cd5aa82ccb1607a3f49ffd3a87
+### uninstall
+BEFORE version=4.11.0 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe package=
+AFTER none
+PASS uninstall 6.7s: Zettlr was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\W3Std\AppData\Local\ShiftAnything\apps\zettlr\Zettlr.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+SNAP after-remove 504
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER_LEFT=False
+DATA_AFTER_REMOVE_SAME=False
+PROCESSES_LEFT=0
+CYCLE_DONE zettlr

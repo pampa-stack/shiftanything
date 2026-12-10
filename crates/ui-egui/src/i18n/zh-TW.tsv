@@ -39,7 +39,7 @@
 	Open {version}	開啟 {version}
 	Open {installed} without updating. {latest} stays available.	開啟 {installed}，不更新。{latest} 仍可稍後安裝。
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} 已發布，但 ArtCraft Launcher 無法用它取代此副本。
-	{latest} has no verified package for this system yet.	{latest} 尚無適用於此系統的已驗證套件。
+	{latest} has no package for this system yet.	{latest} 尚無適用於此系統的套件。
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher 無法用版本 {version} 取代此副本。
 	Download for {os}	下載 {os} 版
 	Download	下載
@@ -370,6 +370,11 @@ figcraft	Interface design and prototyping	介面設計與原型製作
 @msg	Desktop shortcut created for {name}	已為 {name} 建立桌面捷徑
 @msg	Couldn't create the desktop shortcut: {e}	無法建立桌面捷徑：{e}
 @msg	A desktop shortcut named {name} already exists	名為 {name} 的桌面捷徑已存在
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` 會把已審核配方設定的內容變成一般詞語，因此被拒絕
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	已拒絕 `{word}`：無視窗程式只能新增長選項（`--名稱`）
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	已拒絕 `{word}`：已審核的配方會設定位址、連接埠和資料資料夾
+@msg	`{word}` is refused: it could name an address	已拒絕 `{word}`：它可能指定一個位址
+@msg	`{word}` opens the service to the network	`{word}` 會把服務開放給網路
 	Apps are placed inside this folder.	應用程式會放在此資料夾內。
 	Replace what's there?	要取代現有內容嗎？
 	{path} already exists. Installing {name} will overwrite it.	{path} 已存在。安裝 {name} 將會覆寫它。
@@ -466,7 +471,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	隨應用程式演進而來的新組建。穩定版副本保持獨立。
 	No developer build is available yet.	目前沒有可用的預先發佈版。
 	Only this developer build will be removed. Stable copies and user data are kept.	只會移除這個預先發佈版。穩定版副本和使用者資料都會保留。
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	只能安裝經過驗證、彼此隔離的組建。關閉此選項絕不會刪除已安裝的副本或其資料。
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	只能安裝彼此隔離的組建。關閉此選項絕不會刪除已安裝的副本或其資料。
 	Open stable	開啟穩定版
 	Developer Builds	預先發佈版本
 	Developer Build	預先發佈版
@@ -511,8 +516,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	測試版與候選發行版可能會取代您的穩定版安裝。
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	先前的驗證結果已過期。安裝前請再檢查一次。
-	Last verified: {ago}	上次驗證：{ago}
+	The previous result is out of date. Check again before installing.	先前的結果已過期。安裝前請再檢查一次。
 	Last attempt: {ago}	上次嘗試：{ago}
 	Retry available in {minutes} min	{minutes} 分鐘後可重試
 	Announcements	公告
@@ -586,7 +590,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	API 控制
 
-	Control unverified	控制未驗證
 
 	No API, CLI or MCP found	找不到 API、CLI 或 MCP
 
@@ -613,7 +616,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	已查核的來源
 	App unavailable in catalog	應用程式不在目錄中
 	Documented features	已記錄的功能
-	Installable	可安裝
 	Select	選取
 	In progress	進行中
 	Unmanaged installation	非受管理的安裝
@@ -655,7 +657,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Features to compare	要比較的功能
 	Manual comparison. Reuse documented features or add your own.	手動比較。可重複使用已記錄的功能，或新增你自己的功能。
 	No alternatives have documented full support for any selected feature.	沒有任何替代方案對所選功能提供有文件記載的完整支援。
-	No verified evidence	沒有已驗證的證據
 	Paid software	付費軟體
 	Partial	部分支援
 	Remove feature	移除功能
@@ -666,7 +667,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	選擇一份已記錄的資料，或開始手動比較。
 	Select at least one feature. No percentage is calculated.	請至少選擇一項功能。不會計算百分比。
 	Source	來源
-	Unverified	未驗證
 	From your system's software sources	來自系統的軟體來源
 	Origin can't be told	無法判斷來源
 	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} 是從你系統的軟體來源（{origin}）安裝的。ArtCraft Launcher 把它交給 apt 管理：請在那裡更新或移除。
@@ -674,3 +674,30 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} 是以系統套件安裝的，其版本沒有任何軟體來源提供，而軟體來源裡有它的其他版本。ArtCraft Launcher 無法判斷它來自軟體來源還是手動安裝，所以不會動它。請用 apt 更新或移除。
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} 是以系統套件安裝的，但 apt 沒有說明它的來源，所以 ArtCraft Launcher 不會動它。請重試，或用 apt 更新或移除。
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} 是以系統套件安裝的，其確切版本沒有任何軟體來源提供，但某個軟體來源列出了相同版本號的另一個修訂版。ArtCraft Launcher 無法判斷它是哪一個，所以不會動它。請用 apt 更新或移除。
+@msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	{name} 的安裝程式需要系統管理員權限才能為整部電腦安裝。啟動器只為你自己的帳戶安裝，因此沒有執行它。
+@msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	啟動器正以系統管理員權限執行，安裝程式也會以同樣權限執行並為整部電腦安裝。請以一般使用者身分執行啟動器來安裝或移除 {name}。
+@msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	下載的安裝程式屬於 {found} 類型，而不是該應用程式經過審核的 {expected} 類型。沒有執行它。
+@msg	The downloaded installer is not an Inno Setup or NSIS setup the launcher knows. It was not run.	下載的安裝程式不是啟動器認得的 Inno Setup 或 NSIS 安裝程式。沒有執行它。
+@msg	{name} has no reviewed setup program.	{name} 沒有經過審核的安裝程式。
+@msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} 不是用這種安裝程式安裝的，因此啟動器不會在其上執行安裝程式。
+@msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} 已存在，且不是啟動器放置的。請先刪除它。
+@msg	{reason} The installation was rolled back.	{reason} 安裝已復原。
+@msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} 原有的副本已更新；如果無法啟動，請刪除後重新安裝。
+@msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} 啟動器無法復原安裝程式寫入的內容（{why}）。請刪除 {folder} 以及「Windows 設定」「應用程式」中該程式的項目。
+@msg	The launcher has no record of a setup it ran for this app, so it does not remove anything.	啟動器沒有為此應用程式執行過安裝程式的記錄，因此不會移除任何內容。
+@msg	The uninstaller {file} is missing from {folder}. Remove the app from Windows Settings, Apps.	{folder} 中缺少解除安裝程式 {file}。請在「Windows 設定」「應用程式」中移除該應用程式。
+@msg	The uninstaller stopped with code {code}. The app was not removed.	解除安裝程式以代碼 {code} 停止。應用程式未被移除。
+@msg	The uninstaller finished but {exe} is still in {folder}.	解除安裝程式已結束，但 {exe} 仍在 {folder} 中。
+@msg	The installed program does not report the selected version.	已安裝的程式沒有回報所選版本。
+@msg	couldn't start the installer ({e})	無法啟動安裝程式（{e}）
+@msg	The installer needs administrator rights to run, which the launcher does not give it. It was not run.	安裝程式執行需要系統管理員權限，而啟動器不會給它。沒有執行它。
+@msg	The installer did not finish in half an hour, so the launcher stopped it.	安裝程式半小時內沒有結束，因此啟動器將其停止。
+@msg	The installation folder cannot be used by a setup program: {path}	安裝程式無法使用該安裝資料夾：{path}
+@msg	couldn't read the downloaded installer ({e})	無法讀取下載的安裝程式（{e}）
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	{family} 安裝程式以代碼 {code} 停止。它不帶系統管理員權限執行；如果需要，就無法在這裡安裝。
+@msg	The installer finished but {exe} is not in {folder}.	安裝程式已結束，但 {exe} 不在 {folder} 中。
+@msg	{reason} Nothing was kept.	{reason} 沒有保留任何內容。
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} 原有的副本可能已無法使用：請刪除後重新安裝。
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} 啟動器無法儲存遺留內容的記錄（{e}）。
+	Start without a window	無視窗啟動
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	無視窗執行，僅限本機（{address}），關閉啟動器時會停止。

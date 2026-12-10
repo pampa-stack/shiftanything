@@ -24,12 +24,12 @@
       ['https://promptica.it/','website'],
       ['https://www.linkedin.com/company/promptica/','linkedin'],
       ['https://www.instagram.com/promptica_ai','instagram'],
-      ['https://www.reddit.com/user/Comfortable_Ice_4281/','reddit'],
       ['https://x.com/Pampaeyes','x'],
       ['https://discord.gg/Xrg2kksz2m','discord'],
+      ['https://github.com/pampa-stack/shiftanything/releases','releases'],
     ]).get(link.href);
     const appId = link.dataset?.catalogLink || link.closest('[data-app]')?.dataset?.app || link.closest('[data-app-content]')?.querySelector?.('[data-native-app]')?.dataset.nativeApp;
-    const open = social && link.closest('.footer-brand, .promptica-links') ? invoke('open_social_link', {link:social})
+    const open = social && link.closest('.footer-brand, .promptica-links, .launcher-update') ? invoke('open_social_link', {link:social})
       : appId ? invoke('open_catalog_link', {appId,target:link.getAttribute('href')}) : null;
     if (open) {
       open.then(() => {
@@ -96,13 +96,13 @@
   const confirmation = document.createElement('dialog');
   confirmation.className = 'native-confirmation';
   confirmation.setAttribute('aria-labelledby', 'native-confirmation-title');
-  confirmation.innerHTML = `<form method="dialog"><h2 id="native-confirmation-title"></h2><p></p><label class="native-first-open" hidden><input type="checkbox"> ${it?'Apri dopo l’installazione e mostra nel Dock':'Open after installation and show in the Dock'}</label><div class="native-decision"><button type="button" data-reject>${it?'Rifiuta':'Reject'}</button><button type="button" data-approve>${it?'Approva':'Approve'}</button></div></form>`;
+  confirmation.innerHTML = `<form method="dialog"><h2 id="native-confirmation-title"></h2><p></p><pre class="native-license" tabindex="0" role="region" aria-label="${it?'Testo della licenza':'License text'}" hidden></pre><label class="native-first-open" hidden><input type="checkbox"> ${it?'Apri dopo l’installazione e mostra nel Dock':'Open after installation and show in the Dock'}</label><div class="native-decision"><button type="button" data-reject>${it?'Rifiuta':'Reject'}</button><button type="button" data-approve>${it?'Approva':'Approve'}</button></div></form>`;
   const firstOpen = confirmation.querySelector('.native-first-open');
   const launchCheckbox = firstOpen.querySelector('input');
   document.body.append(confirmation);
   const labels = it ? {install:'Installa',update:'Aggiorna',open:'Apri',remove:'Rimuovi',cancel:'Annulla operazione',update_all:'Aggiorna tutte'} : {install:'Install',update:'Update',open:'Open',remove:'Remove',cancel:'Cancel operation',update_all:'Update all'};
   let pendingId;
-  let pendingAiId;
+  let pendingConsent, pendingAiId;
   const sizeFormatter = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 1});
   const platformLabels = {MacOs:'macOS', Windows:'Windows', Linux:'Linux'};
   const unavailableSize = it ? 'Dimensione non disponibile' : 'Size unavailable';
@@ -248,6 +248,9 @@
     if (delivery === 'web') return it?'Nessun download':'No download';
     if (delivery === 'self-hosted') return it?'Dipende dalla configurazione':'Varies by setup';
     const system = platformLabels[snapshot.platform?.os];
+    // An app the project does not build for this system has no size to detect here (#480): say nothing, never «unavailable · <this system>».
+    // The sizes of the systems it supports are drawn from the documented packages.
+    if (unsupportedHere(catalogById.get(appId), snapshot.platform?.os?.toLowerCase())) return '';
     return !system ? unavailableSize : it?`Dimensione non rilevata · ${system}`:`Size unavailable · ${system}`;
   }
   function updateCatalogReleases(snapshot) {
@@ -269,14 +272,50 @@
     }
     if (datesChanged) document.querySelector('[data-catalog]').dispatchEvent(new Event('releases-changed'));
   }
-  // The newest release has no verified package for this system, so an older one is offered (#105).
+  // The newest release has no package for this system, so an older one is offered (#105).
   function standInNote(snapshot, app) {
     const newer = app?.newer_without_package;
     const offered = app?.latest_version;
     if (!newer || !offered || app.installed_version === newer) return undefined;
     const system = platformLabels[snapshot.platform?.os] || (it?'questo sistema':'this system');
-    return it ? `La ${newer} non ha ancora un pacchetto verificato per ${system}: qui la più recente è la ${offered}.`
-      : `${newer} has no verified package for ${system} yet; ${offered} is the newest here.`;
+    return it ? `La ${newer} non ha ancora un pacchetto per ${system}: qui la più recente è la ${offered}.`
+      : `${newer} has no package for ${system} yet; ${offered} is the newest here.`;
+  }
+  // Sentences for the codes of `install_reasons` (crates/core/src/auto_check.rs `NotOffered`) and `install_blocked`; English is the key.
+  const notOfferedReasons = {
+    system:['Install checks are not ready for this system yet.','I controlli di installazione non sono ancora pronti per questo sistema.'],
+    unchecked:['No checked package for this system.','Nessun pacchetto controllato per questo sistema.'],
+    format:['This package format is not supported yet.','Questo formato di pacchetto non è ancora supportato.'],
+    installer_pkg:['It needs a system installer (.pkg), not supported yet.','Serve un installatore di sistema (.pkg), non ancora supportato.'],
+    program_without_app:['The package is a bare program, not an app: not supported yet.','Il pacchetto è un programma nudo, non un’app: non ancora supportato.'],
+    nested_archive:['The package is an archive inside an archive: not supported yet.','Il pacchetto è un archivio dentro un archivio: non ancora supportato.'],
+    needs_rule:['It needs an install step this version does not have.','Serve un passo di installazione che questa versione non ha.'],
+    layout:['The check did not record how this package starts the app.','Il controllo non ha registrato come si avvia l’app da questo pacchetto.'],
+    no_identity:['The check did not record this app’s identity (macOS).','Il controllo non ha registrato l’identità dell’app (macOS).'],
+    expired:['The last check is more than 30 days old.','L’ultimo controllo ha più di 30 giorni.'],
+    // `install_blocked` (apps/shiftanything-tauri-proof/src/session.rs `Blocked`): what this run observed about an offered app.
+    release_unreadable:['The latest release could not be read now.','Non si riesce a leggere ora l’ultima release.'],
+    no_release:['The project has published no release.','Il progetto non ha pubblicato nessuna release.'],
+    no_package:['This release has no package this launcher can install on this system.','Questa release non ha un pacchetto che questo launcher sa installare per questo sistema.'],
+    release_not_checked:['The latest release has not been checked yet.','L’ultima release non è ancora stata controllata.'],
+    checked_file_gone:['The release no longer carries the exact file the check approved.','La release non ha più il file esatto approvato dal controllo.'],
+    flatpak_unavailable:['Flatpak cannot install this app on this system now.','Flatpak non può installare questa app su questo sistema ora.'],
+  };
+  const notOfferedReason = code => notOfferedReasons[code]?.[it ? 1 : 0];
+  // The project says it has nothing for this system: the button shows «Unsupported», and the filter leaves the app out.
+  function unsupportedHere(entry, platform) {
+    return Boolean(platform && entry?.platform_scope_complete && !entry.platform_support?.[platform]
+      && !entry.release?.packages?.some(pkg => pkg.platform === platform)
+      && !entry.distribution?.some(channel => channel.platform === platform));
+  }
+  // The code the button words as its reason line, if any (`install_reasons`, then `install_blocked`).
+  const reasonCode = (snapshot, appId) => snapshot.install_reasons?.[appId] ?? snapshot.install_blocked?.[appId];
+  // «Si installano qui» (#473, #477): the apps that have «Installa» here, or are already installed here («Apri»). An app whose button shows
+  // a manual download, «Unsupported» or a reason is not one. Needs no release read: an app not read yet is offered, as its button is
+  // «Install» or «Checking…».
+  function installsHere(snapshot, appId, app, offered) {
+    if (app?.installed) return true;
+    return offered.has(appId) && !unsupportedHere(catalogById.get(appId), snapshot.platform?.os?.toLowerCase()) && !reasonCode(snapshot, appId);
   }
   function primaryAction(snapshot, appId, app, verified) {
     const entry = catalogById.get(appId);
@@ -288,9 +327,7 @@
       if (app.update_available) return {label:labels.update, enabled:Boolean(available && app.compatible && app.installable), operation:'update', reason:standIn};
       return {label:labels.open, enabled:Boolean(available && app.can_open !== false), operation:'open', reason:standIn};
     }
-    if (platform && entry?.platform_scope_complete && !entry.platform_support?.[platform]
-      && !entry.release?.packages?.some(pkg => pkg.platform === platform)
-      && !entry.distribution?.some(channel => channel.platform === platform)) {
+    if (unsupportedHere(entry, platform)) {
       return {label:it?'🔒 Non supportata':'🔒 Unsupported', reason:it?'Il progetto non supporta questo sistema.':'The project does not support this system.'};
     }
     if (verified && app?.detected && app.compatible && app.installable) return {label:labels.install, enabled:snapshot.lifecycle_enabled, operation:'install', reason:standIn};
@@ -305,39 +342,41 @@
         target:guide,
       };
     }
-    if (snapshot.install_checks_pending?.includes(appId)) {
-      return {label:labels.install, enabled:false, busy:true, reason:it?'Controllo del pacchetto…':'Checking package…'};
+    // The reason comes from the app's own list (`install_reasons`): the page only words it. No code, no reason line.
+    const why = notOfferedReason(reasonCode(snapshot, appId));
+    if (!why && snapshot.install_checks_pending?.includes(appId)) {
+      return {label:it?'Controllo…':'Checking…', enabled:false, busy:true, reason:it?'Controllo del pacchetto…':'Checking package…'};
     }
     return {
       ...manualDownload(entry, platform),
-      reason:verified ? (it?'Pacchetto compatibile non disponibile ora.':'Compatible package currently unavailable.')
-        : (it?'Installazione non ancora verificata su questo sistema.':'Installation not yet verified on this system.'),
+      reason:why,
     };
   }
   function showInstallStatus(button, action, verified, platformReady, progress) {
     const surface = button.closest('.cell, .catalog-row, [data-app-content]');
     const heart = surface?.querySelector('button[data-favorite-app]');
     if (heart && platformReady && catalogById.get(button.dataset.nativeApp)?.delivery === 'desktop') {
-      let badge = heart.previousElementSibling;
-      if (!badge?.classList.contains('install-indicator')) {
-        badge = document.createElement('span');
-        badge.className = 'install-indicator';
-        heart.before(badge);
-      }
+      // One plain line where the badge used to carry a quality label: the install cycle is run by script. No label otherwise.
       const ready = verified && action.enabled === true && Boolean(action.operation);
-      const label = ready ? (it?'Installazione verificata':'Installation verified')
-        : verified ? (it?'Installazione provata. Controlla lo stato del pacchetto.':'Installation tested. Check package status.')
-          : (it?'Installazione non ancora verificata':'Installation not yet verified');
-      badge.dataset.verified = String(ready);
-      badge.dataset.tested = String(verified);
-      badge.title = label;
-      badge.setAttribute('role','img');
-      badge.setAttribute('aria-label',label);
+      let badge = heart.previousElementSibling;
+      if (!ready) {
+        if (badge?.classList.contains('install-indicator')) badge.remove();
+      } else {
+        if (!badge?.classList.contains('install-indicator')) {
+          badge = document.createElement('span');
+          badge.className = 'install-indicator';
+          heart.before(badge);
+        }
+        const label = it ? 'Controllata in automatico' : 'Checked automatically';
+        badge.title = label;
+        badge.setAttribute('role','img');
+        badge.setAttribute('aria-label',label);
+      }
     }
     const actions = button.parentElement;
     const appId = button.dataset.nativeApp;
     const activity = appActivity(current, appId);
-    const message = cardMessage(activity, action.reason);
+    const message = cardMessage(activity, action.reason) || undefined;
     let reason = actions.querySelector('.install-reason');
     const reserveSpace = surface?.classList.contains('cell');
     if (!reason && (message || reserveSpace || progress)) {
@@ -354,7 +393,7 @@
     const firstPaint = !current;
     const {updated_at: _, ...inventoryState} = snapshot.inventory;
     const nextKey = JSON.stringify([snapshot.lifecycle_enabled, snapshot.platform, inventoryState, snapshot.release_assets,
-      snapshot.pending, snapshot.pending_ai, snapshot.offer_open_after_install, snapshot.open_for_update, snapshot.quitting_for_update, snapshot.progress, snapshot.favorites, snapshot.verified_installs, snapshot.offered_installs, snapshot.install_checks_pending]);
+      snapshot.pending, snapshot.pending_ai, snapshot.consent, snapshot.offer_open_after_install, snapshot.open_for_update, snapshot.quitting_for_update, snapshot.progress, snapshot.favorites, snapshot.verified_installs, snapshot.offered_installs, snapshot.install_checks_pending, snapshot.install_reasons, snapshot.install_blocked]);
     current = snapshot;
     if (!force && paintKey === nextKey) return;
     paintKey = nextKey;
@@ -369,10 +408,10 @@
     const inventory = new Map(snapshot.inventory.apps.map(app => [app.id,app]));
     const verified = new Set(snapshot.verified_installs);
     const offered = new Set(snapshot.offered_installs ?? snapshot.verified_installs);
-    const installableIds = snapshot.inventory.apps.filter(app => {
-      const action = primaryAction(snapshot, app.id, app, offered.has(app.id));
-      return action.enabled && action.operation === 'install';
-    }).map(app => app.id);
+    // The filter «Si installano qui»: the apps offered «Installa» on this system (the list the status bar counts, #468) and the installed
+    // ones, minus those whose button shows a reason or a manual download (#477). It does not wait for a release read (#473).
+    const installableIds = [...new Set([...offered, ...snapshot.inventory.apps.filter(app => app.installed).map(app => app.id)])]
+      .filter(id => installsHere(snapshot, id, inventory.get(id), offered));
     window.dispatchEvent(new CustomEvent('native-installable', {detail:{available:snapshot.lifecycle_enabled, ids:installableIds}}));
     const detail = document.querySelector('.catalog-detail:not([hidden]) [data-app-content]');
     const primary = detail?.querySelector('[data-native-app]');
@@ -434,6 +473,9 @@
     document.documentElement.dataset.nativeStarted = '';
     const controls = detail?.querySelector('.native-management');
     if (controls) controls.hidden = [...controls.children].every(child => child.hidden);
+    const license = confirmation.querySelector('.native-license');
+    const consent = snapshot.pending || snapshot.pending_ai ? undefined : snapshot.consent;
+    if (!consent) { pendingConsent = undefined; license.hidden = true; license.textContent = ''; }
     if (snapshot.pending) {
       pendingAiId = undefined;
       if (pendingId !== snapshot.pending.id) launchCheckbox.checked = Boolean(snapshot.offer_open_after_install);
@@ -480,14 +522,39 @@
       approveButton.textContent = it ? 'Approva' : 'Approve';
       approveButton.disabled = confirmation.querySelector('[data-reject]').disabled = false;
       if (!confirmation.open) confirmation.showModal();
+    } else if (consent) {
+      pendingId = undefined;
+      pendingAiId = undefined;
+      pendingConsent = {appId:consent.app, sha256:consent.sha256};
+      firstOpen.hidden = true;
+      const who = `${consent.name} ${consent.version}`;
+      const source = `${consent.publisher} (github.com/${consent.repo})`;
+      confirmation.querySelector('h2').textContent = consent.license
+        ? (it ? `Licenza di ${consent.name}` : `${consent.name} license`)
+        : (it ? `Installare ${consent.name} senza il controllo di Apple?` : `Install ${consent.name} without Apple’s check?`);
+      confirmation.querySelector('p').textContent = consent.license
+        ? (it
+          ? `${who}, pubblicata da ${source}, chiede di accettare questa licenza prima di aprire il disco di installazione. Se rifiuti non viene installato niente.`
+          : `${who}, published by ${source}, asks you to accept this license before its disk image is opened. If you refuse, nothing is installed.`)
+        : (it
+          ? `${who} è pubblicata da ${source}. Apple non l’ha controllata. Il file scaricato è quello pubblicato. Se accetti, Sh*ftAnything la installa e toglie il blocco di quarantena solo dalla sua cartella.`
+          : `${who} is published by ${source}. Apple has not checked it. The download is the published file. If you accept, Sh*ftAnything installs it and removes the quarantine mark from its own folder only.`);
+      license.hidden = !consent.license;
+      if (license.textContent !== (consent.license || '')) license.textContent = consent.license || '';
+      const approveButton = confirmation.querySelector('[data-approve]');
+      approveButton.textContent = consent.license ? (it ? 'Accetto la licenza' : 'Accept license') : (it ? 'Accetto e installa' : 'Accept and install');
+      approveButton.disabled = confirmation.querySelector('[data-reject]').disabled = false;
+      if (!confirmation.open) confirmation.showModal();
     } else { pendingId=undefined; pendingAiId=undefined; if (confirmation.open) confirmation.close(); }
   }
   document.addEventListener('app-detail-open', () => { if (current) render(current, {force:true}); });
   async function decide(approve) {
-    if ((!pendingId && !pendingAiId) || requesting) return;
+    if ((!pendingId && !pendingAiId && !pendingConsent) || requesting) return;
     requesting=true;
     try {
-      if (pendingAiId) {
+      if (pendingConsent) {
+        await invoke('decide_consent',{...pendingConsent,approve});
+      } else if (pendingAiId) {
         await invoke('decide_ai_action',{requestId:pendingAiId,approve});
       } else {
         const openAfterInstall = approve && !firstOpen.hidden && launchCheckbox.checked;
@@ -531,7 +598,10 @@
     message.setAttribute('role', 'status');
     const title = document.createElement('strong');
     const detail = document.createElement('p');
-    message.append(title, detail);
+    // «Download the new version»: shown only for a copy that cannot update itself. The address comes from the native side.
+    const releases = document.createElement('a');
+    releases.hidden = true;
+    message.append(title, detail, releases);
     const action = document.createElement('button');
     action.type = 'button';
     banner.append(message, action);
@@ -576,6 +646,7 @@
           installation_recovery_required: ['Impossibile sostituire il launcher. La copia precedente è stata conservata.', 'The launcher could not be replaced. The previous copy was preserved.'],
           download_or_signature_failed: ['Download interrotto o firma non valida.', 'Download interrupted or invalid signature.'],
           package_changed: ['Il pacchetto è cambiato durante la richiesta della password. Nessuna modifica fatta.', 'The package changed while the password was requested. No changes were made.'],
+          manual_update_needed: ['Questa versione non si può aggiornare da sola: scarica la nuova versione.', 'This version cannot update itself: download the new version.'],
           release_invalid: ['Il pacchetto di aggiornamento non ha superato la verifica.', 'The update package failed verification.'],
         };
         const text = errors[error] || ['Aggiornamento non riuscito.', 'Update failed.'];
@@ -590,7 +661,13 @@
       } else {
         detail.textContent = it ? `Versione in uso: ${update.current}` : `Current version: ${update.current}`;
       }
-      action.hidden = !failed && !['available', 'downloading', 'ready'].includes(phase) && !restarting;
+      const manual = error === 'manual_update_needed' && phase === 'error' && !commandError && /^https:\/\/github\.com\/pampa-stack\/shiftanything\//.test(update.releases_url || '');
+      releases.hidden = !manual;
+      if (manual) {
+        releases.href = update.releases_url;
+        releases.textContent = it ? 'Apri la pagina delle release' : 'Open the releases page';
+      }
+      action.hidden = manual || (!failed && !['available', 'downloading', 'ready'].includes(phase) && !restarting);
       action.disabled = Boolean(pending) || restarting || (!failed && (phase === 'downloading' || phase === 'checking'));
       action.textContent = phase === 'ready' || restarting ? (it ? 'Riavvia' : 'Restart')
         : failed ? (it ? 'Riprova' : 'Retry') : (it ? 'Installa' : 'Install');

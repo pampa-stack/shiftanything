@@ -1,0 +1,33 @@
+{
+  "id": "nomacs",
+  "attempts": [
+    {
+      "id": "nomacs",
+      "tag": "3.22.5",
+      "url": "https://github.com/nomacs/nomacs/releases/download/3.22.5/nomacs-macOS-arm64.dmg",
+      "source": "https://github.com/nomacs/nomacs/releases/tag/3.22.5",
+      "at": "2026-12-08T00:52:49+0100",
+      "checks": {
+        "bundles": [
+          "nomacs.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "org.nomacs",
+          "CFBundleShortVersionString": "3.22",
+          "CFBundleVersion": "3.22",
+          "CFBundleExecutable": "nomacs"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=org.nomacs",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      },
+      "bytes": 45760395,
+      "sha256": "563f099f7f310d4c303a299368de84fe80fd5d94c3ac3b24e4d79387431ed965",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

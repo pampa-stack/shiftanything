@@ -170,8 +170,8 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
 - **«Installa con un clic»** fa tre cose: scarica l'app firmata (stesso controllo SHA256 del catalogo),
   prepara il motore (Ollama se c'è, altrimenti chiede la chiave dell'utente) e la collega a Explain.
 - Il posto accanto resta vuoto, con la scritta «Prossima app di Promptica»: niente app inventate.
-- **Community:** Discord e Reddit sono tasti spenti, tratteggiati, con scritto «In arrivo» e senza
-  indirizzo.
+- **Community:** Discord è un tasto spento, tratteggiato, con scritto «In arrivo» e senza indirizzo.
+  Reddit è stato tolto dall'app (PRO-437, 8 dic 2026).
 
 ## Creator (09 → #212)
 
@@ -301,9 +301,10 @@ nel catalogo.
 ## Cosa resta segnaposto
 
 - **Creator:** aperta con #212 (i dati pubblici di `crates/core/creator.json` sostituiscono il segnaposto della tavola 09).
-- **Discord e Reddit nella community di Prompticraft:** tasti spenti, senza indirizzo, finché Pampa
-  non dà l'ok. I link Discord e Reddit nella barra di stato di `it.html` sono un'altra cosa: sono i
-  canali generali di Promptica, già pubblici, e restano dove sono (decisione del 29 nov 2026).
+- **Discord nella community di Prompticraft:** tasto spento, senza indirizzo, finché Pampa non dà
+  l'ok. Il link Discord nella barra di stato di `it.html` è un'altra cosa: è un canale generale di
+  Promptica, già pubblico, e resta dov'è (decisione del 29 nov 2026). Reddit è stato tolto dall'app
+  il 8 dic 2026 (PRO-437), sia dalla barra di stato sia dalla community.
 - **Icona di ExplainCraft:** non fatta, perché l'MCP Higgsfield non era autorizzato nella sessione di
   design. Sulla tela c'è il marchio Promptica al suo posto.
 - **Stelle, versioni e date della sezione AI:** indicative.
@@ -352,7 +353,7 @@ già ma scritto a mano, quindi va aggiunta la variabile; **no** = va aggiunto.
 | `--color-acc-line` | `#1E598C` | valore (`.bdg.acc`) |
 | `--color-acc-tint` | `#102335` | valore (`.rail button.cat.on`) |
 | `--color-link` | `#8EC7FF` | valore (`.source-link`) |
-| `--color-star` | `#DFBC73` | valore (`.star-count`) |
+| `--color-star` | `#DFBC73` | valore (`.star-count`, anche nel blocco Explain) |
 | `--color-brand-star` | `#E9FF74` | valore (`.word-star`, anello di focus) |
 | `--color-ok` | `#3ED598` | sì, `--ok` |
 | `--color-warn` | `#E8B93B` | sì, `--warn` |
@@ -372,6 +373,11 @@ già ma scritto a mano, quindi va aggiunta la variabile; **no** = va aggiunto.
 | `--radius-md` | 5 px | valore |
 | `--radius-lg` | 9 px | valore (`.icoapp`) |
 | `--spacing-cell` | 15 px | valore (margine di `.cell`) |
+| `--space-1` | 4 px | valore (padding, margini e gap del blocco Explain) |
+| `--space-2` | 8 px | valore (padding, margini e gap del blocco Explain) |
+| `--space-3` | 12 px | valore (padding, margini e gap del blocco Explain) |
+| `--space-4` | 18 px | valore (padding, margini e gap del blocco Explain) |
+| `--space-5` | 24 px | valore (padding, margini e gap del blocco Explain) |
 
 In sintesi: 15 esistono già come variabili, 22 hanno il valore già in uso ma senza variabile, 1 è
 nuovo (`--color-control-line`). Nei file di design (`design.css` qui e i sorgenti su VPS2) vanno

@@ -1,0 +1,38 @@
+{
+  "id": "game-save-manager",
+  "attempts": [
+    {
+      "id": "game-save-manager",
+      "tag": "v1.8.0",
+      "url": "https://github.com/mcthesw/game-save-manager/releases/download/v1.8.0/RGSM_1.8.0_aarch64.dmg",
+      "source": "https://github.com/mcthesw/game-save-manager/releases/tag/v1.8.0",
+      "at": "2026-12-08T01:25:54+0100",
+      "checks": {
+        "bundles": [
+          "RGSM.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "RGSM.app",
+            "identity": {
+              "CFBundleIdentifier": "com.game-save-manager",
+              "CFBundleShortVersionString": "1.8.0",
+              "CFBundleVersion": "1.8.0",
+              "CFBundleExecutable": "rgsm"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=rgsm-014e0045b99dbae0",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "<package>/content-0/RGSM.app: code has no resources but signature indicates they must be present\n"
+          }
+        ]
+      },
+      "bytes": 13433208,
+      "sha256": "03dfcc68d08af7352ec397c59ddce765b615580459d8cd5a94b124c1a3be28a8",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

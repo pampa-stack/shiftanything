@@ -53,7 +53,7 @@
 	Open {version}	{version} megnyitása
 	Open {installed} without updating. {latest} stays available.	{installed} megnyitása frissítés nélkül. A(z) {latest} továbbra is elérhető.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Megjelent a(z) {latest}, de az ArtCraft Launcher nem tudja ennek a példánynak a helyére telepíteni.
-	{latest} has no verified package for this system yet.	A(z) {latest} verzióhoz még nincs ellenőrzött csomag erre a rendszerre.
+	{latest} has no package for this system yet.	A(z) {latest} verzióhoz még nincs csomag erre a rendszerre.
 	ArtCraft Launcher can't install version {version} over this copy.	Az ArtCraft Launcher nem tudja a(z) {version} verziót ennek a példánynak a helyére telepíteni.
 	Download for {os}	Letöltés {os} rendszerre
 	Download	Letöltés
@@ -409,6 +409,11 @@ filter	Installed	Telepítve
 @msg	Desktop shortcut created for {name}	Asztali parancsikon létrehozva: {name}
 @msg	Couldn't create the desktop shortcut: {e}	Nem sikerült létrehozni az asztali parancsikont: {e}
 @msg	A desktop shortcut named {name} already exists	Már létezik egy {name} nevű asztali parancsikon
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	A `--` a jóváhagyott recept beállításait egyszerű szavakká változtatná, ezért elutasítjuk
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	A `{word}` elutasítva: ablak nélküli programhoz csak hosszú kapcsoló (`--név`) adható
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	A `{word}` elutasítva: a jóváhagyott recept állítja be a címet, a portot és az adatmappát
+@msg	`{word}` is refused: it could name an address	A `{word}` elutasítva: címet is megnevezhetne
+@msg	`{word}` opens the service to the network	A `{word}` megnyitja a szolgáltatást a hálózat felé
 	Apps are placed inside this folder.	Az alkalmazások ebbe a mappába kerülnek.
 	Replace what's there?	Lecseréli, ami ott van?
 	{path} already exists. Installing {name} will overwrite it.	{path} már létezik. A(z) {name} telepítése felülírja.
@@ -507,7 +512,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	Új buildek az alkalmazások fejlődésével. A stabil példányok külön maradnak.
 	No developer build is available yet.	Még nincs elérhető előzetes verzió.
 	Only this developer build will be removed. Stable copies and user data are kept.	Csak ez az előzetes verzió lesz eltávolítva. A stabil példányok és a felhasználói adatok megmaradnak.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Csak ellenőrzött, elkülönített buildek telepíthetők. A kikapcsolás soha nem törli a telepített példányokat és azok adatait.
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	Csak elkülönített buildek telepíthetők. A kikapcsolás soha nem törli a telepített példányokat és azok adatait.
 	Open stable	Stabil verzió megnyitása
 	Developer Builds	Előzetes verziók
 	Developer Build	Előzetes verzió
@@ -552,8 +557,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	A béták és a kiadásra jelölt verziók lecserélhetik a stabil telepítést.
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	Az előző ellenőrzött eredmény elavult. Telepítés előtt ellenőrizd újra.
-	Last verified: {ago}	Utoljára ellenőrizve: {ago}
+	The previous result is out of date. Check again before installing.	Az előző eredmény elavult. Telepítés előtt ellenőrizd újra.
 	Last attempt: {ago}	Utolsó próbálkozás: {ago}
 	Retry available in {minutes} min	Újrapróbálkozás {minutes} perc múlva lehetséges
 	Announcements	Közlemények
@@ -627,7 +631,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	API-vezérlés
 
-	Control unverified	Ellenőrizetlen vezérlés
 
 	No API, CLI or MCP found	Nem található API, CLI vagy MCP
 
@@ -656,7 +659,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Evidence checked	Ellenőrzött bizonyítékok
 	Features to compare	Összehasonlítandó funkciók
 	Manual comparison: no evidence profile. No percentage is calculated.	Kézi összehasonlítás: nincs bizonyítékprofil. Százalék nem számítódik.
-	No verified evidence	Nincs ellenőrzött bizonyíték
 	Paid software	Fizetős szoftver
 	Partial	Részleges
 	Required	Kötelező
@@ -665,7 +667,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	Válassz egy dokumentált profilt, vagy indíts kézi összehasonlítást.
 	Select at least one feature. No percentage is calculated.	Válassz ki legalább egy funkciót. Százalék nem számítódik.
 	Source	Forrás
-	Unverified	Ellenőrizetlen
 
 	Manual comparison. Reuse documented features or add your own.	Kézi összehasonlítás. Használj fel újra dokumentált funkciókat, vagy adj hozzá sajátot.
 	No apps selected	Nincs kiválasztott alkalmazás
@@ -686,7 +687,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	Ellenőrzött források
 	App unavailable in catalog	Az alkalmazás nem érhető el a katalógusban
 	Documented features	Dokumentált funkciók
-	Installable	Telepíthető
 	Select	Kiválasztás
 	In progress	Folyamatban
 	Unmanaged installation	Nem kezelt telepítés
@@ -721,3 +721,30 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	A(z) {app} olyan rendszercsomagként van telepítve, amelynek verzióját egyetlen szoftverforrás sem kínálja, miközben a források más verzióit listázzák. Az ArtCraft Launcher nem tudja megmondani, hogy onnan származik-e, vagy kézzel telepítették, ezért nem nyúl hozzá. Frissítsd vagy távolítsd el az apttal.
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	A(z) {app} rendszercsomagként van telepítve, de az apt nem mondta meg, honnan származik, ezért az ArtCraft Launcher nem nyúl hozzá. Próbáld újra, vagy frissítsd, illetve távolítsd el az apttal.
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	A(z) {app} olyan rendszercsomagként van telepítve, amelynek pontos verzióját egyetlen szoftverforrás sem kínálja, de az egyik forrás ugyanazt a verziószámot más revízióval listázza. Az ArtCraft Launcher nem tudja megmondani, melyik az, ezért nem nyúl hozzá. Frissítsd vagy távolítsd el az apttal.
+@msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	A(z) {name} telepítőjének rendszergazdai jogra van szüksége, hogy az egész számítógépre telepítsen. Az indító csak a saját fiókodra telepít, ezért nem futtatta.
+@msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	Az indító rendszergazdai joggal fut, így a telepítőprogram is úgy futna, és az egész számítógépre telepítene. Indítsd az indítót hétköznapi felhasználóként a(z) {name} telepítéséhez vagy eltávolításához.
+@msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	A letöltött telepítő {found} típusú, nem {expected} típusú, amellyel ezt az alkalmazást ellenőrizték. Nem futtattam.
+@msg	The downloaded installer is not an Inno Setup or NSIS setup the launcher knows. It was not run.	A letöltött telepítő nem olyan Inno Setup vagy NSIS, amelyet az indító ismer. Nem futtattam.
+@msg	{name} has no reviewed setup program.	A(z) {name} nem rendelkezik ellenőrzött telepítőprogrammal.
+@msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	A(z) {name} nem ilyen telepítővel lett telepítve, ezért az indító nem futtat ilyet fölötte.
+@msg	{path} is already there and the launcher did not put it there. Remove it first.	A(z) {path} már létezik, és nem az indító tette oda. Előbb töröld.
+@msg	{reason} The installation was rolled back.	{reason} A telepítést visszavontuk.
+@msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} A korábbi példány frissült; ha nem indul, töröld, és telepíts újra.
+@msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} Az indító nem tudta visszavonni, amit a telepítő írt ({why}). Töröld a(z) {folder} mappát és a program bejegyzését a Windows Beállítások, Alkalmazások részben.
+@msg	The launcher has no record of a setup it ran for this app, so it does not remove anything.	Az indítónak nincs feljegyzése az ehhez az alkalmazáshoz futtatott telepítőről, ezért nem töröl semmit.
+@msg	The uninstaller {file} is missing from {folder}. Remove the app from Windows Settings, Apps.	A(z) {file} eltávolító hiányzik a(z) {folder} mappából. Töröld az alkalmazást a Windows Beállítások, Alkalmazások részben.
+@msg	The uninstaller stopped with code {code}. The app was not removed.	Az eltávolító {code} kóddal leállt. Az alkalmazás nem lett eltávolítva.
+@msg	The uninstaller finished but {exe} is still in {folder}.	Az eltávolító befejeződött, de a(z) {exe} még mindig a(z) {folder} mappában van.
+@msg	The installed program does not report the selected version.	A telepített program nem a kiválasztott verziót jelzi.
+@msg	couldn't start the installer ({e})	a telepítőt nem sikerült elindítani ({e})
+@msg	The installer needs administrator rights to run, which the launcher does not give it. It was not run.	A telepítőnek rendszergazdai jogra van szüksége a futáshoz, de az indító nem adja meg neki. Nem futtattam.
+@msg	The installer did not finish in half an hour, so the launcher stopped it.	A telepítő fél óra alatt sem fejeződött be, ezért az indító leállította.
+@msg	The installation folder cannot be used by a setup program: {path}	A telepítőprogram nem használhatja a telepítési mappát: {path}
+@msg	couldn't read the downloaded installer ({e})	a letöltött telepítőt nem sikerült beolvasni ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	A(z) {family} telepítő {code} kóddal leállt. Rendszergazdai jog nélkül fut; ha szüksége van rá, itt nem telepíthető.
+@msg	The installer finished but {exe} is not in {folder}.	A telepítő befejeződött, de a(z) {exe} nincs a(z) {folder} mappában.
+@msg	{reason} Nothing was kept.	{reason} Semmi sem maradt meg.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} A korábbi példány használhatatlan lehet: töröld, és telepíts újra.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Az indító nem tudta elmenteni, mi maradt hátra ({e}).
+	Start without a window	Indítás ablak nélkül
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Ablak nélkül fut, csak ezen a számítógépen ({address}), és leáll, amikor bezárja az indítót.

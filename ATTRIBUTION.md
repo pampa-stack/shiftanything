@@ -108,7 +108,9 @@ The native engine and bundled fonts retain their upstream ArtCraft credits and M
 
 The 206-entry catalog update comes from Promptica's approved Regia data at commit `5124adce` (2026-11-26); per-entry licence and media provenance remain intact. No additional native recipe is granted by this import.
 `tools/mcp_catalogo.py` adapts Promptica's supplied local catalog server, extended with the closed native approval protocol. The Python stdio server is retained as explicitly required by the build mandate; the desktop application and engine remain Rust/egui.
-`assets/shiftanything/promptica.png`, `macos.svg`, `windows.png` and `linux.png` are unmodified operator-supplied design assets from the approved Doop canvas, respectively `/a/zdpS6LRqTI.png`, `/a/ne-Pn0I2Ou.svg`, `/a/_JZuqSLzQy.png`, `/a/7VwgzdAc_6.png`, copied 2026-11-26. Promptica and platform marks identify their respective owners; no ownership of third-party marks is claimed. Catalog logos and screenshots normally use the recorded HTTPS sources. Approved static conversions for formats outside the native decoder are bundled as documented below.
+`assets/shiftanything/macos.svg`, `windows.png` and `linux.png` are unmodified operator-supplied design assets from the approved Doop canvas, respectively `/a/ne-Pn0I2Ou.svg`, `/a/_JZuqSLzQy.png`, `/a/7VwgzdAc_6.png`, copied 2026-11-26. Platform marks identify their respective owners; no ownership of third-party marks is claimed. Catalog logos and screenshots normally use the recorded HTTPS sources. Approved static conversions for formats outside the native decoder are bundled as documented below.
+
+The official Promptica mark of 2026-12-09 (black serif P crossed by the ink fox) replaces the Doop-canvas `promptica.png` (`/a/zdpS6LRqTI.png`, retired). It was supplied by the operator from [`pampa-stack/promptica-prototipo`](https://github.com/pampa-stack/promptica-prototipo) branch `f/logo-ufficiale` at commit `8ad64e6bc6c2715041b443b7bbf400412276da29` (2026-12-09): canonical transparent `brand/logo-2048.png` (SHA-256 `9248729a50277e5cf3762343d45b8a4feab6ff5af9ad25a49deec332ba413817`) and its inverted dark twin `brand/logo-scuro-2048.png` (SHA-256 `b6c185a69198ccd4bdac0bf15f1867b30dc1ee1aef8d2fb18533fd0b4ee66dac`); fidelity rules in `brand/README.md` and `brand/FEDELTA.md` (the dark version is the inverted light one; the high-resolution PNG stays canonical for ink, the SVG for geometric uses). The Promptica mark identifies its owner; no ownership is claimed. Served sizes only are bundled, resized from the 2048 px canonicals with Pillow LANCZOS: `assets/shiftanything/promptica.png` and `apps/shiftanything-tauri-proof/frontend/brand/promptica.png` (light ink, 64 px, SHA-256 `3e821ff26e6b7cd34e862dded24960c70e6b295d3c4b0b932caa90e47a4c0c9f`), `assets/shiftanything/promptica-scuro.png` and `apps/shiftanything-tauri-proof/frontend/brand/promptica-scuro.png` (dark ink, 64 px, SHA-256 `7647c8fbb8fd4c6b8dabeba72163ca9df5c4035509dec1be5a0b6529cacb0b83`). The egui footer picks the ink via the appearance token; the dark-only Tauri proof footer and the dark DMG sidebar pin the dark ink.
 
 `assets/catalog-media/` contains 15 static PNG conversions explicitly supplied and approved by the operator from Regia commit `cafc6fb9`. `manifest.json` records the official source URL, app, media slot and SHA-256 of each converted file; the per-app author, repository and licence remain in `crates/core/curated.json`. SVG/WebP images and selected GIF frames were converted by Regia without changing their content. No upstream source code, decoder or application bundle is copied. Marks and screenshots identify their original projects; no ownership of them is claimed. The operator specifically requested this catalog media import, including projects whose software licence is copyleft; it does not grant a software installation recipe.
 Promptica social links reuse the existing attributed Simple Icons files in `assets/social/`; no new social artwork or font is introduced.
@@ -139,7 +141,7 @@ The separate proof uses unmodified Tauri 2.12.5 (Tauri Programme within The Comm
 
 Build-time dependencies cssparser 0.37.0, cssparser-macros 0.7.1, dtoa-short 0.3.5 and selectors 0.38.0 are unmodified MPL-2.0 crates used only by the Tauri proof (not the egui product). Source: <https://crates.io/crates/cssparser/0.37.0>, <https://crates.io/crates/cssparser-macros/0.7.1>, <https://crates.io/crates/dtoa-short/0.3.5>, <https://crates.io/crates/selectors/0.38.0>. The crate-provided MPL licence texts are included alongside Tauri's notices; selectors uses the same MPL-2.0 terms. No MPL source is modified or vendored. These build-time packages are absent from the webview's shipped assets.
 
-The Reddit footer vector in the Tauri export is Simple Icons 16.34.0, CC0 1.0, https://cdn.jsdelivr.net/npm/simple-icons@16.34.0/icons/reddit.svg; currentColor tint and size added. Reddit trademark belongs to Reddit, Inc. X reuses the existing attributed Simple Icons vector. Profile links explicitly supplied by the operator.
+The X footer vector in the Tauri export reuses the existing attributed Simple Icons vector. Profile links explicitly supplied by the operator.
 
 The Sh*ftAnything catalog also includes the official Ackee v3.7.1 favicon (MIT, Tobias Reich), Healthchecks v5.0.3 self-hosted favicon (BSD-3-Clause, Pēteris Caune and contributors), and SoftEther VPN Client v4.41-9787-rtm desktop icon (Apache-2.0, SoftEther VPN contributors). The images were converted to 256 px PNG without altering their design. The exact upstream URLs and SHA-256 for source and converted file are in `apps/shiftanything-tauri-proof/media-provenance.json`. The assets identify the third-party applications and do not imply endorsement. See `NOTICE` for copyright and licence terms.
 
@@ -174,6 +176,41 @@ The Duplicati and Plakar Community galleries link to images from their official 
 The NetNewsWire 7 Mac preview and icon are from Brent Simmons and the NetNewsWire contributors, who invite reuse of these images in coverage of the app. The bundled preview is a 1668 × 1022 downscale of the published light-mode screenshot. See the [official assets](https://netnewswire.com/screenshots-mac-7.html) and the native media manifest for its source URL and SHA-256. The Karabiner-Elements and Signal Desktop galleries fetch the images published in the official Karabiner documentation and Signal download page. Their source pages and exact URLs are recorded in the catalog.
 
 The catalog includes the official MarkEdit, Capso and Vorssaint Tools icons and one preview for each app, plus an official Mist preview. Source URLs, hashes and preview resizing are recorded in `apps/shiftanything-tauri-proof/media-provenance.json`. The catalogs link to the remaining previews from the same upstream releases.
+
+## AI repository identification images (#272)
+
+`assets/ai-icons/SOURCES.json` records **each** image in `assets/ai-icons/`
+and its identical bundled copy in
+`apps/shiftanything-tauri-proof/frontend/media/ai-icons/`: project/title, owner,
+original URL, repository commit when applicable, retrieval date, original and
+normalized SHA-256, dimensions, byte count, declared image licence (or explicit
+absence), source attempts and transformation. Project code licences are separate
+metadata, never asserted to license an avatar or logo. The operator explicitly
+authorized these marks/avatars in #272 solely to identify the corresponding
+repository, overriding the general exclusion of third-party identity artwork.
+No source code from those projects was read. No general licence to the marks or
+endorsement by their owners is claimed.
+
+Normalized with our `tools/ai_icone.py` (Pillow; SVG conversion, when necessary,
+uses the separately installed ImageMagick executable). Generated fallback PNGs,
+if needed, use our own letter forms in that script and are original work by
+ShiftAnything contributors, MIT OR Apache-2.0, without third-party fonts or art.
+The small HTML/JSON examples and generated raster in `tools/tests/test_ai_icone.py` are original test
+inputs authored in this change, under the same repository licence.
+
+`docs/verification/icone-repo-272/ai-icons-linux-1440.png` and
+`ai-icons-linux-900.png` are original screenshots of our AI catalog window,
+made on Linux VPS2 under Xvfb with headed Chrome 156 on 2026-12-07. They show
+only the application viewport (1440×1000 and 900×1000), without desktop or Mac
+pixels, and were read together with their complete accessibility trees before
+commit. Capture commands, machine, dates and SHA-256 are recorded in the same
+directory's `README.md` and `media-provenance.json`. Screenshots and accessibility
+records are MIT OR Apache-2.0, subject to the rights in the project identity
+images recorded in `assets/ai-icons/SOURCES.json` and the existing UI marks.
+
+The benchmark variants generated by `tools/bench_ai_icone.py` derive from our
+own catalog pages. The measurements in `docs/verification/icone-repo-272/benchmark.json`
+and `benchmark-final.json` are original observations on Linux VPS2, 2026-12-07, MIT OR Apache-2.0.
 
 The GanttProject Linux screenshots in `docs/verification/cicli-linux-a-7dic/ganttproject/` were captured from the named application windows in an Ubuntu guest on 2026-12-07 and read before commit; they document the package cycle. GanttProject's interface and marks belong to its authors. The captured releases are 3.3.3330 and 3.4.3400, from [the official repository](https://github.com/bardsoftware/ganttproject); the project declares GPL-3.0. The report records each release and package hash.
 

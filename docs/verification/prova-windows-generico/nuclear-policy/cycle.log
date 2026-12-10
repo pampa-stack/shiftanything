@@ -1,0 +1,31 @@
+##### step a 2026-12-09T00:31:31Z
+BUILT-FROM commit=27221d9cf88dd40fc4f2ac69ccb566580984ac79 launcher-binary-sha256=2e032965867a5846052b4d0064b725e12bea76f5312beea10719c60d5955f238
+### standard user
+STD_USER=W5Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before 502
+DOWNLOAD Nuclear_1.58.0_x64_en-US.msi bytes=21692416 sha256=9f8490e6d611bdbf3e42e089a30af198e9f40699dd33bcdd755b171072daf6ce expected=9f8490e6d611bdbf3e42e089a30af198e9f40699dd33bcdd755b171072daf6ce match=True
+### identify
+IDENTIFIED kind=Windows Installer asks_administrator=false
+PRODUCT_CODE {26CA5B2D-BA3D-4217-911E-E0765CB0ABB0}
+EXIT=0
+### install
+Error: "This computer is set to install every Windows Installer package with administrator rights (the AlwaysInstallElevated policy), so Nuclear's package would install for the whole computer even from your account. The launcher installs only for your own account, so it did not run it."
+EXIT=1
+OUTCOME install REFUSED
+FOLDER_EXISTS=False
+HKCU_ENTRIES=
+SNAP after-install 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+##### step b 2026-12-09T00:31:34Z
+BUILT-FROM commit=27221d9cf88dd40fc4f2ac69ccb566580984ac79 launcher-binary-sha256=2e032965867a5846052b4d0064b725e12bea76f5312beea10719c60d5955f238
+RECORD_KEPT=False
+OUTCOME remove NOTHING_TO_REMOVE
+##### step c 2026-12-09T00:31:37Z
+BUILT-FROM commit=27221d9cf88dd40fc4f2ac69ccb566580984ac79 launcher-binary-sha256=2e032965867a5846052b4d0064b725e12bea76f5312beea10719c60d5955f238
+SNAP after-remove 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+FOLDER_LEFT=False
+HKCU_ENTRIES_LEFT=0
+PROCESSES_LEFT=0
+CYCLE_DONE nuclear-policy

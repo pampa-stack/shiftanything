@@ -1,0 +1,11 @@
+Air, 8 dicembre 2026. Fixture proprie, nessun dialogo reale creato o cliccato.
+ROSSO contro helper precedente:
+test_system_process_without_window_is_allowed_but_cg_dialog_stops
+AssertionError: RuntimeError not raised
+Ran 1 test — FAILED (failures=1)
+
+VERDE dopo controllo CG per PID + AX:
+python3 -m unittest test_running_application test_keychain_session test_new_entry_cleanup test_open_evidence
+Ran 63 tests in 0.403s
+OK
+53 helper +10 apertura/finestre sistema. Contenuto sintetico; nessuna cattura.

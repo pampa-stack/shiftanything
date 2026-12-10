@@ -1,0 +1,50 @@
+{
+  "id": "markeron-previous",
+  "url": "https://github.com/ifer47/markeron/releases/download/v2.43.0/MarkerOn_2.43.0_aarch64.dmg",
+  "filename": "MarkerOn_2.43.0_aarch64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:14:00+0100",
+  "checks": {
+    "bundles": [
+      "MarkerOn.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "MarkerOn.app",
+        "identity": {
+          "CFBundleIdentifier": "com.markeron.app",
+          "CFBundleShortVersionString": "2.43.0",
+          "CFBundleVersion": "2.43.0",
+          "CFBundleExecutable": "markeron"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.markeron.app",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 4311056,
+  "sha256": "a3e30b2fc8ff45b0e365eae0844e04ce48dad93650a0054759474a69a84a00fe",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 4311056,
+    "sha256": "a3e30b2fc8ff45b0e365eae0844e04ce48dad93650a0054759474a69a84a00fe"
+  },
+  "app_id": "markeron",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "2.43.0",
+    "tag": "v2.43.0",
+    "name": "MarkerOn_2.43.0_aarch64.dmg",
+    "url": "https://github.com/ifer47/markeron/releases/download/v2.43.0/MarkerOn_2.43.0_aarch64.dmg",
+    "bytes": 4311056,
+    "sha256": "a3e30b2fc8ff45b0e365eae0844e04ce48dad93650a0054759474a69a84a00fe",
+    "source": "https://github.com/ifer47/markeron/releases/tag/v2.43.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-12-08T05:08:24Z"
+  }
+}

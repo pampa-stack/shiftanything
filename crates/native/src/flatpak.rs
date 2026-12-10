@@ -5,6 +5,23 @@ use serde::{Deserialize, Serialize};
 
 pub use artcraft_launcher_core::flathub::{IDS, supported};
 
+/// What the launcher says when `flatpak` is not on the machine. It never fakes an
+/// installed app: it names the command that installs Flatpak itself.
+#[must_use]
+pub fn missing_message() -> String {
+    "Flatpak is not installed, so this Flathub app cannot be installed from here. Install Flatpak with your distribution (for example `sudo apt-get install flatpak` on Debian/Ubuntu, `sudo dnf install flatpak` on Fedora, or `sudo pacman -S flatpak` on Arch), then run `flatpak --user remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo`."
+        .to_string()
+}
+
+/// Whether `error` means the `flatpak` program itself could not be started.
+///
+/// Only the spawn failure counts: a flatpak CLI that runs and reports something
+/// missing (a ref, a file, an app) is a real answer, never a missing Flatpak.
+#[must_use]
+pub fn is_missing_error(error: &str) -> bool {
+    error.starts_with("couldn't start flatpak")
+}
+
 /// Last observed state. A pre-existing deployment is visible and openable, but is never adopted.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Status {
@@ -160,11 +177,12 @@ mod linux {
         fn query(&self, args: &[&str], timeout: Duration) -> Result<String, String> {
             #[cfg(test)]
             if let Some(query) = &self.query_stub {
-                return query(args, timeout);
+                return query(args, timeout).map_err(|error| if super::is_missing_error(&error) { super::missing_message() } else { error });
             }
             let mut command = self.maintenance_command();
             command.args(args);
             process::run_command(command, "flatpak", timeout)
+                .map_err(|error| if super::is_missing_error(&error) { super::missing_message() } else { error })
         }
 
         fn verify_remote(&self) -> Result<(), String> {
@@ -449,6 +467,15 @@ mod linux {
 
     fn recipe(catalog_id: &str) -> Result<(&'static str, String), String> {
         let (_, id) = RECIPES.iter().find(|(known, _)| *known == catalog_id).ok_or("Unknown Flatpak app")?;
+        // Only a reviewed Flathub id that is verified or published by the app's author is
+        // installable: anything else is refused before Flatpak is even asked.
+        let verified = artcraft_launcher_core::curated::apps()
+            .iter()
+            .find(|app| app.id == catalog_id)
+            .is_some_and(artcraft_launcher_core::flathub::approved_catalog_identity);
+        if !verified {
+            return Err("This Flathub id is not verified nor published by the app author".into());
+        }
         Ok((id, format!("app/{id}/x86_64/stable")))
     }
 
@@ -818,6 +845,55 @@ mod linux {
             for id in ["papers", "krita"] {
                 assert_eq!(flatpak.status_from_scan(id, None, true, &scan), Err("list failed".into()));
             }
+        }
+
+        #[test]
+        fn unknown_flatpak_id_is_rejected_without_installable_state() {
+            assert_eq!(recipe("not-a-catalog-app"), Err("Unknown Flatpak app".into()));
+            assert_eq!(recipe(""), Err("Unknown Flatpak app".into()));
+        }
+
+        #[test]
+        fn servers_stay_without_installa_while_the_desktop_client_keeps_it() {
+            // Pampa su #519: le app web o server restano senza «Installa», anche con id
+            // Flathub verificato e stesso progetto. Jellyfin Server non ha ricetta; il
+            // client desktop Jellyfin Media Player (stesso progetto, programma con
+            // finestra) resta installabile: la coppia fissa entrambi i lati.
+            assert!(recipe("jellyfin").is_err());
+            assert!(recipe("jellyfin-desktop").is_ok());
+        }
+
+        #[test]
+        fn missing_flatpak_reports_the_install_command_and_never_claims_installed() {
+            let message = super::super::missing_message();
+            assert!(message.contains("Flatpak is not installed"), "{message}");
+            assert!(message.contains("flatpak --user remote-add --if-not-exists flathub"), "{message}");
+            assert!(message.contains("apt-get install flatpak") || message.contains("dnf install flatpak"), "{message}");
+            assert!(super::super::is_missing_error("couldn't start flatpak (No such file or directory)"));
+            assert!(!super::super::is_missing_error("error: app/org.example.App/x86_64/stable not found"));
+            assert!(!super::super::is_missing_error("couldn't parse ref"));
+            let scratch = tempfile::tempdir().unwrap();
+            let flatpak = UserFlatpak {
+                data: scratch.path().join("flatpak"),
+                profile: None,
+                query_stub: Some(Arc::new(|_, _| Err("couldn't start flatpak (No such file or directory)".into()))),
+            };
+            let scan = flatpak.inventory_scan();
+            assert!(scan.rows.is_err());
+            let error = flatpak.status("papers", None, true).unwrap_err();
+            assert_eq!(error, super::super::missing_message());
+
+            // A flatpak CLI that runs and reports something missing is a real answer:
+            // its error passes through untouched instead of becoming «flatpak mancante».
+            let scratch = tempfile::tempdir().unwrap();
+            let flatpak = UserFlatpak {
+                data: scratch.path().join("flatpak"),
+                profile: None,
+                query_stub: Some(Arc::new(|_, _| Err("error: app/org.example.App/x86_64/stable not found".into()))),
+            };
+            let error = flatpak.status("papers", None, true).unwrap_err();
+            assert!(error.contains("not found"), "{error}");
+            assert_ne!(error, super::super::missing_message());
         }
 
         #[test]

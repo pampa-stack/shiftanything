@@ -1,0 +1,39 @@
+{
+ "catture": [
+  {
+   "file": "it-file-giusto-aggiorna.png",
+   "sha256": "5bb857267a16d21c43f1a4879a9c5bd3a97e9931e25e9e19c1fb72d872b9ba0d",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Finestra dell'app Tauri di debug: il file della chiave di prova A, firmato da A, offre la 99.0.0. Xvfb 1440×900, profilo usa e getta, server HTTPS locale, nessuna cattura di un Mac."
+  },
+  {
+   "file": "it-firma-sbagliata.png",
+   "sha256": "88fbe4c0d2ed437679914e1aad90083d35aace883a1f29d232ae71e9b638a233",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Finestra dell'app Tauri di debug: il file della chiave di prova A è firmato dalla chiave B, la fascia dice che questa versione non si aggiorna da sola e mostra il link. Xvfb 1440×900, profilo usa e getta, nessuna cattura di un Mac."
+  },
+  {
+   "file": "it-firma-sbagliata-dopo-il-clic.png",
+   "sha256": "5d4ae9aecce08712b3c795df5977451029da86658b473693ce4a830e26d4ef55",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Stessa finestra dopo il clic sul link (cursore sul link, XTest): l'app ha chiesto di aprire la pagina delle release. Xvfb 1440×900, profilo usa e getta, nessuna cattura di un Mac."
+  },
+  {
+   "file": "it-file-mancante.png",
+   "sha256": "ab97798223c972925de29ff795a73676f1c980609542040d960c1d2f697b42e5",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Finestra dell'app Tauri di debug: il server risponde 404 al file della chiave di prova A, stessa fascia con il link. Xvfb 1440×900, profilo usa e getta, nessuna cattura di un Mac."
+  },
+  {
+   "file": "en-file-mancante.png",
+   "sha256": "d82126fc82d9d9ac609d5599fa9fe01d8fe4d7463ebe8495e6f79d6858a10653",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Finestra dell'app Tauri di debug in inglese: 404 al file della chiave di prova A, fascia con il link. Xvfb 1440×900, profilo usa e getta, nessuna cattura di un Mac."
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+##### step r 2026-12-08T06:55:17Z
+REMOVED C:\sq\ct026-c\data-sioyek
+REMOVED C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek
+REMOVED C:\Users\Administrator\AppData\Roaming\sioyek
+##### step a 2026-12-08T06:56:23Z
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+### install v1.5.0
+BEFORE none
+RELEASE_JSON C:\sq\ct026-c\releases\sioyek-v1.5.0.json
+OFFICIAL https://github.com/ahrm/sioyek/releases/download/v1.5.0/sioyek-release-windows-portable.zip bytes=77007749 sha256=b9c1c02dda4932e488db6aa08417854fba436b492c7261c6cf04ae2af0329f66
+PINNED v1.5.0 from GitHub
+AFTER version=1.5.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek\sioyek.exe package=
+VERIFIED sioyek-release-windows-portable.zip v1.5.0 bytes=77007749 sha256=b9c1c02dda4932e488db6aa08417854fba436b492c7261c6cf04ae2af0329f66
+PASS install 9.9s: Sioyek installed: 1.5.0
+EXIT=0
+### launch
+BEFORE version=1.5.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek\sioyek.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name     Id MainWindowTitle FileVersion Path                                                                     
+----     -- --------------- ----------- ----                                                                     
+sioyek 5008 tutorial.pdf    1.5.0.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek\sioyek.exe
+
+
+
+### window
+WINDOW -1 -8 501 524 tutorial.pdf
+SHOT sioyek-open-old.png 501 x 524 sha256=67cc35103cab2c5f14f4e6d517fa56dddb4b4f91a893cde9dd0f0b07d12e7897
+### close
+
+Name     Id MainWindowTitle FileVersion Path                                                                     
+----     -- --------------- ----------- ----                                                                     
+sioyek 5008 tutorial.pdf    1.5.0.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek\sioyek.exe
+
+
+
+CLOSED 1 forced=0
+APP_DATA_FILES_1=4
+C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek\local.db 16384 7bdb07a6d41db615d941fd1a779a7f5d80ee38a83b6b08897f4234ccaa355972
+C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek\shared.db 36864 f4ca45edbc0bf7a252e832806be65105610a7a1677769aa0ee9c5c4bb0a5f7f0
+C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek\test.db 45056 ebaf00ba0b52baaff7f52eec1ceaa85a56da53b0b84de687b843cb837b7bcb60
+C:\Users\Administrator\AppData\Roaming\sioyek\auto.config 113 267b1efa48d60f79058b5e190f9ed70b1ab91e1979a44d0bf157266f49c1e35f
+##### step b 2026-12-08T06:57:26Z
+### update v2.0.0
+BEFORE version=1.5.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek\sioyek.exe package=
+RELEASE_JSON C:\sq\ct026-c\releases\sioyek-v2.0.0.json
+OFFICIAL https://github.com/ahrm/sioyek/releases/download/v2.0.0/sioyek-release-windows-portable.zip bytes=77225291 sha256=1f4fedbb38c0dc46bbba4bb95d0d6fab39fcf3525092ac26d92c891684d2bf8d
+AFTER version=2.0.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek\sioyek.exe package=
+VERIFIED sioyek-release-windows-portable.zip v2.0.0 bytes=77225291 sha256=1f4fedbb38c0dc46bbba4bb95d0d6fab39fcf3525092ac26d92c891684d2bf8d
+PASS update 3.9s: Sioyek updated to 2.0.0
+EXIT=0
+DATA_AFTER_UPDATE_SAME=True
+### launch
+BEFORE version=2.0.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek\sioyek.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name     Id MainWindowTitle FileVersion Path                                                                     
+----     -- --------------- ----------- ----                                                                     
+sioyek 6008 tutorial.pdf    2.0.0.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek\sioyek.exe
+
+
+
+### window
+WINDOW 6 -8 508 524 tutorial.pdf
+SHOT sioyek-open-new.png 502 x 524 sha256=90922c9689c87004069b7f7238833faa9355cd5156983acf8e7509d0584945cb
+### close
+
+Name     Id MainWindowTitle FileVersion Path                                                                     
+----     -- --------------- ----------- ----                                                                     
+sioyek 6008 tutorial.pdf    2.0.0.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek\sioyek.exe
+
+
+
+CLOSED 1 forced=0
+DATA_AFTER_REOPEN_SAME=False
+##### step c 2026-12-08T06:57:32Z
+### uninstall
+BEFORE version=2.0.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek\sioyek.exe package=
+AFTER none
+PASS uninstall 0.3s: Sioyek was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sioyek\sioyek.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+DATA_AFTER_REMOVE_SAME=True
+PROCESSES_LEFT=0
+CYCLE_DONE sioyek

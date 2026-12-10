@@ -1,11 +1,12 @@
 //! Typed lifecycle adapter. The core approval contract and native installer remain authoritative.
 use crate::app_restart::{self, OpenBundles};
+use artcraft_launcher_core::mac_consent::Question;
 use artcraft_launcher_core::{
     CraftApp, Os, PackageKind, Platform,
     ai_install::AiRequest,
     automation::{InventoryEntry, LauncherUpdate, Operation, Request, Snapshot as Inventory},
     curated::{NAPS2, UMI_OCR, verified_linux_appimage},
-    platform::{official_craft_suite, pick_asset_for_update, pick_asset_with},
+    platform::{pick_asset_for_update_from, pick_asset_with},
     protocol::{
         Backend, BackendOptions, CANCELLED, Command, Event, INSTALL_CANCELLED, InstallLocations, JobPhase, LatestRelease, PERMISSION_DECLINED,
     },
@@ -16,6 +17,7 @@ use artcraft_launcher_native::{
     NativeBackend,
     ai_automation::{AiAutomationRoots, AiOutcome},
     automation, install,
+    mac_consent::CONSENT_REQUIRED,
 };
 use serde::Serialize;
 use std::{
@@ -44,6 +46,8 @@ pub struct NativeState {
     reopen_after_update: BTreeSet<String>,
     reopening: BTreeSet<String>,
     open_after_install: BTreeSet<String>,
+    /// Kept while an install waits for the person's consent: open (or reopen) it after the yes.
+    open_after_consent: BTreeSet<String>,
     next_request: u64,
     last_update_check: Instant,
     initial_detection_complete: bool,
@@ -70,6 +74,45 @@ struct ReleaseAsset {
     bytes: u64,
 }
 
+/// Why an offered app has no «Installa» right now, from what this run has observed: a code the page turns into a sentence.
+/// The page never deduces one; an app with no code here shows no reason.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Blocked {
+    /// The latest release could not be read (offline, rate limit, unreadable answer).
+    ReleaseUnreadable,
+    /// The project has published no release.
+    NoRelease,
+    /// The latest release has no package this launcher can install for this system.
+    NoPackage,
+    /// The app goes by an automatic check bound to another release tag than the latest.
+    ReleaseNotChecked,
+    /// The app goes by an automatic check bound to the latest tag, but the release does not carry the exact file approved
+    /// (the name or the published hash differs).
+    CheckedFileGone,
+    /// The app installs through Flatpak, which cannot do it here now.
+    FlatpakUnavailable,
+}
+
+/// The reason for one offered app that is not installable: `latest` is what the release check found (`None` before it
+/// answered), `compatible` whether the release has a package for it, `checked_tag` the release tag its automatic check is bound to, if it has one,
+/// `flatpak` whether it installs through Flatpak (and whether that can).
+fn blocked_by(latest: Option<&LatestRelease>, compatible: bool, checked_tag: Option<&str>, flatpak: Option<bool>) -> Option<Blocked> {
+    if let Some(can) = flatpak {
+        return (!can).then_some(Blocked::FlatpakUnavailable);
+    }
+    match latest? {
+        LatestRelease::Failed(_) => Some(Blocked::ReleaseUnreadable),
+        LatestRelease::None => Some(Blocked::NoRelease),
+        LatestRelease::Found(_) if compatible => None,
+        LatestRelease::Found(release) => Some(match checked_tag {
+            Some(tag) if tag != release.tag => Blocked::ReleaseNotChecked,
+            Some(_) => Blocked::CheckedFileGone,
+            None => Blocked::NoPackage,
+        }),
+    }
+}
+
 #[derive(Serialize)]
 pub struct Snapshot {
     platform: Option<Platform>,
@@ -82,8 +125,14 @@ pub struct Snapshot {
     offered_installs: &'static BTreeSet<String>,
     catalog: &'static artcraft_launcher_core::shift_catalog::CatalogInfo,
     install_checks_pending: BTreeSet<String>,
+    /// Why an app has no «Installa» here, as the code the page turns into a sentence (see `catalog_list::reasons`).
+    install_reasons: &'static BTreeMap<String, artcraft_launcher_core::auto_check::NotOffered>,
+    /// Why an offered app is not installable now (see [`Blocked`]); apps in `install_reasons` or still being checked are not here.
+    install_blocked: BTreeMap<String, Blocked>,
     pending: Option<Request>,
     pending_ai: Option<AiRequest>,
+    /// An install waiting for the person's yes or no.
+    consent: Option<Question>,
     offer_open_after_install: bool,
     open_for_update: Vec<String>,
     quitting_for_update: bool,
@@ -115,7 +164,7 @@ fn compatible_asset_with<'a>(
     release: &'a Release,
     auto: &artcraft_launcher_core::auto_check::AutoChecked,
 ) -> Option<&'a Asset> {
-    compatible_asset_inner(app, platform, release, false, auto)
+    compatible_asset_inner(app, platform, release, false, None, auto)
 }
 
 /// Whether the session offers «Installa» for a new copy of `app` now (#208): offered on this
@@ -129,14 +178,31 @@ fn session_installable(
     auto: &artcraft_launcher_core::auto_check::AutoChecked,
 ) -> bool {
     let offered = proven.contains(app.id)
+        || artcraft_launcher_core::mac_consent::offered(platform).any(|id| id == app.id)
         || artcraft_launcher_core::auto_check::names(platform)
             .is_some_and(|(system, arch)| artcraft_launcher_core::auto_check::ids(auto, system, arch).contains(app.id));
     offered && compatible_asset_with(app, platform, release, auto).is_some()
 }
 
+/// An installed copy of a checked app whose newer version nobody checked (#208) gets no update, and
+/// says so with the page's own «no verified package yet» note, never silently.
+fn note_unchecked_update(entry: &mut InventoryEntry, unchecked: bool) {
+    if !unchecked || !entry.installed {
+        return;
+    }
+    if entry.installed_version.as_ref().zip(entry.latest_version.as_ref()).is_some_and(|(old, new)| old != new) {
+        entry.newer_without_package = std::mem::replace(&mut entry.latest_version, entry.installed_version.clone());
+    }
+}
+
 /// [`compatible_asset`] for a copy that is already installed (#204): the offer gate does not apply.
-fn compatible_asset_for_installed<'a>(app: &CraftApp, platform: Platform, release: &'a Release) -> Option<&'a Asset> {
-    compatible_asset_inner(app, platform, release, true, &artcraft_launcher_core::auto_check::active())
+fn compatible_asset_for_installed<'a>(
+    app: &CraftApp,
+    platform: Platform,
+    release: &'a Release,
+    version: Option<&artcraft_launcher_core::version::Version>,
+) -> Option<&'a Asset> {
+    compatible_asset_inner(app, platform, release, true, version, &artcraft_launcher_core::auto_check::active())
 }
 
 fn compatible_asset_inner<'a>(
@@ -144,9 +210,10 @@ fn compatible_asset_inner<'a>(
     platform: Platform,
     release: &'a Release,
     installed: bool,
+    version: Option<&artcraft_launcher_core::version::Version>,
     auto: &artcraft_launcher_core::auto_check::AutoChecked,
 ) -> Option<&'a Asset> {
-    let allowed = match platform.os {
+    let allowed: &[PackageKind] = match platform.os {
         Os::Linux if (app.id, app.repo) == (NAPS2.id, NAPS2.repo) => &[PackageKind::Flatpak],
         Os::Linux if (app.id, app.repo) == (UMI_OCR.id, UMI_OCR.repo) => &[PackageKind::TarXz],
         Os::Linux if artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).is_some() => &[PackageKind::TarGzFolder],
@@ -156,7 +223,11 @@ fn compatible_asset_inner<'a>(
         {
             &[PackageKind::Deb]
         }
+        // Passed the automatic check (#208): an AppImage needs nothing written for the app.
+        Os::Linux if artcraft_launcher_core::auto_check::checked(auto, &app.stems().collect::<Vec<_>>(), platform) => &[PackageKind::AppImage],
         Os::Linux if verified_linux_appimage(app, platform) => &[PackageKind::AppImage],
+        // An installed copy follows its author (#495): any format an update follows on Linux; the update itself asks for the recipe.
+        Os::Linux if installed => &[PackageKind::AppImage, PackageKind::TarGzFolder, PackageKind::Deb],
         Os::Linux => return None,
         _ => platform.download_kinds(),
     };
@@ -169,7 +240,7 @@ fn compatible_asset_inner<'a>(
     // a new install goes through `pick_asset`, which itself applies the offer rule: proven here, or
     // the exact package that passed the automatic check of this run (#208). Without either, nothing.
     if installed {
-        pick_asset_for_update(release, &stems, platform, &kinds).map(|(asset, _)| asset)
+        pick_asset_for_update_from(release, &stems, platform, &kinds, version).map(|(asset, _)| asset)
     } else {
         pick_asset_with(release, &stems, platform, &kinds, auto).map(|(asset, _)| asset)
     }
@@ -178,6 +249,18 @@ fn compatible_asset_inner<'a>(
 impl NativeState {
     pub fn catalog_media(&self) -> artcraft_launcher_native::screenshots::CatalogMedia {
         self.backend.catalog_media()
+    }
+
+    pub fn creator_media(&self) -> artcraft_launcher_native::screenshots::CreatorMedia {
+        self.backend.creator_media()
+    }
+
+    /// Called once by the app's start, never by [`NativeState::new`]: it acts on the Mac's own
+    /// mounted volumes, which a test must not touch.
+    pub fn close_images_left_open(&self) {
+        if self.enabled {
+            self.backend.close_images_left_open();
+        }
     }
 
     pub fn lifecycle_enabled(&self) -> bool {
@@ -215,6 +298,10 @@ impl NativeState {
                 ..Default::default()
             }));
         }
+        // A question from an earlier run isn't shown out of the blue.
+        if enabled {
+            backend.forget_consent_questions();
+        }
         backend.send(Command::Detect);
         if enabled {
             backend.send(Command::CheckForUpdates { force: false });
@@ -237,6 +324,7 @@ impl NativeState {
             reopen_after_update: BTreeSet::new(),
             reopening: BTreeSet::new(),
             open_after_install: BTreeSet::new(),
+            open_after_consent: BTreeSet::new(),
             next_request: 0,
             last_update_check: Instant::now(),
             initial_detection_complete: false,
@@ -275,6 +363,11 @@ impl NativeState {
                         };
                         self.results.insert(format!("app:{app}"), message);
                         continue;
+                    }
+                    if result.as_ref().is_err_and(|error| error.ends_with(CONSENT_REQUIRED))
+                        && (self.open_after_install.contains(&app) || self.reopen_after_update.contains(&app))
+                    {
+                        self.open_after_consent.insert(app.clone());
                     }
                     let reopen = self.reopen_after_update.remove(&app) && result.is_ok();
                     let launch = self.open_after_install.remove(&app) && result.is_ok();
@@ -343,7 +436,7 @@ impl NativeState {
     fn inventory(&self, launcher_update: Option<LauncherUpdate>) -> Inventory {
         let platform = self.backend.platform();
         let verified = offered_installs(platform);
-        let mut apps: Vec<_> = artcraft_launcher_core::curated::NATIVE_APPS
+        let mut apps: Vec<_> = artcraft_launcher_core::standard::apps()
             .iter()
             .map(|app| {
                 let installed = self.detected.get(app.id).and_then(Option::as_ref);
@@ -355,18 +448,18 @@ impl NativeState {
                     .zip(release)
                     .and_then(|(platform, release)| {
                         if installed.is_some() {
-                            compatible_asset_for_installed(app, platform, release)
+                            compatible_asset_for_installed(app, platform, release, installed.and_then(|copy| copy.version.as_ref()))
                         } else {
                             compatible_asset(app, platform, release)
                         }
                     })
                     .is_some();
                 let naps2_linux = app.id == NAPS2.id && platform.is_some_and(|platform| platform.os == Os::Linux);
-                // An installed copy counts as installable only for the 15 official Craft apps (#204).
-                let installed_suite_copy = installed.is_some() && official_craft_suite(&app.stems().collect::<Vec<_>>());
+                // An installed copy follows its author (#495): whether its newer release has a package is asked below
+                // (`has_asset`, then the backend's own plan), not whether the app is on a list.
                 let installable = self.enabled
                     && (verified.contains(app.id)
-                        || installed_suite_copy
+                        || installed.is_some()
                         || (installed.is_none()
                             && platform.zip(release).is_some_and(|(platform, release)| {
                                 session_installable(
@@ -402,9 +495,18 @@ impl NativeState {
                     latest_version: release.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
                     newer_without_package: release.and_then(|entry| entry.newer_without_package.as_deref().map(str::to_string)),
                     left_alone: None,
+                    verified_proof: None,
                     job: self.jobs.get(app.id).map(|phase| format!("{phase:?}")),
                 };
                 entry.note_left_alone(installed);
+                let bound = platform.is_some_and(|platform| {
+                    artcraft_launcher_core::auto_check::checked(
+                        &artcraft_launcher_core::auto_check::active(),
+                        &app.stems().collect::<Vec<_>>(),
+                        platform,
+                    )
+                });
+                note_unchecked_update(&mut entry, bound && !has_asset);
                 entry
             })
             .collect();
@@ -425,9 +527,15 @@ impl NativeState {
                     latest_version: None,
                     newer_without_package: None,
                     left_alone: None,
+                    verified_proof: None,
                     job: self.jobs.get(id).map(|phase| format!("{phase:?}")),
                 },
             );
+        }
+        // What the verified cycle proves against the card's version now (#385).
+        let proofs = crate::catalog_list::proofs(platform);
+        for entry in &mut apps {
+            entry.verified_proof = proofs.get(&entry.id).cloned();
         }
         let ai = crate::ai_install::automation_roots(self.isolated, &self.diagnostics).and_then(|roots| roots.status(None, None)).unwrap_or_default();
         Inventory { updated_at: self.backend.now(), apps, results: self.results.clone(), launcher_update, ai }
@@ -480,11 +588,12 @@ impl NativeState {
         }
         let platform = self.backend.platform();
         let verified = offered_installs(platform);
+        let reasons = crate::catalog_list::reasons(platform);
         let install_checks_pending = if self.enabled {
             inventory
                 .apps
                 .iter()
-                .filter(|app| verified.contains(&app.id) && !app.installed)
+                .filter(|app| verified.contains(&app.id) && !app.installed && !reasons.contains_key(&app.id))
                 .filter(|app| {
                     let detecting = !self.initial_detection_complete && !app.detected;
                     let checking_release =
@@ -496,13 +605,40 @@ impl NativeState {
         } else {
             BTreeSet::new()
         };
-        let release_assets = artcraft_launcher_core::curated::NATIVE_APPS
+        let install_blocked: BTreeMap<String, Blocked> = if self.enabled {
+            inventory
+                .apps
+                .iter()
+                .filter(|app| verified.contains(&app.id) && !app.installed && !app.installable && app.job.is_none())
+                .filter(|app| !reasons.contains_key(&app.id) && !install_checks_pending.contains(&app.id))
+                .filter_map(|app| {
+                    let stems: Vec<&str> = artcraft_launcher_core::standard::apps()
+                        .iter()
+                        .find(|card| card.id == app.id)
+                        .map(|card| card.stems().collect())
+                        .unwrap_or_else(|| vec![app.id.as_str()]);
+                    let auto = artcraft_launcher_core::auto_check::active();
+                    let checked_tag = platform.and_then(|platform| artcraft_launcher_core::auto_check::checked_tag(&auto, &stems, platform));
+                    let naps2_without_flatpak = app.id == NAPS2.id
+                        && platform.is_some_and(|platform| platform.os == Os::Linux)
+                        && !artcraft_launcher_native::process::is_flatpak_available();
+                    let flatpak = self.backend.flatpak_status(&app.id).map(|state| state.installable).or(naps2_without_flatpak.then_some(false));
+                    blocked_by(self.latest.get(&app.id), app.compatible, checked_tag, flatpak).map(|why| (app.id.clone(), why))
+                })
+                .collect()
+        } else {
+            BTreeMap::new()
+        };
+        let release_assets = artcraft_launcher_core::standard::apps()
             .iter()
             .filter_map(|app| {
                 let LatestRelease::Found(release) = self.latest.get(app.id)? else { return None };
-                let installed = self.detected.get(app.id).and_then(Option::as_ref).is_some();
-                let asset =
-                    if installed { compatible_asset_for_installed(app, platform?, release)? } else { compatible_asset(app, platform?, release)? };
+                let copy = self.detected.get(app.id).and_then(Option::as_ref);
+                let asset = if let Some(copy) = copy {
+                    compatible_asset_for_installed(app, platform?, release, copy.version.as_ref())?
+                } else {
+                    compatible_asset(app, platform?, release)?
+                };
                 let metadata = ReleaseAsset {
                     tag: release.tag.clone(),
                     version: release.version_label(),
@@ -519,12 +655,15 @@ impl NativeState {
             offered_installs: verified,
             catalog: crate::catalog_list::info(),
             install_checks_pending,
+            install_reasons: reasons,
+            install_blocked,
             detected: self.detected.clone(),
             lifecycle_enabled: self.enabled,
             isolated_profile: self.isolated,
             inventory,
             pending: self.pending.clone(),
             pending_ai: self.pending_ai.clone(),
+            consent: self.enabled.then(|| self.backend.consent_questions().into_iter().next()).flatten(),
             offer_open_after_install: self.pending.as_ref().is_some_and(|request| can_open_after_install(request, self.pending_from_ui, platform)),
             open_for_update: self.pending_open.keys().cloned().collect(),
             quitting_for_update: self.deciding && !self.pending_open.is_empty(),
@@ -553,7 +692,8 @@ impl NativeState {
     }
 
     fn poll_automation_bridge(&mut self) {
-        if self.pending.is_some() || self.pending_ai.is_some() {
+        // While a consent question is on screen, no agent request takes its place under the person's click.
+        if self.pending.is_some() || self.pending_ai.is_some() || !self.backend.consent_questions().is_empty() {
             return;
         }
         if let Some(request) = automation::take_request() {
@@ -585,6 +725,31 @@ impl NativeState {
                 }
             }
         }
+    }
+
+    /// The person's answer in the window. Agents have no way to give it: the automation bridge
+    /// carries only operation requests.
+    pub fn decide_consent(&mut self, app: &str, sha256: &str, approve: bool) -> Result<(), String> {
+        self.poll();
+        if !self.enabled || self.restarting {
+            return Err("Read-only proof".into());
+        }
+        if !self.backend.answer_consent(app, sha256, approve)? {
+            return Err("No question about this package is waiting".into());
+        }
+        let open = self.open_after_consent.remove(app);
+        if !approve {
+            self.results.insert(format!("app:{app}"), "rejected: you did not agree, so nothing was installed".into());
+            return Ok(());
+        }
+        if open {
+            self.open_after_install.insert(app.into());
+        }
+        self.jobs.insert(app.into(), JobPhase::Queued);
+        self.results.remove(&format!("app:{app}"));
+        let installed = self.detected.get(app).is_some_and(Option::is_some);
+        self.backend.send(Command::InstallExpected { apps: vec![app.into()], installed });
+        Ok(())
     }
 
     pub fn begin_ai_decision(&mut self, id: &str, approve: bool) -> Result<Option<(AiRequest, AiAutomationRoots)>, String> {
@@ -844,6 +1009,30 @@ fn job_message(result: Result<String, String>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Each way an offered app can still lack «Installa» has its own code, and an app whose release has not been read yet has none.
+    #[test]
+    fn an_offered_app_that_is_not_installable_says_what_was_observed() {
+        let found = LatestRelease::Found(Release { tag: "v2".into(), ..Default::default() });
+        let failed = LatestRelease::Failed("offline".into());
+        assert_eq!(blocked_by(None, false, None, None), None, "the release check has not answered");
+        assert_eq!(blocked_by(Some(&failed), false, None, None), Some(Blocked::ReleaseUnreadable));
+        assert_eq!(blocked_by(Some(&LatestRelease::None), false, None, None), Some(Blocked::NoRelease));
+        assert_eq!(blocked_by(Some(&found), false, None, None), Some(Blocked::NoPackage));
+        assert_eq!(blocked_by(Some(&found), true, Some("v1"), None), None, "a package it takes: nothing in the way");
+        assert_eq!(blocked_by(None, true, None, Some(false)), Some(Blocked::FlatpakUnavailable));
+        assert_eq!(blocked_by(Some(&found), true, None, Some(true)), None);
+    }
+
+    /// «Not checked yet» is said only when the latest tag is another than the checked one; with the same tag and no
+    /// accepted file the check's own file is what went missing.
+    #[test]
+    fn a_checked_app_is_called_unchecked_only_when_the_tag_differs() {
+        let found = LatestRelease::Found(Release { tag: "v2".into(), ..Default::default() });
+        assert_eq!(blocked_by(Some(&found), false, Some("v1"), None), Some(Blocked::ReleaseNotChecked), "the check is bound to an older tag");
+        assert_eq!(blocked_by(Some(&found), false, Some("v2"), None), Some(Blocked::CheckedFileGone), "the same tag, but not the approved file");
+        assert_eq!(blocked_by(Some(&found), false, None, None), Some(Blocked::NoPackage), "no check: only the launcher's own rules are in the way");
+    }
     use artcraft_launcher_core::Arch;
 
     #[cfg(any(target_os = "macos", target_os = "linux"))]
@@ -923,9 +1112,98 @@ mod tests {
         assert!(verified_installs(Some(linux)).contains("photocraft"));
         assert!(!verified_installs(Some(Platform { arch: Arch::Arm64, ..linux })).contains("photocraft"));
         assert!(verified_installs(Some(windows)).contains("photocraft"));
-        // Windows evidence names only apps whose official x64 MSI the launcher installs.
+        // The reviewed ZIP fixtures are the exact Windows releases exercised by the package cycles.
+        let windows_zips = [
+            ("kopia", "v0.23.1", "KopiaUI-0.23.1-win.zip", 156_437_031, "66e1075a036e1b2446269c2a0d4d852e791a6ca0753d348cb85889f07ee04602"),
+            ("cutter", "v2.5.0", "Cutter-v2.5.0-Windows-x86_64.zip", 140_530_846, "a04154a03a392dbf5886a629938582f7d23a93636fa0611c3e1c34905b197e69"),
+            (
+                "godot-engine",
+                "4.7.2-stable",
+                "Godot_v4.7.2-stable_win64.exe.zip",
+                86_013_866,
+                "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953",
+            ),
+            (
+                "material-maker",
+                "1.8",
+                "material_maker_1_8_windows.zip",
+                109_622_143,
+                "4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff",
+            ),
+            ("logseq-db", "2.0.4", "Logseq-win-x64-2.0.4.zip", 201_414_794, "13fc81b1f1f298a9135d67c19ca30431b88e26b88ca8becadb1bceaafcbe39d2"),
+            (
+                "appflowy",
+                "0.15.2",
+                "AppFlowy-0.15.2-windows-x86_64.zip",
+                138_611_932,
+                "451db0f05d635972f0fef78bf44e83c69104a9da177ad38401eeb4ec9ae19309",
+            ),
+            ("furnace", "v0.6.8.3", "furnace-0.6.8.3-win64.zip", 36_138_576, "040c30cb522c9446d76bf2f17995c8ad3f21b34e4984b4cca6db8e2a9bf0fd87"),
+            ("kando", "v3.0.1", "Kando-win32-x64-3.0.1.zip", 188_045_333, "395b46c1a06453df754041197e8fd03a8fe926d9fcfad85dcaf0b738571bea23"),
+            (
+                "localsend",
+                "v1.19.0",
+                "LocalSend-1.19.0-windows-x86-64.zip",
+                26_092_132,
+                "1b131a225e30bb46c7b4ffee23577716b2d0605108aded27899375033ff69abc",
+            ),
+            ("freac", "v1.1.7", "freac-1.1.7-windows-x64.zip", 22_135_545, "ef45665aae6c1c0eb4c0ecd8ecc6bed24f02f3cddf6cfd72d8e5c9bc858bf110"),
+            (
+                "moonlight",
+                "v6.2.0",
+                "MoonlightPortable-x64-6.2.0.zip",
+                37_242_232,
+                "6f91d268b41ed5ca8066d9d7578dc403b8db190991ff48f00b1700465f8f7ebf",
+            ),
+            (
+                "caesium",
+                "v2.8.5",
+                "caesium-image-compressor-2.8.5-win-portable.zip",
+                30_106_368,
+                "44417dfe07725e84ad8b173185d56e66def50a653e6c05216c47f7b6f6493839",
+            ),
+            ("pencil2d", "v0.7.2", "pencil2d-win64-v0.7.2.zip", 72_220_430, "c8d3044a0ab42b39cb2ac29c84d7d83a511dfe71d96d89a45b9c3dd82910be7c"),
+            ("shotcut", "v26.11.15", "shotcut-win64-26.11.15.zip", 196_097_953, "d704c12a8ce6d1fbe1a13155578ee5cf36b749a26503500cce38d8e68f900b0d"),
+            ("pixelorama", "v1.2.4", "Pixelorama-Windows-64bit.zip", 41_983_957, "8ce63c264338b88fd36527f8edb3b7f6bba614d92451efc406ef7ce45b41da85"),
+            ("peazip", "11.5.0", "peazip_portable-11.5.0.WIN64.zip", 16_808_637, "b9e438e3c1b252a57407fce4abc08d3b398b25c4ad8825fd09867ba9967d5c20"),
+        ];
+        // Windows evidence names only apps with a reviewed x64 MSI or the proven portable ZIP.
         for id in verified_installs(Some(windows)) {
-            assert!(artcraft_launcher_core::release::reviewed_windows_msi_repo(id).is_some(), "{id} has no reviewed Windows x64 MSI");
+            if artcraft_launcher_core::release::reviewed_windows_msi_repo(id).is_some()
+                || artcraft_launcher_core::windows_setups::recipe_of(id).is_some()
+            {
+                continue;
+            }
+            let (_, tag, name, size, digest) =
+                windows_zips.iter().find(|(zip_id, ..)| id == zip_id).unwrap_or_else(|| panic!("{id} has no reviewed Windows package"));
+            let app = CraftApp::by_id(id).expect("ZIP app in the catalog");
+            let url = format!("https://github.com/{}/releases/download/{tag}/{name}", app.release_repository());
+            let json = serde_json::json!({"tag_name": tag, "assets": [{"name": name, "size": size, "digest": format!("sha256:{digest}"), "browser_download_url": url}]});
+            let release =
+                artcraft_launcher_core::release::parse_github_release(&json.to_string(), app.release_repository()).expect("reviewed release");
+            assert_eq!(compatible_asset(app, windows, &release).map(|asset| asset.name.as_str()), Some(*name), "{id} ZIP is not selectable");
+            assert!(compatible_asset(app, Platform { arch: Arch::Arm64, ..windows }, &release).is_none(), "{id} ZIP offered on ARM64");
+        }
+        for (id, ..) in windows_zips {
+            assert!(verified_installs(Some(windows)).contains(id), "{id} has a Windows ZIP recipe but no verified Windows cycle");
+        }
+        // A setup program (Inno or NSIS) is selectable only at the exact bytes of each receipt, and only on Windows x64.
+        for setup in artcraft_launcher_core::windows_setups::APPS {
+            assert!(verified_installs(Some(windows)).contains(setup.id), "{} has a Windows setup recipe but no verified Windows cycle", setup.id);
+            let app = CraftApp::by_id(setup.id).expect("setup app in the catalog");
+            for receipt in artcraft_launcher_core::windows_setups::RECEIPTS.iter().filter(|receipt| receipt.repo == setup.repo) {
+                let url = format!("https://github.com/{}/releases/download/{}/{}", app.release_repository(), receipt.tag, receipt.name);
+                let json = serde_json::json!({"tag_name": receipt.tag, "assets": [{"name": receipt.name, "size": receipt.size, "digest": format!("sha256:{}", receipt.sha256), "browser_download_url": url}]});
+                let release =
+                    artcraft_launcher_core::release::parse_github_release(&json.to_string(), app.release_repository()).expect("reviewed release");
+                assert_eq!(
+                    compatible_asset(app, windows, &release).map(|asset| asset.name.as_str()),
+                    Some(receipt.name),
+                    "{} setup is not selectable",
+                    setup.id
+                );
+                assert!(compatible_asset(app, Platform { arch: Arch::Arm64, ..windows }, &release).is_none(), "{} setup offered on ARM64", setup.id);
+            }
         }
         // And the other way round: the launcher installs a reviewed Windows MSI only for an app whose
         // whole Windows cycle passed and is in the evidence.
@@ -1013,6 +1291,7 @@ mod tests {
             latest_version: Some("33.0.3".into()),
             newer_without_package: None,
             left_alone: None,
+            verified_proof: None,
             job: None,
         };
         inventory.apps.push(asset);
@@ -1031,6 +1310,7 @@ mod tests {
                 latest_version: None,
                 newer_without_package: None,
                 left_alone: None,
+                verified_proof: None,
                 job: None,
             },
         );
@@ -1048,6 +1328,30 @@ mod tests {
     /// path: `reset_for_test` -> `active` -> `session_installable`, the
     /// inventory's new-install rule.
     #[test]
+    fn an_installed_copy_says_when_a_newer_version_was_not_checked() {
+        let mut entry = InventoryEntry {
+            id: "example".into(),
+            detected: true,
+            installed: true,
+            compatible: false,
+            installable: false,
+            update_available: false,
+            can_open: None,
+            can_remove: None,
+            installed_version: Some("1.0".into()),
+            latest_version: Some("2.0".into()),
+            newer_without_package: None,
+            left_alone: None,
+            verified_proof: None,
+            job: None,
+        };
+        note_unchecked_update(&mut entry, false);
+        assert_eq!(entry.newer_without_package, None);
+        note_unchecked_update(&mut entry, true);
+        assert_eq!((entry.newer_without_package.as_deref(), entry.latest_version.as_deref()), (Some("2.0"), Some("1.0")));
+    }
+
+    #[test]
     fn an_automatic_check_makes_an_unproven_app_installable_in_the_session() {
         use artcraft_launcher_core::auto_check::{AutoCheck, AutoChecked, Source};
 
@@ -1061,8 +1365,14 @@ mod tests {
             asset: asset.name.clone(),
             kind: PackageKind::AppImage,
             sha256: asset.sha256.clone().expect("the reviewed hash"),
+            size: 1,
             source: Source::Digest,
+            url: None,
             sample: false,
+            mac: None,
+            rule: None,
+            archive: None,
+            expired: false,
         };
         let auto: AutoChecked = std::collections::BTreeMap::from([(
             "linux".to_string(),
@@ -1087,7 +1397,7 @@ mod tests {
             ..Release::default()
         };
         assert!(compatible_asset(photo, freebsd, &tarball).is_none(), "no new install on FreeBSD");
-        assert!(compatible_asset_for_installed(photo, freebsd, &tarball).is_some(), "an installed copy still updates");
+        assert!(compatible_asset_for_installed(photo, freebsd, &tarball, None).is_some(), "an installed copy still updates");
     }
 
     #[test]
@@ -1136,7 +1446,7 @@ mod tests {
         let photo = CraftApp::by_id("photocraft").unwrap();
         let release = artcraft_launcher_core::release::release_from_sums(photo.repo, "v0.23.1", &[]);
         assert!(compatible_asset(photo, intel, &release).is_none(), "no new install on Mac Intel");
-        assert!(compatible_asset_for_installed(photo, intel, &release).is_some(), "an installed copy still updates");
+        assert!(compatible_asset_for_installed(photo, intel, &release, None).is_some(), "an installed copy still updates");
     }
 
     #[test]

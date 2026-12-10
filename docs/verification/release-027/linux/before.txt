@@ -1,0 +1,5 @@
+2026-12-09T04:35 UTC circa, prima del click:
+shiftanything	0.26.0   (dpkg-query; DEB 0.26.0 pubblicato, SHA-256 uguale al SHA256SUMS.txt di v0.26.0)
+shiftanything 0.26.0     (--version)
+b2e2775713dab920c42c3fcdcb09782ca961936e0b52ccf79f176b7b055e55e2  /usr/bin/shiftanything
+"launcher_update":{"current":"0.26.0","status":"available","available_version":"0.27.0","last_check":{"outcome":"available","at":1796790826}}

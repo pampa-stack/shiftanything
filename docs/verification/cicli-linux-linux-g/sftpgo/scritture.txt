@@ -1,0 +1,9 @@
+## inside the app folder, newer than the install
+./data/id_ecdsa
+./data/id_ecdsa.pub
+./data/id_ed25519
+./data/id_ed25519.pub
+./data/id_rsa
+./data/id_rsa.pub
+./data/sftpgo.db
+./data/sftpgo.log

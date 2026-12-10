@@ -1,0 +1,1553 @@
+HEAD ba57dcae84c844a8de2334d7211b45f5c9d13e5a
+RUN ['cargo', 'fmt', '--all', '--check']
+RUN ['cargo', 'clippy', '-p', 'artcraft-launcher-core', '--all-targets', '--', '-D', 'warnings']
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking artcraft-launcher-core v0.25.0 (<login-home>/lavori/shift-025/crates/core)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 2.44s
+RUN ['cargo', 'test', '-p', 'artcraft-launcher-core', '--no-fail-fast']
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling artcraft-launcher-core v0.25.0 (<login-home>/lavori/shift-025/crates/core)
+    Finished `test` profile [optimized + debuginfo] target(s) in 15.86s
+     Running unittests src/lib.rs (.prova/target/debug/deps/artcraft_launcher_core-7b424df3032a49d8)
+
+running 432 tests
+test agent_control::tests::a_community_mcp_below_five_stars_gives_no_label_and_leaves_the_next_one ... ok
+test agent_control::tests::every_community_mcp_with_a_label_shows_its_licence_or_says_it_has_none ... ok
+test agent_control::tests::a_migrated_entry_has_no_repo_stars_or_licence ... ok
+test agent_control::tests::free_text_and_unknown_fields_have_no_place ... ok
+test agent_control::tests::a_community_mcp_needs_its_repo_and_an_official_one_does_not_have_one ... ok
+test agent_control::tests::migrated_false_is_not_a_value ... ok
+test agent_control::tests::none_stands_alone_and_entries_are_not_repeated ... ok
+test agent_control::tests::an_entry_without_source_or_date_does_not_load ... ok
+test agent_control::tests::not_checked_and_nothing_found_are_different_answers ... ok
+test agent_control::tests::only_a_community_mcp_with_its_repo_counts_as_community ... ok
+test agent_control::tests::unknown_auth_belongs_to_migrated_entries ... ok
+test agent_control::tests::the_label_follows_official_mcp_then_community_mcp_then_cli_then_api ... ok
+test agent_control::tests::valid_values_pass ... ok
+test agent_control::tests::with_equal_stars_the_first_community_mcp_listed_wins ... ok
+test ai_catalog::tests::a_repo_address_needs_a_real_repo_name ... ok
+test ai_catalog::tests::a_missing_period_between_sentences_is_refused ... ok
+test ai_catalog::tests::a_skeleton_with_changed_name_on_more_than_three_entries_is_refused ... ok
+test ai_catalog::tests::a_text_cut_before_the_tail_is_refused ... ok
+test ai_catalog::tests::a_sentence_on_more_than_three_entries_is_refused ... ok
+test ai_catalog::tests::copyleft_is_gpl_lgpl_and_agpl_only ... ok
+test ai_catalog::tests::an_entry_with_intermediate_level_passes_catalog_validation ... ok
+test ai_catalog::tests::copyleft_or_undeclared_expert_must_be_one_sentence ... ok
+test ai_catalog::tests::deserialization_rejects_missing_intermediate_or_language ... ok
+test ai_catalog::tests::ids_are_stable_short_and_do_not_collide ... ok
+test ai_catalog::tests::intermediate_over_the_max_is_refused ... ok
+test ai_catalog::tests::intermediate_cannot_copy_either_neighbour_in_either_language ... ok
+test ai_catalog::tests::exclusion_reasons_have_accents ... ok
+test ai_catalog::tests::parola_tronca_matches_python_edge_cases ... ok
+test ai_catalog::tests::programs_match_the_mcp_clients_the_app_already_documents ... ok
+test ai_catalog::tests::punto_mancante_matches_python_edge_cases ... ok
+test ai_catalog::tests::six_months_before_the_end_of_a_month_does_not_overflow ... ok
+test ai_catalog::tests::template_tails_belong_to_kind_testo ... ok
+test agent_control::tests::in_the_real_catalog_every_community_mcp_with_a_label_shows_its_licence ... ok
+test agent_control::tests::every_catalog_app_has_a_valid_agent_value ... ok
+test ai_catalog::tests::the_valid_fixture_passes ... ok
+test ai_install::tests::ai_request_rejects_secrets_and_unknown_fields ... ok
+test ai_install::tests::ai_tool_serde_matches_program_id ... ok
+test ai_install::tests::detect_distinguishes_installed_conflict_and_absent ... ok
+test ai_install::tests::every_catalog_entry_passes_the_placeholder_filter ... ok
+test ai_install::tests::paths_come_from_official_docs ... ok
+test ai_install::tests::remote_and_env_render_without_secret_values ... ok
+test ai_install::tests::renders_each_client_format ... ok
+test ai_install::tests::toml_detection_compares_forwarded_variable_names ... ok
+test ai_catalog::tests::every_bad_fixture_is_refused_with_its_own_rule ... ok
+test archivi_linux::tests::a_digest_from_the_publisher_stays_and_a_missing_one_comes_from_the_receipt ... ok
+test archivi_linux::tests::a_layout_stays_inside_its_folder_and_names_its_entry ... ok
+test archivi_linux::tests::cardinal_tags_read_as_year_and_month_and_order_by_date ... ok
+test archivi_linux::tests::every_recipe_is_a_catalogued_app_of_its_own_repository_with_two_distinct_stable_receipts ... ok
+test archivi_linux::tests::no_other_app_gets_an_archive_recipe ... ok
+test archivi_linux::tests::only_the_exact_reviewed_files_pass_the_asset_gate ... ok
+test archivi_linux::tests::the_archives_install_on_linux_x64_and_nowhere_else ... ok
+test archivi_linux::tests::the_manifest_lists_exactly_the_apps_that_have_a_recipe_here ... ok
+test args::tests::an_unclosed_quote_is_an_error ... ok
+test args::tests::backslashes_are_kept_for_windows_paths ... ok
+test args::tests::quotes_keep_spaces_and_join_with_what_touches_them ... ok
+test args::tests::whitespace_separates_arguments ... ok
+test auto_check::tests::a_fresh_entry_on_a_proven_format_takes_its_exact_package ... ok
+test auto_check::tests::a_system_without_a_proven_format_stays_off ... ok
+test auto_check::tests::an_entry_goes_stale_after_thirty_days_and_never_comes_from_the_future ... ok
+test auto_check::tests::an_entry_reads_and_writes_as_the_catalog_file_carries_it ... ok
+test auto_check::tests::another_file_hash_tag_or_format_is_never_taken ... ok
+test auto_check::tests::every_proven_format_has_an_app_that_was_proven_there_with_it ... ok
+test auto_check::tests::the_checks_of_a_run_are_chosen_once ... ok
+test auto_check::tests::the_entries_of_a_run_are_fresh_and_have_a_recipe ... ok
+test automation::tests::a_system_package_left_alone_can_be_opened_but_not_updated_or_removed ... ok
+test automation::tests::approval_revalidates_state_and_rejects_unknown_inputs ... ok
+test automation::tests::flathub_copies_can_open_without_ownership_but_cannot_be_removed ... ok
+test automation::tests::operations_require_the_expected_native_state ... ok
+test automation::tests::the_launcher_update_state_reaches_agents_and_old_files_still_read ... ok
+test catalog::tests::anicraft_is_an_official_app ... ok
+test catalog::tests::craft_anything_is_an_official_app ... ok
+test catalog::tests::every_app_has_its_icon ... ok
+test catalog::tests::locally_uncensored_keeps_its_linux_menu_entry_after_the_mac_bundle_id ... ok
+test catalog::tests::mac_bundle_names_and_platform_support ... ok
+test catalog::tests::mailcraft_is_a_community_app_not_installed_on_mac ... ok
+test catalog::tests::materialcraft_is_an_official_app ... ok
+test catalog::tests::pdfcraft_also_answers_to_printcraft ... ok
+test catalog::tests::solidcraft_is_a_community_app_with_its_own_bundle_id ... ok
+test catalog::tests::suite_has_nineteen_apps_with_unique_ids ... ok
+test catalog::tests::texturecraft_is_an_official_app ... ok
+test ai_install::tests::tools_come_from_the_entrys_compatible_programs ... ok
+test ai_catalog::tests::a_card_opens_only_its_own_links ... ok
+test ai_catalog::tests::the_real_file_follows_every_rule_and_stays_within_the_cap ... ok
+test ai_catalog::tests::an_id_equal_to_an_app_is_refused ... ok
+test ai_install::tests::ai_request_validates_closed_operations_tools_and_paths ... ok
+test catalog::tests::the_example_app_takes_a_made_up_package_through_the_generic_rule_on_every_system ... ok
+test catalog::tests::the_separate_nightly_roster_is_the_registrys_apps_with_targets ... ok
+test creator::tests::a_card_opens_only_its_own_links ... ok
+test creator::tests::a_country_without_its_declaring_page_is_refused ... ok
+test creator::tests::a_non_https_link_is_refused ... ok
+test creator::tests::a_round_count_from_a_non_stats_page_is_refused ... ok
+test ai_catalog::tests::no_ai_id_or_repo_belongs_to_an_app ... ok
+test ai_catalog::tests::more_than_the_cap_is_refused ... ok
+test creator::tests::an_old_second_channel_does_not_sink_a_recent_first ... ok
+test creator::tests::an_unverified_italian_cannot_pad_the_count ... ok
+test creator::tests::content_older_than_three_months_on_every_channel_is_refused ... ok
+test creator::tests::a_source_equal_to_the_channel_is_refused ... ok
+test creator::tests::exactly_10000_followers_is_not_enough ... ok
+test creator::tests::the_real_file_passes_and_has_at_least_100_creators_and_11_italian ... ok
+test curated::media_tests::png_dimension_budget_precedes_decoding ... ok
+test creator::tests::the_synthetic_catalog_passes ... ok
+test creator::tests::too_few_italians_is_refused ... ok
+test curated::recipe_tests::blockbench_selects_only_the_official_silicon_dmg ... ok
+test curated::recipe_tests::actual_budget_selects_only_the_official_silicon_dmg ... ok
+test curated::recipe_tests::appflowy_selects_only_the_official_silicon_dmg ... ok
+test curated::recipe_tests::dosbox_staging_recipe_accepts_only_the_official_stable_dmg ... ok
+test curated::recipe_tests::godot_recipe_accepts_only_the_official_stable_zip_with_digest ... ok
+test curated::recipe_tests::handy_recipe_pins_exact_official_asset_and_only_admits_verified_host ... ok
+test curated::recipe_tests::kopia_recipe_uses_only_its_verified_mac_format_and_official_checksum_source ... ok
+test classifica::tests::no_name_or_alias_belongs_to_two_profiles ... ok
+test curated::recipe_tests::libreoffice_checks_official_arm64_path_and_digest ... ok
+test curated::recipe_tests::localsend_dmg_recipe_accepts_the_reviewed_mac_asset_for_apple_silicon ... ok
+test curated::recipe_tests::localsend_recipe_accepts_only_the_official_linux_x64_appimage ... ok
+test curated::recipe_tests::localsend_windows_zip_requires_the_official_x64_release_and_digest ... ok
+test curated::recipe_tests::openscreen_recipe_accepts_only_the_official_apple_silicon_dmg ... ok
+test curated::recipe_tests::obs_recipe_selects_only_the_apple_silicon_dmg_for_the_exact_release ... ok
+test curated::recipe_tests::termix_recipe_accepts_only_the_signed_channel_asset_on_apple_silicon ... ok
+test curated::recipe_tests::reviewed_mac_recipes_use_only_their_apple_silicon_release_packages ... ok
+test curated::recipe_tests::upstream_handy_targets_stay_supported_without_enabling_unverified_recipes ... ok
+test curated::recipe_tests::verified_linux_appimages_require_the_tested_host_and_publisher ... ok
+test curated::recipe_tests::vibe_recipe_accepts_only_the_official_apple_silicon_dmg ... ok
+test curated::recipe_tests::community_dmg_recipes_accept_documented_apple_silicon_packages ... ok
+test curated::tests::distribution_metadata_supplies_platforms_and_sizes_without_granting_a_recipe ... ok
+test curated::recipe_tests::unversioned_arm64_assets_are_bound_to_their_official_stable_tags ... ok
+test curated::tests::native_recipes_have_unique_app_ids ... ok
+test curated::tests::only_explicit_complete_platform_evidence_can_disable_install_as_incompatible ... ok
+test details::tests::every_app_has_a_page ... ok
+test details::tests::every_page_belongs_to_a_suite_app_once ... ok
+test details::tests::only_jpeg_files_are_accepted ... ok
+test details::tests::oversized_screenshots_are_refused_before_decoding ... ok
+test details::tests::pages_are_filled_in ... ok
+test details::tests::reads_jpeg_frame_dimensions ... ok
+test details::tests::picture_addresses_come_only_from_the_pages_own_pictures ... ok
+test distro::tests::os_release_is_parsed ... ok
+test classifica::tests::rows_are_numbered_and_the_confirmed_ranking_is_most_alternatives_first ... ok
+test distro::tests::the_distro_family_picks_the_package_format ... ok
+test classifica::tests::a_survey_row_opens_the_profile_of_its_paid_product ... ok
+test explain::assembla::tests::a_part_and_level_without_a_verified_claim_gives_no_entry_and_names_it ... ok
+test explain::assembla::tests::long_names_get_a_hash_and_odd_ones_a_valid_id ... ok
+test explain::citazioni::tests::a_copied_line_becomes_a_citation_with_its_number_quote_and_git_sha ... ok
+test explain::citazioni::tests::a_copied_line_too_short_to_prove_anything_is_discarded ... ok
+test explain::assembla::tests::a_missing_faq_answer_leaves_the_entry_without_faq_and_says_it_is_not_complete ... ok
+test catalog::tests::the_example_app_is_in_no_catalog_or_list ... ok
+test explain::citazioni::tests::a_file_that_is_missing_binary_outside_or_unsafe_is_discarded ... ok
+test classifica::tests::the_file_the_agent_tool_serves_is_what_the_core_computes ... ok
+test explain::citazioni::tests::a_line_that_is_not_in_the_file_is_discarded_however_plausible ... ok
+test explain::citazioni::tests::a_line_that_exists_but_has_nothing_to_do_with_the_sentence_is_discarded ... ok
+test explain::assembla::tests::no_design_system_is_declared_only_if_both_questions_say_so_and_no_file_looks_like_one ... ok
+test explain::citazioni::tests::a_sentence_the_repository_wrote_itself_is_not_taken_as_an_explanation ... ok
+test explain::citazioni::tests::a_sentence_written_in_another_file_than_the_cited_one_is_still_the_repositorys_own ... ok
+test explain::citazioni::tests::an_absolute_path_under_the_source_folder_is_understood ... ok
+test explain::citazioni::tests::an_italian_sentence_that_is_the_english_one_is_discarded ... ok
+test explain::citazioni::tests::a_wrapped_or_indented_copy_still_finds_its_line ... ok
+test explain::assembla::tests::nine_answered_questions_give_a_valid_local_entry_with_its_three_faq ... ok
+test explain::citazioni::tests::ten_words_in_a_row_from_the_readme_are_copying ... ok
+test explain::citazioni::tests::text_with_markup_a_link_or_a_secret_is_discarded ... ok
+test explain::citazioni::tests::markdown_around_the_file_the_line_and_the_sentence_is_taken_off ... ok
+test explain::citazioni::tests::the_git_sha_is_the_one_git_computes ... ok
+test explain::citazioni::tests::at_the_advanced_level_a_backticked_name_must_be_in_the_cited_line_or_path ... ok
+test explain::domande::tests::only_the_design_system_may_answer_that_there_is_nothing ... ok
+test explain::domande::tests::there_are_nine_questions_with_distinct_keys_and_the_faq_ones_are_base ... ok
+test explain::domande::tests::the_prompts_do_not_spell_out_the_product_name ... ok
+test explain::ollama::tests::a_cloud_model_is_refused_from_either_answer_even_with_the_right_digest ... ok
+test explain::ollama::tests::a_model_with_the_expected_digest_is_ok_whatever_the_prefix_or_case ... ok
+test explain::ollama::tests::another_tag_of_the_same_family_is_missing_not_ok ... ok
+test explain::ollama::tests::answers_that_are_not_ollamas_are_errors_not_a_missing_model ... ok
+test explain::risposta::tests::a_value_with_a_colon_keeps_the_rest_of_the_line ... ok
+test explain::ollama::tests::a_different_build_under_the_same_name_is_refused_with_what_was_found ... ok
+test explain::risposta::tests::none_is_read_for_the_design_system_and_thinking_is_dropped ... ok
+test explain::risposta::tests::an_incomplete_or_repeated_block_is_kept_as_a_reason_and_never_as_a_claim ... ok
+test explain::risposta::tests::plain_blocks_become_candidates_and_markdown_around_the_keys_is_tolerated ... ok
+test explain::risposta::tests::prose_without_keys_gives_nothing ... ok
+test explain::voce::tests::paths_lines_and_quotes_follow_the_tools_rules ... ok
+test explain::voce::tests::the_text_rules_refuse_what_the_tool_refuses ... ok
+test feed::tests::a_feed_url_cannot_traverse_out_of_the_repository ... ok
+test feed::tests::a_feed_release_with_an_odd_tag_asks_github ... ok
+test feed::tests::a_rename_out_of_storytold_is_dropped ... ok
+test feed::tests::an_app_with_a_former_repo_is_matched_under_either_name ... ok
+test feed::tests::doop_feed_accepts_desktop_tags_only_for_doop ... ok
+test feed::tests::a_local_mirror_is_trusted_only_when_asked_for_and_never_goes_stale ... ok
+test feed::tests::feed_release_drops_an_asset_from_another_tag ... ok
+test feed::tests::ganttproject_feed_accepts_its_own_release_tags_only ... ok
+test feed::tests::reads_what_storyteller_web_serves ... ignored, needs a sample written by storyteller-web
+test feed::tests::follows_repo_renames_but_never_trusts_a_repo_it_was_not_told_about ... ok
+test feed::tests::survives_anything_the_server_might_send ... ok
+test feed::tests::the_feed_reads_tags_with_the_same_rules_as_github ... ok
+test feed::tests::uses_fresh_entries_and_falls_back_for_everything_else ... ok
+test flathub::tests::reviewed_flatpak_ids_match_canonical_curated_channels_only_on_linux_x64 ... ok
+test explain::voce::tests::a_changed_entry_a_key_too_many_or_a_docs_entry_is_refused ... ok
+test explain::voce::tests::the_rendered_bytes_read_back_to_the_same_entry_and_keep_the_seal ... ok
+test explain::voce::tests::a_catalog_entry_is_not_a_local_one_and_the_other_way_round ... ok
+test funzioni::one_page_per_function_cannot_be_dodged_with_case_query_slash_or_www ... ok
+test explain::voce::tests::real_entries_are_read_pass_the_catalog_rules_and_reproduce_their_seal ... ok
+test hosted_catalog::tests::icon_hashes_and_decode_dimensions_are_checked ... ok
+test hosted_catalog::tests::malformed_entries_and_unknown_fields_do_not_spoil_valid_apps ... ok
+test curated::tests::curated_catalog_is_valid_and_excludes_deferred_products ... ok
+test hosted_catalog::tests::runtime_snapshot_adds_apps_details_icons_and_retains_omitted_bundled_apps ... ok
+test hosted_catalog::tests::future_official_app_needs_no_launcher_release_but_stays_within_policy ... ok
+test hosted_catalog::tests::tampered_wrong_key_missing_and_oversized_signatures_are_rejected ... ok
+test hosted_catalog::tests::signed_fixture_keeps_lf_bytes_on_every_platform ... ok
+test hosted_catalog::tests::website_fixture_verifies_with_the_actual_pinned_public_key ... ok
+test kits::tests::kits_only_offer_catalog_apps_and_documented_comparisons ... ok
+test linux_lot::tests::every_receipt_is_well_formed_and_belongs_to_a_recipe ... ok
+test hosted_catalog::tests::signature_cannot_expand_community_or_change_pinned_install_identity ... ok
+test linux_lot::tests::only_linux_x64_looks_for_an_older_release_of_a_lot_app ... ok
+test linux_lot::tests::the_package_and_program_come_from_the_recipe ... ok
+test linux_receipts::tests::a_distro_package_does_not_hide_an_appimage_without_a_receipt ... ok
+test linux_receipts::tests::a_newer_release_without_a_receipt_has_no_package_here_and_the_reviewed_one_has ... ok
+test linux_lot::tests::linux_x64_offers_only_the_package_with_a_receipt ... ok
+test linux_receipts::tests::a_release_without_a_receipt_is_refused_and_one_with_a_receipt_is_taken ... ok
+test linux_receipts::tests::a_receipt_is_exact ... ok
+test linux_receipts::tests::no_app_verified_on_linux_takes_a_never_cycled_release_without_a_reason ... ok
+test linux_receipts::tests::only_the_appimage_needs_a_receipt ... ok
+test linux_receipts::tests::receipts_belong_to_the_apps_they_name ... ok
+test mac_receipts::tests::a_newer_release_without_a_receipt_has_no_package_here_and_the_reviewed_one_has ... ok
+test mac_receipts::tests::a_receipt_is_exact ... ok
+test funzioni::every_shifter_profile_has_three_or_more_functions_each_with_its_own_dated_official_page ... ok
+test mac_receipts::tests::a_release_without_a_receipt_is_refused_and_one_with_a_receipt_is_taken ... ok
+test funzioni::every_card_declares_its_functions_and_only_for_known_definitions ... ok
+test mac_receipts::tests::receipts_belong_to_the_apps_they_name ... ok
+test mcp_config::tests::catalog_formats_preserve_scoped_arguments_with_spaces_and_quotes ... ok
+test mcp_config::tests::codex_toml_escapes_the_path ... ok
+test mcp_config::tests::json_formats_name_the_gateway_with_stdio ... ok
+test nightly::tests::bounded_inputs_refuse_oversized_empty_and_missing_descriptors ... ok
+test nightly::tests::build_identity_time_can_precede_but_not_follow_actual_publication ... ok
+test nightly::tests::descriptor_and_payload_need_separate_published_checksums ... ok
+test nightly::tests::duplicate_targets_names_and_recipe_injection_are_refused ... ok
+test nightly::tests::identity_changes_cannot_borrow_another_release_or_its_trust ... ok
+test nightly::tests::payload_url_size_and_digest_must_match_the_exact_release_asset ... ok
+test mac_receipts::tests::no_app_verified_on_macos_takes_a_never_cycled_disk_image_without_a_reason ... ok
+test nightly::tests::valid_descriptor_is_not_a_profile_installation_capability ... ok
+test nightly::tests::signed_v2_requires_exact_bounded_unique_linux_signature_binding ... ok
+test linux_receipts::tests::every_receipt_has_the_log_of_its_cycle ... ok
+test mac_receipts::tests::every_receipt_has_the_log_of_its_cycle ... ok
+test notices::tests::only_a_signature_by_the_pinned_key_is_accepted ... ok
+test pending::tests::candidates_stay_out_of_every_live_table ... ok
+test notices::tests::rows_that_break_a_rule_are_skipped_and_the_rest_kept ... ok
+test pending::tests::every_candidate_is_a_catalogued_app_with_a_matching_identity ... ok
+test pending::tests::only_the_exact_reviewed_umi_ocr_files_pass_the_asset_gate ... ok
+test pending::tests::receipts_are_exact_and_belong_to_two_distinct_stable_releases ... ok
+test pending::tests::the_archive_layout_is_bound_to_umi_ocr_and_its_user_files_stay_inside_the_folder ... ok
+test notices::tests::a_hostile_file_is_bounded ... ok
+test pending::tests::the_termix_proof_files_pass_the_live_gate ... ok
+test pending::tests::the_user_paths_of_umi_ocr_are_the_documented_data_and_not_what_the_archive_ships ... ok
+test pending::tests::the_manifest_gains_nothing_before_the_lifecycle_proof ... ok
+test platform::tests::a_flathub_route_makes_the_card_offerable_where_the_github_recipe_is_not ... ok
+test platform::tests::a_lot_appimage_app_with_a_mac_dmg_is_verified_on_apple_silicon_and_nowhere_it_was_not_proven ... ok
+test pending::tests::umi_ocr_installs_its_reviewed_archive_on_linux_x64_and_nowhere_else ... ok
+test platform::tests::a_new_termix_release_is_offered_only_with_the_same_asset ... ok
+test platform::tests::an_installed_non_craft_app_gets_no_update_where_it_is_not_offered ... ok
+test platform::tests::an_installed_official_app_keeps_its_update_where_it_is_no_longer_offered ... ok
+test platform::tests::an_unproven_app_installs_only_its_checked_package ... ok
+test platform::tests::apple_silicon_rejects_an_intel_only_release ... ok
+test platform::tests::apps_added_for_their_windows_msi_keep_their_reviewed_platforms ... ok
+test platform::tests::asset_names_carry_their_architecture ... ok
+test platform::tests::caesium_windows_zip_requires_the_exact_proven_release_bytes ... ok
+test platform::tests::artcraft_studio_selects_published_desktop_assets ... ok
+test platform::tests::apps_with_a_recipe_on_some_systems_are_offered_exactly_where_the_catalog_verified_them ... ok
+test platform::tests::craft_anything_uses_reviewed_dmg_on_apple_silicon ... ok
+test platform::tests::db_browser_sqlite_selects_only_version_bound_verified_macos_assets ... ok
+test platform::tests::freac_windows_zip_requires_the_exact_proven_release_bytes ... ok
+test platform::tests::firefox_requires_an_exact_reviewed_mozilla_package_on_apple_silicon ... ok
+test platform::tests::freebsd_picks_the_tarball_for_the_processor ... ok
+test platform::tests::every_card_the_list_names_on_linux_x64_with_a_flathub_route_can_be_offered_there ... ok
+test platform::tests::ghost_downloader_selects_its_reviewed_linux_package ... ok
+test platform::tests::freeplane_cannot_select_the_unnotarized_intermediate_release ... ok
+test platform::tests::github_desktop_accepts_only_the_reviewed_current_apple_silicon_zip ... ok
+test platform::tests::handy_and_drawio_take_a_mac_disk_image_only_with_its_receipt ... ok
+test platform::tests::intel_macos_never_selects_an_arm_only_build ... ok
+test platform::tests::gridcraft_on_macos_installs_only_a_version_with_a_receipt ... ok
+test platform::tests::iterm2_offers_only_the_reviewed_modern_stable_zip_on_apple_silicon ... ok
+test platform::tests::itsycal_selects_only_the_pinned_zip_on_apple_silicon ... ok
+test platform::tests::jan_macos_accepts_only_the_patched_apple_silicon_release ... ok
+test platform::tests::libreoffice_windows_x64_uses_only_pinned_vendor_msis ... ok
+test platform::tests::jasp_is_offered_only_where_the_catalog_verified_it ... ok
+test platform::tests::koboldcpp_offers_only_its_receipted_nocuda_executable_on_linux_x64 ... ok
+test platform::tests::linux_command_library_keeps_windows_and_adds_linux_x64 ... ok
+test platform::tests::macos_split_builds_match_the_processor ... ok
+test platform::tests::macos_prefers_the_published_universal_build ... ok
+test platform::tests::magpie_macos_takes_any_stable_build_of_the_fixed_file_with_a_digest_under_the_size_ceiling ... ok
+test funzioni::every_app_is_in_every_find_question_its_card_names ... ok
+test platform::tests::moonlight_windows_zip_requires_the_exact_proven_release_bytes ... ok
+test platform::tests::monitorcontrol_selects_only_the_reviewed_apple_silicon_package ... ok
+test platform::tests::naps2_macos_accepts_only_reviewed_arm64_packages ... ok
+test platform::tests::naps2_linux_requires_the_reviewed_bundle_for_its_architecture ... ok
+test platform::tests::picks_the_native_build_first_and_falls_back_to_emulation ... ok
+test platform::tests::openscreen_and_neovide_route_only_reviewed_appimages_on_linux_x64 ... ok
+test platform::tests::reads_artcraft_studio_asset_names ... ok
+test platform::tests::qualified_appimages_match_reviewed_bytes_and_platform ... ok
+test platform::tests::reads_asset_names ... ok
+test platform::tests::no_card_offers_a_system_without_a_recipe_and_a_proof ... ok
+test platform::tests::signal_offers_only_the_reviewed_official_dmg_on_apple_silicon ... ok
+test platform::tests::reviewed_linux_appimages_require_verified_stable_asset_metadata ... ok
+test platform::tests::strictly_matches_architecture_for_all_linux_package_formats ... ok
+test platform::tests::selects_only_reviewed_stable_apple_silicon_archives ... ok
+test platform::tests::subtitle_edit_keeps_mac_and_adds_linux_x64 ... ok
+test platform::tests::super_productivity_macos_requires_stable_tag_and_official_arm64_asset ... ok
+test platform::tests::tested_linux_appimages_are_available_without_github_api_quota ... ok
+test platform::tests::texturecraft_selects_published_desktop_assets ... ok
+test platform::tests::the_written_exceptions_are_still_needed ... ok
+test platform::tests::the_official_craft_apps_are_offered_only_where_the_list_proves_them ... ok
+test protocol::tests::install_folders_inherit_the_default_unless_the_app_has_an_override ... ok
+test protocol::tests::old_backend_options_keep_system_install_locations ... ok
+test release::tests::a_feed_repo_rename_or_a_missing_prerelease_flag_cannot_bring_photocraft_nightlies_back ... ok
+test release::tests::a_nightly_without_published_checksums_is_unavailable ... ok
+test release::tests::a_stand_in_is_the_newest_older_stable_release_with_a_package ... ok
+test release::tests::audacity_release_tag_is_parsed_for_the_official_repo ... ok
+test release::tests::anki_calendar_tags_select_only_reviewed_arm64_dmgs ... ok
+test release::tests::calibre_archive_has_only_reviewed_official_arm64_dmgs ... ok
+test release::tests::deeptutor_uses_only_reviewed_apple_silicon_packages ... ok
+test release::tests::doop_cli_tags_cannot_replace_the_desktop_release ... ok
+test release::tests::drops_downloads_that_point_elsewhere ... ok
+test release::tests::duplicati_stable_tag_keeps_its_fourth_version_number ... ok
+test release::tests::equal_nightly_precedence_prefers_smallest_tag_without_metadata_or_publication_ordering ... ok
+test release::tests::file_names_cannot_escape ... ok
+test release::tests::generic_prerelease_updates_cannot_select_a_separate_nightly ... ok
+test release::tests::github_release_resolves_only_reviewed_publisher_downloads ... ok
+test release::tests::karing_requires_the_exact_reviewed_build_and_only_enables_arm64 ... ok
+test release::tests::later_publication_of_an_older_nightly_cannot_replace_a_newer_version ... ok
+test release::tests::desktop_recipes_use_only_reviewed_apple_silicon_packages ... ok
+test release::tests::list_picks_the_newest_stable_release ... ok
+test release::tests::logseq_db_selects_only_reviewed_database_edition_packages ... ok
+test release::tests::meetingbar_uses_the_signed_bundle_version_for_the_reviewed_release ... ok
+test release::tests::netnewswire_mac_pointer_rejects_ios_prereleases_and_mismatched_assets ... ok
+test platform::tests::qualified_mac_dmg_matches_only_the_exact_reviewed_apple_silicon_artifact ... ok
+test release::tests::only_cardinals_tags_are_read_as_year_and_month ... ok
+test release::tests::nightly_selection_requires_canonical_matching_tags_but_not_descriptor_shape ... ok
+test release::tests::only_plain_https_links_pass ... ok
+test release::tests::opencode_desktop_manifest_requires_current_stable_apple_silicon_dmg ... ok
+test release::tests::openwork_uses_only_reviewed_public_apple_silicon_packages ... ok
+test release::tests::ordinary_prerelease_lookup_never_offers_a_nightly_for_any_app ... ok
+test release::tests::linux_lot_selects_only_reviewed_appimages ... ok
+test release::tests::pika_uses_only_the_reviewed_apple_silicon_disk_images ... ok
+test release::tests::raspberry_pi_imager_macos_uses_only_the_reviewed_disk_images ... ok
+test release::tests::reads_checksums_and_redirects ... ok
+test release::tests::reads_the_latest_release ... ok
+test release::tests::release_html_url_rejects_traversal_and_metacharacters ... ok
+test release::tests::rerun_dates_and_opaque_ids_are_compared_only_as_semver_components ... ok
+test release::tests::ordinary_version_list_keeps_its_order_limit_beta_filtering_and_exact_pins ... ok
+test release::tests::reviewed_package_survives_quota_free_discovery_without_a_sums_manifest ... ok
+test release::tests::selected_release_cannot_download_an_asset_from_a_different_tag ... ok
+test release::tests::ruffle_macos_uses_only_the_reviewed_arm64_archive ... ok
+test release::tests::selection_follows_nightly_or_pins_an_older_release_without_beta_fallback ... ok
+test release::tests::sigil_macos_accepts_only_the_reviewed_apple_silicon_archives ... ok
+test release::tests::syncthing_macos_stable_uses_only_reviewed_apple_silicon_dmgs ... ok
+test release::tests::tags_are_plain ... ok
+test release::tests::the_lot_kept_the_macos_and_windows_receipts_of_the_arms_it_shares ... ok
+test release::tests::truncate_keeps_whole_characters ... ok
+test release::tests::utm_only_maps_the_reviewed_retag_to_a_stable_version ... ok
+test release::tests::traversal_cannot_escape_the_repository ... ok
+test release::tests::version_choices_exclude_drafts_and_distinguish_nightly_from_betas ... ok
+test release::tests::wwdc_uses_only_the_reviewed_apple_silicon_disk_images ... ok
+test release::tests::zotero_stable_redirect_is_canonical_and_never_qualifies_new_packages ... ok
+test rollback::tests::a_numbers_only_installer_copy_falls_back_to_the_matching_pre_release_only_for_the_newest_stable ... ok
+test rollback::tests::the_installed_release_is_put_back_when_it_is_published ... ok
+test platform::tests::windows_x64_selects_only_reviewed_msi_receipts ... ok
+test release::tests::the_text_lot_apps_use_only_their_reviewed_apple_silicon_disk_images ... ok
+test funzioni::every_app_with_a_kit_label_is_in_its_step_when_confirmed_on_the_phase_and_only_then ... ok
+test shift_cards::tests::a_discarded_card_never_repeats_an_id_that_is_not_well_formed ... ok
+test kits::tests::every_paid_product_in_a_kit_is_in_shifter_and_the_ranking_with_its_kit_alternatives ... ok
+test shift_cards::tests::a_bad_card_does_not_stop_the_others ... ok
+test shift_cards::tests::a_host_that_the_url_parser_would_read_as_an_ip_address_is_refused ... ok
+test shift_cards::tests::a_card_cannot_pose_as_a_recipe_by_name_repository_or_the_launcher_id ... ok
+test shift_cards::tests::a_dated_figure_older_than_the_built_in_one_does_not_replace_it ... ok
+test funzioni::every_app_is_in_every_shifter_profile_its_rule_puts_it_in ... ok
+test shift_cards::tests::a_new_card_is_read_marked_remote_and_listed_after_the_built_in_ones ... ok
+test shift_cards::tests::a_field_the_built_in_card_does_not_have_cannot_be_added ... ok
+test shift_cards::tests::a_new_card_cannot_be_a_web_app_or_use_a_made_up_category_and_unknown_keys_are_dropped ... ok
+test shift_cards::tests::a_figure_without_its_date_does_not_replace_one_that_has_it ... ok
+test shift_cards::tests::a_name_dressed_up_with_accents_look_alike_letters_or_digits_is_the_same_name ... ok
+test shift_cards::tests::a_new_card_cannot_take_the_id_of_a_recipe_or_a_name_or_repo_already_taken ... ok
+test shift_cards::tests::only_the_dated_hosts_pass_the_link_rules ... ok
+test shift_cards::tests::a_changed_identity_field_drops_the_card_and_says_which ... ok
+test shift_cards::tests::a_figure_dated_after_tomorrow_or_too_large_drops_the_card ... ok
+test shift_cards::tests::other_locked_fields_are_ignored_not_applied ... ok
+test shift_cards::tests::an_editable_field_changes_and_only_that_field_goes_to_the_page ... ok
+test shift_cards::tests::the_built_in_cards_sent_back_change_nothing ... ok
+test shift_catalog::tests::a_file_signed_by_the_python_tool_is_accepted_and_a_wrong_key_is_not ... ok
+test shift_catalog::tests::a_good_and_a_bad_entry_on_the_same_platform_keep_only_the_good_one ... ok
+test shift_catalog::tests::a_truncated_file_is_rejected ... ok
+test shift_catalog::tests::a_v1_file_never_brings_cards ... ok
+test shift_catalog::tests::a_v2_file_carries_automatic_checks_and_a_v1_file_never_does ... ok
+test shift_catalog::tests::a_v2_file_carries_its_cards_and_the_v1_reader_refuses_it ... ok
+test shift_cards::tests::two_cards_with_the_same_id_in_one_file_use_the_first ... ok
+test shift_catalog::tests::a_file_over_the_cap_is_rejected_before_anything_else ... ok
+test shift_catalog::tests::a_v2_sequence_must_say_the_day_and_the_day_cannot_be_after_tomorrow ... ok
+test shift_catalog::tests::a_valid_file_is_read_and_unknown_fields_are_ignored ... ok
+test shift_catalog::tests::an_older_sequence_is_rejected_and_the_same_one_only_with_the_same_bytes ... ok
+test shift_catalog::tests::caps_on_ids_systems_and_names_are_enforced ... ok
+test shift_catalog::tests::counts_format_and_date_are_checked ... ok
+test shift_catalog::tests::only_fresh_automatic_checks_with_a_recipe_are_usable ... ok
+test shift_catalog::tests::automatic_checks_drop_unknown_entries_and_keep_the_list ... ok
+test shift_catalog::tests::only_ids_with_a_recipe_are_usable_and_the_rest_is_counted ... ok
+test shift_catalog::tests::the_bundled_list_is_read_from_the_two_embedded_files ... ok
+test shift_catalog::tests::the_bundled_v2_list_reads_the_automatic_checks_like_a_file_would ... ok
+test shift_catalog::tests::the_built_in_v2_list_has_no_known_bytes_so_the_same_sequence_is_taken_as_it_comes ... ok
+test shift_catalog::tests::the_compiled_key_is_a_real_key_or_clearly_missing ... ok
+test shift_catalog::tests::the_embedded_edition_matches_the_embedded_verified_list ... ok
+test shift_catalog::tests::too_many_architectures_in_one_system_are_rejected ... ok
+test shift_catalog::tests::the_cards_are_counted_capped_and_signed ... ok
+test shifter::tests::a_comparison_opens_with_old_features_and_proven_new_ones_so_unproven_new_ones_do_not_lower_every_coverage ... ok
+test shifter::tests::a_feature_not_found_never_lowers_coverage_and_an_app_with_nothing_proven_shows_no_percentage ... ok
+test shift_catalog::tests::wrong_key_changed_byte_empty_or_missing_signature_are_rejected ... ok
+test shifter::tests::evidence_gaps_and_partial_support_never_become_confirmed_support ... ok
+test shifter::tests::apps_with_the_same_coverage_are_ordered_by_more_confirmed_features ... ok
+test shifter::tests::figma_alternatives_agree_across_comparison_kits_and_rankings ... ok
+test shift_catalog::tests::a_v2_file_signed_by_the_python_tool_is_accepted_and_its_cards_are_merged ... ok
+test shifter::tests::manual_comparison_reuses_only_explicit_feature_ids_and_prioritizes_required_gaps ... ok
+test shifter::tests::product_search_accepts_accents_case_and_trademark_signs_without_selecting_free_text ... ok
+test shifter::tests::guided_profiles_change_recommendations_with_the_selected_features ... ok
+test shifter::tests::profiles_never_list_the_same_feature_twice ... ok
+test shifter::tests::profiles_the_new_work_did_not_touch_open_with_every_feature_checked_as_before ... ok
+test shifter::tests::software_suggestions_filter_aliases_without_creating_evidence ... ok
+test status::tests::status_covers_every_case ... ok
+test time::tests::a_clock_reads_any_unix_time ... ok
+test time::tests::ago_kind_matches_the_english_fallback ... ok
+test time::tests::month_keys_cover_the_calendar ... ok
+test time::tests::reads_github_timestamps ... ok
+test time::tests::shows_dates_people_read ... ok
+test version::tests::dbeaver_hotfixes_keep_numeric_precedence_and_original_label ... ok
+test version::tests::duplicati_revision_orders_numerically_and_keeps_its_label ... ok
+test version::tests::moonlight_windows_version_requires_a_zero_fourth_component ... ok
+test version::tests::orders_versions_and_spots_updates ... ok
+test version::tests::reads_package_manager_versions ... ok
+test version::tests::reads_tags_and_platform_spellings ... ok
+test shift_cards::tests::the_other_fields_a_new_card_carries_are_checked_too ... ok
+test shift_cards::tests::ids_names_and_authors_with_odd_characters_are_refused ... ok
+test shift_cards::tests::every_link_of_a_new_card_must_stay_where_its_kind_allows ... ok
+test shift_cards::tests::a_release_page_moves_only_inside_the_cards_own_repository_and_never_to_a_download ... ok
+test shifter::tests::ticking_the_features_a_catalog_profile_opens_without_changes_no_coverage ... ok
+test shifter::tests::imported_evidence_is_scoped_to_catalog_apps_and_declared_features ... ok
+test shift_cards::tests::the_text_of_an_editable_field_is_checked ... ok
+
+test result: ok. 431 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+     Running tests/it/main.rs (.prova/target/debug/deps/it-70a1e38807f03736)
+
+running 2 tests
+test without_the_test_feature_the_example_app_is_nowhere ... ok
+test the_cards_of_the_file_join_the_one_set_and_cannot_be_installed ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Doc-tests artcraft_launcher_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+RUN ['cargo', 'clippy', '-p', 'artcraft-launcher-native', '--lib', '--', '-D', 'warnings']
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking libc v0.2.190
+    Checking zeroize v1.9.1
+    Checking bitflags v2.13.2
+    Checking memchr v2.8.3
+    Checking log v0.4.34
+    Checking equivalent v1.0.2
+   Compiling rustix v1.1.6
+    Checking untrusted v0.9.0
+    Checking simd-adler32 v0.3.10
+    Checking hashbrown v0.17.1
+    Checking core-foundation-sys v0.8.7
+    Checking der v0.7.10
+    Checking indexmap v2.14.2
+    Checking getrandom v0.2.17
+    Checking ring v0.17.14
+    Checking cpufeatures v0.2.17
+    Checking errno v0.3.14
+    Checking crc32fast v1.5.2
+    Checking rustls-pki-types v1.15.1
+    Checking option-ext v0.2.0
+    Checking winnow v1.0.4
+    Checking adler2 v2.0.1
+    Checking once_cell v1.21.4
+   Compiling num-traits v0.2.19
+    Checking miniz_oxide v0.9.1
+    Checking rustls-webpki v0.103.16
+    Checking toml_parser v1.1.5+spec-1.1.0
+    Checking dirs-sys v0.5.0
+    Checking spki v0.7.3
+    Checking core-foundation v0.10.1
+    Checking security-framework-sys v2.17.0
+    Checking toml_datetime v1.1.2+spec-1.1.0
+    Checking bytes v1.12.1
+    Checking base64 v0.23.1
+    Checking zlib-rs v0.6.8
+    Checking security-framework v3.7.0
+    Checking pkcs8 v0.10.2
+    Checking http v1.5.0
+    Checking serde_json v1.0.154
+    Checking rustls v0.23.46
+    Checking httparse v1.10.1
+    Checking getrandom v0.4.3
+    Checking sha2 v0.10.9
+    Checking flate2 v1.1.10
+    Checking powerfmt v0.2.1
+    Checking deranged v0.5.8
+    Checking time-core v0.1.9
+    Checking num-conv v0.2.2
+    Checking ed25519 v2.2.3
+    Checking ureq-proto v0.6.5
+    Checking time v0.3.55
+    Checking curve25519-dalek v4.1.3
+    Checking dirs v7.0.0
+    Checking filetime v0.2.29
+    Checking quick-xml v0.42.0
+    Checking fastrand v2.5.0
+    Checking utf8-zero v0.8.1
+    Checking toml_writer v1.1.3+spec-1.1.0
+    Checking bumpalo v3.20.3
+    Checking percent-encoding v2.3.2
+    Checking zopfli v0.8.3
+    Checking toml_edit v0.25.17+spec-1.1.0
+    Checking plist v1.10.3
+    Checking tempfile v3.27.0
+    Checking rustls-platform-verifier v0.7.1
+    Checking ureq v3.5.0
+    Checking toml v1.1.8+spec-1.1.0
+    Checking tar v0.4.46
+    Checking chrono v0.4.45
+    Checking nix v0.31.3
+    Checking ed25519-dalek v2.2.0
+    Checking getrandom v0.3.4
+    Checking craft-atomic v0.1.0 (https://github.com/storytold/craft-libs?rev=05b99ee5dcd64f2c954a693ef361301214ddc3c7#05b99ee5)
+    Checking sha1 v0.10.7
+    Checking typed-path v0.13.0
+    Checking artcraft-launcher-core v0.25.0 (<login-home>/lavori/shift-025/crates/core)
+    Checking craft-update v0.1.0 (https://github.com/storytold/craft-libs?rev=05b99ee5dcd64f2c954a693ef361301214ddc3c7#05b99ee5)
+    Checking craft-flags v0.1.0 (https://github.com/storytold/craft-libs?rev=05b99ee5dcd64f2c954a693ef361301214ddc3c7#05b99ee5)
+    Checking craft-ai-agents v0.1.0 (https://github.com/storytold/craft-ai-integrations?rev=0d76ea02a06299a5a6eee1993863fbcafe9c2cc3#0d76ea02)
+    Checking dirs v6.0.0
+    Checking zip v9.1.3
+    Checking artcraft-launcher-native v0.25.0 (<login-home>/lavori/shift-025/crates/native)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 8.43s
+RUN ['cargo', 'test', '-p', 'artcraft-launcher-native', '--lib', '--no-fail-fast']
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling artcraft-launcher-core v0.25.0 (<login-home>/lavori/shift-025/crates/core)
+   Compiling artcraft-launcher-ui-egui v0.25.0 (<login-home>/lavori/shift-025/crates/ui-egui)
+   Compiling artcraft-launcher-native v0.25.0 (<login-home>/lavori/shift-025/crates/native)
+    Finished `test` profile [optimized + debuginfo] target(s) in 27.45s
+     Running unittests src/lib.rs (.prova/target/debug/deps/artcraft_launcher_native-e641e6e54bae17d9)
+
+running 690 tests
+test agents::tests::a_folder_in_place_of_the_config_is_an_error ... ok
+test agents::tests::an_empty_config_counts_as_fresh_and_a_missing_one_needs_no_unregister ... ok
+test agents::tests::every_client_has_a_name_and_paths ... ok
+test agents::tests::a_broken_app_list_does_not_grant_agents_access ... ok
+test agents::tests::a_broken_config_is_never_overwritten ... ok
+test agents::tests::switching_on_and_off ... ok
+test agents::tests::a_gateway_of_the_same_size_but_other_bytes_replaces_the_copy ... ok
+test agents::tests::claude_desktop_from_the_microsoft_store_is_found_in_its_package ... ok
+test agents::tests::unregister_leaves_a_file_without_our_entry_untouched ... ok
+test agents::tests::claude_desktop_data_moved_to_claude_data_is_used ... ok
+test agents::tests::register_creates_a_config_and_keeps_other_servers_and_keys ... ok
+test agents::tests::the_app_list_has_every_app_with_a_cli_started_as_plain_mcp ... ok
+test agents::tests::the_gateway_copy_is_executable ... ok
+test agents::tests::the_gateway_is_copied_once_and_refreshed_when_it_changes ... ok
+test agents::tests::an_artcraft_entry_the_launcher_did_not_write_is_kept ... ok
+test ai_install::tests::a_symlinked_config_keeps_its_link_and_writes_the_target ... ok
+test ai_install::tests::a_local_fixture_is_an_absolute_path_that_exists_as_given ... ok
+test ai_install::tests::clone_repo_accepts_only_owner_slash_repo ... ok
+test ai_install::tests::clone_repo_refuses_scp_like_and_other_hosts ... ok
+test ai_install::tests::conflict_and_broken_files_are_left_unchanged ... ok
+test ai_install::tests::existing_content_and_comments_survive_and_undo_restores ... ok
+test ai_install::tests::install_detect_remove_for_every_tool_and_scope ... ok
+test ai_install::tests::nested_skill_folders_are_found_and_placeholder_commands_refused ... ok
+test ai_install::tests::placeholder_in_url_is_refused_and_clone_hosts_are_limited ... ok
+test ai_install::tests::repo_folder_name_is_the_repos_own_name ... ok
+test ai_install::tests::secret_values_need_explicit_consent ... ok
+test ai_automation::tests::operations_outside_profile_or_automation_roots_are_refused ... ok
+test ai_install::tests::skills_copy_detect_and_remove_only_ours ... ok
+test ai_install::tests::toml_dotted_keys_under_other_tables_are_kept ... ok
+test ai_automation::tests::env_variables_keep_placeholders_and_never_write_secrets ... ok
+test ai_install::tests::toml_removal_handles_bare_keys_inside_mcp_servers ... ok
+test ai_automation::tests::open_only_opens_a_recorded_marked_repository_inside_roots ... ok
+test ai_install::tests::undo_refuses_when_the_file_changed_after_our_write ... ok
+test ai_install::tests::two_installs_on_one_file_undo_in_reverse_and_only_once_each ... ok
+test ai_install::tests::write_atomic_keeps_the_files_permissions ... ok
+test automation::executable_tests::uv_candidates_require_an_executable_file_and_store_an_absolute_path ... ok
+test ai_install::tests::toml_removal_handles_quoted_dotted_and_inline_forms ... ok
+test ai_automation::tests::confirmation_is_required_before_any_file_is_written ... ok
+test automation::queue_tests::a_planted_link_blocks_the_queue_instead_of_being_followed ... ok
+test backend::left_alone_adoption_tests::a_copy_that_is_a_published_release_with_a_deb_is_adopted_and_anything_else_stays_left_alone ... ok
+
+running 1 test
+test backend::nightly_lifecycle_review_tests::review_launcher_failure_resets_before_retirement_and_success_keeps_restart_claim ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.00s
+
+
+running 1 test
+test backend::nightly_lifecycle_review_tests::review_launcher_failed_before_claim_cannot_clear_the_next_updates_restart ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.00s
+
+test backend::nightly_lifecycle_review_tests::review_launcher_failure_resets_before_retirement_and_success_keeps_restart_claim ... ok
+test backend::nightly_lifecycle_review_tests::review_launcher_failed_before_claim_cannot_clear_the_next_updates_restart ... ok
+test automation::queue_tests::queued_ai_request_follows_the_same_single_slot_and_symlink_rules ... ok
+test automation::queue_tests::queued_request_is_what_the_launcher_takes_and_a_queued_one_is_never_replaced ... ok
+after failed A completed, B claim survived=true, Nightly admission refused=true
+test backend::nightly_phase1_tests::actual_backend_fresh_off_schedules_nothing_and_later_off_cancels_queued_sweep ... ok
+
+running 1 test
+
+running 1 test
+test backend::nightly_lifecycle_review_tests::review_lifecycle_same_record_snapshots_reject_active_and_completed_jobs_but_publish_without_mutation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.00s
+
+test backend::nightly_phase1_tests::an_older_complete_response_does_not_implicitly_regress_the_verified_selection ... ok
+test backend::nightly_lifecycle_review_tests::review_lifecycle_same_record_snapshots_reject_active_and_completed_jobs_but_publish_without_mutation ... ok
+test backend::nightly_phase1_tests::failed_attempt_metadata_write_refreshes_stale_ui_state_without_spawning_or_changing_stable_data ... ok
+test backend::nightly_phase1_tests::later_off_and_off_then_on_drop_older_generation_without_promoting_or_advancing_success ... ok
+test ai_automation::tests::bridge_queues_polls_approves_and_publishes_ai_snapshot ... ok
+test backend::nightly_phase1_tests::failed_result_save_retains_maximum_known_retry_and_flushes_it_before_admission ... ok
+test backend::shared_selection_tests::shared_selection_a_feed_repo_rename_keeps_the_apps_separate_channel_policy ... ok
+test backend::shared_selection_tests::shared_selection_legacy_native_follow_and_pin_keep_main_tag_checksums_and_publication_order ... ok
+test backend::shared_selection_tests::shared_selection_mac_admission_follows_the_pinned_nightly_signing_team ... ok
+test backend::shared_selection_tests::shared_selection_backend_configuration_keeps_legacy_tracks_but_reconciles_every_separate_channel_app ... ok
+test backend::shared_selection_tests::shared_selection_ordinary_install_plans_refuse_a_nightly_on_stable_for_every_app_and_on_separate_channel_apps ... ok
+test backend::nightly_phase1_tests::unreadable_existing_metadata_blocks_restart_without_replacement_until_valid_reload ... ok
+test backend::shared_selection_tests::shared_selection_refused_context_reports_availability_from_signing_trust_not_storage ... ok
+test backend::shared_selection_tests::shared_selection_unsafe_root_remains_visible_but_never_adopts_or_mutates_aliased_storage ... ok
+test backend::nightly_phase1_tests::selection_ui_and_install_gate_agree_and_failed_refresh_retains_stale_success ... ok
+test ai_automation::tests::remove_and_undo_require_a_record_and_restore_previous_configuration ... ok
+test backend::tests::a_downgrade_is_only_a_version_chosen_by_name_below_the_installed_one ... ok
+test backend::tests::a_due_nightly_check_asks_github_past_a_recent_version_list ... ok
+test backend::tests::a_failed_job_counts_as_installed_only_when_the_new_version_arrived ... ok
+test backend::tests::a_429_stops_the_retries_and_holds_off_the_api ... ok
+test backend::tests::a_fresh_install_batch_never_updates_an_app_installed_after_review ... ok
+test backend::tests::a_kept_download_is_reported_and_can_be_thrown_away ... ok
+test backend::tests::a_latest_release_without_a_package_here_gives_way_to_the_newest_one_with_one ... ok
+test backend::tests::a_launcher_release_without_a_file_for_this_copy_is_offered_as_a_download ... ok
+test backend::tests::a_local_mirror_answers_for_every_app_on_its_own ... ok
+test backend::tests::a_new_release_rejects_a_slow_workers_older_download_size ... ok
+test backend::tests::a_nightly_context_cannot_start_a_stable_install_or_write_version_pins ... ok
+test backend::tests::a_nightly_is_never_a_stable_track_release_for_an_app_without_a_separate_channel ... ok
+test ai_install::tests::clone_marks_and_removes_only_ours ... ok
+test backend::tests::a_panicking_detection_worker_releases_its_busy_flag ... ok
+test backend::tests::a_panicking_job_worker_removes_its_busy_entry ... ok
+test backend::shared_selection_tests::shared_selection_nightly_context_reports_configured_signing_trust ... ok
+test backend::tests::a_plan_report_answers_installability_with_the_current_settings ... ok
+test backend::tests::a_plan_report_retries_when_a_release_changes_while_it_is_worked_out ... ok
+test backend::tests::a_panicking_check_worker_releases_its_busy_flag ... ok
+test ai_install::tests::skill_source_reuses_our_clone_and_keeps_other_folders ... ok
+test backend::tests::a_put_back_is_recorded_for_the_registration_the_installer_reported ... ok
+test backend::tests::a_receipt_lookup_names_the_repo_not_just_the_tag ... ok
+test backend::tests::a_refused_github_turn_falls_back_to_the_feeds_release ... ok
+test backend::tests::a_release_picked_by_name_never_runs_the_repository_update ... ok
+test backend::tests::a_repository_flatpak_is_installable_where_flatpak_update_runs ... ok
+test backend::tests::a_reused_forced_check_keeps_githubs_newer_answer_over_the_feed ... ok
+test backend::tests::a_reused_forced_check_keeps_the_users_priority ... ok
+test backend::tests::a_stand_in_is_sought_only_where_it_can_help_and_not_again_after_nothing_was_found ... ok
+test backend::tests::a_stuck_installer_copy_goes_back_to_the_latest_release_only_once_the_person_agrees ... ok
+test backend::tests::a_system_binary_is_not_installable_even_with_a_matching_tarball ... ok
+test backend::tests::after_loading_github_waits_for_a_serious_feed_failure ... ok
+test backend::tests::an_answer_under_the_reporting_lock_never_probes_the_system ... ok
+test backend::tests::an_install_cannot_use_a_stale_release_from_a_different_track ... ok
+test backend::tests::a_poll_never_splits_an_answer_from_its_release_or_copy ... ok
+test backend::tests::an_installed_suite_copy_keeps_a_latest_release_it_can_still_install ... ok
+test backend::tests::an_installed_suite_copy_keeps_a_latest_release_it_can_still_install_on_freebsd ... ok
+test backend::tests::an_installer_install_records_its_release_only_for_the_copy_it_left ... ok
+test backend::tests::an_older_saved_github_answer_doesnt_hide_the_feeds_newer_release ... ok
+test backend::tests::an_installed_official_app_keeps_its_update_where_it_is_not_offered ... ok
+test backend::tests::an_unproven_app_plans_only_its_checked_package ... ok
+test backend::tests::approved_update_never_installs_an_absent_app ... ok
+test backend::tests::before_everything_loads_github_is_asked_more_eagerly ... ok
+test backend::tests::calibre_keeps_its_publisher_archive_instead_of_the_generic_feed ... ok
+test backend::tests::changing_the_settings_reports_kept_downloads_again ... ok
+test backend::tests::a_pressed_nightly_check_asks_github_past_a_recent_saved_list ... ok
+test backend::tests::download_size_reads_the_cached_plan_and_reports_clear_missing_assets ... ok
+test backend::tests::feed_url_overrides_are_loopback_only_outside_local_mirror_builds ... ok
+test backend::tests::gimp_uses_its_official_index_on_macos_and_keeps_flathub_on_linux ... ok
+test backend::tests::github_is_only_the_fallback_and_is_asked_rarely ... ok
+test backend::tests::going_back_from_an_installed_release_candidate_puts_the_candidate_back ... ok
+test backend::tests::inkscape_and_kdenlive_use_native_mac_assets_and_keep_the_linux_flatpak_route ... ok
+test backend::tests::installability_follows_the_current_settings ... ok
+test backend::tests::installability_is_told_with_the_release_or_copy_it_depends_on ... ok
+test backend::tests::job_finished_follows_busy_cleanup_and_download_plan_publication ... ok
+test backend::tests::krita_uses_official_mac_download_and_preserves_its_linux_flathub_route ... ok
+test backend::tests::nightly_common_job_preparation_refuses_before_reservations_for_every_work_kind ... ok
+test backend::tests::nightly_install_all_refuses_before_shared_effects_with_consent_on_or_off ... ok
+test backend::tests::obs_keeps_its_asset_route_on_macos_and_flathub_on_stable_linux_x64 ... ok
+test backend::tests::only_a_failed_shared_call_can_count_as_installed ... ok
+test backend::tests::only_a_recent_forced_check_makes_a_forced_check_reuse_answers ... ok
+test backend::tests::only_a_record_of_the_copy_itself_decides_what_going_back_may_put_back ... ok
+test backend::tests::only_a_version_chosen_by_name_below_the_installed_one_looks_for_a_package_to_put_back ... ok
+test backend::tests::refresh_asks_github_when_its_redirect_names_a_newer_release_than_the_feed ... ok
+test backend::tests::replacing_needs_consent_for_the_exact_path_in_the_way ... ok
+test backend::tests::self_update_is_offered_only_when_the_copy_and_the_release_allow_it ... ok
+test backend::tests::stable_bulk_install_still_prepares_and_observer_records_real_effect_sites ... ok
+test backend::tests::stable_install_plan_rejects_nightly_even_if_old_settings_pinned_it ... ok
+test backend::tests::startup_checks_the_launcher_and_first_visible_catalog_apps_first ... ok
+test backend::tests::the_first_poll_tries_once_and_falls_back_at_once ... ok
+test backend::tests::choose_version_asks_for_a_list_older_than_a_quarter_hour ... ok
+test backend::tests::a_cancelled_launcher_update_stops_waiting_and_claims_nothing ... ok
+test backend::tests::the_limit_notice_shows_only_while_details_are_missing ... ok
+test backend::tests::the_nightly_track_is_asked_about_every_three_hours ... ok
+test backend::tests::the_settings_reach_the_file_the_apps_read ... ok
+test backend::tests::the_stable_and_nightly_tracks_keep_their_own_github_pace ... ok
+test backend::tests::turning_pre_releases_on_asks_github_again_within_the_hour ... ok
+test backend::tests::unchanged_detection_keeps_the_plan_but_a_changed_copy_rejects_old_reports ... ok
+test backend::tests::update_all_takes_every_place_before_any_worker_starts ... ok
+test backend::tests::verification_profile_rejects_external_records_and_client_changes ... ok
+test backend::tests::verified_github_apps_keep_their_flathub_route_on_linux ... ok
+test backend::tests::vlc_uses_videolan_on_mac_and_flathub_on_linux ... ok
+test backend::tests::with_pre_releases_github_keeps_to_its_pace_and_the_feed_fills_in_newer_stables ... ok
+test backend::tests::with_pre_releases_the_check_plan_keeps_github_to_the_hourly_pace ... ok
+test backend::tests::zotero_uses_publisher_releases_on_macos_and_flathub_on_linux ... ok
+test desktop_entry::tests::desktop_entries_match_their_x11_windows ... ok
+test desktop_entry::tests::localsend_desktop_entry_runs_without_fuse_and_keeps_the_owned_path_readable ... ok
+test desktop_entry::tests::quotes_exec_paths_per_the_spec ... ok
+test desktop_entry::tests::reads_back_the_program_it_wrote_and_the_apps_own_entries ... ok
+test desktop_entry::tests::the_lot_menu_entries_name_the_window_class_each_app_declared ... ok
+test desktop_entry::tests::writes_a_complete_entry ... ok
+test detect::macos::cutter_source_revision_is_not_a_prerelease_of_its_stable_bundle ... ok
+test backend::nightly_lifecycle_review_tests::review_lifecycle_restart_admission_spans_related_channels_and_excludes_discovery ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.17s
+
+test backend::nightly_lifecycle_review_tests::review_lifecycle_restart_admission_spans_related_channels_and_excludes_discovery ... ok
+test detect::macos::empty_short_bundle_version_falls_back_to_bundle_version ... ok
+test detect::macos::only_dosbox_staging_removes_its_bundled_git_commit_suffix ... ok
+test detect::macos::only_libreoffice_matches_its_four_part_bundle_version_to_stable_tag ... ok
+test detect::macos::renamed_openwork_cloud_or_enterprise_is_not_detected_as_public ... ok
+test detect::macos::reviewed_bundle_versions_match_their_publisher_tags ... ok
+test detect::macos::logseq_db_detection_leaves_file_edition_bundles_alone ... ok
+test detect::tests::a_launcher_record_with_karing_four_numbers_reads_back_as_that_version ... ok
+test detect::tests::a_recorded_release_describes_only_the_copy_it_matches ... ok
+test detect::tests::an_installer_copy_of_a_pre_release_reads_as_the_release_the_launcher_installed ... ok
+test detect::tests::apps_without_former_names_match_and_find_their_exe_as_before ... ok
+test detect::tests::drawio_msi_display_version_matches_upstream_release ... ok
+test detect::tests::duplicati_msi_version_preserves_the_update_revision ... ok
+test detect::tests::libreoffice_requires_the_four_component_msi_identity_and_nested_executable ... ok
+test detect::tests::msi_entries_sort_newest_first_and_unversioned_last ... ok
+test detect::tests::parse_cli_version_accepts_id_display_name_and_former_id ... ok
+test detect::tests::pdfcraft_exe_is_sought_under_every_name_it_has_shipped_as ... ok
+test detect::tests::pdfcraft_matches_its_former_printcraft_installer_name ... ok
+test detect::tests::pdfcraft_still_matches_its_own_installer_name ... ok
+test detect::tests::printcraft_entries_match_nothing_else ... ok
+test detect::tests::recognises_appimage_names_conservatively ... ok
+test detect::tests::reviewed_third_party_msis_match_their_registered_identity ... ok
+test detect::tests::solidcraft_matches_its_own_installer_publisher_only ... ok
+test detect::tests::the_launcher_msi_installs_to_artcraft_launcher_and_the_apps_do_not ... ok
+test detect::tests::the_launcher_records_its_folder_under_the_publisher_key ... ok
+test downloads::tests::a_download_alone_never_waits ... ok
+test downloads::tests::a_download_that_dies_frees_the_line ... ok
+test downloads::tests::a_job_higher_on_screen_goes_first_even_when_it_reaches_its_download_later ... ok
+test downloads::tests::a_place_given_up_before_its_turn_frees_the_line ... ok
+test downloads::tests::a_second_download_runs_alongside_when_the_limit_allows ... ok
+test detect::macos::wasabi_project_metadata_distinguishes_patches_with_the_same_short_bundle_version ... ok
+test downloads::tests::downloads_never_run_at_the_same_time ... ok
+test downloads::tests::a_waiting_download_can_be_stopped_and_leaves_the_line ... ok
+test downloads::tests::raising_the_limit_starts_a_waiting_download ... ok
+test downloads::tests::resorting_the_screen_reorders_the_waiting_downloads ... ok
+test downloads::tests::waiting_downloads_go_in_screen_order ... ok
+test downloads::tests::waiting_downloads_go_in_suite_order_without_a_screen_order ... ok
+test downloads::tests::waiting_downloads_not_on_screen_go_last_in_suite_order ... ok
+test downloads::tests::with_no_limit_every_download_runs_at_once ... ok
+test downloads::tests::zero_lifts_the_limit_and_the_rest_stops_at_the_most ... ok
+test explain::local_http::tests::an_error_body_is_shown_short_and_on_one_line ... ok
+test explain::local_http::tests::only_addresses_of_this_computer_are_accepted_and_a_name_is_rewritten ... ok
+test feed_throttle::tests::a_429_during_the_first_load_ends_the_fast_start ... ok
+test feed_throttle::tests::a_429_throttles_hard_and_harder ... ok
+test feed_throttle::tests::a_broken_or_absurd_saved_file_means_no_wait ... ok
+test feed_throttle::tests::a_good_answer_resets_the_backoff ... ok
+test feed_throttle::tests::a_healthy_first_load_retries_quickly ... ok
+test feed_throttle::tests::a_maximum_retry_after_with_maximum_429_spread_survives_a_restart ... ok
+test feed_throttle::tests::an_absurdly_late_saved_not_before_is_no_wait_but_a_sane_one_stands ... ok
+test downloads::tests::downloads_never_run_beyond_the_limit ... ok
+test feed_throttle::tests::failures_back_off_after_loading ... ok
+test feed_throttle::tests::jitter_only_ever_delays_a_429 ... ok
+test feed_throttle::tests::an_absurdly_old_saved_not_before_is_no_wait ... ok
+test feed_throttle::tests::once_loaded_never_more_than_one_request_a_minute ... ok
+test feed_throttle::tests::retry_after_is_honoured_but_never_shortens_our_wait ... ok
+test feed_throttle::tests::saved_not_before_at_the_maximum_retry_after_spread_survives_but_one_second_more_does_not ... ok
+test feed_throttle::tests::saved_counts_at_their_maximum_cap_the_backoff_without_overflowing ... ok
+test feed_throttle::tests::the_first_load_ends_after_ten_requests_even_without_an_answer ... ok
+test feed_throttle::tests::the_first_load_may_go_faster_but_never_past_ten_a_minute ... ok
+test github_budget::tests::a_far_off_refill_time_holds_requests_back_no_longer_than_an_hour ... ok
+test github_budget::tests::a_late_answer_from_the_last_window_doesnt_empty_the_new_one ... ok
+test github_budget::tests::an_older_answer_doesnt_give_back_what_a_newer_one_spent ... ok
+test feed_throttle::tests::the_backoff_survives_a_restart ... ok
+test github_budget::tests::githubs_own_count_stops_the_launcher_early_until_it_refills ... ok
+test github_budget::tests::requests_in_flight_count_against_githubs_count_before_it_answers ... ok
+test github_budget::tests::the_budget_holds_back_requests_for_the_user_and_refills_within_the_hour ... ok
+test hosted_catalog::tests::cached_catalog_is_reverified_and_tampered_cache_is_ignored ... ok
+test hosted_catalog::tests::capped_cache_reads_reject_announced_or_actual_oversize ... ok
+test hosted_catalog::tests::live_catalog_is_verified_cached_and_activated ... ignored, requires the live signed catalog at getartcraft.com
+test github_budget::tests::the_last_hour_survives_a_restart ... ok
+test http::tests::a_complete_body_of_exactly_the_published_size_succeeds ... ok
+test backend::tests::the_launcher_gives_up_waiting_and_names_the_busy_apps ... ok
+test backend::tests::the_launcher_restarts_only_once_every_other_job_has_ended ... ok
+test http::tests::a_file_over_the_cap_is_refused ... ok
+test http::tests::a_gzip_bomb_answer_is_refused_before_parsing ... ok
+test http::tests::a_held_back_nightly_discovery_doesnt_block_the_users_check ... ok
+test http::tests::a_host_that_never_answered_is_told_from_one_that_said_no ... ok
+test http::tests::a_long_release_list_is_read_up_to_the_api_cap ... ok
+test http::tests::a_kept_file_that_still_matches_is_not_fetched_again ... ok
+test http::tests::a_kept_file_that_no_longer_matches_is_fetched_again ... ok
+test http::tests::a_missing_file_fails_at_once ... ok
+test http::tests::a_secondary_limit_waits_for_retry_after_not_the_hourly_reset ... ok
+test http::tests::a_partial_file_from_an_earlier_run_is_continued ... ok
+test http::tests::an_empty_hourly_quota_waits_for_the_reset ... ok
+test http::tests::an_oversized_feed_answer_is_refused_before_parsing ... ok
+test http::tests::an_oversized_partial_file_is_restarted_from_zero ... ok
+test http::tests::an_oversized_partial_file_that_cannot_be_removed_reports_an_error ... ok
+test http::tests::cleaning_keeps_current_partial_files_and_removes_leftovers ... ok
+test http::tests::cancelling_throws_the_partial_file_away ... ok
+test http::tests::downloads_a_real_release_asset ... ignored, needs network access
+test http::tests::get_bytes_rejects_oversized_payload ... ok
+test http::tests::github_refusals_are_read_the_way_github_documents_them ... ok
+test http::tests::host_is_what_follows_the_scheme ... ok
+test http::tests::nightly_backoff_default_clock_ignores_stale_lookup_timestamp ... ok
+test http::tests::corrupt_data_is_fetched_again_and_never_kept ... ok
+test http::tests::nightly_backoff_uses_final_response_receipt_after_queue_and_redirect_delays ... ok
+test http::tests::nightly_get_caps_announced_unannounced_and_decoded_bodies ... ok
+test http::tests::a_dropped_connection_resumes_where_it_stopped ... ok
+test http::tests::nightly_get_distinguishes_missing_from_indeterminate_and_preserves_backoff ... ok
+test http::tests::nightly_get_stops_redirects_after_three_and_never_attaches_asset_credentials ... ok
+test http::tests::nightly_get_redirects_can_succeed_but_userinfo_is_never_sent ... ok
+test http::tests::nightly_mirror_api_requests_never_forward_a_github_token_or_follow_redirects ... ok
+test http::tests::nightly_mirror_pagination_stays_in_the_fixed_fixture_allowlist ... ok
+test http::tests::nightly_mirror_api_redirects_are_refused_with_or_without_a_token ... ok
+test http::tests::a_server_that_ignores_ranges_starts_over ... ok
+test http::tests::nightly_retry_after_handles_seconds_dates_and_invalid_calendar_values ... ok
+test http::tests::nightly_test_mirror_rejects_raw_and_encoded_dot_base_paths ... ok
+test http::tests::nightly_test_transport_cannot_change_the_logical_repository_or_escape_its_asset_path ... ok
+test http::tests::partial_files_are_named_after_the_file_and_size ... ok
+test http::tests::pausing_keeps_the_partial_file_and_resuming_continues_it ... ok
+test http::tests::reads_content_ranges ... ok
+test http::tests::release_asset_probe_only_follows_the_https_github_cdn ... ok
+test http::tests::nightly_fixture_accepts_delayed_request_bytes_after_connect ... ok
+test http::tests::requests_with_a_token_skip_the_budget ... ok
+test install::macos::dmg_copy_only_preserves_detached_signatures_for_reviewed_builds ... ok
+test http::tests::small_binary_files_are_read_whole_and_a_404_is_none ... ok
+test install::macos::freecad_only_preserves_detached_signatures_for_reviewed_builds ... ok
+test install::macos::dyad_zip_confines_bundled_git_links ... ok
+test install::macos::keycastr_zip_confines_framework_links_and_ignores_the_known_finder_metadata ... ok
+test install::macos::logseq_db_cannot_replace_a_file_edition_bundle ... ok
+test install::macos::loop_zip_ignores_only_well_formed_reviewed_sidecars ... ok
+test install::macos::mac_app_zip_rejects_outside_paths_and_symlinks ... ok
+test install::macos::macshot_uses_its_previous_team_only_for_the_reviewed_offline_release ... ok
+test install::macos::magpie_without_a_receipt_still_needs_its_pinned_developer_team ... ok
+test install::macos::menu_bar_zip_ignores_only_reviewed_mirrored_appledouble ... ok
+test install::macos::ruffle_tar_accepts_regular_bundle_files_but_rejects_aliases ... ok
+test install::macos::special_zip_limits_require_the_reviewed_framework_layout ... ok
+test install::macos::stellarium_zip_preserves_only_the_reviewed_library_aliases ... ok
+test install::macos_verify::tests::disabled_assessments_allow_only_the_verified_staged_copy_to_swap ... ok
+test install::macos_verify::tests::mac_install_allows_longer_uncached_assessments_for_large_bundles ... ok
+test install::macos_verify::tests::mac_install_checks_are_bounded_and_only_pin_the_top_level_identity ... ok
+test install::macos_verify::tests::mac_install_failed_or_unknown_checks_preserve_old_bytes_records_and_cached_download ... ok
+test install::macos_verify::tests::mac_install_fails_closed_on_unknown_or_unavailable_assessment_status ... ok
+test install::macos_verify::tests::mac_install_identity_comes_only_from_the_catalog_and_keeps_official_teams ... ok
+test install::macos_verify::tests::mac_install_real_release_keeps_its_own_checks_when_assessments_are_disabled ... ignored, needs a staged signed/notarized release; simulates disabled status without changing host settings
+test install::macos_verify::tests::mac_install_real_release_passes_the_production_verifier ... ignored, needs the independently staged real release; no app execution or swap
+test install::macos_verify::tests::mac_install_rejects_missing_malformed_negative_and_overridden_assessments ... ok
+test install::macos_verify::tests::mac_install_requires_a_team_in_production_but_allows_unsigned_test_fixtures ... ok
+test install::macos::localai_disk_images_yield_the_app_under_its_old_and_new_name ... ok
+test install::macos_verify::tests::mac_install_tool_errors_stop_the_pipeline_without_blame_or_success ... ok
+test install::macos_verify::tests::mac_install_with_disabled_assessments_still_rejects_tampering_wrong_identity_and_missing_notarization ... ok
+test install::macos_verify::tests::only_reviewed_prusa_signer_can_use_the_slash_in_its_bundle_identifier ... ok
+test install::msi_batch::tests::a_path_that_could_break_out_of_the_quotes_is_refused ... ok
+test install::msi_batch::tests::a_quote_in_a_path_cannot_end_the_string ... ok
+test install::msi_batch::tests::base64_matches_the_standard_test_vectors ... ok
+test install::msi_batch::tests::the_command_line_is_the_single_app_route_with_the_same_parts ... ok
+test install::msi_batch::tests::the_launcher_side_asks_once_and_reports_a_declined_prompt ... ok
+test install::msi_downgrade::tests::a_failed_install_puts_the_previous_version_back_and_says_so ... ok
+test install::msi_downgrade::tests::a_failed_removal_changes_nothing_and_installs_nothing ... ok
+test install::msi_downgrade::tests::a_partial_removal_records_nothing ... ok
+test install::msi_downgrade::tests::a_refused_prompt_also_puts_the_previous_version_back ... ok
+test install::msi_downgrade::tests::a_removal_that_fails_after_removing_one_copy_puts_the_previous_version_back ... ok
+test install::msi_downgrade::tests::a_same_code_restore_after_a_completed_removal_is_the_put_back ... ok
+test install::msi_downgrade::tests::each_outcome_tells_the_person_what_is_installed_now ... ok
+test install::msi_downgrade::tests::only_a_real_product_code_reaches_the_elevated_session ... ok
+test install::msi_downgrade::tests::only_machine_wide_records_name_what_the_elevated_session_removes ... ok
+test install::msi_downgrade::tests::the_newer_copy_goes_before_the_chosen_version_and_nothing_is_put_back_on_success ... ok
+test install::msi_downgrade::tests::the_session_exit_code_says_which_step_stopped_it ... ok
+test install::msi_downgrade::tests::when_putting_back_fails_too_the_person_is_told_how_to_recover ... ok
+test install::msi_downgrade::tests::without_the_one_prompt_session_nothing_is_changed ... ok
+test install::msi_session::tests::an_entry_survives_the_queue_as_json ... ok
+test install::msi_session::tests::session_tokens_differ ... ok
+test install::msi_session::tests::the_results_survive_their_file ... ok
+test install::msi_session::tests::the_session_files_sit_beside_the_manifest ... ok
+test install::root_record::tests::a_list_someone_else_can_write_is_not_trusted ... ok
+test install::root_record::tests::a_list_that_leaves_itself_out_is_not_trusted ... ok
+test install::macos_verify::tests::mac_install_respects_disabled_assessments_after_all_independent_checks ... ok
+test install::root_record::tests::a_missing_symlinked_or_escaping_list_is_not_trusted ... ok
+test install::root_record::tests::a_target_behind_a_symlink_refuses_the_uninstall ... ok
+test install::root_record::tests::clearing_write_on_the_protected_paths_makes_a_loosely_copied_list_trusted ... ok
+test install::root_record::tests::protected_paths_are_the_list_and_its_folders_below_the_prefix ... ok
+test install::root_record::tests::staging_opens_read_only_folders_and_puts_their_modes_back ... ok
+test install::root_record::tests::staging_refuses_a_symlink_planted_by_the_archive_and_untrackable_names ... ok
+test install::root_record::tests::a_list_the_uninstall_could_not_read_back_is_refused_when_staging ... ok
+test install::root_record::tests::the_list_names_the_installed_files_and_itself ... ok
+rm: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/.tmpPMrK6m/local/bin/stuck: is a directory
+test install::root_record::tests::the_list_is_removed_last_and_only_when_the_other_files_went ... ok
+test install::root_record::tests::the_root_step_copies_the_tree_and_leaves_a_list_the_uninstall_trusts ... ok
+test install::tests::a_bare_name_location_is_not_found_even_when_the_working_folder_has_it ... ok
+test install::tests::a_declined_windows_permission_is_told_apart_from_a_plain_cancel ... ok
+/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/.tmprMdXFC/local/share/artcraft-launcher/installed/wordcraft.files is a symlink
+test install::root_record::tests::the_root_step_refuses_a_symlinked_list_without_touching_its_target ... ok
+test http::tests::nightly_request_timeout_also_bounds_a_stalled_response_body ... ok
+test install::tests::a_downgrade_takes_a_turn_unless_every_package_it_fetches_is_here ... ok
+test install::tests::a_failed_rollback_keeps_the_old_app_and_reports_its_backup_path ... ok
+test install::tests::a_macos_build_installs_only_when_its_team_is_known ... ok
+test install::tests::a_new_install_reports_what_it_would_write_over ... ok
+test install::tests::a_refusal_after_part_of_the_app_was_removed_is_not_reported_as_nothing_changed ... ok
+test install::tests::a_release_without_a_checksum_is_refused_before_anything_is_fetched ... ok
+test install::tests::a_removal_refused_for_lack_of_permission_is_found_in_its_log ... ok
+test install::tests::an_app_folder_ignores_the_install_folder_chosen_for_appimages ... ok
+test install::tests::a_failed_install_keeps_the_download_for_the_next_try ... ok
+test install::tests::an_unavailable_msi_is_refused_before_starting_the_installer ... ok
+test install::tests::apps_with_a_mac_dmg_recipe_also_bind_their_reviewed_linux_appimages ... ok
+test install::tests::arch_packages_from_a_repository_are_updated_with_the_system ... ok
+test install::tests::aur_packages_are_not_updated_as_arch_pkg ... ok
+test install::tests::each_way_back_is_allowed_only_for_the_install_it_can_undo ... ok
+test install::tests::flatpark_flatpaks_are_externally_managed_and_not_updated_via_bundle ... ok
+test install::tests::an_unavailable_custom_folder_is_rejected_before_downloading ... ok
+test backend::tests::a_check_that_finds_a_newer_release_ends_the_retry_offer ... ok
+test install::tests::install_refuses_to_downgrade_when_target_release_is_older ... ok
+test install::tests::localsend_numeric_build_metadata_matches_only_its_release_version ... ok
+test install::tests::macos_checks::a_real_craft_app_carries_the_teams_signature ... ignored, needs a Craft App from a real release
+test install::tests::lays_out_both_freebsd_tarball_styles_like_usr_local ... ok
+test install::tests::install_rejects_an_artifact_whose_version_is_not_the_advertised_one ... ok
+test install::tests::a_downgrade_that_keeps_the_old_copy_goes_ahead_without_a_package_to_put_back ... ok
+test backend::tests::a_pinned_app_is_never_offered_a_newer_release ... ok
+test backend::tests::an_unchanged_refresh_keeps_the_download_size_while_other_results_wait ... ok
+test install::tests::macos_checks::only_the_teams_signature_passes ... ok
+test http::tests::nightly_request_timeout_includes_redirect_elapsed_time ... ok
+test install::tests::msi_folder_assignment_preserves_spaces_unicode_and_root_separators ... ok
+test install::tests::msi_install_uses_the_package_target_instead_of_a_symlinked_cache ... ok
+test install::tests::msi_updates_keep_the_registered_context_and_new_installs_send_no_scope ... ok
+test install::tests::neovide_install_rechecks_the_unversioned_dmg_before_downloading ... ok
+test install::tests::only_the_release_arch_package_is_updated_by_the_launcher ... ok
+test install::tests::onlyoffice_binds_both_reviewed_platform_packages ... ok
+test install::tests::release_arch_packages_are_updated_as_arch_pkg ... ok
+test install::tests::reviewed_daily_apps_require_their_verified_macos_versions ... ok
+test install::tests::reviewed_windows_msi_uses_the_apps_official_release_repository ... ok
+test install::tests::selected_folders_must_exist_and_leave_no_probe_files ... ok
+test install::tests::single_top_folder_rejects_symlink ... ok
+test install::tests::swap_keeps_the_old_copy_until_the_new_one_is_in_place ... ok
+test install::tests::swap_preserves_a_dangling_backup_symlink ... ok
+test install::tests::swap_preserves_an_unrelated_backup_directory ... ok
+test install::tests::swap_preserves_an_unrelated_backup_file ... ok
+test install::tests::termix_binds_its_linux_appimage_only_to_the_same_file_of_a_stable_release ... ok
+test install::tests::the_default_folder_is_wherever_the_installer_would_put_a_new_app ... ok
+test install::tests::the_mac_default_folder_lookup_creates_nothing ... ok
+test install::tests::the_mac_default_folder_lookup_does_not_write_through_a_planted_link ... ok
+test install::tests::the_mac_dmg_gate_judges_only_dmgs_across_the_catalog ... ok
+test install::tests::tree_files_does_not_traverse_directory_symlinks ... ok
+test install::tests::unavailable_arch_package_not_selected_for_new_install ... ok
+test install::tests::updates_keep_the_installed_format ... ok
+test install::tests::updates_stay_beside_the_launchers_copy_and_new_installs_use_the_chosen_folder ... ok
+test install::tests::zettlr_binds_both_reviewed_platform_packages ... ok
+test login::tests::a_run_value_for_a_missing_program_is_repointed_at_this_one ... ok
+test login::tests::a_run_value_for_another_program_that_still_exists_is_left_alone ... ok
+test login::tests::a_run_value_whose_folder_name_contains_a_spaced_dash_is_left_alone ... ok
+test login::tests::a_run_value_whose_program_cannot_be_checked_is_left_alone ... ok
+test login::tests::a_run_value_with_a_positional_argument_is_left_alone_when_the_program_exists ... ok
+test login::tests::a_run_value_with_a_positional_argument_is_repointed_when_the_program_is_gone ... ok
+test login::tests::a_run_value_with_other_arguments_is_left_alone_when_the_program_exists ... ok
+test login::tests::a_run_value_with_other_arguments_is_repointed_when_the_program_is_gone ... ok
+test login::tests::an_expandable_run_value_whose_program_exists_is_left_alone ... ok
+test login::tests::an_expandable_run_value_whose_program_is_gone_is_repointed ... ok
+test login::tests::an_expandable_run_value_with_other_arguments_whose_program_exists_is_left_alone ... ok
+test login::tests::entry_file_is_named_after_the_flatpak_app_id ... ok
+test login::tests::expand_env_replaces_known_names_and_keeps_unknown_ones ... ok
+test login::tests::flatpak_entry_follows_host_xdg_config_home ... ok
+test login::tests::flatpak_entry_goes_in_the_hosts_config_folder ... ok
+test login::tests::flatpak_entry_is_recognised_only_for_its_own_app_id ... ok
+test login::tests::flatpak_entry_must_start_this_app ... ok
+test login::tests::flatpak_entry_starts_the_app_through_flatpak_run ... ok
+test login::tests::flatpak_form_needs_flatpak_info ... ok
+test login::tests::flatpak_id_is_the_sandboxes_when_it_is_a_valid_one ... ok
+test login::tests::flatpak_replaces_the_host_builds_entry ... ok
+test login::tests::hidden_flatpak_entry_is_off ... ok
+test login::tests::host_entry_is_unchanged ... ok
+test login::tests::keys_in_other_groups_dont_count ... ok
+test login::tests::program_from_ignores_appimage_on_windows_only ... ok
+test login::tests::program_from_uses_the_running_executable_when_appimage_is_absent ... ok
+test login::tests::run_value_quotes_the_path_and_starts_hidden ... ok
+test login::tests::stored_program_reads_quoted_and_unquoted_values ... ok
+test manifest::tests::round_trips_and_survives_garbage ... ok
+test msi_context::tests::a_blocked_lookup_without_a_record_stops_the_update ... ok
+test msi_context::tests::a_copy_that_is_not_an_msi_takes_the_package_default ... ok
+test msi_context::tests::a_fresh_install_is_machine_wide ... ok
+test msi_context::tests::a_fresh_install_is_not_looked_up ... ok
+test msi_context::tests::a_lookup_that_cannot_run_falls_back_to_the_uninstall_record ... ok
+test msi_context::tests::a_product_code_packs_the_way_windows_installer_names_its_keys ... ok
+test msi_context::tests::an_answer_that_is_unclear_or_doubled_never_uses_the_uninstall_record ... ok
+test msi_context::tests::an_update_keeps_the_context_of_the_copy_it_replaces ... ok
+test msi_context::tests::an_update_without_its_product_code_stops_before_probing ... ok
+test msi_context::tests::authoritative_machine_context_is_preserved ... ok
+test msi_context::tests::known_updates_keep_the_authoritative_context ... ok
+test msi_context::tests::malformed_product_codes_stop_before_any_lookup ... ok
+test msi_context::tests::managed_and_unmanaged_accounts_are_both_per_user ... ok
+test msi_context::tests::missing_unknown_or_conflicting_contexts_are_not_guessed ... ok
+test msi_context::tests::records_in_two_contexts_give_no_fallback_scope ... ok
+test msi_context::tests::unavailable_context_never_becomes_a_fresh_install ... ok
+test nightly::tests::old_nightly_and_pinned_nightly_settings_cannot_redirect_separately_channelled_stable_updaters ... ok
+test nightly_fs::move_identity_tests::a_destination_replaced_after_the_move_is_never_moved_back_by_name ... ok
+test nightly_lookup::tests::a_deadline_an_app_spends_itself_is_its_own_failure ... ok
+test nightly_lookup::tests::a_deadline_used_up_before_a_lookup_starts_is_a_launcher_refusal ... ok
+test nightly_lookup::tests::a_deferred_key_keeps_its_place_and_finish_forgets_its_old_values ... ok
+test nightly_lookup::tests::a_sweep_takes_installed_first_then_never_attempted_then_the_longest_waiting ... ok
+test nightly_lookup::tests::an_installed_copy_is_due_hourly_while_an_app_nobody_installed_waits_six ... ok
+test nightly_lookup::tests::complete_lookup_uses_semver_and_checks_compatible_coverage_not_publication_order ... ok
+test nightly_lookup::tests::cumulative_returned_byte_budget_is_indeterminate_with_candidate_metadata_and_incomplete_coverage ... ok
+test nightly_lookup::tests::descriptor_request_budget_is_indeterminate_before_a_compatible_winner ... ok
+test nightly_lookup::tests::elapsed_and_returned_byte_limits_discard_partial_answers ... ok
+test nightly_lookup::tests::equal_semver_build_metadata_and_optional_v_use_the_same_lexical_identity_tie ... ok
+test nightly_lookup::tests::every_app_is_verified_within_six_hours_under_the_developers_budget ... ok
+test nightly_lookup::tests::final_coverage_checks_deadline_after_the_last_descriptor_validation_boundary ... ok
+test nightly_lookup::tests::fresh_off_and_off_during_a_response_make_no_followup_request_or_selection ... ok
+test nightly_lookup::tests::higher_unsupported_contenders_are_verified_before_the_compatible_winner ... ok
+test nightly_lookup::tests::invalid_potential_winner_refuses_but_dominated_descriptor_body_is_unnecessary ... ok
+test nightly_lookup::tests::invalidate_forgets_a_sweeps_deferred_snapshot ... ok
+test nightly_lookup::tests::malformed_existing_metadata_is_not_fresh_absence_and_requires_valid_reload ... ok
+test nightly_lookup::tests::metadata_keeps_attempt_and_verified_success_distinct_without_body_or_token_cache ... ok
+test nightly_lookup::tests::mixed_full_pages_continue_until_complete_and_budget_exhaustion_discards_seen_candidate ... ok
+test nightly_lookup::tests::persisted_scheduling_keys_keep_each_apps_existing_identity ... ok
+test nightly_lookup::tests::retained_two_resource_history_is_order_independent_and_only_verifies_the_winner ... ok
+test nightly_lookup::tests::review_probe_ordinary_release_tags_do_not_poison_nightly_lookup ... ok
+test nightly_lookup::tests::scheduling_write_refuses_shared_or_aliased_files_without_touching_stable_data ... ok
+test nightly_lookup::tests::shared_selection_core_and_native_rank_one_mixed_canonical_list_identically ... ok
+test nightly_lookup::tests::shared_selection_native_missing_winning_evidence_is_not_an_ordinary_checksum_filter ... ok
+test nightly_lookup::tests::shared_selection_unconfigured_platform_lookup_refuses_before_any_network_body ... ok
+test nightly_lookup::tests::simultaneous_manual_calls_share_one_inflight_lease ... ok
+test nightly_lookup::tests::six_hour_boundaries_manual_coalescing_and_clock_rollback_are_explicit ... ok
+test nightly_lookup::tests::unknown_publication_or_channel_flags_never_become_authoritative_absence ... ok
+test nightly_lookup::tests::valid_unsupported_descriptor_is_authoritative_but_invalid_higher_is_indeterminate ... ok
+test nightly_profile::tests::a_generic_app_is_admitted_only_with_its_own_payload_and_profile ... ok
+test nightly_profile::tests::a_generic_app_launches_with_its_own_profile_root_and_literal_arguments ... ok
+test nightly_profile::tests::adapter_debug_names_stay_the_persisted_lookup_identities ... ok
+test nightly_profile::tests::capability_table_is_exactly_the_checked_in_registry ... ok
+test nightly_profile::tests::known_nightly_profile_cannot_borrow_a_different_target_package_or_contract ... ok
+test nightly_profile::tests::mac_admission_needs_the_nightly_pin_and_the_stable_signing_team ... ok
+test nightly_profile::tests::new_installs_are_available_only_where_signing_trust_is_configured ... ok
+test nightly_profile::tests::nightly_cache_aging_keeps_profiles_and_reuses_the_existing_download_age_policy ... ok
+test nightly_profile::tests::nightly_launch_options_are_typed_and_file_options_cannot_change_the_profile ... ok
+test nightly_profile::tests::nightly_namespace_rejects_an_aliased_parent_before_descending_into_v1 ... ok
+test nightly_profile::tests::nightly_profile_is_not_beneath_programs_and_has_no_tag_lifetime ... ok
+test nightly_profile::tests::nightly_state_and_actual_resume_files_cannot_borrow_a_stable_hardlink ... ok
+test nightly_profile::tests::nightly_zip_flavor_accepts_only_the_flat_gui_and_declared_notices ... ok
+test nightly_profile::tests::staged_unix_rows_cannot_borrow_each_others_payload_or_community_identity ... ok
+test nightly_signing::tests::a_slow_signature_query_outlasts_the_slowest_seen_and_says_it_timed_out ... ok
+test nightly_signing::tests::signed_fixture_required_mode_cannot_hide_missing_invalid_or_configured_inputs ... ok
+test nightly_signing::tests::the_production_windows_pin_requires_its_root_and_identity_key_usage_not_a_leaf_or_issuer ... ok
+test nightly_signing::tests::windows_helper_is_os_selected_and_inherited_lookup_inputs_are_overridden ... ok
+test nightly_signing::tests::windows_notice_names_do_not_authorize_binary_payloads ... ok
+test nightly_signing::tests::windows_payload_authenticates_the_rows_own_entrypoint ... ok
+test nightly_signing::tests::windows_query_keeps_owned_paths_as_data_not_executable_script ... ok
+test nightly_signing::tests::windows_requires_exact_full_subject_timestamp_native_trust_and_same_signer ... ok
+test nightly_transaction::review_tests::an_empty_journal_left_before_its_header_does_not_lock_out_later_leases ... ok
+test nightly_transaction::review_tests::record_paths_are_made_relative_to_the_records_own_proven_root ... ok
+
+running 1 test
+test nightly_transaction::review_tests::review_live_created_node_admission_and_registration_failures_do_not_orphan_the_slot ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.25s
+
+test nightly_transaction::review_tests::review_live_created_node_admission_and_registration_failures_do_not_orphan_the_slot ... ok
+
+running 1 test
+failed manifest barrier: exact sealed journal retained=true, all actual backup bytes retained=true
+test nightly_transaction::review_tests::review_manifest_directory_barrier_preserves_fresh_lease_backups_until_successful_retry ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.06s
+
+test nightly_transaction::review_tests::review_manifest_directory_barrier_preserves_fresh_lease_backups_until_successful_retry ... ok
+
+running 1 test
+fresh-lease barrier retry succeeded; sealed journal/backups retired only after successful sync
+failed manifest barrier: exact sealed journal retained=true, all actual backup bytes retained=true
+test nightly_transaction::review_tests::review_manifest_directory_barrier_preserves_live_backups_until_successful_retry ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.05s
+
+test nightly_transaction::review_tests::review_manifest_directory_barrier_preserves_live_backups_until_successful_retry ... ok
+
+running 1 test
+live barrier retry succeeded; sealed journal/backups retired only after successful sync
+test nightly_transaction::review_tests::review_manifest_directory_barrier_preserves_ordinary_success_and_rollback ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.14s
+
+test nightly_transaction::review_tests::review_manifest_directory_barrier_preserves_ordinary_success_and_rollback ... ok
+
+running 1 test
+test nightly_transaction::review_tests::review_plan_and_metadata_admission_reserve_terminal_clean_inside_the_same_bound ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.12s
+
+test nightly_transaction::review_tests::review_plan_and_metadata_admission_reserve_terminal_clean_inside_the_same_bound ... ok
+
+running 1 test
+test nightly_transaction::review_tests::review_registration_failure_preserves_unknown_arrivals_without_adopting_them ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.02s
+
+test nightly_transaction::review_tests::review_registration_failure_preserves_unknown_arrivals_without_adopting_them ... ok
+
+running 1 test
+test nightly_transaction::review_tests::review_returned_metadata_error_preserves_sealed_plan_and_retry ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.35s
+
+test nightly_transaction::review_tests::review_returned_metadata_error_preserves_sealed_plan_and_retry ... ok
+
+running 1 test
+
+running 1 test
+returned partial Plan error: missing_hook=false, actual child status=exit status: 47
+returned partial Plan error: terminal Clean(None) observed before lease reacquisition
+
+running 1 test
+returned sync Plan error: missing_hook=false, actual child status=exit status: 47
+returned sync Plan error: terminal Clean(None) observed before lease reacquisition
+
+running 1 test
+returned partial Plan error: missing_hook=true, actual child status=exit status: 48
+
+running 1 test
+returned sync Plan error: missing_hook=true, actual child status=exit status: 48
+test nightly_transaction::review_tests::review_returned_plan_error_cannot_publish_clean_with_the_wrong_phase ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.53s
+
+test nightly_transaction::review_tests::review_returned_plan_error_cannot_publish_clean_with_the_wrong_phase ... ok
+
+running 1 test
+test nightly_transaction::review_tests::review_test_owned_alias_root_is_resolved_but_production_alias_is_refused ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.07s
+
+test nightly_transaction::review_tests::review_test_owned_alias_root_is_resolved_but_production_alias_is_refused ... ok
+
+running 1 test
+test nightly_transaction::review_tests::review_unknown_truncated_restart_journal_remains_unmodified_and_unadopted ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.01s
+
+test nightly_transaction::review_tests::review_unknown_truncated_restart_journal_remains_unmodified_and_unadopted ... ok
+
+running 1 test
+test nightly_transaction::review_tests::review_unreconciled_live_append_cannot_retire_or_rephase_its_journal ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 689 filtered out; finished in 0.10s
+
+test nightly_transaction::review_tests::review_unreconciled_live_append_cannot_retire_or_rephase_its_journal ... ok
+test nightly_unix::tests::app_specific_stable_roots_refuse_ancestors_descendants_and_aliases_but_allow_launcher_siblings ... ok
+test nightly_unix::tests::archive_rejects_traversal_links_special_files_aliases_duplicates_and_size_bombs ... ok
+test nightly_unix::tests::cadcraft_linux_content_refuses_a_second_executable ... ok
+test nightly_unix::tests::cadcraft_linux_layout_requires_its_script_and_binary_and_refuses_other_content ... ok
+test nightly_unix::tests::cadcraft_linux_structure_accepts_a_shebang_script_beside_its_elf_and_refuses_anything_else ... ok
+test nightly_unix::tests::linux_stable_fence_uses_the_rows_app_and_refuses_overlapping_nightly_data ... ok
+test nightly_unix::tests::mac_full_nightly_identity_has_no_numeric_or_leading_v_fallback ... ok
+test nightly_unix::tests::mac_layout_accepts_a_stapled_notarization_ticket_but_no_other_bundle_additions ... ok
+test nightly_unix::tests::mac_nightly_requires_the_pinned_team_its_own_identifier_and_notarization ... ok
+test nightly_unix::tests::mac_stable_fence_keeps_photo_crafts_old_list_and_uses_each_apps_own_names ... ok
+test nightly_unix::tests::parent_equal_to_root_still_requires_the_reserved_identity ... ok
+test nightly_unix::tests::preexisting_empty_nested_program_directories_are_not_implicitly_adopted ... ok
+test nightly_unix::tests::xdg_roots_use_the_home_default_for_unset_empty_and_relative_values ... ok
+test nightly_windows_fence::tests::a_missing_stable_root_refuses_the_windows_fence ... ok
+test nightly_windows_fence::tests::a_nightly_folder_that_overlaps_a_stable_folder_is_refused ... ok
+test nightly_windows_fence::tests::the_stable_installation_record_is_fenced_and_checked ... ok
+test nightly_windows_fence::tests::windows_stable_paths_name_every_folder_the_stable_app_uses ... ok
+test notices::tests::a_newer_file_replaces_the_cache_and_survives_a_failed_write ... ok
+test notices::tests::a_tampered_or_unsigned_cache_shows_nothing ... ok
+test notices::tests::refreshes_wait_six_hours ... ok
+test packages::remote_ownership_tests::only_confirmed_empty_urls_allow_bundle_replacement ... ok
+test packages::remote_url_tests::only_an_artcraft_origin_missing_its_signatures_gets_the_lookaside ... ok
+test packages::remote_url_tests::recognizes_custom_names_and_rejects_unrelated_urls ... ok
+test packages::tests::a_reviewed_debian_package_is_found_under_its_own_name ... ok
+test packages::tests::a_source_listing_the_same_version_number_with_another_revision_is_the_systems_and_never_adopted ... ok
+test packages::tests::a_user_flatpak_beats_a_system_one_under_any_id ... ok
+test packages::tests::a_version_a_source_offers_is_the_systems_and_is_left_alone ... ok
+test packages::tests::an_ownership_search_names_only_a_line_that_owns_the_path ... ok
+test packages::tests::candidate_names_cover_bundle_ids_for_deb_rpm_and_pacman ... ok
+test packages::tests::dpkgs_version_line_loses_its_line_end_and_sources_are_described_where_they_are ... ok
+test packages::tests::finds_aur_packages_in_every_flavour ... ok
+test packages::tests::madison_lines_are_read_with_their_epoch_and_without_apts_padding ... ok
+test packages::tests::parses_flatpak_list_with_origin_and_spots_flatpark ... ok
+test packages::tests::prefers_managers_in_order_and_reads_revisions ... ok
+test packages::tests::reads_each_package_managers_listing ... ok
+test packages::tests::solidcraft_flatpak_is_found_under_its_older_ids_current_first ... ok
+test packages::tests::the_launchers_record_comes_before_what_apt_offers ... ok
+test packages::tests::with_good_lists_a_package_no_source_knows_is_taken_and_one_with_other_versions_is_not ... ok
+test packages::tests::without_apt_lists_the_origin_is_unknown_and_never_the_systems ... ok
+test paths::tests::an_os_alias_above_the_launcher_folder_is_resolved_but_one_inside_it_is_kept ... ok
+test paths::tests::atomic_write_does_not_follow_a_temporary_file_symlink ... ok
+test paths::tests::atomic_write_does_not_overwrite_an_unrelated_temporary_file ... ok
+test paths::tests::atomic_write_replaces_a_complete_file_and_cleans_up_on_failure ... ok
+test paths::tests::nightly_paths_do_not_alias_stable_records_downloads_or_apps ... ok
+test paths::tests::resolving_leaves_missing_relative_and_dangling_paths_alone ... ok
+test pins::tests::a_damaged_file_is_replaced_by_the_launchers_choices ... ok
+test pins::tests::an_entry_from_a_newer_launcher_is_kept ... ok
+test pins::tests::going_back_to_stable_removes_the_entry ... ok
+test pins::tests::the_file_follows_the_launchers_choices ... ok
+test pins::tests::the_folder_exists_before_any_choice_is_saved ... ok
+test process::discord_tests::discord_url_gives_app_or_web_url ... ok
+test process::discord_tests::linux_candidates_include_flatpak_and_system_paths ... ok
+test process::discord_tests::macos_candidates_include_standard_apps ... ok
+test process::env_tests::each_variable_becomes_one_env_argument_with_its_value_intact ... ok
+test process::explorer_tests::explorer_select_quotes_only_the_path ... ok
+test process::explorer_tests::explorer_select_uses_backslashes ... ok
+test process::explorer_tests::explorer_select_without_spaces ... ok
+test backend::tests::a_failing_api_is_retried_quickly_only_during_the_first_load ... ok
+test process::inherited_pipe_tests::pipe_holder ... ignored, self-spawned subprocess fixture
+test process::inherited_pipe_tests::pipe_parent ... ignored, self-spawned subprocess fixture
+test process::inherited_pipe_tests::exited_helper_does_not_wait_past_deadline_for_inherited_pipes ... ok
+test process::run_tests::a_failing_helper_reports_its_own_error ... ok
+test process::run_tests::a_silent_failure_and_a_success ... ok
+test process::run_tests::a_helper_that_keeps_writing_still_times_out ... ok
+test process::run_tests::run_with_output_keeps_both_streams_when_a_helper_exits_nonzero ... ok
+test process::run_tests::successful_helpers_can_write_past_the_stderr_capture_limit ... ok
+test process::run_tests::a_timeout_is_told_apart_from_a_helper_that_cannot_start ... ok
+test process::run_tests::successful_helpers_can_write_past_the_stdout_capture_limit ... ok
+test process::tests::which_makes_a_relative_path_entry_absolute ... ok
+test proxy::tests::scutil_falls_back_to_http_proxy ... ok
+test proxy::tests::scutil_https_proxy_with_exceptions ... ok
+test proxy::tests::scutil_without_a_proxy ... ok
+test proxy::tests::system_proxy_becomes_a_ureq_proxy_that_skips_loopback ... ok
+test proxy::tests::windows_bypass_list ... ok
+test proxy::tests::windows_per_protocol_list_prefers_https ... ok
+test proxy::tests::windows_settings_that_cannot_be_used ... ok
+test proxy::tests::windows_single_proxy_for_everything ... ok
+test queue::tests::a_cancelled_member_of_a_gather_lets_the_rest_go ... ok
+test queue::tests::a_dismissed_prompt_cancels_every_job_of_the_call ... ok
+test queue::tests::a_gate_opens_once_every_member_has_arrived_or_left ... ok
+test process::tests::running_paths_are_matched_literally ... ok
+test queue::tests::a_gathered_batch_makes_one_call_even_when_arrivals_are_staggered ... ok
+test queue::tests::a_job_arriving_mid_install_waits_then_runs ... ok
+test queue::tests::a_job_taken_into_another_jobs_call_hears_it_started ... ok
+test queue::tests::a_gather_opens_after_its_wait_is_over ... ok
+test queue::tests::a_member_that_never_arrives_does_not_hold_the_batch_back ... ok
+test queue::tests::a_waiting_job_can_be_cancelled_and_is_left_out_of_the_call ... ok
+test queue::tests::an_installer_that_dies_frees_the_queue_and_fails_its_jobs ... ok
+test queue::tests::each_job_of_a_call_hears_its_own_outcome ... ok
+test queue::tests::installers_never_run_at_the_same_time ... ok
+test queue::tests::jobs_that_wait_together_share_one_call_per_command ... ok
+test queue::tests::waiting_alone_for_the_installer_can_be_cancelled ... ok
+test queue::tests::a_job_whose_call_has_started_sees_it_through ... ok
+test screenshots::tests::a_damaged_saved_copy_is_ignored ... ok
+test screenshots::tests::a_downloaded_picture_is_saved_where_it_will_be_read_from ... ok
+test screenshots::tests::a_picture_declaring_enormous_dimensions_is_refused_and_not_saved ... ok
+test screenshots::tests::individual_catalog_slots_are_validated_and_share_the_existing_cache ... ok
+test screenshots::tests::saved_pictures_need_no_network_and_a_failure_ends_the_run ... ok
+test screenshots::catalog_media::tests::fallback_requires_matching_source_and_preserves_integrity_and_decoder_budget ... ok
+test self_update::tests::a_development_build_does_not_update_itself ... ok
+test self_update::tests::a_release_without_the_installed_format_for_this_platform_does_not_install ... ok
+test self_update::tests::an_update_downloads_the_format_the_copy_was_installed_from ... ok
+test self_update::tests::an_update_is_installable_only_when_the_release_has_its_file ... ok
+test screenshots::tests::what_is_not_a_picture_is_not_kept ... ok
+test self_update::tests::the_update_checks_links_against_the_repo_the_release_came_from ... ok
+test shift_catalog::tests::a_broken_or_foreign_signature_keeps_the_saved_copy_then_the_bundled_list ... ok
+test self_update::tests::installs_from_looks_for_the_format_the_update_downloads ... ok
+test shift_catalog::tests::a_file_that_arrives_after_the_wait_is_saved_for_the_next_start ... ok
+test shift_catalog::tests::a_newer_valid_file_wins_and_is_saved_for_the_next_run ... ok
+test shift_catalog::tests::a_slower_run_does_not_overwrite_a_newer_saved_copy ... ok
+test shift_catalog::tests::a_stalled_network_costs_at_most_the_budget ... ok
+test shift_catalog::tests::a_tampered_or_oversized_saved_copy_is_ignored ... ok
+test shift_catalog::tests::a_v2_file_brings_its_cards_and_is_saved_under_its_own_name ... ok
+test shift_catalog::tests::nothing_goes_back_in_time_not_even_below_the_bundled_list ... ok
+test shift_catalog::tests::the_release_download_is_pinned_bounded_and_follows_one_redirect_to_the_cdn_only ... ok
+test shift_catalog::tests::two_starts_together_do_not_write_over_each_other_and_a_stale_lock_is_taken_over ... ok
+test shift_catalog::tests::without_a_configured_key_nothing_is_downloaded ... ok
+test single_instance::tests::a_fragmented_greeting_waits_for_the_complete_message ... ok
+test single_instance::tests::a_fresh_secret_is_a_distinct_nonempty_hex_string ... ok
+test single_instance::tests::a_newer_start_replaces_an_older_running_launcher ... ok
+test shift_catalog::tests::a_late_file_is_held_to_the_same_rules ... ok
+test single_instance::tests::a_peer_that_keeps_sending_cannot_extend_the_greeting_deadline ... ok
+test single_instance::tests::a_running_launcher_from_before_the_handshake_is_recognised ... ok
+test single_instance::tests::a_same_version_start_is_challenged_and_cannot_replace ... ok
+test single_instance::tests::a_replace_requires_the_same_users_token ... ok
+test single_instance::tests::a_tokenless_retry_replaces_a_running_launcher_from_before_the_token_handshake ... ok
+test single_instance::tests::an_older_greeting_without_a_write_shutdown_still_gets_an_answer ... ok
+test single_instance::tests::an_unproven_running_answer_does_not_make_a_start_exit ... ok
+test single_instance::tests::replaying_an_old_auth_response_is_rejected ... ok
+test single_instance::tests::rogue_server_failing_proof_receives_no_client_credentials ... ok
+test single_instance::tests::the_port_holder_is_proven_again_before_stepping_aside ... ok
+test single_instance::tests::the_probe_proves_a_running_launcher_that_only_challenges_newer_starts ... ok
+test single_instance::tests::the_same_or_an_older_start_shows_the_running_launcher ... ok
+test single_instance::tests::token_is_never_transmitted_over_the_wire ... ok
+test single_instance::tests::verdict_reads_defensively ... ok
+test single_instance::tests::wsl_kernels_are_recognised ... ok
+test single_instance::tests::wsl_launchers_keep_off_the_windows_launchers_port ... ok
+test source::blender::tests::archive_series_are_canonical_and_sorted_as_numbers ... ok
+test source::blender::tests::archive_versions_require_the_stable_arm64_name_in_the_listed_series ... ok
+test source::element::tests::official_index_sorts_stable_versions_and_limits_downloads_to_reviewed_packages ... ok
+test source::firefox::tests::stable_firefox_resolves_only_a_unique_english_macos_digest ... ok
+test source::gimp::tests::stable_index_limits_assets_to_reviewed_digests_and_exact_arm64_names ... ok
+test source::inkscape::tests::stable_redirect_reads_only_canonical_same_origin_release_links ... ok
+test source::iterm2::tests::modern_feed_uses_only_canonical_versions_and_reviewed_bytes ... ok
+test source::itsycal::tests::selects_current_version_for_the_os_and_only_offers_reviewed_packages ... ok
+test source::kdenlive::tests::feed_accepts_only_kde_stable_calendar_versions_and_known_assets ... ok
+test source::krita::tests::official_page_accepts_same_mac_link_twice_and_rejects_ambiguous_sources ... ok
+test source::libreoffice::tests::metalink_requires_one_file_and_its_sha256 ... ok
+test source::libreoffice::tests::stable_index_accepts_only_relative_canonical_tags ... ok
+test source::signal::tests::stable_feed_names_current_dmg_and_cannot_enable_unreviewed_downloads ... ok
+test source::tests::a_budget_refusal_isnt_reported_as_githubs_limit ... ok
+test source::tests::a_budget_wait_is_rounded_up_to_a_whole_minute ... ok
+test source::tests::a_failed_lookup_is_not_retried_under_the_former_name ... ok
+test source::tests::a_feed_repo_rename_keeps_photocraft_nightlies_out_of_the_ordinary_lookup_and_cache ... ok
+test single_instance::tests::a_start_from_before_the_handshake_still_shows_the_window ... ok
+test source::tests::a_github_rate_limit_isnt_reported_as_a_budget_hold ... ok
+test source::tests::a_first_page_of_separate_channel_nightlies_does_not_hide_the_newest_beta ... ok
+test source::tests::a_github_source_budget_refusal_isnt_reported_as_githubs_limit ... ok
+test source::tests::a_multi_page_answer_is_revalidated_when_only_a_later_page_changes ... ok
+test source::tests::a_nightly_only_first_page_still_reaches_the_ordinary_release_for_any_app ... ok
+test source::tests::a_refusal_waits_for_the_reset_github_names ... ok
+test source::tests::a_release_saved_before_its_archive_receipt_gets_the_digest_back ... ok
+test source::tests::a_pinned_version_and_a_recent_version_list_are_answered_without_github ... ok
+test source::tests::a_reset_past_the_quota_window_cannot_stop_the_api_for_good ... ok
+test source::tests::a_spent_budget_is_reported_without_stopping_more_urgent_requests ... ok
+test source::tests::a_release_saved_under_the_former_name_still_stands_in ... ok
+test source::tests::an_api_answer_ends_the_lookup ... ok
+test source::tests::an_api_that_cannot_be_reached_still_reaches_the_release_pages ... ok
+test source::tests::an_app_with_a_former_repo_is_found_under_either_name ... ok
+test source::tests::a_stable_save_keeps_the_saved_prerelease_answer ... ok
+test source::tests::an_exhausted_quota_takes_the_same_route ... ok
+test source::tests::an_exhausted_bounded_search_is_incomplete_and_never_cached_as_no_release ... ok
+test source::tests::ente_auth_stable_discovery_excludes_other_products_and_unreviewed_packages ... ok
+test source::tests::crowded_separate_channel_version_lists_still_reach_ordinary_versions ... ok
+test source::tests::magpie_release_pages_complete_the_mac_package_from_sha256sums_and_its_length ... ok
+test source::tests::only_github_coms_own_answer_is_read_as_no_release_yet ... ok
+test source::tests::github_com_is_not_probed_again_for_every_app_once_it_is_silent ... ok
+test source::tests::opencode_stable_uses_release_list_for_desktop_v2 ... ok
+test source::tests::shared_selection_saved_first_party_nightly_never_replays_offline_or_rate_limited ... ok
+test source::tests::shared_selection_legacy_nightly_cache_and_etag_replay_never_offer_a_nightly_on_the_ordinary_track ... ok
+test source::tests::shared_selection_stale_nightly_etag_cannot_keep_shadowing_a_beta ... ok
+test source::tests::third_party_lookups_offer_no_nightly_and_stop_one_page_past_them ... ok
+test source::tests::when_neither_route_answers_the_saved_answer_stands_in ... ok
+test source::tests::with_nothing_saved_the_api_reason_is_what_the_user_is_told ... ok
+test source::tests::with_prereleases_on_the_release_pages_cannot_answer ... ok
+test source::videolan::tests::stable_directory_requires_an_exact_arm64_dmg ... ok
+test source::tests::termix_release_pages_require_the_stable_desktop_checksum_and_package_size ... ok
+test install::tests::macos_checks::an_unsigned_update_leaves_the_installed_copy_alone ... ok
+test install::tests::macos_checks::an_unrelated_bundle_at_the_selected_destination_is_preserved ... ok
+test install::tests::macos_checks::custom_bundles_are_detected_and_updates_stay_in_their_actual_location ... ok
+test install::tests::macos_checks::temporary_profile_install_launch_update_remove_cycle ... ok
+test install::tests::macos_checks::the_bundle_must_be_the_releases_version ... ok
+test install::tests::macos_checks::scoped_mcp_egui_approval_executes_native_fixture_lifecycle ... ok
+
+test result: ok. 683 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 50.27s
+
+RUN ['python3', '-m', 'unittest', 'tools.tests.test_catalogo_remoto', 'tools.tests.test_funzioni_catalogo', 'tools.tests.test_release_notes']
+..................sssssssssssssssssss.....migra riscrive `functions` di tutte le schede e funzioni.json da zero: il catalogo li ha già. Per portare evidenze nuove usa `assorbi`; se vuoi davvero ripartire dai vecchi file, aggiungi --force.
+migra riscrive `functions` di tutte le schede e funzioni.json da zero: il catalogo li ha già. Per portare evidenze nuove usa `assorbi`; se vuoi davvero ripartire dai vecchi file, aggiungi --force.
+....non coincidono col catalogo: trova-app.json - esegui: python3 tools/funzioni_catalogo.py genera
+.schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+evidenze portate nelle schede: 2
+  paint/beta
+  paint/delta
+evidenze portate nelle schede: 0
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+i tre file coincidono col catalogo
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+scritti shifter.json, kit-di-lavoro.json, trova-app.json
+i tre file coincidono col catalogo
+.
+----------------------------------------------------------------------
+Ran 48 tests in 0.338s
+
+OK (skipped=19)
+RUN ['python3', '-m', 'unittest', 'discover', '-s', 'docs/verification/mac-ssh-keychain-280', '-p', 'test_*.py']
+...PASS private default/search list; personal preferences unchanged
+PASS personal default/search preferences unchanged at exit
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpsc_10fl3/ContextStoreAgent.plist
+...........CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpchgby195/login/Library/Preferences/org.example.empty.plist
+.......BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpchgby195/login/Library/Preferences/org.example.empty.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpchgby195/private/.outside-backup/Library/Preferences/org.example.empty.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+NOTICE new domain absent from defaults cache: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpchgby195/login/Library/Preferences/org.example.empty.plist
+REMOVED exact new path: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpchgby195/login/Library/Preferences/org.example.empty.plist
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpy5b05q5y/login/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpy5b05q5y/login/Library/Preferences/TokenBucketRateLimiter.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpy5b05q5y/login/Library/Preferences/diagnostics_agent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpy5b05q5y/login/Library/Preferences/familycircled.plist
+..NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpy5b05q5y/login/Library/Preferences/knowledge-agent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpy5b05q5y/login/Library/Preferences/loginwindow.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpy5b05q5y/login/Library/Preferences/mbuseragent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpy5b05q5y/login/Library/Preferences/sharedfilelistd.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpy5b05q5y/login/Library/Preferences/siriknowledged.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpy5b05q5y/login/Library/Preferences/systemgroup.com.apple.synthetic.plist
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpqb2qzmp4/login/Library/Preferences/org.example.new.plist
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpkwh42pnr/login/Library/Preferences/org.example.new.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpkwh42pnr/login/Library/Preferences/org.example.new.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpkwh42pnr/private/.outside-backup/Library/Preferences/org.example.new.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+....CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpek4ncd1w/login/Library/Preferences/org.example.new.plist
+.BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpek4ncd1w/login/Library/Preferences/org.example.new.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpek4ncd1w/private/.outside-backup/Library/Preferences/org.example.new.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp6fwfcxv4/login/Library/Preferences/ByHost/org.example.old.12345678-1234-1234-1234-123456789abc.plist
+...CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp3cb7orxv/login/Library/Application Support/new-app
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp3cb7orxv/login/Library/Application Support/new-app -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp3cb7orxv/private/.outside-backup/Library/Application Support/new-app
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+REMOVED exact new path: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp3cb7orxv/login/Library/Application Support/new-app
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpmnco3gwh/login/Library/Preferences/NSGlobalDomain.plist
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmphf38vj9i/login/Library/Caches/new-mount
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp64e93j9s/login/Library/Preferences/org.example.new.plist
+...CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpwf4id9ky/login/Library/Preferences/com.apple.new.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpwf4id9ky/login/Library/Preferences/com.apple.new.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpwf4id9ky/private/.outside-backup/Library/Preferences/com.apple.new.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+REMOVED exact new path: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpwf4id9ky/login/Library/Preferences/com.apple.new.plist
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpyu4bpwau/login/Library/Preferences/org.example.a.plist
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpyu4bpwau/login/Library/Preferences/org.example.b.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpyu4bpwau/login/Library/Preferences/org.example.a.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpyu4bpwau/private/.outside-backup/Library/Preferences/org.example.a.plist
+..RUN ['python3', 'docs/verification/cicli-mac-026/parte-4/test_static_air.py']
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.345s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK
+RUN ['node', '--test', 'tools/tests/test_numeri.mjs']
+TAP version 13
+# Subtest: the formatter writes every count the English catalog shows as the catalog does
+ok 1 - the formatter writes every count the English catalog shows as the catalog does
+  ---
+  duration_ms: 85.002334
+  type: 'test'
+  ...
+# Subtest: the same count changes only its decimal separator between Italian and English
+ok 2 - the same count changes only its decimal separator between Italian and English
+  ---
+  duration_ms: 0.920583
+  type: 'test'
+  ...
+# Subtest: counts at the edges of a unit are written in the next unit up, never as 1000.0k
+ok 3 - counts at the edges of a unit are written in the next unit up, never as 1000.0k
+  ---
+  duration_ms: 0.946333
+  type: 'test'
+  ...
+# Subtest: a missing or broken count is written as nothing, not NaN
+ok 4 - a missing or broken count is written as nothing, not NaN
+  ---
+  duration_ms: 0.402125
+  type: 'test'
+  ...
+# Subtest: Italian author names lose their English "contributors"; other names stay as they are
+ok 5 - Italian author names lose their English "contributors"; other names stay as they are
+  ---
+  duration_ms: 0.508042
+  type: 'test'
+  ...
+# Subtest: the catalog links are rewritten in the active language and keep their meaning
+ok 6 - the catalog links are rewritten in the active language and keep their meaning
+  ---
+  duration_ms: 0.701541
+  type: 'test'
+  ...
+# Subtest: on load the page and every app detail template are rewritten
+ok 7 - on load the page and every app detail template are rewritten
+  ---
+  duration_ms: 0.468084
+  type: 'test'
+  ...
+# Subtest: the footer line writes the system by its name and one app in the singular
+ok 8 - the footer line writes the system by its name and one app in the singular
+  ---
+  duration_ms: 6.969542
+  type: 'test'
+  ...
+# Subtest: the footer line names the date, the count for this system, the source and the reason a newer list was not used
+ok 9 - the footer line names the date, the count for this system, the source and the reason a newer list was not used
+  ---
+  duration_ms: 0.7575
+  type: 'test'
+  ...
+# Subtest: a failed update check says so, with its reason, in both languages; a check that found nothing reads differently (\#91)
+ok 10 - a failed update check says so, with its reason, in both languages; a check that found nothing reads differently (\#91)
+  ---
+  duration_ms: 1.810334
+  type: 'test'
+  ...
+# Subtest: the footer line says how many cards of the signed file are new, updated, not used and not drawn (\#81)
+ok 11 - the footer line says how many cards of the signed file are new, updated, not used and not drawn (\#81)
+  ---
+  duration_ms: 0.502125
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 141.707709
+RUN ['python3', 'tools/catalogo_remoto.py', 'build', '--out', '.prova/parte-4/catalog-generated']
+edizione 25 del 2026-12-08 scritta in .prova/parte-4/catalog-generated
+RUN ['python3', 'tools/catalogo_remoto.py', 'check', '--release']
+RUN ['python3', 'tools/funzioni_catalogo.py', 'genera']
+scritti shifter.json, kit-di-lavoro.json, trova-app.json
+RUN ['python3', 'tools/funzioni_catalogo.py', 'verifica']
+i tre file coincidono col catalogo
+ALL TARGETED CHECKS PASS

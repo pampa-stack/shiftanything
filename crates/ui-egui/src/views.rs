@@ -140,7 +140,7 @@ fn update_split<'a>(ui: &Ui, place: Place, main_w: f32, open: &'a str, update: &
 fn out_of_reach_tip(newer: Option<String>, no_package: bool) -> Option<String> {
     let why = if no_package {
         // An older release stands in for it (#105).
-        tl!("{latest} has no verified package for this system yet.")
+        tl!("{latest} has no package for this system yet.")
     } else {
         tl!("{latest} is out, but ArtCraft Launcher can't install it over this copy.")
     };
@@ -470,10 +470,16 @@ impl LauncherUi {
         // The icons on the right keep their size; the status on the left gets what is left and
         // is cut short with "…", never drawn under them.
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            // The official Promptica mark ships in a light and a dark ink; the
+            // appearance token picks which one stays readable (no hand colors).
             ui.add(
-                egui::Image::new(egui::include_image!("../../../assets/shiftanything/promptica.png"))
-                    .fit_to_exact_size(vec2(icon, icon))
-                    .alt_text("Promptica"),
+                egui::Image::new(if t.dark {
+                    egui::include_image!("../../../assets/shiftanything/promptica-scuro.png")
+                } else {
+                    egui::include_image!("../../../assets/shiftanything/promptica.png")
+                })
+                .fit_to_exact_size(vec2(icon, icon))
+                .alt_text("Promptica"),
             );
             ui.hyperlink_to("Powered by Promptica", "https://promptica.it/");
             widgets::promptica_social_icons(ui, icon);
@@ -1333,7 +1339,18 @@ impl LauncherUi {
                 }
             }
             Primary::Open => {
-                if widgets::button_in_slot(ui, tl!("Open"), Kind::Secondary, main_w).clicked() {
+                // A program without a window says so on the button and in its hover text: nothing will appear on screen.
+                let service = artcraft_launcher_core::archivi_linux::service_of(entry.app.id, entry.app.repo);
+                let label = if service.is_some() { tl!("Start without a window") } else { tl!("Open") };
+                let resp = widgets::button_in_slot(ui, label, Kind::Secondary, main_w);
+                let resp = match service {
+                    Some(service) => resp.on_hover_text(fmt(
+                        tl!("Runs without a window, only on this computer ({address}), and stops when you close the launcher."),
+                        &[("address", &format!("127.0.0.1:{}", service.port))],
+                    )),
+                    None => resp,
+                };
+                if resp.clicked() {
                     self.launch_app(id);
                 }
             }
@@ -1524,7 +1541,8 @@ impl LauncherUi {
     /// reinstall (where an install would go ahead), and uninstall (which asks first).
     fn menu_installed(&mut self, ui: &mut Ui, entry: &AppEntry, status: &AppStatus, reveal: &'static str) {
         let id = entry.app.id;
-        if ui.button(tl!("Open")).clicked() {
+        let windowless = artcraft_launcher_core::archivi_linux::service_of(entry.app.id, entry.app.repo).is_some();
+        if ui.button(if windowless { tl!("Start without a window") } else { tl!("Open") }).clicked() {
             self.launch_app(id);
             ui.close();
         }

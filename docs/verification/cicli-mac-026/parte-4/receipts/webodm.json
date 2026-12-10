@@ -1,0 +1,47 @@
+{
+  "id": "webodm",
+  "attempts": [
+    {
+      "id": "webodm",
+      "tag": "v3.3.0-manager",
+      "source": "https://webodm.org/download/",
+      "url": "https://github.com/WebODM/WebODM/releases/download/v3.3.0/WebODM_Manager.dmg",
+      "at": "2026-12-08T02:24:19+0100",
+      "checks": {
+        "bundles": [
+          "WebODM Manager.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "WebODM Manager.app",
+            "identity": {
+              "CFBundleIdentifier": "com.masseranolabs.WebODM-Manager",
+              "CFBundleShortVersionString": "1.5.1",
+              "CFBundleVersion": "1",
+              "CFBundleExecutable": "WebODM Manager"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=com.masseranolabs.WebODM-Manager",
+              "TeamIdentifier=A43476BK95"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Piero Toffanin (A43476BK95)"
+            ],
+            "permissions": "PERMISSION none",
+            "qt_frameworks": [],
+            "preferences_imports": [],
+            "preferences_imports_unreadable": []
+          }
+        ]
+      },
+      "bytes": 3854162,
+      "sha256": "a6ee268bbd14a243e0801c73e199722e48d966a5cf12b3f2a7aa9c5ed10671b7",
+      "stop": "",
+      "static_pass": true,
+      "filter_version": "V3"
+    }
+  ]
+}

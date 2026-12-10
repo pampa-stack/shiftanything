@@ -102,23 +102,23 @@ test('on load the page and every app detail template are rewritten', () => {
 test('the footer line writes the system by its name and one app in the singular', () => {
   const {catalogLine} = load('en');
   const info = {source: 'bundled', sequence: 1, date: '2026-11-29', platform_count: 1, needs_update: 0, age_days: 0, stale: false, reason: 'isolated_profile'};
-  assert.equal(catalogLine(info, 'MacOs', 'en'), 'Verified list of 29 Nov 2026 · 1 app for macOS · built into the app (verification profile: no download)');
+  assert.equal(catalogLine(info, 'MacOs', 'en'), 'App list of 29 Nov 2026 · 1 app for macOS · built into the app (verification profile: no download)');
   assert.equal(load('it').catalogLine({...info, reason: 'no_storage'}, 'Windows', 'it'),
-    'Elenco verificato del 29 nov 2026 · 1 app per Windows · incorporato nell’app (cartella dati non disponibile)');
+    'Elenco app del 29 nov 2026 · 1 app per Windows · incorporato nell’app (cartella dati non disponibile)');
 });
 
 test('the footer line names the date, the count for this system, the source and the reason a newer list was not used', () => {
   const {catalogLine} = load('en');
   const base = {source: 'remote', sequence: 4, date: '2026-12-04', platform_count: 282, needs_update: 0, age_days: 3, stale: false, reason: null};
-  assert.equal(catalogLine(base, 'Linux', 'en'), 'Verified list of 4 Dec 2026 · 282 apps for Linux · downloaded now');
+  assert.equal(catalogLine(base, 'Linux', 'en'), 'App list of 4 Dec 2026 · 282 apps for Linux · downloaded now');
   assert.equal(catalogLine({...base, source: 'bundled', reason: 'bad_signature'}, 'Linux', 'en'),
-    'Verified list of 4 Dec 2026 · 282 apps for Linux · built into the app (online file signature is not valid)');
+    'App list of 4 Dec 2026 · 282 apps for Linux · built into the app (online file signature is not valid)');
   assert.equal(catalogLine({...base, source: 'cache', reason: 'network', needs_update: 2, stale: true, age_days: 41}, 'macOS', 'it'),
-    'Elenco verificato del 4 dic 2026 · 282 app per macOS · 2 richiedono una nuova versione · copia salvata (rete non raggiungibile) · vecchio di 41 giorni');
+    'Elenco app del 4 dic 2026 · 282 app per macOS · 2 richiedono una nuova versione · copia salvata (rete non raggiungibile) · vecchio di 41 giorni');
   // The reason is only for a list that was not the newest online one; a downloaded list never shows one.
   assert.ok(!catalogLine({...base, reason: 'older'}, 'Linux', 'en').includes('older'));
   for (const broken of [undefined, null, {}, {...base, source: 'unknown'}, {...base, date: undefined}]) assert.equal(catalogLine(broken, 'Linux', 'en'), '');
-  assert.equal(catalogLine({...base, platform_count: null}, 'Linux', 'en'), 'Verified list of 4 Dec 2026 · downloaded now');
+  assert.equal(catalogLine({...base, platform_count: null}, 'Linux', 'en'), 'App list of 4 Dec 2026 · downloaded now');
 });
 
 test('a failed update check says so, with its reason, in both languages; a check that found nothing reads differently (#91)', () => {
@@ -132,6 +132,9 @@ test('a failed update check says so, with its reason, in both languages; a check
   assert.equal(it(failed('network'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · rete non raggiungibile');
   assert.equal(it(failed('server'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · risposta di GitHub non valida');
   assert.equal(it(failed('release'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · pacchetto non valido');
+  // #497: a copy that cannot update itself (no update file for its key, or a signature it does not trust) says so in the footer too.
+  assert.equal(en(failed('manual'), 'en', 'UTC').text, 'Update check failed · this version cannot update itself');
+  assert.equal(it(failed('manual'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · questa versione non si aggiorna da sola');
   // A reason the page does not know, or none, leaves the failure without a reason: never a raw code.
   for (const reason of ['other', 'unknown_code', undefined, '__proto__', 'constructor']) {
     assert.equal(en(failed(reason), 'en', 'UTC').text, 'Update check failed');
@@ -160,9 +163,9 @@ test('the footer line says how many cards of the signed file are new, updated, n
   const base = {source: 'remote', sequence: 4, date: '2026-12-04', platform_count: 282, needs_update: 0, age_days: 3, stale: false, reason: null};
   const cards = {new: 2, changed: 1, discarded_total: 1, discarded: [], applied: true};
   assert.equal(catalogLine({...base, cards}, 'Linux', 'en', 1),
-    'Verified list of 4 Dec 2026 · 282 apps for Linux · downloaded now · 2 new cards · 1 card updated · 1 card not used · 1 not drawn');
+    'App list of 4 Dec 2026 · 282 apps for Linux · downloaded now · 2 new cards · 1 card updated · 1 card not used · 1 not drawn');
   assert.equal(catalogLine({...base, cards}, 'Linux', 'it'),
-    'Elenco verificato del 4 dic 2026 · 282 app per Linux · scaricato ora · 2 schede nuove · 1 scheda aggiornata · 1 scheda scartata');
-  assert.equal(catalogLine({...base, cards: {new: 0, changed: 0, discarded_total: 0}}, 'Linux', 'en'), 'Verified list of 4 Dec 2026 · 282 apps for Linux · downloaded now');
-  assert.equal(catalogLine(base, 'Linux', 'en'), 'Verified list of 4 Dec 2026 · 282 apps for Linux · downloaded now', 'an older shape of the info still reads');
+    'Elenco app del 4 dic 2026 · 282 app per Linux · scaricato ora · 2 schede nuove · 1 scheda aggiornata · 1 scheda scartata');
+  assert.equal(catalogLine({...base, cards: {new: 0, changed: 0, discarded_total: 0}}, 'Linux', 'en'), 'App list of 4 Dec 2026 · 282 apps for Linux · downloaded now');
+  assert.equal(catalogLine(base, 'Linux', 'en'), 'App list of 4 Dec 2026 · 282 apps for Linux · downloaded now', 'an older shape of the info still reads');
 });

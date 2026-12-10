@@ -1,0 +1,36 @@
+{
+  "id": "sonobus",
+  "attempts": [
+    {
+      "id": "sonobus",
+      "tag": "1.7.2",
+      "url": "https://github.com/sonosaurus/sonobus/releases/download/1.7.2/sonobus-1.7.2-mac.dmg",
+      "source": "https://github.com/sonosaurus/sonobus/releases/tag/1.7.2",
+      "at": "2026-12-08T01:15:56+0100",
+      "checks": {
+        "bundles": [],
+        "archive_entries": [
+          ".DS_Store",
+          ".DropDMGBackground",
+          ".DropDMGBackground/background.tiff",
+          ".fseventsd",
+          ".fseventsd/636573386a9576ee",
+          ".fseventsd/636573386a9576ef",
+          ".fseventsd/636573386a9576f0",
+          ".fseventsd/636573386a9576f1",
+          ".fseventsd/636573386a95781b",
+          ".fseventsd/636573386a95781c",
+          ".fseventsd/636573386a957852",
+          ".fseventsd/636573386a957853",
+          ".fseventsd/fseventsd-uuid",
+          "README_MAC.txt",
+          "SonoBus Installer.pkg"
+        ]
+      },
+      "bytes": 140693153,
+      "sha256": "4ba6eff849973238f45e0a3538b90c9a2d64c0b001d62882d0d337f46e0ddaa9",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V2"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "jami",
+  "attempts": [
+    {
+      "id": "jami",
+      "url": "https://dl.jami.net/mac_osx/jami.dmg",
+      "source": "https://jami.net/download-jami-macos/",
+      "tag": "official-download-page",
+      "at": "2026-12-08T01:50:13+0100",
+      "checks": {
+        "bundles": [
+          "Jami.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Jami.app",
+            "identity": {
+              "CFBundleIdentifier": "cx.ring",
+              "CFBundleShortVersionString": "2.43",
+              "CFBundleVersion": "2026111021",
+              "CFBundleExecutable": "Jami"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=cx.ring",
+              "TeamIdentifier=MSHYCBXK85"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Savoir-Faire Linux Inc (MSHYCBXK85)"
+            ],
+            "permissions": "PERMISSION NSAppleEventsUsageDescription NSCameraUsageDescription NSLocationUsageDescription NSMicrophoneUsageDescription com.apple.security.app-sandbox com.apple.security.device.audio-input com.apple.security.device.camera com.apple.security.device.microphone com.apple.security.personal-information."
+          }
+        ]
+      },
+      "bytes": 388519180,
+      "sha256": "b942d7318c1638a445a96b0d22753d1dd4aeab8c5b6fdf1092c8efce1a0dbcce",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 use super::audit::{Audit, Entry};
 use super::keys::{Granted, Keys, Permission};
 use artcraft_launcher_core::ai_install::{AiRequest, AiTool, InstallScope};
-use artcraft_launcher_core::automation::{Operation, Request, Snapshot};
+use artcraft_launcher_core::automation::{LauncherUpdate, Operation, Request, Snapshot};
 use artcraft_launcher_native::automation::{self, QueueError};
 use http_body_util::{BodyExt, Full, Limited};
 use hyper::body::{Bytes, Incoming};
@@ -23,12 +23,29 @@ const MAX_CONNECTIONS: usize = 32;
 const BODY_TIMEOUT: Duration = Duration::from_secs(10);
 const CONNECTION_TIMEOUT: Duration = Duration::from_secs(60);
 
-/// Everything a request may touch: keys, the action log, the launcher bridge folder and AI roots.
+/// The launcher's own update, driven the way the window drives it. An implementation takes no version, address or file from
+/// the caller: it runs the same signed check and the same signed install the window's buttons run, and returns the state as it
+/// is right after the call (the work goes on in the background).
+pub trait UpdateControl: Send + Sync {
+    fn state(&self) -> Result<LauncherUpdate, String>;
+    fn check(&self) -> Result<Step, String>;
+    fn install(&self) -> Result<Step, String>;
+}
+
+/// The state right after a step, and whether that very step started the work. A check or download already under way, a restart
+/// waiting and a refusal are `started: false`: they must not be told as «started».
+pub struct Step {
+    pub update: LauncherUpdate,
+    pub started: bool,
+}
+
+/// Everything a request may touch: keys, the action log, the launcher bridge folder, AI roots and the launcher's own update.
 pub struct Context {
     pub keys: Arc<Keys>,
     pub audit: Arc<Audit>,
     pub bridge: PathBuf,
     pub ai_roots: Result<artcraft_launcher_native::ai_automation::AiAutomationRoots, String>,
+    updates: Option<Arc<dyn UpdateControl>>,
     issued: Mutex<BTreeSet<String>>,
 }
 
@@ -38,8 +55,9 @@ impl Context {
         audit: Arc<Audit>,
         bridge: PathBuf,
         ai_roots: Result<artcraft_launcher_native::ai_automation::AiAutomationRoots, String>,
+        updates: Option<Arc<dyn UpdateControl>>,
     ) -> Self {
-        Self { keys, audit, bridge, ai_roots, issued: Mutex::default() }
+        Self { keys, audit, bridge, ai_roots, updates, issued: Mutex::default() }
     }
 }
 
@@ -221,9 +239,35 @@ fn route(context: &Context, granted: &Granted, method: &Method, uri: &hyper::Uri
             status(context, id)
         }),
         (&Method::POST, ["v1", "requests"]) => queue(context, granted, headers, body),
+        (&Method::GET, ["v1", "launcher-update"]) => read(&|| match context.updates.as_deref() {
+            None => Reply::error(StatusCode::SERVICE_UNAVAILABLE, "launcher_update_unavailable"),
+            Some(control) => match control.state() {
+                Ok(update) => Reply::ok(StatusCode::OK, json!({"launcher_update": update})),
+                Err(error) => Reply::detail(StatusCode::INTERNAL_SERVER_ERROR, "internal_error", error),
+            },
+        }),
+        (&Method::POST, ["v1", "launcher-update", step @ ("check" | "install")]) => {
+            // Its own permission: `update` (the apps) says nothing about replacing and restarting the launcher.
+            if !granted.permissions.contains(&Permission::LauncherUpdate) {
+                return Reply::detail(StatusCode::FORBIDDEN, "permission_missing", "launcher_update");
+            }
+            // Nothing from the caller reaches the update: no version, address or file.
+            if !body.is_empty() {
+                return Reply::error(StatusCode::BAD_REQUEST, "invalid_body");
+            }
+            launcher_update(context, &|control| if *step == "check" { control.check() } else { control.install() })
+        }
         (
             _,
-            ["v1", "catalog"] | ["v1", "apps", _] | ["v1", "inventory"] | ["v1", "ai"] | ["v1", "ai", _] | ["v1", "requests"] | ["v1", "requests", _],
+            ["v1", "catalog"]
+            | ["v1", "apps", _]
+            | ["v1", "inventory"]
+            | ["v1", "ai"]
+            | ["v1", "ai", _]
+            | ["v1", "requests"]
+            | ["v1", "requests", _]
+            | ["v1", "launcher-update"]
+            | ["v1", "launcher-update", "check" | "install"],
         ) => Reply::error(StatusCode::METHOD_NOT_ALLOWED, "method_not_allowed"),
         _ => Reply::error(StatusCode::NOT_FOUND, "not_found"),
     }
@@ -264,6 +308,30 @@ fn inventory(context: &Context) -> Reply {
     let mut body = serde_json::to_value(snapshot).unwrap_or_default();
     body["stale"] = json!(stale);
     Reply::ok(StatusCode::OK, body)
+}
+
+/// Runs one step of the launcher's own update and tells what happened, not what was hoped: `202` only when this very call
+/// started the work, `409` otherwise (`launcher_update_failed` with the launcher's own code, or `launcher_update_busy` when it was
+/// already under way or waiting), and `500` when the launcher could not even be asked.
+fn launcher_update(context: &Context, step: &dyn Fn(&dyn UpdateControl) -> Result<Step, String>) -> Reply {
+    let Some(control) = context.updates.as_deref() else { return Reply::error(StatusCode::SERVICE_UNAVAILABLE, "launcher_update_unavailable") };
+    let Step { update, started } = match step(control) {
+        Ok(step) => step,
+        Err(error) => return Reply::detail(StatusCode::INTERNAL_SERVER_ERROR, "internal_error", error),
+    };
+    let body = json!({"launcher_update": &update, "completed": false});
+    if started {
+        return Reply::ok(StatusCode::ACCEPTED, body);
+    }
+    let (reason, detail) = match update.status.as_str() {
+        "error" => ("launcher_update_failed", update.error.clone().unwrap_or_default()),
+        other => ("launcher_update_busy", other.to_owned()),
+    };
+    Reply {
+        status: StatusCode::CONFLICT,
+        body: json!({"launcher_update": &update, "completed": false, "error": reason, "detail": detail}),
+        ..Reply::error(StatusCode::CONFLICT, reason)
+    }
 }
 
 fn ai_inventory(context: &Context, entry_id: Option<&str>) -> Reply {
@@ -426,7 +494,48 @@ mod tests {
     use super::*;
     use std::io::{Read, Write};
 
+    /// Stands in for the launcher with its real rule: a step starts only from a state that is not busy, and then leaves `after`.
+    struct FakeUpdater {
+        current: Mutex<LauncherUpdate>,
+        after_check: (&'static str, Option<&'static str>),
+        after_install: (&'static str, Option<&'static str>),
+        calls: Mutex<Vec<&'static str>>,
+    }
+
+    impl FakeUpdater {
+        fn new(start: &str, after_check: (&'static str, Option<&'static str>), after_install: (&'static str, Option<&'static str>)) -> Arc<Self> {
+            let current = LauncherUpdate { current: "0.25.0".into(), status: start.into(), ..Default::default() };
+            Arc::new(Self { current: Mutex::new(current), after_check, after_install, calls: Mutex::default() })
+        }
+        fn step(&self, name: &'static str, (status, error): (&'static str, Option<&'static str>)) -> Result<Step, String> {
+            self.calls.lock().unwrap().push(name);
+            let mut current = self.current.lock().unwrap();
+            let busy = ["checking", "downloading", "ready", "restart_pending", "restarting"].contains(&current.status.as_str());
+            if busy {
+                return Ok(Step { update: current.clone(), started: false });
+            }
+            current.status = status.into();
+            current.error = error.map(str::to_owned);
+            Ok(Step { update: current.clone(), started: status == "checking" || status == "downloading" })
+        }
+    }
+
+    impl UpdateControl for FakeUpdater {
+        fn state(&self) -> Result<LauncherUpdate, String> {
+            Ok(self.current.lock().unwrap().clone())
+        }
+        fn check(&self) -> Result<Step, String> {
+            self.step("check", self.after_check)
+        }
+        fn install(&self) -> Result<Step, String> {
+            self.step("install", self.after_install)
+        }
+    }
+
     struct Fixture {
+        updater: Arc<FakeUpdater>,
+        updater_key: String,
+        update_key: String,
         dir: tempfile::TempDir,
         keys: Arc<Keys>,
         server: Server,
@@ -436,6 +545,10 @@ mod tests {
 
     impl Fixture {
         fn new() -> Self {
+            Self::with_updater(FakeUpdater::new("idle", ("checking", None), ("downloading", None)))
+        }
+
+        fn with_updater(updater: Arc<FakeUpdater>) -> Self {
             let dir = tempfile::tempdir().unwrap();
             let root = dir.path().canonicalize().unwrap();
             let bridge = root.join("bridge");
@@ -463,6 +576,7 @@ mod tests {
                     current: "0.22.0".into(),
                     status: "error".into(),
                     error: Some("check_failed".into()),
+                    releases_url: None,
                     available_version: None,
                     last_check: Some(artcraft_launcher_core::automation::UpdateCheck {
                         outcome: "failed".into(),
@@ -478,9 +592,13 @@ mod tests {
             let keys = Arc::new(Keys::new(api.join("keys.json"), Box::new(Arc::new(MemoryStore::default()))));
             let (_, read) = keys.create("reader", BTreeSet::from([Permission::Read])).unwrap();
             let (_, install) = keys.create("installer", BTreeSet::from([Permission::Install])).unwrap();
+            let (_, updater_key) = keys.create("updater", BTreeSet::from([Permission::LauncherUpdate])).unwrap();
+            // A key made before `launcher_update` existed: it can update apps, and must not gain the launcher.
+            let (_, update_key) = keys.create("old-updater", BTreeSet::from([Permission::Update])).unwrap();
             let audit = Arc::new(Audit::new(&api));
-            let server = Server::start(0, Arc::new(Context::new(keys.clone(), audit, bridge, Ok(ai_roots)))).unwrap();
-            Self { dir, keys, server, read, install }
+            let control: Arc<dyn UpdateControl> = updater.clone();
+            let server = Server::start(0, Arc::new(Context::new(keys.clone(), audit, bridge, Ok(ai_roots), Some(control)))).unwrap();
+            Self { updater, updater_key, update_key, dir, keys, server, read, install }
         }
 
         fn host(&self) -> String {
@@ -528,6 +646,124 @@ mod tests {
         assert_eq!(update["last_check"]["outcome"], "failed");
         assert_eq!(update["last_check"]["reason"], "network");
         assert!(update["last_check"]["at"].as_i64().unwrap() > 0);
+    }
+
+    fn json_of(response: &str) -> serde_json::Value {
+        serde_json::from_str(response.split("\r\n\r\n").nth(1).unwrap()).unwrap()
+    }
+
+    #[test]
+    fn an_agent_can_check_and_install_the_launcher_update_without_the_window() {
+        let fixture = Fixture::new();
+        let post = |key: &str, step: &str| fixture.send("POST", &format!("/v1/launcher-update/{step}"), &fixture.host(), Some(key), &[], "");
+        let (status, response) = post(&fixture.updater_key, "check");
+        assert_eq!(status, 202, "{response}");
+        let body = json_of(&response);
+        assert_eq!(body["launcher_update"]["status"], "checking");
+        // Started is not finished: the answer says so.
+        assert_eq!(body["completed"], false);
+        // While the check runs, an install is not started; once it has found the update, it is.
+        assert_eq!(post(&fixture.updater_key, "install").0, 409);
+        fixture.updater.current.lock().unwrap().status = "available".into();
+        let (status, response) = post(&fixture.updater_key, "install");
+        assert_eq!(status, 202, "{response}");
+        assert_eq!(json_of(&response)["launcher_update"]["status"], "downloading");
+        assert_eq!(*fixture.updater.calls.lock().unwrap(), ["check", "install", "install"]);
+        // The live state, for polling.
+        let (status, response) = fixture.get("/v1/launcher-update", Some(&fixture.read), &[]);
+        assert_eq!(status, 200);
+        assert_eq!(json_of(&response)["launcher_update"]["status"], "downloading");
+    }
+
+    #[test]
+    fn the_launcher_update_answers_honestly_when_nothing_started() {
+        // (state before, what a check leaves, what an install leaves, step, expected status, error, detail)
+        let cases = [
+            // No update was found before: nothing to install.
+            ("idle", ("checking", None), ("error", Some("update_unavailable")), "install", 409, "launcher_update_failed", "update_unavailable"),
+            // A build that does not take signed updates.
+            (
+                "idle",
+                ("error", Some("installation_unsupported")),
+                ("error", Some("installation_unsupported")),
+                "check",
+                409,
+                "launcher_update_failed",
+                "installation_unsupported",
+            ),
+            // Already under way or waiting: this request started nothing, so it is not a 202.
+            ("checking", ("checking", None), ("downloading", None), "check", 409, "launcher_update_busy", "checking"),
+            ("downloading", ("checking", None), ("downloading", None), "install", 409, "launcher_update_busy", "downloading"),
+            ("restart_pending", ("checking", None), ("downloading", None), "check", 409, "launcher_update_busy", "restart_pending"),
+            ("ready", ("checking", None), ("downloading", None), "install", 409, "launcher_update_busy", "ready"),
+            // From a state that is not busy, the step really starts.
+            ("idle", ("checking", None), ("downloading", None), "check", 202, "", ""),
+            ("available", ("checking", None), ("downloading", None), "install", 202, "", ""),
+        ];
+        for (start, after_check, after_install, step, expected, reason, detail) in cases {
+            let fixture = Fixture::with_updater(FakeUpdater::new(start, after_check, after_install));
+            let (status, response) =
+                fixture.send("POST", &format!("/v1/launcher-update/{step}"), &fixture.host(), Some(&fixture.updater_key), &[], "");
+            let body = json_of(&response);
+            assert_eq!(status, expected, "{start} {step}: {response}");
+            assert_eq!(body["completed"], false);
+            if expected == 409 {
+                assert_eq!((body["error"].as_str(), body["detail"].as_str()), (Some(reason), Some(detail)), "{start} {step}: {response}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_launcher_that_cannot_be_asked_is_a_500_and_a_missing_updater_a_503() {
+        struct Broken;
+        impl UpdateControl for Broken {
+            fn state(&self) -> Result<LauncherUpdate, String> {
+                Err("lock poisoned".into())
+            }
+            fn check(&self) -> Result<Step, String> {
+                Err("lock poisoned".into())
+            }
+            fn install(&self) -> Result<Step, String> {
+                Err("lock poisoned".into())
+            }
+        }
+        let fixture = Fixture::with_updater(FakeUpdater::new("idle", ("checking", None), ("downloading", None)));
+        let broken: Arc<dyn UpdateControl> = Arc::new(Broken);
+        let context = Context::new(
+            fixture.keys.clone(),
+            Arc::new(Audit::new(&fixture.dir.path().join("local-api"))),
+            PathBuf::new(),
+            Err("none".into()),
+            Some(broken),
+        );
+        let (granted, _) = (fixture.keys.authorize(&format!("Bearer {}", fixture.updater_key)).unwrap(), ());
+        let uri: hyper::Uri = "/v1/launcher-update/check".parse().unwrap();
+        let reply = route(&context, &granted, &Method::POST, &uri, &HeaderMap::new(), b"");
+        assert_eq!((reply.status.as_u16(), reply.body["error"].as_str()), (500, Some("internal_error")));
+        let context =
+            Context::new(fixture.keys.clone(), Arc::new(Audit::new(&fixture.dir.path().join("local-api"))), PathBuf::new(), Err("none".into()), None);
+        assert_eq!(route(&context, &granted, &Method::POST, &uri, &HeaderMap::new(), b"").status.as_u16(), 503);
+    }
+
+    #[test]
+    fn the_launcher_update_needs_its_permission_and_takes_nothing_from_the_caller() {
+        let fixture = Fixture::new();
+        for step in ["check", "install"] {
+            let path = format!("/v1/launcher-update/{step}");
+            for key in [&fixture.read, &fixture.install, &fixture.update_key] {
+                let (status, response) = fixture.send("POST", &path, &fixture.host(), Some(key), &[], "");
+                assert_eq!(status, 403, "{response}");
+                assert!(response.contains("permission_missing") && response.contains("launcher_update"), "{response}");
+            }
+            assert_eq!(fixture.send("POST", &path, &fixture.host(), None, &[], "").0, 401);
+            // No version, address or file from the agent.
+            let headers = [("Content-Type", "application/json")];
+            let body = r#"{"version":"9.9.9","url":"https://evil.example/launcher.deb"}"#;
+            assert_eq!(fixture.send("POST", &path, &fixture.host(), Some(&fixture.updater_key), &headers, body).0, 400);
+            assert_eq!(fixture.send("GET", &path, &fixture.host(), Some(&fixture.updater_key), &[], "").0, 405);
+        }
+        assert!(fixture.updater.calls.lock().unwrap().is_empty(), "a refused request must not reach the updater");
+        assert_eq!(fixture.get("/v1/launcher-update", Some(&fixture.install), &[]).0, 403);
     }
 
     #[test]

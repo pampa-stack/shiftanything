@@ -1,0 +1,3 @@
+Issue411, solo fixture nostre, nessuna app aperta dai test.
+Air Python Apple:2 regressioni FAIL prima del fix (barra menu accettata erroneamente).
+Dopo fix:12 test PASS. Una finestra AX passa; sola barra menu richiede finestra CG dello stesso PID. Altro PID, nessuna finestra o observer fallito STOP.

@@ -1,0 +1,185 @@
+##### step r 2026-12-08T12:58:37Z
+REMOVED C:\sq\w2\data-openhands-canvas
+##### step a 2026-12-08T13:00:22Z
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+SNAP before-install 505
+### install v1.49.0
+BEFORE none
+RELEASE_JSON C:\sq\w2\releases\openhands-canvas-v1.49.0.json
+OFFICIAL https://github.com/OpenHands/OpenHands/releases/download/v1.49.0/OpenHands-Agent-Canvas-Setup-1.49.0.exe bytes=169170452 sha256=783d13a09662acacc8632ffa62b6961a61887b18fcced58d9728c42c97e0bbd6
+PINNED v1.49.0 from GitHub
+AFTER version=1.49.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe package=
+VERIFIED OpenHands-Agent-Canvas-Setup-1.49.0.exe v1.49.0 bytes=169170452 sha256=783d13a09662acacc8632ffa62b6961a61887b18fcced58d9728c42c97e0bbd6
+PASS install 60.3s: OpenHands Agent Canvas installed: 1.49.0
+EXIT=0
+SNAP after-install 506
+SCOPE_NEW HKCU-UNINSTALL 27351982-5360-5242-b25a-50e086edf209
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+INSTALL_FOLDER=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas
+
+Name                                    Length
+----                                    ------
+chrome_100_percent.pak                  568479
+chrome_200_percent.pak                  927818
+d3dcompiler_47.dll                     4753864
+dxcompiler.dll                        25779712
+electron_wer.dll                        425472
+ffmpeg.dll                             3097600
+icudtl.dat                            10824576
+LICENSE.electron.txt                      1096
+LICENSES.chromium.html                 5705935
+OpenHands Agent Canvas.exe           250417152
+resources.pak                         13372167
+snapshot_blob.bin                       374568
+Uninstall OpenHands Agent Canvas.exe    187758
+v8_context_snapshot.bin                 753600
+vk_swiftshader.dll                     5453312
+vk_swiftshader_icd.json                    106
+vulkan-1.dll                            957440
+
+
+
+### launch
+BEFORE version=1.49.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name                      Id MainWindowTitle        FileVersion Path                                                                                               
+----                      -- ---------------        ----------- ----                                                                                               
+OpenHands Agent Canvas  3556                        1.49.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+OpenHands Agent Canvas 10080                        1.49.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+OpenHands Agent Canvas 10480                        1.49.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+OpenHands Agent Canvas 11192 OpenHands Agent Canvas 1.49.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+
+
+
+### window
+WINDOW 409 196 871 757 OpenHands Agent Canvas
+SHOT openhands-canvas-open-old.png 462 x 556 sha256=9bc9d05efc3ee8d5903efd82a021baf498afde89c4a37edea535f8c266fa2227
+### close
+
+Name                      Id MainWindowTitle        FileVersion Path                                                                                               
+----                      -- ---------------        ----------- ----                                                                                               
+OpenHands Agent Canvas  3556                        1.49.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+OpenHands Agent Canvas 10080                        1.49.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+OpenHands Agent Canvas 10480                        1.49.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+OpenHands Agent Canvas 11192 OpenHands Agent Canvas 1.49.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+
+
+
+CLOSED 4 forced=0
+APP_DATA_FILES_1=50
+C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\OpenHands Agent Canvas.lnk 2645 10ca59b468e56fe342a43649f803c47cc04b18d63d61944210c69201d5f18e84
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\declarative_performance_observer.db 32768 eda4c9567974174f08a1dbcd8badf4d6199a7e9a8b78b8826548f49e20e7badf
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\declarative_performance_observer.db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\DIPS 36864 4a3be566817e5ba3d01d4c803437272bd27face37710d42bde822719fe85b811
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Local State 490 c7ef6fc46bc8d406f23eb923a631146915d84a7fcb2c05a65c02765197122d00
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\DawnGraphiteCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\DawnGraphiteCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\DawnGraphiteCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\DawnGraphiteCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\DawnGraphiteCache\index 262512 eb48414e2167438fc407fca7993cece59ffd5109f7d61d708e71e84c47199ad8
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\DawnWebGPUCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\DawnWebGPUCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\DawnWebGPUCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\DawnWebGPUCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\DawnWebGPUCache\index 262512 e474de49ee3e9f451f8e7ce93ea8a9fdec9b55e22e4ff38dcfb5c2edcb7c5372
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Extension State\000003.log 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Extension State\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Extension State\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Extension State\LOG 281 c27daa343eb798128140eaf4aff9fc91c3da37a717b4b57f7bba80ceff3591e9
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Extension State\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\GPUPersistentCache\DawnGraphiteCache\IWY5KQV6474G7EQTTDLNF2PUANAJ4HP4\cache.db 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\GPUPersistentCache\DawnGraphiteCache\IWY5KQV6474G7EQTTDLNF2PUANAJ4HP4\cache.db-wal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\GPUPersistentCache\DawnGraphiteCache\IWY5KQV6474G7EQTTDLNF2PUANAJ4HP4\cache.journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\GrShaderCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\GrShaderCache\data_1 270336 04aa19e30d3a72af749251f0016afad94921b2c1d1acb8ddd0c01977170835d2
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\GrShaderCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\GrShaderCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\GrShaderCache\index 262512 3311603d26f26235e5755d66c6c7965684338ba0df0e6f71f387e86b269ee463
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Local Storage\leveldb\000003.log 30 8bd2ea70a0b70c91de138a5b87c7936c6a6fa7c4275c54b97f4ef0ccc5b79bb4
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Local Storage\leveldb\LOG 293 ba6c78d5e2ea069e87a726a75c24d283b5582a1e3c40b2af5bca5507b1cb8124
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Network\Network Persistent State 111 5dfc321417fc31359f23320ea68014ebfd793c5bbed55f77dab4180bbd4a2026
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Network\Trust Tokens 36864 88bafa2a265212152b2405502209d64438a416ff594a040e666f031ef442a812
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Session Storage\000003.log 30 ace9875fef7e1426d3590993377bc2e4af93c1c323a00266cdca240e91c0c82a
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Session Storage\LOG 281 2ef5f7e19970164b010df8eb8b9c0285d5d91acef48b59e330b3448e37649474
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\ShaderCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\ShaderCache\data_1 270336 3aeb527533f34af568cccf270cbb659634135609c433eba86410c4153df00ef9
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\ShaderCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\ShaderCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\ShaderCache\index 262512 8b501cfddb257a66b8667174c661c4af00dcb4d44da6de4c7b46a56a19fb4a93
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Shared Dictionary\db 45056 0d6287fecedbc44ed9f51ded9de88629ec9f385ecff5da9a34e47e96fd5a9cba
+C:\Users\Administrator\AppData\Roaming\OpenHands Agent Canvas\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+##### step b 2026-12-08T13:02:55Z
+### update v1.50.0
+BEFORE version=1.49.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe package=
+RELEASE_JSON C:\sq\w2\releases\openhands-canvas-v1.50.0.json
+OFFICIAL https://github.com/OpenHands/OpenHands/releases/download/v1.50.0/OpenHands-Agent-Canvas-Setup-1.50.0.exe bytes=169250872 sha256=993d1a91464c2ecaba727f4313e8e971308e649cbc0de152fef7126af1859ceb
+AFTER version=1.50.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe package=
+VERIFIED OpenHands-Agent-Canvas-Setup-1.50.0.exe v1.50.0 bytes=169250872 sha256=993d1a91464c2ecaba727f4313e8e971308e649cbc0de152fef7126af1859ceb
+PASS update 101.1s: OpenHands Agent Canvas updated to 1.50.0
+EXIT=0
+SNAP after-update 506
+SCOPE_NEW HKCU-UNINSTALL 27351982-5360-5242-b25a-50e086edf209
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+DATA_AFTER_UPDATE_SAME=False
+### launch
+BEFORE version=1.50.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe package=
+PASS launch 0.4s: Launch request accepted
+EXIT=0
+
+Name                      Id MainWindowTitle        FileVersion Path                                                                                               
+----                      -- ---------------        ----------- ----                                                                                               
+OpenHands Agent Canvas   868                        1.50.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+OpenHands Agent Canvas  4500                        1.50.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+OpenHands Agent Canvas  4976 OpenHands Agent Canvas 1.50.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+OpenHands Agent Canvas 10064                        1.50.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+
+
+
+### window
+WINDOW 409 196 871 557 OpenHands Agent Canvas
+SHOT openhands-canvas-open-new.png 462 x 361 sha256=fb7c7f8b22c226203b5bf72fd5e55288de500bbaf75926f52eb406228b02727f
+### close
+
+Name                      Id MainWindowTitle        FileVersion Path                                                                                               
+----                      -- ---------------        ----------- ----                                                                                               
+OpenHands Agent Canvas   868                        1.50.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+OpenHands Agent Canvas  4500                        1.50.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+OpenHands Agent Canvas  4976 OpenHands Agent Canvas 1.50.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+OpenHands Agent Canvas 10064                        1.50.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe
+
+
+
+CLOSED 4 forced=0
+DATA_AFTER_REOPEN_SAME=False
+##### step c 2026-12-08T13:03:13Z
+### uninstall
+BEFORE version=1.50.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe package=
+AFTER none
+PASS uninstall 9.7s: OpenHands Agent Canvas was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openhands-canvas\OpenHands Agent Canvas.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+SNAP after-remove 505
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER_LEFT=False
+DATA_AFTER_REMOVE_SAME=False
+PROCESSES_LEFT=0
+CYCLE_DONE openhands-canvas

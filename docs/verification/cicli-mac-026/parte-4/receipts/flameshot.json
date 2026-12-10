@@ -1,0 +1,33 @@
+{
+  "id": "flameshot",
+  "attempts": [
+    {
+      "id": "flameshot",
+      "tag": "v15.0.0",
+      "url": "https://github.com/flameshot-org/flameshot/releases/download/v15.0.0/Flameshot-15.0.0-macos-arm64.dmg",
+      "source": "https://github.com/flameshot-org/flameshot/releases/tag/v15.0.0",
+      "at": "2026-12-08T01:06:15+0100",
+      "checks": {
+        "bundles": [
+          "Flameshot.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "org.flameshot.Flameshot",
+          "CFBundleShortVersionString": "15.0.0",
+          "CFBundleVersion": "15.0.0",
+          "CFBundleExecutable": "flameshot"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=org.flameshot.Flameshot",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      },
+      "bytes": 38997972,
+      "sha256": "ff2f63fb630992385a8738f45fb819051dd6a30ff87909a8e98bfbf21170df3d",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

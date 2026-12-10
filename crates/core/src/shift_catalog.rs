@@ -1,9 +1,10 @@
 //! The signed list of verified apps that Sh*ftAnything downloads on its own (#10).
 //!
 //! Pure data and checks: no network and no disk (the desktop shell does those in `crates/native`).
-//! The file says which apps are verified for each system and architecture. It cannot add cards,
-//! links or install recipes: it only chooses among recipes already compiled into the app, and the
-//! install checks (asset, checksum, publisher signature) still apply. See `docs/catalogo-remoto.md`.
+//! The file says which apps are verified for each system and architecture: it only chooses among
+//! recipes already compiled into the app. The one exception is the automatic checks (#208), which
+//! can make a recipe for a built-in card ([`crate::standard`]). The install checks (asset, checksum,
+//! publisher signature) still apply. See `docs/catalogo-remoto.md`.
 //!
 //! File: one line with the base64 Ed25519 signature, then the exact signed JSON bytes.
 
@@ -16,6 +17,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 use crate::hosted_catalog::{MAX_SIGNATURE_BYTES, check_signature};
+use crate::platform::{Arch, Os, Platform};
 
 /// Release `catalogo` of the project: a fixed name, so the app never follows a different path.
 pub const RELEASE_ASSET_PREFIX: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/";
@@ -204,7 +206,7 @@ pub struct CatalogInfo {
     pub source: Source,
     pub sequence: u64,
     pub date: String,
-    /// Verified apps for this system and architecture that this app version can install.
+    /// Apps offered «Installa» for this system and architecture in this version: proven plus fresh automatic checks (#468).
     pub platform_count: Option<usize>,
     /// Listed for this platform but without a recipe in this version of the app.
     pub needs_update: usize,
@@ -223,6 +225,10 @@ pub struct Active {
     /// The automatic checks worth using in this run (#208): fresh on `today` and with a recipe compiled
     /// into this version. Chosen once, before anything asks `pick_asset`.
     pub auto: crate::auto_check::AutoChecked,
+    /// Every automatic check of the list, the expired ones marked: what the recipes of this run are built
+    /// from ([`crate::standard`]) and what binds the packages they may take, so an app installed on an
+    /// old check is still managed and never updated unchecked.
+    pub recipes: crate::auto_check::AutoChecked,
     pub info: CatalogInfo,
 }
 
@@ -248,7 +254,6 @@ impl Active {
                 verified.entry(system.clone()).or_default().insert(architecture.clone(), usable);
             }
         }
-        let platform_count = platform.map(|(system, architecture)| verified.get(system).and_then(|a| a.get(architecture)).map_or(0, BTreeSet::len));
         let age_days =
             today.zip(parse_date(&catalog.date).ok()).and_then(|(today, date)| today.since(date).ok()).map(|span| i64::from(span.get_days()));
         let stale = age_days.is_some_and(|days| days > STALE_AFTER_DAYS);
@@ -256,15 +261,43 @@ impl Active {
             source,
             sequence: catalog.sequence,
             date: catalog.date.clone(),
-            platform_count,
+            platform_count: None,
             needs_update,
             age_days,
             stale,
             reason,
             cards: CardsInfo::default(),
         };
-        let auto = crate::auto_check::usable(&catalog.auto_checked, today, known);
-        Self { verified, auto, info }
+        // A proven app needs no check, and a check can only name a recipe of this version or a built-in card.
+        let mut recipes = catalog.auto_checked.clone();
+        for (system, architectures) in &mut recipes {
+            for (architecture, entries) in architectures {
+                let proven = verified.get(system).and_then(|a| a.get(architecture));
+                entries.retain(|id, _| !proven.is_some_and(|ids| ids.contains(id)) && (known(id) || crate::standard::has_card(id)));
+            }
+        }
+        let auto = crate::auto_check::usable(&recipes, today, |_| true);
+        crate::auto_check::mark_expired(&mut recipes, today);
+        let mut active = Self { verified, auto, recipes, info };
+        // The number the status bar shows is the number of «Installa» (#468): one source, the same set.
+        active.info.platform_count = platform.map(|(system, architecture)| active.offered_ids(system, architecture).len());
+        active
+    }
+
+    /// The ids offered «Installa» for one system and architecture (#468): the proven apps, the ones that
+    /// passed a fresh automatic check, and on Apple Silicon the ones installed after the person's consent.
+    /// The one set behind the button, the filter «Si installano qui» and the number in the status bar.
+    pub fn offered_ids(&self, system: &str, architecture: &str) -> BTreeSet<String> {
+        let mut ids = self.ids(system, architecture).cloned().unwrap_or_default();
+        let platform = crate::auto_check::platform_of(system, architecture);
+        // Only a check this version can install from: a rule or an identity it lacks gives no button (the same gate as `standard::installable`).
+        if let Some((platform, entries)) = platform.zip(self.auto.get(system).and_then(|architectures| architectures.get(architecture))) {
+            ids.extend(entries.iter().filter(|(_, entry)| !entry.expired && crate::standard::installable(entry, platform)).map(|(id, _)| id.clone()));
+        }
+        if platform == Some(Platform { os: Os::MacOs, arch: Arch::Arm64 }) {
+            ids.extend(crate::mac_consent::offered(Platform { os: Os::MacOs, arch: Arch::Arm64 }).map(str::to_owned));
+        }
+        ids
     }
 
     /// The ids whose automatic check counts for one system and architecture in this run (empty when none).
@@ -394,8 +427,21 @@ fn read_auto_entries(value: &serde_json::Value, file_day: Date) -> crate::auto_c
                     && crate::release::valid_file_name(&entry.asset)
                     && crate::release::is_hex64(&entry.sha256)
                     && entry.sha256.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
-                    && matches!(entry.source, auto::Source::Digest)
-                    && parse_date(&entry.date).is_ok_and(|checked| checked <= file_day);
+                    && match entry.source {
+                        auto::Source::Digest | auto::Source::Flathub => entry.url.is_none(),
+                        auto::Source::Winget | auto::Source::Homebrew => entry.url.as_deref().is_some_and(|url| {
+                            url.starts_with("https://")
+                                && !url.contains([' ', '\\', '?', '#'])
+                                && !url.to_ascii_lowercase().contains("%2e")
+                                && !url.contains("/../")
+                                && !url.contains("/./")
+                        }),
+                    }
+                    && auto::source_carries_kind(entry.source, entry.kind)
+                    && parse_date(&entry.date).is_ok_and(|checked| checked <= file_day)
+                    && entry.mac.as_ref().is_none_or(auto::MacIdentity::well_formed)
+                    && entry.archive.as_ref().is_none_or(auto::ArchiveShape::well_formed)
+                    && entry.rule.as_ref().is_none_or(|rule| id_ok(&rule.replace('_', "-")));
                 if well_formed {
                     kept_entries.insert(id.clone(), entry);
                 }
@@ -619,8 +665,8 @@ mod tests {
         assert_eq!((old.info.platform_count, old.info.reason), (None, Some(Reject::Network)));
     }
 
-    /// The automatic checks of a run (#208) are fresh and have a recipe, like the verified ids, and
-    /// never change what the status bar counts: that stays the number of proven apps.
+    /// The automatic checks of a run (#208) are fresh and have a recipe, like the verified ids. The status
+    /// bar counts the apps offered «Installa» (#468): the proven ones plus the fresh checks, one number.
     #[test]
     fn only_fresh_automatic_checks_with_a_recipe_are_usable() {
         let entry = |date: &str| serde_json::json!({"date": date, "tag": "v1", "asset": "b-1-linux-x86_64.AppImage", "kind": "AppImage", "sha256": "a".repeat(64), "source": "digest", "sample": false});
@@ -629,10 +675,18 @@ mod tests {
             serde_json::json!({"linux": {"x64": {"alpha": entry("2026-12-04"), "beta": entry("2026-12-04"), "gamma": entry("2026-11-04")}}});
         let catalog = v2(&signed(&document.to_string()), &none()).unwrap();
         let active = Active::new(&catalog, Source::Remote, None, Some(("linux", "x64")), today(), |id| id != "gamma");
-        assert_eq!(active.auto_ids("linux", "x64"), ["alpha".to_string(), "beta".to_string()].into_iter().collect());
-        assert_eq!(active.info.platform_count, Some(1), "an automatic check is not a proof: the count of verified apps stays");
+        assert_eq!(active.auto_ids("linux", "x64"), ["beta".to_string()].into_iter().collect(), "alpha is proven: it needs no check");
+        assert!(active.recipes["linux"]["x64"].contains_key("beta"), "the recipes follow the same rule");
+        assert_eq!(
+            active.info.platform_count,
+            Some(2),
+            "the bar counts what has «Installa»: alpha (proven) and beta (fresh check), not gamma (stale)"
+        );
+        assert_eq!(active.offered_ids("linux", "x64").len(), 2);
         let later = Active::new(&catalog, Source::Cache, None, None, Some(jiff::civil::date(2027, 1, 10)), |_| true);
         assert!(later.auto.is_empty(), "every entry is stale a month later");
+        assert!(later.recipes["linux"]["x64"].values().all(|entry| entry.expired), "but each still binds its app, as expired");
+        assert!(crate::auto_check::ids(&later.recipes, "linux", "x64").is_empty(), "and offers nothing");
         assert!(Active::new(&catalog, Source::Cache, None, None, None, |_| true).auto.is_empty(), "no clock, no automatic check");
     }
 
@@ -714,8 +768,11 @@ mod tests {
     }
 
     /// The edition built into the app carries the hash of the list it stands for. If the list is
-    /// edited without `python3 tools/catalogo_remoto.py build`, an older online file with the same
+    /// edited without `python3 tools/catalogo_remoto.py release`, an older online file with the same
     /// sequence number would be taken for the same bytes and could bring back a removed app.
+    /// The edition is made only at release (#344): a data PR does not touch it, so in a PR the edition may
+    /// be older than the list and this only checks that it is well formed; the release sets
+    /// `SHIFT_CATALOG_RELEASE=1` and then it must be exactly the list's.
     #[test]
     fn the_embedded_edition_matches_the_embedded_verified_list() {
         #[derive(Deserialize)]
@@ -724,17 +781,33 @@ mod tests {
             date: String,
             content_sha256: String,
             file_sha256: String,
+            v2: EditionV2,
+        }
+        #[derive(Deserialize)]
+        struct EditionV2 {
+            sequence: u64,
+            date: String,
+            content_sha256: String,
         }
         let list = include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json");
         let edition = include_str!("../../../apps/shiftanything-tauri-proof/catalog-edition.json");
         let edition: Edition = serde_json::from_str(edition).unwrap();
         let parsed: BTreeMap<String, BTreeMap<String, Vec<String>>> = serde_json::from_str(list).unwrap();
+        assert!(edition.sequence >= 1);
+        assert!(edition.content_sha256.len() == 64 && edition.file_sha256.len() == 64, "the edition's hashes are sha256");
+        assert!(parse_date(&edition.date).is_ok(), "the edition has a valid date");
+        assert!(edition.v2.content_sha256.len() == 64 && parse_date(&edition.v2.date).is_ok(), "the v2 block is well formed");
+        let digits = edition.v2.sequence.to_string();
+        assert_eq!(format!("{}-{}-{}", &digits[..4], &digits[4..6], &digits[6..8]), edition.v2.date, "the v2 sequence says its date");
+        if std::env::var("SHIFT_CATALOG_RELEASE").as_deref() != Ok("1") {
+            return;
+        }
         // Compact JSON with sorted object keys and the ids in file order: what the script hashes.
         let canonical = serde_json::to_string(&parsed).unwrap();
         assert_eq!(
             format!("{:x}", Sha256::digest(canonical.as_bytes())),
             edition.content_sha256,
-            "run `python3 tools/catalogo_remoto.py build --out DIR` and commit catalog-edition.json"
+            "the edition is older than the list: run `python3 tools/catalogo_remoto.py release --out DIR` and commit catalog-edition.json"
         );
         // The exact bytes of the edition's file (the app compares an online file of the same
         // sequence with this hash): the script writes the same compact JSON with sorted keys, then `\n`.
@@ -745,9 +818,8 @@ mod tests {
         assert_eq!(
             format!("{:x}", Sha256::digest(file.as_bytes())),
             edition.file_sha256,
-            "run `python3 tools/catalogo_remoto.py build --out DIR` and commit catalog-edition.json"
+            "the edition is older than the list: run `python3 tools/catalogo_remoto.py release --out DIR` and commit catalog-edition.json"
         );
-        assert!(edition.sequence >= 1);
     }
 
     fn body_v2(sequence: u64, date: &str, cards: &str, card_count: usize) -> String {
@@ -818,6 +890,18 @@ mod tests {
             assert!(catalog.verified["linux"]["x64"].contains("alpha"), "{why}: the proven list stands");
         }
         assert!(file(good.clone(), "linux", "arm64").unwrap().auto_checked.is_empty(), "no format is proven on Linux arm64");
+        // Windows x64 takes a setup program and a portable ZIP, and nothing else (not an MSI, a disk image, an MSIX)
+        let windows = |kind: &str, asset: &str| serde_json::json!({"date": "2026-12-04", "tag": "v1.0", "asset": asset, "kind": kind, "sha256": "a".repeat(64), "size": 5, "source": "digest", "sample": false});
+        for (kind, asset) in [("SetupExe", "alpha-1.0-setup.exe"), ("PortableZip", "alpha-1.0-win-x64.zip")] {
+            assert_eq!(file(windows(kind, asset), "windows", "x64").unwrap().auto_checked["windows"]["x64"].len(), 1, "{kind}");
+        }
+        for kind in ["Msi", "Dmg", "MacZip", "AppImage", "Deb"] {
+            assert!(file(windows(kind, "alpha-1.0.dmg"), "windows", "x64").unwrap().auto_checked.is_empty(), "{kind} is not offered on Windows");
+        }
+        assert!(
+            file(windows("SetupExe", "alpha-1.0-setup.exe"), "windows", "arm64").unwrap().auto_checked.is_empty(),
+            "nothing is proven on Windows arm64"
+        );
         assert!(file(good, "android", "x64").unwrap().auto_checked.is_empty(), "an unknown system is dropped");
     }
 

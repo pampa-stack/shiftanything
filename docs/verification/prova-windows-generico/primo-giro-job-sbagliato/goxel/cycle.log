@@ -1,0 +1,28 @@
+##### step a 2026-12-08T22:29:07Z
+BUILT-FROM commit=7743866d7878f4fa2bae9456fd70fe5470c68df8 launcher-binary-sha256=7a413e9bfba1d894fb89112c1e95091dd39cb3d54e82ff63fbc0bd65decfb8af
+### standard user
+STD_USER=W5Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before 502
+DOWNLOAD goxel-0.15.1-windows.zip bytes=3220679 sha256=d752773e3190b6c4a85bc0ed6426da05fea64e22c1655b632861aa87de15e843 expected=d752773e3190b6c4a85bc0ed6426da05fea64e22c1655b632861aa87de15e843 match=True
+### identify
+### install
+OUTCOME install REFUSED
+FOLDER_EXISTS=True
+HKCU_ENTRIES=
+SNAP after-install 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+IN_FOLDER goxel.exe
+##### step b 2026-12-08T22:29:10Z
+BUILT-FROM commit=7743866d7878f4fa2bae9456fd70fe5470c68df8 launcher-binary-sha256=7a413e9bfba1d894fb89112c1e95091dd39cb3d54e82ff63fbc0bd65decfb8af
+RECORD_KEPT=True
+### remove
+OUTCOME remove FAILED
+##### step c 2026-12-08T22:29:13Z
+BUILT-FROM commit=7743866d7878f4fa2bae9456fd70fe5470c68df8 launcher-binary-sha256=7a413e9bfba1d894fb89112c1e95091dd39cb3d54e82ff63fbc0bd65decfb8af
+SNAP after-remove 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+FOLDER_LEFT=False
+HKCU_ENTRIES_LEFT=0
+PROCESSES_LEFT=0
+CYCLE_DONE goxel

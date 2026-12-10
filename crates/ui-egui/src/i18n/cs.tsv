@@ -40,7 +40,7 @@
 	Open {version}	Otevřít {version}
 	Open {installed} without updating. {latest} stays available.	Otevřít {installed} bez aktualizace. Verze {latest} zůstane k dispozici.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Verze {latest} je venku, ale ArtCraft Launcher ji nemůže nainstalovat přes tuto kopii.
-	{latest} has no verified package for this system yet.	Verze {latest} zatím nemá ověřený balíček pro tento systém.
+	{latest} has no package for this system yet.	Verze {latest} zatím nemá balíček pro tento systém.
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher nemůže verzi {version} nainstalovat přes tuto kopii.
 	Download for {os}	Stáhnout pro {os}
 	Download	Stáhnout
@@ -376,6 +376,11 @@ filter	Installed	Nainstalováno
 @msg	Desktop shortcut created for {name}	Zástupce na ploše pro {name} byl vytvořen
 @msg	Couldn't create the desktop shortcut: {e}	Nepodařilo se vytvořit zástupce na ploše: {e}
 @msg	A desktop shortcut named {name} already exists	Zástupce na ploše s názvem {name} již existuje
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` by změnil to, co určuje ověřený recept, na obyčejná slova, proto je odmítnut
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` je odmítnuto: k programu bez okna lze přidat jen dlouhé volby (`--název`)
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` je odmítnuto: ověřený recept sám určuje adresu, port i složku s daty
+@msg	`{word}` is refused: it could name an address	`{word}` je odmítnuto: mohlo by určovat adresu
+@msg	`{word}` opens the service to the network	`{word}` otevírá službu do sítě
 	Apps are placed inside this folder.	Aplikace se umístí do této složky.
 	Replace what's there?	Nahradit, co tam je?
 	{path} already exists. Installing {name} will overwrite it.	{path} už existuje. Instalace aplikace {name} ho přepíše.
@@ -474,7 +479,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	Nová sestavení podle toho, jak se aplikace vyvíjejí. Stabilní kopie zůstávají oddělené.
 	No developer build is available yet.	Zatím není k dispozici žádná předběžná verze.
 	Only this developer build will be removed. Stable copies and user data are kept.	Odebrána bude jen tato předběžná verze. Stabilní kopie a uživatelská data zůstanou zachovány.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Instalovat lze jen ověřená, izolovaná sestavení. Vypnutí nikdy nesmaže nainstalované kopie ani jejich data.
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	Instalovat lze jen izolovaná sestavení. Vypnutí nikdy nesmaže nainstalované kopie ani jejich data.
 	Open stable	Otevřít stabilní verzi
 	Developer Builds	Předběžné verze
 	Developer Build	Předběžná verze
@@ -519,8 +524,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	Beta verze a kandidáti na vydání mohou nahradit vaši stabilní instalaci.
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	Předchozí ověřený výsledek je zastaralý. Před instalací zkontrolujte znovu.
-	Last verified: {ago}	Naposledy ověřeno: {ago}
+	The previous result is out of date. Check again before installing.	Předchozí výsledek je zastaralý. Před instalací zkontrolujte znovu.
 	Last attempt: {ago}	Poslední pokus: {ago}
 	Retry available in {minutes} min	Další pokus je možný za {minutes} min
 	Announcements	Oznámení
@@ -594,7 +598,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	Ovládání přes API
 
-	Control unverified	Ovládání neověřeno
 
 	No API, CLI or MCP found	Nenalezeno žádné API, CLI ani MCP
 
@@ -621,7 +624,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	Zkontrolované zdroje
 	App unavailable in catalog	Aplikace není v katalogu k dispozici
 	Documented features	Zdokumentované funkce
-	Installable	Lze nainstalovat
 	Select	Vybrat
 	In progress	Probíhá
 	Unmanaged installation	Nespravovaná instalace
@@ -663,7 +665,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Features to compare	Funkce k porovnání
 	Manual comparison. Reuse documented features or add your own.	Ruční porovnání. Použijte znovu zdokumentované funkce nebo přidejte vlastní.
 	No alternatives have documented full support for any selected feature.	Žádná alternativa nemá zdokumentovanou plnou podporu pro žádnou z vybraných funkcí.
-	No verified evidence	Žádné ověřené důkazy
 	Paid software	Placený software
 	Partial	Částečně
 	Remove feature	Odebrat funkci
@@ -674,7 +675,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	Vyberte zdokumentovaný profil nebo zahajte ruční porovnání.
 	Select at least one feature. No percentage is calculated.	Vyberte alespoň jednu funkci. Procento se nepočítá.
 	Source	Zdroj
-	Unverified	Neověřeno
 	From your system's software sources	Ze softwarových zdrojů systému
 	Origin can't be told	Původ nelze zjistit
 	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} je nainstalován ze softwarových zdrojů vašeho systému ({origin}). ArtCraft Launcher ho přenechává aptu: aktualizujte nebo odeberte ho tam.
@@ -682,3 +682,30 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} je nainstalován jako systémový balíček, jehož verzi žádný softwarový zdroj nenabízí, ačkoli zdroje uvádějí jiné jeho verze. ArtCraft Launcher nezjistí, zda pochází z nich, nebo byl nainstalován ručně, a nechá ho být. Aktualizujte nebo odeberte ho pomocí apt.
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} je nainstalován jako systémový balíček, ale apt neřekl, odkud pochází, takže ho ArtCraft Launcher nechá být. Zkuste to znovu, nebo ho aktualizujte či odeberte pomocí apt.
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} je nainstalován jako systémový balíček, jehož přesnou verzi žádný softwarový zdroj nenabízí, ale jeden zdroj uvádí stejné číslo verze s jinou revizí. ArtCraft Launcher nezjistí, o který jde, a nechá ho být. Aktualizujte nebo odeberte ho pomocí apt.
+@msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	Instalátor aplikace {name} potřebuje práva správce, aby se nainstaloval pro celý počítač. Spouštěč instaluje jen pro váš účet, proto ho nespustil.
+@msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	Spouštěč běží s právy správce, takže by je měl i instalační program a instaloval by pro celý počítač. Spusťte spouštěč jako běžný uživatel, abyste mohli {name} nainstalovat nebo odebrat.
+@msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	Stažený instalátor je typu {found}, ne typu {expected}, s nímž byla tato aplikace ověřena. Nebyl spuštěn.
+@msg	The downloaded installer is not an Inno Setup or NSIS setup the launcher knows. It was not run.	Stažený instalátor není Inno Setup ani NSIS, který spouštěč zná. Nebyl spuštěn.
+@msg	{name} has no reviewed setup program.	Aplikace {name} nemá ověřený instalační program.
+@msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	Aplikace {name} nebyla nainstalována tímto druhem instalátoru, proto spouštěč žádný nespouští přes ni.
+@msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} už existuje a spouštěč ho tam nedal. Nejdřív ho odstraňte.
+@msg	{reason} The installation was rolled back.	{reason} Instalace byla vrácena zpět.
+@msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} Dosavadní kopie byla aktualizována; pokud se nespustí, odstraňte ji a nainstalujte znovu.
+@msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} Spouštěč nedokázal vrátit zpět, co instalátor zapsal ({why}). Odstraňte {folder} a záznam programu v Nastavení Windows, Aplikace.
+@msg	The launcher has no record of a setup it ran for this app, so it does not remove anything.	Spouštěč nemá záznam o instalátoru, který pro tuto aplikaci spustil, proto nic neodebírá.
+@msg	The uninstaller {file} is missing from {folder}. Remove the app from Windows Settings, Apps.	Odinstalátor {file} chybí ve složce {folder}. Odeberte aplikaci v Nastavení Windows, Aplikace.
+@msg	The uninstaller stopped with code {code}. The app was not removed.	Odinstalátor skončil s kódem {code}. Aplikace nebyla odebrána.
+@msg	The uninstaller finished but {exe} is still in {folder}.	Odinstalátor skončil, ale {exe} je stále ve složce {folder}.
+@msg	The installed program does not report the selected version.	Nainstalovaný program nehlásí zvolenou verzi.
+@msg	couldn't start the installer ({e})	instalátor se nepodařilo spustit ({e})
+@msg	The installer needs administrator rights to run, which the launcher does not give it. It was not run.	Instalátor ke spuštění potřebuje práva správce, která mu spouštěč nedává. Nebyl spuštěn.
+@msg	The installer did not finish in half an hour, so the launcher stopped it.	Instalátor neskončil do půl hodiny, proto ho spouštěč zastavil.
+@msg	The installation folder cannot be used by a setup program: {path}	Instalační program nemůže použít instalační složku: {path}
+@msg	couldn't read the downloaded installer ({e})	stažený instalátor se nepodařilo přečíst ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	Instalátor {family} skončil s kódem {code}. Běží bez práv správce; pokud je potřebuje, nelze ho tu nainstalovat.
+@msg	The installer finished but {exe} is not in {folder}.	Instalátor skončil, ale {exe} není ve složce {folder}.
+@msg	{reason} Nothing was kept.	{reason} Nic nebylo zachováno.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} Dosavadní kopie může být nepoužitelná: odstraňte ji a nainstalujte znovu.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Spouštěč nedokázal uložit záznam o tom, co zůstalo ({e}).
+	Start without a window	Spustit bez okna
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Běží bez okna, jen na tomto počítači ({address}), a zastaví se, když zavřete launcher.

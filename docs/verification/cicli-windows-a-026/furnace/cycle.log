@@ -1,0 +1,64 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.6.8.2
+BEFORE none
+RELEASE_JSON C:\sq\ct026-second\releases\furnace-v0.6.8.2.json
+PACKAGE https://github.com/tildearrow/furnace/releases/download/v0.6.8.2/furnace-0.6.8.2-win64.zip bytes=37142931 sha256=fa2e3a050fb8a98d025bd3b8264a0cd10a6d6609afda7468a998bce36f6d6681
+PINNED v0.6.8.2 from GitHub
+AFTER version=0.6.8+furnace-revision.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\furnace\furnace.exe package=
+VERIFIED furnace-0.6.8.2-win64.zip v0.6.8.2 bytes=37142931 sha256=fa2e3a050fb8a98d025bd3b8264a0cd10a6d6609afda7468a998bce36f6d6681
+PASS install 12.9s: Furnace installed: 0.6.8.2
+EXIT=0
+MARKER_WRITTEN C:\sq\ct026-second\marker-furnace.txt
+### launch
+BEFORE version=0.6.8+furnace-revision.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\furnace\furnace.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name      Id MainWindowTitle                   FileVersion Path
+----      -- ---------------                   ----------- ----
+furnace 2412 Furnace (Sega Genesis/Mega Drive) 0.6.8.2     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\furnace\furnace.exe
+
+
+
+### window
+WINDOW -1 -31 1281 782 Furnace (Sega Genesis/Mega Drive)
+CLOSED_OWN=1
+### update v0.6.8.3
+BEFORE version=0.6.8+furnace-revision.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\furnace\furnace.exe package=
+RELEASE_JSON C:\sq\ct026-second\releases\furnace-v0.6.8.3.json
+PACKAGE https://github.com/tildearrow/furnace/releases/download/v0.6.8.3/furnace-0.6.8.3-win64.zip bytes=36138576 sha256=040c30cb522c9446d76bf2f17995c8ad3f21b34e4984b4cca6db8e2a9bf0fd87
+AFTER version=0.6.8+furnace-revision.3 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\furnace\furnace.exe package=
+VERIFIED furnace-0.6.8.3-win64.zip v0.6.8.3 bytes=36138576 sha256=040c30cb522c9446d76bf2f17995c8ad3f21b34e4984b4cca6db8e2a9bf0fd87
+PASS update 7.4s: Furnace updated to 0.6.8.3
+EXIT=0
+### launch
+BEFORE version=0.6.8+furnace-revision.3 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\furnace\furnace.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name      Id MainWindowTitle                   FileVersion Path
+----      -- ---------------                   ----------- ----
+furnace 8000 Furnace (Sega Genesis/Mega Drive) 0.6.8.3     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\furnace\furnace.exe
+
+
+
+### window
+WINDOW -1 -31 1281 782 Furnace (Sega Genesis/Mega Drive)
+CLOSED_OWN=1
+### uninstall
+BEFORE version=0.6.8+furnace-revision.3 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\furnace\furnace.exe package=
+AFTER none
+PASS uninstall 0.8s: Furnace was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct026-second\marker-furnace.txt
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\furnace\furnace.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct026-second\marker-furnace.txt
+APP_DIR_PRESENT=False
+PROCESSES_LEFT=0

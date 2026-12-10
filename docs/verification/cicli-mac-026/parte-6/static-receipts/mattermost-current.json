@@ -1,0 +1,55 @@
+{
+  "id": "mattermost-current",
+  "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-mac-arm64.dmg",
+  "filename": "mattermost-desktop-6.4.1-mac-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:31:46+0100",
+  "checks": {
+    "bundles": [
+      "Mattermost.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Mattermost.app",
+        "identity": {
+          "CFBundleIdentifier": "Mattermost.Desktop",
+          "CFBundleShortVersionString": "6.4.1",
+          "CFBundleVersion": "470529210481",
+          "CFBundleExecutable": "Mattermost"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=Mattermost.Desktop",
+          "TeamIdentifier=UQ8HT4Q2XM"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Mattermost, Inc. (UQ8HT4Q2XM)"
+        ],
+        "permissions": "PERMISSION NSAudioCaptureUsageDescription NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSFocusStatusUsageDescription NSMicrophoneUsageDescription com.apple.security.device.audio-input com.apple.security.device.camera com.apple.security.device.microphone"
+      }
+    ]
+  },
+  "bytes": 127900706,
+  "sha256": "e463bc949ec9a37a2f97885c32bc6f2c413d3bb87e6fd0b882ec2415220d6ea5",
+  "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+  "published_receipt": {
+    "bytes": 127900706,
+    "sha256": "e463bc949ec9a37a2f97885c32bc6f2c413d3bb87e6fd0b882ec2415220d6ea5"
+  },
+  "app_id": "mattermost",
+  "pair_index": 1,
+  "first_filter_group": "TCC",
+  "official_package": {
+    "version": "6.4.1",
+    "tag": "v6.4.1",
+    "name": "mattermost-desktop-6.4.1-mac-arm64.dmg",
+    "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-mac-arm64.dmg",
+    "bytes": 127900706,
+    "sha256": "e463bc949ec9a37a2f97885c32bc6f2c413d3bb87e6fd0b882ec2415220d6ea5",
+    "source": "https://github.com/mattermost/desktop/releases/tag/v6.4.1",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-12-03T07:28:45Z"
+  }
+}

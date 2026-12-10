@@ -23,13 +23,21 @@ use crate::release::Release;
 /// Days an automatic check stays valid: the catalog's own stale threshold.
 pub const STALE_AFTER_DAYS: i64 = 30;
 
-/// Where the hash of a checked package was published: only GitHub's digest of
-/// the stored file, from the release API — the hash the launcher reads again
-/// at install time. A `SHA256SUMS.txt`-only entry would never be accepted.
+/// Where the hash of a checked package was published: GitHub's digest of the
+/// stored file, from the release API, or the winget manifest / Homebrew cask
+/// file that names the publisher's own download with its SHA-256 — the hash
+/// the launcher reads again at install time. A `SHA256SUMS.txt`-only entry
+/// would never be accepted.
+/// `Flathub` is the reviewed Flathub commit (OSTree) of an app whose id is verified
+/// or published by its author: the launcher re-reads it from the official Flathub
+/// remote and installs it only when its GPG signature verifies.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Source {
     Digest,
+    Winget,
+    Homebrew,
+    Flathub,
 }
 
 /// One passed automatic check, as signed in the v2 catalog file.
@@ -45,26 +53,141 @@ pub struct AutoCheck {
     pub kind: PackageKind,
     /// Lowercase hex SHA-256 published for it.
     pub sha256: String,
+    /// Its length in bytes.
+    #[serde(default)]
+    pub size: u64,
     /// Where that hash comes from.
     pub source: Source,
+    /// Third-party channels only (winget/Homebrew): the publisher's own
+    /// download the manifest or cask names. Never read from a file for a
+    /// digest entry; an install takes exactly this URL when it is set.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
     /// In the repeatable sample that also gets a full proof (about 1 in 10).
     pub sample: bool,
+    /// macOS only: what the static reading of the package found, so the launcher can pin the
+    /// publisher without a recipe compiled for this app ([`crate::standard`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mac: Option<MacIdentity>,
+    /// A launcher rule this package needs and this version does not have (an explicit consent, an
+    /// archive inside an archive): the entry records it and offers nothing.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rule: Option<String>,
+    /// Linux only: the shape of a `.tar.gz` or `.zip` app folder, read from the package without unpacking it, so the
+    /// launcher can install it without a recipe compiled for this app ([`crate::standard`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub archive: Option<ArchiveShape>,
+    /// Set by this launcher at start-up when the check is older than [`STALE_AFTER_DAYS`]; never read
+    /// from a file. An expired check offers and installs nothing, but still binds its app: a copy it
+    /// once installed is never updated to a package nobody checked.
+    #[serde(skip)]
+    pub expired: bool,
+}
+
+/// What the static reading found of a Linux archive: whether its files sit in one folder, and the program that starts the app.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ArchiveShape {
+    /// Path of the program inside the app folder (the folder around the files, if any, is not part of it).
+    pub program: String,
+    /// The archive has no folder around its files.
+    #[serde(default)]
+    pub flat: bool,
+    /// A `.deb`: the folder of its files (for example `opt/Everywhere`) that becomes the app folder. The package is opened
+    /// without root and nothing of it is installed in the system; the app must start from that folder alone.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub deb_root: Option<String>,
+}
+
+impl ArchiveShape {
+    /// Whether the program's path is a plain relative one: names of one folder level or more, no `..`, nothing odd.
+    pub fn well_formed(&self) -> bool {
+        let ok = |name: &str| {
+            !name.is_empty()
+                && name.len() <= 150
+                && !name.starts_with('.')
+                && name.bytes().all(|b| b.is_ascii_alphanumeric() || b"._+@() -".contains(&b))
+        };
+        self.program.len() <= 300
+            && !self.program.starts_with('/')
+            && self.program.split('/').all(ok)
+            && self.deb_root.as_ref().is_none_or(|root| root.len() <= 300 && root.split('/').all(ok) && self.flat)
+    }
+}
+
+/// What the static reading found of a macOS package. An entry without a `rule` carries the whole
+/// identity of a notarized Developer ID bundle; one with a `rule` carries what could be read, for
+/// the launcher version that has that rule.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MacIdentity {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bundle_id: Option<String>,
+    /// The `.app` name without the extension.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bundle_name: Option<String>,
+    /// The Developer ID team, only when Apple's checks passed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub team: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub minimum_macos: Option<String>,
+    /// The disk image or archive inside the downloaded one, as a path in it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub inner: Option<String>,
+    /// A bare program in the package, as a path in it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub program: Option<String>,
+}
+
+impl MacIdentity {
+    /// Whether every name given is one a bundle or a package can carry, so nothing odd reaches a path
+    /// or `codesign`.
+    pub fn well_formed(&self) -> bool {
+        let id = |id: &str| !id.is_empty() && id.len() <= 200 && id.bytes().all(|b| b.is_ascii_alphanumeric() || b".-_".contains(&b));
+        let part = |name: &str| {
+            !name.is_empty() && name.len() <= 150 && !name.starts_with('.') && !name.chars().any(|c| "/\\:".contains(c) || c.is_control())
+        };
+        let path = |path: &str| path.len() <= 300 && path.split('/').all(part);
+        let team = |team: &str| team.len() == 10 && team.bytes().all(|b| b.is_ascii_uppercase() || b.is_ascii_digit());
+        self.bundle_id.as_deref().is_none_or(id)
+            && self.bundle_name.as_deref().is_none_or(part)
+            && self.team.as_deref().is_none_or(team)
+            && self.inner.as_deref().is_none_or(path)
+            && self.program.as_deref().is_none_or(path)
+    }
+
+    /// The identity an install without a consent needs: a bundle and the team Apple checked.
+    pub fn complete(&self) -> Option<(&str, &str, &str)> {
+        Some((self.bundle_id.as_deref()?, self.bundle_name.as_deref()?, self.team.as_deref()?))
+    }
 }
 
 /// Automatic checks by system and architecture: `{os: {arch: {id: entry}}}`.
 pub type AutoChecked = BTreeMap<String, BTreeMap<String, BTreeMap<String, AutoCheck>>>;
 
-/// The package formats the automatic check may rely on, per system: a format
-/// the launcher takes without a per-app receipt, already proven there by a
-/// full cycle. Only Linux x64 (an AppImage) qualifies. macOS stays out: a
-/// DMG's signing and notarization cannot be read from the check machine
-/// (30 Nov Mac verifications: 14 of 16 candidates failed signing or
-/// Gatekeeper), Windows installs only reviewed MSIs, and macOS x64, Linux
-/// arm64 and FreeBSD have no proven cycle, so the check stays off there.
+/// The package formats an automatic check may install, per system: the ones the launcher can take
+/// without anything written for that app. Linux x64: an AppImage. macOS arm64: a disk image or a
+/// zip holding one notarized Developer ID app, whose identity travels in the entry. Windows x64: a setup
+/// program or a portable ZIP, which the generic install runs for the user's own account only
+/// ([`crate::windows_generic`]) and refuses, with a sentence, when it needs more. Not an MSI: of three MSIs tried alive, as a
+/// normal user, none installed for the account (Windows Installer stopped with 1603 without administrator rights, or the
+/// package registered itself for the whole computer), so no button is offered that fails. The other systems have no proven
+/// cycle, so the check stays off there.
 pub fn proven_kinds(platform: Platform) -> &'static [PackageKind] {
     match (platform.os, platform.arch) {
-        (Os::Linux, Arch::X64) => &[PackageKind::AppImage],
+        (Os::Linux, Arch::X64) => &[PackageKind::AppImage, PackageKind::TarGzFolder, PackageKind::Flatpak],
+        (Os::MacOs, Arch::Arm64) => &[PackageKind::Dmg, PackageKind::MacZip],
+        (Os::Windows, Arch::X64) => &[PackageKind::PortableZip, PackageKind::SetupExe],
         _ => &[],
+    }
+}
+
+/// Whether a checked entry's source can vouch for its kind: a Flatpak install is only
+/// ever verified through the Flathub signature, never through a file digest, and a
+/// Flathub signature never vouches for a plain file.
+#[must_use]
+pub fn source_carries_kind(source: Source, kind: PackageKind) -> bool {
+    match source {
+        Source::Digest | Source::Winget | Source::Homebrew => kind != PackageKind::Flatpak,
+        Source::Flathub => kind == PackageKind::Flatpak,
     }
 }
 
@@ -127,20 +250,247 @@ pub fn usable(auto: &AutoChecked, today: Option<Date>, known: impl Fn(&str) -> b
     kept
 }
 
+/// Marks the entries that are no longer fresh on `today` (all of them when the day is unknown).
+pub fn mark_expired(auto: &mut AutoChecked, today: Option<Date>) {
+    for entry in auto.values_mut().flat_map(BTreeMap::values_mut).flat_map(BTreeMap::values_mut) {
+        entry.expired = !today.is_some_and(|today| fresh(entry, today));
+    }
+}
+
+/// The entries of one of `stems` on `platform` that install something with this version of the launcher.
+fn entries_of<'a>(auto: &'a AutoChecked, stems: &'a [&str], platform: Platform) -> impl Iterator<Item = &'a AutoCheck> {
+    let entries = names(platform).and_then(|(system, architecture)| auto.get(system).and_then(|architectures| architectures.get(architecture)));
+    stems.iter().filter_map(move |id| entries.and_then(|entries| entries.get(*id))).filter(move |entry| crate::standard::installable(entry, platform))
+}
+
+/// The app's entry here, of any tag, expired or not: what an update of an installed copy carries over
+/// ([`crate::live_update`]).
+pub fn entry_of<'a>(auto: &'a AutoChecked, stems: &'a [&str], platform: Platform) -> Option<&'a AutoCheck> {
+    entries_of(auto, stems, platform).next()
+}
+
+/// Whether the app goes by an automatic check here, expired or not: then only the checked package is
+/// ever taken.
+pub fn checked(auto: &AutoChecked, stems: &[&str], platform: Platform) -> bool {
+    entries_of(auto, stems, platform).next().is_some()
+}
+
+/// The release tag the app's automatic check here is bound to, when it has one (expired or not).
+pub fn checked_tag<'a>(auto: &'a AutoChecked, stems: &'a [&str], platform: Platform) -> Option<&'a str> {
+    entries_of(auto, stems, platform).next().map(|entry| entry.tag.as_str())
+}
+
+/// Whether the app has a check here that can still install something.
+pub fn current(auto: &AutoChecked, stems: &[&str], platform: Platform) -> bool {
+    entries_of(auto, stems, platform).any(|entry| !entry.expired)
+}
+
 /// Whether the automatic checks in `auto` let `app` take `(asset, kind)` of `release` on `platform`:
-/// an entry of one of its ids, on a proven format, for this very tag, file and hash. The launcher
-/// reads the hash from the publisher again at install time, so a replaced file is never taken.
+/// an entry of one of its ids, on a proven format, for this very tag, file and hash — and, for a
+/// third-party channel, this very publisher URL. The launcher reads the hash from the publisher
+/// again at install time, so a replaced file is never taken.
 pub fn passed(auto: &AutoChecked, stems: &[&str], platform: Platform, release: &Release, asset: &crate::release::Asset, kind: PackageKind) -> bool {
-    let Some((system, architecture)) = names(platform) else { return false };
-    if !proven_kinds(platform).contains(&kind) {
+    entries_of(auto, stems, platform).any(|entry| {
+        !entry.expired
+            && entry.kind == kind
+            && entry.tag == release.tag
+            && entry.asset == asset.name
+            && asset.sha256.as_deref() == Some(entry.sha256.as_str())
+            && entry.url.as_deref().is_none_or(|url| url == asset.url)
+    })
+}
+
+/// The entry that lets `app` take `asset` (of `kind`) of `release` on `platform`, if there is one: the data an install of a
+/// checked package runs on (its tag, file, hash and size, and the format it was checked as).
+pub fn passed_entry<'a>(
+    auto: &'a AutoChecked,
+    stems: &'a [&str],
+    platform: Platform,
+    release: &Release,
+    asset: &crate::release::Asset,
+    kind: PackageKind,
+) -> Option<&'a AutoCheck> {
+    entries_of(auto, stems, platform).find(|entry| {
+        !entry.expired
+            && entry.kind == kind
+            && entry.tag == release.tag
+            && entry.asset == asset.name
+            && asset.sha256.as_deref() == Some(entry.sha256.as_str())
+            && entry.url.as_deref().is_none_or(|url| url == asset.url)
+    })
+}
+
+/// The checked package of `release`, in one of `kinds`, if this release is the checked one.
+pub fn passed_asset<'a>(
+    auto: &AutoChecked,
+    stems: &[&str],
+    platform: Platform,
+    release: &'a Release,
+    kinds: &[PackageKind],
+) -> Option<(&'a crate::release::Asset, PackageKind)> {
+    kinds.iter().find_map(|kind| release.assets.iter().find(|asset| passed(auto, stems, platform, release, asset, *kind)).map(|asset| (asset, *kind)))
+}
+
+/// Puts the checked files of `repo`'s release `tag` on this system into `assets`. A release read from
+/// github.com's pages (the API's quota spent, or the API blocked) lists only what its checksum
+/// manifest names, so without this a checked app would have nothing to install; the signed entry says
+/// the file and its hash, and the download must match it. A hash the publisher's answer already
+/// gives is left as it is, so a replaced file still fails [`passed`].
+pub fn add_checked_assets(repo: &str, tag: &str, assets: &mut Vec<crate::release::Asset>) {
+    let Some(platform) = Platform::current() else { return };
+    add_from(&active(), crate::standard::apps(), platform, repo, tag, assets);
+}
+
+/// `www.` iniziale tolto: solo l'alias convenzionale dello stesso sito.
+fn bare_host(host: &str) -> &str {
+    host.strip_prefix("www.").unwrap_or(host)
+}
+
+/// The decoded path, or `None` when it plays tricks: encoded separators
+/// (`%2f`, `%5c`), leftover escapes, or `.`/`..` segments after decoding, so
+/// `/%2e%2e/` never climbs out of the repository it names.
+fn normalized_path(raw: &str) -> Option<String> {
+    if raw.bytes().any(|b| b == b'\\') {
+        return None;
+    }
+    let mut path = String::with_capacity(raw.len());
+    let mut bytes = raw.bytes();
+    while let Some(b) = bytes.next() {
+        if b == b'%' {
+            let (hi, lo) = (bytes.next()?, bytes.next()?);
+            let byte = u8::from_str_radix(&String::from_utf8_lossy(&[hi, lo]), 16).ok()?;
+            if matches!(byte, b'/' | b'\\') {
+                return None;
+            }
+            path.push(byte as char);
+        } else {
+            path.push(b as char);
+        }
+    }
+    if path.contains('%') {
+        return None;
+    }
+    let mut clean = String::with_capacity(path.len());
+    for segment in path.split('/') {
+        if segment.is_empty() || segment == "." {
+            continue;
+        }
+        if segment == ".." {
+            return None;
+        }
+        clean.push('/');
+        clean.push_str(segment);
+    }
+    Some(if clean.is_empty() { "/".to_string() } else { clean })
+}
+
+/// Whether a third-party download URL stays inside the app author's own exact
+/// repository or domain: `https://github.com/<repo>/releases/download/…`, the
+/// project path on a shared host (`gitlab.com/<gruppo>/<app>/…`,
+/// `sourceforge.net/projects/<app>/…`), or the card's own website host
+/// exactly (`www.` aside) — never any other subdomain, and never a
+/// third-party packager. Anything else is refused, even with a hash, and "by
+/// name" entries without a URL never reach an install.
+pub fn third_party_url_ok(app: &crate::CraftApp, url: &str) -> bool {
+    let Some(host) = https_host(url) else { return false };
+    let Some(path) = normalized_path(url_path(url)) else { return false };
+    if let Some(repo) = app_repo(app)
+        && host == "github.com"
+    {
+        // `owner/repo` non distingue maiuscole su GitHub; il resto del percorso sì.
+        return path.to_ascii_lowercase().starts_with(&format!("/{repo}/releases/download/"));
+    }
+    let Some((site, site_path)) = site_parts(app) else { return false };
+    if host == "github.com" {
         return false;
     }
-    let Some(entries) = auto.get(system).and_then(|architectures| architectures.get(architecture)) else { return false };
-    stems.iter().any(|id| {
-        entries.get(*id).is_some_and(|entry| {
-            entry.kind == kind && entry.tag == release.tag && entry.asset == asset.name && asset.sha256.as_deref() == Some(entry.sha256.as_str())
-        })
-    })
+    if is_shared_host(&site) {
+        return site_path != "/" && host == site && (path == site_path || path.starts_with(&format!("{site_path}/")));
+    }
+    bare_host(&host) == bare_host(&site)
+}
+
+/// The `owner/name` release repository when the card names one on GitHub.
+fn app_repo(app: &crate::CraftApp) -> Option<String> {
+    let repo = app.release_repository();
+    let (owner, name) = repo.split_once('/')?;
+    if owner.is_empty() || name.is_empty() || name.contains('/') {
+        return None;
+    }
+    if !repo.bytes().all(|b| b.is_ascii_alphanumeric() || b"./-_".contains(&b)) {
+        return None;
+    }
+    Some(repo.to_ascii_lowercase())
+}
+
+/// The website's host and normalized path.
+fn site_parts(app: &crate::CraftApp) -> Option<(String, String)> {
+    let site = app.website();
+    let site = site.strip_prefix("https://").or_else(|| site.strip_prefix("http://")).unwrap_or(&site);
+    let (host, rest) = match site.split_once('/') {
+        Some((host, rest)) => (host, format!("/{rest}")),
+        None => (site, "/".to_string()),
+    };
+    if host.is_empty() || host.contains(['@', ':', ' ', '\\', '%']) {
+        return None;
+    }
+    Some((host.to_ascii_lowercase(), normalized_path(&rest)?))
+}
+
+/// Hosts shared between unrelated projects — the site itself and its
+/// subdomains: only the exact site host plus the card's own project path on
+/// it ever count.
+fn is_shared_host(site: &str) -> bool {
+    let site = bare_host(site);
+    ["github.io", "gitlab.io", "sourceforge.net", "sourceforge.io", "gitlab.com", "github.com"]
+        .iter()
+        .any(|shared| site == *shared || site.ends_with(&format!(".{shared}")))
+}
+
+/// The path (with query and fragment) of an `https://` URL.
+fn url_path(url: &str) -> &str {
+    let rest = url.strip_prefix("https://").unwrap_or(url);
+    match rest.split_once('/') {
+        Some((_, path)) => &rest[rest.len() - path.len() - 1..],
+        None => "/",
+    }
+}
+
+/// The host of an `https://` URL without user, port, query or fragment tricks.
+fn https_host(url: &str) -> Option<String> {
+    let rest = url.strip_prefix("https://")?;
+    if url.contains([' ', '\\', '?', '#']) {
+        return None;
+    }
+    let authority = rest.split('/').next()?;
+    if authority.is_empty() || authority.contains(['@', ':', '%']) {
+        return None;
+    }
+    Some(authority.to_ascii_lowercase())
+}
+
+fn add_from(auto: &AutoChecked, apps: &[crate::CraftApp], platform: Platform, repo: &str, tag: &str, assets: &mut Vec<crate::release::Asset>) {
+    for app in apps.iter().filter(|app| app.release_repository() == repo) {
+        let stems: Vec<&str> = app.stems().collect();
+        for entry in entries_of(auto, &stems, platform).filter(|entry| entry.tag == tag && entry.size > 0) {
+            if entry.url.as_deref().is_some_and(|url| !third_party_url_ok(app, url)) {
+                continue;
+            }
+            let url = entry.url.clone().unwrap_or_else(|| format!("{}{tag}/{}", crate::release::download_prefix(repo), entry.asset));
+            match assets.iter_mut().find(|asset| asset.name == entry.asset) {
+                Some(asset) => {
+                    asset.sha256.get_or_insert_with(|| entry.sha256.clone());
+                    if asset.size == 0 {
+                        asset.size = entry.size;
+                    }
+                    if asset.url != url && entry.url.is_some() {
+                        asset.url = url.clone();
+                    }
+                }
+                None => assets.push(crate::release::Asset { name: entry.asset.clone(), size: entry.size, url, sha256: Some(entry.sha256.clone()) }),
+            }
+        }
+    }
 }
 
 static RUN: std::sync::RwLock<Option<AutoChecked>> = std::sync::RwLock::new(None);
@@ -171,9 +521,62 @@ pub fn active() -> AutoChecked {
     run().clone().unwrap_or_default()
 }
 
-/// The ids with an automatic check for one system and architecture.
+/// The ids with a check that has not expired, for one system and architecture.
 pub fn ids(auto: &AutoChecked, system: &str, architecture: &str) -> BTreeSet<String> {
-    auto.get(system).and_then(|architectures| architectures.get(architecture)).map(|entries| entries.keys().cloned().collect()).unwrap_or_default()
+    let entries = auto.get(system).and_then(|architectures| architectures.get(architecture));
+    entries.map(|entries| entries.iter().filter(|(_, entry)| !entry.expired).map(|(id, _)| id.clone()).collect()).unwrap_or_default()
+}
+
+/// Why an app has no «Installa» on a system, read from the signed list alone: a code the page turns into a short
+/// sentence. The page never guesses a reason; an app with no code here has none to show.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum NotOffered {
+    /// The launcher runs no automatic check on this system or chip.
+    System,
+    /// No check names this app here: nothing proves a package the launcher can take.
+    Unchecked,
+    /// The checked package is in a format the launcher does not install yet.
+    Format,
+    /// The checked package is a system installer (`.pkg`).
+    InstallerPkg,
+    /// The checked package holds a bare program, not an app.
+    ProgramWithoutApp,
+    /// The checked package is an archive inside an archive.
+    NestedArchive,
+    /// The checked package needs a launcher rule this version does not have.
+    NeedsRule,
+    /// A folder package (`.tar.gz`, `.zip`, `.deb`) whose entry does not say how the folder starts the app.
+    Layout,
+    /// A macOS package whose entry carries no bundle identity (id, name, team) to pin the publisher with.
+    NoIdentity,
+    /// The check is older than [`STALE_AFTER_DAYS`].
+    Expired,
+}
+
+/// Why `id` is not offered «Installa» on `platform`, from `recipes` (every check of the list, the expired ones marked).
+/// `None` when the list gives no static reason: the app has a fresh, installable check, so only today's release can
+/// still stand in the way. The caller leaves out the proven apps and the ones with a compiled consent recipe.
+pub fn not_offered(recipes: &AutoChecked, id: &str, platform: Platform) -> Option<NotOffered> {
+    let Some((system, architecture)) = names(platform).filter(|_| !proven_kinds(platform).is_empty()) else {
+        return Some(NotOffered::System);
+    };
+    let Some(entry) = recipes.get(system).and_then(|architectures| architectures.get(architecture)).and_then(|entries| entries.get(id)) else {
+        return Some(NotOffered::Unchecked);
+    };
+    if crate::standard::installable(entry, platform) {
+        return entry.expired.then_some(NotOffered::Expired);
+    }
+    Some(match entry.rule.as_deref() {
+        Some("installatore_pkg") => NotOffered::InstallerPkg,
+        Some("eseguibile_senza_app") => NotOffered::ProgramWithoutApp,
+        Some("archivio_nell_archivio") => NotOffered::NestedArchive,
+        Some(_) => NotOffered::NeedsRule,
+        None if !proven_kinds(platform).contains(&entry.kind) => NotOffered::Format,
+        None if entry.kind == PackageKind::TarGzFolder => NotOffered::Layout,
+        None if platform.os == Os::MacOs => NotOffered::NoIdentity,
+        None => NotOffered::NeedsRule,
+    })
 }
 
 #[cfg(test)]
@@ -189,8 +592,14 @@ mod tests {
             asset: "alpha-1.0-linux-x86_64.AppImage".into(),
             kind,
             sha256: "a".repeat(64),
+            size: 1,
             source: Source::Digest,
+            url: None,
             sample: false,
+            mac: None,
+            rule: None,
+            archive: None,
+            expired: false,
         }
     }
 
@@ -258,13 +667,35 @@ mod tests {
             )]),
         );
         let release = Release { tag: "v1.0".into(), assets: vec![asset.clone()], ..Default::default() };
-        // macOS is out of the automatic check (signing/Gatekeeper unreadable from the check machine).
-        assert!(!passed(&mac, &["alpha"], Platform { os: Os::MacOs, arch: Arch::Arm64 }, &release, &asset, PackageKind::Dmg));
+        // macOS takes a checked image only with the identity that pins its publisher, and never one that
+        // needs a rule this version does not have.
+        let arm = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        assert!(!passed(&mac, &["alpha"], arm, &release, &asset, PackageKind::Dmg), "no identity");
+        let identity = MacIdentity {
+            bundle_id: Some("org.alpha".into()),
+            bundle_name: Some("Alpha".into()),
+            team: Some("ABCDE12345".into()),
+            ..Default::default()
+        };
+        let mut complete = mac.clone();
+        for entry in complete.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()) {
+            entry.mac = Some(identity.clone());
+        }
+        assert!(passed(&complete, &["alpha"], arm, &release, &asset, PackageKind::Dmg));
+        let ruled = |rule: &str| {
+            let mut ruled = complete.clone();
+            for entry in ruled.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()) {
+                entry.rule = Some(rule.into());
+            }
+            ruled
+        };
+        assert!(!passed(&ruled("installatore_pkg"), &["alpha"], arm, &release, &asset, PackageKind::Dmg));
+        // A rule this version has: the checked file is taken, and installed only behind the person's yes.
+        assert!(passed(&ruled("licenza_dmg_con_consenso"), &["alpha"], arm, &release, &asset, PackageKind::Dmg));
         for system in [
-            Platform { os: Os::MacOs, arch: Arch::Arm64 },
             Platform { os: Os::MacOs, arch: Arch::X64 },
             Platform { os: Os::Linux, arch: Arch::Arm64 },
-            Platform { os: Os::Windows, arch: Arch::X64 },
+            Platform { os: Os::Windows, arch: Arch::Arm64 },
             Platform { os: Os::FreeBsd, arch: Arch::X64 },
         ] {
             assert!(proven_kinds(system).is_empty(), "{system:?}");
@@ -273,6 +704,80 @@ mod tests {
             !passed(&mac, &["alpha"], Platform { os: Os::Linux, arch: Arch::X64 }, &release, &asset, PackageKind::Dmg),
             "the entry is for another system"
         );
+    }
+
+    /// A release read from github.com's pages names no package: the checked file comes from the entry,
+    /// only for its own tag and repository, and a hash the publisher gave is never overwritten.
+    #[test]
+    fn a_release_without_the_checked_file_gets_it_from_the_entry() {
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let app = crate::curated::HANDY;
+        let auto = BTreeMap::from([(
+            "linux".to_string(),
+            BTreeMap::from([("x64".to_string(), BTreeMap::from([("handy".to_string(), entry(PackageKind::AppImage, DAY))]))]),
+        )]);
+        let mut assets = vec![];
+        add_from(&auto, &[app], linux, app.repo, "v2.0", &mut assets);
+        add_from(&auto, &[app], linux, "someone/else", "v1.0", &mut assets);
+        assert!(assets.is_empty());
+        add_from(&auto, &[app], linux, app.repo, "v1.0", &mut assets);
+        assert!(assets.iter().any(|asset| asset.url.starts_with("https://github.com/cjpais/Handy/releases/download/v1.0/") && asset.size > 0));
+        let published = "b".repeat(64);
+        if let Some(asset) = assets.first_mut() {
+            asset.sha256 = Some(published.clone());
+        }
+        add_from(&auto, &[app], linux, app.repo, "v1.0", &mut assets);
+        assert_eq!((assets.len(), assets.first().and_then(|asset| asset.sha256.clone())), (1, Some(published)));
+    }
+
+    /// A third-party channel takes exactly the publisher URL its manifest or
+    /// cask names, only inside the author's own repository or domain — never
+    /// another file, hash or address, and never without a hash.
+    #[test]
+    fn a_third_party_entry_takes_only_its_own_publisher_file() {
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let url = "https://github.com/cjpais/Handy/releases/download/v1.0/Handy.exe";
+        let mut winget = entry(PackageKind::SetupExe, DAY);
+        winget.source = Source::Winget;
+        winget.url = Some(url.into());
+        winget.asset = "Handy.exe".into();
+        let auto = BTreeMap::from([("windows".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("handy".to_string(), winget)]))]))]);
+        let release = Release {
+            tag: "v1.0".into(),
+            assets: vec![crate::release::Asset { name: "Handy.exe".into(), size: 1, url: url.into(), sha256: Some("a".repeat(64)) }],
+            ..Default::default()
+        };
+        let asset = &release.assets[0];
+        assert!(passed(&auto, &["handy"], windows, &release, asset, PackageKind::SetupExe));
+        for changed in [
+            crate::release::Asset { name: "Other.exe".into(), ..asset.clone() },
+            crate::release::Asset { sha256: Some("b".repeat(64)), ..asset.clone() },
+            crate::release::Asset { sha256: None, ..asset.clone() },
+            crate::release::Asset { url: "https://evil.example/Handy.exe".into(), ..asset.clone() },
+        ] {
+            assert!(!passed(&auto, &["handy"], windows, &release, &changed, PackageKind::SetupExe), "{changed:?}");
+        }
+        // The author's own exact host passes (www. aside), anyone else's does not —
+        // even a subdomain of it.
+        let app = crate::curated::HANDY;
+        assert!(third_party_url_ok(&app, url));
+        assert!(third_party_url_ok(&app, "https://handy.computer/Handy-1.0.exe"));
+        assert!(third_party_url_ok(&app, "https://www.handy.computer/Handy-1.0.exe"));
+        assert!(!third_party_url_ok(&app, "https://attacker.handy.computer/Handy-1.0.exe"));
+        assert!(!third_party_url_ok(&app, "https://evil.example/Handy.exe"));
+        assert!(!third_party_url_ok(&app, "http://github.com/cjpais/Handy/releases/download/v1.0/Handy.exe"));
+        // Encoded dot segments never climb out of the repository.
+        assert!(!third_party_url_ok(&app, "https://github.com/cjpais/Handy/releases/download/v1.0/%2e%2e/%2e%2e/x.exe"));
+        assert!(!third_party_url_ok(&app, "https://github.com/cjpais/Handy/releases/download/v1.0/../x.exe"));
+        // A query changes what is fetched, so it never validates.
+        assert!(!third_party_url_ok(&app, "https://handy.computer/Handy-1.0.exe?file=other.exe"));
+        // No subdomain of the author's domain counts, and a third-party packager never does.
+        assert!(!third_party_url_ok(&crate::curated::ELEMENT, "https://packages.element.io/desktop/install/win32/x64/Element%20Setup%201.12.36.exe"));
+        assert!(!third_party_url_ok(&crate::curated::ELEMENT, "https://todesktop.example/Element%20Setup%201.12.36.exe"));
+        // On a shared host only the card's own project path counts.
+        assert!(third_party_url_ok(&crate::curated::NORMCAP, "https://dynobo.github.io/normcap/NormCap.exe"));
+        assert!(!third_party_url_ok(&crate::curated::NORMCAP, "https://other.github.io/NormCap.exe"));
+        assert!(!third_party_url_ok(&crate::curated::NORMCAP, "https://dynobo.github.io/other/NormCap.exe"));
     }
 
     #[test]
@@ -344,5 +849,52 @@ mod tests {
         )
         .is_err());
         assert!(serde_json::from_value::<AutoCheck>(serde_json::json!({"date": DAY, "tag": "v1", "asset": "a", "kind": "exe", "sha256": "a".repeat(64), "source": "digest", "sample": true})).is_err());
+    }
+    fn checked_on(system: &str, architecture: &str, entry: AutoCheck) -> AutoChecked {
+        BTreeMap::from([(system.to_string(), BTreeMap::from([(architecture.to_string(), BTreeMap::from([("alpha".to_string(), entry)]))]))])
+    }
+
+    /// Each reason the page can show is told apart by what the list says, and a fresh installable check gives none.
+    #[test]
+    fn an_app_without_installa_gets_the_reason_the_list_gives() {
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let ruled = |rule: &str| AutoCheck { rule: Some(rule.into()), ..entry(PackageKind::Dmg, DAY) };
+        let on_mac = |entry| checked_on("macos", "arm64", entry);
+        let reason = |auto: &AutoChecked, platform| not_offered(auto, "alpha", platform);
+        assert_eq!(reason(&auto_with(PackageKind::AppImage, DAY), linux), None);
+        assert_eq!(reason(&AutoChecked::new(), linux), Some(NotOffered::Unchecked));
+        assert_eq!(reason(&AutoChecked::new(), Platform { os: Os::Linux, arch: Arch::Arm64 }), Some(NotOffered::System));
+        assert_eq!(reason(&auto_with(PackageKind::Msi, DAY), linux), Some(NotOffered::Format));
+        assert_eq!(
+            reason(&auto_with(PackageKind::TarGzFolder, DAY), linux),
+            Some(NotOffered::Layout),
+            "a folder package is a proven format here, but its entry has no folder shape"
+        );
+        let mut expired = auto_with(PackageKind::AppImage, DAY);
+        mark_expired(&mut expired, Some("2027-02-01".parse().unwrap()));
+        assert_eq!(reason(&expired, linux), Some(NotOffered::Expired));
+        assert_eq!(reason(&on_mac(ruled("installatore_pkg")), mac), Some(NotOffered::InstallerPkg));
+        assert_eq!(reason(&on_mac(ruled("eseguibile_senza_app")), mac), Some(NotOffered::ProgramWithoutApp));
+        assert_eq!(reason(&on_mac(ruled("archivio_nell_archivio")), mac), Some(NotOffered::NestedArchive));
+        assert_eq!(
+            reason(&on_mac(ruled("apri_senza_firma_con_consenso")), mac),
+            Some(NotOffered::NeedsRule),
+            "a consent rule with no readable bundle"
+        );
+        assert_eq!(reason(&on_mac(entry(PackageKind::Dmg, DAY)), mac), Some(NotOffered::NoIdentity));
+    }
+
+    #[test]
+    fn a_flatpak_is_only_ever_vouched_by_flathub_and_vice_versa() {
+        assert!(source_carries_kind(Source::Flathub, PackageKind::Flatpak));
+        assert!(source_carries_kind(Source::Digest, PackageKind::AppImage));
+        assert!(!source_carries_kind(Source::Digest, PackageKind::Flatpak));
+        assert!(!source_carries_kind(Source::Flathub, PackageKind::AppImage));
+        assert!(!source_carries_kind(Source::Flathub, PackageKind::Dmg));
+        assert!(source_carries_kind(Source::Winget, PackageKind::SetupExe));
+        assert!(source_carries_kind(Source::Homebrew, PackageKind::Dmg));
+        assert!(!source_carries_kind(Source::Winget, PackageKind::Flatpak));
+        assert!(!source_carries_kind(Source::Homebrew, PackageKind::Flatpak));
     }
 }

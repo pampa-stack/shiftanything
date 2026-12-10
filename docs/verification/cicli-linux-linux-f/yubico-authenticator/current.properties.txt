@@ -1,0 +1,2 @@
+WM_NAME(STRING) = "Yubico Authenticator"
+WM_CLASS(STRING) = "com.yubico.yubioath", "Com.yubico.yubioath"

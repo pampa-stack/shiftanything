@@ -1,0 +1,50 @@
+{
+  "id": "nomacs-previous",
+  "url": "https://github.com/nomacs/nomacs/releases/download/3.22.4/nomacs-macOS-arm64.dmg",
+  "filename": "nomacs-macOS-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T21:57:18+0100",
+  "checks": {
+    "bundles": [
+      "nomacs.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "nomacs.app",
+        "identity": {
+          "CFBundleIdentifier": "org.nomacs",
+          "CFBundleShortVersionString": "3.22",
+          "CFBundleVersion": "3.22",
+          "CFBundleExecutable": "nomacs"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=org.nomacs",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 45545595,
+  "sha256": "f1cf4311050baf28fc8940cc8367baf318372e6436d2087fd1117754c8ec4220",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 45545595,
+    "sha256": "f1cf4311050baf28fc8940cc8367baf318372e6436d2087fd1117754c8ec4220"
+  },
+  "app_id": "nomacs",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "3.22.4",
+    "tag": "3.22.4",
+    "name": "nomacs-macOS-arm64.dmg",
+    "url": "https://github.com/nomacs/nomacs/releases/download/3.22.4/nomacs-macOS-arm64.dmg",
+    "bytes": 45545595,
+    "sha256": "f1cf4311050baf28fc8940cc8367baf318372e6436d2087fd1117754c8ec4220",
+    "source": "https://github.com/nomacs/nomacs/releases/tag/3.22.4",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-10-01T13:03:05Z"
+  }
+}

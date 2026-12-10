@@ -1,0 +1,28 @@
+{
+  "id": "hydrogen",
+  "attempts": [
+    {
+      "id": "hydrogen",
+      "tag": "1.2.7",
+      "url": "https://github.com/hydrogen-music/hydrogen/releases/download/1.2.7/Hydrogen-1.2.7.dmg",
+      "source": "https://github.com/hydrogen-music/hydrogen/releases/tag/1.2.7",
+      "at": "2026-12-08T00:53:33+0100",
+      "checks": {
+        "bundles": [
+          "Hydrogen.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "Hydrogen",
+          "CFBundleShortVersionString": "1.2.7",
+          "CFBundleVersion": "1.2.7",
+          "CFBundleExecutable": "hydrogen"
+        },
+        "archs": "x86_64"
+      },
+      "bytes": 82055009,
+      "sha256": "3c7427fadcb492da15786cb14f7b6b9728ebbc9fad7254eedffc0ffb85faf127",
+      "stop": "main senza arm64",
+      "filter_version": "V1"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "catture": [
+    {
+      "file": "linux/after.png",
+      "sha256": "1c85d28aa4cf9e292804464e43850c16ead7e7d604dd6e01d61faab38d2915e7",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel contenitore shift-upd-0271 con HOME/XDG separati; ImageMagick import -window sull'ID della sola finestra reale dell'app; PNG aperto e letto."
+    }
+  ]
+}

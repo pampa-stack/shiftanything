@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "d2163f641a3c649deb06b4d385631e6fa3ba2b925adc84a58a73f2b20e513e04",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Cutter, letta"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "1767bfe850c618500239e1758a28e0a127e495d8854d5438331f5974efc97e45",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Cutter, letta"
+    }
+  ]
+}

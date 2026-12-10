@@ -1,0 +1,27 @@
+.F.F
+======================================================================
+FAIL: test_preference_import_in_fat64_main_is_recorded_without_rejecting_profile (__main__.StaticFilterTests.test_preference_import_in_fat64_main_is_recorded_without_rejecting_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/static-current/test_static_air.py", line 38, in test_preference_import_in_fat64_main_is_recorded_without_rejecting_profile
+    self.assertEqual('', failure)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '' != 'accesso CFPreferences/NSUserDefaults rile[58 chars]ente'
++ accesso CFPreferences/NSUserDefaults rilevato: destinazione privata non dimostrata, esclusione prudente
+
+
+======================================================================
+FAIL: test_swift_user_defaults_in_helper_is_not_proof_of_external_write (__main__.StaticFilterTests.test_swift_user_defaults_in_helper_is_not_proof_of_external_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/static-current/test_static_air.py", line 55, in test_swift_user_defaults_in_helper_is_not_proof_of_external_write
+    self.assertEqual('', failure)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '' != 'accesso CFPreferences/NSUserDefaults rile[58 chars]ente'
++ accesso CFPreferences/NSUserDefaults rilevato: destinazione privata non dimostrata, esclusione prudente
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+FAILED (failures=2)

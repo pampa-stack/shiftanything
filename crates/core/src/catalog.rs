@@ -115,6 +115,9 @@ impl CraftApp {
     }
 
     pub fn releases_url(&self) -> String {
+        if self.uses_sourceforge_releases() || self.uses_labplot_releases() || self.uses_wireshark_releases() {
+            return crate::release::publisher_downloads_url(self.repo).unwrap_or_default().into();
+        }
         if self.uses_tdf_releases() {
             return crate::release::LIBREOFFICE_STABLE_URL.to_string();
         }
@@ -158,6 +161,9 @@ impl CraftApp {
     }
 
     pub fn repo_url(&self) -> String {
+        if self.uses_sourceforge_releases() || self.uses_labplot_releases() || self.uses_wireshark_releases() {
+            return self.repo.into();
+        }
         if self.uses_blender_releases() {
             return "https://projects.blender.org/blender/blender".to_string();
         }
@@ -177,6 +183,18 @@ impl CraftApp {
             return "https://invent.kde.org/multimedia/kdenlive".to_string();
         }
         format!("https://github.com/{}", self.repo)
+    }
+
+    pub fn uses_wireshark_releases(&self) -> bool {
+        (self.id, self.repo) == (crate::curated::WIRESHARK.id, crate::curated::WIRESHARK.repo)
+    }
+
+    pub fn uses_sourceforge_releases(&self) -> bool {
+        (self.id, self.repo) == (crate::curated::KID3.id, crate::curated::KID3.repo)
+    }
+
+    pub fn uses_labplot_releases(&self) -> bool {
+        (self.id, self.repo) == (crate::curated::LABPLOT.id, crate::curated::LABPLOT.repo)
     }
 
     pub fn uses_tdf_releases(&self) -> bool {
@@ -241,7 +259,9 @@ impl CraftApp {
 
     /// The package format verified for this macOS application.
     pub fn mac_package_kind(&self) -> crate::PackageKind {
-        if (self.id, self.repo) == (crate::curated::NAPS2.id, crate::curated::NAPS2.repo) {
+        if let Some(kind) = crate::standard::mac_kind(self.id) {
+            kind
+        } else if (self.id, self.repo) == (crate::curated::NAPS2.id, crate::curated::NAPS2.repo) {
             crate::PackageKind::MacPkg
         } else if (self.id, self.repo) == (crate::curated::RUFFLE.id, crate::curated::RUFFLE.repo) {
             crate::PackageKind::MacTarGz
@@ -283,7 +303,10 @@ impl CraftApp {
             | crate::PackageKind::MacZip
             | crate::PackageKind::MacPkg
             | crate::PackageKind::MacTarGz
-            | crate::PackageKind::MacTarXz => self.mac_team.is_some() && self.mac_package_kind() == kind,
+            | crate::PackageKind::MacTarXz => {
+                self.mac_team.is_some() && self.mac_package_kind() == kind
+                    || crate::mac_consent::recipe_of(self.id, self.repo).is_some_and(|recipe| recipe.kind == kind)
+            }
             _ => true,
         }
     }
@@ -301,7 +324,10 @@ impl CraftApp {
 
     /// Bundle ids this app may be installed under, current first.
     pub fn bundle_ids(&self) -> impl Iterator<Item = String> + '_ {
-        std::iter::once(self.bundle_id()).chain(self.former_bundles.iter().map(ToString::to_string))
+        let packaged = crate::mac_consent::recipe_of(self.id, self.repo).map(|recipe| recipe.bundle_id.to_owned());
+        std::iter::once(self.bundle_id())
+            .chain(packaged.filter(|id| *id != self.bundle_id()))
+            .chain(self.former_bundles.iter().map(ToString::to_string))
     }
 
     /// Asset stems this app's releases may use, current first.
@@ -322,7 +348,9 @@ impl CraftApp {
     /// Bundle stems a macOS `.app` may carry (`ArtCraft` and `ArtCraft Studio`), release name first.
     pub fn mac_bundle_names(&self) -> impl Iterator<Item = &'static str> + '_ {
         let primary = self.mac_bundle_name();
+        let packaged = crate::mac_consent::recipe_of(self.id, self.repo).map(|recipe| recipe.bundle);
         std::iter::once(primary)
+            .chain(packaged.filter(move |&n| n != primary && n != self.name))
             .chain(std::iter::once(self.name).filter(move |&n| n != primary))
             .chain(self.former_names.iter().copied().filter(move |&n| n != primary && n != self.name))
     }

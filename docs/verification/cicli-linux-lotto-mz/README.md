@@ -59,4 +59,4 @@ Le app che passano solo il controllo automatico (#208) non contano come verifica
    `cargo build --locked -p artcraft-launcher-native --bin linux-cycle`, portare l'eseguibile nel guest
    con `ciclo-guest.sh`, `mostra.sh`, `xwd2png.py`.
 4. `bash ciclo-guest.sh <id> <pacchetto debian o -> <attesa> <regex del titolo>`; le prove si copiano
-   qui e `aggiungi_verificata.py <id>` mette l'app in `verified-platforms.json` nello stesso commit.
+   qui e `aggiungi_verificata.py <id>=<versione provata>` mette l'app e la sua versione (verified-versions.json) in `verified-platforms.json` nello stesso commit.

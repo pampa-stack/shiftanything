@@ -1,0 +1,45 @@
+Wireshark NON VERIFICATA — 2026-12-08, Air Apple Silicon.
+Pacchetti ufficiali e statiche: receipts/wireshark-v4.6.10-static.json e v5.0.0.
+Primo tentativo: installazione fermata prima dell’apertura per nome con spazio (#437).
+Secondo tentativo dopo fix generale #437:
+PASS NATIVE wireshark install: Wireshark installed: 4.6.10; package_bytes=143928564; elapsed=14.159s
+BEGIN NATIVE wireshark open-before
+PASS NATIVE wireshark open: Launch request accepted
+PRIVATE APP PIDS ['94530']
+VERIFICATION OBSERVER
+STOP verification owner executable or CG owner PID mismatch
+SYSTEM WINDOW CoreServicesUIAgent
+NO ONSCREEN WINDOW FOR PRIVATE PID 645
+AX
+0 AXWindow
+FAIL STOP system window; never answered
+
+Processo osservato successivamente, in sola lettura:
+645 /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent
+Titolo, testo e pulsanti NON ottenuti; nessuna affermazione sul contenuto della finestra.
+Nessun clic, nessuna risposta, nessuna immagine. Aggiornamento/apertura corrente/rimozione nativa NON eseguiti.
+Nessuna finestra applicativa Wireshark AX/CG acquisita. Chiusura automatica della sola app privata; nessun processo proprio rimasto.
+PASS personal default/search preferences unchanged at exit
+FAIL STOP app identifiers outside profile:
+<login-home>/Library/Preferences/org.wireshark.Wireshark.plist
+LEFT OUTSIDE THE PROFILE > ~/Library/Preferences/org.wireshark.Wireshark.plist
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED
+
+Residuo assente all’inventario precedente, poi file regolare407byte, inode79983338, modo0600,
+mtime_ns1796759096989144469, ctime_ns1796759111988208090.
+MAIN msg_2a0d862a5cc4 autorizza backup privato byte-esatto, controllo plutil -p e rimozione esatta.
+Controllo: solo impostazioni menu/finestra e Sparkle; nessun dato personale.
+Rimosso soltanto quel percorso dopo verifica inode/byte/confronto backup; assente per10s.
+Backup conservato privato in .prova/parte-5/wireshark-private-backup/.
+SHA256 backup fcec7d07ac64112fc9c6e662a93a570e1072f7c7d6c2f69b23f498b2803bc3d4.
+Nessun contenuto personale o backup nel repository. Issue #438.
+
+Controllo globale finale CG/AX in sola lettura 19:48:45UTC: PASS, nessuna finestra dei quattro agenti di sistema;
+CoreServicesUIAgent: NO ONSCREEN WINDOW FOR PRIVATE PID645; NO WINDOWS AXStatus=0 trusted=true.
+Nessun profilo/processo nostro rimasto. Portachiavi personale invariato.
+TCC dell’intero intervallo: lettura completa, nessun prompt/concessione osservato; authValue1 è indeterminato.
+377 directory EPERM: contenuti non verificabili; concessioni anteriori al ciclo non leggibili.
+Variazione directory opaca Apple loginwindow: AVVISO senza concessione osservata pertinente, non prova dei contenuti.
+Wireshark resta non verificata e non selezionabile per Mac; ricevute e sorgente ufficiale conservati per diagnosi.
+Issue #439: messaggio osservatore ambiguo tra proprietario errato e finestra CG non presente nello stesso istante.

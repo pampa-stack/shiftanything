@@ -1,0 +1,23 @@
+ENV_BEFORE: APPDATA=C:\Users\Administrator\AppData\Roaming; HOMEDRIVE=C:; HOMEPATH=\Users\Administrator; LOCALAPPDATA=C:\Users\Administrator\AppData\Local; SHIFT_LAUNCHER_UPDATE_ENDPOINT=https://github.com/pampa-stack/shiftanything/releases/latest/download/latest.json; SHIFT_LAUNCHER_UPDATE_PUBKEY=dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlCRUFEQTZBMUY1OTcxQ0MKUldUTWNWa2ZhdHJxbTBJSTNoM1dPakxrRk9hUGRoWVVQY21zTWZrcVY0TVdwVWxhOVJIZkw5STUK; SHIFT_WINDOWS_MSI_JOB_SECS=3600; SHIFT_WINDOWS_MSI_QA=disposable-vm; SHIFT_WINDOWS_MSI_RELEASES=C:\sq\w6\releases; TEMP=C:\Users\ADMINI~1\AppData\Local\Temp; TMP=C:\Users\ADMINI~1\AppData\Local\Temp; USERPROFILE=C:\Users\Administrator
+LOCALAPPDATA=C:\Users\Administrator\AppData\Local APPDATA=C:\Users\Administrator\AppData\Roaming
+SETUP026 sha256=a37a06035c3b8fd34299dd1a6c1a41f3ac26533f580962af6bcecf9297437128 size=50466257
+MANIFEST_VERSION=0.27.0
+BEFORE_INSTALL:
+DISPLAYNAME=ShiftAnything
+DISPLAYVERSION=0.26.0
+INSTALLLOCATION="C:\Users\Administrator\AppData\Local\ShiftAnything"
+CLOSE pid=5464 path=C:\Users\Administrator\AppData\Local\ShiftAnything\ShiftAnything.exe
+INSTALL026 exit=0
+AFTER_INSTALL:
+DISPLAYNAME=ShiftAnything
+DISPLAYVERSION=0.26.0
+INSTALLLOCATION="C:\Users\Administrator\AppData\Local\ShiftAnything"
+EXEVERSION=0.26.0
+EXESHA256=2a644d6f1671b8e31bde2231fa4b34cba6011610e6db7fb6f42ef9b3c386047d
+STARTED pid=1476
+PROCESS=1476 WINDOW=Sh*ftAnything PATH=C:\Users\Administrator\AppData\Local\ShiftAnything\ShiftAnything.exe
+SCREEN=1280x800 WINDOWRECT=0,0,1300,820
+SNAPSHOT=C:\Users\Administrator\AppData\Local\ShiftAnything\automation\snapshot.json
+LAUNCHER_UPDATE={"current":"0.26.0","status":"available","available_version":"0.27.0","last_check":{"outcome":"available","at":1796823537}}
+WORK=C:\sq\upd027-20261209053828
+UTC=2026-12-09T13:40:14Z

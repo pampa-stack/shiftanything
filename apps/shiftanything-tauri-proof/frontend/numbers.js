@@ -69,7 +69,7 @@
     const day = new Date(`${info.date}T00:00:00Z`);
     const date = Number.isNaN(day.getTime()) ? info.date
       : new Intl.DateTimeFormat(key === 'it' ? 'it-IT' : 'en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}).format(day);
-    const parts = [`${key === 'it' ? 'Elenco verificato del' : 'Verified list of'} ${date}`];
+    const parts = [`${key === 'it' ? 'Elenco app del' : 'App list of'} ${date}`];
     if (Number.isInteger(info.platform_count)) parts.push(key === 'it' ? `${info.platform_count} app per ${system}` : `${info.platform_count} ${info.platform_count === 1 ? 'app' : 'apps'} for ${system}`);
     if (info.needs_update > 0) parts.push(key === 'it' ? `${info.needs_update} richiedono una nuova versione` : `${info.needs_update} need a newer version`);
     const why = info.source !== 'remote' && info.reason ? catalogReasons[key][info.reason] : '';
@@ -89,9 +89,9 @@
   // runs every hour); the time of the check is the tooltip. The codes come from the native app.
   const updateCheckTexts = {
     it: {failed: 'Controllo aggiornamenti non riuscito', worked: 'Aggiornamenti controllati · nessuna novità', when: 'Ultimo controllo',
-      reasons: {network: 'rete non raggiungibile', server: 'risposta di GitHub non valida', release: 'pacchetto non valido'}},
+      reasons: {network: 'rete non raggiungibile', server: 'risposta di GitHub non valida', release: 'pacchetto non valido', manual: 'questa versione non si aggiorna da sola'}},
     en: {failed: 'Update check failed', worked: 'Checked for updates · nothing new', when: 'Last check',
-      reasons: {network: 'network unreachable', server: 'invalid response from GitHub', release: 'invalid package'}},
+      reasons: {network: 'network unreachable', server: 'invalid response from GitHub', release: 'invalid package', manual: 'this version cannot update itself'}},
   };
   function updateCheckLine(update, language = document.documentElement.lang, timeZone) {
     const check = update?.last_check;

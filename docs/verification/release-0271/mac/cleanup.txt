@@ -1,0 +1,13 @@
+nessun processo di prova
+action.txt
+after.txt
+ax-install
+ax-install.swift
+before-ax.txt
+before.txt
+cleanup.txt
+finestre
+mac-prep.sh
+prep.txt
+nessun dialogo di sistema a schermo
+2026-12-09T11:02:24Z

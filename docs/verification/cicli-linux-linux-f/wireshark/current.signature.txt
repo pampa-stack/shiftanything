@@ -1,0 +1,19 @@
+commit 9be560d8fbe434027f3a8a3c24219563158b7c0f8a5e80457c7632778770341b
+Parent:  16685ca6c5c86200920f1b85a6df337e260519c6086ea0319cff3e21dd8db5aa
+ContentChecksum:  849179ad3da9b2737aee3cd036af2c2b2e0b991d6d4a80a2a81cbc8fc9fa72de
+Date:  2026-12-03 20:00:40 +0000
+
+    wireshark: Update wireshark-4.6.10.tar.xz to 5.0.0 (bf01ff750f42)
+
+    Name: org.wireshark.Wireshark
+    Arch: x86_64
+    Branch: stable
+    Built with: Flatpak 1.18.1
+
+Found 1 signature:
+
+  Signature made Thu Dec  3 20:02:29 2026 using RSA key ID 562702E9E3ED7EE8
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+  Primary key ID 4184DD4D907A7CAE
+  Key expires Mon Jun 14 13:19:40 2027
+  Primary key expires Mon Jun 14 13:18:56 2027

@@ -1,0 +1,73 @@
+2026-12-08T13:03:37+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS flatpak Flatpak 1.14.6 disk-avail-bytes=35713556480
+2026-12-08T13:03:37+00:00	PROBE sha256 2ab46b5898c403c2e5f76a16d5f2257eb8349953e5684cf038f8f8ef71c8e3e5 commit a8169a73
+2026-12-08T13:03:37+00:00	DATA SHA-256 before
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:03:37+00:00	STEP install (NativeBackend)
+wireshark before install: Status { installable: true, installed: None, installed_version_label: None, update_available: false, can_remove: false, can_open: false }
+wireshark JobFinished: Ok("Flathub app installed")
+wireshark after install: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 5, minor: 0, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/wireshark/home/data/flatpak/app/org.wireshark.Wireshark/x86_64/stable/9be560d8fbe434027f3a8a3c24219563158b7c0f8a5e80457c7632778770341b", package: Some("org.wireshark.Wireshark"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("5.0.0"), update_available: false, can_remove: true, can_open: true })
+2026-12-08T13:04:20+00:00	CURRENT wireshark commit 9be560d8fbe434027f3a8a3c24219563158b7c0f8a5e80457c7632778770341b
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+INFO      Version: 5.0.0
+INFO      Runtime: org.kde.Platform/x86_64/6.11
+INFO       Commit: 9be560d8fbe434027f3a8a3c24219563158b7c0f8a5e80457c7632778770341b
+2026-12-08T13:04:20+00:00	STEP prior (flatpak update --commit)
+PREVIOUS runtime org.kde.Platform/x86_64/6.11
+Updating app/org.wireshark.Wireshark/x86_64/stable
+F: Removing magic mime rule from exports
+F: Removing magic mime rule from exports
+F: Removing magic mime rule from exports
+F: Removing magic mime rule from exports
+F: Removing magic mime rule from exports
+F: Removing magic mime rule from exports
+F: Removing magic mime rule from exports
+F: Removing magic mime rule from exports
+F: Removing magic mime rule from exports
+F: Removing magic mime rule from exports
+F: Removing magic mime rule from exports
+F: Removing magic mime rule from exports
+F: Removing magic mime rule from exports
+F: Removing magic mime rule from exports
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+INFO      Version: 4.6.10
+INFO      Runtime: org.kde.Platform/x86_64/6.11
+INFO       Commit: 16685ca6c5c86200920f1b85a6df337e260519c6086ea0319cff3e21dd8db5aa
+wireshark before external: Status { installable: false, installed: Some(Installed { version: Some(Version { major: 4, minor: 6, patch: 10 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/wireshark/home/data/flatpak/app/org.wireshark.Wireshark/x86_64/stable/16685ca6c5c86200920f1b85a6df337e260519c6086ea0319cff3e21dd8db5aa", package: Some("org.wireshark.Wireshark"), externally_managed: true, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("4.6.10"), update_available: false, can_remove: false, can_open: true }
+wireshark JobFinished: Err("Approved action rejected: native installation state changed")
+wireshark JobFinished: Err("This Flatpak is managed outside the launcher")
+wireshark after external: Some(Status { installable: false, installed: Some(Installed { version: Some(Version { major: 4, minor: 6, patch: 10 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/wireshark/home/data/flatpak/app/org.wireshark.Wireshark/x86_64/stable/16685ca6c5c86200920f1b85a6df337e260519c6086ea0319cff3e21dd8db5aa", package: Some("org.wireshark.Wireshark"), externally_managed: true, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("4.6.10"), update_available: false, can_remove: false, can_open: true })
+2026-12-08T13:04:24+00:00	STEP open previous
+wireshark before open: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 4, minor: 6, patch: 10 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/wireshark/home/data/flatpak/app/org.wireshark.Wireshark/x86_64/stable/16685ca6c5c86200920f1b85a6df337e260519c6086ea0319cff3e21dd8db5aa", package: Some("org.wireshark.Wireshark"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("4.6.10"), update_available: true, can_remove: true, can_open: true }
+wireshark JobFinished: Ok("Launch request accepted")
+wireshark after open: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 4, minor: 6, patch: 10 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/wireshark/home/data/flatpak/app/org.wireshark.Wireshark/x86_64/stable/16685ca6c5c86200920f1b85a6df337e260519c6086ea0319cff3e21dd8db5aa", package: Some("org.wireshark.Wireshark"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("4.6.10"), update_available: true, can_remove: true, can_open: true })
+2026-12-08T13:04:52+00:00	GUI previous window=0x200007 WM_NAME(STRING) = "The Wireshark Network Analyzer" WM_CLASS(STRING) = "wireshark", "Wireshark"
+2026-12-08T13:04:54+00:00	DATA SHA-256 after-open-old (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:04:54+00:00	STEP update (NativeBackend)
+wireshark before update: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 4, minor: 6, patch: 10 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/wireshark/home/data/flatpak/app/org.wireshark.Wireshark/x86_64/stable/16685ca6c5c86200920f1b85a6df337e260519c6086ea0319cff3e21dd8db5aa", package: Some("org.wireshark.Wireshark"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("4.6.10"), update_available: true, can_remove: true, can_open: true }
+wireshark JobFinished: Ok("Flathub app updated")
+wireshark after update: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 5, minor: 0, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/wireshark/home/data/flatpak/app/org.wireshark.Wireshark/x86_64/stable/9be560d8fbe434027f3a8a3c24219563158b7c0f8a5e80457c7632778770341b", package: Some("org.wireshark.Wireshark"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("5.0.0"), update_available: false, can_remove: true, can_open: true })
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+.var/app/org.wireshark.Wireshark/shift-profile-marker: OK
+2026-12-08T13:05:00+00:00	DATA SHA-256 after-update (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:05:00+00:00	STEP open current
+wireshark before open: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 5, minor: 0, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/wireshark/home/data/flatpak/app/org.wireshark.Wireshark/x86_64/stable/9be560d8fbe434027f3a8a3c24219563158b7c0f8a5e80457c7632778770341b", package: Some("org.wireshark.Wireshark"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("5.0.0"), update_available: false, can_remove: true, can_open: true }
+wireshark JobFinished: Ok("Launch request accepted")
+wireshark after open: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 5, minor: 0, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/wireshark/home/data/flatpak/app/org.wireshark.Wireshark/x86_64/stable/9be560d8fbe434027f3a8a3c24219563158b7c0f8a5e80457c7632778770341b", package: Some("org.wireshark.Wireshark"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("5.0.0"), update_available: false, can_remove: true, can_open: true })
+2026-12-08T13:05:29+00:00	GUI current window=0x200007 WM_NAME(STRING) = "The Wireshark Network Analyzer" WM_CLASS(STRING) = "wireshark", "Wireshark"
+2026-12-08T13:05:31+00:00	DATA SHA-256 after-open-new (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:05:31+00:00	STEP remove (NativeBackend)
+wireshark before remove: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 5, minor: 0, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/wireshark/home/data/flatpak/app/org.wireshark.Wireshark/x86_64/stable/9be560d8fbe434027f3a8a3c24219563158b7c0f8a5e80457c7632778770341b", package: Some("org.wireshark.Wireshark"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("5.0.0"), update_available: false, can_remove: true, can_open: true }
+wireshark JobFinished: Ok("Flathub app removed")
+wireshark after remove: Some(Status { installable: true, installed: None, installed_version_label: None, update_available: false, can_remove: false, can_open: false })
+.var/app/org.wireshark.Wireshark/shift-profile-marker: OK
+2026-12-08T13:05:33+00:00	DATA SHA-256 after-remove (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:05:33+00:00	PASS NATIVE CYCLE wireshark; DATA KEPT

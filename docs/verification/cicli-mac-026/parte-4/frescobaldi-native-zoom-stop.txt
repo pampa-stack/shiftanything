@@ -1,0 +1,86 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS own AX observer trusted; no permission requested
+NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout
+BEGIN NATIVE frescobaldi install
+NOTICE existing system preference metadata: ~/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: ~/Library/Caches/com.apple.nsservicescache.plist
+PASS OFFICIAL v4.0.5 Dmg https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.5/Frescobaldi-4.0.5.dmg 360702708 9ddd7e2b13484a7e40ea488c58cca29b437b458925765e885ca3f5cc4c15a771
+PASS OFFICIAL v4.0.7 Dmg https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.7/Frescobaldi-4.0.7.dmg 367117641 fb872fae88b651f4e61cdad72c802d67f39735effbf34f5f0966ad6888b2b0eb
+NATIVE ORIGIN frescobaldi GitHub
+PASS OFFICIAL v4.0.5 Dmg https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.5/Frescobaldi-4.0.5.dmg 360702708 9ddd7e2b13484a7e40ea488c58cca29b437b458925765e885ca3f5cc4c15a771
+BUNDLE ~/lavori/shift-025/.prova/proof/profile-frescobaldi.0zJPxOTL/Applications/Frescobaldi.app
+PASS NATIVE frescobaldi install: Frescobaldi installed: 4.0.5; package_bytes=360702708; elapsed=149.549s
+PASS copied native bundle static gate v4.0.5 {'CFBundleIdentifier': 'org.frescobaldi.frescobaldi', 'CFBundleShortVersionString': '4.0.5', 'CFBundleVersion': '1', 'CFBundleExecutable': 'Frescobaldi'} ['Identifier=org.frescobaldi.frescobaldi', 'TeamIdentifier=BHA4S4TC77']
+BEGIN NATIVE frescobaldi open-before
+PASS NATIVE frescobaldi open: Launch request accepted; bundle=~/lavori/shift-025/.prova/proof/profile-frescobaldi.0zJPxOTL/Applications/Frescobaldi.app
+PRIVATE APP PIDS ['91800']
+NOTICE modificata dal sistema, non toccata: ~/Library/Application Support/com.apple.sharedfilelist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: ~/Library/Caches/com.apple.nsservicescache.plist
+APP A11Y
+0 AXWindow | Senza nome – Frescobaldi
+1  AXTabGroup | Senza nome
+2   AXRadioButton | Senza nome
+3  AXSplitGroup
+4   AXGroup
+5    AXTextArea
+6   AXStaticText | Riga: 1, Colonna: 1
+7   AXStaticText
+8   AXStaticText | Senza nome
+9  AXButton | Chiudi | Chiude il pannello agganciabile
+10  AXButton | Fluttua | Sgancia e riaggancia il pannello agganciabile
+11  AXTabGroup | Anteprima spartito
+12   AXRadioButton | Anteprima spartito | Anteprima spartito
+13  AXButton | Nuovo | Nuovo documento
+14  AXPopUpButton | Apri | Apri
+15  AXButton | Salva | Salva documento
+16  AXButton | Chiudi | Chiudi documento
+17  AXButton | Indietro | Vai alla posizione precedente
+18  AXButton | Avanti | Vai alla posizione successiva
+19  AXButton | Annulla | Annulla
+20  AXButton | Ripeti | Ripeti
+21  AXButton | Configurazione assistita di un nuovo spartito | Configurazione assistita di un nuovo spartito
+22  AXButton | Compila | Compila (anteprima; premere Maiusc per modificare le opzioni)
+23  AXCheckBox | 0
+24  AXButton | Stampa la musica | Stampa la musica
+25  AXButton | Aumenta zoom | Aumenta zoom
+26  AXComboBox | 100%
+27   AXTextField | 100%
+28  AXButton | Diminuisci zoom | Diminuisci zoom
+29  AXCheckBox | Lente d'ingrandimento | Lente d'ingrandimento | 0
+30  AXButton | Indietro | Pagina precedente
+31  AXIncrementor | 0
+32  AXButton | Avanti | Pagina successiva
+33  AXButton
+34  AXButton
+35   AXGroup
+36  AXButton
+37  AXStaticText | Senza nome – Frescobaldi
+
+TCC open-before services ['Accessibility', 'AudioCapture', 'DeveloperTool', 'ListenEvent', 'Microphone', 'ScreenCapture'] prompted []
+PASS private app processes absent after open-before
+BEGIN NATIVE frescobaldi update
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/ByHost/com.apple.MIDI.B438581D-5DC0-5505-B2D6-34EB513638C3.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: ~/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/ByHost/com.apple.MIDI.B438581D-5DC0-5505-B2D6-34EB513638C3.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/ByHost/com.apple.MIDI.B438581D-5DC0-5505-B2D6-34EB513638C3.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.xpc.activity2.plist
+PASS personal default/search preferences unchanged at exit
+FAIL STOP existing entries changed outside profile:
+~/Library/Preferences/us.zoom.updater.plist
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED

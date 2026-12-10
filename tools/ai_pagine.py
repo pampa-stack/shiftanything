@@ -151,7 +151,7 @@ def applica(design, ai, lingua, programmi):
             lambda m: m[1] + escape(licenza(voce, lang)) + m[2], html, count=1,
         )
         # il riquadro di spiegazione al posto dell'anteprima, e sotto il nome il tipo e la funzione (il testo sta nel riquadro)
-        html, sostituiti = re.subn(r'<button class="preview-shot[^"]*"[^>]*></button>', lambda _: riquadro_spiegazione(voce, lang), html, count=1)
+        html, sostituiti = re.subn(r'<button class="preview-shot[^"]*"[^>]*>(?:<img\b[^>]*>)?</button>', lambda _: riquadro_spiegazione(voce, lang), html, count=1)
         assert sostituiti == 1, "la scheda di Doop non ha più il riquadro dell'anteprima"
         funzione = design.CATEGORIES[voce["category"]][i]
         tipo = design.LABELS["ai_" + voce["kind"]][i]

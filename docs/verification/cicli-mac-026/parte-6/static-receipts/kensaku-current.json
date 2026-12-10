@@ -1,0 +1,29 @@
+{
+  "id": "kensaku-current",
+  "url": "https://github.com/yjid/kensaku/releases/download/v1.0.20/kensaku_1.0.20_universal.dmg",
+  "filename": "kensaku_1.0.20_universal.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:23:15+0100",
+  "checks": {},
+  "bytes": 41646350,
+  "sha256": "2b05133357caaed8a0db1f45a10ea77b400a0b8985197445ed18090026854f3b",
+  "stop": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+  "published_receipt": {
+    "bytes": 41646350,
+    "sha256": "2b05133357caaed8a0db1f45a10ea77b400a0b8985197445ed18090026854f3b"
+  },
+  "app_id": "kensaku",
+  "pair_index": 1,
+  "first_filter_group": "altro",
+  "official_package": {
+    "version": "1.0.20",
+    "tag": "v1.0.20",
+    "name": "kensaku_1.0.20_universal.dmg",
+    "url": "https://github.com/yjid/kensaku/releases/download/v1.0.20/kensaku_1.0.20_universal.dmg",
+    "bytes": 41646350,
+    "sha256": "2b05133357caaed8a0db1f45a10ea77b400a0b8985197445ed18090026854f3b",
+    "source": "https://github.com/yjid/kensaku/releases/tag/v1.0.20",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-25T03:32:07Z"
+  }
+}

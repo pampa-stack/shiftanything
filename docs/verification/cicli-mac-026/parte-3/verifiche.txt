@@ -1,0 +1,15 @@
+MacBook Air Apple Silicon, 8 dicembre2026. Target .prova/target nel clone assegnato; massimo4job. Nessuna compilazione/test app sul Pro.
+Fonte copiata da0939b97d (include main4796d627):
+cargo fmt --all --check: exit0
+cargo clippy -j4 -p artcraft-launcher-core -p artcraft-launcher-native --all-targets -- -D warnings: exit0
+cargo test -j4 -p artcraft-launcher-core -p artcraft-launcher-native --no-fail-fast: exit0
+Core421PASS1ignored, native680PASS7ignored, integrazione18PASS, esempio3PASS e altro target1PASS. Ignorati preesistenti invariati, nessun test indebolito.
+Python tools catalogo_remoto/funzioni_catalogo/release_notes48PASS senza skip; helperKeychain11PASS; Node test_numeri11PASS senza skip.
+Catalogo build/check--release, funzioni_catalogo verifica, bash-n preflight/run-air: exit0.
+Issue312 preesistente: test scp-like attende ancora la rete75s.
+
+Poi mainaeebf6ca unito in713b9d7c. git diff --exit-code 0939b97d HEAD -- Cargo.toml Cargo.lock crates apps/artcraft-launcher apps/artcraft-launcher-web: exit0; nessun file Rust cambiato dal giro core/native.
+Ripetuti sull'Air DOPO mergeaeebf6ca: fmt exit0, Python56PASS (48precedenti+8Explain), helperKeychain11PASS; Node test_numeri11PASS. Le due ulteriori prove Explain IT/EN di main sono SKIP automatici perché Chromium non è installato sull'Air: nessuna prova visiva dichiarata e nessun test modificato per saltarle.
+Catalogo rigenerato edizione20 invariata, check--release e funzioni verifica exit0. bash-n dei due runner exit0.
+La PR non modifica pagine rispetto a main: export_tauri_proof non necessario. Suite GUI/wasm non eseguite.
+release-notes.py HEAD713b9d7c:179Mac317Linux91Windows618schede.

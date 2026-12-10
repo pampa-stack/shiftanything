@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github fdd87fd107818667c2c50bc24dc6ce856962c795b3822a91f95c066cfad2c53e
+OFFICIAL v0.64.2 https://github.com/navidrome/navidrome/releases/download/v0.64.2/navidrome_0.64.2_linux_amd64.tar.gz bytes=24712357 sha256=fdd87fd107818667c2c50bc24dc6ce856962c795b3822a91f95c066cfad2c53e
+OPENED navidrome 1007 ms Navidrome is running without a window and answers on 127.0.0.1:4533
+PASS navidrome open-old 1007 ms Navidrome is running without a window and answers on 127.0.0.1:4533

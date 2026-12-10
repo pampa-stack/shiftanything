@@ -1,0 +1,31 @@
+##### step a 2026-12-08T23:37:47Z
+BUILT-FROM commit=3ff038e5d71dab82769415fe4aa3ea574be47138 launcher-binary-sha256=2d829fa6635fafa6d27605bb9e40a6ca6986f5ac62184319168f16183931f7d0
+### standard user
+STD_USER=W5Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before 502
+DOWNLOAD ganttproject-3.4.3400.msi bytes=176370116 sha256=5e93d3fc8ac603867b197e932305bf885aec61dcc1025dee80c27f7a8ede9e69 expected=5e93d3fc8ac603867b197e932305bf885aec61dcc1025dee80c27f7a8ede9e69 match=True
+### identify
+IDENTIFIED kind=Windows Installer asks_administrator=false
+PRODUCT_CODE_UNREADABLE The package is cut short.
+EXIT=0
+### install
+Error: "The package is cut short. It was not run."
+EXIT=1
+OUTCOME install REFUSED
+FOLDER_EXISTS=False
+HKCU_ENTRIES=
+SNAP after-install 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+##### step b 2026-12-08T23:37:50Z
+BUILT-FROM commit=3ff038e5d71dab82769415fe4aa3ea574be47138 launcher-binary-sha256=2d829fa6635fafa6d27605bb9e40a6ca6986f5ac62184319168f16183931f7d0
+RECORD_KEPT=False
+OUTCOME remove NOTHING_TO_REMOVE
+##### step c 2026-12-08T23:37:53Z
+BUILT-FROM commit=3ff038e5d71dab82769415fe4aa3ea574be47138 launcher-binary-sha256=2d829fa6635fafa6d27605bb9e40a6ca6986f5ac62184319168f16183931f7d0
+SNAP after-remove 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+FOLDER_LEFT=False
+HKCU_ENTRIES_LEFT=0
+PROCESSES_LEFT=0
+CYCLE_DONE ganttproject

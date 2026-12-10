@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8
+OFFICIAL v0.4.39 https://github.com/certimate-go/certimate/releases/download/v0.4.39/certimate_v0.4.39_linux_amd64.zip bytes=36509130 sha256=b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8
+OPENED certimate 280 ms Certimate is running without a window and answers on 127.0.0.1:8090
+PASS certimate open-new 280 ms Certimate is running without a window and answers on 127.0.0.1:8090

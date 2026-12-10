@@ -1,0 +1,182 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+26.6.2
+assessments enabled
+APPLICATIONS Wireshark.app
+ARCHS x86_64 arm64
+Identifier=org.wireshark.Wireshark
+TeamIdentifier=7Z6EMTD2C6
+<profile>/Applications/Wireshark.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Wireshark Foundation (7Z6EMTD2C6)
+BUNDLE VERSION 5.0.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER preliminary
+PERMISSION none
+PASS PRELIMINARY OPEN REQUEST (NOT NATIVE BACKEND)
+PROCESSES 92064 <profile>/Applications/Wireshark.app/Contents/MacOS/Wireshark;92103 <profile>/Applications/Wireshark.app/Contents/MacOS/dumpcap --log-level MESSAGE --application-flavor wireshark -S -Z 24;
+A11Y 0 AXWindow | L'analizzatore di rete Wireshark
+A11Y 1  AXGroup | Vista principale
+A11Y 2   AXStaticText | Nome applicazione | Nome applicazione
+A11Y 3   AXStaticText | Versione dell'applicazione attualmente in esecuzione | Informazioni di versione
+A11Y 4   AXStaticText | Avvia una nuova sessione di cattura  | Cattura
+A11Y 5   AXTextField | Filtro di cattura | Digita un'espressione di filtro di acquisizione per limitare i dati da registrare durante l'acquisizione in tempo reale.
+A11Y 6    AXButton | Gestisci filtri salvati
+A11Y 7    AXButton | Filtri recenti
+A11Y 8   AXMenuButton | Filtro tipo di interfaccia | Filtra l'elenco delle sorgenti di acquisizione per tipo. Mostra quante sorgenti sono attualmente visibili e quante sono nascoste dal filtro attivo.
+A11Y 9   AXStaticText | Non hai i permessi per catturare sulle interfacce locali.
+A11Y Puoi correggere questo problema installando ChmodBPF.
+A11Y Non mostrare più questo messaggio.
+A11Y 10   AXOutline
+A11Y 11    AXRow
+A11Y 12     AXCell
+A11Y 13     AXCell | Wi-Fi: en0
+A11Y 14     AXCell
+A11Y 15    AXRow
+A11Y 16     AXCell
+A11Y 17     AXCell | Tunnel (System Services, VPN): utun0
+A11Y 18     AXCell
+A11Y 19    AXRow
+A11Y 20     AXCell
+A11Y 21     AXCell | Apple Wireless Direct Link: awdl0
+A11Y 22     AXCell
+A11Y 23    AXRow
+A11Y 24     AXCell
+A11Y 25     AXCell | Tunnel (System Services, VPN): utun1
+A11Y 26     AXCell
+A11Y 27    AXRow
+A11Y 28     AXCell
+A11Y 29     AXCell | Low-Latency WLAN: llw0
+A11Y 30     AXCell
+A11Y 31    AXRow
+A11Y 32     AXCell
+A11Y 33     AXCell | Tunnel (System Services, VPN): utun2
+A11Y 34     AXCell
+A11Y 35    AXRow
+A11Y 36     AXCell
+A11Y 37     AXCell | Tunnel (System Services, VPN): utun3
+A11Y 38     AXCell
+A11Y 39    AXRow
+A11Y 40     AXCell
+A11Y 41     AXCell | Tunnel (System Services, VPN): utun4
+A11Y 42     AXCell
+A11Y 43    AXRow
+A11Y 44     AXCell
+A11Y 45     AXCell | Loopback: lo0
+A11Y 46     AXCell
+A11Y 47    AXRow
+A11Y 48     AXCell
+A11Y 49     AXCell | Apple Network Peer Injection: anpi1
+A11Y 50     AXCell
+A11Y 51    AXRow
+A11Y 52     AXCell
+A11Y 53     AXCell | Apple Network Peer Injection: anpi0
+A11Y 54     AXCell
+A11Y 55    AXRow
+A11Y 56     AXCell
+A11Y 57     AXCell | Ethernet Adapter (en3): en3
+A11Y 58     AXCell
+A11Y 59    AXRow
+A11Y 60     AXCell
+A11Y 61     AXCell | Ethernet Adapter (en4): en4
+A11Y 62     AXCell
+A11Y 63    AXRow
+A11Y 64     AXCell
+A11Y 65     AXCell | Thunderbolt 1: en1
+A11Y 66     AXCell
+A11Y 67    AXRow
+A11Y 68     AXCell
+A11Y 69     AXCell | Thunderbolt 2: en2
+A11Y 70     AXCell
+A11Y 71    AXRow
+A11Y 72     AXCell
+A11Y 73     AXCell | Thunderbolt Bridge: bridge0
+A11Y 74     AXCell
+A11Y 75    AXRow
+A11Y 76     AXCell
+A11Y 77     AXCell | Tunnel: gif0
+A11Y 78     AXCell
+A11Y 79    AXRow
+A11Y 80     AXCell
+A11Y 81     AXCell | 6to4 Tunnel: stf0
+A11Y 82     AXCell
+A11Y 83    AXRow
+A11Y 84     AXCell
+A11Y 85     AXCell | Wi-Fi Access Point: ap1
+A11Y 86     AXCell
+A11Y 87    AXRow
+A11Y 88     AXCell
+A11Y 89     AXCell | Cisco remote capture: ciscodump
+A11Y 90     AXCell
+A11Y 91    AXRow
+A11Y 92     AXCell
+A11Y 93     AXCell | Random packet generator: randpkt
+A11Y 94     AXCell
+A11Y 95    AXRow
+A11Y 96     AXCell
+A11Y 97     AXCell | SSH remote capture: sshdump
+A11Y 98     AXCell
+A11Y 99    AXRow
+A11Y 100     AXCell
+A11Y 101     AXCell | UDP Listener remote capture: udpdump
+A11Y 102     AXCell
+A11Y 103    AXRow
+A11Y 104     AXCell
+A11Y 105     AXCell | Wi-Fi remote capture: wifidump
+A11Y 106     AXCell
+A11Y 107    AXColumn
+A11Y 108    AXColumn
+A11Y 109    AXColumn
+A11Y 110   AXStaticText | Apri il sito web della documentazione di Wireshark. | Impara
+A11Y 111   AXStaticText | Read the Wireshark user documentation online. | User Documentation
+A11Y 112   AXStaticText | Browse the Wireshark Wiki for how-tos and other information. | Wiki
+A11Y 113   AXStaticText | Join the Wireshark mailing lists to discuss Wireshark with other users and developers. | Mailing Lists
+A11Y 114   AXButton | Discord | Join the Wireshark Discord server to chat with other users and developers.
+A11Y 115   AXButton | Donate | Support the Wireshark project by making a donation to the Wireshark Foundation.
+A11Y 116  AXCheckBox | 0
+A11Y 117  AXCheckBox | Avvia | Avvia la cattura dei pacchetti | 0
+A11Y 118  AXButton | Ferma | Ferma la cattura dei pacchetti
+A11Y 119  AXButton | Riavvia | Riavvia la cattura attuale
+A11Y 120  AXButton | Opzioni | Opzioni di cattura
+A11Y 121  AXButton | Apri | Apri un file di cattura
+A11Y 122  AXButton | Salva | Salva questo file di cattura
+A11Y 123  AXButton | Chiudi | Chiudi questo file di cattura
+A11Y 124  AXButton | Ricarica | Ricarica questo file
+A11Y 125  AXButton | Trova pacchetto | Trova un pacchetto
+A11Y 126  AXButton | Pacchetto precedente | Vai al pacchetto precedente
+A11Y 127  AXButton | Pacchetto successivo | Vai al pacchetto successivo
+A11Y 128  AXCheckBox | Vai al pacchetto | Vai al pacchetto specificato | 0
+A11Y 129  AXButton | Primo pacchetto | Vai al primo pacchetto
+A11Y 130  AXButton | Ultimo pacchetto | Vai all'ultimo pacchetto
+A11Y 131  AXCheckBox | Scorrimento automatico durante la cattura | Scorri automaticamente all'ultimo pacchetto durante una cattura. | 1
+A11Y 132  AXCheckBox | Colora l'elenco dei pacchetti | Visualizza i pacchetti usando le tue regole di colorazione | 1
+A11Y 133  AXCheckBox | Aggrega pacchetfi | Visualizza i frame raggruppati in base ai campi di aggregazione configurati. Per attivarla, vai su Preferenze → Aggregazione. | 0
+A11Y 134  AXButton | Ingrandisci | Ingrandisci il testo della finestra principale
+A11Y 135  AXStaticText | Barra di stato | Mostra informazioni sul file di cattura attuale e sullo stato dell'applicazione.
+A11Y 136   AXGrowArea
+A11Y 137   AXSplitGroup
+A11Y 138    AXStaticText | Visualizza il profilo di configurazione attuale e consente di passare da un profilo all'altro. | Profilo di configurazione
+A11Y 139    AXStaticText | Mostra il numero di pacchetti catturati, visualizzati e selezionati. | Statistiche del pacchetto
+A11Y 140    AXButton | Commento della cattura | Apre la finestra Proprietà file di cattura per visualizzare o modificare i commenti sulla cattura.
+A11Y 141    AXStaticText | Visualizza informazioni generali, messaggi di stato e dettagli sulla gravità per esperti. | Informazioni
+A11Y 142    AXGrowArea
+A11Y 143    AXGrowArea
+A11Y 144  AXButton | Aggiungi un pulsante del filtro di visualizzazione.
+A11Y 145  AXTextField | Voce del filtro di visualizzazione | Applica un filtro di visualizzazione … <⌘/>
+A11Y 146   AXButton | Gestisci filtri salvati
+A11Y 147   AXButton | Applica questo filtro
+A11Y 148   AXButton | Filtri recenti
+A11Y 149  AXButton
+A11Y 150  AXButton
+A11Y 151   AXGroup
+A11Y 152  AXButton
+A11Y 153  AXStaticText | L'analizzatore di rete Wireshark
+TCC requests=['Accessibility:preflight', 'DeveloperTool:preflight', 'ListenEvent:preflight', 'ScreenCapture:preflight'] prompted=none
+VERSION WHILE OPEN 5.0.0
+PASS APP PROCESSES ABSENT BEFORE REMOVE
+PASS PRELIMINARY COPY MOVED TO PRIVATE TRASH
+PASS personal default/search preferences unchanged at exit
+LEFT OUTSIDE THE PROFILE > ~/Library/Preferences/org.wireshark.Wireshark.plist
+PASS PROFILE REMOVED

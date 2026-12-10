@@ -1,0 +1,52 @@
+{
+  "id": "vikunja",
+  "attempts": [
+    {
+      "id": "vikunja",
+      "tag": "v2.8.0",
+      "url": "https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/veans-v2.8.0-darwin-10.15-arm64-full.zip",
+      "source": "https://github.com/go-vikunja/vikunja/releases/tag/v2.8.0",
+      "at": "2026-12-08T00:58:51+0100",
+      "checks": {
+        "bundles": []
+      },
+      "bytes": 9194636,
+      "sha256": "d52872dc2bc8d2def62394735d40d2376d3ec7e8d1b33bec8729ae3c64fe252d",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V1"
+    },
+    {
+      "id": "vikunja",
+      "tag": "v2.8.0",
+      "url": "https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/Vikunja.Desktop-v2.8.0.dmg",
+      "source": "https://github.com/go-vikunja/vikunja/releases/tag/v2.8.0",
+      "at": "2026-12-08T01:33:45+0100",
+      "checks": {
+        "bundles": [
+          "Vikunja Desktop.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Vikunja Desktop.app",
+            "identity": {
+              "CFBundleIdentifier": "io.vikunja.desktop",
+              "CFBundleShortVersionString": "2.8.0",
+              "CFBundleVersion": "2.8.0",
+              "CFBundleExecutable": "Vikunja Desktop"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=io.vikunja.desktop",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "PASS"
+          }
+        ]
+      },
+      "bytes": 121798897,
+      "sha256": "a075989d690c85f19201fe6d22771c0fb65ec93ac5e4933becb8669011819119",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

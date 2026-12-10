@@ -1,0 +1,7 @@
+test windows_generic::tests::an_nsis_setup_installs_for_the_user_into_the_apps_folder_and_is_removed_by_its_own_uninstaller ... FAILED
+thread 'windows_generic::tests::an_nsis_setup_installs_for_the_user_into_the_apps_folder_and_is_removed_by_its_own_uninstaller' (11415409) panicked at crates/native/src/windows_generic/tests.rs:366:5:
+assertion `left == right` failed: the registered uninstaller, inside the app's folder
+  left: "/private/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/.tmpIkoyZp/data/apps/kopia/Uninstall Demo.exe"
+ right: "/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/.tmpIkoyZp/data/apps/kopia/Uninstall Demo.exe"
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 805 filtered out; finished in 0.04s
+ripristinato

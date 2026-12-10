@@ -1,7 +1,7 @@
-//! A self-contained app folder shipped as a reviewed `.tar.xz` or `.tar.gz` (Linux).
+//! A self-contained app folder shipped as a reviewed `.tar.xz`, `.tar.gz` or `.zip` (Linux).
 //!
 //! A `.tar.xz` is decompressed by the system `xz`, a `.tar.gz` by `flate2`; both are read by the
-//! `tar` crate, so no new dependency is needed. The format is read from the file's first bytes, not
+//! `tar` crate. A `.zip` is read by the `zip` crate, which the launcher already uses elsewhere. The format is read from the file's first bytes, not
 //! from its name. Only reviewed archives reach it: Umi-OCR
 //! ([`PackageKind::TarXz`](artcraft_launcher_core::PackageKind), `artcraft_launcher_core::pending`)
 //! and the apps of `artcraft_launcher_core::archivi_linux` (`PackageKind::TarGzFolder`).
@@ -39,11 +39,15 @@ pub struct Options {
     /// Asked with the installed folder right before it is replaced: whether the app is running by then (a download
     /// of 1 GB takes minutes, long enough for the person to start it). `None` for an app nobody can start meanwhile.
     pub busy: Option<fn(&Path) -> bool>,
+    /// The program has the version in its file name: the one file at the top that matches is installed as the layout's entry.
+    pub entry_from: Option<artcraft_launcher_core::archivi_linux::EntryFrom>,
+    /// The download is a Debian package: only this folder of its `data.tar` (`usr/share/grafana`) is unpacked, and it becomes the app folder.
+    pub deb_root: Option<&'static str>,
 }
 
 impl Options {
     /// What the reviewed Umi-OCR archive needs.
-    pub const DEFAULT: Self = Self { entries: MAX_ENTRIES, bytes: MAX_UNPACKED_BYTES, flat: false, busy: None };
+    pub const DEFAULT: Self = Self { entries: MAX_ENTRIES, bytes: MAX_UNPACKED_BYTES, flat: false, busy: None, entry_from: None, deb_root: None };
 }
 
 /// Folders the dynamic loader searches on Debian and Ubuntu (multiarch), Fedora and openSUSE
@@ -169,7 +173,19 @@ fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -
         return Err(format!("couldn't clear {}, left by an earlier try", staged.display()));
     }
     std::fs::create_dir_all(staged).map_err(|e| format!("couldn't create {} ({e})", staged.display()))?;
-    unpack(file, staged, options)?;
+    // Explicitly the owner's only, whatever the umask: an archive with no folder around its files (`flat`) unpacks straight
+    // into it, and it becomes the app's folder.
+    std::fs::set_permissions(staged, std::fs::Permissions::from_mode(0o700)).map_err(|e| format!("couldn't prepare {} ({e})", staged.display()))?;
+    unpack(file, staged, layout.entry, options)?;
+    if let Some(root) = options.deb_root {
+        relocate_deb_root(staged, root)?;
+    }
+    if let Some(from) = options.entry_from {
+        if !options.flat {
+            return Err("the download isn't a single app folder".into());
+        }
+        rename_entry(staged, from, layout.entry)?;
+    }
     let top = if options.flat {
         staged.to_path_buf()
     } else {
@@ -180,30 +196,369 @@ fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -
         top
     };
     let entry = top.join(layout.entry);
+    // Every part of the path to the program is looked at, not only the last: a folder that is a link (`bin -> ../..`) would let
+    // the chmod below, and the start of the app, reach outside the app folder.
+    let mut here = top.clone();
+    for part in Path::new(layout.entry).components() {
+        here.push(part);
+        if std::fs::symlink_metadata(&here).is_ok_and(|meta| meta.file_type().is_symlink()) {
+            return Err("the download doesn't contain the app".into());
+        }
+    }
     if !std::fs::symlink_metadata(&entry).is_ok_and(|meta| meta.file_type().is_file()) {
         return Err("the download doesn't contain the app".into());
     }
     // A regular file inside our own staging folder, so the chmod cannot reach anything else.
     std::fs::set_permissions(&entry, std::fs::Permissions::from_mode(0o755)).map_err(|e| format!("couldn't make the app runnable ({e})"))?; // NOSONAR
+    close_to_others(&top)?;
     Ok(top)
 }
 
-/// Reads `file`, a `.tar.gz` or a `.tar.xz`, into `staged`. The format comes from the first bytes:
-/// gzip starts with `1f 8b`, and anything else goes to `xz`, which refuses what it can't read.
-fn unpack(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
-    let mut magic = [0u8; 2];
-    let gzip = std::fs::File::open(file).and_then(|mut f| f.read_exact(&mut magic)).is_ok() && magic == [0x1f, 0x8b];
-    if gzip { unpack_gz(file, staged, options) } else { unpack_xz(file, staged, options) }
+/// Takes group and other write away from every folder and file of the unpacked app (links are left as they are): an archive
+/// may carry `0o777` folders or `0o666` files, and a program that another account of this computer could replace would run
+/// as the person. Read and execute stay, so the app runs as before.
+fn close_to_others(top: &Path) -> Result<(), String> {
+    let mut stack = vec![top.to_path_buf()];
+    while let Some(path) = stack.pop() {
+        let meta = std::fs::symlink_metadata(&path).map_err(|e| format!("couldn't read the unpacked app ({e})"))?;
+        if meta.file_type().is_symlink() {
+            continue;
+        }
+        let mode = meta.permissions().mode();
+        if mode & 0o022 != 0 {
+            // Inside our own staging folder, and `path` is not a link (checked just above).
+            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(mode & !0o022)) // NOSONAR
+                .map_err(|e| format!("couldn't protect the unpacked app ({e})"))?;
+        }
+        if meta.is_dir() {
+            for item in std::fs::read_dir(&path).map_err(|e| format!("couldn't read the unpacked app ({e})"))? {
+                stack.push(item.map_err(|e| format!("couldn't read the unpacked app ({e})"))?.path());
+            }
+        }
+    }
+    Ok(())
 }
 
-fn unpack_gz(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
+/// Gives the program of a flat archive, whose file name carries the version, the fixed name of the recipe's entry. Exactly one
+/// regular file at the top (not a link, not a folder) must match; none or several is not the reviewed archive.
+fn rename_entry(staged: &Path, from: artcraft_launcher_core::archivi_linux::EntryFrom, entry: &str) -> Result<(), String> {
+    // The archive is flat and holds only regular files, and exactly one name fits the rule. Links are looked at, never followed.
+    let mut found = Vec::new();
+    for item in std::fs::read_dir(staged).map_err(|e| format!("couldn't read the unpacked archive ({e})"))? {
+        let item = item.map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
+        let kind = item.file_type().map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
+        // Only regular files: a folder (empty, or with files that fit no rule), a link, or any other kind of entry is refused,
+        // whatever its name. The companions of the program (its licence, a checksum file) are regular files.
+        if !kind.is_file() {
+            return Err("the download isn't a flat archive of files: it has a folder, a link or another kind of entry".into());
+        }
+        let name = item.file_name();
+        if name.to_str().is_some_and(|name| from.matches(name)) {
+            found.push((name, kind.is_file()));
+        }
+    }
+    match found.as_slice() {
+        [(only, true)] if only != OsStr::new(entry) => {
+            if std::fs::symlink_metadata(staged.join(entry)).is_ok() {
+                return Err("the archive already has a file with the entry's name".into());
+            }
+            std::fs::rename(staged.join(only), staged.join(entry)).map_err(|e| format!("couldn't name the program ({e})"))
+        }
+        [(_, true)] => Ok(()),
+        _ => Err("the download doesn't contain the app".into()),
+    }
+}
+
+/// Reads `file`, a `.tar.gz`, a `.zip`, a `.tar.xz`, a `.gz` of one program or one program, into `staged`. The format comes
+/// from the first bytes: an ELF program starts with `7f 45 4c 46`, gzip with `1f 8b` (its content decides between a tar
+/// and one program), a ZIP with `PK\x03\x04`, and anything else goes to `xz`, which refuses what it can't read.
+fn unpack(file: &Path, staged: &Path, entry: &str, options: Options) -> Result<(), String> {
+    let mut first = [0u8; 8];
+    let have = std::fs::File::open(file).and_then(|mut f| read_up_to(&mut f, &mut first)).unwrap_or(0);
+    let magic: [u8; 4] = [first[0], first[1], first[2], first[3]];
+    let read = have >= 4;
+    let is_deb = have == 8 && first == AR_MAGIC;
+    if is_deb != options.deb_root.is_some() {
+        return Err(if is_deb {
+            "the download is a Debian package, and this app has no recipe for opening one".into()
+        } else {
+            "the download isn't the Debian package the recipe is for".into()
+        });
+    }
+    if is_deb {
+        unpack_deb(file, staged, options)
+    } else if read && magic == ELF_MAGIC {
+        let source = std::fs::File::open(file).map_err(|e| format!("couldn't open the download ({e})"))?;
+        unpack_program(&mut std::io::BufReader::new(source), staged, entry, options)
+    } else if read && magic[..2] == [0x1f, 0x8b] {
+        unpack_gz(file, staged, entry, options)
+    } else if read && magic == *b"PK\x03\x04" {
+        unpack_zip(file, staged, options)
+    } else {
+        unpack_xz(file, staged, options)
+    }
+}
+
+/// The first bytes of an `ar` archive, which a `.deb` is.
+const AR_MAGIC: [u8; 8] = *b"!<arch>\n";
+/// A package has three members (`debian-binary`, `control.tar.*`, `data.tar.*`); signed ones a few more.
+const MAX_AR_MEMBERS: usize = 16;
+
+/// One member of an `ar` archive: its name, where its content starts and its size.
+struct ArMember {
+    name: String,
+    start: u64,
+    size: u64,
+}
+
+/// The members of the `ar` archive `file` (`length` bytes), read from the 60-byte headers only: names are the plain
+/// 16-byte ones (no extended names), sizes are decimal, every member lies inside the file, and a member is padded to an
+/// even offset. Nothing is read from the content here.
+fn ar_members(file: &mut (impl Read + std::io::Seek), length: u64) -> Result<Vec<ArMember>, String> {
+    use std::io::SeekFrom;
+    let damaged = |why: &str| format!("the package is damaged ({why})");
+    let mut members = Vec::new();
+    let mut at = AR_MAGIC.len() as u64;
+    while at < length {
+        if members.len() >= MAX_AR_MEMBERS {
+            return Err(damaged("too many members"));
+        }
+        let mut header = [0u8; 60];
+        file.seek(SeekFrom::Start(at)).and_then(|_| file.read_exact(&mut header)).map_err(|_| damaged("a header is cut off"))?;
+        if &header[58..60] != b"`\n" {
+            return Err(damaged("a header is wrong"));
+        }
+        let name =
+            std::str::from_utf8(&header[..16]).map_err(|_| damaged("a name isn't text"))?.trim_end_matches(' ').trim_end_matches('/').to_string();
+        let digits = std::str::from_utf8(&header[48..58]).map_err(|_| damaged("a size isn't text"))?.trim_end_matches(' ');
+        if name.is_empty() || name.starts_with('#') || digits.is_empty() || !digits.bytes().all(|byte| byte.is_ascii_digit()) {
+            return Err(damaged("a header is wrong"));
+        }
+        let size: u64 = digits.parse().map_err(|_| damaged("a size is wrong"))?;
+        let start = at + 60;
+        let end = start.checked_add(size).filter(|end| *end <= length).ok_or_else(|| damaged("a member goes past the end of the file"))?;
+        members.push(ArMember { name, start, size });
+        at = end + (size & 1);
+    }
+    Ok(members)
+}
+
+/// Opens a `.deb` without root and unpacks the folder `options.deb_root` of its `data.tar` into `staged`: nothing of the
+/// package is installed in the system and no script of it runs. The `ar` headers are checked ([`ar_members`]); the package
+/// must start with `debian-binary` and hold exactly one `data.tar` (plain, `.gz`, `.xz` or `.zst`); that member is copied to
+/// a file beside the staging folder (never more bytes than the limit) and read by the same tar rules as every archive: only
+/// the entries under the folder are unpacked, and every entry counts toward the entry and byte limits.
+fn unpack_deb(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
+    use std::io::Seek;
+    if !options.flat {
+        return Err("the download isn't a single app folder".into());
+    }
+    let mut source = std::fs::File::open(file).map_err(|e| format!("couldn't open the download ({e})"))?;
+    let length = source.metadata().map_err(|e| format!("couldn't read the download ({e})"))?.len();
+    let members = ar_members(&mut source, length)?;
+    let first = members.first().filter(|member| member.name == "debian-binary" && member.size <= 16);
+    let mut version = vec![0u8; first.map_or(0, |member| member.size as usize)];
+    if let Some(first) = first {
+        source
+            .seek(std::io::SeekFrom::Start(first.start))
+            .and_then(|_| source.read_exact(&mut version))
+            .map_err(|e| format!("the package is damaged ({e})"))?;
+    }
+    if first.is_none() || !version.starts_with(b"2.") {
+        return Err("the download isn't a Debian package".into());
+    }
+    let mut data = members.iter().filter(|member| member.name.starts_with("data.tar"));
+    let (Some(data), None) = (data.next(), data.next()) else {
+        return Err("the package doesn't hold exactly one data archive".into());
+    };
+    if data.size > options.bytes {
+        return Err("the archive is larger than the reviewed limit".into());
+    }
+    let compression = &data.name["data.tar".len()..];
+    if !matches!(compression, "" | ".gz" | ".xz" | ".zst") {
+        return Err(format!("the package's data archive is compressed in a way the launcher doesn't read ({compression})"));
+    }
+    // The member goes to its own new file: the decoders read a file, and the copy is bounded by the size the header gave.
+    let name = staged.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
+    let member = staged.with_file_name(format!("{name}.data"));
+    let _ = std::fs::remove_file(&member);
+    let result = copy_member(&mut source, data, &member).and_then(|()| match compression {
+        "" => unpack_tar_file(&member, staged, options),
+        ".gz" => unpack_gz_tar(&member, staged, options),
+        ".xz" => unpack_through(
+            "xz",
+            &["-dc", "--memlimit-decompress=1GiB", "--"],
+            "xz isn't installed (Ubuntu and Debian package: xz-utils)",
+            &member,
+            staged,
+            options,
+        ),
+        _ => unpack_through("zstd", &["-dcq", "--"], "zstd isn't installed (Ubuntu and Debian package: zstd)", &member, staged, options),
+    });
+    let _ = std::fs::remove_file(&member);
+    result
+}
+
+/// Copies the content of `member` of `source` to a new file `to` (mode 0o600), exactly `member.size` bytes.
+fn copy_member(source: &mut (impl Read + std::io::Seek), member: &ArMember, to: &Path) -> Result<(), String> {
+    source.seek(std::io::SeekFrom::Start(member.start)).map_err(|e| format!("couldn't read the download ({e})"))?;
+    let mut out =
+        std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(to).map_err(|e| format!("couldn't unpack the package ({e})"))?;
+    let copied = std::io::copy(&mut source.take(member.size), &mut out).map_err(|e| format!("couldn't unpack the package ({e})"))?;
+    if copied == member.size { Ok(()) } else { Err("the package is damaged (a member is cut off)".into()) }
+}
+
+/// A plain tar file read with the rules of every archive.
+fn unpack_tar_file(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
+    let source = std::fs::File::open(file).map_err(|e| format!("couldn't open the download ({e})"))?;
+    let mut reader = std::io::BufReader::new(source);
+    unpack_entries(&mut reader, staged, options)?;
+    drain_after_end(&mut reader, MAX_TRAILING_BYTES)
+}
+
+/// A gzip of a tar read with the rules of every archive; the stream is read to its end and nothing may follow it.
+fn unpack_gz_tar(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
     let source = std::fs::File::open(file).map_err(|e| format!("couldn't open the download ({e})"))?;
     let mut reader = std::io::BufReader::new(source);
     {
         let mut decoder = flate2::bufread::GzDecoder::new(&mut reader);
         unpack_entries(&mut decoder, staged, options)?;
-        // Read to the end of the stream: a truncated or corrupt one fails its checksum even if tar saw a clean end.
         drain_after_end(&mut decoder, MAX_TRAILING_BYTES)?;
+    }
+    let mut rest = [0u8; 1];
+    match reader.read(&mut rest) {
+        Ok(0) => Ok(()),
+        Ok(_) => Err("the archive has data after its end".into()),
+        Err(e) => Err(format!("couldn't read the archive ({e})")),
+    }
+}
+
+/// Makes the folder `root` of the unpacked package (`usr/share/grafana`) the staging folder itself: every folder on the way
+/// must be a real folder, not a link; what is outside it is deleted.
+fn relocate_deb_root(staged: &Path, root: &str) -> Result<(), String> {
+    let root = Path::new(root);
+    if root.as_os_str().is_empty() || !plain_relative(root) {
+        return Err("the recipe names a path outside the package".into());
+    }
+    let mut inner = staged.to_path_buf();
+    for part in root.components() {
+        inner.push(part);
+        if !std::fs::symlink_metadata(&inner).is_ok_and(|meta| meta.file_type().is_dir()) {
+            return Err("the download doesn't contain the app".into());
+        }
+    }
+    let name = staged.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
+    let holder = staged.with_file_name(format!("{name}.root"));
+    let _ = std::fs::remove_dir_all(&holder);
+    let moved = std::fs::rename(&inner, &holder)
+        .and_then(|()| std::fs::remove_dir_all(staged))
+        .and_then(|()| std::fs::rename(&holder, staged))
+        .and_then(|()| std::fs::set_permissions(staged, std::fs::Permissions::from_mode(0o700)));
+    let _ = std::fs::remove_dir_all(&holder);
+    moved.map_err(|e| format!("couldn't prepare the app folder ({e})"))
+}
+
+const ELF_MAGIC: [u8; 4] = [0x7f, b'E', b'L', b'F'];
+
+/// Writes one program, read from `stream`, as `entry` at the top of `staged`: the archive-less shape of a server written
+/// in Go or Rust (a bare file, or a `.gz` of one). It is the one entry; the size is counted from what is really read, not
+/// from what a header says, and the file is made runnable by its owner only (no setuid, setgid or sticky bit).
+fn unpack_program(stream: &mut impl Read, staged: &Path, entry: &str, options: Options) -> Result<(), String> {
+    if !options.flat || options.entries < 1 || entry.is_empty() || !plain_relative(Path::new(entry)) || Path::new(entry).components().count() != 1 {
+        return Err("the download isn't a single app folder".into());
+    }
+    let target = staged.join(entry);
+    let mut out = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o755)
+        .open(&target)
+        .map_err(|e| format!("couldn't unpack an archive entry ({e})"))?;
+    let written =
+        std::io::copy(&mut stream.take(options.bytes.saturating_add(1)), &mut out).map_err(|e| format!("couldn't unpack an archive entry ({e})"))?;
+    if written > options.bytes {
+        return Err("the archive is larger than the reviewed limit".into());
+    }
+    Ok(())
+}
+
+/// Reads a `.zip` into `staged` with the rules of the tar readers: only files and folders (a link, or any entry with an
+/// odd type, is refused), no encrypted entry, plain relative names without `\`, no path twice, the reviewed number of
+/// entries and size (counted from what is really read, not from what the header says), the execute bits kept and
+/// setuid, setgid and sticky dropped.
+fn unpack_zip(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
+    let source = std::fs::File::open(file).map_err(|e| format!("couldn't open the download ({e})"))?;
+    let mut archive = zip::ZipArchive::new(std::io::BufReader::new(source)).map_err(|e| format!("the archive is damaged ({e})"))?;
+    if archive.len() > options.entries {
+        return Err("the archive has too many entries".into());
+    }
+    let mut bytes = 0u64;
+    let mut seen = std::collections::HashSet::new();
+    let mut directories: Vec<PathBuf> = Vec::new();
+    for index in 0..archive.len() {
+        let mut entry = archive.by_index(index).map_err(|e| format!("invalid zip entry ({e})"))?;
+        if entry.encrypted() {
+            return Err("the archive contains an entry type the launcher doesn't accept".into());
+        }
+        let mode = entry.unix_mode().unwrap_or(if entry.is_dir() { 0o755 } else { 0o644 });
+        // S_IFMT: 0o100000 a file, 0o040000 a folder; a link, a device, a pipe are refused.
+        let kind = mode & 0o170000;
+        if kind != 0 && kind != 0o100000 && kind != 0o040000 {
+            return Err("the archive contains an entry type the launcher doesn't accept".into());
+        }
+        let raw = entry.name().map_err(|_| "the archive contains a path outside its folder".to_string())?.into_owned();
+        let path = Path::new(raw.strip_prefix("./").unwrap_or(&raw).trim_end_matches('/'));
+        if raw.is_empty() || path.as_os_str().is_empty() || !plain_relative(path) || raw.contains('\\') || raw.starts_with('/') {
+            return Err("the archive contains a path outside its folder".into());
+        }
+        if !seen.insert(path.to_path_buf()) {
+            return Err("the archive contains the same path twice".into());
+        }
+        let target = staged.join(path);
+        if entry.is_dir() {
+            std::fs::create_dir_all(&target).map_err(|e| format!("couldn't unpack an archive folder ({e})"))?;
+            directories.push(target);
+            continue;
+        }
+        if let Some(parent) = target.parent() {
+            std::fs::create_dir_all(parent).map_err(|e| format!("couldn't unpack an archive folder ({e})"))?;
+        }
+        let left = options.bytes.saturating_sub(bytes);
+        let mut out = std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .mode(mode & 0o777)
+            .open(&target)
+            .map_err(|e| format!("couldn't unpack an archive entry ({e})"))?;
+        let written =
+            std::io::copy(&mut (&mut entry).take(left.saturating_add(1)), &mut out).map_err(|e| format!("couldn't unpack an archive entry ({e})"))?;
+        bytes = bytes.saturating_add(written);
+        if bytes > options.bytes {
+            return Err("the archive is larger than the reviewed limit".into());
+        }
+    }
+    for dir in directories.iter().rev() {
+        make_owner_writable(dir)?;
+    }
+    Ok(())
+}
+
+fn unpack_gz(file: &Path, staged: &Path, entry: &str, options: Options) -> Result<(), String> {
+    let source = std::fs::File::open(file).map_err(|e| format!("couldn't open the download ({e})"))?;
+    let mut reader = std::io::BufReader::new(source);
+    {
+        let mut decoder = flate2::bufread::GzDecoder::new(&mut reader);
+        // What the gzip holds decides: a program (ELF) or a tar stream. The four bytes are read back in front of the rest.
+        let mut head = [0u8; 4];
+        let have = read_up_to(&mut decoder, &mut head).map_err(|e| format!("the archive is damaged ({e})"))?;
+        let mut content = std::io::Cursor::new(head[..have].to_vec()).chain(&mut decoder);
+        if head[..have] == ELF_MAGIC {
+            unpack_program(&mut content, staged, entry, options)?;
+        } else {
+            unpack_entries(&mut content, staged, options)?;
+        }
+        // Read to the end of the stream: a truncated or corrupt one fails its checksum even if tar saw a clean end.
+        drain_after_end(&mut content, MAX_TRAILING_BYTES)?;
     }
     // A second gzip member, or anything else after the first, is not the reviewed archive.
     let mut rest = [0u8; 1];
@@ -214,24 +569,41 @@ fn unpack_gz(file: &Path, staged: &Path, options: Options) -> Result<(), String>
     }
 }
 
+/// Fills `buf` from `stream` as far as it goes: fewer bytes only at the end of the stream.
+fn read_up_to(stream: &mut impl Read, buf: &mut [u8]) -> std::io::Result<usize> {
+    let mut have = 0;
+    while have < buf.len() {
+        match stream.read(&mut buf[have..])? {
+            0 => break,
+            n => have += n,
+        }
+    }
+    Ok(have)
+}
+
 fn unpack_xz(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
-    let xz = find_in(&SYSTEM_BIN_DIRS, OsStr::new("xz")).ok_or("xz isn't installed (Ubuntu and Debian package: xz-utils)")?;
-    let mut child = crate::process::command(xz)
-        .args(["-dc", "--"])
+    unpack_through("xz", &["-dc", "--"], "xz isn't installed (Ubuntu and Debian package: xz-utils)", file, staged, options)
+}
+
+/// Reads the tar that the system program `program` (with `args`, then the file) decompresses into `staged`.
+fn unpack_through(program: &str, args: &[&str], missing: &str, file: &Path, staged: &Path, options: Options) -> Result<(), String> {
+    let found = find_in(&SYSTEM_BIN_DIRS, OsStr::new(program)).ok_or(missing)?;
+    let mut child = crate::process::command(found)
+        .args(args)
         .arg(file)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()
-        .map_err(|e| format!("couldn't start xz ({e})"))?;
+        .map_err(|e| format!("couldn't start {program} ({e})"))?;
     let Some(mut stdout) = child.stdout.take() else {
         let _ = child.kill();
         let _ = child.wait();
-        return Err("couldn't read from xz".into());
+        return Err(format!("couldn't read from {program}"));
     };
     let mut result = unpack_entries(&mut stdout, staged, options);
     if result.is_ok() {
-        // Read to the end: a truncated or corrupt stream makes xz fail, even if tar saw a clean end.
+        // Read to the end: a truncated or corrupt stream makes the program fail, even if tar saw a clean end.
         result = drain_after_end(&mut stdout, MAX_TRAILING_BYTES);
     }
     if result.is_err() {
@@ -258,6 +630,7 @@ fn unpack_entries(stream: &mut impl Read, staged: &Path, options: Options) -> Re
     let mut entries = 0usize;
     let mut bytes = 0u64;
     let mut directories = Vec::new();
+    let mut seen = std::collections::HashSet::new();
     for entry in archive.entries().map_err(|e| format!("couldn't read archive entries ({e})"))? {
         let mut entry = entry.map_err(|e| format!("invalid tar entry ({e})"))?;
         entries += 1;
@@ -274,8 +647,25 @@ fn unpack_entries(stream: &mut impl Read, staged: &Path, options: Options) -> Re
         if name.as_os_str().is_empty() && kind == tar::EntryType::Directory {
             continue;
         }
-        if name.as_os_str().is_empty() || !plain_relative(name) {
+        // `\` is no separator here, but it is one for a Windows path (`C:\x`, `\\server\share`): such a name is refused, not kept as an odd file name.
+        if name.as_os_str().is_empty() || !plain_relative(name) || name.as_os_str().as_encoded_bytes().contains(&b'\\') {
             return Err("the archive contains a path outside its folder".into());
+        }
+        // `demo/x` and `./demo/x` are the same file: a second one would silently replace the first.
+        if kind != tar::EntryType::Directory && !seen.insert(name.to_path_buf()) {
+            return Err("the archive contains the same path twice".into());
+        }
+        // A package holds a whole system's folders: only what is under the recipe's folder is unpacked (and judged as to
+        // its kind and links); the rest is read past, counted in the limits, and never written.
+        let inside = match options.deb_root {
+            Some(root) => match name.strip_prefix(root) {
+                Ok(inside) => inside,
+                Err(_) => continue,
+            },
+            None => name,
+        };
+        if inside.as_os_str().is_empty() && kind != tar::EntryType::Directory {
+            return Err("the package's app folder is not a folder".into());
         }
         match kind {
             tar::EntryType::Regular => {}
@@ -286,7 +676,7 @@ fn unpack_entries(stream: &mut impl Read, staged: &Path, options: Options) -> Re
             tar::EntryType::Symlink => {
                 // A relative link that stays inside the app folder: it can never point out of it.
                 let target = entry.link_name().map_err(|e| e.to_string())?.ok_or("the archive contains a link without a target")?;
-                if !link_stays_inside(name, &target, options.flat) {
+                if !link_stays_inside(inside, &target, options.flat || options.deb_root.is_some()) {
                     return Err("the archive contains a link that leaves its folder".into());
                 }
             }
@@ -699,6 +1089,7 @@ mod tests {
         const TYPE: &str = "entry type the launcher doesn't accept";
         const NO_APP: &str = "doesn't contain the app";
         const NOT_ONE: &str = "isn't a single app folder";
+        const TWICE: &str = "the same path twice";
         let (root, paths) = setup();
         install(&app(), &archive(root.path(), "good.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
         let entry = paths.apps().join("umi-ocr/run.sh");
@@ -716,6 +1107,67 @@ mod tests {
             ("entry is a link", vec![Item::Dir("demo/", 0o755), Item::File("demo/real", b"x", 0o755), Item::Symlink("demo/run.sh", "real")], NO_APP),
             ("two top folders", vec![Item::File("a/run.sh", b"x", 0o755), Item::File("b/run.sh", b"x", 0o755)], NOT_ONE),
             ("no folder at all", vec![Item::File("run.sh", b"x", 0o755)], NOT_ONE),
+            // The same hostile shapes behind a leading `./` must still be refused for the same reason.
+            ("dot then parent path", vec![Item::Dir("./demo/", 0o755), Item::File("./demo/../escape", b"x", 0o644)], OUTSIDE),
+            ("dot then parent of the root", vec![Item::Dir("./", 0o755), Item::File("./../escape", b"x", 0o644)], OUTSIDE),
+            ("dot entry then absolute path", vec![Item::Dir("./", 0o755), Item::File("/tmp/escape", b"x", 0o644)], OUTSIDE),
+            (
+                "dot then absolute link",
+                vec![Item::Dir("./demo/", 0o755), Item::File("./demo/run.sh", b"x", 0o755), Item::Symlink("./demo/etc", "/etc")],
+                LEAVES,
+            ),
+            (
+                "dot then link out of the folder",
+                vec![Item::Dir("./demo/", 0o755), Item::File("./demo/run.sh", b"x", 0o755), Item::Symlink("./demo/up", "../..")],
+                LEAVES,
+            ),
+            (
+                "dot then hard link",
+                vec![Item::Dir("./demo/", 0o755), Item::File("./demo/run.sh", b"x", 0o755), Item::Hardlink("./demo/h", "./demo/run.sh")],
+                TYPE,
+            ),
+            (
+                "windows drive path",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("C:\\x", b"x", 0o644)],
+                OUTSIDE,
+            ),
+            (
+                "windows drive path with slash (on Linux just a second top folder)",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("C:/x", b"x", 0o644)],
+                NOT_ONE,
+            ),
+            (
+                "windows share path",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("\\\\server\\share\\x", b"x", 0o644)],
+                OUTSIDE,
+            ),
+            ("leading backslash", vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("\\x", b"x", 0o644)], OUTSIDE),
+            (
+                "backslash climbing out",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("demo\\..\\..\\x", b"x", 0o644)],
+                OUTSIDE,
+            ),
+            (
+                "same file twice",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("demo/run.sh", b"y", 0o755)],
+                TWICE,
+            ),
+            (
+                "same file with and without dot",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("./demo/run.sh", b"y", 0o755)],
+                TWICE,
+            ),
+            (
+                "same file with a dot in the middle",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("demo/./run.sh", b"y", 0o755)],
+                TWICE,
+            ),
+            (
+                "same file with a doubled dot",
+                vec![Item::Dir("demo/", 0o755), Item::File("./demo/run.sh", b"x", 0o755), Item::File("././demo/run.sh", b"y", 0o755)],
+                TWICE,
+            ),
+            ("dot in the middle then parent", vec![Item::Dir("demo/", 0o755), Item::File("demo/./../escape", b"x", 0o644)], OUTSIDE),
         ];
         let before = everything_under(root.path());
         for (label, items, reason) in hostile {
@@ -1188,6 +1640,65 @@ mod tests {
     }
 
     #[test]
+    fn archives_whose_names_start_with_dot_slash_install_like_the_same_archive_without_it() {
+        // `dot` starts every name, `inner` sits between a folder and what is in it.
+        let flat = |dot: &str, inner: &str| {
+            vec![
+                Item::Dir(if dot.is_empty() { "data/" } else { "./" }, 0o755),
+                Item::File(Box::leak(format!("{dot}run.sh").into_boxed_str()), b"#!/bin/sh\necho flat\n", 0o644),
+                Item::Dir(Box::leak(format!("{dot}data/").into_boxed_str()), 0o755),
+                Item::File(Box::leak(format!("{dot}data/{inner}.settings").into_boxed_str()), b"s", 0o600),
+                Item::Symlink(Box::leak(format!("{dot}data/{inner}link").into_boxed_str()), "../run.sh"),
+            ]
+        };
+        let wrapped = |dot: &str, inner: &str| {
+            vec![
+                Item::Dir(Box::leak(format!("{dot}demo/").into_boxed_str()), 0o755),
+                Item::File(Box::leak(format!("{dot}demo/{inner}run.sh").into_boxed_str()), b"#!/bin/sh\necho wrapped\n", 0o644),
+                Item::Symlink(Box::leak(format!("{dot}demo/{inner}alias").into_boxed_str()), "run.sh"),
+            ]
+        };
+        // Every path with its kind, its content (or link target) and whether it is executable.
+        let snapshot = |paths: &Paths| {
+            let top = paths.apps().join("umi-ocr");
+            tree_files(&top)
+                .into_iter()
+                .map(|relative| {
+                    let path = top.join(&relative);
+                    let meta = std::fs::symlink_metadata(&path).unwrap();
+                    let (kind, content) = if meta.file_type().is_symlink() {
+                        ("link", std::fs::read_link(&path).unwrap().into_os_string().into_encoded_bytes())
+                    } else {
+                        ("file", std::fs::read(&path).unwrap())
+                    };
+                    (relative, kind, content, meta.permissions().mode() & 0o111 != 0)
+                })
+                .collect::<Vec<_>>()
+        };
+        for (label, make, options) in [
+            ("flat", &flat as &dyn Fn(&str, &str) -> Vec<Item<'static>>, Options { flat: true, ..Options::DEFAULT }),
+            ("wrapped", &wrapped as &dyn Fn(&str, &str) -> Vec<Item<'static>>, Options::DEFAULT),
+        ] {
+            let (root, plain) = setup();
+            let file = gzip(root.path(), "plain.tar.gz", &tar_bytes(&make("", "")));
+            install_with(&app(), &file, &LAYOUT, &plain, options).unwrap_or_else(|e| panic!("{label} without ./: {e}"));
+            for (spelling, dot, inner) in [("./", "./", ""), ("././", "././", ""), ("./ in the middle", "", "./"), ("both", "./", "./")] {
+                for (name, file) in [
+                    ("gz", gzip(root.path(), "dot.tar.gz", &tar_bytes(&make(dot, inner)))),
+                    ("xz", archive(root.path(), "dot.tar.xz", &make(dot, inner))),
+                ] {
+                    let (_dotted_root, dotted) = setup();
+                    let entry =
+                        install_with(&app(), &file, &LAYOUT, &dotted, options).unwrap_or_else(|e| panic!("{label} {name} with {spelling}: {e}"));
+                    assert!(std::fs::metadata(&entry).unwrap().permissions().mode() & 0o111 != 0, "{label} {name} {spelling}");
+                    assert_eq!(snapshot(&plain), snapshot(&dotted), "{label} {name} {spelling}: another tree, content, kind or mode");
+                    assert!(!dotted.apps().join(".umi-ocr.new").exists());
+                }
+            }
+        }
+    }
+
+    #[test]
     fn an_archive_with_no_folder_around_its_files_installs_only_when_the_recipe_says_so() {
         let (root, paths) = setup();
         let items =
@@ -1231,5 +1742,469 @@ mod tests {
         let tight_bytes = Options { bytes: 3, ..Options::DEFAULT };
         assert!(install_with(&app(), &file, &LAYOUT, &paths, tight_bytes).unwrap_err().contains("larger than the reviewed limit"));
         install_with(&app(), &file, &LAYOUT, &paths, Options { entries: 6, bytes: 100, ..Options::DEFAULT }).unwrap();
+    }
+
+    /// A `.zip` with the entries given as (name, content, unix mode); a name ending in `/` is a folder, a mode of
+    /// 0o120777 a link whose target is the content.
+    fn zip_file(dir: &Path, name: &str, items: &[(&str, &[u8], u32)]) -> PathBuf {
+        let out = dir.join(name);
+        let mut writer = zip::ZipWriter::new(std::fs::File::create(&out).unwrap());
+        for (path, data, mode) in items {
+            let options = zip::write::SimpleFileOptions::default().unix_permissions(*mode);
+            if path.ends_with('/') {
+                writer.add_directory(*path, options).unwrap();
+            } else if mode & 0o170000 == 0o120000 {
+                writer.add_symlink(*path, std::str::from_utf8(data).unwrap(), options).unwrap();
+            } else {
+                writer.start_file(*path, options).unwrap();
+                writer.write_all(data).unwrap();
+            }
+        }
+        writer.finish().unwrap();
+        out
+    }
+
+    #[test]
+    fn a_zip_installs_updates_and_keeps_the_users_settings_like_a_tarball() {
+        let (root, paths) = setup();
+        let good = |version: &str| {
+            let script = format!("#!/bin/sh\necho {version}\n");
+            zip_file(
+                root.path(),
+                &format!("demo-{version}.zip"),
+                &[
+                    ("demo/", b"", 0o755),
+                    ("demo/run.sh", script.as_bytes(), 0o644),
+                    ("demo/data/", b"", 0o755),
+                    ("demo/data/.settings", b"default", 0o4600),
+                ],
+            )
+        };
+        let entry = install(&app(), &good("1"), &LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_to_string(&entry).unwrap(), "#!/bin/sh\necho 1\n");
+        assert_ne!(std::fs::metadata(&entry).unwrap().permissions().mode() & 0o111, 0, "the entry runs");
+        let settings = paths.apps().join("umi-ocr/data/.settings");
+        assert_eq!(std::fs::metadata(&settings).unwrap().permissions().mode() & 0o7000, 0, "setuid is dropped");
+        std::fs::write(&settings, "mine").unwrap();
+        install(&app(), &good("2"), &LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_to_string(&settings).unwrap(), "mine", "the user's settings survive the update");
+        assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 2"));
+    }
+
+    #[test]
+    fn hostile_zips_are_refused_and_never_disturb_the_installed_copy() {
+        let (root, paths) = setup();
+        let ok: &[(&str, &[u8], u32)] = &[("demo/", b"", 0o755), ("demo/run.sh", b"x", 0o755)];
+        install(&app(), &zip_file(root.path(), "good.zip", ok), &LAYOUT, &paths).unwrap();
+        let entry = paths.apps().join("umi-ocr/run.sh");
+        let before = std::fs::read(&entry).unwrap();
+        let with = |extra: (&'static str, &'static [u8], u32)| {
+            let mut items = ok.to_vec();
+            items.push(extra);
+            items
+        };
+        type ZipItem<'a> = (&'a str, &'a [u8], u32);
+        let hostile: Vec<(&str, Vec<ZipItem>, &str)> = vec![
+            ("parent path", with(("demo/../escape", b"x", 0o644)), "outside its folder"),
+            ("absolute path", with(("/tmp/escape", b"x", 0o644)), "outside its folder"),
+            ("backslash path", with(("demo\\evil", b"x", 0o644)), "outside its folder"),
+            ("link", with(("demo/up", b"/etc", 0o120777)), "entry type the launcher doesn't accept"),
+            ("same path twice", with(("./demo/run.sh", b"y", 0o755)), "the same path twice"),
+        ];
+        for (what, items, why) in hostile {
+            let file = zip_file(root.path(), "hostile.zip", &items);
+            let error = install(&app(), &file, &LAYOUT, &paths).expect_err(what);
+            assert!(error.contains(why), "{what}: {error}");
+            assert_eq!(std::fs::read(&entry).unwrap(), before, "{what}: the installed copy is untouched");
+            assert!(!paths.apps().join("escape").exists() && !root.path().join("escape").exists(), "{what}: nothing escaped");
+        }
+        let file = zip_file(root.path(), "many.zip", ok);
+        assert!(install_with(&app(), &file, &LAYOUT, &paths, Options { entries: 1, ..Options::DEFAULT }).unwrap_err().contains("too many entries"));
+        let big = zip_file(root.path(), "big.zip", &[("demo/", b"", 0o755), ("demo/run.sh", &[b'x'; 5000], 0o755)]);
+        assert!(install_with(&app(), &big, &LAYOUT, &paths, Options { bytes: 1000, ..Options::DEFAULT }).unwrap_err().contains("larger than"));
+        assert_eq!(std::fs::read(&entry).unwrap(), before);
+    }
+
+    const PROGRAM_LAYOUT: ArchiveLayout = ArchiveLayout { entry: "server", keep: &[], user_folders: &[], libraries: &[], plain_path_only: false };
+    const FLAT: Options = Options { flat: true, ..Options::DEFAULT };
+
+    /// A stand-in for a Go or Rust server: a shell script that starts with the ELF magic is not runnable, but the
+    /// installer only reads the first bytes, so the test needs no real binary.
+    fn program(tag: &str) -> Vec<u8> {
+        let mut bytes = b"\x7fELF".to_vec();
+        bytes.extend_from_slice(format!(" program {tag}").as_bytes());
+        bytes
+    }
+
+    #[test]
+    fn a_bare_program_and_a_gzip_of_one_install_update_and_stay_runnable_only_by_their_owner() {
+        let (root, paths) = setup();
+        let bare = root.path().join("server-1");
+        std::fs::write(&bare, program("1")).unwrap();
+        std::fs::set_permissions(&bare, std::fs::Permissions::from_mode(0o4777)).unwrap();
+        let entry = install_with(&app(), &bare, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
+        assert_eq!(std::fs::read(&entry).unwrap(), program("1"));
+        let mode = std::fs::metadata(&entry).unwrap().permissions().mode();
+        assert_ne!(mode & 0o100, 0, "the owner can run it");
+        assert_eq!(mode & 0o7022, 0, "no setuid, setgid, sticky, and nobody else can write it");
+        // The same program inside a gzip (a `.gz` of one file) replaces it, whatever the file is called.
+        let zipped = gzip(root.path(), "server-2.gz", &program("2"));
+        install_with(&app(), &zipped, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
+        assert_eq!(std::fs::read(&entry).unwrap(), program("2"));
+        assert!(!paths.apps().join(".umi-ocr.new").exists(), "staging is cleaned up");
+        remove(&app(), &PROGRAM_LAYOUT, &paths).unwrap();
+        assert!(!paths.apps().join("umi-ocr").exists());
+    }
+
+    #[test]
+    fn a_hostile_program_file_is_refused_and_the_installed_copy_stays() {
+        let (root, paths) = setup();
+        let first = root.path().join("server-1");
+        std::fs::write(&first, program("1")).unwrap();
+        let entry = install_with(&app(), &first, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
+        let good = gzip(root.path(), "good.gz", &program("2"));
+        let good_bytes = std::fs::read(&good).unwrap();
+        let bomb = {
+            let mut big = program("big");
+            big.resize(5000, b'x');
+            gzip(root.path(), "bomb.gz", &big)
+        };
+        let mut cases: Vec<(&str, PathBuf, Options, &str)> = Vec::new();
+        // Over the limit, counted from what is read: a gzip of 5000 bytes against a limit of 1000, and a bare file too.
+        cases.push(("gzip over the limit", bomb, Options { bytes: 1000, ..FLAT }, "larger than the reviewed limit"));
+        let bare_big = root.path().join("bare-big");
+        std::fs::write(&bare_big, [program("big"), vec![b'x'; 5000]].concat()).unwrap();
+        cases.push(("bare file over the limit", bare_big, Options { bytes: 1000, ..FLAT }, "larger than the reviewed limit"));
+        // A program is no app folder: an archive recipe (with a folder around the files) refuses it.
+        cases.push(("not flat", good.clone(), Options::DEFAULT, "isn't a single app folder"));
+        let write = |name: &str, bytes: Vec<u8>| {
+            let file = root.path().join(name);
+            std::fs::write(&file, bytes).unwrap();
+            file
+        };
+        cases.push(("truncated gzip", write("cut.gz", good_bytes[..good_bytes.len() - 12].to_vec()), FLAT, ""));
+        let mut flipped = good_bytes.clone();
+        let middle = flipped.len() / 2;
+        flipped[middle] ^= 0xff;
+        cases.push(("corrupt gzip", write("flipped.gz", flipped), FLAT, ""));
+        cases.push(("gzip with bytes after its end", write("tail.gz", [good_bytes.clone(), b"extra".to_vec()].concat()), FLAT, "data after its end"));
+        cases.push(("two gzip members", write("two.gz", [good_bytes.clone(), good_bytes.clone()].concat()), FLAT, "data after its end"));
+        for (what, file, options, why) in cases {
+            let error = install_with(&app(), &file, &PROGRAM_LAYOUT, &paths, options).expect_err(what);
+            assert!(error.contains(why), "{what}: {error}");
+            assert_eq!(std::fs::read(&entry).unwrap(), program("1"), "{what}: the installed copy is untouched");
+            assert!(!paths.apps().join(".umi-ocr.new").exists(), "{what}: the staging folder is gone");
+        }
+        // A recipe whose entry is a path, not a name, can't place a program anywhere but the top.
+        let climbing = ArchiveLayout { entry: "../server", ..PROGRAM_LAYOUT };
+        assert!(install_with(&app(), &first, &climbing, &paths, FLAT).is_err());
+        assert!(!root.path().join("server").exists() && !paths.apps().join("server").exists());
+        assert_eq!(std::fs::read(&entry).unwrap(), program("1"));
+    }
+
+    #[test]
+    fn a_gzip_of_a_tar_is_still_read_as_a_tar_and_never_as_a_program() {
+        let (root, paths) = setup();
+        let tarred = gzip(root.path(), "demo.gz", &tar_bytes(&demo("1", "default")));
+        install(&app(), &tarred, &LAYOUT, &paths).unwrap();
+        assert!(std::fs::read_to_string(paths.apps().join("umi-ocr/run.sh")).unwrap().contains("echo 1"));
+        // A gzip of a plain text is neither: refused.
+        let text = gzip(root.path(), "text.gz", b"hello, not a program and not a tar");
+        assert!(install_with(&app(), &text, &PROGRAM_LAYOUT, &paths, FLAT).is_err());
+    }
+
+    #[test]
+    fn the_folder_of_a_flat_app_is_the_owners_only_not_left_to_the_umask() {
+        let (root, paths) = setup();
+        let bare = root.path().join("server");
+        std::fs::write(&bare, program("1")).unwrap();
+        // The usual umask (022) would give 0o755: the mode is set, not left to it. (The umask is the process's, so it isn't changed here.)
+        install_with(&app(), &bare, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
+        let mode = |path: &Path| std::fs::metadata(path).unwrap().permissions().mode() & 0o777;
+        assert_eq!(mode(&paths.apps().join("umi-ocr")), 0o700);
+        // No staging folder is left behind, and an update keeps the mode.
+        assert!(!paths.apps().join(".umi-ocr.new").exists());
+        install_with(&app(), &bare, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
+        assert_eq!(mode(&paths.apps().join("umi-ocr")), 0o700);
+    }
+
+    #[test]
+    fn a_folder_on_the_way_to_the_program_may_not_be_a_link_even_one_that_stays_inside() {
+        let (root, paths) = setup();
+        let nested = ArchiveLayout { entry: "bin/app", keep: &[], user_folders: &[], libraries: &[], plain_path_only: false };
+        let real = vec![Item::Dir("demo/", 0o755), Item::Dir("demo/bin/", 0o755), Item::File("demo/bin/app", b"1", 0o755)];
+        install(&app(), &gzip(root.path(), "real.tar.gz", &tar_bytes(&real)), &nested, &paths).unwrap();
+        let entry = paths.apps().join("umi-ocr/bin/app");
+        assert!(entry.is_file());
+        // `bin` is a link to a sibling folder inside the archive: the link itself stays inside, but the program is reached through it.
+        let linked = vec![
+            Item::Dir("demo/", 0o755),
+            Item::Dir("demo/real/", 0o755),
+            Item::File("demo/real/app", b"2", 0o755),
+            Item::Symlink("demo/bin", "real"),
+        ];
+        let error = install(&app(), &gzip(root.path(), "linked.tar.gz", &tar_bytes(&linked)), &nested, &paths).unwrap_err();
+        assert!(error.contains("doesn't contain the app"), "{error}");
+        assert_eq!(std::fs::read(&entry).unwrap(), b"1", "the installed copy is untouched");
+        assert!(!paths.apps().join(".umi-ocr.new").exists());
+    }
+
+    #[test]
+    fn nothing_of_an_installed_app_can_be_written_by_group_or_others_whatever_the_archive_says() {
+        let (root, paths) = setup();
+        let items = vec![
+            Item::Dir("umi-ocr/", 0o777),
+            Item::File("umi-ocr/run.sh", b"#!/bin/sh\n", 0o777),
+            Item::Dir("umi-ocr/data/", 0o775),
+            Item::File("umi-ocr/data/file", b"x", 0o666),
+        ];
+        install(&app(), &gzip(root.path(), "open.tar.gz", &tar_bytes(&items)), &LAYOUT, &paths).unwrap();
+        let folder = paths.apps().join("umi-ocr");
+        for path in [folder.clone(), folder.join("run.sh"), folder.join("data"), folder.join("data/file")] {
+            let mode = std::fs::metadata(&path).unwrap().permissions().mode();
+            assert_eq!(mode & 0o022, 0, "{} is {mode:o}", path.display());
+        }
+        // Read and execute stay: the program still runs.
+        assert!(std::fs::metadata(folder.join("run.sh")).unwrap().permissions().mode() & 0o111 != 0);
+    }
+
+    #[test]
+    fn a_program_with_the_version_in_its_name_is_installed_under_the_fixed_entry_name() {
+        use artcraft_launcher_core::archivi_linux::EntryFrom;
+        let (root, paths) = setup();
+        let from = EntryFrom { prefix: "server-v", suffix: "-linux" };
+        let options = Options { flat: true, entry_from: Some(from), ..Options::DEFAULT };
+        let make = |name: &str, items: &[(&str, &[u8], u32)]| zip_file(root.path(), name, items);
+        let good = make(
+            "good.zip",
+            &[("server-v2.8.0-linux", &program("2"), 0o755), ("server-v2.8.0-linux.sha256", b"abc", 0o644), ("LICENSE", b"l", 0o644)],
+        );
+        let entry = install_with(&app(), &good, &PROGRAM_LAYOUT, &paths, options).unwrap();
+        assert_eq!(entry, paths.apps().join("umi-ocr/server"));
+        assert_eq!(std::fs::read(&entry).unwrap(), program("2"));
+        assert!(!paths.apps().join("umi-ocr/server-v2.8.0-linux").exists(), "renamed, not copied");
+        assert!(paths.apps().join("umi-ocr/server-v2.8.0-linux.sha256").exists());
+        // Refused, with the installed copy as it was: two programs, none, a folder with the name, the name already taken,
+        // a recipe that isn't flat.
+        let refused = [
+            ("two", make("two.zip", &[("server-v1-linux", b"a", 0o755), ("server-v2-linux", b"b", 0o755)]), options),
+            ("none", make("none.zip", &[("other", b"a", 0o755)]), options),
+            ("folder", make("dir.zip", &[("server-v1-linux/", b"", 0o755), ("server-v1-linux/x", b"a", 0o755)]), options),
+            (
+                "a folder beside the program",
+                make("dir-beside.zip", &[("server-v1-linux", b"a", 0o755), ("server-v2-linux/", b"", 0o755), ("server-v2-linux/x", b"b", 0o755)]),
+                options,
+            ),
+            (
+                "a link beside the program",
+                make("link-beside.zip", &[("server-v1-linux", b"a", 0o755), ("server-v2-linux", b"/etc/passwd", 0o120777)]),
+                options,
+            ),
+            (
+                "a copy of the name inside a folder",
+                make("nested.zip", &[("server-v1-linux", b"a", 0o755), ("sub/", b"", 0o755), ("sub/server-v3-linux", b"b", 0o755)]),
+                options,
+            ),
+            ("taken", make("taken.zip", &[("server-v1-linux", b"a", 0o755), ("server", b"b", 0o755)]), options),
+            ("not flat", good.clone(), Options { flat: false, ..options }),
+        ];
+        for (what, file, options) in refused {
+            assert!(install_with(&app(), &file, &PROGRAM_LAYOUT, &paths, options).is_err(), "{what}");
+            assert_eq!(std::fs::read(&entry).unwrap(), program("2"), "{what}: installed copy untouched");
+            assert!(!paths.apps().join(".umi-ocr.new").exists(), "{what}");
+        }
+    }
+
+    #[test]
+    fn a_tar_with_a_link_that_is_not_a_candidate_is_refused_for_a_fixed_name_program() {
+        use artcraft_launcher_core::archivi_linux::EntryFrom;
+        let (root, paths) = setup();
+        let options = Options { flat: true, entry_from: Some(EntryFrom { prefix: "server-v", suffix: "-linux" }), ..Options::DEFAULT };
+        let good =
+            gzip(root.path(), "good.tar.gz", &tar_bytes(&[Item::File("server-v1-linux", &program("1"), 0o755), Item::File("LICENSE", b"l", 0o644)]));
+        let entry = install_with(&app(), &good, &PROGRAM_LAYOUT, &paths, options).unwrap();
+        // A link inside the archive whose name fits no rule (and one whose target stays inside, so the unpacker alone accepts it).
+        let two = program("2");
+        let bad = [
+            ("a link beside the program", vec![Item::File("server-v1-linux", &two, 0o755), Item::Symlink("docs-link", "server-v1-linux")]),
+            ("a hard link beside the program", vec![Item::File("server-v1-linux", &two, 0o755), Item::Hardlink("copy", "server-v1-linux")]),
+            ("an empty folder beside the program", vec![Item::File("server-v1-linux", &two, 0o755), Item::Dir("empty/", 0o755)]),
+        ];
+        for (what, items) in bad {
+            let file = gzip(root.path(), "bad.tar.gz", &tar_bytes(&items));
+            assert!(install_with(&app(), &file, &PROGRAM_LAYOUT, &paths, options).is_err(), "{what}");
+            assert_eq!(std::fs::read(&entry).unwrap(), program("1"), "{what}: installed copy untouched");
+            assert!(!paths.apps().join(".umi-ocr.new").exists(), "{what}");
+        }
+    }
+
+    // ---- Debian packages (`.deb`), opened without root ----
+
+    const DEB_LAYOUT: ArchiveLayout = ArchiveLayout { entry: "bin/tool", keep: &[], user_folders: &[], libraries: &[], plain_path_only: false };
+    const DEB: Options = Options { flat: true, deb_root: Some("usr/share/tool"), ..Options::DEFAULT };
+
+    /// An `ar` archive, which is what a `.deb` is: 60-byte headers, content padded to an even offset.
+    fn ar(members: &[(&str, &[u8])]) -> Vec<u8> {
+        let mut out = b"!<arch>\n".to_vec();
+        for (name, data) in members {
+            out.extend(format!("{name:<16}{:<12}{:<6}{:<6}{:<8}{:<10}`\n", 0, 0, 0, "100644", data.len()).as_bytes());
+            out.extend_from_slice(data);
+            if data.len() % 2 == 1 {
+                out.push(b'\n');
+            }
+        }
+        out
+    }
+
+    /// The `data.tar` of a package in `how` (`""`, `.gz`, `.xz`), then a `.deb` that holds it.
+    fn deb(dir: &Path, name: &str, how: &str, items: &[Item]) -> PathBuf {
+        let tar = tar_bytes(items);
+        let data = match how {
+            "" => tar,
+            ".gz" => std::fs::read(gzip(dir, "data.gz.tmp", &tar)).unwrap(),
+            _ => std::fs::read(compress(dir, "data.xz.tmp", &tar)).unwrap(),
+        };
+        let data_name = format!("data.tar{how}");
+        let out = dir.join(name);
+        std::fs::write(&out, ar(&[("debian-binary", b"2.0\n"), ("control.tar.gz", b"x"), (&data_name, &data)])).unwrap();
+        out
+    }
+
+    fn tool(version: &'static str) -> Vec<Item<'static>> {
+        let script: &'static [u8] = Box::leak(format!("#!/bin/sh\necho {version}\n").into_bytes().into_boxed_slice());
+        vec![
+            Item::Dir("./", 0o755),
+            Item::Dir("./usr/", 0o755),
+            Item::Dir("./usr/share/", 0o755),
+            Item::Dir("./usr/share/tool/", 0o755),
+            Item::Dir("./usr/share/tool/bin/", 0o755),
+            Item::File("./usr/share/tool/bin/tool", script, 0o4755),
+            Item::File("./usr/share/tool/conf/x.ini", b"x", 0o644),
+            Item::Symlink("./usr/share/tool/conf/y.ini", "x.ini"),
+            // What a package puts in the system: read past, never written, and its absolute link is not judged.
+            Item::File("./usr/bin/tool-wrapper", b"w", 0o755),
+            Item::Symlink("./usr/bin/tool", "/usr/share/tool/bin/tool"),
+            Item::File("./etc/tool/tool.ini", b"e", 0o644),
+        ]
+    }
+
+    #[test]
+    fn a_deb_is_opened_without_root_and_only_its_app_folder_is_installed() {
+        let (root, paths) = setup();
+        for how in ["", ".gz", ".xz"] {
+            let file = deb(root.path(), "tool.deb", how, &tool("1"));
+            let entry = install_with(&app(), &file, &DEB_LAYOUT, &paths, DEB).unwrap_or_else(|e| panic!("{how}: {e}"));
+            assert_eq!(entry, paths.apps().join("umi-ocr/bin/tool"));
+            assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 1"), "{how}");
+            let mode = std::fs::metadata(&entry).unwrap().permissions().mode();
+            assert_eq!(mode & 0o7000, 0, "{how}: setuid is dropped");
+            assert_ne!(mode & 0o100, 0, "{how}: the owner can run it");
+            assert_eq!(std::fs::read_link(paths.apps().join("umi-ocr/conf/y.ini")).unwrap(), Path::new("x.ini"));
+            let folder = paths.apps().join("umi-ocr");
+            assert!(!folder.join("usr").exists() && !folder.join("etc").exists(), "{how}: nothing of the system's folders is kept");
+            assert_eq!(std::fs::metadata(&folder).unwrap().permissions().mode() & 0o777, 0o700);
+            for left in [".umi-ocr.new", ".umi-ocr.new.data", ".umi-ocr.new.root"] {
+                assert!(!paths.apps().join(left).exists(), "{how}: {left} is gone");
+            }
+        }
+        // An update replaces the folder; the removal takes it away.
+        let newer = deb(root.path(), "tool2.deb", ".gz", &tool("2"));
+        let entry = install_with(&app(), &newer, &DEB_LAYOUT, &paths, DEB).unwrap();
+        assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 2"));
+        remove(&app(), &DEB_LAYOUT, &paths).unwrap();
+        assert!(!paths.apps().join("umi-ocr").exists());
+    }
+
+    #[test]
+    fn a_hostile_deb_is_refused_for_its_own_reason_and_never_disturbs_the_installed_copy() {
+        let (root, paths) = setup();
+        let good = deb(root.path(), "good.deb", ".gz", &tool("1"));
+        let entry = install_with(&app(), &good, &DEB_LAYOUT, &paths, DEB).unwrap();
+        let with = |extra: Item<'static>| {
+            let mut items = tool("2");
+            items.push(extra);
+            items
+        };
+        let big: &'static [u8] = Box::leak(vec![b'x'; 5000].into_boxed_slice());
+        let mut cases: Vec<(&str, PathBuf, Options, &str)> = Vec::new();
+        let mut add = |what: &'static str, file: PathBuf, options: Options, why: &'static str| cases.push((what, file, options, why));
+        let d = root.path();
+        add(
+            "a link out of the app folder",
+            deb(d, "a.deb", ".gz", &with(Item::Symlink("./usr/share/tool/conf/up", "../../../../etc/passwd"))),
+            DEB,
+            "link that leaves",
+        );
+        add(
+            "an absolute link inside the app folder",
+            deb(d, "b.deb", ".gz", &with(Item::Symlink("./usr/share/tool/conf/abs", "/etc/passwd"))),
+            DEB,
+            "link that leaves",
+        );
+        add(
+            "a hard link inside the app folder",
+            deb(d, "c.deb", ".gz", &with(Item::Hardlink("./usr/share/tool/conf/hard", "./usr/share/tool/conf/x.ini"))),
+            DEB,
+            "entry type",
+        );
+        add(
+            "a path that climbs",
+            deb(d, "e.deb", ".gz", &with(Item::File("./usr/share/tool/../../../escape", b"x", 0o644))),
+            DEB,
+            "outside its folder",
+        );
+        add("an absolute path", deb(d, "f.deb", ".gz", &with(Item::File("/usr/share/tool/abs", b"x", 0o644))), DEB, "outside its folder");
+        add("the same path twice", deb(d, "g.deb", ".gz", &with(Item::File("./usr/share/tool/bin/tool", b"y", 0o755))), DEB, "same path twice");
+        add("the app folder is a link", deb(d, "h.deb", ".gz", &[Item::Symlink("./usr/share/tool", "/tmp")]), DEB, "not a folder");
+        add("the app folder is a file", deb(d, "i.deb", ".gz", &[Item::File("./usr/share/tool", b"x", 0o644)]), DEB, "not a folder");
+        add("no app folder in it", deb(d, "j.deb", ".gz", &[Item::File("./usr/bin/other", b"x", 0o755)]), DEB, "doesn't contain the app");
+        add(
+            "a size over the limit, even outside the app folder",
+            deb(d, "k.deb", ".gz", &with(Item::File("./usr/lib/huge", big, 0o644))),
+            Options { bytes: 1000, ..DEB },
+            "larger than the reviewed limit",
+        );
+        add("too many entries", deb(d, "l.deb", ".gz", &tool("2")), Options { entries: 3, ..DEB }, "too many entries");
+        add("a package where the recipe has no folder to open", good.clone(), Options { deb_root: None, ..DEB }, "no recipe for opening");
+        let tarred = gzip(d, "plain.tar.gz", &tar_bytes(&tool("2")));
+        add("a tar where the recipe wants a package", tarred, DEB, "isn't the Debian package");
+        add("not flat", good.clone(), Options { flat: false, ..DEB }, "isn't a single app folder");
+        // The `ar` container itself.
+        let tar_gz = std::fs::read(gzip(d, "data.tmp", &tar_bytes(&tool("2")))).unwrap();
+        let mut write = |name: &'static str, bytes: Vec<u8>, why: &'static str| {
+            let file = d.join(name);
+            std::fs::write(&file, bytes).unwrap();
+            cases.push((name, file, DEB, why));
+        };
+        write("m.deb", ar(&[("debian-binary", b"2.0\n"), ("control.tar.gz", b"x")]), "exactly one data archive");
+        write("n.deb", ar(&[("debian-binary", b"2.0\n"), ("data.tar.gz", &tar_gz), ("data.tar.xz", &tar_gz)]), "exactly one data archive");
+        write("o.deb", ar(&[("control.tar.gz", b"x"), ("data.tar.gz", &tar_gz)]), "isn't a Debian package");
+        write("p.deb", ar(&[("debian-binary", b"1.0\n"), ("data.tar.gz", &tar_gz)]), "isn't a Debian package");
+        write("q.deb", ar(&[("debian-binary", b"2.0\n"), ("data.tar.bz2", &tar_gz)]), "compressed in a way");
+        let whole = ar(&[("debian-binary", b"2.0\n"), ("data.tar.gz", &tar_gz)]);
+        write("r.deb", whole[..whole.len() - 20].to_vec(), "damaged");
+        write("s.deb", whole[..40].to_vec(), "damaged");
+        let mut wrong = whole.clone();
+        wrong[8 + 58] = b'x';
+        write("t.deb", wrong, "damaged");
+        let mut size = whole.clone();
+        size[8 + 48..8 + 58].copy_from_slice(b"9999999999");
+        write("u.deb", size, "damaged");
+        write("v.deb", [whole.clone(), vec![b'x'; 10]].concat(), "damaged");
+        // Bytes after the end of the compressed stream, and a corrupt stream.
+        write("w.deb", ar(&[("debian-binary", b"2.0\n"), ("data.tar.gz", &[tar_gz.clone(), b"extra".to_vec()].concat())]), "data after its end");
+        let mut flipped = tar_gz.clone();
+        let middle = flipped.len() / 2;
+        flipped[middle] ^= 0xff;
+        write("x.deb", ar(&[("debian-binary", b"2.0\n"), ("data.tar.gz", &flipped)]), "");
+        for (what, file, options, why) in cases {
+            let error = install_with(&app(), &file, &DEB_LAYOUT, &paths, options).expect_err(what);
+            assert!(error.contains(why), "{what}: {error}");
+            assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 1"), "{what}: the installed copy is untouched");
+            for left in [".umi-ocr.new", ".umi-ocr.new.data", ".umi-ocr.new.root"] {
+                assert!(!paths.apps().join(left).exists(), "{what}: {left} is gone");
+            }
+        }
+        assert!(!root.path().join("escape").exists() && !paths.apps().join("escape").exists());
     }
 }

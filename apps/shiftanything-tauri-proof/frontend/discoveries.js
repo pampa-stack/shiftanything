@@ -323,7 +323,7 @@
         status.classList.toggle('acc', available);
         if (native?.job) status.textContent = it ? 'Operazione in corso' : 'In progress';
         else if (native?.installed) status.textContent = it ? 'Installata' : 'Installed';
-        else if (available) status.textContent = it ? 'Installabile' : 'Ready to install';
+        else if (available) status.textContent = it ? 'Pronta da installare' : 'Ready to install';
         else if (app.delivery === 'self-hosted') status.textContent = 'Self-hosted';
         else if (app.delivery === 'web') status.textContent = it ? 'Via browser' : 'In browser';
         else if (platform && app.platform_scope_complete && !supportsPlatform(app, platform)) status.textContent = it ? '🔒 Non supportata' : '🔒 Unsupported';

@@ -1,0 +1,33 @@
+{
+  "id": "copyq",
+  "attempts": [
+    {
+      "id": "copyq",
+      "tag": "v17.0.0",
+      "url": "https://github.com/hluk/CopyQ/releases/download/v17.0.0/CopyQ-17.0.0-macos-13-m1.dmg",
+      "source": "https://github.com/hluk/CopyQ/releases/tag/v17.0.0",
+      "at": "2026-12-08T00:55:42+0100",
+      "checks": {
+        "bundles": [
+          "CopyQ.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "io.github.hluk.CopyQ",
+          "CFBundleShortVersionString": "17.0",
+          "CFBundleVersion": "17.0.0",
+          "CFBundleExecutable": "CopyQ"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=io.github.hluk.CopyQ",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/mount/CopyQ.app: invalid signature (code or signature have been modified)\nIn subcomponent: <package>/mount/CopyQ.app/Contents/Frameworks/libKF6ConfigCore.6.dylib\nIn architecture: arm64\n"
+      },
+      "bytes": 36751161,
+      "sha256": "d14ceb215821be1d127a4153f27b914b41d542749d92beb21e9446896db89346",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

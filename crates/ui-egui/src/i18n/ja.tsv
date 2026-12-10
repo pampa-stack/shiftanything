@@ -55,7 +55,7 @@
 	Open {version}	{version} を開く
 	Open {installed} without updating. {latest} stays available.	更新せずに {installed} を開きます。{latest} は後からでもインストールできます。
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} が公開されていますが、ArtCraft Launcher はこのコピーに上書きしてインストールできません。
-	{latest} has no verified package for this system yet.	{latest} には、このシステム向けの検証済みパッケージがまだありません。
+	{latest} has no package for this system yet.	{latest} には、このシステム向けのパッケージがまだありません。
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher はバージョン {version} をこのコピーに上書きしてインストールできません。
 	Download for {os}	{os} 版をダウンロード
 	Download	ダウンロード
@@ -411,6 +411,11 @@ filter	Installed	インストール済み
 @msg	Desktop shortcut created for {name}	{name} のデスクトップショートカットを作成しました
 @msg	Couldn't create the desktop shortcut: {e}	デスクトップショートカットを作成できませんでした: {e}
 @msg	A desktop shortcut named {name} already exists	「{name}」というデスクトップショートカットは既に存在します
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` は検証済みレシピが設定する内容を通常の語に変えてしまうため、拒否されました
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` は拒否されました: ウィンドウのないプログラムに追加できるのは長いオプション（`--name`）だけです
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` は拒否されました: 検証済みレシピがアドレス、ポート、データフォルダーを設定します
+@msg	`{word}` is refused: it could name an address	`{word}` は拒否されました: アドレスを指す可能性があります
+@msg	`{word}` opens the service to the network	`{word}` はサービスをネットワークに公開します
 	Apps are placed inside this folder.	アプリはこのフォルダー内に配置されます。
 	Replace what's there?	既存の項目を置き換えますか？
 	{path} already exists. Installing {name} will overwrite it.	{path} は既に存在します。{name} をインストールすると上書きされます。
@@ -509,7 +514,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	アプリの進化に合わせた新しいビルドです。安定版のコピーは別に保たれます。
 	No developer build is available yet.	利用できるプレビュー版はまだありません。
 	Only this developer build will be removed. Stable copies and user data are kept.	このプレビュー版だけが削除されます。安定版のコピーとユーザーデータは残ります。
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	検証済みで分離されたビルドだけをインストールできます。オフにしても、インストール済みのコピーとそのデータは削除されません。
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	分離されたビルドだけをインストールできます。オフにしても、インストール済みのコピーとそのデータは削除されません。
 	Open stable	安定版を開く
 	Developer Builds	プレビュー版
 	Developer Build	プレビュー版
@@ -554,8 +559,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	ベータ版やリリース候補版は、安定版のインストールを置き換える場合があります。
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	前回の検証結果は古くなっています。インストールする前にもう一度確認してください。
-	Last verified: {ago}	最終検証: {ago}
+	The previous result is out of date. Check again before installing.	前回の結果は古くなっています。インストールする前にもう一度確認してください。
 	Last attempt: {ago}	最終試行: {ago}
 	Retry available in {minutes} min	{minutes} 分後に再試行できます
 	Announcements	お知らせ
@@ -629,7 +633,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	API で制御
 
-	Control unverified	制御は未検証
 
 	No API, CLI or MCP found	API、CLI、MCP が見つかりません
 
@@ -658,7 +661,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Evidence checked	確認した根拠
 	Features to compare	比較する機能
 	Manual comparison: no evidence profile. No percentage is calculated.	手動比較: 根拠プロファイルがないため、割合は計算されません。
-	No verified evidence	検証済みの根拠なし
 	Paid software	有料ソフトウェア
 	Partial	一部対応
 	Required	必須
@@ -667,7 +669,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	文書化されたプロファイルを選ぶか、手動比較を始めてください。
 	Select at least one feature. No percentage is calculated.	機能を 1 つ以上選んでください。割合は計算されません。
 	Source	ソース
-	Unverified	未検証
 
 	Manual comparison. Reuse documented features or add your own.	手動比較です。文書化された機能を再利用するか、独自の機能を追加してください。
 	No apps selected	アプリが選択されていません
@@ -688,7 +689,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	確認したソース
 	App unavailable in catalog	アプリはカタログで利用できません
 	Documented features	文書化された機能
-	Installable	インストール可能
 	Select	選択
 	In progress	進行中
 	Unmanaged installation	管理対象外のインストール
@@ -723,3 +723,30 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} は、どのソフトウェアソースにもこのバージョンがないシステムパッケージとしてインストールされています（ソースには別のバージョンがあります）。ArtCraft Launcher はソース由来か手動インストールかを特定できないため、手を加えません。更新や削除は apt で行ってください。
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} はシステムパッケージとしてインストールされていますが、apt が入手元を返さなかったため、ArtCraft Launcher は手を加えません。もう一度試すか、apt で更新または削除してください。
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} は、どのソフトウェアソースにも正確なバージョンがないシステムパッケージとしてインストールされていますが、あるソースに同じバージョン番号で別のリビジョンがあります。ArtCraft Launcher はどちらか特定できないため、手を加えません。更新や削除は apt で行ってください。
+@msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	{name} のインストーラーは、コンピューター全体にインストールするために管理者権限を必要とします。ランチャーは自分のアカウントにだけインストールするため、実行しませんでした。
+@msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	ランチャーが管理者権限で動いているため、セットアップも同じ権限で動き、コンピューター全体にインストールしてしまいます。{name} をインストールまたは削除するには、ランチャーを通常のユーザーで起動してください。
+@msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	ダウンロードしたインストーラーは {found} 形式で、このアプリを確認した {expected} 形式ではありません。実行しませんでした。
+@msg	The downloaded installer is not an Inno Setup or NSIS setup the launcher knows. It was not run.	ダウンロードしたインストーラーは、ランチャーが知っている Inno Setup でも NSIS でもありません。実行しませんでした。
+@msg	{name} has no reviewed setup program.	{name} には確認済みのセットアップがありません。
+@msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} はこの種のセットアップでインストールされていないため、ランチャーはその上でセットアップを実行しません。
+@msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} はすでに存在し、ランチャーが置いたものではありません。先に削除してください。
+@msg	{reason} The installation was rolled back.	{reason} インストールを取り消しました。
+@msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} 以前のコピーは更新されました。起動しない場合は、削除してもう一度インストールしてください。
+@msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} ランチャーは、インストーラーが書き込んだものを元に戻せませんでした ({why})。{folder} と、Windows の設定、アプリにあるこのプログラムの項目を削除してください。
+@msg	The launcher has no record of a setup it ran for this app, so it does not remove anything.	このアプリのために実行したセットアップの記録がないため、ランチャーは何も削除しません。
+@msg	The uninstaller {file} is missing from {folder}. Remove the app from Windows Settings, Apps.	アンインストーラー {file} が {folder} にありません。Windows の設定、アプリからアプリを削除してください。
+@msg	The uninstaller stopped with code {code}. The app was not removed.	アンインストーラーがコード {code} で停止しました。アプリは削除されていません。
+@msg	The uninstaller finished but {exe} is still in {folder}.	アンインストーラーは終了しましたが、{exe} がまだ {folder} にあります。
+@msg	The installed program does not report the selected version.	インストールされたプログラムが、選んだバージョンを報告しません。
+@msg	couldn't start the installer ({e})	インストーラーを起動できませんでした ({e})
+@msg	The installer needs administrator rights to run, which the launcher does not give it. It was not run.	インストーラーは実行に管理者権限を必要としますが、ランチャーは与えません。実行しませんでした。
+@msg	The installer did not finish in half an hour, so the launcher stopped it.	インストーラーが 30 分で終わらなかったため、ランチャーが停止しました。
+@msg	The installation folder cannot be used by a setup program: {path}	セットアップはインストール先フォルダーを使用できません: {path}
+@msg	couldn't read the downloaded installer ({e})	ダウンロードしたインストーラーを読み込めませんでした ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	{family} インストーラーがコード {code} で停止しました。管理者権限なしで実行されるため、権限が必要な場合はここではインストールできません。
+@msg	The installer finished but {exe} is not in {folder}.	インストーラーは終了しましたが、{exe} が {folder} にありません。
+@msg	{reason} Nothing was kept.	{reason} 何も残していません。
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} 削除して、もう一度インストールしてください。
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} ランチャーは、残ったものの記録を保存できませんでした ({e})。
+	Start without a window	ウィンドウなしで起動
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	ウィンドウなしで動作し、このコンピューター内（{address}）だけで使われ、ランチャーを閉じると停止します。

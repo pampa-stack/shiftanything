@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "56c640a9ea88fa4410b2bd7926b2f7b383a83aaa233de04f971eb28bfe0b0a3a",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi DWM della finestra LocalSend"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "5b82f7d3dcdf2404bfa91b80aed87734ecfff0dd33d954207f887637310b9f3b",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi DWM della finestra LocalSend"
+    }
+  ]
+}

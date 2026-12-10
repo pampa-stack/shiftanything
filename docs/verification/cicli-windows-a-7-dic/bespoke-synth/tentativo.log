@@ -1,0 +1,42 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.2.1
+BEFORE none
+RELEASE_JSON C:\sq\ct025\releases\bespoke-synth-v1.2.1.json
+OFFICIAL https://github.com/BespokeSynth/BespokeSynth/releases/download/v1.2.1/Bespoke-Windows-1_2_1.msi bytes=74723542 sha256=83bd99538fbd35ab4ab7fce56e9504590a5184e76dce25ce4fa18291619422b1
+PINNED v1.2.1 from GitHub
+AFTER version=1.2.1 source=Msi location=C:\Program Files\BespokeSynth\BespokeSynth.exe package={8045B790-0D25-4EB7-B93E-6A292EEB64AB}
+VERIFIED Bespoke-Windows-1_2_1.msi v1.2.1 bytes=74723542 sha256=83bd99538fbd35ab4ab7fce56e9504590a5184e76dce25ce4fa18291619422b1
+PASS install 115.3s: Bespoke Synth installed: 1.2.1
+EXIT=0
+MARKER_WRITTEN C:\sq\ct025\marker-bespoke-synth.txt
+### launch
+BEFORE version=1.2.1 source=Msi location=C:\Program Files\BespokeSynth\BespokeSynth.exe package={8045B790-0D25-4EB7-B93E-6A292EEB64AB}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+### window
+NO_WINDOW
+PROCESS_DONE=True
+PROCESS_EXIT=
+### stdout
+Error: Could not load SiAppDll dll files
+SiOpen error:
+SiTerminate()
+### stderr
+### current
+
+### close
+
+CLOSED 0
+### uninstall
+BEFORE version=1.2.1 source=Msi location=C:\Program Files\BespokeSynth\BespokeSynth.exe package={8045B790-0D25-4EB7-B93E-6A292EEB64AB}
+AFTER none
+PASS uninstall 55.6s: Bespoke Synth was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct025\marker-bespoke-synth.txt
+EXE_PRESENT C:\Program Files\BespokeSynth\BespokeSynth.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct025\marker-bespoke-synth.txt

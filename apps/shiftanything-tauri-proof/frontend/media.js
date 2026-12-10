@@ -33,12 +33,14 @@
         visible.delete(target);
         continue;
       }
-      const { appId, screenshot, show } = task;
-      const key = `${appId}/${screenshot ?? 'logo'}`;
+      const { appId, screenshot, show, creator } = task;
+      const key = creator ? `creator/${appId}` : `${appId}/${screenshot ?? 'logo'}`;
       let load = active.get(key);
       if (!load) {
         if (active.size >= maxWorkers) continue;
-        load = invoke('fetch_catalog_media', { appId, screenshot }).then(imageSource).catch(() => null);
+        // A creator's picture is asked by the creator's id; Rust reads the official address itself (#433).
+        const request = creator ? invoke('fetch_creator_image', { creatorId: appId }) : invoke('fetch_catalog_media', { appId, screenshot });
+        load = request.then(imageSource).catch(() => null);
         active.set(key, load);
         load.then(() => {
           active.delete(key);
@@ -61,8 +63,8 @@
   });
 
   const placeholder = image => image?.getAttribute('src')?.startsWith('data:image/svg+xml,');
-  const queue = (target, appId, screenshot, show) => {
-    tasks.set(target, { appId, screenshot, show });
+  const queue = (target, appId, screenshot, show, creator = false) => {
+    tasks.set(target, { appId, screenshot, show, creator });
     observer.observe(target);
   };
   function render(image, source) {
@@ -157,6 +159,18 @@
       queue(thumb, appId, index, show);
       if (selected() && placeholder(main)) queue(main, appId, index, show);
     });
+  }
+
+  // Creator cards: the initials stay until the official channel picture arrives; on any failure they stay.
+  for (const avatar of document.querySelectorAll('.creator-avatar[data-creator-image]')) {
+    queue(avatar, avatar.dataset.creatorImage, null, source => {
+      if (!source) return;
+      const image = document.createElement('img');
+      image.className = 'creator-avatar creator-avatar-img';
+      image.alt = '';
+      image.src = source;
+      avatar.replaceWith(image);
+    }, true);
   }
 
   new MutationObserver(watchDetail).observe(detailContent, { childList: true });

@@ -1,0 +1,44 @@
+{
+  "id": "jellyfin",
+  "tag": "12.3",
+  "source": "https://repo.jellyfin.org/files/server/macos/stable/v12.3/arm64/",
+  "url": "https://repo.jellyfin.org/files/server/macos/stable/v12.3/arm64/jellyfin_12.3-arm64.dmg",
+  "at": "2026-12-08T03:17:28+0100",
+  "checks": {
+    "bundles": [
+      "Jellyfin.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Jellyfin.app",
+        "update_feeds": {},
+        "identity": {
+          "CFBundleIdentifier": "Jellyfin.Server",
+          "CFBundleShortVersionString": "12.3",
+          "CFBundleVersion": "12.3",
+          "CFBundleExecutable": "Jellyfin Server"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=Jellyfin.Server",
+          "TeamIdentifier=6YC6EAV7ES"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Anthony Lavado (6YC6EAV7ES)"
+        ],
+        "permissions": "PERMISSION none",
+        "qt_frameworks": [],
+        "preferences_imports": [
+          "_OBJC_CLASS_$_NSUserDefaults"
+        ],
+        "preferences_imports_unreadable": []
+      }
+    ]
+  },
+  "bytes": 164726291,
+  "sha256": "4a80f02524fd4884605b6e1ff43414092c39f41be40d3ddb90415af461fba60d",
+  "stop": "",
+  "static_pass": true
+}

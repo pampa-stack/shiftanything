@@ -1,0 +1,32 @@
+{
+  "catture": [
+    {
+      "file": "linux/before.png",
+      "sha256": "160006ba3f72a41f20cf51c438f9e91ad6bc81f4710560be4ac25a4134df8576",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb con HOME/XDG separati; ImageMagick import -window sull'ID della sola finestra reale dell'app; PNG aperto e letto."
+    },
+    {
+      "file": "linux/after.png",
+      "sha256": "e14159a3f820114386e5fd7d5433b106d5ec59f0d7046920f58f20a465ccdc46",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb con HOME/XDG separati; ImageMagick import -window sull'ID della sola finestra reale dell'app; PNG aperto e letto."
+    },
+    {
+      "file": "windows/before.png",
+      "sha256": "fc8787398735f5f235176b53d9e075fc77ff00c5b4d82094148072a1d8c16433",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "Nella VM: Graphics.CopyFromScreen sul rettangolo della finestra dell'app (GetWindowRect), caricata sul relay; ritagliata a 1280x705 per togliere la barra di Windows; PNG aperto e letto."
+    },
+    {
+      "file": "windows/after.png",
+      "sha256": "a14d26c48224c78f1d58b0eda7d229d1d60ad41db307551886c0f3bf79c70f70",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "Nella VM: Graphics.CopyFromScreen sul rettangolo della finestra dell'app (GetWindowRect), caricata sul relay; ritagliata a 1280x705 per togliere la barra di Windows; PNG aperto e letto."
+    }
+  ]
+}

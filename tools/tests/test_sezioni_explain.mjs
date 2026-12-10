@@ -72,13 +72,18 @@ test.before(async () => {
     {detached: true, stdio: ['ignore', 'ignore', 'pipe']},
   );
   test.browser = browser;
-  await new Promise((resolve, reject) => {
-    browser.stderr.on('data', chunk => {
-      const m = String(chunk).match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/);
-      if (m) { test.debugPort = m[1]; resolve(); }
+  try {
+    await new Promise((resolve, reject) => {
+      browser.stderr.on('data', chunk => {
+        const m = String(chunk).match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/);
+        if (m) { test.debugPort = m[1]; clearTimeout(limite); resolve(); }
+      });
+      const limite = setTimeout(() => reject(new Error('DevTools non parte')), 15000);
     });
-    setTimeout(() => reject(new Error('DevTools non parte')), 15000);
-  });
+  } catch (error) {
+    await closeChromeProfile(browser, profile).catch(() => {});  // Chrome che non parte non deve restare vivo (#350); non copre l'errore originale
+    throw error;
+  }
 });
 
 test.after(async () => {
@@ -198,8 +203,12 @@ for (const language of ['it', 'en']) {
         };
         document.querySelector('[data-explain-scope="faq"]').click();
         const faqCards = document.querySelectorAll('[data-explain-app]').length;
+        const faqPending = document.querySelectorAll('[data-explain-pending] li').length;
+        const faqPendingBadge = document.querySelector('[data-explain-pending-badge]').textContent;
+        const faqPendingEmpty = !document.querySelector('[data-explain-pending-empty]').hidden;
+        const faqCount = document.querySelector('[data-explain-count]').textContent;
         document.querySelector('[data-explain-reset]').click();
-        return {afterCat, afterReset, faqCards};
+        return {afterCat, afterReset, faqCards, faqPending, faqPendingBadge, faqPendingEmpty, faqCount};
       })()`);
       assert.ok(filtered.afterCat.cards > 0 && filtered.afterCat.cards < shown.cards, 'filtro categoria riduce le schede');
       assert.equal(filtered.afterCat.isSet, true, 'filtro impostato ha .is-set');
@@ -207,6 +216,10 @@ for (const language of ['it', 'en']) {
       assert.equal(filtered.afterReset.cards, shown.cards);
       assert.equal(filtered.afterReset.isSet, false);
       assert.ok(filtered.faqCards > 0 && filtered.faqCards < shown.cards, 'filtro Con FAQ attivo');
+      assert.equal(filtered.faqPending, 0, 'Con FAQ: le non ancora spiegate (senza FAQ) non restano nell\'elenco');
+      assert.equal(filtered.faqPendingBadge, '0', 'Con FAQ: il contatore delle non spiegate dice 0');
+      assert.equal(filtered.faqPendingEmpty, true, 'Con FAQ: compare il messaggio di elenco vuoto');
+      assert.ok(filtered.faqCount.includes(`${filtered.faqCards}`) && / 0 /.test(filtered.faqCount.replace(/\D+/g, ' ') + ' '), 'il contatore in alto è coerente con l\'elenco');
 
       // Dettaglio Handy: Logica, Codice, Design system affiancati sotto Logica, FAQ al livello base, livello avanzato, ritorno fuoco
       const expectedBlocks = language === 'it'

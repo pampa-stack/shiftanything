@@ -1,0 +1,40 @@
+{
+  "commit": "3ca474b018320e48cf166684963700504165d145",
+  "pull_request": 466,
+  "updater_public_key_compiled": "9BEADA6A1F5971CC",
+  "updater_signing_key": "9BEADA6A1F5971CC",
+  "catalog_edition": {"sequence": 34, "v2_sequence": 2026120901, "v1_signed_sha256": "3dbab96330624313de145cd42828161954267a987f3601402f37590fa6babd3e", "v2_signed_sha256": "4d40ae089fa18c329fde87cc543e3fa0e95e1928045f10a82f8e8e99a523c2ee"},
+  "macos": {
+    "version": "0.27.0",
+    "source_machine": "Air",
+    "source_archive_sha256": "fabaec515223fa8317c6b5933a4fa9cdd802e7c0c7bf893342aa41ae494a39b6",
+    "release_binary_before_signing_sha256": "c09a0afde828678497a9165cdb3e277ed4e9b00f09920071a510f45dad28d78b",
+    "packaging": "cargo build --locked --release on the Air; the same binary (same hash on the Pro) bundled, signed Developer ID with hardened runtime and notarized by release-dmg.sh on the Pro. No Rust build on the Pro.",
+    "dmg_sha256": "f04788ab2982825c7c5d5f6e250e6d1e9cb3295329f7352527c602341b20015f",
+    "signed_binary_in_dmg_sha256": "d25a169ba70cda2bbbf0db2c1382c977419b710e61c06d02bbc811e9444d4602",
+    "notarization_app": {"id": "d824002d-ffe1-4e5f-8957-2e2dac68e0d6", "status": "Accepted"},
+    "notarization_dmg": {"id": "a57eec8e-15df-4a6a-8ee4-7592bf05a707", "status": "Accepted"},
+    "gatekeeper": "accepted, source=Notarized Developer ID",
+    "pubkey_in_binary": {"new": 1, "old": 0}
+  },
+  "linux": {
+    "version": "0.27.0",
+    "machine": "AX42 Ubuntu amd64",
+    "build": "clone of the commit, cargo build --locked --release -p shiftanything-tauri-proof -j 6; DEB_PROFILE=release packaging/linux/local-deb.sh",
+    "package": "shiftanything_0.27.0_amd64-local.deb",
+    "sha256": "c4da4a2a209ef43c940c34321a14c6609e0c34377717671dea95fa5d31b85d19",
+    "binary_sha256": "2c9f2574dbe336cf8d1a75e34734fd58e1ed73c85d3bb9660a849c4799dcf019",
+    "pubkey_in_binary": {"new": 1, "old": 0}
+  },
+  "windows": {
+    "version": "0.27.0",
+    "machine": "Windows 11 x64 VM on AX42",
+    "job": "windows/build-nsis-job.ps1 (release-nsis.ps1 -Authenticode off)",
+    "source_bundle_sha256": "b84cbd1654f43b8fbd53aa6f150ac537627ef98ed342b116f0253a9929106aca",
+    "file": "ShiftAnything-0.27.0-windows-x64-setup.exe",
+    "size": 50654080,
+    "sha256": "302e5763a465dcb65966628b69290af6cc0ba67b88f8cd0e8155403ec53cebb3",
+    "authenticode": "off",
+    "pubkey_in_exe": "new present, old absent"
+  }
+}

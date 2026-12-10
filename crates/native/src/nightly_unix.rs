@@ -614,6 +614,7 @@ pub(crate) fn install_with_checkpoints(
             installed_at: crate::now(),
             files: inventory.files.iter().map(|file| root.join(file)).collect(),
             needs_root: false,
+            dirs: Vec::new(),
         };
         preparation.seal(previous, Some(&record))?;
         Ok(record)

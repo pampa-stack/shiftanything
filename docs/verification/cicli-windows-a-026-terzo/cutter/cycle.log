@@ -1,0 +1,74 @@
+DATA_SHA256_BEFORE=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+### detect
+BEFORE none
+EXIT=0
+### install v2.4.1
+BEFORE none
+RELEASE_JSON C:\sq\ct026-third\releases\cutter-v2.4.1.json
+OFFICIAL https://github.com/rizinorg/cutter/releases/download/v2.4.1/Cutter-v2.4.1-Windows-x86_64.zip bytes=142553852 sha256=7156882b79870355f25fb273f36a313b71e0e76cd97e5a5765db4d163da39175
+PINNED v2.4.1 from GitHub
+AFTER version=2.4.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe package=
+VERIFIED Cutter-v2.4.1-Windows-x86_64.zip v2.4.1 bytes=142553852 sha256=7156882b79870355f25fb273f36a313b71e0e76cd97e5a5765db4d163da39175
+PASS install 22.8s: Cutter installed: 2.4.1
+EXIT=0
+### launch
+BEFORE version=2.4.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name    Id MainWindowTitle FileVersion Path
+----    -- --------------- ----------- ----
+cutter 344 Open File                   C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe
+
+
+
+### window
+WINDOW 404 37 857 668 Open File
+CLOSED_OWN=1
+### update v2.5.0
+BEFORE version=2.4.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe package=
+RELEASE_JSON C:\sq\ct026-third\releases\cutter-v2.5.0.json
+OFFICIAL https://github.com/rizinorg/cutter/releases/download/v2.5.0/Cutter-v2.5.0-Windows-x86_64.zip bytes=140530846 sha256=a04154a03a392dbf5886a629938582f7d23a93636fa0611c3e1c34905b197e69
+AFTER version=2.5.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe package=
+VERIFIED Cutter-v2.5.0-Windows-x86_64.zip v2.5.0 bytes=140530846 sha256=a04154a03a392dbf5886a629938582f7d23a93636fa0611c3e1c34905b197e69
+PASS update 11.3s: Cutter updated to 2.5.0
+EXIT=0
+### launch
+BEFORE version=2.5.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
+cutter 1504 Open File                   C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe
+
+
+
+### window
+WINDOW 404 37 857 668 Open File
+CLOSED_OWN=1
+### uninstall
+BEFORE version=2.5.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe package=
+AFTER none
+PASS uninstall 0.8s: Cutter was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct026-third\data-cutter\synthetic.txt
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct026-third\data-cutter\synthetic.txt
+DATA_SHA256_BEFORE=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+DATA_SHA256_AFTER=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+DATA_SHA256_MATCH=True
+APP_DIR_PRESENT=True
+PROCESSES_LEFT=0
+DIRECTORIES=3 FILES=0
+
+FullName                                                                       Length Attributes
+--------                                                                       ------ ----------
+C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\lib                     Directory
+C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\lib\cmake               Directory
+C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\lib\cmake\rz_bp         Directory

@@ -1177,6 +1177,69 @@ pub const SOLVESPACE: crate::CraftApp = crate::CraftApp {
     mac_team: Some("8X77K9NDG3"),
 };
 
+pub const FURNACE: crate::CraftApp = crate::CraftApp {
+    id: "furnace",
+    name: "Furnace",
+    tagline: "Compose music with emulated sound chips",
+    repo: "tildearrow/furnace",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [106, 95, 140],
+    ink_light: [66, 55, 100],
+    ink_dark: [199, 186, 230],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "tildearrow",
+    msi_publisher: None,
+    bundle: None,
+    site: None,
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const CAESIUM: crate::CraftApp = crate::CraftApp {
+    id: "caesium",
+    name: "Caesium Image Compressor",
+    tagline: "Compress and resize images locally",
+    repo: "Lymphatus/caesium-image-compressor",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [113, 81, 157],
+    ink_light: [75, 43, 119],
+    ink_dark: [197, 171, 224],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "SaeraSoft",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://saerasoft.com/caesium"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const DUPLICATI: crate::CraftApp = crate::CraftApp {
+    id: "duplicati",
+    name: "Duplicati",
+    tagline: "Backs up files to local and remote storage",
+    repo: "duplicati/duplicati",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [92, 130, 165],
+    ink_light: [33, 65, 93],
+    ink_dark: [167, 199, 224],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Duplicati Team",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://duplicati.com/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const NORMCAP: crate::CraftApp = crate::CraftApp {
     id: "normcap",
     name: "NormCap",
@@ -1868,10 +1931,10 @@ pub const FRESCOBALDI: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "Frescobaldi project",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("org.frescobaldi.frescobaldi"),
     site: Some("https://www.frescobaldi.org/"),
-    mac_bundle_name: None,
-    mac_team: None,
+    mac_bundle_name: Some("Frescobaldi"),
+    mac_team: Some("TB8M9U92AJ"),
 };
 
 pub const PDF4QT: crate::CraftApp = crate::CraftApp {
@@ -2624,10 +2687,10 @@ pub const FRPC_DESKTOP: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "Frpc Desktop project",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("priv.liujiawei.frpc.desktop"),
     site: Some("https://jwinks.com/p/frp/"),
-    mac_bundle_name: None,
-    mac_team: None,
+    mac_bundle_name: Some("Frpc-Desktop"),
+    mac_team: Some("8ZBJUXQCR8"),
 };
 
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
@@ -4921,13 +4984,206 @@ pub const RESCUEZILLA: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const PIXELORAMA: crate::CraftApp = crate::CraftApp {
+    id: "pixelorama",
+    name: "Pixelorama",
+    tagline: "Draw and animate pixel art",
+    repo: "Orama-Interactive/Pixelorama",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [90, 130, 170],
+    ink_light: [35, 75, 110],
+    ink_dark: [170, 210, 235],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Orama Interactive",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://pixelorama.org/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const PEAZIP: crate::CraftApp = crate::CraftApp {
+    id: "peazip",
+    name: "PeaZip",
+    tagline: "Browse and create compressed archives",
+    repo: "peazip/PeaZip",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [72, 131, 93],
+    ink_light: [34, 79, 47],
+    ink_dark: [167, 224, 179],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "PeaZip contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://peazip.github.io/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const TIGERVNC: crate::CraftApp = crate::CraftApp {
+    id: "tigervnc",
+    name: "TigerVNC Viewer",
+    tagline: "Connect to remote desktops",
+    repo: "TigerVNC/tigervnc",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &["TigerVNC viewer 1.15.0"],
+    former_bundles: &[],
+    color: [66, 96, 232],
+    ink_light: [36, 55, 141],
+    ink_dark: [161, 181, 249],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "TigerVNC Viewer project",
+    msi_publisher: None,
+    bundle: Some("com.tigervnc.tigervnc"),
+    site: Some("https://tigervnc.org"),
+    mac_bundle_name: Some("TigerVNC"),
+    mac_team: Some("S5LX88A9BW"),
+};
+
+pub const LIBREPCB: crate::CraftApp = crate::CraftApp {
+    id: "librepcb",
+    name: "LibrePCB",
+    tagline: "Design schematics and printed circuit boards in a desktop editor",
+    repo: "LibrePCB/LibrePCB",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [66, 96, 232],
+    ink_light: [36, 55, 141],
+    ink_dark: [161, 181, 249],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "LibrePCB contributors",
+    msi_publisher: None,
+    bundle: Some("org.librepcb.LibrePCB"),
+    site: Some("https://librepcb.org"),
+    mac_bundle_name: Some("LibrePCB"),
+    mac_team: Some("U3ZB3VZ344"),
+};
+
+pub const KID3: crate::CraftApp = crate::CraftApp {
+    id: "kid3",
+    name: "Kid3",
+    tagline: "Edit audio file metadata",
+    repo: "https://invent.kde.org/multimedia/kid3",
+    publisher: "Urs Fleisch",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [66, 96, 232],
+    ink_light: [36, 55, 141],
+    ink_dark: [161, 181, 249],
+    kind: crate::catalog::AppKind::Community,
+    msi_publisher: None,
+    bundle: Some("org.kde.kid3"),
+    site: Some("https://kid3.kde.org/"),
+    mac_bundle_name: Some("kid3"),
+    mac_team: Some("5433B4KXM8"),
+};
+
+pub const LABPLOT: crate::CraftApp = crate::CraftApp {
+    id: "labplot",
+    name: "LabPlot",
+    tagline: "Import experimental data, fit curves and export scientific charts",
+    repo: "https://invent.kde.org/education/labplot",
+    publisher: "KDE / LabPlot Team",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [66, 96, 232],
+    ink_light: [36, 55, 141],
+    ink_dark: [161, 181, 249],
+    kind: crate::catalog::AppKind::Community,
+    msi_publisher: None,
+    bundle: Some("org.kde.labplot"),
+    site: Some("https://labplot.org/"),
+    mac_bundle_name: Some("LabPlot"),
+    mac_team: Some("5433B4KXM8"),
+};
+
+pub const WIRESHARK: crate::CraftApp = crate::CraftApp {
+    id: "wireshark",
+    name: "Wireshark",
+    tagline: "Inspect network traffic and saved packet captures",
+    repo: "https://gitlab.com/wireshark/wireshark",
+    publisher: "Wireshark Foundation",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [66, 96, 232],
+    ink_light: [36, 55, 141],
+    ink_dark: [161, 181, 249],
+    kind: crate::catalog::AppKind::Community,
+    msi_publisher: None,
+    bundle: Some("org.wireshark.Wireshark"),
+    site: Some("https://www.wireshark.org"),
+    mac_bundle_name: Some("Wireshark"),
+    mac_team: Some("7Z6EMTD2C6"),
+};
+
+/// Installed on macOS only with the person's consent ([`crate::mac_consent`]).
+pub const CZKAWKA: crate::CraftApp = crate::CraftApp {
+    id: "czkawka",
+    name: "Czkawka",
+    tagline: "Find duplicate files and similar images",
+    repo: "qarmin/czkawka",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [56, 113, 193],
+    ink_light: [30, 82, 148],
+    ink_dark: [157, 197, 253],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Rafał Mikrut",
+    msi_publisher: None,
+    bundle: Some("com.github.qarmin.krokiet"),
+    site: Some("https://github.com/qarmin/czkawka"),
+    mac_bundle_name: Some("Krokiet"),
+    mac_team: None,
+};
+
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
+    CZKAWKA,
+    WIRESHARK,
+    LABPLOT,
+    KID3,
+    TIGERVNC,
+    LIBREPCB,
+    PEAZIP,
+    PIXELORAMA,
+    FURNACE,
+    CAESIUM,
+    DUPLICATI,
     NORMCAP,
     crate::archivi_linux::FILEE,
     crate::archivi_linux::TASKEXPLORER,
     crate::archivi_linux::OPENREFINE,
     crate::archivi_linux::TEXTGEN,
     crate::archivi_linux::CARDINAL,
+    crate::archivi_linux::MEMOS,
+    crate::archivi_linux::BESZEL,
+    crate::archivi_linux::EZBOOKKEEPING,
+    crate::archivi_linux::BACKREST,
+    crate::archivi_linux::NAVIDROME,
+    crate::archivi_linux::PORTAINER_CE,
+    crate::archivi_linux::SFTPGO,
+    crate::archivi_linux::VELOCIRAPTOR,
+    crate::archivi_linux::WG_PORTAL,
+    crate::archivi_linux::SILVERBULLET,
+    crate::archivi_linux::POCKET_ID,
+    crate::archivi_linux::VIKUNJA,
+    crate::archivi_linux::CERTIMATE,
     AIONUI,
     RUFFLE,
     SIGIL,
@@ -5924,12 +6180,63 @@ mod recipe_tests {
                 let host = Platform { os, arch };
                 assert_eq!(
                     platform::recipe_platform_verified(&[app.id], host),
-                    host == linux_x64 || host == (Platform { os: Os::MacOs, arch: Arch::Arm64 }),
+                    host == linux_x64
+                        || host == (Platform { os: Os::MacOs, arch: Arch::Arm64 })
+                        || host == (Platform { os: Os::Windows, arch: Arch::X64 }),
                 );
             }
         }
         let other = release::parse_github_release(&json, "untrusted/localsend").expect("valid response with rejected assets");
         assert!(other.assets.is_empty());
+    }
+
+    #[test]
+    fn localsend_windows_zip_requires_the_official_x64_release_and_digest() {
+        use crate::{Arch, CraftApp, Os, PackageKind, Platform, platform, release};
+        let app = CraftApp::by_id("localsend").expect("LocalSend recipe");
+        let name = "LocalSend-1.19.0-windows-x86-64.zip";
+        let body = serde_json::json!({"tag_name":"v1.19.0", "assets":[{
+            "name": name, "browser_download_url": format!("https://github.com/{}/releases/download/v1.19.0/{name}", app.repo),
+            "size": 26092132, "digest": "sha256:1b131a225e30bb46c7b4ffee23577716b2d0605108aded27899375033ff69abc"
+        }]})
+        .to_string();
+        let mut release = release::parse_github_release(&body, app.repo).expect("release");
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        assert_eq!(
+            platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).map(|(_, kind)| kind),
+            Some(PackageKind::PortableZip)
+        );
+        release.assets[0].sha256 = None;
+        assert!(platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).is_none());
+    }
+
+    #[test]
+    fn kando_windows_zip_requires_the_official_x64_release_and_digest() {
+        use crate::{Arch, CraftApp, Os, PackageKind, Platform, platform, release};
+        let app = CraftApp::by_id("kando").expect("Kando recipe");
+        let name = "Kando-win32-x64-3.0.1.zip";
+        let body = serde_json::json!({"tag_name":"v3.0.1", "assets":[{
+            "name": name, "browser_download_url": format!("https://github.com/{}/releases/download/v3.0.1/{name}", app.repo),
+            "size": 188045333, "digest": "sha256:395b46c1a06453df754041197e8fd03a8fe926d9fcfad85dcaf0b738571bea23"
+        }]})
+        .to_string();
+        let mut release = release::parse_github_release(&body, app.repo).expect("release");
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        for tag in ["v3.0.0", "v3.0.1"] {
+            let known = release::release_from_sums(app.repo, tag, &[]);
+            let (asset, _) = platform::pick_asset(&known, &[app.id], windows, windows.download_kinds()).expect("proven ZIP");
+            assert_eq!(asset.name, format!("Kando-win32-x64-{}.zip", tag.trim_start_matches('v')));
+        }
+        assert_eq!(
+            platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).map(|(_, kind)| kind),
+            Some(PackageKind::PortableZip)
+        );
+        let arm = Platform { os: Os::Windows, arch: Arch::Arm64 };
+        assert!(platform::pick_asset(&release, &[app.id], arm, arm.download_kinds()).is_none());
+        release.assets[0].sha256 = Some("b".repeat(64));
+        assert!(platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).is_none());
+        release.assets[0].sha256 = None;
+        assert!(platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).is_none());
     }
 
     #[test]

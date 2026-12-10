@@ -535,7 +535,7 @@ fn agent_control(ui: &mut egui::Ui, app: &curated::App, short_mcp: bool, width: 
 /// The words of an app's agent control label, or none when it has no label.
 fn agent_words(app: &curated::App, short_mcp: bool) -> Option<String> {
     match app.agent_control() {
-        AgentControl::Unchecked => Some(tl!("Control unverified").to_owned()),
+        AgentControl::Unchecked => Some(tl!("Not checked yet").to_owned()),
         AgentControl::NoneFound(_) => Some(tl!("No API, CLI or MCP found").to_owned()),
         AgentControl::Found(entries) => best_label(entries).map(|(_, label)| agent_label_text(label, short_mcp)),
     }

@@ -5,8 +5,13 @@ controllato contro le schede (`crates/core/curated.json`), poi lo firma con Ed25
 non entra mai nella repo né in argv: si legge solo dalla variabile d'ambiente indicata (predefinita
 `SHIFT_CATALOG_SIGNING_KEY`, testo PEM PKCS#8).
 
-    python3 tools/catalogo_remoto.py build --out DIR      # scrive DIR/shift-catalog-v1.json e DIR/shift-catalog-v2.json; alza la sequenza solo se i dati sono cambiati
-    python3 tools/catalogo_remoto.py check [--release]    # esce 1 se l'edizione v1 non coincide coi dati o le schede non sono valide; con --release anche l'edizione v2
+    python3 tools/catalogo_remoto.py build --out DIR [--release]  # scrive DIR/shift-catalog-v1.json e DIR/shift-catalog-v2.json; alza la sequenza solo se i dati sono cambiati
+    python3 tools/catalogo_remoto.py release --out DIR    # il punto unico del rilascio: build --release, poi check --release; dice se l'edizione va committata
+    python3 tools/catalogo_remoto.py check [--release]    # esce 1 se i dati o le schede non sono validi; con --release anche se l'edizione (v1 e v2) è vecchia rispetto ai dati
+
+L'edizione (`catalog-edition.json`: sequenza, data, hash) si rigenera **solo al rilascio** (#344). Una PR di dati non la tocca: `build` senza
+`--release` non la scrive, e `check` senza `--release` non chiede che sia aggiornata. Così due PR di dati non si bloccano a vicenda.
+
     python3 tools/catalogo_remoto.py sign --in DIR/shift-catalog-v1.json --out DIR/shift-catalog-v1.signed [--key-env NOME]
     python3 tools/catalogo_remoto.py sign --in DIR/shift-catalog-v2.json --out DIR/shift-catalog-v2.signed
     python3 tools/catalogo_remoto.py verify --in DIR/shift-catalog-v1.signed --public-key PEM
@@ -26,6 +31,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -188,7 +194,7 @@ def render_v2(block, verified, cards, auto=None):
     return data
 
 
-def build(out_dir, today=None):
+def build(out_dir, today=None, write_edition=True):
     cards, verified, edition = read_json(CARDS), read_json(VERIFIED), load_edition()
     check_inputs(cards, verified)
     digest = content_digest(verified)
@@ -214,7 +220,7 @@ def build(out_dir, today=None):
         sequence = next_sequence_v2(block["sequence"], today or datetime.now(timezone.utc))
         edition["v2"] = {"sequence": sequence, "date": date_of_sequence(sequence), "content_sha256": v2_digest}
         changed = True
-    if changed:
+    if changed and write_edition:
         EDITION.write_text(json.dumps(edition, indent=2) + "\n", encoding="utf-8")
     data_v2 = render_v2(edition["v2"], verified, views, auto)
     out = Path(out_dir)
@@ -224,26 +230,122 @@ def build(out_dir, today=None):
     return edition
 
 
-def check_edition(release=False):
-    cards, verified, edition = read_json(CARDS), read_json(VERIFIED), load_edition()
-    check_inputs(cards, verified)
-    if content_digest(verified) != edition["content_sha256"]:
-        raise Refused("i dati sono cambiati senza una nuova edizione: lancia `build`")
-    if hashlib.sha256(render(edition, verified)).hexdigest() != edition["file_sha256"]:
-        raise Refused("l'hash del file registrato nell'edizione non coincide: lancia `build`")
-    views = [card_view(card) for card in cards]
-    check_cards(views)
-    auto = load_auto_checked()
-    check_auto_checked(auto, cards, verified)
-    render_v2({"sequence": 1, "date": "1970-01-01"}, verified, views, auto)  # il tetto di 4 MiB
+HEX64 = re.compile(r"[0-9a-f]{64}")
+
+
+def check_edition_shape(edition):
+    """Il file dell'edizione è ben fatto, qualunque cosa dicano i dati: vale in ogni PR."""
+    if not isinstance(edition.get("sequence"), int) or edition["sequence"] < 1:
+        raise Refused("l'edizione non ha una sequenza valida")
+    try:
+        datetime.strptime(edition.get("date", ""), "%Y-%m-%d")
+    except ValueError as why:
+        raise Refused("l'edizione non ha una data valida") from why
+    if not all(isinstance(edition.get(key), str) and HEX64.fullmatch(edition[key]) for key in ("content_sha256", "file_sha256")):
+        raise Refused("gli hash dell'edizione non sono sha256")
     block = edition.get("v2")
     if not block or not isinstance(block.get("sequence"), int):
-        raise Refused("manca l'edizione v2: lancia `build`")
-    if date_of_sequence(block["sequence"]) != block["date"]:
+        raise Refused("manca l'edizione v2: lancia `release`")
+    if date_of_sequence(block["sequence"]) != block.get("date"):
         raise Refused("la sequenza v2 non dice il giorno della sua data")
-    # Le schede cambiano ogni giorno (stelle, uscite): l'edizione v2 si chiede solo all'uscita e alla pubblicazione.
-    if release and content_digest_v2(verified, views, auto) != block["content_sha256"]:
-        raise Refused("le schede sono cambiate dopo l'ultima edizione v2: lancia `build` e committa l'edizione")
+    if not isinstance(block.get("content_sha256"), str) or not HEX64.fullmatch(block["content_sha256"]):
+        raise Refused("l'hash dell'edizione v2 non è uno sha256")
+
+
+def check_edition_data(cards, verified, edition, auto, release=False):
+    """Il controllo, su dati già letti (dal disco o da un commit). Senza `release` (ogni PR): dati e schede validi, edizione ben fatta;
+    l'edizione può essere più vecchia dei dati, perché si rigenera solo al rilascio. Con `release`: l'edizione v1 e v2 deve essere
+    quella dei dati e delle schede di adesso."""
+    check_inputs(cards, verified)
+    views = [card_view(card) for card in cards]
+    check_cards(views)
+    check_auto_checked(auto, cards, verified)
+    render_v2({"sequence": 1, "date": "1970-01-01"}, verified, views, auto)  # il tetto di 4 MiB
+    check_edition_shape(edition)
+    if not release:
+        return
+    if content_digest(verified) != edition["content_sha256"]:
+        raise Refused("l'elenco delle verificate è cambiato dopo l'ultima edizione: lancia `release --out DIR` e committa l'edizione")
+    if hashlib.sha256(render(edition, verified)).hexdigest() != edition["file_sha256"]:
+        raise Refused("l'hash del file registrato nell'edizione non coincide: lancia `release --out DIR`")
+    if content_digest_v2(verified, views, auto) != edition["v2"]["content_sha256"]:
+        raise Refused("le schede sono cambiate dopo l'ultima edizione v2: lancia `release --out DIR` e committa l'edizione")
+
+
+def check_edition(release=False):
+    check_edition_data(read_json(CARDS), read_json(VERIFIED), load_edition(), load_auto_checked(), release)
+
+
+def check_edition_at(commit, root=ROOT):
+    """Il controllo `release` sui file di `commit`, non della cartella: i pacchetti vengono da un commit, e una cartella aggiornata
+    dopo la compilazione non deve far passare un'edizione vecchia (#369)."""
+    resolved = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "--end-of-options", f"{commit}^{{commit}}"],
+                              capture_output=True, text=True, timeout=30)
+    if resolved.returncode != 0:
+        raise Refused(f"il commit {commit} non c'è in questa repo")
+    sha = resolved.stdout.strip()
+
+    def data(path, default=None):
+        relative = None
+        for base in (Path(root).resolve(), ROOT.resolve()):  # the repo given, else this repo's own layout
+            try:
+                relative = Path(path).resolve().relative_to(base).as_posix()
+                break
+            except ValueError:
+                continue
+        if relative is None:
+            raise Refused(f"{path} non è dentro la repo")
+        shown = subprocess.run(["git", "-C", str(root), "show", f"{sha}:{relative}"], capture_output=True, timeout=30)
+        if shown.returncode != 0:
+            if default is None:
+                raise Refused(f"{relative} manca nel commit {sha}")
+            return default
+        return json.loads(shown.stdout.decode("utf-8"), object_pairs_hook=no_duplicate_keys)
+
+    check_edition_data(data(CARDS), data(VERIFIED), data(EDITION), data(AUTO_CHECKED, {}), release=True)
+    return sha
+
+
+def fetch_main(root=ROOT, hidden=()):
+    """Aggiorna `origin/main` prima di confrontarci l'edizione: senza `fetch` il confronto userebbe una main vecchia. `fetch` lancia ssh,
+    helper delle credenziali e hook: le variabili in `hidden` (la chiave privata del catalogo) non arrivano a nessuno di loro."""
+    env = {name: value for name, value in os.environ.items() if name not in hidden}
+    try:
+        return subprocess.run(["git", "-C", str(root), "fetch", "--quiet", "origin", "main"], capture_output=True, timeout=120, env=env).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def git_text(*args):
+    return subprocess.run(["git", "-C", str(EDITION.parent), *args], capture_output=True, text=True, timeout=30)
+
+
+def edition_on_main(main_ref="refs/remotes/origin/main"):
+    """Vero se `catalog-edition.json` è uguale a quello di `origin/main` (come l'ultima `fetch` l'ha lasciato), falso se è diverso o se
+    `origin/main` non c'è, None se non siamo in una repo git. La firma pretende «già su main»: l'edizione firmata è quella che esce."""
+    try:
+        if git_text("rev-parse", "--is-inside-work-tree").returncode != 0:
+            return None
+        top = git_text("rev-parse", "--show-toplevel").stdout.strip()
+        relative = EDITION.resolve().relative_to(Path(top).resolve()).as_posix()
+        shown = subprocess.run(["git", "-C", top, "show", f"{main_ref}:{relative}"], capture_output=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired, ValueError):
+        return None
+    return shown.returncode == 0 and shown.stdout == EDITION.read_bytes()
+
+
+def edition_committed():
+    """Vero se `catalog-edition.json` è uguale a quello dell'ultimo commit, falso se ha modifiche, None se non si può sapere (niente git, file fuori da una repo)."""
+    try:
+        folder = str(EDITION.parent)
+        inside = subprocess.run(["git", "-C", folder, "rev-parse", "--is-inside-work-tree"], capture_output=True, text=True, timeout=30)
+        if inside.returncode != 0:
+            return None
+        tracked = subprocess.run(["git", "-C", folder, "ls-files", "--error-unmatch", "--", EDITION.name], capture_output=True, text=True, timeout=30)
+        changed = subprocess.run(["git", "-C", folder, "status", "--porcelain", "--", EDITION.name], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return tracked.returncode == 0 and not changed.stdout.strip()
 
 
 def check_document(data):
@@ -341,8 +443,12 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     check_cmd = commands.add_parser("check")
     check_cmd.add_argument("--release", action="store_true", help="chiede anche che l'edizione v2 coincida con le schede (all'uscita)")
+    check_cmd.add_argument("--commit", help="con --release: controlla i file di questo commit, non quelli della cartella")
     build_cmd = commands.add_parser("build")
     build_cmd.add_argument("--out", required=True)
+    build_cmd.add_argument("--release", action="store_true", help="scrive anche `catalog-edition.json` (solo al rilascio: una PR di dati non lo tocca)")
+    release_cmd = commands.add_parser("release", help="il punto unico del rilascio: rigenera l'edizione, la controlla, dice se va committata")
+    release_cmd.add_argument("--out", required=True)
     sign_cmd = commands.add_parser("sign")
     sign_cmd.add_argument("--in", dest="source", required=True)
     sign_cmd.add_argument("--out", required=True)
@@ -353,11 +459,32 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == "check":
-            check_edition(args.release)
+            if args.commit:
+                if not args.release:
+                    raise Refused("--commit vale solo con --release")
+                print(f"edizione pronta per il rilascio nel commit {check_edition_at(args.commit)}")
+            else:
+                check_edition(args.release)
         elif args.command == "build":
-            edition = build(args.out)
+            edition = build(args.out, write_edition=args.release)
             print(f"edizione {edition['sequence']} del {edition['date']} scritta in {args.out}")
+            if not args.release:
+                print("catalog-edition.json NON scritto: si rigenera solo al rilascio (`release --out DIR`), una PR di dati non lo tocca", file=sys.stderr)
+        elif args.command == "release":
+            edition = build(args.out, write_edition=True)
+            check_edition(release=True)
+            print(f"edizione {edition['sequence']} (v2 {edition['v2']['sequence']}) del {edition['date']} scritta in {args.out} e controllata")
+            if edition_committed() is False:
+                print("catalog-edition.json è cambiato: committalo (e fallo entrare in main) PRIMA di firmare", file=sys.stderr)
         elif args.command == "sign":
+            # Firmare è il rilascio: l'edizione deve essere fresca rispetto ai dati e alle schede, committata e già su main.
+            check_edition(release=True)
+            if edition_committed() is False:
+                raise Refused("catalog-edition.json ha modifiche non committate: committa l'edizione prima di firmare")
+            if edition_on_main() is not None and not fetch_main(hidden=(args.key_env,)):
+                raise Refused("`git fetch origin main` non è riuscito: senza la main aggiornata non si può sapere se l'edizione è già su main")
+            if edition_on_main() is False:
+                raise Refused("catalog-edition.json non è quello di origin/main (fai `git fetch`): unisci prima l'edizione in main con una PR, poi firma")
             data = Path(args.source).read_bytes()
             Path(args.out).write_bytes(sign(data, private_key(args.key_env), PUBLIC_KEY.read_bytes()))
             print(f"firmato: {args.out}")

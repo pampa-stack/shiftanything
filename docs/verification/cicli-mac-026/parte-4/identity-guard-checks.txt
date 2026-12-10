@@ -1,0 +1,7 @@
+Policy MAIN msg_b477a92bc981. Prove sul solo Air, Python Apple -B.
+Nuovi test contro guardia precedente:2assert falliti e4errori. Nessun test precedente tolto o indebolito.
+Versione aggiornata:89guardie PASS e27helper PASS; bash -n wrapper PASS. shellcheck non installato Air, non dichiarato eseguito.
+Prova a vuoto finale con attesa vera10s:PASS224480voci/377EPERM,68.828s,solo AVVISO. Nessun aggiornamento della cache com.apple.python osservato dopo -B.
+La prova precedente senza -B ha registrato il bytecode del nostro helper, non di Frescobaldi; issue423. Vecchi bytecode fuori worktree conservati, mai cancellati.
+Nuova modalità esplicita, seed dalle due firme notarizzate prima del profilo; nome/bundleID/eseguibile/Team/produttore senza maiuscole, identificativi dei helper conservati dopo rimozione.
+Zero identificativi deve essere confermato da ogni riprova reale, che resta pendente. Nessuna modifica alle qualifiche.

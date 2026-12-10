@@ -84,9 +84,10 @@ class Prompticraft(unittest.TestCase):
             self.assertNotIn("promptica.png", pc, lingua)
             immagini = re.findall(r'<img\b[^>]*src="([^"]+)"', pc)
             self.assertEqual(immagini, ["brand/explain-e.svg"], lingua)
+            self.assertNotIn("Reddit", pc, f"{lingua}: Reddit non sta più nella sezione Prompticraft (PRO-437)")
             for nota in NOTE_DI_DESIGN:
                 self.assertNotIn(nota, pc, f"{lingua}: nota di design entrata nella pagina: {nota!r}")
-            for social in ("Discord", "Reddit"):
+            for social in ("Discord",):
                 self.assertNotRegex(pc, rf"<a\b[^>]*>[^<]*{social}", lingua)
                 bottoni = re.findall(rf'<button\b[^>]*class="pc-off"[^>]*>{social}<em class="soon-tag">', pc)
                 self.assertEqual(len(bottoni), 2, f"{lingua}: {social} sta nella colonna e nella scheda Community")

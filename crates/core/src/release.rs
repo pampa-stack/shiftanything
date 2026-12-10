@@ -556,7 +556,7 @@ fn download_suffix_ok(rest: &str) -> bool {
     let (Some(tag), Some(name), None) = (parts.next(), parts.next(), parts.next()) else {
         return false;
     };
-    valid_tag(tag) && valid_file_name(name)
+    valid_tag(tag) && valid_file_name(&name.replace("%20", " "))
 }
 
 /// Any `.` or `..` path segment that could climb out of the repository.
@@ -855,7 +855,10 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
                     let name = a["name"].as_str().filter(|n| valid_file_name(n))?.to_string();
                     let url = a["browser_download_url"]
                         .as_str()
-                        .filter(|u| download_url_under(u, &prefix) && *u == format!("{prefix}{tag}/{name}"))?
+                        .filter(|u| {
+                            download_url_under(u, &prefix)
+                                && (*u == format!("{prefix}{tag}/{name}") || *u == format!("{prefix}{tag}/{}", name.replace(' ', "%20")))
+                        })?
                         .to_string();
                     let sha256 = a["digest"].as_str().and_then(|d| d.strip_prefix("sha256:")).filter(|h| is_hex64(h)).map(str::to_ascii_lowercase);
                     // Reviewed package bytes, tied to this exact official repository/tag/name.
@@ -866,7 +869,16 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
         })
         .unwrap_or_default();
     // These publishers keep the reviewed macOS images in their own release archives.
-    if [crate::curated::CALIBRE.repo, crate::curated::OPENTTD.repo, crate::curated::AIONUI.repo, crate::curated::SCUMMVM.repo].contains(&repo) {
+    if [
+        crate::curated::CALIBRE.repo,
+        crate::curated::OPENTTD.repo,
+        crate::curated::AIONUI.repo,
+        crate::curated::SCUMMVM.repo,
+        crate::curated::TIGERVNC.repo,
+        crate::curated::LIBREPCB.repo,
+    ]
+    .contains(&repo)
+    {
         for asset in reviewed_assets(repo, &tag) {
             assets.retain(|other| other.name != asset.name);
             assets.push(asset);
@@ -886,10 +898,26 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
     })
 }
 
+fn special_stable_tag_version(repo: &str, tag: &str) -> Option<Version> {
+    if repo == crate::curated::FURNACE.repo {
+        let number = tag.strip_prefix('v').unwrap_or(tag);
+        return version::parse_furnace(number).or_else(|| {
+            let parsed = Version::parse(number).ok()?;
+            (parsed.pre.is_empty() && parsed.build.is_empty()).then_some(parsed)
+        });
+    }
+    if repo == crate::curated::DOOP.repo {
+        return version::parse(tag.strip_prefix("desktop-v")?);
+    }
+    let (number, date) = tag.strip_prefix('v')?.split_once("_stable_")?;
+    let parsed = date.parse::<jiff::civil::Date>().ok()?;
+    (parsed.to_string() == date).then(|| version::parse_duplicati(number)).flatten()
+}
+
 /// Reads a release tag using only the version rules of its exact publisher repository.
 pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
-    if repo == crate::curated::DOOP.repo {
-        version::parse(tag.strip_prefix("desktop-v")?)
+    if [crate::curated::DUPLICATI.repo, crate::curated::DOOP.repo, crate::curated::FURNACE.repo].contains(&repo) {
+        special_stable_tag_version(repo, tag)
     } else if repo == crate::curated::GANTTPROJECT.repo {
         version::parse(tag.strip_prefix("ganttproject-")?)
     } else if repo == crate::curated::DBEAVER_CE.repo {
@@ -1365,9 +1393,45 @@ pub fn db_browser_sqlite_mac_asset(release: &Release, asset: &Asset) -> bool {
             .is_none_or(|reviewed| reviewed.size == asset.size && reviewed.sha256 == asset.sha256)
 }
 
+/// Official release index and measured packages for the qualified publisher.
+pub fn publisher_downloads_url(repo: &str) -> Option<&'static str> {
+    match repo {
+        "https://invent.kde.org/multimedia/kid3" => Some("https://sourceforge.net/projects/kid3/files/kid3/"),
+        "https://invent.kde.org/education/labplot" => Some("https://download.kde.org/stable/labplot/"),
+        "https://gitlab.com/wireshark/wireshark" => Some("https://www.wireshark.org/download/osx/"),
+        _ => None,
+    }
+}
+
+pub fn publisher_mac_release(repo: &str, tag: &str) -> Option<Release> {
+    let html_url = publisher_downloads_url(repo)?;
+    let bare = tag.strip_prefix('v')?;
+    let version = crate::version::parse(bare)?;
+    if version.to_string() != bare || !version.pre.is_empty() || !version.build.is_empty() {
+        return None;
+    }
+    // Official ReleaseNumbers: odd minors were development before major 5.
+    if repo == crate::curated::WIRESHARK.repo && version.major < 5 && version.minor % 2 != 0 {
+        return None;
+    }
+    Some(Release {
+        tag: tag.into(),
+        version: Some(version),
+        name: tag.into(),
+        html_url: html_url.into(),
+        assets: reviewed_assets(repo, tag).collect(),
+        ..Release::default()
+    })
+}
+
 /// Desktop bundle recipes restricted to exact packages qualified on Apple Silicon.
 pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftApp> {
     const RECIPES: &[crate::CraftApp] = &[
+        crate::curated::FRPC_DESKTOP,
+        crate::curated::KID3,
+        crate::curated::LIBREPCB,
+        crate::curated::FRESCOBALDI,
+        crate::curated::TIGERVNC,
         crate::curated::OPENCLAW,
         crate::curated::SYNCTHING_MACOS,
         crate::curated::MEETINGBAR,
@@ -1482,6 +1546,12 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
 }
 
 pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: &Asset) -> bool {
+    if app.uses_sourceforge_releases() || app.uses_labplot_releases() || app.uses_wireshark_releases() {
+        return !release.prerelease
+            && publisher_mac_release(app.repo, &release.tag).is_some_and(|expected| {
+                expected.version == release.version && expected.html_url == release.html_url && expected.assets.contains(asset)
+            });
+    }
     if app.uses_signal_releases() {
         return signal_mac_asset(release, asset);
     }
@@ -1520,6 +1590,7 @@ pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: 
             } else if (app.id, app.repo) == (crate::curated::MIST.id, crate::curated::MIST.repo) {
                 version.patch == 0 && release.tag == format!("v{}.{}", version.major, version.minor)
             } else if [
+                crate::curated::LIBREPCB,
                 crate::curated::PIKA_COLOR,
                 crate::curated::KOHARU,
                 crate::curated::GEANY,
@@ -1851,6 +1922,12 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "pdfcraft" => recipe("storytold/pdfcraft"),
         "vectorcraft" => recipe("storytold/vectorcraft"),
         "solidcraft" => recipe("tangency-labs/solidcraft"),
+        "duplicati" => WindowsMsiRecipe {
+            display_names: &["Duplicati"],
+            folders: &["Duplicati 2"],
+            exes: &["Duplicati.GUI.TrayIcon.exe"],
+            ..publisher(c::DUPLICATI.repo, &["Duplicati Team"])
+        },
         "normcap" => WindowsMsiRecipe {
             display_names: &["NormCap"],
             folders: &["NormCap"],
@@ -2037,6 +2114,54 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
     })
 }
 
+/// A Windows x64 app that installs from a reviewed portable ZIP (receipts in [`crate::windows_zips`]): the repository whose
+/// releases carry it, and whether its executable reports the version with a trailing `.0` (`4.5.4.0` for `4.5.4`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct WindowsZipRecipe {
+    pub repo: &'static str,
+    pub zero_revision: bool,
+    /// The executable at the root of the ZIP when it is not `<id>.exe`.
+    pub exe: &'static str,
+}
+
+/// The reviewed Windows x64 portable-ZIP recipe of an app, if it has one.
+pub fn windows_zip_recipe(id: &str) -> Option<WindowsZipRecipe> {
+    crate::windows_zips::recipe_of(id).map(|(repo, zero_revision, exe)| WindowsZipRecipe { repo, zero_revision, exe })
+}
+
+/// Repository of an app with a reviewed Windows x64 portable ZIP.
+pub fn reviewed_windows_zip_repo(id: &str) -> Option<&'static str> {
+    windows_zip_recipe(id).map(|recipe| recipe.repo)
+}
+
+/// Admit only the exact official ZIP whose cycle was reviewed, of a stable release whose tag names its version.
+pub fn reviewed_windows_zip_asset(repo: &str, release: &Release, asset: &Asset) -> bool {
+    windows_zip_admitted(repo, release, asset, &reviewed_assets(repo, &release.tag).collect::<Vec<_>>())
+}
+
+/// The rule of [`reviewed_windows_zip_asset`] against the given receipts (`reviewed`), so a test can use receipts of its own.
+pub fn windows_zip_admitted(repo: &str, release: &Release, asset: &Asset, reviewed: &[Asset]) -> bool {
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && asset.name.ends_with(".zip")
+        && reviewed.iter().any(|receipt| receipt == asset)
+}
+
+/// Repository of an app with a reviewed Windows x64 setup program ([`crate::windows_setups`]).
+pub fn reviewed_windows_setup_repo(id: &str) -> Option<&'static str> {
+    crate::windows_setups::recipe_of(id).map(|setup| setup.repo)
+}
+
+/// Admit only the exact official setup program whose cycle was reviewed, of a stable release whose tag names its version.
+pub fn windows_setup_admitted(repo: &str, release: &Release, asset: &Asset, reviewed: &[Asset]) -> bool {
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && asset.name.ends_with(".exe")
+        && reviewed.iter().any(|receipt| receipt == asset)
+}
+
 /// Repositories whose Windows installer recipe requires a reviewed x64 MSI.
 pub fn reviewed_windows_msi_repo(id: &str) -> Option<&'static str> {
     #[cfg(feature = "test-support")]
@@ -2113,8 +2238,234 @@ pub fn sigil_mac_asset(release: &Release, asset: &Asset) -> bool {
 }
 
 // Official package receipts apply only to the original repository, tag and exact asset.
+/// The Windows ZIP is limited to the exact Pencil2D releases tested here.
+pub fn pencil2d_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::PENCIL2D.repo;
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && reviewed_assets(repo, &release.tag).any(|reviewed| reviewed == *asset && asset.name.starts_with("pencil2d-win64-"))
+}
+
+/// The Windows ZIP is limited to the exact Shotcut releases tested here.
+pub fn shotcut_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::SHOTCUT.repo;
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && reviewed_assets(repo, &release.tag).any(|reviewed| reviewed == *asset && asset.name.starts_with("shotcut-win64-"))
+}
+
+/// The Windows ZIP is limited to the exact Pixelorama releases tested here.
+pub fn pixelorama_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::PIXELORAMA.repo;
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && reviewed_assets(repo, &release.tag).any(|reviewed| reviewed == *asset && asset.name == "Pixelorama-Windows-64bit.zip")
+}
+
+/// The Windows ZIP is limited to the exact PeaZip releases tested here.
+pub fn peazip_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::PEAZIP.repo;
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && reviewed_assets(repo, &release.tag).any(|reviewed| reviewed == *asset && asset.name.ends_with(".WIN64.zip"))
+}
+
+/// A fre:ac Windows ZIP is admitted only at the independently measured bytes of the proven releases.
+pub fn freac_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::FREAC.repo;
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("freac-{version}-windows-x64.zip")
+        })
+        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Moonlight's Windows ZIP is admitted only at the bytes of the proven releases.
+pub fn moonlight_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::MOONLIGHT.repo;
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("MoonlightPortable-x64-{version}.zip")
+        })
+        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// LocalSend's Windows ZIP is admitted only at the independently verified bytes.
+pub fn localsend_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("LocalSend-{version}-windows-x86-64.zip")
+        })
+        && reviewed_assets(crate::curated::LOCALSEND.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Admit only the measured KopiaUI Windows packages.
+pub fn kopia_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && crate::version::parse(&release.tag).as_ref() == Some(version)
+                && asset.name == format!("KopiaUI-{}-win.zip", release.tag.trim_start_matches('v'))
+        })
+        && reviewed_assets(crate::curated::KOPIA.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Admit only the measured Cutter Windows packages.
+pub fn cutter_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && crate::version::parse(&release.tag).as_ref() == Some(version)
+                && asset.name == format!("Cutter-{}-Windows-x86_64.zip", release.tag)
+        })
+        && reviewed_assets(crate::curated::CUTTER.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Admit only the independently measured standard Godot Windows editors.
+pub fn godot_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && godot_stable_version(&release.tag).as_ref() == release.version.as_ref()
+        && release.version.is_some()
+        && asset.name == format!("Godot_v{}_win64.exe.zip", release.tag)
+        && reviewed_assets(crate::curated::GODOT_RELEASES_REPO, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Material Maker's Windows ZIP is admitted only at the independently verified bytes.
+pub fn material_maker_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && crate::version::parse(&release.tag).as_ref() == Some(version)
+                && asset.name == format!("material_maker_{}_windows.zip", release.tag.replace('.', "_"))
+        })
+        && reviewed_assets(crate::curated::MATERIAL_MAKER.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Logseq DB's Windows ZIP is admitted only at the independently verified database-edition bytes.
+pub fn logseq_db_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == version.to_string()
+                && asset.name == format!("Logseq-win-x64-{version}.zip")
+        })
+        && reviewed_assets(crate::curated::LOGSEQ_DB.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// AppFlowy's Windows ZIP is admitted only at the independently verified bytes.
+pub fn appflowy_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == version.to_string()
+                && asset.name == format!("AppFlowy-{version}-windows-x86_64.zip")
+        })
+        && reviewed_assets(crate::curated::APPFLOWY.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Kando's Windows ZIP is admitted only at the independently verified bytes.
+pub fn kando_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("Kando-win32-x64-{version}.zip")
+        })
+        && reviewed_assets(crate::curated::KANDO.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Furnace's Windows ZIP is admitted only at the independently measured proven bytes.
+pub fn furnace_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| release.tag == format!("v{}", crate::version::label(version)))
+        && reviewed_assets("tildearrow/furnace", &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Caesium's Windows ZIP is admitted only at the independently measured proven bytes.
+pub fn caesium_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::CAESIUM.repo;
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("caesium-image-compressor-{version}-win-portable.zip")
+        })
+        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// The reviewed assets of a release, for the callers outside this module.
+pub fn reviewed_assets_of(repo: &str, tag: &str) -> Vec<Asset> {
+    reviewed_assets(repo, tag).collect()
+}
+
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("luckjiawei/frpc-desktop", "v2.1.0") => {
+            &[("Frpc-Desktop_2.1.0_universal.dmg", 17517283, "3c76bdb5fef543b60d999b7fce6e9680b0a8978f83d4d55fd45eac5d6bb61ce2")]
+        }
+        ("luckjiawei/frpc-desktop", "v2.1.1") => {
+            &[("Frpc-Desktop_2.1.1_universal.dmg", 17517462, "7334806e3e6d0ba8c78655883172510a3e7a7b02b323b55625a1b7386774efdc")]
+        }
+        ("https://gitlab.com/wireshark/wireshark", "v4.6.10") => {
+            &[("Wireshark 4.6.10.dmg", 143_928_564, "1fa2b3cca5da747eedb83cb023f46b876edbf54dcc234b7d2a80863f417f036b")]
+        }
+        ("https://gitlab.com/wireshark/wireshark", "v5.0.0") => {
+            &[("Wireshark 5.0.0.dmg", 151_314_290, "a4545aa5d53239ffe5ade902ccb016fe178bd7f80bf917e60482b0c23168bb4a")]
+        }
+        ("https://invent.kde.org/education/labplot", "v2.12.0") => {
+            &[("labplot-2.12.0-arm64.dmg", 211_011_569, "b4ccf38806584755174c34ace9574261c96d1d6d19003296c6a9414bae046403")]
+        }
+        ("https://invent.kde.org/education/labplot", "v2.12.1") => {
+            &[("labplot-2.12.1-arm64.dmg", 211_231_456, "6f6f8675189059d08a6a6cfe33b14ff8b864ce18ea2987d412f120a31e32aa56")]
+        }
+        ("https://invent.kde.org/multimedia/kid3", "v3.10.1") => {
+            &[("kid3-3.10.1-Darwin-arm64.dmg", 32_617_885, "b8d5339c8b2e584e073a42f8f90fce8cc6865e121040d1a10d476d74d0a54950")]
+        }
+        ("https://invent.kde.org/multimedia/kid3", "v3.10.2") => {
+            &[("kid3-3.10.2-Darwin-arm64.dmg", 33_712_917, "851181d89f68f70a198153a0091fb40f6d0282a358db38268dfb00bf31279a95")]
+        }
+        ("tildearrow/furnace", "v0.6.8.2") => {
+            &[("furnace-0.6.8.2-win64.zip", 37_142_931, "fa2e3a050fb8a98d025bd3b8264a0cd10a6d6609afda7468a998bce36f6d6681")]
+        }
+        ("tildearrow/furnace", "v0.6.8.3") => {
+            &[("furnace-0.6.8.3-win64.zip", 36_138_576, "040c30cb522c9446d76bf2f17995c8ad3f21b34e4984b4cca6db8e2a9bf0fd87")]
+        }
+        ("Lymphatus/caesium-image-compressor", "v2.8.4") => {
+            &[("caesium-image-compressor-2.8.4-win-portable.zip", 30_031_756, "eea2cbd82833df2da7dc0dfc64e21e4cf92fd6c86c4250723aea5a5483c41256")]
+        }
+        ("Lymphatus/caesium-image-compressor", "v2.8.5") => {
+            &[("caesium-image-compressor-2.8.5-win-portable.zip", 30_106_368, "44417dfe07725e84ad8b173185d56e66def50a653e6c05216c47f7b6f6493839")]
+        }
+        ("duplicati/duplicati", "v2.4.1.1_stable_2026-11-25") => &[(
+            "duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.msi",
+            110_167_552,
+            "11f908cb3c52e50215b97217d06eca752224aeb3010cecfe2e9ed867af1e7d6a",
+        )],
+        ("duplicati/duplicati", "v2.4.1.2_stable_2026-11-30") => &[(
+            "duplicati-2.4.1.2_stable_2026-11-30-win-x64-gui.msi",
+            110_197_248,
+            "37a2d505470d21eb288e77b71a2c48187db728955c7a43074f75191e1296cbc3",
+        )],
         ("dynobo/normcap", "v0.5.9") => {
             &[("NormCap-0.5.9-x86_64-Windows.msi", 127_182_113, "7728d71125d2f08e2ad89ffb0a7cc13b738e26194fdb9852974e332e59778e5e")]
         }
@@ -2177,12 +2528,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("mullvad/mullvad-browser", "16.0.3") => {
             &[("mullvad-browser-macos-16.0.3.dmg", 163_035_356, "28d7053a27eead62a8e551d2dbf460745508571c561f6226d00c867ef1e6c9b4")]
         }
-        ("RodZill4/material-maker", "1.7") => {
-            &[("material_maker_1_7.dmg", 138_206_490, "af07244151d890f2ee4863c0cb8cdc526b7ca226b8dfcfe14bb8ae6acbc98550")]
-        }
-        ("RodZill4/material-maker", "1.8") => {
-            &[("material_maker_1_8.dmg", 137_711_855, "2549aa9c18b71550355b752e03a1afd5a199dc7f56eafb371c06b721182ef3d8")]
-        }
+        ("RodZill4/material-maker", "1.7") => &[
+            ("material_maker_1_7.dmg", 138_206_490, "af07244151d890f2ee4863c0cb8cdc526b7ca226b8dfcfe14bb8ae6acbc98550"),
+            ("material_maker_1_7_windows.zip", 109_821_136, "deb4416bc939861d48097a866a8b2bf0363c29ff64874f2e04478658ff900808"),
+        ],
+        ("RodZill4/material-maker", "1.8") => &[
+            ("material_maker_1_8.dmg", 137_711_855, "2549aa9c18b71550355b752e03a1afd5a199dc7f56eafb371c06b721182ef3d8"),
+            ("material_maker_1_8_windows.zip", 109_622_143, "4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff"),
+        ],
         ("PlayCover/PlayCover", "3.0.0") => &[("PlayCover_3.0.0.dmg", 5_564_506, "c25deeedbe4806d4c5c486e05e7696e3479c1294a7c51f0baf1715ed53371e26")],
         ("PlayCover/PlayCover", "3.1.0") => &[("PlayCover_3.1.0.dmg", 5_563_083, "5c3a291827f4802f665daf5c33a6bfe6ef0df2c6dff3f9e554db6514176196e7")],
         ("KaringX/karing", "v1.2.26.2932") => {
@@ -2275,19 +2628,25 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("Handy_0.10.2_amd64.AppImage", 124_029_432, "17c5f1a4a33f9c4c5c234a084cc0aaf766f3a5b62662e02d70e51161800ace17"),
             ("Handy_0.10.2_x64_en-US.msi", 32_935_936, "7f42865ed359836a185ec4eabbea339bb7a54dcb1332ce6558e3781ce9927b29"),
         ],
+        ("localsend/localsend", "v1.18.2") => {
+            &[("LocalSend-1.18.2-windows-x86-64.zip", 26_113_764, "737aab1829d901e1d798cddd1e5fdc06ba9dfcc9ea50cfe3805e047005d5e71a")]
+        }
         ("localsend/localsend", "v1.19.0") => &[
+            ("LocalSend-1.19.0-windows-x86-64.zip", 26_092_132, "1b131a225e30bb46c7b4ffee23577716b2d0605108aded27899375033ff69abc"),
             ("LocalSend-1.19.0.dmg", 52_878_051, "5645789cc976298b893267c025f0945d8673baed3bb302a201eb8b96991e43d4"),
             ("LocalSend-1.19.0-linux-x86-64.AppImage", 61_752_512, "e72ce88383a32beec9701583c22e298037f7683f9590cea7b3a281f58c2ec2b3"),
         ],
         ("obsproject/obs-studio", "33.0.3") => {
             &[("OBS-Studio-33.0.3-macOS-Apple.dmg", 209_590_030, "92212873b6f84c54285203cac3f846590ac00dfad76b312cf266100ff5edf0c8")]
         }
-        ("kopia/kopia", "v0.23.0") => {
-            &[("KopiaUI-0.23.0-arm64.dmg", 147_215_056, "387ca1530829fc95667b23e88b644f9f0cf9f49a2abfeffeed22e3fc261f6e29")]
-        }
-        ("kopia/kopia", "v0.23.1") => {
-            &[("KopiaUI-0.23.1-arm64.dmg", 149_169_871, "f2adb1869c603c66aaeabd846affd21df426c614cc8285230f5465f9389a003c")]
-        }
+        ("kopia/kopia", "v0.23.0") => &[
+            ("KopiaUI-0.23.0-arm64.dmg", 147_215_056, "387ca1530829fc95667b23e88b644f9f0cf9f49a2abfeffeed22e3fc261f6e29"),
+            ("KopiaUI-0.23.0-win.zip", 154_549_140, "748e9135e5ac1c5b485b6078914347bab442532798adba6638495af9895bf99a"),
+        ],
+        ("kopia/kopia", "v0.23.1") => &[
+            ("KopiaUI-0.23.1-arm64.dmg", 149_169_871, "f2adb1869c603c66aaeabd846affd21df426c614cc8285230f5465f9389a003c"),
+            ("KopiaUI-0.23.1-win.zip", 156_437_031, "66e1075a036e1b2446269c2a0d4d852e791a6ca0753d348cb85889f07ee04602"),
+        ],
         ("transmission/transmission", "4.1.3") => &[
             ("Transmission-4.1.3.dmg", 11_186_296, "d622736c19990262f2ab12183e1acaa5b0dad5777ddc7db0a187c06e035a7e1a"),
             ("transmission-4.1.3-x64.msi", 23_326_720, "c8ea492d8f46fadac26e0c05b244cabba556201d5fe348dfcf1cf036621741f8"),
@@ -2347,12 +2706,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("Joplin-3.7.24.AppImage", 207_407_075, "64d544b8c865b53d975d1cc9438300465be860dfd9b6c7d4bb6f66a9f3777584"),
             ("Joplin-3.7.24-arm64.DMG", 212_067_439, "d95c2376035c7630dfb94f6eecca2f6edb3a27531626553a344f2b2308a5830e"),
         ],
-        ("mltframework/shotcut", "v26.9.27") => {
-            &[("shotcut-macos-26.9.27.dmg", 210_131_979, "629b056bfee1670c1669dd73f19f76fe48e0cdf90e184dc1aa1bdd6d09aa2548")]
-        }
-        ("mltframework/shotcut", "v26.11.15") => {
-            &[("shotcut-macos-26.11.15.dmg", 211_234_714, "664c6ea4195d58dbf3fd43f3d74ae46d59b6310f9ac628d5e70a8e2786a4f80b")]
-        }
+        ("mltframework/shotcut", "v26.9.27") => &[
+            ("shotcut-macos-26.9.27.dmg", 210_131_979, "629b056bfee1670c1669dd73f19f76fe48e0cdf90e184dc1aa1bdd6d09aa2548"),
+            ("shotcut-win64-26.9.27.zip", 213_335_062, "1f8c50ce7b125a2f0dcb60777b358e86baf03b8515982612b6adae10a83d93a5"),
+        ],
+        ("mltframework/shotcut", "v26.11.15") => &[
+            ("shotcut-macos-26.11.15.dmg", 211_234_714, "664c6ea4195d58dbf3fd43f3d74ae46d59b6310f9ac628d5e70a8e2786a4f80b"),
+            ("shotcut-win64-26.11.15.zip", 196_097_953, "d704c12a8ce6d1fbe1a13155578ee5cf36b749a26503500cce38d8e68f900b0d"),
+        ],
         ("PintaProject/Pinta", "3.1.1") => {
             &[("Pinta-macos-arm64.dmg", 67_815_026, "84912d381d835a912a11c092e74fef7ad5c13e8563d94dedb1f5e9ad7e9b2b3a")]
         }
@@ -2438,8 +2799,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("AppFlowy-IO/AppFlowy", "0.15.0") => {
             &[("AppFlowy-0.15.0-macos-arm64.dmg", 119_452_957, "f431bf8fb995cb9b8fb2dd7701ace55707793ef8ae9a8024e820802ad5fe8ef0")]
         }
-        ("AppFlowy-IO/AppFlowy", "0.15.1") => {
-            &[("AppFlowy-0.15.1-macos-arm64.dmg", 119_286_434, "132641eb6c28c0399137b058e93cdc748f4416a7b1e012f6a3073850a8786070")]
+        ("AppFlowy-IO/AppFlowy", "0.15.1") => &[
+            ("AppFlowy-0.15.1-macos-arm64.dmg", 119_286_434, "132641eb6c28c0399137b058e93cdc748f4416a7b1e012f6a3073850a8786070"),
+            ("AppFlowy-0.15.1-windows-x86_64.zip", 140_087_644, "a039f88bdb191572a3c79053fcbda9d56b5b959873b0bc009384b20fdee11f58"),
+        ],
+        ("AppFlowy-IO/AppFlowy", "0.15.2") => {
+            &[("AppFlowy-0.15.2-windows-x86_64.zip", 138_611_932, "451db0f05d635972f0fef78bf44e83c69104a9da177ad38401eeb4ec9ae19309")]
         }
         ("actualbudget/actual", "v26.10.0") => {
             &[("Actual-mac-arm64.dmg", 143_479_378, "db3df92ab6febc0c4c682df7dd2c8b74dd4f47cc7035ca154d98ff883b318cfe")]
@@ -2589,6 +2954,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("logseq/logseq", "2.0.1") => {
             &[("Logseq-darwin-arm64-2.0.1.dmg", 168_847_627, "b76af25384f8aaa0ba322f8b5523aea712d9750d9f3e79cac55dc783796439cd")]
         }
+        ("logseq/logseq", "2.0.3") => {
+            &[("Logseq-win-x64-2.0.3.zip", 201_292_485, "52448cfb508d8a1fe393437485744c398420cb21631782ec3599afd57936861a")]
+        }
+        ("logseq/logseq", "2.0.4") => {
+            &[("Logseq-win-x64-2.0.4.zip", 201_414_794, "13fc81b1f1f298a9135d67c19ca30431b88e26b88ca8becadb1bceaafcbe39d2")]
+        }
         ("logseq/logseq", "2.0.2") => &[
             ("Logseq-darwin-arm64-2.0.2.dmg", 177_591_867, "b9a16b6ddef1659aa3c2301ce37a0336377644bbf1016051e3d19d1a66776314"),
             ("Logseq-linux-x86_64-2.0.2.AppImage", 175_847_888, "1335725626f6cbfbf3b00b7743a60356d2d7dad123cf00bbf974a9beef556870"),
@@ -2597,12 +2968,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("tonyantony300/dashbeam", "v0.7.3") => {
             &[("DashBeam_0.7.3_aarch64.dmg", 16_889_010, "3941b4b97ebafc05aefad4b16c905d3bf5da409f23c5e60bf8538535062f797f")]
         }
-        ("rizinorg/cutter", "v2.4.1") => {
-            &[("Cutter-v2.4.1-macOS-arm64.dmg", 132_421_093, "172d364bb4d3bdbd7cedc12f32721003b3630536a96d1e6c382d9a453f483ea9")]
-        }
-        ("rizinorg/cutter", "v2.5.0") => {
-            &[("Cutter-v2.5.0-macOS-arm64.dmg", 120_445_928, "ec08477489cb7f769d4121e5084b09131b02b6a801ac7a2d5896a67e87193452")]
-        }
+        ("rizinorg/cutter", "v2.4.1") => &[
+            ("Cutter-v2.4.1-macOS-arm64.dmg", 132_421_093, "172d364bb4d3bdbd7cedc12f32721003b3630536a96d1e6c382d9a453f483ea9"),
+            ("Cutter-v2.4.1-Windows-x86_64.zip", 142_553_852, "7156882b79870355f25fb273f36a313b71e0e76cd97e5a5765db4d163da39175"),
+        ],
+        ("rizinorg/cutter", "v2.5.0") => &[
+            ("Cutter-v2.5.0-macOS-arm64.dmg", 120_445_928, "ec08477489cb7f769d4121e5084b09131b02b6a801ac7a2d5896a67e87193452"),
+            ("Cutter-v2.5.0-Windows-x86_64.zip", 140_530_846, "a04154a03a392dbf5886a629938582f7d23a93636fa0611c3e1c34905b197e69"),
+        ],
         ("koharu-rs/koharu", "0.116.3") => {
             &[("Koharu_0.116.3_aarch64.dmg", 208_934_305, "d37262d204e869fb25a6089781f5e61b2bf3e5d4c0dea1d1a98e9118e6b610ff")]
         }
@@ -2623,12 +2996,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("geany/geany", "2.0.0") => &[("geany-2.0_osx_arm64.dmg", 28_263_619, "1d383519d5ef7d3a2d17483a816250776158bfc26590aa4914f8634d81f112d7")],
         ("geany/geany", "2.1.0") => &[("geany-2.1_osx_arm64.dmg", 29_839_998, "13d6f0977c784193ffc1bad05e1a8b77f14f2a71f37ab158c788d33cb6203f80")],
-        ("enzo1982/freac", "v1.1.6") => {
-            &[("freac-1.1.6-macos11.dmg", 30_477_632, "634c86b1290d98f727d7b8a91e75045f381fa320ff814f8e440d83412dee2918")]
-        }
-        ("enzo1982/freac", "v1.1.7") => {
-            &[("freac-1.1.7-macos11.dmg", 30_827_211, "22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12")]
-        }
+        ("enzo1982/freac", "v1.1.6") => &[
+            ("freac-1.1.6-macos11.dmg", 30_477_632, "634c86b1290d98f727d7b8a91e75045f381fa320ff814f8e440d83412dee2918"),
+            ("freac-1.1.6-windows-x64.zip", 21_421_405, "1b9af77be45efbbefa6f97e7d38e76a46f0eab66e98754b6b49de75d28dcfd2f"),
+        ],
+        ("enzo1982/freac", "v1.1.7") => &[
+            ("freac-1.1.7-macos11.dmg", 30_827_211, "22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12"),
+            ("freac-1.1.7-windows-x64.zip", 22_135_545, "ef45665aae6c1c0eb4c0ecd8ecc6bed24f02f3cddf6cfd72d8e5c9bc858bf110"),
+        ],
         ("jitsi/jitsi-meet-electron", "v2026.8.0") => {
             &[("jitsi-meet.dmg", 219_563_606, "9480833adebc35c0974e75bd2c45b07c154eca7816d83295403219f682bf3452")]
         }
@@ -2641,6 +3016,18 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("Sigil-Ebook/Sigil", "2.8.6") => {
             &[("Sigil.app-2.8.6-Mac-arm64.txz", 132_137_600, "3be3be094745dfec892a02ac2f8d90934d4da2dc595ec1a95a8525f9ad27efd6")]
+        }
+        ("peazip/PeaZip", "11.4.0") => {
+            &[("peazip_portable-11.4.0.WIN64.zip", 16_490_140, "892426473d70e88738c869b336dd06534f84b7eeec3374494514e7ee32b3b833")]
+        }
+        ("peazip/PeaZip", "11.5.0") => {
+            &[("peazip_portable-11.5.0.WIN64.zip", 16_808_637, "b9e438e3c1b252a57407fce4abc08d3b398b25c4ad8825fd09867ba9967d5c20")]
+        }
+        ("Orama-Interactive/Pixelorama", "v1.2.3") => {
+            &[("Pixelorama-Windows-64bit.zip", 40_853_820, "942e38288b818ef44e0c834691a00a521f811739af523a2cfdc09aae58753646")]
+        }
+        ("Orama-Interactive/Pixelorama", "v1.2.4") => {
+            &[("Pixelorama-Windows-64bit.zip", 41_983_957, "8ce63c264338b88fd36527f8edb3b7f6bba614d92451efc406ef7ce45b41da85")]
         }
         ("ruffle-rs/ruffle", "v0.7.1") => {
             &[("ruffle-0.7.1-macos-universal.tar.gz", 33_270_538, "7a86a09b0ca1d5756abcbb093108265019d77edad79e91c98689126c940bea4e")]
@@ -2856,12 +3243,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("SubtitleEdit/subtitleedit", "v5.4.0") => {
             &[("SubtitleEdit-macOS-ARM64.dmg", 138_297_144, "23ff6eb5afd79c4448cced84979b3c428bbab6f2de0de9c01a5f3370f91042e6")]
         }
-        ("moonlight-stream/moonlight-qt", "v6.1.0") => {
-            &[("Moonlight-6.1.0.dmg", 59_806_624, "d494740eead8ad4e620cdc8feedb56083bc29cabbbeef34cb82585fd87725fa2")]
-        }
-        ("moonlight-stream/moonlight-qt", "v6.2.0") => {
-            &[("Moonlight-6.2.0.dmg", 78_299_984, "43617e5210d53968fcfb4a46526d1625a9056c6fe97e731673c31193dae776fc")]
-        }
+        ("moonlight-stream/moonlight-qt", "v6.1.0") => &[
+            ("Moonlight-6.1.0.dmg", 59_806_624, "d494740eead8ad4e620cdc8feedb56083bc29cabbbeef34cb82585fd87725fa2"),
+            ("MoonlightPortable-x64-6.1.0.zip", 29_502_440, "95f4d0853a31c7fced4b6d233ddf55ee41720963f2e2620a9cb49a21d112aed1"),
+        ],
+        ("moonlight-stream/moonlight-qt", "v6.2.0") => &[
+            ("Moonlight-6.2.0.dmg", 78_299_984, "43617e5210d53968fcfb4a46526d1625a9056c6fe97e731673c31193dae776fc"),
+            ("MoonlightPortable-x64-6.2.0.zip", 37_242_232, "6f91d268b41ed5ca8066d9d7578dc403b8db190991ff48f00b1700465f8f7ebf"),
+        ],
         ("open-pencil/open-pencil", "v0.16.0") => &[
             ("OpenPencil_0.16.0_amd64.AppImage", 96_438_776, "a7d893ac35367c8ea000b00890136ce5861a13bf2574b44760f77849cfdf77a2"),
             ("OpenPencil_0.16.0_aarch64.dmg", 16_213_804, "000976fa54233d324f38842203d87976331733f5de68480c66d7fbcf0a877d09"),
@@ -2917,12 +3306,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("TriliumNext/Trilium", "v0.107.0") => {
             &[("TriliumNotes-v0.107.0-macos-arm64.dmg", 196_222_346, "e3bda6547213396bd497bd680f33b0d0b12ed9dff410a10b3998cdaf72d9a231")]
         }
-        ("kando-menu/kando", "v3.0.0") => {
-            &[("Kando-3.0.0-arm64.dmg", 154_824_121, "4b6542e0e6191b742603f3577c599f137b127520b465289c522b23d1d31f71c0")]
-        }
-        ("kando-menu/kando", "v3.0.1") => {
-            &[("Kando-3.0.1-arm64.dmg", 154_825_532, "da33fde36a63766e1d646c5ebfaaf62865dcb764b835c0c38873d18c45d642c2")]
-        }
+        ("kando-menu/kando", "v3.0.0") => &[
+            ("Kando-3.0.0-arm64.dmg", 154_824_121, "4b6542e0e6191b742603f3577c599f137b127520b465289c522b23d1d31f71c0"),
+            ("Kando-win32-x64-3.0.0.zip", 188_043_026, "8f97689ce88fb79499a23d0c39689149c4d6f68dc30dcbf736e3608b8432b6e2"),
+        ],
+        ("kando-menu/kando", "v3.0.1") => &[
+            ("Kando-3.0.1-arm64.dmg", 154_825_532, "da33fde36a63766e1d646c5ebfaaf62865dcb764b835c0c38873d18c45d642c2"),
+            ("Kando-win32-x64-3.0.1.zip", 188_045_333, "395b46c1a06453df754041197e8fd03a8fe926d9fcfad85dcaf0b738571bea23"),
+        ],
         ("webadderallorg/Recordly", "v1.3.3") => &[
             ("Recordly-arm64.dmg", 219_898_815, "7fa8f4116e870d40fd78bb36d2ad20af364c945023b7b5ec3e72b568b6bbdee5"),
             ("Recordly-linux-x64.AppImage", 237_379_502, "45828b49bfddf6e2f746cd4a7d1f2e118195f1a45af7c0d922c2ac6bbf598f7a"),
@@ -3035,18 +3426,22 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             (TERMIX_MAC_DMG, 263_900_889, "a509ba2eebd74b7562f38d5adca342c137e431fab1744af34bdbd07eb9a96f3c"),
             ("termix_windows_x64_msi.msi", 237_563_904, "b90174cae24c3936a0066c7f922865e979fd921a0a6d37ffc6982341418981a5"),
         ],
-        (crate::curated::GODOT_RELEASES_REPO, "4.7.1-stable") => {
-            &[("Godot_v4.7.1-stable_macos.universal.zip", 166_939_858, "897cb7f9799796c717ae75f31446aed883dc92b1d6c3b33d893cc7843fff2fa9")]
-        }
-        (crate::curated::GODOT_RELEASES_REPO, "4.7.2-stable") => {
-            &[("Godot_v4.7.2-stable_macos.universal.zip", 170_622_178, "c58a24e31d720be9d62f60cb5627c4e695fb72f21b0cfe1bc9ccaa9a3b3ba63e")]
-        }
-        ("pencil2d/pencil", "v0.7.1") => {
-            &[("pencil2d-linux-amd64-v0.7.1.AppImage", 60_471_800, "02416a6777f3b5aca826285b85d66476c1352d0d8252b55714cc7bc55ba463f6")]
-        }
-        ("pencil2d/pencil", "v0.7.2") => {
-            &[("pencil2d-linux-amd64-v0.7.2.AppImage", 60_471_800, "4034b036258b6a13d4540911ebce085f31ee18a9dacf438845ac71998d42ff91")]
-        }
+        (crate::curated::GODOT_RELEASES_REPO, "4.7.1-stable") => &[
+            ("Godot_v4.7.1-stable_macos.universal.zip", 166_939_858, "897cb7f9799796c717ae75f31446aed883dc92b1d6c3b33d893cc7843fff2fa9"),
+            ("Godot_v4.7.1-stable_win64.exe.zip", 84_198_557, "c7a289051eaefb460b0106b60e9cd5bee0ef55fd102dcb2bed1eb356cf3d90a1"),
+        ],
+        (crate::curated::GODOT_RELEASES_REPO, "4.7.2-stable") => &[
+            ("Godot_v4.7.2-stable_macos.universal.zip", 170_622_178, "c58a24e31d720be9d62f60cb5627c4e695fb72f21b0cfe1bc9ccaa9a3b3ba63e"),
+            ("Godot_v4.7.2-stable_win64.exe.zip", 86_013_866, "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953"),
+        ],
+        ("pencil2d/pencil", "v0.7.1") => &[
+            ("pencil2d-linux-amd64-v0.7.1.AppImage", 60_471_800, "02416a6777f3b5aca826285b85d66476c1352d0d8252b55714cc7bc55ba463f6"),
+            ("pencil2d-win64-v0.7.1.zip", 72_212_368, "0e4177b05c4139fd8bae432c6baae146e41cd241090c6599f44bc56f78082c60"),
+        ],
+        ("pencil2d/pencil", "v0.7.2") => &[
+            ("pencil2d-linux-amd64-v0.7.2.AppImage", 60_471_800, "4034b036258b6a13d4540911ebce085f31ee18a9dacf438845ac71998d42ff91"),
+            ("pencil2d-win64-v0.7.2.zip", 72_220_430, "c8d3044a0ab42b39cb2ac29c84d7d83a511dfe71d96d89a45b9c3dd82910be7c"),
+        ],
         ("OpenShot/openshot-qt", "v4.1.0") => {
             &[("OpenShot-v4.1.0-x86_64.AppImage", 258_708_672, "43af897622628b6ee092d5cfc5b555d50d6253dd32c5562060c9759b041d7e4c")]
         }
@@ -3339,8 +3734,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("stackblitz-labs/bolt.diy", "v1.0.3") => {
             &[("bolt-1.0.3-linux-x86_64.AppImage", 263_971_763, "0531f7ad1a6ed2d04f2d7975a9a4ae0ee8ae9c5b2d13c2272f740c30602b03bb")]
         }
-        ("frescobaldi/frescobaldi", "v4.0.7") => {
-            &[("Frescobaldi-4.0.7.msi", 208_878_135, "600257774c74671539cd61b4388d98bd24c5e0c8b6effc520d17699ed17e9889")]
+        ("frescobaldi/frescobaldi", "v4.0.7") => &[
+            ("Frescobaldi-4.0.7.msi", 208_878_135, "600257774c74671539cd61b4388d98bd24c5e0c8b6effc520d17699ed17e9889"),
+            ("Frescobaldi-4.0.7.dmg", 367117641, "fb872fae88b651f4e61cdad72c802d67f39735effbf34f5f0966ad6888b2b0eb"),
+        ],
+        ("frescobaldi/frescobaldi", "v4.0.5") => {
+            &[("Frescobaldi-4.0.5.dmg", 360702708, "9ddd7e2b13484a7e40ea488c58cca29b437b458925765e885ca3f5cc4c15a771")]
         }
         ("frescobaldi/frescobaldi", "v4.0.6") => {
             &[("Frescobaldi-4.0.6.msi", 208_830_656, "173cde101d801a098e16840f7cfb182102158569f17a3d1383249b1b71f47917")]
@@ -3526,11 +3925,61 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("luckjiawei/frpc-desktop", "v2.0.3") => {
             &[("Frpc-Desktop_2.0.3_x64_en-US.msi", 7_000_064, "52ac66cf41c98df84b9791bd89609fd2ef0709849e136cbfac81e433c652997b")]
         }
+        ("TigerVNC/tigervnc", "v1.15.0") => &[("TigerVNC-1.15.0.dmg", 6751177, "e43877091f694558f003c2b0e686585c80ed19dd8c8280f0e9817a48b269176c")],
+        ("TigerVNC/tigervnc", "v1.16.0") => &[("TigerVNC-1.16.0.dmg", 6844016, "40b67a1478b798eed07df54e23bd3975c91b7abb07497044f93fe9b20f63ed5d")],
+        ("LibrePCB/LibrePCB", "2.1.0") => {
+            &[("librepcb-2.1.0-mac-arm64.dmg", 53353250, "c7dfd88604d62b88c93229a092f0f16816e6051d702005d7c5e7c2b31516efe7")]
+        }
+        ("LibrePCB/LibrePCB", "2.1.1") => {
+            &[("librepcb-2.1.1-mac-arm64.dmg", 53368611, "d3050399256c0d15cf7e561ca52e09b59facc25801d5bdf56d2df643236e3206")]
+        }
         _ => &[],
     };
-    let receipts = receipts.iter().copied().chain(crate::linux_receipts::for_release(repo, tag)).chain(crate::mac_receipts::for_release(repo, tag));
+    let receipts = receipts
+        .iter()
+        .copied()
+        .chain(crate::linux_receipts::for_release(repo, tag))
+        .chain(crate::mac_receipts::for_release(repo, tag))
+        .chain(crate::windows_zips::for_release(repo, tag))
+        .chain(crate::windows_setups::for_release(repo, tag));
     receipts.filter_map(move |(name, size, sha256)| {
-        let url = if repo == crate::curated::CALIBRE.repo {
+        let archive_url = match (repo, tag, name) {
+            ("https://gitlab.com/wireshark/wireshark", "v4.6.10", "Wireshark 4.6.10.dmg") => {
+                Some("https://www.wireshark.org/download/osx/all-versions/Wireshark%204.6.10.dmg")
+            }
+            ("https://gitlab.com/wireshark/wireshark", "v5.0.0", "Wireshark 5.0.0.dmg") => {
+                Some("https://www.wireshark.org/download/osx/all-versions/Wireshark%205.0.0.dmg")
+            }
+            ("https://invent.kde.org/education/labplot", "v2.12.0", "labplot-2.12.0-arm64.dmg") => {
+                Some("https://download.kde.org/Attic/labplot/labplot-2.12.0-arm64.dmg")
+            }
+            ("https://invent.kde.org/education/labplot", "v2.12.1", "labplot-2.12.1-arm64.dmg") => {
+                Some("https://download.kde.org/stable/labplot/labplot-2.12.1-arm64.dmg")
+            }
+            ("https://invent.kde.org/multimedia/kid3", "v3.10.1", "kid3-3.10.1-Darwin-arm64.dmg") => {
+                Some("https://sourceforge.net/projects/kid3/files/kid3/3.10.1/kid3-3.10.1-Darwin-arm64.dmg/download")
+            }
+            ("https://invent.kde.org/multimedia/kid3", "v3.10.2", "kid3-3.10.2-Darwin-arm64.dmg") => {
+                Some("https://prdownloads.sourceforge.net/kid3/kid3-3.10.2-Darwin-arm64.dmg?download")
+            }
+            ("LibrePCB/LibrePCB", "2.1.0", "librepcb-2.1.0-mac-arm64.dmg") => {
+                Some("https://download.librepcb.org/releases/2.1.0/librepcb-2.1.0-mac-arm64.dmg")
+            }
+            ("LibrePCB/LibrePCB", "2.1.1", "librepcb-2.1.1-mac-arm64.dmg") => {
+                Some("https://download.librepcb.org/releases/2.1.1/librepcb-2.1.1-mac-arm64.dmg")
+            }
+
+            ("TigerVNC/tigervnc", "v1.15.0", "TigerVNC-1.15.0.dmg") => {
+                Some("https://sourceforge.net/projects/tigervnc/files/stable/1.15.0/TigerVNC-1.15.0.dmg/download")
+            }
+            ("TigerVNC/tigervnc", "v1.16.0", "TigerVNC-1.16.0.dmg") => {
+                Some("https://sourceforge.net/projects/tigervnc/files/stable/1.16.0/TigerVNC-1.16.0.dmg/download")
+            }
+            _ => None,
+        };
+        let url = if let Some(url) = archive_url {
+            url.to_string()
+        } else if repo == crate::curated::CALIBRE.repo {
             format!("{CALIBRE_DMG_URL}{}/{name}", tag.trim_start_matches('v'))
         } else if repo == crate::curated::AIONUI.repo || repo == crate::curated::SCUMMVM.repo {
             let base = if repo == crate::curated::AIONUI.repo { AIONUI_DMG_URL } else { SCUMMVM_DMG_URL };
@@ -3572,7 +4021,7 @@ pub fn release_from_sums(repo: &str, tag: &str, sums: &[(String, String)]) -> Re
         .iter()
         .map(|(hash, name)| Asset { name: name.clone(), size: 0, url: format!("{prefix}{tag}/{name}"), sha256: Some(hash.clone()) })
         .collect();
-    for asset in reviewed_assets(repo, tag) {
+    for asset in reviewed_assets(repo, tag).chain(crate::mac_consent::known_asset(repo, tag)) {
         if let Some(existing) = assets.iter_mut().find(|existing| existing.name == asset.name) {
             *existing = asset;
         } else {
@@ -3622,10 +4071,17 @@ pub fn parse_sha256sums(text: &str) -> Vec<(String, String)> {
         .collect()
 }
 
-/// A bare file name we'd be willing to save: only `[A-Za-z0-9._+-]`, no leading or trailing dot,
-/// and not a name Windows reserves for a device (`CON`, `nul.txt`, `COM1.msi`).
+/// A bare file name we'd be willing to save: ASCII letters, digits, `._+-` and internal
+/// spaces; no traversal, leading option/space/dot, trailing space/dot or Windows device name.
+/// Native downloads additionally bind a spaced name to the release's exact asset receipt.
 pub fn valid_file_name(name: &str) -> bool {
-    name.len() <= 200 && !name.starts_with('.') && !name.ends_with('.') && plain_name(name) && !windows_device(name)
+    !name.is_empty()
+        && name.len() <= 200
+        && !name.starts_with(['.', '-', ' '])
+        && !name.ends_with(['.', ' '])
+        && !name.contains("..")
+        && name.bytes().all(|b| b.is_ascii_alphanumeric() || b"._-+ ".contains(&b))
+        && !windows_device(name)
 }
 
 fn windows_device(name: &str) -> bool {
@@ -3654,6 +4110,19 @@ mod tests {
     /// The year-and-month reading is for Cardinal's tags only: every other repository reads a tag as it did before
     /// (`v1.2.3`, `2024.10.1`, `0.5`, a pre-release), and a leading zero in the month is still no version there.
     #[test]
+    fn duplicati_stable_tag_keeps_its_fourth_version_number() {
+        let repo = crate::curated::DUPLICATI.repo;
+        let old = release_tag_version(repo, "v2.4.1.1_stable_2026-11-25").unwrap();
+        let new = release_tag_version(repo, "v2.4.1.2_stable_2026-11-30").unwrap();
+        assert!(crate::version::is_update(&new, &old));
+        assert_eq!(crate::version::label(&new), "2.4.1.2");
+        for bad in ["v2.4.1.2_beta_2026-11-30", "v2.4.1.2_stable_2026-02-30", "v2.4.1_stable_2026-11-30"] {
+            assert!(release_tag_version(repo, bad).is_none(), "{bad}");
+        }
+        assert!(release_tag_version("other/duplicati", "v2.4.1.2_stable_2026-11-30").is_none());
+    }
+
+    #[test]
     fn only_cardinals_tags_are_read_as_year_and_month() {
         for repo in ["someone/else", "oobabooga/textgen", "xushengfeng/eSearch"] {
             for tag in ["v1.2.3", "2024.10.1", "0.5", "1.0.0-beta.1", "v26.2", "26.2.0"] {
@@ -3663,6 +4132,20 @@ mod tests {
         }
         assert_eq!(release_tag_version("DISTRHO/Cardinal", "26.02"), Some(Version::new(26, 2, 0)));
         assert_eq!(release_tag_version("DISTRHO/Cardinal", "26.2.0"), None);
+    }
+
+    #[test]
+    fn furnace_tags_accept_three_components_and_keep_a_fourth_revision() {
+        let repo = crate::curated::FURNACE.repo;
+        let stable = release_tag_version(repo, "v0.6.8").unwrap();
+        let revision = release_tag_version(repo, "v0.6.8.3").unwrap();
+        assert_eq!(stable, Version::new(0, 6, 8));
+        assert_eq!(release_tag_version(repo, "0.6.8"), Some(stable.clone()));
+        assert!(version::is_update(&revision, &stable));
+        assert_eq!(version::label(&revision), "0.6.8.3");
+        for invalid in ["v0.6", "v0.6.8-beta", "v0.6.8+build", "v0.6.8.0"] {
+            assert_eq!(release_tag_version(repo, invalid), None, "{invalid}");
+        }
     }
 
     #[test]
@@ -4328,6 +4811,168 @@ mod tests {
     }
 
     #[test]
+    fn publisher_pairs_require_the_measured_package_and_official_release_page() {
+        use crate::{
+            Arch, Os, Platform,
+            curated::{KID3, LABPLOT},
+            platform::pick_asset,
+        };
+        let host = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        for (app, tags) in [(KID3, ["v3.10.1", "v3.10.2"]), (LABPLOT, ["v2.12.0", "v2.12.1"]), (crate::curated::WIRESHARK, ["v4.6.10", "v5.0.0"])] {
+            let select = |rel: &Release| pick_asset(rel, &[app.id], host, host.default_kinds()).map(|(asset, _)| asset.clone());
+            let matches_receipt = |rel: &Release| rel.assets.iter().any(|asset| qualified_mac_dmg_asset(&app, rel, asset));
+            // LabPlot keeps its measured receipts, but the failed isolated cycle withdrew its Mac qualification (#427).
+            assert_eq!(qualified_mac_dmg_recipe(&[app.id]).is_some(), app.id == KID3.id);
+            for tag in tags {
+                let expected = publisher_mac_release(app.repo, tag).unwrap();
+                assert!(matches_receipt(&expected));
+                assert_eq!(select(&expected).is_some(), app.id == KID3.id);
+                assert!(!expected.html_url.contains("github.com"));
+                for field in 0..5 {
+                    let mut changed = expected.clone();
+                    match field {
+                        0 => changed.assets[0].size += 1,
+                        1 => changed.assets[0].sha256 = Some("0".repeat(64)),
+                        2 => changed.assets[0].url.push_str("?foreign=1"),
+                        3 => changed.html_url.push_str("foreign"),
+                        _ => changed.version = crate::version::parse("99.0.0"),
+                    }
+                    assert!(!matches_receipt(&changed), "{} {tag} {field}", app.id);
+                    assert!(select(&changed).is_none(), "{} {tag} {field}", app.id);
+                }
+                let intel = Platform { arch: Arch::X64, ..host };
+                assert!(pick_asset(&expected, &[app.id], intel, intel.default_kinds()).is_none());
+            }
+            for bad in ["1.6", "v1.6", "1.6.7-rc.1", "v1.6.7-rc.1", "v01.6.7", "1.6.7.0"] {
+                assert!(publisher_mac_release(app.repo, bad).is_none());
+            }
+        }
+        assert!(publisher_mac_release("own/foreign", "v1.6.7").is_none());
+    }
+
+    #[test]
+    fn frpc_mac_pair_rejects_other_packages_and_preserves_existing_systems() {
+        use crate::{
+            Arch, Os, PackageKind, Platform,
+            curated::FRPC_DESKTOP,
+            platform::{pick_asset, recipe_platform_verified},
+        };
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let select = |release: &Release| pick_asset(release, &[FRPC_DESKTOP.id], mac, mac.default_kinds()).map(|(asset, _)| asset.clone());
+        for tag in ["v2.1.0", "v2.1.1"] {
+            let release = release_from_sums(FRPC_DESKTOP.repo, tag, &[]);
+            let expected = reviewed_assets(FRPC_DESKTOP.repo, tag).next().unwrap();
+            assert_eq!(select(&release), Some(expected.clone()));
+            for field in 0..5 {
+                let mut changed = release.clone();
+                match field {
+                    0 => changed.assets[0].name = changed.assets[0].name.replace("universal", "aarch64"),
+                    1 => changed.assets[0].url.push_str("?unreviewed"),
+                    2 => changed.assets[0].size += 1,
+                    3 => changed.assets[0].sha256 = Some("f".repeat(64)),
+                    _ => changed.prerelease = true,
+                }
+                assert!(select(&changed).is_none());
+            }
+            let intel = Platform { arch: Arch::X64, ..mac };
+            assert!(pick_asset(&release, &[FRPC_DESKTOP.id], intel, intel.default_kinds()).is_none());
+        }
+        assert!(recipe_platform_verified(&[FRPC_DESKTOP.id], mac));
+        assert!(select(&release_from_sums(FRPC_DESKTOP.repo, "v2.1.2", &[])).is_none());
+        for (host, kind) in
+            [(Platform { os: Os::Windows, arch: Arch::X64 }, PackageKind::Msi), (Platform { os: Os::Linux, arch: Arch::X64 }, PackageKind::Deb)]
+        {
+            let mut release = release_from_sums(FRPC_DESKTOP.repo, "v2.0.3", &[]);
+            release.assets.extend(crate::linux_lot::receipts(FRPC_DESKTOP.repo, "v2.0.3"));
+            assert_eq!(
+                pick_asset(&release, &[FRPC_DESKTOP.id], host, &[kind]).unwrap_or_else(|| panic!("missing {host:?}; assets {:?}", release.assets)).1,
+                kind
+            );
+        }
+    }
+
+    #[test]
+    fn frescobaldi_mac_pair_preserves_windows_and_rejects_unreviewed_packages() {
+        use crate::{Arch, Os, PackageKind, Platform, curated::FRESCOBALDI, platform::pick_asset};
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        for tag in ["v4.0.5", "v4.0.7"] {
+            let release = release_from_sums(FRESCOBALDI.repo, tag, &[]);
+            let selected = pick_asset(&release, &[FRESCOBALDI.id], mac, mac.default_kinds()).unwrap();
+            assert_eq!(selected.1, PackageKind::Dmg);
+            let mut changed = release.clone();
+            changed.assets.iter_mut().filter(|asset| asset.name.ends_with(".dmg")).for_each(|asset| asset.size += 1);
+            assert!(pick_asset(&changed, &[FRESCOBALDI.id], mac, mac.default_kinds()).is_none());
+            let intel = Platform { arch: Arch::X64, ..mac };
+            assert!(pick_asset(&release, &[FRESCOBALDI.id], intel, intel.default_kinds()).is_none());
+        }
+        let current = release_from_sums(FRESCOBALDI.repo, "v4.0.7", &[]);
+        assert_eq!(pick_asset(&current, &[FRESCOBALDI.id], windows, windows.default_kinds()).unwrap().1, PackageKind::Msi);
+        let unreviewed = release_from_sums(FRESCOBALDI.repo, "v4.0.8", &[]);
+        assert!(pick_asset(&unreviewed, &[FRESCOBALDI.id], mac, mac.default_kinds()).is_none());
+    }
+
+    #[test]
+    fn tigervnc_mac_pair_rejects_changed_bytes_or_locations() {
+        use crate::{Arch, Os, PackageKind, Platform, curated::TIGERVNC};
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let (app, before, current, next) = (TIGERVNC, "v1.15.0", "v1.16.0", "v1.16.2");
+        assert!(release_tag_version(app.repo, before) < release_tag_version(app.repo, current));
+        let pick = |release: &Release| crate::platform::pick_asset(release, &[app.id], mac, &[PackageKind::Dmg]).map(|(asset, _)| asset.clone());
+        for tag in [before, current] {
+            let expected = reviewed_assets(app.repo, tag).next().unwrap();
+            let api =
+                serde_json::json!({"tag_name": tag, "assets": [{"name":expected.name, "size":expected.size, "browser_download_url":expected.url}]});
+            let parsed = parse_github_release(&api.to_string(), app.repo).unwrap();
+            assert_eq!(pick(&parsed), Some(expected.clone()));
+            let release = release_from_sums(app.repo, tag, &[]);
+            assert_eq!(pick(&release), Some(expected));
+            for field in [0, 1, 2] {
+                let mut changed = release.clone();
+                for asset in &mut changed.assets {
+                    match field {
+                        0 => asset.size += 1,
+                        1 => asset.url.push_str("?unreviewed"),
+                        _ => asset.sha256 = Some("f".repeat(64)),
+                    }
+                }
+                assert!(pick(&changed).is_none());
+            }
+        }
+        assert!(pick(&release_from_sums(app.repo, next, &[])).is_none());
+    }
+
+    #[test]
+    fn librepcb_mac_pair_rejects_changed_bytes_or_locations() {
+        use crate::{Arch, Os, PackageKind, Platform, curated::LIBREPCB};
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        for (app, before, current, next) in [(LIBREPCB, "2.1.0", "2.1.1", "2.1.2")] {
+            assert!(release_tag_version(app.repo, before) < release_tag_version(app.repo, current));
+            let pick = |release: &Release| crate::platform::pick_asset(release, &[app.id], mac, &[PackageKind::Dmg]).map(|(asset, _)| asset.clone());
+            for tag in [before, current] {
+                let expected = reviewed_assets(app.repo, tag).next().unwrap();
+                let api = serde_json::json!({"tag_name": tag, "assets": [{"name":expected.name, "size":expected.size, "browser_download_url":expected.url}]});
+                let parsed = parse_github_release(&api.to_string(), app.repo).unwrap();
+                assert_eq!(pick(&parsed), Some(expected.clone()));
+                let release = release_from_sums(app.repo, tag, &[]);
+                assert_eq!(pick(&release), Some(expected));
+                for field in [0, 1, 2] {
+                    let mut changed = release.clone();
+                    for asset in &mut changed.assets {
+                        match field {
+                            0 => asset.size += 1,
+                            1 => asset.url.push_str("?unreviewed"),
+                            _ => asset.sha256 = Some("f".repeat(64)),
+                        }
+                    }
+                    assert!(pick(&changed).is_none());
+                }
+            }
+            assert!(pick(&release_from_sums(app.repo, next, &[])).is_none());
+        }
+    }
+
+    #[test]
     fn desktop_recipes_use_only_reviewed_apple_silicon_packages() {
         use crate::{
             Arch, Os, PackageKind, Platform,
@@ -4558,6 +5203,33 @@ mod tests {
         assert_eq!(r.assets.len(), 1);
         assert_eq!(r.assets[0].sha256.as_deref(), Some(HASH));
         assert_eq!(r.assets[0].size, 123);
+    }
+
+    #[test]
+    fn github_spaced_asset_keeps_exact_official_name_and_encoded_url() {
+        let name = "Own official disk image.dmg";
+        let make = |suffix: &str| {
+            let mut value: serde_json::Value = serde_json::from_str(&api_json("unused")).unwrap();
+            value["assets"][0]["name"] = name.into();
+            value["assets"][0]["browser_download_url"] = format!("{}v0.5.0/{suffix}", download_prefix(REPO)).into();
+            parse_github_release(&value.to_string(), REPO).unwrap()
+        };
+        for suffix in [name, "Own%20official%20disk%20image.dmg"] {
+            let parsed = make(suffix);
+            assert_eq!(parsed.assets[0].name, name);
+            assert_eq!(parsed.assets[0].sha256.as_deref(), Some(HASH));
+            assert_eq!(parsed.assets[0].size, 123);
+        }
+        for suffix in [
+            "own%20official%20disk%20image.dmg",
+            "Own%2520official%2520disk%2520image.dmg",
+            "../Own%20official%20disk%20image.dmg",
+            "Own%20official%2fdisk%20image.dmg",
+            "Own%20official%5cdisk%20image.dmg",
+            "Own%20official%20disk%20image.dmg%20",
+        ] {
+            assert!(make(suffix).assets.is_empty(), "{suffix}");
+        }
     }
 
     #[test]
@@ -4865,7 +5537,6 @@ mod tests {
             ".hidden",
             "c:x",
             "x\u{0}",
-            "a b.dmg",
             "a%2e.msi",
             "a#b",
             "evil\u{202e}gpj.exe",
@@ -4888,8 +5559,19 @@ mod tests {
             "COM10.txt",
             "COM0.msi",
             "lpt0",
+            "Own official disk image.dmg",
         ] {
             assert!(valid_file_name(good), "{good:?}");
+        }
+    }
+
+    #[test]
+    fn spaced_file_names_keep_path_and_shell_boundaries() {
+        assert!(valid_file_name("Wireshark 4.6.10.dmg"));
+        assert!(valid_file_name("Wireshark 5.0.0.dmg"));
+        for bad in ["a /b.dmg", "a \\b.dmg", "a ..b.dmg", "a\tb.dmg", "a\nb.dmg", "a\rb.dmg", "a\0b.dmg", "-a b.dmg", " a.dmg", "a.dmg ", "a b.dmg."]
+        {
+            assert!(!valid_file_name(bad), "{bad:?}");
         }
     }
 

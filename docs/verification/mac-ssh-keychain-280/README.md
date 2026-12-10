@@ -108,3 +108,181 @@ significa esclusivamente bash-n, non shellcheck. Il broker Swift controlla il
 percorso sotto HOME ma non il marker, controllato dal chiamante Python. La guardia
 Doop tratta gli altri sistemi diversamente da Koharu, senza cambiare qualifiche
 attuali. Nessuno di questi limiti è presentato come nuova verifica riuscita.
+
+## Arresto sulle preferenze esterne — #323
+
+La parte 4 aggiunge un controllo dei metadati in `Library/Preferences` e
+`ByHost` della home dell'account, ricavata dal database utenti anziché da
+`HOME`. Non legge i valori. File nuovi, rimossi o modificati fanno fallire la
+prova con `STOP`, exit nonzero e l'elenco dei percorsi. Fa eccezione la sola modifica
+di un dominio `com.apple.*` già esistente, annotata come `NOTICE` se non appartiene
+alla app o a uno dei suoi helper. Le identità sono lette soltanto dai bundle
+privati, compresi login item e helper; un nuovo dominio Apple resta bloccante. Le
+directory non leggibili o symlink
+impediscono il lancio. La guardia controlla prima, durante e dopo il comando,
+ferma il gruppo dei processi di prova e i processi nella sola `Applications`
+privata. Non cancella i residui personali. Il confronto e l'eventuale ripristino
+di default/lista del portachiavi restano attivi anche in caso di errore.
+
+Il campionamento avviene ogni 0,1 secondi: non impedisce la prima scrittura
+e può perdere un file creato e cancellato interamente fra due letture. Una
+modifica contemporanea estranea alla prova può comunque provocare uno STOP;
+il rilevatore non attribuisce la scrittura all'app. Non è una sandbox né una
+prova dell'assenza di modifiche nel resto della home. La sola importazione di
+CFPreferences/NSUserDefaults non prova una scrittura esterna e non esclude un'app
+dal ciclo. Il filtro conserva questi metadati, poi la guardia controlla le scritture
+reali. Qt con il backend nativo QSettings non isolato resta escluso prima dell'apertura.
+
+[Regressioni e limiti della prova](../cicli-mac-026/parte-4/preflight.md):
+quattro nuovi casi, inclusa una scrittura sintetica esterna da un vero processo
+figlio arrestato dalla guardia; nessuna scrittura di prova nelle preferenze
+personali. I 20 test complessivi del helper passano sull'Air, compreso il fallimento della
+CLI dopo un figlio che crea un nuovo plist esterno ed esce con successo.
+
+Clipy 1.4.2 ha dimostrato il limite anche con esecuzione diretta del binario e
+`HOME`/`CFFIXED_USER_HOME` privati: nuove preferenze nella Library reale, rilevate
+dalla guardia, ciclo fallito e processo chiuso. [Ricevuta testuale](../cicli-mac-026/parte-4/clipy-preliminary-direct.txt).
+La regia ha poi autorizzato il metodo A esplicito sotto; nessuna nuova qualifica da questa prova.
+Il profilo e il portachiavi privati non costituiscono una sandbox di CFPreferences.
+
+
+## Metodo A esplicito: backup e pulizia dei soli nuovi percorsi
+
+La regia ha autorizzato `--cleanup-new-entries` dopo la dimostrazione che HOME e
+CFFIXED_USER_HOME non isolano CFPreferences. Senza il flag rimane lo STOP sui nuovi
+file. Con il flag, per il solo ciclo di prova: baseline persistente di nomi e
+metadati dei plist Preferences/ByHost e delle voci al primo livello di Application
+Support, Caches, Saved Application State, HTTPStorages, WebKit e `~/.config`; i nuovi percorsi
+sono registrati e ammessi. Una voce già presente modificata o cancellata ferma la
+prova. Le modifiche a plist Apple preesistenti estranei ai bundle privati sono
+NOTICE: `com.apple.*`, `systemgroup.com.apple.*` e la lista chiusa ContextStoreAgent,
+TokenBucketRateLimiter, diagnostics_agent, familycircled, knowledge-agent, pbs,
+siriknowledged, mbuseragent, sharedfilelistd, loginwindow. Nomi simili, domini
+app/helper e cancellazioni restano STOP. Questo elenco deriva dal mandato MAIN,
+non dall'attribuzione automatica del processo che scrive.
+
+Dopo la chiusura dei processi privati: scrive prima il piano dei percorsi, copia
+**tutte** le nuove voci nel backup privato e verifica le copie prima della prima
+rimozione. Invalida con `defaults delete` soltanto domini assenti nella baseline,
+con HOME reale e senza CFFIXED/XDG privati, poi rimuove i soli percorsi esatti
+salvati. Un dominio ByHost presente in baseline, alias globali, symlink di radice,
+mount o errore di copia impediscono la rimozione. L'unico errore defaults ammesso
+è `Domain (<dominio esatto>) not found` insieme a `Defaults have not been changed`:
+può restare un plist vuoto sul disco. Altri errori fermano tutto lasciando backup
+ed eventuali originali. Attende dieci secondi e fallisce se restano o ricompaiono
+voci nuove. Anche il ciclo fallito tenta la pulizia dei soli nuovi percorsi.
+
+Il wrapper conserva backup, baseline e piano fuori Git, poi rimuove il profilo.
+Non stampa valori personali o contenuti dei backup. Il metodo può perdere
+scritture transitorie fra campioni e modifiche ai file dentro directory personali
+già esistenti: non è una sandbox né un tracciamento completo. Non attribuisce
+alla app ogni nuovo percorso. I test sintetici usano soltanto directory temporanee
+nostre; la prova reale Clipy è nella [ricevuta A](../cicli-mac-026/parte-4/clipy-cleanup-pass.txt).
+
+
+I moduli `system_preferences.py` e `new_entry_cleanup.py` devono stare accanto al
+helper quando lo si copia nello scratch. I domini delle app/helper osservati sono
+conservati per tutta la sessione: Rimuovi non deve trasformarli in rumore di sistema
+solo perché il bundle privato non esiste più (#355). Due regressioni rosse e39test
+verdi sono conservati nel referto parte4. Il periodo di0,1s è l'attesa fra controlli,
+alla quale si aggiunge il tempo delle letture dei soli metadati e dei bundle privati.
+
+
+## Elementi recenti macOS, decisione MAIN 8 dicembre
+
+La prova OpenRA si è fermata correttamente sulla directory preesistente `~/Library/Application Support/com.apple.sharedfilelist`. Il MAIN autorizza ora una NOTICE limitata a quel percorso reale e ai suoi file: «modificata dal sistema, non toccata». Nessuna lettura dei valori, nessuna cancellazione o ripristino; nomi simili, altre radici, symlink, rimozioni e altre voci preesistenti restano STOP. Una directory degli elementi recenti nuova non viene rimossa automaticamente. Motivazione, limiti dello snapshot e regressioni nel [README del lotto](../cicli-mac-026/parte-4/README.md).
+
+## Domini di altri agenti launchd caricati
+
+Dopo lo STOP Frescobaldi su `us.zoom.updater.plist`, il MAIN autorizza una NOTICE per il dominio esatto di un altro agente launchd caricato: etichetta presente alla baseline e ancora caricata durante il controllo, mai dominio della app o dei suoi helper. Il file preesistente deve essere una preferenza regolare in Preferences/ByHost; non viene letto nei valori, cancellato o ripristinato. Il referto include etichetta, mtime e osservazione UTC. Rimozioni, nomi simili, domini propri, label scaricate e altre directory restano STOP. La regola vale per entrambe le guardie; non esenta le nuove voci. [Decisione, caso Zoom e ricevute dei49 test](../cicli-mac-026/parte-4/README.md).
+
+## App estranee già attive — autorizzazione MAIN 8 dicembre, 14:36 CET
+
+Una preferenza **preesistente**, regolare, modificata può essere NOTICE anche
+quando il dominio coincide esattamente con il CFBundleIdentifier pubblico di
+un’altra app già in esecuzione prima della baseline. Il helper legge solo i
+metadati del bundle del processo caricato da launchd: label
+`application.<bundle-id>.*`, PID, percorso eseguibile e ora di avvio (`ps comm`,
+`ps lstart`). `pgrep` sul percorso ancorato deve confermare quel PID. Al momento
+della modifica ripete questi controlli: PID, percorso, avvio e label devono
+coincidere con la baseline. Registra percorso della preferenza, mtime e ora UTC,
+PID e percorso eseguibile; non legge valori né rimuove o ripristina il file.
+
+Restano STOP domini della app/helper in prova, nomi simili, nuove preferenze,
+rimozioni, symlink, processi terminati o sostituiti, label assenti e percorsi non
+riconoscibili. L’associazione non prova chi abbia scritto il file. Non amplia
+le altre eccezioni Apple già documentate. La regia ha identificato Tailscale
+attivo dal boot come scrittore del plist che aveva fermato Jellyfin; nessun
+riavvio della prova per ignorare quella modifica.
+
+Verifica Air: 61 test PASS (53 helper e 8 apertura), soltanto fixture proprie.
+I nuovi casi coprono PID/percorso/avvio/label diversi, processo assente, dominio
+simile o della prova e la continuità in entrambe le guardie. Nessuna app avviata
+per questi test. Jellyfin resta esclusa (#399): il ciclo ora interrompe anche
+l’errore AX noto sulla cartella Applications privata prima dell’aggiornamento;
+una finestra presente da sola non dimostra l’avvio riuscito dell’applicazione.
+
+## Cache Aiuto Apple esatta — decisione MAIN 8 dicembre, 14:58 CET
+
+La sola cartella **preesistente** `~/Library/Caches/com.apple.helpd` e i suoi
+file regolari possono cambiare con NOTICE, come il percorso esatto degli
+elenchi recenti. È la cache Aiuto che MAIN ha associato al demone Apple helpd;
+la guardia non attribuisce da sola una scrittura. Legge soltanto metadati,
+non contenuti; non copia, cancella o ripristina questo percorso. Nuovi percorsi
+con questo nome fermano la pulizia prima del backup. Rimozioni, symlink,
+dominio posseduto dalla app e qualunque altra **cartella** in Caches restano
+STOP, anche `com.apple.helpd.extra` o `com.apple.other`.
+
+[Test sintetici Air](../cicli-mac-026/parte-4/help-cache-tests.txt): caso positivo
+senza aprire file, altre cartelle STOP, symlink/dominio posseduto/rimozione STOP,
+nuova cartella mai copiata o rimossa. Il totale helper/finestre è67PASS.
+Nessun dato della cache personale letto. La prima GRASS si è fermata correttamente
+su questa modifica prima dell’apertura: [ricevuta](../cicli-mac-026/parte-4/grass-native-existing-cache-stop.txt).
+MAIN autorizza una baseline nuova e **un solo** nuovo tentativo GRASS; un altro
+arresto la lascia esclusa. Questo non aggiunge una qualifica.
+
+Correzione del referto precedente (#402): `0f51f343` era stato pushato dopo
+66PASS e1FAIL, non67PASS. Il nuovo test mostrava che una cartella con nome
+**esattamente** uguale al dominio della app non era protetta (il confronto
+riconosceva soltanto `.plist` e suffissi). Ora anche il nome esatto appartiene
+alla app: resta STOP e non può ottenere NOTICE. Nessuna apertura dopo quel
+commit; nuova esecuzione Air:67PASS in0.314s, prima dell’unico ritentativo GRASS.
+
+
+## EPERM modificato: confronto TCC obbligatorio (#431)
+
+Decisione MAIN `msg_1ca20f2201f0`, 8 dicembre: nella modalità `--identity-guard`,
+una directory già opaca con stat variato può ottenere NOTICE soltanto dopo
+il confronto con `tcc_permissions.py`, da copiare accanto agli altri moduli.
+Nessun identificativo della app può comparire nel percorso, anche nei genitori.
+La tabella `SERVICE_FOLDERS` associa esattamente servizio e cartelle relative
+alla home: Contatti→AddressBook, Calendario→Calendars/iCal, Promemoria→Reminders,
+Foto→Photos, FileProvider/iCloud→CloudDocs/CloudStorage, e Desktop/Documenti/Download
+alle rispettive directory. Le varianti Containers/Group Containers sono esplicite;
+il confronto rispetta i componenti, mai un semplice prefisso del nome.
+
+Concessioni Full Disk/App Data, Accessibilità o Automazione fermano ogni directory
+opaca cambiata. Una concessione del servizio proprietario ferma la sua cartella;
+servizio concesso sconosciuto o cartella fuori tabella con qualsiasi concessione
+sono STOP. Recenti sharedfilelist, loginwindow, CloudDocs e gli altri archivi Apple
+elencati esplicitamente non ereditano una concessione Contatti. Questo non prova
+chi ha scritto: la guardia non legge, copia, cancella o ripristina quelle cartelle.
+
+Il lettore usa solo il log unificato TCC dal momento precedente alla baseline,
+senza TCC.db e senza cambiare permessi. Legge tutte le righe TCC dell’intervallo, senza prefiltro `identifier=` o
+`AUTHREQ_ATTRIBUTION`: comprende anche una richiesta nota soltanto dal soggetto.
+Confronta bundle ID, percorso sotto Applications privata e PID propri osservati
+con `ps pid,comm` durante i controlli; conserva i PID anche dopo la chiusura e
+ricava inoltre PID dalle identità nel log. Considera soggetto, responsabile e
+accesso; un ruolo soltanto richiedente senza altra attribuzione resta incompleto.
+Un helper Apple con app responsabile conta; AX del nostro osservatore con altro
+soggetto/responsabile non diventa una concessione della app. 0/1 non sono concessioni,
+2/3 lo sono; prompt, risultato mancante/ambiguo, valore ignoto, query fallita,
+diagnostica, budget superato o nessuna richiesta recuperata fermano il controllo.
+
+Il log osservato non è l'inventario dei permessi preesistenti. L'interno EPERM resta
+non verificato anche con stat invariato: “zero identificativi” riguarda soltanto
+i percorsi leggibili. [Riesame delle quattro app](../cicli-mac-026/parte-4/tcc-four-app-review.md).
+Le prove del filtro usano fixture nostre; il riesame storico non riapre app.
+
+Decisione MAIN3a6a sul limite dell’Air, senza aggirarlo: «le concessioni già presenti prima del ciclo non sono leggibili sull’Air; per queste 4 app non ce ne possono essere di date dall’utente, perché l’app non era mai stata installata fuori dai cicli e ogni richiesta di permesso ferma il ciclo; restano possibili solo concessioni per diritto di firma, che compaiono nei registri del ciclo». Questo presupposto sulle quattro app è attestato dal MAIN; il helper non inventaria concessioni preesistenti.

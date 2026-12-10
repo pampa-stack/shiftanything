@@ -45,7 +45,7 @@ fn main() -> Result<(), String> {
     };
     let roots = AiRoots { home: home.clone(), config_dir, project: project.clone() };
     let entry = ai_catalog::entry(entry_id).ok_or("unknown AI entry")?;
-    let spec = ai_install::install_spec(entry_id).ok_or("entry has no verified installation")?;
+    let spec = ai_install::install_spec(entry_id).ok_or("entry has no installation")?;
     let tools: Vec<AiTool> = if tools.is_empty() { Vec::new() } else { tools.split(',').map(tool).collect::<Result<_, _>>()? };
     match action.as_str() {
         "install" => match entry.kind.as_str() {

@@ -100,6 +100,7 @@
     avatar.className = 'creator-avatar';
     avatar.setAttribute('aria-hidden', 'true');
     avatar.textContent = initialsOf(entry.name);
+    if (entry.has_image) avatar.dataset.creatorImage = entry.id;
 
     const headMain = document.createElement('div');
     headMain.className = 'creator-head-main';

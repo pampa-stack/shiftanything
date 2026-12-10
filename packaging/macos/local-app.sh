@@ -23,6 +23,12 @@ if [[ ! -x "$BINARY" ]]; then
   printf 'Build the selected binary first: cargo build --locked%s -p %s\n' "$RELEASE_FLAG" "$PKG" >&2
   exit 1
 fi
+if [[ "$PROFILE" = release ]]; then
+  # A release binary must not carry the absolute source path (#507): build with `. packaging/remap-paths.sh`.
+  # shellcheck source=../remap-paths.sh
+  . "$ROOT/packaging/remap-paths.sh"
+  shift_check_no_source_path "$BINARY" || exit 1
+fi
 mkdir -- "$OUTPUT"
 # Keep the workspace private while giving the bundle standard distribution modes.
 umask 022

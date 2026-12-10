@@ -1,0 +1,6039 @@
+{
+  "date": "2026-12-09",
+  "min_stars": 1000,
+  "release_max_days": 1095,
+  "summary": {
+    "linux/x64": {
+      "nessun pacchetto per questo sistema e chip": 197,
+      "nessuna release": 21,
+      "non_provate": 265,
+      "passa, con tasto": 11,
+      "passa, senza tasto": 22,
+      "release pi\u00f9 vecchia di 1095 giorni": 7,
+      "solo pacchetti di un altro componente": 1,
+      "stelle non oltre 1000": 3,
+      "ultima release non stabile": 3
+    },
+    "macos/arm64": {
+      "nessun hash pubblicato per il pacchetto": 5,
+      "nessun pacchetto per questo sistema e chip": 201,
+      "nessuna release": 25,
+      "non_provate": 366,
+      "passa, con tasto": 11,
+      "passa, senza tasto": 93,
+      "release pi\u00f9 vecchia di 1095 giorni": 10,
+      "solo pacchetti di un altro componente": 4,
+      "stelle non oltre 1000": 13,
+      "ultima release non stabile": 4
+    },
+    "windows/x64": {
+      "nessun hash pubblicato per il pacchetto": 6,
+      "nessun pacchetto per questo sistema e chip": 221,
+      "nessuna release": 29,
+      "non_provate": 419,
+      "passa, con tasto": 119,
+      "passa, senza tasto": 13,
+      "release pi\u00f9 vecchia di 1095 giorni": 10,
+      "solo pacchetti di un altro componente": 6,
+      "stelle non oltre 1000": 11,
+      "ultima release non stabile": 4
+    }
+  },
+  "systems": {
+    "linux/x64": {
+      "ackee": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "addyio": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "adguard-home": {
+        "asset": "AdGuardHome_linux_amd64.tar.gz",
+        "bytes": 12908374,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "65272303eebdbf85f12a752e3c6e779c2761aa77f98ee03f9ff20134314fec2c",
+        "tag": "v1.0.2",
+        "why": ""
+      },
+      "aerial": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "aerospace": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "aionui": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "aliasvault": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "alttab": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "amethyst": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "amnezia-vpn": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "apache-superset": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "arkime": {
+        "asset": "arkime_6.9.2-1.ubuntu2204_amd64.deb",
+        "bytes": 216780002,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-12",
+        "sha256": "363d7a9f9e40c62ad6df44e4e5ff7aca529c91054507945cc2eeb0412ee18ac2",
+        "tag": "v6.9.2",
+        "why": ""
+      },
+      "audiobookshelf": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "authelia": {
+        "asset": "authelia_4.39.28-1_amd64.deb",
+        "bytes": 21117750,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-09-17",
+        "sha256": "3fe908dce94f392a38f4cb00a15755c9070a557000eeb16505a83b7449f029a4",
+        "tag": "v4.39.28",
+        "why": ""
+      },
+      "authentik-community": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "azuracast": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "back-in-time": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "background-music": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "bagisto": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "boring-notch": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "bunkerweb": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "caesium": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "calibre-web": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "capso": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "casdoor": {
+        "asset": "casdoor_Linux_x86_64.tar.gz",
+        "bytes": 42911048,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-04",
+        "sha256": "68e2fd611fa1d72d15ec9158a382dc6ec3ec5e9a0c46885e459e683a9c93023a",
+        "tag": "v4.34.0",
+        "why": ""
+      },
+      "celestia": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "chartdb": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "checkmate": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "checkmk-community": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "clipy": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "cloudcli": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "codeedit": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "comfyui": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "coolify": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "corteza": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "coteditor": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "cryptpad": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "deeptutor": {
+        "asset": "Open-DeepTutor-Linux.AppImage",
+        "bytes": 591058112,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-03",
+        "sha256": "6c90638af361224710c392eb65cc154d0b623866e5720a1cd4bc8550c5efc50b",
+        "tag": "v1.7.5",
+        "why": ""
+      },
+      "defectdojo-community": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dependency-track": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dfir-iris": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dittofeed": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dockdoor": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "docmost": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "docs": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "docsgpt": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "documenso": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "docuseal": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dolibarr": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dozer": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "dozzle": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "drawdb": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "easyappointments": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "easydict": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "easytier": {
+        "asset": "easytier-gui_2.6.4_amd64.AppImage",
+        "bytes": 97793216,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-05-12",
+        "sha256": "d49b0fd888913e0f6796ef0d046e78ab499b2833e7274e08db0cf4a5189316d9",
+        "tag": "v2.6.4",
+        "why": ""
+      },
+      "ebook2audiobook": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "enchanted-llm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "erpnext": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "espocrm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "etherpad": {
+        "asset": "etherpad-latest_amd64.deb",
+        "bytes": 45088604,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "5d5f03b310503ddeb80559ed295030c709b7bb57ad6425c20db33c38b1b3cbec",
+        "tag": "v3.3.24",
+        "why": ""
+      },
+      "eul": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "euro-office": {
+        "asset": "euro-office-documentserver_9.3.8-0_amd64.deb",
+        "bytes": 454665960,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-13",
+        "sha256": "c22213cdaffafd6ac437f2138a174bad1472c8f659d9e833a1163cbb14114393",
+        "tag": "v9.3.8",
+        "why": ""
+      },
+      "everywhere": {
+        "asset": "Everywhere-Linux-x64-v0.9.0.deb",
+        "bytes": 71013704,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-25",
+        "sha256": "3901bb8a13889e5794cd7728e689c38b1ad05d1737180a45c89267c962d0e2d3",
+        "tag": "v0.9.0",
+        "why": ""
+      },
+      "excalidraw": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "finicky": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "firefly-iii": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "fleetdm": {
+        "asset": "fleet_v5.0.0_linux.tar.gz",
+        "bytes": 60282905,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "a7de926d1db64729e6d959f1820efafd657eb45e589c9511f3b7826322b86997",
+        "tag": "fleet-v5.0.0",
+        "why": ""
+      },
+      "flow-launcher": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "formbricks": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "frappe-crm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "frappe-helpdesk": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "freefield": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "freshrss": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "game-save-manager": {
+        "asset": "RGSM_1.8.0_amd64.AppImage",
+        "bytes": 89278968,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-03-08",
+        "sha256": "556fe06d233ee54a7ba50e2643c066974e06ebcaf238bdeedb201e263e7dadd9",
+        "tag": "v1.8.0",
+        "why": ""
+      },
+      "gatus": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ghidra": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ghost": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "gifski": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "github-desktop": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "glances": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "glpi": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "gmpublisher": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "grafana": {
+        "asset": "grafana_13.4.0_47910217634_linux_amd64.deb",
+        "bytes": 410781540,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "9166bed5a2579e2f03d21b346b39aca4a5ea9ff622427f47f2442b6d751d887d",
+        "tag": "v13.4.0",
+        "why": ""
+      },
+      "graphite": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "grass-gis": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "guacamole": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "gui-for-singbox": {
+        "asset": "GUI.for.SingBox-linux-amd64.zip",
+        "bytes": 6106061,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-10",
+        "sha256": "0bbee2b6daeba6a1c3fa5440a65445f2562e06071f012d28040ca8467b804b7f",
+        "tag": "v1.29.0",
+        "why": ""
+      },
+      "hammerspoon": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "harbor": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "headplane": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "headscale-ui": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "healthchecks": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "hermes-agent": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "heyform": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "hidden-bar": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "home-assistant": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "hyperframes": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ice": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "iina": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "imageoptim": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "immich": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "infisical": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "input-remapper": {
+        "asset": "input-remapper-2.2.1.deb",
+        "bytes": 222972,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-06-12",
+        "sha256": "6ad397c517a05cc001d45f821122d18506fe3f4d7bf1cb966b012cac54a949d2",
+        "tag": "2.2.1",
+        "why": ""
+      },
+      "invidious": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "invoiceplane": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "invoiceshelf": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "iterm2": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "itsycal": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "jellyfin": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "kanboard": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "kaneo": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "kap": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "karabiner-elements": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "karakeep": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "keila": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "keycastr": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "keycloak": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "kimai": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "krayin": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "langflow": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "leantime": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "librechat": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "librenms": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "libretranslate": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "linearmouse": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "listmonk": {
+        "passes": false,
+        "why": "ultima release non stabile"
+      },
+      "live-helper-chat": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "loop-macos": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "lulu": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "maccy": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "macshot": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "macvim": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "magpie": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mailcow-dockerized": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "malcolm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "markedit": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "markeron": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "matomo": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mautic": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "meetily": {
+        "asset": "meetily_0.5.0_amd64.AppImage",
+        "bytes": 145361400,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-14",
+        "sha256": "dc540e766eec46138a3d47b2e9d8f1f36a8ad953f8553aaddc7789f7a670d2f8",
+        "tag": "v0.5.0",
+        "why": ""
+      },
+      "meetingbar": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "meshcentral": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "meshroom": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "misp": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mist": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mixpost-lite": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "monitorcontrol": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mouzi": {
+        "asset": "Mouzi_0.2.1_amd64.AppImage",
+        "bytes": 86604280,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-09-27",
+        "sha256": "85a9e63c1c35c37269b77044613dc9e78e12fa62f0c1c94f7201e12407ad72d7",
+        "tag": "v0.2.1",
+        "why": ""
+      },
+      "netalertx": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "netbird": {
+        "asset": "netbird_0.85.0_linux_amd64.deb",
+        "bytes": 16432604,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "c9c77d839bc5c70f1471fa3019f6688535a3429eb502282ca316c9c98032bc0e",
+        "tag": "v0.85.0",
+        "why": ""
+      },
+      "netbox": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "netnewswire": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "nextcloud-calendar": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "nextcloud-files": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "nginx-proxy-manager": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "nimbalyst": {
+        "asset": "Nimbalyst-Linux.AppImage",
+        "bytes": 648503735,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "fad1a0fd253370415129a1ba8a2caf5bafa50330b9d3988a8c2095a8801676a8",
+        "tag": "v0.85.2",
+        "why": ""
+      },
+      "node-red": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "novnc": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ntopng": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "nvda": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "odysseus": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "ollama": {
+        "asset": "ollama-linux-amd64.tar.zst",
+        "bytes": 1678084821,
+        "note": "il launcher installa senza ricetta solo AppImage, non .tar.zst",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-04",
+        "sha256": "cd138f8e33433ad7d5c227859e7dc04f6333e69fb1ad1729da5d972602064d7b",
+        "tag": "v0.40.21",
+        "why": ""
+      },
+      "open-brush": {
+        "asset": "OpenBrush_Linux_2.32.0.zip",
+        "bytes": 283487969,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-09-01",
+        "sha256": "92c03edc033a262b2174602dfb6c16cb8d12e0f3f724168ba8d986c7b4fc17d4",
+        "tag": "2.32.0",
+        "why": ""
+      },
+      "open-dronelog": {
+        "asset": "open-dronelog_4.0.0_linux_amd64.AppImage",
+        "bytes": 113158648,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "23174c295080a22531547bb3e00ae30bce38631564022cdeef22bf17516cc19a",
+        "tag": "4.0.0",
+        "why": ""
+      },
+      "open-notebook": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "opencti": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "opengame": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "openinterminal": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openmaic": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openmtp": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openobserve": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openorienteering-mapper": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "openproject": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "opensearch-dashboards": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "opensnitch": {
+        "asset": "opensnitch_1.8.0-1_amd64.deb",
+        "bytes": 4752284,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-12-15",
+        "sha256": "9f517926877f07761ca95ec43dc9daefecac582574f9856079e1064be3fa1c8a",
+        "tag": "v1.8.0",
+        "why": ""
+      },
+      "openutau": {
+        "asset": "OpenUtau-linux-x64.AppImage",
+        "bytes": 297150968,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-10-20",
+        "sha256": "631abab283b7d003fa432c4515658033a117607480cedcfdbeb56fc5ca6bc319",
+        "tag": "0.1.576",
+        "why": ""
+      },
+      "openvpn-gui": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "opnform": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "opnsense": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "osaurus": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "outline-vpn": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "pangolin": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "paperless-ngx": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "passbolt-community": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "penpot": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pensieve": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "photodemon": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pi-hole": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pika-color": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "plakar-community": {
+        "asset": "plakar_1.1.8_linux_amd64.deb",
+        "bytes": 21714604,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-20",
+        "sha256": "e8c0ce9abef1960889e01d5b0f7f4caa4501935759f2ec4768831511a6d24494",
+        "tag": "v1.1.8",
+        "why": ""
+      },
+      "plane": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "plausible-ce": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "playcover": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pock": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "portmaster": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "postiz": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "powertoys": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "prestashop": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "quickrecorder": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ragflow": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "rectangle": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "restic-browser": {
+        "asset": "Restic-Browser-v0.3.3-linux.zip",
+        "bytes": 4294795,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-10-14",
+        "sha256": "7db8b5356c003cd97cfabeb6acf81c4d31be19caad5295976551661d1835a2b3",
+        "tag": "v0.3.3",
+        "why": ""
+      },
+      "rizzo-flow": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "saleor": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "screentogif": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sdnext": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "searxng": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "sendportal": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sharex": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "shlink": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "shutter-encoder": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "signal-desktop": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sillytavern": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "simplelogin": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "simplewall": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sioyek": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "sketchybar": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sloth": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "softether-vpn-client": {
+        "others": [
+          "softether-vpnbridge-v4.41-9787-rtm-2023.03.14-linux-powerpc-32bit.tar.gz",
+          "softether-vpnbridge-v4.41-9787-rtm-2023.03.14-linux-x64-64bit.tar.gz",
+          "softether-vpnclient-v4.41-9787-rtm-2023.03.14-linux-powerpc-32bit.tar.gz",
+          "softether-vpnclient-v4.41-9787-rtm-2023.03.14-linux-x64-64bit.tar.gz",
+          "softether-vpnserver-v4.41-9787-rtm-2023.03.14-linux-powerpc-32bit.tar.gz",
+          "softether-vpnserver-v4.41-9787-rtm-2023.03.14-linux-x64-64bit.tar.gz"
+        ],
+        "passes": false,
+        "why": "solo pacchetti di un altro componente"
+      },
+      "speech-note": {
+        "asset": "net.mkiol.SpeechNote",
+        "bytes": 1204232892,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-06-28",
+        "sha256": "00253bfe0ac61122ce13e1d53f5937a4e130c3775cc26abaf5c6ed8d1d3426fb",
+        "tag": "v4.9.0",
+        "why": ""
+      },
+      "stats": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "suitecrm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sumatrapdf": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sunshine": {
+        "asset": "Sunshine_2026.914.233613_x86_64.AppImage",
+        "bytes": 43883000,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-09-15",
+        "sha256": "6f80297a853bcf8cda114ff131b5c0a8c9a4d96a2a9c3dee1f04c39c54206846",
+        "tag": "v2026.914.233613",
+        "why": ""
+      },
+      "swarmui": {
+        "passes": false,
+        "why": "ultima release non stabile"
+      },
+      "swiftbar": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "syncthing": {
+        "asset": "syncthing_2.2.0_amd64.deb",
+        "bytes": 14373576,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "f7e4ad217601edc9ca47153cf1525cd809fc2cc7ade84fb262d7fb58d27781ec",
+        "tag": "v2.2.0",
+        "why": ""
+      },
+      "syncthing-macos": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "system-informer": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "tailscale-linux": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "technitium-dns-server": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "text-grab": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "tigervnc": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "timeshift": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "timesketch": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "tunnelblick": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "twenty": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ultravnc": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "umami": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "uptime": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "utm": {
+        "asset": "UTM.deb",
+        "bytes": 149220742,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-18",
+        "sha256": "f0b05e647f6bb7fb238192f6266f3e8d7b66298e07007ee8b362204c3606b62c",
+        "tag": "v5.0.9-2",
+        "why": ""
+      },
+      "v2raya": {
+        "asset": "installer_debian_x64_2.5.17.deb",
+        "bytes": 33117214,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-03",
+        "sha256": "f7b05237274ff0ba92c5e687bf4dd094e9ce43417ba715fcd3459883960111d9",
+        "tag": "v2.5.17",
+        "why": ""
+      },
+      "vaultwarden": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "vibe-kanban": {
+        "asset": "linux-x64-vibe-kanban.zip",
+        "bytes": 51140402,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-05",
+        "sha256": "52cca674684a29ce16ebbb44691ceae2091cab449751ad9bf7df02de857a4a0d",
+        "tag": "v0.1.48.1796459290",
+        "why": ""
+      },
+      "videolingo": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "videox-fun": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "virtualbuddy": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "vorssaint": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wazuh": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "webodm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wekan": {
+        "asset": "WeKan-13.50-x86_64.AppImage",
+        "bytes": 206825976,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "fd9798028ed3ff860dad9b43aac0299d2d058c100cde956bf728194d8f43315e",
+        "tag": "v13.50",
+        "why": ""
+      },
+      "weknora": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wg-easy": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wgdashboard": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "whisper-webui": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wiki-js": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wireguard-windows": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "woocommerce": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wwdc": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "xbar": {
+        "passes": false,
+        "why": "ultima release non stabile"
+      },
+      "yourls": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "zabbix": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "zammad": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "zitadel": {
+        "asset": "zitadel-linux-amd64.tar.gz",
+        "bytes": 53021022,
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-01",
+        "sha256": "9c56df95a211d9224386dd93ea4bb90f595bfd12e4bb5f2995e9e223eb3ed73b",
+        "tag": "v4.21.0",
+        "why": ""
+      },
+      "zoraxy": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      }
+    },
+    "macos/arm64": {
+      "ackee": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "addyio": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "adguard-home": {
+        "asset": "AdGuardHome_darwin_arm64.zip",
+        "bytes": 12061517,
+        "note": "solo programmi da terminale, nessuna .app",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "f812cfa792abbefbd66aca1296e3b971afe6e980e0628bc89a5b046d41e9ca8b",
+        "tag": "v1.0.2",
+        "why": ""
+      },
+      "aerial": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "aerospace": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "aliasvault": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "alpaca": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "amnezia-vpn": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "angryip": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "apache-superset": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ardour": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "arkime": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "atomic-chat": {
+        "asset": "Atomic.Chat_2.6.6_universal.dmg",
+        "bytes": 463713972,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "9caa850fdff43cb216f764077e9f955b9d776fd0ac7723bd6de1e3bb427a982b",
+        "tag": "v2.6.6",
+        "why": ""
+      },
+      "audacious": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "audiobookshelf": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "authelia": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "authentik-community": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "azuracast": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "back-in-time": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "background-music": {
+        "asset": "BackgroundMusic-0.5.0.pkg",
+        "bytes": 806818,
+        "note": "installatore .pkg, non un'app da copiare",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-06-10",
+        "sha256": "c7742b48ac2e9ea955fea66e5c13bb56be5f1487e0b12bad93820984bccb69ef",
+        "tag": "v0.5.0",
+        "why": ""
+      },
+      "backrest": {
+        "asset": "backrest_Darwin_arm64.zip",
+        "bytes": 10906321,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-07-12",
+        "sha256": "30079625a085cb41cd7c06d8f43ae58e8de66ae32cc88a89ab0530d7d48dcf36",
+        "tag": "v1.14.1",
+        "why": ""
+      },
+      "bagisto": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "beekeeper-studio": {
+        "asset": "Beekeeper-Studio-6.3.5-arm64.dmg",
+        "bytes": 378077005,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-04",
+        "sha256": "95fda554a45ffbc5b666fa3bf82d1c419434f8c465eb5faee0c06e1fa09781fb",
+        "tag": "v6.3.5",
+        "why": ""
+      },
+      "bespoke-synth": {
+        "passes": false,
+        "why": "nessun hash pubblicato per il pacchetto"
+      },
+      "beszel": {
+        "asset": "beszel_darwin_arm64.tar.gz",
+        "bytes": 12788285,
+        "note": "solo programmi da terminale, nessuna .app",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-12",
+        "sha256": "4c715c9f3d58c07f9675a7e6619dbf86ea1214e74e162473672f612064dff632",
+        "tag": "v0.21.2",
+        "why": ""
+      },
+      "bleachbit": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "blinko": {
+        "asset": "Blinko_1.8.9_aarch64.dmg",
+        "bytes": 14244446,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-05",
+        "sha256": "0472916e64e531151c9862e6719895df3ffa7b697e84f9d3a17a5b18987f6d1e",
+        "tag": "1.8.9",
+        "why": ""
+      },
+      "bolt-diy": {
+        "others": [
+          "Bolt.Local-1.0.3-arm64.dmg"
+        ],
+        "passes": false,
+        "why": "solo pacchetti di un altro componente"
+      },
+      "boring-notch": {
+        "asset": "boringNotch.dmg",
+        "bytes": 9727030,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-11-24",
+        "sha256": "23786382548d33c59b309db558e513a92e3f95b63d611544dcddf5d196e46698",
+        "tag": "v2.7.3",
+        "why": ""
+      },
+      "bottles": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "bunkerweb": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "caesium": {
+        "asset": "caesium-image-compressor-2.8.5-macos.dmg",
+        "bytes": 29735451,
+        "note": "il programma principale non \u00e8 per Apple Silicon: x86_64",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-05-17",
+        "sha256": "c6cec65bee37047e163d6d1337f15eae7a1327e19e1cb8cda19c28ed2480cfe0",
+        "tag": "v2.8.5",
+        "why": ""
+      },
+      "calibre-web": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "capptivo": {
+        "asset": "Capptivo_1.0.4_aarch64.dmg",
+        "bytes": 70570759,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-13",
+        "sha256": "441d972fe8af54f181bae8193c1dbfdf22cd539d34b86332993962fdadf126bd",
+        "tag": "v1.0.4",
+        "why": ""
+      },
+      "cardinal": {
+        "asset": "Cardinal-macOS-universal-26.02.pkg",
+        "bytes": 974061970,
+        "note": "installatore .pkg, non un'app da copiare",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-02-28",
+        "sha256": "5f62f020aab3987aea4bf7bfde4caf09b4c41ab555f485c0e7ebf46944bdb415",
+        "tag": "26.02",
+        "why": ""
+      },
+      "carla": {
+        "asset": "Carla-2.5.10-macOS-universal.dmg",
+        "bytes": 368461548,
+        "note": "pi\u00f9 di un'app nel pacchetto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-07-31",
+        "sha256": "a30e98409974493ade18f598566628369fee67f179a84e1c2cc3ae46a71808b1",
+        "tag": "v2.5.10",
+        "why": ""
+      },
+      "casdoor": {
+        "asset": "casdoor_Darwin_arm64.tar.gz",
+        "bytes": 41005383,
+        "note": "solo programmi da terminale, nessuna .app",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-04",
+        "sha256": "86631ed133c14f4b6ea401d5237876c1db11eeeb5b1c60ca23b9bf60fd62be8d",
+        "tag": "v4.34.0",
+        "why": ""
+      },
+      "celestia": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "celluloid": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "certimate": {
+        "asset": "certimate_v0.4.39_darwin_arm64.zip",
+        "bytes": 34703842,
+        "note": "solo programmi da terminale, nessuna .app",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "7f51b3c02210769ca1d9c57cf87da1cbeb8135773a88a81c872a1f28d1cd729f",
+        "tag": "v0.4.39",
+        "why": ""
+      },
+      "chainner": {
+        "asset": "chaiNNer-0.26.1-macos-universal.dmg",
+        "bytes": 178589358,
+        "note": "firma presente ma non valida",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-27",
+        "sha256": "b71538607e05bbce8f000bdfedd73f7817600436c15ce9a6e0f79bfe7e7fd463",
+        "tag": "v0.26.1",
+        "why": ""
+      },
+      "chartdb": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "checkmate": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "checkmk-community": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "cherrytree": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "clipy": {
+        "asset": "Clipy_1.4.2.dmg",
+        "bytes": 14790546,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-15",
+        "sha256": "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2",
+        "tag": "1.4.2",
+        "why": ""
+      },
+      "cloudcli": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "cloudcompare": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "clypra": {
+        "asset": "Clypra_1.9.1_aarch64.dmg",
+        "bytes": 81555339,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-06",
+        "sha256": "bf0c80683391beb46ea1ad6b418b8c555d13cc33e94454e2ae14e9e2377a0a8d",
+        "tag": "v1.9.1",
+        "why": ""
+      },
+      "codenomad": {
+        "asset": "CodeNomad-Tauri-macos-arm64-1.3.0.zip",
+        "bytes": 144544445,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-05",
+        "sha256": "32cdeb7a108d384313cdeb7ebe33f3e997ac65905286db31a0dead430fb17203",
+        "tag": "v1.3.0",
+        "why": ""
+      },
+      "comfyui": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "coolify": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "copyq": {
+        "asset": "CopyQ-17.0.0-macos-13.dmg",
+        "bytes": 36470248,
+        "note": "il programma principale non \u00e8 per Apple Silicon: x86_64",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-06",
+        "sha256": "ab5b10a799741fd6c750ba5ef8dd9c6d8ff8804ff8d93a68d3facf3150f0a6b8",
+        "tag": "v17.0.0",
+        "why": ""
+      },
+      "corteza": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "cryptpad": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "czkawka": {
+        "others": [
+          "mac_krokiet_all_backends_arm64.zip",
+          "mac_krokiet_heif_avif_all_backends_arm64.zip"
+        ],
+        "passes": false,
+        "why": "solo pacchetti di un altro componente"
+      },
+      "darktable": {
+        "asset": "darktable-5.6.2-arm64.dmg",
+        "bytes": 88884896,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-04",
+        "sha256": "6ff88e58a2a59cb07b0a1502fea7205e68cd783380a33a3ce7bda68ec29def0c",
+        "tag": "release-5.6.2",
+        "why": ""
+      },
+      "defectdojo-community": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dependency-track": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "deskflow": {
+        "asset": "deskflow-1.27.0-macos-arm64.dmg",
+        "bytes": 29145871,
+        "note": "il DMG chiede di accettare una licenza",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-01",
+        "sha256": "dd21e79e566314394214906d3338c505d337af536fc580c022ee3fadffad0c97",
+        "tag": "v1.27.0",
+        "why": ""
+      },
+      "dfir-iris": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dittofeed": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "docmost": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "docs": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "docsgpt": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "documenso": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "docuseal": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dolibarr": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dosbox-x": {
+        "asset": "dosbox-x-macosx-arm64-2026.12.01.zip",
+        "bytes": 94487400,
+        "note": "pi\u00f9 di un'app nel pacchetto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-01",
+        "sha256": "e385123cfcba32b843a24c54012a961d6a1b98e9d42144c204f51bc956b9977b",
+        "tag": "dosbox-x-v2026.12.01",
+        "why": ""
+      },
+      "dozer": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "dozzle": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "drawdb": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "drawing": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "drawpile": {
+        "asset": "Drawpile-2.3.1-arm64.dmg",
+        "bytes": 32281538,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-21",
+        "sha256": "37ee88585585b9149e4dbc679e3a821f785814aaa85054591955e53ef0999fad",
+        "tag": "2.3.1",
+        "why": ""
+      },
+      "duplicati": {
+        "asset": "duplicati-2.4.1.2_stable_2026-11-30-osx-arm64-gui.dmg",
+        "bytes": 100827135,
+        "note": "la versione dentro l'app (2.4.1.2_stable_2026-11-30) non \u00e8 quella della release (v2.4.1.2_stable_2026-11-30)",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-30",
+        "sha256": "e3fcc3dbbc1899d65d42eb01219ed97a2d8515108d9b038a7ab7c6fcb84896f5",
+        "tag": "v2.4.1.2_stable_2026-11-30",
+        "why": ""
+      },
+      "dust3d": {
+        "asset": "dust3d-1.1.6.dmg",
+        "bytes": 18997637,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-06-08",
+        "sha256": "d224bdb3a948ed40ae84a4c923607afff5f54a636fbde27622b98e7dde222022",
+        "tag": "1.1.6",
+        "why": ""
+      },
+      "easyappointments": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "easyeffects": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "easytier": {
+        "asset": "easytier-gui_2.6.4_aarch64.dmg",
+        "bytes": 12749698,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-05-12",
+        "sha256": "29358d4b565f890b872c72092aa6391636700aae229b3a6baedaf9544b1d1407",
+        "tag": "v2.6.4",
+        "why": ""
+      },
+      "ebook2audiobook": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "enchanted-llm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "erpnext": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "esearch": {
+        "asset": "eSearch-15.8.0-darwin-arm64.dmg",
+        "bytes": 182017863,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-11",
+        "sha256": "b1cd3f57c69e0784319d763ed9fa51c9534fb5259f6f6d6a5195801ea8bcfaa9",
+        "tag": "15.8.0",
+        "why": ""
+      },
+      "espocrm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "etherpad": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "eul": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "euro-office": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "everywhere": {
+        "asset": "Everywhere-macOS-arm64-v0.9.0.pkg",
+        "bytes": 94867861,
+        "note": "installatore .pkg, non un'app da copiare",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-25",
+        "sha256": "97b7231b545db3777a3ccde4d7c0b702f2c5ef3a572d06658e89d71b71b6e155",
+        "tag": "v0.9.0",
+        "why": ""
+      },
+      "excalidraw": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ezbookkeeping": {
+        "asset": "ezbookkeeping-v2.2.0-macos-arm64.tar.gz",
+        "bytes": 23152243,
+        "note": "solo programmi da terminale, nessuna .app",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-21",
+        "sha256": "9efb85cb5e9226e6712cd6a4284e43231cae459a1b9872daa596cf2d00004cf7",
+        "tag": "v2.2.0",
+        "why": ""
+      },
+      "famistudio": {
+        "asset": "FamiStudio454-MacOS.zip",
+        "bytes": 32879568,
+        "note": "il programma principale non \u00e8 per Apple Silicon: script",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-12",
+        "sha256": "b4e61459115592b926a3b21cdef1e978d2c928e68dcdc33943144de2d451bfee",
+        "tag": "4.5.4",
+        "why": ""
+      },
+      "filee": {
+        "asset": "Filee-2.5.0-osx-arm64.dmg",
+        "bytes": 152142653,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-16",
+        "sha256": "2044f1237049bc1a39c66ae1976883bb58d7da99a9f4deef20b98ff82376c82b",
+        "tag": "v2.5.0",
+        "why": ""
+      },
+      "firefly-iii": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "flameshot": {
+        "asset": "Flameshot-15.0.0-macos-arm64.dmg",
+        "bytes": 38997972,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-07",
+        "sha256": "ff2f63fb630992385a8738f45fb819051dd6a30ff87909a8e98bfbf21170df3d",
+        "tag": "v15.0.0",
+        "why": ""
+      },
+      "flatseal": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "fleetdm": {
+        "others": [
+          "fleetctl_v5.0.0_mac.pkg",
+          "fleetctl_v5.0.0_macos.tar.gz",
+          "fleetctl_v5.0.0_macos.zip"
+        ],
+        "passes": false,
+        "why": "solo pacchetti di un altro componente"
+      },
+      "flow-launcher": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "flowblade": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "foliate": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "fontforge": {
+        "asset": "FontForge-2025-10-09-MacOS.app.dmg",
+        "bytes": 60251338,
+        "note": "il programma principale non \u00e8 per Apple Silicon: x86_64",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-10-09",
+        "sha256": "ba9f883389188d822a36cd447e9a9940a2bf4c4254f49f9fa3aa622a69b73110",
+        "tag": "20251009",
+        "why": ""
+      },
+      "formbricks": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "frappe-crm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "frappe-helpdesk": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "freefield": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "freetube": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "freshrss": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "friction": {
+        "asset": "Friction-1.0.0.dmg",
+        "bytes": 53984994,
+        "note": "firma presente ma non valida",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-09",
+        "sha256": "f2313c6b15bc69a52db433be30bc6f38792d215e1b55ab3163fabad6bf4d1077",
+        "tag": "v1.0.0",
+        "why": ""
+      },
+      "frog": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "furnace": {
+        "asset": "furnace-0.6.8.3-mac-arm64.dmg",
+        "bytes": 37097874,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-06-12",
+        "sha256": "3f2a925911c5e8babaedbee891bfda669305930a024af95b83a1103e55535755",
+        "tag": "v0.6.8.3",
+        "why": ""
+      },
+      "game-save-manager": {
+        "asset": "RGSM_1.8.0_aarch64.dmg",
+        "bytes": 13433208,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-03-08",
+        "sha256": "03dfcc68d08af7352ec397c59ddce765b615580459d8cd5a94b124c1a3be28a8",
+        "tag": "v1.8.0",
+        "why": ""
+      },
+      "ganttproject": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "gatus": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ghidra": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ghost": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "gifski": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "glances": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "glpi": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "gmpublisher": {
+        "asset": "gmpublisher_macOS.app.zip",
+        "bytes": 11754403,
+        "note": "firma presente ma non valida",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-18",
+        "sha256": "5fb2e1f0f7aaa21a5be6b873e61df054c988b0b6558eacfcab3e1b4b6d7322ca",
+        "tag": "3.0.0",
+        "why": ""
+      },
+      "goxel": {
+        "passes": false,
+        "why": "nessun hash pubblicato per il pacchetto"
+      },
+      "gpt4all": {
+        "passes": false,
+        "why": "nessun hash pubblicato per il pacchetto"
+      },
+      "grafana": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "graphite": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "grass-gis": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "gromit": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "guacamole": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "gui-for-singbox": {
+        "asset": "GUI.for.SingBox-darwin-arm64.zip",
+        "bytes": 5568133,
+        "note": "lettura fallita: InvalidFileException",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-10",
+        "sha256": "c1656182b1ea8014946305ceab3c91f729ee6ca288bef686c97e4e0c558be4c2",
+        "tag": "v1.29.0",
+        "why": ""
+      },
+      "harbor": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "headplane": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "headscale-ui": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "healthchecks": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "hermes-agent": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "heyform": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "home-assistant": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "hula": {
+        "asset": "HuLa_3.0.9_aarch64.dmg",
+        "bytes": 36512223,
+        "note": "il DMG chiede di accettare una licenza",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-01-19",
+        "sha256": "ee41922a7ccf64543f16694ac08e9d3f593251ef12401c4bf150155cba54190e",
+        "tag": "v3.0.9",
+        "why": ""
+      },
+      "hydrogen": {
+        "asset": "Hydrogen-1.2.7.dmg",
+        "bytes": 82055009,
+        "note": "il programma principale non \u00e8 per Apple Silicon: x86_64",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-02",
+        "sha256": "3c7427fadcb492da15786cb14f7b6b9728ebbc9fad7254eedffc0ffb85faf127",
+        "tag": "1.2.7",
+        "why": ""
+      },
+      "hydrus": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "hyperframes": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "imageoptim": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "immich": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "infisical": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "input-remapper": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "invidious": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "invoiceplane": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "invoiceshelf": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "jamovi": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "jasp": {
+        "asset": "JASP-0.99.0.0-MacOS-arm64.dmg",
+        "bytes": 1577432460,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-10-21",
+        "sha256": "f67c1279c40440ee94860382866fc5681756d08c3338d95f52d87faff3a0afec",
+        "tag": "v0.99.0",
+        "why": ""
+      },
+      "jellyfin": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "kanboard": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "kaneo": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "karabiner-elements": {
+        "asset": "Karabiner-Elements-17.0.0.dmg",
+        "bytes": 36850918,
+        "note": "installatore .pkg, non un'app da copiare",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-26",
+        "sha256": "97730c7d4dc831cf2fb5b5ee534ed19f885b205bf8470bf6b201f932046a53aa",
+        "tag": "v17.0.0",
+        "why": ""
+      },
+      "karakeep": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "keila": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "kensaku": {
+        "asset": "kensaku_1.0.20_universal.dmg",
+        "bytes": 41646350,
+        "note": "firma presente ma non valida",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-25",
+        "sha256": "2b05133357caaed8a0db1f45a10ea77b400a0b8985197445ed18090026854f3b",
+        "tag": "v1.0.20",
+        "why": ""
+      },
+      "keycloak": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "kimai": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "koboldcpp": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "kooha": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "krayin": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ksnip": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "langflow": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "lap": {
+        "asset": "Lap_0.4.1_aarch64.dmg",
+        "bytes": 210104476,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-20",
+        "sha256": "5cc7b9563f130540bb678534d299356ab08e8f7743b92ed6abd72d4bd1abeb7c",
+        "tag": "v0.4.1",
+        "why": ""
+      },
+      "lazpaint": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "leantime": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "leocad": {
+        "asset": "LeoCAD-macOS-26.09.dmg",
+        "bytes": 195171960,
+        "note": "firma presente ma non valida",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-09-20",
+        "sha256": "ff11940f01ed171165927dbe69c3e38fe04a8a7127c7176fd25e7e76303cae97",
+        "tag": "v26.09",
+        "why": ""
+      },
+      "librecad": {
+        "asset": "LibreCAD-v2.2.1.6-arm64.dmg",
+        "bytes": 98795332,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-17",
+        "sha256": "2c5049f5d38346b6152e5b000bb60060f3a2113484bba4bcb388cb690f275879",
+        "tag": "v2.2.1.6",
+        "why": ""
+      },
+      "librechat": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "librenms": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "libresprite": {
+        "asset": "libresprite-v1.3-macos-arm64.dmg",
+        "bytes": 23566251,
+        "note": "eseguibile principale assente",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-02",
+        "sha256": "3a0a90ada15ec81f89a7c450c56530cbbd50a74deecee8b21aca72ee79a970de",
+        "tag": "v1.3",
+        "why": ""
+      },
+      "libretranslate": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "liferea": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "linux-command-library": {
+        "asset": "LinuxCommandLibrary-4.9.2-macos.dmg",
+        "bytes": 76090450,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-09",
+        "sha256": "4bd76a0e433b8dc08463833bc4d087b7436318f720bfa32de0ca8396cc40cd58",
+        "tag": "v4.9.2",
+        "why": ""
+      },
+      "listmonk": {
+        "passes": false,
+        "why": "ultima release non stabile"
+      },
+      "live-captions": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "live-helper-chat": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "lmms": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "logseq": {
+        "asset": "Logseq-darwin-arm64-2.0.4.dmg",
+        "bytes": 181463206,
+        "note": "stessa app di logseq-db",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-04",
+        "sha256": "6e91d3d1d6a4700319453cf9e91c641fbda841ed556e111a1d8c7f6a37540693",
+        "tag": "2.0.4",
+        "why": ""
+      },
+      "lrcget": {
+        "asset": "LRCGET_2.2.2_aarch64.dmg",
+        "bytes": 80833210,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-04",
+        "sha256": "6e168e36b437254df77d8e3da5d7756d606db556aa0045ef1bc1a2fc532d3cd2",
+        "tag": "2.2.2",
+        "why": ""
+      },
+      "lulu": {
+        "asset": "LuLu_4.6.0.dmg",
+        "bytes": 6737625,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-27",
+        "sha256": "dae17df4829c0974376cba7d4340a6d69f0d54ab02e7f763cac81ba3f735c6f9",
+        "tag": "v4.6.0",
+        "why": ""
+      },
+      "mailcow-dockerized": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mailcraft": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "malcolm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mandelbulber": {
+        "asset": "mandelbulber2-macOS-2.35-xcode15.4-m1.dmg",
+        "bytes": 299087904,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-06",
+        "sha256": "534fd39bb50ab787c4b76e858ae125debe331d4d45401624413c37aa28c1364b",
+        "tag": "2.35",
+        "why": ""
+      },
+      "markeron": {
+        "asset": "MarkerOn_2.44.0_aarch64.dmg",
+        "bytes": 4311875,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "23c75139775ba47bc98d62d4b07e37e38c11bdcf2b78207b65517a262e009a45",
+        "tag": "v2.44.0",
+        "why": ""
+      },
+      "matomo": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mattermost": {
+        "asset": "mattermost-desktop-6.4.1-mac-arm64.dmg",
+        "bytes": 127900706,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-03",
+        "sha256": "e463bc949ec9a37a2f97885c32bc6f2c413d3bb87e6fd0b882ec2415220d6ea5",
+        "tag": "v6.4.1",
+        "why": ""
+      },
+      "mautic": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "memos": {
+        "asset": "memos_26.11.3_darwin_arm64.tar.gz",
+        "bytes": 25127782,
+        "note": "solo programmi da terminale, nessuna .app",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-28",
+        "sha256": "bfb9a69d71b109bac9d5f4f5240dfe3610ddf35fff02f8fdcceceb0ddaf4d458",
+        "tag": "26.11.3",
+        "why": ""
+      },
+      "mesh-lab": {
+        "asset": "MeshLab2025.07-macos_arm64.dmg",
+        "bytes": 40203582,
+        "note": "la versione dentro l'app (2025.07) non \u00e8 quella della release (MeshLab-2025.07)",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-07-22",
+        "sha256": "9a29ff3dbc0bef74fdee0e47eb8201be2509b45c965ca1f1abdf49c1ea48dac0",
+        "tag": "MeshLab-2025.07",
+        "why": ""
+      },
+      "meshcentral": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "meshroom": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mimi": {
+        "asset": "mimi_1.7.16_aarch64.dmg",
+        "bytes": 8843954,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "57086be72ca434f70d8ff573c8e413a8a3b1ec87d51c5cc9264880ac9127959e",
+        "tag": "v1.7.16",
+        "why": ""
+      },
+      "misp": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mister-download-manager": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mixpost-lite": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mixxx-dj-software": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "money-manager-ex": {
+        "asset": "mmex-1.9.4-Darwin.dmg",
+        "bytes": 31872260,
+        "note": "il DMG chiede di accettare una licenza",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-08-31",
+        "sha256": "f5eb148c931025e1e49ee3e5f82c24d9157930b2bab0c237e0e37ac5fcd5c965",
+        "tag": "v1.9.4",
+        "why": ""
+      },
+      "mouzi": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mpv": {
+        "asset": "mpv-v0.42.0-macos-15-arm.zip",
+        "bytes": 48835385,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-05",
+        "sha256": "be1b8d2445e6880860869c080b8710dee189721f1fa4689840db6a2c10d7be69",
+        "tag": "v0.42.0",
+        "why": ""
+      },
+      "mumble": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "natron": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "navidrome": {
+        "asset": "navidrome_0.65.0_darwin_arm64.tar.gz",
+        "bytes": 24948598,
+        "note": "solo programmi da terminale, nessuna .app",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-29",
+        "sha256": "f3a4adaa00c983876dff05eca9565a2cf603d067a80d8d5f01fe96af269c8243",
+        "tag": "v0.65.0",
+        "why": ""
+      },
+      "netalertx": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "netbird": {
+        "asset": "netbird_0.85.0_darwin_arm64.pkg",
+        "bytes": 23639240,
+        "note": "installatore .pkg, non un'app da copiare",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "698eba15ba87609c065052c70efbd1746383953d047532bc149a8fef64eead8b",
+        "tag": "v0.85.0",
+        "why": ""
+      },
+      "netbox": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "nextcloud-calendar": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "nextcloud-desktop": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "nextcloud-files": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "nginx-proxy-manager": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "nicotine": {
+        "asset": "macos-arm64-installer.zip",
+        "bytes": 65369196,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-09-16",
+        "sha256": "e1bd79807741071c31b2de7eabc05e4da2102aab3030fe8f2bd1d36e014d0899",
+        "tag": "3.3.11",
+        "why": ""
+      },
+      "nimbalyst": {
+        "asset": "Nimbalyst-macOS-arm64.dmg",
+        "bytes": 597257291,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "cae76090672729f0cdcfeb353bad1ec1cc78e755ed42defed7f87bba9857ee9e",
+        "tag": "v0.85.2",
+        "why": ""
+      },
+      "node-red": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "nomacs": {
+        "asset": "nomacs-macOS-arm64.dmg",
+        "bytes": 45760395,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-05",
+        "sha256": "563f099f7f310d4c303a299368de84fe80fd5d94c3ac3b24e4d79387431ed965",
+        "tag": "3.22.5",
+        "why": ""
+      },
+      "normcap": {
+        "asset": "NormCap-0.6.0-arm64-macOS.dmg",
+        "bytes": 76008653,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-08-31",
+        "sha256": "69ce59d6ac3fb6420d62b7fc2ac5bf703b5b34eec05ad319a41b1c2f979f9ee2",
+        "tag": "v0.6.0",
+        "why": ""
+      },
+      "notepadnext": {
+        "asset": "NotepadNext-v0.15-arm64.dmg",
+        "bytes": 27752757,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-09-22",
+        "sha256": "b3c950c8f9909014d3ed6479bd477baf1d97ac36efe6a30716580d7df32686e9",
+        "tag": "v0.15",
+        "why": ""
+      },
+      "novnc": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ntopng": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "nuclear": {
+        "asset": "Nuclear_1.58.0_aarch64.dmg",
+        "bytes": 24081105,
+        "note": "nome di tag che il launcher non accetta",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-04",
+        "sha256": "aab6bc503621bd2169a6a8666c5a86bdc0a86d5741350fe84f35cbd0e52adbfd",
+        "tag": "player@1.58.0",
+        "why": ""
+      },
+      "nvda": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "odysseus": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "olive": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "open-brush": {
+        "asset": "OpenBrush_Mac_2.32.0.dmg",
+        "bytes": 307540297,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-09-01",
+        "sha256": "f57e973e276b9487b8ab5847869ee2840748ce9c41afadd7124a6e252fca8043",
+        "tag": "2.32.0",
+        "why": ""
+      },
+      "open-dronelog": {
+        "asset": "open-dronelog_4.0.0_darwin_aarch64.dmg",
+        "bytes": 17298503,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "1f9b160ad9ec271616160d59bb3f84e78ced12e2bbb9e2662ff350a55c604a0e",
+        "tag": "4.0.0",
+        "why": ""
+      },
+      "open-notebook": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "opencti": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "opendeck": {
+        "asset": "OpenDeck_2.14.3_aarch64.dmg",
+        "bytes": 35002545,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-28",
+        "sha256": "7f983903b70b09adfc6d5640f087ae85bd67c25e3e56a98e7d1487b050886c99",
+        "tag": "v2.14.3",
+        "why": ""
+      },
+      "opengame": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "openhands-canvas": {
+        "asset": "OpenHands-Agent-Canvas-1.51.0-universal.dmg",
+        "bytes": 350449811,
+        "note": "firma presente ma non valida",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "4bdbbf16f5a0125d6d6b223851b4b3b2550bb8b07912a6569103b51618a77d2c",
+        "tag": "v1.51.0",
+        "why": ""
+      },
+      "openinterminal": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openmaic": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openobserve": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openorienteering-mapper": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "openproject": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openra": {
+        "passes": false,
+        "why": "nessun hash pubblicato per il pacchetto"
+      },
+      "openrefine": {
+        "asset": "openrefine-mac-3.10.1.dmg",
+        "bytes": 180284302,
+        "note": "il programma principale non \u00e8 per Apple Silicon: x86_64",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-03-04",
+        "sha256": "5aeedcd9eaca5aef3b938bb7766d28a85dffb19550635196c38586d24ffb93f3",
+        "tag": "3.10.1",
+        "why": ""
+      },
+      "openscad": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "opensearch-dashboards": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openshot-video-editor": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "opensnitch": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "opentabletdriver": {
+        "asset": "OpenTabletDriver-0.6.8.1_osx-arm64.tar.gz",
+        "bytes": 102441312,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-29",
+        "sha256": "bbd3957ba5a8809e377cda0b746c9a0578d382970375a8ee3f51db68f7b2e328",
+        "tag": "v0.6.8.1",
+        "why": ""
+      },
+      "opentoonz": {
+        "asset": "OpenToonz.pkg",
+        "bytes": 110493957,
+        "note": "installatore .pkg, non un'app da copiare",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-06-19",
+        "sha256": "6360efbde7739910d4eefe9d494b6b57e852a3f75bdbeb1e6d75abb84e609d13",
+        "tag": "v1.8.0",
+        "why": ""
+      },
+      "openutau": {
+        "asset": "OpenUtau-osx-arm64.dmg",
+        "bytes": 128926511,
+        "note": "il DMG chiede di accettare una licenza",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-20",
+        "sha256": "38017f593a4438d2e003b04d86a3b06d32de71039b6a3405189bc5de395a7307",
+        "tag": "0.1.576",
+        "why": ""
+      },
+      "openvpn-gui": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "opnform": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "opnsense": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "outline-vpn": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "pangolin": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "paperless-ngx": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "parabolic": {
+        "asset": "Parabolic-macOS-arm64.zip",
+        "bytes": 141818176,
+        "note": "il programma principale non \u00e8 per Apple Silicon: script",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-05-24",
+        "sha256": "e1593ac65059f7f99621cd4bf570cbaec6b8b35eab16e6f0f2ab0e84d048733d",
+        "tag": "2026.5.0",
+        "why": ""
+      },
+      "passbolt-community": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pdf4qt": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pdfarranger": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pdfsam-basic": {
+        "asset": "pdfsam-basic-6.0.11-macos-arm64.dmg",
+        "bytes": 96667230,
+        "note": "il DMG chiede di accettare una licenza",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-19",
+        "sha256": "2c8516290cf0d3fcbaa3f55db9e40667811178c7f5f83c2869e6d594ceb036f0",
+        "tag": "v6.0.11",
+        "why": ""
+      },
+      "peazip": {
+        "asset": "peazip-11.5.0.DARWIN.aarch64.dmg",
+        "bytes": 25047241,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-05",
+        "sha256": "1c1bb33df03f4757bb7f15af1a3256e87183af5e141657e5b815bbf54babbc07",
+        "tag": "11.5.0",
+        "why": ""
+      },
+      "pencil2d": {
+        "asset": "pencil2d-mac-v0.7.2.dmg",
+        "bytes": 48120962,
+        "note": "il programma principale non \u00e8 per Apple Silicon: x86_64",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-03-13",
+        "sha256": "9d65cb23326c0b0bc9f86995e70c74d6745212c61d8f535fd340866854f64fe0",
+        "tag": "v0.7.2",
+        "why": ""
+      },
+      "penpot": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pensieve": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "photodemon": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pi-hole": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pixelorama": {
+        "asset": "Pixelorama-Mac.dmg",
+        "bytes": 72186942,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-03",
+        "sha256": "aef909572cb008174e758fbc36998823363e44d9eaffa974b156d4284c549ce7",
+        "tag": "v1.2.4",
+        "why": ""
+      },
+      "plakar-community": {
+        "asset": "plakar_1.1.8_darwin_arm64.tar.gz",
+        "bytes": 20964722,
+        "note": "solo programmi da terminale, nessuna .app",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-20",
+        "sha256": "62a18cf39d3dc5b4a006f565828720540cb11f10c126baa7a33574832c4de941",
+        "tag": "v1.1.8",
+        "why": ""
+      },
+      "plane": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "plausible-ce": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "pock": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "pocket-id": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "portainer-ce": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "portmaster": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "postiz": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "powertoys": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "prestashop": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "qalculate": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "qbittorrent": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "qgis": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "qownnotes": {
+        "asset": "QOwnNotes.dmg",
+        "bytes": 59315636,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "1d05ac5c95a42f1d51eef44fcd65b1d796924bc7eb88929131f79d3285c90d1c",
+        "tag": "v26.12.5",
+        "why": ""
+      },
+      "qtractor": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "quickrecorder": {
+        "asset": "QuickRecorder_v1.6.9.dmg",
+        "bytes": 4651431,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-06-11",
+        "sha256": "5a5901ff071a8a081c13224ffa8fa749c73e107b05b856b37e4368ac03d70ed0",
+        "tag": "1.6.9",
+        "why": ""
+      },
+      "qview": {
+        "asset": "qView-7.1.dmg",
+        "bytes": 43114041,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-07-26",
+        "sha256": "fa34d0e54601b8557f4e879527b9bb1e728ace5c7c1c69cf126700ca4d0b5817",
+        "tag": "7.1",
+        "why": ""
+      },
+      "ragflow": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "rapidraw": {
+        "asset": "02_RapidRAW_v1.7.3_macos-15_aarch64.dmg",
+        "bytes": 49758620,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "f813ebfdc9f2d7d28b86d0742303a5db0b9b23245711516dd1a684be44fca5a1",
+        "tag": "v1.7.3",
+        "why": ""
+      },
+      "rawtherapee": {
+        "asset": "RawTherapee_MacOS_26.0_Universal_5.13.zip",
+        "bytes": 163367004,
+        "note": "il DMG chiede di accettare una licenza",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-07-26",
+        "sha256": "795a32a688afa5b127dfd768c25c77649859ababa206352e865f6587c66c45a7",
+        "tag": "5.13",
+        "why": ""
+      },
+      "readany": {
+        "asset": "ReadAny_1.3.7_aarch64.dmg",
+        "bytes": 22229754,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-29",
+        "sha256": "ea5aab3ec87bdfb9fdedead460fa8e3a5ac7df3f5ddde9ddb71e93376af89d1a",
+        "tag": "v1.3.7",
+        "why": ""
+      },
+      "rescuezilla": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "restic-browser": {
+        "asset": "Restic-Browser-v0.3.3-macOS.zip",
+        "bytes": 8771481,
+        "note": "nessuna app e nessun programma nel pacchetto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-10-14",
+        "sha256": "d2e772dd19912f0eed3053ba654cdd14ca44ea5039164be548362a8b0ab57e18",
+        "tag": "v0.3.3",
+        "why": ""
+      },
+      "rizzo-flow": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "rnote": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "rocketchat": {
+        "asset": "rocketchat-4.19.5-mac.dmg",
+        "bytes": 242661881,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-03",
+        "sha256": "c09ef76d952017a2230c11cdcbbf72acd09025ccf810a6b9155a239e8af4fb6f",
+        "tag": "4.19.5",
+        "why": ""
+      },
+      "rssguard": {
+        "asset": "rssguard-5.3.0-text-qt6-mac64arm.dmg",
+        "bytes": 87724748,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-12",
+        "sha256": "8196d69a95403d4022d77d2406544a333fc9b3bf0bc6277227a4b734202d213c",
+        "tag": "5.3.0",
+        "why": ""
+      },
+      "saber": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "saleor": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "screentogif": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sdnext": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "seamly": {
+        "asset": "Seamly2D-macos.zip",
+        "bytes": 118249072,
+        "note": "l'app sta in un archivio dentro l'archivio",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "c54d8b18518067877132c3588976a96a65454cc0ae4bec676519534bad4e7578",
+        "tag": "v2026.12.7.131",
+        "why": ""
+      },
+      "searxng": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "sendportal": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sftpgo": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sharex": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "shlink": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "shutter-encoder": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sillytavern": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "silverbullet": {
+        "asset": "silverbullet-server-darwin-aarch64.zip",
+        "bytes": 17991772,
+        "note": "solo programmi da terminale, nessuna .app",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-26",
+        "sha256": "d89f24792bf7232e46d883a3a781561624d3fb3b67eb5c4c228b6d37db5cee65",
+        "tag": "3.0.1",
+        "why": ""
+      },
+      "simplelogin": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "simplewall": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sioyek": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "sketchybar": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sniffnet": {
+        "asset": "Sniffnet_macOS_AppleSilicon.dmg",
+        "bytes": 16382814,
+        "note": "il programma principale non \u00e8 per Apple Silicon: script",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-16",
+        "sha256": "abb83f9c186e1f40e30e1760534af6329ec226fd8a4b8b6b9cce12de11a53626",
+        "tag": "v1.6.0",
+        "why": ""
+      },
+      "softether-vpn-client": {
+        "others": [
+          "softether-vpnbridge-v4.41-9787-rtm-2023.03.14-macos-powerpc-32bit.tar.gz",
+          "softether-vpnbridge-v4.41-9787-rtm-2023.03.14-macos-powerpc64-64bit.tar.gz",
+          "softether-vpnclient-v4.41-9787-rtm-2023.03.14-macos-powerpc-32bit.tar.gz",
+          "softether-vpnclient-v4.41-9787-rtm-2023.03.14-macos-powerpc64-64bit.tar.gz",
+          "softether-vpnserver-v4.41-9787-rtm-2023.03.14-macos-powerpc-32bit.tar.gz",
+          "softether-vpnserver-v4.41-9787-rtm-2023.03.14-macos-powerpc64-64bit.tar.gz"
+        ],
+        "passes": false,
+        "why": "solo pacchetti di un altro componente"
+      },
+      "sonic-visualiser": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "sonobus": {
+        "passes": false,
+        "why": "nessun hash pubblicato per il pacchetto"
+      },
+      "speech-note": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "strawberry-music-player": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "suitecrm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sumatrapdf": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "surge-xt": {
+        "passes": false,
+        "why": "ultima release non stabile"
+      },
+      "swarmui": {
+        "passes": false,
+        "why": "ultima release non stabile"
+      },
+      "syncthing": {
+        "asset": "syncthing-macos-arm64-v2.2.0.zip",
+        "bytes": 13683397,
+        "note": "solo programmi da terminale, nessuna .app",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "03b1a6e64ee32d953d3f4739e6e5134eb8ad6595045a55c1961427e47f3b73c4",
+        "tag": "v2.2.0",
+        "why": ""
+      },
+      "synfig-studio": {
+        "asset": "SynfigStudio-1.5.5-20260315.dmg",
+        "bytes": 75757458,
+        "note": "il programma principale non \u00e8 per Apple Silicon: x86_64",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-03-16",
+        "sha256": "d3855d3b73c6ff1a5d13ff260da9fdf2ff9857f1681d09f4a4d8782285b9537e",
+        "tag": "v1.5.5",
+        "why": ""
+      },
+      "system-informer": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "tailscale-linux": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "taskexplorer": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "technitium-dns-server": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "text-grab": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "textgen": {
+        "asset": "textgen-portable-4.9-macos-arm64.tar.gz",
+        "bytes": 284958802,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-05-20",
+        "sha256": "2944ff2c33f7449e9d7d20aae73cb9ce5f6a7d71c5b4da0da6860ffd93cdb19a",
+        "tag": "v4.9",
+        "why": ""
+      },
+      "timeshift": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "timesketch": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "trayscale": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "tunnelblick": {
+        "asset": "Tunnelblick_10.0.3_build_6610.dmg",
+        "bytes": 29389258,
+        "note": "la versione dentro l'app (10.0.3 (build 6610)) non \u00e8 quella della release (v10.0.3)",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-07",
+        "sha256": "8bb0f38b44c69a6c0ab4a3959d6091e5d3682af4019e99c4b79233fdc4ea7cdc",
+        "tag": "v10.0.3",
+        "why": ""
+      },
+      "twenty": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ueli": {
+        "asset": "Ueli-9.29.2-arm64.dmg",
+        "bytes": 211548915,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-03",
+        "sha256": "907ab7ecc6cf6e38766c3ac9d7012a499eae07869273a1953942ff7071a1c98e",
+        "tag": "v9.29.2",
+        "why": ""
+      },
+      "ultimaker-cura": {
+        "asset": "UltiMaker-Cura-5.14.1-macos-ARM64.dmg",
+        "bytes": 189580204,
+        "note": "il DMG chiede di accettare una licenza",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "9c0e722f2ee3d77ceca984b39f341cc62c7284ea3ffd8836776ffdd6f034f3c5",
+        "tag": "5.14.1",
+        "why": ""
+      },
+      "ultravnc": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "umami": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "umi-ocr": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ungoogled-chromium": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "uptime": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "v2raya": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "vaultwarden": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "velociraptor": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "vibe-kanban": {
+        "asset": "macos-arm64-vibe-kanban.zip",
+        "bytes": 48820331,
+        "note": "solo programmi da terminale, nessuna .app",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-05",
+        "sha256": "d2168db72381d00ceeb4d6dbf21ea77e87e0362c337140f44e0796034dc1d2dc",
+        "tag": "v0.1.48.1796459290",
+        "why": ""
+      },
+      "video-downloader": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "videolingo": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "videox-fun": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "vikunja": {
+        "asset": "Vikunja.Desktop-v2.8.0.dmg",
+        "bytes": 121798897,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-05",
+        "sha256": "a075989d690c85f19201fe6d22771c0fb65ec93ac5e4933becb8669011819119",
+        "tag": "v2.8.0",
+        "why": ""
+      },
+      "virt-manager": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "vokoscreenng": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "warehouse": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "wazuh": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "webodm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wekan": {
+        "asset": "wekan-13.50-mac-arm64.zip",
+        "bytes": 247145692,
+        "note": "l'app sta in un archivio dentro l'archivio",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "1c1a72046dc6e5269040a7e6840e973d04e20a3a01e26944b7971dc902de7d3a",
+        "tag": "v13.50",
+        "why": ""
+      },
+      "weknora": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wg-easy": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wg-portal": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wgdashboard": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "whisper-webui": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wiki-js": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wireguard-windows": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "woocommerce": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wxmaxima": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "xbar": {
+        "passes": false,
+        "why": "ultima release non stabile"
+      },
+      "xournal": {
+        "asset": "xournalpp-1.3.8-macOS-ARM64.dmg",
+        "bytes": 42552771,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-09-26",
+        "sha256": "7d992ef097afd6db304cb9df70615e67f1a1de412e06f7dc8f907fcde3b7d6d7",
+        "tag": "v1.3.8",
+        "why": ""
+      },
+      "yourls": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "yubico-authenticator": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "zabbix": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "zammad": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "zeal": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "zim": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "zitadel": {
+        "asset": "zitadel-darwin-arm64.tar.gz",
+        "bytes": 51575036,
+        "note": "solo programmi da terminale, nessuna .app",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-01",
+        "sha256": "a1d2fb43cd9342a308dd8ca631ca4f59275e4e6e19bbf2b664eda979cf15c307",
+        "tag": "v4.21.0",
+        "why": ""
+      },
+      "zoraxy": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      }
+    },
+    "windows/x64": {
+      "ackee": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "activitywatch": {
+        "asset": "activitywatch-v0.14.3-windows-x86_64-setup.exe",
+        "bytes": 84463590,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-15",
+        "sha256": "6ce8b3d3b0e5a143047d56489c56423d234b90a41681f3a42724902a7e9653c1",
+        "tag": "v0.14.3",
+        "why": ""
+      },
+      "addyio": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "adguard-home": {
+        "asset": "AdGuardHome_windows_amd64.zip",
+        "bytes": 12039315,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "3ebb7126f159271870586c591a5506225f9e3aeea933b3b9a21f0a00cf13c04a",
+        "tag": "v1.0.2",
+        "why": ""
+      },
+      "aerial": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "aerospace": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "aionui": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "aliasvault": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "alpaca": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "alttab": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "amethyst": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "amnezia-vpn": {
+        "asset": "AmneziaVPN_5.1.1.10_windows_x64.exe",
+        "bytes": 116049160,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-19",
+        "sha256": "58ecdebd470cf74b5db081d18f0ab310d618b17f6defb55ce07804493c129d19",
+        "tag": "5.1.1.10",
+        "why": ""
+      },
+      "angryip": {
+        "asset": "ipscan-3.12.2-win.exe",
+        "bytes": 3123141,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-16",
+        "sha256": "52899a6e16610b3656cb44ed2b5884951d4e08cd77c225570f562a9644ccee71",
+        "tag": "3.12.2",
+        "why": ""
+      },
+      "anythingllm": {
+        "asset": "AnythingLLMDesktop.exe",
+        "bytes": 396626360,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-17",
+        "sha256": "63dad00f576986d5403a3ff5f354192347ecafdbb885e10168e3d8b77c725f55",
+        "tag": "v1.20.0",
+        "why": ""
+      },
+      "apache-superset": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ardour": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "arkime": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "audacious": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "audiobookshelf": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "authelia": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "authentik-community": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "azuracast": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "back-in-time": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "background-music": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "backrest": {
+        "asset": "BackrestSetup-x86_64.exe",
+        "bytes": 18490009,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-07-12",
+        "sha256": "c8e6669546bda08b06f6a6ee6803544975b33413bc0b268beb9e6263c778cc50",
+        "tag": "v1.14.1",
+        "why": ""
+      },
+      "bagisto": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "bespoke-synth": {
+        "passes": false,
+        "why": "nessun hash pubblicato per il pacchetto"
+      },
+      "beszel": {
+        "asset": "beszel_windows_amd64.zip",
+        "bytes": 13569700,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-12",
+        "sha256": "13ab66d24179dd1096140e5528923ee473a59897c90f59342aae55fa8c2e6b79",
+        "tag": "v0.21.2",
+        "why": ""
+      },
+      "bleachbit": {
+        "asset": "BleachBit-6.0.6-setup.exe",
+        "bytes": 15140856,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-10-22",
+        "sha256": "a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4",
+        "tag": "v6.0.6",
+        "why": ""
+      },
+      "blockbench": {
+        "asset": "Blockbench_x64_5.2.4.exe",
+        "bytes": 116157112,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-30",
+        "sha256": "b4b33778defb2062d491b028f4502f44db02aaf80ef3b9892c1cb09358350728",
+        "tag": "v5.2.4",
+        "why": ""
+      },
+      "bolt-diy": {
+        "asset": "bolt-1.0.3-win-x64-setup.exe",
+        "bytes": 197147814,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-15",
+        "sha256": "e7504e0b4861a8e4061a2f72a756859a762f9b75f0b8da339884a154f611a845",
+        "tag": "v1.0.3",
+        "why": ""
+      },
+      "boring-notch": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "bottles": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "bunkerweb": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "calibre": {
+        "asset": "calibre-portable-installer-9.20.0.exe",
+        "bytes": 264527112,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-04",
+        "sha256": "319e1f0c11f3018feb06b4c5527bf42033820f75695d4d38947deeefcaea3338",
+        "tag": "v9.20.0",
+        "why": ""
+      },
+      "calibre-web": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "capso": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "cardinal": {
+        "asset": "Cardinal-win64-26.02-installer.exe",
+        "bytes": 368923667,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-02-28",
+        "sha256": "16f21250fe656fc766f6c1df79c45244bbdf55ffa90ff0c3c3ace9af70cf3e24",
+        "tag": "26.02",
+        "why": ""
+      },
+      "carla": {
+        "asset": "Carla-2.5.10-win64.zip",
+        "bytes": 247507775,
+        "offered": true,
+        "passes": true,
+        "release_date": "2025-07-31",
+        "sha256": "56264cd860b3e6e7b29221fb1e46d7d8a288fb001500f830bcd739ec7b115650",
+        "tag": "v2.5.10",
+        "why": ""
+      },
+      "casdoor": {
+        "asset": "casdoor_Windows_x86_64.zip",
+        "bytes": 44130244,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-04",
+        "sha256": "51d47f99bd61f6ce79f8f60af9940330eb119844eaaf2c33116a0df10860f126",
+        "tag": "v4.34.0",
+        "why": ""
+      },
+      "celestia": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "celluloid": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "certimate": {
+        "asset": "certimate_v0.4.39_windows_amd64.zip",
+        "bytes": 36955254,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "b2503841996d5247da5289ac565e9b4369c29c31bd242b6b152f320b06193381",
+        "tag": "v0.4.39",
+        "why": ""
+      },
+      "chainner": {
+        "asset": "chaiNNer-0.26.1-windows-setup.exe",
+        "bytes": 157438976,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-10-27",
+        "sha256": "03301c9addc5591ec54ec3053302470e67274fd788a852256332ac74eba07e2f",
+        "tag": "v0.26.1",
+        "why": ""
+      },
+      "chartdb": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "checkmate": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "checkmk-community": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "cherrytree": {
+        "asset": "cherrytree_1.7.4.0_win64_setup.exe",
+        "bytes": 97635048,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-01",
+        "sha256": "4ab1fac835b9fccbece2bb7412a28b8ebb133d8b4a4581a10cada4c5b7e2df44",
+        "tag": "v1.7.4",
+        "why": ""
+      },
+      "clash-verge-rev": {
+        "asset": "Clash.Verge_2.5.10_x64-setup.exe",
+        "bytes": 60045702,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-03",
+        "sha256": "929da9303b643b80ce309ab29f618e37a5562f515d1fa55ebf5b86c822504450",
+        "tag": "v2.5.10",
+        "why": ""
+      },
+      "clipy": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "cloudcli": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "cloudcompare": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "codeedit": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "codenomad": {
+        "asset": "CodeNomad-Tauri-windows-x64-1.3.0.exe",
+        "bytes": 85202327,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-05",
+        "sha256": "a76776e869b4d477daf5e505904fe613206e58a01757dfd016d6d2996c16367e",
+        "tag": "v1.3.0",
+        "why": ""
+      },
+      "comfyui": {
+        "asset": "ComfyUI_windows_portable_intel.7z",
+        "bytes": 1540449828,
+        "note": "il launcher non installa un pacchetto .7z su Windows",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-02",
+        "sha256": "3bd23478c6a2593a867688f5e5ebeba0463b3d01155d4741ca4cd4b8f5711bc2",
+        "tag": "v0.47.0",
+        "why": ""
+      },
+      "coolify": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "copyq": {
+        "asset": "copyq-17.0.0-setup.exe",
+        "bytes": 19207133,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-10-06",
+        "sha256": "33585174067273b391df13c0332adb60a3797ec47bfff9c26ff7c26e7dcd85d8",
+        "tag": "v17.0.0",
+        "why": ""
+      },
+      "corteza": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "coteditor": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "cryptpad": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "czkawka": {
+        "asset": "windows_czkawka_gui_gtk_412.zip",
+        "bytes": 88805585,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-09-09",
+        "sha256": "de7e8a01cf16caf742a2da350f5c9a49477cdc75a63d05d0ea18fd1c50737285",
+        "tag": "12.0.2",
+        "why": ""
+      },
+      "darktable": {
+        "asset": "darktable-5.6.2-win64.exe",
+        "bytes": 138844821,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-10-04",
+        "sha256": "7f7a1eabcd0a1b548dcfacac842c8203fc85a4175697fb09f90bb891c8931edd",
+        "tag": "release-5.6.2",
+        "why": ""
+      },
+      "dbeaver-ce": {
+        "asset": "dbeaver-ce-26.3.0-windows-x86_64.exe",
+        "bytes": 116368768,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-30",
+        "sha256": "f424af7d2b86857f7ad5b10c070ca5260f8f6ef0d53196ed6433b1104630868d",
+        "tag": "26.3.0",
+        "why": ""
+      },
+      "deeptutor": {
+        "asset": "Open-DeepTutor-Windows-Setup.exe",
+        "bytes": 509731730,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-03",
+        "sha256": "73f5570f1c3d2a737868ad9550f1324d07b10a95c2eea7a7f29fdc0e0029251b",
+        "tag": "v1.7.5",
+        "why": ""
+      },
+      "defectdojo-community": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dependency-track": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "deskflow": {
+        "asset": "deskflow-1.27.0-win-x64.msi",
+        "bytes": 15953799,
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-01",
+        "sha256": "0ca5668c4731f5477d0b189bdb11196a2ca51281985d9d8c0757bf7f3b782d64",
+        "tag": "v1.27.0",
+        "why": ""
+      },
+      "dfir-iris": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dittofeed": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dockdoor": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "docmost": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "docs": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "docsgpt": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "documenso": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "docuseal": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dolibarr": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "doop": {
+        "asset": "doop_0.15.2_x64-setup.exe",
+        "bytes": 4056288,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-02",
+        "sha256": "9204924222de5631a3c1426bef22c915f88c2ec7c1af85ce5dc9d976f9fa9000",
+        "tag": "desktop-v0.15.2",
+        "why": ""
+      },
+      "dosbox-staging": {
+        "asset": "dosbox-staging-windows-x64-v0.83.1-setup.exe",
+        "bytes": 31652204,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-14",
+        "sha256": "bb474223d1a80c9c4647546adb7fa80495b97418c1e2ca33ca3b10b6dc346c87",
+        "tag": "v0.83.1",
+        "why": ""
+      },
+      "dosbox-x": {
+        "asset": "dosbox-x-windows-2026.12.01-setup.exe",
+        "bytes": 102292567,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-01",
+        "sha256": "46f6062caddbe1a0dd612288ad7cfd394862d85582f926c44eee57dc6b8a3c37",
+        "tag": "dosbox-x-v2026.12.01",
+        "why": ""
+      },
+      "dozer": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "dozzle": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "drawdb": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "drawing": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "dust3d": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "dyad": {
+        "asset": "dyad-1.25.0.Setup.exe",
+        "bytes": 178006824,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "cdf54730c1899f93af6c732bb7d79de23c341cb9c1fecdb2d114ea4638a82331",
+        "tag": "v1.25.0",
+        "why": ""
+      },
+      "easyappointments": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "easydict": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "easyeffects": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "easytier": {
+        "asset": "easytier-gui_2.6.4_x64-setup.exe",
+        "bytes": 10942975,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-05-12",
+        "sha256": "0f92d378658fe5b5b150f6dbd06c0069b7e9c10e2dc127bcac6149f5185b5678",
+        "tag": "v2.6.4",
+        "why": ""
+      },
+      "ebook2audiobook": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "element": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "enchanted-llm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ente-auth": {
+        "others": [
+          "Ensu_0.1.23_x64-setup.exe"
+        ],
+        "passes": false,
+        "why": "solo pacchetti di un altro componente"
+      },
+      "erpnext": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "esearch": {
+        "asset": "eSearch-15.8.0-win32-x64.exe",
+        "bytes": 160702786,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-11",
+        "sha256": "0d0196d0dc81949ddb3603308fa612735031aa9e893bce39ef9d1f0b687ff67b",
+        "tag": "15.8.0",
+        "why": ""
+      },
+      "espocrm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "etherpad": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "eul": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "euro-office": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "everywhere": {
+        "asset": "Everywhere-Windows-x64-Setup-v0.9.0.exe",
+        "bytes": 51625640,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-25",
+        "sha256": "31dca35f8c17d124d2950e4f3f1d24f7faa2f34c48bac27f9d3098f2d145b153",
+        "tag": "v0.9.0",
+        "why": ""
+      },
+      "excalidraw": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ezbookkeeping": {
+        "asset": "ezbookkeeping-v2.2.0-windows-x64.zip",
+        "bytes": 23870857,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-21",
+        "sha256": "09854f774061a9bce815ef2c9eac70301f1b2cbec747e088d2ec8d3d2c26754e",
+        "tag": "v2.2.0",
+        "why": ""
+      },
+      "famistudio": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "filee": {
+        "asset": "Filee-2.5.0-win-Setup.exe",
+        "bytes": 149573856,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-16",
+        "sha256": "08d7f5519f32e3d6635312745164d4cb18836010129108ce1a65e55bd7c781a5",
+        "tag": "v2.5.0",
+        "why": ""
+      },
+      "finicky": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "firefly-iii": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "firefox": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "flatseal": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "fleetdm": {
+        "others": [
+          "fleetctl_v5.0.0_windows_amd64.msi",
+          "fleetctl_v5.0.0_windows_amd64.zip"
+        ],
+        "passes": false,
+        "why": "solo pacchetti di un altro componente"
+      },
+      "floorp": {
+        "asset": "floorp-windows-x86_64.installer.exe",
+        "bytes": 118712304,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-01",
+        "sha256": "3916228407026eae23afa9afc4637c5e38d025b6fac921f011634151df4e67af",
+        "tag": "v12.21.4",
+        "why": ""
+      },
+      "flow-launcher": {
+        "asset": "Flow-Launcher-Setup.exe",
+        "bytes": 101789184,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-09-20",
+        "sha256": "0e7b4ea82192702a98a10f8ec257c3830f6591b80517d291a83854c0df54fc20",
+        "tag": "v2.1.4",
+        "why": ""
+      },
+      "flowblade": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "foliate": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "fontforge": {
+        "asset": "FontForge-2025-10-09-Windows-x64.exe",
+        "bytes": 31722882,
+        "offered": true,
+        "passes": true,
+        "release_date": "2025-10-09",
+        "sha256": "548523f08834e344bda69abb759e30c0f84a1a5ef9a5e965eb946d86a11118a3",
+        "tag": "20251009",
+        "why": ""
+      },
+      "formbricks": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "frappe-crm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "frappe-helpdesk": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "free": {
+        "asset": "FreeCAD_26.3-Windows-x86_64-installer.exe",
+        "bytes": 451798984,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-03",
+        "sha256": "c5d515f2c1266c986f0f4cb319ae6e6ace7ce83c4fd9d1fd5db3d5d41daecd0b",
+        "tag": "26.3",
+        "why": ""
+      },
+      "freefield": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "freeplane": {
+        "asset": "Freeplane-Setup-1.13.5.exe",
+        "bytes": 110605856,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-11",
+        "sha256": "d4b65a2c9ad12dcfa7ec34e7a9cca6d1a08d6f2e5e023691d726365e24644959",
+        "tag": "release-1.13.5",
+        "why": ""
+      },
+      "freetube": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "freshrss": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "friction": {
+        "asset": "friction-1.0.0-setup-win64.exe",
+        "bytes": 28407388,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-09",
+        "sha256": "73aaba5a9681d829bf6b06699b1d509902fe5f39890e4c56d681f210f70a271f",
+        "tag": "v1.0.0",
+        "why": ""
+      },
+      "frog": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "ganttproject": {
+        "asset": "ganttproject-3.4.3400.msi",
+        "bytes": 176370116,
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-17",
+        "sha256": "5e93d3fc8ac603867b197e932305bf885aec61dcc1025dee80c27f7a8ede9e69",
+        "tag": "ganttproject-3.4.3400",
+        "why": ""
+      },
+      "gatus": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "geany": {
+        "asset": "geany-2.1_setup.exe",
+        "bytes": 28220816,
+        "offered": true,
+        "passes": true,
+        "release_date": "2025-07-06",
+        "sha256": "50c7835b31bc736d0b5e5f894aa8ec08a95185873fb64d29a95727d2859107d8",
+        "tag": "2.1.0",
+        "why": ""
+      },
+      "ghidra": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ghost": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ghost-downloader-3": {
+        "asset": "Ghost-Downloader-v4.6.6-Windows-x86_64-Setup.exe",
+        "bytes": 38434584,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "2233c778887acd47fdaeaa39e4fdc613a9030579e59e8b0186c7d72f35fb9aa3",
+        "tag": "v4.6.6",
+        "why": ""
+      },
+      "gifski": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "github-desktop": {
+        "asset": "GitHubDesktopSetup-x64.msi",
+        "bytes": 288923648,
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-04",
+        "sha256": "0eff41bcee2223b921731dfccb3ab40ddfbcf3237976c40b9bc08c3081c72539",
+        "tag": "release-3.7.2",
+        "why": ""
+      },
+      "glances": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "glpi": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "gnucash": {
+        "asset": "gnucash-5.17.setup.exe",
+        "bytes": 184629453,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-09-27",
+        "sha256": "a3e8049755e536f647640762a483ebe1b6c79cc50cc81a746fa64a404e98d271",
+        "tag": "5.17",
+        "why": ""
+      },
+      "goxel": {
+        "passes": false,
+        "why": "nessun hash pubblicato per il pacchetto"
+      },
+      "gpt4all": {
+        "passes": false,
+        "why": "nessun hash pubblicato per il pacchetto"
+      },
+      "grafana": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "graphite": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "grass-gis": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "gromit": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "guacamole": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "gui-for-singbox": {
+        "asset": "GUI.for.SingBox-windows-amd64.zip",
+        "bytes": 6499416,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-10",
+        "sha256": "8af71af43e25ddfe5e4f60e264efa46e94968d84ff9fbf81e477e746e03d2a95",
+        "tag": "v1.29.0",
+        "why": ""
+      },
+      "hammerspoon": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "handbrake": {
+        "asset": "HandBrake-1.11.2-x86_64-Win_GUI.exe",
+        "bytes": 25331264,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-06-07",
+        "sha256": "6becb8e5a041941d5f2fd6fe83c66fc15b2b16190e2e79f5ad47eb4cd18df8cd",
+        "tag": "1.11.2",
+        "why": ""
+      },
+      "harbor": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "headplane": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "headscale-ui": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "healthchecks": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "hermes-agent": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "heyform": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "hidden-bar": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "home-assistant": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "hydrogen": {
+        "asset": "Hydrogen-1.2.7-win64.exe",
+        "bytes": 47198165,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-10-02",
+        "sha256": "ae3b9d31b5e65ddf127c7aabb56a6f39cc85cb714729a74ce65acfe97623220c",
+        "tag": "1.2.7",
+        "why": ""
+      },
+      "hydrus": {
+        "asset": "Hydrus.Network.697.-.Windows.-.Installer.exe",
+        "bytes": 262397760,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-25",
+        "sha256": "50b77b9bb671e069ed7f0d3855f76e7661eec39b5d8f2fce42eaad5c6b9cff0c",
+        "tag": "v697",
+        "why": ""
+      },
+      "hyperframes": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ice": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "iina": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "imageoptim": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "immich": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "infisical": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "input-remapper": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "invidious": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "invoiceplane": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "invoiceshelf": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "invoke-community": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "iterm2": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "itsycal": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "jamovi": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "jellyfin": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "jellyfin-desktop": {
+        "others": [
+          "JellyfinMediaPlayer-1.12.0-windows-x64-legacy.exe",
+          "JellyfinMediaPlayer-1.12.0-windows-x64.exe"
+        ],
+        "passes": false,
+        "why": "solo pacchetti di un altro componente"
+      },
+      "kanboard": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "kaneo": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "kap": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "karabiner-elements": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "karakeep": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "karing": {
+        "asset": "karing_1.2.26.2934_windows_x64.exe",
+        "bytes": 52032562,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-19",
+        "sha256": "420b1ce1ca55c7b4e1b5ff7041db6b367b54a5f68852ac7d5aad104b563e0252",
+        "tag": "v1.2.26.2934",
+        "why": ""
+      },
+      "keila": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "keycastr": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "keycloak": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "kimai": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "koboldcpp": {
+        "asset": "koboldcpp.exe",
+        "bytes": 660626255,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-04",
+        "sha256": "2307290b5dd7d8a2c37975344627a10af892393c8dcf9a565ebe49b3e4406847",
+        "tag": "v1.126.2",
+        "why": ""
+      },
+      "kooha": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "krayin": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "langflow": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "lazpaint": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "leantime": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "leocad": {
+        "asset": "LeoCAD-Windows-26.09.exe",
+        "bytes": 182216265,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-09-20",
+        "sha256": "700f51718a2ad46ea2072df5b4c6a83ec1b1c554cfc9cd8e8bfe9f6bb32bb0a4",
+        "tag": "v26.09",
+        "why": ""
+      },
+      "librecad": {
+        "asset": "LibreCAD-v2.2.1.6-win64-msvc.exe",
+        "bytes": 84583257,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-10-17",
+        "sha256": "0cd876d0e3fbfcdcdb85e5019080aca243908f4ad5c3b3c93a55ee9ba154f95b",
+        "tag": "v2.2.1.6",
+        "why": ""
+      },
+      "librechat": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "librenms": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "librepcb": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "libresprite": {
+        "asset": "libresprite-v1.3-windows-x86_64-installer.exe",
+        "bytes": 31260020,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-10-02",
+        "sha256": "7e03e5b1e7b08081333ca685b91cf6b0b141f7bdaf1d6fce938f7fb422de036d",
+        "tag": "v1.3",
+        "why": ""
+      },
+      "libretranslate": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "liferea": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "linearmouse": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "listmonk": {
+        "passes": false,
+        "why": "ultima release non stabile"
+      },
+      "live-captions": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "live-helper-chat": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "lmms": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "localai": {
+        "asset": "local-ai-v5.2.0-windows-amd64.exe",
+        "bytes": 224007680,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-05",
+        "sha256": "8c14e00c7b1f638313d050210eb299678c2498f50a9f7fa2a556fdce84327790",
+        "tag": "v5.2.0",
+        "why": ""
+      },
+      "loop-macos": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "losslesscut": {
+        "asset": "LosslessCut-win-x64.7z",
+        "bytes": 151717535,
+        "note": "il launcher non installa un pacchetto .7z su Windows",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-10-28",
+        "sha256": "1740c5f17b952c04cf1b1612cf32f56c68a88105c045199526c7ea9678d309b0",
+        "tag": "v3.70.2",
+        "why": ""
+      },
+      "lulu": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "maccy": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "macshot": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "macvim": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "magpie": {
+        "asset": "magpie-windows-amd64.exe",
+        "bytes": 119284736,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "412225105943584e385fac244d082ab73cfd7cd2080961acb19f74c8c5974944",
+        "tag": "v0.1.5973",
+        "why": ""
+      },
+      "mailcow-dockerized": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "malcolm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mandelbulber": {
+        "asset": "Mandelbulber2-v2.35-Setup.exe",
+        "bytes": 246426611,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-06",
+        "sha256": "e8dff8d1c8b2f6576903241d915bbc2f37f60187c79ba6f2301f9068d66f6b96",
+        "tag": "2.35",
+        "why": ""
+      },
+      "markedit": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "matomo": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mautic": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "meetingbar": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "memos": {
+        "asset": "memos_26.11.3_windows_amd64.zip",
+        "bytes": 26509110,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-28",
+        "sha256": "e888cedcaa5460f02f9c5c829ca39a7fdac38459a487360f0c0293bdd64150b1",
+        "tag": "26.11.3",
+        "why": ""
+      },
+      "mesh-lab": {
+        "asset": "MeshLab2025.07-windows_x86_64.exe",
+        "bytes": 77021784,
+        "offered": true,
+        "passes": true,
+        "release_date": "2025-07-22",
+        "sha256": "3465998cb2dbded0dd9336367bdb9d2ba9e68230c9f188e55e03c274937e70ee",
+        "tag": "MeshLab-2025.07",
+        "why": ""
+      },
+      "meshcentral": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "meshroom": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "misp": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mist": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mixpost-lite": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mixxx-dj-software": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "money-manager-ex": {
+        "asset": "mmex-1.9.4-win64.exe",
+        "bytes": 25532049,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-08-31",
+        "sha256": "95daa954201c834c6eeaff1d03aa41d50d3e7f1c5466cd79c98f28c1a5949f74",
+        "tag": "v1.9.4",
+        "why": ""
+      },
+      "monitorcontrol": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "mpv": {
+        "asset": "mpv-v0.42.0-x86_64-pc-windows-msvc.zip",
+        "bytes": 28696222,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-05",
+        "sha256": "8dd69cbab079086765fa5d873c09513b2834b85d146c1301718a757e8c0595ef",
+        "tag": "v0.42.0",
+        "why": ""
+      },
+      "mullvad-browser": {
+        "asset": "mullvad-browser-windows-x86_64-16.0.4.exe",
+        "bytes": 110131424,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "a6d47a77ee167ce3e0a594c3bd555f2832f36a33d3ba2d808e3dbb3e1cd31fc6",
+        "tag": "16.0.4",
+        "why": ""
+      },
+      "musicbrainz-picard": {
+        "asset": "picard-setup-3.0.6.exe",
+        "bytes": 64953120,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-01",
+        "sha256": "fda9c393df094fb65b8224ca668f5f437460985a9d23706ff85ba83116c285d6",
+        "tag": "release-3.0.6",
+        "why": ""
+      },
+      "natron": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "navidrome": {
+        "asset": "navidrome_0.65.0_windows_amd64_installer.msi",
+        "bytes": 133390848,
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-29",
+        "sha256": "06936edfd69ab0cf9f2d806678d1dffcdebc111fa75ba8716003f889bc8aa31a",
+        "tag": "v0.65.0",
+        "why": ""
+      },
+      "netalertx": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "netbird": {
+        "asset": "netbird_installer_0.85.0_windows_amd64.msi",
+        "bytes": 24244224,
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "c42e765c1f7531a0087a64be2238fd63274b8781dc6dc42166f2b1f3060bd1b3",
+        "tag": "v0.85.0",
+        "why": ""
+      },
+      "netbox": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "netnewswire": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "nextcloud-calendar": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "nextcloud-files": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "nginx-proxy-manager": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "nicotine": {
+        "asset": "windows-x86_64-package.zip",
+        "bytes": 39851315,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-09-16",
+        "sha256": "4924f9f60c6b1a60e9fe62f5e94a4289058c6826cc7ee33f26ca43dea8ca8608",
+        "tag": "3.3.11",
+        "why": ""
+      },
+      "nimbalyst": {
+        "asset": "Nimbalyst-Windows-x64.exe",
+        "bytes": 475510728,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "3a1a4005ea5a8008b5558feb9f04af06cf0e694b0bc14bad303511e03d449c6b",
+        "tag": "v0.85.2",
+        "why": ""
+      },
+      "node-red": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "notepadnext": {
+        "asset": "NotepadNext-v0.15-Installer.exe",
+        "bytes": 10904664,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-09-22",
+        "sha256": "e867a0809a5b99272f60e2207852165e3d7939656157784d648fec7acfef3d1e",
+        "tag": "v0.15",
+        "why": ""
+      },
+      "novnc": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ntopng": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "nuclear": {
+        "asset": "Nuclear_1.58.0_x64-setup.exe",
+        "bytes": 16343561,
+        "note": "nome di tag che il launcher non accetta",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-04",
+        "sha256": "6666369ba3f0520f8948c7e3b24f672afe9b65bedb19b402b64afbe83e5f3258",
+        "tag": "player@1.58.0",
+        "why": ""
+      },
+      "nvda": {
+        "asset": "nvda_2026.3.2.exe",
+        "bytes": 70215952,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-02",
+        "sha256": "daf2abfe6f94ba4cb842d39f1a65224a6c6954ad1cb965332d554b70169bd13e",
+        "tag": "release-2026.3.2",
+        "why": ""
+      },
+      "obs": {
+        "asset": "OBS-Studio-33.0.3-Windows-x64-Installer.exe",
+        "bytes": 193809816,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-22",
+        "sha256": "700be33c01468c2a1e43820bbcc49ba914f570f0f82250022bb680fba43b2a67",
+        "tag": "33.0.3",
+        "why": ""
+      },
+      "odysseus": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "olive": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "ollama": {
+        "asset": "OllamaSetup.exe",
+        "bytes": 2027628024,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-04",
+        "sha256": "613c3d713a2b2e40a24782a96a36748260e147c847d7be2d38a1666752db5cd2",
+        "tag": "v0.40.21",
+        "why": ""
+      },
+      "open-brush": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "open-notebook": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openboard": {
+        "asset": "OpenBoard_Installer_1.7.7.exe",
+        "bytes": 206493686,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-03-30",
+        "sha256": "0b3e703f5d2971ca2ce68bf7203428d74426d4eb7c1447c728f590b4efaafac9",
+        "tag": "v1.7.7",
+        "why": ""
+      },
+      "openclaw": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "opencode": {
+        "asset": "opencode-desktop-win-x64.exe",
+        "bytes": 277473584,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "20f979e4451d8cf7077875a6dcb88c0b73b3083636ff5ef9d3902ed97abde75d",
+        "tag": "v2.4.6",
+        "why": ""
+      },
+      "opencti": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "opengame": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "openhands-canvas": {
+        "asset": "OpenHands-Agent-Canvas-Setup-1.51.0.exe",
+        "bytes": 169264334,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "36e7fcaf6056e0693d03a947f9aaf70789e70b674fe9673eb4fd062d13501b80",
+        "tag": "v1.51.0",
+        "why": ""
+      },
+      "openinterminal": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openmaic": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openmtp": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openobserve": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openorienteering-mapper": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "openproject": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openra": {
+        "passes": false,
+        "why": "nessun hash pubblicato per il pacchetto"
+      },
+      "openrefine": {
+        "asset": "openrefine-win-with-java-installer-3.10.1.exe",
+        "bytes": 173207663,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-03-04",
+        "sha256": "c987734b79f6b5d22e6cef7e03cebfe9d2d938d7d3812e890b6974232bafa080",
+        "tag": "3.10.1",
+        "why": ""
+      },
+      "openscad": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "openscreen": {
+        "asset": "Openscreen.Setup.2.4.0-x64.exe",
+        "bytes": 179442222,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-23",
+        "sha256": "0dd637c78b9d29bfe124ef9bad9adb9f87bf44bc2a65ddac2fc3df3b33c73562",
+        "tag": "v2.4.0",
+        "why": ""
+      },
+      "opensearch-dashboards": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openshot-video-editor": {
+        "asset": "OpenShot-v4.3.0-x86_64.exe",
+        "bytes": 249794472,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "c46c422db99de8332f05530746f9986e4776f5a08c979c1738cfa232e765c6e7",
+        "tag": "v4.3.0",
+        "why": ""
+      },
+      "opensnitch": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "opentabletdriver": {
+        "asset": "OpenTabletDriver-0.6.8.1_win-x64.zip",
+        "bytes": 10990830,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-10-29",
+        "sha256": "a41d719621cc05f5987c251a5d35099a5d751f1ba2f454652b1aa2b87376f8bd",
+        "tag": "v0.6.8.1",
+        "why": ""
+      },
+      "opentoonz": {
+        "asset": "OpenToonzSetup.exe",
+        "bytes": 59788942,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-06-19",
+        "sha256": "bd678a03d2725522346bf5a055a7bc44ded6537957efb0026bfd875d3ac061d0",
+        "tag": "v1.8.0",
+        "why": ""
+      },
+      "openttd": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "openutau": {
+        "asset": "OpenUtau-win-x64.exe",
+        "bytes": 171891718,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-10-20",
+        "sha256": "bac4f7dd5857b8bc722e85909f539d9230d2d1d1bb749a6ac776008cc44cc616",
+        "tag": "0.1.576",
+        "why": ""
+      },
+      "openvpn-gui": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "openwhispr": {
+        "asset": "OpenWhispr-Setup-1.12.5.exe",
+        "bytes": 281872280,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "6867dd707d24d960be383db2487166bfdfada5e6893c8555b635517f84bc8a89",
+        "tag": "v1.12.5",
+        "why": ""
+      },
+      "opnform": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "opnsense": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "orca-slicer": {
+        "asset": "OrcaSlicer_Windows_Installer_V2.5.3_x64.exe",
+        "bytes": 159387376,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-28",
+        "sha256": "ea19b629da6b115e71ad2c0fc100dfe8ae3839207dadb596834cd9daa945be8b",
+        "tag": "v2.5.3",
+        "why": ""
+      },
+      "osaurus": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "outline-vpn": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "pangolin": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "paperless-ngx": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "parabolic": {
+        "asset": "NickvisionParabolicSetup.exe",
+        "bytes": 234814697,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-05-24",
+        "sha256": "6e87c1e811ad9b6dcb72dfe7acb4f8487312f9064695f3da031d358c11055225",
+        "tag": "2026.5.0",
+        "why": ""
+      },
+      "passbolt-community": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "penpot": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pensieve": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "photodemon": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pi-hole": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pika-color": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pinta": {
+        "asset": "Pinta-x86_64.exe",
+        "bytes": 60723896,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-04-02",
+        "sha256": "6c5c9252716a0a6860a25b3184a171045e8d4fca7b15ff3beb635bbe48bb16f6",
+        "tag": "3.1.2",
+        "why": ""
+      },
+      "plakar-community": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "plane": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "plausible-ce": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "playcover": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "pock": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "pocket-id": {
+        "asset": "pocket-id_windows_amd64.exe",
+        "bytes": 81219584,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-15",
+        "sha256": "714e2d66cd483b2c643784b3a3c2dfee2d26bfdb8fd8bbc75b1d61d4e29a43e1",
+        "tag": "v2.19.3",
+        "why": ""
+      },
+      "portainer-ce": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "portmaster": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "postiz": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "powertoys": {
+        "asset": "PowerToysSetup-0.102.3290.0-x64.exe",
+        "bytes": 304273568,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-01",
+        "sha256": "7ec1e8a10b32f663cb665eee0ecacebefad06e45ec332ad77846e67dd298ac28",
+        "tag": "v0.102.3290",
+        "why": ""
+      },
+      "prestashop": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "prusaslicer": {
+        "asset": "PrusaSlicer-2.9.7-setup.exe",
+        "bytes": 96710992,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-02",
+        "sha256": "7862babe08627be87120356dc9f443c094652c1f151a78ff234b0e461c46805e",
+        "tag": "version_2.9.7",
+        "why": ""
+      },
+      "qbittorrent": {
+        "asset": "qbittorrent_5.3.1_x64_setup.exe",
+        "bytes": 50567475,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-24",
+        "sha256": "836d0f415fdf195cb861a3bc88ac603d2bf4480f78a334d512ad0e458e7c8db5",
+        "tag": "release-5.3.1",
+        "why": ""
+      },
+      "qgis": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "qtractor": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "quickrecorder": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "qview": {
+        "asset": "qView-7.1-win64.exe",
+        "bytes": 25045655,
+        "offered": true,
+        "passes": true,
+        "release_date": "2025-07-26",
+        "sha256": "081a2adfe9ea9858075099a927a9bc97e3423d2a4aa6d371fae89e9cd113aec7",
+        "tag": "7.1",
+        "why": ""
+      },
+      "ragflow": {
+        "others": [
+          "ragflow-cli-v1.1.0-windows-amd64.exe"
+        ],
+        "passes": false,
+        "why": "solo pacchetti di un altro componente"
+      },
+      "raspberry-pi-imager": {
+        "asset": "imager-v2.0.12.exe",
+        "bytes": 22315568,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-10-08",
+        "sha256": "98bff90afe23339d0768915f6f68d35ac254740ec1eac2082ebeaa9ba41bc8e3",
+        "tag": "v2.0.12",
+        "why": ""
+      },
+      "rawtherapee": {
+        "asset": "RawTherapee_5.13_win64_x86_64_release.exe",
+        "bytes": 47304123,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-07-26",
+        "sha256": "d27df7ebde717c5efa114338a4b1cf1c426a439e5a1a92e142e87868cbe45383",
+        "tag": "5.13",
+        "why": ""
+      },
+      "recordly": {
+        "asset": "Recordly-windows-x64.exe",
+        "bytes": 185307721,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-09-08",
+        "sha256": "08f20bafb0d6cf82399b6e4d8d12f58cbf1821a1d93abdd1e944bb9727b66b20",
+        "tag": "v1.4.0",
+        "why": ""
+      },
+      "rectangle": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "rescuezilla": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "restic-browser": {
+        "asset": "Restic-Browser-v0.3.3-windows.zip",
+        "bytes": 4137452,
+        "offered": true,
+        "passes": true,
+        "release_date": "2025-10-14",
+        "sha256": "1a5315992e58cef937278482ed9363c95d72154c908ed53f0fc94b50635989ef",
+        "tag": "v0.3.3",
+        "why": ""
+      },
+      "rizzo-flow": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "rizzo-pii": {
+        "asset": "Rizzo-PII-2.2.0-Windows-Setup.exe",
+        "bytes": 161012078,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-16",
+        "sha256": "f8459401fcf2a32007e0b934b41b6897776fcd0ab627c3cc13b536f4bd4c0f8a",
+        "tag": "v2.2.0",
+        "why": ""
+      },
+      "rnote": {
+        "asset": "rnote-win-installer-0.14.2-x86_64.exe",
+        "bytes": 75917508,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-05-01",
+        "sha256": "fc91a686a7cd1f85040b0d7b06343386bbda0101bcf6bec15a22bc8c31fd26cd",
+        "tag": "v0.14.2",
+        "why": ""
+      },
+      "rssguard": {
+        "asset": "rssguard-5.3.0-text-qt5-win7.exe",
+        "bytes": 26473240,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-12",
+        "sha256": "e1882d7fc2d253aa3320f19a17a0f5d9d666a6843a25a21a6c5eb34bf2b816b5",
+        "tag": "5.3.0",
+        "why": ""
+      },
+      "ruffle": {
+        "asset": "ruffle-0.8.0-windows-x86_64.zip",
+        "bytes": 21818922,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-19",
+        "sha256": "7833834077b76700dd69e01c0dbd8e7fce735235da555a59f9e83f27793bcf82",
+        "tag": "v0.8.0",
+        "why": ""
+      },
+      "saber": {
+        "asset": "SaberInstaller_v1.38.0.exe",
+        "bytes": 41408421,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-21",
+        "sha256": "d15000d040f585c967821deaea4701879923edae191bd0a9a8e6a18ed753492a",
+        "tag": "v1.38.0",
+        "why": ""
+      },
+      "saleor": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "scummvm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sdnext": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "seamly": {
+        "asset": "Seamly2D-windows.zip",
+        "bytes": 81395892,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-07",
+        "sha256": "b81c72c026ef8386d66dfac9864ceb7973f5a4c54dd4f5323f614c0347fa10c5",
+        "tag": "v2026.12.7.131",
+        "why": ""
+      },
+      "searxng": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "sendportal": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sftpgo": {
+        "asset": "sftpgo_v2.8.0_windows_x86_64.exe",
+        "bytes": 19107332,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "f4341290d8f4336532d97283a61e3828e4fa51de01f4fdd4c57f18951a86e2c8",
+        "tag": "v2.8.0",
+        "why": ""
+      },
+      "sharex": {
+        "asset": "ShareX-22.5.0-setup-x64.exe",
+        "bytes": 168213936,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-26",
+        "sha256": "0ac699fde6d29c53ec135864509a7b802fa2e9004484f34165095e5a744d4c0f",
+        "tag": "v22.5.0",
+        "why": ""
+      },
+      "shlink": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "shutter-encoder": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "signal-desktop": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sillytavern": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "silverbullet": {
+        "asset": "silverbullet-server-windows-x86_64.zip",
+        "bytes": 27954405,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-26",
+        "sha256": "d34ffbfcc9e11e53ca559491b3fa44de8604420911c5342f0804a0aa051ff458",
+        "tag": "3.0.1",
+        "why": ""
+      },
+      "simplelogin": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "simplewall": {
+        "asset": "simplewall-3.8.7-setup.exe",
+        "bytes": 1198999,
+        "offered": true,
+        "passes": true,
+        "release_date": "2025-08-08",
+        "sha256": "1864b3e2830c5ffadefb01a25d0aedba36a9acbdb8f257a722718b0b1d1aa144",
+        "tag": "v.3.8.7",
+        "why": ""
+      },
+      "sioyek": {
+        "passes": false,
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
+      },
+      "siyuan": {
+        "asset": "siyuan-3.8.12-win.exe",
+        "bytes": 243737040,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-24",
+        "sha256": "1cc059f6543cb5ea52b84545fe01736b60408a647c8d0c440b6a1997bc5e598a",
+        "tag": "v3.8.12",
+        "why": ""
+      },
+      "sketchybar": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sloth": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sniffnet": {
+        "asset": "Sniffnet_Windows_x64.msi",
+        "bytes": 18268160,
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-16",
+        "sha256": "37da7e813f75a9881a3a7133d60b7e634ac0c97edf7df66e9fc94022ad4f2f00",
+        "tag": "v1.6.0",
+        "why": ""
+      },
+      "softether-vpn-client": {
+        "others": [
+          "softether-vpnclient-v4.41-9787-rtm-2023.03.14-windows-x86_x64-intel.exe",
+          "softether-vpnserver_vpnbridge-v4.41-9787-rtm-2023.03.14-windows-x86_x64-intel.exe"
+        ],
+        "passes": false,
+        "why": "solo pacchetti di un altro componente"
+      },
+      "solvespace": {
+        "asset": "solvespace_x64.exe",
+        "bytes": 9545216,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-10-21",
+        "sha256": "b41fbc1d68ee289ae5ba6f064890ac9becca67bb42a1360aa2d6cda9d82befad",
+        "tag": "v3.3",
+        "why": ""
+      },
+      "sonobus": {
+        "passes": false,
+        "why": "nessun hash pubblicato per il pacchetto"
+      },
+      "speech-note": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "stats": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "stellarium": {
+        "asset": "stellarium-26.3-qt5-win64.exe",
+        "bytes": 501891176,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-09-28",
+        "sha256": "0373a4abeb768b1dcc684ab29700829503cde29b174029848e60f863703a1930",
+        "tag": "v26.3",
+        "why": ""
+      },
+      "strawberry-music-player": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "subtitle-edit": {
+        "asset": "SubtitleEdit-Windows-x64-Setup.exe",
+        "bytes": 61690303,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-06",
+        "sha256": "d7f83a1b618bb881e2f3b5b5ab7e8638b9b98007b2b5e40099bfcb7bb607fa8f",
+        "tag": "v5.4.0",
+        "why": ""
+      },
+      "suitecrm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sumatrapdf": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "sunshine": {
+        "asset": "Sunshine-Windows-AMD64-installer.msi",
+        "bytes": 33710080,
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-09-15",
+        "sha256": "1d7fed8beecd5889dc7ff14cf9f42d6d38f37c3066c13c6c2a5f4e91847e0ccf",
+        "tag": "v2026.914.233613",
+        "why": ""
+      },
+      "surge-xt": {
+        "passes": false,
+        "why": "ultima release non stabile"
+      },
+      "swarmui": {
+        "passes": false,
+        "why": "ultima release non stabile"
+      },
+      "swiftbar": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "syncthing": {
+        "asset": "syncthing-windows-amd64-v2.2.0.zip",
+        "bytes": 14614412,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "b1d231de3656f3f0160f0cac88c6652da8e568827971a7b418b2c07de3184315",
+        "tag": "v2.2.0",
+        "why": ""
+      },
+      "syncthing-macos": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "synfig-studio": {
+        "asset": "SynfigStudio-1.5.5-2026.03.15-win64-79bf7.exe",
+        "bytes": 111472745,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-03-16",
+        "sha256": "065793c39c42ac9b45ed51060b3ecb2e386c413a669ff08aaf2bfc566dbc38bf",
+        "tag": "v1.5.5",
+        "why": ""
+      },
+      "system-informer": {
+        "asset": "systeminformer-4.0.26241.138-release-setup.exe",
+        "bytes": 30354960,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-08-29",
+        "sha256": "ceb46bc42cd9993a3a8e9e7002d1f1715e3d2a077d5226d72612e2b8578e51eb",
+        "tag": "v4.0.26241.138",
+        "why": ""
+      },
+      "t3code": {
+        "asset": "T3-Code-0.1.15-x64.exe",
+        "bytes": 394290616,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "810c89eda2f6de55630d0b408b3b80037a04af2be78f3b37ed0a61ed86dc16ed",
+        "tag": "v0.1.15",
+        "why": ""
+      },
+      "tailscale-linux": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "taskexplorer": {
+        "asset": "TaskExplorer-v2.1.1.exe",
+        "bytes": 18707960,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-05",
+        "sha256": "01c5fafaa6cbc677bf31090fdfc19aa6ed0720c8c4748098f34fd49315847b9c",
+        "tag": "v2.1.1",
+        "why": ""
+      },
+      "technitium-dns-server": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "text-grab": {
+        "asset": "Text-Grab.exe",
+        "bytes": 144912992,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-06",
+        "sha256": "c11fb6d6623e739fb7ef10f16b1492cb5b4891e4ff61a433f3621edff02c3f48",
+        "tag": "v4.17.1",
+        "why": ""
+      },
+      "textgen": {
+        "asset": "textgen-portable-4.9-windows-cpu.zip",
+        "bytes": 334937733,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-05-20",
+        "sha256": "736da6403d4d54f6ee4836b1789c6c2e35f7ceef840d341c921643f262f3dcdc",
+        "tag": "v4.9",
+        "why": ""
+      },
+      "tigervnc": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "timeshift": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "timesketch": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "trayscale": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "trilium": {
+        "asset": "TriliumNotes-v0.108.0-windows-x64.exe",
+        "bytes": 224531104,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-29",
+        "sha256": "8e1ee029ca97b5f9ed411429282a54eae8e4fe496201e9222ebc954264186979",
+        "tag": "v0.108.0",
+        "why": ""
+      },
+      "tunnelblick": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "twenty": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "ultimaker-cura": {
+        "asset": "UltiMaker-Cura-5.14.1-win64-X64.msi",
+        "bytes": 193929216,
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "499fd8d5fafcbc20745cdc40202422e2a429093d4eeede49f7f1816ffa1437ce",
+        "tag": "5.14.1",
+        "why": ""
+      },
+      "ultravnc": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "umami": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "umi-ocr": {
+        "others": [
+          "Umi-OCR_Paddle_v2.1.5.7z.exe",
+          "Umi-OCR_Rapid_v2.1.5.7z.exe"
+        ],
+        "passes": false,
+        "why": "solo pacchetti di un altro componente"
+      },
+      "ungoogled-chromium": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "upscayl": {
+        "passes": false,
+        "why": "nessun hash pubblicato per il pacchetto"
+      },
+      "uptime": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "utm": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "v2raya": {
+        "asset": "v2raya_windows_x64_2.5.17.exe",
+        "bytes": 29217280,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-03",
+        "sha256": "8948adc7a9ac7fdc6b798f5a183b518b5a204acddade86ff6c556ed5d311a0c6",
+        "tag": "v2.5.17",
+        "why": ""
+      },
+      "vaultwarden": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "velociraptor": {
+        "asset": "velociraptor-v0.77.4-windows-amd64.msi",
+        "bytes": 29097984,
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-23",
+        "sha256": "c8d5705157a752c9b9ed8bf08769a30030e30766b998cedb7436a2be2b5bf76f",
+        "tag": "v0.77.4",
+        "why": ""
+      },
+      "vibe-kanban": {
+        "asset": "windows-x64-vibe-kanban.zip",
+        "bytes": 50880523,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-05",
+        "sha256": "c6354a20e4f09b9b1d39fdf5028092d226bad18f67fbb281954ed7c6e7fcc974",
+        "tag": "v0.1.48.1796459290",
+        "why": ""
+      },
+      "video-downloader": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "videolingo": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "videox-fun": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "vikunja": {
+        "asset": "Vikunja.Desktop-v2.8.0.msi",
+        "bytes": 129032192,
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "offered": false,
+        "passes": true,
+        "release_date": "2026-11-05",
+        "sha256": "799544a17624f130eb8892405ad4dbd7c49fe60a01826367a867e3798c968ca6",
+        "tag": "v2.8.0",
+        "why": ""
+      },
+      "virt-manager": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "virtualbuddy": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "voice-studio": {
+        "asset": "VoiceStudio-0.5.10-win-x64.exe",
+        "bytes": 159508655,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "8d4233e91e7b96f301ceee94bb004ed87a54fe99aa4e41fadcab056de77399a7",
+        "tag": "v0.5.10",
+        "why": ""
+      },
+      "vokoscreenng": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "vorssaint": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "vorta": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "warehouse": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "wazuh": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "webodm": {
+        "asset": "WebODM_Setup.exe",
+        "bytes": 481939408,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-02",
+        "sha256": "0767d49cfd5456cb9bb8ee6f2bfe17fc9d9cae2ce3c7ecacf5a2eadd420b549c",
+        "tag": "v4.1.1",
+        "why": ""
+      },
+      "wekan": {
+        "asset": "WeKan-13.50-win64.exe",
+        "bytes": 242221192,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-08",
+        "sha256": "908dbb34714842c262e9241a69393e8dc66381dea7fc9c412730e2632379b1b6",
+        "tag": "v13.50",
+        "why": ""
+      },
+      "weknora": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wg-easy": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wg-portal": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wgdashboard": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "whisper-webui": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wiki-js": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wireguard-windows": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "woocommerce": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wwdc": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "wxmaxima": {
+        "passes": false,
+        "why": "stelle non oltre 1000"
+      },
+      "xbar": {
+        "passes": false,
+        "why": "ultima release non stabile"
+      },
+      "xournal": {
+        "asset": "xournalpp-1.3.8-windows-setup-AMD64.exe",
+        "bytes": 96924916,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-09-26",
+        "sha256": "0524a354a2c2c680e9c4b3817a3fc9284b1e60760bac1a74c562701a4e355637",
+        "tag": "v1.3.8",
+        "why": ""
+      },
+      "yourls": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "zabbix": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "zammad": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "zed": {
+        "asset": "Zed-x86_64.exe",
+        "bytes": 67076272,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-02",
+        "sha256": "03292dedf0ab8be2e83d5bac0b19a2f17efef2c6df025ec2b741d0cb166aa473",
+        "tag": "v1.31.0",
+        "why": ""
+      },
+      "zen": {
+        "asset": "zen.installer.exe",
+        "bytes": 119897824,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-12-05",
+        "sha256": "ac226b7cf93a8bd4fe428b478a30ef3bdf0885c441fe70f46a3641d3e490476a",
+        "tag": "1.25.1b",
+        "why": ""
+      },
+      "zim": {
+        "passes": false,
+        "why": "nessuna release"
+      },
+      "zitadel": {
+        "passes": false,
+        "why": "nessun pacchetto per questo sistema e chip"
+      },
+      "zoraxy": {
+        "asset": "zoraxy_windows_amd64.exe",
+        "bytes": 103330816,
+        "offered": true,
+        "passes": true,
+        "release_date": "2026-11-13",
+        "sha256": "38eb6ec4c4bfa046de07e19874dbd39503b72431048aab9b83974b3ec123f34d",
+        "tag": "v3.3.5",
+        "why": ""
+      },
+      "zotero": {
+        "passes": false,
+        "why": "nessuna release"
+      }
+    }
+  }
+}

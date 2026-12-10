@@ -1,0 +1,10 @@
+--- 1 the real build, the line the host expects
+BUILT-FROM commit=dee6979f65684bcf2d94bde91726079baed19109 launcher-binary-sha256=529a4ddf5e078cfe60a17cd90adc166f3868ab1276272e3034822436e2cc74b5
+--- 2 the host expects another commit
+REFUSED: BUILT_FROM_MISMATCH the record says [commit=dee6979f65684bcf2d94bde91726079baed19109 launcher-binary-sha256=529a4ddf5e078cfe60a17cd90adc166f3868ab1276272e3034822436e2cc74b5], the host expects [commit=0000000000000000000000000000000000000000 launcher-binary-sha256=529a4ddf5e078cfe60a17cd90adc166f3868ab1276272e3034822436e2cc74b5]
+--- 3 a binary that is not the one built (one byte added), record copied
+REFUSED: BUILT_FROM_MISMATCH C:\sq\w2\verify22.exe hashes to 4a6bf0c71e6377b6dce8c2eae66db20886b95bb4f9cda264b50f2a15fe0166a8, not what the record says [commit=dee6979f65684bcf2d94bde91726079baed19109 launcher-binary-sha256=529a4ddf5e078cfe60a17cd90adc166f3868ab1276272e3034822436e2cc74b5]
+--- 4 no record
+REFUSED: BUILT_FROM_MISSING no record of how C:\sq\w2\verify23.exe was built
+
+(Prova nel guest della build 21, fatta con strumenti/build.sh sul commit dee6979f: la riga e' quella di built-from-21.txt; i casi 2, 3 e 4 sono i rifiuti: commit atteso diverso, binario con un byte in piu', record mancante.)

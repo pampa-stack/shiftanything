@@ -1,0 +1,4 @@
+Verifica Ed25519 indipendente (openssl pkeyutl -rawin, BLAKE2b-512 del file) con la chiave pubblica vecchia 2507AFA05790C9FB:
+ShiftAnything-0.26.0-macos-arm64.app.tar.gz key=2507AFA05790C9FB signature=true global=true trusted_comment=version:0.26.0
+ShiftAnything-0.26.0-linux-amd64.deb key=2507AFA05790C9FB signature=true global=true trusted_comment=version:0.26.0
+ShiftAnything-0.26.0-windows-x64-setup.exe key=2507AFA05790C9FB signature=true global=true trusted_comment=version:0.26.0

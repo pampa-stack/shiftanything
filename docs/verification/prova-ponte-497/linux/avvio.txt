@@ -1,0 +1,6 @@
+-- prova del rifiuto sull host (ax42):
+RIFIUTO: non sono nel contenitore di prova shift-ponte-497
+rc=3
+-- nel contenitore:
+ora: 2026-12-09T16:40:02Z
+6593 /usr/bin/shiftanything

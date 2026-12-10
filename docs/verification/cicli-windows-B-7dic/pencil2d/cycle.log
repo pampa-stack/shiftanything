@@ -1,0 +1,90 @@
+### pencil_probe
+FILE v0.7.1 BYTES=72212368 SHA256=0e4177b05c4139fd8bae432c6baae146e41cd241090c6599f44bc56f78082c60
+EXE v0.7.1 FileVersion=v0.7.1 ProductVersion=v0.7.1
+FILE v0.7.2 BYTES=72220430 SHA256=c8d3044a0ab42b39cb2ac29c84d7d83a511dfe71d96d89a45b9c3dd82910be7c
+EXE v0.7.2 FileVersion=v0.7.2 ProductVersion=v0.7.2
+
+### pencil_a
+### detect
+BEFORE none
+EXIT=0
+### install v0.7.1
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\pencil2d-v0.7.1.json
+OFFICIAL https://github.com/pencil2d/pencil/releases/download/v0.7.1/pencil2d-win64-v0.7.1.zip bytes=72212368 sha256=0e4177b05c4139fd8bae432c6baae146e41cd241090c6599f44bc56f78082c60
+PINNED v0.7.1 from GitHub
+AFTER version=0.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\pencil2d\pencil2d.exe package=
+VERIFIED pencil2d-win64-v0.7.1.zip v0.7.1 bytes=72212368 sha256=0e4177b05c4139fd8bae432c6baae146e41cd241090c6599f44bc56f78082c60
+PASS install 17.7s: Pencil2D installed: 0.7.1
+EXIT=0
+MARKER_SHA256_BEFORE 72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+### launch
+BEFORE version=0.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\pencil2d\pencil2d.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name       Id MainWindowTitle            FileVersion Path
+----       -- ---------------            ----------- ----
+pencil2d 5780 Pencil2D v0.7.1 - Pencil2D v0.7.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\pencil2d\pencil2d.exe
+
+
+
+### window
+WINDOW 223 45 1056 775 Pencil2D v0.7.1 - Pencil2D
+
+### pencil_move
+### window
+WINDOW 107 0 1093 727 Pencil2D v0.7.1 - Pencil2D
+
+### pencil_b
+### close
+
+Name       Id MainWindowTitle            FileVersion Path
+----       -- ---------------            ----------- ----
+pencil2d 5780 Pencil2D v0.7.1 - Pencil2D v0.7.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\pencil2d\pencil2d.exe
+
+
+
+CLOSED 1
+### update v0.7.2
+BEFORE version=0.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\pencil2d\pencil2d.exe package=
+RELEASE_JSON C:\sq\w103\releases\pencil2d-v0.7.2.json
+OFFICIAL https://github.com/pencil2d/pencil/releases/download/v0.7.2/pencil2d-win64-v0.7.2.zip bytes=72220430 sha256=c8d3044a0ab42b39cb2ac29c84d7d83a511dfe71d96d89a45b9c3dd82910be7c
+AFTER version=0.7.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\pencil2d\pencil2d.exe package=
+VERIFIED pencil2d-win64-v0.7.2.zip v0.7.2 bytes=72220430 sha256=c8d3044a0ab42b39cb2ac29c84d7d83a511dfe71d96d89a45b9c3dd82910be7c
+PASS update 4.5s: Pencil2D updated to 0.7.2
+EXIT=0
+### launch
+BEFORE version=0.7.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\pencil2d\pencil2d.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name       Id MainWindowTitle            FileVersion Path
+----       -- ---------------            ----------- ----
+pencil2d 8676 Pencil2D v0.7.2 - Pencil2D v0.7.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\pencil2d\pencil2d.exe
+
+
+
+### window
+WINDOW 107 0 1093 727 Pencil2D v0.7.2 - Pencil2D
+
+### pencil_c
+### close
+
+Name       Id MainWindowTitle            FileVersion Path
+----       -- ---------------            ----------- ----
+pencil2d 8676 Pencil2D v0.7.2 - Pencil2D v0.7.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\pencil2d\pencil2d.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=0.7.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\pencil2d\pencil2d.exe package=
+AFTER none
+PASS uninstall 0.3s: Pencil2D was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\pencil2d.txt
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\pencil2d\pencil2d.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_SHA256_AFTER 72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370

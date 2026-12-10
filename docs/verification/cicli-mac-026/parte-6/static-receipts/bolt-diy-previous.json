@@ -1,0 +1,50 @@
+{
+  "id": "bolt-diy-previous",
+  "url": "https://github.com/stackblitz-labs/bolt.diy/releases/download/v1.0.2/Bolt.Local-1.0.0-arm64.dmg",
+  "filename": "Bolt.Local-1.0.0-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:01:37+0100",
+  "checks": {
+    "bundles": [
+      "Bolt Local.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Bolt Local.app",
+        "identity": {
+          "CFBundleIdentifier": "com.stackblitz.bolt.diy",
+          "CFBundleShortVersionString": "1.0.0",
+          "CFBundleVersion": "1.0.0",
+          "CFBundleExecutable": "Bolt Local"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=Electron",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/content-0/Bolt Local.app: code has no resources but signature indicates they must be present\n"
+      }
+    ]
+  },
+  "bytes": 291238691,
+  "sha256": "862a412a7b1cb95bd7bb9a67cc55a04894ae33b8aa9da57e4b8e2bff5ee99403",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 291238691,
+    "sha256": "862a412a7b1cb95bd7bb9a67cc55a04894ae33b8aa9da57e4b8e2bff5ee99403"
+  },
+  "app_id": "bolt-diy",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "1.0.2",
+    "tag": "v1.0.2",
+    "name": "Bolt.Local-1.0.0-arm64.dmg",
+    "url": "https://github.com/stackblitz-labs/bolt.diy/releases/download/v1.0.2/Bolt.Local-1.0.0-arm64.dmg",
+    "bytes": 291238691,
+    "sha256": "862a412a7b1cb95bd7bb9a67cc55a04894ae33b8aa9da57e4b8e2bff5ee99403",
+    "source": "https://github.com/stackblitz-labs/bolt.diy/releases/tag/v1.0.2",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-15T18:16:31Z"
+  }
+}

@@ -22,6 +22,7 @@ pub mod hosted_catalog;
 pub mod http;
 pub mod install;
 pub mod login;
+pub mod mac_consent;
 pub mod manifest;
 #[cfg(any(windows, test))]
 mod msi_context;
@@ -42,16 +43,20 @@ pub mod notices;
 pub mod packages;
 pub mod paths;
 pub mod pins;
-#[cfg(windows)]
+#[cfg(any(windows, test))]
 pub mod portable;
 pub mod process;
 pub mod proxy;
 pub mod queue;
 pub mod screenshots;
 pub mod self_update;
+#[cfg(any(windows, test))]
+mod setup_exe;
 pub mod shift_catalog;
 pub mod single_instance;
 pub mod source;
+#[cfg(any(windows, test))]
+pub mod windows_generic;
 
 pub use backend::NativeBackend;
 

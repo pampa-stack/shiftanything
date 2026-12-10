@@ -14,6 +14,9 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import isola_git  # noqa: E402,F401  (git isolato dalla configurazione dell'utente, #144)
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import catalogo_remoto  # noqa: E402
+
 SCRIPT = Path(__file__).resolve().parents[2] / "packaging" / "release-notes.py"
 TAURI = "apps/shiftanything-tauri-proof"
 
@@ -25,21 +28,47 @@ def load_script():
     return module
 
 
-def commit(root, version, windows):
+def edition_of(cards, verified, stale=False, auto=None):
+    """The catalog edition the release script wants (#344): the one `catalogo_remoto.py release` writes for these lists, or an older one."""
+    base = {"sequence": 1, "date": "2026-12-01"}
+    base["content_sha256"] = catalogo_remoto.content_digest({} if stale else verified)
+    base["file_sha256"] = __import__("hashlib").sha256(catalogo_remoto.render(base, {} if stale else verified)).hexdigest()
+    views = [catalogo_remoto.card_view(card) for card in cards]
+    base["v2"] = {"sequence": 2026120101, "date": "2026-12-01", "content_sha256": catalogo_remoto.content_digest_v2({} if stale else verified, views, auto or {})}
+    return base
+
+
+def commit(root, version, windows, stale_edition=False, proven=None, auto=None, consent=None):
+    """`proven`: sistema → {id: versione provata} al posto di quella uguale alla scheda (v1.0) per ogni app verificata (#385);
+    `False` lascia `verified-versions.json` fuori dal commit."""
     ids = [f"app-{n}" for n in range(30)]
+    cards = [{"id": app, "release": {"version": "v1.0"}} for app in ids]
+    verified = {
+        "macos": {"arm64": ids[:2]},
+        "linux": {"x64": ids[:2]},
+        "windows": {"x64": ids[:windows]},
+    }
+    versions = {s: {a: {i: "1.0" for i in listed} for a, listed in archs.items()} for s, archs in verified.items()}
+    for system, rows in (proven or {}).items():
+        versions[system]["arm64" if system == "macos" else "x64"].update(rows)
     files = {
-        "crates/core/curated.json": [{"id": app} for app in ids],
-        f"{TAURI}/verified-platforms.json": {
-            "macos": {"arm64": ids[:2]},
-            "linux": {"x64": ids[:2]},
-            "windows": {"x64": ids[:windows]},
-        },
+        "crates/core/curated.json": cards,
+        f"{TAURI}/verified-platforms.json": verified,
+        f"{TAURI}/catalog-edition.json": edition_of(cards, verified, stale_edition, auto),
         f"{TAURI}/tauri.conf.json": {"version": version},
     }
+    if proven is not False:
+        files[f"{TAURI}/verified-versions.json"] = versions
+    if auto is not None:
+        files[f"{TAURI}/auto-checked-platforms.json"] = auto
     for name, data in files.items():
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data), encoding="utf-8")
+    if consent is not None:
+        path = root / "crates/core/src/mac_consent.rs"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(consent, encoding="utf-8")
     git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
     subprocess.run([*git, "add", "-A"], check=True)
     subprocess.run([*git, "commit", "-qm", version], check=True)
@@ -62,7 +91,117 @@ class ReleaseNotesTests(unittest.TestCase):
                     notes.main()
                 except SystemExit as exit_:
                     self.fail(f"release-notes.py stopped: exit {exit_.code}")
-        self.assertIn(f"**Windows x64** — {2 + notes.MIN_NEW_VERIFICATIONS} app", out.getvalue())
+        self.assertIn(f"Windows {2 + notes.MIN_NEW_VERIFICATIONS}.", out.getvalue())
+
+    def test_an_app_verified_once_stays_counted_and_the_proven_version_is_only_information(self):
+        # #387: every listed app is counted, whatever version it was tested on; the notes do not say how many were tested on the current one.
+        notes = load_script()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            ref = commit(root, "0.1.0", windows=5, proven={"macos": {"app-1": "v0.9"}, "linux": {"app-1": "sconosciuta"}, "windows": {"app-2": "v0.9", "app-3": "sconosciuta", "app-4": "v1.0"}})
+            code, out, err = self.run_notes(notes, root, ref)
+        self.assertEqual(code, 0, err)
+        self.assertIn("Si installano con un clic: Mac 2, Linux 2, Windows 5.", out)
+        # The version an app was tested on is internal data: the notes carry no quality label and no "tested on" line.
+        for dropped in ("precedente", "non nota", "non ancora provata", "Di cui", "verificat", "Verificat", "Installabil"):
+            self.assertNotIn(dropped, out)
+
+    def test_the_notes_count_the_apps_with_the_install_key_as_controllo_automatico_does(self):
+        # One number, one source: the notes and `controllo_automatico.py counts` say the same for the release commit. A fresh
+        # automatic check adds an app; a stale one, or a kind the launcher does not install, adds none.
+        notes = load_script()
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        import controllo_automatico
+
+        today = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).date()
+        def entry(app_id, checked):
+            sample = controllo_automatico.in_sample(app_id) or "AppImage" in controllo_automatico.FIRST_TIME_KINDS
+            return {"asset": "a.AppImage", "date": checked, "kind": "AppImage", "sha256": "0" * 64, "size": 1, "tag": "v1.0",
+                    "sample": sample, "source": "digest"}
+        auto = {"linux": {"x64": {"app-20": entry("app-20", today.isoformat()), "app-21": entry("app-21", "2020-01-01")}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            # A consent recipe of the launcher lights the key on the Mac too, with no verification or automatic check (#474).
+            ref = commit(root, "0.1.0", windows=2, auto=auto, consent='    ..dmg(\n        "app-25",\n')
+            code, out, err = self.run_notes(notes, root, ref)
+            verified = json.loads((root / TAURI / "verified-platforms.json").read_text(encoding="utf-8"))
+            consent = controllo_automatico.consent_ids(root / "crates/core/src/mac_consent.rs")
+        self.assertEqual(code, 0, err)
+        rows = controllo_automatico.counts(verified, auto, consent=consent)
+        line = next(row for row in out.splitlines() if row.startswith("Si installano con un clic:"))
+        said = dict(part.rsplit(" ", 1) for part in line.removeprefix("Si installano con un clic: ").rstrip(".").split(", "))
+        self.assertEqual({label: int(count) for label, count in said.items()},
+                         {"Mac": rows["macos/arm64"]["dopo"], "Linux": rows["linux/x64"]["dopo"], "Windows": rows["windows/x64"]["dopo"]})
+        self.assertGreater(int(said["Linux"]), len(verified["linux"]["x64"]), "a fresh automatic check adds an app")
+        self.assertGreater(int(said["Mac"]), len(verified["macos"]["arm64"]), "a consent recipe adds an app")
+
+    def test_a_release_without_the_proven_versions_or_with_other_apps_than_the_list_is_stopped(self):
+        notes = load_script()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            without = commit(root, "0.1.0", windows=2, proven=False)
+            code, out, err = self.run_notes(notes, root, without)
+            self.assertEqual(code, 2)
+            self.assertEqual(out, "")
+            self.assertIn("verified-versions.json", err)
+            extra = commit(root, "0.2.0", windows=2, proven={"windows": {"app-9": "1.0"}})
+            code, out, err = self.run_notes(notes, root, extra)
+            self.assertEqual(code, 2)
+            self.assertIn("app-9", err)
+
+    def run_notes(self, notes, root, ref, *extra):
+        out, err = io.StringIO(), io.StringIO()
+        with patch.object(notes, "ROOT", root), patch("sys.argv", ["release-notes.py", ref, *extra]), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                notes.main()
+            except SystemExit as exit_:
+                return exit_.code, out.getvalue(), err.getvalue()
+        return 0, out.getvalue(), err.getvalue()
+
+    def test_a_release_with_an_edition_older_than_the_lists_is_stopped_before_any_build(self):
+        # #344: a data PR no longer rewrites the edition, so main may carry an old one; the release must not go out with it.
+        notes = load_script()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            fresh = commit(root, "0.1.0", windows=2)
+            old = commit(root, "0.2.0", windows=2, stale_edition=True)
+            code, out, _ = self.run_notes(notes, root, fresh)
+            self.assertEqual(code, 0, "a fresh edition passes")
+            self.assertIn("0.1.0", out)
+            code, out, err = self.run_notes(notes, root, old)
+            self.assertEqual(code, 2)
+            self.assertEqual(out, "", "no notes for a release that must not go out")
+            self.assertIn("catalog edition is not ready for a release", err)
+            self.assertIn("release --out DIR", err)
+            # An urgent launcher fix (no --previous) carries the same embedded edition: same stop.
+            self.assertEqual(self.run_notes(notes, root, old, "--previous", fresh)[0], 2)
+
+
+class ReleaseProcedureTests(unittest.TestCase):
+    """#344: the edition check is a step of the procedure that the release scripts run, not a command to remember."""
+
+    def test_the_updater_script_refuses_an_old_edition_before_it_signs_anything(self):
+        script = (SCRIPT.parent / "package-tauri-updater.sh").read_text(encoding="utf-8")
+        check = script.find('catalogo_remoto.py" check --release')
+        self.assertGreater(check, 0, "package-tauri-updater.sh must run catalogo_remoto.py check --release")
+        self.assertIn("|| fail", script[check : check + 400], "a failing check must stop the script")
+        for later in ("signer sign", "mount", "hdiutil"):
+            at = script.find(later)
+            self.assertTrue(at == -1 or at > check, f"{later} comes before the edition check")
+
+    def test_the_procedure_names_the_edition_step_before_the_builds(self):
+        steps = (SCRIPT.parent / "RELEASE.md").read_text(encoding="utf-8").split("## Chiave degli aggiornamenti")[0]
+        numbered = [line for line in steps.splitlines() if line[:2].rstrip(". ").isdigit()]
+        self.assertIn("catalogo_remoto.py release", numbered[0])
+        self.assertIn("check --release", numbered[0])
+        build = next(i for i, line in enumerate(numbered) if "Compila il setup Windows" in line)
+        self.assertLess(0, build, "the edition step comes before the Windows build")
+        self.assertIn("release-notes.py", numbered[1], "the release notes script is the step that runs the check")
 
 
 if __name__ == "__main__":

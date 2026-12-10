@@ -1,0 +1,310 @@
+s..s.s..sssss.sssssss..............................................................................................sss....ss.s...................................................[catture] PR 10 (14d089f): errore
+.[catture] PR 4 (013faa9): rosso
+.[catture] PR 5 (10c4af9): ok
+.[catture] PR 1 (b7014c8): ok
+[catture] PR 2 (0f5a70c): rosso
+.[catture] PR 3 (f5e0803): rosso
+.[catture] [prova] 846e34a vps/catture-storia pending: in corso 
+[catture] [prova] 846e34a vps/catture-storia failure: 1 immagini vietate o da classificare, per esempio docs/verification/x/intera.png (commit 846e34aa1225): [macos] 2940×1912 è la misura di un… 
+[catture] PR 9 (846e34a): rosso
+.[catture] PR 8 (898567a): fatta
+[catture] PR 8 (898567a): fatta
+[catture] PR 8 (898567a): rosso
+.FF.............................................................F.F.FFF..................................s...........................................................s..s.....................................................RIFIUTATO: la chiave di prova è quella di produzione: la firma di prova non si fa con quella
+.RIFIUTATO: la variabile d'ambiente SHIFT_EXPLANATIONS_SIGNING_KEY è vuota o assente
+.................................................citazioni verificate a quel commit
+citazioni verificate a quel commit
+firmato: <temporary-air>
+OK alfa v1.0.0 (1958 byte)
+OK beta v1.0.0 (1958 byte)
+.OK alfa v1.0.0 (1958 byte)
+OK beta v1.0.0 (1958 byte)
+..OK alfa v1.0.0 (1958 byte)
+OK beta v1.0.0 (1958 byte)
+...OK beta v1.0.0 (1958 byte)
+FALLITA alfa: rifiutata dopo 3 giri: logic.base[1] citazione 1: src/inventato.rs: il file non esiste a quel commit
+...............................................................migra riscrive `functions` di tutte le schede e funzioni.json da zero: il catalogo li ha già. Per portare evidenze nuove usa `assorbi`; se vuoi davvero ripartire dai vecchi file, aggiungi --force.
+migra riscrive `functions` di tutte le schede e funzioni.json da zero: il catalogo li ha già. Per portare evidenze nuove usa `assorbi`; se vuoi davvero ripartire dai vecchi file, aggiungi --force.
+....non coincidono col catalogo: trova-app.json - esegui: python3 tools/funzioni_catalogo.py genera
+...........................................................................ssssssss..........................FFFF.FFE.FFFFFFF........................................ssssssssssssss.............../opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 429: 'troppe'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+.....ssssxwd_a_png: ritaglio fuori dall'immagine (10×10)
+xwd_a_png: XWD non supportato: versione=2021090414 formato=1869488248 profondità=2003070575 bpp=1847621751
+..
+======================================================================
+ERROR: test_a_second_run_at_the_same_time_stops_with_a_clear_message (test_sentinella_giornaliera.DailyCommandTests.test_a_second_run_at_the_same_time_stops_with_a_clear_message)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_sentinella_giornaliera.py", line 194, in test_a_second_run_at_the_same_time_stops_with_a_clear_message
+    subprocess.run(["flock", "-n", str(held.fileno())], pass_fds=[held.fileno()], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 669, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 1213, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 2156, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'flock'
+
+======================================================================
+FAIL: test_the_deploy_script_runs_the_catture_step_after_the_main_one_and_keeps_the_exit_code_of_the_first (test_controlli_catture_pr.ScriptTests.test_the_deploy_script_runs_the_catture_step_after_the_main_one_and_keeps_the_exit_code_of_the_first)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_controlli_catture_pr.py", line 266, in test_the_deploy_script_runs_the_catture_step_after_the_main_one_and_keeps_the_exit_code_of_the_first
+    self.assertIn("PRINCIPALE", risultato.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'PRINCIPALE' not found in ''
+
+======================================================================
+FAIL: test_the_exit_code_is_the_first_nonzero_one_and_a_branch_without_the_catture_runner_is_fine (test_controlli_catture_pr.ScriptTests.test_the_exit_code_is_the_first_nonzero_one_and_a_branch_without_the_catture_runner_is_fine)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_controlli_catture_pr.py", line 245, in test_the_exit_code_is_the_first_nonzero_one_and_a_branch_without_the_catture_runner_is_fine
+    self.assertEqual(self.prova(0, 7), (7, "PRINCIPALE\nCATTURE\n"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (3, '') != (7, 'PRINCIPALE\nCATTURE\n')
+
+First differing element 0:
+3
+7
+
+- (3, '')
++ (7, 'PRINCIPALE\nCATTURE\n')
+
+======================================================================
+FAIL: test_a_copy_edited_by_hand_exits_5 (test_controlli_pr_comando.CommandTests.test_a_copy_edited_by_hand_exits_5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_controlli_pr_comando.py", line 70, in test_a_copy_edited_by_hand_exits_5
+    self.assertEqual(self.run_command().returncode, 5)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 5
+
+======================================================================
+FAIL: test_files_missing_in_the_branch_exit_4 (test_controlli_pr_comando.CommandTests.test_files_missing_in_the_branch_exit_4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_controlli_pr_comando.py", line 76, in test_files_missing_in_the_branch_exit_4
+    self.assertEqual(result.returncode, 4)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 4
+
+======================================================================
+FAIL: test_runs_the_script_of_the_branch_and_passes_the_arguments (test_controlli_pr_comando.CommandTests.test_runs_the_script_of_the_branch_and_passes_the_arguments)
+----------------------------------------------------------------------
+{
+ "da_rifare": [
+  {
+   "id": "alfa",
+   "prima": "v1.0.0",
+   "dopo": "v9",
+   "motivo": "release nuova"
+  }
+ ],
+ "senza_scheda": [],
+ "senza_release": [],
+ "aggiornate": [],
+ "non_verificabili": []
+}
+{
+ "da_rifare": [],
+ "senza_scheda": [],
+ "senza_release": [],
+ "aggiornate": [
+  "alfa"
+ ],
+ "non_verificabili": []
+}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+evidenze portate nelle schede: 2
+  paint/beta
+  paint/delta
+evidenze portate nelle schede: 0
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+i tre file coincidono col catalogo
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+scritti shifter.json, kit-di-lavoro.json, trova-app.json
+i tre file coincidono col catalogo
+{"stale": []}
+{"stale": []}
+{"stale": []}
+{"stale": []}
+{"stale": [], "cards": 618}
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_controlli_pr_comando.py", line 45, in test_runs_the_script_of_the_branch_and_passes_the_arguments
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0 : <clone-air>/deploy/controlli-pr.sh: line 34: flock: command not found
+Un altro giro è già in corso (<temporary-air>
+
+
+======================================================================
+FAIL: test_the_copy_follows_the_branch_so_the_script_comes_from_there_and_not_from_a_pull_request (test_controlli_pr_comando.CommandTests.test_the_copy_follows_the_branch_so_the_script_comes_from_there_and_not_from_a_pull_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_controlli_pr_comando.py", line 53, in test_the_copy_follows_the_branch_so_the_script_comes_from_there_and_not_from_a_pull_request
+    self.assertIn("NUOVO", self.run_command().stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NUOVO' not found in ''
+
+======================================================================
+FAIL: test_the_lock_is_not_inherited_by_the_script (test_controlli_pr_comando.CommandTests.test_the_lock_is_not_inherited_by_the_script)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_controlli_pr_comando.py", line 84, in test_the_lock_is_not_inherited_by_the_script
+    self.assertIn("FD9 False", self.run_command().stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FD9 False' not found in ''
+
+======================================================================
+FAIL: test_a_branch_that_does_not_exist_is_an_error (test_sentinella_giornaliera.DailyCommandTests.test_a_branch_that_does_not_exist_is_an_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_sentinella_giornaliera.py", line 221, in test_a_branch_that_does_not_exist_is_an_error
+    self.assertIn("non-esiste", result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'non-esiste' not found in '<clone-air>/deploy/sentinella-giornaliera.sh: line 31: flock: command not found\nUn altro giro è già in corso su <temporary-air>'
+
+======================================================================
+FAIL: test_a_branch_without_the_sentinel_files_stops_before_enabling_anything (test_sentinella_giornaliera.DailyCommandTests.test_a_branch_without_the_sentinel_files_stops_before_enabling_anything)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_sentinella_giornaliera.py", line 214, in test_a_branch_without_the_sentinel_files_stops_before_enabling_anything
+    self.assertEqual(result.returncode, 4)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 4
+
+======================================================================
+FAIL: test_a_broken_ai_answer_does_not_stop_the_app_releases (test_sentinella_giornaliera.DailyCommandTests.test_a_broken_ai_answer_does_not_stop_the_app_releases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_sentinella_giornaliera.py", line 129, in test_a_broken_ai_answer_does_not_stop_the_app_releases
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0 : <clone-air>/deploy/sentinella-giornaliera.sh: line 31: flock: command not found
+Un altro giro è già in corso su <temporary-air>
+
+
+======================================================================
+FAIL: test_a_copy_edited_by_hand_is_refused_not_silently_used (test_sentinella_giornaliera.DailyCommandTests.test_a_copy_edited_by_hand_is_refused_not_silently_used)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_sentinella_giornaliera.py", line 206, in test_a_copy_edited_by_hand_is_refused_not_silently_used
+    self.assertEqual(result.returncode, 5)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 5
+
+======================================================================
+FAIL: test_a_new_release_opens_the_issue_with_the_login_of_gh (test_sentinella_giornaliera.DailyCommandTests.test_a_new_release_opens_the_issue_with_the_login_of_gh)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_sentinella_giornaliera.py", line 158, in test_a_new_release_opens_the_issue_with_the_login_of_gh
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0 : <clone-air>/deploy/sentinella-giornaliera.sh: line 31: flock: command not found
+Un altro giro è già in corso su <temporary-air>
+
+
+======================================================================
+FAIL: test_a_run_limited_with_app_is_a_trial_and_leaves_the_issue_alone (test_sentinella_giornaliera.DailyCommandTests.test_a_run_limited_with_app_is_a_trial_and_leaves_the_issue_alone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_sentinella_giornaliera.py", line 182, in test_a_run_limited_with_app_is_a_trial_and_leaves_the_issue_alone
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0 : <clone-air>/deploy/sentinella-giornaliera.sh: line 31: flock: command not found
+Un altro giro è già in corso su <temporary-air>
+
+
+======================================================================
+FAIL: test_nothing_changed_exits_zero_even_if_an_app_is_skipped_and_writes_nothing (test_sentinella_giornaliera.DailyCommandTests.test_nothing_changed_exits_zero_even_if_an_app_is_skipped_and_writes_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_sentinella_giornaliera.py", line 151, in test_nothing_changed_exits_zero_even_if_an_app_is_skipped_and_writes_nothing
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0 : <clone-air>/deploy/sentinella-giornaliera.sh: line 31: flock: command not found
+Un altro giro è già in corso su <temporary-air>
+
+
+======================================================================
+FAIL: test_real_errors_exit_nonzero_and_write_nothing (test_sentinella_giornaliera.DailyCommandTests.test_real_errors_exit_nonzero_and_write_nothing) (flags={'FAKE_DOWN': '1'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_sentinella_giornaliera.py", line 230, in test_real_errors_exit_nonzero_and_write_nothing
+    self.assertIn(message, result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Nessuna release letta' not found in '<clone-air>/deploy/sentinella-giornaliera.sh: line 31: flock: command not found\nUn altro giro è già in corso su <temporary-air>'
+
+======================================================================
+FAIL: test_real_errors_exit_nonzero_and_write_nothing (test_sentinella_giornaliera.DailyCommandTests.test_real_errors_exit_nonzero_and_write_nothing) (flags={'FAKE_NO_LOGIN': '1'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_sentinella_giornaliera.py", line 233, in test_real_errors_exit_nonzero_and_write_nothing
+    self.assertEqual(log.strip(), "api user --jq .login")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '' != 'api user --jq .login'
++ api user --jq .login
+
+
+======================================================================
+FAIL: test_the_ai_check_is_skipped_when_the_branch_lacks_its_files (test_sentinella_giornaliera.DailyCommandTests.test_the_ai_check_is_skipped_when_the_branch_lacks_its_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_sentinella_giornaliera.py", line 146, in test_the_ai_check_is_skipped_when_the_branch_lacks_its_files
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0 : <clone-air>/deploy/sentinella-giornaliera.sh: line 31: flock: command not found
+Un altro giro è già in corso su <temporary-air>
+
+
+======================================================================
+FAIL: test_the_ai_entries_are_checked_when_the_branch_carries_their_files (test_sentinella_giornaliera.DailyCommandTests.test_the_ai_entries_are_checked_when_the_branch_carries_their_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_sentinella_giornaliera.py", line 118, in test_the_ai_entries_are_checked_when_the_branch_carries_their_files
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0 : <clone-air>/deploy/sentinella-giornaliera.sh: line 31: flock: command not found
+Un altro giro è già in corso su <temporary-air>
+
+
+======================================================================
+FAIL: test_the_copy_is_moved_to_the_tip_of_the_main_branch_before_reading (test_sentinella_giornaliera.DailyCommandTests.test_the_copy_is_moved_to_the_tip_of_the_main_branch_before_reading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_sentinella_giornaliera.py", line 168, in test_the_copy_is_moved_to_the_tip_of_the_main_branch_before_reading
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0 : <clone-air>/deploy/sentinella-giornaliera.sh: line 31: flock: command not found
+Un altro giro è già in corso su <temporary-air>
+
+
+======================================================================
+FAIL: test_the_skipped_apps_are_listed_in_the_output (test_sentinella_giornaliera.DailyCommandTests.test_the_skipped_apps_are_listed_in_the_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/tools/tests/test_sentinella_giornaliera.py", line 189, in test_the_skipped_apps_are_listed_in_the_output
+    self.assertIn("saltate per no_stable_supported_source: senza-release", result.stdout)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'saltate per no_stable_supported_source: senza-release' not found in ''
+
+----------------------------------------------------------------------
+Ran 731 tests in 262.967s
+
+FAILED (failures=20, errors=1, skipped=50)

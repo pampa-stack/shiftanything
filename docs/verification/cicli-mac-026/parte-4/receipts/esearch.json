@@ -1,0 +1,33 @@
+{
+  "id": "esearch",
+  "attempts": [
+    {
+      "id": "esearch",
+      "tag": "15.8.0",
+      "url": "https://github.com/xushengfeng/eSearch/releases/download/15.8.0/eSearch-15.8.0-darwin-arm64.dmg",
+      "source": "https://github.com/xushengfeng/eSearch/releases/tag/15.8.0",
+      "at": "2026-12-08T00:59:32+0100",
+      "checks": {
+        "bundles": [
+          "e-search.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.esearch.app",
+          "CFBundleShortVersionString": "15.8.0",
+          "CFBundleVersion": "15.8.0",
+          "CFBundleExecutable": "e-search"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=Electron",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/mount/e-search.app: code has no resources but signature indicates they must be present\n"
+      },
+      "bytes": 182017863,
+      "sha256": "b1cd3f57c69e0784319d763ed9fa51c9534fb5259f6f6d6a5195801ea8bcfaa9",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

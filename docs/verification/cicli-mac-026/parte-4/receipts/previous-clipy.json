@@ -1,0 +1,49 @@
+{
+  "id": "clipy",
+  "tag": "1.4.1",
+  "source": "https://github.com/Clipy/Clipy/releases/tag/1.4.1",
+  "url": "https://github.com/Clipy/Clipy/releases/download/1.4.1/Clipy_1.4.1.dmg",
+  "at": "2026-12-08T02:52:25+0100",
+  "checks": {
+    "bundles": [
+      "Clipy.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Clipy.app",
+        "identity": {
+          "CFBundleIdentifier": "com.clipy-app.Clipy",
+          "CFBundleShortVersionString": "1.4.1",
+          "CFBundleVersion": "1.4.1",
+          "CFBundleExecutable": "Clipy"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=com.clipy-app.Clipy",
+          "TeamIdentifier=BBCHAJ584H"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Shunsuke Furubayashi (BBCHAJ584H)"
+        ],
+        "permissions": "PERMISSION none",
+        "qt_frameworks": [],
+        "preferences_imports": [
+          "_CFPreferencesAppSynchronize",
+          "_CFPreferencesCopyAppValue",
+          "_CFPreferencesCopyKeyList",
+          "_CFPreferencesRemoveSuitePreferencesFromApp",
+          "_CFPreferencesSetAppValue",
+          "_CFPreferencesSetMultiple",
+          "_OBJC_CLASS_$_NSUserDefaults"
+        ],
+        "preferences_imports_unreadable": []
+      }
+    ]
+  },
+  "bytes": 14789947,
+  "sha256": "14c067482ab1eb4f207e5b22ca276ce3fb19968e02142238e4d8e197c594bce3",
+  "stop": "",
+  "static_pass": true
+}

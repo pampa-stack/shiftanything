@@ -344,7 +344,7 @@ impl AiAutomationRoots {
 
     fn execute_install(&self, request: &AiRequest) -> Result<AiOutcome, String> {
         let entry = ai_catalog::entry(&request.entry).ok_or("unknown AI entry")?;
-        let spec = install_spec(&request.entry).ok_or("this entry has no verified installation yet")?;
+        let spec = install_spec(&request.entry).ok_or("this entry has no installation yet")?;
         let project_path = self.validate_project(request.project.as_deref(), true)?;
         let roots = self.ai_roots(project_path);
         let mut records = self.load_records()?;
@@ -373,7 +373,7 @@ impl AiAutomationRoots {
         outcome: &mut AiOutcome,
     ) -> Result<(), String> {
         let project_text = roots.project.as_ref().map(|p| p.to_string_lossy().into_owned());
-        let mcp = spec.mcp.as_ref().ok_or("this MCP entry has no verified command")?;
+        let mcp = spec.mcp.as_ref().ok_or("this MCP entry has no command")?;
         for tool in &request.tools {
             let path = roots.config_path(*tool, request.scope)?;
             self.check_write(&path)?;
@@ -505,7 +505,7 @@ impl AiAutomationRoots {
         match record.kind.as_str() {
             "mcp" => {
                 let tool = record.tool.ok_or("an MCP record has no client")?;
-                let mcp = install_spec(&record.entry).and_then(|s| s.mcp.as_ref()).ok_or("no verified spec to remove")?;
+                let mcp = install_spec(&record.entry).and_then(|s| s.mcp.as_ref()).ok_or("no spec to remove")?;
                 self.check_write(&roots.config_path(tool, record.scope)?)?;
                 remove_mcp(roots, tool, record.scope, mcp).map(|_| ())
             }
@@ -540,7 +540,7 @@ impl AiAutomationRoots {
         let path = roots.config_path(tool, request.scope)?;
         self.check_write(&path)?;
         self.check_write(&backup_dir(&roots))?;
-        let mcp = install_spec(&request.entry).and_then(|s| s.mcp.as_ref()).ok_or("this MCP entry has no verified command")?;
+        let mcp = install_spec(&request.entry).and_then(|s| s.mcp.as_ref()).ok_or("this MCP entry has no command")?;
         undo(&roots, &path, &mcp.name)?;
         // Keep `ai-installs.json` aligned with the restored file state.
         let live = mcp_state(&roots, tool, request.scope, mcp).unwrap_or(Detection::NotInstalled);

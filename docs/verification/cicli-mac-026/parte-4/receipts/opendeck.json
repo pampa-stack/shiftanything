@@ -1,0 +1,38 @@
+{
+  "id": "opendeck",
+  "attempts": [
+    {
+      "id": "opendeck",
+      "tag": "v2.14.3",
+      "url": "https://github.com/nekename/OpenDeck/releases/download/v2.14.3/OpenDeck_2.14.3_aarch64.dmg",
+      "source": "https://github.com/nekename/OpenDeck/releases/tag/v2.14.3",
+      "at": "2026-12-08T01:23:02+0100",
+      "checks": {
+        "bundles": [
+          "OpenDeck.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "OpenDeck.app",
+            "identity": {
+              "CFBundleIdentifier": "opendeck",
+              "CFBundleShortVersionString": "2.14.3",
+              "CFBundleVersion": "2.14.3",
+              "CFBundleExecutable": "opendeck"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=opendeck",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "PASS"
+          }
+        ]
+      },
+      "bytes": 35002545,
+      "sha256": "7f983903b70b09adfc6d5640f087ae85bd67c25e3e56a98e7d1487b050886c99",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

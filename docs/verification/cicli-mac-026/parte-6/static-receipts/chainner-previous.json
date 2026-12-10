@@ -1,0 +1,50 @@
+{
+  "id": "chainner-previous",
+  "url": "https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.0/chaiNNer-0.26.0-macos-universal.dmg",
+  "filename": "chaiNNer-0.26.0-macos-universal.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T21:59:25+0100",
+  "checks": {
+    "bundles": [
+      "chaiNNer.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "chaiNNer.app",
+        "identity": {
+          "CFBundleIdentifier": "app.chainner",
+          "CFBundleShortVersionString": "0.26.0",
+          "CFBundleVersion": "0.26.0",
+          "CFBundleExecutable": "chaiNNer"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=Electron",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/content-0/chaiNNer.app: code object is not signed at all\n"
+      }
+    ]
+  },
+  "bytes": 178266418,
+  "sha256": "d7e0171dcc6fe59ad7a27a31ae7ccead5ea88a8859853fa91cd2056513114939",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 178266418,
+    "sha256": "d7e0171dcc6fe59ad7a27a31ae7ccead5ea88a8859853fa91cd2056513114939"
+  },
+  "app_id": "chainner",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "0.26.0",
+    "tag": "v0.26.0",
+    "name": "chaiNNer-0.26.0-macos-universal.dmg",
+    "url": "https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.0/chaiNNer-0.26.0-macos-universal.dmg",
+    "bytes": 178266418,
+    "sha256": "d7e0171dcc6fe59ad7a27a31ae7ccead5ea88a8859853fa91cd2056513114939",
+    "source": "https://github.com/chaiNNer-org/chaiNNer/releases/tag/v0.26.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-10-18T21:45:35Z"
+  }
+}

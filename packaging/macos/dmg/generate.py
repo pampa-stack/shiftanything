@@ -166,7 +166,8 @@ def shiftanything_background(scale):
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, badge.width - 1, badge.height - 1),
                                            radius=29 * scale, fill=255)
     image.paste(badge, coords((35, 126)), mask)
-    with Image.open(os.path.join(root, "assets/shiftanything/promptica.png")) as original:
+    # The sidebar is dark blue, so the footer mark uses the official dark ink.
+    with Image.open(os.path.join(root, "assets/shiftanything/promptica-scuro.png")) as original:
         mark = original.convert("RGBA").resize(coords((28, 28)), Image.Resampling.LANCZOS)
     image.paste(mark, coords((50, 343)), mark)
     label(87, 351, "PROMPTICA", 13, 700, "#d8e1ff")

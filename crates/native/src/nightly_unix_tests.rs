@@ -494,6 +494,7 @@ fn a_custom_stable_install_record_is_a_read_only_fence_before_nightly_extraction
             installed_at: 1,
             files: vec![],
             needs_root: false,
+            dirs: Vec::new(),
         },
     );
     manifest.save(&stable_manifest).unwrap();

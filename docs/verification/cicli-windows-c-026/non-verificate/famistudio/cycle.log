@@ -1,0 +1,49 @@
+##### step r 2026-12-08T07:12:54Z
+##### step a 2026-12-08T07:13:36Z
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+### install 4.5.3
+BEFORE none
+RELEASE_JSON C:\sq\ct026-c\releases\famistudio-4.5.3.json
+OFFICIAL https://github.com/BleuBleu/FamiStudio/releases/download/4.5.3/FamiStudio453-WinPortableExe.zip bytes=32584027 sha256=a46b6b53f3e248f4bed83b8ad80412a534a84ce3ce334a8d42b4a9ff123b5373
+PINNED 4.5.3 from GitHub
+AFTER version=4.5.3 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\famistudio\FamiStudio.exe package=
+VERIFIED FamiStudio453-WinPortableExe.zip 4.5.3 bytes=32584027 sha256=a46b6b53f3e248f4bed83b8ad80412a534a84ce3ce334a8d42b4a9ff123b5373
+PASS install 8.2s: FamiStudio installed: 4.5.3
+EXIT=0
+### launch
+BEFORE version=4.5.3 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\famistudio\FamiStudio.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name         Id MainWindowTitle FileVersion Path                                                                             
+----         -- --------------- ----------- ----                                                                             
+FamiStudio 9876 FamiStudio.exe  4.5.3.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\famistudio\FamiStudio.exe
+
+
+
+### window
+WINDOW 361 236 903 447 FamiStudio.exe
+SHOT famistudio-open-old.png 542 x 211 sha256=e4a8e5a246c35eaad2e812fd5f40cd9f2441ae6db2190225fcde2ee3d4238e7f
+### close
+
+Name         Id MainWindowTitle FileVersion Path                                                                             
+----         -- --------------- ----------- ----                                                                             
+FamiStudio 9876 FamiStudio.exe  4.5.3.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\famistudio\FamiStudio.exe
+
+
+
+CLOSED 1 forced=0
+APP_DATA_FILES_1=0
+##### step b 2026-12-08T07:13:42Z
+
+ERROR: Get-Content : Cannot find path 'C:\sq\ct026-c\data-famistudio\files-1.txt' because it does not exist.
+At line:10 char:45
++ ... _UPDATE_SAME=$(@(Compare-Object (Get-Content "$D\files-1.txt") (Get-C ...
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\sq\ct026-c\d...dio\files-1.txt:String) [Get-Content], ItemNotFoundEx    ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+CYCLE_STOPPED famistudio at b

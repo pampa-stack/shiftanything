@@ -29,7 +29,6 @@ enum SocialLink {
     Website,
     Linkedin,
     Instagram,
-    Reddit,
     X,
     Discord,
     Github,
@@ -41,7 +40,6 @@ impl SocialLink {
             Self::Website => "https://promptica.it/",
             Self::Linkedin => "https://www.linkedin.com/company/promptica/",
             Self::Instagram => "https://www.instagram.com/promptica_ai",
-            Self::Reddit => "https://www.reddit.com/user/Comfortable_Ice_4281/",
             Self::X => "https://x.com/Pampaeyes",
             Self::Discord => "https://discord.gg/Xrg2kksz2m",
             Self::Github => "https://github.com/pampa-stack/shiftanything",
@@ -170,6 +168,10 @@ async fn decide_native_action(request_id: String, approve: bool, open_after_inst
     state.lock().map_err(|e| e.to_string())?.decide(&request_id, approve, open_after_install.unwrap_or(false), quit_results)
 }
 #[tauri::command]
+fn decide_consent(app_id: String, sha256: String, approve: bool, state: tauri::State<'_, Mutex<NativeState>>) -> Result<(), String> {
+    state.lock().map_err(|e| e.to_string())?.decide_consent(&app_id, &sha256, approve)
+}
+#[tauri::command]
 async fn decide_ai_action(request_id: String, approve: bool, app: tauri::AppHandle) -> Result<(), String> {
     let state = app.state::<Mutex<NativeState>>();
     let work = state.lock().map_err(|e| e.to_string())?.begin_ai_decision(&request_id, approve)?;
@@ -270,10 +272,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // The verified-apps list is chosen once, before anything reads it (at most 3 seconds of waiting).
     catalog_list::init(isolated, &launch.root);
     let state = NativeState::new(launch.root.clone(), lifecycle, isolated)?;
+    state.close_images_left_open();
     let api = std::sync::Arc::new(local_api::LocalApi::new(&launch.root, lifecycle, isolated)?);
     let api_at_start = api.clone();
     let api_at_exit = api.clone();
-    let catalog_media = media::Media::new(state.catalog_media());
+    let api_for_updates = api.clone();
+    let catalog_media = media::Media::new(state.catalog_media(), state.creator_media());
     let project_stats = github_stats::Store::new(&launch.root);
     println!("DESKTOP_PID={}", std::process::id());
     let page = format!("{}.html", launch.language);
@@ -300,6 +304,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             ai_install::ai_choose_folder,
             ai_install::ai_open_folder,
             media::fetch_catalog_media,
+            media::fetch_creator_image,
             discovery_data,
             github_stats::project_stats,
             open_social_link,
@@ -309,6 +314,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             request_native_action,
             decide_native_action,
             decide_ai_action,
+            decide_consent,
             set_favorite,
             set_language,
             check_native_updates,
@@ -343,6 +349,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
                 .build()?;
             launcher_update::start(app.handle())?;
+            api_for_updates.attach_updates(std::sync::Arc::new(launcher_update::ForAgents(app.handle().clone())));
             // Reading the keyring may wait on a system prompt: never on the main thread.
             std::thread::spawn(move || api_at_start.ensure());
             println!("Local-only window created; native lifecycle enabled: {lifecycle}");
@@ -368,7 +375,6 @@ mod tests {
             ("website", "https://promptica.it/"),
             ("linkedin", "https://www.linkedin.com/company/promptica/"),
             ("instagram", "https://www.instagram.com/promptica_ai"),
-            ("reddit", "https://www.reddit.com/user/Comfortable_Ice_4281/"),
             ("x", "https://x.com/Pampaeyes"),
             ("discord", "https://discord.gg/Xrg2kksz2m"),
         ] {
@@ -381,7 +387,7 @@ mod tests {
             .unwrap();
             assert_eq!(opened.as_deref(), Some(std::ffi::OsStr::new(url)));
         }
-        for value in ["https://example.com/", "file:///tmp/private", "--args", "unknown", "Discord"] {
+        for value in ["https://example.com/", "file:///tmp/private", "--args", "unknown", "Discord", "reddit"] {
             assert!(serde_json::from_value::<super::SocialLink>(serde_json::json!(value)).is_err());
         }
         let error = super::dispatch_social_link(super::SocialLink::Discord, |_| Err("opener unavailable".into())).unwrap_err();

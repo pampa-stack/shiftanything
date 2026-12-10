@@ -1,0 +1,43 @@
+{
+  "id": "restic-browser",
+  "source": "https://github.com/emuell/restic-browser/releases/tag/v0.3.3",
+  "url": "https://github.com/emuell/restic-browser/releases/download/v0.3.3/Restic-Browser-v0.3.3-macOS.zip",
+  "at": "2026-12-08T15:18:19+0100",
+  "checks": {
+    "extractors": [
+      "ditto",
+      "tar"
+    ],
+    "nested_archives": [
+      "Restic-Browser.app.tar"
+    ],
+    "bundles": [
+      "Restic-Browser.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Restic-Browser.app",
+        "identity": {
+          "CFBundleIdentifier": "org.restic.browser",
+          "CFBundleShortVersionString": "0.3.3",
+          "CFBundleVersion": "0.3.3",
+          "CFBundleExecutable": "Restic-Browser"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=org.restic.browser",
+          "TeamIdentifier=92FFRCSN48"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Eduard Mueller (92FFRCSN48)"
+        ],
+        "permissions": "PERMISSION com.apple.security.app-sandbox"
+      }
+    ]
+  },
+  "bytes": 8771481,
+  "sha256": "d2e772dd19912f0eed3053ba654cdd14ca44ea5039164be548362a8b0ab57e18",
+  "stop": "permessi TCC/AppleEvents/App Sandbox rilevati"
+}

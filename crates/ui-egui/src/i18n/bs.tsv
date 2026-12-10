@@ -424,7 +424,7 @@ materialcraft	Preview materials in 2D and on 3D models.	Pregledajte materijale u
 	The Craft gateway (craft-ai-mcp) is not installed beside the launcher.	Craft gateway (craft-ai-mcp) nije instaliran pored pokretača.
 	Waiting for another download…	Čeka se drugo preuzimanje…
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Izašla je verzija {latest}, ali ArtCraft Launcher je ne može instalirati preko ove kopije.
-	{latest} has no verified package for this system yet.	Verzija {latest} još nema provjeren paket za ovaj sistem.
+	{latest} has no package for this system yet.	Verzija {latest} još nema paket za ovaj sistem.
 	{name} launch options	{name}: opcije pokretanja
 	{name} wasn't opened: a quote in its launch options isn't closed.	{name} nije otvoren: navodnik u opcijama pokretanja nije zatvoren.
 
@@ -452,6 +452,11 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 @msg	Desktop shortcut created for {name}	Prečica na radnoj površini je kreirana za {name}
 @msg	Couldn't create the desktop shortcut: {e}	Nije moguće kreirati prečicu na radnoj površini: {e}
 @msg	A desktop shortcut named {name} already exists	Prečica na radnoj površini s nazivom {name} već postoji
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` bi ono što određuje provjereni recept pretvorio u obične riječi, pa je odbijen
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` je odbijen: programu bez prozora mogu se dodati samo duge opcije (`--naziv`)
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` je odbijen: provjereni recept sam određuje adresu, port i folder s podacima
+@msg	`{word}` is refused: it could name an address	`{word}` je odbijen: mogao bi odrediti adresu
+@msg	`{word}` opens the service to the network	`{word}` otvara uslugu prema mreži
 
 # Pinning apps to the top and the macOS Dock setting.
 	Pin {name} to top	Prikači {name} na vrh
@@ -480,7 +485,7 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	New builds as the apps evolve. Stable copies stay separate.	Nove verzije kako se aplikacije razvijaju. Stabilne kopije ostaju odvojene.
 	No developer build is available yet.	Predizdanje još nije dostupno.
 	Only this developer build will be removed. Stable copies and user data are kept.	Bit će uklonjeno samo ovo predizdanje. Stabilne kopije i korisnički podaci se zadržavaju.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Mogu se instalirati samo provjerene, izolirane verzije. Isključivanje nikada ne briše instalirane kopije niti njihove podatke.
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	Mogu se instalirati samo izolirane verzije. Isključivanje nikada ne briše instalirane kopije niti njihove podatke.
 	Open stable	Otvori stabilnu verziju
 	Developer Builds	Predizdanja
 	Developer Build	Predizdanje
@@ -525,8 +530,7 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	Betas and release candidates can replace your stable installation.	Bete i kandidati za izdanje mogu zamijeniti vašu stabilnu instalaciju.
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	Prethodni provjereni rezultat je zastario. Provjerite ponovo prije instalacije.
-	Last verified: {ago}	Posljednja provjera: {ago}
+	The previous result is out of date. Check again before installing.	Prethodni rezultat je zastario. Provjerite ponovo prije instalacije.
 	Last attempt: {ago}	Posljednji pokušaj: {ago}
 	Retry available in {minutes} min	Ponovni pokušaj moguć za {minutes} min
 	Announcements	Obavještenja
@@ -600,7 +604,6 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 
 	API control	API kontrola
 
-	Control unverified	Kontrola nije provjerena
 
 	No API, CLI or MCP found	API, CLI ni MCP nisu pronađeni
 
@@ -627,7 +630,6 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	Sources checked	Provjereni izvori
 	App unavailable in catalog	Aplikacija nije dostupna u katalogu
 	Documented features	Dokumentovane mogućnosti
-	Installable	Moguće instalirati
 	Select	Odaberi
 	In progress	U toku
 	Unmanaged installation	Neupravljana instalacija
@@ -669,7 +671,6 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	Features to compare	Mogućnosti za poređenje
 	Manual comparison. Reuse documented features or add your own.	Ručno poređenje. Ponovo koristi dokumentovane mogućnosti ili dodaj svoje.
 	No alternatives have documented full support for any selected feature.	Nijedna alternativa nema dokumentovanu potpunu podršku ni za jednu od odabranih mogućnosti.
-	No verified evidence	Nema provjerenih dokaza
 	Paid software	Plaćeni softver
 	Partial	Djelimično
 	Remove feature	Ukloni mogućnost
@@ -680,7 +681,6 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	Select a documented profile or start a manual comparison.	Odaberi dokumentovani profil ili započni ručno poređenje.
 	Select at least one feature. No percentage is calculated.	Odaberi najmanje jednu mogućnost. Procenat se ne računa.
 	Source	Izvor
-	Unverified	Neprovjereno
 	From your system's software sources	Iz softverskih izvora sistema
 	Origin can't be told	Porijeklo se ne može utvrditi
 	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} je instaliran iz softverskih izvora vašeg sistema ({origin}). ArtCraft Launcher ga prepušta aptu: ažurirajte ga ili uklonite tamo.
@@ -688,3 +688,30 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} je instaliran kao sistemski paket čiju verziju nijedan softverski izvor ne nudi, iako izvori navode druge njegove verzije. ArtCraft Launcher ne može utvrditi potiče li iz njih ili je instaliran ručno, pa ga ne dira. Ažurirajte ga ili uklonite pomoću apt.
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} je instaliran kao sistemski paket, ali apt nije rekao odakle potiče, pa ga ArtCraft Launcher ne dira. Pokušajte ponovo ili ga ažurirajte ili uklonite pomoću apt.
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} je instaliran kao sistemski paket čiju tačnu verziju nijedan softverski izvor ne nudi, ali jedan izvor navodi isti broj verzije s drugom revizijom. ArtCraft Launcher ne može utvrditi o kojem je riječ, pa ga ne dira. Ažurirajte ga ili uklonite pomoću apt.
+@msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	Instalacijski program za {name} treba administratorska prava da bi instalirao za cijeli računar. Pokretač instalira samo za vaš račun, pa ga nije pokrenuo.
+@msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	Pokretač radi s administratorskim pravima, pa bi ih imao i instalacijski program i instalirao bi za cijeli računar. Pokrenite pokretač kao običan korisnik da instalirate ili uklonite {name}.
+@msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	Preuzeti instalacijski program je tipa {found}, a ne tipa {expected} s kojim je ova aplikacija provjerena. Nije pokrenut.
+@msg	The downloaded installer is not an Inno Setup or NSIS setup the launcher knows. It was not run.	Preuzeti instalacijski program nije Inno Setup ni NSIS koji pokretač poznaje. Nije pokrenut.
+@msg	{name} has no reviewed setup program.	{name} nema provjeren instalacijski program.
+@msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} nije instaliran ovakvim instalacijskim programom, pa pokretač ne pokreće takav povrh njega.
+@msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} već postoji i nije ga tu stavio pokretač. Prvo ga uklonite.
+@msg	{reason} The installation was rolled back.	{reason} Instalacija je poništena.
+@msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} Postojeća kopija je ažurirana; ako se ne pokrene, uklonite je i instalirajte ponovo.
+@msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} Pokretač nije mogao poništiti ono što je instalacijski program upisao ({why}). Uklonite {folder} i unos programa u Windows postavkama, Aplikacije.
+@msg	The launcher has no record of a setup it ran for this app, so it does not remove anything.	Pokretač nema zapis o instalacijskom programu koji je pokrenuo za ovu aplikaciju, pa ništa ne uklanja.
+@msg	The uninstaller {file} is missing from {folder}. Remove the app from Windows Settings, Apps.	Program za deinstalaciju {file} nedostaje u {folder}. Uklonite aplikaciju u Windows postavkama, Aplikacije.
+@msg	The uninstaller stopped with code {code}. The app was not removed.	Program za deinstalaciju zaustavio se s kodom {code}. Aplikacija nije uklonjena.
+@msg	The uninstaller finished but {exe} is still in {folder}.	Program za deinstalaciju je završio, ali je {exe} još uvijek u {folder}.
+@msg	The installed program does not report the selected version.	Instalirani program ne prijavljuje odabranu verziju.
+@msg	couldn't start the installer ({e})	nije moguće pokrenuti instalacijski program ({e})
+@msg	The installer needs administrator rights to run, which the launcher does not give it. It was not run.	Instalacijski program treba administratorska prava za pokretanje, a pokretač mu ih ne daje. Nije pokrenut.
+@msg	The installer did not finish in half an hour, so the launcher stopped it.	Instalacijski program nije završio za pola sata, pa ga je pokretač zaustavio.
+@msg	The installation folder cannot be used by a setup program: {path}	Instalacijski program ne može koristiti instalacijski folder: {path}
+@msg	couldn't read the downloaded installer ({e})	nije moguće pročitati preuzeti instalacijski program ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	Instalacijski program {family} zaustavio se s kodom {code}. Radi bez administratorskih prava; ako ih treba, ne može se ovdje instalirati.
+@msg	The installer finished but {exe} is not in {folder}.	Instalacijski program je završio, ali {exe} nije u {folder}.
+@msg	{reason} Nothing was kept.	{reason} Ništa nije sačuvano.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} Postojeća kopija možda ne radi: uklonite je i instalirajte ponovo.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Pokretač nije mogao sačuvati zapis o onome što je ostalo ({e}).
+	Start without a window	Pokreni bez prozora
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Radi bez prozora, samo na ovom računaru ({address}) i zaustavlja se kada zatvorite launcher.

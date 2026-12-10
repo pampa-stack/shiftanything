@@ -1,0 +1,56 @@
+2026-12-07T23:59:05+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=37752958976
+2026-12-07T23:59:05+00:00	PROBE commit 056e05cc sha256 defb30c6c50f99c48afb71055fe315f5b0c00839045f6050ee514e37f100a289
+2026-12-07T23:59:05+00:00	DATA SHA-256 before
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github 92b2094bf60071e4c6cc3d2986f4991eeeb7c30fa5fc7e1ae00ad97eeff2ec5c
+OFFICIAL 0.116.3 AppImage https://github.com/koharu-rs/koharu/releases/download/0.116.3/Koharu_0.116.3_amd64.AppImage bytes=202131960 sha256=92b2094bf60071e4c6cc3d2986f4991eeeb7c30fa5fc7e1ae00ad97eeff2ec5c
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 0, minor: 116, patch: 3 }) Launcher "/home/qa/Applications/Koharu_0.116.3_amd64.AppImage"
+FILE /home/qa/Applications/Koharu_0.116.3_amd64.AppImage version=0.116.3 bytes=202131960 sha256=92b2094bf60071e4c6cc3d2986f4991eeeb7c30fa5fc7e1ae00ad97eeff2ec5c
+PASS koharu install 3225 ms "Koharu installed: 0.116.3"
+total 197404
+drwxr-xr-x  2 qa qa      4096 Dec  7 23:59 .
+drwxr-x--- 10 qa qa      4096 Dec  7 23:59 ..
+-rwxr-xr-x  1 qa qa 202131960 Dec  7 23:59 Koharu_0.116.3_amd64.AppImage
+DIGESTS launcher=sha256sum=github 92b2094bf60071e4c6cc3d2986f4991eeeb7c30fa5fc7e1ae00ad97eeff2ec5c
+OFFICIAL 0.116.3 AppImage https://github.com/koharu-rs/koharu/releases/download/0.116.3/Koharu_0.116.3_amd64.AppImage bytes=202131960 sha256=92b2094bf60071e4c6cc3d2986f4991eeeb7c30fa5fc7e1ae00ad97eeff2ec5c
+DETECTED before open-old: Some("0.116.3") Some((Launcher, "/home/qa/Applications/Koharu_0.116.3_amd64.AppImage"))
+PASS koharu open-old 5028 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=786432 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194312 title=Koharu
+2026-12-08T00:00:01+00:00	DATA SHA-256 after-open-old (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github fc2f73e80bfe0964207bf3b8e60a89e0e29872358d00fd01905f73ef40a54e80
+OFFICIAL 0.117.0 AppImage https://github.com/koharu-rs/koharu/releases/download/0.117.0/Koharu_0.117.0_amd64.AppImage bytes=202193400 sha256=fc2f73e80bfe0964207bf3b8e60a89e0e29872358d00fd01905f73ef40a54e80
+DIGESTS launcher=sha256sum=github 92b2094bf60071e4c6cc3d2986f4991eeeb7c30fa5fc7e1ae00ad97eeff2ec5c
+OFFICIAL 0.116.3 AppImage https://github.com/koharu-rs/koharu/releases/download/0.116.3/Koharu_0.116.3_amd64.AppImage bytes=202131960 sha256=92b2094bf60071e4c6cc3d2986f4991eeeb7c30fa5fc7e1ae00ad97eeff2ec5c
+DETECTED before update: Some("0.116.3") Some((Launcher, "/home/qa/Applications/Koharu_0.116.3_amd64.AppImage"))
+DETECTED after update: Some(Version { major: 0, minor: 117, patch: 0 }) Launcher "/home/qa/Applications/Koharu_0.117.0_amd64.AppImage"
+FILE /home/qa/Applications/Koharu_0.117.0_amd64.AppImage version=0.117.0 bytes=202193400 sha256=fc2f73e80bfe0964207bf3b8e60a89e0e29872358d00fd01905f73ef40a54e80
+PASS koharu update 2966 ms "Koharu updated to 0.117.0"
+total 197464
+drwxr-xr-x  2 qa qa      4096 Dec  8 00:00 .
+drwxr-x--- 10 qa qa      4096 Dec  7 23:59 ..
+-rwxr-xr-x  1 qa qa 202193400 Dec  8 00:00 Koharu_0.117.0_amd64.AppImage
+2026-12-08T00:00:05+00:00	DATA SHA-256 after-update (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github fc2f73e80bfe0964207bf3b8e60a89e0e29872358d00fd01905f73ef40a54e80
+OFFICIAL 0.117.0 AppImage https://github.com/koharu-rs/koharu/releases/download/0.117.0/Koharu_0.117.0_amd64.AppImage bytes=202193400 sha256=fc2f73e80bfe0964207bf3b8e60a89e0e29872358d00fd01905f73ef40a54e80
+DETECTED before open-new: Some("0.117.0") Some((Launcher, "/home/qa/Applications/Koharu_0.117.0_amd64.AppImage"))
+PASS koharu open-new 5018 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=786432 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194312 title=Koharu
+2026-12-08T00:00:58+00:00	DATA SHA-256 after-open-new (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github fc2f73e80bfe0964207bf3b8e60a89e0e29872358d00fd01905f73ef40a54e80
+OFFICIAL 0.117.0 AppImage https://github.com/koharu-rs/koharu/releases/download/0.117.0/Koharu_0.117.0_amd64.AppImage bytes=202193400 sha256=fc2f73e80bfe0964207bf3b8e60a89e0e29872358d00fd01905f73ef40a54e80
+DETECTED before remove: Some("0.117.0") Some((Launcher, "/home/qa/Applications/Koharu_0.117.0_amd64.AppImage"))
+PASS koharu remove 120 ms "Koharu was removed"
+2026-12-08T00:00:58+00:00	DATA SHA-256 after-remove (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T00:00:58+00:00	PASS NATIVE CYCLE koharu; DATA KEPT

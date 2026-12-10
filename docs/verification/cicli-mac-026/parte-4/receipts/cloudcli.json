@@ -1,0 +1,43 @@
+{
+  "id": "cloudcli",
+  "attempts": [
+    {
+      "id": "cloudcli",
+      "tag": "v1.37.9-desktop",
+      "source": "https://cloudcli.ai/download/macos",
+      "url": "https://github.com/siteboon/claudecodeui/releases/download/v1.37.9/cloudcli-desktop-1.37.9-mac-arm64.dmg",
+      "at": "2026-12-08T02:26:46+0100",
+      "checks": {
+        "bundles": [
+          "CloudCLI.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "CloudCLI.app",
+            "identity": {
+              "CFBundleIdentifier": "ai.cloudcli.desktop",
+              "CFBundleShortVersionString": "1.37.9",
+              "CFBundleVersion": "1.37.9",
+              "CFBundleExecutable": "CloudCLI"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=ai.cloudcli.desktop",
+              "TeamIdentifier=4N7Y65SC4D"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Siteboon AI BV (4N7Y65SC4D)"
+            ],
+            "permissions": "PERMISSION NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription"
+          }
+        ]
+      },
+      "bytes": 119304369,
+      "sha256": "6eeaa2638ea12730df9625f959bc918faf83e5d3c0a3508d9949b69614d64496",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V3"
+    }
+  ]
+}

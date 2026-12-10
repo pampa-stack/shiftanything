@@ -51,7 +51,7 @@
 	Open {version}	Открыть {version}
 	Open {installed} without updating. {latest} stays available.	Открыть {installed} без обновления. Версия {latest} останется доступной.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Вышла версия {latest}, но ArtCraft Launcher не может установить её поверх этой копии.
-	{latest} has no verified package for this system yet.	Для версии {latest} пока нет проверенного пакета для этой системы.
+	{latest} has no package for this system yet.	Для версии {latest} пока нет пакета для этой системы.
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher не может установить версию {version} поверх этой копии.
 	Download for {os}	Скачать для {os}
 	Download	Скачать
@@ -404,6 +404,11 @@ filter	Installed	Установлены
 @msg	Desktop shortcut created for {name}	Ярлык на рабочем столе создан для {name}
 @msg	Couldn't create the desktop shortcut: {e}	Не удалось создать ярлык на рабочем столе: {e}
 @msg	A desktop shortcut named {name} already exists	Ярлык на рабочем столе с именем {name} уже существует
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` превратил бы то, что задаёт проверенный рецепт, в обычные слова, поэтому он отклонён
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` отклонено: к программе без окна можно добавлять только длинные параметры (`--имя`)
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` отклонено: проверенный рецепт сам задаёт адрес, порт и папку с данными
+@msg	`{word}` is refused: it could name an address	`{word}` отклонено: оно может задавать адрес
+@msg	`{word}` opens the service to the network	`{word}` открывает службу для сети
 	Apps are placed inside this folder.	Приложения размещаются внутри этой папки.
 	Replace what's there?	Заменить существующее?
 	{path} already exists. Installing {name} will overwrite it.	{path} уже существует. Установка {name} перезапишет его.
@@ -502,7 +507,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	Новые сборки по мере развития приложений. Стабильные копии остаются отдельно.
 	No developer build is available yet.	Предварительных версий пока нет.
 	Only this developer build will be removed. Stable copies and user data are kept.	Будет удалена только эта предварительная версия. Стабильные копии и данные пользователя сохраняются.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Устанавливаются только проверенные изолированные сборки. Отключение никогда не удаляет установленные копии и их данные.
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	Устанавливаются только изолированные сборки. Отключение никогда не удаляет установленные копии и их данные.
 	Open stable	Открыть стабильную версию
 	Developer Builds	Предварительные версии
 	Developer Build	Предварительная версия
@@ -547,8 +552,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	Бета-версии и кандидаты в релиз могут заменить стабильную установку.
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	Предыдущий проверенный результат устарел. Проверьте ещё раз перед установкой.
-	Last verified: {ago}	Последняя проверка: {ago}
+	The previous result is out of date. Check again before installing.	Предыдущий результат устарел. Проверьте ещё раз перед установкой.
 	Last attempt: {ago}	Последняя попытка: {ago}
 	Retry available in {minutes} min	Повторить можно через {minutes} мин
 	Announcements	Объявления
@@ -622,7 +626,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	Управление через API
 
-	Control unverified	Управление не проверено
 
 	No API, CLI or MCP found	API, CLI и MCP не найдены
 
@@ -651,7 +654,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Evidence checked	Проверенные подтверждения
 	Features to compare	Функции для сравнения
 	Manual comparison: no evidence profile. No percentage is calculated.	Сравнение вручную: профиля подтверждений нет. Процент не вычисляется.
-	No verified evidence	Нет проверенных подтверждений
 	Paid software	Платная программа
 	Partial	Частично
 	Required	Обязательно
@@ -660,7 +662,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	Выберите документированный профиль или начните сравнение вручную.
 	Select at least one feature. No percentage is calculated.	Выберите хотя бы одну функцию. Процент не вычисляется.
 	Source	Источник
-	Unverified	Не проверено
 
 	Manual comparison. Reuse documented features or add your own.	Сравнение вручную. Используйте документированные функции повторно или добавьте свои.
 	No apps selected	Приложения не выбраны
@@ -681,7 +682,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	Проверенные источники
 	App unavailable in catalog	Приложение недоступно в каталоге
 	Documented features	Документированные функции
-	Installable	Можно установить
 	Select	Выбрать
 	In progress	В процессе
 	Unmanaged installation	Неуправляемая установка
@@ -716,3 +716,30 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} установлен как системный пакет, версию которого не предлагает ни один программный источник, хотя источники содержат другие его версии. ArtCraft Launcher не может определить, из них ли он или установлен вручную, и не трогает его. Обновите или удалите его через apt.
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} установлен как системный пакет, но apt не сообщил, откуда он, поэтому ArtCraft Launcher не трогает его. Повторите попытку или обновите либо удалите его через apt.
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} установлен как системный пакет, точную версию которого не предлагает ни один программный источник, но один из источников содержит тот же номер версии с другой ревизией. ArtCraft Launcher не может определить, какой это пакет, и не трогает его. Обновите или удалите его через apt.
+@msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	Установщику {name} нужны права администратора, чтобы установить программу для всего компьютера. Лаунчер устанавливает только для вашей учётной записи, поэтому не запустил его.
+@msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	Лаунчер работает с правами администратора, значит, и программа установки получила бы их и установила бы приложение для всего компьютера. Запустите лаунчер как обычный пользователь, чтобы установить или удалить {name}.
+@msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	Загруженный установщик относится к типу {found}, а не к типу {expected}, с которым это приложение проверялось. Он не был запущен.
+@msg	The downloaded installer is not an Inno Setup or NSIS setup the launcher knows. It was not run.	Загруженный установщик не является известным лаунчеру Inno Setup или NSIS. Он не был запущен.
+@msg	{name} has no reviewed setup program.	Для {name} нет проверенной программы установки.
+@msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} установлено не такой программой установки, поэтому лаунчер не запускает её поверх.
+@msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} уже существует, и его создал не лаунчер. Сначала удалите его.
+@msg	{reason} The installation was rolled back.	{reason} Установка отменена.
+@msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} Прежняя копия была обновлена; если она не запускается, удалите её и установите заново.
+@msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} Лаунчер не смог отменить то, что записал установщик ({why}). Удалите {folder} и запись о программе в разделе «Параметры Windows» → «Приложения».
+@msg	The launcher has no record of a setup it ran for this app, so it does not remove anything.	У лаунчера нет записи о программе установки, которую он запускал для этого приложения, поэтому он ничего не удаляет.
+@msg	The uninstaller {file} is missing from {folder}. Remove the app from Windows Settings, Apps.	Программы удаления {file} нет в {folder}. Удалите приложение в разделе «Параметры Windows» → «Приложения».
+@msg	The uninstaller stopped with code {code}. The app was not removed.	Программа удаления завершилась с кодом {code}. Приложение не удалено.
+@msg	The uninstaller finished but {exe} is still in {folder}.	Программа удаления завершила работу, но {exe} всё ещё в {folder}.
+@msg	The installed program does not report the selected version.	Установленная программа не сообщает выбранную версию.
+@msg	couldn't start the installer ({e})	не удалось запустить установщик ({e})
+@msg	The installer needs administrator rights to run, which the launcher does not give it. It was not run.	Установщику нужны права администратора для запуска, а лаунчер их ему не даёт. Он не был запущен.
+@msg	The installer did not finish in half an hour, so the launcher stopped it.	Установщик не завершился за полчаса, и лаунчер его остановил.
+@msg	The installation folder cannot be used by a setup program: {path}	Программа установки не может использовать папку установки: {path}
+@msg	couldn't read the downloaded installer ({e})	не удалось прочитать загруженный установщик ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	Установщик {family} завершился с кодом {code}. Он работает без прав администратора; если они нужны, установить его здесь нельзя.
+@msg	The installer finished but {exe} is not in {folder}.	Установщик завершил работу, но {exe} нет в {folder}.
+@msg	{reason} Nothing was kept.	{reason} Ничего не сохранено.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} Прежняя копия может не работать: удалите её и установите заново.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Лаунчер не смог сохранить запись об оставшемся ({e}).
+	Start without a window	Запустить без окна
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Работает без окна, только на этом компьютере ({address}) и останавливается, когда вы закрываете лаунчер.

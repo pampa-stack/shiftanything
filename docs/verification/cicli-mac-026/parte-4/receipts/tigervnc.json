@@ -1,0 +1,47 @@
+{
+  "id": "tigervnc",
+  "attempts": [
+    {
+      "id": "tigervnc",
+      "url": "https://sourceforge.net/projects/tigervnc/files/stable/1.16.0/TigerVNC-1.16.0.dmg/download",
+      "source": "https://sourceforge.net/projects/tigervnc/files/stable/1.16.0/",
+      "tag": "official-download-page",
+      "at": "2026-12-08T02:03:33+0100",
+      "checks": {
+        "bundles": [
+          "TigerVNC.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "TigerVNC.app",
+            "identity": {
+              "CFBundleIdentifier": "com.tigervnc.tigervnc",
+              "CFBundleShortVersionString": "1.16.0",
+              "CFBundleVersion": "1.16.0f",
+              "CFBundleExecutable": "vncviewer"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=com.tigervnc.tigervnc",
+              "TeamIdentifier=S5LX88A9BW"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Brian Hinz (S5LX88A9BW)"
+            ],
+            "permissions": "PERMISSION none",
+            "qt_frameworks": [],
+            "preferences_imports": [
+              "_CFPreferencesCopyAppValue"
+            ]
+          }
+        ]
+      },
+      "bytes": 6844016,
+      "sha256": "40b67a1478b798eed07df54e23bd3975c91b7abb07497044f93fe9b20f63ed5d",
+      "stop": "accesso CFPreferences/NSUserDefaults rilevato: destinazione privata non dimostrata, esclusione prudente",
+      "filter_version": "V2"
+    }
+  ]
+}

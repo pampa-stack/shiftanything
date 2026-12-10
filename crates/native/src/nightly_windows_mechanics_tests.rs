@@ -31,6 +31,7 @@ fn fixture() -> (tempfile::TempDir, Paths, Record) {
         kind: PackageKind::PortableZip,
         installed_at: 1,
         needs_root: false,
+        dirs: Vec::new(),
     };
     let mut manifest = Manifest::default();
     manifest.apps.insert(APP.into(), record.clone());

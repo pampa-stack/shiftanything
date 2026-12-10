@@ -21,6 +21,11 @@ pub struct Record {
     /// The files are in a system prefix and removing them needs root.
     #[serde(default)]
     pub needs_root: bool,
+    /// Folders the launcher made for this install (exact paths, deepest not guaranteed), so a
+    /// removal or an update takes them away when they are empty and never any other folder.
+    /// Absent in older records: their folders are the parents of `files`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub dirs: Vec<PathBuf>,
 }
 
 /// The release behind a Windows Installer copy the launcher installed. Windows Installer keeps
@@ -83,7 +88,15 @@ mod tests {
         let mut m = Manifest::default();
         m.apps.insert(
             "photocraft".into(),
-            Record { version: "0.5.0".into(), kind: PackageKind::AppImage, path: "/x/y".into(), installed_at: 1, files: vec![], needs_root: false },
+            Record {
+                version: "0.5.0".into(),
+                kind: PackageKind::AppImage,
+                path: "/x/y".into(),
+                installed_at: 1,
+                files: vec![],
+                needs_root: false,
+                dirs: vec![],
+            },
         );
         m.releases.insert(
             "photocraft".into(),

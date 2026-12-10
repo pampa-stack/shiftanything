@@ -1,0 +1,35 @@
+test portable::tests::a_failed_install_leaves_no_folder_it_made ... FAILED
+test portable::tests::a_folder_that_existed_before_the_install_is_not_removed ... FAILED
+test portable::tests::a_failed_manifest_commit_restores_the_previous_program ... ok
+test portable::tests::a_folder_with_a_file_that_is_not_ours_survives_the_update_and_the_removal ... ok
+test portable::tests::a_new_install_writes_over_unrecorded_files_only_when_asked_to ... ok
+test portable::tests::a_self_update_keeps_the_previous_files_of_a_failed_one ... ok
+test portable::tests::an_older_record_without_folders_still_removes_the_parents_of_its_files ... ok
+test portable::tests::a_self_update_that_fails_validation_puts_the_previous_files_back ... ok
+test portable::tests::caesium_zip_executable_is_accepted_only_at_the_root_for_caesium ... ok
+test portable::tests::collision_is_rejected_before_replacing_any_old_file ... ok
+test portable::tests::failed_fresh_commit_preserves_preexisting_unrecorded_folders_and_files ... ok
+test portable::tests::an_update_and_a_removal_leave_no_empty_folder_of_ours ... FAILED
+test portable::tests::failed_fresh_commit_retains_a_new_program_folder_if_an_unrecorded_file_arrives ... ok
+test portable::tests::godot_zip_selects_only_reviewed_editors_at_the_root ... ok
+test portable::tests::failed_fresh_nightly_commit_removes_its_empty_program_folder_and_allows_retry ... ok
+test portable::tests::host_symlinks_are_allowed_but_owned_links_are_rejected ... ok
+test portable::tests::installs_official_single_directory_portable_zip ... ok
+test portable::tests::kopia_zip_accepts_only_its_root_ui_executable ... ok
+test portable::tests::logseq_db_zip_accepts_its_executable_only_at_the_root ... ok
+test portable::tests::localsend_zip_executable_is_accepted_only_at_the_root_for_localsend ... ok
+test portable::tests::material_maker_zip_accepts_its_executable_only_at_the_root ... ok
+test portable::tests::refused_nightly_authentication_never_moves_old_files_or_commits_records ... ok
+test portable::tests::rejects_missing_executables_and_ambiguous_or_deep_wrappers ... ok
+test portable::tests::rejects_traversal_and_case_collisions ... ok
+test portable::tests::rejects_mixed_root_and_multiple_directory_archives ... ok
+test portable::tests::wrapped_layout_validates_explicit_directory_entries ... ok
+test portable::tests::wrapped_packages_install_update_and_remove_at_a_stable_location ... ok
+test portable::tests::wrapped_update_keeps_collision_checks_and_rolls_back_failed_commits ... ok
+test portable::tests::upgrade_downgrade_and_uninstall_preserve_personal_files_and_location ... ok
+thread 'portable::tests::a_failed_install_leaves_no_folder_it_made' (734636) panicked at crates/native/src/portable.rs:1306:9:
+thread 'portable::tests::a_folder_that_existed_before_the_install_is_not_removed' (734638) panicked at crates/native/src/portable.rs:1214:49:
+thread 'portable::tests::an_update_and_a_removal_leave_no_empty_folder_of_ours' (734645) panicked at crates/native/src/portable.rs:1245:9:
+assertion `left == right` failed: the update must take away the folders the old version alone used
+test result: FAILED. 26 passed; 3 failed; 0 ignored; 0 measured; 783 filtered out; finished in 0.90s
+error: test failed, to rerun pass `-p artcraft-launcher-native --lib`

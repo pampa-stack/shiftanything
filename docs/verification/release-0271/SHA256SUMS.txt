@@ -1,0 +1,9 @@
+a914f612a00abca5caf3fcaec0745202a1437df7cb1f346b8c4934ac39538613  ShiftAnything-0.27.1-macos-arm64.dmg
+0a0f91ce91c3e86534260997da69fb183425767518c2595fe25237e4972d4091  ShiftAnything-0.27.1-macos-arm64.app.tar.gz
+23d4b239b382262ddfb89269f05a92360e9c1701c06d8102de0048de7a4a14d7  ShiftAnything-0.27.1-macos-arm64.app.tar.gz.sig
+131af422ab47603866c7bff8bbf70b98fe566d8c696137dfa4b51c92762cc741  ShiftAnything-0.27.1-linux-amd64.deb
+89015f9973dfe3f5ed2cb0a4cc9735d6bb4a9e4dbee294818924720d3ec82fcc  ShiftAnything-0.27.1-linux-amd64.deb.sig
+9baa07a24a747024d7594f55be3f01b64b84cc22ac45a194fadd4060bd781170  ShiftAnything-0.27.1-linux-amd64.tar.gz
+55b00fce52b109ea8d2484263000d3e8857352e55362a486c02d8d1acae6043e  ShiftAnything-0.27.1-windows-x64-setup.exe
+99b75693199e7d7dc8db280e281e023cba04264b79be9deebc282acd57da05a2  ShiftAnything-0.27.1-windows-x64-setup.exe.sig
+09af5e73037b2d5092e7b835f68326bc0cef0d0c0cd7ad362f344ec9d8abb3af  latest.json

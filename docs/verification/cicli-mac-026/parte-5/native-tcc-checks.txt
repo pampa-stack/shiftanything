@@ -1,0 +1,6 @@
+Issue434. Nessuna app aperta. Test solo fixture nostre, Python Apple Air -B.
+ROSSO: test_subject_only_permission_prompt_stops_even_when_another_attributed_request_is_clear: RuntimeError not raised; Ran1test,FAILED(failures=1).
+VERDE: stesso controllo riusa permission_evidence su tutte le righe TCC, niente prefiltro identifier/ATTRIBUTION; ruolo soggetto/responsabile/accesso e PID/percorso privato.
+Ran28tests in0.075s,OK. Gli altri27test conservati.
+Predownload Wireshark aggiunto su autorizzazione MAIN2dff: stesso controllo di entrambe le dimensioni/SHA prima di copiare, link e traversali respinti, cache autorizzata conservata. Test positivo esteso anche a Wireshark, nessuna rete.
+Wireshark ammessa al controllo Qt prima dell’apertura, come le altre Qt autorizzate; firma/entitlement/notarizzazione e guardia fuori profilo restano obbligatorie.

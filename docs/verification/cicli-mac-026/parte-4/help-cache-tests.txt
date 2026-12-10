@@ -1,0 +1,17 @@
+Air, fixture nostre soltanto; nessuna cache personale letta/modificata.
+Prima della nuova regola: il caso esistente solleva STOP, il nuovo percorso viene
+copiato/rimosso anziché essere protetto; altre cartelle già STOP.
+Ran3:1error,1failure (regressioni rosse sul helper precedente).
+Dopo la regola e il caso aggiuntivo symlink/dominio posseduto/rimozione:
+python3 -m unittest test_running_application test_keychain_session test_new_entry_cleanup test_open_evidence
+Ran67 tests — OK.
+NOTICE soltanto modifica preesistente del percorso esatto helpd;
+le altre cartelle Caches restano STOP. Nuova helpd: STOP prima di backup/rimozione.
+
+Rettifica: la prima suite67 in0f51f343 NON era verde (66PASS,1FAIL).
+Il caso dominio uguale al nome della cartella non sollevava STOP.
+Fix #402: confronto del dominio anche con nome esatto senza .plist/suffisso.
+Esecuzione ripetuta sull'Air prima di qualunque apertura:
+Ran67 tests in0.314s
+OK
+Questa è la ricevuta verde effettiva. Nessun test tolto o indebolito.

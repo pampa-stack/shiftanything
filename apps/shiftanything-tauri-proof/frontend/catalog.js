@@ -170,7 +170,7 @@
   const installFilter = document.createElement('button');
   installFilter.type = 'button';
   installFilter.className = 'btn install-filter';
-  installFilter.textContent = language === 'it' ? 'Installabili qui' : 'Installable here';
+  installFilter.textContent = language === 'it' ? 'Si installano qui' : 'Can be installed here';
   installFilter.setAttribute('aria-pressed', 'false');
   installFilter.disabled = true;
   resetFilters.before(installFilter);

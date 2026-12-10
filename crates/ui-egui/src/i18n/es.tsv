@@ -53,7 +53,7 @@
 	Open {version}	Abrir {version}
 	Open {installed} without updating. {latest} stays available.	Abrir {installed} sin actualizar. {latest} sigue disponible.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} ya está disponible, pero ArtCraft Launcher no puede instalarla sobre esta copia.
-	{latest} has no verified package for this system yet.	{latest} aún no tiene un paquete verificado para este sistema.
+	{latest} has no package for this system yet.	{latest} aún no tiene un paquete para este sistema.
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher no puede instalar la versión {version} sobre esta copia.
 	Download for {os}	Descargar para {os}
 	Download	Descargar
@@ -389,6 +389,11 @@ filter	Installed	Instaladas
 @msg	Desktop shortcut created for {name}	Acceso directo al escritorio creado para {name}
 @msg	Couldn't create the desktop shortcut: {e}	No se pudo crear el acceso directo al escritorio: {e}
 @msg	A desktop shortcut named {name} already exists	Ya existe un acceso directo al escritorio llamado {name}
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` convertiría lo que fija la receta revisada en simples palabras, por eso se rechaza
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` se rechaza: a un programa sin ventana solo se le pueden añadir opciones largas (`--nombre`)
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` se rechaza: la receta revisada fija la dirección, el puerto y la carpeta de datos
+@msg	`{word}` is refused: it could name an address	`{word}` se rechaza: podría indicar una dirección
+@msg	`{word}` opens the service to the network	`{word}` abre el servicio a la red
 	Apps are placed inside this folder.	Las aplicaciones se guardan dentro de esta carpeta.
 	Replace what's there?	¿Reemplazar lo que hay?
 	{path} already exists. Installing {name} will overwrite it.	{path} ya existe. Instalar {name} lo sobrescribirá.
@@ -487,7 +492,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	Compilaciones nuevas a medida que evolucionan las aplicaciones. Las copias estables siguen aparte.
 	No developer build is available yet.	Aún no hay ninguna versión preliminar disponible.
 	Only this developer build will be removed. Stable copies and user data are kept.	Solo se quitará esta versión preliminar. Las copias estables y los datos del usuario se conservan.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Solo se pueden instalar compilaciones verificadas y aisladas. Desactivarlo nunca borra las copias instaladas ni sus datos.
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	Solo se pueden instalar compilaciones aisladas. Desactivarlo nunca borra las copias instaladas ni sus datos.
 	Open stable	Abrir la versión estable
 	Developer Builds	Versiones preliminares
 	Developer Build	Versión preliminar
@@ -532,8 +537,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	Las betas y las versiones candidatas pueden reemplazar la instalación estable.
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	El resultado verificado anterior está desactualizado. Comprueba de nuevo antes de instalar.
-	Last verified: {ago}	Última verificación: {ago}
+	The previous result is out of date. Check again before installing.	El resultado anterior está desactualizado. Comprueba de nuevo antes de instalar.
 	Last attempt: {ago}	Último intento: {ago}
 	Retry available in {minutes} min	Reintento disponible en {minutes} min
 	Announcements	Anuncios
@@ -607,7 +611,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	Control por API
 
-	Control unverified	Control sin verificar
 
 	No API, CLI or MCP found	No se encontró ninguna API, CLI ni MCP
 
@@ -636,7 +639,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Evidence checked	Evidencia comprobada
 	Features to compare	Funciones que comparar
 	Manual comparison: no evidence profile. No percentage is calculated.	Comparación manual: sin perfil de evidencia. No se calcula ningún porcentaje.
-	No verified evidence	Sin evidencia verificada
 	Paid software	Software de pago
 	Partial	Parcial
 	Required	Obligatoria
@@ -645,7 +647,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	Selecciona un perfil documentado o empieza una comparación manual.
 	Select at least one feature. No percentage is calculated.	Selecciona al menos una función. No se calcula ningún porcentaje.
 	Source	Fuente
-	Unverified	Sin verificar
 
 	Manual comparison. Reuse documented features or add your own.	Comparación manual. Reutiliza funciones documentadas o añade las tuyas.
 	No apps selected	Ninguna aplicación seleccionada
@@ -666,7 +667,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	Fuentes comprobadas
 	App unavailable in catalog	Aplicación no disponible en el catálogo
 	Documented features	Funciones documentadas
-	Installable	Instalable
 	Select	Seleccionar
 	In progress	En curso
 	Unmanaged installation	Instalación no gestionada
@@ -701,3 +701,30 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} está instalado como paquete del sistema cuya versión no ofrece ninguna fuente de software, mientras que las fuentes listan otras versiones. ArtCraft Launcher no puede saber si viene de ellas o se instaló a mano, así que no lo toca. Actualízalo o quítalo con apt.
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} está instalado como paquete del sistema, pero apt no dijo de dónde viene, así que ArtCraft Launcher no lo toca. Inténtalo de nuevo, o actualízalo o quítalo con apt.
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} está instalado como paquete del sistema cuya versión no ofrece exactamente ninguna fuente de software, pero una fuente lista el mismo número de versión con otra revisión. ArtCraft Launcher no puede saber cuál es y no lo toca. Actualízalo o quítalo con apt.
+@msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	El instalador de {name} necesita derechos de administrador para instalar en todo el equipo. El lanzador instala solo para tu propia cuenta, así que no lo ejecutó.
+@msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	El lanzador se ejecuta con derechos de administrador, así que un programa de instalación también lo haría e instalaría para todo el equipo. Abre el lanzador como usuario normal para instalar o quitar {name}.
+@msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	El instalador descargado es del tipo {found}, no del tipo {expected} con el que se revisó esta app. No se ejecutó.
+@msg	The downloaded installer is not an Inno Setup or NSIS setup the launcher knows. It was not run.	El instalador descargado no es un Inno Setup ni un NSIS que el lanzador conozca. No se ejecutó.
+@msg	{name} has no reviewed setup program.	{name} no tiene un programa de instalación revisado.
+@msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} no se instaló con este tipo de instalador, así que el lanzador no ejecuta uno encima.
+@msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} ya existe y el lanzador no lo puso ahí. Quítalo primero.
+@msg	{reason} The installation was rolled back.	{reason} Se deshizo la instalación.
+@msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} Se actualizó la copia que había; quítala e instala de nuevo si no arranca.
+@msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} El lanzador no pudo deshacer lo que escribió el instalador ({why}). Quita {folder} y la entrada del programa en Configuración de Windows, Aplicaciones.
+@msg	The launcher has no record of a setup it ran for this app, so it does not remove anything.	El lanzador no tiene registro de un instalador que haya ejecutado para esta app, así que no quita nada.
+@msg	The uninstaller {file} is missing from {folder}. Remove the app from Windows Settings, Apps.	Falta el desinstalador {file} en {folder}. Quita la app en Configuración de Windows, Aplicaciones.
+@msg	The uninstaller stopped with code {code}. The app was not removed.	El desinstalador se detuvo con el código {code}. No se quitó la app.
+@msg	The uninstaller finished but {exe} is still in {folder}.	El desinstalador terminó pero {exe} sigue en {folder}.
+@msg	The installed program does not report the selected version.	El programa instalado no indica la versión elegida.
+@msg	couldn't start the installer ({e})	no se pudo iniciar el instalador ({e})
+@msg	The installer needs administrator rights to run, which the launcher does not give it. It was not run.	El instalador necesita derechos de administrador para ejecutarse y el lanzador no se los da. No se ejecutó.
+@msg	The installer did not finish in half an hour, so the launcher stopped it.	El instalador no terminó en media hora, así que el lanzador lo detuvo.
+@msg	The installation folder cannot be used by a setup program: {path}	Un programa de instalación no puede usar la carpeta de instalación: {path}
+@msg	couldn't read the downloaded installer ({e})	no se pudo leer el instalador descargado ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	El instalador {family} se detuvo con el código {code}. Se ejecuta sin derechos de administrador; si los necesita, no se puede instalar aquí.
+@msg	The installer finished but {exe} is not in {folder}.	El instalador terminó pero {exe} no está en {folder}.
+@msg	{reason} Nothing was kept.	{reason} No se conservó nada.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} La copia que había puede no funcionar: quítala e instala de nuevo.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} El lanzador no pudo guardar un registro de lo que queda ({e}).
+	Start without a window	Iniciar sin ventana
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Se ejecuta sin ventana, solo en este equipo ({address}), y se detiene cuando cierras el launcher.

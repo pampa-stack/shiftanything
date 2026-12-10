@@ -1,0 +1,33 @@
+{
+  "id": "openhands-canvas",
+  "attempts": [
+    {
+      "id": "openhands-canvas",
+      "tag": "v1.50.0",
+      "url": "https://github.com/OpenHands/OpenHands/releases/download/v1.50.0/OpenHands-Agent-Canvas-1.50.0-universal.dmg",
+      "source": "https://github.com/OpenHands/OpenHands/releases/tag/v1.50.0",
+      "at": "2026-12-08T01:10:08+0100",
+      "checks": {
+        "bundles": [
+          "OpenHands Agent Canvas.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "dev.openhands.agent-canvas",
+          "CFBundleShortVersionString": "1.50.0",
+          "CFBundleVersion": "1.50.0",
+          "CFBundleExecutable": "OpenHands Agent Canvas"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=Electron",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/mount/OpenHands Agent Canvas.app: code object is not signed at all\n"
+      },
+      "bytes": 350444321,
+      "sha256": "8a0a572cb4c6a3f954ce409949a25fb7bc4b015af99ebc03ca08f21e818425a2",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

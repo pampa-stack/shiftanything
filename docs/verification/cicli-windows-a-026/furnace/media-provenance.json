@@ -1,0 +1,32 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "d1c589a4cc9fc19fcbbd2c257718e991399c50ad9dd345cbf5bfb87e8be39dc8",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Furnace"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "d1c589a4cc9fc19fcbbd2c257718e991399c50ad9dd345cbf5bfb87e8be39dc8",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Furnace"
+    },
+    {
+      "file": "repeat-old.png",
+      "sha256": "66e6a63e9f4d0fbd88e7b5e469b100c4b7e1a9c66c94f74fa4a1e35438bee96b",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra furnace nella ripetizione con hash dei dati"
+    },
+    {
+      "file": "repeat-new.png",
+      "sha256": "66e6a63e9f4d0fbd88e7b5e469b100c4b7e1a9c66c94f74fa4a1e35438bee96b",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra furnace nella ripetizione con hash dei dati"
+    }
+  ]
+}

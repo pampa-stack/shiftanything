@@ -1,0 +1,22 @@
+2026-12-07T23:37:24+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=37763403776
+2026-12-07T23:37:24+00:00	PROBE commit a30189e4 sha256 3db2574c800a53bac5f7aa8dc9480b59278f4087ae5a1a11a66a7f1cd14308c7
+2026-12-07T23:37:24+00:00	DATA SHA-256 before
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github facb7752e71e84266020529908a6c2cf211258749488e4d9ea9e14cf8cb9c6ed
+OFFICIAL 3.4.0 AppImage https://github.com/arpanghosh8453/open-dronelog/releases/download/3.4.0/open-dronelog_3.4.0_linux_amd64.AppImage bytes=112904696 sha256=facb7752e71e84266020529908a6c2cf211258749488e4d9ea9e14cf8cb9c6ed
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 3, minor: 4, patch: 0 }) Launcher "/home/qa/Applications/open-dronelog_3.4.0_linux_amd64.AppImage"
+FILE /home/qa/Applications/open-dronelog_3.4.0_linux_amd64.AppImage version=3.4.0 bytes=112904696 sha256=facb7752e71e84266020529908a6c2cf211258749488e4d9ea9e14cf8cb9c6ed
+PASS open-dronelog install 1965 ms "Open DroneLog installed: 3.4.0"
+total 110268
+drwxr-xr-x 2 qa qa      4096 Dec  7 23:37 .
+drwxr-x--- 9 qa qa      4096 Dec  7 23:37 ..
+-rwxr-xr-x 1 qa qa 112904696 Dec  7 23:37 open-dronelog_3.4.0_linux_amd64.AppImage
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+DIGESTS launcher=sha256sum=github facb7752e71e84266020529908a6c2cf211258749488e4d9ea9e14cf8cb9c6ed
+OFFICIAL 3.4.0 AppImage https://github.com/arpanghosh8453/open-dronelog/releases/download/3.4.0/open-dronelog_3.4.0_linux_amd64.AppImage bytes=112904696 sha256=facb7752e71e84266020529908a6c2cf211258749488e4d9ea9e14cf8cb9c6ed
+DETECTED before open-old: Some("3.4.0") Some((Launcher, "/home/qa/Applications/open-dronelog_3.4.0_linux_amd64.AppImage"))
+Error: "Couldn't open Open DroneLog: it closed right after it started (exit code 1). It said:\nopen-dronelog: /lib/x86_64-linux-gnu/libm.so.6: version `GLIBC_2.43' not found (required by /tmp/.mount_open-dnCnoFb/usr/lib/libjavascriptcoregtk-4.1.so.0)\nopen-dronelog: /lib/x86_64-linux-gnu/libm.so.6: version `GLIBC_2.43' not found (required by /tmp/.mount_open-dnCnoFb/usr/lib/liblcms2.so.2)\nopen-dronelog: /lib/x86_64-linux-gnu/libm.so.6: version `GLIBC_2.43' not found (required by /tmp/.mount_open-dnCnoFb/usr/lib/libjxl.so.0.11)"
+FAIL probe open-old
+EXIT 40

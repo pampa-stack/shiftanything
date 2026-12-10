@@ -1,0 +1,38 @@
+{
+  "id": "linux-command-library",
+  "attempts": [
+    {
+      "id": "linux-command-library",
+      "tag": "v4.9.2",
+      "url": "https://github.com/SimonSchubert/LinuxCommandLibrary/releases/download/v4.9.2/LinuxCommandLibrary-4.9.2-macos.dmg",
+      "source": "https://github.com/SimonSchubert/LinuxCommandLibrary/releases/tag/v4.9.2",
+      "at": "2026-12-08T01:26:12+0100",
+      "checks": {
+        "bundles": [
+          "LinuxCommandLibrary.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "LinuxCommandLibrary.app",
+            "identity": {
+              "CFBundleIdentifier": "com.linuxcommandlibrary",
+              "CFBundleShortVersionString": "4.9.2",
+              "CFBundleVersion": "4.9.2",
+              "CFBundleExecutable": "LinuxCommandLibrary"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=com.linuxcommandlibrary",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "PASS"
+          }
+        ]
+      },
+      "bytes": 76090450,
+      "sha256": "4bd76a0e433b8dc08463833bc4d087b7436318f720bfa32de0ca8396cc40cd58",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

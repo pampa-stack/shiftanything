@@ -448,8 +448,8 @@ PC_TESTI = {
         "en": "one-click install, a direct link to the Explain section, signed updates like the other catalog apps. They do not run today: the signed release is missing.",
     },
     "community_testo": {
-        "it": "Gli spazi della community non sono ancora aperti: i tasti restano spenti finché gli account non esistono.",
-        "en": "The community spaces are not open yet: the buttons stay off until the accounts exist.",
+        "it": "Gli spazi della community non sono ancora aperti: il tasto resta spento finché l'account non esiste.",
+        "en": "The community spaces are not open yet: the button stays off until the account exists.",
     },
     "passi": {"it": "Cosa fa «Installa con un clic»", "en": "What “Install in one click” does"},
     "passi_nota": {
@@ -497,7 +497,7 @@ def link_upstream(lingua, href, testo, titolo=None):
 
 
 def pannello_prompticraft(lingua):
-    """La sezione della tavola 08. I tasti Discord e Reddit non hanno un indirizzo."""
+    """La sezione della tavola 08. Il tasto Discord non ha un indirizzo."""
     def bottone_spento(nome, nota_id):
         return (
             f'<button type="button" class="pc-off" aria-disabled="true" aria-describedby="{nota_id}">{escape(nome)}'
@@ -510,7 +510,7 @@ def pannello_prompticraft(lingua):
             f'<h2 class="pc-kicker">{escape(pt("community", lingua))}</h2>'
             f'<section class="pc-community" aria-label="{escape(pt("community", lingua))}">'
             f'<p id="{nota_id}">{escape(pt("community_testo", lingua))}</p>'
-            f'<div class="pc-off-row">{bottone_spento("Discord", nota_id)}{bottone_spento("Reddit", nota_id)}</div>'
+            f'<div class="pc-off-row">{bottone_spento("Discord", nota_id)}</div>'
             f'</section></div>'
         )
 
@@ -607,17 +607,40 @@ CREATOR_PAESI = {
     "AU": {"it": "Australia", "en": "Australia"},
     "BR": {"it": "Brasile", "en": "Brazil"},
     "CA": {"it": "Canada", "en": "Canada"},
+    "CH": {"it": "Svizzera", "en": "Switzerland"},
+    "CZ": {"it": "Cechia", "en": "Czechia"},
     "DE": {"it": "Germania", "en": "Germany"},
+    "EE": {"it": "Estonia", "en": "Estonia"},
     "ES": {"it": "Spagna", "en": "Spain"},
     "FR": {"it": "Francia", "en": "France"},
     "GB": {"it": "Regno Unito", "en": "United Kingdom"},
+    "HK": {"it": "Hong Kong", "en": "Hong Kong"},
     "HU": {"it": "Ungheria", "en": "Hungary"},
     "IN": {"it": "India", "en": "India"},
     "IT": {"it": "Italia", "en": "Italy"},
+    "JP": {"it": "Giappone", "en": "Japan"},
+    "LT": {"it": "Lituania", "en": "Lithuania"},
+    "MX": {"it": "Messico", "en": "Mexico"},
     "NL": {"it": "Paesi Bassi", "en": "Netherlands"},
+    "NO": {"it": "Norvegia", "en": "Norway"},
     "NZ": {"it": "Nuova Zelanda", "en": "New Zealand"},
+    "PH": {"it": "Filippine", "en": "Philippines"},
+    "PL": {"it": "Polonia", "en": "Poland"},
+    "PT": {"it": "Portogallo", "en": "Portugal"},
+    "RU": {"it": "Russia", "en": "Russia"},
     "SE": {"it": "Svezia", "en": "Sweden"},
+    "SG": {"it": "Singapore", "en": "Singapore"},
+    "SK": {"it": "Slovacchia", "en": "Slovakia"},
+    "TW": {"it": "Taiwan", "en": "Taiwan"},
+    "UA": {"it": "Ucraina", "en": "Ukraine"},
     "US": {"it": "Stati Uniti", "en": "United States"},
+    "VN": {"it": "Vietnam", "en": "Vietnam"},
+    "BA": {"it": "Bosnia ed Erzegovina", "en": "Bosnia and Herzegovina"},
+    "GE": {"it": "Georgia", "en": "Georgia"},
+    "CN": {"it": "Cina", "en": "China"},
+    "AT": {"it": "Austria", "en": "Austria"},
+    "KR": {"it": "Corea del Sud", "en": "South Korea"},
+    "BY": {"it": "Bielorussia", "en": "Belarus"},
     "__none__": {"it": "Non dichiarato", "en": "Not declared"},
 }
 CREATOR_LINGUE = {
@@ -627,6 +650,15 @@ CREATOR_LINGUE = {
     "fr": {"it": "Francese", "en": "French"},
     "pt": {"it": "Portoghese", "en": "Portuguese"},
     "de": {"it": "Tedesco", "en": "German"},
+    "pl": {"it": "Polacco", "en": "Polish"},
+    "zh": {"it": "Cinese", "en": "Chinese"},
+    "ka": {"it": "Georgiano", "en": "Georgian"},
+    "cs": {"it": "Ceco", "en": "Czech"},
+    "hu": {"it": "Ungherese", "en": "Hungarian"},
+    "uk": {"it": "Ucraino", "en": "Ukrainian"},
+    "ru": {"it": "Russo", "en": "Russian"},
+    "ja": {"it": "Giapponese", "en": "Japanese"},
+    "bs": {"it": "Bosniaco", "en": "Bosnian"},
 }
 CREATOR_TIPI = {
     "youtube": {"it": "YouTube", "en": "YouTube"},
@@ -674,6 +706,11 @@ DESIGN_TOKENS = (
     ("--radius-md", "5px"),
     ("--radius-lg", "9px"),
     ("--spacing-cell", "15px"),
+    ("--space-1", "4px"),
+    ("--space-2", "8px"),
+    ("--space-3", "12px"),
+    ("--space-4", "18px"),
+    ("--space-5", "24px"),
 )
 
 
@@ -705,10 +742,10 @@ CREATOR_TESTI = {
     "cerca": {"it": "Cerca creator, argomento o canale…", "en": "Search creators, topics or channels…"},
     "argomenti": {"it": "Argomenti", "en": "Topics"},
     "tutti_argomenti": {"it": "Tutti gli argomenti", "en": "All topics"},
-    "criteri": {"it": "Criteri verificati", "en": "Verified criteria"},
+    "criteri": {"it": "Criteri usati", "en": "Criteria used"},
     "criteri_testo": {
-        "it": "Solo profili pubblici con oltre 10.000 seguaci su almeno un canale ufficiale e contenuti pubblicati negli ultimi 3 mesi. Il paese compare solo quando il creator lo dichiara; ogni numero ha la sua fonte e la data di verifica.",
-        "en": "Public profiles only, with over 10,000 followers on at least one official channel and content published in the last 3 months. Country is shown only when declared by the creator; every count carries its source and verification date.",
+        "it": "Solo profili pubblici con oltre 10.000 seguaci su almeno un canale ufficiale e contenuti pubblicati negli ultimi 6 mesi. Il paese compare solo quando il creator lo dichiara; ogni numero ha la sua fonte e la data di verifica.",
+        "en": "Public profiles only, with over 10,000 followers on at least one official channel and content published in the last 6 months. Country is shown only when declared by the creator; every count carries its source and verification date.",
     },
     "paese": {"it": "Paese", "en": "Country"},
     "paese_tutti": {"it": "Tutti", "en": "All"},
@@ -787,6 +824,9 @@ def payload_creator(lingua, creator):
                 "level": voce["level"],
                 "description": voce["description"][lingua],
                 "channels": canali,
+                # Solo se la scheda ha un'immagine ufficiale: l'indirizzo non va al pannello,
+                # lo legge Rust dal catalogo (#433).
+                "has_image": voce.get("image") is not None,
             }
         )
     etichette = {

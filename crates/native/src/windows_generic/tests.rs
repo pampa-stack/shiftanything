@@ -228,7 +228,7 @@ impl Fake {
         }
         if self.mode == Mode::StuckChild {
             return Err(
-                "The installer left helper.exe still running after 120 seconds, and what it does next cannot be checked. It was taken back.".into()
+                "The installer left helper.exe still running after 120 seconds, and what it does next cannot be checked. It was not stopped.".into(),
             );
         }
         if self.mode == Mode::MachineDeep {
@@ -936,8 +936,8 @@ fn public_is_one_of_the_areas_and_only_programdata_has_quiet_folders() {
     assert!(machine_changes(&before, &MachineState { details: read(&public, &Rules::none(), 10).unwrap(), ..Default::default() }).is_empty());
 }
 
-/// A job with two programs, the installer (`setup.exe`) and one it started (`helper.exe`). Only [`Started::end_job`] ends both: the
-/// fake has no way to end the installer alone, so a launcher that did that would leave `helper.exe` here.
+/// A job with two programs, the installer (`setup.exe`) and one it started (`helper.exe`). Only [`Started::end_job`] ends both:
+/// ending only the installer ([`FakeJob::kill_setup_only`], the bug #512 guards against) leaves `helper.exe` in the job.
 struct FakeJob {
     looks: usize,
     /// The look on which `setup.exe` ends by itself.
@@ -947,12 +947,17 @@ struct FakeJob {
     code: i32,
     /// Every look from this one on fails.
     unreadable_from: Option<usize>,
+    /// The whole job was ended.
     ended: bool,
+    /// Only `setup.exe` was ended, not the job: `helper.exe` is still in it.
+    setup_killed: bool,
     looks_since_end: usize,
     /// `helper.exe` is still there after the job is ended.
     survives_end: bool,
     /// Right after the job is ended it reads as empty, and later `helper.exe` is seen again (Windows reads a job just ended as empty).
     empty_then_seen: bool,
+    /// `helper.exe` is seen halfway through the grace but is gone at the last look.
+    mid_grace: bool,
     end_fails: bool,
 }
 
@@ -965,27 +970,36 @@ impl FakeJob {
             code: 0,
             unreadable_from: None,
             ended: false,
+            setup_killed: false,
             looks_since_end: 0,
             survives_end: false,
             empty_then_seen: false,
+            mid_grace: false,
             end_fails: false,
         }
     }
 
+    /// Ends only `setup.exe`, not the job: what a launcher that kills the installer's process instead of the whole job does (#512).
+    fn kill_setup_only(&mut self) {
+        self.setup_killed = true;
+    }
+
     fn setup_alive(&self) -> bool {
-        !self.ended && self.looks < self.setup_ends_at
+        !self.ended && !self.setup_killed && self.looks < self.setup_ends_at
     }
 
     fn helper_alive(&self) -> bool {
         if self.ended {
+            if self.mid_grace {
+                return (2..=4).contains(&self.looks_since_end);
+            }
             return self.survives_end || (self.empty_then_seen && self.looks_since_end > 1);
         }
         self.helper_ends_at.is_none_or(|at| self.looks < at)
     }
-}
 
-impl Started for FakeJob {
-    fn finished(&mut self) -> Result<Option<i32>, String> {
+    /// One look at the job: the programs in it by file name, like the PID list of a real job object.
+    fn look(&mut self) -> Result<Vec<String>, String> {
         self.looks += 1;
         if self.ended {
             self.looks_since_end += 1;
@@ -993,7 +1007,20 @@ impl Started for FakeJob {
         if self.unreadable_from.is_some_and(|from| self.looks >= from) {
             return Err("access denied".into());
         }
-        Ok((!self.setup_alive() && !self.helper_alive()).then_some(self.code))
+        let mut names = Vec::new();
+        if self.setup_alive() {
+            names.push("setup.exe".to_string());
+        }
+        if self.helper_alive() {
+            names.push("helper.exe".to_string());
+        }
+        Ok(names)
+    }
+}
+
+impl Started for FakeJob {
+    fn finished(&mut self) -> Result<Option<i32>, String> {
+        Ok(self.look()?.is_empty().then_some(self.code))
     }
 
     fn installer_ended(&mut self) -> Result<bool, String> {
@@ -1006,6 +1033,10 @@ impl Started for FakeJob {
         }
         self.ended = true;
         Ok(())
+    }
+
+    fn job_processes(&mut self) -> Result<Vec<String>, String> {
+        self.look()
     }
 }
 
@@ -1033,13 +1064,14 @@ fn the_launcher_waits_until_the_job_is_empty_and_gives_the_installers_code() {
 }
 
 /// #445, review 5: a program left running after the installer ends is a refusal that names the installer; it is not stopped.
+/// #512: waiting removes nothing, so the refusal never says anything was taken back; the caller says what it took back.
 #[test]
 fn a_program_left_running_after_the_installer_ends_is_refused_and_not_stopped() {
     let mut job = FakeJob::new(2, None);
     let (answer, _) = waited_on(&mut job, Duration::from_secs(60));
     let refused = answer.unwrap_err();
     assert!(
-        refused.contains(STILL_RUNNING) && refused.contains("setup.exe") && refused.contains("5 seconds") && refused.contains("taken back"),
+        refused.contains(STILL_RUNNING) && refused.contains("setup.exe") && refused.contains("5 seconds") && !refused.contains("taken back"),
         "{refused}"
     );
     assert!(!job.ended, "an app left open on purpose is refused, never killed");
@@ -1067,16 +1099,43 @@ fn what_survives_the_end_of_a_hung_job_is_still_running() {
         (answer.unwrap_err(), slept, job.ended)
     };
     let (refused, slept, ended) = hang(&|job| job.survives_end = true);
-    assert!(ended && refused.contains(STILL_RUNNING) && slept == Duration::from_secs(10) + STOP_GRACE, "{refused}");
+    assert!(ended && refused.contains(STILL_RUNNING) && refused.contains("helper.exe") && slept == Duration::from_secs(10) + STOP_GRACE, "{refused}");
     let (refused, slept, _) = hang(&|job| job.empty_then_seen = true);
     assert!(
-        refused.contains(STILL_RUNNING) && slept == Duration::from_secs(10) + STOP_GRACE,
+        refused.contains(STILL_RUNNING) && refused.contains("helper.exe") && slept == Duration::from_secs(10) + STOP_GRACE,
         "an empty look right after the end is not trusted: {refused}"
     );
     let (refused, _, ended) = hang(&|job| job.end_fails = true);
     assert!(!ended && refused.contains(STILL_RUNNING) && refused.contains("access denied"), "{refused}");
     let (refused, _, ended) = hang(&|job| job.unreadable_from = Some(15));
     assert!(ended && refused.contains(STILL_RUNNING) && refused.contains("access denied"), "{refused}");
+}
+
+/// #512: after the job is ended, a child seen halfway through the grace is still running, even when the last look is empty: every
+/// look in the grace counts, not only the last one.
+#[test]
+fn a_child_seen_halfway_through_the_grace_is_still_running() {
+    let mut job = FakeJob::new(usize::MAX, None);
+    job.mid_grace = true;
+    let (answer, slept) = waited_on(&mut job, Duration::from_secs(10));
+    let refused = answer.unwrap_err();
+    assert!(
+        job.ended && refused.contains(STILL_RUNNING) && refused.contains("helper.exe") && !refused.contains("Nothing was kept"),
+        "a mid-grace Ok(None) is never thrown away: {refused}"
+    );
+    assert_eq!(slept, Duration::from_secs(10) + STOP_GRACE, "the whole grace is looked at");
+}
+
+/// #512: ending only `setup.exe` is not ending the job: `helper.exe` is still in it, so the job is not empty. A launcher that kills
+/// the installer's process instead of the whole job would leave it behind.
+#[test]
+fn killing_only_the_setup_is_not_ending_the_job() {
+    let mut job = FakeJob::new(usize::MAX, None);
+    job.kill_setup_only();
+    assert!(job.installer_ended().unwrap(), "setup.exe is gone");
+    let names = job.job_processes().unwrap();
+    assert!(names.contains(&"helper.exe".to_string()), "helper.exe is still in the job: {names:?}");
+    assert!(job.finished().unwrap().is_none(), "the job is not empty");
 }
 
 /// #445, review 6: a look at the job that fails, even the first one, ends the job and says "still running".

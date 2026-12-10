@@ -318,6 +318,10 @@ pub trait Started {
     fn installer_ended(&mut self) -> Result<bool, String>;
     /// Ends the whole job: the installer and every program in it.
     fn end_job(&mut self) -> Result<(), String>;
+    /// The programs in the job right now, by file name (`setup.exe`, `helper.exe`), sorted and without duplicates; empty when the
+    /// job is empty. This is the PID list of the job (`JobObjectBasicProcessIdList`, #512), not only its process count: right after
+    /// the job is ended the count can read as zero while a program of it is still going.
+    fn job_processes(&mut self) -> Result<Vec<String>, String>;
 }
 
 /// Waits for the installer, named `installer`, and everything it started, looking every `step`.
@@ -358,9 +362,10 @@ pub fn wait_for_job(
         }
         match after_installer {
             Some(since) if since >= settle_limit => {
+                // No "taken back" here: waiting removes nothing, and what the install left is taken back (or not) by the caller.
                 return Err(format!(
                     "The installer {installer} ended but left the programs it started {STILL_RUNNING} after {} seconds, and what they do next \
-                     cannot be checked. They were not stopped, and the install was taken back.",
+                     cannot be checked. They were not stopped.",
                     settle_limit.as_secs()
                 ));
             }
@@ -374,38 +379,52 @@ pub fn wait_for_job(
 }
 
 /// The refusal for a job that cannot be looked at: it is ended, and what is in it is not known to be gone.
+/// No "taken back" here either: looking removes nothing, and the caller says what it took back.
 fn unseen(job: &mut dyn Started, installer: &str, why: &str) -> String {
     let ended = match job.end_job() {
         Ok(()) => "The launcher ended the job it runs in".to_string(),
         Err(problem) => format!("The launcher could not end the job it runs in ({problem})"),
     };
     format!(
-        "The installer {installer} and the programs it started could not be looked at ({why}). {ended}, but cannot tell they are gone: they may be {STILL_RUNNING}. The install was taken back."
+        "The installer {installer} and the programs it started could not be looked at ({why}). {ended}, but cannot tell they are gone: they may be {STILL_RUNNING}."
     )
 }
 
 /// The refusal for an installer that did not end in time: its whole job is ended, and the job is looked at for [`STOP_GRACE`] after
-/// that, because a job that has just been ended can read as empty while a program of it is still going. The last look decides.
+/// that, because a job that has just been ended can read as empty while a program of it is still going. Every look in the grace
+/// counts, not only the last one: a program seen at any moment, by the PID list of the job, is still running (#512).
 fn hung(job: &mut dyn Started, installer: &str, step: Duration, sleep: &dyn Fn(Duration)) -> String {
     const HALF_AN_HOUR: &str = "did not finish in half an hour, so the launcher ended it and the programs it started";
     if let Err(why) = job.end_job() {
         return format!("The installer {installer} {HALF_AN_HOUR}; it could not (\"{why}\"), so they may be {STILL_RUNNING}.");
     }
     let mut waited = Duration::ZERO;
-    // A look that failed during the grace is never forgotten: the job is not known to be empty whatever the next look says.
+    // A look that failed during the grace, and a program seen in any look, are never forgotten: the job is not known to be empty
+    // whatever the next look says.
     let mut unread: Option<String> = None;
+    let mut seen: Vec<String> = Vec::new();
     loop {
-        let last = job.finished();
-        if let Err(why) = &last {
-            unread = Some(why.clone());
+        match job.job_processes() {
+            Err(why) => {
+                if unread.is_none() {
+                    unread = Some(why);
+                }
+            }
+            Ok(names) => {
+                if !names.is_empty() {
+                    seen = names;
+                }
+            }
         }
         if waited >= STOP_GRACE {
-            return match (unread, last) {
-                (Some(why), _) => format!(
+            return match unread {
+                Some(why) => format!(
                     "The installer {installer} {HALF_AN_HOUR}; the job could not be looked at after that ({why}), so they may be {STILL_RUNNING}."
                 ),
-                (None, Ok(Some(_))) => format!("The installer {installer} {HALF_AN_HOUR}; the job was empty {} seconds later.", STOP_GRACE.as_secs()),
-                (None, _) => format!("The installer {installer} {HALF_AN_HOUR}, and some of them are {STILL_RUNNING}."),
+                None if !seen.is_empty() => {
+                    format!("The installer {installer} {HALF_AN_HOUR}, and some of them are {STILL_RUNNING} ({}).", seen.join(", "))
+                }
+                None => format!("The installer {installer} {HALF_AN_HOUR}; the job was empty {} seconds later.", STOP_GRACE.as_secs()),
             };
         }
         sleep(step);
@@ -443,6 +462,95 @@ impl Started for RealJob {
     fn end_job(&mut self) -> Result<(), String> {
         // The job's child ends the whole job, not only the installer's process.
         self.0.start_kill().map_err(|error| error.to_string())
+    }
+
+    fn job_processes(&mut self) -> Result<Vec<String>, String> {
+        let mut names: Vec<String> = job_pids(self)
+            .map_err(|why| format!("couldn't look at the programs the installer started ({why})"))?
+            .iter()
+            .map(|pid| process_name(*pid))
+            .collect();
+        names.sort();
+        names.dedup();
+        Ok(names)
+    }
+}
+
+/// The PIDs in the job the installer's child runs in (#512). The count alone is not trusted: right after the job is ended it can
+/// read as zero while a program of it is still going, so the caller looks at this list for the whole grace.
+#[cfg(windows)]
+fn job_pids(child: &RealJob) -> Result<Vec<u32>, String> {
+    use process_wrap::std::JobObjectChild;
+    use std::any::Any;
+    let any: &dyn Any = &*child.0;
+    let batch = any.downcast_ref::<JobObjectChild>().ok_or_else(|| "the installer's job has no job object".to_string())?;
+    job_object_pids(batch.job_handle())
+}
+
+/// The PIDs in `handle`'s job, through `QueryInformationJobObject` with `JobObjectBasicProcessIdList`.
+#[cfg(windows)]
+#[allow(unsafe_code)]
+fn job_object_pids(handle: &process_wrap::std::JobObjectHandle) -> Result<Vec<u32>, String> {
+    use std::os::windows::io::{AsHandle, AsRawHandle};
+    use windows::Win32::Foundation::ERROR_MORE_DATA;
+    use windows::Win32::System::JobObjects::{JobObjectBasicProcessIdList, QueryInformationJobObject};
+    use windows::core::WIN32_ERROR;
+    // SAFETY: `handle` is borrowed from the installer's own running child, so the job object outlives this call.
+    let raw = windows::Win32::Foundation::HANDLE(handle.as_handle().as_raw_handle());
+    let mut room: usize = 64;
+    // Words of header before the first PID: two `u32` counts, eight bytes on every platform.
+    let header_words = 8 / size_of::<usize>();
+    loop {
+        // `usize` words, so the PID list at byte offset 8 is always aligned for `usize`.
+        let mut words = vec![0usize; header_words + room];
+        let size = words.len().saturating_mul(size_of::<usize>());
+        let mut needed: u32 = 0;
+        let size_u32 = u32::try_from(size).map_err(|_| "the job's list of programs is too large to read".to_string())?;
+        // SAFETY: `words` is a live writable buffer of `size` bytes, `needed` a live `u32`; the call writes at most `size`
+        // bytes and only while it runs.
+        let looked = unsafe {
+            QueryInformationJobObject(
+                Some(raw),
+                JobObjectBasicProcessIdList,
+                words.as_mut_ptr().cast::<core::ffi::c_void>(),
+                size_u32,
+                Some(&mut needed),
+            )
+        };
+        match looked {
+            Ok(()) => {
+                // SAFETY: on success Windows wrote the two header counts at byte offset 0 (4-aligned from a word-aligned
+                // base) and at most `room` PIDs from byte offset 8; `listed` is clamped to `room`, so both slices stay
+                // inside `words`.
+                let header: &[u32] = unsafe { std::slice::from_raw_parts(words.as_ptr().cast::<u32>(), 2) };
+                let listed = (header[1] as usize).min(room);
+                let pids: &[usize] = unsafe { std::slice::from_raw_parts(words.as_ptr().add(header_words), listed) };
+                return Ok(pids.iter().map(|pid| *pid as u32).collect());
+            }
+            Err(error) if error.code() == WIN32_ERROR(ERROR_MORE_DATA.0).to_hresult() => {
+                room = room.saturating_mul(2);
+                if room > 8192 {
+                    return Err("the job's list of programs is too large to read".to_string());
+                }
+            }
+            Err(error) => return Err(error.to_string()),
+        }
+    }
+}
+
+/// The file name of `pid` (`helper.exe`), or `process <pid>` when it cannot be read (a process that is already going or that the
+/// account may not open is still listed, by number). Safe wrappers only: the `unsafe` of the system calls stays in `winsafe`.
+#[cfg(windows)]
+fn process_name(pid: u32) -> String {
+    use winsafe::HPROCESS;
+    use winsafe::co::{PROCESS, PROCESS_NAME};
+    let path =
+        HPROCESS::OpenProcess(PROCESS::QUERY_LIMITED_INFORMATION, false, pid).and_then(|open| open.QueryFullProcessImageName(PROCESS_NAME::WIN32));
+    match path {
+        Ok(path) => {
+            std::path::Path::new(&path).file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_else(|| format!("process {pid}"))
+        }
+        Err(_) => format!("process {pid}"),
     }
 }
 

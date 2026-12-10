@@ -43,9 +43,7 @@ pub(crate) fn left_alone_note(e: &AppEntry) -> Option<(String, String)> {
         LeftAlone::FromSources { origin } => (
             tl!("From your system's software sources").to_string(),
             fmt(
-                tl!(
-                    "{app} is installed from your system's software sources ({origin}). Sh*ftAnything leaves it to apt: update or remove it there."
-                ),
+                tl!("{app} is installed from your system's software sources ({origin}). Sh*ftAnything leaves it to apt: update or remove it there."),
                 &[("app", app), ("origin", origin)],
             ),
         ),

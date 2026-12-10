@@ -1897,9 +1897,7 @@ pub fn left_alone_message(app: &str, why: &artcraft_launcher_core::LeftAlone) ->
     use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
     match why {
         LeftAlone::FromSources { origin } => {
-            format!(
-                "{app} is installed from your system's software sources ({origin}). Sh*ftAnything leaves it to apt: update or remove it there."
-            )
+            format!("{app} is installed from your system's software sources ({origin}). Sh*ftAnything leaves it to apt: update or remove it there.")
         }
         LeftAlone::UnknownOrigin(UnknownOrigin::NoIndex) => format!(
             "{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so Sh*ftAnything can't tell where it came from and leaves it alone. Run apt update, then check again."

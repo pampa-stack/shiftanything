@@ -1439,6 +1439,12 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         crate::curated::KENSAKU.id,
         crate::curated::GMPUBLISHER.id,
         crate::curated::FRPC_DESKTOP.id,
+        crate::curated::NIGHTINGALE.id,
+        crate::curated::MARKFLOWY.id,
+        crate::curated::DBX.id,
+        crate::curated::GEOLIBRE.id,
+        crate::curated::WEALTHFOLIO.id,
+        crate::curated::OWNCLOUD_CLIENT.id,
     ]
     .iter()
     .any(|id| stems.contains(id))
@@ -2110,6 +2116,12 @@ mod tests {
             "kensaku",
             "gmpublisher",
             "frpc-desktop",
+            "nightingale",
+            "markflowy",
+            "dbx",
+            "geolibre",
+            "wealthfolio",
+            "owncloud-client",
         ] {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
@@ -2652,6 +2664,12 @@ mod tests {
             ("kensaku", &[("v1.0.19", "kensaku_1.0.19_x64_en-US.msi"), ("v1.0.20", "kensaku_1.0.20_x64_en-US.msi")]),
             ("gmpublisher", &[("2.12.2", "gmpublisher_2.12.2_x64_en-US.msi"), ("3.0.0", "gmpublisher_3.0.0_x64_en-US.msi")]),
             ("frpc-desktop", &[("v2.0.2", "Frpc-Desktop_2.0.2_x64_en-US.msi"), ("v2.0.3", "Frpc-Desktop_2.0.3_x64_en-US.msi")]),
+            ("nightingale", &[("v1.4.0", "Nightingale_1.4.0_x64_en-US.msi"), ("v1.4.1", "Nightingale_1.4.1_x64_en-US.msi")]),
+            ("markflowy", &[("v1.4.0", "MarkFlowy_v1.4.0_x64.msi"), ("v1.4.1", "MarkFlowy_v1.4.1_x64.msi")]),
+            ("dbx", &[("v0.6.75", "DBX_0.6.75_x64_en-US.msi"), ("v0.6.76", "DBX_0.6.76_x64_en-US.msi")]),
+            ("geolibre", &[("v3.10.1", "GeoLibre.Desktop_3.10.1_x64_en-US.msi"), ("v3.11.0", "GeoLibre.Desktop_3.11.0_x64_en-US.msi")]),
+            ("wealthfolio", &[("v3.13.0", "Wealthfolio_3.13.0_x64_en-US.msi"), ("v3.13.1", "Wealthfolio_3.13.1_x64_en-US.msi")]),
+            ("owncloud-client", &[("v7.1.1", "ownCloud-7.1.1.19543.x64.msi"), ("v7.2.0", "ownCloud-7.2.0.20063.x64.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {

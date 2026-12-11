@@ -1233,9 +1233,112 @@ pub struct CardExact {
     pub kind: PackageKind,
 }
 
+/// Every reviewed Windows installer the cards may weigh, as (app id, [(tag, file name)]):
+/// the index the MSI selection test and `card_exact` share. Sizes and digests always come
+/// from the reviewed receipts at generation time, never from here: when a recipe gains a
+/// receipt tag, add its row here too, or the test fails and the file misses it (#324).
+/// New MSI recipes (such as the six in #552) extend this same list on their own branch.
+pub(crate) const WINDOWS_MSI_RECEIPTS: &[(&str, &[(&str, &str)])] = &[
+    (
+        "lightcraft",
+        &[
+            ("v0.21.0", "lightcraft-0.21.0-windows-x64.msi"),
+            ("v0.21.1", "lightcraft-0.21.1-windows-x64.msi"),
+            ("v0.22.0", "lightcraft-0.22.0-windows-x64.msi"),
+        ],
+    ),
+    ("photocraft", &[("v0.23.0", "photocraft-0.23.0-windows-x64.msi"), ("v0.23.1", "photocraft-0.23.1-windows-x64.msi")]),
+    ("soundcraft", &[("v0.20.0", "soundcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "soundcraft-0.20.1-windows-x64.msi")]),
+    ("texturecraft", &[("v0.6.0", "texturecraft-0.6.0-windows-x64.msi"), ("v0.6.1", "texturecraft-0.6.1-windows-x64.msi")]),
+    ("wordcraft", &[("v0.18.0", "wordcraft-0.18.0-windows-x64.msi"), ("v0.19.1", "wordcraft-0.19.1-windows-x64.msi")]),
+    ("mailcraft", &[("v0.15.0", "mailcraft-0.15.0-windows-x64.msi"), ("v0.16.0", "mailcraft-0.16.0-windows-x64.msi")]),
+    ("normcap", &[("v0.5.9", "NormCap-0.5.9-x86_64-Windows.msi"), ("v0.6.0", "NormCap-0.6.0-x86_64-Windows.msi")]),
+    (
+        "duplicati",
+        &[
+            ("v2.4.1.1_stable_2026-11-25", "duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.msi"),
+            ("v2.4.1.2_stable_2026-11-30", "duplicati-2.4.1.2_stable_2026-11-30-win-x64-gui.msi"),
+        ],
+    ),
+    ("nextcloud-desktop", &[("v35.0.3", "Nextcloud-35.0.3-x64.msi"), ("v35.0.5", "Nextcloud-35.0.5-x64.msi")]),
+    ("keepassxc", &[("2.7.12", "KeePassXC-2.7.12-Win64.msi"), ("2.8.0", "KeePassXC-2.8.0-x64.msi")]),
+    ("drawio", &[("v31.5.2", "draw.io-31.5.2.msi"), ("v32.7.4", "draw.io-32.7.4.msi")]),
+    ("cadcraft", &[("v0.20.0", "cadcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "cadcraft-0.20.1-windows-x64.msi")]),
+    ("craft-anything", &[("v0.6.0", "craft-anything-0.6.0-windows-x64.msi"), ("v0.6.1", "craft-anything-0.6.1-windows-x64.msi")]),
+    ("deckcraft", &[("v0.18.1", "deckcraft-0.18.1-windows-x64.msi"), ("v0.19.1", "deckcraft-0.19.1-windows-x64.msi")]),
+    ("designcraft", &[("v0.20.1", "designcraft-0.20.1-windows-x64.msi"), ("v0.21.1", "designcraft-0.21.1-windows-x64.msi")]),
+    ("effectcraft", &[("v0.24.1", "effectcraft-0.24.1-windows-x64.msi"), ("v0.25.1", "effectcraft-0.25.1-windows-x64.msi")]),
+    ("figcraft", &[("v0.18.0", "figcraft-0.18.0-windows-x64.msi"), ("v0.18.1", "figcraft-0.18.1-windows-x64.msi")]),
+    ("filmcraft", &[("v0.20.0", "filmcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "filmcraft-0.20.1-windows-x64.msi")]),
+    (
+        "gridcraft",
+        &[
+            ("v0.19.0", "gridcraft-0.19.0-windows-x64.msi"),
+            ("v0.19.1", "gridcraft-0.19.1-windows-x64.msi"),
+            ("v0.20.0", "gridcraft-0.20.0-windows-x64.msi"),
+        ],
+    ),
+    ("pdfcraft", &[("v0.21.1", "pdfcraft-0.21.1-windows-x64.msi"), ("v0.22.0", "pdfcraft-0.22.0-windows-x64.msi")]),
+    ("vectorcraft", &[("v0.24.0", "vectorcraft-0.24.0-windows-x64.msi"), ("v0.24.1", "vectorcraft-0.24.1-windows-x64.msi")]),
+    ("solidcraft", &[("v0.51.1", "solidcraft-0.51.1-windows-x64.msi"), ("v0.51.2", "solidcraft-0.51.2-windows-x64.msi")]),
+    ("handy", &[("v0.10.1", "Handy_0.10.1_x64_en-US.msi"), ("v0.10.2", "Handy_0.10.2_x64_en-US.msi")]),
+    ("naps2", &[("v8.6.0", "naps2-8.6.0-win-x64.msi"), ("v8.6.1", "naps2-8.6.1-win-x64.msi")]),
+    ("onionshare", &[("v2.7.2", "OnionShare-win64-2.7.2.msi"), ("v2.7.3", "OnionShare-win64-2.7.3.msi")]),
+    ("rapidraw", &[("v1.6.9", "01_RapidRAW_v1.6.9_windows_x64.msi"), ("v1.7.0", "01_RapidRAW_v1.7.0_windows_x64.msi")]),
+    ("rustdesk", &[("1.5.1", "rustdesk-1.5.1-x86_64.msi"), ("1.5.3", "rustdesk-1.5.3-x86_64.msi")]),
+    ("bruno", &[("v4.3.0", "bruno_4.3.0_x64_win.msi"), ("v4.4.0", "bruno_4.4.0_x64_win.msi")]),
+    ("zulip", &[("v5.14.2", "Zulip-5.14.2-x64.msi"), ("v5.14.3", "Zulip-5.14.3-x64.msi")]),
+    ("termix", &[("v26.11.2", "termix_windows_x64_msi.msi"), ("v26.11.3", "termix_windows_x64_msi.msi")]),
+    ("cryptomator", &[("1.19.6", "Cryptomator-1.19.6-x64.msi"), ("1.19.7", "Cryptomator-1.19.7-x64.msi")]),
+    ("onlyoffice", &[("v9.3.1", "DesktopEditors_x64.msi"), ("v9.4.0", "DesktopEditors_x64.msi")]),
+    ("deskreen", &[("v3.2.15", "deskreen-ce-3.2.15-x64.msi"), ("v3.2.16", "deskreen-ce-3.2.16-x64.msi")]),
+    ("simplex-chat", &[("v7.1.4", "simplex-desktop-windows-x86_64.msi"), ("v7.1.5", "simplex-desktop-windows-x86_64.msi")]),
+    ("epicenter-whispering", &[("v7.9.0", "Whispering_7.9.0_x64_en-US.msi"), ("v7.11.0", "Whispering_7.11.0_x64_en-US.msi")]),
+    ("meetily", &[("v0.4.1", "meetily_0.4.1_x64_en-US.msi"), ("v0.5.0", "meetily_0.5.0_x64_en-US.msi")]),
+    ("vscodium", &[("1.143.17183", "VSCodium-x64-1.143.17183.msi"), ("1.143.17232", "VSCodium-x64-1.143.17232.msi")]),
+    ("db-browser-for-sqlite", &[("v3.12.2", "DB.Browser.for.SQLite-3.12.2-win64.msi"), ("v3.13.1", "DB.Browser.for.SQLite-v3.13.1-win64.msi")]),
+    ("lapce", &[("v0.4.5", "Lapce-windows.msi"), ("v0.4.6", "Lapce-windows.msi")]),
+    ("transmission", &[("4.1.3", "transmission-4.1.3-x64.msi"), ("4.1.4", "transmission-4.1.4-x64.msi")]),
+    ("neovide", &[("0.17.4", "neovide.msi"), ("0.17.5", "neovide.msi")]),
+    ("frescobaldi", &[("v4.0.6", "Frescobaldi-4.0.6.msi"), ("v4.0.7", "Frescobaldi-4.0.7.msi")]),
+    ("ksnip", &[("v1.10.0", "ksnip-1.10.0.msi"), ("v1.10.1", "ksnip-1.10.1.msi")]),
+    ("pdf4qt", &[("v1.7.0.0", "JakubMelka.PDF4QT_1.7.0.0.msi"), ("v1.7.1.0", "JakubMelka.PDF4QT_1.7.1.0.msi")]),
+    ("sonic-visualiser", &[("sv_v5.2", "sonic-visualiser-5.2-win64.msi"), ("sv_v5.2.1", "sonic-visualiser-5.2.1-win64.msi")]),
+    ("mumble", &[("v1.5.634", "mumble_client-1.5.634.x64.msi"), ("v1.5.735", "mumble_client-1.5.735.x64.msi")]),
+    ("headlamp", &[("v0.45.0", "Headlamp-0.45.0-win-x64.msi"), ("v0.46.0", "Headlamp-0.46.0-win-x64.msi")]),
+    ("logseq", &[("0.10.14", "Logseq-win-x64-0.10.14.msi"), ("0.10.15", "Logseq-win-x64-0.10.15.msi")]),
+    ("mattermost", &[("v6.3.2", "mattermost-desktop-6.3.2-win-x64.msi"), ("v6.4.0", "mattermost-desktop-6.4.0-win-x64.msi")]),
+    ("rocketchat", &[("4.19.3", "rocketchat-4.19.3-win-x64.msi"), ("4.19.4", "rocketchat-4.19.4-win-x64.msi")]),
+    ("zeal", &[("v0.9.1", "zeal-0.9.1-windows-x64.msi"), ("v0.9.2", "zeal-0.9.2-windows-x64.msi")]),
+    ("yubico-authenticator", &[("7.5.0", "yubico-authenticator-7.5.0-win-x64.msi"), ("7.5.1", "yubico-authenticator-7.5.1-win-x64.msi")]),
+    ("blinko", &[("1.8.8", "Blinko_1.8.8_x64_en-US.msi"), ("1.8.9", "Blinko_1.8.9_x64_en-US.msi")]),
+    ("lap", &[("v0.4.0", "Lap_0.4.0_x64_en-US.msi"), ("v0.4.1", "Lap_0.4.1_x64_en-US.msi")]),
+    ("lrcget", &[("2.2.1", "LRCGET_2.2.1_x64_en-US.msi"), ("2.2.2", "LRCGET_2.2.2_x64_en-US.msi")]),
+    ("solomd", &[("v5.4.5", "SoloMD_5.4.5_x64_en-US.msi"), ("v5.4.6", "SoloMD_5.4.6_x64_en-US.msi")]),
+    ("opendeck", &[("v2.14.2", "OpenDeck_2.14.2_x64_en-US.msi"), ("v2.14.3", "OpenDeck_2.14.3_x64_en-US.msi")]),
+    ("beekeeper-studio", &[("v6.3.2", "Beekeeper-Studio-6.3.2.msi"), ("v6.3.3", "Beekeeper-Studio-6.3.3.msi")]),
+    ("clypra", &[("v1.7.3", "Clypra_1.7.3_x64_en-US.msi"), ("v1.7.4", "Clypra_1.7.4_x64_en-US.msi")]),
+    ("wasabi-wallet", &[("v2.8.4", "Wasabi-2.8.4.msi"), ("v2.8.5", "Wasabi-2.8.5.msi")]),
+    ("dashbeam", &[("v0.7.1", "DashBeam_0.7.1_x64_en-US.msi"), ("v0.7.2", "DashBeam_0.7.2_x64_en-US.msi")]),
+    ("capptivo", &[("v1.0.3", "Capptivo_1.0.3_x64_en-US.msi"), ("v1.0.4", "Capptivo_1.0.4_x64_en-US.msi")]),
+    ("game-save-manager", &[("v1.6.0", "RGSM_1.6.0_x64_en-US.msi"), ("v1.8.0", "RGSM_1.8.0_x64_en-US.msi")]),
+    ("linux-command-library", &[("v4.9.1", "LinuxCommandLibrary-4.9.1-windows.msi"), ("v4.9.2", "LinuxCommandLibrary-4.9.2-windows.msi")]),
+    ("mouzi", &[("v0.2.0", "Mouzi_0.2.0_x64_en-US.msi"), ("v0.2.1", "Mouzi_0.2.1_x64_en-US.msi")]),
+    ("hula", &[("v3.0.8", "HuLa_3.0.8_x64_zh-CN.msi"), ("v3.0.9", "HuLa_3.0.9_x64_zh-CN.msi")]),
+    ("markeron", &[("v2.35.4", "MarkerOn_2.35.4_x64_zh-CN.msi"), ("v2.35.5", "MarkerOn_2.35.5_x64_zh-CN.msi")]),
+    ("mimi", &[("v1.7.10", "mimi_1.7.10_x64_en-US.msi"), ("v1.7.11", "mimi_1.7.11_x64_en-US.msi")]),
+    ("readany", &[("v1.3.6", "ReadAny_1.3.6_x64_en-US.msi"), ("v1.3.7", "ReadAny_1.3.7_x64_en-US.msi")]),
+    ("open-dronelog", &[("3.3.3", "Open.DroneLog_3.3.3_x64_en-US.msi"), ("3.4.0", "Open.DroneLog_3.4.0_x64_en-US.msi")]),
+    ("koharu", &[("0.102.1", "koharu_0.102.1_x64_en-US.msi"), ("0.102.2", "koharu_0.102.2_x64_en-US.msi")]),
+    ("ueli", &[("v9.29.0", "Ueli-9.29.0.msi"), ("v9.29.1", "Ueli-9.29.1.msi")]),
+    ("kensaku", &[("v1.0.19", "kensaku_1.0.19_x64_en-US.msi"), ("v1.0.20", "kensaku_1.0.20_x64_en-US.msi")]),
+    ("gmpublisher", &[("2.12.2", "gmpublisher_2.12.2_x64_en-US.msi"), ("3.0.0", "gmpublisher_3.0.0_x64_en-US.msi")]),
+    ("frpc-desktop", &[("v2.0.2", "Frpc-Desktop_2.0.2_x64_en-US.msi"), ("v2.0.3", "Frpc-Desktop_2.0.3_x64_en-US.msi")]),
+];
+
 /// Every receipted file the cards weigh exactly: the lot's third-party packages on Linux x64,
-/// the reviewed AppImages on Linux x64, the reviewed disk images on macOS, and the reviewed
-/// Windows installers for the real tags of the catalog and of the verified versions.
+/// the reviewed AppImages on Linux x64, the reviewed disk images on macOS, and every reviewed
+/// Windows installer the catalog, the verified versions, and the shared index name.
 /// Sorted by id, system, tag.
 pub fn card_exact() -> Vec<CardExact> {
     let mut out = Vec::new();
@@ -1269,9 +1372,9 @@ pub fn card_exact() -> Vec<CardExact> {
         }
     }
     // The reviewed Windows installers: the real tags of the catalog (`curated.json`) and
-    // of the verified versions, resolved against the reviewed receipts. Receipt tags older
-    // than both files stay out until a follow-up enumerates them; at runtime `card_asset`
-    // still resolves any receipted tag directly.
+    // of the verified versions, plus every receipted (id, tag) of the shared index, so the
+    // file also carries the historic tags the first two sources no longer name. Only the
+    // files the receipts pin are emitted, with their sizes.
     let mut windows: BTreeSet<(&'static str, String, String, u64)> = BTreeSet::new();
     for app in crate::curated::bundled() {
         if let Some(release) = &app.release {
@@ -1287,6 +1390,13 @@ pub fn card_exact() -> Vec<CardExact> {
             }
             for asset in crate::release::reviewed_windows_msi_exact(id, tag) {
                 windows.insert((id.as_str(), tag.clone(), asset.name, asset.size));
+            }
+        }
+    }
+    for &(id, releases) in WINDOWS_MSI_RECEIPTS {
+        for &(tag, name) in releases {
+            for asset in crate::release::reviewed_windows_msi_exact(id, tag).into_iter().filter(|asset| asset.name == name) {
+                windows.insert((id, tag.to_string(), asset.name, asset.size));
             }
         }
     }
@@ -2646,106 +2756,7 @@ mod tests {
         use crate::release::release_from_sums;
 
         let windows = Platform { os: Os::Windows, arch: Arch::X64 };
-        for (id, releases) in [
-            (
-                "lightcraft",
-                &[
-                    ("v0.21.0", "lightcraft-0.21.0-windows-x64.msi"),
-                    ("v0.21.1", "lightcraft-0.21.1-windows-x64.msi"),
-                    ("v0.22.0", "lightcraft-0.22.0-windows-x64.msi"),
-                ][..],
-            ),
-            ("photocraft", &[("v0.23.0", "photocraft-0.23.0-windows-x64.msi"), ("v0.23.1", "photocraft-0.23.1-windows-x64.msi")]),
-            ("soundcraft", &[("v0.20.0", "soundcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "soundcraft-0.20.1-windows-x64.msi")]),
-            ("texturecraft", &[("v0.6.0", "texturecraft-0.6.0-windows-x64.msi"), ("v0.6.1", "texturecraft-0.6.1-windows-x64.msi")]),
-            ("wordcraft", &[("v0.18.0", "wordcraft-0.18.0-windows-x64.msi"), ("v0.19.1", "wordcraft-0.19.1-windows-x64.msi")]),
-            ("mailcraft", &[("v0.15.0", "mailcraft-0.15.0-windows-x64.msi"), ("v0.16.0", "mailcraft-0.16.0-windows-x64.msi")]),
-            ("normcap", &[("v0.5.9", "NormCap-0.5.9-x86_64-Windows.msi"), ("v0.6.0", "NormCap-0.6.0-x86_64-Windows.msi")]),
-            (
-                "duplicati",
-                &[
-                    ("v2.4.1.1_stable_2026-11-25", "duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.msi"),
-                    ("v2.4.1.2_stable_2026-11-30", "duplicati-2.4.1.2_stable_2026-11-30-win-x64-gui.msi"),
-                ],
-            ),
-            ("nextcloud-desktop", &[("v35.0.3", "Nextcloud-35.0.3-x64.msi"), ("v35.0.5", "Nextcloud-35.0.5-x64.msi")]),
-            ("keepassxc", &[("2.7.12", "KeePassXC-2.7.12-Win64.msi"), ("2.8.0", "KeePassXC-2.8.0-x64.msi")]),
-            ("drawio", &[("v31.5.2", "draw.io-31.5.2.msi"), ("v32.7.4", "draw.io-32.7.4.msi")]),
-            ("cadcraft", &[("v0.20.0", "cadcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "cadcraft-0.20.1-windows-x64.msi")]),
-            ("craft-anything", &[("v0.6.0", "craft-anything-0.6.0-windows-x64.msi"), ("v0.6.1", "craft-anything-0.6.1-windows-x64.msi")]),
-            ("deckcraft", &[("v0.18.1", "deckcraft-0.18.1-windows-x64.msi"), ("v0.19.1", "deckcraft-0.19.1-windows-x64.msi")]),
-            ("designcraft", &[("v0.20.1", "designcraft-0.20.1-windows-x64.msi"), ("v0.21.1", "designcraft-0.21.1-windows-x64.msi")]),
-            ("effectcraft", &[("v0.24.1", "effectcraft-0.24.1-windows-x64.msi"), ("v0.25.1", "effectcraft-0.25.1-windows-x64.msi")]),
-            ("figcraft", &[("v0.18.0", "figcraft-0.18.0-windows-x64.msi"), ("v0.18.1", "figcraft-0.18.1-windows-x64.msi")]),
-            ("filmcraft", &[("v0.20.0", "filmcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "filmcraft-0.20.1-windows-x64.msi")]),
-            (
-                "gridcraft",
-                &[
-                    ("v0.19.0", "gridcraft-0.19.0-windows-x64.msi"),
-                    ("v0.19.1", "gridcraft-0.19.1-windows-x64.msi"),
-                    ("v0.20.0", "gridcraft-0.20.0-windows-x64.msi"),
-                ],
-            ),
-            ("pdfcraft", &[("v0.21.1", "pdfcraft-0.21.1-windows-x64.msi"), ("v0.22.0", "pdfcraft-0.22.0-windows-x64.msi")]),
-            ("vectorcraft", &[("v0.24.0", "vectorcraft-0.24.0-windows-x64.msi"), ("v0.24.1", "vectorcraft-0.24.1-windows-x64.msi")]),
-            ("solidcraft", &[("v0.51.1", "solidcraft-0.51.1-windows-x64.msi"), ("v0.51.2", "solidcraft-0.51.2-windows-x64.msi")]),
-            ("handy", &[("v0.10.1", "Handy_0.10.1_x64_en-US.msi"), ("v0.10.2", "Handy_0.10.2_x64_en-US.msi")]),
-            ("naps2", &[("v8.6.0", "naps2-8.6.0-win-x64.msi"), ("v8.6.1", "naps2-8.6.1-win-x64.msi")]),
-            ("onionshare", &[("v2.7.2", "OnionShare-win64-2.7.2.msi"), ("v2.7.3", "OnionShare-win64-2.7.3.msi")]),
-            ("rapidraw", &[("v1.6.9", "01_RapidRAW_v1.6.9_windows_x64.msi"), ("v1.7.0", "01_RapidRAW_v1.7.0_windows_x64.msi")]),
-            ("rustdesk", &[("1.5.1", "rustdesk-1.5.1-x86_64.msi"), ("1.5.3", "rustdesk-1.5.3-x86_64.msi")]),
-            ("bruno", &[("v4.3.0", "bruno_4.3.0_x64_win.msi"), ("v4.4.0", "bruno_4.4.0_x64_win.msi")]),
-            ("zulip", &[("v5.14.2", "Zulip-5.14.2-x64.msi"), ("v5.14.3", "Zulip-5.14.3-x64.msi")]),
-            ("termix", &[("v26.11.2", "termix_windows_x64_msi.msi"), ("v26.11.3", "termix_windows_x64_msi.msi")]),
-            ("cryptomator", &[("1.19.6", "Cryptomator-1.19.6-x64.msi"), ("1.19.7", "Cryptomator-1.19.7-x64.msi")]),
-            ("onlyoffice", &[("v9.3.1", "DesktopEditors_x64.msi"), ("v9.4.0", "DesktopEditors_x64.msi")]),
-            ("deskreen", &[("v3.2.15", "deskreen-ce-3.2.15-x64.msi"), ("v3.2.16", "deskreen-ce-3.2.16-x64.msi")]),
-            ("simplex-chat", &[("v7.1.4", "simplex-desktop-windows-x86_64.msi"), ("v7.1.5", "simplex-desktop-windows-x86_64.msi")]),
-            ("epicenter-whispering", &[("v7.9.0", "Whispering_7.9.0_x64_en-US.msi"), ("v7.11.0", "Whispering_7.11.0_x64_en-US.msi")]),
-            ("meetily", &[("v0.4.1", "meetily_0.4.1_x64_en-US.msi"), ("v0.5.0", "meetily_0.5.0_x64_en-US.msi")]),
-            ("vscodium", &[("1.143.17183", "VSCodium-x64-1.143.17183.msi"), ("1.143.17232", "VSCodium-x64-1.143.17232.msi")]),
-            (
-                "db-browser-for-sqlite",
-                &[("v3.12.2", "DB.Browser.for.SQLite-3.12.2-win64.msi"), ("v3.13.1", "DB.Browser.for.SQLite-v3.13.1-win64.msi")],
-            ),
-            ("lapce", &[("v0.4.5", "Lapce-windows.msi"), ("v0.4.6", "Lapce-windows.msi")]),
-            ("transmission", &[("4.1.3", "transmission-4.1.3-x64.msi"), ("4.1.4", "transmission-4.1.4-x64.msi")]),
-            ("neovide", &[("0.17.4", "neovide.msi"), ("0.17.5", "neovide.msi")]),
-            ("frescobaldi", &[("v4.0.6", "Frescobaldi-4.0.6.msi"), ("v4.0.7", "Frescobaldi-4.0.7.msi")]),
-            ("ksnip", &[("v1.10.0", "ksnip-1.10.0.msi"), ("v1.10.1", "ksnip-1.10.1.msi")]),
-            ("pdf4qt", &[("v1.7.0.0", "JakubMelka.PDF4QT_1.7.0.0.msi"), ("v1.7.1.0", "JakubMelka.PDF4QT_1.7.1.0.msi")]),
-            ("sonic-visualiser", &[("sv_v5.2", "sonic-visualiser-5.2-win64.msi"), ("sv_v5.2.1", "sonic-visualiser-5.2.1-win64.msi")]),
-            ("mumble", &[("v1.5.634", "mumble_client-1.5.634.x64.msi"), ("v1.5.735", "mumble_client-1.5.735.x64.msi")]),
-            ("headlamp", &[("v0.45.0", "Headlamp-0.45.0-win-x64.msi"), ("v0.46.0", "Headlamp-0.46.0-win-x64.msi")]),
-            ("logseq", &[("0.10.14", "Logseq-win-x64-0.10.14.msi"), ("0.10.15", "Logseq-win-x64-0.10.15.msi")]),
-            ("mattermost", &[("v6.3.2", "mattermost-desktop-6.3.2-win-x64.msi"), ("v6.4.0", "mattermost-desktop-6.4.0-win-x64.msi")]),
-            ("rocketchat", &[("4.19.3", "rocketchat-4.19.3-win-x64.msi"), ("4.19.4", "rocketchat-4.19.4-win-x64.msi")]),
-            ("zeal", &[("v0.9.1", "zeal-0.9.1-windows-x64.msi"), ("v0.9.2", "zeal-0.9.2-windows-x64.msi")]),
-            ("yubico-authenticator", &[("7.5.0", "yubico-authenticator-7.5.0-win-x64.msi"), ("7.5.1", "yubico-authenticator-7.5.1-win-x64.msi")]),
-            ("blinko", &[("1.8.8", "Blinko_1.8.8_x64_en-US.msi"), ("1.8.9", "Blinko_1.8.9_x64_en-US.msi")]),
-            ("lap", &[("v0.4.0", "Lap_0.4.0_x64_en-US.msi"), ("v0.4.1", "Lap_0.4.1_x64_en-US.msi")]),
-            ("lrcget", &[("2.2.1", "LRCGET_2.2.1_x64_en-US.msi"), ("2.2.2", "LRCGET_2.2.2_x64_en-US.msi")]),
-            ("solomd", &[("v5.4.5", "SoloMD_5.4.5_x64_en-US.msi"), ("v5.4.6", "SoloMD_5.4.6_x64_en-US.msi")]),
-            ("opendeck", &[("v2.14.2", "OpenDeck_2.14.2_x64_en-US.msi"), ("v2.14.3", "OpenDeck_2.14.3_x64_en-US.msi")]),
-            ("beekeeper-studio", &[("v6.3.2", "Beekeeper-Studio-6.3.2.msi"), ("v6.3.3", "Beekeeper-Studio-6.3.3.msi")]),
-            ("clypra", &[("v1.7.3", "Clypra_1.7.3_x64_en-US.msi"), ("v1.7.4", "Clypra_1.7.4_x64_en-US.msi")]),
-            ("wasabi-wallet", &[("v2.8.4", "Wasabi-2.8.4.msi"), ("v2.8.5", "Wasabi-2.8.5.msi")]),
-            ("dashbeam", &[("v0.7.1", "DashBeam_0.7.1_x64_en-US.msi"), ("v0.7.2", "DashBeam_0.7.2_x64_en-US.msi")]),
-            ("capptivo", &[("v1.0.3", "Capptivo_1.0.3_x64_en-US.msi"), ("v1.0.4", "Capptivo_1.0.4_x64_en-US.msi")]),
-            ("game-save-manager", &[("v1.6.0", "RGSM_1.6.0_x64_en-US.msi"), ("v1.8.0", "RGSM_1.8.0_x64_en-US.msi")]),
-            ("linux-command-library", &[("v4.9.1", "LinuxCommandLibrary-4.9.1-windows.msi"), ("v4.9.2", "LinuxCommandLibrary-4.9.2-windows.msi")]),
-            ("mouzi", &[("v0.2.0", "Mouzi_0.2.0_x64_en-US.msi"), ("v0.2.1", "Mouzi_0.2.1_x64_en-US.msi")]),
-            ("hula", &[("v3.0.8", "HuLa_3.0.8_x64_zh-CN.msi"), ("v3.0.9", "HuLa_3.0.9_x64_zh-CN.msi")]),
-            ("markeron", &[("v2.35.4", "MarkerOn_2.35.4_x64_zh-CN.msi"), ("v2.35.5", "MarkerOn_2.35.5_x64_zh-CN.msi")]),
-            ("mimi", &[("v1.7.10", "mimi_1.7.10_x64_en-US.msi"), ("v1.7.11", "mimi_1.7.11_x64_en-US.msi")]),
-            ("readany", &[("v1.3.6", "ReadAny_1.3.6_x64_en-US.msi"), ("v1.3.7", "ReadAny_1.3.7_x64_en-US.msi")]),
-            ("open-dronelog", &[("3.3.3", "Open.DroneLog_3.3.3_x64_en-US.msi"), ("3.4.0", "Open.DroneLog_3.4.0_x64_en-US.msi")]),
-            ("koharu", &[("0.102.1", "koharu_0.102.1_x64_en-US.msi"), ("0.102.2", "koharu_0.102.2_x64_en-US.msi")]),
-            ("ueli", &[("v9.29.0", "Ueli-9.29.0.msi"), ("v9.29.1", "Ueli-9.29.1.msi")]),
-            ("kensaku", &[("v1.0.19", "kensaku_1.0.19_x64_en-US.msi"), ("v1.0.20", "kensaku_1.0.20_x64_en-US.msi")]),
-            ("gmpublisher", &[("2.12.2", "gmpublisher_2.12.2_x64_en-US.msi"), ("3.0.0", "gmpublisher_3.0.0_x64_en-US.msi")]),
-            ("frpc-desktop", &[("v2.0.2", "Frpc-Desktop_2.0.2_x64_en-US.msi"), ("v2.0.3", "Frpc-Desktop_2.0.3_x64_en-US.msi")]),
-        ] {
+        for &(id, releases) in WINDOWS_MSI_RECEIPTS {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {
                 pick_asset(release, &[id], platform, kinds).map(|(asset, kind)| (asset.clone(), kind))
@@ -3919,6 +3930,17 @@ mod tests {
             ..Release::default()
         };
         assert!(card_asset(&release, id, "windows").is_none());
+    }
+
+    /// The index also carries historic receipted tags: Mailcraft v0.15.0 is neither the
+    /// catalog nor the verified tag, yet its reviewed MSI is listed with the pinned size.
+    #[test]
+    fn card_exact_contains_the_historic_windows_receipt() {
+        let found = card_exact().into_iter().find(|exact| exact.id == "mailcraft" && exact.system == "windows" && exact.tag == "v0.15.0");
+        let receipt = found.expect("the historic receipted tag stays in the file");
+        assert_eq!(receipt.name, "mailcraft-0.15.0-windows-x64.msi");
+        assert_eq!(receipt.size, 29_908_992);
+        assert_eq!(receipt.kind, PackageKind::Msi);
     }
 
     /// A receipted release weighs the receipted file, the one Install takes: CodeNomad v1.2.0

@@ -618,6 +618,51 @@ class ReleaseWatchTests(unittest.TestCase):
                 result, _ = updater.github_release(repo, release, app_id)
                 self.assertIn(package, result["packages"])
 
+    def test_card_weighs_the_receipted_windows_msi_for_anicraft(self):
+        # AniCraft v0.3.0 (current catalog tag): the watcher weighs the receipted MSI, not
+        # the interval with the setup sidecar (#324, review of #533). The receipted name and
+        # size are the published ones; the sidecar size is the catalog minimum from the
+        # original refresh, its name follows the house setup naming (inclusion as a Windows
+        # installer is checked below, offline). Without the app the watcher cannot know the
+        # choice and the interval stays, as before.
+        repo = "storytold/anicraft"
+        base = f"https://github.com/{repo}/releases"
+        tag = "v0.3.0"
+        sizes = {
+            "anicraft-0.3.0-windows-x64.msi": 29470720,
+            "anicraft-0.3.0-windows-x64-setup.exe": 26714112,
+        }
+        release = {
+            "tag_name": tag, "html_url": f"{base}/tag/{tag}", "published_at": "2026-11-28T00:00:00Z",
+            "assets": [{"name": name, "size": size, "browser_download_url": f"{base}/download/{tag}/{name}"}
+                       for name, size in sizes.items()],
+        }
+        for name in sizes:
+            self.assertEqual(updater.package_platform(name, repo), "windows")
+        result, _ = updater.github_release(repo, release, "anicraft")
+        self.assertIn({"platform": "windows", "size_min": 29470720, "size_max": 29470720}, result["packages"])
+        result, _ = updater.github_release(repo, release)
+        self.assertIn({"platform": "windows", "size_min": 26714112, "size_max": 29470720}, result["packages"])
+
+    def test_card_weighs_a_historic_receipted_windows_msi(self):
+        # MailCraft v0.15.0: a historic tag with a receipt. The card weighs the receipted
+        # MSI once the index carries it; until then the interval stays (red before the
+        # historic enumeration, green after). Receipted name and size are the published ones.
+        repo = "UCSLabs/mailcraft"
+        base = f"https://github.com/{repo}/releases"
+        tag = "v0.15.0"
+        sizes = {
+            "mailcraft-0.15.0-windows-x64.msi": 29908992,
+            "mailcraft-0.15.0-windows-x64-setup.exe": 27000000,
+        }
+        release = {
+            "tag_name": tag, "html_url": f"{base}/tag/{tag}", "published_at": "2026-10-02T00:00:00Z",
+            "assets": [{"name": name, "size": size, "browser_download_url": f"{base}/download/{tag}/{name}"}
+                       for name, size in sizes.items()],
+        }
+        result, _ = updater.github_release(repo, release, "mailcraft")
+        self.assertIn({"platform": "windows", "size_min": 29908992, "size_max": 29908992}, result["packages"])
+
     def test_card_weighs_the_receipted_windows_msi(self):
         # A Windows release with a receipt weighs the receipted MSI, the one Install takes:
         # Mailcraft v0.16.0 (verified on Windows x64) weighs its installer, not the interval

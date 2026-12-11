@@ -1030,9 +1030,20 @@ class GenerazioneDocsTests(Fixture):
         self.assertFalse((work / "repo").exists())
         prompt = (work / "prompt.md").read_text()
         self.assertIn("solo dalla documentazione", prompt)
-        self.assertIn(str(work / "pagine"), prompt)
+        self.assertIn(os.path.realpath(work / "pagine"), prompt)
         self.assertIn("conta le mele nel cestino", (work / "pagine" / "01.txt").read_text())
         self.assertNotIn("x=1", (work / "pagine" / "01.txt").read_text())
+
+    def test_pagine_riconosciute_dietro_cartella_collegata(self):
+        reale = self.root / "lav"
+        reale.mkdir(parents=True)
+        collegata = self.root / "lav-collegata"
+        os.symlink(reale, collegata)
+        ee.prepara_docs(self.card, collegata, fetch=self.fetch, tree=self.tree)
+        lavoro = collegata / "alfa"
+        prompt = (lavoro / "prompt.md").read_text()
+        self.assertNotIn(str(lavoro / "pagine"), prompt)
+        self.assertIn(os.path.realpath(lavoro / "pagine"), prompt)
 
     def test_il_prompt_non_porta_il_codice_ne_chiede_di_leggerlo(self):
         self.prepare()

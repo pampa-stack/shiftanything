@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install v3.13.0
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\wealthfolio-v3.13.0.json
+OFFICIAL https://github.com/wealthfolio/wealthfolio/releases/download/v3.13.0/Wealthfolio_3.13.0_x64_en-US.msi bytes=65478656 sha256=e7a7afd64359d7ea93a8c2407b5a075a2fba9e234d7d2414110d9c9024a7f174
+PINNED v3.13.0 from GitHub
+AFTER version=3.13.0 source=Msi location=C:\Program Files\Wealthfolio\wealthfolio.exe package={935B9F84-AD9D-4BB6-87CF-B4605A8958C4}
+VERIFIED Wealthfolio_3.13.0_x64_en-US.msi v3.13.0 bytes=65478656 sha256=e7a7afd64359d7ea93a8c2407b5a075a2fba9e234d7d2414110d9c9024a7f174
+PASS install 10.2s: Wealthfolio installed: 3.13.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\wealthfolio.txt
+### launch
+BEFORE version=3.13.0 source=Msi location=C:\Program Files\Wealthfolio\wealthfolio.exe package={935B9F84-AD9D-4BB6-87CF-B4605A8958C4}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name          Id MainWindowTitle FileVersion Path                                        
+----          -- --------------- ----------- ----                                        
+Wealthfolio 5676 Wealthfolio     3.13.0      C:\Program Files\Wealthfolio\wealthfolio.exe
+
+
+
+### window
+WINDOW 7 0 1293 813 Wealthfolio
+### close
+
+Name          Id MainWindowTitle FileVersion Path                                        
+----          -- --------------- ----------- ----                                        
+Wealthfolio 5676 Wealthfolio     3.13.0      C:\Program Files\Wealthfolio\wealthfolio.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update v3.13.1
+BEFORE version=3.13.0 source=Msi location=C:\Program Files\Wealthfolio\wealthfolio.exe package={935B9F84-AD9D-4BB6-87CF-B4605A8958C4}
+RELEASE_JSON C:\sq\wax\releases\wealthfolio-v3.13.1.json
+OFFICIAL https://github.com/wealthfolio/wealthfolio/releases/download/v3.13.1/Wealthfolio_3.13.1_x64_en-US.msi bytes=65777664 sha256=cb836f2c9fe79bff8d9ee14cf78734038b5cdeaf3f2a4082edf03dd2bb444702
+AFTER version=3.13.1 source=Msi location=C:\Program Files\Wealthfolio\wealthfolio.exe package={BD38949E-8E75-4B65-99CA-DE37CADE83DF}
+VERIFIED Wealthfolio_3.13.1_x64_en-US.msi v3.13.1 bytes=65777664 sha256=cb836f2c9fe79bff8d9ee14cf78734038b5cdeaf3f2a4082edf03dd2bb444702
+PASS update 7.0s: Wealthfolio updated to 3.13.1
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\Wealthfolio\Wealthfolio.exe status=Valid signer=Teymz Inc.
+### launch
+BEFORE version=3.13.1 source=Msi location=C:\Program Files\Wealthfolio\wealthfolio.exe package={BD38949E-8E75-4B65-99CA-DE37CADE83DF}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name           Id MainWindowTitle FileVersion Path                                        
+----           -- --------------- ----------- ----                                        
+Wealthfolio 15152 Wealthfolio     3.13.1      C:\Program Files\Wealthfolio\wealthfolio.exe
+
+
+
+### window
+WINDOW 7 0 1293 813 Wealthfolio
+### close
+
+Name           Id MainWindowTitle FileVersion Path                                        
+----           -- --------------- ----------- ----                                        
+Wealthfolio 15152 Wealthfolio     3.13.1      C:\Program Files\Wealthfolio\wealthfolio.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=3.13.1 source=Msi location=C:\Program Files\Wealthfolio\wealthfolio.exe package={BD38949E-8E75-4B65-99CA-DE37CADE83DF}
+AFTER none
+PASS uninstall 2.8s: Wealthfolio was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\wealthfolio.txt
+EXE_PRESENT C:\Program Files\Wealthfolio\Wealthfolio.exe = False
+FOLDER_LEFT C:\Program Files\Wealthfolio = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

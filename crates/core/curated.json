@@ -2325,8 +2325,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 17232808,
-          "size_max": 30326376
+          "size_min": 27711992,
+          "size_max": 27711992
         },
         {
           "platform": "macos",
@@ -2546,24 +2546,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v0.59.0",
-      "date": "2026-12-08",
-      "source": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.59.0",
+      "version": "v0.60.1",
+      "date": "2026-12-10",
+      "source": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.60.1",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 100953280,
-          "size_max": 182604864
+          "size_min": 102798976,
+          "size_max": 186162153
         },
         {
           "platform": "macos",
-          "size_min": 122459450,
-          "size_max": 262462382
+          "size_min": 124699215,
+          "size_max": 267429101
         },
         {
           "platform": "windows",
-          "size_min": 123346944,
-          "size_max": 138305536
+          "size_min": 125558784,
+          "size_max": 140595200
         }
       ]
     }
@@ -3303,8 +3303,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 88287656,
-          "size_max": 134735976
+          "size_min": 125008376,
+          "size_max": 125008376
         },
         {
           "platform": "macos",
@@ -3533,8 +3533,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 57429152,
-          "size_max": 103839392
+          "size_min": 93252088,
+          "size_max": 93252088
         },
         {
           "platform": "macos",
@@ -3605,8 +3605,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 23157184,
-          "size_max": 36592790
+          "size_min": 33978872,
+          "size_max": 33978872
         },
         {
           "platform": "macos",
@@ -3615,7 +3615,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 26714112,
+          "size_min": 29470720,
           "size_max": 29470720
         }
       ]
@@ -3725,8 +3725,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 90027856,
-          "size_max": 140833028
+          "size_min": 130800120,
+          "size_max": 130800120
         },
         {
           "platform": "macos",
@@ -3985,24 +3985,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v0.20.2",
-      "date": "2026-12-07",
-      "source": "https://github.com/storytold/wordcraft/releases/tag/v0.20.2",
+      "version": "v0.21.0",
+      "date": "2026-12-09",
+      "source": "https://github.com/storytold/wordcraft/releases/tag/v0.21.0",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 104109256,
-          "size_max": 173239798
+          "size_min": 105262088,
+          "size_max": 176692880
         },
         {
           "platform": "macos",
-          "size_min": 346013201,
-          "size_max": 346013201
+          "size_min": 120442534,
+          "size_max": 352929542
         },
         {
           "platform": "windows",
-          "size_min": 125407232,
-          "size_max": 133136384
+          "size_min": 127942656,
+          "size_max": 136224768
         }
       ]
     }
@@ -4103,8 +4103,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 73750712,
-          "size_max": 112844680
+          "size_min": 104925688,
+          "size_max": 104925688
         },
         {
           "platform": "macos",
@@ -4215,8 +4215,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 58858776,
-          "size_max": 92923668
+          "size_min": 85723640,
+          "size_max": 85723640
         },
         {
           "platform": "macos",
@@ -4364,8 +4364,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 41940248,
-          "size_max": 64781604
+          "size_min": 60115448,
+          "size_max": 60115448
         },
         {
           "platform": "macos",
@@ -4430,24 +4430,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v0.7.2",
-      "date": "2026-12-08",
-      "source": "https://github.com/storytold/texturecraft/releases/tag/v0.7.2",
+      "version": "v0.7.3",
+      "date": "2026-12-10",
+      "source": "https://github.com/storytold/texturecraft/releases/tag/v0.7.3",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 44963304,
-          "size_max": 71704518
+          "size_min": 45490784,
+          "size_max": 72634560
         },
         {
           "platform": "macos",
-          "size_min": 136131085,
-          "size_max": 136131085
+          "size_min": 53553704,
+          "size_max": 137871157
         },
         {
           "platform": "windows",
-          "size_min": 53579776,
-          "size_max": 58064896
+          "size_min": 54431744,
+          "size_max": 58998784
         }
       ]
     }
@@ -4502,24 +4502,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v0.16.0",
-      "date": "2026-11-30",
-      "source": "https://github.com/UCSLabs/mailcraft/releases/tag/v0.16.0",
+      "version": "v0.17.0",
+      "date": "2026-12-09",
+      "source": "https://github.com/UCSLabs/mailcraft/releases/tag/v0.17.0",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 26290840,
-          "size_max": 46716658
+          "size_min": 30246744,
+          "size_max": 54271026
         },
         {
           "platform": "macos",
-          "size_min": 58331811,
-          "size_max": 58331811
+          "size_min": 68470604,
+          "size_max": 68470604
         },
         {
           "platform": "windows",
-          "size_min": 30150656,
-          "size_max": 32894976
+          "size_min": 35237888,
+          "size_max": 38445056
         }
       ]
     }
@@ -24725,7 +24725,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 99721560,
+          "size_min": 99754854,
           "size_max": 99754854
         },
         {
@@ -27524,7 +27524,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 676318037,
+          "size_min": 951055817,
           "size_max": 951055817
         },
         {
@@ -34674,18 +34674,18 @@
       "packages": [
         {
           "platform": "macos",
-          "size_min": 164534464,
+          "size_min": 160963829,
           "size_max": 182017863
         },
         {
           "platform": "linux",
-          "size_min": 126960690,
+          "size_min": 381275079,
           "size_max": 381275079
         },
         {
           "platform": "windows",
           "size_min": 157019863,
-          "size_max": 160702786
+          "size_max": 210909159
         }
       ]
     }
@@ -36066,8 +36066,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 99578034,
-          "size_max": 103733756
+          "size_min": 103408266,
+          "size_max": 103408266
         },
         {
           "platform": "macos",
@@ -36077,7 +36077,7 @@
         {
           "platform": "windows",
           "size_min": 53759493,
-          "size_max": 60045702
+          "size_max": 250213903
         }
       ]
     }
@@ -41378,7 +41378,7 @@
         {
           "platform": "linux",
           "size_min": 109352008,
-          "size_max": 668218528
+          "size_max": 109352008
         },
         {
           "platform": "macos",
@@ -61204,8 +61204,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 89283101,
-          "size_max": 133978347
+          "size_min": 107154220,
+          "size_max": 107154220
         },
         {
           "platform": "macos",
@@ -61341,8 +61341,13 @@
       "packages": [
         {
           "platform": "windows",
-          "size_min": 110084096,
+          "size_min": 92491776,
           "size_max": 110084096
+        },
+        {
+          "platform": "linux",
+          "size_min": 134593016,
+          "size_max": 134593016
         }
       ]
     }
@@ -61467,8 +61472,18 @@
       "packages": [
         {
           "platform": "windows",
-          "size_min": 13418496,
+          "size_min": 11437519,
           "size_max": 13418496
+        },
+        {
+          "platform": "linux",
+          "size_min": 101377216,
+          "size_max": 101377216
+        },
+        {
+          "platform": "macos",
+          "size_min": 14244446,
+          "size_max": 14244446
         }
       ]
     }
@@ -61528,7 +61543,17 @@
         {
           "platform": "windows",
           "size_min": 238100480,
-          "size_max": 238100480
+          "size_max": 268402688
+        },
+        {
+          "platform": "linux",
+          "size_min": 288700920,
+          "size_max": 288700920
+        },
+        {
+          "platform": "macos",
+          "size_min": 210104476,
+          "size_max": 225184089
         }
       ]
     }
@@ -61587,8 +61612,18 @@
       "packages": [
         {
           "platform": "windows",
-          "size_min": 80347136,
+          "size_min": 51301937,
           "size_max": 80347136
+        },
+        {
+          "platform": "linux",
+          "size_min": 148130296,
+          "size_max": 148130296
+        },
+        {
+          "platform": "macos",
+          "size_min": 80833210,
+          "size_max": 83264119
         }
       ]
     }
@@ -61640,24 +61675,24 @@
       "date": "2026-11-29"
     },
     "release": {
-      "version": "v5.5.3",
-      "date": "2026-12-08",
-      "source": "https://github.com/zhitongblog/solomd/releases/tag/v5.5.3",
+      "version": "v5.5.4",
+      "date": "2026-12-09",
+      "source": "https://github.com/zhitongblog/solomd/releases/tag/v5.5.4",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 13846448,
-          "size_max": 95107576
+          "size_min": 13836784,
+          "size_max": 95111672
         },
         {
           "platform": "macos",
-          "size_min": 33306207,
-          "size_max": 33306207
+          "size_min": 33327817,
+          "size_max": 33327817
         },
         {
           "platform": "windows",
-          "size_min": 15085568,
-          "size_max": 15593472
+          "size_min": 15101952,
+          "size_max": 15605760
         }
       ]
     }
@@ -61713,8 +61748,18 @@
       "packages": [
         {
           "platform": "windows",
-          "size_min": 34390016,
+          "size_min": 16755398,
           "size_max": 34390016
+        },
+        {
+          "platform": "linux",
+          "size_min": 39526008,
+          "size_max": 39526008
+        },
+        {
+          "platform": "macos",
+          "size_min": 35002545,
+          "size_max": 36143162
         }
       ]
     }
@@ -61772,7 +61817,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 220716137,
+          "size_min": 364281356,
           "size_max": 364281356
         },
         {
@@ -61839,7 +61884,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 104590171,
+          "size_min": 176581112,
           "size_max": 176581112
         },
         {
@@ -61906,8 +61951,18 @@
       "packages": [
         {
           "platform": "windows",
-          "size_min": 98742272,
+          "size_min": 96204632,
           "size_max": 98742272
+        },
+        {
+          "platform": "linux",
+          "size_min": 80583160,
+          "size_max": 80583160
+        },
+        {
+          "platform": "macos",
+          "size_min": 80511491,
+          "size_max": 87694918
         }
       ]
     }
@@ -61963,7 +62018,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 14602910,
+          "size_min": 97417720,
           "size_max": 97417720
         },
         {
@@ -62030,8 +62085,18 @@
       "packages": [
         {
           "platform": "windows",
-          "size_min": 82460672,
+          "size_min": 59828065,
           "size_max": 82460672
+        },
+        {
+          "platform": "linux",
+          "size_min": 169228792,
+          "size_max": 169228792
+        },
+        {
+          "platform": "macos",
+          "size_min": 70570759,
+          "size_max": 82193539
         }
       ]
     }
@@ -62258,8 +62323,18 @@
       "packages": [
         {
           "platform": "windows",
-          "size_min": 35225600,
+          "size_min": 32850559,
           "size_max": 35225600
+        },
+        {
+          "platform": "linux",
+          "size_min": 38428628,
+          "size_max": 38428628
+        },
+        {
+          "platform": "macos",
+          "size_min": 36512223,
+          "size_max": 37072957
         }
       ]
     }
@@ -62377,7 +62452,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 6649492,
+          "size_min": 85883384,
           "size_max": 85883384
         },
         {
@@ -62444,8 +62519,18 @@
       "packages": [
         {
           "platform": "windows",
-          "size_min": 22175744,
+          "size_min": 18067640,
           "size_max": 22175744
+        },
+        {
+          "platform": "linux",
+          "size_min": 101374456,
+          "size_max": 101374456
+        },
+        {
+          "platform": "macos",
+          "size_min": 22229754,
+          "size_max": 22461467
         }
       ]
     }
@@ -62566,24 +62651,24 @@
       "date": "2026-11-29"
     },
     "release": {
-      "version": "0.117.1",
-      "date": "2026-12-08",
-      "source": "https://github.com/koharu-rs/koharu/releases/tag/0.117.1",
+      "version": "0.117.3",
+      "date": "2026-12-09",
+      "source": "https://github.com/koharu-rs/koharu/releases/tag/0.117.3",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 168908879,
-          "size_max": 221972144
+          "size_min": 168812538,
+          "size_max": 221907562
         },
         {
           "platform": "macos",
-          "size_min": 209015913,
-          "size_max": 209015913
+          "size_min": 208965769,
+          "size_max": 208965769
         },
         {
           "platform": "windows",
-          "size_min": 182316799,
-          "size_max": 242618368
+          "size_min": 182287029,
+          "size_max": 242561024
         }
       ]
     }
@@ -62639,8 +62724,8 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 139620901,
-          "size_max": 220235609
+          "size_min": 219115309,
+          "size_max": 219115309
         },
         {
           "platform": "macos",
@@ -62706,8 +62791,18 @@
       "packages": [
         {
           "platform": "windows",
-          "size_min": 22020096,
+          "size_min": 13796080,
           "size_max": 22020096
+        },
+        {
+          "platform": "linux",
+          "size_min": 103856632,
+          "size_max": 103856632
+        },
+        {
+          "platform": "macos",
+          "size_min": 41646350,
+          "size_max": 41646350
         }
       ]
     }
@@ -62820,13 +62915,360 @@
       "packages": [
         {
           "platform": "windows",
-          "size_min": 8732672,
+          "size_min": 6080774,
           "size_max": 8732672
         },
         {
           "platform": "macos",
           "size_min": 17517462,
           "size_max": 17517462
+        },
+        {
+          "platform": "linux",
+          "size_min": 11482865,
+          "size_max": 94206456
+        }
+      ]
+    }
+  },
+  {
+    "id": "nightingale",
+    "name": "Nightingale",
+    "repo": "https://github.com/rzru/nightingale",
+    "author": "Nightingale project",
+    "level": "base",
+    "category": "voce",
+    "description": {
+      "it": "Canta in karaoke qualunque brano della tua libreria: le reti neurali tolgono la voce originale e ti danno un punteggio",
+      "en": "Sing karaoke over any song in your library: neural networks remove the original vocals and score you"
+    },
+    "alternatives": [
+      "KaraFun"
+    ],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/rzru/nightingale/blob/main/LICENSE",
+    "website": "https://nightingale.cafe/",
+    "releases": "https://github.com/rzru/nightingale/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/rzru/nightingale#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/rzru/nightingale/main/client/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/rzru/nightingale/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/rzru/nightingale/blob/main/README.md"
+    },
+    "stars": {
+      "count": 1571,
+      "source": "https://github.com/rzru/nightingale/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v1.4.1",
+      "date": "2026-11-09",
+      "source": "https://github.com/rzru/nightingale/releases/tag/v1.4.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 38293504,
+          "size_max": 38293504
+        }
+      ]
+    }
+  },
+  {
+    "id": "markflowy",
+    "name": "MarkFlowy",
+    "repo": "https://github.com/drl990114/MarkFlowy",
+    "author": "MarkFlowy project",
+    "level": "base",
+    "category": "note",
+    "description": {
+      "it": "Scrivi in Markdown in un redattore tranquillo sul tuo computer, con anteprima e flusso senza distrazioni",
+      "en": "Write Markdown on your own computer in a calm editor with preview and an undistracted flow"
+    },
+    "alternatives": [
+      "Typora"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/drl990114/MarkFlowy/blob/main/LICENSE",
+    "website": "https://github.com/drl990114/MarkFlowy",
+    "releases": "https://github.com/drl990114/MarkFlowy/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/drl990114/MarkFlowy#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/drl990114/MarkFlowy/main/apps/desktop/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/drl990114/MarkFlowy/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/drl990114/MarkFlowy/blob/main/README.md"
+    },
+    "stars": {
+      "count": 2447,
+      "source": "https://github.com/drl990114/MarkFlowy/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v1.4.1",
+      "date": "2026-11-29",
+      "source": "https://github.com/drl990114/MarkFlowy/releases/tag/v1.4.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 30261248,
+          "size_max": 30261248
+        }
+      ]
+    }
+  },
+  {
+    "id": "dbx",
+    "name": "DBX",
+    "repo": "https://github.com/t8y2/dbx",
+    "author": "DBX project",
+    "level": "base",
+    "category": "dati",
+    "description": {
+      "it": "Interroga e sfoglia piu' di cento database in un client leggero sul tuo computer",
+      "en": "Query and browse more than one hundred databases in a light client on your computer"
+    },
+    "alternatives": [
+      "TablePlus"
+    ],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/t8y2/dbx/blob/main/LICENSE",
+    "website": "https://dbxio.com",
+    "releases": "https://github.com/t8y2/dbx/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/t8y2/dbx#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/t8y2/dbx/main/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/t8y2/dbx/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/t8y2/dbx/blob/main/README.md"
+    },
+    "stars": {
+      "count": 31963,
+      "source": "https://github.com/t8y2/dbx/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v0.6.76",
+      "date": "2026-11-28",
+      "source": "https://github.com/t8y2/dbx/releases/tag/v0.6.76",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 45981696,
+          "size_max": 45981696
+        }
+      ]
+    }
+  },
+  {
+    "id": "geolibre",
+    "name": "GeoLibre",
+    "repo": "https://github.com/opengeos/GeoLibre",
+    "author": "GeoLibre project",
+    "level": "base",
+    "category": "gis",
+    "description": {
+      "it": "Esplora e analizza mappe e dati geospaziali in privato sul tuo computer, senza server",
+      "en": "Explore and analyze maps and geospatial data privately on your computer, with no server"
+    },
+    "alternatives": [
+      "QGIS"
+    ],
+    "license": "MIT",
+    "license_url": "https://github.com/opengeos/GeoLibre/blob/main/LICENSE",
+    "website": "https://geolibre.app",
+    "releases": "https://github.com/opengeos/GeoLibre/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/opengeos/GeoLibre#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/opengeos/GeoLibre/main/apps/geolibre-desktop/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/opengeos/GeoLibre/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/opengeos/GeoLibre/blob/main/README.md"
+    },
+    "stars": {
+      "count": 9160,
+      "source": "https://github.com/opengeos/GeoLibre/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v3.11.0",
+      "date": "2026-11-28",
+      "source": "https://github.com/opengeos/GeoLibre/releases/tag/v3.11.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 49660692,
+          "size_max": 49660692
+        }
+      ]
+    }
+  },
+  {
+    "id": "wealthfolio",
+    "name": "Wealthfolio",
+    "repo": "https://github.com/wealthfolio/wealthfolio",
+    "author": "Wealthfolio project",
+    "level": "base",
+    "category": "contabilita",
+    "description": {
+      "it": "Tiene traccia di investimenti, patrimonio e spese sul tuo computer: i dati restano sul dispositivo e non serve alcun account",
+      "en": "Tracks investments, net worth and spending on your own computer: the data stays on the device and needs no account"
+    },
+    "alternatives": [
+      "Sharesight"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/wealthfolio/wealthfolio/blob/main/LICENSE",
+    "website": "https://wealthfolio.app",
+    "releases": "https://github.com/wealthfolio/wealthfolio/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/wealthfolio/wealthfolio#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/wealthfolio/wealthfolio/main/assets/brand/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/wealthfolio/wealthfolio/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/wealthfolio/wealthfolio/blob/main/README.md"
+    },
+    "stars": {
+      "count": 9841,
+      "source": "https://github.com/wealthfolio/wealthfolio/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v3.13.1",
+      "date": "2026-11-19",
+      "source": "https://github.com/wealthfolio/wealthfolio/releases/tag/v3.13.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 65777664,
+          "size_max": 65777664
+        }
+      ]
+    }
+  },
+  {
+    "id": "owncloud-client",
+    "name": "ownCloud",
+    "repo": "https://github.com/owncloud/client",
+    "author": "ownCloud",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Sincronizza i file del tuo computer con il tuo server ownCloud, in automatico e in sicurezza",
+      "en": "Sync your computer files with your ownCloud server, automatically and securely"
+    },
+    "alternatives": [
+      "Seafile"
+    ],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/owncloud/client/blob/main/COPYING",
+    "website": "https://owncloud.com",
+    "releases": "https://github.com/owncloud/client/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/owncloud/client#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/owncloud/client/main/src/resources/theme/colored/256-owncloud-icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/owncloud/client/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/owncloud/client/blob/main/README.md"
+    },
+    "stars": {
+      "count": 1491,
+      "source": "https://github.com/owncloud/client/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v7.2.0",
+      "date": "2026-11-23",
+      "source": "https://github.com/owncloud/client/releases/tag/v7.2.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 39469056,
+          "size_max": 39469056
         }
       ]
     }

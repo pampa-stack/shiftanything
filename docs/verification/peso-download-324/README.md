@@ -15,9 +15,17 @@ La scelta dell'asset sta in `crates/core` e l'intervallo si calcolava dalle rele
 - Su Windows non esiste una tabella piatta: `release::reviewed_windows_msi_exact(id, tag)`
   verifica la ricetta e interroga direttamente `reviewed_assets_of(repo, tag)` (nessuna
   seconda grammatica, nessuna copia); `card_exact()` lo valuta sui tag reali di
-  `curated.json` e di `verified-versions.json`, `card_asset()` su qualunque tag con
-  ricevuta. I tag con ricevuta più vecchi di entrambi i file restano fuori dal file
-  (follow-up dedicato) ma la scheda a runtime li pesa lo stesso.
+  `curated.json` e di `verified-versions.json`, più ogni coppia dell'indice condiviso
+  `WINDOWS_MSI_RECEIPTS` (lo stesso che il test di selezione usa): così il file porta
+  anche 85 tag storici con ricevuta (es. MailCraft v0.15.0). Correzione al referto
+  precedente: `card_asset` non ha chiamanti in produzione (solo test) — la scheda legge
+  il catalogo, quindi i tag storici pesano solo grazie alle righe nel file. Restano fuori
+  dal file e dall'indice 20 coppie con ricevuta più vecchie (anki 26.09.3, atomic-chat
+  v2.4.7, audacity Audacity-4.0.1/4.0.2, drawpile 2.3.0, flameshot v14.0.0, jasp
+  v0.98.8/v0.99.0, locally-uncensored v3.1.2/v3.1.3, musescore v4.7.6, nomacs 3.22.4,
+  openpencil v0.16.0/v0.17.0, pdfarranger 1.13.0, pdfsam-basic v6.0.10, qalculate
+  v5.11.0/v5.12.0, qownnotes v26.11.15, screentogif 2.43.1): per indicizzarne una basta
+  aggiungere la riga all'indice condiviso, il test di selezione la verifica.
 - L'example `card_weights` li scrive in `crates/core/card-weights.json`; il watcher legge
   il file e non chiama cargo. Un test fallisce se il file scivola dalle ricevute.
 - `github_release(..., app_id)` applica la stessa regola di `platform::card_asset`: solo il
@@ -42,10 +50,17 @@ La scelta dell'asset sta in `crates/core` e l'intervallo si calcolava dalle rele
   (la scheda non pesa il MSI). Esito VPS1 18:43Z sul diff 01882bef (identico ai file di
   02b173e8): `card_weighs_the_receipted_windows_msi` passato (1/1, resto filtrato).
   Formattazione: unico scarto VPS2 (`platform.rs` catena `release.assets…` su più righe)
-  chiuso con il formatter in locale, `rustfmt --check` pulito sui tre file Rust. `test_card_weighs_the_receipted_windows_msi` in
-  `tools/tests/test_aggiorna_release.py` fallisce finché `card-weights.json` non viene
-  rigenerato con le righe Windows (comando sotto): ora dà l'intervallo 31,0–32,9 MB
-  invece dei 32,9 MB esatti di Mailcraft v0.16.0.
+  chiuso con il formatter in locale, `rustfmt --check` pulito sui tre file Rust. Riesame:
+  nuovi test Rust (`card_exact_contains_the_historic_windows_receipt`) e Python
+  (`..._for_anicraft`, `..._a_historic_receipted_windows_msi`) per MSI corrente, tag
+  storico v0.15.0 e negativo CodeNomad; discriminanti osservate in rosso prima della
+  correzione. Eseguiti via `~/lavori/cargo-slot` (`--locked --offline -j1`, 11 dic 2026
+  ~01:23-01:24 UTC): `cargo run --example card_weights` (file 288 righe, SHA-256
+  `454af933…adb49d72`), `cargo test -p artcraft-launcher-core platform::tests::card`
+  (7/7), `platform::tests::windows_x64_selects_only_reviewed_msi_receipts` (1/1),
+  `rustfmt --check` pulito; `python3 -m unittest tools.tests.test_aggiorna_release`
+  31/31; pagine rigenerate con il comando attestato, `sezioni_tauri.py --check`
+  `stale: []`.
 - Pagine rigenerate con `export_tauri_proof.py … --catalog-only` (618 app, 460 voci AI);
   `sezioni_tauri.py` non riscrive nulla, `--check` dà `stale: []`; `catalogo_remoto.py build`
   (senza `--release`, l'edizione resta la 34) e `check`: ok. La pagina `it.html` mostra per
@@ -153,19 +168,31 @@ righe cambiate (app/piattaforma): 71
 | zeal v0.9.2 | v0.9.2 | linux | — | 134.6 |
 | zeal v0.9.2 | v0.9.2 | windows | 110.1 | 92.5–110.1 |
 
-## Windows: righe esatte dai tag reali (correzione #533)
+## Windows: indice condiviso e percorso scheda (riesame #533)
 
-La rigenerazione aggiunge **79 righe windows** al file (**41 schede** del catalogo
-passano all'esatto, es. `anicraft` v0.3.0 29,5 MB, `capptivo` v1.0.4 82,5 MB,
-`gmpublisher` 3.0.0 6,8 MB, `duplicati` v2.4.1.1 110,2 MB): 41 dai tag correnti di
-`curated.json`, 38 dai tag provati di `verified-versions.json`. Verifica indipendente:
-ognuna delle 79 righe sta per nome e taglia dentro il proprio braccio di
-`reviewed_assets` con sha a 64 cifre. **53 candidati** restano intervallo perché il tag
-reale non ha ricevuta (es. `mailcraft` v0.17.0, `beekeeper-studio` v6.3.5): corretto,
-nessun file installabile. **105 tag storici** con ricevuta restano fuori dal file
-(es. `mailcraft` v0.15.0, `lightcraft` v0.21.0): follow-up dedicato; a runtime la scheda
-li pesa lo stesso via `card_asset`. Un orfano preesistente (`kovidgoyal/calibre`
-v9.19.0: ricevuta senza ricetta, Install non lo prende) resta fuori, fuori scope.
+Il file porta **164 righe windows** (288 totali, SHA-256
+`454af933ca95ee250b582beb7e52e07691d889fef2876ee3ea87b073adb49d72`): 79 dai tag
+reali di catalogo e versioni provate più 85 tag storici dall'indice condiviso
+`WINDOWS_MSI_RECEIPTS` (lo stesso del test di selezione; es. `mailcraft` v0.15.0
+29,9 MB, `lightcraft` v0.21.0). Verifica indipendente: ognuna delle 164 righe sta per
+nome e taglia dentro il proprio braccio di `reviewed_assets` con sha a 64 cifre.
+**53 candidati** restano intervallo perché il tag reale non ha ricevuta (es. `mailcraft`
+v0.17.0, `beekeeper-studio` v6.3.5): corretto, nessun file installabile. Un orfano
+preesistente (`kovidgoyal/calibre` v9.19.0: ricevuta senza ricetta, Install non lo
+prende) resta fuori, fuori scope.
+
+Percorso scheda AniCraft v0.3.0 (MEDIO del riesame): l'indice aveva la riga
+(`anicraft-0.3.0-windows-x64.msi`, 29470720) ma catalogo e pagine mostravano
+26,7–29,5 MB perché il refresh girava con l'indice senza Windows. Correzione senza
+refresh provider: pacchetto windows del catalogo a 29470720=29470720 (la ricevuta fissa
+nome e taglia, il massimo del refresh originale prova che la release porta un file di
+quella taglia, tag v0.3.0 invariato) e pagine rigenerate con il generatore esistente
+sugli ingressi validati (`doop_build.py 85cbf832…`, `doop_catalogo.py 010db000…`,
+`doop_catalogo.js ee14b6b7…`, identici alla provenance di #533):
+`PYTHONHASHSEED=3 PYTHONDONTWRITEBYTECODE=1 python3 tools/export_tauri_proof.py
+~/doop-design-09dbec27 --catalog-only` → solo la riga AniCraft cambia nelle tre pagine
+(29,5 MB · Windows), `sezioni_tauri.py --check` dà `stale: []`. Nessun peso senza
+ricevuta toccato.
 
 Comandi VPS (regia, `~/lavori/cargo-slot` un comando alla volta, 2 build max; al primo
 giro solo `card_weights_file_matches_the_receipts` è rosso — prova che il codice emette
@@ -182,8 +209,8 @@ python3 tools/sezioni_tauri.py --check
 python3 -m unittest tools.tests.test_aggiorna_release
 ```
 
-Relazione con #552 (sei app Windows, ramo separato): questa correzione non tocca
-`reviewed_assets` né l'elenco dei test MSI, quindi `git apply --check` del diff #552 su
-questo ramo resta pulito; le sue 6 righe atterrano nel `match` e nei test esistenti senza
-conflitti di merge sulla parte pesi. Nessuna risoluzione automatica: se #552 entra prima,
-le sue righe restano dovute anche qui per i nuovi tag.
+Relazione con #552 (sei app Windows, ramo separato): `reviewed_assets`,
+`curated.rs` e `curated.json` accettano il diff senza conflitti; da quando l'elenco MSI è
+diventato l'indice condiviso, solo la sua coda in `platform.rs` confligge (le 6 righe
+vanno spostate in `WINDOWS_MSI_RECEIPTS`, il test di selezione fa da guardiano).
+Nessuna risoluzione automatica da parte mia, nessuna riga #552 incorporata qui.

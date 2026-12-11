@@ -3958,23 +3958,10 @@ mod tests {
         assert_eq!(receipt.kind, PackageKind::Msi);
     }
 
-    /// Every reviewed Windows MSI receipt is weighed on the card, and nothing is weighed
-    /// without one: the guard reads only the arm keys of the receipt source and resolves
-    /// names, sizes and admissibility through the compiled selectors, so omitting a
-    /// receipted pair from the shared index and the file (like Anki 26.09.3) fails here.
-    /// It also fails on invented rows, on orphan receipts, and on any receipt arm shape it
-    /// does not know, while CodeNomad without any recipe keeps every interval (#324).
-    #[test]
-    fn every_reviewed_msi_receipt_is_weighed() {
-        use std::collections::{BTreeMap, BTreeSet};
-
-        // Windows MSI receipts live only in `reviewed_assets`: the chained receipt tables
-        // must stay msi-free.
-        for chained in
-            [include_str!("linux_receipts.rs"), include_str!("mac_receipts.rs"), include_str!("windows_zips.rs"), include_str!("windows_setups.rs")]
-        {
-            assert!(!chained.contains(".msi"), "chained receipts must stay msi-free");
-        }
+    /// Arm keys of `reviewed_assets` for the receipt guard: literal (`repo`, `tag`)
+    /// keys plus the two explicit exceptions (Godot, Zotero). Values always come from
+    /// the compiled selectors, never from this text.
+    fn receipt_arm_keys() -> Vec<(String, String)> {
         // The arm span of `reviewed_assets`, string-aware so a `=>` inside a receipt can
         // never split an arm.
         fn balanced<'a>(source: &'a str, from: &str, open: u8, shut: u8) -> &'a str {
@@ -4059,7 +4046,6 @@ mod tests {
             count.push_str(rest);
             (keys, count)
         }
-
         let source = include_str!("release.rs");
         let span = balanced(source, "match (repo, tag)", b'{', b'}');
         let (mut keys, count) = views(span);
@@ -4149,6 +4135,13 @@ mod tests {
         let total = count.matches("=>").count();
         assert_eq!(total, pairs.len() + dynamic + 1, "unparsed receipt arm");
         assert!(keys.contains("_=>&[],"), "the receipt catch-all must stay empty");
+        pairs
+    }
+
+    /// Expected Windows weights from the compiled selectors: the receipted MSI files
+    /// Install takes for each (`id`, `tag`); repos without a recipe come back as orphans.
+    fn expected_msi_weights(pairs: &[(String, String)]) -> (std::collections::BTreeSet<(String, String, String, u64)>, Vec<(String, u64)>) {
+        use std::collections::{BTreeMap, BTreeSet};
         // Recipe repos to app ids, from the compiled selectors.
         let mut repo_to_id: BTreeMap<String, String> = BTreeMap::new();
         for app in crate::curated::apps() {
@@ -4160,7 +4153,7 @@ mod tests {
         // Install takes for each (`id`, `tag`). Repos without a recipe are orphans.
         let mut expected: BTreeSet<(String, String, String, u64)> = BTreeSet::new();
         let mut orphans: Vec<(String, u64)> = Vec::new();
-        for (repo, tag) in &pairs {
+        for (repo, tag) in pairs {
             match repo_to_id.get(repo.as_str()) {
                 Some(id) => {
                     for asset in crate::release::reviewed_windows_msi_exact(id, tag) {
@@ -4177,11 +4170,23 @@ mod tests {
                 }
             }
         }
+        (expected, orphans)
+    }
+
+    /// Windows rows the cards generate in memory.
+    fn generated_windows_weights() -> std::collections::BTreeSet<(String, String, String, u64)> {
+        use std::collections::BTreeSet;
         // The generated card and the checked-in file must carry exactly the expected set.
         let mut generated: BTreeSet<(String, String, String, u64)> = BTreeSet::new();
         for receipt in card_exact().into_iter().filter(|receipt| receipt.system == "windows") {
             generated.insert((receipt.id.to_string(), receipt.tag, receipt.name, receipt.size));
         }
+        generated
+    }
+
+    /// Windows rows of the checked-in weights file.
+    fn filed_windows_weights() -> std::collections::BTreeSet<(String, String, String, u64)> {
+        use std::collections::BTreeSet;
         let filed: BTreeSet<(String, String, String, u64)> = {
             let document: serde_json::Value = serde_json::from_str(include_str!("../card-weights.json")).expect("weights file reads");
             let rows = document["exact"].as_array().unwrap_or_else(|| panic!("weights file shape"));
@@ -4197,6 +4202,29 @@ mod tests {
                 })
                 .collect()
         };
+        filed
+    }
+
+    /// Every reviewed Windows MSI receipt is weighed on the card, and nothing is weighed
+    /// without one: the guard reads only the arm keys of the receipt source and resolves
+    /// names, sizes and admissibility through the compiled selectors, so omitting a
+    /// receipted pair from the shared index and the file (like Anki 26.09.3) fails here.
+    /// It also fails on invented rows, on orphan receipts, and on any receipt arm shape it
+    /// does not know, while CodeNomad without any recipe keeps every interval (#324).
+    #[test]
+    fn every_reviewed_msi_receipt_is_weighed() {
+        // Windows MSI receipts live only in `reviewed_assets`: the chained receipt tables
+        // must stay msi-free.
+        for chained in
+            [include_str!("linux_receipts.rs"), include_str!("mac_receipts.rs"), include_str!("windows_zips.rs"), include_str!("windows_setups.rs")]
+        {
+            assert!(!chained.contains(".msi"), "chained receipts must stay msi-free");
+        }
+
+        let pairs = receipt_arm_keys();
+        let (expected, orphans) = expected_msi_weights(&pairs);
+        let generated = generated_windows_weights();
+        let filed = filed_windows_weights();
         let missing: Vec<(String, String, String, u64)> = expected.difference(&generated).cloned().collect();
         assert!(missing.is_empty(), "receipted pairs missing from the card weights: {missing:?}");
         let missing_file: Vec<(String, String, String, u64)> = expected.difference(&filed).cloned().collect();

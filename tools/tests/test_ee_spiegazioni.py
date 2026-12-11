@@ -1035,9 +1035,11 @@ class GenerazioneDocsTests(Fixture):
         self.assertNotIn("x=1", (work / "pagine" / "01.txt").read_text())
 
     def test_pagine_riconosciute_dietro_cartella_collegata(self):
-        self.prepare()
+        reale = self.root / "lav"
+        reale.mkdir(parents=True)
         collegata = self.root / "lav-collegata"
-        os.symlink(self.root / "lav", collegata)
+        os.symlink(reale, collegata)
+        ee.prepara_docs(self.card, collegata, fetch=self.fetch, tree=self.tree)
         lavoro = collegata / "alfa"
         prompt = (lavoro / "prompt.md").read_text()
         self.assertNotIn(str(lavoro / "pagine"), prompt)

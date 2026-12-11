@@ -251,3 +251,22 @@ in copia temporanea (`git worktree` da b2d17406, poi rimossa): indice e file sen
 sola riga Anki → guardia rossa con la sola
 `("anki", "26.09.3", "anki-26.09.3-win-x64.msi", 201261056)`; file completo →
 guardia verde. Si distingue dal rosso precedente (tutte e 20 le coppie mancanti).
+
+## Merge main 986dc601 + fix Zotero + sei #552 (11 dic, ~02:44-03:00 UTC)
+Merge ordinario di `origin/main` (`986dc601`) nel ramo, unico conflitto in
+`platform.rs` nel test di selezione (elenco inline di main contro indice condiviso):
+tenuto l'indice e spostate le sei righe #552 in `WINDOWS_MSI_RECEIPTS`
+(nightingale, markflowy, dbx, geolibre, wealthfolio, owncloud-client, nomi e tag
+verbatim). CodeNomad resta senza ricetta (verificato: 0 arm). Le sei hanno ricetta e
+bracci nel `release.rs` unito; la guardia li copre.
+Fix del riesame 71e70770: la guardia bilanciava dalla prima `[` dopo il nome, cioè
+dal TIPO `&[(&str, DigestReceipt)]`, e il controllo msi era vacuo. Ora parte
+dall'inizializzatore (`= &[`) e due asserzioni pinnano lo span (niente
+`DigestReceipt`, presenza di voci `Zotero-*.dmg`). Prova mirata: con la vecchia
+chiamata la guardia fallisce a riga 4103; con il fix è verde.
+Sei dati: file rigenerato con lo strumento ufficiale da 308/184 a 320/196 (+12
+righe esatte, nomi/tag/byte coperti dalla guardia); pagine con le sei già dentro dal
+merge, `sezioni_tauri.py --check` dà `stale: []`, nessuna rigenerazione richiesta.
+Prove mirate post-merge: `platform::tests` 83/83 (guardia, selezione, storico),
+Python `test_aggiorna_release` 31/31, `rustfmt --check` pulito. Limiti: niente
+discover/suite/wasm/CI; clippy non rilanciato in questo giro (chiuso a b2d17406).

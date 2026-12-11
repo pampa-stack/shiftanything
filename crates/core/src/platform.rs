@@ -1349,6 +1349,12 @@ pub(crate) const WINDOWS_MSI_RECEIPTS: &[(&str, &[(&str, &str)])] = &[
     ("qalculate", &[("v5.11.0", "qalculate-5.11.0-x64.msi"), ("v5.12.0", "qalculate-5.12.0-x64.msi")]),
     ("qownnotes", &[("v26.11.15", "QOwnNotes.msi")]),
     ("screentogif", &[("2.43.1", "ScreenToGif.2.43.1.Setup.x64.msi")]),
+    ("nightingale", &[("v1.4.0", "Nightingale_1.4.0_x64_en-US.msi"), ("v1.4.1", "Nightingale_1.4.1_x64_en-US.msi")]),
+    ("markflowy", &[("v1.4.0", "MarkFlowy_v1.4.0_x64.msi"), ("v1.4.1", "MarkFlowy_v1.4.1_x64.msi")]),
+    ("dbx", &[("v0.6.75", "DBX_0.6.75_x64_en-US.msi"), ("v0.6.76", "DBX_0.6.76_x64_en-US.msi")]),
+    ("geolibre", &[("v3.10.1", "GeoLibre.Desktop_3.10.1_x64_en-US.msi"), ("v3.11.0", "GeoLibre.Desktop_3.11.0_x64_en-US.msi")]),
+    ("wealthfolio", &[("v3.13.0", "Wealthfolio_3.13.0_x64_en-US.msi"), ("v3.13.1", "Wealthfolio_3.13.1_x64_en-US.msi")]),
+    ("owncloud-client", &[("v7.1.1", "ownCloud-7.1.1.19543.x64.msi"), ("v7.2.0", "ownCloud-7.2.0.20063.x64.msi")]),
 ];
 
 /// Every receipted file the cards weigh exactly: the lot's third-party packages on Linux x64,
@@ -1661,6 +1667,12 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         crate::curated::KENSAKU.id,
         crate::curated::GMPUBLISHER.id,
         crate::curated::FRPC_DESKTOP.id,
+        crate::curated::NIGHTINGALE.id,
+        crate::curated::MARKFLOWY.id,
+        crate::curated::DBX.id,
+        crate::curated::GEOLIBRE.id,
+        crate::curated::WEALTHFOLIO.id,
+        crate::curated::OWNCLOUD_CLIENT.id,
     ]
     .iter()
     .any(|id| stems.contains(id))
@@ -2332,6 +2344,12 @@ mod tests {
             "kensaku",
             "gmpublisher",
             "frpc-desktop",
+            "nightingale",
+            "markflowy",
+            "dbx",
+            "geolibre",
+            "wealthfolio",
+            "owncloud-client",
         ] {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
@@ -2577,6 +2595,7 @@ mod tests {
             sha256: "a".repeat(64),
             size: 1,
             source: Source::Digest,
+            url: None,
             sample: false,
             mac: None,
             rule: None,
@@ -2629,6 +2648,7 @@ mod tests {
                 sha256: sha.clone(),
                 size: 7,
                 source: Source::Digest,
+                url: None,
                 sample: false,
                 mac: None,
                 rule: None,
@@ -2675,6 +2695,7 @@ mod tests {
             sha256: sha,
             size: 7,
             source: Source::Digest,
+            url: None,
             sample: false,
             mac: None,
             rule: None,
@@ -2712,6 +2733,7 @@ mod tests {
             sha256: sha.clone(),
             size: 1,
             source: Source::Digest,
+            url: None,
             sample: false,
             mac: None,
             rule: None,
@@ -4076,8 +4098,13 @@ mod tests {
             keys.replace_range(open..open + zotero.len() + shut + ")=>".len(), "");
             dynamic += 1;
         }
-        let receipts = balanced(source, "const ZOTERO_DMG_RECEIPTS", b'[', b']');
+        let decl = &source[source.find("const ZOTERO_DMG_RECEIPTS").unwrap_or_else(|| panic!("unknown zotero table"))..];
+        let init = decl.find("= &[").unwrap_or_else(|| panic!("open zotero table"));
+        // Balance from the initializer: the first `[` after the name belongs to the type.
+        let receipts = balanced(&decl[init + 3..], "[", b'[', b']');
         assert!(!views(receipts).0.contains(".msi"), "zotero table must stay msi-free");
+        assert!(!receipts.contains("DigestReceipt"), "the zotero span is the table, not its type");
+        assert!(receipts.contains("Zotero-") && receipts.contains(".dmg"), "the zotero span holds table entries");
         // The next code point outside a receipt string: a `(` inside a file name must
         // never open a group.
         fn outside(hay: &str, needle: char) -> Option<usize> {

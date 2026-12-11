@@ -2110,6 +2110,23 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "frpc-desktop" => {
             WindowsMsiRecipe { display_names: &["Frpc-Desktop"], folders: &["Frpc-Desktop"], ..publisher(c::FRPC_DESKTOP.repo, &["liujiawei"]) }
         }
+        "nightingale" => WindowsMsiRecipe { ..publisher(c::NIGHTINGALE.repo, &["rzru"]) },
+        "markflowy" => WindowsMsiRecipe { ..publisher(c::MARKFLOWY.repo, &["drl990114"]) },
+        "dbx" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::DBX.repo, &["dbx"]) },
+        "geolibre" => WindowsMsiRecipe {
+            display_names: &["GeoLibre Desktop"],
+            folders: &["GeoLibre Desktop"],
+            exes: &["geolibre-desktop.exe"],
+            ..publisher(c::GEOLIBRE.repo, &["geolibre"])
+        },
+        "wealthfolio" => WindowsMsiRecipe { ..publisher(c::WEALTHFOLIO.repo, &["teymz"]) },
+        "owncloud-client" => WindowsMsiRecipe {
+            display_names: &["ownCloud"],
+            folders: &["ownCloud"],
+            exes: &["owncloud.exe"],
+            four_part_version: true,
+            ..publisher(c::OWNCLOUD_CLIENT.repo, &["ownCloud GmbH"])
+        },
         _ => return None,
     })
 }
@@ -3941,6 +3958,38 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("LibrePCB/LibrePCB", "2.1.1") => {
             &[("librepcb-2.1.1-mac-arm64.dmg", 53368611, "d3050399256c0d15cf7e561ca52e09b59facc25801d5bdf56d2df643236e3206")]
+        }
+        ("rzru/nightingale", "v1.4.0") => {
+            &[("Nightingale_1.4.0_x64_en-US.msi", 38_289_408, "b20a6d5efb4133bf50d5e58b1c53dd3daffdcd784ff68c8ac91d40277a67962f")]
+        }
+        ("rzru/nightingale", "v1.4.1") => {
+            &[("Nightingale_1.4.1_x64_en-US.msi", 38_293_504, "d986f6fa06799c605a14f2cb005e464ac79cf950ab31885467fa549b6a677885")]
+        }
+        ("drl990114/MarkFlowy", "v1.4.0") => {
+            &[("MarkFlowy_v1.4.0_x64.msi", 30_236_672, "5c18a5f2b19f4bc6e0706a395f961ea64182663d0cd9fff04e30b0feb1fbfd0c")]
+        }
+        ("drl990114/MarkFlowy", "v1.4.1") => {
+            &[("MarkFlowy_v1.4.1_x64.msi", 30_261_248, "ca480dfe0596c41cc53ac7311e735167f47d7e5a99b1cd7de88c57c272c9798d")]
+        }
+        ("t8y2/dbx", "v0.6.75") => &[("DBX_0.6.75_x64_en-US.msi", 45_740_032, "c5385dc84adc5a9766456b1b4b702be1e8c574453c874c03702c5141020bcf4b")],
+        ("t8y2/dbx", "v0.6.76") => &[("DBX_0.6.76_x64_en-US.msi", 45_981_696, "84a2c83ccfc8e7dcc48f03bc4fea75c5b6fd38d8af388b1fa16d64899bbff1ad")],
+        ("opengeos/GeoLibre", "v3.10.1") => {
+            &[("GeoLibre.Desktop_3.10.1_x64_en-US.msi", 49_394_719, "c26fd300fc31ad097f20b7c7f8e887fd8d56df3a370d2b550a255f9b408efea5")]
+        }
+        ("opengeos/GeoLibre", "v3.11.0") => {
+            &[("GeoLibre.Desktop_3.11.0_x64_en-US.msi", 49_660_692, "a00f66c3c1250eec7db67cfc0dbf189ace5b79ba217b21cd6133133e61f209b4")]
+        }
+        ("wealthfolio/wealthfolio", "v3.13.0") => {
+            &[("Wealthfolio_3.13.0_x64_en-US.msi", 65_478_656, "e7a7afd64359d7ea93a8c2407b5a075a2fba9e234d7d2414110d9c9024a7f174")]
+        }
+        ("wealthfolio/wealthfolio", "v3.13.1") => {
+            &[("Wealthfolio_3.13.1_x64_en-US.msi", 65_777_664, "cb836f2c9fe79bff8d9ee14cf78734038b5cdeaf3f2a4082edf03dd2bb444702")]
+        }
+        ("owncloud/client", "v7.1.1") => {
+            &[("ownCloud-7.1.1.19543.x64.msi", 39_407_616, "91520fe07de44348f5df258863c3b1d57686c451ee40341cd02504768e2b235a")]
+        }
+        ("owncloud/client", "v7.2.0") => {
+            &[("ownCloud-7.2.0.20063.x64.msi", 39_469_056, "633054823376fa1590ed467dc45e44ab8c70b3ea60004727b4849ef61eaa190c")]
         }
         _ => &[],
     };

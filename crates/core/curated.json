@@ -62930,5 +62930,347 @@
         }
       ]
     }
+  },
+  {
+    "id": "nightingale",
+    "name": "Nightingale",
+    "repo": "https://github.com/rzru/nightingale",
+    "author": "Nightingale project",
+    "level": "base",
+    "category": "voce",
+    "description": {
+      "it": "Canta in karaoke qualunque brano della tua libreria: le reti neurali tolgono la voce originale e ti danno un punteggio",
+      "en": "Sing karaoke over any song in your library: neural networks remove the original vocals and score you"
+    },
+    "alternatives": [
+      "KaraFun"
+    ],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/rzru/nightingale/blob/main/LICENSE",
+    "website": "https://nightingale.cafe/",
+    "releases": "https://github.com/rzru/nightingale/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/rzru/nightingale#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/rzru/nightingale/main/client/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/rzru/nightingale/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/rzru/nightingale/blob/main/README.md"
+    },
+    "stars": {
+      "count": 1571,
+      "source": "https://github.com/rzru/nightingale/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v1.4.1",
+      "date": "2026-11-09",
+      "source": "https://github.com/rzru/nightingale/releases/tag/v1.4.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 38293504,
+          "size_max": 38293504
+        }
+      ]
+    }
+  },
+  {
+    "id": "markflowy",
+    "name": "MarkFlowy",
+    "repo": "https://github.com/drl990114/MarkFlowy",
+    "author": "MarkFlowy project",
+    "level": "base",
+    "category": "note",
+    "description": {
+      "it": "Scrivi in Markdown in un redattore tranquillo sul tuo computer, con anteprima e flusso senza distrazioni",
+      "en": "Write Markdown on your own computer in a calm editor with preview and an undistracted flow"
+    },
+    "alternatives": [
+      "Typora"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/drl990114/MarkFlowy/blob/main/LICENSE",
+    "website": "https://github.com/drl990114/MarkFlowy",
+    "releases": "https://github.com/drl990114/MarkFlowy/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/drl990114/MarkFlowy#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/drl990114/MarkFlowy/main/apps/desktop/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/drl990114/MarkFlowy/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/drl990114/MarkFlowy/blob/main/README.md"
+    },
+    "stars": {
+      "count": 2447,
+      "source": "https://github.com/drl990114/MarkFlowy/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v1.4.1",
+      "date": "2026-11-29",
+      "source": "https://github.com/drl990114/MarkFlowy/releases/tag/v1.4.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 30261248,
+          "size_max": 30261248
+        }
+      ]
+    }
+  },
+  {
+    "id": "dbx",
+    "name": "DBX",
+    "repo": "https://github.com/t8y2/dbx",
+    "author": "DBX project",
+    "level": "base",
+    "category": "dati",
+    "description": {
+      "it": "Interroga e sfoglia piu' di cento database in un client leggero sul tuo computer",
+      "en": "Query and browse more than one hundred databases in a light client on your computer"
+    },
+    "alternatives": [
+      "TablePlus"
+    ],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/t8y2/dbx/blob/main/LICENSE",
+    "website": "https://dbxio.com",
+    "releases": "https://github.com/t8y2/dbx/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/t8y2/dbx#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/t8y2/dbx/main/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/t8y2/dbx/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/t8y2/dbx/blob/main/README.md"
+    },
+    "stars": {
+      "count": 31963,
+      "source": "https://github.com/t8y2/dbx/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v0.6.76",
+      "date": "2026-11-28",
+      "source": "https://github.com/t8y2/dbx/releases/tag/v0.6.76",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 45981696,
+          "size_max": 45981696
+        }
+      ]
+    }
+  },
+  {
+    "id": "geolibre",
+    "name": "GeoLibre",
+    "repo": "https://github.com/opengeos/GeoLibre",
+    "author": "GeoLibre project",
+    "level": "base",
+    "category": "gis",
+    "description": {
+      "it": "Esplora e analizza mappe e dati geospaziali in privato sul tuo computer, senza server",
+      "en": "Explore and analyze maps and geospatial data privately on your computer, with no server"
+    },
+    "alternatives": [
+      "QGIS"
+    ],
+    "license": "MIT",
+    "license_url": "https://github.com/opengeos/GeoLibre/blob/main/LICENSE",
+    "website": "https://geolibre.app",
+    "releases": "https://github.com/opengeos/GeoLibre/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/opengeos/GeoLibre#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/opengeos/GeoLibre/main/apps/geolibre-desktop/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/opengeos/GeoLibre/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/opengeos/GeoLibre/blob/main/README.md"
+    },
+    "stars": {
+      "count": 9160,
+      "source": "https://github.com/opengeos/GeoLibre/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v3.11.0",
+      "date": "2026-11-28",
+      "source": "https://github.com/opengeos/GeoLibre/releases/tag/v3.11.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 49660692,
+          "size_max": 49660692
+        }
+      ]
+    }
+  },
+  {
+    "id": "wealthfolio",
+    "name": "Wealthfolio",
+    "repo": "https://github.com/wealthfolio/wealthfolio",
+    "author": "Wealthfolio project",
+    "level": "base",
+    "category": "contabilita",
+    "description": {
+      "it": "Tiene traccia di investimenti, patrimonio e spese sul tuo computer: i dati restano sul dispositivo e non serve alcun account",
+      "en": "Tracks investments, net worth and spending on your own computer: the data stays on the device and needs no account"
+    },
+    "alternatives": [
+      "Sharesight"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/wealthfolio/wealthfolio/blob/main/LICENSE",
+    "website": "https://wealthfolio.app",
+    "releases": "https://github.com/wealthfolio/wealthfolio/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/wealthfolio/wealthfolio#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/wealthfolio/wealthfolio/main/assets/brand/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/wealthfolio/wealthfolio/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/wealthfolio/wealthfolio/blob/main/README.md"
+    },
+    "stars": {
+      "count": 9841,
+      "source": "https://github.com/wealthfolio/wealthfolio/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v3.13.1",
+      "date": "2026-11-19",
+      "source": "https://github.com/wealthfolio/wealthfolio/releases/tag/v3.13.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 65777664,
+          "size_max": 65777664
+        }
+      ]
+    }
+  },
+  {
+    "id": "owncloud-client",
+    "name": "ownCloud",
+    "repo": "https://github.com/owncloud/client",
+    "author": "ownCloud",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Sincronizza i file del tuo computer con il tuo server ownCloud, in automatico e in sicurezza",
+      "en": "Sync your computer files with your ownCloud server, automatically and securely"
+    },
+    "alternatives": [
+      "Seafile"
+    ],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/owncloud/client/blob/main/COPYING",
+    "website": "https://owncloud.com",
+    "releases": "https://github.com/owncloud/client/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/owncloud/client#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/owncloud/client/main/src/resources/theme/colored/256-owncloud-icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/owncloud/client/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/owncloud/client/blob/main/README.md"
+    },
+    "stars": {
+      "count": 1491,
+      "source": "https://github.com/owncloud/client/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v7.2.0",
+      "date": "2026-11-23",
+      "source": "https://github.com/owncloud/client/releases/tag/v7.2.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 39469056,
+          "size_max": 39469056
+        }
+      ]
+    }
   }
 ]

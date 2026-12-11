@@ -414,6 +414,10 @@ fn an_nsis_setup_installs_for_the_user_into_the_apps_folder_and_is_removed_by_it
     let world = World::new();
     let fake = Fake::new(Mode::Good, &world);
     let record = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap();
+    // The launcher runs the uninstaller at its resolved path (`resolved_inside`), so where the temporary folder
+    // goes through a link (Mac: `/var` is a link to `/private/var`) the recorded path is the resolved one. Both
+    // sides are resolved before comparing, so the check stays exact.
+    let real_folder = std::fs::canonicalize(world.folder()).unwrap();
     let args = fake.args_of_first();
     assert!(args.contains(&"/S".to_string()) && args.contains(&"/currentuser".to_string()));
     assert_eq!(args.last().unwrap(), &format!("/D={}", world.folder().display()), "/D= is last");
@@ -426,8 +430,8 @@ fn an_nsis_setup_installs_for_the_user_into_the_apps_folder_and_is_removed_by_it
     remove(&APP, &record, &world.paths, &fake).unwrap();
     let calls = fake.calls.borrow();
     let (program, args) = calls.last().unwrap();
-    assert_eq!(program, &world.folder().join("Uninstall Demo.exe"), "the registered uninstaller, inside the app's folder");
-    assert_eq!(args, &["/S".to_string(), format!("_?={}", world.folder().display())]);
+    assert_eq!(program, &real_folder.join("Uninstall Demo.exe"), "the registered uninstaller, inside the app's folder");
+    assert_eq!(args, &["/S".to_string(), format!("_?={}", real_folder.display())]);
     assert!(!world.folder().exists(), "the folder the launcher made goes with the program");
     assert!(load(&world.paths).is_empty());
 }

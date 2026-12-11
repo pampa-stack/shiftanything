@@ -4165,9 +4165,12 @@ mod tests {
         pairs
     }
 
+    /// A weighed Windows file: app id, tag, asset name and bytes.
+    type WindowsWeight = (String, String, String, u64);
+
     /// Expected Windows weights from the compiled selectors: the receipted MSI files
     /// Install takes for each (`id`, `tag`); repos without a recipe come back as orphans.
-    fn expected_msi_weights(pairs: &[(String, String)]) -> (std::collections::BTreeSet<(String, String, String, u64)>, Vec<(String, u64)>) {
+    fn expected_msi_weights(pairs: &[(String, String)]) -> (std::collections::BTreeSet<WindowsWeight>, Vec<(String, u64)>) {
         use std::collections::{BTreeMap, BTreeSet};
         // Recipe repos to app ids, from the compiled selectors.
         let mut repo_to_id: BTreeMap<String, String> = BTreeMap::new();
@@ -4201,7 +4204,7 @@ mod tests {
     }
 
     /// Windows rows the cards generate in memory.
-    fn generated_windows_weights() -> std::collections::BTreeSet<(String, String, String, u64)> {
+    fn generated_windows_weights() -> std::collections::BTreeSet<WindowsWeight> {
         use std::collections::BTreeSet;
         // The generated card and the checked-in file must carry exactly the expected set.
         let mut generated: BTreeSet<(String, String, String, u64)> = BTreeSet::new();
@@ -4212,7 +4215,7 @@ mod tests {
     }
 
     /// Windows rows of the checked-in weights file.
-    fn filed_windows_weights() -> std::collections::BTreeSet<(String, String, String, u64)> {
+    fn filed_windows_weights() -> std::collections::BTreeSet<WindowsWeight> {
         use std::collections::BTreeSet;
         let filed: BTreeSet<(String, String, String, u64)> = {
             let document: serde_json::Value = serde_json::from_str(include_str!("../card-weights.json")).expect("weights file reads");

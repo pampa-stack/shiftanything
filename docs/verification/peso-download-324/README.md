@@ -240,3 +240,14 @@ preesistente `unused field repository` nel workspace). Nessun ritocco al buio:
 estrarre le fasi in aiutanti è il seguito esplicito, da decidere con la regia.
 Perimetro fermato dalla regia (02:29Z): discovery Python intera interrotta, non
 rilanciate suite completa, wasm, né nuovo clippy; valgono i mirati di questo giro.
+
+## Chiusura lint + doppia omissione Anki sola (11 dic, commit b2d17406)
+La guardia è in quattro aiutanti (`receipt_arm_keys`, `expected_msi_weights`,
+`generated_windows_weights`, `filed_windows_weights`), nessuna logica cambiata:
+`cargo clippy -p artcraft-launcher-core --all-targets` (offline, slot, nessun cargo
+concorrente) non segnala più la complessità 35/30; resta solo il warning preesistente
+`unused field repository` del manifest. Prova della doppia omissione della sola Anki
+in copia temporanea (`git worktree` da b2d17406, poi rimossa): indice e file senza la
+sola riga Anki → guardia rossa con la sola
+`("anki", "26.09.3", "anki-26.09.3-win-x64.msi", 201261056)`; file completo →
+guardia verde. Si distingue dal rosso precedente (tutte e 20 le coppie mancanti).

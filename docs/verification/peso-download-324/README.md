@@ -214,3 +214,29 @@ Relazione con #552 (sei app Windows, ramo separato): `reviewed_assets`,
 diventato l'indice condiviso, solo la sua coda in `platform.rs` confligge (le 6 righe
 vanno spostate in `WINDOWS_MSI_RECEIPTS`, il test di selezione fa da guardiano).
 Nessuna risoluzione automatica da parte mia, nessuna riga #552 incorporata qui.
+
+## Guardia indipendente + 20 coppie residue (proposta v2, 11 dic 2026)
+
+La guardia `every_reviewed_msi_receipt_is_weighed` non ricostruisce i corpi dei bracci:
+legge solo le chiavi degli arm di `reviewed_assets` (sorgente) e risolve nomi, taglie e
+ammissibilità con i selettori compilati (`reviewed_windows_msi_repo`,
+`reviewed_windows_msi_exact`, `reviewed_assets_of` per gli orfani). Forme esplicite:
+504 chiavi letterali `("repo", "tag")`, 2 chiavi Godot con repo dalla costante compilata
+`GODOT_RELEASES_REPO`, 1 braccio dinamico Zotero (tabella `ZOTERO_DMG_RECEIPTS`
+dimostrata senza msi via stringa, zero pesi per costruzione), più il catch-all vuoto
+(`_ => &[]`, ogni `=>` contato: una forma nuova lascia un resto e fallisce).
+Prova rossa sulla base senza le 20 righe: `receipted pairs missing from the card
+weights` con esattamente 20 coppie, prima `("anki", "26.09.3",
+"anki-26.09.3-win-x64.msi", 201261056)`; include `audacity` `Audacity-4.0.1` (tag
+senza v). Dopo le 20 righe in `WINDOWS_MSI_RECEIPTS` e la rigenerazione con lo
+strumento del repo, il file passa da 288/164 a 308/184 righe Windows, solo aggiunte.
+Verde: guardia ok, `platform::tests` 83/83, Python `test_aggiorna_release` 31/31,
+`rustfmt --check` pulito. CodeNomad resta intervallo per costruzione: tre asserzioni
+pinnate (nessuna ricetta Windows, `exact("codenomad", "v1.3.0")` vuoto, nessuna riga
+`codenomad` né generata né a file).
+Residuo registrato: `cargo clippy -p artcraft-launcher-core --all-targets` segnala la
+nuova guardia con complessità cognitiva 35/30 (unico errore; resta l'avviso
+preesistente `unused field repository` nel workspace). Nessun ritocco al buio:
+estrarre le fasi in aiutanti è il seguito esplicito, da decidere con la regia.
+Perimetro fermato dalla regia (02:29Z): discovery Python intera interrotta, non
+rilanciate suite completa, wasm, né nuovo clippy; valgono i mirati di questo giro.

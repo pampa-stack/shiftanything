@@ -1334,6 +1334,21 @@ pub(crate) const WINDOWS_MSI_RECEIPTS: &[(&str, &[(&str, &str)])] = &[
     ("kensaku", &[("v1.0.19", "kensaku_1.0.19_x64_en-US.msi"), ("v1.0.20", "kensaku_1.0.20_x64_en-US.msi")]),
     ("gmpublisher", &[("2.12.2", "gmpublisher_2.12.2_x64_en-US.msi"), ("3.0.0", "gmpublisher_3.0.0_x64_en-US.msi")]),
     ("frpc-desktop", &[("v2.0.2", "Frpc-Desktop_2.0.2_x64_en-US.msi"), ("v2.0.3", "Frpc-Desktop_2.0.3_x64_en-US.msi")]),
+    ("anki", &[("26.09.3", "anki-26.09.3-win-x64.msi")]),
+    ("atomic-chat", &[("v2.4.7", "Atomic.Chat_2.4.7_x64_en-US.msi")]),
+    ("audacity", &[("Audacity-4.0.1", "audacity-win-4.0.1-x86_64.msi"), ("Audacity-4.0.2", "audacity-win-4.0.2-x86_64.msi")]),
+    ("drawpile", &[("2.3.0", "Drawpile-2.3.0-x86_64.msi")]),
+    ("flameshot", &[("v14.0.0", "Flameshot-14.0.0-win64.msi")]),
+    ("jasp", &[("v0.98.8", "JASP-0.98.8-Community.msi"), ("v0.99.0", "JASP-0.99.0-Community.msi")]),
+    ("locally-uncensored", &[("v3.1.2", "Locally.Uncensored_3.1.2_x64_en-US.msi"), ("v3.1.3", "Locally.Uncensored_3.1.3_x64_en-US.msi")]),
+    ("musescore", &[("v4.7.6", "MuseScore-Studio-4.7.6.261022093-x86_64.msi")]),
+    ("nomacs", &[("3.22.4", "nomacs-setup-x64.msi")]),
+    ("openpencil", &[("v0.16.0", "OpenPencil_0.16.0_x64_en-US.msi"), ("v0.17.0", "OpenPencil_0.17.0_x64_en-US.msi")]),
+    ("pdfarranger", &[("1.13.0", "pdfarranger-1.13.0-windows-installer.msi")]),
+    ("pdfsam-basic", &[("v6.0.10", "pdfsam-basic-6.0.10-windows-x64.msi")]),
+    ("qalculate", &[("v5.11.0", "qalculate-5.11.0-x64.msi"), ("v5.12.0", "qalculate-5.12.0-x64.msi")]),
+    ("qownnotes", &[("v26.11.15", "QOwnNotes.msi")]),
+    ("screentogif", &[("2.43.1", "ScreenToGif.2.43.1.Setup.x64.msi")]),
 ];
 
 /// Every receipted file the cards weigh exactly: the lot's third-party packages on Linux x64,
@@ -3943,6 +3958,264 @@ mod tests {
         assert_eq!(receipt.kind, PackageKind::Msi);
     }
 
+    /// Every reviewed Windows MSI receipt is weighed on the card, and nothing is weighed
+    /// without one: the guard reads only the arm keys of the receipt source and resolves
+    /// names, sizes and admissibility through the compiled selectors, so omitting a
+    /// receipted pair from the shared index and the file (like Anki 26.09.3) fails here.
+    /// It also fails on invented rows, on orphan receipts, and on any receipt arm shape it
+    /// does not know, while CodeNomad without any recipe keeps every interval (#324).
+    #[test]
+    fn every_reviewed_msi_receipt_is_weighed() {
+        use std::collections::{BTreeMap, BTreeSet};
+
+        // Windows MSI receipts live only in `reviewed_assets`: the chained receipt tables
+        // must stay msi-free.
+        for chained in
+            [include_str!("linux_receipts.rs"), include_str!("mac_receipts.rs"), include_str!("windows_zips.rs"), include_str!("windows_setups.rs")]
+        {
+            assert!(!chained.contains(".msi"), "chained receipts must stay msi-free");
+        }
+        // The arm span of `reviewed_assets`, string-aware so a `=>` inside a receipt can
+        // never split an arm.
+        fn balanced<'a>(source: &'a str, from: &str, open: u8, shut: u8) -> &'a str {
+            let mut rest = &source[source.find(from).unwrap_or_else(|| panic!("unknown {from}"))..];
+            rest = &rest[rest.find(open as char).unwrap_or_else(|| panic!("open {from}"))..];
+            let bytes = rest.as_bytes();
+            let mut depth = 0usize;
+            let mut at = 0usize;
+            let mut quote = false;
+            while at < bytes.len() {
+                let byte = bytes[at];
+                if quote {
+                    if byte == b'\\' {
+                        at += 1;
+                    } else if byte == b'"' {
+                        quote = false;
+                    }
+                } else if byte == b'"' {
+                    quote = true;
+                } else if byte == open {
+                    depth += 1;
+                } else if byte == shut {
+                    depth -= 1;
+                    if depth == 0 {
+                        return &rest[..=at];
+                    }
+                }
+                at += 1;
+            }
+            panic!("shut {from}");
+        }
+        // Two views of the arm span: keys keep their strings but lose comments and
+        // whitespace (format-proof parsing); the arrow count additionally loses strings,
+        // so a `=>` inside a receipt can never split an arm.
+        fn views(span: &str) -> (String, String) {
+            let mut bare = String::with_capacity(span.len());
+            let mut quote = false;
+            let mut escape = false;
+            let mut line_comment = false;
+            let mut chars = span.chars();
+            while let Some(cell) = chars.next() {
+                if line_comment {
+                    if cell == '\n' {
+                        line_comment = false;
+                    }
+                    continue;
+                }
+                if quote {
+                    bare.push(cell);
+                    if escape {
+                        escape = false;
+                    } else if cell == '\\' {
+                        escape = true;
+                    } else if cell == '"' {
+                        quote = false;
+                    }
+                    continue;
+                }
+                if cell == '"' {
+                    quote = true;
+                    bare.push(cell);
+                    continue;
+                }
+                if cell == '/' && chars.clone().next() == Some('/') {
+                    line_comment = true;
+                    chars.next();
+                    continue;
+                }
+                bare.push(cell);
+            }
+            let keys: String = bare.split_whitespace().collect();
+            let mut count = String::with_capacity(keys.len());
+            let mut rest = keys.as_str();
+            while let Some(open) = rest.find('"') {
+                count.push_str(&rest[..open]);
+                let mut shut = open + 1;
+                while rest.as_bytes()[shut] != b'"' {
+                    shut += 1 + usize::from(rest.as_bytes()[shut] == b'\\');
+                }
+                rest = &rest[shut + 1..];
+            }
+            count.push_str(rest);
+            (keys, count)
+        }
+
+        let source = include_str!("release.rs");
+        let span = balanced(source, "match (repo, tag)", b'{', b'}');
+        let (mut keys, count) = views(span);
+        // Godot keeps its repo in the compiled const: tags stay literal, the repo value
+        // comes from `crate::curated::GODOT_RELEASES_REPO`, never from this text.
+        let godot = "(crate::curated::GODOT_RELEASES_REPO,\"";
+        let mut godot_tags: Vec<String> = Vec::new();
+        while let Some(open) = keys.find(godot) {
+            let after = &keys[open + godot.len()..];
+            let shut = after.find('"').unwrap_or_else(|| panic!("shut godot tag"));
+            godot_tags.push(after[..shut].to_string());
+            keys.replace_range(open..open + godot.len() + shut + "\")=>".len(), "");
+        }
+        // Zotero is the one dynamic arm: a tag binding over the dmg table. The table is
+        // proven msi-free below, so this arm contributes no Windows weight by
+        // construction; any other binding form fails.
+        let mut dynamic = 0;
+        let zotero = "(\"zotero/zotero\",";
+        if let Some(open) = keys.find(zotero) {
+            let after = &keys[open + zotero.len()..];
+            let shut = after.find(")=>").unwrap_or_else(|| panic!("shut zotero key"));
+            let binding = &after[..shut];
+            if binding.starts_with('"') {
+                panic!("zotero turned literal: weigh it as a receipted pair");
+            }
+            assert!(!binding.is_empty() && binding.chars().all(|cell| cell.is_ascii_alphanumeric() || cell == '_'), "unknown zotero key");
+            assert!(span.contains("ZOTERO_DMG_RECEIPTS"), "unknown zotero body");
+            keys.replace_range(open..open + zotero.len() + shut + ")=>".len(), "");
+            dynamic += 1;
+        }
+        let receipts = balanced(source, "const ZOTERO_DMG_RECEIPTS", b'[', b']');
+        assert!(!views(receipts).0.contains(".msi"), "zotero table must stay msi-free");
+        // The next code point outside a receipt string: a `(` inside a file name must
+        // never open a group.
+        fn outside(hay: &str, needle: char) -> Option<usize> {
+            let mut quote = false;
+            let mut escape = false;
+            for (at, cell) in hay.char_indices() {
+                if quote {
+                    if escape {
+                        escape = false;
+                    } else if cell == '\\' {
+                        escape = true;
+                    } else if cell == '"' {
+                        quote = false;
+                    }
+                    continue;
+                }
+                if cell == '"' {
+                    quote = true;
+                } else if cell == needle {
+                    return Some(at);
+                }
+            }
+            None
+        }
+        // Literal arm keys: a parenthesised group followed by `=>`. Body tuples, calls
+        // and closures are skipped: only `=>` marks a key. Names, sizes and admissibility
+        // always come from the compiled selectors below, never from this text.
+        let mut pairs: Vec<(String, String)> = Vec::new();
+        let mut rest = keys.as_str();
+        while let Some(open) = outside(rest, '(') {
+            let len = balanced(&rest[open..], "(", b'(', b')').len();
+            let group = rest[open..open + len].to_string();
+            rest = &rest[open + len..];
+            if !rest.starts_with("=>") {
+                continue;
+            }
+            let inner = &group[1..group.len() - 1];
+            let Some(inner) = inner.strip_prefix('"') else {
+                panic!("unknown receipt key {group}");
+            };
+            let Some(comma) = inner.find("\",\"") else {
+                panic!("unknown receipt key {group}");
+            };
+            let (repo, tag) = (&inner[..comma], &inner[comma + 3..]);
+            let Some(tag) = tag.strip_suffix('"') else {
+                panic!("unknown receipt key {group}");
+            };
+            pairs.push((repo.to_string(), tag.to_string()));
+        }
+        for tag in &godot_tags {
+            pairs.push((crate::curated::GODOT_RELEASES_REPO.to_string(), tag.clone()));
+        }
+        // Every `=>` is accounted for: literal keys, the explicit exceptions, and the one
+        // empty catch-all. A new arm shape leaves a surplus and fails here.
+        let total = count.matches("=>").count();
+        assert_eq!(total, pairs.len() + dynamic + 1, "unparsed receipt arm");
+        assert!(keys.contains("_=>&[],"), "the receipt catch-all must stay empty");
+        // Recipe repos to app ids, from the compiled selectors.
+        let mut repo_to_id: BTreeMap<String, String> = BTreeMap::new();
+        for app in crate::curated::apps() {
+            if let Some(repo) = crate::release::reviewed_windows_msi_repo(&app.id) {
+                assert!(repo_to_id.insert(repo.to_string(), app.id.clone()).is_none(), "two ids share a windows recipe repo");
+            }
+        }
+        // Expected weights, resolved by the compiled selectors: the receipted MSI files
+        // Install takes for each (`id`, `tag`). Repos without a recipe are orphans.
+        let mut expected: BTreeSet<(String, String, String, u64)> = BTreeSet::new();
+        let mut orphans: Vec<(String, u64)> = Vec::new();
+        for (repo, tag) in &pairs {
+            match repo_to_id.get(repo.as_str()) {
+                Some(id) => {
+                    for asset in crate::release::reviewed_windows_msi_exact(id, tag) {
+                        assert!(asset.name.ends_with(".msi"), "the exact selector weighs only msi");
+                        expected.insert((id.clone(), tag.clone(), asset.name, asset.size));
+                    }
+                }
+                None => {
+                    for asset in crate::release::reviewed_assets_of(repo, tag) {
+                        if asset.name.ends_with(".msi") {
+                            orphans.push((asset.name, asset.size));
+                        }
+                    }
+                }
+            }
+        }
+        // The generated card and the checked-in file must carry exactly the expected set.
+        let mut generated: BTreeSet<(String, String, String, u64)> = BTreeSet::new();
+        for receipt in card_exact().into_iter().filter(|receipt| receipt.system == "windows") {
+            generated.insert((receipt.id.to_string(), receipt.tag, receipt.name, receipt.size));
+        }
+        let filed: BTreeSet<(String, String, String, u64)> = {
+            let document: serde_json::Value = serde_json::from_str(include_str!("../card-weights.json")).expect("weights file reads");
+            let rows = document["exact"].as_array().unwrap_or_else(|| panic!("weights file shape"));
+            rows.iter()
+                .filter(|row| row["platform"].as_str() == Some("windows"))
+                .map(|row| {
+                    (
+                        row["id"].as_str().unwrap_or_else(|| panic!("weights id")).to_string(),
+                        row["tag"].as_str().unwrap_or_else(|| panic!("weights tag")).to_string(),
+                        row["name"].as_str().unwrap_or_else(|| panic!("weights name")).to_string(),
+                        row["size"].as_u64().unwrap_or_else(|| panic!("weights size")),
+                    )
+                })
+                .collect()
+        };
+        let missing: Vec<(String, String, String, u64)> = expected.difference(&generated).cloned().collect();
+        assert!(missing.is_empty(), "receipted pairs missing from the card weights: {missing:?}");
+        let missing_file: Vec<(String, String, String, u64)> = expected.difference(&filed).cloned().collect();
+        assert!(missing_file.is_empty(), "receipted pairs missing from the checked-in weights: {missing_file:?}");
+        let invented: Vec<(String, String, String, u64)> = generated.difference(&expected).cloned().collect();
+        assert!(invented.is_empty(), "card weights without a receipt: {invented:?}");
+        let invented_file: Vec<(String, String, String, u64)> = filed.difference(&expected).cloned().collect();
+        assert!(invented_file.is_empty(), "checked-in weights without a receipt: {invented_file:?}");
+        for (name, size) in &orphans {
+            assert!(!generated.iter().any(|row| &row.2 == name && &row.3 == size), "orphan receipt weighed on the card: {name}");
+            assert!(!filed.iter().any(|row| &row.2 == name && &row.3 == size), "orphan receipt weighed on file: {name}");
+        }
+        // CodeNomad has no Windows recipe, so a receipt-less release weighs nothing: the
+        // card and the file keep the interval.
+        assert!(crate::release::reviewed_windows_msi_repo("codenomad").is_none(), "codenomad must stay recipe-less");
+        assert!(crate::release::reviewed_windows_msi_exact("codenomad", "v1.3.0").is_empty(), "a receipt-less release weighs nothing");
+        assert!(generated.iter().all(|row| row.0 != "codenomad"), "codenomad must keep the interval");
+        assert!(filed.iter().all(|row| row.0 != "codenomad"), "codenomad must keep the interval on file");
+    }
     /// A receipted release weighs the receipted file, the one Install takes: CodeNomad v1.2.0
     /// on Linux x64 weighs the Tauri AppImage, not the Rune minimum (#324).
     #[test]

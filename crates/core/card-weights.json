@@ -51,6 +51,14 @@
     {
       "id": "anki",
       "kind": "Msi",
+      "name": "anki-26.09.3-win-x64.msi",
+      "platform": "windows",
+      "size": 201261056,
+      "tag": "26.09.3"
+    },
+    {
+      "id": "anki",
+      "kind": "Msi",
       "name": "anki-26.09.4-win-x64.msi",
       "platform": "windows",
       "size": 201621504,
@@ -75,10 +83,34 @@
     {
       "id": "atomic-chat",
       "kind": "Msi",
+      "name": "Atomic.Chat_2.4.7_x64_en-US.msi",
+      "platform": "windows",
+      "size": 257335296,
+      "tag": "v2.4.7"
+    },
+    {
+      "id": "atomic-chat",
+      "kind": "Msi",
       "name": "Atomic.Chat_2.5.2_x64_en-US.msi",
       "platform": "windows",
       "size": 257912832,
       "tag": "v2.5.2"
+    },
+    {
+      "id": "audacity",
+      "kind": "Msi",
+      "name": "audacity-win-4.0.1-x86_64.msi",
+      "platform": "windows",
+      "size": 49795072,
+      "tag": "Audacity-4.0.1"
+    },
+    {
+      "id": "audacity",
+      "kind": "Msi",
+      "name": "audacity-win-4.0.2-x86_64.msi",
+      "platform": "windows",
+      "size": 49823744,
+      "tag": "Audacity-4.0.2"
     },
     {
       "id": "beekeeper-studio",
@@ -579,6 +611,14 @@
     {
       "id": "drawpile",
       "kind": "Msi",
+      "name": "Drawpile-2.3.0-x86_64.msi",
+      "platform": "windows",
+      "size": 23859200,
+      "tag": "2.3.0"
+    },
+    {
+      "id": "drawpile",
+      "kind": "Msi",
       "name": "Drawpile-2.3.1-x86_64.msi",
       "platform": "windows",
       "size": 25268224,
@@ -759,6 +799,14 @@
       "platform": "windows",
       "size": 93388800,
       "tag": "v0.20.1"
+    },
+    {
+      "id": "flameshot",
+      "kind": "Msi",
+      "name": "Flameshot-14.0.0-win64.msi",
+      "platform": "windows",
+      "size": 19030016,
+      "tag": "v14.0.0"
     },
     {
       "id": "flameshot",
@@ -967,6 +1015,22 @@
       "platform": "windows",
       "size": 35225600,
       "tag": "v3.0.9"
+    },
+    {
+      "id": "jasp",
+      "kind": "Msi",
+      "name": "JASP-0.98.8-Community.msi",
+      "platform": "windows",
+      "size": 1368403968,
+      "tag": "v0.98.8"
+    },
+    {
+      "id": "jasp",
+      "kind": "Msi",
+      "name": "JASP-0.99.0-Community.msi",
+      "platform": "windows",
+      "size": 1281368064,
+      "tag": "v0.99.0"
     },
     {
       "id": "keepassxc",
@@ -1185,6 +1249,22 @@
       "tag": "v4.9.2"
     },
     {
+      "id": "locally-uncensored",
+      "kind": "Msi",
+      "name": "Locally.Uncensored_3.1.2_x64_en-US.msi",
+      "platform": "windows",
+      "size": 42520576,
+      "tag": "v3.1.2"
+    },
+    {
+      "id": "locally-uncensored",
+      "kind": "Msi",
+      "name": "Locally.Uncensored_3.1.3_x64_en-US.msi",
+      "platform": "windows",
+      "size": 44494848,
+      "tag": "v3.1.3"
+    },
+    {
       "id": "logseq",
       "kind": "Msi",
       "name": "Logseq-win-x64-0.10.14.msi",
@@ -1395,6 +1475,14 @@
     {
       "id": "musescore",
       "kind": "Msi",
+      "name": "MuseScore-Studio-4.7.6.261022093-x86_64.msi",
+      "platform": "windows",
+      "size": 135020544,
+      "tag": "v4.7.6"
+    },
+    {
+      "id": "musescore",
+      "kind": "Msi",
       "name": "MuseScore-Studio-4.7.7.261109195-x86_64.msi",
       "platform": "windows",
       "size": 135069696,
@@ -1447,6 +1535,14 @@
       "platform": "windows",
       "size": 62865408,
       "tag": "v35.0.5"
+    },
+    {
+      "id": "nomacs",
+      "kind": "Msi",
+      "name": "nomacs-setup-x64.msi",
+      "platform": "windows",
+      "size": 47542272,
+      "tag": "3.22.4"
     },
     {
       "id": "nomacs",
@@ -1553,6 +1649,22 @@
       "tag": "v2.14.3"
     },
     {
+      "id": "openpencil",
+      "kind": "Msi",
+      "name": "OpenPencil_0.16.0_x64_en-US.msi",
+      "platform": "windows",
+      "size": 16080896,
+      "tag": "v0.16.0"
+    },
+    {
+      "id": "openpencil",
+      "kind": "Msi",
+      "name": "OpenPencil_0.17.0_x64_en-US.msi",
+      "platform": "windows",
+      "size": 19308544,
+      "tag": "v0.17.0"
+    },
+    {
       "id": "pdf4qt",
       "kind": "Msi",
       "name": "JakubMelka.PDF4QT_1.7.0.0.msi",
@@ -1567,6 +1679,14 @@
       "platform": "windows",
       "size": 54390784,
       "tag": "v1.7.1.0"
+    },
+    {
+      "id": "pdfarranger",
+      "kind": "Msi",
+      "name": "pdfarranger-1.13.0-windows-installer.msi",
+      "platform": "windows",
+      "size": 62694912,
+      "tag": "1.13.0"
     },
     {
       "id": "pdfarranger",
@@ -1643,6 +1763,14 @@
     {
       "id": "pdfsam-basic",
       "kind": "Msi",
+      "name": "pdfsam-basic-6.0.10-windows-x64.msi",
+      "platform": "windows",
+      "size": 96768000,
+      "tag": "v6.0.10"
+    },
+    {
+      "id": "pdfsam-basic",
+      "kind": "Msi",
       "name": "pdfsam-basic-6.0.11-windows-x64.msi",
       "platform": "windows",
       "size": 96948224,
@@ -1695,6 +1823,30 @@
       "platform": "windows",
       "size": 118427648,
       "tag": "v0.23.1"
+    },
+    {
+      "id": "qalculate",
+      "kind": "Msi",
+      "name": "qalculate-5.11.0-x64.msi",
+      "platform": "windows",
+      "size": 70387712,
+      "tag": "v5.11.0"
+    },
+    {
+      "id": "qalculate",
+      "kind": "Msi",
+      "name": "qalculate-5.12.0-x64.msi",
+      "platform": "windows",
+      "size": 70448128,
+      "tag": "v5.12.0"
+    },
+    {
+      "id": "qownnotes",
+      "kind": "Msi",
+      "name": "QOwnNotes.msi",
+      "platform": "windows",
+      "size": 39239680,
+      "tag": "v26.11.15"
     },
     {
       "id": "qownnotes",
@@ -1815,6 +1967,14 @@
       "platform": "windows",
       "size": 26734592,
       "tag": "1.5.3"
+    },
+    {
+      "id": "screentogif",
+      "kind": "Msi",
+      "name": "ScreenToGif.2.43.1.Setup.x64.msi",
+      "platform": "windows",
+      "size": 75161600,
+      "tag": "2.43.1"
     },
     {
       "id": "screentogif",

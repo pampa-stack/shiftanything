@@ -89,16 +89,19 @@ class TestPercorsiPersonali(unittest.TestCase):
 
     def test_binari_percorsi_assoluti_attaccati_restano_rilevati(self):
         for testo in ("\x00\x01zz/Users/pampa/progetti/src/main.rs", '"/Users/pampa/progetti/x"',
-                      "xx/home/runner/work/a/src/lib.rs", "/opt/x/src/main.rs"):
+                      "xx/home/runner/work/a/src/lib.rs", "/opt/x/src/main.rs", "\x00/mnt/data/home/alice/file\x00",
+                      "\x00/usr/local/opt/build/src/main.rs\x00", "C://Users/alice/file\x00"):
             with self.subTest(testo=testo):
                 self.assertTrue(cp.cerca_binario_testo(testo, []))
 
     def test_binari_il_nome_sul_certificato_apple_non_conta(self):
-        nomi = cp._modelli_nomi(["Mario Rossi"])
+        nomi = cp._modelli_nomi(["Mario Rossi", "Rossi"])
         firma = "\x0c8Developer ID Application: Mario Rossi (AB12CD34EF)1\x13"
         self.assertEqual(cp.cerca_binario_testo(firma, nomi), [])
         self.assertTrue(cp.cerca_binario_testo(firma + "\x00autore Mario Rossi\x00", nomi))
         self.assertTrue(cp.cerca_binario_testo("Developer ID Application: Mario Rossi", nomi))
+        self.assertTrue(cp.cerca_binario_testo("Developer ID Application: Acme, autore Mario Rossi (AB12CD34EF)", nomi))
+        self.assertTrue(cp.cerca_binario_testo("Developer ID Application: Acme Mario Rossi (AB12CD34EF)", nomi))
 
     def test_binari_percorsi_windows_restano_rilevati(self):
         for testo in (r"C:\sq\cargo\registry\src\a.rs", "c:/x/src/main.rs",

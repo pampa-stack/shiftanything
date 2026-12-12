@@ -69,7 +69,7 @@ WINDOWS = re.compile(rf"(?<![A-Za-z0-9])[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME
 # `C:\\Users\\Mario D'Angelo\\AppData`): si legge fino alla barra che segue. Il trattino c'era già (`Anne-Marie`).
 NOME_BIN = r"(?:[^\x00-\x1f/\\\"<>|:*?%{}$()\[\]@;,'’]|(?<=[^\W\d_])['’](?=[^\W\d_])){1,64}"
 UNIX_BIN = re.compile(rf"(?:/cygdrive/[a-z]|/mnt/[a-z]|/[a-z])?/(?:users|home)/(?P<nome>{NOME_BIN})/", re.I)
-WINDOWS_BIN = re.compile(rf"[A-Za-z]:(?:\\|/(?!/))[\\/]*users[\\/]+(?P<nome>{NOME_BIN})[\\/]", re.I)
+WINDOWS_BIN = re.compile(rf"[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME_BIN})[\\/]", re.I)
 
 # I percorsi che il compilatore lascia nel programma: la cartella di Cargo (registry, git), quella di rustup e i file `.rs` sotto una radice
 # della macchina (un disco con la lettera, /Users, /home, /root, /opt, ...). Non contengono sempre un nome di persona (`C:\\sq\\cargo\\registry`)
@@ -80,7 +80,7 @@ PERCORSO_BUILD = re.compile(RADICI_MACCHINA + r"[^\x00\r\n\"<>|*?]{0,300}?(?:[\\
 
 # Il nome sul certificato Apple con cui si firma l'app (`Developer ID Application: <nome> (<team>)`) sta per forza nella firma del
 # programma e del .dmg, e Gatekeeper lo mostra a chi apre l'app: è pubblico per come funziona la firma, non un dato lasciato per errore.
-CERTIFICATO_APPLE = re.compile(r"Developer ID (?:Application|Installer): [^\x00-\x1f()]{1,128} \([A-Z0-9]{10}\)")
+CERTIFICATO_APPLE = re.compile(r"Developer ID (?:Application|Installer): (?P<nome>[^\x00-\x1f(),]{1,128}) \([A-Z0-9]{10}\)")
 
 SUFFISSI_TESTO = {".json", ".html", ".htm", ".js", ".mjs", ".css", ".txt", ".md", ".svg", ".signed", ".toml", ".yml", ".yaml", ".xml",
                   ".map", ".webmanifest", ".csv"}
@@ -167,31 +167,41 @@ def _letture_testo(percorso: Path) -> list[str]:
             dati.decode("utf-16-be", errors="replace")]
 
 
-def _dentro_un_percorso_relativo(testo: str, inizio: int) -> bool:
-    """La radice segue un pezzo di nome che a sua volta segue una barra o una virgoletta: è un tratto in mezzo a un
-    percorso (`/cargo/registry/src/serde/src/private/de.rs`, già rimappato) o un percorso relativo tra virgolette
-    (`"netbox/users/models/tokens.py"`), non la cartella di una persona. Una radice attaccata a un'altra stringa (`zz/Users/...`)
-    o all'inizio del blocco resta trovata."""
+def _percorso_relativo_tra_virgolette(testo: str, inizio: int) -> bool:
+    """La radice segue un pezzo di nome che segue una virgoletta: `"netbox/users/models/tokens.py"` è un percorso relativo
+    (una fonte citata), non la cartella di una persona. `zz/Users/...`, `/mnt/data/home/<nome>/` e l'inizio del blocco restano trovati."""
     i = inizio
     while i > 0 and (testo[i - 1].isalnum() or testo[i - 1] in "._~-"):
         i -= 1
-    return 0 < i < inizio and testo[i - 1] in "/\\\"'"
+    return 0 < i < inizio and testo[i - 1] in "\"'"
+
+
+def _percorso_gia_rimappato(testo: str, inizio: int) -> bool:
+    """Il percorso intero (all'indietro fino al primo carattere che non sta in un percorso) comincia da una radice rimappata
+    (`/cargo/registry/src/.../serde/src/private/de.rs`): la radice trovata è un tratto in mezzo, non la macchina di chi ha compilato."""
+    i = inizio
+    while i > 0 and (testo[i - 1].isalnum() or testo[i - 1] in "._~-/"):
+        i -= 1
+    return i < inizio and re.match(r"/(?:cargo/(?:registry|git)|rustc|shiftanything)/", testo[i:inizio + 1]) is not None
 
 
 def cerca_binario_testo(testo: str, modelli_nomi) -> list[tuple[int, str]]:
     """(posizione, tipo) in un pezzo di un binario già decodificato."""
     trovati = []
     for m in UNIX_BIN.finditer(testo):
-        if not e_finto(m.group("nome")) and not _dentro_un_percorso_relativo(testo, m.start()):
+        if not e_finto(m.group("nome")) and not _percorso_relativo_tra_virgolette(testo, m.start()):
             trovati.append((m.start(), "percorso /Users o /home con un nome di persona"))
     for m in WINDOWS_BIN.finditer(testo):
         if not e_finto(m.group("nome")):
             trovati.append((m.start(), "percorso C:\\Users\\<nome>"))
     for m in PERCORSO_BUILD.finditer(testo):
-        if m.group(0)[0] == "/" and _dentro_un_percorso_relativo(testo, m.start()):
+        if m.group(0)[0] == "/" and (_percorso_relativo_tra_virgolette(testo, m.start())
+                                     or _percorso_gia_rimappato(testo, m.start())):
             continue
         trovati.append((m.start(), "percorso di build (cargo, rustup o sorgente) sulla macchina di chi ha compilato"))
-    certificati = [m.span() for m in CERTIFICATO_APPLE.finditer(testo)]
+    # Vale solo se il soggetto intero è uno dei nomi dell'elenco (chi firma): `Acme, autore Mario Rossi` resta trovato.
+    certificati = [m.span("nome") for m in CERTIFICATO_APPLE.finditer(testo)
+                   if any(modello.fullmatch(m.group("nome")) for modello in modelli_nomi)]
     for modello in modelli_nomi:
         for m in modello.finditer(testo):
             if not any(a <= m.start() and m.end() <= b for a, b in certificati):

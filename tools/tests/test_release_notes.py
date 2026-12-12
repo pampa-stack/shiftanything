@@ -29,12 +29,14 @@ def load_script():
 
 
 def edition_of(cards, verified, stale=False, auto=None):
-    """The catalog edition the release script wants (#344): the one `catalogo_remoto.py release` writes for these lists, or an older one."""
-    base = {"sequence": 1, "date": "2026-12-01"}
+    """The catalog edition the release script wants (#344): the one `catalogo_remoto.py release` writes for these lists, or an older one.
+    A release edition is made at release time, so it is dated today and covers today's lists."""
+    day = __import__("datetime").date.today().isoformat()
+    base = {"sequence": 1, "date": day}
     base["content_sha256"] = catalogo_remoto.content_digest({} if stale else verified)
     base["file_sha256"] = __import__("hashlib").sha256(catalogo_remoto.render(base, {} if stale else verified)).hexdigest()
     views = [catalogo_remoto.card_view(card) for card in cards]
-    base["v2"] = {"sequence": 2026120101, "date": "2026-12-01", "content_sha256": catalogo_remoto.content_digest_v2({} if stale else verified, views, auto or {})}
+    base["v2"] = {"sequence": int(day.replace("-", "") + "01"), "date": day, "content_sha256": catalogo_remoto.content_digest_v2({} if stale else verified, views, auto or {})}
     return base
 
 
@@ -128,8 +130,10 @@ class ReleaseNotesTests(unittest.TestCase):
             code, out, err = self.run_notes(notes, root, ref)
             verified = json.loads((root / TAURI / "verified-platforms.json").read_text(encoding="utf-8"))
             consent = controllo_automatico.consent_ids(root / "crates/core/src/mac_consent.rs")
+            fake_edition = json.loads((root / TAURI / "catalog-edition.json").read_text(encoding="utf-8"))
         self.assertEqual(code, 0, err)
-        rows = controllo_automatico.counts(verified, auto, consent=consent)
+        day = __import__("datetime").date.fromisoformat(fake_edition["v2"]["date"])
+        rows = controllo_automatico.counts(verified, auto, consent=consent, edition=day)
         line = next(row for row in out.splitlines() if row.startswith("Si installano con un clic:"))
         said = dict(part.rsplit(" ", 1) for part in line.removeprefix("Si installano con un clic: ").rstrip(".").split(", "))
         self.assertEqual({label: int(count) for label, count in said.items()},

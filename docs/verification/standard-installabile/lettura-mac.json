@@ -41,13 +41,15 @@
     "app": null,
     "apps": 0,
     "asset": "BackgroundMusic-0.5.0.pkg",
-    "at": "2026-12-08T22:30:08Z",
+    "at": "2026-12-10T14:22:14Z",
     "id": "background-music",
+    "inner": null,
     "license": false,
     "pkg_notarized": true,
+    "programs": null,
     "rule": "installatore_pkg",
     "sha256": "c7742b48ac2e9ea955fea66e5c13bb56be5f1487e0b12bad93820984bccb69ef",
-    "why": "installatore .pkg, non un'app da copiare"
+    "why": "script di installazione nel pacchetto: postinstall, preinstall"
   },
   "backrest": {
     "app": {
@@ -207,13 +209,15 @@
     "app": null,
     "apps": 0,
     "asset": "Cardinal-macOS-universal-26.02.pkg",
-    "at": "2026-12-08T22:22:59Z",
+    "at": "2026-12-10T14:22:15Z",
     "id": "cardinal",
+    "inner": null,
     "license": false,
     "pkg_notarized": true,
+    "programs": null,
     "rule": "installatore_pkg",
     "sha256": "5f62f020aab3987aea4bf7bfde4caf09b4c41ab555f485c0e7ebf46944bdb415",
-    "why": "installatore .pkg, non un'app da copiare"
+    "why": "installa fuori da /Applications: Cardinal.clap"
   },
   "carla": {
     "app": null,
@@ -548,16 +552,29 @@
     "why": "firmata, ma non Developer ID notarizzata"
   },
   "everywhere": {
-    "app": null,
-    "apps": 0,
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.sylinko.everywhere",
+      "bundle_name": "Everywhere",
+      "depth": 1,
+      "minimum_macos": "14.0",
+      "signature": "developer_id_notarizzata",
+      "team": "83M3UPNLH6",
+      "version": "0.9.0"
+    },
+    "apps": 1,
     "asset": "Everywhere-macOS-arm64-v0.9.0.pkg",
-    "at": "2026-12-08T22:20:46Z",
+    "at": "2026-12-10T14:24:17Z",
     "id": "everywhere",
+    "inner": null,
     "license": false,
     "pkg_notarized": true,
-    "rule": "installatore_pkg",
+    "programs": null,
+    "rule": "nessuna",
     "sha256": "97b7231b545db3777a3ccde4d7c0b702f2c5ef3a572d06658e89d71b71b6e155",
-    "why": "installatore .pkg, non un'app da copiare"
+    "why": ""
   },
   "ezbookkeeping": {
     "app": null,
@@ -1267,13 +1284,15 @@
     "app": null,
     "apps": 0,
     "asset": "netbird_0.85.0_darwin_arm64.pkg",
-    "at": "2026-12-08T22:29:12Z",
+    "at": "2026-12-10T14:24:35Z",
     "id": "netbird",
+    "inner": null,
     "license": false,
     "pkg_notarized": true,
+    "programs": null,
     "rule": "installatore_pkg",
     "sha256": "698eba15ba87609c065052c70efbd1746383953d047532bc149a8fef64eead8b",
-    "why": "installatore .pkg, non un'app da copiare"
+    "why": "script di installazione nel pacchetto: postinstall, preinstall"
   },
   "nicotine": {
     "app": {
@@ -1554,13 +1573,29 @@
     "app": null,
     "apps": 0,
     "asset": "OpenToonz.pkg",
-    "at": "2026-12-08T22:07:53Z",
+    "at": "2026-12-10T14:24:39Z",
     "id": "opentoonz",
+    "inner": null,
     "license": false,
     "pkg_notarized": false,
-    "rule": "installatore_pkg",
+    "programs": [
+      "Applications/OpenToonz.app/Contents/Frameworks/EDSDK.framework/EDSDK",
+      "Applications/OpenToonz.app/Contents/Frameworks/EDSDK.framework/Versions/A/EDSDK",
+      "Applications/OpenToonz.app/Contents/Frameworks/EDSDK.framework/Versions/A/EdsImage.bundle/Contents/MacOS/EdsImage",
+      "Applications/OpenToonz.app/Contents/Frameworks/EDSDK.framework/Versions/Current/EDSDK",
+      "Applications/OpenToonz.app/Contents/Frameworks/EDSDK.framework/Versions/Current/EdsImage.bundle/Contents/MacOS/EdsImage",
+      "Applications/OpenToonz.app/Contents/MacOS/OpenToonz",
+      "Applications/OpenToonz.app/Contents/MacOS/lzocompress",
+      "Applications/OpenToonz.app/Contents/MacOS/lzodecompress",
+      "Applications/OpenToonz.app/Contents/MacOS/tcleanup",
+      "Applications/OpenToonz.app/Contents/MacOS/tcomposer",
+      "Applications/OpenToonz.app/Contents/MacOS/tconverter",
+      "Applications/OpenToonz.app/Contents/MacOS/tfarmcontroller",
+      "Applications/OpenToonz.app/Contents/MacOS/tfarmserver"
+    ],
+    "rule": "eseguibile_senza_app",
     "sha256": "6360efbde7739910d4eefe9d494b6b57e852a3f75bdbeb1e6d75abb84e609d13",
-    "why": "installatore .pkg, non un'app da copiare"
+    "why": "solo programmi da terminale, nessuna .app"
   },
   "openutau": {
     "app": {

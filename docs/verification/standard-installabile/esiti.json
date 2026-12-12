@@ -19,8 +19,8 @@
       "nessun pacchetto per questo sistema e chip": 201,
       "nessuna release": 25,
       "non_provate": 366,
-      "passa, con tasto": 11,
-      "passa, senza tasto": 93,
+      "passa, con tasto": 12,
+      "passa, senza tasto": 92,
       "release pi\u00f9 vecchia di 1095 giorni": 10,
       "solo pacchetti di un altro componente": 4,
       "stelle non oltre 1000": 13,
@@ -1420,7 +1420,7 @@
       "background-music": {
         "asset": "BackgroundMusic-0.5.0.pkg",
         "bytes": 806818,
-        "note": "installatore .pkg, non un'app da copiare",
+        "note": "script di installazione nel pacchetto: postinstall, preinstall",
         "offered": false,
         "passes": true,
         "release_date": "2026-06-10",
@@ -1538,7 +1538,7 @@
       "cardinal": {
         "asset": "Cardinal-macOS-universal-26.02.pkg",
         "bytes": 974061970,
-        "note": "installatore .pkg, non un'app da copiare",
+        "note": "installa fuori da /Applications: Cardinal.clap",
         "offered": false,
         "passes": true,
         "release_date": "2026-02-28",
@@ -1871,8 +1871,7 @@
       "everywhere": {
         "asset": "Everywhere-macOS-arm64-v0.9.0.pkg",
         "bytes": 94867861,
-        "note": "installatore .pkg, non un'app da copiare",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-25",
         "sha256": "97b7231b545db3777a3ccde4d7c0b702f2c5ef3a572d06658e89d71b71b6e155",
@@ -2563,7 +2562,7 @@
       "netbird": {
         "asset": "netbird_0.85.0_darwin_arm64.pkg",
         "bytes": 23639240,
-        "note": "installatore .pkg, non un'app da copiare",
+        "note": "script di installazione nel pacchetto: postinstall, preinstall",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-07",
@@ -2800,7 +2799,7 @@
       "opentoonz": {
         "asset": "OpenToonz.pkg",
         "bytes": 110493957,
-        "note": "installatore .pkg, non un'app da copiare",
+        "note": "solo programmi da terminale, nessuna .app",
         "offered": false,
         "passes": true,
         "release_date": "2026-06-19",
@@ -3949,7 +3948,7 @@
       "deskflow": {
         "asset": "deskflow-1.27.0-win-x64.msi",
         "bytes": 15953799,
-        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "note": "ALLUSERS=1: installazione per macchina",
         "offered": false,
         "passes": true,
         "release_date": "2026-10-01",
@@ -4285,7 +4284,7 @@
       "ganttproject": {
         "asset": "ganttproject-3.4.3400.msi",
         "bytes": 176370116,
-        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "note": "ALLUSERS=1: installazione per macchina",
         "offered": false,
         "passes": true,
         "release_date": "2026-11-17",
@@ -4332,7 +4331,7 @@
       "github-desktop": {
         "asset": "GitHubDesktopSetup-x64.msi",
         "bytes": 288923648,
-        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "note": "ALLUSERS=1: installazione per macchina",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-04",
@@ -4856,7 +4855,7 @@
       "navidrome": {
         "asset": "navidrome_0.65.0_windows_amd64_installer.msi",
         "bytes": 133390848,
-        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "note": "propriet\u00e0 MSI illeggibili",
         "offered": false,
         "passes": true,
         "release_date": "2026-11-29",
@@ -4871,7 +4870,7 @@
       "netbird": {
         "asset": "netbird_installer_0.85.0_windows_amd64.msi",
         "bytes": 24244224,
-        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "note": "ALLUSERS=1: installazione per macchina",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-07",
@@ -5558,7 +5557,7 @@
       "sniffnet": {
         "asset": "Sniffnet_Windows_x64.msi",
         "bytes": 18268160,
-        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "note": "ALLUSERS=1: installazione per macchina",
         "offered": false,
         "passes": true,
         "release_date": "2026-11-16",
@@ -5631,7 +5630,7 @@
       "sunshine": {
         "asset": "Sunshine-Windows-AMD64-installer.msi",
         "bytes": 33710080,
-        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "note": "ALLUSERS=1: installazione per macchina",
         "offered": false,
         "passes": true,
         "release_date": "2026-09-15",
@@ -5770,7 +5769,7 @@
       "ultimaker-cura": {
         "asset": "UltiMaker-Cura-5.14.1-win64-X64.msi",
         "bytes": 193929216,
-        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "note": "ALLUSERS=1: installazione per macchina",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-08",
@@ -5827,7 +5826,7 @@
       "velociraptor": {
         "asset": "velociraptor-v0.77.4-windows-amd64.msi",
         "bytes": 29097984,
-        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "note": "ALLUSERS=1: installazione per macchina",
         "offered": false,
         "passes": true,
         "release_date": "2026-11-23",
@@ -5860,7 +5859,7 @@
       "vikunja": {
         "asset": "Vikunja.Desktop-v2.8.0.msi",
         "bytes": 129032192,
-        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
+        "note": "l'installazione scrive per macchina (prova7, docs/verification/formati-mancanti/log/prova7-source-msi-2byte.log)",
         "offered": false,
         "passes": true,
         "release_date": "2026-11-05",

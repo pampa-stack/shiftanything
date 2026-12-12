@@ -2,7 +2,7 @@
 
 Commit di prodotto `c452bf9c`, 2026-12-12 08:00–08:01 UTC. Build desktop del ramo: `~/lavori/cargo-slot cargo build -p artcraft-launcher`, riuscita dopo pulizia selettiva dei crate del progetto. Sessione Xvfb Linux e profilo temporaneo dentro il worktree; nessuna VM o sudo.
 
-Il server `mcp_catalogo.py` è stato avviato via client MCP stdio con `--automation-read-root`, `--automation-write-root` e `--bridge-root` nel profilo temporaneo. `get_inventory` ha indicato Pencil2D 0.7.2 compatibile e installabile. L'app ha una precedente verifica Linux nello standard Installa (`docs/verification/pro-371-linux-appimage-sixth/` riguarda Notepad Next; la verifica di Pencil2D è registrata nell'inventario del catalogo). La richiesta `request_action {"operation":"install","app_ids":["pencil2d"]}` ha restituito esattamente:
+Il server `mcp_catalogo.py` è stato avviato via client MCP stdio con `--automation-read-root`, `--automation-write-root` e `--bridge-root` nel profilo temporaneo. `get_inventory` ha indicato Pencil2D 0.7.2 compatibile e installabile. L'app ha una precedente verifica Linux nello standard Installa ([prova Linux Pencil2D](../pro-371-linux-pencil-openshot/README.md)). La richiesta `request_action {"operation":"install","app_ids":["pencil2d"]}` ha restituito esattamente:
 
 ```text
 queued; explicit UI approval required

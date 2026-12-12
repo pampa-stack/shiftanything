@@ -5,7 +5,7 @@ passa lo standard di `standard_installabile.py` (stelle, release stabile recente
 componente per quel sistema e chip, hash pubblicato, file scaricabile) e il launcher sa installare quel
 pacchetto senza niente scritto apposta: su Linux x64 un AppImage; su macOS arm64 un'immagine disco o
 uno zip con una sola app Developer ID notarizzata, letta senza aprirla da `lettura_statica_mac.py`.
-Windows entra nell'elenco dello standard e nei conteggi, senza tasto. L'utente vede solo «Installa»:
+Su Windows x64 sono disponibili setup per utente, ZIP e 7z portatili. I 7z richiedono una lettura statica. L'utente vede solo «Installa»:
 questo dato è interno, mai un'etichetta.
 
 Il pacchetto. Per le app con una ricetta si chiede prima a `select_asset` di `crates/core` (esempio
@@ -49,6 +49,7 @@ VERIFIED = ROOT / "apps" / "shiftanything-tauri-proof" / "verified-platforms.jso
 AUTO = ROOT / "apps" / "shiftanything-tauri-proof" / "auto-checked-platforms.json"
 EDITION = ROOT / "apps" / "shiftanything-tauri-proof" / "catalog-edition.json"
 REPORT = ROOT / "docs" / "verification" / "standard-installabile"
+WINDOWS_7Z = REPORT / "lettura-windows-7z.json"
 STALE_DAYS = 30  # la stessa soglia di `STALE_AFTER_DAYS` in crates/core/src/auto_check.rs
 SHA256_RULE = re.compile(r"[0-9a-f]{64}")
 DATE_RULE = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -57,11 +58,11 @@ NAME_RULE = re.compile(r"[A-Za-z0-9._+-]{1,200}")
 SYSTEMS = (("macos", "arm64"), ("macos", "x64"), ("linux", "x64"), ("linux", "arm64"), ("windows", "x64"), ("freebsd", "x64"))
 # I formati che il launcher installa senza niente scritto per l'app: `proven_kinds` in crates/core/src/auto_check.rs.
 PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder", "Flatpak"}), "macos/arm64": frozenset({"Dmg", "MacZip", "MacTarGz", "MacPkg"}),
-                "windows/x64": frozenset({"PortableZip", "SetupExe", "Msi"})}
+                "windows/x64": frozenset({"PortableZip", "Portable7z", "SetupExe", "Msi"})}
 # Il formato di un pacchetto Windows dal suffisso del file; un MSI riceve il tasto solo se la
 # lettura statica delle sue proprietà (`msi_scope`, come windows_generic.rs) dice per utente:
 # niente ALLUSERS=1, niente azioni da amministratore. Senza lettura non c'è tasto.
-WINDOWS_KINDS = {".exe": "SetupExe", ".zip": "PortableZip", ".msi": "Msi"}
+WINDOWS_KINDS = standard.WINDOWS_KINDS
 # Le regole che il launcher non ha ancora, e i formati che possono portarle: l'esito le registra e non offre niente.
 RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso", "eseguibile_senza_app",
                    "archivio_nell_archivio", "installatore_pkg", "archivio_tar"})
@@ -518,6 +519,12 @@ def entry_of(app_id, system, row, mac, today, linux=None, windows=None):
             if not reading.get("per_user", False):
                 return None, reading.get("why") or "MSI per macchina"
             return {**base, "kind": windows_kind, "sample": in_sample(app_id)}, ""
+        if windows_kind == "Portable7z":
+            reading = (windows or {}).get(app_id, {})
+            if (reading.get("sha256"), reading.get("asset"), reading.get("tag")) != (row["sha256"], row["asset"], row["tag"]):
+                return None, "archivio 7z non ancora letto"
+            if not reading.get("program"):
+                return None, reading.get("why") or "archivio 7z senza programma avviabile"
         return {**base, "kind": windows_kind, "sample": in_sample(app_id)}, ""
     if system != "macos/arm64":
         return None, "sistema senza installazione senza ricetta"
@@ -528,6 +535,9 @@ def entry_of(app_id, system, row, mac, today, linux=None, windows=None):
     if rule == "fuori":
         return None, reading["why"]
     app = reading.get("app") or {}
+    if kind == "MacPkg" and rule == "nessuna" and reading.get("pkg_notarized") is not True:
+        rule = "installatore_pkg"
+        reading = {**reading, "why": "firma notarizzata del pacchetto non verificata"}
     entry = {**base, "kind": kind, "sample": in_sample(app_id)}
     if rule == "nessuna" and kind not in PROVEN_KINDS[system]:
         rule = "archivio_tar"
@@ -604,7 +614,7 @@ def evaluate_flathub(cards, verified, found, today, commits=None):
 
 
 def build(cards, verified, found, picks=None, mac=None, previous=None, today=None, fetcher=None, head=None, linux=None,
-          third_party=None, resolve=None, flathub=None):
+          third_party=None, resolve=None, flathub=None, windows=None):
     """Il dato `{os: {arch: {id: voce}}}` e gli esiti dello standard con, per chi passa, perché il tasto non c'è."""
     today = today or datetime.now(timezone.utc).date()
     results = evaluate(cards, verified, found, picks or {}, today, fetcher, head, third_party, resolve)
@@ -618,7 +628,7 @@ def build(cards, verified, found, picks=None, mac=None, previous=None, today=Non
         for app_id, row in rows.items():
             if not row["passes"]:
                 continue
-            entry, note = entry_of(app_id, system, row, mac or {}, today, linux)
+            entry, note = entry_of(app_id, system, row, mac or {}, today, linux, windows)
             row["offered"] = bool(entry) and offers(entry)
             if note:
                 row["note"] = note
@@ -726,6 +736,8 @@ def validate(auto, card_ids, verified):
                 allowed = RULE_KINDS.get(f"{system}/{arch}", frozenset()) if rule else kinds
                 if entry["kind"] not in allowed:
                     raise Refused(f"{where}: formato {entry['kind']} non provato su questo sistema")
+                if entry["kind"] == "Portable7z" and not str(entry["asset"]).lower().endswith(".7z"):
+                    raise Refused(f"{where}: Portable7z richiede l'estensione .7z")
                 if system == "macos" and (rule is None or identity is not None):
                     check_identity(identity, where, complete=rule is None)
                 elif identity is not None:
@@ -854,7 +866,7 @@ def check_day(entry):
         return date.max
 
 
-def windows_da_esiti(esiti, cards, verified, auto, today, fetch=None):
+def windows_da_esiti(esiti, cards, verified, auto, today, fetch=None, seven_zip=None):
     """Le voci Windows x64 per gli esiti dello standard che passano: tag, file, hash e byte sono quelli
     già misurati (`esiti.json`); le proprietà degli MSI si leggono scaricando il file, come il launcher
     le leggerebbe prima di girare. Tocca solo Windows x64 del dato e di `esiti`; i motivi per cui un esito
@@ -862,7 +874,7 @@ def windows_da_esiti(esiti, cards, verified, auto, today, fetch=None):
     ids = {card["id"] for card in cards}
     repos = {card["id"]: card.get("repo", "").removeprefix("https://github.com/").strip("/") for card in cards}
     rows = esiti["systems"]["windows/x64"]
-    readings = {}
+    readings = dict(seven_zip or {})
     for app_id, row in sorted(rows.items()):
         if not row.get("passes") or app_id not in ids or proven(verified, "windows/x64", app_id):
             continue
@@ -881,7 +893,9 @@ def windows_da_esiti(esiti, cards, verified, auto, today, fetch=None):
         if not row.get("passes") or app_id not in ids or proven(verified, "windows/x64", app_id):
             continue
         suffix = Path(row["asset"].lower()).suffix
-        entry, note = entry_of(app_id, "windows/x64", {**row, "suffix": suffix}, {}, today, windows=readings)
+        reading_date = readings.get(app_id, {}).get("date")
+        checked = max(today, date.fromisoformat(reading_date)) if suffix == ".7z" and reading_date else today
+        entry, note = entry_of(app_id, "windows/x64", {**row, "suffix": suffix}, {}, checked, windows=readings)
         row["offered"] = bool(entry)
         if note:
             row["note"] = note
@@ -897,6 +911,70 @@ def windows_da_esiti(esiti, cards, verified, auto, today, fetch=None):
         summary[key] = summary.get(key, 0) + 1
     esiti["summary"]["windows/x64"] = {"non_provate": len(rows), **dict(sorted(summary.items()))}
     return merged
+
+
+def read_windows_7z(row, app_id, reader, local=None):
+    """Legge gli stessi byte dello standard con il lettore Rust. Non avvia il programma."""
+    with tempfile.TemporaryDirectory() as work:
+        target = local / row["asset"] if local is not None else Path(work) / "package.7z"
+        digest, size = hashlib.sha256(), 0
+        if local is None:
+            request = Request(row["url"], headers={"User-Agent": "ShiftAnything-Catalog/1.0"})
+            with urlopen(request, timeout=120) as response, target.open("wb") as out:
+                while chunk := response.read(1 << 20):
+                    size += len(chunk)
+                    if size > row["bytes"]:
+                        raise ValueError("l'archivio scaricato supera la lunghezza pubblicata")
+                    digest.update(chunk)
+                    out.write(chunk)
+        else:
+            size = target.stat().st_size
+            with target.open("rb") as stream:
+                digest = hashlib.file_digest(stream, "sha256")
+        if size != row["bytes"] or digest.hexdigest() != row["sha256"]:
+            raise ValueError("lunghezza o hash dell'archivio diversi dallo standard")
+        result = subprocess.run([reader, target, app_id], capture_output=True, text=True, timeout=600, check=False)
+        if result.returncode:
+            return {"why": result.stderr.strip().removeprefix("Error: ").strip('"')[:220] or "lettura 7z fallita"}
+        program = result.stdout.strip()
+        if not re.fullmatch(r"[^/\\:\x00-\x1f]+\.exe", program, re.IGNORECASE):
+            raise ValueError("il lettore 7z non ha restituito un eseguibile nella radice")
+        return {"program": program}
+
+
+def windows_7z_da_esiti(esiti, cards, verified, auto, today, reader, local=None):
+    """Legge e aggiorna solo gli esiti .7z. Le altre voci conservano la loro data."""
+    repos = {card["id"]: repository(card) for card in cards}
+    rows = esiti["systems"]["windows/x64"]
+    entries = auto.setdefault("windows", {}).setdefault("x64", {})
+    readings = {}
+    for app_id, row in sorted(rows.items()):
+        if (not row.get("passes") or app_id not in repos or proven(verified, "windows/x64", app_id)
+                or not row.get("asset", "").lower().endswith(".7z")):
+            continue
+        if not all(NAME_RULE.fullmatch(row[key]) and not row[key].startswith(".") and not row[key].endswith(".") for key in ("tag", "asset")):
+            raise ValueError("nome del tag o dell'archivio 7z non valido")
+        url = f"https://github.com/{repos[app_id]}/releases/download/{row['tag']}/{row['asset']}"
+        try:
+            reading = read_windows_7z({**row, "url": url}, app_id, reader, local)
+        except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+            raise ValueError(f"{app_id}: lettura 7z incompleta ({error})") from error
+        readings[app_id] = {**{key: row[key] for key in ("tag", "asset", "sha256")}, **reading, "date": today.isoformat()}
+        entry, note = entry_of(app_id, "windows/x64", {**row, "suffix": ".7z"}, {}, today, windows=readings)
+        row["offered"] = bool(entry)
+        if entry:
+            entries[app_id] = entry
+            row.pop("note", None)
+        else:
+            row["note"] = note
+            if entries.get(app_id, {}).get("kind") == "Portable7z":
+                entries[app_id]["date"] = min(entries[app_id]["date"], (today - timedelta(days=STALE_DAYS + 1)).isoformat())
+    summary = {}
+    for row in rows.values():
+        key = ("passa, con tasto" if row.get("offered") else "passa, senza tasto") if row.get("passes") else row["why"]
+        summary[key] = summary.get(key, 0) + 1
+    esiti["summary"]["windows/x64"] = {"non_provate": len(rows), **dict(sorted(summary.items()))}
+    return readings
 
 
 def sample_list(auto):
@@ -935,6 +1013,12 @@ def main(argv=None):
     from_esiti = commands.add_parser("windows-da-esiti", help="le voci Windows x64 dagli esiti già misurati, senza richieste")
     from_esiti.add_argument("--auto", default=str(AUTO))
     from_esiti.add_argument("--esiti", type=Path, default=REPORT / "esiti.json")
+    scan_7z = commands.add_parser("windows-7z", help="legge automaticamente gli archivi Windows 7z degli esiti")
+    scan_7z.add_argument("--reader", type=Path, required=True, help="esempio Rust inspect_windows_7z compilato")
+    scan_7z.add_argument("--packages", type=Path, help="cartella di download già disponibili, da verificare")
+    scan_7z.add_argument("--auto", type=Path, default=AUTO)
+    scan_7z.add_argument("--esiti", type=Path, default=REPORT / "esiti.json")
+    scan_7z.add_argument("--readings", type=Path, default=WINDOWS_7Z)
     args = parser.parse_args(argv)
     try:
         if args.command in ("build", "picks", "mac-list"):
@@ -955,7 +1039,8 @@ def main(argv=None):
                 mac = read_json(args.mac) if args.mac else {}
                 previous = read_json(args.out) if args.out.exists() else {}
                 linux = read_json(args.linux) if args.linux else {}
-                auto, results = build(cards, verified, found, picks, mac, previous, today, linux=linux)
+                windows = read_json(WINDOWS_7Z) if WINDOWS_7Z.exists() else {}
+                auto, results = build(cards, verified, found, picks, mac, previous, today, linux=linux, windows=windows)
                 validate(auto, {card["id"] for card in cards}, verified)
                 write(auto, args.out)
                 summary = write_report(args.report, results, repo_list(cards, verified, results, mac), mac, today)
@@ -974,10 +1059,21 @@ def main(argv=None):
             esiti = read_json(args.esiti)
             today = datetime.fromisoformat(esiti["date"]).date()
             auto = read_json(args.auto) if Path(args.auto).exists() else {}
-            merged = windows_da_esiti(esiti, cards, verified, auto, today)
+            windows = read_json(WINDOWS_7Z) if WINDOWS_7Z.exists() else {}
+            merged = windows_da_esiti(esiti, cards, verified, auto, today, seven_zip=windows)
             validate(merged, {card["id"] for card in cards}, verified)
             write(merged, args.auto)
             write(esiti, args.esiti)
+            print(json.dumps(esiti["summary"]["windows/x64"], indent=2, ensure_ascii=False))
+        elif args.command == "windows-7z":
+            cards, verified = read_json(CARDS), read_json(VERIFIED)
+            esiti, auto = read_json(args.esiti), read_json(args.auto)
+            today = datetime.now(timezone.utc).date()
+            readings = windows_7z_da_esiti(esiti, cards, verified, auto, today, args.reader.resolve(), args.packages)
+            validate(auto, {card["id"] for card in cards}, verified)
+            write(auto, args.auto)
+            write(esiti, args.esiti)
+            write(readings, args.readings)
             print(json.dumps(esiti["summary"]["windows/x64"], indent=2, ensure_ascii=False))
         elif args.command == "counts":
             auto = read_json(args.auto) if Path(args.auto).exists() else {}

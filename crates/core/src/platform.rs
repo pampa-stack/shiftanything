@@ -57,6 +57,8 @@ pub enum PackageKind {
     Msi,
     /// Windows zip with the exe at the top level.
     PortableZip,
+    /// Portable Windows archive (.7z), admitted by the automatic check.
+    Portable7z,
     /// Windows setup program (`.exe`, Inno Setup or NSIS) with a reviewed receipt, run silently for the user's
     /// own account into a folder the launcher chose: see [`crate::windows_setups`].
     SetupExe,
@@ -93,6 +95,7 @@ impl PackageKind {
         match self {
             Self::Msi => "Installer (.msi)",
             Self::PortableZip => "Portable (.zip)",
+            Self::Portable7z => "Portable (.7z)",
             Self::SetupExe => "Setup program (.exe)",
             Self::Dmg => "Disk image (.dmg)",
             Self::MacZip => "App archive (.zip)",
@@ -115,6 +118,7 @@ impl PackageKind {
         match self {
             Self::Msi => ".msi",
             Self::PortableZip => "-portable.zip",
+            Self::Portable7z => ".7z",
             Self::SetupExe => "-setup.exe",
             Self::Dmg => ".dmg",
             Self::MacZip => ".zip",
@@ -205,7 +209,7 @@ impl Platform {
     /// Every format offered as a manual download on this OS (the web build's download menu).
     pub fn download_kinds(self) -> &'static [PackageKind] {
         match self.os {
-            Os::Windows => &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe],
+            Os::Windows => &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::Portable7z, PackageKind::SetupExe],
             Os::MacOs => &[PackageKind::Dmg, PackageKind::MacZip, PackageKind::MacPkg, PackageKind::MacTarGz, PackageKind::MacTarXz],
             Os::Linux => &[PackageKind::AppImage, PackageKind::Deb, PackageKind::Rpm, PackageKind::ArchPkg, PackageKind::Flatpak, PackageKind::TarGz],
             Os::FreeBsd => &[PackageKind::TarGz],

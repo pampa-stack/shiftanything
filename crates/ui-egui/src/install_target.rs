@@ -37,7 +37,15 @@ fn certain_kinds(os: Os) -> &'static [PackageKind] {
 
 /// The order a fresh install of `app` tries formats in: `preferred` first, then the rest.
 fn fresh_kinds(app: &CraftApp, os: Os, preferred: &[PackageKind]) -> Vec<PackageKind> {
-    let available: Vec<PackageKind> = platform_kinds(os).iter().copied().filter(|kind| app.installs(*kind)).collect();
+    let mut available: Vec<PackageKind> = platform_kinds(os).iter().copied().filter(|kind| app.installs(*kind)).collect();
+    if os == Os::Windows {
+        let auto = artcraft_launcher_core::auto_check::active();
+        let platform = artcraft_launcher_core::Platform { os, arch: Arch::X64 };
+        let stems: Vec<_> = app.stems().collect();
+        if artcraft_launcher_core::auto_check::entry_of(&auto, &stems, platform).is_some_and(|entry| entry.kind == PackageKind::Portable7z) {
+            available.push(PackageKind::Portable7z);
+        }
+    }
     let mut kinds: Vec<PackageKind> = preferred.iter().copied().filter(|kind| available.contains(kind)).collect();
     for kind in available {
         if !kinds.contains(&kind) {
@@ -58,7 +66,16 @@ fn installed_kind(app: &CraftApp, os: Os, source: InstallSource) -> Option<Packa
         (Os::Windows, InstallSource::Launcher) if artcraft_launcher_core::release::reviewed_windows_setup_repo(app.id).is_some() => {
             Some(PackageKind::SetupExe)
         }
-        (Os::Windows, InstallSource::Launcher) => Some(PackageKind::PortableZip),
+        (Os::Windows, InstallSource::Launcher) => {
+            let auto = artcraft_launcher_core::auto_check::active();
+            let platform = artcraft_launcher_core::Platform { os, arch: Arch::X64 };
+            let stems: Vec<_> = app.stems().collect();
+            Some(
+                artcraft_launcher_core::auto_check::entry_of(&auto, &stems, platform)
+                    .filter(|entry| entry.kind == PackageKind::Portable7z)
+                    .map_or(PackageKind::PortableZip, |entry| entry.kind),
+            )
+        }
         (Os::MacOs, InstallSource::MacApp | InstallSource::Launcher) => Some(app.mac_package_kind()),
         (Os::Linux, InstallSource::AppImage) => Some(PackageKind::AppImage),
         _ => None,
@@ -69,7 +86,9 @@ fn installed_kind(app: &CraftApp, os: Os, source: InstallSource) -> Option<Packa
 /// orders them: the installed copy's format alone when the backend surely installs it here, else
 /// [`fresh_kinds`]. Empty where the UI can't tell (a fresh install on Linux).
 fn install_kinds(app: &CraftApp, os: Os, installed: Option<&Installed>, preferred: &[PackageKind]) -> Vec<PackageKind> {
-    let kept = installed.and_then(|inst| installed_kind(app, os, inst.source)).filter(|kind| certain_kinds(os).contains(kind) && app.installs(*kind));
+    let kept = installed
+        .and_then(|inst| installed_kind(app, os, inst.source))
+        .filter(|kind| (certain_kinds(os).contains(kind) || *kind == PackageKind::Portable7z) && app.installs(*kind));
     match kept {
         Some(kind) => vec![kind],
         None => fresh_kinds(app, os, preferred),

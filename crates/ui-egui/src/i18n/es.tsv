@@ -179,6 +179,7 @@
 	Waiting for other installs…	Esperando a otras instalaciones…
 	Installer (.msi)	Instalador (.msi)
 	Portable (.zip)	Portátil (.zip)
+	Portable (.7z)	Portable (.7z)
 	Disk image (.dmg)	Imagen de disco (.dmg)
 	Debian package (.deb)	Paquete Debian (.deb)
 	RPM package (.rpm)	Paquete RPM (.rpm)

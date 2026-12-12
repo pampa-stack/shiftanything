@@ -9,8 +9,7 @@ use crate::paths::Paths;
 use artcraft_launcher_core::{Arch, Os, Platform};
 use artcraft_launcher_core::{CraftApp, PackageKind};
 
-const MAX_FILES: usize = 10_000;
-const MAX_BYTES: u64 = 4 * 1024 * 1024 * 1024;
+use crate::seven_zip::{MAX_BYTES, MAX_FILES};
 
 /// Custom destinations may have OS-managed links in their host ancestors.
 pub fn validate_directory(path: &Path) -> Result<(), String> {
@@ -169,7 +168,7 @@ pub(crate) fn extract(file: &Path, destination: &Path) -> Result<(Vec<PathBuf>, 
 
 fn recorded_files<'a>(app: &CraftApp, record: &'a Record) -> Result<(&'a Path, Vec<PathBuf>), String> {
     let root = record.path.parent().ok_or("The portable installation has no parent folder.")?;
-    if record.kind != PackageKind::PortableZip || root.file_name().is_none_or(|n| n != app.id) {
+    if !matches!(record.kind, PackageKind::PortableZip | PackageKind::Portable7z) || root.file_name().is_none_or(|n| n != app.id) {
         return Err("The launcher has no valid ownership record for this portable folder.".into());
     }
     let resolved = resolve_missing(root)?;
@@ -395,7 +394,63 @@ fn install_with_authentication(
     authenticate: Option<&Authenticate>,
     commit: &mut dyn FnMut(&Record) -> Result<(), String>,
 ) -> Result<Record, String> {
-    let Package { app, file, version, previous, paths, directory, replace } = package;
+    let staging = staging(package.paths, package.app)?;
+    let unpacked = staging.0.join("unpacked");
+    std::fs::create_dir(&unpacked).map_err(|e| e.to_string())?;
+    let (files, entries) = extract(package.file, &unpacked)?;
+    check_layout(&files, &entries)?;
+    let _held_verified_executable = authenticate.map(|verify| verify(&unpacked, &files)).transpose()?;
+    // Accept both a flat layout (files at the ZIP root) and a single wrapper-folder layout,
+    // but never arbitrary nesting.
+    let (unpacked, files) = flatten_zip_layout(package.app, &unpacked, files, &entries)?;
+    let executable = files
+        .iter()
+        .find(|relative| is_root_executable(relative, package.app))
+        .ok_or("The portable ZIP does not contain the expected executable at its root.")?
+        .clone();
+    place(package, PackageKind::PortableZip, staging, unpacked, files, executable, commit)
+}
+
+fn staging(paths: &Paths, app: &CraftApp) -> Result<Staging, String> {
+    let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_err(|e| e.to_string())?.as_nanos();
+    let staging = paths.cache.join("staging").join(format!("{}-{}-{stamp}", app.id, std::process::id()));
+    validate_owned_directory(&paths.cache, &staging)?;
+    std::fs::create_dir_all(staging.parent().ok_or("no staging folder")?).map_err(|e| e.to_string())?;
+    std::fs::create_dir(&staging).map_err(|e| e.to_string())?;
+    Ok(Staging(staging))
+}
+
+/// A checked 7z uses the same recorded-file transaction as a portable ZIP.
+pub(crate) fn install_7z(package: Package<'_>, commit: &mut dyn FnMut(&Record) -> Result<(), String>) -> Result<Record, String> {
+    let staging = staging(package.paths, package.app)?;
+    let unpacked = staging.0.join("unpacked");
+    std::fs::create_dir(&unpacked).map_err(|error| error.to_string())?;
+    let files = crate::seven_zip::extract(package.file, &unpacked)?;
+    let (wrapper, executable) =
+        crate::seven_zip::portable_program(&files, package.app.id).ok_or("The portable 7z has no identifiable program at its root.")?;
+    let (unpacked, files) = if let Some(root) = wrapper {
+        let files = files
+            .iter()
+            .map(|file| file.strip_prefix(&root).map(Path::to_path_buf))
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|error| error.to_string())?;
+        (unpacked.join(root), files)
+    } else {
+        (unpacked, files)
+    };
+    place(package, PackageKind::Portable7z, staging, unpacked, files, executable, commit)
+}
+
+fn place(
+    package: Package<'_>,
+    kind: PackageKind,
+    staging: Staging,
+    unpacked: PathBuf,
+    files: Vec<PathBuf>,
+    executable: PathBuf,
+    commit: &mut dyn FnMut(&Record) -> Result<(), String>,
+) -> Result<Record, String> {
+    let Package { app, version, previous, paths, directory, replace, .. } = package;
     let (destination, mut old_files, owned_before, owned_root_before) = match previous {
         Some(record) => {
             let (root, files) = recorded_files(app, record)?;
@@ -410,25 +465,6 @@ fn install_with_authentication(
         }
     };
     validate_owned_directory(&destination, &destination)?;
-    let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_err(|e| e.to_string())?.as_nanos();
-    let staging = paths.cache.join("staging").join(format!("{}-{}-{stamp}", app.id, std::process::id()));
-    validate_owned_directory(&paths.cache, &staging)?;
-    std::fs::create_dir_all(staging.parent().ok_or("no staging folder")?).map_err(|e| e.to_string())?;
-    std::fs::create_dir(&staging).map_err(|e| e.to_string())?;
-    let staging = Staging(staging);
-    let unpacked = staging.0.join("unpacked");
-    std::fs::create_dir(&unpacked).map_err(|e| e.to_string())?;
-    let (files, entries) = extract(file, &unpacked)?;
-    check_layout(&files, &entries)?;
-    let _held_verified_executable = authenticate.map(|verify| verify(&unpacked, &files)).transpose()?;
-    // Accept both a flat layout (files at the ZIP root) and a single wrapper-folder layout,
-    // but never arbitrary nesting.
-    let (unpacked, files) = flatten_zip_layout(app, &unpacked, files, &entries)?;
-    let executable = files
-        .iter()
-        .find(|relative| is_root_executable(relative, app))
-        .ok_or("The portable ZIP does not contain the expected executable at its root.")?
-        .clone();
     // Validate the entire transaction before moving any existing program file.
     for relative in &files {
         let target = destination.join(relative);
@@ -462,7 +498,7 @@ fn install_with_authentication(
     let stale: Vec<PathBuf> = owned_before.iter().filter(|folder| !needed.contains(*folder)).cloned().collect();
     let mut record = Record {
         version: version.to_string(),
-        kind: PackageKind::PortableZip,
+        kind,
         path: destination.join(executable),
         installed_at: crate::now(),
         files: files.iter().map(|relative| destination.join(relative)).collect(),

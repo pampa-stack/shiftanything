@@ -505,6 +505,16 @@ fn install_at_with_profile(
         }
     }
     check_reviewed_linux_package(app, release, asset, kind, existing, job.paths)?;
+    #[cfg(windows)]
+    let standard = crate::windows_generic::standard_package(app, release, asset, kind, existing);
+    if kind == PackageKind::Portable7z {
+        #[cfg(windows)]
+        if !cfg!(target_arch = "x86_64") || standard.is_none() || job.install_locations.folder(app.id).is_some() {
+            return Err("This 7z archive must pass the automatic check and use the launcher’s app folder.".into());
+        }
+        #[cfg(not(windows))]
+        return Err("This 7z archive can only be installed on Windows.".into());
+    }
     if kind == PackageKind::MacTarGz
         && !mac_tar_gz_admitted(
             app,
@@ -550,8 +560,8 @@ fn install_at_with_profile(
     #[cfg_attr(not(any(target_os = "linux", windows)), allow(unused_mut, unused_variables))]
     let mut batch = BatchPlace(job.batch.take());
     #[cfg(target_os = "macos")]
-    if kind == PackageKind::MacPkg && (job.replace || existing.is_some_and(|copy| !owns_naps2_copy(previous, Path::new(&copy.location)))) {
-        return Err("NAPS2 was installed outside the launcher. Manage that copy the way it was installed.".into());
+    if kind == PackageKind::MacPkg && (job.replace || existing.is_some_and(|copy| !owns_mac_pkg_copy(previous, Path::new(&copy.location)))) {
+        return Err(format!("{} was installed outside the launcher. Manage that copy the way it was installed.", app.name));
     }
     #[allow(unused_variables)]
     let destination = destination(app, kind, existing, previous, job.install_locations)?;
@@ -682,11 +692,9 @@ fn install_at_with_profile(
     }
     // A package the signed list's automatic check passed, for an app with no reviewed recipe of its own: installed for the
     // person's own account by the generic install, whatever its format.
-    #[cfg(windows)]
-    let standard = crate::windows_generic::standard_package(app, release, asset, kind, existing);
     let result = match kind {
         #[cfg(windows)]
-        PackageKind::Msi | PackageKind::PortableZip | PackageKind::SetupExe if standard.is_some() => {
+        PackageKind::Msi | PackageKind::PortableZip | PackageKind::Portable7z | PackageKind::SetupExe if standard.is_some() => {
             let mut accept = |record: &Record, _registered: Option<&str>| commit.as_deref_mut().map_or(Ok(()), |commit| commit(record));
             install_standard(app, standard.as_ref(), &file, job.paths, previous, &mut accept)
         }
@@ -1470,7 +1478,7 @@ pub fn occupied(
     let target = match kind {
         PackageKind::Msi => folder,
         PackageKind::PortableZip => Some(folder.unwrap_or_else(|| paths.apps()).join(app.id)),
-        PackageKind::SetupExe => Some(paths.apps().join(app.id)),
+        PackageKind::SetupExe | PackageKind::Portable7z => Some(paths.apps().join(app.id)),
         PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacPkg | PackageKind::MacTarGz | PackageKind::MacTarXz => {
             folder.and_then(|f| app.mac_bundle_names().map(|n| f.join(format!("{n}.app"))).find(|t| std::fs::symlink_metadata(t).is_ok()))
         }
@@ -1578,7 +1586,7 @@ pub fn default_folder(kind: PackageKind, arch: Option<Arch>, paths: &Paths) -> O
                 Some(_) => Some(PathBuf::from(std::env::var_os("ProgramFiles")?).join("ArtCraft")),
                 None => None,
             },
-            PackageKind::PortableZip | PackageKind::SetupExe => Some(paths.apps()),
+            PackageKind::PortableZip | PackageKind::Portable7z | PackageKind::SetupExe => Some(paths.apps()),
             _ => None,
         }
     }
@@ -1796,7 +1804,7 @@ pub fn available_kinds() -> Vec<PackageKind> {
     #[cfg(target_os = "macos")]
     return vec![PackageKind::Dmg, PackageKind::MacZip, PackageKind::MacPkg, PackageKind::MacTarGz, PackageKind::MacTarXz];
     #[cfg(windows)]
-    return vec![PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe];
+    return vec![PackageKind::Msi, PackageKind::PortableZip, PackageKind::Portable7z, PackageKind::SetupExe];
     #[cfg(target_os = "linux")]
     return linux::available_kinds();
     #[cfg(target_os = "freebsd")]
@@ -2020,7 +2028,7 @@ fn parse_pacman_repo(si: &str) -> Option<String> {
 }
 
 #[cfg(target_os = "macos")]
-fn owns_naps2_copy(record: Option<&Record>, path: &Path) -> bool {
+fn owns_mac_pkg_copy(record: Option<&Record>, path: &Path) -> bool {
     record.is_some_and(|record| record.kind == PackageKind::MacPkg && record.path == path)
 }
 
@@ -2037,8 +2045,8 @@ pub fn uninstall(
     let _ = (record, stop, &phase, paths);
     let path = PathBuf::from(&installed.location);
     #[cfg(target_os = "macos")]
-    if app.mac_package_kind() == PackageKind::MacPkg && !owns_naps2_copy(record, &path) {
-        return Err("NAPS2 was installed outside the launcher. Manage that copy the way it was installed.".into());
+    if app.mac_package_kind() == PackageKind::MacPkg && !owns_mac_pkg_copy(record, &path) {
+        return Err(format!("{} was installed outside the launcher. Manage that copy the way it was installed.", app.name));
     }
     if let Some(msg) = managed_elsewhere(app, installed, true) {
         return Err(msg);
@@ -3765,6 +3773,9 @@ pub mod macos {
             super::app_pkg::check_destinations(&component.location, &component.payload)?;
         }
         let app_dir = super::app_pkg::single_app(&payloads)?;
+        if !super::app_pkg::application_at_destination(&components, &app_dir) {
+            return Err("The package does not contain an app directly inside /Applications.".into());
+        }
         let home = app_dir.parent().ok_or("The package installs no app in /Applications.")?;
         let dir = applications_dir(existing, destination)?;
         // The companions land before the app: if one is refused or its copy fails, the app

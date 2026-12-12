@@ -5,7 +5,7 @@
 //! The kind of a package is read from the file's own bytes, never from its name or from what the data says
 //! ([`identify`]); a kind the data declares that the file does not have is a refusal ([`Package::agrees_with`]).
 //! The product code of an MSI is read from the package itself ([`msi_package_code`]), so that what the launcher takes back
-//! is that product and nothing else. Four kinds install: NSIS, Inno Setup, Windows Installer (MSI) and a portable ZIP. Everything else a `.exe` can
+//! is that product and nothing else. NSIS, Inno Setup, Windows Installer (MSI), ZIP and 7z install. Everything else a `.exe` can
 //! be (a WiX bundle, InstallShield, a self-extracting archive) is refused with the reason in a sentence, and so is a
 //! setup whose manifest asks Windows for administrator rights: the launcher installs for the user's own account and
 //! never elevates ([`Identified::asks_administrator`]).
@@ -23,6 +23,8 @@ pub enum Kind {
     Msi,
     /// Portable ZIP, unpacked into a folder of the user's own.
     Zip,
+    /// Portable 7z, unpacked into a folder of the user’s own.
+    SevenZip,
 }
 
 impl Kind {
@@ -33,6 +35,7 @@ impl Kind {
             Self::Inno => "Inno Setup",
             Self::Msi => "Windows Installer",
             Self::Zip => "portable ZIP",
+            Self::SevenZip => "portable 7z",
         }
     }
 
@@ -43,6 +46,7 @@ impl Kind {
             "inno" => Some(Self::Inno),
             "msi" => Some(Self::Msi),
             "zip" => Some(Self::Zip),
+            "7z" => Some(Self::SevenZip),
             _ => None,
         }
     }
@@ -53,6 +57,7 @@ impl Kind {
             Self::Nsis | Self::Inno => "setup.exe",
             Self::Msi => "package.msi",
             Self::Zip => "package.zip",
+            Self::SevenZip => "package.7z",
         }
     }
 
@@ -73,7 +78,7 @@ impl Kind {
                 "/CURRENTUSER".into(),
                 format!("/DIR=\"{folder}\""),
             ],
-            Self::Msi | Self::Zip => Vec::new(),
+            Self::Msi | Self::Zip | Self::SevenZip => Vec::new(),
         }
     }
 
@@ -84,7 +89,7 @@ impl Kind {
         }
         match self {
             Self::Nsis | Self::Inno => Ok(self.setup_args_unchecked(folder)),
-            Self::Msi | Self::Zip => Err("This kind of package is not run as a setup program."),
+            Self::Msi | Self::Zip | Self::SevenZip => Err("This kind of package is not run as a setup program."),
         }
     }
 
@@ -94,7 +99,7 @@ impl Kind {
         match self {
             Self::Nsis => vec!["/S".into(), format!("_?={folder}")],
             Self::Inno => vec!["/VERYSILENT".into(), "/SUPPRESSMSGBOXES".into(), "/NORESTART".into()],
-            Self::Msi | Self::Zip => Vec::new(),
+            Self::Msi | Self::Zip | Self::SevenZip => Vec::new(),
         }
     }
 
@@ -105,7 +110,7 @@ impl Kind {
         }
         match self {
             Self::Nsis | Self::Inno => Ok(self.uninstall_args_unchecked(folder)),
-            Self::Msi | Self::Zip => Err("This kind of package has no uninstaller program."),
+            Self::Msi | Self::Zip | Self::SevenZip => Err("This kind of package has no uninstaller program."),
         }
     }
 }
@@ -121,6 +126,8 @@ pub enum Declared {
     Setup,
     Msi,
     Zip,
+    /// Portable 7z, unpacked into a folder of the user’s own.
+    SevenZip,
 }
 
 impl Declared {
@@ -129,6 +136,7 @@ impl Declared {
         match kind {
             crate::PackageKind::Msi => Some(Self::Msi),
             crate::PackageKind::PortableZip => Some(Self::Zip),
+            crate::PackageKind::Portable7z => Some(Self::SevenZip),
             crate::PackageKind::SetupExe => Some(Self::Setup),
             _ => None,
         }
@@ -142,6 +150,7 @@ impl Declared {
             Self::Setup => matches!(found, Kind::Nsis | Kind::Inno),
             Self::Msi => found == Kind::Msi,
             Self::Zip => found == Kind::Zip,
+            Self::SevenZip => found == Kind::SevenZip,
         }
     }
 
@@ -153,6 +162,7 @@ impl Declared {
             Self::Setup => "setup program (NSIS or Inno Setup)",
             Self::Msi => Kind::Msi.label(),
             Self::Zip => Kind::Zip.label(),
+            Self::SevenZip => Kind::SevenZip.label(),
         }
     }
 }
@@ -164,6 +174,7 @@ impl From<Kind> for Declared {
             Kind::Inno => Self::Inno,
             Kind::Msi => Self::Msi,
             Kind::Zip => Self::Zip,
+            Kind::SevenZip => Self::SevenZip,
         }
     }
 }
@@ -330,6 +341,9 @@ pub fn identify(mut file: impl Read) -> io::Result<Identified> {
         if is_zip {
             // A ZIP is a ZIP whatever else is in it; the archive itself is read (and bounded) when it is unpacked.
             return Ok(Identified { kind: Ok(Kind::Zip), asks_administrator: false });
+        }
+        if head.starts_with(b"7z\xbc\xaf\x27\x1c") {
+            return Ok(Identified { kind: Ok(Kind::SevenZip), asks_administrator: false });
         }
         window.extend_from_slice(&block[..read]);
         for (index, mark) in MARKS.iter().enumerate() {
@@ -1019,6 +1033,7 @@ mod tests {
         assert_eq!(what(&exe(&[NSIS_MARK])).kind, Ok(Kind::Nsis));
         assert_eq!(what(&exe(&[INNO_MARK])).kind, Ok(Kind::Inno));
         assert_eq!(what(b"PK\x03\x04 anything").kind, Ok(Kind::Zip));
+        assert_eq!(what(b"7z\xbc\xaf\x27\x1c\x00\x04").kind, Ok(Kind::SevenZip));
         let mut msi = OLE.to_vec();
         msi.extend_from_slice(&[0; 900]);
         msi.extend_from_slice(&MSI_PACKAGE);

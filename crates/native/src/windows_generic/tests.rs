@@ -484,6 +484,36 @@ fn a_zip_unpacks_into_a_folder_of_the_user_and_removal_keeps_what_the_user_added
     assert!(load(&world.paths).is_empty());
 }
 
+#[test]
+fn a_7z_installs_and_a_refused_update_preserves_the_previous_files_and_record() {
+    fn archive(program: &[u8]) -> Vec<u8> {
+        let mut writer = sevenz_rust2::ArchiveWriter::new(std::io::Cursor::new(Vec::new())).unwrap();
+        let executable = sevenz_rust2::ArchiveEntry::new_file("demo-1/Demo.exe");
+        writer.push_archive_entry(executable, Some(program)).unwrap();
+        writer.finish().unwrap().into_inner()
+    }
+
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let old = archive(b"installed program");
+    let record = install_with(&world, &old, Kind::SevenZip, &fake).unwrap();
+    assert_eq!(record.kind, PackageKind::Portable7z);
+    assert_eq!(record.path, world.folder().join("Demo.exe"));
+    let user_file = world.folder().join("my-notes.txt");
+    std::fs::write(&user_file, b"mine").unwrap();
+    let before = load(&world.paths);
+    let new = archive(b"new program");
+    let result =
+        install(&APP, &entry(&new, Kind::SevenZip), &world.file(&new), &world.paths, &fake, Some(&record), &mut |_, _| Err("commit refused".into()));
+    assert!(result.unwrap_err().contains("commit refused"));
+    assert_eq!(load(&world.paths), before);
+    assert_eq!(std::fs::read(&record.path).unwrap(), b"installed program");
+    remove(&APP, &record, &world.paths, &fake).unwrap();
+    assert!(!record.path.exists());
+    assert!(user_file.is_file());
+    assert_eq!(fake.ran(), 0);
+}
+
 /// #502: an update of a ZIP keeps the person's own files and folders beside the program; a new file that would land on one stops it
 /// before anything is removed.
 #[test]

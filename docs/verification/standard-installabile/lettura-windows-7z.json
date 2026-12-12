@@ -1,0 +1,16 @@
+{
+  "comfyui": {
+    "asset": "ComfyUI_windows_portable_intel.7z",
+    "date": "2026-12-12",
+    "sha256": "3bd23478c6a2593a867688f5e5ebeba0463b3d01155d4741ca4cd4b8f5711bc2",
+    "tag": "v0.47.0",
+    "why": "The portable 7z contains too many entries."
+  },
+  "losslesscut": {
+    "asset": "LosslessCut-win-x64.7z",
+    "date": "2026-12-12",
+    "program": "LosslessCut.exe",
+    "sha256": "1740c5f17b952c04cf1b1612cf32f56c68a88105c045199526c7ea9678d309b0",
+    "tag": "v3.70.2"
+  }
+}

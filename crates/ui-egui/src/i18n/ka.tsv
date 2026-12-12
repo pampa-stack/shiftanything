@@ -186,6 +186,7 @@
 # Package formats offered for download (PackageKind::label)
 	Installer (.msi)	ინსტალერი (.msi)
 	Portable (.zip)	პორტატული (.zip)
+	Portable (.7z)	Portable (.7z)
 	Disk image (.dmg)	დისკის იმიჯი (.dmg)
 	Debian package (.deb)	Debian-ის პაკეტი (.deb)
 	RPM package (.rpm)	RPM პაკეტი (.rpm)

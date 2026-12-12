@@ -819,6 +819,7 @@ fn kind_name(kind: Kind) -> &'static str {
         Kind::Inno => "inno",
         Kind::Msi => "msi",
         Kind::Zip => "zip",
+        Kind::SevenZip => "7z",
     }
 }
 
@@ -827,6 +828,7 @@ fn package_kind(kind: Kind) -> PackageKind {
         Kind::Nsis | Kind::Inno => PackageKind::SetupExe,
         Kind::Msi => PackageKind::Msi,
         Kind::Zip => PackageKind::PortableZip,
+        Kind::SevenZip => PackageKind::Portable7z,
     }
 }
 
@@ -1383,6 +1385,7 @@ pub fn install(
         Kind::Nsis | Kind::Inno => install_setup(app, package, kind, &mut staged, paths, system, previous, accept),
         Kind::Msi => install_msi(app, package, &mut staged, paths, system, accept),
         Kind::Zip => install_zip(app, package, &mut staged, paths, previous, accept),
+        Kind::SevenZip => install_7z(app, package, &mut staged, paths, previous, accept),
     }
 }
 
@@ -1842,6 +1845,57 @@ fn install_zip(
     Ok(record)
 }
 
+fn install_7z(
+    app: &CraftApp,
+    package: &Package,
+    staged: &mut Staged,
+    paths: &Paths,
+    previous: Option<&Record>,
+    accept: Accept<'_>,
+) -> Result<Record, String> {
+    let folder = folder_of(app, paths);
+    if let Some(record) = previous {
+        let expected = crate::portable::resolve_missing(&folder)?;
+        if !record.path.parent().is_some_and(|old| crate::portable::same_windows_path(old, &expected)) {
+            return Err("The previous 7z install is outside the launcher's app folder.".into());
+        }
+    } else if std::fs::symlink_metadata(&folder).is_ok() {
+        crate::portable::validate_owned_directory(&folder, &folder)?;
+        if folder_has_files(&folder)? {
+            return Err("The app folder already contains files the launcher did not install.".into());
+        }
+    }
+    let archive = staged.finalize(Kind::SevenZip.staged_name(), package)?;
+    let version = version_of(None, package);
+    let mut commit = |record: &Record| {
+        let mut all = load(paths);
+        let before = all.clone();
+        all.insert(
+            app.id.to_string(),
+            Stored {
+                kind: kind_name(Kind::SevenZip).into(),
+                folder: folder_of(app, paths),
+                uninstaller: None,
+                product_code: None,
+                tag: package.tag.clone(),
+                sha256: package.sha256.clone(),
+            },
+        );
+        save(paths, &all).map_err(|why| format!("The launcher could not save a record of the install ({why})."))?;
+        if let Err(why) = accept(record, None) {
+            return match save(paths, &before) {
+                Ok(()) => Err(why),
+                Err(restore) => Err(format!("{why}; could not restore the previous installation record ({restore}).")),
+            };
+        }
+        Ok(())
+    };
+    crate::portable::install_7z(
+        crate::portable::Package { app, file: &archive, version: &version, previous, paths, directory: None, replace: false },
+        &mut commit,
+    )
+}
+
 /// Fails when a file of the new copy would land on a file that is in the folder and that the launcher did not record.
 fn no_conflict(source: &Path, destination: &Path, relative: &Path, record: &Record) -> Result<(), String> {
     for entry in std::fs::read_dir(source.join(relative)).map_err(|e| e.to_string())? {
@@ -1942,6 +1996,14 @@ pub fn remove(app: &CraftApp, record: &Record, paths: &Paths, system: &dyn Syste
             if listed.iter().any(|entry| entry.key.eq_ignore_ascii_case(&code)) {
                 return Err("Windows Installer finished but the app is still in your list of programs.".into());
             }
+        }
+        Kind::SevenZip => {
+            let folder = folder_of(app, paths);
+            let expected = crate::portable::resolve_missing(&folder)?;
+            if saved.folder != folder || !record.path.parent().is_some_and(|old| crate::portable::same_windows_path(old, &expected)) {
+                return Err("The launcher's record of this install points to another folder, so it does not remove anything.".into());
+            }
+            crate::portable::remove(app, record)?;
         }
         Kind::Zip => {
             let folder = folder_of(app, paths);

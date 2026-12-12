@@ -73,7 +73,7 @@ fn main() -> Result<(), String> {
     let kept = paths.data.join(format!("generic-proof-{id}.json"));
     match phase.as_str() {
         "install" => {
-            let kind = args.next().and_then(|text| Kind::declared(&text)).ok_or("expected a kind: nsis, inno, msi or zip")?;
+            let kind = args.next().and_then(|text| Kind::declared(&text)).ok_or("expected a kind: nsis, inno, msi, zip or 7z")?;
             let file = args.next().ok_or("expected a file")?;
             let (tag, sha256, size) =
                 (args.next().ok_or("expected a tag")?, args.next().ok_or("expected a sha256")?, args.next().ok_or("expected a size")?);

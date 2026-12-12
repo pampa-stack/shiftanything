@@ -34,6 +34,7 @@ SUFFIXES = {
 }
 KINDS = {".dmg": "Dmg", ".zip": "MacZip", ".pkg": "MacPkg", ".tar.gz": "MacTarGz", ".tgz": "MacTarGz",
          ".tar.xz": "MacTarXz", ".appimage": "AppImage", ".flatpak": "Flatpak"}
+WINDOWS_KINDS = {".msi": "Msi", ".exe": "SetupExe", ".zip": "PortableZip", ".7z": "Portable7z"}
 # Flathub verificati: solo questi id Linux possono offrire «Installa» con la firma
 # OSTree/GPG di Flathub al posto dello hash del file. Lo studio ne dà 6 certi più 3
 # «per nome» da confermare a mano una per una; finché la conferma non è scritta in

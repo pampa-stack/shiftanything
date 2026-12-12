@@ -184,6 +184,7 @@
 # Package formats offered for download (PackageKind::label)
 	Installer (.msi)	インストーラー (.msi)
 	Portable (.zip)	ポータブル版 (.zip)
+	Portable (.7z)	Portable (.7z)
 	Disk image (.dmg)	ディスクイメージ (.dmg)
 	Debian package (.deb)	Debian パッケージ (.deb)
 	RPM package (.rpm)	RPM パッケージ (.rpm)

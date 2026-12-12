@@ -182,6 +182,7 @@
 # Package formats offered for download (PackageKind::label)
 	Installer (.msi)	Telepítő (.msi)
 	Portable (.zip)	Hordozható (.zip)
+	Portable (.7z)	Portable (.7z)
 	Disk image (.dmg)	Lemezkép (.dmg)
 	Debian package (.deb)	Debian-csomag (.deb)
 	RPM package (.rpm)	RPM-csomag (.rpm)

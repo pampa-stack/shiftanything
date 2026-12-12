@@ -183,6 +183,7 @@
 # Package formats offered for download (PackageKind::label)
 	Installer (.msi)	Instalator (.msi)
 	Portable (.zip)	Wersja przenośna (.zip)
+	Portable (.7z)	Portable (.7z)
 	Disk image (.dmg)	Obraz dysku (.dmg)
 	Debian package (.deb)	Pakiet Debiana (.deb)
 	RPM package (.rpm)	Pakiet RPM (.rpm)

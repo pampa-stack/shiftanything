@@ -268,6 +268,9 @@ pub fn installable(entry: &AutoCheck, platform: Platform) -> bool {
     if !crate::auto_check::proven_kinds(platform).contains(&entry.kind) {
         return false;
     }
+    if entry.kind == PackageKind::Portable7z && !entry.asset.to_ascii_lowercase().ends_with(".7z") {
+        return false;
+    }
     // A package of a folder needs the shape of its folder: without it there is nothing to start.
     if entry.kind == PackageKind::TarGzFolder && !entry.archive.as_ref().is_some_and(crate::auto_check::ArchiveShape::well_formed) {
         return false;

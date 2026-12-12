@@ -180,6 +180,7 @@
 # Package formats offered for download (PackageKind::label)
 	Installer (.msi)	Установщик (.msi)
 	Portable (.zip)	Портативная версия (.zip)
+	Portable (.7z)	Portable (.7z)
 	Disk image (.dmg)	Образ диска (.dmg)
 	Debian package (.deb)	Пакет Debian (.deb)
 	RPM package (.rpm)	Пакет RPM (.rpm)

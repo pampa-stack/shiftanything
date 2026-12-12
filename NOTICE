@@ -26,6 +26,9 @@ Craft App Suite app icons (assets/app-icons/*.png) — from each app's repositor
 (github.com/storytold/<app>), MIT OR Apache-2.0, Copyright (c) 2026 ArtCraft Team and the <App>
 contributors.
 
+sevenz-rust2 0.28.0 and lzma-rust2 0.26.1 — Nils Hasenbanck and contributors.
+Apache License, Version 2.0 (LICENSE-APACHE). Source and versions are recorded in ATTRIBUTION.md.
+
 
 Neovide 0.17.4 app icon (rendered from upstream SVG)
 --------------------------------------------------

@@ -315,6 +315,7 @@ figcraft	Interface design and prototyping	介面設計與原型製作
 	Waiting for other installs…	正在等待其他安裝…
 	Installer (.msi)	安裝程式（.msi）
 	Portable (.zip)	免安裝版（.zip）
+	Portable (.7z)	Portable (.7z)
 	Disk image (.dmg)	磁碟影像（.dmg）
 	Debian package (.deb)	Debian 套件（.deb）
 	RPM package (.rpm)	RPM 套件（.rpm）

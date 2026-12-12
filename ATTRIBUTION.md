@@ -28,6 +28,10 @@ next to them.
 | (dependency) `epaint_default_fonts/fonts/Ubuntu-Light.ttf` | Ubuntu Light, default font fallback | Canonical Ltd. | [Pinned egui source](https://github.com/storytold/egui/tree/6d518fc799681571963842f95b55a6b68431b15a/crates/epaint_default_fonts/fonts) | Ubuntu Font Licence 1.0; full upstream text and copyright in `NOTICE` |
 | (dependency) `epaint_default_fonts/fonts/Hack-Regular.ttf` | Hack Regular, default monospace fallback | Source Foundry Authors; Bitstream Inc.; DejaVu contributors | [Pinned egui source](https://github.com/storytold/egui/tree/6d518fc799681571963842f95b55a6b68431b15a/crates/epaint_default_fonts/fonts) | MIT and Bitstream Vera License; DejaVu work public domain; full upstream notices in `NOTICE` |
 
+| (Windows archive decoder) `sevenz-rust2` 0.28.0 | 7z archive reader | Nils Hasenbanck and contributors | [abe37f4](https://github.com/hasenbanck/sevenz-rust2/tree/abe37f4da8f0c7c66a49074c1f0b7dc84466cd13), unmodified crate | Apache-2.0 |
+| (dependency) `lzma-rust2` 0.26.1 | LZMA / LZMA2 decoder | Nils Hasenbanck and contributors | [f43c686](https://github.com/hasenbanck/lzma-rust2/tree/f43c6864f8909ced7ef5dcb6cf0d9609384339cd), unmodified transitive crate | Apache-2.0 |
+| 7z regression test archives | Synthetic portable program, data, and refused entries | ArtCraft Launcher contributors | Generated during the tests in `crates/native/src/seven_zip.rs` and `crates/native/src/windows_generic/tests.rs` from literals in those files | MIT OR Apache-2.0 |
+
 ### Craft App Suite icons
 
 The launcher shows each Craft app with that app's own icon. They are copied unmodified from each

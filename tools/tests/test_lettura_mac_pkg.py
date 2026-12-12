@@ -145,6 +145,23 @@ class PkgExpansion(unittest.TestCase):
         self.assertEqual(len(found["bundles"]), 1)
         self.assertEqual(found["bundles"][0]["bundle_id"], "org.own.foo")
 
+    def test_payload_alla_radice_con_app_dentro_applications_si_legge(self):
+        with tempfile.TemporaryDirectory() as raw:
+            load = component(Path(raw), location="/") / "Payload"
+            app_bundle(load / "Applications", "Foo.app")
+            with mock.patch.object(lettura, "read_bundle", return_value={"bundle_id": "org.own.foo"}) as read:
+                reason, found = self.expand(Path(raw))
+            read.assert_called_once()
+        self.assertIsNone(reason)
+        self.assertEqual(len(found["bundles"]), 1)
+
+    def test_script_con_nome_non_standard_rifiutato(self):
+        with tempfile.TemporaryDirectory() as raw:
+            load = component(Path(raw), scripts=("setup",)) / "Payload"
+            app_bundle(load, "Foo.app")
+            reason, _ = self.expand(Path(raw))
+        self.assertIn("setup", reason)
+
     def test_pacchetto_senza_sottocontenitore_si_legge(self):
         with tempfile.TemporaryDirectory() as raw:
             expanded = Path(raw)

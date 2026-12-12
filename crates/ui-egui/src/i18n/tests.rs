@@ -946,6 +946,7 @@ fn complete_catalogs_translate_package_formats() {
     let kinds = [
         PackageKind::Msi,
         PackageKind::PortableZip,
+        PackageKind::Portable7z,
         PackageKind::Dmg,
         PackageKind::Deb,
         PackageKind::Rpm,

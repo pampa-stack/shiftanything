@@ -146,6 +146,7 @@
 	Waiting for other installs…	Čekaju se druge instalacije…
 	Installer (.msi)	Instalacijski program (.msi)
 	Portable (.zip)	Prenosivo (.zip)
+	Portable (.7z)	Portable (.7z)
 	Disk image (.dmg)	Slika diska (.dmg)
 	Debian package (.deb)	Debian paket (.deb)
 	RPM package (.rpm)	RPM paket (.rpm)

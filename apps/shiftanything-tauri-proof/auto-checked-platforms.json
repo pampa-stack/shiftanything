@@ -1710,6 +1710,16 @@
         "source": "digest",
         "tag": "v5.2.0"
       },
+      "losslesscut": {
+        "asset": "LosslessCut-win-x64.7z",
+        "date": "2026-12-12",
+        "kind": "Portable7z",
+        "sample": false,
+        "sha256": "1740c5f17b952c04cf1b1612cf32f56c68a88105c045199526c7ea9678d309b0",
+        "size": 151717535,
+        "source": "digest",
+        "tag": "v3.70.2"
+      },
       "magpie": {
         "asset": "magpie-windows-amd64.exe",
         "date": "2026-12-09",

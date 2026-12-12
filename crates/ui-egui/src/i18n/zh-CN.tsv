@@ -317,6 +317,7 @@ figcraft	Interface design and prototyping	界面设计与原型制作
 # Package formats offered for download (PackageKind::label)
 	Installer (.msi)	安装程序 (.msi)
 	Portable (.zip)	便携版 (.zip)
+	Portable (.7z)	Portable (.7z)
 	Disk image (.dmg)	磁盘映像 (.dmg)
 	Debian package (.deb)	Debian 软件包 (.deb)
 	RPM package (.rpm)	RPM 软件包 (.rpm)

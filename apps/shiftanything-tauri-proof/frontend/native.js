@@ -286,7 +286,7 @@
     system:['Install checks are not ready for this system yet.','I controlli di installazione non sono ancora pronti per questo sistema.'],
     unchecked:['No checked package for this system.','Nessun pacchetto controllato per questo sistema.'],
     format:['This package format is not supported yet.','Questo formato di pacchetto non è ancora supportato.'],
-    installer_pkg:['It needs a system installer (.pkg), not supported yet.','Serve un installatore di sistema (.pkg), non ancora supportato.'],
+    installer_pkg:['This package cannot be installed by copying a verified app from /Applications.','Questo pacchetto non si può installare copiando un’app verificata da /Applications.'],
     program_without_app:['The package is a bare program, not an app: not supported yet.','Il pacchetto è un programma nudo, non un’app: non ancora supportato.'],
     nested_archive:['The package is an archive inside an archive: not supported yet.','Il pacchetto è un archivio dentro un archivio: non ancora supportato.'],
     needs_rule:['It needs an install step this version does not have.','Serve un passo di installazione che questa versione non ha.'],

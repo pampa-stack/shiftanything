@@ -28,6 +28,7 @@ dirs = "6"
 getrandom = "0.3"
 tempfile = "3"
 sha2 = "0.10"
+sevenz-rust2 = { version = "0.28", default-features = false }
 # Codex's config.toml for AI installs (#211): the same pinned parser as the core.
 toml = { version = "=1.1.8", default-features = false, features = ["parse", "serde", "std"] }
 # HTTPS over rustls, with the OS verifying certificates (rustls-platform-verifier). No bundled
@@ -50,6 +51,7 @@ name = "verify_windows_generic"
 test = false
 
 [dev-dependencies]
+sevenz-rust2 = { version = "0.28", default-features = false, features = ["compress"] }
 # `catalog::EXAMPLE_APP`: the example app of the tests, compiled only for them (#172).
 artcraft-launcher-core = { workspace = true, features = ["test-support"] }
 base64 = "0.22"

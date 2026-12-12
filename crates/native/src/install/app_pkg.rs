@@ -193,17 +193,21 @@ fn read_component(dir: &Path) -> Result<Component, String> {
     }
     if scripts.is_dir() {
         let names = std::fs::read_dir(&scripts).map_err(|e| format!("The package's install scripts cannot be read ({e})."))?;
-        for name in names {
-            let name = name.map_err(|e| format!("The package's install scripts cannot be read ({e})."))?;
-            let script = name.file_name().to_string_lossy().to_lowercase();
-            if script.starts_with("preinstall") || script.starts_with("postinstall") {
-                return Err("The package runs install scripts, so it wasn't installed.".into());
-            }
+        if let Some(name) = names.into_iter().next() {
+            name.map_err(|e| format!("The package's install scripts cannot be read ({e})."))?;
+            return Err("The package runs install scripts, so it wasn't installed.".into());
         }
     }
     let info = dir.join("PackageInfo");
     let location = if !linked(&info)? && info.is_file() {
-        let text = std::fs::read_to_string(&info).map_err(|_| "The package names an install destination the launcher cannot read.".to_string())?;
+        use std::io::Read as _;
+        let unreadable = |_| "The package names an install destination the launcher cannot read.".to_string();
+        let mut text = String::new();
+        const MAX_PACKAGE_INFO: u64 = 1_000_000;
+        std::fs::File::open(&info).map_err(unreadable)?.take(MAX_PACKAGE_INFO + 1).read_to_string(&mut text).map_err(unreadable)?;
+        if text.len() as u64 > MAX_PACKAGE_INFO {
+            return Err("The package names an install destination in an oversized PackageInfo.".into());
+        }
         install_location(&text)?.unwrap_or_else(|| "/".to_string())
     } else {
         "/".to_string()
@@ -259,6 +263,17 @@ pub fn single_app(payloads: &[PathBuf]) -> Result<PathBuf, String> {
         [] => Err("The package installs no app in /Applications.".into()),
         _ => Err("The package installs more than one app.".into()),
     }
+}
+
+/// The bundle must land immediately inside /Applications, whether the expanded payload
+/// starts there or starts at the filesystem root.
+pub fn application_at_destination(components: &[Component], app: &Path) -> bool {
+    components.iter().any(|component| {
+        app.strip_prefix(&component.payload).is_ok_and(|relative| {
+            Path::new(&component.location).join(relative).parent() == Some(Path::new("/Applications"))
+                && std::fs::symlink_metadata(app).is_ok_and(|metadata| metadata.is_dir())
+        })
+    })
 }
 
 /// The payload's top-level entries besides the app itself: the companions an install must also
@@ -426,6 +441,18 @@ mod tests {
         let components = read_components(expanded).unwrap();
         assert_eq!(components.len(), 1);
         (components[0].location.clone(), components[0].payload.clone())
+    }
+
+    #[test]
+    fn only_a_real_app_directly_inside_applications_can_be_copied() {
+        let root = tempfile::tempdir().unwrap();
+        let payload = root.path().join("Payload");
+        let app = payload.join("Applications/Foo.app");
+        std::fs::create_dir_all(&app).unwrap();
+        let mut components = [Component { location: "/".into(), payload }];
+        assert!(application_at_destination(&components, &app));
+        components[0].location = "/Applications".into();
+        assert!(!application_at_destination(&components, &app));
     }
 
     #[test]

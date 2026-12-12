@@ -267,19 +267,18 @@ def expand_and_read_pkg(package, folder, found, run=command):
     else:
         return "nessun componente nel pacchetto"
     bundles, binaries = [], []
-    payload = None
     for component in components:
         scripts = component / "Scripts"
         if scripts.is_symlink():
             return "collegamento nel contenuto installato"
-        if scripts.is_dir() and any(True for _ in scripts.iterdir()):
+        if scripts.is_dir():
             try:
-                present = sorted(path.name for path in scripts.iterdir() if path.is_file() or path.is_symlink())
+                present = sorted(path.name for path in scripts.iterdir())
             except OSError:
                 return "script di installazione illeggibili"
-            bad = [name for name in present if name.lower().startswith(("preinstall", "postinstall"))]
-            if bad:
-                return "script di installazione nel pacchetto: " + ", ".join(bad[:4])
+            if present:
+                bad = [name for name in present if name.lower().startswith(("preinstall", "postinstall"))]
+                return "script di installazione nel pacchetto: " + ", ".join((bad or present)[:4])
         info = component / "PackageInfo"
         if info.is_file() and not info.is_symlink():
             try:
@@ -310,20 +309,20 @@ def expand_and_read_pkg(package, folder, found, run=command):
             for name in list(dirs):
                 path = Path(parent) / name
                 if path.is_symlink():
-                    if link_stays_inside(payload, path):
+                    if not name.endswith(".app") and link_stays_inside(payload, path):
                         dirs.remove(name)
                         continue
                     return "collegamento nel contenuto installato"
                 if not path.is_dir():
                     return "collegamento nel contenuto installato"
                 here = path.relative_to(payload)
-                if installed_under_applications(location, here) is None:
+                installed = installed_under_applications(location, here)
+                if installed is None:
                     return "installa fuori da /Applications: " + str(here)[:100]
-                if name.endswith(".app"):
-                    # Solo l'app in alto conta come bundle, ma si scende anche dentro:
-                    # un collegamento dentro l'app che esce dal Payload va visto.
-                    if path.parent == payload:
-                        bundles.append(path)
+                # /Applications/Foo.app can come from location=/, or from location=/Applications.
+                # Walk its internals as well, so package links are still checked.
+                if name.endswith(".app") and PurePosixPath(installed).parent == PurePosixPath("/Applications"):
+                    bundles.append(path)
             for name in files:
                 path = Path(parent) / name
                 if path.is_symlink() and not link_stays_inside(payload, path):

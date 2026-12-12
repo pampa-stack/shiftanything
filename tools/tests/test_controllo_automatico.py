@@ -49,6 +49,18 @@ def reading(rule="nessuna", sha=SHA, **app):
     return {"sha256": sha, "rule": rule, "why": "" if rule == "nessuna" else "motivo", "app": {**found, **app}}
 
 
+class SevenZip(unittest.TestCase):
+    def test_solo_gli_stessi_byte_di_un_archivio_avviabile_offrono_installa(self):
+        row = {"tag": "v1", "asset": "test-win-x64.7z", "suffix": ".7z", "sha256": "a" * 64, "bytes": 100}
+        reading = {key: row[key] for key in ("tag", "asset", "sha256")}
+        def offer(receipt):
+            return tool.entry_of("test", "windows/x64", row, {}, date(2026, 12, 12), windows={"test": receipt})
+        self.assertEqual(offer({**reading, "program": "test.exe"})[0]["kind"], "Portable7z")
+        self.assertIsNone(offer({**reading, "program": "test.exe", "sha256": "b" * 64})[0])
+        self.assertIsNone(offer({**reading, "program": "test.exe", "tag": "v2"})[0])
+        self.assertEqual(offer({**reading, "why": "troppi file"}), (None, "troppi file"))
+
+
 class Standard(unittest.TestCase):
     """I criteri: stelle, release stabile e recente, pacchetto del componente, hash."""
 
@@ -246,11 +258,9 @@ class Flusso(unittest.TestCase):
         scambiato = {**row, "sha256": "b" * 64}
         entry, why = tool.entry_of("gimlet", "windows/x64", scambiato, {}, DAY, windows=per_utente)
         self.assertEqual((entry, why), (None, "pacchetto Windows non ancora letto"))
-        for name in ("gimlet-win-x64.7z", "gimlet-x64.msix"):
-            row = {"passes": True, "asset": name, "tag": "v1", "sha256": "a" * 64, "bytes": 10, "suffix": Path(name).suffix}
-            entry, why = tool.entry_of("gimlet", "windows/x64", row, {}, DAY)
-            self.assertIsNone(entry, name)
-            self.assertIn("non installa", why)
+        row = {"passes": True, "asset": "gimlet-x64.msix", "tag": "v1", "sha256": "a" * 64, "bytes": 10, "suffix": ".msix"}
+        self.assertEqual(tool.entry_of("gimlet", "windows/x64", row, {}, DAY),
+                         (None, "il launcher non installa un pacchetto .msix su Windows"))
 
     def test_windows_da_esiti_offre_gli_msi_solo_per_utente_e_dice_le_voci(self):
         esiti = {"summary": {"windows/x64": {}}, "systems": {"windows/x64": {

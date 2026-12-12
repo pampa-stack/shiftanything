@@ -1,0 +1,12 @@
+{
+  "version": "0.28.0",
+  "commit": "e710cd3c51339d92c03df9ec5985e35e328053e2",
+  "date": "2026-12-12",
+  "source": "tools/controllo_automatico.py counts (verificate + controlli automatici freschi + ricette di consenso del launcher su Apple Silicon; lo stesso numero del tasto Installa dell'app, #478)",
+  "install": {
+    "mac": 237,
+    "linux": 370,
+    "windows": 247
+  },
+  "catalog": 624
+}

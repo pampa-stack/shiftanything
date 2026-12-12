@@ -9,10 +9,6 @@
    "license": "AGPL-3.0",
    "releases": "https://github.com/koala73/worldmonitor/releases",
    "stars": 92437,
-   "description": {
-    "en": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk. - koala73/worldmonitor",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
     "level",
@@ -64,10 +60,6 @@
    "license": "Apache-2.0",
    "releases": "https://github.com/Zfinix/eleven/releases",
    "stars": 1066,
-   "description": {
-    "en": "Agent-first reverse engineering for macOS, Windows and Linux: any ACP agent reads, renames and patches binaries, Android apps and GPU kernels next to you. - Zfinix/eleven",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
     "level",
@@ -113,10 +105,6 @@
    "license": "BSD-3-Clause",
    "releases": "https://github.com/xpf0000/FlyEnv/releases",
    "stars": 3416,
-   "description": {
-    "en": "Native local development environment for Windows, macOS &amp; Linux. A modern alternative to XAMPP, MAMP, Laragon and Laravel Herd, with runtimes, databases, web servers, local sites, HTTPS, AI coding",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
     "level",
@@ -168,10 +156,6 @@
    "license": "GPL-2.0",
    "releases": "https://github.com/WerWolv/ImHex/releases",
    "stars": 56273,
-   "description": {
-    "en": "🔍 A Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM. - WerWolv/ImHex",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
     "level",
@@ -223,10 +207,6 @@
    "license": "Apache-2.0",
    "releases": "https://github.com/muxy-app/muxy/releases",
    "stars": 2404,
-   "description": {
-    "en": "Lightweight and Memory efficient terminal multiplexer - muxy-app/muxy",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
     "level",
@@ -278,10 +258,6 @@
    "license": "MIT",
    "releases": "https://github.com/productdevbook/port-killer/releases",
    "stars": 5189,
-   "description": {
-    "en": "A powerful cross-platform port management tool for developers. Monitor ports, manage Kubernetes port forwards, integrate Cloudflare Tunnels, and kill processes with one click. - productdevbook/port-ki",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
     "level",
@@ -333,10 +309,6 @@
    "license": "Apache-2.0",
    "releases": "https://github.com/oldj/SwitchHosts/releases",
    "stars": 27545,
-   "description": {
-    "en": "Switch hosts quickly!",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
     "level",
@@ -388,10 +360,6 @@
    "license": "MIT",
    "releases": "https://github.com/mockoon/mockoon/releases",
    "stars": 8519,
-   "description": {
-    "en": "Mockoon is the easiest and quickest way to run mock APIs locally. No remote deployment, no account required, open source. - mockoon/mockoon",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
     "level",
@@ -443,10 +411,6 @@
    "license": "MIT",
    "releases": "https://github.com/mountain-loop/yaak/releases",
    "stars": 19623,
-   "description": {
-    "en": "The most intuitive desktop API client. Organize and execute REST, GraphQL, WebSockets, Server Sent Events, and gRPC 🦬 - mountain-loop/yaak",
-    "it": ""
-   },
    "da_completare": [
     "description.it",
     "level",

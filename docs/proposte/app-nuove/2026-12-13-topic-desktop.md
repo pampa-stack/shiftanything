@@ -16,13 +16,13 @@ Fonti della ricerca GitHub per stelle, con soglia esclusiva usata per il lotto d
 | Repository distinti trovati | 1035 |
 | Già nel catalogo di partenza | 111 |
 | Candidati dopo stelle, licenza dichiarata e release | 534 |
-| Entrate nel catalogo | 138 |
+| Entrate nel catalogo | 129 |
 | Installa su macOS arm64 | 0 |
-| Installa su Linux x64 | 18 |
-| Installa su Windows x64 | 38 |
-| Schede solo repo | 91 |
-| Schede senza Installa al momento | 98 |
-| Pacchetti Mac da leggere | 36 |
+| Installa su Linux x64 | 17 |
+| Installa su Windows x64 | 34 |
+| Schede solo repo | 87 |
+| Schede senza Installa al momento | 93 |
+| Pacchetti Mac da leggere | 33 |
 
 Il controllo automatico legge gli asset di release e conferma URL, digest e requisiti del launcher. Una scheda può offrire Installa su più sistemi. Le letture statiche di Mac sono in [mac-list](2026-12-13-topic-desktop-mac-list.json).
 
@@ -33,9 +33,11 @@ Il controllo automatico legge gli asset di release e conferma URL, digest e requ
 | Release senza data valida negli ultimi 1095 giorni | 72 |
 | Ultima release non stabile | 6 |
 | Già nel catalogo per nome | 1 |
+| Già nella sezione AI | 3 |
 | Testo della licenza non confermato | 5 |
 | Ambito o distribuzione da chiarire | 10 |
-| Già nella selezione del [giro Trending](https://github.com/pampa-stack/shiftanything/pull/570) | 25 |
+| Già nella selezione del [giro Trending](https://github.com/pampa-stack/shiftanything/pull/570) | 30 |
+| Già nella selezione del giro Hacker News | 1 |
 | Candidati lasciati in coda per una lettura editoriale | 355 |
 
 I file di licenza sono stati letti dal repository di origine. Il JSON contiene i testi originali in italiano e inglese, il livello, la categoria e le fonti di ogni scheda ammessa. Nel cache disponibile su questa macchina non risultavano scarti storici.
@@ -58,7 +60,6 @@ I file di licenza sono stati letti dal repository di origine. Il JSON contiene i
 | [Yazi](https://github.com/sxyazi/yazi) | 44102 | [MIT](https://github.com/sxyazi/yazi/blob/HEAD/LICENSE) | — | [macos](https://github.com/topics/macos) |
 | [Rufus](https://github.com/pbatard/rufus) | 38669 | [GPL-3.0](https://github.com/pbatard/rufus/blob/HEAD/LICENSE.txt) | windows/x64 | [windows](https://github.com/topics/windows) |
 | [1Panel](https://github.com/1Panel-dev/1Panel) | 37641 | [GPL-3.0](https://github.com/1Panel-dev/1Panel/blob/HEAD/LICENSE) | — | [linux](https://github.com/topics/linux) |
-| [Next AI Draw.io](https://github.com/DayuanJiang/next-ai-draw-io) | 37522 | [Apache-2.0](https://github.com/DayuanJiang/next-ai-draw-io/blob/HEAD/LICENSE) | — | [electron](https://github.com/topics/electron) |
 | [shadPS4](https://github.com/shadps4-emu/shadPS4) | 34490 | [GPL-2.0](https://github.com/shadps4-emu/shadPS4/blob/HEAD/LICENSE) | — | [macos](https://github.com/topics/macos) |
 | [Pear Desktop](https://github.com/pear-devs/pear-desktop) | 34227 | [MIT](https://github.com/pear-devs/pear-desktop/blob/HEAD/license) | — | [desktop-app](https://github.com/topics/desktop-app) |
 | [Podman](https://github.com/podman-container-tools/podman) | 33504 | [Apache-2.0](https://github.com/podman-container-tools/podman/blob/HEAD/LICENSE) | —Mac da leggere | [linux](https://github.com/topics/linux) |
@@ -78,19 +79,16 @@ I file di licenza sono stati letti dal repository di origine. Il JSON contiene i
 | [WinBoat](https://github.com/winboat-org/winboat) | 23559 | [MIT](https://github.com/winboat-org/winboat/blob/HEAD/LICENSE) | linux/x64 | [windows](https://github.com/topics/windows) |
 | [Appium](https://github.com/appium/appium) | 22324 | [Apache-2.0](https://github.com/appium/appium/blob/HEAD/LICENSE) | — | [macos](https://github.com/topics/macos) |
 | [chezmoi](https://github.com/twpayne/chezmoi) | 22541 | [MIT](https://github.com/twpayne/chezmoi/blob/HEAD/LICENSE) | — | [macos](https://github.com/topics/macos) |
-| [Kodi](https://github.com/xbmc/xbmc) | 21610 | [GPL-2.0](https://github.com/xbmc/xbmc/blob/HEAD/LICENSE.md) | — | [macos](https://github.com/topics/macos) |
 | [Wasmer](https://github.com/wasmerio/wasmer) | 21293 | [MIT](https://github.com/wasmerio/wasmer/blob/HEAD/LICENSE) | — | [macos](https://github.com/topics/macos) |
 | [TranslucentTB](https://github.com/TranslucentTB/TranslucentTB) | 21168 | [GPL-3.0](https://github.com/TranslucentTB/TranslucentTB/blob/HEAD/LICENSE.md) | — | [windows](https://github.com/topics/windows) |
 | [gVisor](https://github.com/gvisor/gvisor) | 20302 | [Apache-2.0](https://github.com/gvisor/gvisor/blob/HEAD/LICENSE) | — | [linux](https://github.com/topics/linux) |
 | [AB Download Manager](https://github.com/amir1376/ab-download-manager) | 19846 | [Apache-2.0](https://github.com/amir1376/ab-download-manager/blob/HEAD/LICENSE) | windows/x64 · Mac da leggere | [desktop-app](https://github.com/topics/desktop-app) |
 | [Arnis](https://github.com/louis-e/arnis) | 19057 | [Apache-2.0](https://github.com/louis-e/arnis/blob/HEAD/LICENSE) | windows/x64 · Mac da leggere | [tauri](https://github.com/topics/tauri) |
 | [Seelen UI](https://github.com/eythaann/Seelen-UI) | 18942 | [AGPL-3.0](https://github.com/eythaann/Seelen-UI/blob/HEAD/LICENSE) | windows/x64 | [windows](https://github.com/topics/windows) |
-| [Mailspring](https://github.com/Foundry376/Mailspring) | 18084 | [GPL-3.0](https://github.com/Foundry376/Mailspring/blob/HEAD/LICENSE.md) | windows/x64 | [windows](https://github.com/topics/windows) |
 | [DXVK](https://github.com/doitsujin/dxvk) | 18710 | [Zlib](https://github.com/doitsujin/dxvk/blob/HEAD/LICENSE) | — | [linux](https://github.com/topics/linux) |
 | [ReactOS](https://github.com/reactos/reactos) | 18660 | [GPL-2.0](https://github.com/reactos/reactos/blob/HEAD/COPYING) | — | [windows](https://github.com/topics/windows) |
 | [Optimizer](https://github.com/hellzerg/optimizer) | 18643 | [GPL-3.0](https://github.com/hellzerg/optimizer/blob/HEAD/LICENSE) | windows/x64 | [windows](https://github.com/topics/windows) |
 | [xtool](https://github.com/xtool-org/xtool) | 17790 | [MIT](https://github.com/xtool-org/xtool/blob/HEAD/LICENSE.md) | — | [windows](https://github.com/topics/windows) |
-| [SurfSense](https://github.com/MODSetter/SurfSense) | 17484 | [Apache-2.0](https://github.com/MODSetter/SurfSense/blob/HEAD/LICENSE) | — | [electron](https://github.com/topics/electron) |
 | [Quickemu](https://github.com/quickemu-project/quickemu) | 16866 | [MIT](https://github.com/quickemu-project/quickemu/blob/HEAD/LICENSE) | — | [macos](https://github.com/topics/macos) |
 | [Redox OS](https://github.com/redox-os/redox) | 16802 | [MIT](https://github.com/redox-os/redox/blob/HEAD/LICENSE) | — | [linux](https://github.com/topics/linux) |
 | [Polybar](https://github.com/polybar/polybar) | 15389 | [MIT](https://github.com/polybar/polybar/blob/HEAD/LICENSE) | — | [linux](https://github.com/topics/linux) |
@@ -98,10 +96,8 @@ I file di licenza sono stati letti dal repository di origine. Il JSON contiene i
 | [Espanso](https://github.com/espanso/espanso) | 14921 | [GPL-3.0](https://github.com/espanso/espanso/blob/HEAD/LICENSE) | linux/x64, windows/x64 · Mac da leggere | [macos](https://github.com/topics/macos) |
 | [electron-builder](https://github.com/electron-userland/electron-builder) | 14739 | [MIT](https://github.com/electron-userland/electron-builder/blob/HEAD/LICENSE) | — | [macos](https://github.com/topics/macos) |
 | [BrowserOS](https://github.com/browseros-ai/BrowserOS) | 14677 | [AGPL-3.0](https://github.com/browseros-ai/BrowserOS/blob/HEAD/LICENSE) | — | [macos](https://github.com/topics/macos) |
-| [AutoHotkey](https://github.com/AutoHotkey/AutoHotkey) | 13627 | [GPL-2.0](https://github.com/AutoHotkey/AutoHotkey/blob/HEAD/license.txt) | windows/x64 | [windows](https://github.com/topics/windows) |
 | [Distrobox](https://github.com/89luca89/distrobox) | 13169 | [GPL-3.0](https://github.com/89luca89/distrobox/blob/HEAD/COPYING.md) | — | [linux](https://github.com/topics/linux) |
 | [Thaw](https://github.com/thaw-app/Thaw) | 13157 | [GPL-3.0](https://github.com/thaw-app/Thaw/blob/HEAD/LICENSE) | —Mac da leggere | [macos](https://github.com/topics/macos) |
-| [GlazeWM](https://github.com/glzr-io/glazewm) | 13110 | [GPL-3.0](https://github.com/glzr-io/glazewm/blob/HEAD/LICENSE.md) | windows/x64 · Mac da leggere | [macos](https://github.com/topics/macos) |
 | [OneDrive Client for Linux](https://github.com/abraunegg/onedrive) | 13074 | [GPL-3.0](https://github.com/abraunegg/onedrive/blob/HEAD/LICENSE) | — | [linux](https://github.com/topics/linux) |
 | [Heroic Games Launcher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) | 12887 | [GPL-3.0](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/blob/HEAD/COPYING) | linux/x64, windows/x64 · Mac da leggere | [linux](https://github.com/topics/linux) |
 | [netboot.xyz](https://github.com/netbootxyz/netboot.xyz) | 12831 | [Apache-2.0](https://github.com/netbootxyz/netboot.xyz/blob/HEAD/LICENSE) | — | [linux](https://github.com/topics/linux) |
@@ -125,7 +121,6 @@ I file di licenza sono stati letti dal repository di origine. Il JSON contiene i
 | [Inshellisense](https://github.com/microsoft/inshellisense) | 10823 | [MIT](https://github.com/microsoft/inshellisense/blob/HEAD/LICENSE) | — | [macos](https://github.com/topics/macos) |
 | [Notepads](https://github.com/0x7c13/Notepads) | 10398 | [MIT](https://github.com/0x7c13/Notepads/blob/HEAD/LICENSE.txt) | — | [windows](https://github.com/topics/windows) |
 | [Lepton](https://github.com/hackjutsu/Lepton) | 10355 | [MIT](https://github.com/hackjutsu/Lepton/blob/HEAD/LICENSE) | linux/x64, windows/x64 · Mac da leggere | [electron](https://github.com/topics/electron) |
-| [UFO](https://github.com/microsoft/UFO) | 10286 | [MIT](https://github.com/microsoft/UFO/blob/HEAD/LICENSE) | — | [windows](https://github.com/topics/windows) |
 | [Rubick](https://github.com/rubickCenter/rubick) | 10071 | [MIT](https://github.com/rubickCenter/rubick/blob/HEAD/LICENSE) | windows/x64 · Mac da leggere | [desktop-app](https://github.com/topics/desktop-app) |
 | [Windows Auto Dark Mode](https://github.com/AutoDarkMode/Windows-Auto-Night-Mode) | 9919 | [GPL-3.0](https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/blob/HEAD/LICENSE) | — | [windows](https://github.com/topics/windows) |
 | [Runtipi](https://github.com/runtipi/runtipi) | 9762 | [GPL-3.0](https://github.com/runtipi/runtipi/blob/HEAD/LICENSE) | — | [linux](https://github.com/topics/linux) |
@@ -158,7 +153,6 @@ I file di licenza sono stati letti dal repository di origine. Il JSON contiene i
 | [Apache HertzBeat](https://github.com/apache/hertzbeat) | 7498 | [Apache-2.0](https://github.com/apache/hertzbeat/blob/HEAD/LICENSE) | — | [linux](https://github.com/topics/linux) |
 | [Watchexec](https://github.com/watchexec/watchexec) | 7479 | [Apache-2.0](https://github.com/watchexec/watchexec/blob/HEAD/LICENSE) | — | [macos](https://github.com/topics/macos) |
 | [Publii](https://github.com/GetPublii/Publii) | 7433 | [GPL-3.0](https://github.com/GetPublii/Publii/blob/HEAD/LICENSE) | — | [macos](https://github.com/topics/macos) |
-| [Caprine](https://github.com/sindresorhus/caprine) | 7428 | [MIT](https://github.com/sindresorhus/caprine/blob/HEAD/license) | linux/x64, windows/x64 · Mac da leggere | [macos](https://github.com/topics/macos) |
 | [Final2x](https://github.com/EutropicAI/Final2x) | 7427 | [BSD-3-Clause](https://github.com/EutropicAI/Final2x/blob/HEAD/LICENSE) | —Mac da leggere | [electron](https://github.com/topics/electron) |
 | [DbGate](https://github.com/dbgate/dbgate) | 7420 | [GPL-3.0](https://github.com/dbgate/dbgate/blob/HEAD/LICENSE) | linux/x64, windows/x64 · Mac da leggere | [electron](https://github.com/topics/electron) |
 | [Electron Forge](https://github.com/electron/forge) | 7180 | [MIT](https://github.com/electron/forge/blob/HEAD/LICENSE) | — | [macos](https://github.com/topics/macos) |
@@ -168,7 +162,6 @@ I file di licenza sono stati letti dal repository di origine. Il JSON contiene i
 | [xrdp](https://github.com/neutrinolabs/xrdp) | 6810 | [Apache-2.0](https://github.com/neutrinolabs/xrdp/blob/HEAD/COPYING) | — | [linux](https://github.com/topics/linux) |
 | [Yank Note](https://github.com/purocean/yn) | 6787 | [AGPL-3.0](https://github.com/purocean/yn/blob/HEAD/LICENSE) | linux/x64, windows/x64 · Mac da leggere | [electron](https://github.com/topics/electron) |
 | [Stretchly](https://github.com/hovancik/stretchly) | 6693 | [BSD-2-Clause](https://github.com/hovancik/stretchly/blob/HEAD/LICENSE) | linux/x64, windows/x64 · Mac da leggere | [macos](https://github.com/topics/macos) |
-| [TablePro](https://github.com/TableProApp/TablePro) | 6634 | [AGPL-3.0](https://github.com/TableProApp/TablePro/blob/HEAD/LICENSE) | —Mac da leggere | [macos](https://github.com/topics/macos) |
 | [CAVA](https://github.com/karlstav/cava) | 6592 | [MIT](https://github.com/karlstav/cava/blob/HEAD/LICENSE) | — | [macos](https://github.com/topics/macos) |
 | [pywinauto](https://github.com/pywinauto/pywinauto) | 6499 | [BSD-3-Clause](https://github.com/pywinauto/pywinauto/blob/HEAD/LICENSE) | — | [windows](https://github.com/topics/windows) |
 | [Flat](https://github.com/netless-io/flat) | 6443 | [MIT](https://github.com/netless-io/flat/blob/HEAD/LICENSE) | — | [electron](https://github.com/topics/electron) |

@@ -49,6 +49,7 @@ import standard_installabile as standard
 
 ROOT = Path(__file__).resolve().parents[1]
 CARDS = ROOT / "crates" / "core" / "curated.json"
+AI = CARDS.with_name("ai.json")
 USCITA = ROOT / "docs" / "proposte" / "app-nuove"
 USER_AGENT = "ShiftAnything-app-nuove/1.0 (+https://github.com/pampa-stack/shiftanything)"
 MAX_PAGINA = 6 * 1024 * 1024
@@ -173,7 +174,7 @@ def esegui_topic(cards, cache, oggi, stelle_min=standard.MIN_STARS, api=ricerca_
         "letti_dalle_fonti": len(cercati), "gia_in_catalogo": len(cercati.keys() & gia),
         "gia_valutati": len(cercati.keys() & (valutati.keys() - gia)),
         "valutati_oggi": len(da_valutare), "ancora_da_valutare": 0, "proposte": len(proposte),
-        "scartati_perche": scartati, "errori": errori,
+        "scartati_perche": scartati, "errori": errori, "topic_desktop": True,
     }
 
 
@@ -304,7 +305,8 @@ def valuta(repo, pagina, release, oggi, usati_id, *, consenti_repo=False):
         **scheda, "author": repo.split("/")[0], "license": pagina["license"],
         "releases": f"https://github.com/{repo}/releases", "stars": pagina["stars"],
         "da_completare": ["description.it", "description.en", "level", "category", "alternatives", "license_url", "website",
-                          "functions", "agent", "delivery", "prova su un sistema vero"],
+                          "functions", "agent", "delivery",
+                          "controllo automatico per sistema" if consenti_repo else "prova su un sistema vero"],
         "proposta": {"sistemi": sistemi, "non_passa": motivi},
     }, ""
 
@@ -389,8 +391,11 @@ def testo_rapporto(proposte, rapporto):
         righe += ["Scartati, per motivo:", ""] + [f"- {motivo}: {n}" for motivo, n in rapporto["scartati_perche"].items()] + [""]
     if rapporto["errori"]:
         righe += ["Pagine non lette (si ritenta domani):", ""] + [f"- {e}" for e in rapporto["errori"]] + [""]
-    righe += ["Le schede proposte hanno solo i campi che le pagine danno; `da_completare` elenca il resto. Nessuna app è nel catalogo "
-              "finché una persona non l'ha provata e completata."]
+    if rapporto.get("topic_desktop"):
+        righe.append("Le proposte richiedono revisione editoriale e lettura della licenza. Il controllo automatico decide se mostrare Installa per ogni sistema.")
+    else:
+        righe.append("Le schede proposte hanno solo i campi che le pagine danno; `da_completare` elenca il resto. Nessuna app è nel catalogo "
+                     "finché una persona non l'ha provata e completata.")
     return "\n".join(righe) + "\n"
 
 
@@ -426,8 +431,8 @@ def main(argv=None):
                 guardia.attiva(lambda: scritti)  # da qui, se il giro non finisce (errore, SIGTERM) i file del giorno si tolgono, anche dall'indice
             cards = json.loads(CARDS.read_text(encoding="utf-8"))
             if argomenti.topic_desktop:
+                cards.extend(json.loads(AI.read_text(encoding="utf-8"))["entries"])
                 proposte, rapporto = esegui_topic(cards, argomenti.cache, oggi, argomenti.topic_stelle_min)
-                print(testo_rapporto(proposte, rapporto))
             else:
                 proposte, rapporto = esegui(cards, argomenti.cache, argomenti.max_repo, oggi, scarica_pagina=scarica)
             if rapporto["fonti_fallite"] and rapporto["fonti_fallite"] >= rapporto["fonti_totali"]:

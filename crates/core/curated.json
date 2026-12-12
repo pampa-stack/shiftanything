@@ -64110,49 +64110,6 @@
     }
   },
   {
-    "id": "next-ai-draw-io",
-    "name": "Next AI Draw.io",
-    "repo": "https://github.com/DayuanJiang/next-ai-draw-io",
-    "author": "DayuanJiang",
-    "level": "base",
-    "category": "design",
-    "description": {
-      "it": "Genera un diagramma da una richiesta testuale e rifinisci forme e collegamenti nell’editor.",
-      "en": "Generate a diagram from a text request, then refine its shapes and connectors in the editor."
-    },
-    "alternatives": [],
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/DayuanJiang/next-ai-draw-io/blob/HEAD/LICENSE",
-    "website": "https://github.com/DayuanJiang/next-ai-draw-io",
-    "releases": "https://github.com/DayuanJiang/next-ai-draw-io/releases",
-    "delivery": "repo",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-12",
-      "source": "https://github.com/DayuanJiang/next-ai-draw-io"
-    },
-    "stars": {
-      "count": 37522,
-      "source": "https://github.com/DayuanJiang/next-ai-draw-io/stargazers",
-      "date": "2026-12-12"
-    },
-    "release": {
-      "version": "v0.5.2",
-      "date": "2026-11-28",
-      "source": "https://github.com/DayuanJiang/next-ai-draw-io/releases/tag/v0.5.2",
-      "packages": []
-    },
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    }
-  },
-  {
     "id": "shadps4",
     "name": "shadPS4",
     "repo": "https://github.com/shadps4-emu/shadPS4",
@@ -65062,49 +65019,6 @@
     }
   },
   {
-    "id": "xbmc",
-    "name": "Kodi",
-    "repo": "https://github.com/xbmc/xbmc",
-    "author": "xbmc",
-    "level": "base",
-    "category": "video",
-    "description": {
-      "it": "Cataloga film, serie e musica e riproducili da un’interfaccia pensata anche per il televisore.",
-      "en": "Catalog films, shows and music and play them in an interface suited to a TV."
-    },
-    "alternatives": [],
-    "license": "GPL-2.0",
-    "license_url": "https://github.com/xbmc/xbmc/blob/HEAD/LICENSE.md",
-    "website": "https://github.com/xbmc/xbmc",
-    "releases": "https://github.com/xbmc/xbmc/releases",
-    "delivery": "repo",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-12",
-      "source": "https://github.com/xbmc/xbmc"
-    },
-    "stars": {
-      "count": 21610,
-      "source": "https://github.com/xbmc/xbmc/stargazers",
-      "date": "2026-12-12"
-    },
-    "release": {
-      "version": "21.3-Omega",
-      "date": "2025-10-31",
-      "source": "https://github.com/xbmc/xbmc/releases/tag/21.3-Omega",
-      "packages": []
-    },
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    }
-  },
-  {
     "id": "wasmer",
     "name": "Wasmer",
     "repo": "https://github.com/wasmerio/wasmer",
@@ -65401,60 +65315,6 @@
     }
   },
   {
-    "id": "mailspring",
-    "name": "Mailspring",
-    "repo": "https://github.com/Foundry376/Mailspring",
-    "author": "Foundry376",
-    "level": "base",
-    "category": "comm",
-    "description": {
-      "it": "Leggi e cerca la posta di più account da un’unica applicazione desktop.",
-      "en": "Read and search mail from several accounts in one desktop app."
-    },
-    "alternatives": [],
-    "license": "GPL-3.0",
-    "license_url": "https://github.com/Foundry376/Mailspring/blob/HEAD/LICENSE.md",
-    "website": "https://github.com/Foundry376/Mailspring",
-    "releases": "https://github.com/Foundry376/Mailspring/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-12",
-      "source": "https://github.com/Foundry376/Mailspring"
-    },
-    "stars": {
-      "count": 18084,
-      "source": "https://github.com/Foundry376/Mailspring/stargazers",
-      "date": "2026-12-12"
-    },
-    "release": {
-      "version": "1.26.2",
-      "date": "2026-10-22",
-      "source": "https://github.com/Foundry376/Mailspring/releases/tag/1.26.2",
-      "packages": [
-        {
-          "platform": "linux",
-          "size_min": 145616706,
-          "size_max": 145616706
-        },
-        {
-          "platform": "windows",
-          "size_min": 243827016,
-          "size_max": 243827016
-        }
-      ]
-    },
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    }
-  },
-  {
     "id": "dxvk",
     "name": "DXVK",
     "repo": "https://github.com/doitsujin/dxvk",
@@ -65623,49 +65483,6 @@
       "version": "1.24.0",
       "date": "2026-10-26",
       "source": "https://github.com/xtool-org/xtool/releases/tag/1.24.0",
-      "packages": []
-    },
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    }
-  },
-  {
-    "id": "surfsense",
-    "name": "SurfSense",
-    "repo": "https://github.com/MODSetter/SurfSense",
-    "author": "MODSetter",
-    "level": "avanz",
-    "category": "note",
-    "description": {
-      "it": "Indicizza documenti e informazioni da più servizi e interrogali tramite una chat che cita le fonti.",
-      "en": "Index documents and information from several services and query them through chat with citations."
-    },
-    "alternatives": [],
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/MODSetter/SurfSense/blob/HEAD/LICENSE",
-    "website": "https://github.com/MODSetter/SurfSense",
-    "releases": "https://github.com/MODSetter/SurfSense/releases",
-    "delivery": "repo",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-12",
-      "source": "https://github.com/MODSetter/SurfSense"
-    },
-    "stars": {
-      "count": 17484,
-      "source": "https://github.com/MODSetter/SurfSense/stargazers",
-      "date": "2026-12-12"
-    },
-    "release": {
-      "version": "v2.4.0",
-      "date": "2026-11-24",
-      "source": "https://github.com/MODSetter/SurfSense/releases/tag/v2.4.0",
       "packages": []
     },
     "agent": [],
@@ -66009,55 +65826,6 @@
     }
   },
   {
-    "id": "autohotkey",
-    "name": "AutoHotkey",
-    "repo": "https://github.com/AutoHotkey/AutoHotkey",
-    "author": "AutoHotkey",
-    "level": "avanz",
-    "category": "sviluppo",
-    "description": {
-      "it": "Scrivi scorciatoie e script che automatizzano tasti, finestre e operazioni ripetute su Windows.",
-      "en": "Write hotkeys and scripts to automate keystrokes, windows and repetitive tasks on Windows."
-    },
-    "alternatives": [],
-    "license": "GPL-2.0",
-    "license_url": "https://github.com/AutoHotkey/AutoHotkey/blob/HEAD/license.txt",
-    "website": "https://github.com/AutoHotkey/AutoHotkey",
-    "releases": "https://github.com/AutoHotkey/AutoHotkey/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-12",
-      "source": "https://github.com/AutoHotkey/AutoHotkey"
-    },
-    "stars": {
-      "count": 13627,
-      "source": "https://github.com/AutoHotkey/AutoHotkey/stargazers",
-      "date": "2026-12-12"
-    },
-    "release": {
-      "version": "v2.0.34",
-      "date": "2026-12-11",
-      "source": "https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.34",
-      "packages": [
-        {
-          "platform": "windows",
-          "size_min": 3739648,
-          "size_max": 3739648
-        }
-      ]
-    },
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    }
-  },
-  {
     "id": "distrobox",
     "name": "Distrobox",
     "repo": "https://github.com/89luca89/distrobox",
@@ -66139,60 +65907,6 @@
           "platform": "macos",
           "size_min": 15477849,
           "size_max": 15477849
-        }
-      ]
-    },
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    }
-  },
-  {
-    "id": "glazewm",
-    "name": "GlazeWM",
-    "repo": "https://github.com/glzr-io/glazewm",
-    "author": "glzr-io",
-    "level": "avanz",
-    "category": "sistema",
-    "description": {
-      "it": "Disponi automaticamente le finestre Windows in riquadri e naviga tra le aree di lavoro da tastiera.",
-      "en": "Tile Windows application windows automatically and navigate workspaces from the keyboard."
-    },
-    "alternatives": [],
-    "license": "GPL-3.0",
-    "license_url": "https://github.com/glzr-io/glazewm/blob/HEAD/LICENSE.md",
-    "website": "https://github.com/glzr-io/glazewm",
-    "releases": "https://github.com/glzr-io/glazewm/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-12",
-      "source": "https://github.com/glzr-io/glazewm"
-    },
-    "stars": {
-      "count": 13110,
-      "source": "https://github.com/glzr-io/glazewm/stargazers",
-      "date": "2026-12-12"
-    },
-    "release": {
-      "version": "v3.10.1",
-      "date": "2026-03-21",
-      "source": "https://github.com/glzr-io/glazewm/releases/tag/v3.10.1",
-      "packages": [
-        {
-          "platform": "macos",
-          "size_min": 12250655,
-          "size_max": 12250655
-        },
-        {
-          "platform": "windows",
-          "size_min": 32976688,
-          "size_max": 32976688
         }
       ]
     },
@@ -67259,49 +66973,6 @@
           "size_max": 98844806
         }
       ]
-    },
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    }
-  },
-  {
-    "id": "ufo",
-    "name": "UFO",
-    "repo": "https://github.com/microsoft/UFO",
-    "author": "microsoft",
-    "level": "avanz",
-    "category": "agenti",
-    "description": {
-      "it": "Coordina un agente che osserva le interfacce delle app Windows e svolge operazioni richieste.",
-      "en": "Coordinate an agent that observes Windows application interfaces and carries out requested tasks."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/microsoft/UFO/blob/HEAD/LICENSE",
-    "website": "https://github.com/microsoft/UFO",
-    "releases": "https://github.com/microsoft/UFO/releases",
-    "delivery": "repo",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-12",
-      "source": "https://github.com/microsoft/UFO"
-    },
-    "stars": {
-      "count": 10286,
-      "source": "https://github.com/microsoft/UFO/stargazers",
-      "date": "2026-12-12"
-    },
-    "release": {
-      "version": "v3.0.10",
-      "date": "2026-09-22",
-      "source": "https://github.com/microsoft/UFO/releases/tag/v3.0.10",
-      "packages": []
     },
     "agent": [],
     "functions": {
@@ -68819,65 +68490,6 @@
     }
   },
   {
-    "id": "caprine",
-    "name": "Caprine",
-    "repo": "https://github.com/sindresorhus/caprine",
-    "author": "sindresorhus",
-    "level": "base",
-    "category": "comm",
-    "description": {
-      "it": "Apri Messenger in una finestra desktop con notifiche e scorciatoie dedicate.",
-      "en": "Open Messenger in a desktop window with dedicated notifications and shortcuts."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/sindresorhus/caprine/blob/HEAD/license",
-    "website": "https://github.com/sindresorhus/caprine",
-    "releases": "https://github.com/sindresorhus/caprine/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-12",
-      "source": "https://github.com/sindresorhus/caprine"
-    },
-    "stars": {
-      "count": 7428,
-      "source": "https://github.com/sindresorhus/caprine/stargazers",
-      "date": "2026-12-12"
-    },
-    "release": {
-      "version": "v2.61.0",
-      "date": "2026-01-02",
-      "source": "https://github.com/sindresorhus/caprine/releases/tag/v2.61.0",
-      "packages": [
-        {
-          "platform": "macos",
-          "size_min": 102932128,
-          "size_max": 102932128
-        },
-        {
-          "platform": "linux",
-          "size_min": 112918994,
-          "size_max": 112918994
-        },
-        {
-          "platform": "windows",
-          "size_min": 82253545,
-          "size_max": 82253545
-        }
-      ]
-    },
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    }
-  },
-  {
     "id": "final2x",
     "name": "Final2x",
     "repo": "https://github.com/EutropicAI/Final2x",
@@ -69308,55 +68920,6 @@
           "platform": "windows",
           "size_min": 162872000,
           "size_max": 162872000
-        }
-      ]
-    },
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    }
-  },
-  {
-    "id": "tablepro",
-    "name": "TablePro",
-    "repo": "https://github.com/TableProApp/TablePro",
-    "author": "TableProApp",
-    "level": "avanz",
-    "category": "dati",
-    "description": {
-      "it": "Esplora un database su macOS, esegui query e modifica righe da una griglia.",
-      "en": "Explore a database on macOS, run queries and edit rows in a grid."
-    },
-    "alternatives": [],
-    "license": "AGPL-3.0",
-    "license_url": "https://github.com/TableProApp/TablePro/blob/HEAD/LICENSE",
-    "website": "https://github.com/TableProApp/TablePro",
-    "releases": "https://github.com/TableProApp/TablePro/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-12",
-      "source": "https://github.com/TableProApp/TablePro"
-    },
-    "stars": {
-      "count": 6634,
-      "source": "https://github.com/TableProApp/TablePro/stargazers",
-      "date": "2026-12-12"
-    },
-    "release": {
-      "version": "v0.90.0",
-      "date": "2026-12-11",
-      "source": "https://github.com/TableProApp/TablePro/releases/tag/v0.90.0",
-      "packages": [
-        {
-          "platform": "macos",
-          "size_min": 69017922,
-          "size_max": 69017922
         }
       ]
     },

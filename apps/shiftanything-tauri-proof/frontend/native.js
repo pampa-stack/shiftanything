@@ -28,7 +28,9 @@
       ['https://discord.gg/Xrg2kksz2m','discord'],
       ['https://github.com/pampa-stack/shiftanything/releases','releases'],
     ]).get(link.href);
-    const appId = link.dataset?.catalogLink || link.closest('[data-app]')?.dataset?.app || link.closest('[data-app-content]')?.querySelector?.('[data-native-app]')?.dataset.nativeApp;
+    const detailAction = link.closest('[data-app-content]')?.querySelector('[data-native-app], [data-catalog-link]');
+    const appId = link.dataset.catalogLink || link.closest('[data-app]')?.dataset.app
+      || detailAction?.dataset.nativeApp || detailAction?.dataset.catalogLink;
     const open = social && link.closest('.footer-brand, .promptica-links, .launcher-update') ? invoke('open_social_link', {link:social})
       : appId ? invoke('open_catalog_link', {appId,target:link.getAttribute('href')}) : null;
     if (open) {
@@ -427,7 +429,7 @@
       controls.append(result); detail.append(controls);
     }
     if (detail) {
-      const appId = primary?.dataset.nativeApp;
+      const appId = primary?.dataset.nativeApp ?? detail.querySelector('[data-catalog-link]')?.dataset.catalogLink;
       const release = releasePresentation(snapshot, appId);
       if (release) {
         setText(detail.querySelector('.detail-facts > div:first-child > div:last-child'), release.version);

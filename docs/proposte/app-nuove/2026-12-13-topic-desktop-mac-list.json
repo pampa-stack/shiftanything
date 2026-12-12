@@ -98,13 +98,6 @@
   "bytes": 15477849
  },
  {
-  "id": "glazewm",
-  "url": "https://github.com/glzr-io/glazewm/releases/download/v3.10.1/glazewm-v3.10.1.dmg",
-  "asset": "glazewm-v3.10.1.dmg",
-  "sha256": "94842466267d86d9da1d549fa36d8bc39052ceae4d99bffe3b6fb270842af39b",
-  "bytes": 12250655
- },
- {
   "id": "heroicgameslauncher",
   "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-macOS-arm64.dmg",
   "asset": "Heroic-2.22.4-macOS-arm64.dmg",
@@ -203,13 +196,6 @@
   "bytes": 82815958
  },
  {
-  "id": "caprine",
-  "url": "https://github.com/sindresorhus/caprine/releases/download/v2.61.0/Caprine-2.61.0-arm64.dmg",
-  "asset": "Caprine-2.61.0-arm64.dmg",
-  "sha256": "44a2e53abeed1ecdb44d1c7c6128423fbe7fdb1e81a22288d5ad6fb10e2dfe38",
-  "bytes": 102932128
- },
- {
   "id": "final2x",
   "url": "https://github.com/EutropicAI/Final2x/releases/download/v4.1.0/Final2x-macos-arm64-dmg.dmg",
   "asset": "Final2x-macos-arm64-dmg.dmg",
@@ -236,13 +222,6 @@
   "asset": "Stretchly-1.22.1-arm64.dmg",
   "sha256": "ca307fe7f8d42776152bd6da39a3897061ece162cd83a2012923b827ef79f30b",
   "bytes": 185170493
- },
- {
-  "id": "tablepro",
-  "url": "https://github.com/TableProApp/TablePro/releases/download/v0.90.0/TablePro-0.90.0-arm64.dmg",
-  "asset": "TablePro-0.90.0-arm64.dmg",
-  "sha256": "b8d6079922e3ece6f57b1e8b78f8444101665be36635f6a3e5b137a8ad5ba29f",
-  "bytes": 69017922
  },
  {
   "id": "heidisql",

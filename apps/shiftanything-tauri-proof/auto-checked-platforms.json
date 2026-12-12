@@ -1,16 +1,6 @@
 {
   "linux": {
     "x64": {
-      "caprine": {
-        "asset": "Caprine-2.61.0.AppImage",
-        "date": "2026-12-12",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "1372b67a2de8fd9c9d3f0178557c3ac67add86f270d6b4c3073b06d38751980b",
-        "size": 112918994,
-        "source": "digest",
-        "tag": "v2.61.0"
-      },
       "conky": {
         "asset": "conky-x86_64-v1.27.2.AppImage",
         "date": "2026-12-12",
@@ -1545,16 +1535,6 @@
         "source": "digest",
         "tag": "v3.5.0"
       },
-      "autohotkey": {
-        "asset": "AutoHotkey_2.0.34_setup.exe",
-        "date": "2026-12-12",
-        "kind": "SetupExe",
-        "sample": false,
-        "sha256": "68f4de71e14841972faa9589fd1b9666eaf1d6922a80e9ee11e2c678728351a6",
-        "size": 3739648,
-        "source": "digest",
-        "tag": "v2.0.34"
-      },
       "backrest": {
         "asset": "BackrestSetup-x86_64.exe",
         "date": "2026-12-12",
@@ -1624,16 +1604,6 @@
         "size": 264527112,
         "source": "digest",
         "tag": "v9.20.0"
-      },
-      "caprine": {
-        "asset": "Caprine-Setup-2.61.0.exe",
-        "date": "2026-12-12",
-        "kind": "SetupExe",
-        "sample": false,
-        "sha256": "0ef4bb19f540d87356bd33d8d8d8341be279cf4b160a700b6b3d56148d73f8f5",
-        "size": 82253545,
-        "source": "digest",
-        "tag": "v2.61.0"
       },
       "cardinal": {
         "asset": "Cardinal-win64-26.02-installer.exe",
@@ -1995,16 +1965,6 @@
         "source": "digest",
         "tag": "v4.6.6"
       },
-      "glazewm": {
-        "asset": "glazewm-v3.10.1.exe",
-        "date": "2026-12-12",
-        "kind": "SetupExe",
-        "sample": true,
-        "sha256": "469f8675f5ad1353bda9cede7cbb0e320e1b9a1d5657da709b60a51d86e95020",
-        "size": 32976688,
-        "source": "digest",
-        "tag": "v3.10.1"
-      },
       "gnucash": {
         "asset": "gnucash-5.17.setup.exe",
         "date": "2026-12-12",
@@ -2174,16 +2134,6 @@
         "size": 112265216,
         "source": "digest",
         "tag": "v0.1.6343"
-      },
-      "mailspring": {
-        "asset": "MailspringSetup.exe",
-        "date": "2026-12-12",
-        "kind": "SetupExe",
-        "sample": false,
-        "sha256": "a1dfcbf573f05f705ce717d6b7911f2e5a7d6aac0f7dfc0c824f3d78f44c5827",
-        "size": 243827016,
-        "source": "digest",
-        "tag": "1.26.2"
       },
       "mandelbulber": {
         "asset": "Mandelbulber2-v2.35-Setup.exe",

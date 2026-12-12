@@ -1,11 +1,27 @@
 # Prova Linux della PR #544
 
-Verifica: 2026-12-12 07:27 UTC.
+Commit di prodotto `c452bf9c`, 2026-12-12 08:00–08:01 UTC. Build desktop del ramo: `~/lavori/cargo-slot cargo build -p artcraft-launcher`, riuscita dopo pulizia selettiva dei crate del progetto. Sessione Xvfb Linux e profilo temporaneo dentro il worktree; nessuna VM o sudo.
 
-Commit esaminato: `c452bf9c` (ramo `f/apri-esito-289`).
+Il server `mcp_catalogo.py` è stato avviato via client MCP stdio con `--automation-read-root`, `--automation-write-root` e `--bridge-root` nel profilo temporaneo. `get_inventory` ha indicato Pencil2D 0.7.2 compatibile e installabile. L'app ha una precedente verifica Linux nello standard Installa (`docs/verification/pro-371-linux-appimage-sixth/` riguarda Notepad Next; la verifica di Pencil2D è registrata nell'inventario del catalogo). La richiesta `request_action {"operation":"install","app_ids":["pencil2d"]}` ha restituito esattamente:
 
-La prova richiesta non è stata eseguita: nel workspace di questo commit non esiste un binario `<app>-cli`. Il launcher documenta invece `tools/mcp_catalogo.py` con trasporto MCP stdio e un bridge a file che richiede il launcher aperto (`docs/mcp.md`). Le richieste del bridge accettano solo identità approvate del catalogo, non il percorso di un eseguibile arbitrario (`crates/core/src/automation.rs`). Non è quindi possibile usare l'interfaccia richiesta per fornire il programma finto indicato nel mandato.
+```text
+queued; explicit UI approval required
+```
 
-Ricerca eseguita: `rg -n 'cli|automation|mcp' Cargo.toml apps/artcraft-launcher/Cargo.toml docs/mcp.md` e lettura di `crates/core/src/automation.rs`.
+Approvazione tramite il pulsante AccessKit `Approve` e conferma della destinazione con `Install`; `get_request_status` ha poi restituito:
 
-Non sono stati provati l'installazione di un'app Linux, Apri su quell'app, né l'esito di un programma che termina con codice 1. Non ci sono testi di esito osservati e nessuna cattura. Non si può dichiarare superata la prova dal vivo.
+```text
+state: approved; native operation requested (not completed)
+outcome: completed: Pencil2D installed: 0.7.2
+```
+
+La richiesta `request_action {"operation":"open","app_ids":["pencil2d"]}` ha restituito `queued; explicit UI approval required`. Dopo il pulsante AccessKit `Approve`, `get_request_status` ha restituito:
+
+```text
+state: approved; native operation requested (not completed)
+outcome: completed: Launch request accepted
+```
+
+Separatamente, `DISPLAY=:190 xwininfo -root -tree` ha rilevato la finestra `Pencil2D v0.7.2 — Pencil2D` (831×724) nel display virtuale. L'esito del ponte descrive l'accettazione della richiesta; l'osservazione della finestra è una verifica distinta. Non è stata fatta una cattura.
+
+Non sono stati provati aggiornamento, rimozione, altri sistemi operativi o il caso di un programma finto che termina con errore; quest'ultimo resta ai test esistenti, non eseguiti in questa prova. Nessun codice prodotto è stato modificato.

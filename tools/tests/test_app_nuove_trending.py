@@ -145,8 +145,11 @@ class TestHackerNews(unittest.TestCase):
             parti = urlsplit(url)
             if parti.hostname == "hn.algolia.com":
                 query = parse_qs(parti.query)
-                self.assertEqual(query["tags"], ["show_hn"])
                 self.assertEqual(query["restrictSearchableAttributes"], ["url"])
+                if query["tags"] == ["front_page"]:
+                    hits = [{"url": "https://github.com/Autore/App", "objectID": "4", "points": 21}]
+                    return json.dumps({"nbPages": 1, "hits": hits}), url
+                self.assertEqual(query["tags"], ["show_hn"])
                 self.assertIn("created_at_i>=", query["numericFilters"][0])
                 if query["page"] == ["0"]:
                     hits = [{"url": "https://github.com/Autore/App/releases", "objectID": "1", "points": 17},
@@ -164,11 +167,20 @@ class TestHackerNews(unittest.TestCase):
             self.assertFalse(errori)
             self.assertEqual([riga["repo"] for riga in righe], ["Autore/App", "Altro/Editor"])
             self.assertEqual(righe[0]["fonti"], ["https://news.ycombinator.com/item?id=1",
-                                                 "https://news.ycombinator.com/item?id=3"])
+                                                 "https://news.ycombinator.com/item?id=3",
+                                                 "https://news.ycombinator.com/item?id=4"])
             self.assertIn("https://news.ycombinator.com/front?day=2026-06-09", righe[1]["fonti"])
             richieste.clear()
             self.assertEqual(nuove.fonti_hacker_news(cache, OGGI, scarica), (righe, []))
             self.assertFalse(richieste)
+
+    def test_chiave_catalogo_include_il_nome_intero(self):
+        schede = [{"repo": "https://github.com/Autore/Programma",
+                   "releases": "https://github.com/Autore/altro/releases"}]
+        chiavi = nuove.repo_del_catalogo(schede)
+        self.assertIn(nuove.chiave_repo("autore/programma"), chiavi)
+        self.assertNotIn(nuove.chiave_repo("Autore/Programmabile"), chiavi)
+        self.assertIn(nuove.chiave_repo("autore/altro"), chiavi)
 
     def test_lettura_gh_unica_e_ammissione_release_senza_file(self):
         repo = "Autore/Programma"

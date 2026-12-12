@@ -35,6 +35,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -47,6 +48,7 @@ import standard_installabile as standard
 
 ROOT = Path(__file__).resolve().parents[1]
 CARDS = ROOT / "crates" / "core" / "curated.json"
+AI_CARDS = CARDS.with_name("ai.json")
 USCITA = ROOT / "docs" / "proposte" / "app-nuove"
 USER_AGENT = "ShiftAnything-app-nuove/1.0 (+https://github.com/pampa-stack/shiftanything)"
 MAX_PAGINA = 6 * 1024 * 1024
@@ -119,9 +121,15 @@ def cache_json(path, leggi):
         return json.loads(path.read_text(encoding="utf-8"))
     path.parent.mkdir(parents=True, exist_ok=True)
     dati = leggi()
-    temp = path.with_suffix(".tmp")
-    temp.write_text(json.dumps(dati, ensure_ascii=False) + "\n", encoding="utf-8")
-    temp.replace(path)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as file:
+        temp = Path(file.name)
+        try:
+            json.dump(dati, file, ensure_ascii=False)
+            file.write("\n")
+            file.close()
+            temp.replace(path)
+        finally:
+            temp.unlink(missing_ok=True)
     return dati
 
 
@@ -149,13 +157,13 @@ def fonti_hacker_news(cache, oggi, scarica_pagina=scarica):
                 voce["fonti"].append(fonte)
             voce["punti"] = max(voce["punti"], punti)
 
-    def algolia(da, fino, pagina):
+    def algolia(da, fino, pagina, tag="show_hn"):
         filtri = ",".join(
             f"created_at_i{operatore}{int(datetime.combine(giorno, datetime.min.time(), timezone.utc).timestamp())}"
             for giorno, operatore in ((da, ">="), (fino, "<"))
         )
         url = "https://hn.algolia.com/api/v1/search?" + urlencode({
-            "tags": "show_hn", "query": "github.com", "restrictSearchableAttributes": "url",
+            "tags": tag, "query": "github.com", "restrictSearchableAttributes": "url",
             "numericFilters": filtri, "hitsPerPage": 100, "page": pagina,
         })
         dati = json.loads(scarica_pagina(url)[0])
@@ -182,8 +190,16 @@ def fonti_hacker_news(cache, oggi, scarica_pagina=scarica):
             errori.append(f"Show HN {da}: {type(errore).__name__}")
         da = fino
 
+    try:
+        attuale = cache_json(cache / "prima-pagina-attuale" / f"{oggi}.json",
+                            lambda: algolia(inizio, oggi + timedelta(days=1), 0, "front_page"))
+        for url, id_storia, punti in attuale["hits"]:
+            aggiungi(url, f"https://news.ycombinator.com/item?id={id_storia}", punti)
+    except (OSError, ValueError, KeyError) as errore:
+        errori.append(f"Prima pagina Algolia {oggi}: {type(errore).__name__}")
+
     giorno = inizio
-    while giorno <= oggi:
+    while giorno < oggi:
         url = f"https://news.ycombinator.com/front?day={giorno}"
         try:
             def link_prima_pagina():
@@ -204,9 +220,9 @@ def fonti_hacker_news(cache, oggi, scarica_pagina=scarica):
 def github_hn(repos):
     """Una lettura GraphQL per repository, con metadati e asset della stessa release."""
     campi = """
-        name nameWithOwner stargazerCount isArchived description
+        name nameWithOwner stargazerCount isArchived
         licenseInfo { spdxId }
-        defaultBranchRef { name target { oid } }
+        defaultBranchRef { target { oid } }
         object(expression: "HEAD:") { ... on Tree { entries { name type } } }
         latestRelease {
             tagName name isDraft isPrerelease publishedAt url
@@ -259,6 +275,7 @@ def release_hn(dato):
     return {
         "tag_name": dato["tagName"], "name": dato["name"], "draft": dato["isDraft"],
         "prerelease": dato["isPrerelease"], "published_at": dato["publishedAt"], "html_url": dato["url"],
+        "assets_incomplete": dato["releaseAssets"]["pageInfo"]["hasNextPage"],
         "assets": [{"name": asset["name"], "size": asset["size"], "digest": asset["digest"],
                     "browser_download_url": asset["downloadUrl"]} for asset in dato["releaseAssets"]["nodes"]]
         if not dato["releaseAssets"]["pageInfo"]["hasNextPage"] else [],
@@ -351,8 +368,12 @@ def giro_hacker_news(cards, cache, oggi, scarica_pagina=scarica, leggi=github_hn
             scarti[motivo] += 1
             continue
         repo = dato["nameWithOwner"]
-        if repo.lower() in noti:
+        chiave = repo.lower()
+        if chiave in noti:
             scarti["già nel catalogo"] += 1
+            continue
+        if chiave in gia_valutati and not gia_valutati[chiave]["proposta"]:
+            scarti["già scartati"] += 1
             continue
         try:
             licenza = licenza_hn(dato, cache, scarica_pagina)
@@ -367,6 +388,9 @@ def giro_hacker_news(cards, cache, oggi, scarica_pagina=scarica, leggi=github_hn
         scheda = {"id": id_libero(nome, usati), "name": nome, "repo": f"https://github.com/{repo}"}
         sistemi, motivi = {}, {}
         for sistema in standard.SYSTEMS:
+            if release["assets_incomplete"]:
+                motivi[sistema] = "lista dei pacchetti incompleta nella risposta GitHub"
+                continue
             esito = standard.evaluate(scheda, dato["stargazerCount"], release, sistema, oggi)
             if esito["passes"]:
                 sistemi[sistema] = {k: esito[k] for k in ("asset", "tag", "sha256", "url", "release_date", "bytes")}
@@ -432,8 +456,9 @@ def leggi_release(repo, scarica_pagina):
 
 
 def chiave_repo(url_o_repo):
-    trovato = standard.GITHUB_REPO.match(url_o_repo.rstrip("/") if url_o_repo.startswith("http") else f"https://github.com/{url_o_repo}")
-    return trovato.group(1).lower() if trovato else url_o_repo.lower()
+    url = url_o_repo if url_o_repo.startswith("http") else f"https://github.com/{url_o_repo}"
+    repo = repo_hn(url)
+    return (repo or url_o_repo).lower()
 
 
 def repo_del_catalogo(schede):
@@ -581,6 +606,7 @@ def main(argv=None):
             parser.error("--hacker-news richiede la revisione delle proposte prima di aprire una PR")
         try:
             cards = json.loads(CARDS.read_text(encoding="utf-8"))
+            cards.extend(json.loads(AI_CARDS.read_text(encoding="utf-8"))["entries"])
             proposte, rapporto = giro_hacker_news(cards, argomenti.cache, oggi)
             uscita = argomenti.out or argomenti.cache / "proposte"
             uscita.mkdir(parents=True, exist_ok=True)

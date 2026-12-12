@@ -77,7 +77,8 @@ def deb(membri: dict, tar_nome="data.tar.gz", dati_tar=None) -> bytes:
 class TestPercorsiPersonali(unittest.TestCase):
     def test_binari_url_non_sono_percorsi_windows(self):
         for testo in ("https://ruffle.rs/", "https://docs.rs/rustls/latest/",
-                      "https://raw.githubusercontent.com/x/y/main/src/cli.rs", "file:///x/src/main.rs"):
+                      "https://raw.githubusercontent.com/x/y/main/src/cli.rs", "file:///x/src/main.rs",
+                      "contributorshttps://vikunja.io/a/src/main.rs"):
             with self.subTest(testo=testo):
                 self.assertEqual(cp.cerca_binario_testo(testo, []), [])
 

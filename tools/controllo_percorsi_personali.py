@@ -191,7 +191,9 @@ def _schema_di_un_indirizzo(testo: str, inizio: int) -> bool:
     i = inizio
     while i > 0 and testo[i - 1].isascii() and testo[i - 1].isalpha():
         i -= 1
-    return testo[i:inizio + 1].casefold() in SCHEMI_INDIRIZZO
+    # Nei binari lo schema è spesso attaccato alla stringa prima (`contributorshttps://vikunja.io/`): conta come finisce la parola.
+    parola = testo[i:inizio + 1].casefold()
+    return any(parola.endswith(schema) for schema in SCHEMI_INDIRIZZO)
 
 
 def _percorso_gia_rimappato(testo: str, inizio: int) -> bool:

@@ -4,6 +4,74 @@
     {
       "category": "sviluppo",
       "description": {
+        "en": "Organize coding agents into separate terminals and worktrees on a visual workspace.",
+        "it": "Organizza agenti di sviluppo in terminali e worktree separati su un'area di lavoro visuale."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "cate",
+      "level": "avanz",
+      "license": "MIT",
+      "license_url": "https://github.com/0-AI-UG/cate/blob/main/LICENSE",
+      "name": "Cate",
+      "proposta": {
+        "installa": [
+          "linux/x64",
+          "windows/x64"
+        ],
+        "sistemi": {
+          "linux/x64": {
+            "asset": "Cate-2.1.3.AppImage",
+            "bytes": 406297642,
+            "sha256": "30662b3db43832c855646ce1aa171a73fc50991566b1ae936f03633b9990565d",
+            "tag": "v2.1.3",
+            "url": "https://github.com/0-AI-UG/cate/releases/download/v2.1.3/Cate-2.1.3.AppImage"
+          },
+          "macos/arm64": {
+            "asset": "Cate-2.1.3-arm64.dmg",
+            "bytes": 447534240,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "043e5ce24b77fcfa5eefe8995a58f5b6c118c08c0d691076acf6f1c043c1b06b",
+            "tag": "v2.1.3",
+            "url": "https://github.com/0-AI-UG/cate/releases/download/v2.1.3/Cate-2.1.3-arm64.dmg"
+          },
+          "windows/x64": {
+            "asset": "Cate-Setup-2.1.3.exe",
+            "bytes": 364894005,
+            "sha256": "17ac35f2d5e4caf1a866205fe343117e5a8b241c4cfa95631ad8f80964af23bb",
+            "tag": "v2.1.3",
+            "url": "https://github.com/0-AI-UG/cate/releases/download/v2.1.3/Cate-Setup-2.1.3.exe"
+          }
+        },
+        "solo_repo": false
+      },
+      "release": {
+        "date": "2026-11-28",
+        "packages": [
+          {
+            "platform": "linux",
+            "size_max": 406297642,
+            "size_min": 406297642
+          },
+          {
+            "platform": "macos",
+            "size_max": 447534240,
+            "size_min": 447534240
+          },
+          {
+            "platform": "windows",
+            "size_max": 364894005,
+            "size_min": 364894005
+          }
+        ],
+        "source": "https://github.com/0-AI-UG/cate/releases/tag/v2.1.3",
+        "version": "v2.1.3"
+      },
+      "repo": "https://github.com/0-AI-UG/cate",
+      "stars": 2279
+    },
+    {
+      "category": "sviluppo",
+      "description": {
         "en": "Organize multiple coding agents and follow their work from a shared interface.",
         "it": "Organizza più agenti di sviluppo e ne segue le attività da un'interfaccia comune."
       },
@@ -115,42 +183,6 @@
       },
       "repo": "https://github.com/alin23/Lunar",
       "stars": 5748
-    },
-    {
-      "category": "comm",
-      "description": {
-        "en": "Bring people and local coding agents into rooms with channels and direct messages.",
-        "it": "Riunisce persone e agenti di sviluppo locali in stanze con canali e messaggi diretti."
-      },
-      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "alook",
-      "level": "avanz",
-      "license": "Apache-2.0",
-      "license_url": "https://github.com/alookai/alook/blob/main/LICENSE",
-      "name": "Alook",
-      "proposta": {
-        "installa": [],
-        "sistemi": {
-          "linux/x64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
-          },
-          "macos/arm64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
-          },
-          "windows/x64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
-          }
-        },
-        "solo_repo": true
-      },
-      "release": {
-        "date": "2026-12-12",
-        "packages": [],
-        "source": "https://github.com/alookai/alook/releases/tag/v0.1.93",
-        "version": "v0.1.93"
-      },
-      "repo": "https://github.com/alookai/alook",
-      "stars": 1645
     },
     {
       "category": "agenti",
@@ -278,19 +310,21 @@
       "stars": 3522
     },
     {
-      "category": "sviluppo",
+      "category": "sistema",
       "description": {
-        "en": "Create, run and debug Java projects in an integrated development environment.",
-        "it": "Crea, esegue e analizza progetti Java in un ambiente di sviluppo integrato."
+        "en": "Automate repeated Windows tasks with configurable shortcuts and scripts.",
+        "it": "Automatizza operazioni ripetitive su Windows con scorciatoie e script configurabili."
       },
-      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "netbeans",
+      "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md",
+      "id": "autohotkey",
       "level": "avanz",
-      "license": "Apache-2.0",
-      "license_url": "https://github.com/apache/netbeans/blob/master/LICENSE",
-      "name": "Apache NetBeans",
+      "license": "GPL-2.0",
+      "license_url": "https://github.com/AutoHotkey/AutoHotkey/blob/alpha/license.txt",
+      "name": "AutoHotkey",
       "proposta": {
-        "installa": [],
+        "installa": [
+          "windows/x64"
+        ],
         "sistemi": {
           "linux/x64": {
             "motivo": "nessun pacchetto per questo sistema e chip"
@@ -299,19 +333,29 @@
             "motivo": "nessun pacchetto per questo sistema e chip"
           },
           "windows/x64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
+            "asset": "AutoHotkey_2.0.34_setup.exe",
+            "bytes": 3739648,
+            "sha256": "68f4de71e14841972faa9589fd1b9666eaf1d6922a80e9ee11e2c678728351a6",
+            "tag": "v2.0.34",
+            "url": "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.34/AutoHotkey_2.0.34_setup.exe"
           }
         },
-        "solo_repo": true
+        "solo_repo": false
       },
       "release": {
-        "date": "2026-11-12",
-        "packages": [],
-        "source": "https://github.com/apache/netbeans/releases/tag/32",
-        "version": "32"
+        "date": "2026-12-11",
+        "packages": [
+          {
+            "platform": "windows",
+            "size_max": 3739648,
+            "size_min": 3739648
+          }
+        ],
+        "source": "https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.34",
+        "version": "v2.0.34"
       },
-      "repo": "https://github.com/apache/netbeans",
-      "stars": 3168
+      "repo": "https://github.com/AutoHotkey/AutoHotkey",
+      "stars": 13627
     },
     {
       "category": "sviluppo",
@@ -410,42 +454,6 @@
     {
       "category": "sviluppo",
       "description": {
-        "en": "Join the Bitcoin network with a full node that downloads and validates blocks.",
-        "it": "Partecipa alla rete Bitcoin con un nodo completo che scarica e verifica i blocchi."
-      },
-      "fonte": "https://github.com/trending?since=weekly",
-      "id": "bitcoin",
-      "level": "avanz",
-      "license": "MIT",
-      "license_url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
-      "name": "Bitcoin Core",
-      "proposta": {
-        "installa": [],
-        "sistemi": {
-          "linux/x64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
-          },
-          "macos/arm64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
-          },
-          "windows/x64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
-          }
-        },
-        "solo_repo": true
-      },
-      "release": {
-        "date": "2026-10-28",
-        "packages": [],
-        "source": "https://github.com/bitcoin/bitcoin/releases/tag/v32.1",
-        "version": "v32.1"
-      },
-      "repo": "https://github.com/bitcoin/bitcoin",
-      "stars": 92388
-    },
-    {
-      "category": "sviluppo",
-      "description": {
         "en": "Inspect accessibility and interact with interfaces in the iOS simulator.",
         "it": "Ispeziona l'accessibilità e interagisce con interfacce che girano nel simulatore iOS."
       },
@@ -525,6 +533,110 @@
       },
       "repo": "https://github.com/canonical/multipass",
       "stars": 9461
+    },
+    {
+      "category": "agenti",
+      "description": {
+        "en": "Chat with language models and keep conversations in a desktop interface.",
+        "it": "Conversa con modelli linguistici e conserva le chat in un'interfaccia desktop."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "chatbox",
+      "level": "base",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/chatboxai/chatbox/blob/main/LICENSE",
+      "name": "Chatbox",
+      "proposta": {
+        "installa": [],
+        "sistemi": {
+          "linux/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          },
+          "macos/arm64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          },
+          "windows/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          }
+        },
+        "solo_repo": true
+      },
+      "release": {
+        "date": "2026-12-11",
+        "packages": [],
+        "source": "https://github.com/chatboxai/chatbox/releases/tag/v1.25.0",
+        "version": "v1.25.0"
+      },
+      "repo": "https://github.com/chatboxai/chatbox",
+      "stars": 42727
+    },
+    {
+      "category": "agenti",
+      "description": {
+        "en": "Keep conversations with models from multiple providers in one desktop app.",
+        "it": "Riunisce conversazioni con modelli di più fornitori in un'app desktop."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "cherry-studio",
+      "level": "avanz",
+      "license": "AGPL-3.0",
+      "license_url": "https://github.com/CherryHQ/cherry-studio/blob/main/LICENSE",
+      "name": "Cherry Studio",
+      "proposta": {
+        "installa": [
+          "linux/x64",
+          "windows/x64"
+        ],
+        "sistemi": {
+          "linux/x64": {
+            "asset": "Cherry-Studio-2.2.8-linux-x64.AppImage",
+            "bytes": 354930143,
+            "sha256": "d7763a11cf545be8246c747a5990416b233bde05679002c2e308621adcd4356a",
+            "tag": "v2.2.8",
+            "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-linux-x64.AppImage"
+          },
+          "macos/arm64": {
+            "asset": "Cherry-Studio-2.2.8-mac-arm64.dmg",
+            "bytes": 335587076,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "8f81a7be3f9d8ad1f5d9154199c43b3d54807fa7c6b93dd2bba2a12190f9bd2b",
+            "tag": "v2.2.8",
+            "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-mac-arm64.dmg"
+          },
+          "windows/x64": {
+            "asset": "Cherry-Studio-2.2.8-win-x64-setup.exe",
+            "bytes": 350293352,
+            "sha256": "cfcf4aa42be737c008c929c80da0ee272e42af1279d2b98dba71e3381b136303",
+            "tag": "v2.2.8",
+            "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-win-x64-setup.exe"
+          }
+        },
+        "solo_repo": false
+      },
+      "release": {
+        "date": "2026-12-10",
+        "packages": [
+          {
+            "platform": "linux",
+            "size_max": 354930143,
+            "size_min": 354930143
+          },
+          {
+            "platform": "macos",
+            "size_max": 335587076,
+            "size_min": 335587076
+          },
+          {
+            "platform": "windows",
+            "size_max": 350293352,
+            "size_min": 350293352
+          }
+        ],
+        "source": "https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.8",
+        "version": "v2.2.8"
+      },
+      "repo": "https://github.com/CherryHQ/cherry-studio",
+      "stars": 54370
     },
     {
       "category": "design",
@@ -708,6 +820,32 @@
       },
       "repo": "https://github.com/codexu/note-gen",
       "stars": 13119
+    },
+    {
+      "category": "ufficio",
+      "description": {
+        "en": "Read and organize Cooklang recipes, including ingredients and shopping lists.",
+        "it": "Legge e organizza ricette in formato Cooklang, con ingredienti e liste della spesa."
+      },
+      "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md",
+      "id": "cookcli",
+      "level": "avanz",
+      "license": "MIT",
+      "license_url": "https://github.com/cooklang/cookcli/blob/main/LICENSE",
+      "name": "CookCLI",
+      "proposta": {
+        "installa": [],
+        "sistemi": {},
+        "solo_repo": true
+      },
+      "release": {
+        "date": "2026-12-01",
+        "packages": [],
+        "source": "https://github.com/cooklang/cookcli/releases/tag/v0.42.0",
+        "version": "v0.42.0"
+      },
+      "repo": "https://github.com/cooklang/CookCLI",
+      "stars": 1469
     },
     {
       "category": "agenti",
@@ -1022,42 +1160,6 @@
       "stars": 124332
     },
     {
-      "category": "ufficio",
-      "description": {
-        "en": "Organize long-form fiction projects on your computer and connect a model to assist with writing.",
-        "it": "Organizza progetti di narrativa lunga sul computer e collega un modello per assistere la scrittura."
-      },
-      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "pagekin",
-      "level": "base",
-      "license": "GPL-3.0",
-      "license_url": "https://github.com/EthanYoQ/Pagekin/blob/master/LICENSE",
-      "name": "Pagekin",
-      "proposta": {
-        "installa": [],
-        "sistemi": {
-          "linux/x64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
-          },
-          "macos/arm64": {
-            "motivo": "solo pacchetti di un altro componente"
-          },
-          "windows/x64": {
-            "motivo": "solo pacchetti di un altro componente"
-          }
-        },
-        "solo_repo": true
-      },
-      "release": {
-        "date": "2026-12-12",
-        "packages": [],
-        "source": "https://github.com/EthanYoQ/Pagekin/releases/tag/v1.5.6",
-        "version": "v1.5.6"
-      },
-      "repo": "https://github.com/EthanYoQ/Pagekin",
-      "stars": 3265
-    },
-    {
       "category": "sviluppo",
       "description": {
         "en": "Organize local shells and remote connections in a configurable terminal.",
@@ -1329,6 +1431,168 @@
       "stars": 3929
     },
     {
+      "category": "comm",
+      "description": {
+        "en": "Group messaging and collaboration services into tabs in a desktop app.",
+        "it": "Raggruppa servizi di messaggistica e collaborazione in schede di un'app desktop."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "ferdium-app",
+      "level": "base",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/ferdium/ferdium-app/blob/develop/LICENSE.md",
+      "name": "Ferdium",
+      "proposta": {
+        "installa": [
+          "linux/x64",
+          "windows/x64"
+        ],
+        "sistemi": {
+          "linux/x64": {
+            "asset": "Ferdium-linux-Portable-7.2.3-x86_64.AppImage",
+            "bytes": 173196736,
+            "sha256": "84775fd48a66ecf36457bec63ed7146f34314fe795075f75b9682e81109ee97b",
+            "tag": "v7.2.3",
+            "url": "https://github.com/ferdium/ferdium-app/releases/download/v7.2.3/Ferdium-linux-Portable-7.2.3-x86_64.AppImage"
+          },
+          "macos/arm64": {
+            "asset": "Ferdium-mac-7.2.3-arm64.dmg",
+            "bytes": 167567454,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "478842403c103837b3ba3bae4b9b86df1fb4f8f1da41dc642440ac1fdd51b5b0",
+            "tag": "v7.2.3",
+            "url": "https://github.com/ferdium/ferdium-app/releases/download/v7.2.3/Ferdium-mac-7.2.3-arm64.dmg"
+          },
+          "windows/x64": {
+            "asset": "Ferdium-win-Portable-7.2.3-x64.exe",
+            "bytes": 135311297,
+            "sha256": "973ddb9d3c9d55a430e01760db7bcaede6d4a5240056443bafc0429685067b24",
+            "tag": "v7.2.3",
+            "url": "https://github.com/ferdium/ferdium-app/releases/download/v7.2.3/Ferdium-win-Portable-7.2.3-x64.exe"
+          }
+        },
+        "solo_repo": false
+      },
+      "release": {
+        "date": "2026-09-07",
+        "packages": [
+          {
+            "platform": "linux",
+            "size_max": 173196736,
+            "size_min": 173196736
+          },
+          {
+            "platform": "macos",
+            "size_max": 167567454,
+            "size_min": 167567454
+          },
+          {
+            "platform": "windows",
+            "size_max": 135311297,
+            "size_min": 135311297
+          }
+        ],
+        "source": "https://github.com/ferdium/ferdium-app/releases/tag/v7.2.3",
+        "version": "v7.2.3"
+      },
+      "repo": "https://github.com/ferdium/ferdium-app",
+      "stars": 4856
+    },
+    {
+      "category": "sistema",
+      "description": {
+        "en": "Manage files on Windows with tabs, previews and split views.",
+        "it": "Gestisce file su Windows con schede, anteprime e viste affiancate."
+      },
+      "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md",
+      "id": "files",
+      "level": "base",
+      "license": "MIT",
+      "license_url": "https://github.com/files-community/Files/blob/main/LICENSE-MIT",
+      "name": "Files",
+      "proposta": {
+        "installa": [],
+        "sistemi": {
+          "linux/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          },
+          "macos/arm64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          },
+          "windows/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          }
+        },
+        "solo_repo": true
+      },
+      "release": {
+        "date": "2026-12-06",
+        "packages": [],
+        "source": "https://github.com/files-community/Files/releases/tag/v4.4",
+        "version": "v4.4"
+      },
+      "repo": "https://github.com/files-community/Files",
+      "stars": 47213
+    },
+    {
+      "category": "comm",
+      "description": {
+        "en": "Combine email accounts in a desktop client with search and thread management.",
+        "it": "Riunisce più account di posta in un client desktop con ricerca e gestione dei thread."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "mailspring",
+      "level": "base",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/Foundry376/Mailspring/blob/master/LICENSE.md",
+      "name": "Mailspring",
+      "proposta": {
+        "installa": [
+          "windows/x64"
+        ],
+        "sistemi": {
+          "linux/x64": {
+            "asset": "mailspring-1.26.2-amd64.deb",
+            "bytes": 145616706,
+            "nota": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+            "sha256": "70ed33b703b900fc5790a57a10204c02e67979a6eb74f4bc422fcaa9252c5e2c",
+            "tag": "1.26.2",
+            "url": "https://github.com/Foundry376/Mailspring/releases/download/1.26.2/mailspring-1.26.2-amd64.deb"
+          },
+          "macos/arm64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          },
+          "windows/x64": {
+            "asset": "MailspringSetup.exe",
+            "bytes": 243827016,
+            "sha256": "a1dfcbf573f05f705ce717d6b7911f2e5a7d6aac0f7dfc0c824f3d78f44c5827",
+            "tag": "1.26.2",
+            "url": "https://github.com/Foundry376/Mailspring/releases/download/1.26.2/MailspringSetup.exe"
+          }
+        },
+        "solo_repo": false
+      },
+      "release": {
+        "date": "2026-10-22",
+        "packages": [
+          {
+            "platform": "linux",
+            "size_max": 145616706,
+            "size_min": 145616706
+          },
+          {
+            "platform": "windows",
+            "size_max": 243827016,
+            "size_min": 243827016
+          }
+        ],
+        "source": "https://github.com/Foundry376/Mailspring/releases/tag/1.26.2",
+        "version": "1.26.2"
+      },
+      "repo": "https://github.com/Foundry376/Mailspring",
+      "stars": 18084
+    },
+    {
       "category": "sistema",
       "description": {
         "en": "Configure Wine environments to run Windows games and other software on macOS.",
@@ -1376,76 +1640,177 @@
       "stars": 1241
     },
     {
-      "category": "sviluppo",
+      "category": "sic",
       "description": {
-        "en": "Explore the Git graph on Mac and edit history through visual controls.",
-        "it": "Esplora il grafo Git su Mac e interviene sulla cronologia con comandi visuali."
+        "en": "Store passwords and other private data in a vault with optional encrypted sync.",
+        "it": "Conserva password e altri dati riservati in una cassaforte con sincronizzazione cifrata facoltativa."
       },
       "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "gitup",
+      "id": "rowel",
       "level": "avanz",
       "license": "GPL-3.0",
-      "license_url": "https://github.com/git-up/GitUp/blob/master/LICENSE",
-      "name": "GitUp",
+      "license_url": "https://github.com/fwdai/rowel/blob/main/LICENSE",
+      "name": "Rowel",
       "proposta": {
-        "installa": [],
+        "installa": [
+          "linux/x64",
+          "windows/x64"
+        ],
         "sistemi": {
           "linux/x64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
+            "asset": "Rowel_amd64.AppImage",
+            "bytes": 108022264,
+            "sha256": "ddcb8b8f595a9d179208e8c9afbb7cd560adbae0946003c309b02cccaeab9f4a",
+            "tag": "v1.2.3",
+            "url": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_amd64.AppImage"
           },
           "macos/arm64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
+            "asset": "Rowel_universal.dmg",
+            "bytes": 49727612,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "73aa7c7d0146d20a67e5f8dee0fb671e491b4bb9bc862424e432fe26efb316ce",
+            "tag": "v1.2.3",
+            "url": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_universal.dmg"
           },
           "windows/x64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
+            "asset": "Rowel_x64-setup.exe",
+            "bytes": 16004365,
+            "sha256": "25cc0ddb7e38f5562ee189dbac89707723afb00beb98459f6a06430a78141604",
+            "tag": "v1.2.3",
+            "url": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_x64-setup.exe"
           }
         },
-        "solo_repo": true
-      },
-      "release": {
-        "date": "2026-12-07",
-        "packages": [],
-        "source": "https://github.com/git-up/GitUp/releases/tag/v1.6.0",
-        "version": "v1.6.0"
-      },
-      "repo": "https://github.com/git-up/GitUp",
-      "stars": 12195
-    },
-    {
-      "category": "note",
-      "description": {
-        "en": "Organize and search notes stored as text files with Markdown formatting.",
-        "it": "Ordina e ricerca note salvate come file di testo, con formattazione Markdown."
-      },
-      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "fsnotes",
-      "level": "base",
-      "license": "MIT",
-      "license_url": "https://github.com/glushchenko/fsnotes/blob/master/LICENSE",
-      "name": "FSNotes",
-      "proposta": {
-        "installa": [],
-        "sistemi": {
-          "linux/x64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
-          },
-          "macos/arm64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
-          },
-          "windows/x64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
-          }
-        },
-        "solo_repo": true
+        "solo_repo": false
       },
       "release": {
         "date": "2026-12-06",
-        "packages": [],
-        "source": "https://github.com/glushchenko/fsnotes/releases/tag/v7.6.4",
-        "version": "v7.6.4"
+        "packages": [
+          {
+            "platform": "linux",
+            "size_max": 108022264,
+            "size_min": 108022264
+          },
+          {
+            "platform": "macos",
+            "size_max": 49727612,
+            "size_min": 49727612
+          },
+          {
+            "platform": "windows",
+            "size_max": 16004365,
+            "size_min": 16004365
+          }
+        ],
+        "source": "https://github.com/fwdai/rowel/releases/tag/v1.2.3",
+        "version": "v1.2.3"
       },
-      "repo": "https://github.com/glushchenko/fsnotes",
-      "stars": 7636
+      "repo": "https://github.com/fwdai/rowel",
+      "stars": 1095
+    },
+    {
+      "category": "sistema",
+      "description": {
+        "en": "Configure compatibility environments for running Windows games on macOS.",
+        "it": "Configura ambienti di compatibilità per avviare giochi Windows su macOS."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "highball",
+      "level": "avanz",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/gauthierpiarrette/highball/blob/main/LICENSE",
+      "name": "Highball",
+      "proposta": {
+        "installa": [],
+        "sistemi": {
+          "linux/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          },
+          "macos/arm64": {
+            "asset": "Highball.dmg",
+            "bytes": 11602344,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "2d3e1689d54f73743039df7afdfc7110983db9e23556e05709f409db84303247",
+            "tag": "v0.10.31",
+            "url": "https://github.com/gauthierpiarrette/highball/releases/download/v0.10.31/Highball.dmg"
+          },
+          "windows/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          }
+        },
+        "solo_repo": true
+      },
+      "release": {
+        "date": "2026-12-11",
+        "packages": [
+          {
+            "platform": "macos",
+            "size_max": 11602344,
+            "size_min": 11602344
+          }
+        ],
+        "source": "https://github.com/gauthierpiarrette/highball/releases/tag/v0.10.31",
+        "version": "v0.10.31"
+      },
+      "repo": "https://github.com/gauthierpiarrette/highball",
+      "stars": 2466
+    },
+    {
+      "category": "sistema",
+      "description": {
+        "en": "Arrange Windows windows in tiles and move them with keyboard controls.",
+        "it": "Dispone le finestre di Windows a riquadri e permette di spostarle con la tastiera."
+      },
+      "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md",
+      "id": "glazewm",
+      "level": "avanz",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/glzr-io/glazewm/blob/main/LICENSE.md",
+      "name": "GlazeWM",
+      "proposta": {
+        "installa": [
+          "windows/x64"
+        ],
+        "sistemi": {
+          "linux/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          },
+          "macos/arm64": {
+            "asset": "glazewm-v3.10.1.dmg",
+            "bytes": 12250655,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "94842466267d86d9da1d549fa36d8bc39052ceae4d99bffe3b6fb270842af39b",
+            "tag": "v3.10.1",
+            "url": "https://github.com/glzr-io/glazewm/releases/download/v3.10.1/glazewm-v3.10.1.dmg"
+          },
+          "windows/x64": {
+            "asset": "glazewm-v3.10.1.exe",
+            "bytes": 32976688,
+            "sha256": "469f8675f5ad1353bda9cede7cbb0e320e1b9a1d5657da709b60a51d86e95020",
+            "tag": "v3.10.1",
+            "url": "https://github.com/glzr-io/glazewm/releases/download/v3.10.1/glazewm-v3.10.1.exe"
+          }
+        },
+        "solo_repo": false
+      },
+      "release": {
+        "date": "2026-03-21",
+        "packages": [
+          {
+            "platform": "macos",
+            "size_max": 12250655,
+            "size_min": 12250655
+          },
+          {
+            "platform": "windows",
+            "size_max": 32976688,
+            "size_min": 32976688
+          }
+        ],
+        "source": "https://github.com/glzr-io/glazewm/releases/tag/v3.10.1",
+        "version": "v3.10.1"
+      },
+      "repo": "https://github.com/glzr-io/glazewm",
+      "stars": 13110
     },
     {
       "category": "sviluppo",
@@ -1500,56 +1865,61 @@
       "stars": 50567
     },
     {
-      "category": "sviluppo",
+      "category": "rete",
       "description": {
-        "en": "Send API requests and organize repeatable checks in shareable collections.",
-        "it": "Invia richieste a un'API e organizza prove ripetibili in raccolte condivisibili."
+        "en": "Browse remote files and transfer data through SFTP, WebDAV or storage services.",
+        "it": "Sfoglia file remoti e trasferisce dati via SFTP, WebDAV o servizi di archiviazione."
       },
-      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "hoppscotch",
-      "level": "avanz",
-      "license": "MIT",
-      "license_url": "https://github.com/hoppscotch/hoppscotch/blob/main/LICENSE",
-      "name": "Hoppscotch",
+      "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md",
+      "id": "cyberduck",
+      "level": "base",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/iterate-ch/cyberduck/blob/master/LICENSE.txt",
+      "name": "Cyberduck",
       "proposta": {
         "installa": [],
-        "sistemi": {},
+        "sistemi": {
+          "linux/x64": {
+            "motivo": "solo pacchetti di un altro componente"
+          },
+          "macos/arm64": {
+            "asset": "Cyberduck-9.6.0.46406.pkg",
+            "bytes": 180585682,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "1b1f10499abd4ac74f1699898acdab677c63b450baeb376856cfee26174937a9",
+            "tag": "release-9-6-0",
+            "url": "https://github.com/iterate-ch/cyberduck/releases/download/release-9-6-0/Cyberduck-9.6.0.46406.pkg"
+          },
+          "windows/x64": {
+            "asset": "Cyberduck-Installer-9.6.0.46406.msi",
+            "bytes": 89780224,
+            "nota": "ALLUSERS=1: installazione per macchina",
+            "sha256": "a59c54fb56957c2451222b0f6ba5584ba159a4c2c75cfe89633856a64ba15aac",
+            "tag": "release-9-6-0",
+            "url": "https://github.com/iterate-ch/cyberduck/releases/download/release-9-6-0/Cyberduck-Installer-9.6.0.46406.msi"
+          }
+        },
         "solo_repo": true
       },
       "release": {
-        "date": "2026-11-30",
-        "packages": [],
-        "source": "https://github.com/hoppscotch/hoppscotch/releases/tag/2026.11.1",
-        "version": "2026.11.1"
+        "date": "2026-11-05",
+        "packages": [
+          {
+            "platform": "macos",
+            "size_max": 180585682,
+            "size_min": 180585682
+          },
+          {
+            "platform": "windows",
+            "size_max": 89780224,
+            "size_min": 89780224
+          }
+        ],
+        "source": "https://github.com/iterate-ch/cyberduck/releases/tag/release-9-6-0",
+        "version": "release-9-6-0"
       },
-      "repo": "https://github.com/hoppscotch/hoppscotch",
-      "stars": 81105
-    },
-    {
-      "category": "sviluppo",
-      "description": {
-        "en": "Build internal dashboards and forms by connecting visual components to data sources.",
-        "it": "Compone pannelli e moduli interni collegando componenti visuali e fonti dati."
-      },
-      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "illa-builder",
-      "level": "avanz",
-      "license": "Apache-2.0",
-      "license_url": "https://github.com/illacloud/illa-builder/blob/beta/LICENSE",
-      "name": "ILLA Builder",
-      "proposta": {
-        "installa": [],
-        "sistemi": {},
-        "solo_repo": true
-      },
-      "release": {
-        "date": "2024-08-05",
-        "packages": [],
-        "source": "https://github.com/illacloud/illa-builder/releases/tag/illa-builder%404.8.5",
-        "version": "illa-builder@4.8.5"
-      },
-      "repo": "https://github.com/illacloud/illa-builder",
-      "stars": 12368
+      "repo": "https://github.com/iterate-ch/cyberduck",
+      "stars": 4957
     },
     {
       "category": "sistema",
@@ -1732,32 +2102,6 @@
       },
       "repo": "https://github.com/jingyaogong/minimind",
       "stars": 76715
-    },
-    {
-      "category": "sviluppo",
-      "description": {
-        "en": "Make iOS simulators and Android emulators available in a browser using your own infrastructure.",
-        "it": "Rende disponibili simulatori iOS ed emulatori Android nel browser usando la propria infrastruttura."
-      },
-      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "tapflow",
-      "level": "avanz",
-      "license": "MIT",
-      "license_url": "https://github.com/jo-duchan/tapflow/blob/main/LICENSE",
-      "name": "TapFlow",
-      "proposta": {
-        "installa": [],
-        "sistemi": {},
-        "solo_repo": true
-      },
-      "release": {
-        "date": "2026-12-09",
-        "packages": [],
-        "source": "https://github.com/jo-duchan/tapflow/releases/tag/v0.34.0",
-        "version": "v0.34.0"
-      },
-      "repo": "https://github.com/jo-duchan/tapflow",
-      "stars": 2429
     },
     {
       "category": "video",
@@ -2037,6 +2381,100 @@
       "stars": 36137
     },
     {
+      "category": "sistema",
+      "description": {
+        "en": "Prepare bootable USB media for macOS installation.",
+        "it": "Prepara supporti USB avviabili da usare per installare macOS."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "macusb",
+      "level": "avanz",
+      "license": "MIT",
+      "license_url": "https://github.com/Kruszoneq/macUSB/blob/main/LICENSE.txt",
+      "name": "MacUSB",
+      "proposta": {
+        "installa": [],
+        "sistemi": {
+          "linux/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          },
+          "macos/arm64": {
+            "asset": "macUSB.2.6.dmg",
+            "bytes": 34720358,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "2e48bc5d316d859aa74429f471501726e7dccb4ffcb4e3ab1e36d6fa7defe254",
+            "tag": "v2.6",
+            "url": "https://github.com/Kruszoneq/macUSB/releases/download/v2.6/macUSB.2.6.dmg"
+          },
+          "windows/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          }
+        },
+        "solo_repo": true
+      },
+      "release": {
+        "date": "2026-10-25",
+        "packages": [
+          {
+            "platform": "macos",
+            "size_max": 34720358,
+            "size_min": 34720358
+          }
+        ],
+        "source": "https://github.com/Kruszoneq/macUSB/releases/tag/v2.6",
+        "version": "v2.6"
+      },
+      "repo": "https://github.com/Kruszoneq/macUSB",
+      "stars": 3532
+    },
+    {
+      "category": "video",
+      "description": {
+        "en": "Browse and listen to a local music library through a Mac player.",
+        "it": "Sfoglia e ascolta una libreria musicale locale attraverso un lettore Mac."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "petrichor",
+      "level": "base",
+      "license": "MIT",
+      "license_url": "https://github.com/kushalpandya/Petrichor/blob/main/LICENSE",
+      "name": "Petrichor",
+      "proposta": {
+        "installa": [],
+        "sistemi": {
+          "linux/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          },
+          "macos/arm64": {
+            "asset": "Petrichor-1.7.3-Universal.dmg",
+            "bytes": 21448164,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "3d38af469ccda3df1e423d8209e8f29970190cc49f6e67193493eb3a0690ecc6",
+            "tag": "v1.7.3",
+            "url": "https://github.com/kushalpandya/Petrichor/releases/download/v1.7.3/Petrichor-1.7.3-Universal.dmg"
+          },
+          "windows/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          }
+        },
+        "solo_repo": true
+      },
+      "release": {
+        "date": "2026-11-01",
+        "packages": [
+          {
+            "platform": "macos",
+            "size_max": 21448164,
+            "size_min": 21448164
+          }
+        ],
+        "source": "https://github.com/kushalpandya/Petrichor/releases/tag/v1.7.3",
+        "version": "v1.7.3"
+      },
+      "repo": "https://github.com/kushalpandya/Petrichor",
+      "stars": 1810
+    },
+    {
       "category": "foto",
       "description": {
         "en": "Prepare smaller PNG and JPEG files from a desktop client for the compression service.",
@@ -2073,6 +2511,74 @@
       "stars": 4007
     },
     {
+      "category": "sviluppo",
+      "description": {
+        "en": "Keep terminal sessions in a background service so they can be reopened from other windows.",
+        "it": "Conserva sessioni da terminale in un servizio di fondo per riaprirle da altre finestre."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "tty7",
+      "level": "avanz",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/l0ng-ai/tty7/blob/main/LICENSE",
+      "name": "TTY7",
+      "proposta": {
+        "installa": [
+          "linux/x64",
+          "windows/x64"
+        ],
+        "sistemi": {
+          "linux/x64": {
+            "asset": "tty7-26.10.0-linux-x86_64.AppImage",
+            "bytes": 42396152,
+            "sha256": "d154c0fd1297ae6c9323e974c4397308dcc36896d52905c1fe8a48b8ad744627",
+            "tag": "v26.10.0",
+            "url": "https://github.com/l0ng-ai/tty7/releases/download/v26.10.0/tty7-26.10.0-linux-x86_64.AppImage"
+          },
+          "macos/arm64": {
+            "asset": "tty7-26.10.0-macos-arm64.dmg",
+            "bytes": 38951390,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "afb33139b6f72b8a127856162a05921cb6fdcbfbeac0afc76abc6d6bdae25c62",
+            "tag": "v26.10.0",
+            "url": "https://github.com/l0ng-ai/tty7/releases/download/v26.10.0/tty7-26.10.0-macos-arm64.dmg"
+          },
+          "windows/x64": {
+            "asset": "tty7-26.10.0-windows-x86_64-setup.exe",
+            "bytes": 32359173,
+            "sha256": "ab76cc9c367ba8007a90c200a970643314e2ad726aa8a47632bc1a328a48eae0",
+            "tag": "v26.10.0",
+            "url": "https://github.com/l0ng-ai/tty7/releases/download/v26.10.0/tty7-26.10.0-windows-x86_64-setup.exe"
+          }
+        },
+        "solo_repo": false
+      },
+      "release": {
+        "date": "2026-10-12",
+        "packages": [
+          {
+            "platform": "linux",
+            "size_max": 42396152,
+            "size_min": 42396152
+          },
+          {
+            "platform": "macos",
+            "size_max": 38951390,
+            "size_min": 38951390
+          },
+          {
+            "platform": "windows",
+            "size_max": 32359173,
+            "size_min": 32359173
+          }
+        ],
+        "source": "https://github.com/l0ng-ai/tty7/releases/tag/v26.10.0",
+        "version": "v26.10.0"
+      },
+      "repo": "https://github.com/l0ng-ai/tty7",
+      "stars": 1599
+    },
+    {
       "category": "rete",
       "description": {
         "en": "Develop and test a browser built around an independent web engine.",
@@ -2107,32 +2613,6 @@
       },
       "repo": "https://github.com/LadybirdBrowser/ladybird",
       "stars": 71500
-    },
-    {
-      "category": "comm",
-      "description": {
-        "en": "Connect chatbots to messaging platforms and configure their models from a web console.",
-        "it": "Collega bot conversazionali a piattaforme di messaggistica e configura i modelli da un pannello web."
-      },
-      "fonte": "https://github.com/trending?since=daily",
-      "id": "langbot",
-      "level": "avanz",
-      "license": "Apache-2.0",
-      "license_url": "https://github.com/langbot-app/LangBot/blob/master/LICENSE",
-      "name": "LangBot",
-      "proposta": {
-        "installa": [],
-        "sistemi": {},
-        "solo_repo": true
-      },
-      "release": {
-        "date": "2026-12-12",
-        "packages": [],
-        "source": "https://github.com/langbot-app/LangBot/releases/tag/v4.12.2",
-        "version": "v4.12.2"
-      },
-      "repo": "https://github.com/langbot-app/LangBot",
-      "stars": 23880
     },
     {
       "category": "sistema",
@@ -2338,6 +2818,74 @@
       "stars": 64906
     },
     {
+      "category": "video",
+      "description": {
+        "en": "Play music stored on your computer and organize it in a library with playlists.",
+        "it": "Riproduce la musica conservata sul computer e la ordina in una libreria con playlist."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "museeks",
+      "level": "base",
+      "license": "MIT",
+      "license_url": "https://github.com/martpie/museeks/blob/master/LICENSE",
+      "name": "Museeks",
+      "proposta": {
+        "installa": [
+          "linux/x64",
+          "windows/x64"
+        ],
+        "sistemi": {
+          "linux/x64": {
+            "asset": "Museeks_0.23.4_amd64.AppImage",
+            "bytes": 88955384,
+            "sha256": "21eb490ce2458f58d1c6cc7dbfa0c3d0f481a2e0f71b0d2e581793a9e7b58a80",
+            "tag": "0.23.4",
+            "url": "https://github.com/martpie/museeks/releases/download/0.23.4/Museeks_0.23.4_amd64.AppImage"
+          },
+          "macos/arm64": {
+            "asset": "Museeks_0.23.4_universal.dmg",
+            "bytes": 8946394,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "ff8b3053fefdabb99c54868e74b4857087ac501bf91a026df60776bded2befb7",
+            "tag": "0.23.4",
+            "url": "https://github.com/martpie/museeks/releases/download/0.23.4/Museeks_0.23.4_universal.dmg"
+          },
+          "windows/x64": {
+            "asset": "Museeks_0.23.4_x64-setup.exe",
+            "bytes": 3291116,
+            "sha256": "66d45b21f309cca2646689d06656dec1c9115a0b31da7c3a078aa6bdcabc327c",
+            "tag": "0.23.4",
+            "url": "https://github.com/martpie/museeks/releases/download/0.23.4/Museeks_0.23.4_x64-setup.exe"
+          }
+        },
+        "solo_repo": false
+      },
+      "release": {
+        "date": "2026-02-19",
+        "packages": [
+          {
+            "platform": "linux",
+            "size_max": 88955384,
+            "size_min": 88955384
+          },
+          {
+            "platform": "macos",
+            "size_max": 8946394,
+            "size_min": 8946394
+          },
+          {
+            "platform": "windows",
+            "size_max": 3291116,
+            "size_min": 3291116
+          }
+        ],
+        "source": "https://github.com/martpie/museeks/releases/tag/0.23.4",
+        "version": "0.23.4"
+      },
+      "repo": "https://github.com/martpie/museeks",
+      "stars": 2143
+    },
+    {
       "category": "sviluppo",
       "description": {
         "en": "Keep code snippets in searchable collections with syntax highlighting.",
@@ -2406,6 +2954,32 @@
       "stars": 7129
     },
     {
+      "category": "comm",
+      "description": {
+        "en": "Run a federated social server with profiles, public posts and moderation.",
+        "it": "Gestisce un server sociale federato con profili, messaggi pubblici e moderazione."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "mastodon",
+      "level": "avanz",
+      "license": "AGPL-3.0",
+      "license_url": "https://github.com/mastodon/mastodon/blob/main/LICENSE",
+      "name": "Mastodon",
+      "proposta": {
+        "installa": [],
+        "sistemi": {},
+        "solo_repo": true
+      },
+      "release": {
+        "date": "2026-12-10",
+        "packages": [],
+        "source": "https://github.com/mastodon/mastodon/releases/tag/v5.0.1",
+        "version": "v5.0.1"
+      },
+      "repo": "https://github.com/mastodon/mastodon",
+      "stars": 50656
+    },
+    {
       "category": "sistema",
       "description": {
         "en": "Find and manage Mac apps distributed as Homebrew casks from a graphical window.",
@@ -2453,82 +3027,30 @@
       "stars": 7191
     },
     {
-      "category": "rete",
+      "category": "comm",
       "description": {
-        "en": "Inspect HTTP traffic in a test environment through a local proxy.",
-        "it": "Ispeziona il traffico HTTP di un ambiente di prova tramite un proxy locale."
+        "en": "Host a federated social community with timelines, reactions and channels.",
+        "it": "Ospita una comunità sociale federata con timeline, reazioni e canali."
       },
       "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "mitmproxy",
+      "id": "misskey",
       "level": "avanz",
-      "license": "MIT",
-      "license_url": "https://github.com/mitmproxy/mitmproxy/blob/main/LICENSE",
-      "name": "mitmproxy",
+      "license": "AGPL-3.0",
+      "license_url": "https://github.com/misskey-dev/misskey/blob/develop/COPYING",
+      "name": "Misskey",
       "proposta": {
         "installa": [],
         "sistemi": {},
         "solo_repo": true
       },
       "release": {
-        "date": "2026-10-25",
+        "date": "2026-12-12",
         "packages": [],
-        "source": "https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.1",
-        "version": "v12.3.1"
+        "source": "https://github.com/misskey-dev/misskey/releases/tag/2026.12.0",
+        "version": "2026.12.0"
       },
-      "repo": "https://github.com/mitmproxy/mitmproxy",
-      "stars": 47587
-    },
-    {
-      "category": "sviluppo",
-      "description": {
-        "en": "Compile email templates into HTML layouts for multiple mail clients.",
-        "it": "Converte modelli di posta in HTML impaginato per più client email."
-      },
-      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "mjml",
-      "level": "avanz",
-      "license": "MIT",
-      "license_url": "https://github.com/mjmlio/mjml/blob/master/LICENSE.md",
-      "name": "MJML",
-      "proposta": {
-        "installa": [],
-        "sistemi": {},
-        "solo_repo": true
-      },
-      "release": {
-        "date": "2026-09-10",
-        "packages": [],
-        "source": "https://github.com/mjmlio/mjml/releases/tag/v5.4.1",
-        "version": "v5.4.1"
-      },
-      "repo": "https://github.com/mjmlio/mjml",
-      "stars": 18326
-    },
-    {
-      "category": "sviluppo",
-      "description": {
-        "en": "Define test flows that reproduce taps and other interactions in mobile apps.",
-        "it": "Definisce flussi di prova che riproducono tocchi e altre interazioni nelle app mobili."
-      },
-      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "maestro",
-      "level": "avanz",
-      "license": "Apache-2.0",
-      "license_url": "https://github.com/mobile-dev-inc/Maestro/blob/main/LICENSE",
-      "name": "Maestro",
-      "proposta": {
-        "installa": [],
-        "sistemi": {},
-        "solo_repo": true
-      },
-      "release": {
-        "date": "2026-11-27",
-        "packages": [],
-        "source": "https://github.com/mobile-dev-inc/Maestro/releases/tag/cli-2.13.0",
-        "version": "cli-2.13.0"
-      },
-      "repo": "https://github.com/mobile-dev-inc/maestro",
-      "stars": 16701
+      "repo": "https://github.com/misskey-dev/misskey",
+      "stars": 11428
     },
     {
       "category": "sviluppo",
@@ -2803,32 +3325,6 @@
       "stars": 2408
     },
     {
-      "category": "ufficio",
-      "description": {
-        "en": "Collect recent discussions on a topic to prepare a research summary.",
-        "it": "Raccoglie discussioni recenti su un tema per preparare un riepilogo di ricerca."
-      },
-      "fonte": "https://github.com/trending?since=monthly",
-      "id": "last30days-skill",
-      "level": "avanz",
-      "license": "MIT",
-      "license_url": "https://github.com/mvanhorn/last30days-skill/blob/main/LICENSE",
-      "name": "Last 30 Days",
-      "proposta": {
-        "installa": [],
-        "sistemi": {},
-        "solo_repo": true
-      },
-      "release": {
-        "date": "2026-12-10",
-        "packages": [],
-        "source": "https://github.com/mvanhorn/last30days-skill/releases/tag/v4.10.0",
-        "version": "v4.10.0"
-      },
-      "repo": "https://github.com/mvanhorn/last30days-skill",
-      "stars": 83842
-    },
-    {
       "category": "foto",
       "description": {
         "en": "Browse image folders with thumbnails and fullscreen viewing on Mac.",
@@ -2929,6 +3425,32 @@
     {
       "category": "sistema",
       "description": {
+        "en": "Arrange Wayland windows in horizontally scrolling columns.",
+        "it": "Dispone le finestre Wayland in colonne che scorrono orizzontalmente."
+      },
+      "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md",
+      "id": "niri",
+      "level": "avanz",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/niri-wm/niri/blob/main/LICENSE",
+      "name": "niri",
+      "proposta": {
+        "installa": [],
+        "sistemi": {},
+        "solo_repo": true
+      },
+      "release": {
+        "date": "2026-04-25",
+        "packages": [],
+        "source": "https://github.com/niri-wm/niri/releases/tag/v26.04",
+        "version": "v26.04"
+      },
+      "repo": "https://github.com/niri-wm/niri",
+      "stars": 29533
+    },
+    {
+      "category": "sistema",
+      "description": {
         "en": "Manage mounting of NTFS volumes attached to macOS.",
         "it": "Gestisce il montaggio di volumi NTFS collegati a macOS."
       },
@@ -2961,42 +3483,6 @@
       },
       "repo": "https://github.com/ntfstool/ntfstool",
       "stars": 4293
-    },
-    {
-      "category": "note",
-      "description": {
-        "en": "Create and search quick notes in a personal desktop collection.",
-        "it": "Crea e cerca appunti rapidi in una raccolta personale sul desktop."
-      },
-      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "nuttyartist-notes",
-      "level": "base",
-      "license": "MPL-2.0",
-      "license_url": "https://github.com/nuttyartist/notes/blob/master/LICENSE",
-      "name": "Notes",
-      "proposta": {
-        "installa": [],
-        "sistemi": {
-          "linux/x64": {
-            "motivo": "nessun hash pubblicato per il pacchetto"
-          },
-          "macos/arm64": {
-            "motivo": "nessun hash pubblicato per il pacchetto"
-          },
-          "windows/x64": {
-            "motivo": "nessun hash pubblicato per il pacchetto"
-          }
-        },
-        "solo_repo": true
-      },
-      "release": {
-        "date": "2024-10-01",
-        "packages": [],
-        "source": "https://github.com/nuttyartist/notes/releases/tag/v2.3.1",
-        "version": "v2.3.1"
-      },
-      "repo": "https://github.com/nuttyartist/notes",
-      "stars": 4268
     },
     {
       "category": "sviluppo",
@@ -3255,42 +3741,6 @@
       "stars": 34873
     },
     {
-      "category": "sviluppo",
-      "description": {
-        "en": "Use Neovim from a Mac interface with tabs and file navigation.",
-        "it": "Usa Neovim da un'interfaccia Mac con schede e navigazione dei file."
-      },
-      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "vimr",
-      "level": "avanz",
-      "license": "MIT",
-      "license_url": "https://github.com/qvacua/vimr/blob/master/LICENSE",
-      "name": "VimR",
-      "proposta": {
-        "installa": [],
-        "sistemi": {
-          "linux/x64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
-          },
-          "macos/arm64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
-          },
-          "windows/x64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
-          }
-        },
-        "solo_repo": true
-      },
-      "release": {
-        "date": "2026-12-10",
-        "packages": [],
-        "source": "https://github.com/qvacua/vimr/releases/tag/v0.69.0-20261210.210219",
-        "version": "v0.69.0-20261210.210219"
-      },
-      "repo": "https://github.com/qvacua/vimr",
-      "stars": 7019
-    },
-    {
       "category": "sistema",
       "description": {
         "en": "Manage modules that customize Windows behavior and appearance.",
@@ -3337,6 +3787,42 @@
       },
       "repo": "https://github.com/ramensoftware/windhawk",
       "stars": 10480
+    },
+    {
+      "category": "sistema",
+      "description": {
+        "en": "Move and resize Windows windows using key and mouse button combinations.",
+        "it": "Sposta e ridimensiona finestre su Windows combinando tasti e pulsanti del mouse."
+      },
+      "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md",
+      "id": "altsnap",
+      "level": "avanz",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/RamonUnch/AltSnap/blob/main/License.txt",
+      "name": "AltSnap",
+      "proposta": {
+        "installa": [],
+        "sistemi": {
+          "linux/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          },
+          "macos/arm64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          },
+          "windows/x64": {
+            "motivo": "solo pacchetti di un altro componente"
+          }
+        },
+        "solo_repo": true
+      },
+      "release": {
+        "date": "2026-07-04",
+        "packages": [],
+        "source": "https://github.com/RamonUnch/AltSnap/releases/tag/1.68",
+        "version": "1.68"
+      },
+      "repo": "https://github.com/RamonUnch/AltSnap",
+      "stars": 5487
     },
     {
       "category": "sviluppo",
@@ -3589,17 +4075,17 @@
       "stars": 1125
     },
     {
-      "category": "sviluppo",
+      "category": "voce",
       "description": {
-        "en": "Open a page at several screen sizes to review its responsive layout.",
-        "it": "Apre una pagina in più dimensioni di schermo per controllare il layout responsivo."
+        "en": "Adjust the volume of individual apps running on a Mac.",
+        "it": "Regola separatamente il volume delle applicazioni aperte sul Mac."
       },
       "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "responsively-app",
-      "level": "avanz",
-      "license": "AGPL-3.0",
-      "license_url": "https://github.com/responsively-org/responsively-app/blob/main/LICENSE",
-      "name": "Responsively App",
+      "id": "finetune",
+      "level": "base",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/ronitsingh10/FineTune/blob/main/LICENSE",
+      "name": "FineTune",
       "proposta": {
         "installa": [],
         "sistemi": {
@@ -3607,7 +4093,12 @@
             "motivo": "nessun pacchetto per questo sistema e chip"
           },
           "macos/arm64": {
-            "motivo": "nessun pacchetto per questo sistema e chip"
+            "asset": "FineTune.dmg",
+            "bytes": 5436346,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "2b8af93c0f1be1870d490ffe3e8a5ef2e17bc83bf48cfc5b4b83791861cdf22e",
+            "tag": "v1.9.0",
+            "url": "https://github.com/ronitsingh10/FineTune/releases/download/v1.9.0/FineTune.dmg"
           },
           "windows/x64": {
             "motivo": "nessun pacchetto per questo sistema e chip"
@@ -3616,13 +4107,19 @@
         "solo_repo": true
       },
       "release": {
-        "date": "2026-12-06",
-        "packages": [],
-        "source": "https://github.com/responsively-org/responsively-app/releases/tag/v2.0.0",
-        "version": "v2.0.0"
+        "date": "2026-07-09",
+        "packages": [
+          {
+            "platform": "macos",
+            "size_max": 5436346,
+            "size_min": 5436346
+          }
+        ],
+        "source": "https://github.com/ronitsingh10/FineTune/releases/tag/v1.9.0",
+        "version": "v1.9.0"
       },
-      "repo": "https://github.com/responsively-org/responsively-app",
-      "stars": 25625
+      "repo": "https://github.com/ronitsingh10/FineTune",
+      "stars": 10449
     },
     {
       "category": "sistema",
@@ -3800,30 +4297,119 @@
       "stars": 4373
     },
     {
-      "category": "sviluppo",
+      "category": "comm",
       "description": {
-        "en": "Prepare macOS disk images for application distribution.",
-        "it": "Prepara immagini disco macOS da usare per distribuire un'applicazione."
+        "en": "Open Messenger conversations in a desktop window with configurable notifications.",
+        "it": "Apre le conversazioni di Messenger in una finestra desktop con notifiche configurabili."
       },
       "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "create-dmg",
-      "level": "avanz",
+      "id": "caprine",
+      "level": "base",
       "license": "MIT",
-      "license_url": "https://github.com/sindresorhus/create-dmg/blob/main/license",
-      "name": "create-dmg",
+      "license_url": "https://github.com/sindresorhus/caprine/blob/main/license",
+      "name": "Caprine",
+      "proposta": {
+        "installa": [
+          "linux/x64",
+          "windows/x64"
+        ],
+        "sistemi": {
+          "linux/x64": {
+            "asset": "Caprine-2.61.0.AppImage",
+            "bytes": 112918994,
+            "sha256": "1372b67a2de8fd9c9d3f0178557c3ac67add86f270d6b4c3073b06d38751980b",
+            "tag": "v2.61.0",
+            "url": "https://github.com/sindresorhus/caprine/releases/download/v2.61.0/Caprine-2.61.0.AppImage"
+          },
+          "macos/arm64": {
+            "asset": "Caprine-2.61.0-arm64.dmg",
+            "bytes": 102932128,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "44a2e53abeed1ecdb44d1c7c6128423fbe7fdb1e81a22288d5ad6fb10e2dfe38",
+            "tag": "v2.61.0",
+            "url": "https://github.com/sindresorhus/caprine/releases/download/v2.61.0/Caprine-2.61.0-arm64.dmg"
+          },
+          "windows/x64": {
+            "asset": "Caprine-Setup-2.61.0.exe",
+            "bytes": 82253545,
+            "sha256": "0ef4bb19f540d87356bd33d8d8d8341be279cf4b160a700b6b3d56148d73f8f5",
+            "tag": "v2.61.0",
+            "url": "https://github.com/sindresorhus/caprine/releases/download/v2.61.0/Caprine-Setup-2.61.0.exe"
+          }
+        },
+        "solo_repo": false
+      },
+      "release": {
+        "date": "2026-01-02",
+        "packages": [
+          {
+            "platform": "linux",
+            "size_max": 112918994,
+            "size_min": 112918994
+          },
+          {
+            "platform": "macos",
+            "size_max": 102932128,
+            "size_min": 102932128
+          },
+          {
+            "platform": "windows",
+            "size_max": 82253545,
+            "size_min": 82253545
+          }
+        ],
+        "source": "https://github.com/sindresorhus/caprine/releases/tag/v2.61.0",
+        "version": "v2.61.0"
+      },
+      "repo": "https://github.com/sindresorhus/caprine",
+      "stars": 7428
+    },
+    {
+      "category": "video",
+      "description": {
+        "en": "Play YouTube Music in a native Mac window.",
+        "it": "Riproduce musica di YouTube Music in una finestra nativa del Mac."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "kaset",
+      "level": "base",
+      "license": "MIT",
+      "license_url": "https://github.com/sozercan/kaset/blob/main/LICENSE",
+      "name": "Kaset",
       "proposta": {
         "installa": [],
-        "sistemi": {},
+        "sistemi": {
+          "linux/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          },
+          "macos/arm64": {
+            "asset": "kaset-v0.15.0.dmg",
+            "bytes": 20129071,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "44be36dfada1d8f5eeca47cac7cc1d7b7410945e2fddced42872afcca881969f",
+            "tag": "v0.15.0",
+            "url": "https://github.com/sozercan/kaset/releases/download/v0.15.0/kaset-v0.15.0.dmg"
+          },
+          "windows/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          }
+        },
         "solo_repo": true
       },
       "release": {
-        "date": "2026-03-21",
-        "packages": [],
-        "source": "https://github.com/sindresorhus/create-dmg/releases/tag/v8.1.0",
-        "version": "v8.1.0"
+        "date": "2026-11-29",
+        "packages": [
+          {
+            "platform": "macos",
+            "size_max": 20129071,
+            "size_min": 20129071
+          }
+        ],
+        "source": "https://github.com/sozercan/kaset/releases/tag/v0.15.0",
+        "version": "v0.15.0"
       },
-      "repo": "https://github.com/sindresorhus/create-dmg",
-      "stars": 5399
+      "repo": "https://github.com/sozercan/kaset",
+      "stars": 2732
     },
     {
       "category": "note",
@@ -3891,6 +4477,89 @@
       },
       "repo": "https://github.com/standardnotes/app",
       "stars": 6759
+    },
+    {
+      "category": "sviluppo",
+      "description": {
+        "en": "Show usage and limits for supported AI tools in the Mac menu bar.",
+        "it": "Mostra nella barra dei menu del Mac i consumi e le quote degli strumenti AI supportati."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "codexbar",
+      "level": "avanz",
+      "license": "MIT",
+      "license_url": "https://github.com/steipete/CodexBar/blob/main/LICENSE",
+      "name": "CodexBar",
+      "proposta": {
+        "installa": [],
+        "sistemi": {
+          "linux/x64": {
+            "asset": "CodexBarDesktop-v0.86.0-linux-x86_64.tar.gz",
+            "bytes": 267902,
+            "nota": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+            "sha256": "41dd0ec2d98769c0c975d820c95f5654823dff82b02b6807fefcd98bb45a849e",
+            "tag": "v0.86.0",
+            "url": "https://github.com/steipete/CodexBar/releases/download/v0.86.0/CodexBarDesktop-v0.86.0-linux-x86_64.tar.gz"
+          },
+          "macos/arm64": {
+            "asset": "CodexBar-macos-universal-0.86.0.zip",
+            "bytes": 89857368,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "311b095abb53c95eecebf4ff2735bf92d81b0d34391022d223b8e112420e3e0b",
+            "tag": "v0.86.0",
+            "url": "https://github.com/steipete/CodexBar/releases/download/v0.86.0/CodexBar-macos-universal-0.86.0.zip"
+          },
+          "windows/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          }
+        },
+        "solo_repo": true
+      },
+      "release": {
+        "date": "2026-12-09",
+        "packages": [
+          {
+            "platform": "linux",
+            "size_max": 267902,
+            "size_min": 267902
+          },
+          {
+            "platform": "macos",
+            "size_max": 89857368,
+            "size_min": 89857368
+          }
+        ],
+        "source": "https://github.com/steipete/CodexBar/releases/tag/v0.86.0",
+        "version": "v0.86.0"
+      },
+      "repo": "https://github.com/steipete/CodexBar",
+      "stars": 23714
+    },
+    {
+      "category": "sistema",
+      "description": {
+        "en": "Arrange Wayland windows in configurable tiles on Linux.",
+        "it": "Organizza finestre Wayland a riquadri configurabili su Linux."
+      },
+      "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md",
+      "id": "sway",
+      "level": "avanz",
+      "license": "MIT",
+      "license_url": "https://github.com/swaywm/sway/blob/master/LICENSE",
+      "name": "Sway",
+      "proposta": {
+        "installa": [],
+        "sistemi": {},
+        "solo_repo": true
+      },
+      "release": {
+        "date": "2026-05-25",
+        "packages": [],
+        "source": "https://github.com/swaywm/sway/releases/tag/1.12",
+        "version": "1.12"
+      },
+      "repo": "https://github.com/swaywm/sway",
+      "stars": 17616
     },
     {
       "category": "foto",
@@ -4021,32 +4690,6 @@
       },
       "repo": "https://github.com/tauri-apps/create-tauri-app",
       "stars": 1663
-    },
-    {
-      "category": "sviluppo",
-      "description": {
-        "en": "Package web interfaces with a Rust backend as apps for multiple systems.",
-        "it": "Compila interfacce web con un backend Rust in applicazioni da distribuire su più sistemi."
-      },
-      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
-      "id": "tauri",
-      "level": "avanz",
-      "license": "Apache-2.0",
-      "license_url": "https://github.com/tauri-apps/tauri/blob/dev/LICENSE-APACHE-2.0",
-      "name": "Tauri",
-      "proposta": {
-        "installa": [],
-        "sistemi": {},
-        "solo_repo": true
-      },
-      "release": {
-        "date": "2026-12-12",
-        "packages": [],
-        "source": "https://github.com/tauri-apps/tauri/releases/tag/tauri-cli-v2.13.1",
-        "version": "tauri-cli-v2.13.1"
-      },
-      "repo": "https://github.com/tauri-apps/tauri",
-      "stars": 113576
     },
     {
       "category": "sviluppo",
@@ -4237,6 +4880,74 @@
       "stars": 1896
     },
     {
+      "category": "comm",
+      "description": {
+        "en": "Read and manage encrypted mail and calendars through Tuta's desktop client.",
+        "it": "Legge e gestisce posta e calendario cifrati dal client desktop del servizio Tuta."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "tutanota",
+      "level": "base",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/tutao/tutanota/blob/master/LICENSE.txt",
+      "name": "Tuta Mail",
+      "proposta": {
+        "installa": [
+          "linux/x64",
+          "windows/x64"
+        ],
+        "sistemi": {
+          "linux/x64": {
+            "asset": "tutanota-desktop-linux.AppImage",
+            "bytes": 151174608,
+            "sha256": "69a46326460fa672489fdb7d85d83156f0b7564fc63ada4d3ac43b20ec78f89d",
+            "tag": "tutanota-desktop-release-376.261210.1",
+            "url": "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-376.261210.1/tutanota-desktop-linux.AppImage"
+          },
+          "macos/arm64": {
+            "asset": "tutanota-desktop-mac.dmg",
+            "bytes": 263431424,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "ef58c42b593fb35b8eb466de6d37bb6024fe88c0a7c91ccca89db5b2629fa307",
+            "tag": "tutanota-desktop-release-376.261210.1",
+            "url": "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-376.261210.1/tutanota-desktop-mac.dmg"
+          },
+          "windows/x64": {
+            "asset": "tutanota-desktop-win.exe",
+            "bytes": 144377000,
+            "sha256": "181960f349b0f2d859bbb6b2c4980337773040c3e988b57c03c30465affc9aa6",
+            "tag": "tutanota-desktop-release-376.261210.1",
+            "url": "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-376.261210.1/tutanota-desktop-win.exe"
+          }
+        },
+        "solo_repo": false
+      },
+      "release": {
+        "date": "2026-12-11",
+        "packages": [
+          {
+            "platform": "linux",
+            "size_max": 151174608,
+            "size_min": 151174608
+          },
+          {
+            "platform": "macos",
+            "size_max": 263431424,
+            "size_min": 263431424
+          },
+          {
+            "platform": "windows",
+            "size_max": 144377000,
+            "size_min": 144377000
+          }
+        ],
+        "source": "https://github.com/tutao/tutanota/releases/tag/tutanota-desktop-release-376.261210.1",
+        "version": "tutanota-desktop-release-376.261210.1"
+      },
+      "repo": "https://github.com/tutao/tutanota",
+      "stars": 8260
+    },
+    {
       "category": "note",
       "description": {
         "en": "Write Markdown notes on a Mac and organize them in local folders.",
@@ -4401,6 +5112,74 @@
       },
       "repo": "https://github.com/ViennaRSS/vienna-rss",
       "stars": 1984
+    },
+    {
+      "category": "comm",
+      "description": {
+        "en": "Access Proton Mail accounts through a desktop client with local message storage.",
+        "it": "Accede a caselle Proton Mail da un client desktop con archiviazione locale delle email."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "electronmail",
+      "level": "base",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/vladimiry/ElectronMail/blob/master/LICENSE",
+      "name": "ElectronMail",
+      "proposta": {
+        "installa": [
+          "linux/x64",
+          "windows/x64"
+        ],
+        "sistemi": {
+          "linux/x64": {
+            "asset": "electron-mail-5.3.10-linux-x86_64.AppImage",
+            "bytes": 239636322,
+            "sha256": "7735a9d47b051c6babcf1ab32dc36c52f71210572ebac85cc2d50bfa880ea008",
+            "tag": "v5.3.10",
+            "url": "https://github.com/vladimiry/ElectronMail/releases/download/v5.3.10/electron-mail-5.3.10-linux-x86_64.AppImage"
+          },
+          "macos/arm64": {
+            "asset": "electron-mail-5.3.10-mac-arm64.dmg",
+            "bytes": 254435621,
+            "nota": "pacchetto Mac non ancora letto",
+            "sha256": "7863a938167fe82481685157c43d2d61d8563c24f047d9fefecb6c107eef4765",
+            "tag": "v5.3.10",
+            "url": "https://github.com/vladimiry/ElectronMail/releases/download/v5.3.10/electron-mail-5.3.10-mac-arm64.dmg"
+          },
+          "windows/x64": {
+            "asset": "electron-mail-5.3.10-windows-x64-nsis-installer.exe",
+            "bytes": 212216411,
+            "sha256": "1b1ab30a86d21335d4e67cf807f0b808c1be2aa633d4dbaca1f9402de62ddfcb",
+            "tag": "v5.3.10",
+            "url": "https://github.com/vladimiry/ElectronMail/releases/download/v5.3.10/electron-mail-5.3.10-windows-x64-nsis-installer.exe"
+          }
+        },
+        "solo_repo": false
+      },
+      "release": {
+        "date": "2026-09-29",
+        "packages": [
+          {
+            "platform": "linux",
+            "size_max": 239636322,
+            "size_min": 239636322
+          },
+          {
+            "platform": "macos",
+            "size_max": 254435621,
+            "size_min": 254435621
+          },
+          {
+            "platform": "windows",
+            "size_max": 212216411,
+            "size_min": 212216411
+          }
+        ],
+        "source": "https://github.com/vladimiry/ElectronMail/releases/tag/v5.3.10",
+        "version": "v5.3.10"
+      },
+      "repo": "https://github.com/vladimiry/ElectronMail",
+      "stars": 1694
     },
     {
       "category": "note",
@@ -4722,6 +5501,42 @@
       "stars": 27787
     },
     {
+      "category": "video",
+      "description": {
+        "en": "Organize and play music and video collections from a media center.",
+        "it": "Organizza e riproduce raccolte musicali e video da un centro multimediale."
+      },
+      "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md",
+      "id": "xbmc",
+      "level": "base",
+      "license": "GPL-2.0",
+      "license_url": "https://github.com/xbmc/xbmc/blob/master/LICENSE.md",
+      "name": "Kodi",
+      "proposta": {
+        "installa": [],
+        "sistemi": {
+          "linux/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          },
+          "macos/arm64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          },
+          "windows/x64": {
+            "motivo": "nessun pacchetto per questo sistema e chip"
+          }
+        },
+        "solo_repo": true
+      },
+      "release": {
+        "date": "2025-10-31",
+        "packages": [],
+        "source": "https://github.com/xbmc/xbmc/releases/tag/21.3-Omega",
+        "version": "21.3-Omega"
+      },
+      "repo": "https://github.com/xbmc/xbmc",
+      "stars": 21610
+    },
+    {
       "category": "sviluppo",
       "description": {
         "en": "Start and configure runtimes and services for local web development.",
@@ -4835,6 +5650,32 @@
       },
       "repo": "https://github.com/xykong/flux-markdown",
       "stars": 1387
+    },
+    {
+      "category": "video",
+      "description": {
+        "en": "Download media from supported services using terminal commands.",
+        "it": "Scarica contenuti multimediali dai servizi supportati tramite comandi da terminale."
+      },
+      "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md",
+      "id": "yt-dlp",
+      "level": "avanz",
+      "license": "Unlicense",
+      "license_url": "https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE",
+      "name": "yt-dlp",
+      "proposta": {
+        "installa": [],
+        "sistemi": {},
+        "solo_repo": true
+      },
+      "release": {
+        "date": "2026-12-06",
+        "packages": [],
+        "source": "https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.06",
+        "version": "2026.12.06"
+      },
+      "repo": "https://github.com/yt-dlp/yt-dlp",
+      "stars": 214989
     },
     {
       "category": "re",

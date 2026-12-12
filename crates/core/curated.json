@@ -63361,6 +63361,62 @@
     }
   },
   {
+    "id": "cate",
+    "name": "Cate",
+    "repo": "https://github.com/0-AI-UG/cate",
+    "author": "0-AI-UG",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Organizza agenti di sviluppo in terminali e worktree separati su un'area di lavoro visuale.",
+      "en": "Organize coding agents into separate terminals and worktrees on a visual workspace."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/0-AI-UG/cate/blob/main/LICENSE",
+    "website": "https://github.com/0-AI-UG/cate",
+    "releases": "https://github.com/0-AI-UG/cate/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/0-AI-UG/cate"
+    },
+    "stars": {
+      "count": 2279,
+      "source": "https://github.com/0-AI-UG/cate/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.1.3",
+      "date": "2026-11-28",
+      "source": "https://github.com/0-AI-UG/cate/releases/tag/v2.1.3",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 406297642,
+          "size_max": 406297642
+        },
+        {
+          "platform": "macos",
+          "size_min": 447534240,
+          "size_max": 447534240
+        },
+        {
+          "platform": "windows",
+          "size_min": 364894005,
+          "size_max": 364894005
+        }
+      ]
+    }
+  },
+  {
     "id": "agent-teams-ai",
     "name": "Agent Teams AI",
     "repo": "https://github.com/777genius/agent-teams-ai",
@@ -63460,46 +63516,6 @@
           "size_max": 16186116
         }
       ]
-    }
-  },
-  {
-    "id": "alook",
-    "name": "Alook",
-    "repo": "https://github.com/alookai/alook",
-    "author": "alookai",
-    "level": "avanz",
-    "category": "comm",
-    "description": {
-      "it": "Riunisce persone e agenti di sviluppo locali in stanze con canali e messaggi diretti.",
-      "en": "Bring people and local coding agents into rooms with channels and direct messages."
-    },
-    "alternatives": [],
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/alookai/alook/blob/main/LICENSE",
-    "website": "https://github.com/alookai/alook",
-    "releases": "https://github.com/alookai/alook/releases",
-    "delivery": "desktop",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/alookai/alook"
-    },
-    "stars": {
-      "count": 1645,
-      "source": "https://github.com/alookai/alook/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v0.1.93",
-      "date": "2026-12-12",
-      "source": "https://github.com/alookai/alook/releases/tag/v0.1.93",
-      "packages": []
     }
   },
   {
@@ -63610,21 +63626,21 @@
     }
   },
   {
-    "id": "netbeans",
-    "name": "Apache NetBeans",
-    "repo": "https://github.com/apache/netbeans",
-    "author": "apache",
+    "id": "autohotkey",
+    "name": "AutoHotkey",
+    "repo": "https://github.com/AutoHotkey/AutoHotkey",
+    "author": "AutoHotkey",
     "level": "avanz",
-    "category": "sviluppo",
+    "category": "sistema",
     "description": {
-      "it": "Crea, esegue e analizza progetti Java in un ambiente di sviluppo integrato.",
-      "en": "Create, run and debug Java projects in an integrated development environment."
+      "it": "Automatizza operazioni ripetitive su Windows con scorciatoie e script configurabili.",
+      "en": "Automate repeated Windows tasks with configurable shortcuts and scripts."
     },
     "alternatives": [],
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/apache/netbeans/blob/master/LICENSE",
-    "website": "https://github.com/apache/netbeans",
-    "releases": "https://github.com/apache/netbeans/releases",
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/AutoHotkey/AutoHotkey/blob/alpha/license.txt",
+    "website": "https://github.com/AutoHotkey/AutoHotkey",
+    "releases": "https://github.com/AutoHotkey/AutoHotkey/releases",
     "delivery": "desktop",
     "agent": [],
     "functions": {
@@ -63635,18 +63651,24 @@
     "review": {
       "method": "fonti_ufficiali",
       "date": "2026-12-13",
-      "source": "https://github.com/apache/netbeans"
+      "source": "https://github.com/AutoHotkey/AutoHotkey"
     },
     "stars": {
-      "count": 3168,
-      "source": "https://github.com/apache/netbeans/stargazers",
+      "count": 13627,
+      "source": "https://github.com/AutoHotkey/AutoHotkey/stargazers",
       "date": "2026-12-13"
     },
     "release": {
-      "version": "32",
-      "date": "2026-11-12",
-      "source": "https://github.com/apache/netbeans/releases/tag/32",
-      "packages": []
+      "version": "v2.0.34",
+      "date": "2026-12-11",
+      "source": "https://github.com/AutoHotkey/AutoHotkey/releases/tag/v2.0.34",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 3739648,
+          "size_max": 3739648
+        }
+      ]
     }
   },
   {
@@ -63746,46 +63768,6 @@
     }
   },
   {
-    "id": "bitcoin",
-    "name": "Bitcoin Core",
-    "repo": "https://github.com/bitcoin/bitcoin",
-    "author": "bitcoin",
-    "level": "avanz",
-    "category": "sviluppo",
-    "description": {
-      "it": "Partecipa alla rete Bitcoin con un nodo completo che scarica e verifica i blocchi.",
-      "en": "Join the Bitcoin network with a full node that downloads and validates blocks."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
-    "website": "https://github.com/bitcoin/bitcoin",
-    "releases": "https://github.com/bitcoin/bitcoin/releases",
-    "delivery": "desktop",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/bitcoin/bitcoin"
-    },
-    "stars": {
-      "count": 92388,
-      "source": "https://github.com/bitcoin/bitcoin/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v32.1",
-      "date": "2026-10-28",
-      "source": "https://github.com/bitcoin/bitcoin/releases/tag/v32.1",
-      "packages": []
-    }
-  },
-  {
     "id": "axe",
     "name": "AXe",
     "repo": "https://github.com/cameroncooke/AXe",
@@ -63872,6 +63854,102 @@
           "platform": "windows",
           "size_min": 78786560,
           "size_max": 78786560
+        }
+      ]
+    }
+  },
+  {
+    "id": "chatbox",
+    "name": "Chatbox",
+    "repo": "https://github.com/chatboxai/chatbox",
+    "author": "chatboxai",
+    "level": "base",
+    "category": "agenti",
+    "description": {
+      "it": "Conversa con modelli linguistici e conserva le chat in un'interfaccia desktop.",
+      "en": "Chat with language models and keep conversations in a desktop interface."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/chatboxai/chatbox/blob/main/LICENSE",
+    "website": "https://github.com/chatboxai/chatbox",
+    "releases": "https://github.com/chatboxai/chatbox/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/chatboxai/chatbox"
+    },
+    "stars": {
+      "count": 42727,
+      "source": "https://github.com/chatboxai/chatbox/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.25.0",
+      "date": "2026-12-11",
+      "source": "https://github.com/chatboxai/chatbox/releases/tag/v1.25.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "cherry-studio",
+    "name": "Cherry Studio",
+    "repo": "https://github.com/CherryHQ/cherry-studio",
+    "author": "CherryHQ",
+    "level": "avanz",
+    "category": "agenti",
+    "description": {
+      "it": "Riunisce conversazioni con modelli di più fornitori in un'app desktop.",
+      "en": "Keep conversations with models from multiple providers in one desktop app."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/CherryHQ/cherry-studio/blob/main/LICENSE",
+    "website": "https://github.com/CherryHQ/cherry-studio",
+    "releases": "https://github.com/CherryHQ/cherry-studio/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/CherryHQ/cherry-studio"
+    },
+    "stars": {
+      "count": 54370,
+      "source": "https://github.com/CherryHQ/cherry-studio/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.2.8",
+      "date": "2026-12-10",
+      "source": "https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.8",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 354930143,
+          "size_max": 354930143
+        },
+        {
+          "platform": "macos",
+          "size_min": 335587076,
+          "size_max": 335587076
+        },
+        {
+          "platform": "windows",
+          "size_min": 350293352,
+          "size_max": 350293352
         }
       ]
     }
@@ -64032,6 +64110,46 @@
           "size_max": 17764452
         }
       ]
+    }
+  },
+  {
+    "id": "cookcli",
+    "name": "CookCLI",
+    "repo": "https://github.com/cooklang/CookCLI",
+    "author": "cooklang",
+    "level": "avanz",
+    "category": "ufficio",
+    "description": {
+      "it": "Legge e organizza ricette in formato Cooklang, con ingredienti e liste della spesa.",
+      "en": "Read and organize Cooklang recipes, including ingredients and shopping lists."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/cooklang/cookcli/blob/main/LICENSE",
+    "website": "https://github.com/cooklang/CookCLI",
+    "releases": "https://github.com/cooklang/CookCLI/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/cooklang/CookCLI"
+    },
+    "stars": {
+      "count": 1469,
+      "source": "https://github.com/cooklang/CookCLI/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.42.0",
+      "date": "2026-12-01",
+      "source": "https://github.com/cooklang/cookcli/releases/tag/v0.42.0",
+      "packages": []
     }
   },
   {
@@ -64383,46 +64501,6 @@
     }
   },
   {
-    "id": "pagekin",
-    "name": "Pagekin",
-    "repo": "https://github.com/EthanYoQ/Pagekin",
-    "author": "EthanYoQ",
-    "level": "base",
-    "category": "ufficio",
-    "description": {
-      "it": "Organizza progetti di narrativa lunga sul computer e collega un modello per assistere la scrittura.",
-      "en": "Organize long-form fiction projects on your computer and connect a model to assist with writing."
-    },
-    "alternatives": [],
-    "license": "GPL-3.0",
-    "license_url": "https://github.com/EthanYoQ/Pagekin/blob/master/LICENSE",
-    "website": "https://github.com/EthanYoQ/Pagekin",
-    "releases": "https://github.com/EthanYoQ/Pagekin/releases",
-    "delivery": "desktop",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/EthanYoQ/Pagekin"
-    },
-    "stars": {
-      "count": 3265,
-      "source": "https://github.com/EthanYoQ/Pagekin/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v1.5.6",
-      "date": "2026-12-12",
-      "source": "https://github.com/EthanYoQ/Pagekin/releases/tag/v1.5.6",
-      "packages": []
-    }
-  },
-  {
     "id": "tabby",
     "name": "Tabby",
     "repo": "https://github.com/Eugeny/tabby",
@@ -64701,6 +64779,153 @@
     }
   },
   {
+    "id": "ferdium-app",
+    "name": "Ferdium",
+    "repo": "https://github.com/ferdium/ferdium-app",
+    "author": "ferdium",
+    "level": "base",
+    "category": "comm",
+    "description": {
+      "it": "Raggruppa servizi di messaggistica e collaborazione in schede di un'app desktop.",
+      "en": "Group messaging and collaboration services into tabs in a desktop app."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/ferdium/ferdium-app/blob/develop/LICENSE.md",
+    "website": "https://github.com/ferdium/ferdium-app",
+    "releases": "https://github.com/ferdium/ferdium-app/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/ferdium/ferdium-app"
+    },
+    "stars": {
+      "count": 4856,
+      "source": "https://github.com/ferdium/ferdium-app/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v7.2.3",
+      "date": "2026-09-07",
+      "source": "https://github.com/ferdium/ferdium-app/releases/tag/v7.2.3",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 173196736,
+          "size_max": 173196736
+        },
+        {
+          "platform": "macos",
+          "size_min": 167567454,
+          "size_max": 167567454
+        },
+        {
+          "platform": "windows",
+          "size_min": 135311297,
+          "size_max": 135311297
+        }
+      ]
+    }
+  },
+  {
+    "id": "files",
+    "name": "Files",
+    "repo": "https://github.com/files-community/Files",
+    "author": "files-community",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Gestisce file su Windows con schede, anteprime e viste affiancate.",
+      "en": "Manage files on Windows with tabs, previews and split views."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/files-community/Files/blob/main/LICENSE-MIT",
+    "website": "https://github.com/files-community/Files",
+    "releases": "https://github.com/files-community/Files/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/files-community/Files"
+    },
+    "stars": {
+      "count": 47213,
+      "source": "https://github.com/files-community/Files/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v4.4",
+      "date": "2026-12-06",
+      "source": "https://github.com/files-community/Files/releases/tag/v4.4",
+      "packages": []
+    }
+  },
+  {
+    "id": "mailspring",
+    "name": "Mailspring",
+    "repo": "https://github.com/Foundry376/Mailspring",
+    "author": "Foundry376",
+    "level": "base",
+    "category": "comm",
+    "description": {
+      "it": "Riunisce più account di posta in un client desktop con ricerca e gestione dei thread.",
+      "en": "Combine email accounts in a desktop client with search and thread management."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/Foundry376/Mailspring/blob/master/LICENSE.md",
+    "website": "https://github.com/Foundry376/Mailspring",
+    "releases": "https://github.com/Foundry376/Mailspring/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/Foundry376/Mailspring"
+    },
+    "stars": {
+      "count": 18084,
+      "source": "https://github.com/Foundry376/Mailspring/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "1.26.2",
+      "date": "2026-10-22",
+      "source": "https://github.com/Foundry376/Mailspring/releases/tag/1.26.2",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 145616706,
+          "size_max": 145616706
+        },
+        {
+          "platform": "windows",
+          "size_min": 243827016,
+          "size_max": 243827016
+        }
+      ]
+    }
+  },
+  {
     "id": "whisky",
     "name": "Whisky",
     "repo": "https://github.com/frankea/Whisky",
@@ -64747,21 +64972,21 @@
     }
   },
   {
-    "id": "gitup",
-    "name": "GitUp",
-    "repo": "https://github.com/git-up/GitUp",
-    "author": "git-up",
+    "id": "rowel",
+    "name": "Rowel",
+    "repo": "https://github.com/fwdai/rowel",
+    "author": "fwdai",
     "level": "avanz",
-    "category": "sviluppo",
+    "category": "sic",
     "description": {
-      "it": "Esplora il grafo Git su Mac e interviene sulla cronologia con comandi visuali.",
-      "en": "Explore the Git graph on Mac and edit history through visual controls."
+      "it": "Conserva password e altri dati riservati in una cassaforte con sincronizzazione cifrata facoltativa.",
+      "en": "Store passwords and other private data in a vault with optional encrypted sync."
     },
     "alternatives": [],
     "license": "GPL-3.0",
-    "license_url": "https://github.com/git-up/GitUp/blob/master/LICENSE",
-    "website": "https://github.com/git-up/GitUp",
-    "releases": "https://github.com/git-up/GitUp/releases",
+    "license_url": "https://github.com/fwdai/rowel/blob/main/LICENSE",
+    "website": "https://github.com/fwdai/rowel",
+    "releases": "https://github.com/fwdai/rowel/releases",
     "delivery": "desktop",
     "agent": [],
     "functions": {
@@ -64772,36 +64997,52 @@
     "review": {
       "method": "fonti_ufficiali",
       "date": "2026-12-13",
-      "source": "https://github.com/git-up/GitUp"
+      "source": "https://github.com/fwdai/rowel"
     },
     "stars": {
-      "count": 12195,
-      "source": "https://github.com/git-up/GitUp/stargazers",
+      "count": 1095,
+      "source": "https://github.com/fwdai/rowel/stargazers",
       "date": "2026-12-13"
     },
     "release": {
-      "version": "v1.6.0",
-      "date": "2026-12-07",
-      "source": "https://github.com/git-up/GitUp/releases/tag/v1.6.0",
-      "packages": []
+      "version": "v1.2.3",
+      "date": "2026-12-06",
+      "source": "https://github.com/fwdai/rowel/releases/tag/v1.2.3",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 108022264,
+          "size_max": 108022264
+        },
+        {
+          "platform": "macos",
+          "size_min": 49727612,
+          "size_max": 49727612
+        },
+        {
+          "platform": "windows",
+          "size_min": 16004365,
+          "size_max": 16004365
+        }
+      ]
     }
   },
   {
-    "id": "fsnotes",
-    "name": "FSNotes",
-    "repo": "https://github.com/glushchenko/fsnotes",
-    "author": "glushchenko",
-    "level": "base",
-    "category": "note",
+    "id": "highball",
+    "name": "Highball",
+    "repo": "https://github.com/gauthierpiarrette/highball",
+    "author": "gauthierpiarrette",
+    "level": "avanz",
+    "category": "sistema",
     "description": {
-      "it": "Ordina e ricerca note salvate come file di testo, con formattazione Markdown.",
-      "en": "Organize and search notes stored as text files with Markdown formatting."
+      "it": "Configura ambienti di compatibilità per avviare giochi Windows su macOS.",
+      "en": "Configure compatibility environments for running Windows games on macOS."
     },
     "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/glushchenko/fsnotes/blob/master/LICENSE",
-    "website": "https://github.com/glushchenko/fsnotes",
-    "releases": "https://github.com/glushchenko/fsnotes/releases",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/gauthierpiarrette/highball/blob/main/LICENSE",
+    "website": "https://github.com/gauthierpiarrette/highball",
+    "releases": "https://github.com/gauthierpiarrette/highball/releases",
     "delivery": "desktop",
     "agent": [],
     "functions": {
@@ -64812,18 +65053,75 @@
     "review": {
       "method": "fonti_ufficiali",
       "date": "2026-12-13",
-      "source": "https://github.com/glushchenko/fsnotes"
+      "source": "https://github.com/gauthierpiarrette/highball"
     },
     "stars": {
-      "count": 7636,
-      "source": "https://github.com/glushchenko/fsnotes/stargazers",
+      "count": 2466,
+      "source": "https://github.com/gauthierpiarrette/highball/stargazers",
       "date": "2026-12-13"
     },
     "release": {
-      "version": "v7.6.4",
-      "date": "2026-12-06",
-      "source": "https://github.com/glushchenko/fsnotes/releases/tag/v7.6.4",
-      "packages": []
+      "version": "v0.10.31",
+      "date": "2026-12-11",
+      "source": "https://github.com/gauthierpiarrette/highball/releases/tag/v0.10.31",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 11602344,
+          "size_max": 11602344
+        }
+      ]
+    }
+  },
+  {
+    "id": "glazewm",
+    "name": "GlazeWM",
+    "repo": "https://github.com/glzr-io/glazewm",
+    "author": "glzr-io",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Dispone le finestre di Windows a riquadri e permette di spostarle con la tastiera.",
+      "en": "Arrange Windows windows in tiles and move them with keyboard controls."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/glzr-io/glazewm/blob/main/LICENSE.md",
+    "website": "https://github.com/glzr-io/glazewm",
+    "releases": "https://github.com/glzr-io/glazewm/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/glzr-io/glazewm"
+    },
+    "stars": {
+      "count": 13110,
+      "source": "https://github.com/glzr-io/glazewm/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v3.10.1",
+      "date": "2026-03-21",
+      "source": "https://github.com/glzr-io/glazewm/releases/tag/v3.10.1",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 12250655,
+          "size_max": 12250655
+        },
+        {
+          "platform": "windows",
+          "size_min": 32976688,
+          "size_max": 32976688
+        }
+      ]
     }
   },
   {
@@ -64907,22 +65205,22 @@
     }
   },
   {
-    "id": "hoppscotch",
-    "name": "Hoppscotch",
-    "repo": "https://github.com/hoppscotch/hoppscotch",
-    "author": "hoppscotch",
-    "level": "avanz",
-    "category": "sviluppo",
+    "id": "cyberduck",
+    "name": "Cyberduck",
+    "repo": "https://github.com/iterate-ch/cyberduck",
+    "author": "iterate-ch",
+    "level": "base",
+    "category": "rete",
     "description": {
-      "it": "Invia richieste a un'API e organizza prove ripetibili in raccolte condivisibili.",
-      "en": "Send API requests and organize repeatable checks in shareable collections."
+      "it": "Sfoglia file remoti e trasferisce dati via SFTP, WebDAV o servizi di archiviazione.",
+      "en": "Browse remote files and transfer data through SFTP, WebDAV or storage services."
     },
     "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/hoppscotch/hoppscotch/blob/main/LICENSE",
-    "website": "https://github.com/hoppscotch/hoppscotch",
-    "releases": "https://github.com/hoppscotch/hoppscotch/releases",
-    "delivery": "self-hosted",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/iterate-ch/cyberduck/blob/master/LICENSE.txt",
+    "website": "https://github.com/iterate-ch/cyberduck",
+    "releases": "https://github.com/iterate-ch/cyberduck/releases",
+    "delivery": "desktop",
     "agent": [],
     "functions": {
       "compare": [],
@@ -64932,58 +65230,29 @@
     "review": {
       "method": "fonti_ufficiali",
       "date": "2026-12-13",
-      "source": "https://github.com/hoppscotch/hoppscotch"
+      "source": "https://github.com/iterate-ch/cyberduck"
     },
     "stars": {
-      "count": 81105,
-      "source": "https://github.com/hoppscotch/hoppscotch/stargazers",
+      "count": 4957,
+      "source": "https://github.com/iterate-ch/cyberduck/stargazers",
       "date": "2026-12-13"
     },
     "release": {
-      "version": "2026.11.1",
-      "date": "2026-11-30",
-      "source": "https://github.com/hoppscotch/hoppscotch/releases/tag/2026.11.1",
-      "packages": []
-    }
-  },
-  {
-    "id": "illa-builder",
-    "name": "ILLA Builder",
-    "repo": "https://github.com/illacloud/illa-builder",
-    "author": "illacloud",
-    "level": "avanz",
-    "category": "sviluppo",
-    "description": {
-      "it": "Compone pannelli e moduli interni collegando componenti visuali e fonti dati.",
-      "en": "Build internal dashboards and forms by connecting visual components to data sources."
-    },
-    "alternatives": [],
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/illacloud/illa-builder/blob/beta/LICENSE",
-    "website": "https://github.com/illacloud/illa-builder",
-    "releases": "https://github.com/illacloud/illa-builder/releases",
-    "delivery": "self-hosted",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/illacloud/illa-builder"
-    },
-    "stars": {
-      "count": 12368,
-      "source": "https://github.com/illacloud/illa-builder/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "illa-builder@4.8.5",
-      "date": "2024-08-05",
-      "source": "https://github.com/illacloud/illa-builder/releases/tag/illa-builder%404.8.5",
-      "packages": []
+      "version": "release-9-6-0",
+      "date": "2026-11-05",
+      "source": "https://github.com/iterate-ch/cyberduck/releases/tag/release-9-6-0",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 180585682,
+          "size_max": 180585682
+        },
+        {
+          "platform": "windows",
+          "size_min": 89780224,
+          "size_max": 89780224
+        }
+      ]
     }
   },
   {
@@ -65195,46 +65464,6 @@
       "version": "v2",
       "date": "2025-10-21",
       "source": "https://github.com/jingyaogong/minimind/releases/tag/v2",
-      "packages": []
-    }
-  },
-  {
-    "id": "tapflow",
-    "name": "TapFlow",
-    "repo": "https://github.com/jo-duchan/tapflow",
-    "author": "jo-duchan",
-    "level": "avanz",
-    "category": "sviluppo",
-    "description": {
-      "it": "Rende disponibili simulatori iOS ed emulatori Android nel browser usando la propria infrastruttura.",
-      "en": "Make iOS simulators and Android emulators available in a browser using your own infrastructure."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/jo-duchan/tapflow/blob/main/LICENSE",
-    "website": "https://github.com/jo-duchan/tapflow",
-    "releases": "https://github.com/jo-duchan/tapflow/releases",
-    "delivery": "self-hosted",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/jo-duchan/tapflow"
-    },
-    "stars": {
-      "count": 2429,
-      "source": "https://github.com/jo-duchan/tapflow/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v0.34.0",
-      "date": "2026-12-09",
-      "source": "https://github.com/jo-duchan/tapflow/releases/tag/v0.34.0",
       "packages": []
     }
   },
@@ -65489,6 +65718,98 @@
     }
   },
   {
+    "id": "macusb",
+    "name": "MacUSB",
+    "repo": "https://github.com/Kruszoneq/macUSB",
+    "author": "Kruszoneq",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Prepara supporti USB avviabili da usare per installare macOS.",
+      "en": "Prepare bootable USB media for macOS installation."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/Kruszoneq/macUSB/blob/main/LICENSE.txt",
+    "website": "https://github.com/Kruszoneq/macUSB",
+    "releases": "https://github.com/Kruszoneq/macUSB/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/Kruszoneq/macUSB"
+    },
+    "stars": {
+      "count": 3532,
+      "source": "https://github.com/Kruszoneq/macUSB/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.6",
+      "date": "2026-10-25",
+      "source": "https://github.com/Kruszoneq/macUSB/releases/tag/v2.6",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 34720358,
+          "size_max": 34720358
+        }
+      ]
+    }
+  },
+  {
+    "id": "petrichor",
+    "name": "Petrichor",
+    "repo": "https://github.com/kushalpandya/Petrichor",
+    "author": "kushalpandya",
+    "level": "base",
+    "category": "video",
+    "description": {
+      "it": "Sfoglia e ascolta una libreria musicale locale attraverso un lettore Mac.",
+      "en": "Browse and listen to a local music library through a Mac player."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/kushalpandya/Petrichor/blob/main/LICENSE",
+    "website": "https://github.com/kushalpandya/Petrichor",
+    "releases": "https://github.com/kushalpandya/Petrichor/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/kushalpandya/Petrichor"
+    },
+    "stars": {
+      "count": 1810,
+      "source": "https://github.com/kushalpandya/Petrichor/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.7.3",
+      "date": "2026-11-01",
+      "source": "https://github.com/kushalpandya/Petrichor/releases/tag/v1.7.3",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 21448164,
+          "size_max": 21448164
+        }
+      ]
+    }
+  },
+  {
     "id": "tinypng4mac",
     "name": "TinyPNG4Mac",
     "repo": "https://github.com/kyleduo/TinyPNG4Mac",
@@ -65529,6 +65850,62 @@
     }
   },
   {
+    "id": "tty7",
+    "name": "TTY7",
+    "repo": "https://github.com/l0ng-ai/tty7",
+    "author": "l0ng-ai",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Conserva sessioni da terminale in un servizio di fondo per riaprirle da altre finestre.",
+      "en": "Keep terminal sessions in a background service so they can be reopened from other windows."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/l0ng-ai/tty7/blob/main/LICENSE",
+    "website": "https://github.com/l0ng-ai/tty7",
+    "releases": "https://github.com/l0ng-ai/tty7/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/l0ng-ai/tty7"
+    },
+    "stars": {
+      "count": 1599,
+      "source": "https://github.com/l0ng-ai/tty7/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v26.10.0",
+      "date": "2026-10-12",
+      "source": "https://github.com/l0ng-ai/tty7/releases/tag/v26.10.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 42396152,
+          "size_max": 42396152
+        },
+        {
+          "platform": "macos",
+          "size_min": 38951390,
+          "size_max": 38951390
+        },
+        {
+          "platform": "windows",
+          "size_min": 32359173,
+          "size_max": 32359173
+        }
+      ]
+    }
+  },
+  {
     "id": "ladybird",
     "name": "Ladybird",
     "repo": "https://github.com/LadybirdBrowser/ladybird",
@@ -65565,46 +65942,6 @@
       "version": "2026.50.1",
       "date": "2026-12-10",
       "source": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.1",
-      "packages": []
-    }
-  },
-  {
-    "id": "langbot",
-    "name": "LangBot",
-    "repo": "https://github.com/langbot-app/LangBot",
-    "author": "langbot-app",
-    "level": "avanz",
-    "category": "comm",
-    "description": {
-      "it": "Collega bot conversazionali a piattaforme di messaggistica e configura i modelli da un pannello web.",
-      "en": "Connect chatbots to messaging platforms and configure their models from a web console."
-    },
-    "alternatives": [],
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/langbot-app/LangBot/blob/master/LICENSE",
-    "website": "https://github.com/langbot-app/LangBot",
-    "releases": "https://github.com/langbot-app/LangBot/releases",
-    "delivery": "self-hosted",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/langbot-app/LangBot"
-    },
-    "stars": {
-      "count": 23880,
-      "source": "https://github.com/langbot-app/LangBot/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v4.12.2",
-      "date": "2026-12-12",
-      "source": "https://github.com/langbot-app/LangBot/releases/tag/v4.12.2",
       "packages": []
     }
   },
@@ -65831,6 +66168,62 @@
     }
   },
   {
+    "id": "museeks",
+    "name": "Museeks",
+    "repo": "https://github.com/martpie/museeks",
+    "author": "martpie",
+    "level": "base",
+    "category": "video",
+    "description": {
+      "it": "Riproduce la musica conservata sul computer e la ordina in una libreria con playlist.",
+      "en": "Play music stored on your computer and organize it in a library with playlists."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/martpie/museeks/blob/master/LICENSE",
+    "website": "https://github.com/martpie/museeks",
+    "releases": "https://github.com/martpie/museeks/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/martpie/museeks"
+    },
+    "stars": {
+      "count": 2143,
+      "source": "https://github.com/martpie/museeks/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "0.23.4",
+      "date": "2026-02-19",
+      "source": "https://github.com/martpie/museeks/releases/tag/0.23.4",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 88955384,
+          "size_max": 88955384
+        },
+        {
+          "platform": "macos",
+          "size_min": 8946394,
+          "size_max": 8946394
+        },
+        {
+          "platform": "windows",
+          "size_min": 3291116,
+          "size_max": 3291116
+        }
+      ]
+    }
+  },
+  {
     "id": "masscode",
     "name": "massCode",
     "repo": "https://github.com/massCodeIO/massCode",
@@ -65887,6 +66280,46 @@
     }
   },
   {
+    "id": "mastodon",
+    "name": "Mastodon",
+    "repo": "https://github.com/mastodon/mastodon",
+    "author": "mastodon",
+    "level": "avanz",
+    "category": "comm",
+    "description": {
+      "it": "Gestisce un server sociale federato con profili, messaggi pubblici e moderazione.",
+      "en": "Run a federated social server with profiles, public posts and moderation."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/mastodon/mastodon/blob/main/LICENSE",
+    "website": "https://github.com/mastodon/mastodon",
+    "releases": "https://github.com/mastodon/mastodon/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/mastodon/mastodon"
+    },
+    "stars": {
+      "count": 50656,
+      "source": "https://github.com/mastodon/mastodon/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v5.0.1",
+      "date": "2026-12-10",
+      "source": "https://github.com/mastodon/mastodon/releases/tag/v5.0.1",
+      "packages": []
+    }
+  },
+  {
     "id": "applite",
     "name": "Applite",
     "repo": "https://github.com/milanvarady/Applite",
@@ -65933,21 +66366,21 @@
     }
   },
   {
-    "id": "mitmproxy",
-    "name": "mitmproxy",
-    "repo": "https://github.com/mitmproxy/mitmproxy",
-    "author": "mitmproxy",
+    "id": "misskey",
+    "name": "Misskey",
+    "repo": "https://github.com/misskey-dev/misskey",
+    "author": "misskey-dev",
     "level": "avanz",
-    "category": "rete",
+    "category": "comm",
     "description": {
-      "it": "Ispeziona il traffico HTTP di un ambiente di prova tramite un proxy locale.",
-      "en": "Inspect HTTP traffic in a test environment through a local proxy."
+      "it": "Ospita una comunità sociale federata con timeline, reazioni e canali.",
+      "en": "Host a federated social community with timelines, reactions and channels."
     },
     "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/mitmproxy/mitmproxy/blob/main/LICENSE",
-    "website": "https://github.com/mitmproxy/mitmproxy",
-    "releases": "https://github.com/mitmproxy/mitmproxy/releases",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/misskey-dev/misskey/blob/develop/COPYING",
+    "website": "https://github.com/misskey-dev/misskey",
+    "releases": "https://github.com/misskey-dev/misskey/releases",
     "delivery": "self-hosted",
     "agent": [],
     "functions": {
@@ -65958,97 +66391,17 @@
     "review": {
       "method": "fonti_ufficiali",
       "date": "2026-12-13",
-      "source": "https://github.com/mitmproxy/mitmproxy"
+      "source": "https://github.com/misskey-dev/misskey"
     },
     "stars": {
-      "count": 47587,
-      "source": "https://github.com/mitmproxy/mitmproxy/stargazers",
+      "count": 11428,
+      "source": "https://github.com/misskey-dev/misskey/stargazers",
       "date": "2026-12-13"
     },
     "release": {
-      "version": "v12.3.1",
-      "date": "2026-10-25",
-      "source": "https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.1",
-      "packages": []
-    }
-  },
-  {
-    "id": "mjml",
-    "name": "MJML",
-    "repo": "https://github.com/mjmlio/mjml",
-    "author": "mjmlio",
-    "level": "avanz",
-    "category": "sviluppo",
-    "description": {
-      "it": "Converte modelli di posta in HTML impaginato per più client email.",
-      "en": "Compile email templates into HTML layouts for multiple mail clients."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/mjmlio/mjml/blob/master/LICENSE.md",
-    "website": "https://github.com/mjmlio/mjml",
-    "releases": "https://github.com/mjmlio/mjml/releases",
-    "delivery": "self-hosted",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/mjmlio/mjml"
-    },
-    "stars": {
-      "count": 18326,
-      "source": "https://github.com/mjmlio/mjml/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v5.4.1",
-      "date": "2026-09-10",
-      "source": "https://github.com/mjmlio/mjml/releases/tag/v5.4.1",
-      "packages": []
-    }
-  },
-  {
-    "id": "maestro",
-    "name": "Maestro",
-    "repo": "https://github.com/mobile-dev-inc/maestro",
-    "author": "mobile-dev-inc",
-    "level": "avanz",
-    "category": "sviluppo",
-    "description": {
-      "it": "Definisce flussi di prova che riproducono tocchi e altre interazioni nelle app mobili.",
-      "en": "Define test flows that reproduce taps and other interactions in mobile apps."
-    },
-    "alternatives": [],
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/mobile-dev-inc/Maestro/blob/main/LICENSE",
-    "website": "https://github.com/mobile-dev-inc/maestro",
-    "releases": "https://github.com/mobile-dev-inc/maestro/releases",
-    "delivery": "self-hosted",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/mobile-dev-inc/maestro"
-    },
-    "stars": {
-      "count": 16701,
-      "source": "https://github.com/mobile-dev-inc/maestro/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "cli-2.13.0",
-      "date": "2026-11-27",
-      "source": "https://github.com/mobile-dev-inc/Maestro/releases/tag/cli-2.13.0",
+      "version": "2026.12.0",
+      "date": "2026-12-12",
+      "source": "https://github.com/misskey-dev/misskey/releases/tag/2026.12.0",
       "packages": []
     }
   },
@@ -66277,46 +66630,6 @@
     }
   },
   {
-    "id": "last30days-skill",
-    "name": "Last 30 Days",
-    "repo": "https://github.com/mvanhorn/last30days-skill",
-    "author": "mvanhorn",
-    "level": "avanz",
-    "category": "ufficio",
-    "description": {
-      "it": "Raccoglie discussioni recenti su un tema per preparare un riepilogo di ricerca.",
-      "en": "Collect recent discussions on a topic to prepare a research summary."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/mvanhorn/last30days-skill/blob/main/LICENSE",
-    "website": "https://github.com/mvanhorn/last30days-skill",
-    "releases": "https://github.com/mvanhorn/last30days-skill/releases",
-    "delivery": "self-hosted",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/mvanhorn/last30days-skill"
-    },
-    "stars": {
-      "count": 83842,
-      "source": "https://github.com/mvanhorn/last30days-skill/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v4.10.0",
-      "date": "2026-12-10",
-      "source": "https://github.com/mvanhorn/last30days-skill/releases/tag/v4.10.0",
-      "packages": []
-    }
-  },
-  {
     "id": "flowvision",
     "name": "FlowVision",
     "repo": "https://github.com/netdcy/FlowVision",
@@ -66437,6 +66750,46 @@
     }
   },
   {
+    "id": "niri",
+    "name": "niri",
+    "repo": "https://github.com/niri-wm/niri",
+    "author": "niri-wm",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Dispone le finestre Wayland in colonne che scorrono orizzontalmente.",
+      "en": "Arrange Wayland windows in horizontally scrolling columns."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/niri-wm/niri/blob/main/LICENSE",
+    "website": "https://github.com/niri-wm/niri",
+    "releases": "https://github.com/niri-wm/niri/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/niri-wm/niri"
+    },
+    "stars": {
+      "count": 29533,
+      "source": "https://github.com/niri-wm/niri/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v26.04",
+      "date": "2026-04-25",
+      "source": "https://github.com/niri-wm/niri/releases/tag/v26.04",
+      "packages": []
+    }
+  },
+  {
     "id": "ntfstool",
     "name": "NTFSTool",
     "repo": "https://github.com/ntfstool/ntfstool",
@@ -66473,46 +66826,6 @@
       "version": "v5.0.5",
       "date": "2026-11-28",
       "source": "https://github.com/ntfstool/ntfstool/releases/tag/v5.0.5",
-      "packages": []
-    }
-  },
-  {
-    "id": "nuttyartist-notes",
-    "name": "Notes",
-    "repo": "https://github.com/nuttyartist/notes",
-    "author": "nuttyartist",
-    "level": "base",
-    "category": "note",
-    "description": {
-      "it": "Crea e cerca appunti rapidi in una raccolta personale sul desktop.",
-      "en": "Create and search quick notes in a personal desktop collection."
-    },
-    "alternatives": [],
-    "license": "MPL-2.0",
-    "license_url": "https://github.com/nuttyartist/notes/blob/master/LICENSE",
-    "website": "https://github.com/nuttyartist/notes",
-    "releases": "https://github.com/nuttyartist/notes/releases",
-    "delivery": "desktop",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/nuttyartist/notes"
-    },
-    "stars": {
-      "count": 4268,
-      "source": "https://github.com/nuttyartist/notes/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v2.3.1",
-      "date": "2024-10-01",
-      "source": "https://github.com/nuttyartist/notes/releases/tag/v2.3.1",
       "packages": []
     }
   },
@@ -66765,46 +67078,6 @@
     }
   },
   {
-    "id": "vimr",
-    "name": "VimR",
-    "repo": "https://github.com/qvacua/vimr",
-    "author": "qvacua",
-    "level": "avanz",
-    "category": "sviluppo",
-    "description": {
-      "it": "Usa Neovim da un'interfaccia Mac con schede e navigazione dei file.",
-      "en": "Use Neovim from a Mac interface with tabs and file navigation."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/qvacua/vimr/blob/master/LICENSE",
-    "website": "https://github.com/qvacua/vimr",
-    "releases": "https://github.com/qvacua/vimr/releases",
-    "delivery": "desktop",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/qvacua/vimr"
-    },
-    "stars": {
-      "count": 7019,
-      "source": "https://github.com/qvacua/vimr/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v0.69.0-20261210.210219",
-      "date": "2026-12-10",
-      "source": "https://github.com/qvacua/vimr/releases/tag/v0.69.0-20261210.210219",
-      "packages": []
-    }
-  },
-  {
     "id": "windhawk",
     "name": "Windhawk",
     "repo": "https://github.com/ramensoftware/windhawk",
@@ -66848,6 +67121,46 @@
           "size_max": 11570480
         }
       ]
+    }
+  },
+  {
+    "id": "altsnap",
+    "name": "AltSnap",
+    "repo": "https://github.com/RamonUnch/AltSnap",
+    "author": "RamonUnch",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Sposta e ridimensiona finestre su Windows combinando tasti e pulsanti del mouse.",
+      "en": "Move and resize Windows windows using key and mouse button combinations."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/RamonUnch/AltSnap/blob/main/License.txt",
+    "website": "https://github.com/RamonUnch/AltSnap",
+    "releases": "https://github.com/RamonUnch/AltSnap/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/RamonUnch/AltSnap"
+    },
+    "stars": {
+      "count": 5487,
+      "source": "https://github.com/RamonUnch/AltSnap/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "1.68",
+      "date": "2026-07-04",
+      "source": "https://github.com/RamonUnch/AltSnap/releases/tag/1.68",
+      "packages": []
     }
   },
   {
@@ -67065,21 +67378,21 @@
     }
   },
   {
-    "id": "responsively-app",
-    "name": "Responsively App",
-    "repo": "https://github.com/responsively-org/responsively-app",
-    "author": "responsively-org",
-    "level": "avanz",
-    "category": "sviluppo",
+    "id": "finetune",
+    "name": "FineTune",
+    "repo": "https://github.com/ronitsingh10/FineTune",
+    "author": "ronitsingh10",
+    "level": "base",
+    "category": "voce",
     "description": {
-      "it": "Apre una pagina in più dimensioni di schermo per controllare il layout responsivo.",
-      "en": "Open a page at several screen sizes to review its responsive layout."
+      "it": "Regola separatamente il volume delle applicazioni aperte sul Mac.",
+      "en": "Adjust the volume of individual apps running on a Mac."
     },
     "alternatives": [],
-    "license": "AGPL-3.0",
-    "license_url": "https://github.com/responsively-org/responsively-app/blob/main/LICENSE",
-    "website": "https://github.com/responsively-org/responsively-app",
-    "releases": "https://github.com/responsively-org/responsively-app/releases",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/ronitsingh10/FineTune/blob/main/LICENSE",
+    "website": "https://github.com/ronitsingh10/FineTune",
+    "releases": "https://github.com/ronitsingh10/FineTune/releases",
     "delivery": "desktop",
     "agent": [],
     "functions": {
@@ -67090,18 +67403,24 @@
     "review": {
       "method": "fonti_ufficiali",
       "date": "2026-12-13",
-      "source": "https://github.com/responsively-org/responsively-app"
+      "source": "https://github.com/ronitsingh10/FineTune"
     },
     "stars": {
-      "count": 25625,
-      "source": "https://github.com/responsively-org/responsively-app/stargazers",
+      "count": 10449,
+      "source": "https://github.com/ronitsingh10/FineTune/stargazers",
       "date": "2026-12-13"
     },
     "release": {
-      "version": "v2.0.0",
-      "date": "2026-12-06",
-      "source": "https://github.com/responsively-org/responsively-app/releases/tag/v2.0.0",
-      "packages": []
+      "version": "v1.9.0",
+      "date": "2026-07-09",
+      "source": "https://github.com/ronitsingh10/FineTune/releases/tag/v1.9.0",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 5436346,
+          "size_max": 5436346
+        }
+      ]
     }
   },
   {
@@ -67281,22 +67600,22 @@
     }
   },
   {
-    "id": "create-dmg",
-    "name": "create-dmg",
-    "repo": "https://github.com/sindresorhus/create-dmg",
+    "id": "caprine",
+    "name": "Caprine",
+    "repo": "https://github.com/sindresorhus/caprine",
     "author": "sindresorhus",
-    "level": "avanz",
-    "category": "sviluppo",
+    "level": "base",
+    "category": "comm",
     "description": {
-      "it": "Prepara immagini disco macOS da usare per distribuire un'applicazione.",
-      "en": "Prepare macOS disk images for application distribution."
+      "it": "Apre le conversazioni di Messenger in una finestra desktop con notifiche configurabili.",
+      "en": "Open Messenger conversations in a desktop window with configurable notifications."
     },
     "alternatives": [],
     "license": "MIT",
-    "license_url": "https://github.com/sindresorhus/create-dmg/blob/main/license",
-    "website": "https://github.com/sindresorhus/create-dmg",
-    "releases": "https://github.com/sindresorhus/create-dmg/releases",
-    "delivery": "self-hosted",
+    "license_url": "https://github.com/sindresorhus/caprine/blob/main/license",
+    "website": "https://github.com/sindresorhus/caprine",
+    "releases": "https://github.com/sindresorhus/caprine/releases",
+    "delivery": "desktop",
     "agent": [],
     "functions": {
       "compare": [],
@@ -67306,18 +67625,80 @@
     "review": {
       "method": "fonti_ufficiali",
       "date": "2026-12-13",
-      "source": "https://github.com/sindresorhus/create-dmg"
+      "source": "https://github.com/sindresorhus/caprine"
     },
     "stars": {
-      "count": 5399,
-      "source": "https://github.com/sindresorhus/create-dmg/stargazers",
+      "count": 7428,
+      "source": "https://github.com/sindresorhus/caprine/stargazers",
       "date": "2026-12-13"
     },
     "release": {
-      "version": "v8.1.0",
-      "date": "2026-03-21",
-      "source": "https://github.com/sindresorhus/create-dmg/releases/tag/v8.1.0",
-      "packages": []
+      "version": "v2.61.0",
+      "date": "2026-01-02",
+      "source": "https://github.com/sindresorhus/caprine/releases/tag/v2.61.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 112918994,
+          "size_max": 112918994
+        },
+        {
+          "platform": "macos",
+          "size_min": 102932128,
+          "size_max": 102932128
+        },
+        {
+          "platform": "windows",
+          "size_min": 82253545,
+          "size_max": 82253545
+        }
+      ]
+    }
+  },
+  {
+    "id": "kaset",
+    "name": "Kaset",
+    "repo": "https://github.com/sozercan/kaset",
+    "author": "sozercan",
+    "level": "base",
+    "category": "video",
+    "description": {
+      "it": "Riproduce musica di YouTube Music in una finestra nativa del Mac.",
+      "en": "Play YouTube Music in a native Mac window."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/sozercan/kaset/blob/main/LICENSE",
+    "website": "https://github.com/sozercan/kaset",
+    "releases": "https://github.com/sozercan/kaset/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/sozercan/kaset"
+    },
+    "stars": {
+      "count": 2732,
+      "source": "https://github.com/sozercan/kaset/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.15.0",
+      "date": "2026-11-29",
+      "source": "https://github.com/sozercan/kaset/releases/tag/v0.15.0",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 20129071,
+          "size_max": 20129071
+        }
+      ]
     }
   },
   {
@@ -67374,6 +67755,97 @@
           "size_max": 123761616
         }
       ]
+    }
+  },
+  {
+    "id": "codexbar",
+    "name": "CodexBar",
+    "repo": "https://github.com/steipete/CodexBar",
+    "author": "steipete",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Mostra nella barra dei menu del Mac i consumi e le quote degli strumenti AI supportati.",
+      "en": "Show usage and limits for supported AI tools in the Mac menu bar."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/steipete/CodexBar/blob/main/LICENSE",
+    "website": "https://github.com/steipete/CodexBar",
+    "releases": "https://github.com/steipete/CodexBar/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/steipete/CodexBar"
+    },
+    "stars": {
+      "count": 23714,
+      "source": "https://github.com/steipete/CodexBar/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.86.0",
+      "date": "2026-12-09",
+      "source": "https://github.com/steipete/CodexBar/releases/tag/v0.86.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 267902,
+          "size_max": 267902
+        },
+        {
+          "platform": "macos",
+          "size_min": 89857368,
+          "size_max": 89857368
+        }
+      ]
+    }
+  },
+  {
+    "id": "sway",
+    "name": "Sway",
+    "repo": "https://github.com/swaywm/sway",
+    "author": "swaywm",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Organizza finestre Wayland a riquadri configurabili su Linux.",
+      "en": "Arrange Wayland windows in configurable tiles on Linux."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/swaywm/sway/blob/master/LICENSE",
+    "website": "https://github.com/swaywm/sway",
+    "releases": "https://github.com/swaywm/sway/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/swaywm/sway"
+    },
+    "stars": {
+      "count": 17616,
+      "source": "https://github.com/swaywm/sway/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "1.12",
+      "date": "2026-05-25",
+      "source": "https://github.com/swaywm/sway/releases/tag/1.12",
+      "packages": []
     }
   },
   {
@@ -67509,46 +67981,6 @@
       "version": "create-tauri-app-js-v4.8.1",
       "date": "2026-12-03",
       "source": "https://github.com/tauri-apps/create-tauri-app/releases/tag/create-tauri-app-js-v4.8.1",
-      "packages": []
-    }
-  },
-  {
-    "id": "tauri",
-    "name": "Tauri",
-    "repo": "https://github.com/tauri-apps/tauri",
-    "author": "tauri-apps",
-    "level": "avanz",
-    "category": "sviluppo",
-    "description": {
-      "it": "Compila interfacce web con un backend Rust in applicazioni da distribuire su più sistemi.",
-      "en": "Package web interfaces with a Rust backend as apps for multiple systems."
-    },
-    "alternatives": [],
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/tauri-apps/tauri/blob/dev/LICENSE-APACHE-2.0",
-    "website": "https://github.com/tauri-apps/tauri",
-    "releases": "https://github.com/tauri-apps/tauri/releases",
-    "delivery": "self-hosted",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/tauri-apps/tauri"
-    },
-    "stars": {
-      "count": 113576,
-      "source": "https://github.com/tauri-apps/tauri/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "tauri-cli-v2.13.1",
-      "date": "2026-12-12",
-      "source": "https://github.com/tauri-apps/tauri/releases/tag/tauri-cli-v2.13.1",
       "packages": []
     }
   },
@@ -67745,6 +68177,62 @@
     }
   },
   {
+    "id": "tutanota",
+    "name": "Tuta Mail",
+    "repo": "https://github.com/tutao/tutanota",
+    "author": "tutao",
+    "level": "base",
+    "category": "comm",
+    "description": {
+      "it": "Legge e gestisce posta e calendario cifrati dal client desktop del servizio Tuta.",
+      "en": "Read and manage encrypted mail and calendars through Tuta's desktop client."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/tutao/tutanota/blob/master/LICENSE.txt",
+    "website": "https://github.com/tutao/tutanota",
+    "releases": "https://github.com/tutao/tutanota/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/tutao/tutanota"
+    },
+    "stars": {
+      "count": 8260,
+      "source": "https://github.com/tutao/tutanota/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "tutanota-desktop-release-376.261210.1",
+      "date": "2026-12-11",
+      "source": "https://github.com/tutao/tutanota/releases/tag/tutanota-desktop-release-376.261210.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 151174608,
+          "size_max": 151174608
+        },
+        {
+          "platform": "macos",
+          "size_min": 263431424,
+          "size_max": 263431424
+        },
+        {
+          "platform": "windows",
+          "size_min": 144377000,
+          "size_max": 144377000
+        }
+      ]
+    }
+  },
+  {
     "id": "miaoyan",
     "name": "MiaoYan",
     "repo": "https://github.com/tw93/MiaoYan",
@@ -67912,6 +68400,62 @@
           "platform": "macos",
           "size_min": 9348304,
           "size_max": 9348304
+        }
+      ]
+    }
+  },
+  {
+    "id": "electronmail",
+    "name": "ElectronMail",
+    "repo": "https://github.com/vladimiry/ElectronMail",
+    "author": "vladimiry",
+    "level": "base",
+    "category": "comm",
+    "description": {
+      "it": "Accede a caselle Proton Mail da un client desktop con archiviazione locale delle email.",
+      "en": "Access Proton Mail accounts through a desktop client with local message storage."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/vladimiry/ElectronMail/blob/master/LICENSE",
+    "website": "https://github.com/vladimiry/ElectronMail",
+    "releases": "https://github.com/vladimiry/ElectronMail/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/vladimiry/ElectronMail"
+    },
+    "stars": {
+      "count": 1694,
+      "source": "https://github.com/vladimiry/ElectronMail/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v5.3.10",
+      "date": "2026-09-29",
+      "source": "https://github.com/vladimiry/ElectronMail/releases/tag/v5.3.10",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 239636322,
+          "size_max": 239636322
+        },
+        {
+          "platform": "macos",
+          "size_min": 254435621,
+          "size_max": 254435621
+        },
+        {
+          "platform": "windows",
+          "size_min": 212216411,
+          "size_max": 212216411
         }
       ]
     }
@@ -68187,6 +68731,46 @@
     }
   },
   {
+    "id": "xbmc",
+    "name": "Kodi",
+    "repo": "https://github.com/xbmc/xbmc",
+    "author": "xbmc",
+    "level": "base",
+    "category": "video",
+    "description": {
+      "it": "Organizza e riproduce raccolte musicali e video da un centro multimediale.",
+      "en": "Organize and play music and video collections from a media center."
+    },
+    "alternatives": [],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/xbmc/xbmc/blob/master/LICENSE.md",
+    "website": "https://github.com/xbmc/xbmc",
+    "releases": "https://github.com/xbmc/xbmc/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/xbmc/xbmc"
+    },
+    "stars": {
+      "count": 21610,
+      "source": "https://github.com/xbmc/xbmc/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "21.3-Omega",
+      "date": "2025-10-31",
+      "source": "https://github.com/xbmc/xbmc/releases/tag/21.3-Omega",
+      "packages": []
+    }
+  },
+  {
     "id": "flyenv",
     "name": "FlyEnv",
     "repo": "https://github.com/xpf0000/FlyEnv",
@@ -68286,6 +68870,46 @@
           "size_max": 33244314
         }
       ]
+    }
+  },
+  {
+    "id": "yt-dlp",
+    "name": "yt-dlp",
+    "repo": "https://github.com/yt-dlp/yt-dlp",
+    "author": "yt-dlp",
+    "level": "avanz",
+    "category": "video",
+    "description": {
+      "it": "Scarica contenuti multimediali dai servizi supportati tramite comandi da terminale.",
+      "en": "Download media from supported services using terminal commands."
+    },
+    "alternatives": [],
+    "license": "Unlicense",
+    "license_url": "https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE",
+    "website": "https://github.com/yt-dlp/yt-dlp",
+    "releases": "https://github.com/yt-dlp/yt-dlp/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/yt-dlp/yt-dlp"
+    },
+    "stars": {
+      "count": 214989,
+      "source": "https://github.com/yt-dlp/yt-dlp/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "2026.12.06",
+      "date": "2026-12-06",
+      "source": "https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.06",
+      "packages": []
     }
   },
   {

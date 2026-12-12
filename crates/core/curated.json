@@ -63377,7 +63377,13 @@
     "website": "https://github.com/arnegiacomo/fugleramme",
     "releases": "https://github.com/arnegiacomo/fugleramme/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/arnegiacomo/fugleramme/blob/69cefd5b457136771545f75d56337d3e0a589591/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63425,7 +63431,15 @@
     "website": "https://github.com/JustVugg/colibri",
     "releases": "https://github.com/JustVugg/colibri/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/JustVugg/colibri/blob/3f367b9bd0b426db1856948c0df94219e1b1a0b7/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63473,7 +63487,13 @@
     "website": "https://github.com/drumih/turbo-fieldfare",
     "releases": "https://github.com/drumih/turbo-fieldfare/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63521,7 +63541,15 @@
     "website": "https://github.com/simpsoka/zigzag",
     "releases": "https://github.com/simpsoka/zigzag/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/simpsoka/zigzag/blob/87de71daaa12138c4b4bbc1cb51e185ce1d3c731/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63585,7 +63613,15 @@
     "website": "https://github.com/tamnd/kage",
     "releases": "https://github.com/tamnd/kage/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/tamnd/kage/blob/5b9e8207406b9044f7dc1564c78196ba139e3a68/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63633,7 +63669,13 @@
     "website": "https://github.com/devdotfast/whiteboard",
     "releases": "https://github.com/devdotfast/whiteboard/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/devdotfast/whiteboard/blob/d64c715aec7f82c32c7b98aeb079edc1dcf3a1fa/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63697,7 +63739,15 @@
     "website": "https://github.com/reladraw/reladraw",
     "releases": "https://github.com/reladraw/reladraw/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/reladraw/reladraw/blob/f1c7b5f9effe8afe8a5c34dea6a368b7630a3aa5/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63745,7 +63795,15 @@
     "website": "https://github.com/inkeep/open-knowledge",
     "releases": "https://github.com/inkeep/open-knowledge/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/inkeep/open-knowledge/blob/02a6b1ac541449ccb35234d057751d453d31b5bc/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63809,7 +63867,15 @@
     "website": "https://github.com/FrigadeHQ/yogurt",
     "releases": "https://github.com/FrigadeHQ/yogurt/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/FrigadeHQ/yogurt/blob/3196483d19d72f9155db36def8c8adda76124736/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63873,7 +63939,15 @@
     "website": "https://github.com/nubjs/nub",
     "releases": "https://github.com/nubjs/nub/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/nubjs/nub/blob/2a1f07619e8f517371011fec3304936803ca6345/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63921,7 +63995,15 @@
     "website": "https://github.com/experientiallabs/experiential",
     "releases": "https://github.com/experientiallabs/experiential/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/experientiallabs/experiential/blob/4b0558e9a5125cb450a6a3e915e6fed458c259ca/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63969,7 +64051,15 @@
     "website": "https://github.com/rowboatlabs/rowboat",
     "releases": "https://github.com/rowboatlabs/rowboat/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/rowboatlabs/rowboat/blob/dccad96de4460f2d5ae98e74350624339fbd1fe2/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "oauth"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64033,7 +64123,15 @@
     "website": "https://github.com/mikroverk/esp32sim",
     "releases": "https://github.com/mikroverk/esp32sim/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/mikroverk/esp32sim/blob/120c5ddae26da018b624fe1e2dc8afe2c1512974/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64092,7 +64190,13 @@
     "website": "https://github.com/mokshablr/gander",
     "releases": "https://github.com/mokshablr/gander/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/mokshablr/gander/blob/62f4e026d20673ab3c2bee23fc313a076a4dc88d/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64140,7 +64244,15 @@
     "website": "https://github.com/palmier-io/palmier-pro",
     "releases": "https://github.com/palmier-io/palmier-pro/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/palmier-io/palmier-pro/blob/67ccd2cf03731d0f40c9210aa39c86119ba8a662/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64194,7 +64306,15 @@
     "website": "https://github.com/Paca-AI/paca",
     "releases": "https://github.com/Paca-AI/paca/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/Paca-AI/paca/blob/0e54345f710b2235a6ece130c8e2191e6618490e/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64242,7 +64362,13 @@
     "website": "https://github.com/HolyArrs/HolyArrs",
     "releases": "https://github.com/HolyArrs/HolyArrs/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/HolyArrs/HolyArrs/blob/be5ef8767d8827c04b99b602cf725ec5288128cc/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64290,7 +64416,13 @@
     "website": "https://github.com/AntigmaLabs/ante",
     "releases": "https://github.com/AntigmaLabs/ante/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/AntigmaLabs/ante/blob/4821e4b47085325c578c1d18f3484369846facc1/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64338,7 +64470,13 @@
     "website": "https://github.com/cosmtrek/mindwalk",
     "releases": "https://github.com/cosmtrek/mindwalk/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/cosmtrek/mindwalk/blob/77cd79596a1b7f9f62256ea06485e15182a09566/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64386,7 +64524,15 @@
     "website": "https://github.com/overflowy/make-look-scanned",
     "releases": "https://github.com/overflowy/make-look-scanned/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/overflowy/make-look-scanned/blob/bd9d24fb727c323e88f3f8897d3ef6a2c6889852/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64434,7 +64580,15 @@
     "website": "https://github.com/MakazhanAlpamys/Soup",
     "releases": "https://github.com/MakazhanAlpamys/Soup/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/MakazhanAlpamys/Soup/blob/2705fe9fe936f18e70c959cd613a2a86da012556/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64482,7 +64636,13 @@
     "website": "https://github.com/Parcha-ai/agentrun",
     "releases": "https://github.com/Parcha-ai/agentrun/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Parcha-ai/agentrun/blob/90df3eafbc69603aebd2db14c6fbafa213d0eec6/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64530,7 +64690,13 @@
     "website": "https://github.com/reflex-dev/xy",
     "releases": "https://github.com/reflex-dev/xy/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/reflex-dev/xy/blob/505bdc576240b4964d6d76e87ed89943dfa2416d/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64578,7 +64744,13 @@
     "website": "https://github.com/diggerhq/opencomputer",
     "releases": "https://github.com/diggerhq/opencomputer/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/diggerhq/opencomputer/blob/1b7939a2f79f012a4a5c17ac0f8dea46e3df72a1/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64626,7 +64798,15 @@
     "website": "https://github.com/omnara-ai/omnara",
     "releases": "https://github.com/omnara-ai/omnara/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/omnara-ai/omnara/blob/ccb0b87501e94841e7f692f3672d1e1fde75647e/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "oauth"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64674,7 +64854,15 @@
     "website": "https://github.com/onecli/onecli",
     "releases": "https://github.com/onecli/onecli/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/onecli/onecli/blob/8ffa922fac247fbb184531698b79a6a573e2a300/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64722,7 +64910,15 @@
     "website": "https://github.com/weavon/weavon",
     "releases": "https://github.com/weavon/weavon/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/weavon/weavon/blob/7dbef6b0dd70b4aef3fb12878f549ca4a3e25fc0/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64770,7 +64966,15 @@
     "website": "https://github.com/LargeModGames/spotatui",
     "releases": "https://github.com/LargeModGames/spotatui/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/LargeModGames/spotatui/blob/bad01e74b2de8d425ec821d1b84c05b12a3afa34/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64834,7 +65038,15 @@
     "website": "https://github.com/ciromattia/kcc",
     "releases": "https://github.com/ciromattia/kcc/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/ciromattia/kcc/blob/25413b69143655c41784682909fc85163f6a54e5/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64898,7 +65110,13 @@
     "website": "https://github.com/kividbio/kividb",
     "releases": "https://github.com/kividbio/kividb/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/kividbio/kividb/blob/957b0f1196ccd5a680b7548a94d838b7375454ed/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64946,7 +65164,13 @@
     "website": "https://github.com/nano-muse/nanoMuse",
     "releases": "https://github.com/nano-muse/nanoMuse/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/nano-muse/nanoMuse/blob/85b5b789224bc308ec37446fdecffdcc2afab07e/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64994,7 +65218,15 @@
     "website": "https://github.com/ctxrs/ctx",
     "releases": "https://github.com/ctxrs/ctx/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/ctxrs/ctx/blob/57760b27eee77bbe362b3f7fd70f57fe4b547cb5/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65042,7 +65274,13 @@
     "website": "https://github.com/EverMind-AI/Raven",
     "releases": "https://github.com/EverMind-AI/Raven/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/EverMind-AI/Raven/blob/84816807e95d9d473c83f0ab9ff48a3e1bd75265/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65090,7 +65328,15 @@
     "website": "https://github.com/RunanywhereAI/trnrt",
     "releases": "https://github.com/RunanywhereAI/trnrt/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/RunanywhereAI/trnrt/blob/0633bf39118ee669156f46c400cd1dbb9d35cb0d/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65138,7 +65384,13 @@
     "website": "https://github.com/withcoral/coral",
     "releases": "https://github.com/withcoral/coral/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/withcoral/coral/blob/7e377c7da3a430921f588f0dd10b34571e4e3f17/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65186,7 +65438,15 @@
     "website": "https://github.com/gitkb/meta",
     "releases": "https://github.com/gitkb/meta/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/gitkb/meta/blob/5a3022e3a4e10fd8801dd81d9eb2a52a51628393/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65234,7 +65494,13 @@
     "website": "https://github.com/omacom/try-omarchy",
     "releases": "https://github.com/omacom/try-omarchy/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/omacom/try-omarchy/blob/68742e9f41805a469033b520d387454af0dde71d/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65282,7 +65548,15 @@
     "website": "https://github.com/block/buzz",
     "releases": "https://github.com/block/buzz/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/block/buzz/blob/5414efb66c52207190a30f359cfc2a3b98f5c9f6/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65330,7 +65604,15 @@
     "website": "https://github.com/AgenticResourceRegistry/AgenticResourceRegistry",
     "releases": "https://github.com/AgenticResourceRegistry/AgenticResourceRegistry/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/AgenticResourceRegistry/AgenticResourceRegistry/blob/7143ff49b0843a45a5a9b0a3486300bd380808d1/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65378,7 +65660,13 @@
     "website": "https://github.com/openlake-project/openlake",
     "releases": "https://github.com/openlake-project/openlake/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/openlake-project/openlake/blob/27bb284403534984ca152bf72994ae0bce12c541/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65426,7 +65714,13 @@
     "website": "https://github.com/biolend83/tubehaus",
     "releases": "https://github.com/biolend83/tubehaus/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/biolend83/tubehaus/blob/ec3b26657635e4a24af924b8e67e96d42532058f/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65490,7 +65784,15 @@
     "website": "https://github.com/OpenTodoApp/OpenTodo",
     "releases": "https://github.com/OpenTodoApp/OpenTodo/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/OpenTodoApp/OpenTodo/blob/e3f85ff9f936359c57043ae6e7170f1f3b858500/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65538,7 +65840,15 @@
     "website": "https://github.com/mozilla-ai/otari",
     "releases": "https://github.com/mozilla-ai/otari/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/mozilla-ai/otari/blob/ea380f54fc88dd57f0147a0ce055ee405e33a4a8/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65586,7 +65896,15 @@
     "website": "https://github.com/sqliteai/warp",
     "releases": "https://github.com/sqliteai/warp/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/sqliteai/warp/blob/99a07e00eb084be9e0112bd5c904dcce5432ae60/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65634,7 +65952,13 @@
     "website": "https://github.com/Adam-CAD/CADAM",
     "releases": "https://github.com/Adam-CAD/CADAM/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Adam-CAD/CADAM/blob/03323af4a2b7bad6cd460fd4193a4ce5a8654ffd/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65682,7 +66006,15 @@
     "website": "https://github.com/openai/codex",
     "releases": "https://github.com/openai/codex/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/openai/codex/blob/55a27cd7bb29b03128eb143a9a3c9c59e1555ce7/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "oauth"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65730,7 +66062,13 @@
     "website": "https://github.com/plbrault/youre-the-os",
     "releases": "https://github.com/plbrault/youre-the-os/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/plbrault/youre-the-os/blob/efa6ead06103d7cebd89a22cb0d3ce04083c147d/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65778,7 +66116,15 @@
     "website": "https://github.com/google/copybara",
     "releases": "https://github.com/google/copybara/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/google/copybara/blob/ac2063837c746a4063d31b4dee3592243a2c2769/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65826,7 +66172,15 @@
     "website": "https://github.com/Chocobozzz/PeerTube",
     "releases": "https://github.com/Chocobozzz/PeerTube/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/Chocobozzz/PeerTube/blob/a31c89f8068fbe465aeac0985ac5010e0ee59a07/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65874,7 +66228,15 @@
     "website": "https://github.com/HUANGCHIHHUNGLeo/claude-real-video",
     "releases": "https://github.com/HUANGCHIHHUNGLeo/claude-real-video/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/HUANGCHIHHUNGLeo/claude-real-video/blob/afb11b71e86f87e1af3bd88933da4128c26ec803/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65922,7 +66284,13 @@
     "website": "https://github.com/librepods-org/librepods",
     "releases": "https://github.com/librepods-org/librepods/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/librepods-org/librepods/blob/89356c08cea3db0b6b54792d9329d09a87cc85fa/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65970,7 +66338,13 @@
     "website": "https://github.com/teamchong/pxpipe",
     "releases": "https://github.com/teamchong/pxpipe/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/teamchong/pxpipe/blob/7b84f4732a64dd40a27f54b61739ee55451bd4f6/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66018,7 +66392,15 @@
     "website": "https://github.com/514-labs/dnsglobe",
     "releases": "https://github.com/514-labs/dnsglobe/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/514-labs/dnsglobe/blob/56aed7dde6f02476698684b76daf5c2220cfbbaf/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66066,7 +66448,13 @@
     "website": "https://github.com/MaximeRivest/riddle",
     "releases": "https://github.com/MaximeRivest/riddle/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/MaximeRivest/riddle/blob/0d1a9feea75027543e2ed49c721656cd261f03a1/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66114,7 +66502,13 @@
     "website": "https://github.com/hgaiser/moonshine",
     "releases": "https://github.com/hgaiser/moonshine/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/hgaiser/moonshine/blob/f803a216eb7625bc10f6a72c656b826be37d0a85/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66162,7 +66556,15 @@
     "website": "https://github.com/stupside/castor",
     "releases": "https://github.com/stupside/castor/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/stupside/castor/blob/47fcf56eb28ebeda16ccaaf69eed63d9ee61d4ad/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66210,7 +66612,15 @@
     "website": "https://github.com/JuliaLang/julia",
     "releases": "https://github.com/JuliaLang/julia/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/JuliaLang/julia/blob/d1be4fee1021f5e7810d42df475908c70c66d438/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66258,7 +66668,15 @@
     "website": "https://github.com/vercel-labs/scriptc",
     "releases": "https://github.com/vercel-labs/scriptc/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/vercel-labs/scriptc/blob/835cf155521789f21bb62ece7165b07feaea7bef/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66306,7 +66724,15 @@
     "website": "https://github.com/yc-software/qm",
     "releases": "https://github.com/yc-software/qm/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/yc-software/qm/blob/09842ecf271d4f6ab6dd9b9b8195164b63e07bdf/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66354,7 +66780,13 @@
     "website": "https://github.com/systemd/systemd",
     "releases": "https://github.com/systemd/systemd/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/systemd/systemd/blob/88e84c9f9de9516d669184dc9bc958c02304657c/README",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66402,7 +66834,13 @@
     "website": "https://github.com/ForeactLabs/OpenExecutive",
     "releases": "https://github.com/ForeactLabs/OpenExecutive/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ForeactLabs/OpenExecutive/blob/0beb29392c46d221fa451aa50afb65b19c5f35f8/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66450,7 +66888,15 @@
     "website": "https://github.com/Lakr233/vphone-cli",
     "releases": "https://github.com/Lakr233/vphone-cli/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/Lakr233/vphone-cli/blob/41d8e2fa349f065ecc97d65c556f543e682eccae/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66498,7 +66944,15 @@
     "website": "https://github.com/stemdeckapp/stemdeck",
     "releases": "https://github.com/stemdeckapp/stemdeck/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/stemdeckapp/stemdeck/blob/2d3649d3ebf9ba2018c4041da02a1b572c4ba0d1/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66562,7 +67016,13 @@
     "website": "https://github.com/ankidroid/Anki-Android",
     "releases": "https://github.com/ankidroid/Anki-Android/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ankidroid/Anki-Android/blob/a3ca3f642fbff72dd3cc8689dee86a7819e206b4/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66610,7 +67070,13 @@
     "website": "https://github.com/mlc-ai/web-llm",
     "releases": "https://github.com/mlc-ai/web-llm/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/mlc-ai/web-llm/blob/1cb0d599d09b13b9af53cb2c5b30b26f83405773/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66658,7 +67124,13 @@
     "website": "https://github.com/dreeveapp/dreeve",
     "releases": "https://github.com/dreeveapp/dreeve/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/dreeveapp/dreeve/blob/5ccb600417c41562e2bf0eb1625d7cf7cfdabd0a/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66706,7 +67178,13 @@
     "website": "https://github.com/CopilotKit/OpenBot",
     "releases": "https://github.com/CopilotKit/OpenBot/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/CopilotKit/OpenBot/blob/4897b79cf412c44569daf4e22c94a212dec056c2/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66754,7 +67232,13 @@
     "website": "https://github.com/aixisstudio/Wiretap",
     "releases": "https://github.com/aixisstudio/Wiretap/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/aixisstudio/Wiretap/blob/9111736efb940e4a62ee1e2ac409094d19137116/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66802,7 +67286,13 @@
     "website": "https://github.com/microsoft/Agensh",
     "releases": "https://github.com/microsoft/Agensh/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/microsoft/Agensh/blob/f7b6569cc889101a51574f88737577a36b24d059/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66850,7 +67340,15 @@
     "website": "https://github.com/veedstudio/open-edit",
     "releases": "https://github.com/veedstudio/open-edit/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/veedstudio/open-edit/blob/9dc3ca0f6584121f1a089c0488d925c1358cb8a7/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66898,7 +67396,13 @@
     "website": "https://github.com/monid-ai/monid",
     "releases": "https://github.com/monid-ai/monid/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/monid-ai/monid/blob/210ad135e6cad93174aa8c0f1a0ba847f72a3dbc/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66946,7 +67450,15 @@
     "website": "https://github.com/reticlehq/reticle",
     "releases": "https://github.com/reticlehq/reticle/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/reticlehq/reticle/blob/78e78091f63903edcb546fd48ec20971f1f0cc6d/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66994,7 +67506,13 @@
     "website": "https://github.com/datopian/portaljs",
     "releases": "https://github.com/datopian/portaljs/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/datopian/portaljs/blob/fc7ccd651459549a962c8b7aa08f60f8849fd9a5/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67042,7 +67560,15 @@
     "website": "https://github.com/HarnessRouter/harnessrouter",
     "releases": "https://github.com/HarnessRouter/harnessrouter/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/HarnessRouter/harnessrouter/blob/2d8d17e3077e8fc225f8eeee26a66f70760b44e6/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67090,7 +67616,15 @@
     "website": "https://github.com/zackb/tether",
     "releases": "https://github.com/zackb/tether/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/zackb/tether/blob/303c37a4cd5077466c57942fe9e6922e5a895faf/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67144,7 +67678,15 @@
     "website": "https://github.com/qufei1993/skills-hub",
     "releases": "https://github.com/qufei1993/skills-hub/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/qufei1993/skills-hub/blob/2d7947e6ad805a6f2e0f0ca43765dcebaa40be9b/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67208,7 +67750,15 @@
     "website": "https://github.com/academa-labs/manimgx",
     "releases": "https://github.com/academa-labs/manimgx/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/academa-labs/manimgx/blob/1fb4dd7327bf5ed7d0c40d022c05cb816455ae1d/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67256,7 +67806,13 @@
     "website": "https://github.com/vincentsch/explainroo",
     "releases": "https://github.com/vincentsch/explainroo/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/vincentsch/explainroo/blob/5dbd3af80c278d3646afd0da0a4e524032cf52d8/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67304,7 +67860,15 @@
     "website": "https://github.com/pch/rawmakase",
     "releases": "https://github.com/pch/rawmakase/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/pch/rawmakase/blob/b75605e7f0dce0af1993a5ae15648255a90dfcf0/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67368,7 +67932,15 @@
     "website": "https://github.com/fwdai/rowel",
     "releases": "https://github.com/fwdai/rowel/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/fwdai/rowel/blob/ea712c26e8f740cc844861d0466f38b9a8a59fd7/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67432,7 +68004,13 @@
     "website": "https://github.com/macro-inc/macro",
     "releases": "https://github.com/macro-inc/macro/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/macro-inc/macro/blob/8d27174a725df4d697d1ea607f7533f270637d39/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67486,7 +68064,15 @@
     "website": "https://github.com/datalevin/datalevin",
     "releases": "https://github.com/datalevin/datalevin/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/datalevin/datalevin/blob/2cb50b45b1b60268a8820957c94bff70314cefd5/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67534,7 +68120,13 @@
     "website": "https://github.com/MacPacker/MacPacker",
     "releases": "https://github.com/MacPacker/MacPacker/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/MacPacker/MacPacker/blob/1c50edd1702f23c8750f888a11dbe4f6b0f2fea4/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67588,7 +68180,13 @@
     "website": "https://github.com/owu/wsl-dashboard",
     "releases": "https://github.com/owu/wsl-dashboard/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/owu/wsl-dashboard/blob/bbf583026bc96425277c7c600d1462d4fc092b79/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67642,7 +68240,15 @@
     "website": "https://github.com/getgat-dev/gat",
     "releases": "https://github.com/getgat-dev/gat/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/getgat-dev/gat/blob/f161a54e9edf69e850825e87f118626a11fb4366/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67690,7 +68296,13 @@
     "website": "https://github.com/timhartmann7/omnyssh",
     "releases": "https://github.com/timhartmann7/omnyssh/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/timhartmann7/omnyssh/blob/06caf7e2391a9477c8fdfee3c61c5271b0c08e9c/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67754,7 +68366,13 @@
     "website": "https://github.com/vicinaehq/vicinae",
     "releases": "https://github.com/vicinaehq/vicinae/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/vicinaehq/vicinae/blob/886a31a8ef2bca0b96dcd02b625e7704dd83403b/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67818,7 +68436,15 @@
     "website": "https://github.com/vividvilla/csvtotable",
     "releases": "https://github.com/vividvilla/csvtotable/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/vividvilla/csvtotable/blob/b523461605af7b8a844c1537371b5d2732945892/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67866,7 +68492,15 @@
     "website": "https://github.com/chrisgreg/boop",
     "releases": "https://github.com/chrisgreg/boop/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/chrisgreg/boop/blob/881004d8ed6fb9be1a3812ff779119ba04b0d542/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67914,7 +68548,13 @@
     "website": "https://github.com/coldteadotai/pr-lens",
     "releases": "https://github.com/coldteadotai/pr-lens/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/coldteadotai/pr-lens/blob/a4ca37731ed80a3fbb2a57144c6417eef7239e79/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67962,7 +68602,13 @@
     "website": "https://github.com/donutbrowser/donutbrowser",
     "releases": "https://github.com/donutbrowser/donutbrowser/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/donutbrowser/donutbrowser/blob/c9f2ca25e0d80c2d311f9bca76cf57ee00b1f503/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68010,7 +68656,15 @@
     "website": "https://github.com/slothflowlabs/duckle",
     "releases": "https://github.com/slothflowlabs/duckle/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/slothflowlabs/duckle/blob/02a6214cc0e28c6b37891eda595717325a578482/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68058,7 +68712,15 @@
     "website": "https://github.com/tsl0922/ttyd",
     "releases": "https://github.com/tsl0922/ttyd/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/tsl0922/ttyd/blob/2922cb89f518bae4d0fcf4d757a7419638fc71fc/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68106,7 +68768,15 @@
     "website": "https://github.com/alibaba/skill-up",
     "releases": "https://github.com/alibaba/skill-up/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/alibaba/skill-up/blob/2c2b103cd979f0f364e105a953182a554a0d72b9/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68154,7 +68824,15 @@
     "website": "https://github.com/nagisanzenin/engram",
     "releases": "https://github.com/nagisanzenin/engram/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/nagisanzenin/engram/blob/0590eb8f008680acbfb5aaa4dbc73bf63ca643dd/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68202,7 +68880,15 @@
     "website": "https://github.com/nklmilojevic/sofka",
     "releases": "https://github.com/nklmilojevic/sofka/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/nklmilojevic/sofka/blob/f9b639edd4dfcf4b00412d9ef9da7c0118977093/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68250,7 +68936,15 @@
     "website": "https://github.com/gauthierpiarrette/highball",
     "releases": "https://github.com/gauthierpiarrette/highball/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/gauthierpiarrette/highball/blob/ed0b0a0d21efb53666861749161e22e09cd916dc/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68304,7 +68998,15 @@
     "website": "https://github.com/jub0t/Concat",
     "releases": "https://github.com/jub0t/Concat/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68368,7 +69070,13 @@
     "website": "https://github.com/omnivore-app/omnivore",
     "releases": "https://github.com/omnivore-app/omnivore/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/omnivore-app/omnivore/blob/bc8edc97a36008f1c77a3f278fcb75a6ae4a9373/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68416,7 +69124,13 @@
     "website": "https://github.com/CopilotKit/OpenTag",
     "releases": "https://github.com/CopilotKit/OpenTag/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/CopilotKit/OpenTag/blob/07f25a72c5f40bcad95d5f6077a119d667ee7586/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68464,7 +69178,15 @@
     "website": "https://github.com/helicalinsight/helicalinsight",
     "releases": "https://github.com/helicalinsight/helicalinsight/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/helicalinsight/helicalinsight/blob/7a6ce6b30b4a0594bb4c2375d745aeeb4fbc3f6b/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68512,7 +69234,15 @@
     "website": "https://github.com/Kentucky-ai/opentakeoff",
     "releases": "https://github.com/Kentucky-ai/opentakeoff/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/Kentucky-ai/opentakeoff/blob/77d4d0686adcae1ebb2884a982562e8b4c5e95e5/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68576,7 +69306,15 @@
     "website": "https://github.com/didriksg/Crisp",
     "releases": "https://github.com/didriksg/Crisp/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/didriksg/Crisp/blob/6ee198eaa02862f2485c97d94160ff9c87ae0991/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68630,7 +69368,13 @@
     "website": "https://github.com/agentconnect-md/agentconnect",
     "releases": "https://github.com/agentconnect-md/agentconnect/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/agentconnect-md/agentconnect/blob/623c9bcae4218739e718292db3b4dca82987a9a7/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68678,7 +69422,13 @@
     "website": "https://github.com/libredb/libredb-studio",
     "releases": "https://github.com/libredb/libredb-studio/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/libredb/libredb-studio/blob/9d971943d9437c7c4feb4652dfbaf72b04c0c936/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68726,7 +69476,15 @@
     "website": "https://github.com/ToolJet/ToolJet",
     "releases": "https://github.com/ToolJet/ToolJet/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/ToolJet/ToolJet/blob/62ca4eb4df2335f8cfd2db4bb8237c30edc8941e/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68774,7 +69532,15 @@
     "website": "https://github.com/getopenpost/openpost",
     "releases": "https://github.com/getopenpost/openpost/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/getopenpost/openpost/blob/a7d3559307db5c6672e328a4ad912d1228e2f745/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68822,7 +69588,13 @@
     "website": "https://github.com/mainplane-ai/mainplane",
     "releases": "https://github.com/mainplane-ai/mainplane/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/mainplane-ai/mainplane/blob/ca48129be94ee62f63eaa06385ce48eaf2780ab6/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68870,7 +69642,13 @@
     "website": "https://github.com/ComputerUseAgent/AutoCua",
     "releases": "https://github.com/ComputerUseAgent/AutoCua/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ComputerUseAgent/AutoCua/blob/c6ec4ba4bcaa3a9e12f660b195b32b66e6c1046d/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68918,7 +69696,13 @@
     "website": "https://github.com/lklynet/aurral",
     "releases": "https://github.com/lklynet/aurral/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lklynet/aurral/blob/a85896876fb3ef6ad99e051018b1c72bb5c8ff35/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68966,7 +69750,15 @@
     "website": "https://github.com/ModernRelay/omnigraph",
     "releases": "https://github.com/ModernRelay/omnigraph/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/ModernRelay/omnigraph/blob/a544031e5f48db5c592f480a07c68c64a82d3088/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69014,7 +69806,15 @@
     "website": "https://github.com/dbcli/mycli",
     "releases": "https://github.com/dbcli/mycli/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/dbcli/mycli/blob/d949c92e4656ae0ae4d2e54c46253f6ae119458a/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69062,7 +69862,15 @@
     "website": "https://github.com/fastcrw/crw",
     "releases": "https://github.com/fastcrw/crw/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/fastcrw/crw/blob/79216c6323581475965b3ec5fbb4bbf5d1a180df/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69110,7 +69918,15 @@
     "website": "https://github.com/tastyeffectco/sandboxd",
     "releases": "https://github.com/tastyeffectco/sandboxd/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/tastyeffectco/sandboxd/blob/d9df55bd0c92e16a4ac459cfc907ad01c0f5377d/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69158,7 +69974,15 @@
     "website": "https://github.com/croffasia/itsaplan",
     "releases": "https://github.com/croffasia/itsaplan/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/croffasia/itsaplan/blob/7198620efef6f98e52dfc96de76bb52631c73095/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69206,7 +70030,13 @@
     "website": "https://github.com/jhd3197/ServerKit",
     "releases": "https://github.com/jhd3197/ServerKit/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/jhd3197/ServerKit/blob/537d4ea9271d71220058f0515b5313718c8a0c86/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69254,7 +70084,13 @@
     "website": "https://github.com/lennney/stop-that-shit",
     "releases": "https://github.com/lennney/stop-that-shit/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lennney/stop-that-shit/blob/acbb267723452d3b0c94eb60784f3fa508403aed/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69302,7 +70138,15 @@
     "website": "https://github.com/vstorm-co/agenticos",
     "releases": "https://github.com/vstorm-co/agenticos/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/vstorm-co/agenticos/blob/b55b1b5015a921e5e672ce457f0b7b733b9671d5/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "oauth"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69350,7 +70194,15 @@
     "website": "https://github.com/xevrion/hatchzip",
     "releases": "https://github.com/xevrion/hatchzip/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/xevrion/hatchzip/blob/7f33856c6526b9a9b983c60c3399c7a8cebcc185/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69414,7 +70266,15 @@
     "website": "https://github.com/TableProApp/TablePro",
     "releases": "https://github.com/TableProApp/TablePro/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/TableProApp/TablePro/blob/c6585bfc16185359bca11d66c91732df17bd7215/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69468,7 +70328,15 @@
     "website": "https://github.com/datazip-inc/olake-go",
     "releases": "https://github.com/datazip-inc/olake-go/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/datazip-inc/olake-go/blob/22b3d4593dc5bc3fbdd52851b4aa9ff0e00699a8/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69516,7 +70384,13 @@
     "website": "https://github.com/zephium-browser/Zephium",
     "releases": "https://github.com/zephium-browser/Zephium/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/zephium-browser/Zephium/blob/ffedc7625ea16284faf5b4031bdf7cf65642c644/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69575,7 +70449,13 @@
     "website": "https://github.com/wingedpanther/openshelf",
     "releases": "https://github.com/wingedpanther/openshelf/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/wingedpanther/openshelf/blob/67d80dd86c64db51978c8e4b765bb0384d29399b/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69623,7 +70503,15 @@
     "website": "https://github.com/YashwanthKamireddi/Skykeep",
     "releases": "https://github.com/YashwanthKamireddi/Skykeep/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/YashwanthKamireddi/Skykeep/blob/f923691b7ccbe3a43c536172d17ad3ad24202373/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69682,7 +70570,15 @@
     "website": "https://github.com/relaticle/relaticle",
     "releases": "https://github.com/relaticle/relaticle/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/relaticle/relaticle/blob/3a861234f889e8ea599497baf282cd7dcd1c2164/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69730,7 +70626,15 @@
     "website": "https://github.com/xiangechen/chili3d",
     "releases": "https://github.com/xiangechen/chili3d/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/xiangechen/chili3d/blob/a7a176bab5706cb2376635ba7c070e37efbbd69e/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69778,7 +70682,13 @@
     "website": "https://github.com/databasus/databasus",
     "releases": "https://github.com/databasus/databasus/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/databasus/databasus/blob/742f1bd86f43fa0d95687c4df13fa61232091396/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69826,7 +70736,15 @@
     "website": "https://github.com/latitude-dev/latitude-llm",
     "releases": "https://github.com/latitude-dev/latitude-llm/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/latitude-dev/latitude-llm/blob/d4715be273324d2e484d999263db3eeef980778f/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "oauth"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69874,7 +70792,15 @@
     "website": "https://github.com/HalFrgrd/flyline",
     "releases": "https://github.com/HalFrgrd/flyline/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/HalFrgrd/flyline/blob/c6e1cb29e56068c9c6aef744f00dbcb801943615/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69922,7 +70848,15 @@
     "website": "https://github.com/ravachol/kew",
     "releases": "https://github.com/ravachol/kew/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/ravachol/kew/blob/c539ef768da5f8a8d7cbe3dcdefefefa6d30889c/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69970,7 +70904,15 @@
     "website": "https://github.com/reactive-resume/reactive-resume",
     "releases": "https://github.com/reactive-resume/reactive-resume/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/reactive-resume/reactive-resume/blob/649d04bc5e832822f12f6603e1c0ca8187254ea3/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -70018,7 +70960,15 @@
     "website": "https://github.com/zerx-lab/FluxDown",
     "releases": "https://github.com/zerx-lab/FluxDown/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/zerx-lab/FluxDown/blob/2c6bb755d877dd8c915ed574ce4f6e766877df28/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -70082,7 +71032,15 @@
     "website": "https://github.com/RevylAI/greenlight",
     "releases": "https://github.com/RevylAI/greenlight/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/RevylAI/greenlight/blob/fcb36e395bd4ae20448f2535382baecba9396fd9/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -70130,7 +71088,13 @@
     "website": "https://github.com/Volmarg/personal-management-system",
     "releases": "https://github.com/Volmarg/personal-management-system/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Volmarg/personal-management-system/blob/2ac1f496f46dcaf673df9d0d8e20152bdbf7fa85/README.md",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -70178,7 +71142,15 @@
     "website": "https://github.com/microfeed/microfeed",
     "releases": "https://github.com/microfeed/microfeed/releases",
     "delivery": "repo",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/microfeed/microfeed/blob/72e4053bbb1334282c4af32c8a1d0644e3e43e93/README.md",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "oauth"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],

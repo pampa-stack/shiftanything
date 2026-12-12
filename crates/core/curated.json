@@ -7,8 +7,8 @@
     "level": "base",
     "category": "foto",
     "description": {
-      "it": "Fotoritocco a livelli e file PSD",
-      "en": "Image editing"
+      "it": "Fotoritocco a livelli e file PSD. Su Linux e macOS Installa usa v0.23.1; la più recente non è ancora verificata su questi sistemi.",
+      "en": "Image editing. On Linux and macOS Install uses v0.23.1; the latest has not yet been verified on these systems."
     },
     "alternatives": [
       "Adobe Photoshop"
@@ -116,7 +116,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 160559104,
+          "size_min": 171552768,
           "size_max": 171552768
         }
       ]
@@ -1597,8 +1597,8 @@
     "level": "base",
     "category": "sviluppo",
     "description": {
-      "it": "Organizza agenti e progetti anche con più repository; rivedi le modifiche e ripristina chat e file del workspace.",
-      "en": "Organize agents and projects across repositories, review changes, and rewind chats and workspace files."
+      "it": "Organizza agenti e progetti anche con più repository; rivedi le modifiche e ripristina chat e file del workspace. Su Windows Installa usa v1.4.297.",
+      "en": "Organize agents and projects across repositories, review changes, and rewind chats and workspace files. On Windows Install uses v1.4.297."
     },
     "alternatives": [
       "Conductor",
@@ -2503,8 +2503,8 @@
     "level": "base",
     "category": "design",
     "description": {
-      "it": "Modellazione CAD 3D parametrica",
-      "en": "Parametric 3D CAD"
+      "it": "Modellazione CAD 3D parametrica. Su Linux Installa usa v0.52.0.",
+      "en": "Parametric 3D CAD. On Linux Install uses v0.52.0."
     },
     "alternatives": [
       "SolidWorks"
@@ -2560,7 +2560,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 138199040,
+          "size_min": 155193344,
           "size_max": 155193344
         }
       ]
@@ -2574,8 +2574,8 @@
     "level": "avanz",
     "category": "agenti",
     "description": {
-      "it": "Lavora con una squadra di assistenti AI e salva attività ripetibili come programmi nelle skill, con richieste di approvazione.",
-      "en": "Work with a team of AI assistants and save repeatable tasks as programs inside skills, with approval steps."
+      "it": "Lavora con una squadra di assistenti AI e salva attività ripetibili come programmi nelle skill, con richieste di approvazione. Su Windows Installa usa v0.1.198.",
+      "en": "Work with a team of AI assistants and save repeatable tasks as programs inside skills, with approval steps. On Windows Install uses v0.1.198."
     },
     "alternatives": [
       "Grok Bot"
@@ -4458,8 +4458,8 @@
     "level": "base",
     "category": "comm",
     "description": {
-      "it": "Posta, calendario e contatti",
-      "en": "Mail, calendar and contacts"
+      "it": "Posta, calendario e contatti. Su Linux Installa usa v0.15.0.",
+      "en": "Mail, calendar and contacts. On Linux Install uses v0.15.0."
     },
     "alternatives": [
       "Microsoft Outlook"
@@ -4516,7 +4516,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 35459072,
+          "size_min": 38785024,
           "size_max": 38785024
         }
       ]
@@ -4530,8 +4530,8 @@
     "level": "base",
     "category": "sviluppo",
     "description": {
-      "it": "Lavora con agenti di coding da desktop e telefono",
-      "en": "Work with coding agents from desktop and phone"
+      "it": "Lavora con agenti di coding da desktop e telefono. Su Windows Installa usa v0.20.2.",
+      "en": "Work with coding agents from desktop and phone. On Windows Install uses v0.20.2."
     },
     "alternatives": [
       "Conductor"
@@ -11923,8 +11923,8 @@
     "level": "base",
     "category": "design",
     "description": {
-      "it": "Motore grafico per giochi 2D e 3D",
-      "en": "Easily create 2D and 3D games"
+      "it": "Motore grafico per giochi 2D e 3D. Su macOS e Windows il launcher riconosce i pacchetti della versione 4.7.2; non ancora quelli della 4.8.",
+      "en": "Easily create 2D and 3D games. On macOS and Windows the launcher recognizes version 4.7.2 packages, but not yet version 4.8."
     },
     "alternatives": [
       "Unity",
@@ -24252,8 +24252,8 @@
     "level": "base",
     "category": "note",
     "description": {
-      "it": "Scrivi note Markdown locali e gestisci attività; organizza proprietà in tabelle e riusa ricerche salvate, con sincronizzazione opzionale.",
-      "en": "Write local Markdown notes and manage tasks; organize properties in tables and reuse saved searches, with optional sync."
+      "it": "Scrivi note Markdown locali e gestisci attività; organizza proprietà in tabelle e riusa ricerche salvate, con sincronizzazione opzionale. Su macOS Installa usa v26.12.5.",
+      "en": "Write local Markdown notes and manage tasks; organize properties in tables and reuse saved searches, with optional sync. On macOS Install uses v26.12.5."
     },
     "alternatives": [
       "Apple Notes",
@@ -24968,7 +24968,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 168800256,
+          "size_min": 202170368,
           "size_max": 202170368
         }
       ]
@@ -33467,8 +33467,8 @@
     "category": "agenti",
     "level": "avanz",
     "description": {
-      "it": "Assistente personale con dashboard del gateway e app desktop. Supporta modelli Ollama in locale.",
-      "en": "Personal assistant with a gateway dashboard and a desktop app. Supports local Ollama models."
+      "it": "Assistente personale con dashboard del gateway e app desktop. Supporta modelli Ollama in locale. Su macOS Installa usa la versione v2026.11.11; la release più recente non ha un pacchetto macOS.",
+      "en": "Personal assistant with a gateway dashboard and a desktop app. Supports local Ollama models. On macOS Install uses version v2026.11.11; the latest release has no macOS package."
     },
     "alternatives": [],
     "website": "https://openclaw.ai/",
@@ -33513,7 +33513,13 @@
       "version": "v2026.12.10",
       "date": "2026-12-12",
       "source": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.10",
-      "packages": []
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 469081712,
+          "size_max": 545679864
+        }
+      ]
     }
   },
   {
@@ -36498,8 +36504,8 @@
     "level": "base",
     "category": "didattica",
     "description": {
-      "it": "Tutor AI per materiali di studio ed esercizi, con pacchetti desktop Linux x64 e passaggio automatico a un modello di riserva.",
-      "en": "AI tutor for study materials and practice, with Linux x64 desktop packages and automatic fallback between configured models."
+      "it": "Tutor AI per materiali di studio ed esercizi, con pacchetti desktop Linux x64 e passaggio automatico a un modello di riserva. Su Linux Installa usa v1.7.5.",
+      "en": "AI tutor for study materials and practice, with Linux x64 desktop packages and automatic fallback between configured models. On Linux Install uses v1.7.5."
     },
     "alternatives": [],
     "license": "Apache-2.0",
@@ -43204,8 +43210,8 @@
     "level": "base",
     "category": "agenti",
     "description": {
-      "it": "App per chattare con i propri file e usare strumenti e agenti su uno spazio di lavoro locale, anche con Ollama.",
-      "en": "Desktop app to chat with files and use tools and agents in a local workspace, including Ollama support."
+      "it": "App per chattare con i propri file e usare strumenti e agenti su uno spazio di lavoro locale, anche con Ollama. Su Windows Installa usa v0.18.76.",
+      "en": "Desktop app to chat with files and use tools and agents in a local workspace, including Ollama support. On Windows Install uses v0.18.76."
     },
     "alternatives": [
       "Claude Cowork"
@@ -61677,8 +61683,8 @@
     "level": "base",
     "category": "note",
     "description": {
-      "it": "Editor Markdown per note in cartelle locali, con link tra note, sincronizzazione opzionale e confronto affiancato per risolvere i conflitti.",
-      "en": "Markdown editor for notes in local folders, with links between notes, optional sync and side-by-side comparisons to resolve conflicts."
+      "it": "Editor Markdown per note in cartelle locali, con link tra note, sincronizzazione opzionale e confronto affiancato per risolvere i conflitti. Su Linux Installa usa v5.4.7.",
+      "en": "Markdown editor for notes in local folders, with links between notes, optional sync and side-by-side comparisons to resolve conflicts. On Linux Install uses v5.4.7."
     },
     "alternatives": [
       "Typora"
@@ -61732,7 +61738,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 15130624,
+          "size_min": 15634432,
           "size_max": 15634432
         }
       ]
@@ -61882,8 +61888,8 @@
     "level": "base",
     "category": "video",
     "description": {
-      "it": "Montaggio video con timeline accelerata dalla GPU",
-      "en": "Video editor with a GPU-accelerated timeline"
+      "it": "Montaggio video con timeline accelerata dalla GPU. Su Linux Installa usa v1.9.1. Su macOS Installa usa v1.9.1.",
+      "en": "Video editor with a GPU-accelerated timeline. On Linux Install uses v1.9.1. On macOS Install uses v1.9.1."
     },
     "alternatives": [
       "DaVinci Resolve"
@@ -61935,7 +61941,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 72790717,
+          "size_min": 95731712,
           "size_max": 95731712
         }
       ]
@@ -62388,8 +62394,8 @@
     "level": "base",
     "category": "didattica",
     "description": {
-      "it": "Annota lo schermo con scorciatoie configurabili e una modalità che lascia passare i clic; riempi forme e ingrandisci una vista congelata.",
-      "en": "Annotate the screen with configurable shortcuts and a mode that lets clicks pass through; fill shapes and magnify a frozen view."
+      "it": "Annota lo schermo con scorciatoie configurabili e una modalità che lascia passare i clic; riempi forme e ingrandisci una vista congelata. Su macOS Installa usa v2.44.0.",
+      "en": "Annotate the screen with configurable shortcuts and a mode that lets clicks pass through; fill shapes and magnify a frozen view. On macOS Install uses v2.44.0."
     },
     "alternatives": [
       "ZoomIt"
@@ -62436,7 +62442,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 3369288,
+          "size_min": 5013504,
           "size_max": 5013504
         }
       ]
@@ -62653,8 +62659,8 @@
     "level": "avanz",
     "category": "design",
     "description": {
-      "it": "Traduce i manga sul tuo computer: riconosce testo e balloon, traduce con modelli locali o servizi in rete e ricompone la pagina",
-      "en": "Translates manga on your own computer: detects text and speech bubbles, translates with local models or online services, and re-sets the page"
+      "it": "Traduce i manga sul tuo computer: riconosce testo e balloon, traduce con modelli locali o servizi in rete e ricompone la pagina. Su Linux Installa usa 0.117.0.",
+      "en": "Translates manga on your own computer: detects text and speech bubbles, translates with local models or online services, and re-sets the page. On Linux Install uses 0.117.0."
     },
     "alternatives": [
       "DeepL"
@@ -62708,7 +62714,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 182477125,
+          "size_min": 242593792,
           "size_max": 242593792
         }
       ]
@@ -63033,7 +63039,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 35507751,
+          "size_min": 38391808,
           "size_max": 38391808
         }
       ]
@@ -63100,8 +63106,8 @@
         },
         {
           "platform": "windows",
-          "size_min": 26117968,
-          "size_max": 323547136
+          "size_min": 30437376,
+          "size_max": 30437376
         }
       ]
     }
@@ -63167,8 +63173,8 @@
         },
         {
           "platform": "windows",
-          "size_min": 36577232,
-          "size_max": 338011328
+          "size_min": 50163712,
+          "size_max": 50163712
         }
       ]
     }
@@ -63234,8 +63240,8 @@
         },
         {
           "platform": "windows",
-          "size_min": 49487683,
-          "size_max": 55793664
+          "size_min": 50812094,
+          "size_max": 50812094
         }
       ]
     }

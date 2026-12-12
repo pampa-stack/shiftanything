@@ -161,14 +161,15 @@ class PkgExpansion(unittest.TestCase):
             app_bundle(load / "Applications", "Foo.app")
             (load / "alias").symlink_to("Applications", target_is_directory=True)
             reason, _ = self.expand(Path(raw))
-        self.assertIn("fuori da /Applications", reason)
+        self.assertIn("fuori da /Applications", reason or "")
 
     def test_script_con_nome_non_standard_rifiutato(self):
         with tempfile.TemporaryDirectory() as raw:
             load = component(Path(raw), scripts=("setup",)) / "Payload"
             app_bundle(load, "Foo.app")
-            reason, _ = self.expand(Path(raw))
-        self.assertIn("setup", reason)
+            with mock.patch.object(lettura, "read_bundle", return_value={"bundle_id": "org.own.foo"}):
+                reason, _ = self.expand(Path(raw))
+        self.assertIn("setup", reason or "")
 
     def test_pacchetto_senza_sottocontenitore_si_legge(self):
         with tempfile.TemporaryDirectory() as raw:

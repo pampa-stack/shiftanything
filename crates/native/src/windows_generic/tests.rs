@@ -498,7 +498,7 @@ fn a_7z_installs_and_a_refused_update_preserves_the_previous_files_and_record() 
     let old = archive(b"installed program");
     let record = install_with(&world, &old, Kind::SevenZip, &fake).unwrap();
     assert_eq!(record.kind, PackageKind::Portable7z);
-    assert_eq!(record.path, world.folder().join("Demo.exe"));
+    assert!(crate::portable::same_windows_path(&record.path, &world.folder().join("Demo.exe")));
     let user_file = world.folder().join("my-notes.txt");
     std::fs::write(&user_file, b"mine").unwrap();
     let before = load(&world.paths);

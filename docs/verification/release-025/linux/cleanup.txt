@@ -1,0 +1,7 @@
+HOME=/home/ubuntu/lavori/release-025-updater/home
+xfwm4 --compositor=off
+Xvfb :97 -screen 0 1280x820x24
+/home/ubuntu/lavori/release-025/linux-done 0 bytes
+shiftanything	0.25.0
+2026-12-07T21:28:02Z
+PASS own processes/profile/download/rule removed; guest remains running for Cicli0.26

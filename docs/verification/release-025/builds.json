@@ -1,0 +1,43 @@
+{
+  "macos": {
+    "commit": "deb9691aa0243792918417de5bed2242f24c8f59",
+    "version": "0.25.0",
+    "source_machine": "Air",
+    "bundle_sha256": "665529b6f7e2bf91adf79cc6c6b97bcf2bc48ba5eb0c2e896897a81e4248c3e0",
+    "release_binary_before_bundle_adhoc_sha256": "9179489b58c7d9290ffc77f9d13363bdc267fd3408492427e5895988a4fc771b",
+    "bundled_binary_adhoc_sha256": "6050371dfed4e0c0436cc469263a6d4806f7e23049bb5ba543714cbf7ce26618",
+    "packaging": "Original Air bundle; Developer ID signing on Pro; release-dmg resume from signed bundle. No reconstruction or Rust build on Pro.",
+    "dmg_sha256": "988eab227ad6adab5d73289f5e81a36dee63501d7cbaff60e4d395e169b295d5",
+    "notarization_app": {
+      "id": "e1d998ab-aa09-4a59-9b34-b0a964b3056a",
+      "message": "Processing complete",
+      "status": "Accepted"
+    },
+    "notarization_dmg": {
+      "message": "Processing complete",
+      "id": "bcec25b4-229c-4f4d-9265-48e938367eac",
+      "status": "Accepted"
+    },
+    "verified_at": "2026-12-07T20:54:17.010561+00:00"
+  },
+  "linux": {
+    "commit": "deb9691aa0243792918417de5bed2242f24c8f59",
+    "version": "0.25.0",
+    "machine": "AX42 Ubuntu amd64",
+    "build": "cargo build --locked --release -p shiftanything-tauri-proof, CARGO_BUILD_JOBS=4",
+    "package": "shiftanything_0.25.0_amd64-local.deb",
+    "sha256": "8b825af6c21ac734796ce1896d533a94e67a7608e71ec8b4c1f5d163847df274",
+    "binary_sha256": "6e02e9e7f3a61ed41b29122954c13b70b4403533086e5c58db5fb92d49d3847a",
+    "channel": "linux-x86_64-deb https://github.com/pampa-stack/shiftanything/releases/latest/download/latest.json",
+    "finished_at": "2026-12-07T20:49:35Z"
+  },
+  "windows": {
+    "version": "0.25.0",
+    "commit": "deb9691aa0243792918417de5bed2242f24c8f59",
+    "product": "ShiftAnything",
+    "file": "ShiftAnything-0.25.0-windows-x64-setup.exe",
+    "size": 47952554,
+    "sha256": "61c638ac9a91c0d19abb75355393a0e5bf3dd8868af506457011ce9853849a77",
+    "authenticode": "off"
+  }
+}

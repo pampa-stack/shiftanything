@@ -1,0 +1,5 @@
+Sh*ftAnything
+   2477 dbus-run-session -- /usr/bin/shiftanything
+   2484 /usr/bin/shiftanything
+2026-12-07T21:26:29Z
+One Installa click dispatched to app window

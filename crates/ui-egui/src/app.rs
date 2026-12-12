@@ -847,6 +847,11 @@ impl LauncherUi {
         }
     }
 
+    /// The words every startup failure carries on the control channel (see
+    /// `artcraft_launcher_native::process::CLOSED_AT_STARTUP`): the card looks for them to
+    /// explain a launch that died during the startup watch (#289).
+    const CLOSED_AT_STARTUP_MARK: &str = "closed right after it started";
+
     /// Summarizes a job's end as a toast; cancellations have their own messages.
     fn on_job_finished(&mut self, app: String, result: Result<String, String>) {
         self.automation_expected.remove(&app);
@@ -872,9 +877,17 @@ impl LauncherUi {
             self.chosen_installs.remove(&app);
         }
         match result {
+            // Preserve the backend's evidence, including a service's address. A launch
+            // request or a running process does not prove that a window appeared.
             Ok(msg) => self.toast(msg, false),
             // The paused card says it all.
             Err(e) if e == PAUSED => {}
+            // An app that died during the startup watch failed to open: said plainly with
+            // the app's own last words, never as a sent request (#289).
+            Err(e) if e.contains(Self::CLOSED_AT_STARTUP_MARK) => {
+                let name = self.entry(&app).map(|e| e.app.name.to_string()).unwrap_or(app);
+                self.toast(crate::i18n::fmt(tl!("{app} closed right after it started: {details}"), &[("app", &name), ("details", &e)]), true);
+            }
             Err(e) if e == CANCELLED && launcher => self.toast(tl!("Update cancelled"), false),
             // An install's own cancellations end as INSTALL_CANCELLED, so past the
             // download this is a removal called off while it waited for the installer.
@@ -1716,6 +1729,42 @@ mod tests {
         launcher.toast("PhotoCraft updated", false);
         launcher.attach(&ctx);
         assert_eq!(launcher.pending_toasts.len(), 1, "a message from logic is not tied to the old window");
+    }
+
+    #[test]
+    /// A sent request does not prove that a window appeared.
+    fn a_launch_request_stays_a_request() {
+        let (mut launcher, _sent, _ctx) = launcher();
+        let id = launcher.entries[0].app.id.to_string();
+        let message = "Launch request accepted";
+        launcher.handle(Event::JobFinished { app: id.clone(), result: Ok(message.into()) });
+        assert!(launcher.pending_toasts.iter().any(|(text, error)| text == message && !error));
+        assert!(launcher.automation_results[&format!("app:{id}")].contains(message));
+    }
+
+    #[test]
+    /// Synthetic service event, authored here: the returned address must reach the user.
+    fn a_service_launch_keeps_its_address_and_windowless_status() {
+        let (mut launcher, _sent, _ctx) = launcher();
+        let message = "Memos is running without a window and answers on 127.0.0.1:5230";
+        launcher.handle(Event::JobFinished { app: "memos".into(), result: Ok(message.into()) });
+        assert!(launcher.pending_toasts.iter().any(|(text, error)| text == message && !error), "{:?}", launcher.pending_toasts);
+        assert!(launcher.automation_results["app:memos"].contains(message));
+    }
+
+    #[test]
+    /// A launch that died during the startup watch says it failed to open, with the app's
+    /// own last words, instead of a success (#289).
+    fn a_launch_that_dies_at_startup_says_it_failed_to_open() {
+        let (mut launcher, _sent, _ctx) = launcher();
+        let name = launcher.entries[0].app.name.to_string();
+        let id = launcher.entries[0].app.id.to_string();
+        let error = format!("Couldn't open {name}: it closed right after it started (exit code 1). It said:\nFATAL:sandbox");
+        launcher.handle(Event::JobFinished { app: id, result: Err(error) });
+        let texts: Vec<String> = launcher.pending_toasts.iter().map(|(text, error)| format!("{error}:{text}")).collect();
+        assert!(texts.iter().any(|text| text.contains(&format!("{name} closed right after it started"))), "{texts:?}");
+        assert!(texts.iter().any(|text| text.contains("FATAL:sandbox")), "{texts:?}");
+        assert!(texts.iter().all(|text| text.starts_with("true:")), "{texts:?}");
     }
 
     /// A UI driven through the real toolbar → Settings → language picker path, with the test-only

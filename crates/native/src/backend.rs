@@ -1622,6 +1622,7 @@ fn run_flathub(shared: &Shared, paths: &Paths, app: &str, work: FlatpakWork, sto
                 flatpak.open_command(app, args)
             })?;
             crate::process::check_desktop_start(command, crate::process::DESKTOP_START_GRACE, Some(&paths.launch_log(app)))?;
+            // The process check catches early failures, but does not observe a window.
             return Ok("Launch request accepted".into());
         }
     };
@@ -3605,6 +3606,7 @@ impl Backend for NativeBackend {
                 };
                 // On Linux the launch watches the app's first seconds for a failed start; this
                 // runs on the caller's (UI) thread, so the watching happens on a thread of its own.
+                // Report only what launching proves; no desktop window is observed here.
                 let (shared, paths) = (self.shared.clone(), self.paths.clone());
                 std::thread::spawn(move || {
                     let result = install::launch(def, &inst, &paths, &args);
@@ -4334,8 +4336,25 @@ mod tests {
         backend.send(Command::Launch { app: APP.into(), args: vec![] });
         // `send` runs on the UI thread: it is back while the app is still in its first seconds.
         assert!(!backend.poll().iter().any(|event| matches!(event, Event::JobFinished { .. })));
-        assert!(launch_result(&mut backend).is_ok());
+        // A process without an observed window only confirms the launch request.
+        let accepted = launch_result(&mut backend).unwrap();
+        assert!(accepted.contains("request accepted"), "{accepted}");
+        assert!(!accepted.contains("is open"), "{accepted}");
         assert!(started.exists());
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn an_app_that_closes_after_a_slow_start_is_still_a_failed_launch() {
+        let root = tempfile::tempdir().unwrap();
+        let mut backend = backend(root.path(), Platform { os: Os::Linux, arch: Arch::X64 }, None);
+        // Dies after six seconds: past the old five-second watch, inside the longer one (#289).
+        let copy = program_copy(root.path(), "sleep 6\necho 'Error: the window never came up' >&2\nexit 1");
+        backend.shared.installed.lock().unwrap().insert(APP.into(), copy);
+        backend.send(Command::Launch { app: APP.into(), args: vec![] });
+        let error = launch_result(&mut backend).unwrap_err();
+        assert!(error.contains(crate::process::CLOSED_AT_STARTUP), "{error}");
+        assert!(error.contains("window never came up"), "{error}");
     }
 
     fn published() -> Vec<Release> {

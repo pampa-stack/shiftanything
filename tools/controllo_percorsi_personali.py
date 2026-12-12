@@ -167,17 +167,9 @@ def _letture_testo(percorso: Path) -> list[str]:
             dati.decode("utf-16-be", errors="replace")]
 
 
-def _percorso_relativo_tra_virgolette(testo: str, inizio: int) -> bool:
-    """Tutta la stringa tra due virgolette uguali è un percorso relativo, con al più `:riga` in fondo:
-    `"netbox/users/models/tokens.py:28"` è una fonte citata, non la cartella di una persona.
-    `zz/Users/...`, `"zz/home/<nome>/file` senza la virgoletta di chiusura e l'inizio del blocco restano trovati."""
-    i = inizio
-    while i > 0 and (testo[i - 1].isalnum() or testo[i - 1] in "._~-"):
-        i -= 1
-    if not (0 < i < inizio and testo[i - 1] in "\"'"):
-        return False
-    fine = testo.find(testo[i - 1], inizio, inizio + 300)
-    return fine != -1 and re.fullmatch(r"[\w.~-]+(?:/[\w.~-]+)+(?::\d+)?", testo[i:fine]) is not None
+# `netbox/users/models/tokens.py` (una fonte citata in una scheda): dopo /users/ c'è una cartella di codice, non una persona.
+CARTELLE_DI_CODICE = {"models", "api", "views", "serializers", "migrations", "templates", "forms", "management", "fixtures",
+                      "graphql", "signals", "filters", "tables", "urls", "tests", "admin_views"}
 
 
 SCHEMI_INDIRIZZO = {"http", "https", "ftp", "ftps", "sftp", "file", "ws", "wss", "git", "ssh", "svn", "s3", "gs", "data", "blob"}
@@ -192,24 +184,29 @@ def _schema_di_un_indirizzo(testo: str, inizio: int) -> bool:
     while i > 0 and testo[i - 1].isascii() and testo[i - 1].isalpha():
         i -= 1
     # Nei binari lo schema è spesso attaccato alla stringa prima (`contributorshttps://vikunja.io/`): conta come finisce la parola.
-    parola = testo[i:inizio + 1].casefold()
+    parola = testo[i:inizio + 1]
     return any(parola.endswith(schema) for schema in SCHEMI_INDIRIZZO)
 
 
+RIMAPPATO = re.compile(r"/cargo/registry/src/index\.crates\.io-[0-9a-f]{16}/[A-Za-z0-9_.+-]+-\d+\.\d+\.\d+[A-Za-z0-9_.+-]*/"
+                       r"|/cargo/git/checkouts/[A-Za-z0-9_.-]+/[0-9a-f]{7,40}/|/rustc/[0-9a-f]{40}/")
+
+
 def _percorso_gia_rimappato(testo: str, inizio: int) -> bool:
-    """Il percorso intero (all'indietro fino al primo carattere che non sta in un percorso) comincia da una radice rimappata
-    (`/cargo/registry/src/.../serde/src/private/de.rs`): la radice trovata è un tratto in mezzo, non la macchina di chi ha compilato."""
+    """La radice trovata sta dentro un percorso che comincia con la forma esatta di un percorso rimappato
+    (`/cargo/registry/src/index.crates.io-<16 hex>/serde-1.0.229/src/private/de.rs`): è un file del crate, non la macchina di chi ha compilato."""
     i = inizio
-    while i > 0 and (testo[i - 1].isalnum() or testo[i - 1] in "._~-/"):
+    while i > 0 and (testo[i - 1].isalnum() or testo[i - 1] in "._+~-/"):
         i -= 1
-    return i < inizio and re.match(r"/(?:cargo/(?:registry|git)|rustc|shiftanything)/", testo[i:inizio + 1]) is not None
+    m = RIMAPPATO.match(testo, i)
+    return m is not None and m.end() <= inizio + 1
 
 
 def cerca_binario_testo(testo: str, modelli_nomi) -> list[tuple[int, str]]:
     """(posizione, tipo) in un pezzo di un binario già decodificato."""
     trovati = []
     for m in UNIX_BIN.finditer(testo):
-        if not e_finto(m.group("nome")) and not _percorso_relativo_tra_virgolette(testo, m.start()):
+        if not e_finto(m.group("nome")) and m.group("nome") not in CARTELLE_DI_CODICE:
             trovati.append((m.start(), "percorso /Users o /home con un nome di persona"))
     for m in WINDOWS_BIN.finditer(testo):
         if not e_finto(m.group("nome")):
@@ -218,8 +215,7 @@ def cerca_binario_testo(testo: str, modelli_nomi) -> list[tuple[int, str]]:
     pos = 0
     while (m := PERCORSO_BUILD.search(testo, pos)) is not None:
         pos = m.start() + 1
-        if m.group(0)[0] == "/" and (_percorso_relativo_tra_virgolette(testo, m.start())
-                                     or _percorso_gia_rimappato(testo, m.start())):
+        if m.group(0)[0] == "/" and _percorso_gia_rimappato(testo, m.start()):
             continue
         if _schema_di_un_indirizzo(testo, m.start()):
             continue

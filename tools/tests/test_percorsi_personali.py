@@ -84,7 +84,7 @@ class TestPercorsiPersonali(unittest.TestCase):
 
     def test_binari_percorsi_relativi_non_sono_cartelle_di_persone(self):
         for testo in ('"c": ["netbox/users/models/tokens.py:28"]',
-                      "\x00/cargo/registry/src/index.crates.io-1949/serde-1.0.229/src/private/de.rs\x00"):
+                      "\x00/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs\x00"):
             with self.subTest(testo=testo):
                 self.assertEqual(cp.cerca_binario_testo(testo, []), [])
 
@@ -93,6 +93,7 @@ class TestPercorsiPersonali(unittest.TestCase):
                       "xx/home/runner/work/a/src/lib.rs", "/opt/x/src/main.rs", "\x00/mnt/data/home/alice/file\x00",
                       "\x00/usr/local/opt/build/src/main.rs\x00", "C://Users/alice/file\x00",
                       "C://work/src/main.rs\x00", '\x00"zz/home/alice/file\x00', "zzC://work/src/main.rs\x00",
+                      '"zz/home/alice/file"', "httpS://work/src/main.rs\x00", "\x00/cargo/registry/x/opt/build/src/main.rs\x00",
                       "https://x.io/a C:\\w\\src\\main.rs"):
             with self.subTest(testo=testo):
                 self.assertTrue(cp.cerca_binario_testo(testo, []))

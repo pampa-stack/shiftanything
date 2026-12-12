@@ -301,12 +301,16 @@ struct Failure {
 }
 
 /// Whether `app`, installed with `entry` as its program, is running. For an app folder from a `.tar.gz`
-/// a process that runs from the folder counts (see `archivi_gz::folder_in_use`), not only one with the
-/// entry in its command line: the app's script often ends in a `java` or `python`.
+/// a process whose program is inside the folder counts, not only one with the entry in its command
+/// line. A process merely working inside the folder (a terminal left open in it) counts too, but only
+/// for apps that start through a program from the system (a `java` or `python` the recipe names,
+/// which runs with neither its entry nor its program inside the folder): for the other apps it is
+/// too wide.
 fn is_app_running(app: &CraftApp, entry: &Path) -> bool {
     #[cfg(target_os = "linux")]
     if let Some(folder) = archivi_gz::app_folder(app, entry) {
-        return archivi_gz::folder_in_use(&folder);
+        let wide = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).is_some_and(|recipe| !recipe.programs.is_empty());
+        return if wide { archivi_gz::folder_in_use(&folder) } else { archivi_gz::exe_in_use(&folder) };
     }
     #[cfg(not(target_os = "linux"))]
     let _ = app;
@@ -620,13 +624,13 @@ fn install_at_with_profile(
         // The package to put back comes first: without it, nothing is removed.
         let rollback = match job.downgrade {
             Some(Downgrade::Reinstall { previous, asset }) => {
-                let (file, sha256) = download(previous, asset, job)?;
+                let (file, sha256) = download(app, previous, asset, job)?;
                 Some((file, sha256, previous.version_label()))
             }
             Some(Downgrade::KeepOldCopy) | None => None,
         };
         // The checksum is kept for the Windows all-users route, which checks the held package again.
-        let (file, sha256) = download(release, asset, job)?;
+        let (file, sha256) = download(app, release, asset, job)?;
         (rollback, file, sha256)
     };
     // Only this signed-v2 route can supply a Linux signature. No cache/feed/debug mode
@@ -709,7 +713,7 @@ fn install_at_with_profile(
         // No team to check the signature against: refuse rather than install it unchecked.
         #[cfg(target_os = "macos")]
         PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacPkg if !app.installs(kind) => {
-            Err("ArtCraft Launcher has no macOS signing team recorded for this app, so it wasn't installed here".into())
+            Err("Sh*ftAnything has no macOS signing team recorded for this app, so it wasn't installed here".into())
         }
         #[cfg(target_os = "macos")]
         PackageKind::Dmg => macos::install_dmg(
@@ -955,6 +959,67 @@ fn portable_version_matches(
     found.as_ref() == expected
 }
 
+/// GitHub's own release CDN: the only hop allowed off the author's exact address, and only
+/// right after a `github.com` address (it is GitHub's own infrastructure serving the same
+/// bytes the hash still checks).
+fn github_cdn(host: &str) -> bool {
+    ["release-assets.githubusercontent.com", "objects.githubusercontent.com"].contains(&host)
+}
+
+/// One redirect hop is allowed when it satisfies the same author rule as the
+/// signed entry's own URL — or when it is GitHub's own CDN right after a
+/// `github.com` hop.
+fn hop_stays_inside(app: &CraftApp, url: &str, previous_host: &str) -> bool {
+    use artcraft_launcher_core::auto_check::third_party_url_ok;
+    if third_party_url_ok(app, url) {
+        return true;
+    }
+    let Some(host) = url.strip_prefix("https://").and_then(|rest| rest.split('/').next()) else {
+        return false;
+    };
+    previous_host == "github.com" && github_cdn(&host.to_ascii_lowercase())
+}
+
+/// Whether this install goes by an automatic check: only then does a redirect chain
+/// need walking, and only then does the fetch refuse to follow one on its own.
+fn bound_here(app: &CraftApp) -> bool {
+    let stems: Vec<&str> = app.stems().collect();
+    artcraft_launcher_core::Platform::current()
+        .is_some_and(|platform| artcraft_launcher_core::auto_check::checked(&artcraft_launcher_core::auto_check::active(), &stems, platform))
+}
+
+/// Follows the redirect chain by hand, hop by hop: every address, even the first, must
+/// satisfy the author's rule over https before it is fetched, and anything `peek` cannot
+/// answer refuses the download. `peek` answers each hop the way `Http::redirect_target`
+/// does; returns the checked address to fetch.
+fn follow_checked_chain(app: &CraftApp, start: &str, peek: &dyn Fn(&str) -> Result<Option<String>, String>) -> Result<String, String> {
+    let mut current = start.to_string();
+    let mut previous_host = String::new();
+    for _ in 0..=5 {
+        if !hop_stays_inside(app, &current, &previous_host) {
+            return Err(format!("{}'s download left the author's own download address, so it wasn't fetched.", app.name));
+        }
+        previous_host = current.strip_prefix("https://").and_then(|rest| rest.split('/').next()).unwrap_or_default().to_ascii_lowercase();
+        match peek(&current) {
+            Ok(Some(next)) => current = next,
+            Ok(None) => return Ok(current),
+            Err(error) => {
+                return Err(format!("{}'s download address could not be checked ({}), so it wasn't fetched.", app.name, error));
+            }
+        }
+    }
+    Err(format!("{}'s download redirects too many times, so it wasn't fetched.", app.name))
+}
+
+/// Every redirect hop of a download an automatic check binds must satisfy the same author
+/// rule as the signed entry's own URL, before anything is fetched; the hash still decides the
+/// bytes. Every address is walked, even the repository's own: no host skips the check.
+/// `resolve` answers each hop the way `Http::redirect_target` does; an answer that is not
+/// a redirect target refuses the download instead of standing in for the check.
+fn third_party_hops_ok(app: &CraftApp, asset: &Asset, resolve: &dyn Fn(&str) -> Result<Option<String>, String>) -> Result<(), String> {
+    follow_checked_chain(app, &asset.url, resolve).map(|_| ())
+}
+
 /// What an app that goes by an automatic check (#208) may install: exactly the tag, file and hash the
 /// signed entry names, also after the check expired, so an update nobody checked is refused and said.
 /// `None` when the app has no check here. The file name needs no rule of its own.
@@ -970,9 +1035,13 @@ fn bound_by_check(
     if !auto_check::checked(auto, &stems, platform) {
         return None;
     }
-    let url = format!("{}{}/{}", release::download_prefix(app.release_repository()), release.tag, asset.name);
+    let official = format!("{}{}/{}", release::download_prefix(app.release_repository()), release.tag, asset.name);
     let passed = auto_check::proven_kinds(platform).iter().any(|kind| auto_check::passed(auto, &stems, platform, release, asset, *kind));
-    Some((passed && asset.url == url).then_some(()).ok_or_else(|| unchecked_update(app.name, &release.version_label())))
+    // A digest entry takes exactly the official release download; a third-party
+    // entry takes exactly the publisher URL the manifest or cask names, only
+    // inside the author's own repository or domain (`third_party_url_ok`).
+    let bound = passed && (asset.url == official || (asset.url != official && auto_check::third_party_url_ok(app, &asset.url)));
+    Some(bound.then_some(()).ok_or_else(|| unchecked_update(app.name, &release.version_label())))
 }
 
 /// Whether this macOS archive may install here: Ruffle's reviewed file, or exactly the package
@@ -1751,6 +1820,20 @@ fn download_turn(app: &CraftApp, asset: &Asset, job: &mut Job<'_>) -> Result<Opt
         drop(place);
         return Ok(None);
     }
+    // A download an automatic check binds walks its whole redirect chain before anything is
+    // fetched: every hop must stay inside the author's own exact address (`third_party_hops_ok`),
+    // and the hash still decides the bytes. Other installs skip this: official release downloads
+    // come from the repository itself, and their tests stand in for it with a local server.
+    if bound_here(app) {
+        // A copy already verified against its own checksum needs no fetch — and so no
+        // walk either: the turn queue skips the check when there is nothing to fetch.
+        // Only the entry's own hash counts here; a checksum read from the network would
+        // defeat the offline install this shortcut exists for.
+        let verified = asset.sha256.as_deref().is_some_and(|sha| job.http.cached_copy(&download_path(job.paths, asset), sha));
+        if !verified {
+            third_party_hops_ok(app, asset, &|url| job.http.redirect_target(url))?;
+        }
+    }
     let dest = download_path(job.paths, asset);
     let phase = &mut *job.phase;
     let mut queued = false;
@@ -1770,8 +1853,10 @@ fn download_turn(app: &CraftApp, asset: &Asset, job: &mut Job<'_>) -> Result<Opt
 /// Fetches `asset` into the download folder, checked against its published SHA-256: the feed's
 /// or GitHub's per-file digest, else the release's checksum manifest. A release with neither is
 /// refused before anything is fetched: a file nothing vouches for is never installed (#90).
+/// A download an automatic check binds walks its redirect chain by hand first, hop by hop,
+/// and then fetches only the checked address, refusing to follow anything else on its own.
 /// Returns the file and the checksum it was checked against.
-pub(crate) fn download(release: &Release, asset: &Asset, job: &mut Job<'_>) -> Result<(PathBuf, String), String> {
+pub(crate) fn download(app: &CraftApp, release: &Release, asset: &Asset, job: &mut Job<'_>) -> Result<(PathBuf, String), String> {
     if !release::valid_file_name(&asset.name) || (asset.name.contains(' ') && !release.assets.contains(asset)) {
         return Err("the release has an unexpected file name".into());
     }
@@ -1790,10 +1875,24 @@ pub(crate) fn download(release: &Release, asset: &Asset, job: &mut Job<'_>) -> R
     }
     let dest = download_path(job.paths, asset);
     let phase = &mut *job.phase;
-    job.http.download(&asset.url, &dest, asset.size, &sha, job.stop, &mut |t| match t {
-        Transfer::Bytes { done, total } => phase(JobPhase::Downloading { done, total }),
-        Transfer::Reconnecting { done, total } => phase(JobPhase::Reconnecting { done, total }),
-    })?;
+    if bound_here(app) {
+        // A copy already verified against this very checksum needs no fetch — and so no
+        // walk either: the bytes it holds are the checked ones, even with no network.
+        let checked = if job.http.cached_copy(&dest, &sha) {
+            asset.url.clone()
+        } else {
+            follow_checked_chain(app, &asset.url, &|url| job.http.redirect_target(url))?
+        };
+        job.http.download_without_redirects(&checked, &dest, asset.size, &sha, job.stop, &mut |t| match t {
+            Transfer::Bytes { done, total } => phase(JobPhase::Downloading { done, total }),
+            Transfer::Reconnecting { done, total } => phase(JobPhase::Reconnecting { done, total }),
+        })?;
+    } else {
+        job.http.download(&asset.url, &dest, asset.size, &sha, job.stop, &mut |t| match t {
+            Transfer::Bytes { done, total } => phase(JobPhase::Downloading { done, total }),
+            Transfer::Reconnecting { done, total } => phase(JobPhase::Reconnecting { done, total }),
+        })?;
+    }
     (job.phase)(JobPhase::Verifying);
     Ok((dest, sha))
 }
@@ -1831,21 +1930,19 @@ pub fn left_alone_message(app: &str, why: &artcraft_launcher_core::LeftAlone) ->
     use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
     match why {
         LeftAlone::FromSources { origin } => {
-            format!(
-                "{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there."
-            )
+            format!("{app} is installed from your system's software sources ({origin}). Sh*ftAnything leaves it to apt: update or remove it there.")
         }
         LeftAlone::UnknownOrigin(UnknownOrigin::NoIndex) => format!(
-            "{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again."
+            "{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so Sh*ftAnything can't tell where it came from and leaves it alone. Run apt update, then check again."
         ),
         LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion) => format!(
-            "{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt."
+            "{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. Sh*ftAnything can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt."
         ),
         LeftAlone::UnknownOrigin(UnknownOrigin::SameNumber) => format!(
-            "{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt."
+            "{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. Sh*ftAnything can't tell which one it is, so it leaves it alone. Update or remove it with apt."
         ),
         LeftAlone::UnknownOrigin(UnknownOrigin::NoAnswer) => format!(
-            "{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt."
+            "{app} is installed as a system package, but apt didn't say where it came from, so Sh*ftAnything leaves it alone. Try again, or update or remove it with apt."
         ),
     }
 }
@@ -2895,7 +2992,7 @@ pub(crate) mod linux {
         }
         let ours = previous.is_some_and(|r| r.kind == kind && r.path == dest);
         if std::fs::symlink_metadata(&dest).is_ok_and(|m| m.is_dir() || !(replace || ours && m.is_file())) {
-            return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
+            return Err(format!("{} already exists and wasn't installed by Sh*ftAnything", dest.display()));
         }
         let staging = super::staging_dir(&dir)?;
         let partial = staging.path().join(name);
@@ -4237,7 +4334,7 @@ pub mod macos {
         if let Some(approved) = approved_replace
             && dest != approved
         {
-            return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
+            return Err(format!("{} already exists and wasn't installed by Sh*ftAnything", dest.display()));
         }
         let logseq_db = artcraft_launcher_core::curated::LOGSEQ_DB;
         // The file edition shares the bundle name and ID. A generic overwrite confirmation is
@@ -4247,7 +4344,7 @@ pub mod macos {
             && std::fs::symlink_metadata(&dest).is_ok()
             && (std::fs::symlink_metadata(&dest).is_ok_and(|m| m.file_type().is_symlink()) || crate::detect::macos::read_bundle(app, &dest).is_none())
         {
-            return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
+            return Err(format!("{} already exists and wasn't installed by Sh*ftAnything", dest.display()));
         }
         Ok(dest)
     }
@@ -5897,15 +5994,35 @@ mod tests {
 
     #[cfg(target_os = "linux")]
     #[test]
-    fn an_app_folder_counts_as_running_when_a_process_runs_from_it_whatever_its_command_line_says() {
-        let app = CraftApp::by_id("filee").unwrap();
+    fn an_app_folder_counts_a_working_folder_only_where_the_app_runs_through_the_system() {
         let dir = tempfile::tempdir().unwrap();
+        // Filee starts its own program: a terminal left open in its folder is not the app, but a
+        // program running from inside it is.
+        let app = CraftApp::by_id("filee").unwrap();
         let folder = dir.path().join("filee");
         std::fs::create_dir(&folder).unwrap();
         let entry = folder.join("Filee");
         std::fs::write(&entry, b"").unwrap();
         assert!(!is_app_running(app, &entry));
-        // What the app's script ends in (a `java` or a `python`) has neither the entry nor the folder in its command line.
+        let mut terminal = std::process::Command::new("sleep").arg("30").current_dir(&folder).spawn().unwrap();
+        assert!(!is_app_running(app, &entry), "a working folder inside the app folder is not the app");
+        terminal.kill().unwrap();
+        terminal.wait().unwrap();
+        let program = folder.join("sleep");
+        std::fs::copy("/bin/sleep", &program).unwrap();
+        let mut inside = std::process::Command::new(&program).arg("30").spawn().unwrap();
+        assert!(is_app_running(app, &entry), "a program inside the app folder is the app");
+        inside.kill().unwrap();
+        inside.wait().unwrap();
+        assert!(!is_app_running(app, &entry));
+        // OpenRefine starts as a `java` from the system's runtime, with neither its entry nor its
+        // program inside the folder: a process working inside the folder counts there.
+        let app = CraftApp::by_id("openrefine").unwrap();
+        let folder = dir.path().join("openrefine");
+        std::fs::create_dir(&folder).unwrap();
+        let entry = folder.join("refine");
+        std::fs::write(&entry, b"").unwrap();
+        assert!(!is_app_running(app, &entry));
         let mut child = std::process::Command::new("sleep").arg("30").current_dir(&folder).spawn().unwrap();
         assert!(is_app_running(app, &entry), "a process whose working folder is the app folder is the app");
         child.kill().unwrap();
@@ -6520,6 +6637,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let paths = Paths::under(dir.path());
         let http = Http::new().unwrap();
+        let app = &artcraft_launcher_core::catalog::EXAMPLE_APP;
         let mut phase = |_| ();
         let mut job = Job {
             http: &http,
@@ -6541,20 +6659,20 @@ mod tests {
             let dest = download_path(&paths, &asset);
             std::fs::create_dir_all(dest.parent().unwrap()).unwrap();
             std::fs::write(&dest, &body).unwrap();
-            assert_eq!(download(&release, &asset, &mut job).unwrap().0, dest);
+            assert_eq!(download(app, &release, &asset, &mut job).unwrap().0, dest);
             for changed in [
                 Asset { name: name.to_ascii_lowercase(), ..asset.clone() },
                 Asset { url: "https://example.test/other.dmg".into(), ..asset.clone() },
                 Asset { size: asset.size + 1, ..asset.clone() },
                 Asset { sha256: Some("f".repeat(64)), ..asset.clone() },
             ] {
-                assert!(download(&release, &changed, &mut job).unwrap_err().contains("unexpected file name"));
+                assert!(download(app, &release, &changed, &mut job).unwrap_err().contains("unexpected file name"));
             }
-            assert!(download(&Release::default(), &asset, &mut job).unwrap_err().contains("unexpected file name"));
+            assert!(download(app, &Release::default(), &asset, &mut job).unwrap_err().contains("unexpected file name"));
             for bad in ["../a b.dmg", "a /b.dmg", "a \\b.dmg", "a ..b.dmg", "a\tb.dmg", "a\nb.dmg", "a\0b.dmg", "-a b.dmg", "a b.dmg ", "a b.dmg."] {
                 let changed = Asset { name: bad.into(), ..asset.clone() };
                 let official = Release { assets: vec![changed.clone()], ..Release::default() };
-                assert!(download(&official, &changed, &mut job).unwrap_err().contains("unexpected file name"));
+                assert!(download(app, &official, &changed, &mut job).unwrap_err().contains("unexpected file name"));
             }
             for incomplete in [
                 Asset { size: 0, ..asset.clone() },
@@ -6562,7 +6680,7 @@ mod tests {
                 Asset { sha256: Some("broken".into()), ..asset.clone() },
             ] {
                 let official = Release { assets: vec![incomplete.clone()], ..Release::default() };
-                assert!(download(&official, &incomplete, &mut job).is_err());
+                assert!(download(app, &official, &incomplete, &mut job).is_err());
             }
             assert_eq!(std::fs::read(dest).unwrap(), body);
         }
@@ -7970,6 +8088,334 @@ mod checked_update_tests {
         );
     }
 
+    /// Every address is walked, even the repository's own: a hop outside the author's
+    /// own exact address is refused before anything is fetched — even when the entry
+    /// itself validated, and even when the chain starts at github.com.
+    #[test]
+    fn a_third_party_download_never_leaves_the_authors_own_address() {
+        let app = artcraft_launcher_core::curated::HANDY;
+        let asset = |url: &str| Asset { name: "Handy.exe".into(), size: 1, url: url.into(), sha256: Some("a".repeat(64)) };
+        // The repository's own address is walked like any other: github.com to its
+        // own CDN and out, with the evil hop never fetched.
+        let official = || asset("https://github.com/cjpais/Handy/releases/download/v1.0/Handy.exe");
+        let cdn = "https://release-assets.githubusercontent.com/x/Handy.exe";
+        let seen = std::cell::RefCell::new(Vec::new());
+        let walk = |url: &str| -> Result<Option<String>, String> {
+            seen.borrow_mut().push(url.to_string());
+            match url {
+                "https://github.com/cjpais/Handy/releases/download/v1.0/Handy.exe" => Ok(Some(cdn.into())),
+                _ => Ok(None),
+            }
+        };
+        assert!(third_party_hops_ok(&app, &official(), &walk).is_ok());
+        assert_eq!(*seen.borrow(), [official().url, cdn.to_string()]);
+        // The author's own exact host, staying there, is fine.
+        let same = asset("https://handy.computer/Handy-1.0.exe");
+        assert!(third_party_hops_ok(&app, &same, &|_| Ok(None)).is_ok());
+        // A subdomain of it, or anywhere else, is refused without any fetch.
+        let sub = asset("https://attacker.handy.computer/Handy-1.0.exe");
+        assert!(third_party_hops_ok(&app, &sub, &|_| panic!("refused before resolving")).is_err());
+        // A hop that leaves the author's address is refused before fetching it.
+        let hops = |url: &str| -> Result<Option<String>, String> {
+            match url {
+                "https://handy.computer/Handy-1.0.exe" => Ok(Some("https://evil.example/Handy-1.0.exe".into())),
+                _ => panic!("must not fetch the evil hop"),
+            }
+        };
+        assert!(third_party_hops_ok(&app, &same, &hops).is_err());
+        // GitHub's own CDN right after github.com is GitHub's infrastructure, not a detour.
+        assert!(hop_stays_inside(&app, "https://release-assets.githubusercontent.com/x/Handy.exe", "github.com"));
+        assert!(!hop_stays_inside(&app, "https://release-assets.githubusercontent.com/x/Handy.exe", "evil.example"));
+        // Too many redirects are refused rather than followed forever.
+        let looping = |_: &str| Ok(Some("https://handy.computer/Handy-1.0.exe".into()));
+        assert!(third_party_hops_ok(&app, &same, &looping).is_err());
+    }
+
+    /// A check that cannot be answered is a refusal, never a free pass: an error
+    /// while walking the chain stops the download before anything is fetched.
+    #[test]
+    fn an_unchecked_hop_is_a_refusal_not_a_pass() {
+        let app = artcraft_launcher_core::curated::HANDY;
+        let asset = Asset {
+            name: "Handy.exe".into(),
+            size: 1,
+            url: "https://github.com/cjpais/Handy/releases/download/v1.0/Handy.exe".into(),
+            sha256: Some("a".repeat(64)),
+        };
+        let failing = |_: &str| -> Result<Option<String>, String> { Err("the host stayed silent".into()) };
+        let err = third_party_hops_ok(&app, &asset, &failing).unwrap_err();
+        assert!(err.contains("could not be checked"), "{err}");
+    }
+
+    /// The fetch follows the chain it checked, hop by hop: the fake client sees every
+    /// address in order, an evil hop is refused before it is fetched, and anything the
+    /// check cannot answer — or any step off https — refuses too.
+    #[test]
+    fn a_checked_fetch_walks_every_hop_before_fetching_it() {
+        let app = artcraft_launcher_core::curated::HANDY;
+        let start = "https://github.com/cjpais/Handy/releases/download/v1.0/Handy.exe";
+        let cdn = "https://release-assets.githubusercontent.com/x/Handy.exe";
+        let seen = std::cell::RefCell::new(Vec::new());
+        let peek = |url: &str| -> Result<Option<String>, String> {
+            seen.borrow_mut().push(url.to_string());
+            match url {
+                "https://github.com/cjpais/Handy/releases/download/v1.0/Handy.exe" => Ok(Some(cdn.into())),
+                "https://release-assets.githubusercontent.com/x/Handy.exe" => Ok(None),
+                _ => panic!("must not fetch {url}"),
+            }
+        };
+        let checked = follow_checked_chain(&app, start, &peek).unwrap();
+        assert_eq!(checked, cdn);
+        assert_eq!(*seen.borrow(), [start.to_string(), cdn.to_string()]);
+        // An evil second hop is refused before it is fetched...
+        let evil = |url: &str| -> Result<Option<String>, String> {
+            match url {
+                "https://handy.computer/Handy-1.0.exe" => Ok(Some("https://evil.example/Handy-1.0.exe".into())),
+                _ => panic!("must not fetch {url}"),
+            }
+        };
+        let err = follow_checked_chain(&app, "https://handy.computer/Handy-1.0.exe", &evil).unwrap_err();
+        assert!(err.contains("author's own download address"), "{err}");
+        // ...as is a hop the check cannot answer, or any step off https.
+        let silent = |_: &str| -> Result<Option<String>, String> { Err("the host stayed silent".into()) };
+        let err = follow_checked_chain(&app, "https://handy.computer/Handy-1.0.exe", &silent).unwrap_err();
+        assert!(err.contains("could not be checked"), "{err}");
+        let downgrade = |url: &str| -> Result<Option<String>, String> { Ok(Some(url.replacen("https://", "http://", 1))) };
+        let err = follow_checked_chain(&app, "https://handy.computer/Handy-1.0.exe", &downgrade).unwrap_err();
+        assert!(err.contains("author's own download address"), "{err}");
+        let err = follow_checked_chain(&app, "http://handy.computer/Handy-1.0.exe", &silent).unwrap_err();
+        assert!(err.contains("author's own download address"), "{err}");
+    }
+
+    /// Only a download an automatic check binds walks its redirect chain: anything else —
+    /// an official release download, or a local server standing in for it — takes its turn
+    /// without a hop check.
+    #[test]
+    fn only_a_checked_download_walks_its_redirects_before_fetching() {
+        use artcraft_launcher_core::auto_check::{self as auto, MacIdentity};
+        let app = artcraft_launcher_core::curated::HANDY;
+        let platform = Platform::current().expect("tests run on a known platform");
+        let (system, architecture) = auto::names(platform).expect("tests run on a known architecture");
+        let kind = auto::proven_kinds(platform)[0];
+        // Outside the author's domain, so a check-bound download refuses it before fetching.
+        let asset = Asset { name: "Handy-1.0".into(), size: 1, url: "https://localhost/Handy-1.0".into(), sha256: Some("a".repeat(64)) };
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let http = Http::new().unwrap();
+        let stop = Stop::default();
+        let locations = InstallLocations::default();
+        macro_rules! job {
+            ($phase:expr) => {
+                Job {
+                    http: &http,
+                    paths: &paths,
+                    stop: &stop,
+                    phase: $phase,
+                    install_locations: &locations,
+                    replace: false,
+                    approved_path: None,
+                    downgrade: None,
+                    batch: None,
+                    place: None,
+                    put_back: None,
+                }
+            };
+        }
+        // No check binds anything here: the download takes its turn, no hop walked.
+        auto::reset_for_test(AutoChecked::new());
+        let mut phase = |_: JobPhase| ();
+        let mut job = job!(&mut phase);
+        assert!(download_turn(&app, &asset, &mut job).unwrap().is_some(), "nothing is here yet");
+        // Bound by a third-party entry, the same address is refused before anything is fetched.
+        let entry = AutoCheck {
+            date: "2026-12-08".into(),
+            tag: "v1.0".into(),
+            asset: asset.name.clone(),
+            kind,
+            sha256: "a".repeat(64),
+            size: 1,
+            source: Source::Winget,
+            url: Some(asset.url.clone()),
+            sample: false,
+            mac: (platform.os == Os::MacOs).then(|| MacIdentity {
+                bundle_id: Some("computer.handy.Handy".into()),
+                bundle_name: Some("Handy".into()),
+                team: Some("ABCDEFGHIJ".into()),
+                ..Default::default()
+            }),
+            rule: None,
+            archive: None,
+            expired: false,
+        };
+        auto::reset_for_test(BTreeMap::from([(
+            system.to_string(),
+            BTreeMap::from([(architecture.to_string(), BTreeMap::from([(app.id.to_string(), entry)]))]),
+        )]));
+        let mut phase = |_: JobPhase| ();
+        let mut job = job!(&mut phase);
+        let err = match download_turn(&app, &asset, &mut job) {
+            Ok(_) => panic!("a bound download never takes a rogue turn"),
+            Err(err) => err,
+        };
+        assert!(err.contains("author's own download address"), "{err}");
+        auto::reset_for_test(AutoChecked::new());
+    }
+
+    /// A copy already verified against the checked hash installs with no network at all:
+    /// with nothing to fetch, there is no chain to walk — even when the address would
+    /// refuse a walk.
+    #[test]
+    fn a_verified_copy_installs_bound_without_any_network() {
+        use artcraft_launcher_core::auto_check::{self as auto, MacIdentity};
+        let app = artcraft_launcher_core::curated::HANDY;
+        let platform = Platform::current().expect("tests run on a known platform");
+        let (system, architecture) = auto::names(platform).expect("tests run on a known architecture");
+        let kind = auto::proven_kinds(platform)[0];
+        let (body, sha) = crate::http::tests::body();
+        let asset = Asset { name: "Handy-1.0".into(), size: body.len() as u64, url: "https://localhost/Handy-1.0".into(), sha256: Some(sha) };
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let dest = download_path(&paths, &asset);
+        std::fs::create_dir_all(dest.parent().unwrap()).unwrap();
+        std::fs::write(&dest, &body).unwrap();
+        let entry = AutoCheck {
+            date: "2026-12-08".into(),
+            tag: "v1.0".into(),
+            asset: asset.name.clone(),
+            kind,
+            sha256: asset.sha256.clone().unwrap(),
+            size: body.len() as u64,
+            source: Source::Winget,
+            url: Some(asset.url.clone()),
+            sample: false,
+            mac: (platform.os == Os::MacOs).then(|| MacIdentity {
+                bundle_id: Some("computer.handy.Handy".into()),
+                bundle_name: Some("Handy".into()),
+                team: Some("ABCDEFGHIJ".into()),
+                ..Default::default()
+            }),
+            rule: None,
+            archive: None,
+            expired: false,
+        };
+        auto::reset_for_test(BTreeMap::from([(
+            system.to_string(),
+            BTreeMap::from([(architecture.to_string(), BTreeMap::from([(app.id.to_string(), entry)]))]),
+        )]));
+        let http = Http::new().unwrap();
+        let mut phase = |_: JobPhase| ();
+        let mut job = Job {
+            http: &http,
+            paths: &paths,
+            stop: &Stop::default(),
+            phase: &mut phase,
+            install_locations: &InstallLocations::default(),
+            replace: false,
+            approved_path: None,
+            downgrade: None,
+            batch: None,
+            place: None,
+            put_back: None,
+        };
+        // The walk would refuse this address, but there is nothing to fetch.
+        let release = Release { tag: "v1.0".into(), assets: vec![asset.clone()], ..Release::default() };
+        let (file, _) = download(&app, &release, &asset, &mut job).unwrap();
+        assert_eq!(std::fs::read(&file).unwrap(), body);
+        auto::reset_for_test(AutoChecked::new());
+    }
+
+    /// The turn queue also skips the walk when the copy is already verified: a bound
+    /// download whose address would refuse the check still takes its turn offline.
+    #[test]
+    fn a_checked_turn_is_skipped_for_a_verified_copy() {
+        use artcraft_launcher_core::auto_check::{self as auto, MacIdentity};
+        let app = artcraft_launcher_core::curated::HANDY;
+        let platform = Platform::current().expect("tests run on a known platform");
+        let (system, architecture) = auto::names(platform).expect("tests run on a known architecture");
+        let kind = auto::proven_kinds(platform)[0];
+        let (body, sha) = crate::http::tests::body();
+        let asset = Asset { name: "Handy-1.0".into(), size: body.len() as u64, url: "https://localhost/Handy-1.0".into(), sha256: Some(sha) };
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let dest = download_path(&paths, &asset);
+        std::fs::create_dir_all(dest.parent().unwrap()).unwrap();
+        std::fs::write(&dest, &body).unwrap();
+        let entry = AutoCheck {
+            date: "2026-12-08".into(),
+            tag: "v1.0".into(),
+            asset: asset.name.clone(),
+            kind,
+            sha256: asset.sha256.clone().unwrap(),
+            size: body.len() as u64,
+            source: Source::Winget,
+            url: Some(asset.url.clone()),
+            sample: false,
+            mac: (platform.os == Os::MacOs).then(|| MacIdentity {
+                bundle_id: Some("computer.handy.Handy".into()),
+                bundle_name: Some("Handy".into()),
+                team: Some("ABCDEFGHIJ".into()),
+                ..Default::default()
+            }),
+            rule: None,
+            archive: None,
+            expired: false,
+        };
+        auto::reset_for_test(BTreeMap::from([(
+            system.to_string(),
+            BTreeMap::from([(architecture.to_string(), BTreeMap::from([(app.id.to_string(), entry)]))]),
+        )]));
+        let http = Http::new().unwrap();
+        let mut phase = |_: JobPhase| ();
+        let mut job = Job {
+            http: &http,
+            paths: &paths,
+            stop: &Stop::default(),
+            phase: &mut phase,
+            install_locations: &InstallLocations::default(),
+            replace: false,
+            approved_path: None,
+            downgrade: None,
+            batch: None,
+            place: None,
+            put_back: None,
+        };
+        // The walk would refuse this address, and no server answers here — yet the
+        // verified copy needs no turn and no fetch at all.
+        let turn = download_turn(&app, &asset, &mut job).unwrap();
+        assert!(turn.is_none(), "everything is already here");
+        auto::reset_for_test(AutoChecked::new());
+    }
+
+    /// A different valid hash for the same file is refused: the published checksum decides.
+    #[test]
+    fn a_valid_hash_of_other_bytes_is_still_refused() {
+        use crate::http::tests::{Reply, body, serve};
+        let (body, _) = body();
+        let (url, _) = serve(body.clone(), vec![Reply::Full, Reply::Full]);
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let http = Http::new().unwrap();
+        let mut phase = |_: JobPhase| ();
+        let mut job = Job {
+            http: &http,
+            paths: &paths,
+            stop: &Stop::default(),
+            phase: &mut phase,
+            install_locations: &InstallLocations::default(),
+            replace: false,
+            approved_path: None,
+            downgrade: None,
+            batch: None,
+            place: None,
+            put_back: None,
+        };
+        let app = &artcraft_launcher_core::catalog::EXAMPLE_APP;
+        let asset = Asset { name: "examplecraft-0.3.1-test.pkg".into(), size: body.len() as u64, url, sha256: Some("f".repeat(64)) };
+        let release = Release::default();
+        let err = download(app, &release, &asset, &mut job).unwrap_err();
+        assert!(err.contains("checksum"), "{err}");
+    }
+
     /// An installed copy of a checked app: only the checked tag, file and hash pass, and nothing once the
     /// check has expired (security review of #455).
     #[test]
@@ -7992,6 +8438,7 @@ mod checked_update_tests {
                 sha256: "a".repeat(64),
                 size: 1,
                 source: Source::Digest,
+                url: None,
                 sample: false,
                 mac: None,
                 rule: None,

@@ -1,4 +1,4 @@
-# Czech (cs) catalog for ArtCraft Launcher.
+# Czech (cs) catalog for Sh*ftAnything.
 # Format: context<TAB>source<TAB>translation
 # Empty context = plain UI string (tl!, t). @id = command-id keyed. @plural = one|few|other.
 # @msg = status/error message template. Other context = disambiguation for tr_ctx.
@@ -39,9 +39,9 @@
 	Open	Otevřít
 	Open {version}	Otevřít {version}
 	Open {installed} without updating. {latest} stays available.	Otevřít {installed} bez aktualizace. Verze {latest} zůstane k dispozici.
-	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Verze {latest} je venku, ale ArtCraft Launcher ji nemůže nainstalovat přes tuto kopii.
+	{latest} is out, but Sh*ftAnything can't install it over this copy.	Verze {latest} je venku, ale Sh*ftAnything ji nemůže nainstalovat přes tuto kopii.
 	{latest} has no package for this system yet.	Verze {latest} zatím nemá balíček pro tento systém.
-	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher nemůže verzi {version} nainstalovat přes tuto kopii.
+	Sh*ftAnything can't install version {version} over this copy.	Sh*ftAnything nemůže verzi {version} nainstalovat přes tuto kopii.
 	Download for {os}	Stáhnout pro {os}
 	Download	Stáhnout
 	Coming soon	Již brzy
@@ -74,7 +74,7 @@
 	{name} wasn't opened: a quote in its launch options isn't closed.	Aplikace {name} nebyla otevřena: uvozovky v jejích možnostech spuštění nejsou uzavřené.
 	Save	Uložit
 	All releases	Všechna vydání
-	ArtCraft Launcher {version} is available.	Je k dispozici ArtCraft Launcher {version}.
+	Sh*ftAnything {version} is available.	Je k dispozici Sh*ftAnything {version}.
 	Dismiss	Skrýt
 	Update and restart	Aktualizovat a restartovat
 	A new version is available. Would you like to relaunch with the updated version?	Je k dispozici nová verze. Chcete aplikaci znovu spustit s aktualizovanou verzí?
@@ -85,7 +85,7 @@
 	Released {date}	Vydáno {date}
 	Open on GitHub	Otevřít na GitHubu
 	Close	Zavřít
-	ArtCraft Launcher {version}	ArtCraft Launcher {version}
+	Sh*ftAnything {version}	Sh*ftAnything {version}
 	Only when I ask	Pouze na vyžádání
 	Automatically download and install updates	Automaticky stahovat a instalovat aktualizace
 	Ask for permission once when updating all apps	Při aktualizaci všech aplikací požádat o oprávnění pouze jednou
@@ -98,15 +98,12 @@
 	Updates always use the format an app was installed with.	Aktualizace vždy použijí formát, ve kterém byla aplikace nainstalována.
 	Running in the background	Běh na pozadí
 	Keep running in the tray when the window is closed	Po zavření okna ponechat spuštěné v oznamovací oblasti
-	Hide ArtCraft Launcher from the Dock while in the background	Skrýt ArtCraft Launcher v Docku při běhu na pozadí
-	ArtCraft Launcher is still running	ArtCraft Launcher stále běží
+	Sh*ftAnything is still running	Sh*ftAnything stále běží
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Je v oznamovací oblasti: otevřete ho nebo ukončete přes ikonu v ní, nebo to vypněte v nastavení.
 	Show the window on the current desktop	Zobrazit okno na aktuální ploše
-	Start ArtCraft Launcher when I log in	Spouštět ArtCraft Launcher po přihlášení
 	Community	Komunita
 	Questions, ideas and news from the ArtCraft team	Dotazy, nápady a novinky od týmu ArtCraft
 	Appearance	Vzhled
-	Quit ArtCraft Launcher	Ukončit ArtCraft Launcher
 	Done	Hotovo
 	Uninstall {name}?	Odinstalovat {name}?
 	The app will be moved to the Trash. Your documents and settings stay.	Aplikace bude přesunuta do Koše. Vaše dokumenty a nastavení zůstanou zachovány.
@@ -148,7 +145,7 @@
 	Open link	Otevřít odkaz
 	Update	Aktualizovat
 	{name} icon	Ikona aplikace {name}
-	Loading ArtCraft Launcher…	Načítání aplikace ArtCraft Launcher…
+	Loading Sh*ftAnything…	Načítání aplikace Sh*ftAnything…
 	Cancel update	Zrušit aktualizaci
 	Stop waiting; the update can be started again later	Přestat čekat; aktualizaci lze spustit znovu později
 	Download again	Stáhnout znovu
@@ -231,7 +228,7 @@ month	Dec	12.
 	Version {version} installed	Nainstalována verze {version}
 	Version {latest}	Verze {latest}
 	No release published yet	Zatím nebylo zveřejněno žádné vydání
-	ArtCraft Launcher	ArtCraft Launcher
+	Sh*ftAnything	Sh*ftAnything
 	App	Aplikace
 	Latest	Nejnovější
 	Released	Vydáno
@@ -266,7 +263,7 @@ month	Dec	12.
 	Full changelog	Úplný přehled změn
 	link	odkaz
 	No apps match	Žádné aplikace neodpovídají hledání
-	Open ArtCraft Launcher to update.	Aktualizujte otevřením aplikace ArtCraft Launcher.
+	Open Sh*ftAnything to update.	Aktualizujte otevřením aplikace Sh*ftAnything.
 	{name} {v} is available	Je k dispozici {name} {v}
 	{count} updates are available	Počet dostupných aktualizací: {count}
 	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Tyto poznámky se nepodařilo načíst (byl dosažen limit požadavků GitHubu). Najdete je na stránce vydání.
@@ -297,7 +294,7 @@ filter	Installed	Nainstalováno
 @plural	{n} h ago|{n} h ago	před {n} h|před {n} h|před {n} h
 @plural	{n} day ago|{n} days ago	před {n} dnem|před {n} dny|před {n} dny
 @msg	Couldn't open {name}: {e}	{name} nelze otevřít: {e}
-@msg	ArtCraft Launcher couldn't start its window on {backend}: {e}	ArtCraft Launcher nemohl spustit své okno na {backend}: {e}
+@msg	Sh*ftAnything couldn't start its window on {backend}: {e}	Sh*ftAnything nemohl spustit své okno na {backend}: {e}
 @msg	Download cancelled	Stahování zrušeno
 @msg	{name} updated to {version}	Aplikace {name} byla aktualizována na verzi {version}
 @msg	{name} installed: {version}	Aplikace {name} byla nainstalována ve verzi {version}
@@ -325,7 +322,7 @@ filter	Installed	Nainstalováno
 @id	launcher.notes	Co je nového
 @id	launcher.dismiss	Zavřít
 @id	settings.open	Nastavení
-@id	settings.quit	Ukončit ArtCraft Launcher
+@id	settings.quit	Ukončit Sh*ftAnything
 @id	view.grid	Mřížka
 @id	view.table	Tabulka
 @id	filter.all	Vše
@@ -349,14 +346,12 @@ filter	Installed	Nainstalováno
 @id	linux.preferred_kind	Instalovat nové aplikace jako
 @id	tray.close_to_tray	Po zavření okna ponechat spuštěné v oznamovací oblasti
 @id	tray.show_on_current_desktop	Zobrazit okno na aktuální ploše
-@id	tray.login_item	Spouštět ArtCraft Launcher po přihlášení
+@id	tray.login_item	Spouštět Sh*ftAnything po přihlášení
 @id	appearance.theme	Vzhled
-	Show ArtCraft Launcher	Zobrazit ArtCraft Launcher
 	Check for Updates	Zkontrolovat aktualizace
 	Visit getartcraft.com	Navštívit getartcraft.com
 	ArtCraft on GitHub	ArtCraft na GitHubu
 	Join the ArtCraft Discord	Připojit se na ArtCraft Discord
-@plural	ArtCraft Launcher · {n} update available|ArtCraft Launcher · {n} updates available	ArtCraft Launcher · {n} dostupná aktualizace|ArtCraft Launcher · {n} dostupné aktualizace|ArtCraft Launcher · {n} dostupných aktualizací
 
 	Download size: {size}	Velikost ke stažení: {size}
 	Install folder	Instalační složka
@@ -371,7 +366,7 @@ filter	Installed	Nainstalováno
 @msg	couldn't use install folder {path}: {reason}	instalační složku {path} nelze použít: {reason}
 @msg	this release has no AppImage for a custom install folder	toto vydání nemá AppImage pro vlastní instalační složku
 @msg	custom install folders aren't supported on this system	vlastní instalační složky nejsou v tomto systému podporovány
-@msg	{path} already exists and wasn't installed by ArtCraft Launcher	{path} již existuje a nebylo nainstalováno aplikací ArtCraft Launcher
+@msg	{path} already exists and wasn't installed by Sh*ftAnything	{path} již existuje a nebylo nainstalováno aplikací Sh*ftAnything
 @msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	{path} nelze přesunout do koše ({reason}). Odstraňte položku ve Finderu.
 @msg	Desktop shortcut created for {name}	Zástupce na ploše pro {name} byl vytvořen
 @msg	Couldn't create the desktop shortcut: {e}	Nepodařilo se vytvořit zástupce na ploše: {e}
@@ -677,11 +672,11 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Source	Zdroj
 	From your system's software sources	Ze softwarových zdrojů systému
 	Origin can't be told	Původ nelze zjistit
-	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} je nainstalován ze softwarových zdrojů vašeho systému ({origin}). ArtCraft Launcher ho přenechává aptu: aktualizujte nebo odeberte ho tam.
-	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} je nainstalován jako systémový balíček, ale apt tu nemá seznamy balíčků (apt update nebyl spuštěn), takže ArtCraft Launcher nezjistí, odkud pochází, a nechá ho být. Spusťte apt update a zkontrolujte znovu.
-	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} je nainstalován jako systémový balíček, jehož verzi žádný softwarový zdroj nenabízí, ačkoli zdroje uvádějí jiné jeho verze. ArtCraft Launcher nezjistí, zda pochází z nich, nebo byl nainstalován ručně, a nechá ho být. Aktualizujte nebo odeberte ho pomocí apt.
-	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} je nainstalován jako systémový balíček, ale apt neřekl, odkud pochází, takže ho ArtCraft Launcher nechá být. Zkuste to znovu, nebo ho aktualizujte či odeberte pomocí apt.
-	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} je nainstalován jako systémový balíček, jehož přesnou verzi žádný softwarový zdroj nenabízí, ale jeden zdroj uvádí stejné číslo verze s jinou revizí. ArtCraft Launcher nezjistí, o který jde, a nechá ho být. Aktualizujte nebo odeberte ho pomocí apt.
+	{app} is installed from your system's software sources ({origin}). Sh*ftAnything leaves it to apt: update or remove it there.	{app} je nainstalován ze softwarových zdrojů vašeho systému ({origin}). Sh*ftAnything ho přenechává aptu: aktualizujte nebo odeberte ho tam.
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so Sh*ftAnything can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} je nainstalován jako systémový balíček, ale apt tu nemá seznamy balíčků (apt update nebyl spuštěn), takže Sh*ftAnything nezjistí, odkud pochází, a nechá ho být. Spusťte apt update a zkontrolujte znovu.
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. Sh*ftAnything can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} je nainstalován jako systémový balíček, jehož verzi žádný softwarový zdroj nenabízí, ačkoli zdroje uvádějí jiné jeho verze. Sh*ftAnything nezjistí, zda pochází z nich, nebo byl nainstalován ručně, a nechá ho být. Aktualizujte nebo odeberte ho pomocí apt.
+	{app} is installed as a system package, but apt didn't say where it came from, so Sh*ftAnything leaves it alone. Try again, or update or remove it with apt.	{app} je nainstalován jako systémový balíček, ale apt neřekl, odkud pochází, takže ho Sh*ftAnything nechá být. Zkuste to znovu, nebo ho aktualizujte či odeberte pomocí apt.
+	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. Sh*ftAnything can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} je nainstalován jako systémový balíček, jehož přesnou verzi žádný softwarový zdroj nenabízí, ale jeden zdroj uvádí stejné číslo verze s jinou revizí. Sh*ftAnything nezjistí, o který jde, a nechá ho být. Aktualizujte nebo odeberte ho pomocí apt.
 @msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	Instalátor aplikace {name} potřebuje práva správce, aby se nainstaloval pro celý počítač. Spouštěč instaluje jen pro váš účet, proto ho nespustil.
 @msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	Spouštěč běží s právy správce, takže by je měl i instalační program a instaloval by pro celý počítač. Spusťte spouštěč jako běžný uživatel, abyste mohli {name} nainstalovat nebo odebrat.
 @msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	Stažený instalátor je typu {found}, ne typu {expected}, s nímž byla tato aplikace ověřena. Nebyl spuštěn.
@@ -709,3 +704,10 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Spouštěč nedokázal uložit záznam o tom, co zůstalo ({e}).
 	Start without a window	Spustit bez okna
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Běží bez okna, jen na tomto počítači ({address}), a zastaví se, když zavřete launcher.
+	{app} is open	{app} is open
+	{app} closed right after it started: {details}	{app} closed right after it started: {details}
+@msg	{name} is open	{name} is open
+@msg	{name} is running without a window and answers on 127.0.0.1:{port}	{name} is running without a window and answers on 127.0.0.1:{port}
+@msg	it closed right after it started ({how}).	it closed right after it started ({how}).
+@msg	it closed right after it started ({how}). It said:\n{said}	it closed right after it started ({how}). It said:\n{said}
+@msg	Launch request accepted	Launch request accepted

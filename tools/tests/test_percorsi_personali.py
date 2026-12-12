@@ -10,6 +10,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import tarfile
@@ -316,6 +317,155 @@ class TestPercorsiPersonali(unittest.TestCase):
                 self.assertEqual(lancia("--repo", str(r))[0], 1, nome)
                 (r / "apps/shiftanything-tauri-proof/frontend" / nome).unlink()
             self.assertEqual(lancia("--repo", str(r))[0], 0)
+
+    def test_note_e_catalogo_in_utf16_le_be_con_e_senza_bom(self):
+        # Ticket #514: le note e il catalogo firmato in UTF-16 passavano in UTF-8.
+        contenuti = {"release-notes.md": "## Novità\npercorso /Users/pampa/progetti/x\n",
+                     "shift-catalog-v2.signed": "firma\n" + json.dumps({"p": "/Users/pampa/x"}) + "\n"}
+        for codifica in ("utf-16-le", "utf-16-be"):
+            for con_bom in (False, True):
+                with tempfile.TemporaryDirectory() as cartella:
+                    r = Path(cartella)
+                    for nome, testo in contenuti.items():
+                        dati = b""
+                        if con_bom:
+                            dati += b"\xff\xfe" if codifica == "utf-16-le" else b"\xfe\xff"
+                        dati += testo.encode(codifica)
+                        scrivi(r, {nome: dati})
+                        codice, errori = lancia("--solo-assets", "--file", str(r / nome))
+                        self.assertEqual(codice, 1, (codifica, con_bom, nome))
+                        self.assertIn(nome, errori)
+                        self.assertNotIn("pampa", errori)
+                    scrivi(r, {"pulite.md": ("## Novità\n- corretto\n").encode(codifica)})
+                    self.assertEqual(lancia("--solo-assets", "--file", str(r / "pulite.md"))[0], 0, (codifica, con_bom))
+
+    def test_nomi_con_apostrofo_e_trattino_nei_percorsi_windows(self):
+        # Ticket #514: `C:\Users\Mario D'Angelo\...` in UTF-16 si fermava all'apostrofo; il trattino c'era già.
+        casi = ["C:\\Users\\Mario D'Angelo\\AppData\\Local", "C:\\Users\\Anne-Marie\\AppData\\Local",
+                "C:\\Users\\Mario D’Angelo\\AppData\\Local", "/Users/Mario D'Angelo/Documents/x"]
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            for i, testo in enumerate(casi):
+                for codifica in ("utf-8", "utf-16-le", "utf-16-be"):
+                    scrivi(r, {f"w{i}.{codifica}.exe": b"MZ\x00zz" + testo.encode(codifica) + b"\x00"})
+                    codice, errori = lancia("--solo-assets", "--file", str(r / f"w{i}.{codifica}.exe"), nomi="zzzzqq")
+                    self.assertEqual(codice, 1, (testo, codifica))
+                    for segreto in ("Mario", "Angelo", "Anne", "Marie"):
+                        self.assertNotIn(segreto, errori)
+            # Un apostrofo nel testo normale non è un percorso.
+            for testo in ("l'utente ha scritto una nota", "l'app si apre", "d'amore e d'accordo"):
+                self.assertEqual(trovati(testo), [], testo)
+            scrivi(r, {"nota.md": "l'utente ha scritto una nota\n"})
+            self.assertEqual(lancia("--solo-assets", "--file", str(r / "nota.md"), nomi="zzzzqq")[0], 0)
+
+    def test_map_webmanifest_csv_senza_barra_finale_si_leggono_come_testo(self):
+        # Ticket #514: `.map`, `.webmanifest` e `.csv` si leggevano come binari e senza `/` dopo il nome passavano.
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            for nome, contenuto in (("mappa.js.map", '{"file":"/Users/pampa"}'),
+                                    ("x.webmanifest", '{"name":"/Users/pampa"}'),
+                                    ("dati.csv", "percorso,/Users/pampa")):
+                scrivi(r, {f"apps/shiftanything-tauri-proof/frontend/{nome}": contenuto})
+                self.assertEqual(lancia("--repo", str(r), nomi="Mario Rossi")[0], 1, nome)
+                (r / "apps/shiftanything-tauri-proof/frontend" / nome).unlink()
+            self.assertEqual(lancia("--repo", str(r), nomi="Mario Rossi")[0], 0)
+
+    def test_l_apostrofo_nel_codice_js_non_e_un_percorso(self):
+        # Revisione Gemini sulla #523: l'apostrofo vale solo tra due lettere, mai davanti a un operatore.
+        for testo in ("'/home/logo.png'+'/api'", "const x = '/home/logo.png' + '/api/v1';"):
+            self.assertEqual(trovati(testo), [], testo)
+        # Una virgoletta fuori non nasconde un vero percorso dentro la stringa.
+        self.assertTrue(trovati("'/Users/pampa'+'/x'"))
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            scrivi(r, {"apps/shiftanything-tauri-proof/frontend/a.js": "fetch('/home/logo.png'+'/api/v1');\n"})
+            self.assertEqual(lancia("--repo", str(r), nomi="Mario Rossi")[0], 0)
+
+    def test_l_apostrofo_nei_binari_js_non_e_un_percorso_ma_d_angelo_si(self):
+        # Ticket #525 (revisione Gemini della #523, difetto 1): NOME_BIN lasciava
+        # l'apostrofo ovunque e '/home/logo.png'+'/api' in un binario diventava un percorso.
+        # L'apostrofo vale solo tra due lettere: il codice JS resta codice,
+        # C:\Users\Mario D'Angelo\AppData e /Users/Mario D'Angelo/... restano percorsi.
+        # Passa da controlla_flusso su un file binario vero. Copre NOME_BIN, UNIX_BIN e WINDOWS_BIN.
+        self.assertIsNone(cp.UNIX_BIN.search("'/home/logo.png'+'/api'"), "UNIX_BIN sul codice JS")
+        self.assertIsNone(cp.UNIX_BIN.search("fetch('/home/logo.png'+'/api/v1');"), "UNIX_BIN sul codice JS")
+        self.assertIsNotNone(re.fullmatch(cp.NOME_BIN, "Mario D'Angelo"), "NOME_BIN con apostrofo tra due lettere")
+        self.assertIsNotNone(cp.WINDOWS_BIN.search("C:\\Users\\Mario D'Angelo\\AppData\\"), "WINDOWS_BIN con apostrofo")
+        self.assertIsNotNone(cp.UNIX_BIN.search("/Users/Mario D'Angelo/Documents/x"), "UNIX_BIN con apostrofo")
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            js = b"fetch('/home/logo.png'+'/api/v1');"
+            unix_vero = b"/Users/Mario D'Angelo/Documents/x"
+            windows_vero = b"C:\\Users\\Mario D'Angelo\\AppData\\Local"
+            non_testo = b"\x7fELF\x00\xff\x00\xfe" * 8
+            scrivi(r, {"misto.exe": b"MZ\x00" + non_testo + js + b"\x00\xff\x01\x02" * 4 + unix_vero + b"\x00\xff"
+                       + windows_vero + b"\x00\xff\xfe"})
+            modelli = cp._modelli_nomi(["zzzzqq"])
+            with (r / "misto.exe").open("rb") as flusso:
+                problemi = cp.controlla_flusso(flusso, "misto.exe", modelli)
+            unix = [p for p in problemi if "percorso /Users o /home" in p]
+            windows = [p for p in problemi if "percorso C:" in p]
+            self.assertEqual(len(unix), 1, problemi)  # solo /Users/Mario D'Angelo/..., non il codice JS
+            self.assertTrue(windows, problemi)  # C:\Users\Mario D'Angelo\AppData si trova
+            for segreto in ("Mario", "Angelo", "logo", cartella):
+                self.assertNotIn(segreto, "\n".join(problemi))
+            # Solo il codice JS tra byte non di testo: il binario e pulito.
+            scrivi(r, {"pulito.exe": b"MZ\x00" + non_testo + js + b"\x00\xff\x01\x02"})
+            with (r / "pulito.exe").open("rb") as flusso:
+                self.assertEqual(cp.controlla_flusso(flusso, "pulito.exe", modelli), [])
+
+    def test_un_nul_in_un_file_di_testo_non_nasconde_il_percorso(self):
+        # Revisione Gemini sulla #523: si cerca in UTF-8 e UTF-16 LE/BE, non in una sola decodifica.
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            scrivi(r, {"nota.md": b"ini\x00/Users/pampa/progetti\n"})
+            codice, errori = lancia("--solo-assets", "--file", str(r / "nota.md"))
+            self.assertEqual(codice, 1)
+            self.assertIn("nota.md", errori)
+            self.assertNotIn("pampa", errori)
+
+    def test_si_cerca_in_tutte_le_decodifiche(self):
+        # Revisione Gemini sulla #523: un file misto UTF-8 e UTF-16 BE si trova in entrambe le letture.
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            scrivi(r, {"mista.md": "visto /Users/pampa/qui\n".encode() + "fatto /home/anna/li\n".encode("utf-16-be")})
+            codice, errori = lancia("--solo-assets", "--file", str(r / "mista.md"))
+            self.assertEqual(codice, 1)
+            self.assertIn("mista.md:1: percorso", errori)
+            self.assertIn("mista.md:2: percorso", errori)
+            self.assertNotIn("pampa", errori)
+
+    def test_i_nomi_dell_elenco_si_trovano_anche_in_utf16(self):
+        # Revisione Gemini sulla #523: i nomi si cercano in UTF-16 LE e BE, nei binari e nei file di testo.
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            for codifica in ("utf-16-le", "utf-16-be"):
+                scrivi(r, {f"n-{codifica}.exe": b"MZ\x00zz" + "fatto da Mario Rossi".encode(codifica) + b"\x00"})
+                codice, errori = lancia("--solo-assets", "--file", str(r / f"n-{codifica}.exe"), nomi="Mario Rossi")
+                self.assertEqual(codice, 1, codifica)
+                self.assertNotIn("Rossi", errori)
+                scrivi(r, {f"nota-{codifica}.md": "fatto da Mario Rossi\n".encode(codifica)})
+                codice, errori = lancia("--solo-assets", "--file", str(r / f"nota-{codifica}.md"), nomi="Mario Rossi")
+                self.assertEqual(codice, 1, codifica)
+                self.assertNotIn("Rossi", errori)
+            # Un file misto UTF-8 e UTF-16 BE: si trovano i nomi di entrambe le letture.
+            scrivi(r, {"nomi.md": "di Mario Rossi\n".encode() + "di Anna Bianchi\n".encode("utf-16-be")})
+            codice, errori = lancia("--solo-assets", "--file", str(r / "nomi.md"), nomi="Mario Rossi,Anna Bianchi")
+            self.assertEqual(codice, 1)
+            self.assertIn("nomi.md:1: nome", errori)
+            self.assertIn("nomi.md:2: nome", errori)
+
+    def test_i_percorsi_di_build_con_apostrofo_si_trovano(self):
+        # Revisione Gemini sulla #523: `C:\Users\Mario D'Angelo\.cargo\...` è comunque un percorso di build.
+        sporco = "C:\\Users\\Mario D'Angelo\\.cargo\\registry\\src\\x-1.0\\src\\lib.rs"
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            for codifica in ("utf-8", "utf-16-le"):
+                scrivi(r, {f"b-{codifica}.exe": b"MZ\x00" + sporco.encode(codifica)})
+                codice, errori = lancia("--solo-assets", "--file", str(r / f"b-{codifica}.exe"), nomi="zzzzqq")
+                self.assertEqual(codice, 1, codifica)
+                self.assertIn("percorso di build", errori)
+                self.assertNotIn("Angelo", errori)
 
 
 @unittest.skipUnless(shutil.which("bash"), "serve bash")

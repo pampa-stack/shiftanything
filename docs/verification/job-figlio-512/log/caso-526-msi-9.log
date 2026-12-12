@@ -1,0 +1,24 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+BUILT-FROM commit=592f4a20530875bc91c9d2ca1c52b29ee88df543 launcher-binary-sha256=f719dfc9b3ac223f59af9efb692f2349ce18ae0b85db5f99c68b825a16f01af2
+### standard user
+STD_USER=W7Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+### msi install (DeskFlow 1.27.0 x64, per user)
+  | Error: "Windows Installer stopped with code 1603. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept."
+  EXIT=1 SECONDS=3.7
+### msi remove
+  | Error: "The system cannot find the file specified. (os error 2)"
+  EXIT=1 SECONDS=0.3
+### leftovers
+  | SWEEP staging=C:\Users\W7Std\AppData\Local\ShiftAnything\staging before=9 after=9
+  | SWEEP_LEFT generic-deskflow-2036-1796934555846947500
+  | SWEEP_LEFT generic-localsend-9504-1796934545480746400
+  | SWEEP_LEFT generic-normcap-2352-1796869788255335100
+  | SWEEP_LEFT generic-normcap-2872-1796865209514008000
+  | SWEEP_LEFT generic-portmaster-1468-1796850357660458600
+  | SWEEP_LEFT generic-sniffnet-4572-1796869794765963500
+  | SWEEP_LEFT generic-sniffnet-5672-1796865215619183100
+  | SWEEP_LEFT generic-vikunja-5780-1796865197000681500
+  | SWEEP_LEFT generic-vikunja-6372-1796869771246834300
+  EXIT=0 SECONDS=0.2
+### done

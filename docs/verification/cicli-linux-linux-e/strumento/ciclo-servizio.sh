@@ -16,7 +16,7 @@ commit=$(git -C "$root" rev-parse HEAD)
 bin_dir=$root/crates/native/src/bin
 [ ! -e "$bin_dir" ] || { echo "$bin_dir exists already; remove it first" >&2; exit 1; }
 mkdir -p "$bin_dir"; trap 'rm -rf "$bin_dir"' EXIT
-cp "$here/archivi-ciclo.rs" "$bin_dir/archivi-ciclo.rs"
+git -C "$root" show "HEAD:docs/verification/cicli-linux-linux-e/strumento/archivi-ciclo.rs" > "$bin_dir/archivi-ciclo.rs"
 (cd "$root" && CARGO_TARGET_DIR="$root/target" cargo build -p artcraft-launcher-native --bin archivi-ciclo)
 rm -rf "$bin_dir"; trap - EXIT
 binary=$(sha256sum "$root/target/debug/archivi-ciclo" | cut -d' ' -f1)

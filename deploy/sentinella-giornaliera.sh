@@ -35,9 +35,21 @@ main() {
   fi
   # Un solo giro alla volta: il timer e una prova a mano non si pestano.
   exec 9> "$(git -C "$copy" rev-parse --absolute-git-dir)/sentinella.lock"
-  if ! flock -n 9; then
+  local lock_code=0
+  python3 -c 'import errno, fcntl, sys
+try:
+    fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except OSError as error:
+    if error.errno in (errno.EACCES, errno.EAGAIN):
+        sys.exit(3)
+    print("Impossibile acquisire il blocco: " + str(error), file=sys.stderr)
+    sys.exit(1)' || lock_code=$?
+  if [ "$lock_code" -eq 3 ]; then
     echo "Un altro giro è già in corso su $copy" >&2
     exit 3
+  elif [ "$lock_code" -ne 0 ]; then
+    echo "Impossibile acquisire il blocco per il giro (python3 o fcntl non disponibili)" >&2
+    exit 1
   fi
   if [ -n "$(git -C "$copy" status --porcelain --untracked-files=no)" ]; then
     echo "La copia dedicata $copy ha modifiche a mano: ripulirla prima del giro" >&2
@@ -47,8 +59,17 @@ main() {
   # Il blocco (descrittore 9) non passa ai programmi lanciati: un git gc staccato non lo tiene aperto.
   git -C "$copy" fetch --quiet origin "+refs/heads/$branch:refs/remotes/origin/$branch" 9>&-
   git -C "$copy" checkout --quiet --detach "origin/$branch" 9>&-
+  # Rifiuta collegamenti in ogni componente dei percorsi letti dalla copia.
+  if [ -L "$copy/tools" ]; then
+    echo "Directory tools collegata: copia non valida" >&2
+    exit 4
+  fi
+  if [ -n "$(find "$copy/tools" -type l -print -quit)" ]; then
+    echo "Collegamento in tools: copia non valida" >&2
+    exit 4
+  fi
   for file in tools/aggiorna_release.py tools/apri_issue_aggiornamenti.py tools/doc-hashes.json; do
-    if [ ! -f "$copy/$file" ]; then
+    if [ -L "$copy/$file" ] || [ ! -f "$copy/$file" ]; then
       echo "Nel ramo $branch manca $file: il timer si abilita solo dopo l'unione della PR della sentinella" >&2
       exit 4
     fi
@@ -70,8 +91,11 @@ main() {
   local ai_files=(tools/ai-baseline.json tools/ai_catalogo.py crates/core/ai.json crates/core/ai-testi.json crates/core/ai-programmi.json crates/core/ai-categorie.json crates/core/ai-vocabolario.txt)
   local ai_ready=1 ai_file
   for ai_file in "${ai_files[@]}"; do
-    [ -f "$copy/$ai_file" ] || ai_ready=0
+    [ ! -L "$copy/$ai_file" ] && [ -f "$copy/$ai_file" ] || ai_ready=0
   done
+  if [ -L "$copy/crates" ] || [ -L "$copy/crates/core" ]; then
+    ai_ready=0
+  fi
   if [ "$ai_ready" = 1 ]; then
     ai_flags=(--ai-baseline "$copy/tools/ai-baseline.json")
   fi

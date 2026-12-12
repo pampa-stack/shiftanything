@@ -23,9 +23,11 @@ use crate::release::Release;
 /// Days an automatic check stays valid: the catalog's own stale threshold.
 pub const STALE_AFTER_DAYS: i64 = 30;
 
-/// Where the hash of a checked package was published: only GitHub's digest of
-/// the stored file, from the release API — the hash the launcher reads again
-/// at install time. A `SHA256SUMS.txt`-only entry would never be accepted.
+/// Where the hash of a checked package was published: GitHub's digest of the
+/// stored file, from the release API, or the winget manifest / Homebrew cask
+/// file that names the publisher's own download with its SHA-256 — the hash
+/// the launcher reads again at install time. A `SHA256SUMS.txt`-only entry
+/// would never be accepted.
 /// `Flathub` is the reviewed Flathub commit (OSTree) of an app whose id is verified
 /// or published by its author: the launcher re-reads it from the official Flathub
 /// remote and installs it only when its GPG signature verifies.
@@ -33,6 +35,8 @@ pub const STALE_AFTER_DAYS: i64 = 30;
 #[serde(rename_all = "snake_case")]
 pub enum Source {
     Digest,
+    Winget,
+    Homebrew,
     Flathub,
 }
 
@@ -54,6 +58,11 @@ pub struct AutoCheck {
     pub size: u64,
     /// Where that hash comes from.
     pub source: Source,
+    /// Third-party channels only (winget/Homebrew): the publisher's own
+    /// download the manifest or cask names. Never read from a file for a
+    /// digest entry; an install takes exactly this URL when it is set.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
     /// In the repeatable sample that also gets a full proof (about 1 in 10).
     pub sample: bool,
     /// macOS only: what the static reading of the package found, so the launcher can pin the
@@ -176,7 +185,7 @@ pub fn proven_kinds(platform: Platform) -> &'static [PackageKind] {
 #[must_use]
 pub fn source_carries_kind(source: Source, kind: PackageKind) -> bool {
     match source {
-        Source::Digest => kind != PackageKind::Flatpak,
+        Source::Digest | Source::Winget | Source::Homebrew => kind != PackageKind::Flatpak,
         Source::Flathub => kind == PackageKind::Flatpak,
     }
 }
@@ -276,8 +285,9 @@ pub fn current(auto: &AutoChecked, stems: &[&str], platform: Platform) -> bool {
 }
 
 /// Whether the automatic checks in `auto` let `app` take `(asset, kind)` of `release` on `platform`:
-/// an entry of one of its ids, on a proven format, for this very tag, file and hash. The launcher
-/// reads the hash from the publisher again at install time, so a replaced file is never taken.
+/// an entry of one of its ids, on a proven format, for this very tag, file and hash — and, for a
+/// third-party channel, this very publisher URL. The launcher reads the hash from the publisher
+/// again at install time, so a replaced file is never taken.
 pub fn passed(auto: &AutoChecked, stems: &[&str], platform: Platform, release: &Release, asset: &crate::release::Asset, kind: PackageKind) -> bool {
     entries_of(auto, stems, platform).any(|entry| {
         !entry.expired
@@ -285,6 +295,7 @@ pub fn passed(auto: &AutoChecked, stems: &[&str], platform: Platform, release: &
             && entry.tag == release.tag
             && entry.asset == asset.name
             && asset.sha256.as_deref() == Some(entry.sha256.as_str())
+            && entry.url.as_deref().is_none_or(|url| url == asset.url)
     })
 }
 
@@ -304,6 +315,7 @@ pub fn passed_entry<'a>(
             && entry.tag == release.tag
             && entry.asset == asset.name
             && asset.sha256.as_deref() == Some(entry.sha256.as_str())
+            && entry.url.as_deref().is_none_or(|url| url == asset.url)
     })
 }
 
@@ -328,23 +340,153 @@ pub fn add_checked_assets(repo: &str, tag: &str, assets: &mut Vec<crate::release
     add_from(&active(), crate::standard::apps(), platform, repo, tag, assets);
 }
 
+/// `www.` iniziale tolto: solo l'alias convenzionale dello stesso sito.
+fn bare_host(host: &str) -> &str {
+    host.strip_prefix("www.").unwrap_or(host)
+}
+
+/// The decoded path, or `None` when it plays tricks: encoded separators
+/// (`%2f`, `%5c`), leftover escapes, or `.`/`..` segments after decoding, so
+/// `/%2e%2e/` never climbs out of the repository it names.
+fn normalized_path(raw: &str) -> Option<String> {
+    if raw.bytes().any(|b| b == b'\\') {
+        return None;
+    }
+    let mut path = String::with_capacity(raw.len());
+    let mut bytes = raw.bytes();
+    while let Some(b) = bytes.next() {
+        if b == b'%' {
+            let (hi, lo) = (bytes.next()?, bytes.next()?);
+            let byte = u8::from_str_radix(&String::from_utf8_lossy(&[hi, lo]), 16).ok()?;
+            if matches!(byte, b'/' | b'\\') {
+                return None;
+            }
+            path.push(byte as char);
+        } else {
+            path.push(b as char);
+        }
+    }
+    if path.contains('%') {
+        return None;
+    }
+    let mut clean = String::with_capacity(path.len());
+    for segment in path.split('/') {
+        if segment.is_empty() || segment == "." {
+            continue;
+        }
+        if segment == ".." {
+            return None;
+        }
+        clean.push('/');
+        clean.push_str(segment);
+    }
+    Some(if clean.is_empty() { "/".to_string() } else { clean })
+}
+
+/// Whether a third-party download URL stays inside the app author's own exact
+/// repository or domain: `https://github.com/<repo>/releases/download/…`, the
+/// project path on a shared host (`gitlab.com/<gruppo>/<app>/…`,
+/// `sourceforge.net/projects/<app>/…`), or the card's own website host
+/// exactly (`www.` aside) — never any other subdomain, and never a
+/// third-party packager. Anything else is refused, even with a hash, and "by
+/// name" entries without a URL never reach an install.
+pub fn third_party_url_ok(app: &crate::CraftApp, url: &str) -> bool {
+    let Some(host) = https_host(url) else { return false };
+    let Some(path) = normalized_path(url_path(url)) else { return false };
+    if let Some(repo) = app_repo(app)
+        && host == "github.com"
+    {
+        // `owner/repo` non distingue maiuscole su GitHub; il resto del percorso sì.
+        return path.to_ascii_lowercase().starts_with(&format!("/{repo}/releases/download/"));
+    }
+    let Some((site, site_path)) = site_parts(app) else { return false };
+    if host == "github.com" {
+        return false;
+    }
+    if is_shared_host(&site) {
+        return site_path != "/" && host == site && (path == site_path || path.starts_with(&format!("{site_path}/")));
+    }
+    bare_host(&host) == bare_host(&site)
+}
+
+/// The `owner/name` release repository when the card names one on GitHub.
+fn app_repo(app: &crate::CraftApp) -> Option<String> {
+    let repo = app.release_repository();
+    let (owner, name) = repo.split_once('/')?;
+    if owner.is_empty() || name.is_empty() || name.contains('/') {
+        return None;
+    }
+    if !repo.bytes().all(|b| b.is_ascii_alphanumeric() || b"./-_".contains(&b)) {
+        return None;
+    }
+    Some(repo.to_ascii_lowercase())
+}
+
+/// The website's host and normalized path.
+fn site_parts(app: &crate::CraftApp) -> Option<(String, String)> {
+    let site = app.website();
+    let site = site.strip_prefix("https://").or_else(|| site.strip_prefix("http://")).unwrap_or(&site);
+    let (host, rest) = match site.split_once('/') {
+        Some((host, rest)) => (host, format!("/{rest}")),
+        None => (site, "/".to_string()),
+    };
+    if host.is_empty() || host.contains(['@', ':', ' ', '\\', '%']) {
+        return None;
+    }
+    Some((host.to_ascii_lowercase(), normalized_path(&rest)?))
+}
+
+/// Hosts shared between unrelated projects — the site itself and its
+/// subdomains: only the exact site host plus the card's own project path on
+/// it ever count.
+fn is_shared_host(site: &str) -> bool {
+    let site = bare_host(site);
+    ["github.io", "gitlab.io", "sourceforge.net", "sourceforge.io", "gitlab.com", "github.com"]
+        .iter()
+        .any(|shared| site == *shared || site.ends_with(&format!(".{shared}")))
+}
+
+/// The path (with query and fragment) of an `https://` URL.
+fn url_path(url: &str) -> &str {
+    let rest = url.strip_prefix("https://").unwrap_or(url);
+    match rest.split_once('/') {
+        Some((_, path)) => &rest[rest.len() - path.len() - 1..],
+        None => "/",
+    }
+}
+
+/// The host of an `https://` URL without user, port, query or fragment tricks.
+fn https_host(url: &str) -> Option<String> {
+    let rest = url.strip_prefix("https://")?;
+    if url.contains([' ', '\\', '?', '#']) {
+        return None;
+    }
+    let authority = rest.split('/').next()?;
+    if authority.is_empty() || authority.contains(['@', ':', '%']) {
+        return None;
+    }
+    Some(authority.to_ascii_lowercase())
+}
+
 fn add_from(auto: &AutoChecked, apps: &[crate::CraftApp], platform: Platform, repo: &str, tag: &str, assets: &mut Vec<crate::release::Asset>) {
     for app in apps.iter().filter(|app| app.release_repository() == repo) {
         let stems: Vec<&str> = app.stems().collect();
         for entry in entries_of(auto, &stems, platform).filter(|entry| entry.tag == tag && entry.size > 0) {
+            if entry.url.as_deref().is_some_and(|url| !third_party_url_ok(app, url)) {
+                continue;
+            }
+            let url = entry.url.clone().unwrap_or_else(|| format!("{}{tag}/{}", crate::release::download_prefix(repo), entry.asset));
             match assets.iter_mut().find(|asset| asset.name == entry.asset) {
                 Some(asset) => {
                     asset.sha256.get_or_insert_with(|| entry.sha256.clone());
                     if asset.size == 0 {
                         asset.size = entry.size;
                     }
+                    if asset.url != url && entry.url.is_some() {
+                        asset.url = url.clone();
+                    }
                 }
-                None => assets.push(crate::release::Asset {
-                    name: entry.asset.clone(),
-                    size: entry.size,
-                    url: format!("{}{tag}/{}", crate::release::download_prefix(repo), entry.asset),
-                    sha256: Some(entry.sha256.clone()),
-                }),
+                None => assets.push(crate::release::Asset { name: entry.asset.clone(), size: entry.size, url, sha256: Some(entry.sha256.clone()) }),
             }
         }
     }
@@ -451,6 +593,7 @@ mod tests {
             sha256: "a".repeat(64),
             size: 1,
             source: Source::Digest,
+            url: None,
             sample: false,
             mac: None,
             rule: None,
@@ -586,6 +729,56 @@ mod tests {
         assert_eq!((assets.len(), assets.first().and_then(|asset| asset.sha256.clone())), (1, Some(published)));
     }
 
+    /// A third-party channel takes exactly the publisher URL its manifest or
+    /// cask names, only inside the author's own repository or domain — never
+    /// another file, hash or address, and never without a hash.
+    #[test]
+    fn a_third_party_entry_takes_only_its_own_publisher_file() {
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let url = "https://github.com/cjpais/Handy/releases/download/v1.0/Handy.exe";
+        let mut winget = entry(PackageKind::SetupExe, DAY);
+        winget.source = Source::Winget;
+        winget.url = Some(url.into());
+        winget.asset = "Handy.exe".into();
+        let auto = BTreeMap::from([("windows".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("handy".to_string(), winget)]))]))]);
+        let release = Release {
+            tag: "v1.0".into(),
+            assets: vec![crate::release::Asset { name: "Handy.exe".into(), size: 1, url: url.into(), sha256: Some("a".repeat(64)) }],
+            ..Default::default()
+        };
+        let asset = &release.assets[0];
+        assert!(passed(&auto, &["handy"], windows, &release, asset, PackageKind::SetupExe));
+        for changed in [
+            crate::release::Asset { name: "Other.exe".into(), ..asset.clone() },
+            crate::release::Asset { sha256: Some("b".repeat(64)), ..asset.clone() },
+            crate::release::Asset { sha256: None, ..asset.clone() },
+            crate::release::Asset { url: "https://evil.example/Handy.exe".into(), ..asset.clone() },
+        ] {
+            assert!(!passed(&auto, &["handy"], windows, &release, &changed, PackageKind::SetupExe), "{changed:?}");
+        }
+        // The author's own exact host passes (www. aside), anyone else's does not —
+        // even a subdomain of it.
+        let app = crate::curated::HANDY;
+        assert!(third_party_url_ok(&app, url));
+        assert!(third_party_url_ok(&app, "https://handy.computer/Handy-1.0.exe"));
+        assert!(third_party_url_ok(&app, "https://www.handy.computer/Handy-1.0.exe"));
+        assert!(!third_party_url_ok(&app, "https://attacker.handy.computer/Handy-1.0.exe"));
+        assert!(!third_party_url_ok(&app, "https://evil.example/Handy.exe"));
+        assert!(!third_party_url_ok(&app, "http://github.com/cjpais/Handy/releases/download/v1.0/Handy.exe"));
+        // Encoded dot segments never climb out of the repository.
+        assert!(!third_party_url_ok(&app, "https://github.com/cjpais/Handy/releases/download/v1.0/%2e%2e/%2e%2e/x.exe"));
+        assert!(!third_party_url_ok(&app, "https://github.com/cjpais/Handy/releases/download/v1.0/../x.exe"));
+        // A query changes what is fetched, so it never validates.
+        assert!(!third_party_url_ok(&app, "https://handy.computer/Handy-1.0.exe?file=other.exe"));
+        // No subdomain of the author's domain counts, and a third-party packager never does.
+        assert!(!third_party_url_ok(&crate::curated::ELEMENT, "https://packages.element.io/desktop/install/win32/x64/Element%20Setup%201.12.36.exe"));
+        assert!(!third_party_url_ok(&crate::curated::ELEMENT, "https://todesktop.example/Element%20Setup%201.12.36.exe"));
+        // On a shared host only the card's own project path counts.
+        assert!(third_party_url_ok(&crate::curated::NORMCAP, "https://dynobo.github.io/normcap/NormCap.exe"));
+        assert!(!third_party_url_ok(&crate::curated::NORMCAP, "https://other.github.io/NormCap.exe"));
+        assert!(!third_party_url_ok(&crate::curated::NORMCAP, "https://dynobo.github.io/other/NormCap.exe"));
+    }
+
     #[test]
     fn an_entry_goes_stale_after_thirty_days_and_never_comes_from_the_future() {
         assert!(fresh(&entry(PackageKind::AppImage, DAY), today()));
@@ -698,5 +891,9 @@ mod tests {
         assert!(!source_carries_kind(Source::Digest, PackageKind::Flatpak));
         assert!(!source_carries_kind(Source::Flathub, PackageKind::AppImage));
         assert!(!source_carries_kind(Source::Flathub, PackageKind::Dmg));
+        assert!(source_carries_kind(Source::Winget, PackageKind::SetupExe));
+        assert!(source_carries_kind(Source::Homebrew, PackageKind::Dmg));
+        assert!(!source_carries_kind(Source::Winget, PackageKind::Flatpak));
+        assert!(!source_carries_kind(Source::Homebrew, PackageKind::Flatpak));
     }
 }

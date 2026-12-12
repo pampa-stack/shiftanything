@@ -1235,7 +1235,7 @@ impl NativeBackend {
         match self.shared.reserve_job(app.id, stop.clone()) {
             Admission::AlreadyActive => return None,
             Admission::Restarting => {
-                let result = Err("ArtCraft Launcher is restarting to finish its update. Try again once it's back.".into());
+                let result = Err("Sh*ftAnything is restarting to finish its update. Try again once it's back.".into());
                 self.shared.emit(Event::JobFinished { app: app.id.to_string(), result });
                 return None;
             }
@@ -1438,7 +1438,7 @@ impl NativeBackend {
         let refuse = || {
             self.shared.emit(Event::JobFinished {
                 app: id.clone(),
-                result: Err("this copy of ArtCraft Launcher can't update itself; download the new version instead".into()),
+                result: Err("this copy of Sh*ftAnything can't update itself; download the new version instead".into()),
             });
         };
         if self.shared.self_install.get().cloned().flatten().is_none() || self.platform.is_none() {
@@ -1622,6 +1622,7 @@ fn run_flathub(shared: &Shared, paths: &Paths, app: &str, work: FlatpakWork, sto
                 flatpak.open_command(app, args)
             })?;
             crate::process::check_desktop_start(command, crate::process::DESKTOP_START_GRACE, Some(&paths.launch_log(app)))?;
+            // The process check catches early failures, but does not observe a window.
             return Ok("Launch request accepted".into());
         }
     };
@@ -1977,6 +1978,19 @@ fn install_plan(
             format!("{} {} has no download for {}", app.name, release.version_label(), platform.label())
         }
     })?;
+    // An app folder always goes to the launcher's apps folder: a custom install folder is for
+    // AppImages and the like, so a fresh install that would silently land elsewhere stops here,
+    // before anything is downloaded, and names the choice that doesn't apply to it.
+    if kind == PackageKind::TarGzFolder
+        && existing.is_none()
+        && record.is_none()
+        && let Some(chosen) = options.install_locations.folder(app.id)
+    {
+        return Err(format!(
+            "{} always installs into the launcher's apps folder, not into the install folder chosen for it ({}). Clear that choice to install it.",
+            app.name, chosen
+        ));
+    }
     Ok(InstallPlan { release, platform, asset, kind })
 }
 
@@ -2414,7 +2428,7 @@ fn restart_blocked(mut busy: Vec<&str>) -> String {
         _ => (busy.join(", "), "were", "them"),
     };
     format!(
-        "ArtCraft Launcher didn't restart to update: {names} {were} still installing. Answer or close any password prompt, \
+        "Sh*ftAnything didn't restart to update: {names} {were} still installing. Answer or close any password prompt, \
          let {them} finish or cancel {them}, then press Update and restart again."
     )
 }
@@ -3592,6 +3606,7 @@ impl Backend for NativeBackend {
                 };
                 // On Linux the launch watches the app's first seconds for a failed start; this
                 // runs on the caller's (UI) thread, so the watching happens on a thread of its own.
+                // Report only what launching proves; no desktop window is observed here.
                 let (shared, paths) = (self.shared.clone(), self.paths.clone());
                 std::thread::spawn(move || {
                     let result = install::launch(def, &inst, &paths, &args);
@@ -3822,7 +3837,7 @@ mod tests {
 
     #[cfg(target_os = "linux")]
     #[test]
-    fn a_chosen_install_folder_does_not_stop_an_app_that_only_comes_as_a_folder() {
+    fn a_chosen_install_folder_stops_an_app_that_only_comes_as_a_folder_with_a_sentence() {
         use artcraft_launcher_core::archivi_linux::RECIPES;
         use artcraft_launcher_core::protocol::InstallLocations;
         use artcraft_launcher_core::release::{Asset, Release, download_prefix, release_tag_version};
@@ -3842,14 +3857,26 @@ mod tests {
             assets: vec![asset.clone()],
             ..Release::default()
         };
-        // The person chose a folder for their AppImages: it is the default of the whole profile in a test profile too.
-        let options = BackendOptions {
-            install_locations: InstallLocations { root: Some("/somewhere/Applications".into()), ..Default::default() },
-            ..Default::default()
-        };
+        // The archive is still the planned download, but the plan stops before it: the choice is
+        // for AppImages, and the app folder would silently land elsewhere.
+        for locations in [
+            InstallLocations { root: Some("/somewhere/Applications".into()), ..Default::default() },
+            InstallLocations { per_app: [(app.id.to_string(), "/somewhere/Cardinal".to_string())].into(), ..Default::default() },
+        ] {
+            let options = BackendOptions { install_locations: locations, ..Default::default() };
+            let platform = Platform { os: Os::Linux, arch: Arch::X64 };
+            let planned = planned_asset_on(app, &release, platform, &options, (None, None), None);
+            assert_eq!(planned.map(|(planned, kind)| (planned.name, kind)), Some((asset.name.clone(), PackageKind::TarGzFolder)));
+            let error = match install_plan(app, Some(release.clone()), Some(platform), &options, (None, None), Asking::Install) {
+                Ok(_) => panic!("a custom install folder stops an app that only comes as a folder"),
+                Err(error) => error,
+            };
+            let chosen = options.install_locations.folder(app.id).unwrap();
+            assert!(error.contains("launcher's apps folder") && error.contains(chosen), "{error}");
+        }
+        // Without a choice the same plan goes through.
+        let options = BackendOptions::default();
         let platform = Platform { os: Os::Linux, arch: Arch::X64 };
-        let planned = planned_asset_on(app, &release, platform, &options, (None, None), None);
-        assert_eq!(planned.map(|(planned, kind)| (planned.name, kind)), Some((asset.name, PackageKind::TarGzFolder)));
         let plan = install_plan(app, Some(release), Some(platform), &options, (None, None), Asking::Install);
         assert!(plan.is_ok_and(|plan| plan.kind == PackageKind::TarGzFolder));
     }
@@ -4309,8 +4336,25 @@ mod tests {
         backend.send(Command::Launch { app: APP.into(), args: vec![] });
         // `send` runs on the UI thread: it is back while the app is still in its first seconds.
         assert!(!backend.poll().iter().any(|event| matches!(event, Event::JobFinished { .. })));
-        assert!(launch_result(&mut backend).is_ok());
+        // A process without an observed window only confirms the launch request.
+        let accepted = launch_result(&mut backend).unwrap();
+        assert!(accepted.contains("request accepted"), "{accepted}");
+        assert!(!accepted.contains("is open"), "{accepted}");
         assert!(started.exists());
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn an_app_that_closes_after_a_slow_start_is_still_a_failed_launch() {
+        let root = tempfile::tempdir().unwrap();
+        let mut backend = backend(root.path(), Platform { os: Os::Linux, arch: Arch::X64 }, None);
+        // Dies after six seconds: past the old five-second watch, inside the longer one (#289).
+        let copy = program_copy(root.path(), "sleep 6\necho 'Error: the window never came up' >&2\nexit 1");
+        backend.shared.installed.lock().unwrap().insert(APP.into(), copy);
+        backend.send(Command::Launch { app: APP.into(), args: vec![] });
+        let error = launch_result(&mut backend).unwrap_err();
+        assert!(error.contains(crate::process::CLOSED_AT_STARTUP), "{error}");
+        assert!(error.contains("window never came up"), "{error}");
     }
 
     fn published() -> Vec<Release> {
@@ -5410,6 +5454,7 @@ mod tests {
             sha256: sha,
             size: 1,
             source: Source::Digest,
+            url: None,
             sample: false,
             mac: None,
             rule: None,

@@ -1,0 +1,493 @@
+{
+ "giorno": "2026-12-12",
+ "schede": [
+  {
+   "id": "praisonai",
+   "name": "PraisonAI",
+   "repo": "https://github.com/MervinPraison/PraisonAI",
+   "author": "MervinPraison",
+   "license": "MIT",
+   "releases": "https://github.com/MervinPraison/PraisonAI/releases",
+   "stars": 10079,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "PraisonAI-v4.9.0-macos-apple-silicon.dmg",
+      "tag": "v4.9.0",
+      "sha256": "f0aa6825c70de9944a4d826f8194bb92117e07fdf57ea91c042ac4845036c7fa",
+      "url": "https://github.com/MervinPraison/PraisonAI/releases/download/v4.9.0/PraisonAI-v4.9.0-macos-apple-silicon.dmg",
+      "release_date": "2026-12-10",
+      "bytes_approssimati": 2065694
+     },
+     "linux/x64": {
+      "asset": "PraisonAI-v4.9.0-linux-x64.deb",
+      "tag": "v4.9.0",
+      "sha256": "c172a9e7705af6d6b67bc5788a09aecabb58c7c0841e4dac545beb7c3dc90d48",
+      "url": "https://github.com/MervinPraison/PraisonAI/releases/download/v4.9.0/PraisonAI-v4.9.0-linux-x64.deb",
+      "release_date": "2026-12-10",
+      "bytes_approssimati": 2516582
+     },
+     "windows/x64": {
+      "asset": "PraisonAI-v4.9.0-windows-x64-setup.exe",
+      "tag": "v4.9.0",
+      "sha256": "5f6e703e4a4116fa08065e4521c3c2835a8e05dc604ae0b4b17bf2dc1ad56e06",
+      "url": "https://github.com/MervinPraison/PraisonAI/releases/download/v4.9.0/PraisonAI-v4.9.0-windows-x64-setup.exe",
+      "release_date": "2026-12-10",
+      "bytes_approssimati": 1551892
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "trending"
+  },
+  {
+   "id": "xtool",
+   "name": "xtool",
+   "repo": "https://github.com/xtool-org/xtool",
+   "author": "xtool-org",
+   "license": "MIT",
+   "releases": "https://github.com/xtool-org/xtool/releases",
+   "stars": 17574,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "linux/x64": {
+      "asset": "xtool-x86_64.AppImage",
+      "tag": "1.24.0",
+      "sha256": "dbfd9d7216f077c84c171b688c4173c37c23ca76bf7fd185d1a9ae8a53dab59f",
+      "url": "https://github.com/xtool-org/xtool/releases/download/1.24.0/xtool-x86_64.AppImage",
+      "release_date": "2026-10-26",
+      "bytes_approssimati": 54106521
+     }
+    },
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    }
+   },
+   "fonte": "trending"
+  },
+  {
+   "id": "electron",
+   "name": "electron",
+   "repo": "https://github.com/electron/electron",
+   "author": "electron",
+   "license": "MIT",
+   "releases": "https://github.com/electron/electron/releases",
+   "stars": 124317,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "electron-v45.7.0-darwin-arm64.zip",
+      "tag": "v45.7.0",
+      "sha256": "6ccded869a1211225ae94258a0988429fe02aedbdafd979e09fb91c9445a01b3",
+      "url": "https://github.com/electron/electron/releases/download/v45.7.0/electron-v45.7.0-darwin-arm64.zip",
+      "release_date": "2026-12-09",
+      "bytes_approssimati": 120586240
+     },
+     "linux/x64": {
+      "asset": "electron-v45.7.0-linux-x64.zip",
+      "tag": "v45.7.0",
+      "sha256": "12d485d751fd7b301898d7186704f8826e639d9d246be12edc7f3bb0090e768d",
+      "url": "https://github.com/electron/electron/releases/download/v45.7.0/electron-v45.7.0-linux-x64.zip",
+      "release_date": "2026-12-09",
+      "bytes_approssimati": 123731968
+     },
+     "windows/x64": {
+      "asset": "electron-v45.7.0-win32-x64.zip",
+      "tag": "v45.7.0",
+      "sha256": "911cf1d9f6f0af55971f53a3e316b5c22706eaba6c54095f976446932c3cfd82",
+      "url": "https://github.com/electron/electron/releases/download/v45.7.0/electron-v45.7.0-win32-x64.zip",
+      "release_date": "2026-12-09",
+      "bytes_approssimati": 158334976
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "relagit",
+   "name": "relagit",
+   "repo": "https://github.com/relagit/relagit",
+   "author": "relagit",
+   "license": "LGPL-3.0",
+   "releases": "https://github.com/relagit/relagit/releases",
+   "stars": 1125,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "RelaGit-mac-arm64.dmg",
+      "tag": "v0.16.11",
+      "sha256": "8e1e86ddc2679e0b03500380a5729f097ac7252b2d4eb7324d1e9d91fb6a3f66",
+      "url": "https://github.com/relagit/relagit/releases/download/v0.16.11/RelaGit-mac-arm64.dmg",
+      "release_date": "2026-04-30",
+      "bytes_approssimati": 133169152
+     },
+     "linux/x64": {
+      "asset": "RelaGit-linux.AppImage",
+      "tag": "v0.16.11",
+      "sha256": "af9e9be2b666be3f861c26273890d690b1ace4b6cf6e4c259684dee5f8281487",
+      "url": "https://github.com/relagit/relagit/releases/download/v0.16.11/RelaGit-linux.AppImage",
+      "release_date": "2026-04-30",
+      "bytes_approssimati": 132120576
+     },
+     "windows/x64": {
+      "asset": "RelaGit-win.exe",
+      "tag": "v0.16.11",
+      "sha256": "1856d841497be7ac30edf90f5d904847b90e8f7666a9aaf8d9719db4d42e8bec",
+      "url": "https://github.com/relagit/relagit/releases/download/v0.16.11/RelaGit-win.exe",
+      "release_date": "2026-04-30",
+      "bytes_approssimati": 117440512
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "cocoa-way",
+   "name": "cocoa-way",
+   "repo": "https://github.com/J-x-Z/cocoa-way",
+   "author": "J-x-Z",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/J-x-Z/cocoa-way/releases",
+   "stars": 1097,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Cocoa-Way-v2.1.3-arm64-macos.dmg",
+      "tag": "v2.1.3",
+      "sha256": "208cfe6e66e2d8adbfa78174c796290c5a073ad98c0a99cc9ab895e4fedbb54b",
+      "url": "https://github.com/J-x-Z/cocoa-way/releases/download/v2.1.3/Cocoa-Way-v2.1.3-arm64-macos.dmg",
+      "release_date": "2026-11-18",
+      "bytes_approssimati": 8535408
+     }
+    },
+    "non_passa": {
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    }
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "multipass",
+   "name": "multipass",
+   "repo": "https://github.com/canonical/multipass",
+   "author": "canonical",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/canonical/multipass/releases",
+   "stars": 9461,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "multipass-1.17.2+mac-Darwin.pkg",
+      "tag": "v1.17.2",
+      "sha256": "87bea28b67857eda23d61a5c5133dfd08da6bd082002d44585aa02bbb46dff0a",
+      "url": "https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+mac-Darwin.pkg",
+      "release_date": "2026-11-18",
+      "bytes_approssimati": 162529280
+     },
+     "windows/x64": {
+      "asset": "multipass-1.17.2+win-win64.msi",
+      "tag": "v1.17.2",
+      "sha256": "f4e5e1c0055d3a8c87db14b28681a4980f131013c8ca6a751b28a4a956b0b837",
+      "url": "https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+win-win64.msi",
+      "release_date": "2026-11-18",
+      "bytes_approssimati": 78748057
+     }
+    },
+    "non_passa": {
+     "linux/x64": "nessun pacchetto per questo sistema e chip"
+    }
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "rancher-desktop",
+   "name": "rancher-desktop",
+   "repo": "https://github.com/rancher-sandbox/rancher-desktop",
+   "author": "rancher-sandbox",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/rancher-sandbox/rancher-desktop/releases",
+   "stars": 7441,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Rancher.Desktop-1.25.0.aarch64.dmg",
+      "tag": "v1.25.0",
+      "sha256": "17b93863838fc3860d4adb0fa58a76a283011c3ea8743205b306e23f5282c671",
+      "url": "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/Rancher.Desktop-1.25.0.aarch64.dmg",
+      "release_date": "2026-11-05",
+      "bytes_approssimati": 671088640
+     },
+     "linux/x64": {
+      "asset": "rancher-desktop-linux-v1.25.0.zip",
+      "tag": "v1.25.0",
+      "sha256": "fef23d9bd68175f0b4bbe0fd48989c5023021a1b06a281cb4fc1f8355816a69f",
+      "url": "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/rancher-desktop-linux-v1.25.0.zip",
+      "release_date": "2026-11-05",
+      "bytes_approssimati": 732954624
+     },
+     "windows/x64": {
+      "asset": "Rancher.Desktop.Setup.1.25.0.msi",
+      "tag": "v1.25.0",
+      "sha256": "8e8a703cafc101495bfc9aecc515a91f9c781e572c39d93698bfa96655ec21f8",
+      "url": "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/Rancher.Desktop.Setup.1.25.0.msi",
+      "release_date": "2026-11-05",
+      "bytes_approssimati": 710934528
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "lima",
+   "name": "lima",
+   "repo": "https://github.com/lima-vm/lima",
+   "author": "lima-vm",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/lima-vm/lima/releases",
+   "stars": 22630,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "lima-2.3.1-Darwin-arm64.tar.gz",
+      "tag": "v2.3.1",
+      "sha256": "79d2b6c357cfd1c4a93ead440d7f545c5b5e159d1c2090c4a2b418cfa4198bc1",
+      "url": "https://github.com/lima-vm/lima/releases/download/v2.3.1/lima-2.3.1-Darwin-arm64.tar.gz",
+      "release_date": "2026-12-07",
+      "bytes_approssimati": 52848230
+     },
+     "linux/x64": {
+      "asset": "lima-2.3.1-Linux-x86_64.tar.gz",
+      "tag": "v2.3.1",
+      "sha256": "7689effbf7725295236084c620d8f6c53e3a5a8d262f14c92fd2e19459e51f13",
+      "url": "https://github.com/lima-vm/lima/releases/download/v2.3.1/lima-2.3.1-Linux-x86_64.tar.gz",
+      "release_date": "2026-12-07",
+      "bytes_approssimati": 39321600
+     },
+     "windows/x64": {
+      "asset": "lima-2.3.1-Windows-AMD64.zip",
+      "tag": "v2.3.1",
+      "sha256": "bb57e0ef6951796ffa0e49adf5309877d9325f9ad4a02bf585737653fdf5529f",
+      "url": "https://github.com/lima-vm/lima/releases/download/v2.3.1/lima-2.3.1-Windows-AMD64.zip",
+      "release_date": "2026-12-07",
+      "bytes_approssimati": 38273024
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "anotherredisdesktopmanager",
+   "name": "AnotherRedisDesktopManager",
+   "repo": "https://github.com/qishibo/AnotherRedisDesktopManager",
+   "author": "qishibo",
+   "license": "MIT",
+   "releases": "https://github.com/qishibo/AnotherRedisDesktopManager/releases",
+   "stars": 34872,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Another-Redis-Desktop-Manager-mac-1.7.6-arm64.dmg",
+      "tag": "v1.7.6",
+      "sha256": "8300c994b183f300d922afed2b223d14af04240b627bd40672239968d0186a50",
+      "url": "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-mac-1.7.6-arm64.dmg",
+      "release_date": "2026-12-03",
+      "bytes_approssimati": 87346380
+     },
+     "linux/x64": {
+      "asset": "Another-Redis-Desktop-Manager-linux-1.7.6-x86_64.AppImage",
+      "tag": "v1.7.6",
+      "sha256": "6ee51c3ed14bfacbb184373c61d3f6130088441426a1d0113a95afb8738e434f",
+      "url": "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-linux-1.7.6-x86_64.AppImage",
+      "release_date": "2026-12-03",
+      "bytes_approssimati": 84515225
+     },
+     "windows/x64": {
+      "asset": "Another-Redis-Desktop-Manager-win-1.7.6-x64.exe",
+      "tag": "v1.7.6",
+      "sha256": "ab46765688ab7d844b143d68686667fa763eb2cd38fa74cd03ec80e74b157d0e",
+      "url": "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-win-1.7.6-x64.exe",
+      "release_date": "2026-12-03",
+      "bytes_approssimati": 61970841
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "bdash",
+   "name": "bdash",
+   "repo": "https://github.com/bdash-app/bdash",
+   "author": "bdash-app",
+   "license": "MIT",
+   "releases": "https://github.com/bdash-app/bdash/releases",
+   "stars": 1519,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Bdash-1.36.0-universal.dmg",
+      "tag": "v1.36.0",
+      "sha256": "96afceedcf711e10ffd9602cf5c4a9ea6b41691036e3457c6690203b7cad6700",
+      "url": "https://github.com/bdash-app/bdash/releases/download/v1.36.0/Bdash-1.36.0-universal.dmg",
+      "release_date": "2026-12-10",
+      "bytes_approssimati": 255852544
+     },
+     "linux/x64": {
+      "asset": "Bdash-1.36.0.AppImage",
+      "tag": "v1.36.0",
+      "sha256": "c74729068f48a9a56abcc5c233f040cf1679d90e056be867dfacd1574eb23a7f",
+      "url": "https://github.com/bdash-app/bdash/releases/download/v1.36.0/Bdash-1.36.0.AppImage",
+      "release_date": "2026-12-10",
+      "bytes_approssimati": 161480704
+     },
+     "windows/x64": {
+      "asset": "Bdash-Setup-1.36.0.exe",
+      "tag": "v1.36.0",
+      "sha256": "457fb47bf94135e893d191ab4e3d0bd671764f182d1cf5d4980c1a3bc23c81c9",
+      "url": "https://github.com/bdash-app/bdash/releases/download/v1.36.0/Bdash-Setup-1.36.0.exe",
+      "release_date": "2026-12-10",
+      "bytes_approssimati": 138412032
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  }
+ ]
+}

@@ -56,6 +56,7 @@ mod tests {
         assert_eq!(official_digest(tag, &format!("{correct}\n{correct}")), None);
         assert!(firefox_mac_release("162.0b3").is_none());
         assert!(firefox_mac_release("153.8.0esr").is_none());
-        assert!(firefox_mac_release("162.0").unwrap().assets.is_empty());
+        assert!(!firefox_mac_release("162.0").unwrap().assets.is_empty());
+        assert!(firefox_mac_release("163.0").unwrap().assets.is_empty());
     }
 }

@@ -1,5 +1,6 @@
 """Offline: the daily command with a fake `gh` on PATH."""
 
+import fcntl
 import json
 import os
 import re
@@ -223,7 +224,7 @@ class DailyCommandTests(unittest.TestCase):
     def test_a_second_run_at_the_same_time_stops_with_a_clear_message(self):
         lock = Path(self.git(self.copy, "rev-parse", "--absolute-git-dir")) / "sentinella.lock"
         with lock.open("w") as held:
-            subprocess.run(["flock", "-n", str(held.fileno())], pass_fds=[held.fileno()], check=True)
+            fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
             result, log = self.run_command(self.observed)
         self.assertEqual(result.returncode, 3)
         self.assertIn("già in corso", result.stderr)
@@ -238,6 +239,19 @@ class DailyCommandTests(unittest.TestCase):
         self.assertEqual(result.returncode, 5)
         self.assertIn("modifiche a mano", result.stderr)
         self.assertNotIn("issue create", log)
+
+    def test_versioned_link_to_an_external_script_is_never_executed(self):
+        target = self.root / "external.py"
+        marker = self.root / "executed"
+        target.write_text(f"open({str(marker)!r}, 'w').write('executed')\n", encoding="utf-8")
+        script = self.seed / "tools" / "aggiorna_release.py"
+        script.unlink()
+        script.symlink_to(target)
+        self.git(self.seed, "add", "-A")
+        self.git(self.seed, "commit", "-q", "-m", "link")
+        result, _ = self.run_command(self.observed)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(marker.exists())
 
     def test_a_branch_without_the_sentinel_files_stops_before_enabling_anything(self):
         self.git(self.seed, "rm", "-q", "tools/doc-hashes.json")

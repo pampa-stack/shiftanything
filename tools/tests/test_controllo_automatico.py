@@ -547,11 +547,42 @@ class Lettura(unittest.TestCase):
         self.assertEqual(lettura.signature_of(Path("A.app"), run_with(lettura.UNSEALED))[0], "non_developer_id")
         self.assertEqual(lettura.signature_of(Path("A.app"), run_with("a sealed resource is missing or invalid"))[0], "firma_non_valida")
 
+    def _finto_run_col_sigillo(self, sigillo, asked=None, dopo_ditto=None):
+        """L'unico finto `run` dei test sul sigillo (#510, #528): `--verify` confronta il contenuto di
+        `CodeResources` con `sigillo` e rifiuta i link. Sta qui e in nessun altro punto: se torna a usare
+        `is_file()`, i tre test sul sigillo manomesso diventano rossi."""
+        def run(args, timeout=300):
+            if asked is not None:
+                asked.append(args)
+            if args[0] == "/usr/bin/ditto":
+                shutil.copytree(args[-2], args[-1], symlinks=True)
+                if dopo_ditto is not None:
+                    dopo_ditto(Path(args[-1]))
+                return 0, "", ""
+            if args[0] == "/usr/bin/lipo":
+                return 0, "arm64", ""
+            if args[:2] == ["/usr/bin/codesign", "-dv"]:
+                return 0, "", "TeamIdentifier=ABCDE12345"
+            if args[0] == "/usr/bin/codesign" and "--verify" in args:
+                sigillo_copia = Path(args[-1]) / "Contents/_CodeSignature/CodeResources"
+                try:
+                    if sigillo_copia.is_symlink() or sigillo_copia.read_bytes() != sigillo:
+                        return 1, "", "a sealed resource is missing or invalid"
+                except OSError:
+                    return 1, "", "a sealed resource is missing or invalid"
+                return 0, "", ""
+            if args[0] == "/usr/sbin/spctl":
+                return 0, "source=Notarized Developer ID", ""
+            return 0, "", ""
+
+        return run
+
     def test_la_firma_si_legge_su_una_copia_ripulita_degli_attributi_del_finder(self):
         """#503: il DMG di PhotoCraft 0.24.4 ha `com.apple.FinderInfo` sugli eseguibili; `codesign --strict` lo rifiuta. Il launcher
         li toglie dalla sua copia prima di verificare: la lettura fa lo stesso e verifica la copia, mai il pacchetto aperto.
-        Il finto `codesign --verify` fallisce se sulla copia manca `_CodeSignature/CodeResources` (la pulizia non deve toccare
-        ciò che la firma sigilla); un link (`__MACOSX`, `._*`) non porta la pulizia fuori dalla copia."""
+        Il finto `codesign --verify` confronta il contenuto di `_CodeSignature/CodeResources` con quello di partenza:
+        fallisce se è svuotato, cambiato o sostituito da un link (la pulizia non deve toccare ciò che la firma sigilla);
+        un link (`__MACOSX`, `._*`) non porta la pulizia fuori dalla copia."""
         with tempfile.TemporaryDirectory() as scratch:
             scratch = Path(scratch)
             bundle = scratch / "aperto" / "App.app"
@@ -559,38 +590,28 @@ class Lettura(unittest.TestCase):
             (bundle / "Contents/_CodeSignature").mkdir()
             (bundle / "Contents/Info.plist").write_bytes(
                 b'<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>App</string></dict></plist>')
+            sigillo = b"sigillo"
             (bundle / "Contents/MacOS/App").write_bytes(b"\xcf\xfa\xed\xfe")
-            (bundle / "Contents/_CodeSignature/CodeResources").write_bytes(b"sigillo")
+            (bundle / "Contents/_CodeSignature/CodeResources").write_bytes(sigillo)
             fuori = scratch / "fuori"
             (fuori / "cartella").mkdir(parents=True)
             (fuori / "cartella/resta").write_text("resta", encoding="utf-8")
+            (fuori / "cartella/__MACOSX").mkdir()
+            (fuori / "cartella/__MACOSX/prova").write_text("prova", encoding="utf-8")
+            (fuori / "cartella/._segreto").write_bytes(lettura.APPLE_DOUBLE_MAGIC + b"\x00\x02\x00\x00")
             (fuori / "._vero").write_bytes(lettura.APPLE_DOUBLE_MAGIC + b"\x00\x02\x00\x00")
             asked = []
 
-            def run(args, timeout=300):
-                asked.append(args)
-                if args[0] == "/usr/bin/ditto":
-                    shutil.copytree(args[-2], args[-1], symlinks=True)
-                    copy = Path(args[-1])
-                    (copy / "Contents/Resources/__MACOSX").mkdir(parents=True)
-                    (copy / "Contents/Resources/._icon").write_bytes(lettura.APPLE_DOUBLE_MAGIC + b"\x00\x02\x00\x00")
-                    (copy / "Contents/Resources/._plain").write_bytes(b"not AppleDouble")
-                    # Due link che escono dalla copia, verso file e cartelle veri: la pulizia non deve seguirli né toccarli.
-                    (copy / "Contents/Plug").mkdir()
-                    (copy / "Contents/Plug/__MACOSX").symlink_to(fuori / "cartella")
-                    (copy / "Contents/Resources/._link").symlink_to(fuori / "._vero")
-                    return 0, "", ""
-                if args[0] == "/usr/bin/lipo":
-                    return 0, "arm64", ""
-                if args[:2] == ["/usr/bin/codesign", "-dv"]:
-                    return 0, "", "TeamIdentifier=ABCDE12345"
-                if args[0] == "/usr/bin/codesign" and "--verify" in args:
-                    if not (Path(args[-1]) / "Contents/_CodeSignature/CodeResources").is_file():
-                        return 1, "", "a sealed resource is missing or invalid"
-                    return 0, "", ""
-                if args[0] == "/usr/sbin/spctl":
-                    return 0, "source=Notarized Developer ID", ""
-                return 0, "", ""
+            def dopo_ditto(copia):
+                (copia / "Contents/Resources/__MACOSX").mkdir(parents=True)
+                (copia / "Contents/Resources/._icon").write_bytes(lettura.APPLE_DOUBLE_MAGIC + b"\x00\x02\x00\x00")
+                (copia / "Contents/Resources/._plain").write_bytes(b"not AppleDouble")
+                # Due link che escono dalla copia, verso file e cartelle veri: la pulizia non deve seguirli né toccarli.
+                (copia / "Contents/Plug").mkdir()
+                (copia / "Contents/Plug/__MACOSX").symlink_to(fuori / "cartella")
+                (copia / "Contents/Resources/._link").symlink_to(fuori / "._vero")
+
+            run = self._finto_run_col_sigillo(sigillo, asked, dopo_ditto)
 
             found = lettura.read_bundle(bundle, run=run, stage=scratch / "copie")
             self.assertEqual(found["signature"], "developer_id_notarizzata", found)
@@ -606,8 +627,56 @@ class Lettura(unittest.TestCase):
             self.assertFalse((resources / "__MACOSX").exists())
             self.assertFalse((resources / "._icon").exists())
             self.assertTrue((resources / "._plain").exists(), "un file che sembra solo AppleDouble resta")
-            self.assertTrue((fuori / "cartella/resta").exists() and (fuori / "._vero").exists(), "un link ha portato la pulizia fuori dalla copia")
+            self.assertTrue((fuori / "cartella/resta").exists() and (fuori / "._vero").exists()
+                            and (fuori / "cartella/._segreto").exists()
+                            and (fuori / "cartella/__MACOSX/prova").exists(),
+                            "un link ha portato la pulizia fuori dalla copia")
             self.assertTrue((scratch / "copie/App.app/Contents/Plug/__MACOSX").is_symlink() and (resources / "._link").is_symlink(), "il link stesso non si cancella")
+
+    def _legge_con_sigillo_manomesso(self, modo):
+        """#510: legge un bundle il cui `CodeResources` sulla copia è stato `modo` (`svuotato`, `cambiato`, `link`).
+        Il finto `--verify` è quello nuovo: confronta il contenuto con quello di partenza e rifiuta i link."""
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch)
+            bundle = scratch / "aperto" / "App.app"
+            (bundle / "Contents/MacOS").mkdir(parents=True)
+            (bundle / "Contents/_CodeSignature").mkdir()
+            (bundle / "Contents/Info.plist").write_bytes(
+                b'<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>App</string></dict></plist>')
+            sigillo = b"sigillo"
+            (bundle / "Contents/MacOS/App").write_bytes(b"\xcf\xfa\xed\xfe")
+            (bundle / "Contents/_CodeSignature/CodeResources").write_bytes(sigillo)
+            bersaglio = scratch / "altro"
+            bersaglio.write_bytes(sigillo)
+
+            def manometti(copia):
+                sigillo_copia = copia / "Contents/_CodeSignature/CodeResources"
+                if modo == "svuotato":
+                    sigillo_copia.write_bytes(b"")
+                elif modo == "cambiato":
+                    sigillo_copia.write_bytes(b"manomesso")
+                elif modo == "link":
+                    sigillo_copia.unlink()
+                    sigillo_copia.symlink_to(bersaglio)
+
+            run = self._finto_run_col_sigillo(sigillo, None, manometti)
+
+            return lettura.read_bundle(bundle, run=run, stage=scratch / "copie")
+
+    def test_un_sigillo_svuotato_non_verifica(self):
+        """#510: il finto vecchio (`is_file`) restava verde, quello nuovo confronta il contenuto e diventa rosso."""
+        found = self._legge_con_sigillo_manomesso("svuotato")
+        self.assertEqual(found["signature"], "firma_non_valida", found)
+
+    def test_un_sigillo_cambiato_non_verifica(self):
+        """#510: il finto vecchio (`is_file`) restava verde, quello nuovo confronta il contenuto e diventa rosso."""
+        found = self._legge_con_sigillo_manomesso("cambiato")
+        self.assertEqual(found["signature"], "firma_non_valida", found)
+
+    def test_un_sigillo_sostituito_da_un_link_non_verifica(self):
+        """#510: il finto vecchio (`is_file` segue il link) restava verde, quello nuovo rifiuta il link e diventa rosso."""
+        found = self._legge_con_sigillo_manomesso("link")
+        self.assertEqual(found["signature"], "firma_non_valida", found)
 
     def test_una_pulizia_che_non_riesce_ferma_la_lettura_invece_di_dare_un_esito(self):
         with tempfile.TemporaryDirectory() as scratch:

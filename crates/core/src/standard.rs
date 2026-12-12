@@ -295,6 +295,7 @@ mod tests {
             sha256: "a".repeat(64),
             size: 1,
             source: Source::Digest,
+            url: None,
             sample: false,
             mac,
             rule: rule.map(str::to_string),

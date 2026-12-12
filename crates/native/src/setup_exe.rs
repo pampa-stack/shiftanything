@@ -284,18 +284,49 @@ fn powershell_quoted(text: &str) -> String {
     format!("'{}'", text.replace('\'', "''"))
 }
 
+/// Quotes one argument for a Windows command line (`CommandLineToArgvW` rules): a quote
+/// opens quoting unless escaped, and only an odd run of backslashes escapes it, so every
+/// backslash before a quote or the end is doubled.
+#[cfg(any(target_os = "windows", test))]
+fn windows_quoted(argument: &str) -> String {
+    if !argument.is_empty() && !argument.chars().any(|cell| cell.is_whitespace() || cell == '"') {
+        return argument.to_string();
+    }
+    let mut quoted = String::from("\"");
+    let mut slashes = 0;
+    for cell in argument.chars() {
+        if cell == '\\' {
+            slashes += 1;
+            continue;
+        }
+        if cell == '"' {
+            quoted.push_str(&"\\".repeat(slashes * 2 + 1));
+        } else {
+            quoted.push_str(&"\\".repeat(slashes));
+        }
+        quoted.push(cell);
+        slashes = 0;
+    }
+    quoted.push_str(&"\\".repeat(slashes * 2));
+    quoted.push('"');
+    quoted
+}
+
 /// The command that starts `program` asking Windows for administrator rights. `CreateProcess`
 /// never opens the permission prompt: a setup with a `requireAdministrator` manifest fails with
 /// 740 instead of asking, even without `RunAsInvoker`. Only `ShellExecute` with `runas` asks,
 /// and the launcher cannot call it directly (no `unsafe`, no new dependencies), so PowerShell
 /// starts the setup with `-Verb RunAs -Wait -PassThru`: declining the prompt cancels the start,
-/// which surfaces as 1223, like a declined start anywhere else. A pure command builder, so the
-/// exact command is checked on every system; only the run itself needs Windows.
+/// which surfaces as 1223, like a declined start anywhere else. The arguments go over as one
+/// pre-quoted command line: `Start-Process` joins an `-ArgumentList` array with spaces, so a
+/// quoted array element only survives PowerShell, and a spaced path would be re-split on the
+/// installer's command line. A pure command builder, so the exact command is checked on every
+/// system; only the run itself needs Windows.
 #[cfg(any(target_os = "windows", test))]
 pub(crate) fn elevated_command(program: &Path, args: &[String]) -> std::process::Command {
     let exe = powershell_quoted(&program.to_string_lossy());
-    let list = args.iter().map(|arg| powershell_quoted(arg)).collect::<Vec<_>>().join(",");
-    let given = if list.is_empty() { "@()".into() } else { list };
+    let line = args.iter().map(|arg| windows_quoted(arg)).collect::<Vec<_>>().join(" ");
+    let given = powershell_quoted(&line);
     let script = format!(
         "try {{ exit (Start-Process -FilePath {exe} -ArgumentList {given} -Verb RunAs -Wait -PassThru -ErrorAction Stop).ExitCode }} catch {{ $code = $_.Exception.NativeErrorCode; if ($null -eq $code) {{ $code = 1 }}; exit $code }}"
     );
@@ -393,7 +424,7 @@ mod tests {
         assert_eq!(&argv[..3], ["-NoProfile", "-NonInteractive", "-Command"]);
         let script = &argv[3];
         assert!(script.contains("'C:\\Users\\O''Brien\\setup goo.exe'"), "{script}");
-        assert!(script.contains("'/SILENT','a''b'"), "{script}");
+        assert!(script.contains("-ArgumentList '/SILENT a''b'"), "{script}");
         // The cancellation surfaces as the process exit code through the native error
         // (1223 when the prompt is declined); the callers map it to PERMISSION_DECLINED.
         for marker in ["Start-Process", "-Verb RunAs", "-Wait", "-PassThru", ".ExitCode", "NativeErrorCode", "exit $code"] {
@@ -409,7 +440,23 @@ mod tests {
         assert_eq!(powershell_quoted("o'brien's"), "'o''brien''s'");
         let command = elevated_command(Path::new("setup.exe"), &[]);
         let argv: Vec<_> = command.get_args().map(|arg| arg.to_string_lossy()).collect();
-        assert!(argv[3].contains("-ArgumentList @()"), "{}", argv[3]);
+        assert!(argv[3].contains("-ArgumentList ''"), "{}", argv[3]);
+    }
+
+    /// Codex #537: `Start-Process` joins an `-ArgumentList` array with spaces, so the
+    /// arguments go over as one Windows-quoted command line: a spaced install folder stays
+    /// one argument on the installer's command line instead of being re-split there.
+    #[test]
+    fn an_elevated_start_keeps_a_spaced_folder_one_argument() {
+        assert_eq!(windows_quoted("plain"), "plain");
+        assert_eq!(windows_quoted(""), "\"\"");
+        assert_eq!(windows_quoted(r"C:\Program Files\Demo"), r#""C:\Program Files\Demo""#);
+        assert_eq!(windows_quoted(r#"say "hi""#), r#""say \"hi\"""#);
+        assert_eq!(windows_quoted(r"C:\trail\\"), r"C:\trail\\");
+        assert_eq!(windows_quoted(r"C:\trail \"), r#""C:\trail \\""#);
+        let command = elevated_command(Path::new("setup.exe"), &[r"C:\Program Files\Demo".into(), "/SILENT".into()]);
+        let argv: Vec<_> = command.get_args().map(|arg| arg.to_string_lossy()).collect();
+        assert!(argv[3].contains(r#"-ArgumentList '"C:\Program Files\Demo" /SILENT'"#), "{}", argv[3]);
     }
 
     #[test]

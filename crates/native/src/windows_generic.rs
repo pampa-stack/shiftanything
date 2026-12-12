@@ -336,6 +336,10 @@ pub trait Started {
 ///   are **not** stopped: an app the installer leaves open on purpose is a case to refuse, not to kill.
 /// - A look at the job that fails is not an answer: the job is ended (nobody can say what is running in it) and the refusal says the
 ///   programs may be [`STILL_RUNNING`], so no later sentence says that nothing was kept.
+///
+/// `job_holds_installer` tells whether the installer itself runs inside the job: an elevated
+/// installer started through `ShellExecute` runs outside of it, so an empty job after the wait
+/// proves nothing about it, and the answer says it may still be running instead of all-clear.
 pub fn wait_for_job(
     job: &mut dyn Started,
     installer: &str,
@@ -343,6 +347,7 @@ pub fn wait_for_job(
     settle_limit: Duration,
     step: Duration,
     sleep: &dyn Fn(Duration),
+    job_holds_installer: bool,
 ) -> Result<i32, String> {
     let mut waited = Duration::ZERO;
     let mut after_installer: Option<Duration> = None;
@@ -374,7 +379,7 @@ pub fn wait_for_job(
                 ));
             }
             Some(since) => after_installer = Some(since + step),
-            None if waited >= longest => return Err(hung(job, installer, step, sleep)),
+            None if waited >= longest => return Err(hung(job, installer, step, sleep, job_holds_installer)),
             None => {}
         }
         sleep(step);
@@ -398,7 +403,9 @@ fn unseen(job: &mut dyn Started, installer: &str, why: &str) -> String {
 /// that, because a job that has just been ended can read as empty while a program of it is still going. Every look in the grace
 /// counts, not only the last one: a program seen at any moment, by the PID list of the job, is still running; and a process can
 /// be stopping while the list already reads as empty, so the count of the job has to read as ended too (#512, review).
-fn hung(job: &mut dyn Started, installer: &str, step: Duration, sleep: &dyn Fn(Duration)) -> String {
+/// When the job does not hold the installer itself (an elevated installer runs outside of it), an empty job proves nothing:
+/// the answer then never says the job went empty, only that the installer may still be running.
+fn hung(job: &mut dyn Started, installer: &str, step: Duration, sleep: &dyn Fn(Duration), job_holds_installer: bool) -> String {
     const HALF_AN_HOUR: &str = "did not finish in half an hour, so the launcher ended it and the programs it started";
     if let Err(why) = job.end_job() {
         return format!("The installer {installer} {HALF_AN_HOUR}; it could not (\"{why}\"), so they may be {STILL_RUNNING}.");
@@ -444,7 +451,12 @@ fn hung(job: &mut dyn Started, installer: &str, step: Duration, sleep: &dyn Fn(D
                 None if stopping => format!(
                     "The installer {installer} {HALF_AN_HOUR}, and some of them may still be {STILL_RUNNING}: the job still counted processes while its list of programs read as empty."
                 ),
-                None => format!("The installer {installer} {HALF_AN_HOUR}; the job was empty {} seconds later.", STOP_GRACE.as_secs()),
+                None if job_holds_installer => {
+                    format!("The installer {installer} {HALF_AN_HOUR}; the job was empty {} seconds later.", STOP_GRACE.as_secs())
+                }
+                None => format!(
+                    "The installer {installer} did not finish in half an hour, so the launcher stopped waiting. The installer runs outside the job the launcher can see, so it may be {STILL_RUNNING}: end it in Task Manager before installing again."
+                ),
             };
         }
         sleep(step);
@@ -1211,6 +1223,38 @@ fn folder_has_files(folder: &Path) -> Result<bool, String> {
     }
 }
 
+/// The folder's files as sorted paths with their sizes: a setup that wrote nothing leaves
+/// exactly what the launcher made, so a 1223 with an unchanged listing (and no new entries
+/// or machine changes) is the declined permission prompt, not a setup that ran. `None` when
+/// the folder cannot be fully read: unreadable is not unchanged.
+fn list_files(folder: &Path) -> Option<Vec<(PathBuf, u64)>> {
+    let mut listed = Vec::new();
+    let mut stack = vec![folder.to_path_buf()];
+    while let Some(dir) = stack.pop() {
+        // A folder the setup never made reads as empty, like the launcher left it; anything else
+        // unreadable is unknown, never unchanged.
+        let read = match std::fs::read_dir(&dir) {
+            Ok(read) => read,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound && dir.as_path() == folder => return Some(Vec::new()),
+            Err(_) => return None,
+        };
+        for entry in read {
+            let entry = entry.ok()?;
+            let path = entry.path();
+            let kind = entry.file_type().ok()?;
+            if kind.is_symlink() {
+                listed.push((path, 0));
+            } else if kind.is_dir() {
+                stack.push(path);
+            } else {
+                listed.push((path, entry.metadata().ok()?.len()));
+            }
+        }
+    }
+    listed.sort();
+    Some(listed)
+}
+
 fn machine_changes(before: &MachineState, after: &MachineState) -> Vec<Change> {
     let keys = after
         .uninstall_keys
@@ -1432,6 +1476,9 @@ fn install_setup(
     let setup = staged.finalize(kind.staged_name(), package)?;
     let before: BTreeSet<String> = readable(system.user_entries())?.into_iter().map(|entry| entry.key).collect();
     let before_machine = readable(system.machine())?;
+    // What the folder holds before the setup runs: only a machine-scope 1223 reads it back,
+    // to tell a declined prompt (nothing written anywhere) from a setup that ran and stopped.
+    let listed_before = package.machine_scope.then(|| list_files(&folder)).flatten();
     let outcome = if package.machine_scope { system.run_elevated(&setup, &args) } else { system.run(&setup, &args) };
     // What the run did to the lists is read again; a list that cannot be read now leaves what the setup did unknown, and nothing
     // may then be said to be gone.
@@ -1449,11 +1496,22 @@ fn install_setup(
     };
     let entry = entry_for(&entries, &folder);
     let fresh = previous.is_none();
+    // A 1223 from a manifest with a machine scope is the declined permission prompt only when
+    // the setup wrote nothing anywhere: a setup that started and stopped with 1223 (a cancelled
+    // wizard stops with 1223 too) is taken back like any other failure instead.
+    let listing_unchanged = package.machine_scope
+        && matches!(outcome, Ok(1223))
+        && matches!((&listed_before, &list_files(&folder)), (Some(before), Some(after)) if before == after);
+    let nothing_written = unknown.is_empty() && entries.is_empty() && changes.is_empty() && listing_unchanged;
     let failed = match outcome {
         Err(error) => Some(error),
         Ok(0) => None,
         // Declining Windows' own permission prompt (a manifest with a machine scope) ends the install.
-        Ok(code) if code == 1223 && package.machine_scope => Some(artcraft_launcher_core::protocol::PERMISSION_DECLINED.into()),
+        Ok(code) if code == 1223 && package.machine_scope && nothing_written => Some(artcraft_launcher_core::protocol::PERMISSION_DECLINED.into()),
+        Ok(code) if code == 1223 && package.machine_scope => Some(format!(
+            "The {} installer stopped with code 1223 after it started. It runs with administrator rights; what it did is taken back below.",
+            kind.label()
+        )),
         Ok(code) => Some(format!(
             "The {} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.",
             kind.label()
@@ -2004,16 +2062,17 @@ impl System for RealSystem {
         let mut command = crate::process::command(program);
         crate::setup_exe::prepare_command(&mut command, args);
         let mut job = RealJob::start(command).map_err(crate::setup_exe::start_error)?;
-        wait_for_job(&mut job, &program.to_string_lossy(), crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)
+        wait_for_job(&mut job, &program.to_string_lossy(), crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep, true)
     }
 
     fn run_elevated(&self, program: &Path, args: &[String]) -> Result<i32, String> {
         // Like [`System::run`], but through PowerShell's `Start-Process -Verb RunAs`: only
         // `ShellExecute` with `runas` opens Windows' permission prompt, and declining it
-        // cancels the start with 1223.
+        // cancels the start with 1223. The elevated installer runs outside the job the
+        // launcher watches, so on expiry the answer says it may still be running.
         let command = crate::setup_exe::elevated_command(program, args);
         let mut job = RealJob::start(command).map_err(crate::setup_exe::start_error)?;
-        wait_for_job(&mut job, &program.to_string_lossy(), crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)
+        wait_for_job(&mut job, &program.to_string_lossy(), crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep, false)
     }
 
     fn user_entries(&self) -> Result<Vec<Registered>, String> {

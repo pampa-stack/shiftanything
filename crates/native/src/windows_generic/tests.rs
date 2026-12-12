@@ -143,6 +143,8 @@ struct Fake {
     expected_sha: RefCell<Option<String>>,
     /// Windows' own permission prompt is declined: runs that may prompt end with `PERMISSION_DECLINED`.
     prompt_declined: std::cell::Cell<bool>,
+    /// The setup runs and writes, then stops with 1223 itself (a cancelled wizard stops with 1223 too).
+    cancelled_after_start: std::cell::Cell<bool>,
     /// How many programs ran on the route that may prompt.
     elevated_runs: std::cell::Cell<usize>,
 }
@@ -167,6 +169,7 @@ impl Fake {
             slept: std::cell::Cell::new(Duration::ZERO),
             staging_hint: RefCell::new(world.paths.cache.join("staging")),
             prompt_declined: std::cell::Cell::new(false),
+            cancelled_after_start: std::cell::Cell::new(false),
             elevated_runs: std::cell::Cell::new(0),
         }
     }
@@ -189,7 +192,7 @@ impl Fake {
             Mode::UnreadableJob => job.unreadable_from = Some(1),
             _ => return None,
         }
-        let answer = wait_for_job(&mut job, "setup.exe", Duration::from_secs(10), FIVE, ONE, &|step| self.slept.set(self.slept.get() + step));
+        let answer = wait_for_job(&mut job, "setup.exe", Duration::from_secs(10), FIVE, ONE, &|step| self.slept.set(self.slept.get() + step), true);
         Some(answer)
     }
 
@@ -398,8 +401,13 @@ impl System for Fake {
 
     fn run_elevated(&self, program: &Path, args: &[String]) -> Result<i32, String> {
         self.elevated_runs.set(self.elevated_runs.get() + 1);
+        // Like the real PowerShell start, a declined prompt is exit code 1223 with nothing run.
         if self.prompt_declined.get() {
-            return Err(artcraft_launcher_core::protocol::PERMISSION_DECLINED.into());
+            return Ok(1223);
+        }
+        if self.cancelled_after_start.take() {
+            self.run(program, args)?;
+            return Ok(1223);
         }
         self.run(program, args)
     }
@@ -620,6 +628,23 @@ fn a_declined_permission_prompt_ends_the_install_saying_so_exactly() {
     assert_eq!(refused, PERMISSION_DECLINED);
     assert!(load(&world.paths).is_empty(), "nothing was kept");
     assert!(!world.folder().exists() || std::fs::read_dir(world.folder()).unwrap().next().is_none());
+}
+
+/// Codex #537: a 1223 after the setup ran is the setup's own stop, not a declined prompt
+/// (a cancelled wizard stops with 1223 too): what it wrote is taken back like any other
+/// failure instead of being skipped as "declined".
+#[test]
+fn a_setup_that_runs_and_then_stops_with_1223_is_taken_back_not_declined() {
+    use artcraft_launcher_core::protocol::PERMISSION_DECLINED;
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let bytes = nsis_bytes();
+    fake.cancelled_after_start.set(true);
+    let refused = install(&APP, &machine_entry(&bytes, Kind::Nsis), &world.file(&bytes), &world.paths, &fake, None, &mut accept_all).unwrap_err();
+    assert!(refused.contains("1223 after it started"), "{refused}");
+    assert_ne!(refused, PERMISSION_DECLINED, "it ran, so it was not a declined prompt");
+    assert!(!world.folder().join("Demo.exe").exists(), "what it wrote was taken back");
+    assert!(load(&world.paths).is_empty());
 }
 
 #[test]
@@ -1148,7 +1173,7 @@ const ONE: Duration = Duration::from_secs(1);
 /// job was ended at the last look).
 fn waited_on(job: &mut FakeJob, longest: Duration) -> (Result<i32, String>, Duration) {
     let slept = std::cell::Cell::new(Duration::ZERO);
-    let answer = wait_for_job(job, "setup.exe", longest, FIVE, ONE, &|step| slept.set(slept.get() + step));
+    let answer = wait_for_job(job, "setup.exe", longest, FIVE, ONE, &|step| slept.set(slept.get() + step), true);
     (answer, slept.get())
 }
 
@@ -1187,6 +1212,20 @@ fn a_hung_installer_has_its_whole_job_ended_and_is_looked_at_for_the_whole_grace
     let refused = answer.unwrap_err();
     assert!(job.ended && refused.contains("half an hour") && !refused.contains(STILL_RUNNING), "{refused}");
     assert_eq!(slept, Duration::from_secs(10) + STOP_GRACE, "10 s of the installer running, then the whole grace");
+}
+
+/// Codex #537 (GRAVE): an elevated installer runs outside the job the launcher watches (`ShellExecute`),
+/// so a job that reads as empty after the wait proves nothing: the answer says the installer may
+/// still be running instead of all-clear, and the caller never reports it stopped or gone.
+#[test]
+fn a_hung_elevated_installer_is_still_running_when_its_job_reads_empty() {
+    let slept = std::cell::Cell::new(Duration::ZERO);
+    let mut job = FakeJob::new(usize::MAX, None);
+    let answer = wait_for_job(&mut job, "setup.exe", Duration::from_secs(10), FIVE, ONE, &|step| slept.set(slept.get() + step), false);
+    let refused = answer.unwrap_err();
+    assert!(job.ended, "the wait is ended");
+    assert!(refused.contains(STILL_RUNNING) && !refused.contains("job was empty"), "{refused}");
+    assert_eq!(slept.get(), Duration::from_secs(10) + STOP_GRACE, "10 s of waiting, then the whole grace");
 }
 
 /// #445, review 6: after the job is ended, what is still in it, or seen again after an empty look, or a job that cannot be ended or read,

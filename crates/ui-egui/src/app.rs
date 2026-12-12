@@ -614,6 +614,23 @@ impl LauncherUi {
         }
     }
 
+    /// What the card says before the click when the checked package comes from a
+    /// manifest with a machine scope: Windows will ask for administrator
+    /// permission to install, and to remove. `None` for anything else.
+    pub(crate) fn machine_scope_warnings(&self, entry: &AppEntry) -> Option<(String, String)> {
+        let current = self.platform.filter(|p| p.os == artcraft_launcher_core::Os::Windows && p.arch == Arch::X64)?;
+        let stems: Vec<&str> = entry.app.stems().collect();
+        let asked = artcraft_launcher_core::auto_check::entry_of(&artcraft_launcher_core::auto_check::active(), &stems, current)
+            .filter(|entry| !entry.expired)
+            .is_some_and(artcraft_launcher_core::auto_check::machine_scope);
+        asked.then(|| {
+            (
+                crate::fmt(tl!("Windows will ask for administrator permission to install {name}."), &[("name", entry.app.name)]),
+                crate::fmt(tl!("Removing {name} will ask Windows for administrator permission too."), &[("name", entry.app.name)]),
+            )
+        })
+    }
+
     pub(crate) fn custom_install_folders(&self) -> bool {
         self.caps.manage_apps
             && self.platform.is_some_and(|p| {

@@ -278,12 +278,24 @@ pub(crate) fn prepare_command(command: &mut std::process::Command, args: &[Strin
     }
 }
 
+/// Sets `args` on `command`, each written as given, letting Windows show its own permission prompt when the program asks for
+/// it (a manifest with a machine scope): declining the prompt stops the start with 1223.
+#[cfg(windows)]
+pub(crate) fn prepare_command_promptable(command: &mut std::process::Command, args: &[String]) {
+    use std::os::windows::process::CommandExt;
+    for argument in args {
+        command.raw_arg(argument);
+    }
+}
+
 /// The sentence for a program that could not be started. 740 is ERROR_ELEVATION_REQUIRED: the program insists on administrator
-/// rights, which the launcher does not give it.
+/// rights, which the launcher does not give it. 1223 is ERROR_CANCELLED: the system's own permission prompt was declined.
 #[cfg(windows)]
 pub(crate) fn start_error(error: std::io::Error) -> String {
+    use artcraft_launcher_core::protocol::PERMISSION_DECLINED;
     match error.raw_os_error() {
         Some(740) => "The installer needs administrator rights to run, which the launcher does not give it. It was not run.".to_string(),
+        Some(1223) => PERMISSION_DECLINED.into(),
         _ => format!("couldn't start the installer ({error})"),
     }
 }

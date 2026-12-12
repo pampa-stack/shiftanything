@@ -704,6 +704,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Spouštěč nedokázal uložit záznam o tom, co zůstalo ({e}).
 	Start without a window	Spustit bez okna
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Běží bez okna, jen na tomto počítači ({address}), a zastaví se, když zavřete launcher.
+	Windows will ask for administrator permission to install {name}.	Windows will ask for administrator permission to install {name}.
+	Removing {name} will ask Windows for administrator permission too.	Removing {name} will ask Windows for administrator permission too.
 	{app} is open	{app} is open
 	{app} closed right after it started: {details}	{app} closed right after it started: {details}
 @msg	{name} is open	{name} is open

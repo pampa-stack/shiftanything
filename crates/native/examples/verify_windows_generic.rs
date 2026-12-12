@@ -42,6 +42,10 @@ fn main() -> Result<(), String> {
                         Ok(code) => println!("PRODUCT_CODE {code}"),
                         Err(why) => println!("PRODUCT_CODE_UNREADABLE {why}"),
                     }
+                    match generic::msi_is_per_machine(std::fs::File::open(&file).map_err(|e| e.to_string())?) {
+                        Ok(per_machine) => println!("PER_MACHINE {per_machine}"),
+                        Err(why) => println!("SCOPE_UNREADABLE {why}"),
+                    }
                 }
             }
             Err(problem) => println!("NOT_RUN {}", problem.sentence()),
@@ -73,8 +77,14 @@ fn main() -> Result<(), String> {
             let file = args.next().ok_or("expected a file")?;
             let (tag, sha256, size) =
                 (args.next().ok_or("expected a tag")?, args.next().ok_or("expected a sha256")?, args.next().ok_or("expected a size")?);
-            let package =
-                Package { tag, file: "package".into(), sha256, size: size.parse().map_err(|_| "the size is not a number")?, kind: kind.into() };
+            let package = Package {
+                tag,
+                file: "package".into(),
+                sha256,
+                size: size.parse().map_err(|_| "the size is not a number")?,
+                kind: kind.into(),
+                machine_scope: false,
+            };
             let record = install(&app, &package, std::path::Path::new(&file), &paths, &RealSystem, None, &mut |record, version| {
                 println!("ACCEPT kind={:?} path={} registered_version={}", record.kind, record.path.display(), version.unwrap_or("-"));
                 Ok(())

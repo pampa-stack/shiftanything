@@ -46,10 +46,12 @@ static RUN: OnceLock<Standard> = OnceLock::new();
 /// The launcher's rules a macOS entry can ask for. Any other offers nothing.
 const CONSENT_RULES: [&str; 2] = ["apri_senza_firma_con_consenso", "licenza_dmg_con_consenso"];
 
-/// The bundle id and name of an entry whose rule this version has: a disk image or a zip, and an
+/// The bundle id and name of an entry whose rule this version has: a disk image, a zip or a tar archive, and an
 /// identity that names one app (Electron's default id is the same in every app that kept it).
 fn consent_bundle(entry: &AutoCheck) -> Option<(&str, &str)> {
-    if !entry.rule.as_deref().is_some_and(|rule| CONSENT_RULES.contains(&rule)) || !matches!(entry.kind, PackageKind::Dmg | PackageKind::MacZip) {
+    if !entry.rule.as_deref().is_some_and(|rule| CONSENT_RULES.contains(&rule))
+        || !matches!(entry.kind, PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacTarGz)
+    {
         return None;
     }
     let identity = entry.mac.as_ref().filter(|identity| identity.well_formed() && identity.program.is_none())?;
@@ -294,6 +296,8 @@ mod tests {
             size: 1,
             source: Source::Digest,
             url: None,
+            scope: None,
+            file_version: None,
             sample: false,
             mac,
             rule: rule.map(str::to_string),

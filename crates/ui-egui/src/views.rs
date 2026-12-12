@@ -1316,7 +1316,12 @@ impl LauncherUi {
     fn primary_button(&mut self, ui: &mut Ui, entry: &AppEntry, id: &str, status: &AppStatus, main_w: f32, place: Place) {
         match self.primary_action(entry, status) {
             Primary::Install => {
-                if self.size_hint(widgets::button_in_slot(ui, tl!("Install"), Kind::Primary, main_w), entry).clicked() {
+                let response = self.size_hint(widgets::button_in_slot(ui, tl!("Install"), Kind::Primary, main_w), entry);
+                let response = match self.machine_scope_warnings(entry) {
+                    Some((install, _)) => response.on_hover_text(install),
+                    None => response,
+                };
+                if response.clicked() {
                     self.install_app(id);
                 }
             }

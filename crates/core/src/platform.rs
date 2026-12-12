@@ -524,6 +524,17 @@ pub fn pick_asset_for_update_from<'a>(
     installed: Option<&crate::version::Version>,
 ) -> Option<(&'a Asset, PackageKind)> {
     let auto = crate::auto_check::active();
+    // A copy that already reports a current third-party file's own version is current:
+    // with a manifest or cask behind the release, the same file must not come
+    // back as an update until the manifest or cask catches up.
+    if let Some(installed) = installed
+        && let Some(entry) = crate::auto_check::entry_of(&auto, stems, platform)
+        && !entry.expired
+        && entry.tag == release.tag
+        && crate::auto_check::file_version_is_current(entry, release.version.as_ref(), installed)
+    {
+        return None;
+    }
     pick_asset_inner(release, stems, platform, kinds, official_craft_suite(stems), &auto)
         .or_else(|| live_asset(release, stems, platform, kinds, &auto, installed))
 }
@@ -2596,6 +2607,8 @@ mod tests {
             size: 1,
             source: Source::Digest,
             url: None,
+            scope: None,
+            file_version: None,
             sample: false,
             mac: None,
             rule: None,
@@ -2649,6 +2662,8 @@ mod tests {
                 size: 7,
                 source: Source::Digest,
                 url: None,
+                scope: None,
+                file_version: None,
                 sample: false,
                 mac: None,
                 rule: None,
@@ -2673,10 +2688,10 @@ mod tests {
         }
     }
 
-    /// An MSI is not offered on Windows from the automatic check: tried alive as a normal user, three MSIs out of three were
-    /// refused, so an entry of that format installs nothing (and the file of such an entry is never taken).
+    /// A checked MSI is offered on Windows from the automatic check: the generic install runs it for the
+    /// user's own account, and refuses a per-machine package before running anything.
     #[test]
-    fn a_checked_windows_msi_is_not_offered() {
+    fn a_checked_windows_msi_is_offered() {
         use crate::auto_check::{AutoCheck, AutoChecked, Source};
         use std::collections::BTreeMap;
 
@@ -2696,6 +2711,8 @@ mod tests {
             size: 7,
             source: Source::Digest,
             url: None,
+            scope: None,
+            file_version: None,
             sample: false,
             mac: None,
             rule: None,
@@ -2704,10 +2721,11 @@ mod tests {
         };
         let auto: AutoChecked =
             BTreeMap::from([("windows".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("gimlet".to_string(), entry)]))]))]);
-        assert!(!crate::auto_check::proven_kinds(windows).contains(&PackageKind::Msi));
-        assert!(
-            pick_asset_with(&release, &["gimlet"], windows, &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe], &auto).is_none()
-        );
+        assert!(crate::auto_check::proven_kinds(windows).contains(&PackageKind::Msi));
+        let (asset, picked) =
+            pick_asset_with(&release, &["gimlet"], windows, &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe], &auto)
+                .expect("the checked package installs");
+        assert_eq!((asset.name.as_str(), picked), ("gimlet-x64.msi", PackageKind::Msi));
     }
 
     #[test]
@@ -2734,6 +2752,8 @@ mod tests {
             size: 1,
             source: Source::Digest,
             url: None,
+            scope: None,
+            file_version: None,
             sample: false,
             mac: None,
             rule: None,
@@ -2746,6 +2766,115 @@ mod tests {
         assert_eq!((asset.name.as_str(), kind), ("ksnip-2.0-linux-x86_64.AppImage", PackageKind::AppImage));
         let other_hash = Release { assets: vec![Asset { sha256: Some("b".repeat(64)), ..release.assets[0].clone() }], ..release.clone() };
         assert!(pick_asset_with(&other_hash, &stems, linux, &[PackageKind::AppImage], &auto).is_none(), "another hash is never taken");
+    }
+
+    #[test]
+    fn a_copy_with_the_behind_file_version_gets_no_phantom_update() {
+        use crate::auto_check::{AutoCheck, AutoChecked, Source};
+        use std::collections::BTreeMap;
+
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let sha = "c".repeat(64);
+        let url = "https://gimlet.example/gimlet-1.13.1-win-x64.exe";
+        let release = Release {
+            version: crate::version::parse("1.14.0"),
+            tag: "v1.14.0".to_string(),
+            assets: vec![Asset { name: "gimlet-1.13.1-win-x64.exe".into(), size: 1, url: url.into(), sha256: Some(sha.clone()) }],
+            ..Release::default()
+        };
+        let entry = AutoCheck {
+            date: "2026-12-10".into(),
+            tag: "v1.14.0".into(),
+            asset: "gimlet-1.13.1-win-x64.exe".into(),
+            kind: PackageKind::SetupExe,
+            sha256: sha,
+            size: 1,
+            source: Source::Winget,
+            url: Some(url.into()),
+            scope: None,
+            file_version: Some("1.13.1".into()),
+            sample: false,
+            mac: None,
+            rule: None,
+            archive: None,
+            expired: false,
+        };
+        let auto: AutoChecked =
+            BTreeMap::from([("windows".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("gimlet".to_string(), entry)]))]))]);
+        crate::auto_check::reset_for_test(auto);
+        let installed = crate::version::parse("1.13.1").unwrap();
+        assert!(
+            pick_asset_for_update_from(&release, &["gimlet"], windows, &[PackageKind::SetupExe], Some(&installed)).is_none(),
+            "the installed file version is current: no phantom update"
+        );
+        let older = crate::version::parse("1.12.0").unwrap();
+        assert!(
+            pick_asset_for_update_from(&release, &["gimlet"], windows, &[PackageKind::SetupExe], Some(&older)).is_some(),
+            "an older copy still takes the checked file"
+        );
+        crate::auto_check::reset_for_test(AutoChecked::new());
+    }
+
+    #[test]
+    fn an_old_channel_file_version_does_not_hide_the_authors_newer_package() {
+        use crate::auto_check::{AutoCheck, AutoChecked, Source};
+        use std::collections::BTreeMap;
+
+        // Synthetic offline fixture: a channel at 1.14.0 reported file version 1.13.1,
+        // but the author's release now has its own independently hashed 1.15.0 package.
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let app = crate::CraftApp::by_id("localsend").unwrap();
+        let repo = app.release_repository();
+        let name = "localsend-1.15.0-win-x64.exe";
+        let release = Release {
+            version: crate::version::parse("1.15.0"),
+            tag: "v1.15.0".into(),
+            assets: vec![Asset {
+                name: name.into(),
+                size: 10,
+                url: format!("https://github.com/{repo}/releases/download/v1.15.0/{name}"),
+                sha256: Some("b".repeat(64)),
+            }],
+            ..Release::default()
+        };
+        let entry = AutoCheck {
+            date: "2026-10-01".into(),
+            tag: "v1.14.0".into(),
+            asset: "localsend-1.14.0-win-x64.exe".into(),
+            kind: PackageKind::SetupExe,
+            sha256: "a".repeat(64),
+            size: 9,
+            source: Source::Winget,
+            url: Some(format!("https://github.com/{repo}/releases/download/v1.14.0/localsend-1.14.0-win-x64.exe")),
+            scope: None,
+            file_version: None,
+            sample: false,
+            mac: None,
+            rule: None,
+            archive: None,
+            expired: true,
+        };
+        let installed = crate::version::parse("1.13.1").unwrap();
+        let pick = |release: &Release, kinds: &[PackageKind]| {
+            pick_asset_for_update_from(release, &["localsend"], windows, kinds, Some(&installed)).map(|(asset, _)| asset.name.clone())
+        };
+        for expired in [true, false] {
+            for file_version in [None, Some("1.13.1".to_string())] {
+                let entry = AutoCheck { expired, file_version, ..entry.clone() };
+                let auto: AutoChecked =
+                    BTreeMap::from([("windows".into(), BTreeMap::from([("x64".into(), BTreeMap::from([("localsend".into(), entry)]))]))]);
+                crate::auto_check::reset_for_test(auto);
+                assert_eq!(pick(&release, &[PackageKind::SetupExe]).as_deref(), Some(name), "old channel: expired={expired}");
+                let mut invalid = release.clone();
+                invalid.assets[0].sha256 = None;
+                assert!(pick(&invalid, &[PackageKind::SetupExe]).is_none(), "a published hash is still required");
+                invalid = release.clone();
+                invalid.assets[0].url = "https://mirror.example/setup.exe".into();
+                assert!(pick(&invalid, &[PackageKind::SetupExe]).is_none(), "the author's canonical URL is still required");
+                assert!(pick(&release, &[PackageKind::PortableZip]).is_none(), "the installed package format must still match");
+            }
+        }
+        crate::auto_check::reset_for_test(AutoChecked::new());
     }
 
     #[test]

@@ -318,6 +318,14 @@ pub trait Started {
     fn installer_ended(&mut self) -> Result<bool, String>;
     /// Ends the whole job: the installer and every program in it.
     fn end_job(&mut self) -> Result<(), String>;
+    /// The programs in the job right now, by file name (`setup.exe`, `helper.exe`), sorted and without duplicates; empty when the
+    /// job is empty. This is the PID list of the job (`JobObjectBasicProcessIdList`, #512), not only its process count: right after
+    /// the job is ended the count can read as zero while a program of it is still going.
+    fn job_processes(&mut self) -> Result<Vec<String>, String>;
+    /// Whether the job still counts processes as its own (`ActiveProcesses` of `JOBOBJECT_BASIC_ACCOUNTING_INFORMATION`): a
+    /// process can be stopping while the PID list already reads as empty, so an empty list alone is not proof that everything
+    /// ended (#512, review).
+    fn job_active(&mut self) -> Result<bool, String>;
 }
 
 /// Waits for the installer, named `installer`, and everything it started, looking every `step`.
@@ -358,9 +366,10 @@ pub fn wait_for_job(
         }
         match after_installer {
             Some(since) if since >= settle_limit => {
+                // No "taken back" here: waiting removes nothing, and what the install left is taken back (or not) by the caller.
                 return Err(format!(
                     "The installer {installer} ended but left the programs it started {STILL_RUNNING} after {} seconds, and what they do next \
-                     cannot be checked. They were not stopped, and the install was taken back.",
+                     cannot be checked. They were not stopped.",
                     settle_limit.as_secs()
                 ));
             }
@@ -374,38 +383,68 @@ pub fn wait_for_job(
 }
 
 /// The refusal for a job that cannot be looked at: it is ended, and what is in it is not known to be gone.
+/// No "taken back" here either: looking removes nothing, and the caller says what it took back.
 fn unseen(job: &mut dyn Started, installer: &str, why: &str) -> String {
     let ended = match job.end_job() {
         Ok(()) => "The launcher ended the job it runs in".to_string(),
         Err(problem) => format!("The launcher could not end the job it runs in ({problem})"),
     };
     format!(
-        "The installer {installer} and the programs it started could not be looked at ({why}). {ended}, but cannot tell they are gone: they may be {STILL_RUNNING}. The install was taken back."
+        "The installer {installer} and the programs it started could not be looked at ({why}). {ended}, but cannot tell they are gone: they may be {STILL_RUNNING}."
     )
 }
 
 /// The refusal for an installer that did not end in time: its whole job is ended, and the job is looked at for [`STOP_GRACE`] after
-/// that, because a job that has just been ended can read as empty while a program of it is still going. The last look decides.
+/// that, because a job that has just been ended can read as empty while a program of it is still going. Every look in the grace
+/// counts, not only the last one: a program seen at any moment, by the PID list of the job, is still running; and a process can
+/// be stopping while the list already reads as empty, so the count of the job has to read as ended too (#512, review).
 fn hung(job: &mut dyn Started, installer: &str, step: Duration, sleep: &dyn Fn(Duration)) -> String {
     const HALF_AN_HOUR: &str = "did not finish in half an hour, so the launcher ended it and the programs it started";
     if let Err(why) = job.end_job() {
         return format!("The installer {installer} {HALF_AN_HOUR}; it could not (\"{why}\"), so they may be {STILL_RUNNING}.");
     }
     let mut waited = Duration::ZERO;
-    // A look that failed during the grace is never forgotten: the job is not known to be empty whatever the next look says.
+    // A look that failed during the grace, a program seen in any look, and a job counted as active in any look are never
+    // forgotten: the job is not known to be empty whatever the next look says.
     let mut unread: Option<String> = None;
+    let mut seen: Vec<String> = Vec::new();
+    let mut stopping = false;
     loop {
-        let last = job.finished();
-        if let Err(why) = &last {
-            unread = Some(why.clone());
+        match job.job_processes() {
+            Err(why) => {
+                if unread.is_none() {
+                    unread = Some(why);
+                }
+            }
+            Ok(names) => {
+                if names.is_empty() {
+                    match job.job_active() {
+                        Err(why) => {
+                            if unread.is_none() {
+                                unread = Some(why);
+                            }
+                        }
+                        Ok(active) => {
+                            stopping = stopping || active;
+                        }
+                    }
+                } else {
+                    seen = names;
+                }
+            }
         }
         if waited >= STOP_GRACE {
-            return match (unread, last) {
-                (Some(why), _) => format!(
+            return match unread {
+                Some(why) => format!(
                     "The installer {installer} {HALF_AN_HOUR}; the job could not be looked at after that ({why}), so they may be {STILL_RUNNING}."
                 ),
-                (None, Ok(Some(_))) => format!("The installer {installer} {HALF_AN_HOUR}; the job was empty {} seconds later.", STOP_GRACE.as_secs()),
-                (None, _) => format!("The installer {installer} {HALF_AN_HOUR}, and some of them are {STILL_RUNNING}."),
+                None if !seen.is_empty() => {
+                    format!("The installer {installer} {HALF_AN_HOUR}, and some of them are {STILL_RUNNING} ({}).", seen.join(", "))
+                }
+                None if stopping => format!(
+                    "The installer {installer} {HALF_AN_HOUR}, and some of them may still be {STILL_RUNNING}: the job still counted processes while its list of programs read as empty."
+                ),
+                None => format!("The installer {installer} {HALF_AN_HOUR}; the job was empty {} seconds later.", STOP_GRACE.as_secs()),
             };
         }
         sleep(step);
@@ -443,6 +482,137 @@ impl Started for RealJob {
     fn end_job(&mut self) -> Result<(), String> {
         // The job's child ends the whole job, not only the installer's process.
         self.0.start_kill().map_err(|error| error.to_string())
+    }
+
+    fn job_active(&mut self) -> Result<bool, String> {
+        job_active(self).map_err(|why| format!("couldn't look at the programs the installer started ({why})"))
+    }
+
+    fn job_processes(&mut self) -> Result<Vec<String>, String> {
+        let mut names: Vec<String> = job_pids(self)
+            .map_err(|why| format!("couldn't look at the programs the installer started ({why})"))?
+            .iter()
+            .map(|pid| process_name(*pid))
+            .collect();
+        names.sort();
+        names.dedup();
+        Ok(names)
+    }
+}
+
+/// The job object the installer's child runs in, downcast from the wrapped child.
+#[cfg(windows)]
+fn job_handle_of(child: &RealJob) -> Result<&process_wrap::std::JobObjectHandle, String> {
+    use process_wrap::std::JobObjectChild;
+    use std::any::Any;
+    let any: &dyn Any = &*child.0;
+    any.downcast_ref::<JobObjectChild>()
+        .map(process_wrap::std::JobObjectChild::job_handle)
+        .ok_or_else(|| "the installer's job has no job object".to_string())
+}
+
+/// The PIDs in the job the installer's child runs in (#512). The list alone is not trusted: right after the job is ended it can
+/// read as empty while a program of it is still stopping, so the caller looks at this list for the whole grace and at the
+/// count of the job too.
+#[cfg(windows)]
+fn job_pids(child: &RealJob) -> Result<Vec<u32>, String> {
+    job_object_pids(job_handle_of(child)?)
+}
+
+/// Whether the job still counts processes as its own: the list can already read as empty while one is still stopping.
+#[cfg(windows)]
+fn job_active(child: &RealJob) -> Result<bool, String> {
+    job_object_active(job_handle_of(child)?)
+}
+
+/// The PIDs in `handle`'s job, through `QueryInformationJobObject` with `JobObjectBasicProcessIdList`.
+#[cfg(windows)]
+#[allow(unsafe_code)]
+fn job_object_pids(handle: &process_wrap::std::JobObjectHandle) -> Result<Vec<u32>, String> {
+    use std::os::windows::io::{AsHandle, AsRawHandle};
+    use windows::Win32::Foundation::ERROR_MORE_DATA;
+    use windows::Win32::System::JobObjects::{JobObjectBasicProcessIdList, QueryInformationJobObject};
+    use windows::core::WIN32_ERROR;
+    // SAFETY: `handle` is borrowed from the installer's own running child, so the job object outlives this call.
+    let raw = windows::Win32::Foundation::HANDLE(handle.as_handle().as_raw_handle());
+    let mut room: usize = 64;
+    // Words of header before the first PID: two `u32` counts, eight bytes on every platform.
+    let header_words = 8 / size_of::<usize>();
+    loop {
+        // `usize` words, so the PID list at byte offset 8 is always aligned for `usize`.
+        let mut words = vec![0usize; header_words + room];
+        let size = words.len().saturating_mul(size_of::<usize>());
+        let mut needed: u32 = 0;
+        let size_u32 = u32::try_from(size).map_err(|_| "the job's list of programs is too large to read".to_string())?;
+        // SAFETY: `words` is a live writable buffer of `size` bytes, `needed` a live `u32`; the call writes at most `size`
+        // bytes and only while it runs.
+        let looked = unsafe {
+            QueryInformationJobObject(
+                Some(raw),
+                JobObjectBasicProcessIdList,
+                words.as_mut_ptr().cast::<core::ffi::c_void>(),
+                size_u32,
+                Some(&mut needed),
+            )
+        };
+        match looked {
+            Ok(()) => {
+                // SAFETY: on success Windows wrote the two header counts at byte offset 0 (4-aligned from a word-aligned
+                // base) and at most `room` PIDs from byte offset 8; `listed` is clamped to `room`, so both slices stay
+                // inside `words`.
+                let header: &[u32] = unsafe { std::slice::from_raw_parts(words.as_ptr().cast::<u32>(), 2) };
+                let listed = (header[1] as usize).min(room);
+                let pids: &[usize] = unsafe { std::slice::from_raw_parts(words.as_ptr().add(header_words), listed) };
+                return Ok(pids.iter().map(|pid| *pid as u32).collect());
+            }
+            Err(error) if error.code() == WIN32_ERROR(ERROR_MORE_DATA.0).to_hresult() => {
+                room = room.saturating_mul(2);
+                if room > 8192 {
+                    return Err("the job's list of programs is too large to read".to_string());
+                }
+            }
+            Err(error) => return Err(error.to_string()),
+        }
+    }
+}
+
+/// Whether `handle`'s job still counts processes as its own, through `QueryInformationJobObject` with
+/// `JobObjectBasicAccountingInformation`.
+#[cfg(windows)]
+#[allow(unsafe_code)]
+fn job_object_active(handle: &process_wrap::std::JobObjectHandle) -> Result<bool, String> {
+    use std::os::windows::io::{AsHandle, AsRawHandle};
+    use windows::Win32::System::JobObjects::{
+        JOBOBJECT_BASIC_ACCOUNTING_INFORMATION, JobObjectBasicAccountingInformation, QueryInformationJobObject,
+    };
+    // SAFETY: `handle` is borrowed from the installer's own running child, so the job object outlives this call.
+    let raw = windows::Win32::Foundation::HANDLE(handle.as_handle().as_raw_handle());
+    let mut info = JOBOBJECT_BASIC_ACCOUNTING_INFORMATION::default();
+    let size = u32::try_from(size_of::<JOBOBJECT_BASIC_ACCOUNTING_INFORMATION>())
+        .map_err(|_| "the job's list of programs is too large to read".to_string())?;
+    // SAFETY: `info` is a live value of exactly the queried struct type; the call writes it and only while it runs.
+    let looked = unsafe {
+        QueryInformationJobObject(Some(raw), JobObjectBasicAccountingInformation, &mut info as *mut _ as *mut core::ffi::c_void, size, None)
+    };
+    match looked {
+        Ok(()) => Ok(info.ActiveProcesses > 0),
+        Err(error) => Err(error.to_string()),
+    }
+}
+
+/// The file name of `pid` (`helper.exe`), or `process <pid>` when it cannot be read (a process that is already going or that the
+/// account may not open is still listed, by number). Safe wrappers only: the `unsafe` of the system calls stays in `winsafe`.
+#[cfg(windows)]
+fn process_name(pid: u32) -> String {
+    use winsafe::HPROCESS;
+    use winsafe::co::{PROCESS, PROCESS_NAME};
+    let path =
+        HPROCESS::OpenProcess(PROCESS::QUERY_LIMITED_INFORMATION, false, pid).and_then(|open| open.QueryFullProcessImageName(PROCESS_NAME::WIN32));
+    match path {
+        Ok(path) => {
+            std::path::Path::new(&path).file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_else(|| format!("process {pid}"))
+        }
+        Err(_) => format!("process {pid}"),
     }
 }
 
@@ -552,6 +722,12 @@ pub trait System {
     fn msiexec(&self) -> PathBuf;
     /// Runs `program` with the arguments as they are, never asking for elevation, and returns its exit code.
     fn run(&self, program: &Path, args: &[String]) -> Result<i32, String>;
+    /// Runs `program` like [`System::run`], but Windows may show its own permission prompt first
+    /// (for a manifest with a machine scope): declining it ends with [`artcraft_launcher_core::protocol::PERMISSION_DECLINED`].
+    /// The default never prompts, so fakes that do not care keep working.
+    fn run_elevated(&self, program: &Path, args: &[String]) -> Result<i32, String> {
+        self.run(program, args)
+    }
     /// The account's own uninstall entries. A list that cannot be read is an error, never an empty list: an answer that the program is
     /// not listed must mean the list was read.
     fn user_entries(&self) -> Result<Vec<Registered>, String>;
@@ -608,6 +784,10 @@ struct Stored {
     product_code: Option<String>,
     tag: String,
     sha256: String,
+    /// Whether the install ran letting Windows ask for permission (a manifest
+    /// with a machine scope): the removal asks too.
+    #[serde(default)]
+    machine_scope: bool,
 }
 
 fn sidecar(paths: &Paths) -> PathBuf {
@@ -1189,7 +1369,11 @@ pub fn install(
     let identified = std::fs::File::open(&staged.file).and_then(generic::identify).map_err(|e| format!("couldn't read the downloaded file ({e})"))?;
     let kind = identified.kind.map_err(|problem| problem.sentence().to_string())?;
     package.agrees_with(kind)?;
-    if let Some(refusal) = identified.elevation_refusal(app.name) {
+    // A manifest with a machine scope says so on the card before the click, and Windows itself asks for
+    // permission when the setup needs it: a setup that asks is run, not refused.
+    if !package.machine_scope
+        && let Some(refusal) = identified.elevation_refusal(app.name)
+    {
         return Err(refusal);
     }
     // A newer MSI is a new product as far as the launcher can tell: the one that was there goes first, by its own code.
@@ -1248,7 +1432,7 @@ fn install_setup(
     let setup = staged.finalize(kind.staged_name(), package)?;
     let before: BTreeSet<String> = readable(system.user_entries())?.into_iter().map(|entry| entry.key).collect();
     let before_machine = readable(system.machine())?;
-    let outcome = system.run(&setup, &args);
+    let outcome = if package.machine_scope { system.run_elevated(&setup, &args) } else { system.run(&setup, &args) };
     // What the run did to the lists is read again; a list that cannot be read now leaves what the setup did unknown, and nothing
     // may then be said to be gone.
     let mut unknown: Vec<String> = Vec::new();
@@ -1268,6 +1452,8 @@ fn install_setup(
     let failed = match outcome {
         Err(error) => Some(error),
         Ok(0) => None,
+        // Declining Windows' own permission prompt (a manifest with a machine scope) ends the install.
+        Ok(code) if code == 1223 && package.machine_scope => Some(artcraft_launcher_core::protocol::PERMISSION_DECLINED.into()),
         Ok(code) => Some(format!(
             "The {} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.",
             kind.label()
@@ -1286,7 +1472,7 @@ fn install_setup(
         let wrote = folder_has_files(&folder);
         let taken = match &wrote {
             Ok(false) => Ok(()),
-            Ok(true) | Err(_) => take_back_setup(kind, &folder, entry, system),
+            Ok(true) | Err(_) => take_back_setup(kind, &folder, entry, package.machine_scope, system),
         };
         let listed: Vec<String> = match system.user_entries() {
             Ok(now) => now
@@ -1342,6 +1528,14 @@ fn install_setup(
         told
     };
     if let Some(reason) = failed {
+        if reason == artcraft_launcher_core::protocol::PERMISSION_DECLINED {
+            // The prompt was declined before the setup ran, so nothing it did needs taking back:
+            // only the empty folder goes, so the next install does not read it as occupied.
+            if previous.is_none() && !folder_has_files(&folder).unwrap_or(true) {
+                let _ = std::fs::remove_dir(&folder);
+            }
+            return Err(reason);
+        }
         return Err(back_out(reason));
     }
     if !unknown.is_empty() {
@@ -1377,6 +1571,7 @@ fn install_setup(
             product_code: None,
             tag: package.tag.clone(),
             sha256: package.sha256.clone(),
+            machine_scope: package.machine_scope,
         },
     );
     if let Err(why) = saved {
@@ -1386,16 +1581,23 @@ fn install_setup(
 }
 
 /// Runs the uninstaller of a setup that is in `folder` and waits until its program is gone. `Err` says what stayed.
-fn take_back_setup(kind: Kind, folder: &Path, entry: Option<&Registered>, system: &dyn System) -> Result<(), String> {
+fn take_back_setup(kind: Kind, folder: &Path, entry: Option<&Registered>, machine_scope: bool, system: &dyn System) -> Result<(), String> {
     let uninstaller = find_uninstaller(folder, entry).ok_or_else(|| format!("There is no uninstaller in {}.", folder.display()))?;
-    uninstall_with(kind, folder, &uninstaller, None, system)
+    uninstall_with(kind, folder, &uninstaller, None, machine_scope, system)
 }
 
 /// Runs `uninstaller` (which must really be a plain file inside `folder`, whatever links its path goes through) and
 /// waits for it. It says the app is gone only when it is: `program`, if there is one to look for, and the Inno
 /// uninstaller's own file (which an Inno uninstaller deletes last, from a copy of itself) must both have disappeared
 /// within [`SETTLE`]; otherwise the answer is an error that says what is still there.
-fn uninstall_with(kind: Kind, folder: &Path, uninstaller: &Path, program: Option<&Path>, system: &dyn System) -> Result<(), String> {
+fn uninstall_with(
+    kind: Kind,
+    folder: &Path,
+    uninstaller: &Path,
+    program: Option<&Path>,
+    machine_scope: bool,
+    system: &dyn System,
+) -> Result<(), String> {
     let Some(real) = resolved_inside(folder, uninstaller) else {
         return Err(format!(
             "The uninstaller is not a plain file inside {}, so the launcher did not run it. Remove the app from Windows Settings, Apps.",
@@ -1404,7 +1606,11 @@ fn uninstall_with(kind: Kind, folder: &Path, uninstaller: &Path, program: Option
     };
     let home = real.parent().and_then(Path::to_str).ok_or("The uninstaller's folder cannot be used.")?;
     let args = uninstall_args(kind, home)?;
-    let code = system.run(&real, &args)?;
+    let code = if machine_scope { system.run_elevated(&real, &args)? } else { system.run(&real, &args)? };
+    // Declining Windows' own permission prompt removes nothing and is said exactly so.
+    if code == 1223 && machine_scope {
+        return Err(artcraft_launcher_core::protocol::PERMISSION_DECLINED.into());
+    }
     if code != 0 {
         return Err(format!("The uninstaller stopped with code {code}. The app was not removed."));
     }
@@ -1442,6 +1648,16 @@ fn install_msi(
     // The product this package installs, from the package itself: the only product the launcher ever takes back.
     let code =
         std::fs::File::open(&msi).map_err(|e| e.to_string()).and_then(generic::msi_package_code).map_err(|why| format!("{why} It was not run."))?;
+    // A package pinned for the whole computer is never run: it would install outside the user's own account
+    // whatever flags the launcher passes.
+    let per_machine =
+        std::fs::File::open(&msi).map_err(|e| e.to_string()).and_then(generic::msi_is_per_machine).map_err(|why| format!("{why} It was not run."))?;
+    if per_machine {
+        return Err(format!(
+            "{}'s package installs for the whole computer, even when started from your account. The launcher installs only for your own account, so it did not run it.",
+            app.name
+        ));
+    }
     let log = staged.dir.join("package.log");
     let (msi_text, log_text) =
         (msi.to_str().ok_or("The package's folder cannot be used.")?, log.to_str().ok_or("The package's folder cannot be used.")?);
@@ -1545,6 +1761,7 @@ fn install_msi(
             product_code: Some(code.clone()),
             tag: package.tag.clone(),
             sha256: package.sha256.clone(),
+            machine_scope: false,
         },
     );
     if let Err(why) = saved {
@@ -1653,6 +1870,7 @@ fn install_zip(
             product_code: None,
             tag: package.tag.clone(),
             sha256: package.sha256.clone(),
+            machine_scope: false,
         },
     );
     if let Err(why) = saved {
@@ -1748,7 +1966,7 @@ pub fn remove(app: &CraftApp, record: &Record, paths: &Paths, system: &dyn Syste
             }
             let uninstaller = saved.uninstaller.clone().ok_or("The launcher has no uninstaller on record for this app.")?;
             let program = Some(record.path.as_path()).filter(|program| program.extension().is_some() && inside(&folder, program));
-            uninstall_with(kind, &folder, &uninstaller, program, system)?;
+            uninstall_with(kind, &folder, &uninstaller, program, saved.machine_scope, system)?;
             if record.dirs.contains(&folder) {
                 let _ = std::fs::remove_dir(&folder);
             }
@@ -1795,6 +2013,15 @@ impl System for RealSystem {
         // the installer can still write). A program started through a service or COM is run by another process and is not in the job.
         let mut command = crate::process::command(program);
         crate::setup_exe::prepare_command(&mut command, args);
+        let mut job = RealJob::start(command).map_err(crate::setup_exe::start_error)?;
+        wait_for_job(&mut job, &program.to_string_lossy(), crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)
+    }
+
+    fn run_elevated(&self, program: &Path, args: &[String]) -> Result<i32, String> {
+        // Like [`System::run`], but without `RunAsInvoker`: a setup that asks for administrator rights shows
+        // Windows' own permission prompt. Declining it stops the start with 1223.
+        let mut command = crate::process::command(program);
+        crate::setup_exe::prepare_command_promptable(&mut command, args);
         let mut job = RealJob::start(command).map_err(crate::setup_exe::start_error)?;
         wait_for_job(&mut job, &program.to_string_lossy(), crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)
     }

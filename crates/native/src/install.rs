@@ -501,14 +501,16 @@ fn install_at_with_profile(
         }
     }
     check_reviewed_linux_package(app, release, asset, kind, existing, job.paths)?;
-    if kind == PackageKind::MacTarGz {
-        let ruffle = artcraft_launcher_core::curated::RUFFLE;
-        if !cfg!(all(target_os = "macos", target_arch = "aarch64"))
-            || (app.id, app.repo, app.bundle, app.mac_team) != (ruffle.id, ruffle.repo, ruffle.bundle, ruffle.mac_team)
-            || !release::ruffle_mac_asset(release, asset)
-        {
-            return Err("This macOS app archive has not been verified for this system.".into());
-        }
+    if kind == PackageKind::MacTarGz
+        && !mac_tar_gz_admitted(
+            app,
+            release,
+            asset,
+            &artcraft_launcher_core::auto_check::active(),
+            cfg!(all(target_os = "macos", target_arch = "aarch64")),
+        )
+    {
+        return Err("This macOS app archive has not been verified for this system.".into());
     }
     if kind == PackageKind::MacTarXz {
         let sigil = artcraft_launcher_core::curated::SIGIL;
@@ -686,7 +688,9 @@ fn install_at_with_profile(
         }
         // An app installed with the person's consent has its own checks.
         #[cfg(target_os = "macos")]
-        PackageKind::Dmg | PackageKind::MacZip if artcraft_launcher_core::mac_consent::recipe_of(app.id, app.repo).is_some() => {
+        PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacTarGz
+            if artcraft_launcher_core::mac_consent::recipe_of(app.id, app.repo).is_some() =>
+        {
             macos_consent::recipe_for(app, release, asset)
                 .and_then(|recipe| {
                     macos_consent::install(
@@ -730,7 +734,7 @@ fn install_at_with_profile(
         .map(|path| Some(record(&version, kind, path, Vec::new(), false))),
         #[cfg(target_os = "macos")]
         PackageKind::MacPkg => macos::install_pkg(app, &file, existing, destination.as_deref(), job.paths, &macos::Expect::release(app, release))
-            .map(|path| Some(record(&version, kind, path, Vec::new(), false))),
+            .map(|(path, files)| Some(record(&version, kind, path, files, false))),
         #[cfg(target_os = "macos")]
         PackageKind::MacTarGz | PackageKind::MacTarXz => macos::install_tar(
             app,
@@ -1032,6 +1036,29 @@ fn bound_by_check(
     // inside the author's own repository or domain (`third_party_url_ok`).
     let bound = passed && (asset.url == official || (asset.url != official && auto_check::third_party_url_ok(app, &asset.url)));
     Some(bound.then_some(()).ok_or_else(|| unchecked_update(app.name, &release.version_label())))
+}
+
+/// Whether this macOS archive may install here: Ruffle's reviewed file, or exactly the package
+/// the automatic check passed for this app. Anything else shows no «Installa» and stops before
+/// the download; an app the list read takes only its checked file (#208).
+fn mac_tar_gz_admitted(
+    app: &CraftApp,
+    release: &Release,
+    asset: &Asset,
+    auto: &artcraft_launcher_core::auto_check::AutoChecked,
+    host_is_mac_arm64: bool,
+) -> bool {
+    if !host_is_mac_arm64 {
+        return false;
+    }
+    let ruffle = artcraft_launcher_core::curated::RUFFLE;
+    if (app.id, app.repo, app.bundle, app.mac_team) == (ruffle.id, ruffle.repo, ruffle.bundle, ruffle.mac_team)
+        && release::ruffle_mac_asset(release, asset)
+    {
+        return true;
+    }
+    let mac = artcraft_launcher_core::Platform { os: artcraft_launcher_core::Os::MacOs, arch: artcraft_launcher_core::Arch::Arm64 };
+    bound_by_check(auto, mac, app, release, asset).is_some_and(|bound| bound.is_ok())
 }
 
 /// Said when a version of a checked app has not passed the check, or the check expired.
@@ -2042,7 +2069,19 @@ pub fn uninstall(
         #[cfg(windows)]
         InstallSource::Msi => windows::uninstall_msi(app, stop, phase),
         #[cfg(target_os = "macos")]
-        InstallSource::MacApp | InstallSource::Launcher => macos::move_to_trash(&path),
+        InstallSource::MacApp | InstallSource::Launcher => {
+            macos::move_to_trash(&path)?;
+            // A package install records the companions it put beside the app: they leave with it,
+            // so a reinstall never mistakes them for someone else's files.
+            if let Some(files) = record.filter(|record| record.kind == PackageKind::MacPkg).map(|record| record.files.iter()) {
+                for file in files {
+                    if std::fs::symlink_metadata(file).is_ok() {
+                        macos::move_to_trash(file)?;
+                    }
+                }
+            }
+            Ok(())
+        }
         #[cfg(target_os = "linux")]
         InstallSource::Deb | InstallSource::Rpm | InstallSource::Pacman | InstallSource::Flatpak => {
             linux::remove_package(app, installed, stop, phase)
@@ -2267,6 +2306,35 @@ fn staging_dir(dir: &Path) -> Result<tempfile::TempDir, String> {
 #[allow(dead_code)]
 fn swap_into_place(staged: &Path, dest: &Path) -> Result<(), String> {
     swap_into_place_via(staged, dest, |from, to| std::fs::rename(from, to))
+}
+
+/// Installs a package payload's companions beside the app: every other top-level entry the check
+/// approved, so an app that needs them works. A fresh install refuses to write over anything the
+/// launcher didn't put there; an update moves the old entry aside and brings it back when the copy
+/// fails. `copy` is `ditto` on a Mac; tests pass their own. Lives here, not in the macOS-only
+/// module, so the behaviour is checked on every Unix system; gated like `app_pkg` itself.
+#[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
+fn install_pkg_companions(
+    payload: &Path,
+    app_dir: &Path,
+    dir: &Path,
+    updating: bool,
+    copy: impl Fn(&Path, &Path) -> Result<(), String>,
+) -> Result<Vec<PathBuf>, String> {
+    let mut installed = Vec::new();
+    for src in app_pkg::payload_companions(payload, app_dir)? {
+        let name = src.file_name().ok_or("unusual characters in a package path")?;
+        let dest = dir.join(name);
+        if !updating && std::fs::symlink_metadata(&dest).is_ok() {
+            return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
+        }
+        let staging = staging_dir(dir)?;
+        let staged = staging.path().join(name);
+        copy(&src, &staged)?;
+        swap_into_place(&staged, &dest)?;
+        installed.push(dest);
+    }
+    Ok(installed)
 }
 
 fn swap_into_place_via(staged: &Path, dest: &Path, rename: impl Fn(&Path, &Path) -> std::io::Result<()>) -> Result<(), String> {
@@ -3082,6 +3150,12 @@ pub(crate) mod linux {
     }
 }
 
+/// macOS install code, compiled on Unix for its tests too: the helpers refuse hostile packages
+/// without Apple tools, so Linux runs the same checks the Mac install relies on.
+#[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
+mod app_pkg;
+#[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
+mod app_tar;
 #[cfg(target_os = "linux")]
 mod archive_tree;
 #[cfg(target_os = "linux")]
@@ -3111,6 +3185,12 @@ pub mod macos {
     use super::{CraftApp, InstallSource, Installed, Path, PathBuf, Paths, Release, process, swap_into_place};
 
     const SYSTEM_APPLICATIONS: &str = "/Applications";
+
+    const PKGUTIL: &str = "/usr/sbin/pkgutil";
+    const SPCTL: &str = "/usr/sbin/spctl";
+    const SANDBOX: &str = "/usr/bin/sandbox-exec";
+    const PROFILE: &str = r#"(version 1) (allow default) (deny network*) (deny file-write*)
+            (allow file-write* (subpath (param "PACKAGE_STAGE")))"#;
 
     /// `/Applications` when we can write there, else `~/Applications`, which is created.
     pub(super) fn applications_dir(existing: Option<&Installed>, destination: Option<&Path>) -> Result<PathBuf, String> {
@@ -3380,8 +3460,11 @@ pub mod macos {
         let unpacked = tempfile::tempdir_in(&paths.cache).map_err(|e| format!("couldn't create a folder to unpack the app ({e})"))?;
         if app.mac_package_kind() == PackageKind::MacTarXz {
             extract_sigil_archive(archive, unpacked.path())?;
-        } else {
+        } else if artcraft_launcher_core::standard::mac_kind(app.id).is_none() {
             extract_ruffle_tar(archive, unpacked.path())?;
+        } else {
+            // An app the list read itself: the single bundle it names, with no reviewed layout.
+            super::app_tar::extract_app_tar(archive, unpacked.path(), &format!("{}.app", app.mac_bundle_name()))?;
         }
         copy_app(app, unpacked.path(), existing, destination, approved_replace, expect)
     }
@@ -3472,14 +3555,15 @@ pub mod macos {
         destination: Option<&Path>,
         paths: &Paths,
         expect: &Expect<'_>,
-    ) -> Result<PathBuf, String> {
+    ) -> Result<(PathBuf, Vec<PathBuf>), String> {
         use artcraft_launcher_core::curated::NAPS2;
 
-        const PKGUTIL: &str = "/usr/sbin/pkgutil";
-        const SPCTL: &str = "/usr/sbin/spctl";
-        const SANDBOX: &str = "/usr/bin/sandbox-exec";
-        const PROFILE: &str = r#"(version 1) (allow default) (deny network*) (deny file-write*)
-            (allow file-write* (subpath (param "PACKAGE_STAGE")))"#;
+        // An app the list read itself installs without its own installer: the expanded package must
+        // hold exactly one app in `/Applications` and run no install script. Anything else keeps the
+        // refusal it already got; NAPS2 keeps its reviewed layout below.
+        if artcraft_launcher_core::standard::mac_kind(app.id).is_some() {
+            return install_pkg_from_expansion(app, package, existing, destination, paths, expect);
+        }
         let team = NAPS2.mac_team.ok_or("NAPS2 has no configured macOS signing team")?;
         if (app.id, app.repo, expect.team) != (NAPS2.id, NAPS2.repo, Some(team)) {
             return Err("This macOS installer has not been reviewed.".into());
@@ -3519,7 +3603,67 @@ pub mod macos {
         {
             return Err("The macOS package does not have the reviewed NAPS2 payload layout.".into());
         }
-        copy_app(app, &payload, existing, destination, None, expect)
+        copy_app(app, &payload, existing, destination, None, expect).map(|dest| (dest, Vec::new()))
+    }
+
+    /// Installs the single `/Applications` app of an expanded product package the list read, with
+    /// the other approved top-level entries beside it: never an installer, never its receipt
+    /// database. The team and the notarization Apple checked travel in `expect`, from the same
+    /// reading. Returns the app and the installed companions, recorded so they leave with it.
+    pub(super) fn install_pkg_from_expansion(
+        app: &CraftApp,
+        package: &Path,
+        existing: Option<&Installed>,
+        destination: Option<&Path>,
+        paths: &Paths,
+        expect: &Expect<'_>,
+    ) -> Result<(PathBuf, Vec<PathBuf>), String> {
+        let team = expect.team.ok_or("ArtCraft Launcher has no macOS signing team recorded for this app, so it wasn't installed here")?;
+        let package = package.to_str().ok_or("unusual characters in the macOS package path")?;
+        let deadline = Duration::from_secs(60);
+        let mut signature = process::command(PKGUTIL);
+        signature.args(["--check-signature", package]).env("LC_ALL", "C");
+        let signature = process::run_command(signature, PKGUTIL, deadline)?;
+        let team_suffix = format!(" ({team})");
+        if !signature.lines().map(str::trim).any(|line| line.starts_with("1. Developer ID Installer: ") && line.ends_with(&team_suffix))
+            || !signature.lines().map(str::trim).any(|line| line == "Notarization: trusted by the Apple notary service")
+        {
+            return Err("The macOS package did not pass installer identity and notarization checks.".into());
+        }
+        let assessment = process::run(SPCTL, &["--assess", "--type", "install", "--ignore-cache", "--no-cache", "--raw", package], deadline)?;
+        if !super::macos_verify::assessment_accepted(&assessment) {
+            return Err("macOS did not accept the signed installer package.".into());
+        }
+        let stage = tempfile::tempdir_in(&paths.cache).map_err(|error| format!("couldn't stage the macOS package ({error})"))?;
+        let stage_path = stage.path().canonicalize().map_err(|error| error.to_string())?;
+        let expanded = stage_path.join("expanded");
+        let area = stage_path.to_str().ok_or("unusual characters in the staging path")?;
+        let expanded_path = expanded.to_str().ok_or("unusual characters in the expanded staging path")?;
+        let mut unpack = process::command(SANDBOX);
+        unpack
+            .args(["-D", &format!("PACKAGE_STAGE={area}"), "-p", PROFILE, PKGUTIL, "--expand-full", package, expanded_path])
+            .env("TMPDIR", &stage_path);
+        process::run_command(unpack, SANDBOX, deadline)?;
+        let components = super::app_pkg::read_components(&expanded)?;
+        let payloads: Vec<PathBuf> = components.iter().map(|component| component.payload.clone()).collect();
+        for component in &components {
+            super::app_pkg::check_destinations(&component.location, &component.payload)?;
+        }
+        let app_dir = super::app_pkg::single_app(&payloads)?;
+        let home = app_dir.parent().ok_or("The package installs no app in /Applications.")?;
+        let dest = copy_app(app, home, existing, destination, None, expect)?;
+        let dir = applications_dir(existing, destination)?;
+        let updating = existing.is_some_and(|installed| installed.source == InstallSource::MacApp);
+        let files = super::install_pkg_companions(home, &app_dir, &dir, updating, ditto_copy)?;
+        Ok((dest, files))
+    }
+
+    /// Copies one approved companion the way bundles travel: forks, attributes and links intact.
+    fn ditto_copy(src: &Path, staged: &Path) -> Result<(), String> {
+        let (Some(src_s), Some(staged_s)) = (src.to_str(), staged.to_str()) else { return Err("unusual characters in a path".into()) };
+        process::run(DITTO, &["--rsrc", "--extattr", "--noacl", src_s, staged_s], Duration::from_secs(600))
+            .map(|_| ())
+            .map_err(|reason| format!("couldn't copy the app companion: {reason}"))
     }
 
     fn exact_directory(path: &Path, expected: &[&str]) -> bool {
@@ -5167,6 +5311,56 @@ fn complete_nightly_install(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Codex #517: the payload's companions install beside the app; the old code copied only the
+    /// bundle and declared success while an app needing them did not work. Unix-only, like the
+    /// `app_pkg` checks it exercises: Windows has no `std::os::unix` and its own install paths.
+    #[cfg(target_family = "unix")]
+    #[test]
+    fn pkg_companions_install_beside_the_app_and_never_over_foreign_files() {
+        fn portable_copy(src: &Path, staged: &Path) -> Result<(), String> {
+            let kind = std::fs::symlink_metadata(src).map_err(|error| error.to_string())?.file_type();
+            if kind.is_symlink() {
+                let target = std::fs::read_link(src).map_err(|error| error.to_string())?;
+                std::os::unix::fs::symlink(target, staged).map_err(|error| error.to_string())?;
+            } else if kind.is_dir() {
+                std::fs::create_dir(staged).map_err(|error| error.to_string())?;
+                for entry in std::fs::read_dir(src).map_err(|error| error.to_string())? {
+                    let entry = entry.map_err(|error| error.to_string())?;
+                    portable_copy(&entry.path(), &staged.join(entry.file_name()))?;
+                }
+            } else {
+                std::fs::copy(src, staged).map_err(|error| error.to_string())?;
+            }
+            Ok(())
+        }
+
+        let root = tempfile::tempdir().unwrap();
+        let payload = root.path().join("Payload");
+        let app_dir = payload.join("Foo.app");
+        std::fs::create_dir_all(app_dir.join("Contents")).unwrap();
+        std::fs::write(payload.join("Read me.txt"), b"read me").unwrap();
+        std::fs::create_dir(payload.join("docs")).unwrap();
+        std::fs::write(payload.join("docs").join("guide.txt"), b"guide").unwrap();
+        let dir = root.path().join("Applications");
+        std::fs::create_dir(&dir).unwrap();
+
+        let installed = install_pkg_companions(&payload, &app_dir, &dir, false, portable_copy).unwrap();
+        assert_eq!(installed, vec![dir.join("Read me.txt"), dir.join("docs")]);
+        assert_eq!(std::fs::read(dir.join("Read me.txt")).unwrap(), b"read me");
+        assert_eq!(std::fs::read(dir.join("docs").join("guide.txt")).unwrap(), b"guide");
+        assert!(!dir.join("Foo.app").exists());
+
+        // A fresh install never writes over anything already there.
+        let before = std::fs::read(dir.join("Read me.txt")).unwrap();
+        let refused = install_pkg_companions(&payload, &app_dir, &dir, false, portable_copy).unwrap_err();
+        assert!(refused.contains("wasn't installed by ArtCraft Launcher"), "{refused}");
+        assert_eq!(std::fs::read(dir.join("Read me.txt")).unwrap(), before);
+
+        // An update replaces the old companions.
+        let replaced = install_pkg_companions(&payload, &app_dir, &dir, true, portable_copy).unwrap();
+        assert_eq!(replaced, installed);
+    }
 
     #[test]
     fn reviewed_windows_zip_binding_rejects_changed_artifacts_and_architectures() {
@@ -7678,7 +7872,7 @@ mod foreign_package_guard_tests {
 
 #[cfg(test)]
 mod checked_update_tests {
-    use artcraft_launcher_core::auto_check::{AutoCheck, AutoChecked, Source};
+    use artcraft_launcher_core::auto_check::{AutoCheck, AutoChecked, MacIdentity, Source};
     use artcraft_launcher_core::{Arch, Os, PackageKind, Platform};
     use std::collections::BTreeMap;
 
@@ -7852,6 +8046,8 @@ mod checked_update_tests {
             size: 1,
             source: Source::Winget,
             url: Some(asset.url.clone()),
+            scope: None,
+            file_version: None,
             sample: false,
             mac: (platform.os == Os::MacOs).then(|| MacIdentity {
                 bundle_id: Some("computer.handy.Handy".into()),
@@ -7903,6 +8099,8 @@ mod checked_update_tests {
             size: body.len() as u64,
             source: Source::Winget,
             url: Some(asset.url.clone()),
+            scope: None,
+            file_version: None,
             sample: false,
             mac: (platform.os == Os::MacOs).then(|| MacIdentity {
                 bundle_id: Some("computer.handy.Handy".into()),
@@ -7965,6 +8163,8 @@ mod checked_update_tests {
             size: body.len() as u64,
             source: Source::Winget,
             url: Some(asset.url.clone()),
+            scope: None,
+            file_version: None,
             sample: false,
             mac: (platform.os == Os::MacOs).then(|| MacIdentity {
                 bundle_id: Some("computer.handy.Handy".into()),
@@ -8055,6 +8255,8 @@ mod checked_update_tests {
                 size: 1,
                 source: Source::Digest,
                 url: None,
+                scope: None,
+                file_version: None,
                 sample: false,
                 mac: None,
                 rule: None,
@@ -8070,5 +8272,49 @@ mod checked_update_tests {
             assert!(refused.is_some_and(|why| why.contains("nothing was installed or changed")), "{expired} {tag} {hash}");
         }
         assert_eq!(bound_by_check(&AutoChecked::new(), linux, &app, &release("v2.0"), &asset("v2.0", "b")), None);
+    }
+
+    /// Codex #517: a `.tar.gz` the automatic check read installs its checked file; the Ruffle-only
+    /// gate refused it before the download even though the list shows «Installa».
+    #[test]
+    fn a_checked_mac_tar_gz_is_admitted_and_an_unchecked_one_is_not() {
+        let app = artcraft_launcher_core::curated::HANDY;
+        let name = "Handy-macOS-arm64.tar.gz";
+        let asset = |tag: &str, hash: &str| Asset {
+            name: name.into(),
+            size: 1,
+            url: format!("{}{tag}/{name}", release::download_prefix(app.release_repository())),
+            sha256: Some(hash.repeat(64)),
+        };
+        let release = |tag: &str| Release { tag: tag.into(), ..Default::default() };
+        let entry = AutoCheck {
+            date: "2026-12-08".into(),
+            tag: "v1.0".into(),
+            asset: name.into(),
+            kind: PackageKind::MacTarGz,
+            sha256: "a".repeat(64),
+            size: 1,
+            source: Source::Digest,
+            url: None,
+            scope: None,
+            file_version: None,
+            sample: false,
+            mac: Some(MacIdentity {
+                bundle_id: Some("io.handy.Handy".into()),
+                bundle_name: Some("Handy".into()),
+                team: Some("TEAMID1234".into()),
+                ..Default::default()
+            }),
+            rule: None,
+            archive: None,
+            expired: false,
+        };
+        let auto: AutoChecked =
+            BTreeMap::from([("macos".to_string(), BTreeMap::from([("arm64".to_string(), BTreeMap::from([("handy".to_string(), entry)]))]))]);
+        assert!(super::mac_tar_gz_admitted(&app, &release("v1.0"), &asset("v1.0", "a"), &auto, true));
+        // Another tag, another file, another host: still no install.
+        assert!(!super::mac_tar_gz_admitted(&app, &release("v2.0"), &asset("v1.0", "a"), &auto, true));
+        assert!(!super::mac_tar_gz_admitted(&app, &release("v1.0"), &asset("v1.0", "a"), &AutoChecked::new(), true));
+        assert!(!super::mac_tar_gz_admitted(&app, &release("v1.0"), &asset("v1.0", "a"), &auto, false));
     }
 }

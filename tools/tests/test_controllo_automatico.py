@@ -4,6 +4,7 @@ import io
 import json
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -110,6 +111,23 @@ class Standard(unittest.TestCase):
             self.assertTrue(standard.same_component(mine, names), mine)
         for other in ("open-webui-cli-1.2.0-linux-amd64.tar.gz", "pipelines-1.2.0-linux-amd64.zip", "open-webui-server.AppImage"):
             self.assertFalse(standard.same_component(other, names), other)
+
+    def test_il_nome_del_file_puo_avere_spazi_dentro_come_nel_launcher(self):
+        # Come `valid_file_name` in Rust: spazi dentro, mai ai bordi, niente `..` ne' nomi da Windows.
+        self.assertTrue(tool.asset_name_ok("Shutter Encoder 20.5 Windows 64bits.exe"))
+        self.assertTrue(tool.asset_name_ok("gimlet-1.2.3-win-x64.exe"))
+        for bad in ("", " condotto.exe", "condotto.exe ", ".condotto.exe", "-condotto.exe", "condotto..exe",
+                    "CON.exe", "prn.txt", "a" * 201, "condotto\xe9.exe", "condotto/c.exe"):
+            self.assertFalse(tool.asset_name_ok(bad), bad)
+
+    def test_64bits_e_32bits_sono_parole_di_architettura(self):
+        # Il nome scritto dall'autore dice "64bits": e' il programma, non un altro componente.
+        names = standard.aliases(card("shutter-encoder", name="Shutter Encoder"))
+        self.assertTrue(standard.same_component("Shutter Encoder 20.5 Windows 64bits.exe", names))
+        self.assertTrue(standard.same_component("shutter-encoder-20.5-linux-64bits.AppImage", names))
+        self.assertTrue(standard.same_component("app-1.0-win-32bits.exe", standard.aliases(card("app", name="App"))))
+        other = standard.aliases(card("open-webui", name="Open WebUI"))
+        self.assertFalse(standard.same_component("open-webui-64bits-cli-1.2.0-linux-amd64.tar.gz", other))
 
     def test_sistema_e_chip_giusti(self):
         files = ["gimlet-linux-arm64.AppImage", "gimlet-windows-x64.exe", "gimlet-macos-x64.dmg", "gimlet-1.0.tar.gz"]
@@ -232,32 +250,63 @@ class Flusso(unittest.TestCase):
             self.assertEqual((results["windows/x64"]["gimlet"]["passes"], results["windows/x64"]["gimlet"]["offered"]), (True, True), name)
             self.assertEqual(auto["windows"]["x64"]["gimlet"]["kind"], kind, name)
 
-    def test_windows_non_offre_gli_msi_ne_un_formato_che_il_launcher_non_installa(self):
+    def test_windows_offre_gli_msi_solo_con_le_proprieta_per_utente(self):
         row = {"passes": True, "asset": "gimlet-x64.msi", "tag": "v1", "sha256": "a" * 64, "bytes": 10, "suffix": ".msi"}
+        per_utente = {"gimlet": {"sha256": "a" * 64, "per_user": True, "why": ""}}
+        entry, why = tool.entry_of("gimlet", "windows/x64", row, {}, DAY, windows=per_utente)
+        self.assertEqual((entry["kind"], why), ("Msi", ""))
+        per_macchina = {"gimlet": {"sha256": "a" * 64, "per_user": False, "why": "ALLUSERS=1: installazione per macchina"}}
+        entry, why = tool.entry_of("gimlet", "windows/x64", row, {}, DAY, windows=per_macchina)
+        self.assertEqual((entry, why), (None, "ALLUSERS=1: installazione per macchina"))
         entry, why = tool.entry_of("gimlet", "windows/x64", row, {}, DAY)
-        self.assertIsNone(entry)
-        self.assertIn("MSI non si offrono", why)
+        self.assertEqual((entry, why), (None, "pacchetto Windows non ancora letto"))
+        scambiato = {**row, "sha256": "b" * 64}
+        entry, why = tool.entry_of("gimlet", "windows/x64", scambiato, {}, DAY, windows=per_utente)
+        self.assertEqual((entry, why), (None, "pacchetto Windows non ancora letto"))
         for name in ("gimlet-win-x64.7z", "gimlet-x64.msix"):
             row = {"passes": True, "asset": name, "tag": "v1", "sha256": "a" * 64, "bytes": 10, "suffix": Path(name).suffix}
             entry, why = tool.entry_of("gimlet", "windows/x64", row, {}, DAY)
             self.assertIsNone(entry, name)
             self.assertIn("non installa", why)
 
-    def test_windows_da_esiti_non_tocca_mac_e_linux_e_dice_quante_voci_offre(self):
+    def test_windows_da_esiti_offre_gli_msi_solo_per_utente_e_dice_le_voci(self):
         esiti = {"summary": {"windows/x64": {}}, "systems": {"windows/x64": {
             "a": {"passes": True, "asset": "a-setup-x64.exe", "tag": "v1", "sha256": "a" * 64, "bytes": 10, "why": ""},
             "b": {"passes": True, "asset": "b-x64.7z", "tag": "v1", "sha256": "b" * 64, "bytes": 10, "why": ""},
             "c": {"passes": False, "why": "nessun pacchetto per questo sistema e chip"},
             "w": {"passes": True, "asset": "w-x64.msi", "tag": "v1", "sha256": "c" * 64, "bytes": 10, "why": ""},
-            "m": {"passes": True, "asset": "m-x64.msi", "tag": "v1", "sha256": "d" * 64, "bytes": 10, "why": ""}}}}
-        cards = [card("a"), card("b"), card("c"), card("w"), card("m")]
+            "m": {"passes": True, "asset": "m-x64.msi", "tag": "v1", "sha256": "d" * 64, "bytes": 10, "why": ""},
+            "p": {"passes": True, "asset": "p-x64.msi", "tag": "v1", "sha256": "e" * 64, "bytes": 10, "why": ""},
+            "q": {"passes": True, "asset": "q-x64.msi", "tag": "v1", "sha256": "f" * 64, "bytes": 10, "why": ""}}}}
+        cards = [card("a"), card("b"), card("c"), card("w"), card("m"), card("p"), card("q")]
         before = {"linux": {"x64": {"keep": {"date": "2026-11-30"}}}, "windows": {"x64": {"old": {"date": "2026-11-01"}}}}
-        merged = tool.windows_da_esiti(esiti, cards, {"windows": {"x64": ["w"]}}, before, DAY)
-        self.assertEqual(sorted(merged["windows"]["x64"]), ["a"], "solo ciò che passa, è installabile e non è già provato; il vecchio esito si rifà")
+
+        def fake(app_id, repo, row):
+            if app_id == "p":
+                return False, "ALLUSERS=1: installazione per macchina"
+            if app_id == "q":
+                raise OSError("rete assente")
+            return True, ""
+
+        merged = tool.windows_da_esiti(esiti, cards, {"windows": {"x64": ["w"]}}, before, DAY, fetch=fake)
+        self.assertEqual(sorted(merged["windows"]["x64"]), ["a", "m"], "solo ciò che passa, è installabile e non è già provato; il vecchio esito si rifà")
         self.assertEqual(merged["linux"], before["linux"])
-        self.assertEqual(esiti["summary"]["windows/x64"]["passa, con tasto"], 1)
-        self.assertEqual(esiti["summary"]["windows/x64"]["passa, senza tasto"], 3, "b è un .7z, m è un MSI, w è già provata: nessuna è una voce nuova")
+        self.assertEqual(esiti["summary"]["windows/x64"]["passa, con tasto"], 2)
+        self.assertEqual(esiti["summary"]["windows/x64"]["passa, senza tasto"], 4, "b è un .7z, w è già provata, p è per macchina, q non si legge")
         self.assertEqual(esiti["systems"]["windows/x64"]["b"]["offered"], False)
+        self.assertEqual(esiti["systems"]["windows/x64"]["p"]["note"], "ALLUSERS=1: installazione per macchina")
+        self.assertEqual(esiti["systems"]["windows/x64"]["q"]["note"], "MSI non ancora letto: rete assente")
+
+    def test_windows_da_esiti_scarta_il_pacchetto_che_dal_vivo_scrive_per_macchina(self):
+        vivo = "799544a17624f130eb8892405ad4dbd7c49fe60a01826367a867e3798c968ca6"
+        row = {"passes": True, "asset": "Vikunja.Desktop-v2.8.0.msi", "tag": "v2.8.0",
+               "sha256": vivo, "bytes": 129032192, "why": ""}
+        esiti = {"summary": {"windows/x64": {}}, "systems": {"windows/x64": {"vikunja": dict(row)}}}
+        merged = tool.windows_da_esiti(esiti, [card("vikunja")], {}, {}, DAY,
+                                       fetch=lambda app_id, repo, row: (True, ""))
+        self.assertNotIn("vikunja", merged["windows"]["x64"], "promette per utente ma dal vivo scrive per macchina")
+        self.assertEqual(esiti["systems"]["windows/x64"]["vikunja"]["offered"], False)
+        self.assertIn("prova7", esiti["systems"]["windows/x64"]["vikunja"]["note"])
 
     def test_la_scelta_del_launcher_si_chiede_una_volta_e_solo_per_le_release_stabili(self):
         asked = []
@@ -296,6 +345,168 @@ class Flusso(unittest.TestCase):
             cache.release("x/gimlet")
             standard.Cache(Path(folder), lambda repo: self.fail("già in cache")).release("x/gimlet")
         self.assertEqual(calls, ["x/gimlet"])
+
+
+def msi_bytes(properties=(), customs=(), sequences=(), wide=False, omit=()):
+    """Un MSI sintetico: contenitore OLE minimo con pool, dati e le tabelle richieste, tutto nel ministream."""
+    texts = []
+
+    def index(text):
+        if text not in texts:
+            texts.append(text)
+        return texts.index(text) + 1
+
+    width = 3 if wide else 2
+    pool = struct.pack("<I", 0x800004E4 if wide else 0x04E4)
+    sdata = b""
+    for text in ([key for key, _ in properties] + [value for _, value in properties]
+                 + [action for action, _, _, _ in customs] + [source for _, _, source, _ in customs]
+                 + [target for _, _, _, target in customs] + list(sequences)):
+        raw = text.encode()
+        pool += struct.pack("<HH", len(raw), 1)
+        sdata += raw
+
+    def ref(text):
+        return index(text).to_bytes(width, "little")
+
+    table = {"_StringPool": pool, "_StringData": sdata}
+    if "Property" not in omit:
+        table["Property"] = b"".join(ref(key) for key, _ in properties) + b"".join(ref(value) for _, value in properties)
+    if "CustomAction" not in omit:
+        table["CustomAction"] = (b"".join(ref(action) for action, _, _, _ in customs)
+                                 + b"".join(kind.to_bytes(2, "little") for _, kind, _, _ in customs)
+                                 + b"".join(ref(source) for _, _, source, _ in customs)
+                                 + b"".join(ref(target) for _, _, _, target in customs))
+    if "InstallExecuteSequence" not in omit:
+        table["InstallExecuteSequence"] = (b"".join(ref(action) for action in sequences)
+                                           + b"\0" * width * len(sequences)
+                                           + b"".join((100 + order).to_bytes(2, "little") for order in range(len(sequences))))
+    return ole_bytes(table)
+
+
+def msi_name(name):
+    """Il nome di uno stream come lo scrive il database: U+4840 e 6 bit per carattere."""
+    alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz._"
+    out = ["\u4840"]
+    chars = list(name)
+    for first, second in zip(chars[::2], chars[1::2] + [None]):
+        value = alphabet.index(first)
+        if second is None:
+            out.append(chr(0x4800 + value))
+        else:
+            out.append(chr(0x3800 + value + (alphabet.index(second) << 6)))
+    return "".join(out)
+
+
+def ole_bytes(streams):
+    """Il contenitore OLE minimo: intestazione da 512, poi settori da 512, directory e ministream."""
+    order = ["_StringPool", "_StringData"] + [name for name in ("Property", "CustomAction", "InstallExecuteSequence") if name in streams]
+    mini, minifat, starts, blobs = b"", [], {}, {}
+    for name in order:
+        blobs[name] = streams[name]
+        starts[name] = 0xFFFFFFFE if not streams[name] else len(mini) // 64
+        for piece in range(0, len(streams[name]), 64):
+            minifat.append(len(mini) // 64 + 1 if piece + 64 < len(streams[name]) else 0xFFFFFFFE)
+            mini += streams[name][piece:piece + 64].ljust(64, b"\0")
+    while len(minifat) % 128:
+        minifat.append(0xFFFFFFFF)
+    container = mini.ljust((len(mini) + 511) // 512 * 512, b"\0")
+
+    def directory(name, kind, start, size):
+        raw = name.encode("utf-16-le") + b"\0\0"
+        entry = raw.ljust(64, b"\0") + struct.pack("<H", len(raw)) + bytes((kind, 1))
+        return entry + struct.pack("<III", 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF) + b"\0" * 16 + struct.pack("<I", 0) + b"\0" * 16 + struct.pack(
+            "<III", start, size, 0)
+
+    entries = [directory("Root Entry", 5, 4, len(mini))]
+    entries += [directory(msi_name(name) if name in order else name, 2, starts[name], len(blobs[name])) for name in order]
+    entries += [directory("", 0, 0xFFFFFFFE, 0)] * (4 - len(entries) % 4 or 4)
+    directory_sectors = b"".join(entries).ljust(1024, b"\0")
+    first_data = 4 + len(container) // 512
+    fat = [0xFFFFFFFD, 2, 0xFFFFFFFE, 0xFFFFFFFE] + list(range(5, first_data)) + [0xFFFFFFFE]
+    fat += [0xFFFFFFFF] * (128 - len(fat))
+    header = (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\0" * 16 + struct.pack("<HHHHH", 62, 3, 0xFFFE, 9, 6) + b"\0" * 6
+              + struct.pack("<IIIIIIIII", 2, 1, 1, 0, 4096, 3, 1, 0xFFFFFFFE, 0)
+              + struct.pack("<109I", 0, *([0xFFFFFFFF] * 108)))
+    return header + struct.pack("<128I", *fat) + directory_sectors + struct.pack("<128I", *minifat) + container
+
+
+class Msi(unittest.TestCase):
+    """La lettura statica delle proprietà di un MSI: il tasto solo per utente."""
+
+    def test_per_utente_senza_allusers_ne_azioni_da_amministratore(self):
+        per_user, why = tool.msi_scope(msi_bytes(properties=[("ProductCode", "X")]))
+        self.assertEqual((per_user, why), (True, ""))
+
+    def test_allusers_uguale_1_e_per_macchina(self):
+        per_user, why = tool.msi_scope(msi_bytes(properties=[("ProductCode", "X"), ("ALLUSERS", "1")]))
+        self.assertFalse(per_user)
+        self.assertIn("ALLUSERS", why)
+
+    def test_allusers_diverso_da_1_resta_per_utente(self):
+        self.assertTrue(tool.msi_scope(msi_bytes(properties=[("ALLUSERS", "2")]))[0])
+
+    def test_azione_senza_impersonation_schedulata_e_per_macchina(self):
+        data = msi_bytes(customs=[("ElevatedCA", 3073, "Binary", "")], sequences=["ElevatedCA"])
+        per_user, why = tool.msi_scope(data)
+        self.assertFalse(per_user)
+        self.assertIn("amministratore", why)
+
+    def test_azione_non_schedulata_non_conta(self):
+        data = msi_bytes(customs=[("ElevatedCA", 3073, "Binary", "")], sequences=["OtherCA"])
+        self.assertTrue(tool.msi_scope(data)[0])
+
+    def test_tipo_51_legge_la_proprieta_in_source(self):
+        data = msi_bytes(customs=[("SetAllUsers", 51, "ALLUSERS", "1")], sequences=["SetAllUsers"])
+        per_user, why = tool.msi_scope(data)
+        self.assertFalse(per_user)
+        self.assertIn("ALLUSERS", why)
+
+    def test_azione_chiamata_allusers_con_source_diversa_resta_per_utente(self):
+        data = msi_bytes(customs=[("ALLUSERS", 51, "OTHER", "1")], sequences=["ALLUSERS"])
+        self.assertTrue(tool.msi_scope(data)[0])
+
+    def test_solo_il_tipo_51_imposta_proprieta(self):
+        data = msi_bytes(customs=[("SetAllUsers", 1, "ALLUSERS", "1")], sequences=["SetAllUsers"])
+        self.assertTrue(tool.msi_scope(data)[0])
+
+    def test_pool_largo_legge_uguale(self):
+        clean = msi_bytes(properties=[("ProductCode", "X")], wide=True)
+        self.assertTrue(tool.msi_scope(clean)[0])
+        pinned = msi_bytes(properties=[("ALLUSERS", "1")], customs=[("ElevatedCA", 3073, "Binary", "")],
+                           sequences=["ElevatedCA"], wide=True)
+        per_user, _ = tool.msi_scope(pinned)
+        self.assertFalse(per_user)
+
+    def test_senza_tabelle_extra_niente_e_schedulato(self):
+        data = msi_bytes(properties=[("ProductCode", "X")], customs=[("ElevatedCA", 3073, "Binary", "")],
+                         sequences=["ElevatedCA"], omit=("CustomAction", "InstallExecuteSequence"))
+        self.assertTrue(tool.msi_scope(data)[0])
+
+    def test_file_non_msi_o_troncato_non_e_mai_per_utente(self):
+        for data in (b"non un contenitore", msi_bytes(properties=[("ProductCode", "X")])[:100]):
+            per_user, why = tool.msi_scope(data)
+            self.assertFalse(per_user)
+            self.assertIn("illeggibili", why)
+
+    def test_fat_grande_a_settori_piccoli_resta_leggibile(self):
+        base = msi_bytes(properties=[("ProductCode", "X")])
+        head, body = bytearray(base[:512]), base[512:]
+        total = len(body) // 512
+        extra, free, end = 1024, 0xFFFFFFFF, 0xFFFFFFFE
+        fats = list(range(total, total + extra))
+        chain = [fats[108 + order:108 + order + 127] for order in range(0, len(fats) - 108, 127)]
+        first_chain = total + extra
+        struct.pack_into("<I", head, 44, 1 + extra)
+        struct.pack_into("<I", head, 68, first_chain)
+        struct.pack_into(f"<109I", head, 76, 0, *fats[:108])
+        out = bytes(head) + body + b"\xff" * 512 * extra
+        for position, numbers in enumerate(chain):
+            link = first_chain + position + 1 if position + 1 < len(chain) else end
+            out += struct.pack(f"<128I", *(numbers + [free] * (127 - len(numbers)) + [link]))
+        self.assertEqual(len(out) // 512 - 1 - total, extra + len(chain))
+        per_user, why = tool.msi_scope(out)
+        self.assertEqual((per_user, why), (True, ""), "navidrome ha 2036 settori FAT da 512 byte")
 
 
 class Lettura(unittest.TestCase):
@@ -474,15 +685,16 @@ class Valida(unittest.TestCase):
         self.refused(self.entry(), "spento", system="macos", arch="x64")
         self.refused(self.entry(), "spento", system="windows", arch="arm64")
         self.refused(self.entry(kind="Dmg"), "non provato", system="windows", arch="x64")
-        self.refused(self.entry(kind="Msi"), "non provato", system="windows", arch="x64")
+        self.refused(self.entry(kind="Msi"), "spento", system="windows", arch="arm64")
+        self.accepted(self.entry(kind="Msi"), system="windows", arch="x64")
         self.refused(self.entry(kind="Deb"), "non provato")
         self.refused(self.entry(sha256="A" * 64), "hash")
         self.refused(self.entry(sha256="corto"), "hash")
         self.refused(self.entry(date="domani"), "data")
         self.refused(self.entry(tag="../x"), "tag")
         self.refused(self.entry(tag=".nascosto"), "tag")
-        self.refused(self.entry(asset="CON"), "asset") if False else self.accepted(self.entry(asset="CON"))
-        self.refused(self.entry(asset="con nome spazi"), "asset")
+        self.refused(self.entry(asset="CON"), "asset")
+        self.accepted(self.entry(asset="con nome spazi"))
         self.refused(self.entry(source="download"), "fonte")
         self.refused(self.entry(sample=not tool.in_sample("alpha")), "campione")
         self.refused(self.entry(version="1.2.3"), "chiavi")

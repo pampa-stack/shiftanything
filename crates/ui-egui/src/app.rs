@@ -888,6 +888,10 @@ impl LauncherUi {
             Err(e) if e == INSTALL_CANCELLED => self.toast(tl!("Install cancelled"), false),
             // Windows didn't get permission: said plainly, so nobody thinks the change went in (#66).
             Err(e) if e == PERMISSION_DECLINED => self.toast(tl!("Cancelled: Windows didn't get permission. Nothing was changed."), true),
+            Err(e) if e.ends_with(" is running. Quit it, then try again.") => {
+                let name = e.trim_end_matches(" is running. Quit it, then try again.");
+                self.toast(crate::i18n::fmt(tl!("{name} is running. Quit it, then try again."), &[("name", name)]), true);
+            }
             // The Replace dialog, or the question about going back, says it all.
             Err(_) if matches!(&self.dialog, Some(Dialog::Replace { app: a, .. } | Dialog::GoBackFallback { app: a, .. }) if *a == app) => {}
             Err(e) => self.toast(e, true),

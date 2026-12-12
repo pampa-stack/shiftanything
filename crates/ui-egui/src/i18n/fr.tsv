@@ -745,3 +745,5 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Le lanceur n'a pas pu enregistrer ce qui reste ({e}).
 	Start without a window	Démarrer sans fenêtre
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Fonctionne sans fenêtre, uniquement sur cet ordinateur ({address}), et s'arrête quand vous fermez le lanceur.
+
+	{name} is running. Quit it, then try again.	{name} est en cours d'exécution. Quittez-le, puis réessayez.

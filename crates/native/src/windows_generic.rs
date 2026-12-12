@@ -2008,10 +2008,10 @@ impl System for RealSystem {
     }
 
     fn run_elevated(&self, program: &Path, args: &[String]) -> Result<i32, String> {
-        // Like [`System::run`], but without `RunAsInvoker`: a setup that asks for administrator rights shows
-        // Windows' own permission prompt. Declining it stops the start with 1223.
-        let mut command = crate::process::command(program);
-        crate::setup_exe::prepare_command_promptable(&mut command, args);
+        // Like [`System::run`], but through PowerShell's `Start-Process -Verb RunAs`: only
+        // `ShellExecute` with `runas` opens Windows' permission prompt, and declining it
+        // cancels the start with 1223.
+        let command = crate::setup_exe::elevated_command(program, args);
         let mut job = RealJob::start(command).map_err(crate::setup_exe::start_error)?;
         wait_for_job(&mut job, &program.to_string_lossy(), crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)
     }

@@ -495,7 +495,7 @@ pub fn pick_asset_with<'a>(
     kinds: &[PackageKind],
     auto: &crate::auto_check::AutoChecked,
 ) -> Option<(&'a Asset, PackageKind)> {
-    pick_asset_inner(release, stems, platform, kinds, false, auto)
+    pick_asset_inner(release, stems, platform, kinds, false, true, auto)
 }
 
 /// [`pick_asset`] for a copy that is already installed (#204): for one of the 15 official
@@ -524,18 +524,17 @@ pub fn pick_asset_for_update_from<'a>(
     installed: Option<&crate::version::Version>,
 ) -> Option<(&'a Asset, PackageKind)> {
     let auto = crate::auto_check::active();
-    // A copy that already reports a current third-party file's own version is current:
-    // with a manifest or cask behind the release, the same file must not come
-    // back as an update until the manifest or cask catches up.
-    if let Some(installed) = installed
-        && let Some(entry) = crate::auto_check::entry_of(&auto, stems, platform)
-        && !entry.expired
-        && entry.tag == release.tag
-        && crate::auto_check::file_version_is_current(entry, release.version.as_ref(), installed)
-    {
-        return None;
-    }
-    pick_asset_inner(release, stems, platform, kinds, official_craft_suite(stems), &auto)
+    // A copy that already reports a current third-party file's own version is current for
+    // the channel's file: with a manifest or cask behind the release, that same file must
+    // not come back as an update until the manifest or cask catches up. The author's own
+    // file for this tag still counts, so only the checked branch is skipped, not the
+    // whole search.
+    let channel_current = installed.is_some_and(|installed| {
+        crate::auto_check::entry_of(&auto, stems, platform).is_some_and(|entry| {
+            !entry.expired && entry.tag == release.tag && crate::auto_check::file_version_is_current(entry, release.version.as_ref(), installed)
+        })
+    });
+    pick_asset_inner(release, stems, platform, kinds, official_craft_suite(stems), !channel_current, &auto)
         .or_else(|| live_asset(release, stems, platform, kinds, &auto, installed))
 }
 
@@ -560,6 +559,7 @@ fn pick_asset_inner<'a>(
     platform: Platform,
     kinds: &[PackageKind],
     for_update: bool,
+    allow_channel: bool,
     auto: &crate::auto_check::AutoChecked,
 ) -> Option<(&'a Asset, PackageKind)> {
     // An app installed with the person's consent takes only its recipe's file, new or installed.
@@ -568,7 +568,9 @@ fn pick_asset_inner<'a>(
     }
     // An app that goes by an automatic check here takes only the very package the check passed on
     // (#208), whose name needs no rule of its own: the signed entry says which file it is.
-    if crate::auto_check::checked(auto, stems, platform) {
+    // Skipped when the installed copy already reports that file's version: the channel's own
+    // behind file must not come back, but the author's own file still counts.
+    if allow_channel && crate::auto_check::checked(auto, stems, platform) {
         return crate::auto_check::passed_asset(auto, stems, platform, release, kinds);
     }
     (for_update || recipe_platform_verified(stems, platform)).then(|| select_asset(release, stems, platform, kinds)).flatten()
@@ -2671,7 +2673,7 @@ mod tests {
         old.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()).for_each(|entry| entry.expired = true);
         for release in [&checked, &newer] {
             assert!(pick_asset_with(release, &["example"], linux, &[PackageKind::AppImage], &old).is_none());
-            assert!(pick_asset_inner(release, &["example"], linux, &[PackageKind::AppImage], true, &old).is_none(), "nor as an update");
+            assert!(pick_asset_inner(release, &["example"], linux, &[PackageKind::AppImage], true, true, &old).is_none(), "nor as an update");
         }
     }
 
@@ -2914,6 +2916,55 @@ mod tests {
                 assert!(pick(&release, &[PackageKind::PortableZip]).is_none(), "the installed package format must still match");
             }
         }
+        crate::auto_check::reset_for_test(AutoChecked::new());
+    }
+
+    #[test]
+    fn a_current_channel_file_does_not_hide_the_same_tag_official_package() {
+        use crate::auto_check::{AutoCheck, AutoChecked, Source};
+        use std::collections::BTreeMap;
+
+        // Codex #537: the channel said 1.14.0 while its file was still 1.13.1, and the
+        // author's release for that same tag now carries its own hashed package. The
+        // channel's behind file must not come back, but the author's own file counts.
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let app = crate::CraftApp::by_id("localsend").unwrap();
+        let repo = app.release_repository();
+        let name = "localsend-1.14.0-win-x64.exe";
+        let release = Release {
+            version: crate::version::parse("1.14.0"),
+            tag: "v1.14.0".into(),
+            assets: vec![Asset {
+                name: name.into(),
+                size: 10,
+                url: format!("https://github.com/{repo}/releases/download/v1.14.0/{name}"),
+                sha256: Some("b".repeat(64)),
+            }],
+            ..Release::default()
+        };
+        let entry = AutoCheck {
+            date: "2026-10-01".into(),
+            tag: "v1.14.0".into(),
+            asset: "localsend-1.14.0-win-x64.exe".into(),
+            kind: PackageKind::SetupExe,
+            sha256: "a".repeat(64),
+            size: 9,
+            source: Source::Winget,
+            url: Some(format!("https://github.com/{repo}/releases/download/v1.14.0/{name}")),
+            scope: None,
+            file_version: Some("1.13.1".into()),
+            sample: false,
+            mac: None,
+            rule: None,
+            archive: None,
+            expired: false,
+        };
+        let installed = crate::version::parse("1.13.1").unwrap();
+        let auto: AutoChecked = BTreeMap::from([("windows".into(), BTreeMap::from([("x64".into(), BTreeMap::from([("localsend".into(), entry)]))]))]);
+        crate::auto_check::reset_for_test(auto);
+        let pick = pick_asset_for_update_from(&release, &["localsend"], windows, &[PackageKind::SetupExe], Some(&installed))
+            .map(|(asset, _)| asset.name.clone());
+        assert_eq!(pick.as_deref(), Some(name), "the author's own file for the tag still counts");
         crate::auto_check::reset_for_test(AutoChecked::new());
     }
 

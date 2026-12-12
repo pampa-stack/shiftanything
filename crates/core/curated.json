@@ -63361,65 +63361,6 @@
     }
   },
   {
-    "id": "cate",
-    "name": "Cate",
-    "repo": "https://github.com/0-AI-UG/cate",
-    "author": "0-AI-UG",
-    "level": "avanz",
-    "category": "sviluppo",
-    "description": {
-      "it": "Organizza agenti di sviluppo in terminali e worktree separati su un'area di lavoro visuale.",
-      "en": "Organize coding agents into separate terminals and worktrees on a visual workspace."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/0-AI-UG/cate/blob/main/LICENSE",
-    "website": "https://github.com/0-AI-UG/cate",
-    "releases": "https://github.com/0-AI-UG/cate/releases",
-    "delivery": "desktop",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/0-AI-UG/cate"
-    },
-    "stars": {
-      "count": 2279,
-      "source": "https://github.com/0-AI-UG/cate/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v2.1.3",
-      "date": "2026-11-28",
-      "source": "https://github.com/0-AI-UG/cate/releases/tag/v2.1.3",
-      "packages": [
-        {
-          "platform": "linux",
-          "size_min": 406297642,
-          "size_max": 406297642
-        },
-        {
-          "platform": "macos",
-          "size_min": 447534240,
-          "size_max": 447534240
-        },
-        {
-          "platform": "windows",
-          "size_min": 364894005,
-          "size_max": 364894005
-        }
-      ]
-    },
-    "logo": "",
-    "screenshots": [],
-    "media_source": null
-  },
-  {
     "id": "agent-teams-ai",
     "name": "Agent Teams AI",
     "repo": "https://github.com/777genius/agent-teams-ai",
@@ -63436,7 +63377,13 @@
     "website": "https://github.com/777genius/agent-teams-ai",
     "releases": "https://github.com/777genius/agent-teams-ai/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/777genius/agent-teams-ai#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63495,7 +63442,13 @@
     "website": "https://github.com/alin23/Lunar",
     "releases": "https://github.com/alin23/Lunar/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/alin23/Lunar#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63544,7 +63497,13 @@
     "website": "https://github.com/andrewyng/openworker",
     "releases": "https://github.com/andrewyng/openworker/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/andrewyng/openworker#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63603,7 +63562,13 @@
     "website": "https://github.com/antonycourtney/tad",
     "releases": "https://github.com/antonycourtney/tad/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/antonycourtney/tad#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63657,7 +63622,13 @@
     "website": "https://github.com/AutoHotkey/AutoHotkey",
     "releases": "https://github.com/AutoHotkey/AutoHotkey/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/AutoHotkey/AutoHotkey#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63690,49 +63661,6 @@
     "media_source": null
   },
   {
-    "id": "plannotator",
-    "name": "Plannotator",
-    "repo": "https://github.com/backnotprop/plannotator",
-    "author": "backnotprop",
-    "level": "avanz",
-    "category": "sviluppo",
-    "description": {
-      "it": "Commenta in un'interfaccia web i piani e le modifiche prodotti da un agente di sviluppo.",
-      "en": "Annotate plans and changes from a coding agent in a browser interface."
-    },
-    "alternatives": [],
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/backnotprop/plannotator/blob/main/LICENSE-APACHE",
-    "website": "https://github.com/backnotprop/plannotator",
-    "releases": "https://github.com/backnotprop/plannotator/releases",
-    "delivery": "self-hosted",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/backnotprop/plannotator"
-    },
-    "stars": {
-      "count": 17265,
-      "source": "https://github.com/backnotprop/plannotator/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v0.29.29",
-      "date": "2026-12-11",
-      "source": "https://github.com/backnotprop/plannotator/releases/tag/v0.29.29",
-      "packages": []
-    },
-    "logo": "",
-    "screenshots": [],
-    "media_source": null
-  },
-  {
     "id": "bdash",
     "name": "Bdash",
     "repo": "https://github.com/bdash-app/bdash",
@@ -63749,7 +63677,15 @@
     "website": "https://github.com/bdash-app/bdash",
     "releases": "https://github.com/bdash-app/bdash/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/bdash-app/bdash#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63808,7 +63744,15 @@
     "website": "https://github.com/cameroncooke/AXe",
     "releases": "https://github.com/cameroncooke/AXe/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/cameroncooke/AXe#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63851,7 +63795,13 @@
     "website": "https://github.com/canonical/multipass",
     "releases": "https://github.com/canonical/multipass/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/canonical/multipass#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -63889,108 +63839,6 @@
     "media_source": null
   },
   {
-    "id": "chatbox",
-    "name": "Chatbox",
-    "repo": "https://github.com/chatboxai/chatbox",
-    "author": "chatboxai",
-    "level": "base",
-    "category": "agenti",
-    "description": {
-      "it": "Conversa con modelli linguistici e conserva le chat in un'interfaccia desktop.",
-      "en": "Chat with language models and keep conversations in a desktop interface."
-    },
-    "alternatives": [],
-    "license": "GPL-3.0",
-    "license_url": "https://github.com/chatboxai/chatbox/blob/main/LICENSE",
-    "website": "https://github.com/chatboxai/chatbox",
-    "releases": "https://github.com/chatboxai/chatbox/releases",
-    "delivery": "desktop",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/chatboxai/chatbox"
-    },
-    "stars": {
-      "count": 42727,
-      "source": "https://github.com/chatboxai/chatbox/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v1.25.0",
-      "date": "2026-12-11",
-      "source": "https://github.com/chatboxai/chatbox/releases/tag/v1.25.0",
-      "packages": []
-    },
-    "logo": "",
-    "screenshots": [],
-    "media_source": null
-  },
-  {
-    "id": "cherry-studio",
-    "name": "Cherry Studio",
-    "repo": "https://github.com/CherryHQ/cherry-studio",
-    "author": "CherryHQ",
-    "level": "avanz",
-    "category": "agenti",
-    "description": {
-      "it": "Riunisce conversazioni con modelli di più fornitori in un'app desktop.",
-      "en": "Keep conversations with models from multiple providers in one desktop app."
-    },
-    "alternatives": [],
-    "license": "AGPL-3.0",
-    "license_url": "https://github.com/CherryHQ/cherry-studio/blob/main/LICENSE",
-    "website": "https://github.com/CherryHQ/cherry-studio",
-    "releases": "https://github.com/CherryHQ/cherry-studio/releases",
-    "delivery": "desktop",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/CherryHQ/cherry-studio"
-    },
-    "stars": {
-      "count": 54370,
-      "source": "https://github.com/CherryHQ/cherry-studio/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v2.2.8",
-      "date": "2026-12-10",
-      "source": "https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.8",
-      "packages": [
-        {
-          "platform": "linux",
-          "size_min": 354930143,
-          "size_max": 354930143
-        },
-        {
-          "platform": "macos",
-          "size_min": 335587076,
-          "size_max": 335587076
-        },
-        {
-          "platform": "windows",
-          "size_min": 350293352,
-          "size_max": 350293352
-        }
-      ]
-    },
-    "logo": "",
-    "screenshots": [],
-    "media_source": null
-  },
-  {
     "id": "excalidrawz",
     "name": "ExcalidrawZ",
     "repo": "https://github.com/chocoford/ExcalidrawZ",
@@ -64007,7 +63855,15 @@
     "website": "https://github.com/chocoford/ExcalidrawZ",
     "releases": "https://github.com/chocoford/ExcalidrawZ/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/chocoford/ExcalidrawZ#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64056,7 +63912,15 @@
     "website": "https://github.com/codeforreal1/compressO",
     "releases": "https://github.com/codeforreal1/compressO/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/codeforreal1/compressO#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64099,65 +63963,6 @@
     "media_source": null
   },
   {
-    "id": "note-gen",
-    "name": "NoteGen",
-    "repo": "https://github.com/codexu/note-gen",
-    "author": "codexu",
-    "level": "base",
-    "category": "note",
-    "description": {
-      "it": "Organizza materiali e appunti e usa un modello linguistico per rielaborarli.",
-      "en": "Organize source material and notes, then use a language model to refine them."
-    },
-    "alternatives": [],
-    "license": "GPL-3.0",
-    "license_url": "https://github.com/codexu/note-gen/blob/dev/LICENSE",
-    "website": "https://github.com/codexu/note-gen",
-    "releases": "https://github.com/codexu/note-gen/releases",
-    "delivery": "desktop",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/codexu/note-gen"
-    },
-    "stars": {
-      "count": 13119,
-      "source": "https://github.com/codexu/note-gen/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "note-gen-v0.40.1",
-      "date": "2026-11-29",
-      "source": "https://github.com/codexu/note-gen/releases/tag/note-gen-v0.40.1",
-      "packages": [
-        {
-          "platform": "linux",
-          "size_min": 101714424,
-          "size_max": 101714424
-        },
-        {
-          "platform": "macos",
-          "size_min": 20495678,
-          "size_max": 20495678
-        },
-        {
-          "platform": "windows",
-          "size_min": 17764452,
-          "size_max": 17764452
-        }
-      ]
-    },
-    "logo": "",
-    "screenshots": [],
-    "media_source": null
-  },
-  {
     "id": "cookcli",
     "name": "CookCLI",
     "repo": "https://github.com/cooklang/CookCLI",
@@ -64174,7 +63979,15 @@
     "website": "https://github.com/cooklang/CookCLI",
     "releases": "https://github.com/cooklang/CookCLI/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/cooklang/CookCLI#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64217,7 +64030,13 @@
     "website": "https://github.com/CopilotKit/OpenBot",
     "releases": "https://github.com/CopilotKit/OpenBot/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/CopilotKit/OpenBot#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64260,7 +64079,15 @@
     "website": "https://github.com/didriksg/Crisp",
     "releases": "https://github.com/didriksg/Crisp/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/didriksg/Crisp#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64309,7 +64136,13 @@
     "website": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui",
     "releases": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64352,7 +64185,15 @@
     "website": "https://github.com/dnote/dnote",
     "releases": "https://github.com/dnote/dnote/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/dnote/dnote#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64395,7 +64236,13 @@
     "website": "https://github.com/dremin/RetroBar",
     "releases": "https://github.com/dremin/RetroBar/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/dremin/RetroBar#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64438,7 +64285,15 @@
     "website": "https://github.com/duongductrong/Snapzy",
     "releases": "https://github.com/duongductrong/Snapzy/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/duongductrong/Snapzy#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64487,7 +64342,13 @@
     "website": "https://github.com/electerm/electerm",
     "releases": "https://github.com/electerm/electerm/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/electerm/electerm#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64546,7 +64407,13 @@
     "website": "https://github.com/electron/electron",
     "releases": "https://github.com/electron/electron/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/electron/electron#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64589,7 +64456,13 @@
     "website": "https://github.com/Eugeny/tabby",
     "releases": "https://github.com/Eugeny/tabby/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Eugeny/tabby#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64648,7 +64521,13 @@
     "website": "https://github.com/evolus/pencil",
     "releases": "https://github.com/evolus/pencil/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/evolus/pencil#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64691,7 +64570,13 @@
     "website": "https://github.com/f/textream",
     "releases": "https://github.com/f/textream/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/f/textream#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64740,7 +64625,13 @@
     "website": "https://github.com/farag2/Sophia-Script-for-Windows",
     "releases": "https://github.com/farag2/Sophia-Script-for-Windows/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/farag2/Sophia-Script-for-Windows#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64767,65 +64658,6 @@
     "media_source": null
   },
   {
-    "id": "cc-switch",
-    "name": "CC Switch",
-    "repo": "https://github.com/farion1231/cc-switch",
-    "author": "farion1231",
-    "level": "avanz",
-    "category": "sviluppo",
-    "description": {
-      "it": "Gestisce profili e impostazioni per più strumenti di programmazione assistita.",
-      "en": "Manage profiles and settings across several AI coding tools."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/farion1231/cc-switch/blob/main/LICENSE",
-    "website": "https://github.com/farion1231/cc-switch",
-    "releases": "https://github.com/farion1231/cc-switch/releases",
-    "delivery": "desktop",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/farion1231/cc-switch"
-    },
-    "stars": {
-      "count": 160741,
-      "source": "https://github.com/farion1231/cc-switch/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v4.0.53",
-      "date": "2026-12-12",
-      "source": "https://github.com/farion1231/cc-switch/releases/tag/v4.0.53",
-      "packages": [
-        {
-          "platform": "linux",
-          "size_min": 101341688,
-          "size_max": 101341688
-        },
-        {
-          "platform": "macos",
-          "size_min": 46096611,
-          "size_max": 46096611
-        },
-        {
-          "platform": "windows",
-          "size_min": 22896640,
-          "size_max": 22896640
-        }
-      ]
-    },
-    "logo": "",
-    "screenshots": [],
-    "media_source": null
-  },
-  {
     "id": "jankyborders",
     "name": "JankyBorders",
     "repo": "https://github.com/FelixKratz/JankyBorders",
@@ -64842,7 +64674,13 @@
     "website": "https://github.com/FelixKratz/JankyBorders",
     "releases": "https://github.com/FelixKratz/JankyBorders/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/FelixKratz/JankyBorders#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64885,7 +64723,13 @@
     "website": "https://github.com/ferdium/ferdium-app",
     "releases": "https://github.com/ferdium/ferdium-app/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ferdium/ferdium-app#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -64928,49 +64772,6 @@
     "media_source": null
   },
   {
-    "id": "files",
-    "name": "Files",
-    "repo": "https://github.com/files-community/Files",
-    "author": "files-community",
-    "level": "base",
-    "category": "sistema",
-    "description": {
-      "it": "Gestisce file su Windows con schede, anteprime e viste affiancate.",
-      "en": "Manage files on Windows with tabs, previews and split views."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/files-community/Files/blob/main/LICENSE-MIT",
-    "website": "https://github.com/files-community/Files",
-    "releases": "https://github.com/files-community/Files/releases",
-    "delivery": "desktop",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/files-community/Files"
-    },
-    "stars": {
-      "count": 47213,
-      "source": "https://github.com/files-community/Files/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v4.4",
-      "date": "2026-12-06",
-      "source": "https://github.com/files-community/Files/releases/tag/v4.4",
-      "packages": []
-    },
-    "logo": "",
-    "screenshots": [],
-    "media_source": null
-  },
-  {
     "id": "mailspring",
     "name": "Mailspring",
     "repo": "https://github.com/Foundry376/Mailspring",
@@ -64987,7 +64788,13 @@
     "website": "https://github.com/Foundry376/Mailspring",
     "releases": "https://github.com/Foundry376/Mailspring/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Foundry376/Mailspring#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65041,7 +64848,15 @@
     "website": "https://github.com/frankea/Whisky",
     "releases": "https://github.com/frankea/Whisky/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/frankea/Whisky#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65090,7 +64905,15 @@
     "website": "https://github.com/fwdai/rowel",
     "releases": "https://github.com/fwdai/rowel/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/fwdai/rowel#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65149,7 +64972,15 @@
     "website": "https://github.com/gauthierpiarrette/highball",
     "releases": "https://github.com/gauthierpiarrette/highball/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/gauthierpiarrette/highball#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65198,7 +65029,13 @@
     "website": "https://github.com/glzr-io/glazewm",
     "releases": "https://github.com/glzr-io/glazewm/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/glzr-io/glazewm#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65252,7 +65089,13 @@
     "website": "https://github.com/helix-editor/helix",
     "releases": "https://github.com/helix-editor/helix/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/helix-editor/helix#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65295,7 +65138,13 @@
     "website": "https://github.com/Homebrew/brew",
     "releases": "https://github.com/Homebrew/brew/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Homebrew/brew#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65338,7 +65187,15 @@
     "website": "https://github.com/iterate-ch/cyberduck",
     "releases": "https://github.com/iterate-ch/cyberduck/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/iterate-ch/cyberduck#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65392,7 +65249,13 @@
     "website": "https://github.com/J-x-Z/cocoa-way",
     "releases": "https://github.com/J-x-Z/cocoa-way/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/J-x-Z/cocoa-way#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65441,7 +65304,13 @@
     "website": "https://github.com/jenius-apps/ambie",
     "releases": "https://github.com/jenius-apps/ambie/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/jenius-apps/ambie#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65484,7 +65353,13 @@
     "website": "https://github.com/JerryZLiu/Dayflow",
     "releases": "https://github.com/JerryZLiu/Dayflow/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/JerryZLiu/Dayflow#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65533,7 +65408,13 @@
     "website": "https://github.com/jesdga95/basalt",
     "releases": "https://github.com/jesdga95/basalt/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/jesdga95/basalt#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65576,7 +65457,13 @@
     "website": "https://github.com/jingyaogong/minimind",
     "releases": "https://github.com/jingyaogong/minimind/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/jingyaogong/minimind#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65619,7 +65506,15 @@
     "website": "https://github.com/jsattler/BetterCapture",
     "releases": "https://github.com/jsattler/BetterCapture/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/jsattler/BetterCapture#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65668,7 +65563,13 @@
     "website": "https://github.com/kennss/SiliconScope",
     "releases": "https://github.com/kennss/SiliconScope/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/kennss/SiliconScope#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65717,7 +65618,15 @@
     "website": "https://github.com/koala73/worldmonitor",
     "releases": "https://github.com/koala73/worldmonitor/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/koala73/worldmonitor#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65776,7 +65685,13 @@
     "website": "https://github.com/koodo-reader/koodo-reader",
     "releases": "https://github.com/koodo-reader/koodo-reader/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/koodo-reader/koodo-reader#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65819,55 +65734,6 @@
     "media_source": null
   },
   {
-    "id": "kitty",
-    "name": "kitty",
-    "repo": "https://github.com/kovidgoyal/kitty",
-    "author": "kovidgoyal",
-    "level": "avanz",
-    "category": "sviluppo",
-    "description": {
-      "it": "Esegue sessioni da terminale con finestre, schede e rendering accelerato.",
-      "en": "Run terminal sessions with windows, tabs and accelerated rendering."
-    },
-    "alternatives": [],
-    "license": "GPL-3.0",
-    "license_url": "https://github.com/kovidgoyal/kitty/blob/master/LICENSE",
-    "website": "https://github.com/kovidgoyal/kitty",
-    "releases": "https://github.com/kovidgoyal/kitty/releases",
-    "delivery": "desktop",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/kovidgoyal/kitty"
-    },
-    "stars": {
-      "count": 36137,
-      "source": "https://github.com/kovidgoyal/kitty/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v0.51.1",
-      "date": "2026-11-23",
-      "source": "https://github.com/kovidgoyal/kitty/releases/tag/v0.51.1",
-      "packages": [
-        {
-          "platform": "macos",
-          "size_min": 80945095,
-          "size_max": 80945095
-        }
-      ]
-    },
-    "logo": "",
-    "screenshots": [],
-    "media_source": null
-  },
-  {
     "id": "macusb",
     "name": "MacUSB",
     "repo": "https://github.com/Kruszoneq/macUSB",
@@ -65884,7 +65750,13 @@
     "website": "https://github.com/Kruszoneq/macUSB",
     "releases": "https://github.com/Kruszoneq/macUSB/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Kruszoneq/macUSB#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65933,7 +65805,13 @@
     "website": "https://github.com/kushalpandya/Petrichor",
     "releases": "https://github.com/kushalpandya/Petrichor/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/kushalpandya/Petrichor#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -65982,7 +65860,13 @@
     "website": "https://github.com/kyleduo/TinyPNG4Mac",
     "releases": "https://github.com/kyleduo/TinyPNG4Mac/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/kyleduo/TinyPNG4Mac#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66025,7 +65909,15 @@
     "website": "https://github.com/l0ng-ai/tty7",
     "releases": "https://github.com/l0ng-ai/tty7/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/l0ng-ai/tty7#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66084,7 +65976,13 @@
     "website": "https://github.com/LadybirdBrowser/ladybird",
     "releases": "https://github.com/LadybirdBrowser/ladybird/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/LadybirdBrowser/ladybird#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66127,7 +66025,13 @@
     "website": "https://github.com/lihaoyun6/AirBattery",
     "releases": "https://github.com/lihaoyun6/AirBattery/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lihaoyun6/AirBattery#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66176,7 +66080,13 @@
     "website": "https://github.com/lihaoyun6/Topit",
     "releases": "https://github.com/lihaoyun6/Topit/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lihaoyun6/Topit#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66219,7 +66129,13 @@
     "website": "https://github.com/lima-vm/lima",
     "releases": "https://github.com/lima-vm/lima/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lima-vm/lima#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66262,7 +66178,15 @@
     "website": "https://github.com/magnitudedev/magnitude",
     "releases": "https://github.com/magnitudedev/magnitude/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/magnitudedev/magnitude#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66305,7 +66229,13 @@
     "website": "https://github.com/marktext/marktext",
     "releases": "https://github.com/marktext/marktext/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/marktext/marktext#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66364,7 +66294,13 @@
     "website": "https://github.com/martpie/museeks",
     "releases": "https://github.com/martpie/museeks/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/martpie/museeks#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66423,7 +66359,15 @@
     "website": "https://github.com/massCodeIO/massCode",
     "releases": "https://github.com/massCodeIO/massCode/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/massCodeIO/massCode#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66482,7 +66426,15 @@
     "website": "https://github.com/mastodon/mastodon",
     "releases": "https://github.com/mastodon/mastodon/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/mastodon/mastodon#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "oauth"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66525,7 +66477,13 @@
     "website": "https://github.com/milanvarady/Applite",
     "releases": "https://github.com/milanvarady/Applite/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/milanvarady/Applite#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66574,7 +66532,13 @@
     "website": "https://github.com/misskey-dev/misskey",
     "releases": "https://github.com/misskey-dev/misskey/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/misskey-dev/misskey#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66617,7 +66581,15 @@
     "website": "https://github.com/mockoon/mockoon",
     "releases": "https://github.com/mockoon/mockoon/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/mockoon/mockoon#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66676,7 +66648,13 @@
     "website": "https://github.com/Molunerfinn/PicGo",
     "releases": "https://github.com/Molunerfinn/PicGo/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Molunerfinn/PicGo#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66735,7 +66713,13 @@
     "website": "https://github.com/mountain-loop/yaak",
     "releases": "https://github.com/mountain-loop/yaak/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/mountain-loop/yaak#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66794,7 +66778,15 @@
     "website": "https://github.com/muxy-app/muxy",
     "releases": "https://github.com/muxy-app/muxy/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/muxy-app/muxy#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66853,7 +66845,13 @@
     "website": "https://github.com/netdcy/FlowVision",
     "releases": "https://github.com/netdcy/FlowVision/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/netdcy/FlowVision#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66896,7 +66894,13 @@
     "website": "https://github.com/newmarcel/KeepingYouAwake",
     "releases": "https://github.com/newmarcel/KeepingYouAwake/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/newmarcel/KeepingYouAwake#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66939,7 +66943,13 @@
     "website": "https://github.com/Niko1221/Strata",
     "releases": "https://github.com/Niko1221/Strata/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Niko1221/Strata#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -66982,7 +66992,13 @@
     "website": "https://github.com/niri-wm/niri",
     "releases": "https://github.com/niri-wm/niri/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/niri-wm/niri#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67025,7 +67041,13 @@
     "website": "https://github.com/ntfstool/ntfstool",
     "releases": "https://github.com/ntfstool/ntfstool/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ntfstool/ntfstool#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67052,49 +67074,6 @@
     "media_source": null
   },
   {
-    "id": "superpowers",
-    "name": "Superpowers",
-    "repo": "https://github.com/obra/superpowers",
-    "author": "obra",
-    "level": "avanz",
-    "category": "sviluppo",
-    "description": {
-      "it": "Aggiunge procedure di pianificazione e revisione ai flussi degli agenti di sviluppo.",
-      "en": "Add planning and review procedures to coding agent workflows."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
-    "website": "https://github.com/obra/superpowers",
-    "releases": "https://github.com/obra/superpowers/releases",
-    "delivery": "self-hosted",
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://github.com/obra/superpowers"
-    },
-    "stars": {
-      "count": 336862,
-      "source": "https://github.com/obra/superpowers/stargazers",
-      "date": "2026-12-13"
-    },
-    "release": {
-      "version": "v7.1.0",
-      "date": "2026-12-12",
-      "source": "https://github.com/obra/superpowers/releases/tag/v7.1.0",
-      "packages": []
-    },
-    "logo": "",
-    "screenshots": [],
-    "media_source": null
-  },
-  {
     "id": "switchhosts",
     "name": "SwitchHosts",
     "repo": "https://github.com/oldj/SwitchHosts",
@@ -67111,7 +67090,13 @@
     "website": "https://github.com/oldj/SwitchHosts",
     "releases": "https://github.com/oldj/SwitchHosts/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/oldj/SwitchHosts#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67170,7 +67155,13 @@
     "website": "https://github.com/omlahore/RemoveMacAI",
     "releases": "https://github.com/omlahore/RemoveMacAI/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/omlahore/RemoveMacAI#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67213,7 +67204,13 @@
     "website": "https://github.com/productdevbook/port-killer",
     "releases": "https://github.com/productdevbook/port-killer/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/productdevbook/port-killer#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67272,7 +67269,15 @@
     "website": "https://github.com/qishibo/AnotherRedisDesktopManager",
     "releases": "https://github.com/qishibo/AnotherRedisDesktopManager/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/qishibo/AnotherRedisDesktopManager#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67331,7 +67336,13 @@
     "website": "https://github.com/ramensoftware/windhawk",
     "releases": "https://github.com/ramensoftware/windhawk/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ramensoftware/windhawk#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67380,7 +67391,13 @@
     "website": "https://github.com/RamonUnch/AltSnap",
     "releases": "https://github.com/RamonUnch/AltSnap/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/RamonUnch/AltSnap#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67423,7 +67440,15 @@
     "website": "https://github.com/rancher-sandbox/rancher-desktop",
     "releases": "https://github.com/rancher-sandbox/rancher-desktop/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/rancher-sandbox/rancher-desktop#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67482,7 +67507,13 @@
     "website": "https://github.com/readest/readest",
     "releases": "https://github.com/readest/readest/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/readest/readest#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67541,7 +67572,13 @@
     "website": "https://github.com/realskyrin/capcap",
     "releases": "https://github.com/realskyrin/capcap/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/realskyrin/capcap#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67590,7 +67627,13 @@
     "website": "https://github.com/relagit/relagit",
     "releases": "https://github.com/relagit/relagit/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/relagit/relagit#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67649,7 +67692,13 @@
     "website": "https://github.com/ronitsingh10/FineTune",
     "releases": "https://github.com/ronitsingh10/FineTune/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ronitsingh10/FineTune#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67698,7 +67747,13 @@
     "website": "https://github.com/RPCS3/rpcs3",
     "releases": "https://github.com/RPCS3/rpcs3/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/RPCS3/rpcs3#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67741,7 +67796,13 @@
     "website": "https://github.com/RSSNext/Folo",
     "releases": "https://github.com/RSSNext/Folo/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/RSSNext/Folo#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67800,7 +67861,15 @@
     "website": "https://github.com/sbarex/QLMarkdown",
     "releases": "https://github.com/sbarex/QLMarkdown/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/sbarex/QLMarkdown#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67843,7 +67912,15 @@
     "website": "https://github.com/sbarex/SourceCodeSyntaxHighlight",
     "releases": "https://github.com/sbarex/SourceCodeSyntaxHighlight/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/sbarex/SourceCodeSyntaxHighlight#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67886,7 +67963,13 @@
     "website": "https://github.com/sindresorhus/caprine",
     "releases": "https://github.com/sindresorhus/caprine/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/sindresorhus/caprine#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67945,7 +68028,13 @@
     "website": "https://github.com/sozercan/kaset",
     "releases": "https://github.com/sozercan/kaset/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/sozercan/kaset#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -67994,7 +68083,13 @@
     "website": "https://github.com/standardnotes/app",
     "releases": "https://github.com/standardnotes/app/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/standardnotes/app#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68053,7 +68148,15 @@
     "website": "https://github.com/steipete/CodexBar",
     "releases": "https://github.com/steipete/CodexBar/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/steipete/CodexBar#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68107,7 +68210,13 @@
     "website": "https://github.com/swaywm/sway",
     "releases": "https://github.com/swaywm/sway/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/swaywm/sway#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68150,7 +68259,13 @@
     "website": "https://github.com/szTheory/exifcleaner",
     "releases": "https://github.com/szTheory/exifcleaner/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/szTheory/exifcleaner#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68209,7 +68324,13 @@
     "website": "https://github.com/Tatsu-syo/noMeiryoUI",
     "releases": "https://github.com/Tatsu-syo/noMeiryoUI/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Tatsu-syo/noMeiryoUI#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68252,7 +68373,15 @@
     "website": "https://github.com/tauri-apps/create-tauri-app",
     "releases": "https://github.com/tauri-apps/create-tauri-app/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/tauri-apps/create-tauri-app#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68295,7 +68424,15 @@
     "website": "https://github.com/thesysdev/openui",
     "releases": "https://github.com/thesysdev/openui/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/thesysdev/openui#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68338,7 +68475,13 @@
     "website": "https://github.com/tianma-if/edgeever",
     "releases": "https://github.com/tianma-if/edgeever/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/tianma-if/edgeever#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68381,7 +68524,13 @@
     "website": "https://github.com/toinane/colorpicker",
     "releases": "https://github.com/toinane/colorpicker/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/toinane/colorpicker#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68440,7 +68589,13 @@
     "website": "https://github.com/traycerai/traycer",
     "releases": "https://github.com/traycerai/traycer/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/traycerai/traycer#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68499,7 +68654,13 @@
     "website": "https://github.com/tutao/tutanota",
     "releases": "https://github.com/tutao/tutanota/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/tutao/tutanota#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68558,7 +68719,15 @@
     "website": "https://github.com/tw93/MiaoYan",
     "releases": "https://github.com/tw93/MiaoYan/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/tw93/MiaoYan#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68607,7 +68776,13 @@
     "website": "https://github.com/valinet/ExplorerPatcher",
     "releases": "https://github.com/valinet/ExplorerPatcher/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/valinet/ExplorerPatcher#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68650,7 +68825,15 @@
     "website": "https://github.com/varietywalls/variety",
     "releases": "https://github.com/varietywalls/variety/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/varietywalls/variety#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68693,7 +68876,13 @@
     "website": "https://github.com/ViennaRSS/vienna-rss",
     "releases": "https://github.com/ViennaRSS/vienna-rss/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ViennaRSS/vienna-rss#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68742,7 +68931,13 @@
     "website": "https://github.com/vladimiry/ElectronMail",
     "releases": "https://github.com/vladimiry/ElectronMail/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/vladimiry/ElectronMail#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68801,7 +68996,13 @@
     "website": "https://github.com/vnotex/vnote",
     "releases": "https://github.com/vnotex/vnote/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/vnotex/vnote#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68860,7 +69061,15 @@
     "website": "https://github.com/wavetermdev/waveterm",
     "releases": "https://github.com/wavetermdev/waveterm/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/wavetermdev/waveterm#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68919,7 +69128,13 @@
     "website": "https://github.com/WerWolv/ImHex",
     "releases": "https://github.com/WerWolv/ImHex/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/WerWolv/ImHex#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -68978,7 +69193,13 @@
     "website": "https://github.com/wflixu/RClick",
     "releases": "https://github.com/wflixu/RClick/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/wflixu/RClick#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69027,7 +69248,13 @@
     "website": "https://github.com/Wox-launcher/Wox",
     "releases": "https://github.com/Wox-launcher/Wox/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Wox-launcher/Wox#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69086,7 +69313,13 @@
     "website": "https://github.com/xbmc/xbmc",
     "releases": "https://github.com/xbmc/xbmc/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/xbmc/xbmc#readme",
+        "verified_at": "2026-12-12"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69129,7 +69362,15 @@
     "website": "https://github.com/xpf0000/FlyEnv",
     "releases": "https://github.com/xpf0000/FlyEnv/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/xpf0000/FlyEnv#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69188,7 +69429,15 @@
     "website": "https://github.com/xykong/flux-markdown",
     "releases": "https://github.com/xykong/flux-markdown/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/xykong/flux-markdown#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69237,7 +69486,15 @@
     "website": "https://github.com/yt-dlp/yt-dlp",
     "releases": "https://github.com/yt-dlp/yt-dlp/releases",
     "delivery": "self-hosted",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/yt-dlp/yt-dlp#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -69280,7 +69537,15 @@
     "website": "https://github.com/Zfinix/eleven",
     "releases": "https://github.com/Zfinix/eleven/releases",
     "delivery": "desktop",
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/Zfinix/eleven#readme",
+        "verified_at": "2026-12-12",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],

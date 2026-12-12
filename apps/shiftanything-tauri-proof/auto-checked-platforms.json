@@ -41,36 +41,6 @@
         "source": "digest",
         "tag": "v2.61.0"
       },
-      "cate": {
-        "asset": "Cate-2.1.3.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "30662b3db43832c855646ce1aa171a73fc50991566b1ae936f03633b9990565d",
-        "size": 406297642,
-        "source": "digest",
-        "tag": "v2.1.3"
-      },
-      "cc-switch": {
-        "asset": "CC-Switch-v4.0.53-Linux-x86_64.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "e4361a5c0525dc88b1efb2a3ab474f9de3549726288171fdb3f6608b36c26f33",
-        "size": 101341688,
-        "source": "digest",
-        "tag": "v4.0.53"
-      },
-      "cherry-studio": {
-        "asset": "Cherry-Studio-2.2.8-linux-x64.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "d7763a11cf545be8246c747a5990416b233bde05679002c2e308621adcd4356a",
-        "size": 354930143,
-        "source": "digest",
-        "tag": "v2.2.8"
-      },
       "colorpicker": {
         "asset": "Colorpicker-2.3.0.AppImage",
         "date": "2026-12-13",
@@ -329,16 +299,6 @@
         "size": 648503735,
         "source": "digest",
         "tag": "v0.85.2"
-      },
-      "note-gen": {
-        "asset": "NoteGen_0.40.1_amd64.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "8e43990fcfd7be8b2705e57aca169968a15eeaeca3137d999a50b9e83ceb4588",
-        "size": 101714424,
-        "source": "digest",
-        "tag": "note-gen-v0.40.1"
       },
       "open-brush": {
         "archive": {
@@ -1855,16 +1815,6 @@
         "source": "digest",
         "tag": "v4.37.0"
       },
-      "cate": {
-        "asset": "Cate-Setup-2.1.3.exe",
-        "date": "2026-12-13",
-        "kind": "SetupExe",
-        "sample": false,
-        "sha256": "17ac35f2d5e4caf1a866205fe343117e5a8b241c4cfa95631ad8f80964af23bb",
-        "size": 364894005,
-        "source": "digest",
-        "tag": "v2.1.3"
-      },
       "certimate": {
         "asset": "certimate_v0.4.39_windows_amd64.zip",
         "date": "2026-12-12",
@@ -1884,16 +1834,6 @@
         "size": 157438976,
         "source": "digest",
         "tag": "v0.26.1"
-      },
-      "cherry-studio": {
-        "asset": "Cherry-Studio-2.2.8-win-x64-setup.exe",
-        "date": "2026-12-13",
-        "kind": "SetupExe",
-        "sample": false,
-        "sha256": "cfcf4aa42be737c008c929c80da0ee272e42af1279d2b98dba71e3381b136303",
-        "size": 350293352,
-        "source": "digest",
-        "tag": "v2.2.8"
       },
       "cherrytree": {
         "asset": "cherrytree_1.7.4.0_win64_setup.exe",
@@ -2504,16 +2444,6 @@
         "size": 475510728,
         "source": "digest",
         "tag": "v0.85.2"
-      },
-      "note-gen": {
-        "asset": "NoteGen_0.40.1_x64-setup.exe",
-        "date": "2026-12-13",
-        "kind": "SetupExe",
-        "sample": false,
-        "sha256": "22b61bbce134a38e3d2f62233006b5c872beea1e1d12a2f8dba7ccd022e95d30",
-        "size": 17764452,
-        "source": "digest",
-        "tag": "note-gen-v0.40.1"
       },
       "notepadnext": {
         "asset": "NotepadNext-v0.15-Installer.exe",

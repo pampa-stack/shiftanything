@@ -29,6 +29,7 @@ import standard_installabile as standard
 
 ROOT = Path(__file__).resolve().parents[1]
 CARDS = ROOT / "crates" / "core" / "curated.json"
+AI_CARDS = CARDS.with_name("ai.json")
 USCITA = ROOT / "docs" / "proposte" / "app-nuove"
 USER_AGENT = "ShiftAnything-app-nuove/1.0 (+https://github.com/pampa-stack/shiftanything)"
 MAX_PAGINA = 6 * 1024 * 1024
@@ -258,6 +259,7 @@ def main(argv=None):
                     return 1 if esito["errore"] else 0
                 guardia.attiva(lambda: scritti)  # da qui, se il giro non finisce (errore, SIGTERM) i file del giorno si tolgono, anche dall'indice
             cards = json.loads(CARDS.read_text(encoding="utf-8"))
+            cards.extend(json.loads(AI_CARDS.read_text(encoding="utf-8"))["entries"])
             proposte, rapporto = esegui(cards, argomenti.cache, argomenti.max_repo, oggi, scarica_pagina=scarica)
             if rapporto["fonti_fallite"] and rapporto["fonti_fallite"] >= rapporto["fonti_totali"]:
                 # Nessuna fonte ha risposto (rete giù, GitHub irraggiungibile): non è «nessuna novità», è un giro non fatto. Systemd lo ritenta.

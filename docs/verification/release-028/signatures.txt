@@ -6,4 +6,4 @@ PASS ShiftAnything-0.28.0-macos-arm64.app.tar.gz key=9BEADA6A1F5971CC version=0.
 PASS ShiftAnything-0.28.0-linux-amd64.deb key=9BEADA6A1F5971CC version=0.28.0
 PASS ShiftAnything-0.28.0-windows-x64-setup.exe key=9BEADA6A1F5971CC version=0.28.0
 PASS fixed download names match the versioned files
-PASS local updater assets ready for GitHub release v0.28.0 in /private/tmp/claude-501/-Users-pampa-Documents-shiftanything/2e07909c-571b-4b10-9858-6dc7e1560db6/scratchpad/rel028/out
+PASS local updater assets ready for GitHub release v0.28.0 in <cartella di uscita>

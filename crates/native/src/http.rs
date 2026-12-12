@@ -611,10 +611,13 @@ impl Http {
         }
     }
 
-    /// Where `url` redirects to, without following it.
+    /// Where `url` redirects to, without following it: `None` when the address
+    /// answers for the file itself instead of redirecting (a hop that stays
+    /// put still needs its host checked, then it is fetched as is).
     pub fn redirect_target(&self, url: &str) -> Result<Option<String>, String> {
         let resp = self.no_redirect.head(url).call().map_err(|e| format!("{UNREACHABLE} {} ({e})", host(url)))?;
         match resp.status().as_u16() {
+            200..=299 => Ok(None),
             300..=399 => Ok(resp.headers().get("location").and_then(|v| v.to_str().ok()).map(str::to_string)),
             404 => Ok(None),
             s => Err(format!("{} answered HTTP {s}", host(url))),
@@ -1300,6 +1303,30 @@ pub(crate) mod tests {
         assert!(request.starts_with("GET /nightly/photocraft/releases.json "));
         assert!(!request.to_ascii_lowercase().contains("authorization:"));
         assert!(!request.contains("test-only-not-a-real-token"));
+    }
+
+    #[test]
+    fn an_address_that_answers_for_the_file_itself_is_no_redirect() {
+        // A hop that stays put (HTTP 200, like a manifest's own download
+        // address) ends the walk instead of refusing it: the bytes are still
+        // checked against the entry's size and hash when fetched.
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", listener.local_addr().unwrap());
+        let (send, receive) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            stream.set_read_timeout(Some(Duration::from_secs(2))).unwrap();
+            for line in std::io::BufRead::lines(std::io::BufReader::new(&stream)) {
+                if line.unwrap().is_empty() {
+                    break;
+                }
+            }
+            send.send(()).unwrap();
+            stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 166422744\r\nConnection: close\r\n\r\n").unwrap();
+        });
+        let http = Http::new().unwrap();
+        assert_eq!(http.redirect_target(&format!("{base}/app-1.0.exe")), Ok(None));
+        receive.recv_timeout(Duration::from_secs(3)).unwrap();
     }
 
     // These synthetic HTTP responses and payloads are authored here, not copied from a feed.

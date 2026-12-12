@@ -278,12 +278,40 @@ pub(crate) fn prepare_command(command: &mut std::process::Command, args: &[Strin
     }
 }
 
+/// Single-quotes `text` for PowerShell: inside single quotes only `'` is special, doubled.
+#[cfg(any(target_os = "windows", test))]
+fn powershell_quoted(text: &str) -> String {
+    format!("'{}'", text.replace('\'', "''"))
+}
+
+/// The command that starts `program` asking Windows for administrator rights. `CreateProcess`
+/// never opens the permission prompt: a setup with a `requireAdministrator` manifest fails with
+/// 740 instead of asking, even without `RunAsInvoker`. Only `ShellExecute` with `runas` asks,
+/// and the launcher cannot call it directly (no `unsafe`, no new dependencies), so PowerShell
+/// starts the setup with `-Verb RunAs -Wait -PassThru`: declining the prompt cancels the start,
+/// which surfaces as 1223, like a declined start anywhere else. A pure command builder, so the
+/// exact command is checked on every system; only the run itself needs Windows.
+#[cfg(any(target_os = "windows", test))]
+pub(crate) fn elevated_command(program: &Path, args: &[String]) -> std::process::Command {
+    let exe = powershell_quoted(&program.to_string_lossy());
+    let list = args.iter().map(|arg| powershell_quoted(arg)).collect::<Vec<_>>().join(",");
+    let given = if list.is_empty() { "@()".into() } else { list };
+    let script = format!(
+        "try {{ exit (Start-Process -FilePath {exe} -ArgumentList {given} -Verb RunAs -Wait -PassThru -ErrorAction Stop).ExitCode }} catch {{ $code = $_.Exception.NativeErrorCode; if ($null -eq $code) {{ $code = 1 }}; exit $code }}"
+    );
+    let mut command = std::process::Command::new("powershell");
+    command.args(["-NoProfile", "-NonInteractive", "-Command", &script]);
+    command
+}
+
 /// The sentence for a program that could not be started. 740 is ERROR_ELEVATION_REQUIRED: the program insists on administrator
-/// rights, which the launcher does not give it.
+/// rights, which the launcher does not give it. 1223 is ERROR_CANCELLED: the system's own permission prompt was declined.
 #[cfg(windows)]
 pub(crate) fn start_error(error: std::io::Error) -> String {
+    use artcraft_launcher_core::protocol::PERMISSION_DECLINED;
     match error.raw_os_error() {
         Some(740) => "The installer needs administrator rights to run, which the launcher does not give it. It was not run.".to_string(),
+        Some(1223) => PERMISSION_DECLINED.into(),
         _ => format!("couldn't start the installer ({error})"),
     }
 }
@@ -351,6 +379,37 @@ mod tests {
 
     fn paths(dir: &Path) -> Paths {
         Paths::under(&dir.canonicalize().unwrap())
+    }
+
+    /// Codex #537: a machine-scope setup starts through PowerShell's `Start-Process
+    /// -Verb RunAs`, the only start that opens Windows' permission prompt (`CreateProcess`
+    /// never does). The script brings the setup's own exit code back and maps a declined
+    /// prompt to 1223, like a declined start anywhere else.
+    #[test]
+    fn an_elevated_start_asks_windows_through_powershell_runas() {
+        let command = elevated_command(Path::new(r"C:\Users\O'Brien\setup goo.exe"), &["/SILENT".into(), "a'b".into()]);
+        assert_eq!(command.get_program(), std::ffi::OsStr::new("powershell"));
+        let argv: Vec<_> = command.get_args().map(|arg| arg.to_string_lossy()).collect();
+        assert_eq!(&argv[..3], ["-NoProfile", "-NonInteractive", "-Command"]);
+        let script = &argv[3];
+        assert!(script.contains("'C:\\Users\\O''Brien\\setup goo.exe'"), "{script}");
+        assert!(script.contains("'/SILENT','a''b'"), "{script}");
+        // The cancellation surfaces as the process exit code through the native error
+        // (1223 when the prompt is declined); the callers map it to PERMISSION_DECLINED.
+        for marker in ["Start-Process", "-Verb RunAs", "-Wait", "-PassThru", ".ExitCode", "NativeErrorCode", "exit $code"] {
+            assert!(script.contains(marker), "{marker} missing in {script}");
+        }
+    }
+
+    /// Paths and arguments with quotes stay one argument each: PowerShell single quotes
+    /// escape only by doubling.
+    #[test]
+    fn powershell_quoting_doubles_single_quotes() {
+        assert_eq!(powershell_quoted("plain"), "'plain'");
+        assert_eq!(powershell_quoted("o'brien's"), "'o''brien''s'");
+        let command = elevated_command(Path::new("setup.exe"), &[]);
+        let argv: Vec<_> = command.get_args().map(|arg| arg.to_string_lossy()).collect();
+        assert!(argv[3].contains("-ArgumentList @()"), "{}", argv[3]);
     }
 
     #[test]

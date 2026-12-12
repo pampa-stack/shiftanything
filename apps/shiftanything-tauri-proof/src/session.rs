@@ -1368,6 +1368,8 @@ mod tests {
             size: 1,
             source: Source::Digest,
             url: None,
+            scope: None,
+            file_version: None,
             sample: false,
             mac: None,
             rule: None,

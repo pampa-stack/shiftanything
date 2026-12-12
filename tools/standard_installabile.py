@@ -61,7 +61,7 @@ NEUTRAL = frozenset(
     "app desktop gui qt gtk cef electron tauri studio community ce oss free open full lite standard setup installer install "
     "portable bin binary release stable official latest build signed notarized unsigned only version ver v for the "
     "mac macos macosx osx darwin apple silicon universal universal2 intel linux ubuntu debian fedora appimage glibc gnu musl "
-    "windows win win32 win64 msvc x86 x64 x8664 amd64 arm arm64 aarch64 64 32 bit bits dmg zip pkg exe msi deb rpm "
+    "windows win win32 win64 msvc x86 x64 x8664 amd64 arm arm64 aarch64 64 32 bit bits 64bits 32bits dmg zip pkg exe msi deb rpm "
     "monterey ventura sonoma sequoia tahoe catalina bigsur noble jammy focal bookworm trixie plucky "
     "vulkan cpu avx avx2 nsis msix pc package with java jre jdk fixed webview webview2 user system all applesilicon archlinux redhat text".split())
 # Short or vendor-prefixed names a publisher uses in its own file names, read in its release page.

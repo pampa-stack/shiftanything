@@ -63414,7 +63414,10 @@
           "size_max": 364894005
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "agent-teams-ai",
@@ -63470,7 +63473,10 @@
           "size_max": 392296243
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "lunar",
@@ -63516,7 +63522,10 @@
           "size_max": 16186116
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "openworker",
@@ -63572,7 +63581,10 @@
           "size_max": 77747177
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "tad",
@@ -63623,7 +63635,10 @@
           "size_max": 154107101
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "autohotkey",
@@ -63669,7 +63684,10 @@
           "size_max": 3739648
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "plannotator",
@@ -63709,7 +63727,10 @@
       "date": "2026-12-11",
       "source": "https://github.com/backnotprop/plannotator/releases/tag/v0.29.29",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "bdash",
@@ -63765,7 +63786,10 @@
           "size_max": 138680670
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "axe",
@@ -63805,7 +63829,10 @@
       "date": "2026-11-25",
       "source": "https://github.com/cameroncooke/AXe/releases/tag/v2.2.0",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "multipass",
@@ -63856,7 +63883,10 @@
           "size_max": 78786560
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "chatbox",
@@ -63896,7 +63926,10 @@
       "date": "2026-12-11",
       "source": "https://github.com/chatboxai/chatbox/releases/tag/v1.25.0",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "cherry-studio",
@@ -63952,7 +63985,10 @@
           "size_max": 350293352
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "excalidrawz",
@@ -63998,7 +64034,10 @@
           "size_max": 72995537
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "compresso",
@@ -64054,7 +64093,10 @@
           "size_max": 47931614
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "note-gen",
@@ -64110,7 +64152,10 @@
           "size_max": 17764452
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "cookcli",
@@ -64150,7 +64195,10 @@
       "date": "2026-12-01",
       "source": "https://github.com/cooklang/cookcli/releases/tag/v0.42.0",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "openbot",
@@ -64190,7 +64238,10 @@
       "date": "2026-12-12",
       "source": "https://github.com/CopilotKit/OpenBot/releases/tag/v1.2.19",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "crisp",
@@ -64236,7 +64287,10 @@
           "size_max": 6122047
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "diffusionbee-stable-diffusion-ui",
@@ -64276,7 +64330,10 @@
       "date": "2024-08-14",
       "source": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui/releases/tag/2.5.3",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "dnote",
@@ -64316,7 +64373,10 @@
       "date": "2026-11-29",
       "source": "https://github.com/dnote/dnote/releases/tag/cli-v0.19.0",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "retrobar",
@@ -64356,7 +64416,10 @@
       "date": "2026-08-02",
       "source": "https://github.com/dremin/RetroBar/releases/tag/v1.22.122",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "snapzy",
@@ -64402,7 +64465,10 @@
           "size_max": 62989986
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "electerm",
@@ -64458,7 +64524,10 @@
           "size_max": 120495125
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "electron",
@@ -64498,7 +64567,10 @@
       "date": "2026-12-09",
       "source": "https://github.com/electron/electron/releases/tag/v45.7.0",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "tabby",
@@ -64554,7 +64626,10 @@
           "size_max": 169744184
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "pencil",
@@ -64594,7 +64669,10 @@
       "date": "2026-12-07",
       "source": "https://github.com/evolus/pencil/releases/tag/4.1.0",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "textream",
@@ -64640,7 +64718,10 @@
           "size_max": 5780066
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "sophia-script-for-windows",
@@ -64680,7 +64761,10 @@
       "date": "2026-10-31",
       "source": "https://github.com/farag2/Sophia-Script-for-Windows/releases/tag/8.1.0",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "cc-switch",
@@ -64736,7 +64820,10 @@
           "size_max": 22896640
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "jankyborders",
@@ -64776,7 +64863,10 @@
       "date": "2026-05-14",
       "source": "https://github.com/FelixKratz/JankyBorders/releases/tag/v1.9.0",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "ferdium-app",
@@ -64832,7 +64922,10 @@
           "size_max": 135311297
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "files",
@@ -64872,7 +64965,10 @@
       "date": "2026-12-06",
       "source": "https://github.com/files-community/Files/releases/tag/v4.4",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "mailspring",
@@ -64923,7 +65019,10 @@
           "size_max": 243827016
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "whisky",
@@ -64969,7 +65068,10 @@
           "size_max": 13557414
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "rowel",
@@ -65025,7 +65127,10 @@
           "size_max": 16004365
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "highball",
@@ -65071,7 +65176,10 @@
           "size_max": 11602344
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "glazewm",
@@ -65122,7 +65230,10 @@
           "size_max": 32976688
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "helix",
@@ -65162,7 +65273,10 @@
       "date": "2025-07-18",
       "source": "https://github.com/helix-editor/helix/releases/tag/25.07.1",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "brew",
@@ -65202,7 +65316,10 @@
       "date": "2026-12-11",
       "source": "https://github.com/Homebrew/brew/releases/tag/7.0.21",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "cyberduck",
@@ -65253,7 +65370,10 @@
           "size_max": 89780224
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "cocoa-way",
@@ -65299,7 +65419,10 @@
           "size_max": 8547191
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "ambie",
@@ -65339,7 +65462,10 @@
       "date": "2026-10-06",
       "source": "https://github.com/jenius-apps/ambie/releases/tag/v4.11.12",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "dayflow",
@@ -65385,7 +65511,10 @@
           "size_max": 110435775
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "basalt",
@@ -65425,7 +65554,10 @@
       "date": "2026-12-11",
       "source": "https://github.com/jesdga95/basalt/releases/tag/v0.7.3",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "minimind",
@@ -65465,7 +65597,10 @@
       "date": "2025-10-21",
       "source": "https://github.com/jingyaogong/minimind/releases/tag/v2",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "bettercapture",
@@ -65511,7 +65646,10 @@
           "size_max": 3587408
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "siliconscope",
@@ -65557,7 +65695,10 @@
           "size_max": 5245705
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "worldmonitor",
@@ -65613,7 +65754,10 @@
           "size_max": 45315201
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "koodo-reader",
@@ -65669,7 +65813,10 @@
           "size_max": 118481607
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "kitty",
@@ -65715,7 +65862,10 @@
           "size_max": 80945095
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "macusb",
@@ -65761,7 +65911,10 @@
           "size_max": 34720358
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "petrichor",
@@ -65807,7 +65960,10 @@
           "size_max": 21448164
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "tinypng4mac",
@@ -65847,7 +66003,10 @@
       "date": "2025-12-04",
       "source": "https://github.com/kyleduo/TinyPNG4Mac/releases/tag/v2.2.1",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "tty7",
@@ -65903,7 +66062,10 @@
           "size_max": 32359173
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "ladybird",
@@ -65943,7 +66105,10 @@
       "date": "2026-12-10",
       "source": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.1",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "airbattery",
@@ -65989,7 +66154,10 @@
           "size_max": 9518933
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "topit",
@@ -66029,7 +66197,10 @@
       "date": "2024-12-01",
       "source": "https://github.com/lihaoyun6/Topit/releases/tag/0.1.5",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "lima",
@@ -66069,7 +66240,10 @@
       "date": "2026-12-07",
       "source": "https://github.com/lima-vm/lima/releases/tag/v2.3.1",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "magnitude",
@@ -66109,7 +66283,10 @@
       "date": "2026-12-11",
       "source": "https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.28",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "marktext",
@@ -66165,7 +66342,10 @@
           "size_max": 155848059
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "museeks",
@@ -66221,7 +66401,10 @@
           "size_max": 3291116
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "masscode",
@@ -66277,7 +66460,10 @@
           "size_max": 236500441
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "mastodon",
@@ -66317,7 +66503,10 @@
       "date": "2026-12-10",
       "source": "https://github.com/mastodon/mastodon/releases/tag/v5.0.1",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "applite",
@@ -66363,7 +66552,10 @@
           "size_max": 7935548
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "misskey",
@@ -66403,7 +66595,10 @@
       "date": "2026-12-12",
       "source": "https://github.com/misskey-dev/misskey/releases/tag/2026.12.0",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "mockoon",
@@ -66459,7 +66654,10 @@
           "size_max": 128442496
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "picgo",
@@ -66515,7 +66713,10 @@
           "size_max": 125007072
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "yaak",
@@ -66571,7 +66772,10 @@
           "size_max": 46732096
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "muxy",
@@ -66627,7 +66831,10 @@
           "size_max": 27864095
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "flowvision",
@@ -66667,7 +66874,10 @@
       "date": "2026-09-08",
       "source": "https://github.com/netdcy/FlowVision/releases/tag/1.7.6",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "keepingyouawake",
@@ -66707,7 +66917,10 @@
       "date": "2025-09-12",
       "source": "https://github.com/newmarcel/KeepingYouAwake/releases/tag/1.6.8",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "strata",
@@ -66747,7 +66960,10 @@
       "date": "2026-12-12",
       "source": "https://github.com/Niko1221/Strata/releases/tag/v0.2.30",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "niri",
@@ -66787,7 +67003,10 @@
       "date": "2026-04-25",
       "source": "https://github.com/niri-wm/niri/releases/tag/v26.04",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "ntfstool",
@@ -66827,7 +67046,10 @@
       "date": "2026-11-28",
       "source": "https://github.com/ntfstool/ntfstool/releases/tag/v5.0.5",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "superpowers",
@@ -66867,7 +67089,10 @@
       "date": "2026-12-12",
       "source": "https://github.com/obra/superpowers/releases/tag/v7.1.0",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "switchhosts",
@@ -66923,7 +67148,10 @@
           "size_max": 3535970
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "removemacai",
@@ -66963,7 +67191,10 @@
       "date": "2026-12-12",
       "source": "https://github.com/omlahore/RemoveMacAI/releases/tag/v1.3.4",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "port-killer",
@@ -67019,7 +67250,10 @@
           "size_max": 566906
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "anotherredisdesktopmanager",
@@ -67075,7 +67309,10 @@
           "size_max": 61951958
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "windhawk",
@@ -67121,7 +67358,10 @@
           "size_max": 11570480
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "altsnap",
@@ -67161,7 +67401,10 @@
       "date": "2026-07-04",
       "source": "https://github.com/RamonUnch/AltSnap/releases/tag/1.68",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "rancher-desktop",
@@ -67217,7 +67460,10 @@
           "size_max": 710930432
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "readest",
@@ -67273,7 +67519,10 @@
           "size_max": 63027807
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "capcap",
@@ -67319,7 +67568,10 @@
           "size_max": 9186013
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "relagit",
@@ -67375,7 +67627,10 @@
           "size_max": 117499943
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "finetune",
@@ -67421,7 +67676,10 @@
           "size_max": 5436346
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "rpcs3",
@@ -67461,7 +67719,10 @@
       "date": "2026-11-30",
       "source": "https://github.com/RPCS3/rpcs3/releases/tag/v0.0.44",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "folo",
@@ -67517,7 +67778,10 @@
           "size_max": 155994928
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "qlmarkdown",
@@ -67557,7 +67821,10 @@
       "date": "2026-10-02",
       "source": "https://github.com/sbarex/QLMarkdown/releases/tag/1.5.7",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "sourcecodesyntaxhighlight",
@@ -67597,7 +67864,10 @@
       "date": "2026-09-16",
       "source": "https://github.com/sbarex/SourceCodeSyntaxHighlight/releases/tag/2.1.32",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "caprine",
@@ -67653,7 +67923,10 @@
           "size_max": 82253545
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "kaset",
@@ -67699,7 +67972,10 @@
           "size_max": 20129071
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "standard-notes",
@@ -67755,7 +68031,10 @@
           "size_max": 123761616
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "codexbar",
@@ -67806,7 +68085,10 @@
           "size_max": 89857368
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "sway",
@@ -67846,7 +68128,10 @@
       "date": "2026-05-25",
       "source": "https://github.com/swaywm/sway/releases/tag/1.12",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "exifcleaner",
@@ -67902,7 +68187,10 @@
           "size_max": 136221873
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "nomeiryoui",
@@ -67942,7 +68230,10 @@
       "date": "2026-11-29",
       "source": "https://github.com/Tatsu-syo/noMeiryoUI/releases/tag/TAG-3.5.2.1",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "create-tauri-app",
@@ -67982,7 +68273,10 @@
       "date": "2026-12-03",
       "source": "https://github.com/tauri-apps/create-tauri-app/releases/tag/create-tauri-app-js-v4.8.1",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "openui",
@@ -68022,7 +68316,10 @@
       "date": "2026-12-11",
       "source": "https://github.com/thesysdev/openui/releases/tag/%40openuidev/dashboard-library%401.2.0",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "edgeever",
@@ -68062,7 +68359,10 @@
       "date": "2026-12-12",
       "source": "https://github.com/tianma-if/edgeever/releases/tag/v2.54.0",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "colorpicker",
@@ -68118,7 +68418,10 @@
           "size_max": 90377920
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "traycer",
@@ -68174,7 +68477,10 @@
           "size_max": 171282432
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "tutanota",
@@ -68230,7 +68536,10 @@
           "size_max": 144377000
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "miaoyan",
@@ -68276,7 +68585,10 @@
           "size_max": 14606065
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "explorerpatcher",
@@ -68316,7 +68628,10 @@
       "date": "2026-11-20",
       "source": "https://github.com/valinet/ExplorerPatcher/releases/tag/26100.9711.71.3",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "variety",
@@ -68356,7 +68671,10 @@
       "date": "2026-10-20",
       "source": "https://github.com/varietywalls/variety/releases/tag/0.9.2",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "vienna-rss",
@@ -68402,7 +68720,10 @@
           "size_max": 9348304
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "electronmail",
@@ -68458,7 +68779,10 @@
           "size_max": 212216411
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "vnote",
@@ -68514,7 +68838,10 @@
           "size_max": 192119000
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "waveterm",
@@ -68570,7 +68897,10 @@
           "size_max": 180088832
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "imhex",
@@ -68626,7 +68956,10 @@
           "size_max": 38244352
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "rclick",
@@ -68672,7 +69005,10 @@
           "size_max": 1410121
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "wox",
@@ -68728,7 +69064,10 @@
           "size_max": 52532528
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "xbmc",
@@ -68768,7 +69107,10 @@
       "date": "2025-10-31",
       "source": "https://github.com/xbmc/xbmc/releases/tag/21.3-Omega",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "flyenv",
@@ -68824,7 +69166,10 @@
           "size_max": 157099648
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "flux-markdown",
@@ -68870,7 +69215,10 @@
           "size_max": 33244314
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "yt-dlp",
@@ -68910,7 +69258,10 @@
       "date": "2026-12-06",
       "source": "https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.06",
       "packages": []
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   },
   {
     "id": "eleven",
@@ -68961,6 +69312,9 @@
           "size_max": 213481117
         }
       ]
-    }
+    },
+    "logo": "",
+    "screenshots": [],
+    "media_source": null
   }
 ]

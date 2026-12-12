@@ -383,9 +383,9 @@ class TestUnitaEWrapper(unittest.TestCase):
             self.assertNotIn("--apri-pr", giro("app-nuove", extra=["--senza-pr"]).stdout)
             self.assertEqual(git(copia, "status", "--porcelain"), "")
             # Una copia con una modifica a mano si ferma con 5 (e dice quale).
-            (copia / "a-mano.txt").write_text("x", encoding="utf-8")
+            (copia / "tools" / "app_nuove_trending.py").write_text("# a mano\n", encoding="utf-8")
             self.assertEqual(giro("app-nuove").returncode, 5)
-            (copia / "a-mano.txt").unlink()
+            git(copia, "checkout", "--", "tools/app_nuove_trending.py")
             self.assertEqual(giro("boh").returncode, 64)
 
     def test_se_manca_uno_strumento_il_wrapper_esce_7_e_lo_nomina(self):
@@ -449,6 +449,32 @@ class TestUnitaEWrapper(unittest.TestCase):
             giro = subprocess.run([str(bin_dir / "bash"), str(RADICE / "deploy" / "giro-con-pr.sh"), "app-nuove"], env=ambiente,
                                   capture_output=True, text=True, check=False)
             self.assertEqual(giro.returncode, 0, giro.stderr)
+
+    def test_identita_non_disponibile_non_ruba_un_lucchetto_vivo(self):
+        with tempfile.TemporaryDirectory() as t:
+            _, copia = repo_con_origine(t, {"tools/app_nuove_trending.py": "pass\n"})
+            bin_dir = bin_controllato(Path(t) / "bin")
+            ps = bin_dir / "ps"
+            ps.unlink()
+            ps.write_text(f"#!/bin/sh\nif [ \"$4\" = {os.getpid()} ]; then exit 0; fi\nexec {shutil.which('ps')} \"$@\"\n", encoding="utf-8")
+            ps.chmod(0o755)
+            lock = Path(git(copia, "rev-parse", "--absolute-git-dir")) / "giro-automatico.lock"
+            lock.symlink_to(f"{os.getpid()}|Mon Jan  1 00:00:00 2001")
+            env = {"PATH": str(bin_dir), "HOME": t, "SHIFT_PATH_EXTRA": "", "SHIFT_COPIA_AUTOMATICA": str(copia)}
+            result = subprocess.run([str(bin_dir / "bash"), str(RADICE / "deploy" / "giro-con-pr.sh"), "app-nuove"], env=env, capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 3, result.stderr)
+            self.assertTrue(lock.is_symlink())
+
+    def test_uscita_non_cancella_un_lucchetto_sostituito(self):
+        finto = "import os\nfrom pathlib import Path\np = Path(os.environ['LOCK'])\np.unlink()\np.symlink_to('altro|proprietario')\n"
+        with tempfile.TemporaryDirectory() as t:
+            _, copia = repo_con_origine(t, {"tools/app_nuove_trending.py": finto})
+            bin_dir = bin_controllato(Path(t) / "bin")
+            lock = Path(git(copia, "rev-parse", "--absolute-git-dir")) / "giro-automatico.lock"
+            env = {"PATH": str(bin_dir), "HOME": t, "SHIFT_PATH_EXTRA": "", "SHIFT_COPIA_AUTOMATICA": str(copia), "LOCK": str(lock)}
+            result = subprocess.run([str(bin_dir / "bash"), str(RADICE / "deploy" / "giro-con-pr.sh"), "app-nuove"], env=env, capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(os.readlink(lock), "altro|proprietario")
 
     def test_otto_giri_che_partono_insieme_ne_passa_uno(self):
         finto = "import time\ntime.sleep(3)\n"

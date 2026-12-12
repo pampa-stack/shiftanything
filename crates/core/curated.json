@@ -63359,5 +63359,4984 @@
         }
       ]
     }
+  },
+  {
+    "id": "agent-teams-ai",
+    "name": "Agent Teams AI",
+    "repo": "https://github.com/777genius/agent-teams-ai",
+    "author": "777genius",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Organizza più agenti di sviluppo e ne segue le attività da un'interfaccia comune.",
+      "en": "Organize multiple coding agents and follow their work from a shared interface."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/777genius/agent-teams-ai/blob/main/LICENSE",
+    "website": "https://github.com/777genius/agent-teams-ai",
+    "releases": "https://github.com/777genius/agent-teams-ai/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/777genius/agent-teams-ai"
+    },
+    "stars": {
+      "count": 2642,
+      "source": "https://github.com/777genius/agent-teams-ai/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.19.0",
+      "date": "2026-11-25",
+      "source": "https://github.com/777genius/agent-teams-ai/releases/tag/v2.19.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 467906548,
+          "size_max": 467906548
+        },
+        {
+          "platform": "macos",
+          "size_min": 479416383,
+          "size_max": 479416383
+        },
+        {
+          "platform": "windows",
+          "size_min": 392296243,
+          "size_max": 392296243
+        }
+      ]
+    }
+  },
+  {
+    "id": "lunar",
+    "name": "Lunar",
+    "repo": "https://github.com/alin23/Lunar",
+    "author": "alin23",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Regola luminosità e altre impostazioni dei monitor esterni dal Mac.",
+      "en": "Adjust brightness and other external monitor settings from a Mac."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/alin23/Lunar/blob/master/LICENSE",
+    "website": "https://github.com/alin23/Lunar",
+    "releases": "https://github.com/alin23/Lunar/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/alin23/Lunar"
+    },
+    "stars": {
+      "count": 5748,
+      "source": "https://github.com/alin23/Lunar/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v6.11.3",
+      "date": "2026-10-25",
+      "source": "https://github.com/alin23/Lunar/releases/tag/v6.11.3",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 16186116,
+          "size_max": 16186116
+        }
+      ]
+    }
+  },
+  {
+    "id": "alook",
+    "name": "Alook",
+    "repo": "https://github.com/alookai/alook",
+    "author": "alookai",
+    "level": "avanz",
+    "category": "comm",
+    "description": {
+      "it": "Riunisce persone e agenti di sviluppo locali in stanze con canali e messaggi diretti.",
+      "en": "Bring people and local coding agents into rooms with channels and direct messages."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/alookai/alook/blob/main/LICENSE",
+    "website": "https://github.com/alookai/alook",
+    "releases": "https://github.com/alookai/alook/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/alookai/alook"
+    },
+    "stars": {
+      "count": 1645,
+      "source": "https://github.com/alookai/alook/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.1.93",
+      "date": "2026-12-12",
+      "source": "https://github.com/alookai/alook/releases/tag/v0.1.93",
+      "packages": []
+    }
+  },
+  {
+    "id": "openworker",
+    "name": "OpenWorker",
+    "repo": "https://github.com/andrewyng/openworker",
+    "author": "andrewyng",
+    "level": "avanz",
+    "category": "agenti",
+    "description": {
+      "it": "Delega ricerche, scrittura e attività di sviluppo ad agenti configurati dall'app desktop.",
+      "en": "Delegate research, writing and coding tasks to agents configured in the desktop app."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/andrewyng/openworker/blob/main/LICENSE",
+    "website": "https://github.com/andrewyng/openworker",
+    "releases": "https://github.com/andrewyng/openworker/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/andrewyng/openworker"
+    },
+    "stars": {
+      "count": 23335,
+      "source": "https://github.com/andrewyng/openworker/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.3.1",
+      "date": "2026-10-05",
+      "source": "https://github.com/andrewyng/openworker/releases/tag/v0.3.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 97162399,
+          "size_max": 97162399
+        },
+        {
+          "platform": "macos",
+          "size_min": 81889024,
+          "size_max": 81889024
+        },
+        {
+          "platform": "windows",
+          "size_min": 77747177,
+          "size_max": 77747177
+        }
+      ]
+    }
+  },
+  {
+    "id": "tad",
+    "name": "Tad",
+    "repo": "https://github.com/antonycourtney/tad",
+    "author": "antonycourtney",
+    "level": "base",
+    "category": "dati",
+    "description": {
+      "it": "Apre dati tabellari e li raggruppa in viste pivot per esplorarli.",
+      "en": "Open tabular data and group it into pivot views for exploration."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/antonycourtney/tad/blob/master/LICENSE",
+    "website": "https://github.com/antonycourtney/tad",
+    "releases": "https://github.com/antonycourtney/tad/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/antonycourtney/tad"
+    },
+    "stars": {
+      "count": 3522,
+      "source": "https://github.com/antonycourtney/tad/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.0.0",
+      "date": "2026-12-01",
+      "source": "https://github.com/antonycourtney/tad/releases/tag/v1.0.0",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 167018363,
+          "size_max": 167018363
+        },
+        {
+          "platform": "windows",
+          "size_min": 154107101,
+          "size_max": 154107101
+        }
+      ]
+    }
+  },
+  {
+    "id": "netbeans",
+    "name": "Apache NetBeans",
+    "repo": "https://github.com/apache/netbeans",
+    "author": "apache",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Crea, esegue e analizza progetti Java in un ambiente di sviluppo integrato.",
+      "en": "Create, run and debug Java projects in an integrated development environment."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/apache/netbeans/blob/master/LICENSE",
+    "website": "https://github.com/apache/netbeans",
+    "releases": "https://github.com/apache/netbeans/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/apache/netbeans"
+    },
+    "stars": {
+      "count": 3168,
+      "source": "https://github.com/apache/netbeans/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "32",
+      "date": "2026-11-12",
+      "source": "https://github.com/apache/netbeans/releases/tag/32",
+      "packages": []
+    }
+  },
+  {
+    "id": "plannotator",
+    "name": "Plannotator",
+    "repo": "https://github.com/backnotprop/plannotator",
+    "author": "backnotprop",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Commenta in un'interfaccia web i piani e le modifiche prodotti da un agente di sviluppo.",
+      "en": "Annotate plans and changes from a coding agent in a browser interface."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/backnotprop/plannotator/blob/main/LICENSE-APACHE",
+    "website": "https://github.com/backnotprop/plannotator",
+    "releases": "https://github.com/backnotprop/plannotator/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/backnotprop/plannotator"
+    },
+    "stars": {
+      "count": 17265,
+      "source": "https://github.com/backnotprop/plannotator/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.29.29",
+      "date": "2026-12-11",
+      "source": "https://github.com/backnotprop/plannotator/releases/tag/v0.29.29",
+      "packages": []
+    }
+  },
+  {
+    "id": "bdash",
+    "name": "Bdash",
+    "repo": "https://github.com/bdash-app/bdash",
+    "author": "bdash-app",
+    "level": "avanz",
+    "category": "dati",
+    "description": {
+      "it": "Scrive query SQL e organizza i risultati per analizzare dati da più fonti.",
+      "en": "Write SQL queries and organize results to analyze data from multiple sources."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/bdash-app/bdash/blob/master/LICENSE",
+    "website": "https://github.com/bdash-app/bdash",
+    "releases": "https://github.com/bdash-app/bdash/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/bdash-app/bdash"
+    },
+    "stars": {
+      "count": 1519,
+      "source": "https://github.com/bdash-app/bdash/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.36.0",
+      "date": "2026-12-10",
+      "source": "https://github.com/bdash-app/bdash/releases/tag/v1.36.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 161710918,
+          "size_max": 161710918
+        },
+        {
+          "platform": "macos",
+          "size_min": 256282354,
+          "size_max": 256282354
+        },
+        {
+          "platform": "windows",
+          "size_min": 138680670,
+          "size_max": 138680670
+        }
+      ]
+    }
+  },
+  {
+    "id": "bitcoin",
+    "name": "Bitcoin Core",
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "author": "bitcoin",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Partecipa alla rete Bitcoin con un nodo completo che scarica e verifica i blocchi.",
+      "en": "Join the Bitcoin network with a full node that downloads and validates blocks."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "website": "https://github.com/bitcoin/bitcoin",
+    "releases": "https://github.com/bitcoin/bitcoin/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/bitcoin/bitcoin"
+    },
+    "stars": {
+      "count": 92388,
+      "source": "https://github.com/bitcoin/bitcoin/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v32.1",
+      "date": "2026-10-28",
+      "source": "https://github.com/bitcoin/bitcoin/releases/tag/v32.1",
+      "packages": []
+    }
+  },
+  {
+    "id": "axe",
+    "name": "AXe",
+    "repo": "https://github.com/cameroncooke/AXe",
+    "author": "cameroncooke",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Ispeziona l'accessibilità e interagisce con interfacce che girano nel simulatore iOS.",
+      "en": "Inspect accessibility and interact with interfaces in the iOS simulator."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/cameroncooke/AXe/blob/main/LICENSE",
+    "website": "https://github.com/cameroncooke/AXe",
+    "releases": "https://github.com/cameroncooke/AXe/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/cameroncooke/AXe"
+    },
+    "stars": {
+      "count": 2450,
+      "source": "https://github.com/cameroncooke/AXe/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.2.0",
+      "date": "2026-11-25",
+      "source": "https://github.com/cameroncooke/AXe/releases/tag/v2.2.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "multipass",
+    "name": "Multipass",
+    "repo": "https://github.com/canonical/multipass",
+    "author": "canonical",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Crea macchine virtuali Ubuntu da usare come ambienti isolati per prove e sviluppo.",
+      "en": "Create Ubuntu virtual machines as isolated environments for testing and development."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/canonical/multipass/blob/main/LICENSE",
+    "website": "https://github.com/canonical/multipass",
+    "releases": "https://github.com/canonical/multipass/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/canonical/multipass"
+    },
+    "stars": {
+      "count": 9461,
+      "source": "https://github.com/canonical/multipass/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.17.2",
+      "date": "2026-11-18",
+      "source": "https://github.com/canonical/multipass/releases/tag/v1.17.2",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 162675728,
+          "size_max": 162675728
+        },
+        {
+          "platform": "windows",
+          "size_min": 78786560,
+          "size_max": 78786560
+        }
+      ]
+    }
+  },
+  {
+    "id": "excalidrawz",
+    "name": "ExcalidrawZ",
+    "repo": "https://github.com/chocoford/ExcalidrawZ",
+    "author": "chocoford",
+    "level": "base",
+    "category": "design",
+    "description": {
+      "it": "Abbozza diagrammi e disegni a mano libera con un'app nativa per dispositivi Apple.",
+      "en": "Sketch diagrams and freehand drawings in a native app for Apple devices."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/chocoford/ExcalidrawZ/blob/main/LICENSE",
+    "website": "https://github.com/chocoford/ExcalidrawZ",
+    "releases": "https://github.com/chocoford/ExcalidrawZ/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/chocoford/ExcalidrawZ"
+    },
+    "stars": {
+      "count": 2043,
+      "source": "https://github.com/chocoford/ExcalidrawZ/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v3.0.1",
+      "date": "2026-12-05",
+      "source": "https://github.com/chocoford/ExcalidrawZ/releases/tag/v3.0.1",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 72995537,
+          "size_max": 72995537
+        }
+      ]
+    }
+  },
+  {
+    "id": "compresso",
+    "name": "compressO",
+    "repo": "https://github.com/codeforreal1/compressO",
+    "author": "codeforreal1",
+    "level": "base",
+    "category": "video",
+    "description": {
+      "it": "Riduce il peso dei video prima di inviarli o archiviarli.",
+      "en": "Reduce video file sizes before sharing or archiving them."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/codeforreal1/compressO/blob/main/LICENSE",
+    "website": "https://github.com/codeforreal1/compressO",
+    "releases": "https://github.com/codeforreal1/compressO/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/codeforreal1/compressO"
+    },
+    "stars": {
+      "count": 5085,
+      "source": "https://github.com/codeforreal1/compressO/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "4.3.0",
+      "date": "2026-11-26",
+      "source": "https://github.com/codeforreal1/compressO/releases/tag/4.3.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 201914872,
+          "size_max": 201914872
+        },
+        {
+          "platform": "macos",
+          "size_min": 51790185,
+          "size_max": 51790185
+        },
+        {
+          "platform": "windows",
+          "size_min": 47931614,
+          "size_max": 47931614
+        }
+      ]
+    }
+  },
+  {
+    "id": "note-gen",
+    "name": "NoteGen",
+    "repo": "https://github.com/codexu/note-gen",
+    "author": "codexu",
+    "level": "base",
+    "category": "note",
+    "description": {
+      "it": "Organizza materiali e appunti e usa un modello linguistico per rielaborarli.",
+      "en": "Organize source material and notes, then use a language model to refine them."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/codexu/note-gen/blob/dev/LICENSE",
+    "website": "https://github.com/codexu/note-gen",
+    "releases": "https://github.com/codexu/note-gen/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/codexu/note-gen"
+    },
+    "stars": {
+      "count": 13119,
+      "source": "https://github.com/codexu/note-gen/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "note-gen-v0.40.1",
+      "date": "2026-11-29",
+      "source": "https://github.com/codexu/note-gen/releases/tag/note-gen-v0.40.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 101714424,
+          "size_max": 101714424
+        },
+        {
+          "platform": "macos",
+          "size_min": 20495678,
+          "size_max": 20495678
+        },
+        {
+          "platform": "windows",
+          "size_min": 17764452,
+          "size_max": 17764452
+        }
+      ]
+    }
+  },
+  {
+    "id": "openbot",
+    "name": "OpenBot",
+    "repo": "https://github.com/CopilotKit/OpenBot",
+    "author": "CopilotKit",
+    "level": "avanz",
+    "category": "agenti",
+    "description": {
+      "it": "Organizza assistenti e attività condivise in uno spazio di lavoro ospitato sulla propria infrastruttura.",
+      "en": "Organize assistants and shared tasks in a workspace hosted on your own infrastructure."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/CopilotKit/OpenBot/blob/main/LICENSE",
+    "website": "https://github.com/CopilotKit/OpenBot",
+    "releases": "https://github.com/CopilotKit/OpenBot/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/CopilotKit/OpenBot"
+    },
+    "stars": {
+      "count": 15515,
+      "source": "https://github.com/CopilotKit/OpenBot/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.2.19",
+      "date": "2026-12-12",
+      "source": "https://github.com/CopilotKit/OpenBot/releases/tag/v1.2.19",
+      "packages": []
+    }
+  },
+  {
+    "id": "crisp",
+    "name": "Crisp",
+    "repo": "https://github.com/didriksg/Crisp",
+    "author": "didriksg",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Configura risoluzione e luminosità dei monitor esterni collegati a un Mac.",
+      "en": "Configure resolution and brightness for external monitors connected to a Mac."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/didriksg/Crisp/blob/main/LICENSE",
+    "website": "https://github.com/didriksg/Crisp",
+    "releases": "https://github.com/didriksg/Crisp/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/didriksg/Crisp"
+    },
+    "stars": {
+      "count": 2667,
+      "source": "https://github.com/didriksg/Crisp/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.8.1",
+      "date": "2026-12-02",
+      "source": "https://github.com/didriksg/Crisp/releases/tag/v1.8.1",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 6122047,
+          "size_max": 6122047
+        }
+      ]
+    }
+  },
+  {
+    "id": "diffusionbee-stable-diffusion-ui",
+    "name": "DiffusionBee",
+    "repo": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui",
+    "author": "divamgupta",
+    "level": "avanz",
+    "category": "foto",
+    "description": {
+      "it": "Genera immagini sul Mac da descrizioni testuali usando modelli locali.",
+      "en": "Generate images on a Mac from text prompts with local models."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui/blob/master/LICENSE",
+    "website": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui",
+    "releases": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui"
+    },
+    "stars": {
+      "count": 13594,
+      "source": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "2.5.3",
+      "date": "2024-08-14",
+      "source": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui/releases/tag/2.5.3",
+      "packages": []
+    }
+  },
+  {
+    "id": "dnote",
+    "name": "Dnote",
+    "repo": "https://github.com/dnote/dnote",
+    "author": "dnote",
+    "level": "avanz",
+    "category": "note",
+    "description": {
+      "it": "Salva brevi appunti tecnici dal terminale e li ritrova per argomento.",
+      "en": "Save short technical notes from the terminal and retrieve them by topic."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/dnote/dnote/blob/master/LICENSE",
+    "website": "https://github.com/dnote/dnote",
+    "releases": "https://github.com/dnote/dnote/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/dnote/dnote"
+    },
+    "stars": {
+      "count": 3107,
+      "source": "https://github.com/dnote/dnote/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "cli-v0.19.0",
+      "date": "2026-11-29",
+      "source": "https://github.com/dnote/dnote/releases/tag/cli-v0.19.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "retrobar",
+    "name": "RetroBar",
+    "repo": "https://github.com/dremin/RetroBar",
+    "author": "dremin",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Sostituisce la barra delle applicazioni di Windows con una barra ispirata alle versioni precedenti.",
+      "en": "Replace the Windows taskbar with one styled after earlier versions."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/dremin/RetroBar/blob/master/LICENSE",
+    "website": "https://github.com/dremin/RetroBar",
+    "releases": "https://github.com/dremin/RetroBar/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/dremin/RetroBar"
+    },
+    "stars": {
+      "count": 4504,
+      "source": "https://github.com/dremin/RetroBar/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.22.122",
+      "date": "2026-08-02",
+      "source": "https://github.com/dremin/RetroBar/releases/tag/v1.22.122",
+      "packages": []
+    }
+  },
+  {
+    "id": "snapzy",
+    "name": "Snapzy",
+    "repo": "https://github.com/duongductrong/Snapzy",
+    "author": "duongductrong",
+    "level": "base",
+    "category": "video",
+    "description": {
+      "it": "Acquisisce schermate e registra lo schermo da un'applicazione per Mac.",
+      "en": "Capture screenshots and record the screen from a Mac application."
+    },
+    "alternatives": [],
+    "license": "BSD-3-Clause",
+    "license_url": "https://github.com/duongductrong/Snapzy/blob/master/LICENSE",
+    "website": "https://github.com/duongductrong/Snapzy",
+    "releases": "https://github.com/duongductrong/Snapzy/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/duongductrong/Snapzy"
+    },
+    "stars": {
+      "count": 3726,
+      "source": "https://github.com/duongductrong/Snapzy/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.3.0",
+      "date": "2026-12-12",
+      "source": "https://github.com/duongductrong/Snapzy/releases/tag/v2.3.0",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 62989986,
+          "size_max": 62989986
+        }
+      ]
+    }
+  },
+  {
+    "id": "electerm",
+    "name": "electerm",
+    "repo": "https://github.com/electerm/electerm",
+    "author": "electerm",
+    "level": "avanz",
+    "category": "rete",
+    "description": {
+      "it": "Raccoglie terminali locali, sessioni SSH e trasferimenti SFTP in schede.",
+      "en": "Keep local terminals, SSH sessions and SFTP transfers in tabs."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/electerm/electerm/blob/master/LICENSE",
+    "website": "https://github.com/electerm/electerm",
+    "releases": "https://github.com/electerm/electerm/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/electerm/electerm"
+    },
+    "stars": {
+      "count": 15848,
+      "source": "https://github.com/electerm/electerm/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v6.5.8",
+      "date": "2026-12-11",
+      "source": "https://github.com/electerm/electerm/releases/tag/v6.5.8",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 131873106,
+          "size_max": 131873106
+        },
+        {
+          "platform": "macos",
+          "size_min": 125034373,
+          "size_max": 125034373
+        },
+        {
+          "platform": "windows",
+          "size_min": 120495125,
+          "size_max": 120495125
+        }
+      ]
+    }
+  },
+  {
+    "id": "electron",
+    "name": "Electron",
+    "repo": "https://github.com/electron/electron",
+    "author": "electron",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Fornisce un ambiente per distribuire interfacce web come applicazioni desktop multipiattaforma.",
+      "en": "Provide a runtime for shipping web interfaces as cross-platform desktop applications."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/electron/electron/blob/main/LICENSE",
+    "website": "https://github.com/electron/electron",
+    "releases": "https://github.com/electron/electron/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/electron/electron"
+    },
+    "stars": {
+      "count": 124332,
+      "source": "https://github.com/electron/electron/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v45.7.0",
+      "date": "2026-12-09",
+      "source": "https://github.com/electron/electron/releases/tag/v45.7.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "pagekin",
+    "name": "Pagekin",
+    "repo": "https://github.com/EthanYoQ/Pagekin",
+    "author": "EthanYoQ",
+    "level": "base",
+    "category": "ufficio",
+    "description": {
+      "it": "Organizza progetti di narrativa lunga sul computer e collega un modello per assistere la scrittura.",
+      "en": "Organize long-form fiction projects on your computer and connect a model to assist with writing."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/EthanYoQ/Pagekin/blob/master/LICENSE",
+    "website": "https://github.com/EthanYoQ/Pagekin",
+    "releases": "https://github.com/EthanYoQ/Pagekin/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/EthanYoQ/Pagekin"
+    },
+    "stars": {
+      "count": 3265,
+      "source": "https://github.com/EthanYoQ/Pagekin/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.5.6",
+      "date": "2026-12-12",
+      "source": "https://github.com/EthanYoQ/Pagekin/releases/tag/v1.5.6",
+      "packages": []
+    }
+  },
+  {
+    "id": "tabby",
+    "name": "Tabby",
+    "repo": "https://github.com/Eugeny/tabby",
+    "author": "Eugeny",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Organizza shell locali e collegamenti remoti in un terminale configurabile.",
+      "en": "Organize local shells and remote connections in a configurable terminal."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/Eugeny/tabby/blob/master/LICENSE",
+    "website": "https://github.com/Eugeny/tabby",
+    "releases": "https://github.com/Eugeny/tabby/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/Eugeny/tabby"
+    },
+    "stars": {
+      "count": 75834,
+      "source": "https://github.com/Eugeny/tabby/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.0.238",
+      "date": "2026-10-07",
+      "source": "https://github.com/Eugeny/tabby/releases/tag/v1.0.238",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 168153321,
+          "size_max": 168153321
+        },
+        {
+          "platform": "macos",
+          "size_min": 162632008,
+          "size_max": 162632008
+        },
+        {
+          "platform": "windows",
+          "size_min": 169744184,
+          "size_max": 169744184
+        }
+      ]
+    }
+  },
+  {
+    "id": "pencil",
+    "name": "Pencil",
+    "repo": "https://github.com/evolus/pencil",
+    "author": "evolus",
+    "level": "base",
+    "category": "design",
+    "description": {
+      "it": "Assembla bozze di interfacce e diagrammi usando forme e componenti pronti.",
+      "en": "Build interface mockups and diagrams from ready-made shapes and components."
+    },
+    "alternatives": [],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/evolus/pencil/blob/master/LICENSE.md",
+    "website": "https://github.com/evolus/pencil",
+    "releases": "https://github.com/evolus/pencil/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/evolus/pencil"
+    },
+    "stars": {
+      "count": 9937,
+      "source": "https://github.com/evolus/pencil/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "4.1.0",
+      "date": "2026-12-07",
+      "source": "https://github.com/evolus/pencil/releases/tag/4.1.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "textream",
+    "name": "Textream",
+    "repo": "https://github.com/f/textream",
+    "author": "f",
+    "level": "base",
+    "category": "video",
+    "description": {
+      "it": "Fa scorrere un copione sullo schermo per registrare o presentare senza perdere il punto.",
+      "en": "Scroll a script on screen to stay on cue during a recording or presentation."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/f/textream/blob/master/LICENSE",
+    "website": "https://github.com/f/textream",
+    "releases": "https://github.com/f/textream/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/f/textream"
+    },
+    "stars": {
+      "count": 4541,
+      "source": "https://github.com/f/textream/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.8.0",
+      "date": "2026-11-25",
+      "source": "https://github.com/f/textream/releases/tag/v1.8.0",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 5780066,
+          "size_max": 5780066
+        }
+      ]
+    }
+  },
+  {
+    "id": "sophia-script-for-windows",
+    "name": "Sophia Script",
+    "repo": "https://github.com/farag2/Sophia-Script-for-Windows",
+    "author": "farag2",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Applica gruppi di impostazioni Windows tramite script PowerShell configurabili.",
+      "en": "Apply groups of Windows settings through configurable PowerShell scripts."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/main/LICENSE",
+    "website": "https://github.com/farag2/Sophia-Script-for-Windows",
+    "releases": "https://github.com/farag2/Sophia-Script-for-Windows/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/farag2/Sophia-Script-for-Windows"
+    },
+    "stars": {
+      "count": 10030,
+      "source": "https://github.com/farag2/Sophia-Script-for-Windows/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "8.1.0",
+      "date": "2026-10-31",
+      "source": "https://github.com/farag2/Sophia-Script-for-Windows/releases/tag/8.1.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "cc-switch",
+    "name": "CC Switch",
+    "repo": "https://github.com/farion1231/cc-switch",
+    "author": "farion1231",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Gestisce profili e impostazioni per più strumenti di programmazione assistita.",
+      "en": "Manage profiles and settings across several AI coding tools."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/farion1231/cc-switch/blob/main/LICENSE",
+    "website": "https://github.com/farion1231/cc-switch",
+    "releases": "https://github.com/farion1231/cc-switch/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/farion1231/cc-switch"
+    },
+    "stars": {
+      "count": 160741,
+      "source": "https://github.com/farion1231/cc-switch/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v4.0.53",
+      "date": "2026-12-12",
+      "source": "https://github.com/farion1231/cc-switch/releases/tag/v4.0.53",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 101341688,
+          "size_max": 101341688
+        },
+        {
+          "platform": "macos",
+          "size_min": 46096611,
+          "size_max": 46096611
+        },
+        {
+          "platform": "windows",
+          "size_min": 22896640,
+          "size_max": 22896640
+        }
+      ]
+    }
+  },
+  {
+    "id": "jankyborders",
+    "name": "JankyBorders",
+    "repo": "https://github.com/FelixKratz/JankyBorders",
+    "author": "FelixKratz",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Evidenzia la finestra attiva sul Mac con bordi configurabili.",
+      "en": "Highlight the active Mac window with configurable borders."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/FelixKratz/JankyBorders/blob/main/LICENSE",
+    "website": "https://github.com/FelixKratz/JankyBorders",
+    "releases": "https://github.com/FelixKratz/JankyBorders/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/FelixKratz/JankyBorders"
+    },
+    "stars": {
+      "count": 3929,
+      "source": "https://github.com/FelixKratz/JankyBorders/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.9.0",
+      "date": "2026-05-14",
+      "source": "https://github.com/FelixKratz/JankyBorders/releases/tag/v1.9.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "whisky",
+    "name": "Whisky",
+    "repo": "https://github.com/frankea/Whisky",
+    "author": "frankea",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Configura ambienti Wine per eseguire giochi e altri programmi Windows su macOS.",
+      "en": "Configure Wine environments to run Windows games and other software on macOS."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/frankea/Whisky/blob/main/LICENSE",
+    "website": "https://github.com/frankea/Whisky",
+    "releases": "https://github.com/frankea/Whisky/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/frankea/Whisky"
+    },
+    "stars": {
+      "count": 1241,
+      "source": "https://github.com/frankea/Whisky/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "app-v3.10.5",
+      "date": "2026-12-05",
+      "source": "https://github.com/frankea/Whisky/releases/tag/app-v3.10.5",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 13557414,
+          "size_max": 13557414
+        }
+      ]
+    }
+  },
+  {
+    "id": "gitup",
+    "name": "GitUp",
+    "repo": "https://github.com/git-up/GitUp",
+    "author": "git-up",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Esplora il grafo Git su Mac e interviene sulla cronologia con comandi visuali.",
+      "en": "Explore the Git graph on Mac and edit history through visual controls."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/git-up/GitUp/blob/master/LICENSE",
+    "website": "https://github.com/git-up/GitUp",
+    "releases": "https://github.com/git-up/GitUp/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/git-up/GitUp"
+    },
+    "stars": {
+      "count": 12195,
+      "source": "https://github.com/git-up/GitUp/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.6.0",
+      "date": "2026-12-07",
+      "source": "https://github.com/git-up/GitUp/releases/tag/v1.6.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "fsnotes",
+    "name": "FSNotes",
+    "repo": "https://github.com/glushchenko/fsnotes",
+    "author": "glushchenko",
+    "level": "base",
+    "category": "note",
+    "description": {
+      "it": "Ordina e ricerca note salvate come file di testo, con formattazione Markdown.",
+      "en": "Organize and search notes stored as text files with Markdown formatting."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/glushchenko/fsnotes/blob/master/LICENSE",
+    "website": "https://github.com/glushchenko/fsnotes",
+    "releases": "https://github.com/glushchenko/fsnotes/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/glushchenko/fsnotes"
+    },
+    "stars": {
+      "count": 7636,
+      "source": "https://github.com/glushchenko/fsnotes/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v7.6.4",
+      "date": "2026-12-06",
+      "source": "https://github.com/glushchenko/fsnotes/releases/tag/v7.6.4",
+      "packages": []
+    }
+  },
+  {
+    "id": "helix",
+    "name": "Helix",
+    "repo": "https://github.com/helix-editor/helix",
+    "author": "helix-editor",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Modifica codice nel terminale con selezioni multiple e integrazione con i server di linguaggio.",
+      "en": "Edit code in the terminal with multiple selections and language server integration."
+    },
+    "alternatives": [],
+    "license": "MPL-2.0",
+    "license_url": "https://github.com/helix-editor/helix/blob/master/LICENSE",
+    "website": "https://github.com/helix-editor/helix",
+    "releases": "https://github.com/helix-editor/helix/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/helix-editor/helix"
+    },
+    "stars": {
+      "count": 47317,
+      "source": "https://github.com/helix-editor/helix/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "25.07.1",
+      "date": "2025-07-18",
+      "source": "https://github.com/helix-editor/helix/releases/tag/25.07.1",
+      "packages": []
+    }
+  },
+  {
+    "id": "brew",
+    "name": "Homebrew",
+    "repo": "https://github.com/Homebrew/brew",
+    "author": "Homebrew",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Installa e aggiorna strumenti da terminale e applicazioni da cataloghi di pacchetti.",
+      "en": "Install and update command-line tools and applications from package catalogs."
+    },
+    "alternatives": [],
+    "license": "BSD-2-Clause",
+    "license_url": "https://github.com/Homebrew/brew/blob/main/LICENSE.txt",
+    "website": "https://github.com/Homebrew/brew",
+    "releases": "https://github.com/Homebrew/brew/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/Homebrew/brew"
+    },
+    "stars": {
+      "count": 50567,
+      "source": "https://github.com/Homebrew/brew/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "7.0.21",
+      "date": "2026-12-11",
+      "source": "https://github.com/Homebrew/brew/releases/tag/7.0.21",
+      "packages": []
+    }
+  },
+  {
+    "id": "hoppscotch",
+    "name": "Hoppscotch",
+    "repo": "https://github.com/hoppscotch/hoppscotch",
+    "author": "hoppscotch",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Invia richieste a un'API e organizza prove ripetibili in raccolte condivisibili.",
+      "en": "Send API requests and organize repeatable checks in shareable collections."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/hoppscotch/hoppscotch/blob/main/LICENSE",
+    "website": "https://github.com/hoppscotch/hoppscotch",
+    "releases": "https://github.com/hoppscotch/hoppscotch/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/hoppscotch/hoppscotch"
+    },
+    "stars": {
+      "count": 81105,
+      "source": "https://github.com/hoppscotch/hoppscotch/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "2026.11.1",
+      "date": "2026-11-30",
+      "source": "https://github.com/hoppscotch/hoppscotch/releases/tag/2026.11.1",
+      "packages": []
+    }
+  },
+  {
+    "id": "illa-builder",
+    "name": "ILLA Builder",
+    "repo": "https://github.com/illacloud/illa-builder",
+    "author": "illacloud",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Compone pannelli e moduli interni collegando componenti visuali e fonti dati.",
+      "en": "Build internal dashboards and forms by connecting visual components to data sources."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/illacloud/illa-builder/blob/beta/LICENSE",
+    "website": "https://github.com/illacloud/illa-builder",
+    "releases": "https://github.com/illacloud/illa-builder/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/illacloud/illa-builder"
+    },
+    "stars": {
+      "count": 12368,
+      "source": "https://github.com/illacloud/illa-builder/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "illa-builder@4.8.5",
+      "date": "2024-08-05",
+      "source": "https://github.com/illacloud/illa-builder/releases/tag/illa-builder%404.8.5",
+      "packages": []
+    }
+  },
+  {
+    "id": "cocoa-way",
+    "name": "Cocoa Way",
+    "repo": "https://github.com/J-x-Z/cocoa-way",
+    "author": "J-x-Z",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Visualizza applicazioni Linux Wayland su macOS da macchine remote o ambienti locali.",
+      "en": "Display Linux Wayland applications on macOS from remote machines or local environments."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/J-x-Z/cocoa-way/blob/main/LICENSE",
+    "website": "https://github.com/J-x-Z/cocoa-way",
+    "releases": "https://github.com/J-x-Z/cocoa-way/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/J-x-Z/cocoa-way"
+    },
+    "stars": {
+      "count": 1097,
+      "source": "https://github.com/J-x-Z/cocoa-way/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.1.4",
+      "date": "2026-12-12",
+      "source": "https://github.com/J-x-Z/cocoa-way/releases/tag/v2.1.4",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 8547191,
+          "size_max": 8547191
+        }
+      ]
+    }
+  },
+  {
+    "id": "ambie",
+    "name": "Ambie",
+    "repo": "https://github.com/jenius-apps/ambie",
+    "author": "jenius-apps",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Riproduce suoni ambientali da usare come sottofondo durante il lavoro.",
+      "en": "Play ambient sounds as background audio while working."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/jenius-apps/ambie/blob/main/LICENSE.txt",
+    "website": "https://github.com/jenius-apps/ambie",
+    "releases": "https://github.com/jenius-apps/ambie/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/jenius-apps/ambie"
+    },
+    "stars": {
+      "count": 2244,
+      "source": "https://github.com/jenius-apps/ambie/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v4.11.12",
+      "date": "2026-10-06",
+      "source": "https://github.com/jenius-apps/ambie/releases/tag/v4.11.12",
+      "packages": []
+    }
+  },
+  {
+    "id": "dayflow",
+    "name": "Dayflow",
+    "repo": "https://github.com/JerryZLiu/Dayflow",
+    "author": "JerryZLiu",
+    "level": "base",
+    "category": "progetti",
+    "description": {
+      "it": "Ricostruisce la giornata lavorativa in una cronologia a partire dall'attività sul computer.",
+      "en": "Reconstruct the workday as a timeline based on computer activity."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/JerryZLiu/Dayflow/blob/main/LICENSE",
+    "website": "https://github.com/JerryZLiu/Dayflow",
+    "releases": "https://github.com/JerryZLiu/Dayflow/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/JerryZLiu/Dayflow"
+    },
+    "stars": {
+      "count": 7567,
+      "source": "https://github.com/JerryZLiu/Dayflow/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.9.10",
+      "date": "2026-12-04",
+      "source": "https://github.com/JerryZLiu/Dayflow/releases/tag/v2.9.10",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 110435775,
+          "size_max": 110435775
+        }
+      ]
+    }
+  },
+  {
+    "id": "basalt",
+    "name": "Basalt",
+    "repo": "https://github.com/jesdga95/basalt",
+    "author": "jesdga95",
+    "level": "avanz",
+    "category": "agenti",
+    "description": {
+      "it": "Esegue modelli linguistici in locale su sistemi con GPU NVIDIA Blackwell.",
+      "en": "Run language models locally on systems with NVIDIA Blackwell GPUs."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/jesdga95/basalt/blob/main/LICENSE",
+    "website": "https://github.com/jesdga95/basalt",
+    "releases": "https://github.com/jesdga95/basalt/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/jesdga95/basalt"
+    },
+    "stars": {
+      "count": 6438,
+      "source": "https://github.com/jesdga95/basalt/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.7.3",
+      "date": "2026-12-11",
+      "source": "https://github.com/jesdga95/basalt/releases/tag/v0.7.3",
+      "packages": []
+    }
+  },
+  {
+    "id": "minimind",
+    "name": "MiniMind",
+    "repo": "https://github.com/jingyaogong/minimind",
+    "author": "jingyaogong",
+    "level": "avanz",
+    "category": "didattica",
+    "description": {
+      "it": "Esplora la preparazione e l'addestramento di piccoli modelli linguistici tramite un progetto didattico.",
+      "en": "Explore how small language models are prepared and trained through an educational project."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/jingyaogong/minimind/blob/master/LICENSE",
+    "website": "https://github.com/jingyaogong/minimind",
+    "releases": "https://github.com/jingyaogong/minimind/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/jingyaogong/minimind"
+    },
+    "stars": {
+      "count": 76715,
+      "source": "https://github.com/jingyaogong/minimind/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2",
+      "date": "2025-10-21",
+      "source": "https://github.com/jingyaogong/minimind/releases/tag/v2",
+      "packages": []
+    }
+  },
+  {
+    "id": "tapflow",
+    "name": "TapFlow",
+    "repo": "https://github.com/jo-duchan/tapflow",
+    "author": "jo-duchan",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Rende disponibili simulatori iOS ed emulatori Android nel browser usando la propria infrastruttura.",
+      "en": "Make iOS simulators and Android emulators available in a browser using your own infrastructure."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/jo-duchan/tapflow/blob/main/LICENSE",
+    "website": "https://github.com/jo-duchan/tapflow",
+    "releases": "https://github.com/jo-duchan/tapflow/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/jo-duchan/tapflow"
+    },
+    "stars": {
+      "count": 2429,
+      "source": "https://github.com/jo-duchan/tapflow/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.34.0",
+      "date": "2026-12-09",
+      "source": "https://github.com/jo-duchan/tapflow/releases/tag/v0.34.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "bettercapture",
+    "name": "BetterCapture",
+    "repo": "https://github.com/jsattler/BetterCapture",
+    "author": "jsattler",
+    "level": "base",
+    "category": "video",
+    "description": {
+      "it": "Registra una finestra o un'area del Mac per ottenere un video da salvare o condividere.",
+      "en": "Record a Mac window or screen area to save or share as video."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/jsattler/BetterCapture/blob/main/LICENSE",
+    "website": "https://github.com/jsattler/BetterCapture",
+    "releases": "https://github.com/jsattler/BetterCapture/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/jsattler/BetterCapture"
+    },
+    "stars": {
+      "count": 1753,
+      "source": "https://github.com/jsattler/BetterCapture/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2026.4",
+      "date": "2026-09-13",
+      "source": "https://github.com/jsattler/BetterCapture/releases/tag/v2026.4",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 3587408,
+          "size_max": 3587408
+        }
+      ]
+    }
+  },
+  {
+    "id": "siliconscope",
+    "name": "SiliconScope",
+    "repo": "https://github.com/kennss/SiliconScope",
+    "author": "kennss",
+    "level": "avanz",
+    "category": "infra",
+    "description": {
+      "it": "Mostra indicatori di attività e risorse sui Mac con Apple Silicon.",
+      "en": "Display resource and activity metrics on Apple Silicon Macs."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/kennss/SiliconScope/blob/main/LICENSE",
+    "website": "https://github.com/kennss/SiliconScope",
+    "releases": "https://github.com/kennss/SiliconScope/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/kennss/SiliconScope"
+    },
+    "stars": {
+      "count": 1055,
+      "source": "https://github.com/kennss/SiliconScope/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v4.9.5",
+      "date": "2026-12-10",
+      "source": "https://github.com/kennss/SiliconScope/releases/tag/v4.9.5",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 5245705,
+          "size_max": 5245705
+        }
+      ]
+    }
+  },
+  {
+    "id": "worldmonitor",
+    "name": "World Monitor",
+    "repo": "https://github.com/koala73/worldmonitor",
+    "author": "koala73",
+    "level": "avanz",
+    "category": "gis",
+    "description": {
+      "it": "Segue notizie ed eventi internazionali su una mappa con livelli tematici.",
+      "en": "Follow news and international events on a map with thematic layers."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/koala73/worldmonitor/blob/main/LICENSE",
+    "website": "https://github.com/koala73/worldmonitor",
+    "releases": "https://github.com/koala73/worldmonitor/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/koala73/worldmonitor"
+    },
+    "stars": {
+      "count": 93493,
+      "source": "https://github.com/koala73/worldmonitor/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.11.11",
+      "date": "2026-12-07",
+      "source": "https://github.com/koala73/worldmonitor/releases/tag/v2.11.11",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 232049144,
+          "size_max": 232049144
+        },
+        {
+          "platform": "macos",
+          "size_min": 68931224,
+          "size_max": 68931224
+        },
+        {
+          "platform": "windows",
+          "size_min": 45315201,
+          "size_max": 45315201
+        }
+      ]
+    }
+  },
+  {
+    "id": "koodo-reader",
+    "name": "Koodo Reader",
+    "repo": "https://github.com/koodo-reader/koodo-reader",
+    "author": "koodo-reader",
+    "level": "base",
+    "category": "ufficio",
+    "description": {
+      "it": "Riunisce libri digitali in una libreria e salva annotazioni e progressi di lettura.",
+      "en": "Collect ebooks in a library and keep annotations and reading progress."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/koodo-reader/koodo-reader/blob/dev/LICENSE",
+    "website": "https://github.com/koodo-reader/koodo-reader",
+    "releases": "https://github.com/koodo-reader/koodo-reader/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/koodo-reader/koodo-reader"
+    },
+    "stars": {
+      "count": 29150,
+      "source": "https://github.com/koodo-reader/koodo-reader/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.4.9",
+      "date": "2026-11-28",
+      "source": "https://github.com/koodo-reader/koodo-reader/releases/tag/v2.4.9",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 152745490,
+          "size_max": 152745490
+        },
+        {
+          "platform": "macos",
+          "size_min": 151644065,
+          "size_max": 151644065
+        },
+        {
+          "platform": "windows",
+          "size_min": 118481607,
+          "size_max": 118481607
+        }
+      ]
+    }
+  },
+  {
+    "id": "kitty",
+    "name": "kitty",
+    "repo": "https://github.com/kovidgoyal/kitty",
+    "author": "kovidgoyal",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Esegue sessioni da terminale con finestre, schede e rendering accelerato.",
+      "en": "Run terminal sessions with windows, tabs and accelerated rendering."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/kovidgoyal/kitty/blob/master/LICENSE",
+    "website": "https://github.com/kovidgoyal/kitty",
+    "releases": "https://github.com/kovidgoyal/kitty/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/kovidgoyal/kitty"
+    },
+    "stars": {
+      "count": 36137,
+      "source": "https://github.com/kovidgoyal/kitty/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.51.1",
+      "date": "2026-11-23",
+      "source": "https://github.com/kovidgoyal/kitty/releases/tag/v0.51.1",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 80945095,
+          "size_max": 80945095
+        }
+      ]
+    }
+  },
+  {
+    "id": "tinypng4mac",
+    "name": "TinyPNG4Mac",
+    "repo": "https://github.com/kyleduo/TinyPNG4Mac",
+    "author": "kyleduo",
+    "level": "base",
+    "category": "foto",
+    "description": {
+      "it": "Prepara PNG e JPEG più leggeri da un client per il servizio di compressione.",
+      "en": "Prepare smaller PNG and JPEG files from a desktop client for the compression service."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/kyleduo/TinyPNG4Mac/blob/master/LICENSE",
+    "website": "https://github.com/kyleduo/TinyPNG4Mac",
+    "releases": "https://github.com/kyleduo/TinyPNG4Mac/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/kyleduo/TinyPNG4Mac"
+    },
+    "stars": {
+      "count": 4007,
+      "source": "https://github.com/kyleduo/TinyPNG4Mac/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.2.1",
+      "date": "2025-12-04",
+      "source": "https://github.com/kyleduo/TinyPNG4Mac/releases/tag/v2.2.1",
+      "packages": []
+    }
+  },
+  {
+    "id": "ladybird",
+    "name": "Ladybird",
+    "repo": "https://github.com/LadybirdBrowser/ladybird",
+    "author": "LadybirdBrowser",
+    "level": "avanz",
+    "category": "rete",
+    "description": {
+      "it": "Sviluppa e prova un browser con un motore web indipendente.",
+      "en": "Develop and test a browser built around an independent web engine."
+    },
+    "alternatives": [],
+    "license": "BSD-2-Clause",
+    "license_url": "https://github.com/LadybirdBrowser/ladybird/blob/master/LICENSE",
+    "website": "https://github.com/LadybirdBrowser/ladybird",
+    "releases": "https://github.com/LadybirdBrowser/ladybird/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/LadybirdBrowser/ladybird"
+    },
+    "stars": {
+      "count": 71500,
+      "source": "https://github.com/LadybirdBrowser/ladybird/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "2026.50.1",
+      "date": "2026-12-10",
+      "source": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.1",
+      "packages": []
+    }
+  },
+  {
+    "id": "langbot",
+    "name": "LangBot",
+    "repo": "https://github.com/langbot-app/LangBot",
+    "author": "langbot-app",
+    "level": "avanz",
+    "category": "comm",
+    "description": {
+      "it": "Collega bot conversazionali a piattaforme di messaggistica e configura i modelli da un pannello web.",
+      "en": "Connect chatbots to messaging platforms and configure their models from a web console."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/langbot-app/LangBot/blob/master/LICENSE",
+    "website": "https://github.com/langbot-app/LangBot",
+    "releases": "https://github.com/langbot-app/LangBot/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/langbot-app/LangBot"
+    },
+    "stars": {
+      "count": 23880,
+      "source": "https://github.com/langbot-app/LangBot/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v4.12.2",
+      "date": "2026-12-12",
+      "source": "https://github.com/langbot-app/LangBot/releases/tag/v4.12.2",
+      "packages": []
+    }
+  },
+  {
+    "id": "airbattery",
+    "name": "AirBattery",
+    "repo": "https://github.com/lihaoyun6/AirBattery",
+    "author": "lihaoyun6",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Mostra sul Mac la carica dei dispositivi Apple e degli accessori collegati.",
+      "en": "See battery levels for Apple devices and connected accessories on a Mac."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/lihaoyun6/AirBattery/blob/main/LICENSE",
+    "website": "https://github.com/lihaoyun6/AirBattery",
+    "releases": "https://github.com/lihaoyun6/AirBattery/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/lihaoyun6/AirBattery"
+    },
+    "stars": {
+      "count": 3009,
+      "source": "https://github.com/lihaoyun6/AirBattery/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "1.6.3",
+      "date": "2025-06-10",
+      "source": "https://github.com/lihaoyun6/AirBattery/releases/tag/1.6.3",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 9518933,
+          "size_max": 9518933
+        }
+      ]
+    }
+  },
+  {
+    "id": "topit",
+    "name": "Topit",
+    "repo": "https://github.com/lihaoyun6/Topit",
+    "author": "lihaoyun6",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Tiene visibili in primo piano le finestre scelte mentre lavori su altre app.",
+      "en": "Keep selected windows visible while you work in other apps."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/lihaoyun6/Topit/blob/main/LICENSE",
+    "website": "https://github.com/lihaoyun6/Topit",
+    "releases": "https://github.com/lihaoyun6/Topit/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/lihaoyun6/Topit"
+    },
+    "stars": {
+      "count": 1568,
+      "source": "https://github.com/lihaoyun6/Topit/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "0.1.5",
+      "date": "2024-12-01",
+      "source": "https://github.com/lihaoyun6/Topit/releases/tag/0.1.5",
+      "packages": []
+    }
+  },
+  {
+    "id": "lima",
+    "name": "Lima",
+    "repo": "https://github.com/lima-vm/lima",
+    "author": "lima-vm",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Avvia macchine virtuali Linux per eseguire servizi e container in locale.",
+      "en": "Start Linux virtual machines to run services and containers locally."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/lima-vm/lima/blob/master/LICENSE",
+    "website": "https://github.com/lima-vm/lima",
+    "releases": "https://github.com/lima-vm/lima/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/lima-vm/lima"
+    },
+    "stars": {
+      "count": 22640,
+      "source": "https://github.com/lima-vm/lima/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.3.1",
+      "date": "2026-12-07",
+      "source": "https://github.com/lima-vm/lima/releases/tag/v2.3.1",
+      "packages": []
+    }
+  },
+  {
+    "id": "magnitude",
+    "name": "Magnitude",
+    "repo": "https://github.com/magnitudedev/magnitude",
+    "author": "magnitudedev",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Automatizza prove di interfaccia web a partire da passi descritti in linguaggio naturale.",
+      "en": "Automate browser interface tests from steps written in natural language."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/magnitudedev/magnitude/blob/main/LICENSE",
+    "website": "https://github.com/magnitudedev/magnitude",
+    "releases": "https://github.com/magnitudedev/magnitude/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/magnitudedev/magnitude"
+    },
+    "stars": {
+      "count": 18370,
+      "source": "https://github.com/magnitudedev/magnitude/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "@magnitudedev/cli@0.3.28",
+      "date": "2026-12-11",
+      "source": "https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.28",
+      "packages": []
+    }
+  },
+  {
+    "id": "marktext",
+    "name": "MarkText",
+    "repo": "https://github.com/marktext/marktext",
+    "author": "marktext",
+    "level": "base",
+    "category": "ufficio",
+    "description": {
+      "it": "Scrive Markdown mostrando nel documento il risultato della formattazione.",
+      "en": "Write Markdown while seeing the formatted result inside the document."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/marktext/marktext/blob/develop/LICENSE",
+    "website": "https://github.com/marktext/marktext",
+    "releases": "https://github.com/marktext/marktext/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/marktext/marktext"
+    },
+    "stars": {
+      "count": 64906,
+      "source": "https://github.com/marktext/marktext/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.24.0",
+      "date": "2026-12-01",
+      "source": "https://github.com/marktext/marktext/releases/tag/v0.24.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 177672554,
+          "size_max": 177672554
+        },
+        {
+          "platform": "macos",
+          "size_min": 170916488,
+          "size_max": 170916488
+        },
+        {
+          "platform": "windows",
+          "size_min": 155848059,
+          "size_max": 155848059
+        }
+      ]
+    }
+  },
+  {
+    "id": "masscode",
+    "name": "massCode",
+    "repo": "https://github.com/massCodeIO/massCode",
+    "author": "massCodeIO",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Conserva frammenti di codice in raccolte consultabili con ricerca e sintassi colorata.",
+      "en": "Keep code snippets in searchable collections with syntax highlighting."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/massCodeIO/massCode/blob/main/LICENSE",
+    "website": "https://github.com/massCodeIO/massCode",
+    "releases": "https://github.com/massCodeIO/massCode/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/massCodeIO/massCode"
+    },
+    "stars": {
+      "count": 7129,
+      "source": "https://github.com/massCodeIO/massCode/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v6.4.0",
+      "date": "2026-11-24",
+      "source": "https://github.com/massCodeIO/massCode/releases/tag/v6.4.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 296051148,
+          "size_max": 296051148
+        },
+        {
+          "platform": "macos",
+          "size_min": 279316094,
+          "size_max": 279316094
+        },
+        {
+          "platform": "windows",
+          "size_min": 236500441,
+          "size_max": 236500441
+        }
+      ]
+    }
+  },
+  {
+    "id": "applite",
+    "name": "Applite",
+    "repo": "https://github.com/milanvarady/Applite",
+    "author": "milanvarady",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Cerca e gestisce applicazioni Mac distribuite come cask Homebrew tramite una finestra grafica.",
+      "en": "Find and manage Mac apps distributed as Homebrew casks from a graphical window."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/milanvarady/Applite/blob/main/LICENSE-3RD-PARTY.txt",
+    "website": "https://github.com/milanvarady/Applite",
+    "releases": "https://github.com/milanvarady/Applite/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/milanvarady/Applite"
+    },
+    "stars": {
+      "count": 7191,
+      "source": "https://github.com/milanvarady/Applite/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.4.2",
+      "date": "2026-09-05",
+      "source": "https://github.com/milanvarady/Applite/releases/tag/v1.4.2",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 7935548,
+          "size_max": 7935548
+        }
+      ]
+    }
+  },
+  {
+    "id": "mitmproxy",
+    "name": "mitmproxy",
+    "repo": "https://github.com/mitmproxy/mitmproxy",
+    "author": "mitmproxy",
+    "level": "avanz",
+    "category": "rete",
+    "description": {
+      "it": "Ispeziona il traffico HTTP di un ambiente di prova tramite un proxy locale.",
+      "en": "Inspect HTTP traffic in a test environment through a local proxy."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/mitmproxy/mitmproxy/blob/main/LICENSE",
+    "website": "https://github.com/mitmproxy/mitmproxy",
+    "releases": "https://github.com/mitmproxy/mitmproxy/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/mitmproxy/mitmproxy"
+    },
+    "stars": {
+      "count": 47587,
+      "source": "https://github.com/mitmproxy/mitmproxy/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v12.3.1",
+      "date": "2026-10-25",
+      "source": "https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.1",
+      "packages": []
+    }
+  },
+  {
+    "id": "mjml",
+    "name": "MJML",
+    "repo": "https://github.com/mjmlio/mjml",
+    "author": "mjmlio",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Converte modelli di posta in HTML impaginato per più client email.",
+      "en": "Compile email templates into HTML layouts for multiple mail clients."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/mjmlio/mjml/blob/master/LICENSE.md",
+    "website": "https://github.com/mjmlio/mjml",
+    "releases": "https://github.com/mjmlio/mjml/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/mjmlio/mjml"
+    },
+    "stars": {
+      "count": 18326,
+      "source": "https://github.com/mjmlio/mjml/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v5.4.1",
+      "date": "2026-09-10",
+      "source": "https://github.com/mjmlio/mjml/releases/tag/v5.4.1",
+      "packages": []
+    }
+  },
+  {
+    "id": "maestro",
+    "name": "Maestro",
+    "repo": "https://github.com/mobile-dev-inc/maestro",
+    "author": "mobile-dev-inc",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Definisce flussi di prova che riproducono tocchi e altre interazioni nelle app mobili.",
+      "en": "Define test flows that reproduce taps and other interactions in mobile apps."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/mobile-dev-inc/Maestro/blob/main/LICENSE",
+    "website": "https://github.com/mobile-dev-inc/maestro",
+    "releases": "https://github.com/mobile-dev-inc/maestro/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/mobile-dev-inc/maestro"
+    },
+    "stars": {
+      "count": 16701,
+      "source": "https://github.com/mobile-dev-inc/maestro/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "cli-2.13.0",
+      "date": "2026-11-27",
+      "source": "https://github.com/mobile-dev-inc/Maestro/releases/tag/cli-2.13.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "mockoon",
+    "name": "Mockoon",
+    "repo": "https://github.com/mockoon/mockoon",
+    "author": "mockoon",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Simula endpoint HTTP e risposte per sviluppare con servizi ancora indisponibili.",
+      "en": "Simulate HTTP endpoints and responses while developing against unavailable services."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/mockoon/mockoon/blob/main/LICENSE.md",
+    "website": "https://github.com/mockoon/mockoon",
+    "releases": "https://github.com/mockoon/mockoon/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/mockoon/mockoon"
+    },
+    "stars": {
+      "count": 8516,
+      "source": "https://github.com/mockoon/mockoon/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v9.11.0",
+      "date": "2026-12-03",
+      "source": "https://github.com/mockoon/mockoon/releases/tag/v9.11.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 136836379,
+          "size_max": 136836379
+        },
+        {
+          "platform": "macos",
+          "size_min": 131022776,
+          "size_max": 131022776
+        },
+        {
+          "platform": "windows",
+          "size_min": 128442496,
+          "size_max": 128442496
+        }
+      ]
+    }
+  },
+  {
+    "id": "picgo",
+    "name": "PicGo",
+    "repo": "https://github.com/Molunerfinn/PicGo",
+    "author": "Molunerfinn",
+    "level": "base",
+    "category": "foto",
+    "description": {
+      "it": "Carica immagini sui servizi configurati e restituisce un collegamento da riusare.",
+      "en": "Upload images to configured hosting services and copy reusable links."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/Molunerfinn/PicGo/blob/dev/LICENSE",
+    "website": "https://github.com/Molunerfinn/PicGo",
+    "releases": "https://github.com/Molunerfinn/PicGo/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/Molunerfinn/PicGo"
+    },
+    "stars": {
+      "count": 27567,
+      "source": "https://github.com/Molunerfinn/PicGo/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v3.0.5",
+      "date": "2026-12-05",
+      "source": "https://github.com/Molunerfinn/PicGo/releases/tag/v3.0.5",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 163102224,
+          "size_max": 163102224
+        },
+        {
+          "platform": "macos",
+          "size_min": 160182386,
+          "size_max": 160182386
+        },
+        {
+          "platform": "windows",
+          "size_min": 125007072,
+          "size_max": 125007072
+        }
+      ]
+    }
+  },
+  {
+    "id": "yaak",
+    "name": "Yaak",
+    "repo": "https://github.com/mountain-loop/yaak",
+    "author": "mountain-loop",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Prepara richieste a servizi HTTP, GraphQL e gRPC in spazi di lavoro locali.",
+      "en": "Prepare HTTP, GraphQL and gRPC requests in local workspaces."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/mountain-loop/yaak/blob/main/LICENSE",
+    "website": "https://github.com/mountain-loop/yaak",
+    "releases": "https://github.com/mountain-loop/yaak/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/mountain-loop/yaak"
+    },
+    "stars": {
+      "count": 19631,
+      "source": "https://github.com/mountain-loop/yaak/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2026.9.1",
+      "date": "2026-11-01",
+      "source": "https://github.com/mountain-loop/yaak/releases/tag/v2026.9.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 154397176,
+          "size_max": 154397176
+        },
+        {
+          "platform": "macos",
+          "size_min": 69188323,
+          "size_max": 69188323
+        },
+        {
+          "platform": "windows",
+          "size_min": 46732096,
+          "size_max": 46732096
+        }
+      ]
+    }
+  },
+  {
+    "id": "muxy",
+    "name": "Muxy",
+    "repo": "https://github.com/muxy-app/muxy",
+    "author": "muxy-app",
+    "level": "base",
+    "category": "video",
+    "description": {
+      "it": "Gestisce conversione e preparazione di file audio e video da un'interfaccia desktop.",
+      "en": "Manage conversion and preparation of audio and video files from a desktop interface."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/muxy-app/muxy/blob/main/LICENSE",
+    "website": "https://github.com/muxy-app/muxy",
+    "releases": "https://github.com/muxy-app/muxy/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/muxy-app/muxy"
+    },
+    "stars": {
+      "count": 2408,
+      "source": "https://github.com/muxy-app/muxy/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.6.0",
+      "date": "2026-11-29",
+      "source": "https://github.com/muxy-app/muxy/releases/tag/v2.6.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 35723768,
+          "size_max": 35723768
+        },
+        {
+          "platform": "macos",
+          "size_min": 29507359,
+          "size_max": 29507359
+        },
+        {
+          "platform": "windows",
+          "size_min": 27864095,
+          "size_max": 27864095
+        }
+      ]
+    }
+  },
+  {
+    "id": "last30days-skill",
+    "name": "Last 30 Days",
+    "repo": "https://github.com/mvanhorn/last30days-skill",
+    "author": "mvanhorn",
+    "level": "avanz",
+    "category": "ufficio",
+    "description": {
+      "it": "Raccoglie discussioni recenti su un tema per preparare un riepilogo di ricerca.",
+      "en": "Collect recent discussions on a topic to prepare a research summary."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/mvanhorn/last30days-skill/blob/main/LICENSE",
+    "website": "https://github.com/mvanhorn/last30days-skill",
+    "releases": "https://github.com/mvanhorn/last30days-skill/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/mvanhorn/last30days-skill"
+    },
+    "stars": {
+      "count": 83842,
+      "source": "https://github.com/mvanhorn/last30days-skill/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v4.10.0",
+      "date": "2026-12-10",
+      "source": "https://github.com/mvanhorn/last30days-skill/releases/tag/v4.10.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "flowvision",
+    "name": "FlowVision",
+    "repo": "https://github.com/netdcy/FlowVision",
+    "author": "netdcy",
+    "level": "base",
+    "category": "foto",
+    "description": {
+      "it": "Sfoglia cartelle di immagini con anteprime e visualizzazione a tutto schermo sul Mac.",
+      "en": "Browse image folders with thumbnails and fullscreen viewing on Mac."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/netdcy/FlowVision/blob/main/LICENSE",
+    "website": "https://github.com/netdcy/FlowVision",
+    "releases": "https://github.com/netdcy/FlowVision/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/netdcy/FlowVision"
+    },
+    "stars": {
+      "count": 1497,
+      "source": "https://github.com/netdcy/FlowVision/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "1.7.6",
+      "date": "2026-09-08",
+      "source": "https://github.com/netdcy/FlowVision/releases/tag/1.7.6",
+      "packages": []
+    }
+  },
+  {
+    "id": "keepingyouawake",
+    "name": "KeepingYouAwake",
+    "repo": "https://github.com/newmarcel/KeepingYouAwake",
+    "author": "newmarcel",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Mantiene sveglio il Mac per una durata scelta dalla barra dei menu.",
+      "en": "Keep a Mac awake for a chosen duration from the menu bar."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/newmarcel/KeepingYouAwake/blob/main/LICENSE",
+    "website": "https://github.com/newmarcel/KeepingYouAwake",
+    "releases": "https://github.com/newmarcel/KeepingYouAwake/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/newmarcel/KeepingYouAwake"
+    },
+    "stars": {
+      "count": 7110,
+      "source": "https://github.com/newmarcel/KeepingYouAwake/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "1.6.8",
+      "date": "2025-09-12",
+      "source": "https://github.com/newmarcel/KeepingYouAwake/releases/tag/1.6.8",
+      "packages": []
+    }
+  },
+  {
+    "id": "strata",
+    "name": "Strata",
+    "repo": "https://github.com/Niko1221/Strata",
+    "author": "Niko1221",
+    "level": "avanz",
+    "category": "agenti",
+    "description": {
+      "it": "Prepara raccolte di modelli linguistici per l'esecuzione locale su Mac e computer con GPU.",
+      "en": "Prepare collections of language models for local inference on Macs and GPU-equipped computers."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/Niko1221/Strata/blob/main/LICENSE",
+    "website": "https://github.com/Niko1221/Strata",
+    "releases": "https://github.com/Niko1221/Strata/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/Niko1221/Strata"
+    },
+    "stars": {
+      "count": 61540,
+      "source": "https://github.com/Niko1221/Strata/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.2.30",
+      "date": "2026-12-12",
+      "source": "https://github.com/Niko1221/Strata/releases/tag/v0.2.30",
+      "packages": []
+    }
+  },
+  {
+    "id": "ntfstool",
+    "name": "NTFSTool",
+    "repo": "https://github.com/ntfstool/ntfstool",
+    "author": "ntfstool",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Gestisce il montaggio di volumi NTFS collegati a macOS.",
+      "en": "Manage mounting of NTFS volumes attached to macOS."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/ntfstool/ntfstool/blob/master/COPYING",
+    "website": "https://github.com/ntfstool/ntfstool",
+    "releases": "https://github.com/ntfstool/ntfstool/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/ntfstool/ntfstool"
+    },
+    "stars": {
+      "count": 4293,
+      "source": "https://github.com/ntfstool/ntfstool/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v5.0.5",
+      "date": "2026-11-28",
+      "source": "https://github.com/ntfstool/ntfstool/releases/tag/v5.0.5",
+      "packages": []
+    }
+  },
+  {
+    "id": "nuttyartist-notes",
+    "name": "Notes",
+    "repo": "https://github.com/nuttyartist/notes",
+    "author": "nuttyartist",
+    "level": "base",
+    "category": "note",
+    "description": {
+      "it": "Crea e cerca appunti rapidi in una raccolta personale sul desktop.",
+      "en": "Create and search quick notes in a personal desktop collection."
+    },
+    "alternatives": [],
+    "license": "MPL-2.0",
+    "license_url": "https://github.com/nuttyartist/notes/blob/master/LICENSE",
+    "website": "https://github.com/nuttyartist/notes",
+    "releases": "https://github.com/nuttyartist/notes/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/nuttyartist/notes"
+    },
+    "stars": {
+      "count": 4268,
+      "source": "https://github.com/nuttyartist/notes/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.3.1",
+      "date": "2024-10-01",
+      "source": "https://github.com/nuttyartist/notes/releases/tag/v2.3.1",
+      "packages": []
+    }
+  },
+  {
+    "id": "superpowers",
+    "name": "Superpowers",
+    "repo": "https://github.com/obra/superpowers",
+    "author": "obra",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Aggiunge procedure di pianificazione e revisione ai flussi degli agenti di sviluppo.",
+      "en": "Add planning and review procedures to coding agent workflows."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "website": "https://github.com/obra/superpowers",
+    "releases": "https://github.com/obra/superpowers/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/obra/superpowers"
+    },
+    "stars": {
+      "count": 336862,
+      "source": "https://github.com/obra/superpowers/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v7.1.0",
+      "date": "2026-12-12",
+      "source": "https://github.com/obra/superpowers/releases/tag/v7.1.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "switchhosts",
+    "name": "SwitchHosts",
+    "repo": "https://github.com/oldj/SwitchHosts",
+    "author": "oldj",
+    "level": "avanz",
+    "category": "rete",
+    "description": {
+      "it": "Crea profili per il file hosts e passa rapidamente da una configurazione all'altra.",
+      "en": "Create hosts file profiles and switch between configurations quickly."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/oldj/SwitchHosts/blob/master/LICENSE",
+    "website": "https://github.com/oldj/SwitchHosts",
+    "releases": "https://github.com/oldj/SwitchHosts/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/oldj/SwitchHosts"
+    },
+    "stars": {
+      "count": 27550,
+      "source": "https://github.com/oldj/SwitchHosts/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v5.0.3",
+      "date": "2026-10-20",
+      "source": "https://github.com/oldj/SwitchHosts/releases/tag/v5.0.3",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 83823096,
+          "size_max": 83823096
+        },
+        {
+          "platform": "macos",
+          "size_min": 4729522,
+          "size_max": 4729522
+        },
+        {
+          "platform": "windows",
+          "size_min": 3535970,
+          "size_max": 3535970
+        }
+      ]
+    }
+  },
+  {
+    "id": "removemacai",
+    "name": "RemoveMacAI",
+    "repo": "https://github.com/omlahore/RemoveMacAI",
+    "author": "omlahore",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Applica impostazioni locali per disattivare componenti di Apple Intelligence sul Mac.",
+      "en": "Apply local settings to disable Apple Intelligence components on Mac."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/omlahore/RemoveMacAI/blob/main/LICENSE",
+    "website": "https://github.com/omlahore/RemoveMacAI",
+    "releases": "https://github.com/omlahore/RemoveMacAI/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/omlahore/RemoveMacAI"
+    },
+    "stars": {
+      "count": 6561,
+      "source": "https://github.com/omlahore/RemoveMacAI/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.3.4",
+      "date": "2026-12-12",
+      "source": "https://github.com/omlahore/RemoveMacAI/releases/tag/v1.3.4",
+      "packages": []
+    }
+  },
+  {
+    "id": "port-killer",
+    "name": "Port Killer",
+    "repo": "https://github.com/productdevbook/port-killer",
+    "author": "productdevbook",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Mostra quali processi usano le porte locali e permette di terminarli.",
+      "en": "See which processes use local ports and stop them."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/productdevbook/port-killer/blob/main/LICENSE",
+    "website": "https://github.com/productdevbook/port-killer",
+    "releases": "https://github.com/productdevbook/port-killer/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/productdevbook/port-killer"
+    },
+    "stars": {
+      "count": 5188,
+      "source": "https://github.com/productdevbook/port-killer/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v3.4.0",
+      "date": "2026-10-15",
+      "source": "https://github.com/productdevbook/port-killer/releases/tag/v3.4.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 973304,
+          "size_max": 973304
+        },
+        {
+          "platform": "macos",
+          "size_min": 8307985,
+          "size_max": 8307985
+        },
+        {
+          "platform": "windows",
+          "size_min": 566906,
+          "size_max": 566906
+        }
+      ]
+    }
+  },
+  {
+    "id": "anotherredisdesktopmanager",
+    "name": "Another Redis Desktop Manager",
+    "repo": "https://github.com/qishibo/AnotherRedisDesktopManager",
+    "author": "qishibo",
+    "level": "avanz",
+    "category": "dati",
+    "description": {
+      "it": "Esplora chiavi e modifica dati nei database Redis da un client grafico.",
+      "en": "Browse keys and edit Redis data through a graphical client."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/qishibo/AnotherRedisDesktopManager/blob/master/LICENSE",
+    "website": "https://github.com/qishibo/AnotherRedisDesktopManager",
+    "releases": "https://github.com/qishibo/AnotherRedisDesktopManager/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/qishibo/AnotherRedisDesktopManager"
+    },
+    "stars": {
+      "count": 34873,
+      "source": "https://github.com/qishibo/AnotherRedisDesktopManager/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.7.6",
+      "date": "2026-12-03",
+      "source": "https://github.com/qishibo/AnotherRedisDesktopManager/releases/tag/v1.7.6",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 84483169,
+          "size_max": 84483169
+        },
+        {
+          "platform": "macos",
+          "size_min": 87386065,
+          "size_max": 87386065
+        },
+        {
+          "platform": "windows",
+          "size_min": 61951958,
+          "size_max": 61951958
+        }
+      ]
+    }
+  },
+  {
+    "id": "vimr",
+    "name": "VimR",
+    "repo": "https://github.com/qvacua/vimr",
+    "author": "qvacua",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Usa Neovim da un'interfaccia Mac con schede e navigazione dei file.",
+      "en": "Use Neovim from a Mac interface with tabs and file navigation."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/qvacua/vimr/blob/master/LICENSE",
+    "website": "https://github.com/qvacua/vimr",
+    "releases": "https://github.com/qvacua/vimr/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/qvacua/vimr"
+    },
+    "stars": {
+      "count": 7019,
+      "source": "https://github.com/qvacua/vimr/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.69.0-20261210.210219",
+      "date": "2026-12-10",
+      "source": "https://github.com/qvacua/vimr/releases/tag/v0.69.0-20261210.210219",
+      "packages": []
+    }
+  },
+  {
+    "id": "windhawk",
+    "name": "Windhawk",
+    "repo": "https://github.com/ramensoftware/windhawk",
+    "author": "ramensoftware",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Gestisce moduli che modificano aspetti del comportamento e dell'aspetto di Windows.",
+      "en": "Manage modules that customize Windows behavior and appearance."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/ramensoftware/windhawk/blob/main/LICENSE",
+    "website": "https://github.com/ramensoftware/windhawk",
+    "releases": "https://github.com/ramensoftware/windhawk/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/ramensoftware/windhawk"
+    },
+    "stars": {
+      "count": 10480,
+      "source": "https://github.com/ramensoftware/windhawk/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.7.3",
+      "date": "2025-12-08",
+      "source": "https://github.com/ramensoftware/windhawk/releases/tag/v1.7.3",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 11570480,
+          "size_max": 11570480
+        }
+      ]
+    }
+  },
+  {
+    "id": "rancher-desktop",
+    "name": "Rancher Desktop",
+    "repo": "https://github.com/rancher-sandbox/rancher-desktop",
+    "author": "rancher-sandbox",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Predispone un ambiente desktop per lavorare con container e cluster Kubernetes locali.",
+      "en": "Set up a desktop environment for containers and local Kubernetes clusters."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/rancher-sandbox/rancher-desktop/blob/main/LICENSE",
+    "website": "https://github.com/rancher-sandbox/rancher-desktop",
+    "releases": "https://github.com/rancher-sandbox/rancher-desktop/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/rancher-sandbox/rancher-desktop"
+    },
+    "stars": {
+      "count": 7442,
+      "source": "https://github.com/rancher-sandbox/rancher-desktop/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.25.0",
+      "date": "2026-11-05",
+      "source": "https://github.com/rancher-sandbox/rancher-desktop/releases/tag/v1.25.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 732579843,
+          "size_max": 732579843
+        },
+        {
+          "platform": "macos",
+          "size_min": 670867784,
+          "size_max": 670867784
+        },
+        {
+          "platform": "windows",
+          "size_min": 710930432,
+          "size_max": 710930432
+        }
+      ]
+    }
+  },
+  {
+    "id": "readest",
+    "name": "Readest",
+    "repo": "https://github.com/readest/readest",
+    "author": "readest",
+    "level": "base",
+    "category": "ufficio",
+    "description": {
+      "it": "Legge ebook con impaginazione adattabile, evidenziazioni e segnalibri.",
+      "en": "Read ebooks with adjustable layouts, highlights and bookmarks."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/readest/readest/blob/main/LICENSE",
+    "website": "https://github.com/readest/readest",
+    "releases": "https://github.com/readest/readest/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/readest/readest"
+    },
+    "stars": {
+      "count": 27281,
+      "source": "https://github.com/readest/readest/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.12.26",
+      "date": "2026-11-26",
+      "source": "https://github.com/readest/readest/releases/tag/v0.12.26",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 212385975,
+          "size_max": 212385975
+        },
+        {
+          "platform": "macos",
+          "size_min": 72439899,
+          "size_max": 72439899
+        },
+        {
+          "platform": "windows",
+          "size_min": 63027807,
+          "size_max": 63027807
+        }
+      ]
+    }
+  },
+  {
+    "id": "capcap",
+    "name": "CapCap",
+    "repo": "https://github.com/realskyrin/capcap",
+    "author": "realskyrin",
+    "level": "base",
+    "category": "foto",
+    "description": {
+      "it": "Cattura aree dello schermo e prepara le immagini per condividerle.",
+      "en": "Capture parts of the screen and prepare the images to share."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/realskyrin/capcap/blob/main/LICENSE",
+    "website": "https://github.com/realskyrin/capcap",
+    "releases": "https://github.com/realskyrin/capcap/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/realskyrin/capcap"
+    },
+    "stars": {
+      "count": 1158,
+      "source": "https://github.com/realskyrin/capcap/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "release-v1.7.29",
+      "date": "2026-12-09",
+      "source": "https://github.com/realskyrin/capcap/releases/tag/release-v1.7.29",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 9186013,
+          "size_max": 9186013
+        }
+      ]
+    }
+  },
+  {
+    "id": "relagit",
+    "name": "RelaGit",
+    "repo": "https://github.com/relagit/relagit",
+    "author": "relagit",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Rivede le differenze e prepara commit da un client Git grafico.",
+      "en": "Review diffs and prepare commits in a graphical Git client."
+    },
+    "alternatives": [],
+    "license": "LGPL-3.0",
+    "license_url": "https://github.com/relagit/relagit/blob/main/LICENSE",
+    "website": "https://github.com/relagit/relagit",
+    "releases": "https://github.com/relagit/relagit/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/relagit/relagit"
+    },
+    "stars": {
+      "count": 1125,
+      "source": "https://github.com/relagit/relagit/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.16.11",
+      "date": "2026-04-30",
+      "source": "https://github.com/relagit/relagit/releases/tag/v0.16.11",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 131770005,
+          "size_max": 131770005
+        },
+        {
+          "platform": "macos",
+          "size_min": 132778368,
+          "size_max": 132778368
+        },
+        {
+          "platform": "windows",
+          "size_min": 117499943,
+          "size_max": 117499943
+        }
+      ]
+    }
+  },
+  {
+    "id": "responsively-app",
+    "name": "Responsively App",
+    "repo": "https://github.com/responsively-org/responsively-app",
+    "author": "responsively-org",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Apre una pagina in più dimensioni di schermo per controllare il layout responsivo.",
+      "en": "Open a page at several screen sizes to review its responsive layout."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/responsively-org/responsively-app/blob/main/LICENSE",
+    "website": "https://github.com/responsively-org/responsively-app",
+    "releases": "https://github.com/responsively-org/responsively-app/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/responsively-org/responsively-app"
+    },
+    "stars": {
+      "count": 25625,
+      "source": "https://github.com/responsively-org/responsively-app/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.0.0",
+      "date": "2026-12-06",
+      "source": "https://github.com/responsively-org/responsively-app/releases/tag/v2.0.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "rpcs3",
+    "name": "RPCS3",
+    "repo": "https://github.com/RPCS3/rpcs3",
+    "author": "RPCS3",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Esegue titoli PlayStation 3 in un emulatore per computer.",
+      "en": "Run PlayStation 3 titles in a computer emulator."
+    },
+    "alternatives": [],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/RPCS3/rpcs3/blob/master/LICENSE",
+    "website": "https://github.com/RPCS3/rpcs3",
+    "releases": "https://github.com/RPCS3/rpcs3/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/RPCS3/rpcs3"
+    },
+    "stars": {
+      "count": 20613,
+      "source": "https://github.com/RPCS3/rpcs3/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.0.44",
+      "date": "2026-11-30",
+      "source": "https://github.com/RPCS3/rpcs3/releases/tag/v0.0.44",
+      "packages": []
+    }
+  },
+  {
+    "id": "folo",
+    "name": "Folo",
+    "repo": "https://github.com/RSSNext/Folo",
+    "author": "RSSNext",
+    "level": "base",
+    "category": "ufficio",
+    "description": {
+      "it": "Riunisce aggiornamenti da feed e pubblicazioni in un lettore personale.",
+      "en": "Bring updates from feeds and publications into a personal reader."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/RSSNext/Folo/blob/dev/LICENSE",
+    "website": "https://github.com/RSSNext/Folo",
+    "releases": "https://github.com/RSSNext/Folo/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/RSSNext/Folo"
+    },
+    "stars": {
+      "count": 39488,
+      "source": "https://github.com/RSSNext/Folo/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "desktop/v1.19.0",
+      "date": "2026-12-11",
+      "source": "https://github.com/RSSNext/Folo/releases/tag/desktop/v1.19.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 139931074,
+          "size_max": 139931074
+        },
+        {
+          "platform": "macos",
+          "size_min": 129941825,
+          "size_max": 129941825
+        },
+        {
+          "platform": "windows",
+          "size_min": 155994928,
+          "size_max": 155994928
+        }
+      ]
+    }
+  },
+  {
+    "id": "qlmarkdown",
+    "name": "QLMarkdown",
+    "repo": "https://github.com/sbarex/QLMarkdown",
+    "author": "sbarex",
+    "level": "base",
+    "category": "ufficio",
+    "description": {
+      "it": "Mostra i file Markdown nel Finder attraverso un'anteprima Quick Look formattata.",
+      "en": "Preview formatted Markdown files in Finder through Quick Look."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/sbarex/QLMarkdown/blob/main/LICENSE.txt",
+    "website": "https://github.com/sbarex/QLMarkdown",
+    "releases": "https://github.com/sbarex/QLMarkdown/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/sbarex/QLMarkdown"
+    },
+    "stars": {
+      "count": 3835,
+      "source": "https://github.com/sbarex/QLMarkdown/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "1.5.7",
+      "date": "2026-10-02",
+      "source": "https://github.com/sbarex/QLMarkdown/releases/tag/1.5.7",
+      "packages": []
+    }
+  },
+  {
+    "id": "sourcecodesyntaxhighlight",
+    "name": "Syntax Highlight",
+    "repo": "https://github.com/sbarex/SourceCodeSyntaxHighlight",
+    "author": "sbarex",
+    "level": "base",
+    "category": "sviluppo",
+    "description": {
+      "it": "Mostra anteprime del codice in Quick Look con colori sintattici.",
+      "en": "Preview source files in Quick Look with syntax colors."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/sbarex/SourceCodeSyntaxHighlight/blob/master/LICENSE.txt",
+    "website": "https://github.com/sbarex/SourceCodeSyntaxHighlight",
+    "releases": "https://github.com/sbarex/SourceCodeSyntaxHighlight/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/sbarex/SourceCodeSyntaxHighlight"
+    },
+    "stars": {
+      "count": 4373,
+      "source": "https://github.com/sbarex/SourceCodeSyntaxHighlight/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "2.1.32",
+      "date": "2026-09-16",
+      "source": "https://github.com/sbarex/SourceCodeSyntaxHighlight/releases/tag/2.1.32",
+      "packages": []
+    }
+  },
+  {
+    "id": "create-dmg",
+    "name": "create-dmg",
+    "repo": "https://github.com/sindresorhus/create-dmg",
+    "author": "sindresorhus",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Prepara immagini disco macOS da usare per distribuire un'applicazione.",
+      "en": "Prepare macOS disk images for application distribution."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/sindresorhus/create-dmg/blob/main/license",
+    "website": "https://github.com/sindresorhus/create-dmg",
+    "releases": "https://github.com/sindresorhus/create-dmg/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/sindresorhus/create-dmg"
+    },
+    "stars": {
+      "count": 5399,
+      "source": "https://github.com/sindresorhus/create-dmg/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v8.1.0",
+      "date": "2026-03-21",
+      "source": "https://github.com/sindresorhus/create-dmg/releases/tag/v8.1.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "standard-notes",
+    "name": "Standard Notes",
+    "repo": "https://github.com/standardnotes/app",
+    "author": "standardnotes",
+    "level": "base",
+    "category": "note",
+    "description": {
+      "it": "Conserva e sincronizza appunti cifrati tra dispositivi.",
+      "en": "Store and sync encrypted notes across devices."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/standardnotes/app/blob/main/LICENSE",
+    "website": "https://github.com/standardnotes/app",
+    "releases": "https://github.com/standardnotes/app/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/standardnotes/app"
+    },
+    "stars": {
+      "count": 6759,
+      "source": "https://github.com/standardnotes/app/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "@standardnotes/desktop@3.203.0",
+      "date": "2026-11-02",
+      "source": "https://github.com/standardnotes/app/releases/tag/%40standardnotes/desktop%403.203.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 167059156,
+          "size_max": 167059156
+        },
+        {
+          "platform": "macos",
+          "size_min": 160127566,
+          "size_max": 160127566
+        },
+        {
+          "platform": "windows",
+          "size_min": 123761616,
+          "size_max": 123761616
+        }
+      ]
+    }
+  },
+  {
+    "id": "exifcleaner",
+    "name": "ExifCleaner",
+    "repo": "https://github.com/szTheory/exifcleaner",
+    "author": "szTheory",
+    "level": "base",
+    "category": "foto",
+    "description": {
+      "it": "Rimuove metadati incorporati nei file prima di condividerli.",
+      "en": "Remove embedded metadata from files before sharing them."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/szTheory/exifcleaner/blob/master/LICENSE",
+    "website": "https://github.com/szTheory/exifcleaner",
+    "releases": "https://github.com/szTheory/exifcleaner/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/szTheory/exifcleaner"
+    },
+    "stars": {
+      "count": 2959,
+      "source": "https://github.com/szTheory/exifcleaner/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v4.8.0",
+      "date": "2026-11-10",
+      "source": "https://github.com/szTheory/exifcleaner/releases/tag/v4.8.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 146261234,
+          "size_max": 146261234
+        },
+        {
+          "platform": "macos",
+          "size_min": 148981781,
+          "size_max": 148981781
+        },
+        {
+          "platform": "windows",
+          "size_min": 136221873,
+          "size_max": 136221873
+        }
+      ]
+    }
+  },
+  {
+    "id": "nomeiryoui",
+    "name": "No Meiryo UI",
+    "repo": "https://github.com/Tatsu-syo/noMeiryoUI",
+    "author": "Tatsu-syo",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Regola i caratteri usati in varie parti dell'interfaccia di Windows.",
+      "en": "Adjust fonts used across different parts of the Windows interface."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/Tatsu-syo/noMeiryoUI/blob/master/LICENSE",
+    "website": "https://github.com/Tatsu-syo/noMeiryoUI",
+    "releases": "https://github.com/Tatsu-syo/noMeiryoUI/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/Tatsu-syo/noMeiryoUI"
+    },
+    "stars": {
+      "count": 6834,
+      "source": "https://github.com/Tatsu-syo/noMeiryoUI/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "TAG-3.5.2.1",
+      "date": "2026-11-29",
+      "source": "https://github.com/Tatsu-syo/noMeiryoUI/releases/tag/TAG-3.5.2.1",
+      "packages": []
+    }
+  },
+  {
+    "id": "create-tauri-app",
+    "name": "create-tauri-app",
+    "repo": "https://github.com/tauri-apps/create-tauri-app",
+    "author": "tauri-apps",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Inizializza un progetto Tauri scegliendo un modello di frontend dal terminale.",
+      "en": "Initialize a Tauri project from a terminal prompt with a choice of frontend templates."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/tauri-apps/create-tauri-app/blob/dev/LICENSE.spdx",
+    "website": "https://github.com/tauri-apps/create-tauri-app",
+    "releases": "https://github.com/tauri-apps/create-tauri-app/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/tauri-apps/create-tauri-app"
+    },
+    "stars": {
+      "count": 1663,
+      "source": "https://github.com/tauri-apps/create-tauri-app/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "create-tauri-app-js-v4.8.1",
+      "date": "2026-12-03",
+      "source": "https://github.com/tauri-apps/create-tauri-app/releases/tag/create-tauri-app-js-v4.8.1",
+      "packages": []
+    }
+  },
+  {
+    "id": "tauri",
+    "name": "Tauri",
+    "repo": "https://github.com/tauri-apps/tauri",
+    "author": "tauri-apps",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Compila interfacce web con un backend Rust in applicazioni da distribuire su più sistemi.",
+      "en": "Package web interfaces with a Rust backend as apps for multiple systems."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/tauri-apps/tauri/blob/dev/LICENSE-APACHE-2.0",
+    "website": "https://github.com/tauri-apps/tauri",
+    "releases": "https://github.com/tauri-apps/tauri/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/tauri-apps/tauri"
+    },
+    "stars": {
+      "count": 113576,
+      "source": "https://github.com/tauri-apps/tauri/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "tauri-cli-v2.13.1",
+      "date": "2026-12-12",
+      "source": "https://github.com/tauri-apps/tauri/releases/tag/tauri-cli-v2.13.1",
+      "packages": []
+    }
+  },
+  {
+    "id": "openui",
+    "name": "OpenUI",
+    "repo": "https://github.com/thesysdev/openui",
+    "author": "thesysdev",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Costruisce componenti interattivi per presentare risultati di modelli linguistici in un'interfaccia web.",
+      "en": "Build interactive components for presenting language model output in a web interface."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/thesysdev/openui/blob/main/LICENSE",
+    "website": "https://github.com/thesysdev/openui",
+    "releases": "https://github.com/thesysdev/openui/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/thesysdev/openui"
+    },
+    "stars": {
+      "count": 23102,
+      "source": "https://github.com/thesysdev/openui/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "@openuidev/dashboard-library@1.2.0",
+      "date": "2026-12-11",
+      "source": "https://github.com/thesysdev/openui/releases/tag/%40openuidev/dashboard-library%401.2.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "edgeever",
+    "name": "EdgeEver",
+    "repo": "https://github.com/tianma-if/edgeever",
+    "author": "tianma-if",
+    "level": "avanz",
+    "category": "note",
+    "description": {
+      "it": "Gestisce appunti gerarchici in uno spazio di lavoro che si può pubblicare sul proprio server.",
+      "en": "Manage hierarchical notes in a workspace you can deploy on your own server."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/tianma-if/edgeever/blob/main/LICENSE",
+    "website": "https://github.com/tianma-if/edgeever",
+    "releases": "https://github.com/tianma-if/edgeever/releases",
+    "delivery": "self-hosted",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/tianma-if/edgeever"
+    },
+    "stars": {
+      "count": 4268,
+      "source": "https://github.com/tianma-if/edgeever/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.54.0",
+      "date": "2026-12-12",
+      "source": "https://github.com/tianma-if/edgeever/releases/tag/v2.54.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "colorpicker",
+    "name": "Colorpicker",
+    "repo": "https://github.com/toinane/colorpicker",
+    "author": "toinane",
+    "level": "base",
+    "category": "design",
+    "description": {
+      "it": "Preleva colori dallo schermo e riusa i loro valori in altri strumenti.",
+      "en": "Sample colors from the screen and reuse their values in other tools."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/Toinane/colorpicker/blob/master/LICENSE",
+    "website": "https://github.com/toinane/colorpicker",
+    "releases": "https://github.com/toinane/colorpicker/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/toinane/colorpicker"
+    },
+    "stars": {
+      "count": 1907,
+      "source": "https://github.com/toinane/colorpicker/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "2.3.0",
+      "date": "2025-10-02",
+      "source": "https://github.com/Toinane/colorpicker/releases/tag/2.3.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 90548085,
+          "size_max": 90548085
+        },
+        {
+          "platform": "macos",
+          "size_min": 101309493,
+          "size_max": 101309493
+        },
+        {
+          "platform": "windows",
+          "size_min": 90377920,
+          "size_max": 90377920
+        }
+      ]
+    }
+  },
+  {
+    "id": "traycer",
+    "name": "Traycer",
+    "repo": "https://github.com/traycerai/traycer",
+    "author": "traycerai",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Coordina sessioni di più agenti di sviluppo mantenendo un contesto condiviso tra i modelli.",
+      "en": "Coordinate sessions across multiple coding agents with shared context across models."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/traycerai/traycer/blob/main/LICENSE",
+    "website": "https://github.com/traycerai/traycer",
+    "releases": "https://github.com/traycerai/traycer/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/traycerai/traycer"
+    },
+    "stars": {
+      "count": 1896,
+      "source": "https://github.com/traycerai/traycer/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "desktop-v1.5.4",
+      "date": "2026-11-13",
+      "source": "https://github.com/traycerai/traycer/releases/tag/desktop-v1.5.4",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 195764233,
+          "size_max": 195764233
+        },
+        {
+          "platform": "macos",
+          "size_min": 227619959,
+          "size_max": 227619959
+        },
+        {
+          "platform": "windows",
+          "size_min": 171282432,
+          "size_max": 171282432
+        }
+      ]
+    }
+  },
+  {
+    "id": "miaoyan",
+    "name": "MiaoYan",
+    "repo": "https://github.com/tw93/MiaoYan",
+    "author": "tw93",
+    "level": "base",
+    "category": "note",
+    "description": {
+      "it": "Scrive note Markdown sul Mac e le organizza in cartelle locali.",
+      "en": "Write Markdown notes on a Mac and organize them in local folders."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/tw93/MiaoYan/blob/main/LICENSE",
+    "website": "https://github.com/tw93/MiaoYan",
+    "releases": "https://github.com/tw93/MiaoYan/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/tw93/MiaoYan"
+    },
+    "stars": {
+      "count": 8886,
+      "source": "https://github.com/tw93/MiaoYan/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "V4.14.0",
+      "date": "2026-12-07",
+      "source": "https://github.com/tw93/MiaoYan/releases/tag/V4.14.0",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 14606065,
+          "size_max": 14606065
+        }
+      ]
+    }
+  },
+  {
+    "id": "explorerpatcher",
+    "name": "ExplorerPatcher",
+    "repo": "https://github.com/valinet/ExplorerPatcher",
+    "author": "valinet",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Personalizza elementi dell'interfaccia Windows come la barra delle applicazioni.",
+      "en": "Customize Windows interface elements such as the taskbar."
+    },
+    "alternatives": [],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/valinet/ExplorerPatcher/blob/master/LICENSE",
+    "website": "https://github.com/valinet/ExplorerPatcher",
+    "releases": "https://github.com/valinet/ExplorerPatcher/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/valinet/ExplorerPatcher"
+    },
+    "stars": {
+      "count": 34545,
+      "source": "https://github.com/valinet/ExplorerPatcher/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "26100.9711.71.3",
+      "date": "2026-11-20",
+      "source": "https://github.com/valinet/ExplorerPatcher/releases/tag/26100.9711.71.3",
+      "packages": []
+    }
+  },
+  {
+    "id": "variety",
+    "name": "Variety",
+    "repo": "https://github.com/varietywalls/variety",
+    "author": "varietywalls",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Cambia periodicamente lo sfondo del desktop Linux da raccolte scelte dall'utente.",
+      "en": "Rotate the Linux desktop wallpaper from user-selected collections."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/varietywalls/variety/blob/master/LICENSE",
+    "website": "https://github.com/varietywalls/variety",
+    "releases": "https://github.com/varietywalls/variety/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/varietywalls/variety"
+    },
+    "stars": {
+      "count": 1737,
+      "source": "https://github.com/varietywalls/variety/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "0.9.2",
+      "date": "2026-10-20",
+      "source": "https://github.com/varietywalls/variety/releases/tag/0.9.2",
+      "packages": []
+    }
+  },
+  {
+    "id": "vienna-rss",
+    "name": "Vienna",
+    "repo": "https://github.com/ViennaRSS/vienna-rss",
+    "author": "ViennaRSS",
+    "level": "base",
+    "category": "ufficio",
+    "description": {
+      "it": "Segue feed RSS e Atom da un lettore grafico per Mac.",
+      "en": "Follow RSS and Atom feeds from a graphical Mac reader."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/ViennaRSS/vienna-rss/blob/master/LICENCE.md",
+    "website": "https://github.com/ViennaRSS/vienna-rss",
+    "releases": "https://github.com/ViennaRSS/vienna-rss/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/ViennaRSS/vienna-rss"
+    },
+    "stars": {
+      "count": 1984,
+      "source": "https://github.com/ViennaRSS/vienna-rss/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v/3.10.8",
+      "date": "2026-07-19",
+      "source": "https://github.com/ViennaRSS/vienna-rss/releases/tag/v/3.10.8",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 9348304,
+          "size_max": 9348304
+        }
+      ]
+    }
+  },
+  {
+    "id": "vnote",
+    "name": "VNote",
+    "repo": "https://github.com/vnotex/vnote",
+    "author": "vnotex",
+    "level": "base",
+    "category": "note",
+    "description": {
+      "it": "Organizza quaderni Markdown con strumenti per navigare tra note e titoli.",
+      "en": "Organize Markdown notebooks with tools for navigating notes and headings."
+    },
+    "alternatives": [],
+    "license": "LGPL-3.0",
+    "license_url": "https://github.com/vnotex/vnote/blob/master/COPYING.LESSER",
+    "website": "https://github.com/vnotex/vnote",
+    "releases": "https://github.com/vnotex/vnote/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/vnotex/vnote"
+    },
+    "stars": {
+      "count": 13103,
+      "source": "https://github.com/vnotex/vnote/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v4.17.1",
+      "date": "2026-12-10",
+      "source": "https://github.com/vnotex/vnote/releases/tag/v4.17.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 236747256,
+          "size_max": 236747256
+        },
+        {
+          "platform": "macos",
+          "size_min": 340726833,
+          "size_max": 340726833
+        },
+        {
+          "platform": "windows",
+          "size_min": 192119000,
+          "size_max": 192119000
+        }
+      ]
+    }
+  },
+  {
+    "id": "waveterm",
+    "name": "Wave Terminal",
+    "repo": "https://github.com/wavetermdev/waveterm",
+    "author": "wavetermdev",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Affianca comandi, anteprime di file e connessioni remote nello stesso terminale.",
+      "en": "Use commands, file previews and remote connections within one terminal workspace."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/wavetermdev/waveterm/blob/main/LICENSE",
+    "website": "https://github.com/wavetermdev/waveterm",
+    "releases": "https://github.com/wavetermdev/waveterm/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/wavetermdev/waveterm"
+    },
+    "stars": {
+      "count": 22826,
+      "source": "https://github.com/wavetermdev/waveterm/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.14.5",
+      "date": "2026-04-16",
+      "source": "https://github.com/wavetermdev/waveterm/releases/tag/v0.14.5",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 205710996,
+          "size_max": 205710996
+        },
+        {
+          "platform": "macos",
+          "size_min": 200257009,
+          "size_max": 200257009
+        },
+        {
+          "platform": "windows",
+          "size_min": 180088832,
+          "size_max": 180088832
+        }
+      ]
+    }
+  },
+  {
+    "id": "imhex",
+    "name": "ImHex",
+    "repo": "https://github.com/WerWolv/ImHex",
+    "author": "WerWolv",
+    "level": "avanz",
+    "category": "re",
+    "description": {
+      "it": "Esplora file binari in esadecimale e visualizza strutture definite con schemi.",
+      "en": "Explore binary files in hexadecimal and visualize structures defined by patterns."
+    },
+    "alternatives": [],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/WerWolv/ImHex/blob/master/LICENSE",
+    "website": "https://github.com/WerWolv/ImHex",
+    "releases": "https://github.com/WerWolv/ImHex/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/WerWolv/ImHex"
+    },
+    "stars": {
+      "count": 56290,
+      "source": "https://github.com/WerWolv/ImHex/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.38.1",
+      "date": "2025-12-21",
+      "source": "https://github.com/WerWolv/ImHex/releases/tag/v1.38.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 189676024,
+          "size_max": 189676024
+        },
+        {
+          "platform": "macos",
+          "size_min": 47379315,
+          "size_max": 47379315
+        },
+        {
+          "platform": "windows",
+          "size_min": 38244352,
+          "size_max": 38244352
+        }
+      ]
+    }
+  },
+  {
+    "id": "rclick",
+    "name": "RClick",
+    "repo": "https://github.com/wflixu/RClick",
+    "author": "wflixu",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Aggiunge azioni al menu contestuale del Finder per velocizzare operazioni sui file.",
+      "en": "Add actions to the Finder context menu for common file tasks."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/wflixu/RClick/blob/main/LICENSE",
+    "website": "https://github.com/wflixu/RClick",
+    "releases": "https://github.com/wflixu/RClick/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/wflixu/RClick"
+    },
+    "stars": {
+      "count": 1220,
+      "source": "https://github.com/wflixu/RClick/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.3.4",
+      "date": "2026-11-14",
+      "source": "https://github.com/wflixu/RClick/releases/tag/v2.3.4",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 1410121,
+          "size_max": 1410121
+        }
+      ]
+    }
+  },
+  {
+    "id": "wox",
+    "name": "Wox",
+    "repo": "https://github.com/Wox-launcher/Wox",
+    "author": "Wox-launcher",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Avvia app e cerca contenuti usando una barra richiamabile da tastiera.",
+      "en": "Launch apps and find content through a keyboard-invoked search bar."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/Wox-launcher/Wox/blob/master/LICENSE",
+    "website": "https://github.com/Wox-launcher/Wox",
+    "releases": "https://github.com/Wox-launcher/Wox/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/Wox-launcher/Wox"
+    },
+    "stars": {
+      "count": 27787,
+      "source": "https://github.com/Wox-launcher/Wox/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v2.5.1",
+      "date": "2026-12-03",
+      "source": "https://github.com/Wox-launcher/Wox/releases/tag/v2.5.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 21255360,
+          "size_max": 21255360
+        },
+        {
+          "platform": "macos",
+          "size_min": 17892905,
+          "size_max": 17892905
+        },
+        {
+          "platform": "windows",
+          "size_min": 52532528,
+          "size_max": 52532528
+        }
+      ]
+    }
+  },
+  {
+    "id": "flyenv",
+    "name": "FlyEnv",
+    "repo": "https://github.com/xpf0000/FlyEnv",
+    "author": "xpf0000",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Avvia e configura servizi e ambienti di esecuzione per lo sviluppo web locale.",
+      "en": "Start and configure runtimes and services for local web development."
+    },
+    "alternatives": [],
+    "license": "BSD-3-Clause",
+    "license_url": "https://github.com/xpf0000/FlyEnv/blob/master/LICENSE",
+    "website": "https://github.com/xpf0000/FlyEnv",
+    "releases": "https://github.com/xpf0000/FlyEnv/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/xpf0000/FlyEnv"
+    },
+    "stars": {
+      "count": 3416,
+      "source": "https://github.com/xpf0000/FlyEnv/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v4.21.2",
+      "date": "2026-12-07",
+      "source": "https://github.com/xpf0000/FlyEnv/releases/tag/v4.21.2",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 142474036,
+          "size_max": 142474036
+        },
+        {
+          "platform": "macos",
+          "size_min": 177011449,
+          "size_max": 177011449
+        },
+        {
+          "platform": "windows",
+          "size_min": 157099648,
+          "size_max": 157099648
+        }
+      ]
+    }
+  },
+  {
+    "id": "flux-markdown",
+    "name": "Flux Markdown",
+    "repo": "https://github.com/xykong/flux-markdown",
+    "author": "xykong",
+    "level": "base",
+    "category": "ufficio",
+    "description": {
+      "it": "Visualizza documenti Markdown come testo impaginato in un'app per Mac.",
+      "en": "Read formatted Markdown documents in a Mac app."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/xykong/flux-markdown/blob/master/LICENSE",
+    "website": "https://github.com/xykong/flux-markdown",
+    "releases": "https://github.com/xykong/flux-markdown/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/xykong/flux-markdown"
+    },
+    "stars": {
+      "count": 1387,
+      "source": "https://github.com/xykong/flux-markdown/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v1.65.962",
+      "date": "2026-12-11",
+      "source": "https://github.com/xykong/flux-markdown/releases/tag/v1.65.962",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 33244314,
+          "size_max": 33244314
+        }
+      ]
+    }
+  },
+  {
+    "id": "eleven",
+    "name": "Eleven",
+    "repo": "https://github.com/Zfinix/eleven",
+    "author": "Zfinix",
+    "level": "avanz",
+    "category": "re",
+    "description": {
+      "it": "Esplora binari e pacchetti Android in un'interfaccia di analisi con annotazioni e riferimenti incrociati.",
+      "en": "Explore binaries and Android packages in an analysis interface with annotations and cross-references."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/Zfinix/eleven/blob/main/LICENSE",
+    "website": "https://github.com/Zfinix/eleven",
+    "releases": "https://github.com/Zfinix/eleven/releases",
+    "delivery": "desktop",
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-13",
+      "source": "https://github.com/Zfinix/eleven"
+    },
+    "stars": {
+      "count": 1072,
+      "source": "https://github.com/Zfinix/eleven/stargazers",
+      "date": "2026-12-13"
+    },
+    "release": {
+      "version": "v0.1.16",
+      "date": "2026-11-24",
+      "source": "https://github.com/Zfinix/eleven/releases/tag/v0.1.16",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 199047672,
+          "size_max": 199047672
+        },
+        {
+          "platform": "windows",
+          "size_min": 213481117,
+          "size_max": 213481117
+        }
+      ]
+    }
   }
 ]

@@ -240,6 +240,19 @@ class DailyCommandTests(unittest.TestCase):
         self.assertIn("modifiche a mano", result.stderr)
         self.assertNotIn("issue create", log)
 
+    def test_versioned_link_to_an_external_script_is_never_executed(self):
+        target = self.root / "external.py"
+        marker = self.root / "executed"
+        target.write_text(f"open({str(marker)!r}, 'w').write('executed')\n", encoding="utf-8")
+        script = self.seed / "tools" / "aggiorna_release.py"
+        script.unlink()
+        script.symlink_to(target)
+        self.git(self.seed, "add", "-A")
+        self.git(self.seed, "commit", "-q", "-m", "link")
+        result, _ = self.run_command(self.observed)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(marker.exists())
+
     def test_a_branch_without_the_sentinel_files_stops_before_enabling_anything(self):
         self.git(self.seed, "rm", "-q", "tools/doc-hashes.json")
         self.git(self.seed, "commit", "-q", "-m", "senza baseline")

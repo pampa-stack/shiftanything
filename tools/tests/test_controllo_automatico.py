@@ -249,6 +249,18 @@ class Flusso(unittest.TestCase):
             self.assertEqual((results["windows/x64"]["gimlet"]["passes"], results["windows/x64"]["gimlet"]["offered"]), (True, True), name)
             self.assertEqual(auto["windows"]["x64"]["gimlet"]["kind"], kind, name)
 
+    def test_ambito_utente_del_canale_terzo_passa_la_validazione(self):
+        """Codex #537: un manifest winget con ambito utente è legittimo (installa per utente
+        senza chiedere nulla) e non deve far fallire la generazione dei dati."""
+        entry = {"date": "2026-11-30", "tag": "v1.2.3", "asset": "gimlet-1.2.3-win-x64.exe", "kind": "SetupExe",
+                 "sha256": "a" * 64, "size": 10, "source": "winget",
+                 "url": "https://github.com/x/gimlet/releases/download/v1.2.3/gimlet-1.2.3-win-x64.exe",
+                 "scope": "user", "sample": tool.in_sample("gimlet")}
+        tool.validate({"windows": {"x64": {"gimlet": entry}}}, {"gimlet"}, {})
+        bad = dict(entry, scope="tutti")
+        with self.assertRaises(tool.Refused):
+            tool.validate({"windows": {"x64": {"gimlet": bad}}}, {"gimlet"}, {})
+
     def test_windows_non_offre_gli_msi_ne_un_formato_che_il_launcher_non_installa(self):
         row = {"passes": True, "asset": "gimlet-x64.msi", "tag": "v1", "sha256": "a" * 64, "bytes": 10, "suffix": ".msi"}
         entry, why = tool.entry_of("gimlet", "windows/x64", row, {}, DAY)

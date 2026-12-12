@@ -540,7 +540,7 @@ def validate(auto, card_ids, verified):
                     raise Refused(f"{where}: l'indirizzo sta solo in un esito da canale terzo")
                 if entry["source"] in ("winget", "homebrew"):
                     scope = entry.get("scope")
-                    if scope is not None and scope != "machine":
+                    if scope is not None and scope not in ("machine", "user"):
                         raise Refused(f"{where}: ambito del canale terzo non valido")
                     file_version = entry.get("file_version")
                     if file_version is not None and (not isinstance(file_version, str) or not 0 < len(file_version) <= 100

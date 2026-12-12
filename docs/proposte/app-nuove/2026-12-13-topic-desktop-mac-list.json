@@ -1,0 +1,254 @@
+[
+ {
+  "id": "open-design",
+  "url": "https://github.com/nexu-io/open-design/releases/download/open-design-v0.27.4/open-design-0.27.4-mac-arm64.dmg",
+  "asset": "open-design-0.27.4-mac-arm64.dmg",
+  "sha256": "72702d837c50fdcbaed4def4767b5497806e0f5236c7d2b4aa6f86c21ca4f4d8",
+  "bytes": 432026596
+ },
+ {
+  "id": "alacritty",
+  "url": "https://github.com/alacritty/alacritty/releases/download/v0.17.0/Alacritty-v0.17.0.dmg",
+  "asset": "Alacritty-v0.17.0.dmg",
+  "sha256": "ad8d7de35fb38e43184776cac6dfee05ca325caa0b6639a06a55e54e4b026620",
+  "bytes": 6136240
+ },
+ {
+  "id": "spotube",
+  "url": "https://github.com/team-spotube/spotube/releases/download/v6.2.0/Spotube-macos-apple-silicon.dmg",
+  "asset": "Spotube-macos-apple-silicon.dmg",
+  "sha256": "fa4d430bbcc32f6eadfd2f4ef265fcc6960873cd82798bf380c37206ce2b53f3",
+  "bytes": 82391895
+ },
+ {
+  "id": "podman",
+  "url": "https://github.com/podman-container-tools/podman/releases/download/v6.2.1/podman-installer-macos-arm64.pkg",
+  "asset": "podman-installer-macos-arm64.pkg",
+  "sha256": "bb8983a683ba4ef09c5fc468dc25ac9e68e50caa614a7620a95fbd37d7fb7408",
+  "bytes": 76730966
+ },
+ {
+  "id": "qtscrcpy",
+  "url": "https://github.com/barry-ran/QtScrcpy/releases/download/v4.2.1/QtScrcpy-mac-arm64-Qt6.5.3-v4.2.1.dmg",
+  "asset": "QtScrcpy-mac-arm64-Qt6.5.3-v4.2.1.dmg",
+  "sha256": "5652db2f0d8ddc30b0933d07446c7ace50821f479b372c8c003e3f595163effe",
+  "bytes": 52023601
+ },
+ {
+  "id": "gopeed",
+  "url": "https://github.com/GopeedLab/gopeed/releases/download/v2.0.0/Gopeed-v2.0.0-macos-arm64.dmg",
+  "asset": "Gopeed-v2.0.0-macos-arm64.dmg",
+  "sha256": "f82fc70fbbe7c36079d4a43a5f0a2f17345e5f3a55a4a2a7c6ac5964551c2ffd",
+  "bytes": 54678006
+ },
+ {
+  "id": "unigetui",
+  "url": "https://github.com/Devolutions/UniGetUI/releases/download/v2027.1.0/UniGetUI.macos-arm64.dmg",
+  "asset": "UniGetUI.macos-arm64.dmg",
+  "sha256": "f4ad6d03267b88ec73157fd92f061ee427cf962d61091bf5862287aa52224dbb",
+  "bytes": 74995113
+ },
+ {
+  "id": "clash-party",
+  "url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-macos-2.0.5-arm64.pkg",
+  "asset": "clash-party-macos-2.0.5-arm64.pkg",
+  "sha256": "3c2c595d7ac7c3df295da6c32ab6b970d31d2aa9c746b489daabc2851114d080",
+  "bytes": 246082466
+ },
+ {
+  "id": "bongocat",
+  "url": "https://github.com/ayangweb/BongoCat/releases/download/v2.4.1/BongoCat-2.4.1-aarch64.dmg",
+  "asset": "BongoCat-2.4.1-aarch64.dmg",
+  "sha256": "4cfa1e959e6ec0827d53872987561e0b3c0daf38465d350374fd774ab0dd59a4",
+  "bytes": 11432656
+ },
+ {
+  "id": "ab-download-manager",
+  "url": "https://github.com/amir1376/ab-download-manager/releases/download/v1.12.0/ABDownloadManager_1.12.0_mac_arm64.dmg",
+  "asset": "ABDownloadManager_1.12.0_mac_arm64.dmg",
+  "sha256": "0051ea99facc05ff8d1618ceb5b225f4abd0cdd102bdb664a97c9f49f124b799",
+  "bytes": 91482840
+ },
+ {
+  "id": "arnis",
+  "url": "https://github.com/louis-e/arnis/releases/download/v3.5.0/arnis-mac-universal.tar.gz",
+  "asset": "arnis-mac-universal.tar.gz",
+  "sha256": "4314ad07188909241ae0622d11fb222c3cc83c3bbcb8b2dd970c7659d9eb664a",
+  "bytes": 80813492
+ },
+ {
+  "id": "notesnook",
+  "url": "https://github.com/streetwriters/notesnook/releases/download/v3.4.15/notesnook_mac_arm64.dmg",
+  "asset": "notesnook_mac_arm64.dmg",
+  "sha256": "87c2bc86cdbe192618296fa31127550bfd09d29724a4764f93a0f738b9397535",
+  "bytes": 125559926
+ },
+ {
+  "id": "espanso",
+  "url": "https://github.com/espanso/espanso/releases/download/v2.4.1/Espanso-Mac-Universal.dmg",
+  "asset": "Espanso-Mac-Universal.dmg",
+  "sha256": "e6aee2d9446d7625e57dafc6613add21fc7c9f709ba42f08b5ada844c6f7110a",
+  "bytes": 16716368
+ },
+ {
+  "id": "thaw",
+  "url": "https://github.com/thaw-app/Thaw/releases/download/3.0.0/Thaw.dmg",
+  "asset": "Thaw.dmg",
+  "sha256": "2fd03636658c1ff39a58ce05a88a43e52abdd79552067b31aadaf116f14dbcb6",
+  "bytes": 15477849
+ },
+ {
+  "id": "glazewm",
+  "url": "https://github.com/glzr-io/glazewm/releases/download/v3.10.1/glazewm-v3.10.1.dmg",
+  "asset": "glazewm-v3.10.1.dmg",
+  "sha256": "94842466267d86d9da1d549fa36d8bc39052ceae4d99bffe3b6fb270842af39b",
+  "bytes": 12250655
+ },
+ {
+  "id": "heroicgameslauncher",
+  "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-macOS-arm64.dmg",
+  "asset": "Heroic-2.22.4-macOS-arm64.dmg",
+  "sha256": "29d5476a4bf1aea4dd3c907253a49ba3272223b420c5bac8c72995b36b57cd89",
+  "bytes": 169869962
+ },
+ {
+  "id": "escrcpy",
+  "url": "https://github.com/viarotel-org/escrcpy/releases/download/v3.3.1/Escrcpy-3.3.1-mac-arm64.dmg",
+  "asset": "Escrcpy-3.3.1-mac-arm64.dmg",
+  "sha256": "9f46fb7199c2666cc7ab73851a2dc5b7aa15942782f89d118eaffb906208eb0c",
+  "bytes": 148583158
+ },
+ {
+  "id": "qutebrowser",
+  "url": "https://github.com/qutebrowser/qutebrowser/releases/download/v3.7.0/qutebrowser-3.7.0-arm64.dmg",
+  "asset": "qutebrowser-3.7.0-arm64.dmg",
+  "sha256": "98170241bf12a2fe1deabffc8120b70dc8e00e555bb712c38751c448f04954a3",
+  "bytes": 185352487
+ },
+ {
+  "id": "prismlauncher",
+  "url": "https://github.com/PrismLauncher/PrismLauncher/releases/download/12.0.0/PrismLauncher-macOS-12.0.0.dmg",
+  "asset": "PrismLauncher-macOS-12.0.0.dmg",
+  "sha256": "63119db454dc06ecde41bcee519962e7c2d55d8befa5ab3198c7a8f29afe8181",
+  "bytes": 46164107
+ },
+ {
+  "id": "lepton",
+  "url": "https://github.com/hackjutsu/Lepton/releases/download/v2.0.0/Lepton-2.0.0-mac-arm64.dmg",
+  "asset": "Lepton-2.0.0-mac-arm64.dmg",
+  "sha256": "e5a783fd960438af176ad2b79c5687371cbb985f49c13cdfea695fd5df0e8115",
+  "bytes": 115891277
+ },
+ {
+  "id": "rubick",
+  "url": "https://github.com/rubickCenter/rubick/releases/download/v4.3.8/rubick-4.3.8-arm64.dmg",
+  "asset": "rubick-4.3.8-arm64.dmg",
+  "sha256": "1c61e3c8f9d44b43026f6c432f6b7e26a4fd56dc8cb496d65ce788708dc90595",
+  "bytes": 93699471
+ },
+ {
+  "id": "fluent-reader",
+  "url": "https://github.com/yang991178/fluent-reader/releases/download/v1.3.2/Fluent.Reader.1.3.2.dmg",
+  "asset": "Fluent.Reader.1.3.2.dmg",
+  "sha256": "a5088738449c84c2e713ed36e00f6c032d3d15dba0fe4220fe0f560cd46af712",
+  "bytes": 228694669
+ },
+ {
+  "id": "spyder",
+  "url": "https://github.com/spyder-ide/spyder/releases/download/v6.1.9/Spyder-macOS-arm64.pkg",
+  "asset": "Spyder-macOS-arm64.pkg",
+  "sha256": "9ef34b4849908a628bf2cdcf56efcb16bcb7e543c830a133821675bae88a0824",
+  "bytes": 510568001
+ },
+ {
+  "id": "iptvnator",
+  "url": "https://github.com/4gray/iptvnator/releases/download/v0.26.0/iptvnator-0.26.0-mac-arm64.dmg",
+  "asset": "iptvnator-0.26.0-mac-arm64.dmg",
+  "sha256": "1f710667cc4c10245c4ac0a18da3aa0b811e195191460c3e851ccb5f54c94178",
+  "bytes": 212799873
+ },
+ {
+  "id": "mochidiffusion",
+  "url": "https://github.com/MochiDiffusion/MochiDiffusion/releases/download/v7.0/Mochi.Diffusion.7.0.dmg",
+  "asset": "Mochi.Diffusion.7.0.dmg",
+  "sha256": "7d3a998442075d463d8e6b72ccbbc811996e5e8c948099b4190be82a54391129",
+  "bytes": 11224593
+ },
+ {
+  "id": "fiddle",
+  "url": "https://github.com/electron/fiddle/releases/download/v0.39.0/Electron.Fiddle-darwin-arm64-0.39.0.zip",
+  "asset": "Electron.Fiddle-darwin-arm64-0.39.0.zip",
+  "sha256": "98206b1b49729c0bb011c3302f06bc84c1b79bd8805c908f43a8dc196eaf7fda",
+  "bytes": 117759874
+ },
+ {
+  "id": "ecopaste",
+  "url": "https://github.com/ayangweb/EcoPaste/releases/download/v1.1.0/EcoPaste_1.1.0_aarch64.dmg",
+  "asset": "EcoPaste_1.1.0_aarch64.dmg",
+  "sha256": "cfdeaaeb92c59903db801c0d12901424c8e4f14d6e2bba40a1f83384c3224c1b",
+  "bytes": 10406934
+ },
+ {
+  "id": "rustyfiles",
+  "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.2.1/rustyfiles-mac-arm64.dmg",
+  "asset": "rustyfiles-mac-arm64.dmg",
+  "sha256": "1e6376d550f6653cd0e4c9f9c1cf465d832090f3c6fe5d865a51ebfacee33278",
+  "bytes": 20633608
+ },
+ {
+  "id": "persepolis",
+  "url": "https://github.com/persepolisdm/persepolis/releases/download/5.2.0/persepolis_5.2.0_macos.dmg",
+  "asset": "persepolis_5.2.0_macos.dmg",
+  "sha256": "548b4b07904f8ec57d7f5d746459bf32a1bd0e0ae710e58108a37e3f17043895",
+  "bytes": 82815958
+ },
+ {
+  "id": "caprine",
+  "url": "https://github.com/sindresorhus/caprine/releases/download/v2.61.0/Caprine-2.61.0-arm64.dmg",
+  "asset": "Caprine-2.61.0-arm64.dmg",
+  "sha256": "44a2e53abeed1ecdb44d1c7c6128423fbe7fdb1e81a22288d5ad6fb10e2dfe38",
+  "bytes": 102932128
+ },
+ {
+  "id": "final2x",
+  "url": "https://github.com/EutropicAI/Final2x/releases/download/v4.1.0/Final2x-macos-arm64-dmg.dmg",
+  "asset": "Final2x-macos-arm64-dmg.dmg",
+  "sha256": "f9af9697064c0e65fb541b5fb1defebe5c2d1622df458d5abfbca098c3d755a7",
+  "bytes": 266663765
+ },
+ {
+  "id": "dbgate",
+  "url": "https://github.com/dbgate/dbgate/releases/download/v7.3.7/dbgate-latest-arm64.dmg",
+  "asset": "dbgate-latest-arm64.dmg",
+  "sha256": "793d7f97d4b3e386d2e4ac41155628919c02036b904d85d60b6cc51642176059",
+  "bytes": 201136019
+ },
+ {
+  "id": "yn",
+  "url": "https://github.com/purocean/yn/releases/download/v3.93.1/Yank-Note-mac-arm64-3.93.1.dmg",
+  "asset": "Yank-Note-mac-arm64-3.93.1.dmg",
+  "sha256": "15b85312ba8e8b6db69dd13e05e388c78c3060042cca674e41f9e07d32da0526",
+  "bytes": 181138016
+ },
+ {
+  "id": "stretchly",
+  "url": "https://github.com/hovancik/stretchly/releases/download/v1.22.1/Stretchly-1.22.1-arm64.dmg",
+  "asset": "Stretchly-1.22.1-arm64.dmg",
+  "sha256": "ca307fe7f8d42776152bd6da39a3897061ece162cd83a2012923b827ef79f30b",
+  "bytes": 185170493
+ },
+ {
+  "id": "tablepro",
+  "url": "https://github.com/TableProApp/TablePro/releases/download/v0.90.0/TablePro-0.90.0-arm64.dmg",
+  "asset": "TablePro-0.90.0-arm64.dmg",
+  "sha256": "b8d6079922e3ece6f57b1e8b78f8444101665be36635f6a3e5b137a8ad5ba29f",
+  "bytes": 69017922
+ },
+ {
+  "id": "heidisql",
+  "url": "https://github.com/HeidiSQL/HeidiSQL/releases/download/v12.23/heidisql_12.23_macos_app.zip",
+  "asset": "heidisql_12.23_macos_app.zip",
+  "sha256": "ed80ff307b18c1b272efb7cf1d654da41be439630be87611f9ce562f2fa9df2d",
+  "bytes": 22750814
+ }
+]

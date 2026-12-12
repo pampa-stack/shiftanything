@@ -181,6 +181,18 @@ class PageTests(unittest.TestCase):
             self.assertEqual(sorted(report["drawn"]), ["prova-ostile", "prova-scheda-nuova"], language)
             self.assertEqual(report["failed"], [], language)
 
+    def test_a_remote_repo_links_to_source_in_each_view(self):
+        new, _ = sample_cards()
+        new["delivery"] = "repo"
+        app_id = new["id"]
+        for language, label in (("it", "Codice sorgente"), ("en", "Source code")):
+            dom = run_page(language, {"new": [new], "patches": []})
+            self.assertFalse(dom.find("button", data_native_app=app_id), language)
+            links = dom.find("a", data_catalog_link=app_id)
+            self.assertGreaterEqual(len(links), 3, language)
+            for link in links:
+                self.assertEqual((link["attrs"]["href"], link["text"]), (new["repo"], label), language)
+
     def test_a_card_that_cannot_be_drawn_leaves_the_others_and_is_named(self):
         new, hostile = sample_cards()
         broken = {"id": "rotta", "name": None}
@@ -192,11 +204,14 @@ class PageTests(unittest.TestCase):
             self.assertEqual(len(dom.find("div", data_app="prova-scheda-nuova")), 2)
 
     def test_without_cards_the_page_is_what_it_was(self):
+        cards = json.loads((ROOT / "crates" / "core" / "curated.json").read_text())
+        ids = [card["id"] for card in cards]
         for language, dom in self.baseline.items():
-            # the 150 entries of the AI section (#115) are in the page too: they are not apps and are not counted here
             apps = [cell for cell in dom.find("div", class_="cell") if cell["attrs"].get("data-section") != "ai"]
-            self.assertEqual(len(apps), 624, language)
-            self.assertEqual(len([t for t in dom.find("template") if not t["attrs"].get("id", "").startswith("app-detail-ai-")]), 624, language)
+            self.assertCountEqual([cell["attrs"]["data-app"] for cell in apps], ids, language)
+            templates = [t["attrs"]["id"] for t in dom.find("template") if t["attrs"].get("id", "").startswith("app-detail-")]
+            self.assertCountEqual([item for item in templates if not item.startswith("app-detail-ai-")],
+                                  [f"app-detail-{app_id}" for app_id in ids], language)
 
 
 class SourceTests(unittest.TestCase):

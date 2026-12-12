@@ -235,8 +235,8 @@ const KEPT_IN_ENGLISH: &[(&str, &str, &str, &str)] = &[
     ("*", "", "Discord", "product name"),
     ("*", "", "GitHub", "product name"),
     ("*", "", "ArtCraft", "product name"),
-    ("*", "", "ArtCraft Launcher", "product name"),
-    ("*", "", "ArtCraft Launcher {version}", "product name and a number"),
+    ("*", "", "Sh*ftAnything", "product name"),
+    ("*", "", "Sh*ftAnything {version}", "product name and a number"),
     ("*", "", "{name} {version}", "only placeholders, no words"),
     ("bs,de,pl,pt-BR", "", "Status", "the language uses the same word"),
     ("bs", "", "Tarball (.tar.gz)", "name of a file format"),
@@ -463,7 +463,7 @@ fn complete_catalogs_translate_every_tagline() {
 #[test]
 fn product_names_stay_in_english() {
     for lang in Lang::all() {
-        for name in ["ArtCraft Launcher", "Craft App Suite", "Launcher"] {
+        for name in ["Sh*ftAnything", "Craft App Suite", "Launcher"] {
             assert_eq!(tr(lang, name), name, "{}", lang.code());
         }
     }

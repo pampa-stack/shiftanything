@@ -71,8 +71,16 @@ def run_page(language, cards, baseline=False):
     with tempfile.TemporaryDirectory() as folder:
         target = Path(folder) / "page.html"
         target.write_text(text)
+        # Il profilo va in una cartella nostra dentro la temporanea: headless-shell ne
+        # crea una per ogni avvio sotto /tmp senza pulirla, e su macchine cariche lo
+        # scratch accumulato rallenta ogni dump. Le immagini non si caricano: il test
+        # legge solo elementi, attributi e testo, e il DOM restituito è identico a quello
+        # con le immagini (stesso hash), senza le ~4900 letture/decodifiche di file
+        # locali per dump su cui `--dump-dom` aspetta il caricamento completo.
         out = subprocess.run(
-            [chrome(), "--no-sandbox", "--disable-gpu", "--allow-file-access-from-files", "--dump-dom", target.as_uri()],
+            [chrome(), "--no-sandbox", "--disable-gpu", "--allow-file-access-from-files",
+             f"--user-data-dir={Path(folder) / 'profile'}", "--blink-settings=imagesEnabled=false",
+             "--dump-dom", target.as_uri()],
             capture_output=True, text=True, timeout=120, check=True,
         ).stdout
     dom = Dom()
@@ -187,8 +195,8 @@ class PageTests(unittest.TestCase):
         for language, dom in self.baseline.items():
             # the 150 entries of the AI section (#115) are in the page too: they are not apps and are not counted here
             apps = [cell for cell in dom.find("div", class_="cell") if cell["attrs"].get("data-section") != "ai"]
-            self.assertEqual(len(apps), 618, language)
-            self.assertEqual(len([t for t in dom.find("template") if not t["attrs"].get("id", "").startswith("app-detail-ai-")]), 618, language)
+            self.assertEqual(len(apps), 624, language)
+            self.assertEqual(len([t for t in dom.find("template") if not t["attrs"].get("id", "").startswith("app-detail-ai-")]), 624, language)
 
 
 class SourceTests(unittest.TestCase):

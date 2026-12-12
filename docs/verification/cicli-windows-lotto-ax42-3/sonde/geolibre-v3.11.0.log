@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE GeoLibre.Desktop_3.11.0_x64_en-US.msi bytes=49660692 sha256=a00f66c3c1250eec7db67cfc0dbf189ace5b79ba217b21cd6133133e61f209b4
+PROP UpgradeCode={05FE0446-B205-5085-A6BC-46B595CCCF6D}
+PROP ALLUSERS=1
+PROP Manufacturer=geolibre
+PROP ProductCode={875EECF1-18BF-4F04-BBD7-6E3CC687375A}
+PROP ProductName=GeoLibre Desktop
+PROP ProductVersion=3.11.0
+MSIEXEC_INSTALL_EXIT=0
+REG {875EECF1-18BF-4F04-BBD7-6E3CC687375A} | DisplayName=GeoLibre Desktop | Publisher=geolibre | DisplayVersion=3.11.0 | InstallLocation=C:\Program Files\GeoLibre Desktop\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\GeoLibre Desktop
+EXE geolibre-desktop.exe FileVersion=3.11.0 Signed=NotSigned
+LNK GeoLibre Desktop.lnk -> C:\Program Files\GeoLibre Desktop\geolibre-desktop.exe
+LNK GeoLibre Desktop.lnk -> C:\Program Files\GeoLibre Desktop\geolibre-desktop.exe
+MSIEXEC_REMOVE {875EECF1-18BF-4F04-BBD7-6E3CC687375A} EXIT=0
+LEFT 0 uninstall records

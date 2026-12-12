@@ -31,9 +31,21 @@ main() {
   # Un solo giro alla volta: il timer e una prova a mano non si pestano. Il blocco (descrittore 9) non passa ai
   # programmi lanciati, così un contenitore rimasto vivo non lo tiene.
   exec 9> "$state/giro.lock"
-  if ! flock -n 9; then
+  local lock_code=0
+  python3 -c 'import errno, fcntl, sys
+try:
+    fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except OSError as error:
+    if error.errno in (errno.EACCES, errno.EAGAIN):
+        sys.exit(3)
+    print("Impossibile acquisire il blocco: " + str(error), file=sys.stderr)
+    sys.exit(1)' || lock_code=$?
+  if [ "$lock_code" -eq 3 ]; then
     echo "Un altro giro è già in corso ($state/giro.lock)" >&2
     exit 3
+  elif [ "$lock_code" -ne 0 ]; then
+    echo "Impossibile acquisire il blocco per il giro (python3 o fcntl non disponibili)" >&2
+    exit 1
   fi
   if [ -n "$(git -C "$copy" status --porcelain --untracked-files=no)" ]; then
     echo "La copia dedicata $copy ha modifiche a mano: ripulirla prima del giro" >&2

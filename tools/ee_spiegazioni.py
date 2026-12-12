@@ -1395,7 +1395,7 @@ def prepara_docs(card, lavoro, protocols=("https",), fetch=None, tree=None):
     (work / "meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     (work / "prompt.md").write_text(
         tag_note(meta, card)
-        + PROMPT_DOCS.format(name=card.get("name", id_), id=id_, release=meta["release"], tag=tag, commit=commit, pages_dir=str(work / "pagine"), index=index), encoding="utf-8"
+        + PROMPT_DOCS.format(name=card.get("name", id_), id=id_, release=meta["release"], tag=tag, commit=commit, pages_dir=os.path.realpath(work / "pagine"), index=index), encoding="utf-8"
     )
     return meta
 

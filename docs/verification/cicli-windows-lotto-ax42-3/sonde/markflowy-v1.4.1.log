@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE MarkFlowy_v1.4.1_x64.msi bytes=30261248 sha256=ca480dfe0596c41cc53ac7311e735167f47d7e5a99b1cd7de88c57c272c9798d
+PROP UpgradeCode={EE60B014-E34B-5E65-B25C-F8973862DC3C}
+PROP ALLUSERS=1
+PROP Manufacturer=(persona fisica, omesso)
+PROP ProductCode={1EAF7167-A821-4D92-A2B3-14924A322F2D}
+PROP ProductName=MarkFlowy
+PROP ProductVersion=1.4.1
+MSIEXEC_INSTALL_EXIT=0
+REG {1EAF7167-A821-4D92-A2B3-14924A322F2D} | DisplayName=MarkFlowy | Publisher=(persona fisica, omesso) | DisplayVersion=1.4.1 | InstallLocation=C:\Program Files\MarkFlowy\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\MarkFlowy
+EXE markflowy.exe FileVersion=1.4.1 Signed=NotSigned
+LNK MarkFlowy.lnk -> C:\Program Files\MarkFlowy\markflowy.exe
+LNK MarkFlowy.lnk -> C:\Program Files\MarkFlowy\markflowy.exe
+MSIEXEC_REMOVE {1EAF7167-A821-4D92-A2B3-14924A322F2D} EXIT=0
+LEFT 0 uninstall records

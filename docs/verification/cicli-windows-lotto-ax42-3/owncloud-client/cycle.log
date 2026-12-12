@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install v7.1.1
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\owncloud-client-v7.1.1.json
+OFFICIAL https://github.com/owncloud/client/releases/download/v7.1.1/ownCloud-7.1.1.19543.x64.msi bytes=39407616 sha256=91520fe07de44348f5df258863c3b1d57686c451ee40341cd02504768e2b235a
+PINNED v7.1.1 from GitHub
+AFTER version=7.1.1 source=Msi location=C:\Program Files\ownCloud\owncloud.exe package={0143487C-0EE2-4EC8-BE6B-2A2558E2A3F5}
+VERIFIED ownCloud-7.1.1.19543.x64.msi v7.1.1 bytes=39407616 sha256=91520fe07de44348f5df258863c3b1d57686c451ee40341cd02504768e2b235a
+PASS install 43.9s: ownCloud installed: 7.1.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\owncloud-client.txt
+### launch
+BEFORE version=7.1.1 source=Msi location=C:\Program Files\ownCloud\owncloud.exe package={0143487C-0EE2-4EC8-BE6B-2A2558E2A3F5}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name        Id MainWindowTitle FileVersion Path                                  
+----        -- --------------- ----------- ----                                  
+owncloud 14996 ownCloud        7.1.1.19543 C:\Program Files\ownCloud\owncloud.exe
+
+
+
+### window
+WINDOW 7 0 809 709 ownCloud
+### close
+
+Name        Id MainWindowTitle FileVersion Path                                  
+----        -- --------------- ----------- ----                                  
+owncloud 14996 ownCloud        7.1.1.19543 C:\Program Files\ownCloud\owncloud.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### update v7.2.0
+BEFORE version=7.1.1 source=Msi location=C:\Program Files\ownCloud\owncloud.exe package={0143487C-0EE2-4EC8-BE6B-2A2558E2A3F5}
+RELEASE_JSON C:\sq\wax\releases\owncloud-client-v7.2.0.json
+OFFICIAL https://github.com/owncloud/client/releases/download/v7.2.0/ownCloud-7.2.0.20063.x64.msi bytes=39469056 sha256=633054823376fa1590ed467dc45e44ab8c70b3ea60004727b4849ef61eaa190c
+AFTER version=7.2.0 source=Msi location=C:\Program Files\ownCloud\owncloud.exe package={B9419ED8-537B-44F1-95BF-2ABFB526298B}
+VERIFIED ownCloud-7.2.0.20063.x64.msi v7.2.0 bytes=39469056 sha256=633054823376fa1590ed467dc45e44ab8c70b3ea60004727b4849ef61eaa190c
+PASS update 97.2s: ownCloud updated to 7.2.0
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\ownCloud\owncloud.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=7.2.0 source=Msi location=C:\Program Files\ownCloud\owncloud.exe package={B9419ED8-537B-44F1-95BF-2ABFB526298B}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name       Id MainWindowTitle FileVersion Path                                  
+----       -- --------------- ----------- ----                                  
+owncloud 5212 ownCloud        7.2.0.20063 C:\Program Files\ownCloud\owncloud.exe
+
+
+
+### window
+WINDOW 7 0 809 709 ownCloud
+### close
+
+Name       Id MainWindowTitle FileVersion Path                                  
+----       -- --------------- ----------- ----                                  
+owncloud 5212 ownCloud        7.2.0.20063 C:\Program Files\ownCloud\owncloud.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=7.2.0 source=Msi location=C:\Program Files\ownCloud\owncloud.exe package={B9419ED8-537B-44F1-95BF-2ABFB526298B}
+AFTER none
+PASS uninstall 46.1s: ownCloud was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\owncloud-client.txt
+EXE_PRESENT C:\Program Files\ownCloud\owncloud.exe = False
+FOLDER_LEFT C:\Program Files\ownCloud = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

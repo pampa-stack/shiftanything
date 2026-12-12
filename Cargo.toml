@@ -10,7 +10,9 @@ rust-version = "1.95"
 repository = "https://github.com/storytold/craft-launcher"
 
 [workspace.lints.rust]
-unsafe_code = "forbid"
+# `deny`, not `forbid`, so one Windows-only module can allow the Job PID query with its
+# SAFETY comments (#512): no safe wrapper exists in the allowed dependencies.
+unsafe_code = "deny"
 
 [workspace.lints.clippy]
 cognitive_complexity = "deny"

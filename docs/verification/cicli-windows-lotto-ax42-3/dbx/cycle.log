@@ -1,0 +1,89 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.6.75
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\dbx-v0.6.75.json
+OFFICIAL https://github.com/t8y2/dbx/releases/download/v0.6.75/DBX_0.6.75_x64_en-US.msi bytes=45740032 sha256=c5385dc84adc5a9766456b1b4b702be1e8c574453c874c03702c5141020bcf4b
+PINNED v0.6.75 from GitHub
+AFTER version=0.6.75 source=Msi location=C:\Program Files\DBX\dbx.exe package={3FFE8F6D-6F62-4A02-A984-2D7C46B73A6C}
+VERIFIED DBX_0.6.75_x64_en-US.msi v0.6.75 bytes=45740032 sha256=c5385dc84adc5a9766456b1b4b702be1e8c574453c874c03702c5141020bcf4b
+PASS install 10.0s: DBX installed: 0.6.75
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\dbx.txt
+### launch
+BEFORE version=0.6.75 source=Msi location=C:\Program Files\DBX\dbx.exe package={3FFE8F6D-6F62-4A02-A984-2D7C46B73A6C}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name    Id MainWindowTitle FileVersion            Path                        
+----    -- --------------- -----------            ----                        
+dbx  11972                 0.6.75-beta.20261125.2 C:\Program Files\DBX\dbx.exe
+dbx  14304 DBX             0.6.75-beta.20261125.2 C:\Program Files\DBX\dbx.exe
+
+
+
+### window
+WINDOW 7 0 1289 802 DBX
+### close
+
+Name    Id MainWindowTitle FileVersion            Path                        
+----    -- --------------- -----------            ----                        
+dbx  11972                 0.6.75-beta.20261125.2 C:\Program Files\DBX\dbx.exe
+dbx  14304 DBX             0.6.75-beta.20261125.2 C:\Program Files\DBX\dbx.exe
+
+
+
+CLOSED 2
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update v0.6.76
+BEFORE version=0.6.75 source=Msi location=C:\Program Files\DBX\dbx.exe package={3FFE8F6D-6F62-4A02-A984-2D7C46B73A6C}
+RELEASE_JSON C:\sq\wax\releases\dbx-v0.6.76.json
+OFFICIAL https://github.com/t8y2/dbx/releases/download/v0.6.76/DBX_0.6.76_x64_en-US.msi bytes=45981696 sha256=84a2c83ccfc8e7dcc48f03bc4fea75c5b6fd38d8af388b1fa16d64899bbff1ad
+AFTER version=0.6.76 source=Msi location=C:\Program Files\DBX\dbx.exe package={DBCCB984-845F-4DB5-849F-22C175DDD715}
+VERIFIED DBX_0.6.76_x64_en-US.msi v0.6.76 bytes=45981696 sha256=84a2c83ccfc8e7dcc48f03bc4fea75c5b6fd38d8af388b1fa16d64899bbff1ad
+PASS update 7.1s: DBX updated to 0.6.76
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\DBX\dbx.exe status=Valid signer=武汉市洪山区宇界网络工作室（个体工商户）
+### launch
+BEFORE version=0.6.76 source=Msi location=C:\Program Files\DBX\dbx.exe package={DBCCB984-845F-4DB5-849F-22C175DDD715}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name    Id MainWindowTitle FileVersion            Path                        
+----    -- --------------- -----------            ----                        
+dbx  12172 DBX             0.6.76-beta.20261128.1 C:\Program Files\DBX\dbx.exe
+dbx  12772                 0.6.76-beta.20261128.1 C:\Program Files\DBX\dbx.exe
+
+
+
+### window
+WINDOW 7 0 1289 802 DBX
+### close
+
+Name    Id MainWindowTitle FileVersion            Path                        
+----    -- --------------- -----------            ----                        
+dbx  12172 DBX             0.6.76-beta.20261128.1 C:\Program Files\DBX\dbx.exe
+dbx  12772                 0.6.76-beta.20261128.1 C:\Program Files\DBX\dbx.exe
+
+
+
+CLOSED 2
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=0.6.76 source=Msi location=C:\Program Files\DBX\dbx.exe package={DBCCB984-845F-4DB5-849F-22C175DDD715}
+AFTER none
+PASS uninstall 3.3s: DBX was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\dbx.txt
+EXE_PRESENT C:\Program Files\DBX\dbx.exe = False
+FOLDER_LEFT C:\Program Files\DBX = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

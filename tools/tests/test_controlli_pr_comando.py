@@ -64,6 +64,18 @@ class CommandTests(unittest.TestCase):
             result = self.run_command()
         self.assertEqual(result.returncode, 3)
         self.assertNotIn("ARGS", result.stdout)
+        self.assertIn("già in corso", result.stderr)
+
+    def test_lock_failure_is_not_reported_as_another_cycle(self):
+        bin_dir = self.root / "bin"
+        bin_dir.mkdir()
+        python = bin_dir / "python3"
+        python.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+        python.chmod(0o755)
+        result = self.run_command(PATH=f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Impossibile acquisire il blocco", result.stderr)
+        self.assertNotIn("già in corso", result.stderr)
 
     def test_a_copy_edited_by_hand_exits_5(self):
         (self.copy / "tools" / "controlli_pr.py").write_text("# a mano\n", encoding="utf-8")

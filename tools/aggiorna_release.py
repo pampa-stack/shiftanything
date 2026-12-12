@@ -152,7 +152,48 @@ def version_key(value):
     return components
 
 
-def github_release(repo, data):
+def card_exact():
+    """Receipted files the cards weigh exactly, by app, platform and release tag.
+
+    Generated from `linux_lot`, `linux_receipts` and `mac_receipts` by
+    `cargo run -q -p artcraft-launcher-core --example card_weights`; the launcher itself keeps
+    installing only a file with a receipt. Without a receipt no file is installable, so the
+    card keeps its interval instead of weighing a file Install cannot install (review of #533).
+    Missing or unreadable file: no card narrows (#324).
+    """
+    global _CARD_EXACT
+    try:
+        return _CARD_EXACT
+    except NameError:
+        pass
+    exact = {}
+    try:
+        document = json.loads((ROOT / "crates/core/card-weights.json").read_text(encoding="utf-8"))
+        if isinstance(document, dict) and document.get("schema") == 1 and isinstance(document.get("exact"), list):
+            for entry in document["exact"]:
+                if (isinstance(entry, dict) and isinstance(entry.get("id"), str) and isinstance(entry.get("platform"), str)
+                        and isinstance(entry.get("tag"), str) and isinstance(entry.get("name"), str)
+                        and type(entry.get("size")) is int):
+                    exact[(entry["id"], entry["platform"], entry["tag"])] = (entry["name"], entry["size"])
+    except (OSError, ValueError):
+        exact = {}
+    _CARD_EXACT = exact
+    return exact
+
+
+def card_choice(app_id, platform, tag, items):
+    """The weight the card shows for one platform: the receipted file when the release has one
+    and carries it, else every size, and the card keeps its interval.
+    Same rule as `platform::card_asset` in `crates/core`, from the same receipt data (#324).
+    """
+    if app_id:
+        exact = card_exact().get((app_id, platform, tag))
+        if exact is not None and exact in items:
+            return [exact[1]]
+    return [size for _, size in items]
+
+
+def github_release(repo, data, app_id=None):
     if not data or data.get("draft") or data.get("prerelease"):
         return None
     version = data["tag_name"]
@@ -195,17 +236,21 @@ def github_release(repo, data):
             # Companion tools widen the download interval of the real packages (#299), but they
             # still count for a platform the release cannot reach any other way, because some
             # catalog apps are themselves a server or a command-line program.
-            (companions if companion_tool(name, repo) else packages)[platform].append(size)
-    for platform, sizes in companions.items():
+            (companions if companion_tool(name, repo) else packages)[platform].append((name, size))
+    for platform, items in companions.items():
         if platform not in packages:
-            packages[platform].extend(sizes)
+            packages[platform].extend(items)
     notes = list(markdown_lines(data.get("body") or "", repo))
     return {
         "version": version, "date": date.fromisoformat(data["published_at"][:10]).isoformat(),
         "source": data["html_url"],
         "packages": [
+            # Where the launcher takes one file, the card weighs that file; elsewhere the
+            # interval stays, from the same receipt data as `platform::card_asset` (#324).
             {"platform": platform, "size_min": min(sizes), "size_max": max(sizes)}
-            for platform, sizes in sorted(packages.items())
+            for platform, sizes in sorted(
+                (platform, card_choice(app_id, platform, version, items)) for platform, items in packages.items()
+            )
         ],
     }, notes
 
@@ -295,7 +340,7 @@ def update_flatpak_size(app, app_id, as_of):
         channel.update(download_size=size, download_size_source=source, download_size_checked=as_of)
 
 
-def opencode_release():
+def opencode_release(app_id=None):
     manifest = https_json(OPENCODE_FEED, 32 * 1024)
     if not isinstance(manifest, dict) or manifest.get("active") is not True:
         return None
@@ -307,7 +352,7 @@ def opencode_release():
     release = github(OPENCODE_REPO, tag=tag)
     if not release or release.get("tag_name") != tag:
         return None
-    return github_release(OPENCODE_REPO, release)
+    return github_release(OPENCODE_REPO, release, app_id)
 
 
 def release_for(app):
@@ -316,11 +361,11 @@ def release_for(app):
         return flatpak_release(flatpak[1])
     repo = REPO.fullmatch(app.get("repo") or "")
     if repo and app.get("id") == "opencode" and repo[1].lower() == OPENCODE_REPO:
-        return opencode_release()
+        return opencode_release(app.get("id"))
     if repo and (release_repo := RELEASE_REPOSITORIES.get((app.get("id"), repo[1].lower()))):
-        return github_release(release_repo, github(release_repo))
+        return github_release(release_repo, github(release_repo), app.get("id"))
     if repo and (not source or source.lower().startswith(f"https://github.com/{repo[1]}/releases/".lower())):
-        if published := github_release(repo[1], github(repo[1])):
+        if published := github_release(repo[1], github(repo[1]), app.get("id")):
             return published
     for channel in app.get("distribution") or []:
         if channel.get("manager") == "flatpak" and (package := FLATPAK.fullmatch(channel.get("source") or "")):
@@ -586,7 +631,7 @@ def page_hash(payload, content_type):
 def fetch_page(url):
     parts = urlsplit(url)
     host = parts.hostname or ""
-    if parts.scheme != "https" or not host or host == "localhost" or ":" in host or re.fullmatch(r"[\d.]+", host):
+    if parts.scheme != "https" or not host or host == "localhost" or ":" in host or re.fullmatch(r"(?:0x[0-9a-f]+|[0-9]+)(?:\.(?:0x[0-9a-f]+|[0-9]+))*\.?", host, re.IGNORECASE):
         raise ValueError("Pagina non ammessa")
     request = Request(url, headers={"Accept": "text/html,text/plain,*/*;q=0.5", "User-Agent": "ShiftAnything-Catalog/1.0"})
     with build_opener(SameOriginRedirect()).open(request, timeout=20) as res:
@@ -637,17 +682,25 @@ def check_docs(catalog, baseline, selected):
         sources = [entry.get("source") for entry in app.get("agent") or [] if entry.get("source")]
         if not sources:
             continue
-        url = sources[0]
-        try:
-            digest = doc_hash(url)
-        except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
-            skipped.append({"id": app_id, "reason": "doc_source_error"})
-            continue
-        checked.add(app_id)
-        pages[app_id] = {"source": url, "hash": digest}
-        before = previous.get(app_id)
-        if before and before.get("source") == url and before.get("hash") != digest:
-            changes.append({"id": app_id, "source": url, "before": before["hash"], "after": digest})
+        before = previous.get(app_id) or {}
+        old = before.get("sources", [before] if before else [])
+        old_by_url = {entry["source"]: entry for entry in old}
+        results = []
+        for url in dict.fromkeys(sources):
+            try:
+                digest = doc_hash(url)
+            except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
+                skipped.append({"id": app_id, "reason": "doc_source_error"})
+                if url in old_by_url:
+                    results.append(old_by_url[url])
+                continue
+            checked.add(app_id)
+            results.append({"source": url, "hash": digest})
+            prior = old_by_url.get(url)
+            if prior and prior.get("hash") != digest:
+                changes.append({"id": app_id, "source": url, "before": prior["hash"], "after": digest})
+        if results:
+            pages[app_id] = results[0] if len(results) == 1 else {"sources": results}
     return {"doc_checked": sorted(checked), "doc_changes": changes, "doc_skipped": skipped}, {"schema": 1, "apps": pages}
 
 
@@ -655,7 +708,8 @@ def docs_baseline(document):
     if not isinstance(document, dict) or document.get("schema") != 1 or not isinstance(document.get("apps"), dict):
         raise ValueError("Baseline delle pagine non valida")
     for entry in document["apps"].values():
-        if not isinstance(entry, dict) or not isinstance(entry.get("source"), str) or not isinstance(entry.get("hash"), str):
+        rows = entry.get("sources", [entry]) if isinstance(entry, dict) else None
+        if not isinstance(rows, list) or not rows or any(not isinstance(row, dict) or not isinstance(row.get("source"), str) or not isinstance(row.get("hash"), str) for row in rows):
             raise ValueError("Riga della baseline delle pagine non valida")
     return document
 

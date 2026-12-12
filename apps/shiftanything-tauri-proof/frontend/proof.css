@@ -520,3 +520,24 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 .launcher-update a { color:var(--acc); text-decoration:underline; text-underline-offset:2px; font-size:12px; }
 .launcher-update a[hidden] { display:none; }
 .launcher-update a:focus-visible { outline:2px solid var(--acc); outline-offset:3px; }
+/* #296: a 900 px il tasto GitHub copriva il tag «In arrivo» di Prompticraft. La prima barra
+   non si sovrappone mai ai nomi delle sezioni: fino a 960 px i tasti delle statistiche
+   diventano icone sole (il conteggio resta in titolo e aria-label, come «Collega agente · MCP»
+   che diventa «MCP» sotto gli 820 px); se non c'è posto la barra va a capo in ordine —
+   marchio, voci, azioni — e la riga segue, con gli stessi valori di riga e spazio della
+   barra degli strumenti. Sta in fondo perché vince sulle righe delle sezioni qui sopra. */
+@media (max-width:960px) {
+  .top:has(.project-stats) .project-stat span { display:none; }
+}
+@media (max-width:1100px) {
+  .app:not(:has(> .launcher-update:not([hidden]))),
+  .app[data-section="ai"]:not(:has(> .launcher-update:not([hidden]))) { grid-template-rows:auto auto minmax(0,1fr) 26px; }
+  .app:has(> .launcher-update:not([hidden])) { grid-template-rows:auto auto auto minmax(0,1fr) 26px; }
+  .app[data-section="explain"]:not(:has(> .launcher-update:not([hidden]))),
+  .app[data-section="creator"]:not(:has(> .launcher-update:not([hidden]))),
+  .app[data-section="prompticraft"]:not(:has(> .launcher-update:not([hidden]))) { grid-template-rows:auto minmax(0,1fr) 26px; }
+  .app[data-section="explain"]:has(> .launcher-update:not([hidden])),
+  .app[data-section="creator"]:has(> .launcher-update:not([hidden])),
+  .app[data-section="prompticraft"]:has(> .launcher-update:not([hidden])) { grid-template-rows:auto auto minmax(0,1fr) 26px; }
+  .app > .top { flex-wrap:wrap; min-height:46px; row-gap:6px; }
+}

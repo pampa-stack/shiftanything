@@ -32,7 +32,7 @@ $Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $Pkg = 'artcraft-launcher'          # cargo package and binary
 $GatewayPkg = 'artcraft-launcher-mcp' # cargo package of the shipped craft-ai-mcp gateway
 $GatewayExe = 'craft-ai-mcp.exe'
-$AppName = 'ArtCraft Launcher'      # display name
+$AppName = 'Sh*ftAnything'      # display name
 
 function Invoke-Native([string] $What, [scriptblock] $Block) {
   Write-Output "==> $What"

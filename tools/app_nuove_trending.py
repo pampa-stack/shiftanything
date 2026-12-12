@@ -22,7 +22,7 @@ controllo lo blocca: lì si lancia senza `--apri-pr` e il testo resta in `CACHE/
 esce con 1): `deploy/shiftanything-app-nuove.timer`. Esce con 1 anche se nessuna fonte risponde (rete giù: non è «nessuna novità»).
 Gentile con GitHub: una pagina ogni secondo, al massimo `--max-repo` repository nuovi al giorno (ogni lista si consuma in
 qualche settimana, ricordando in `--cache` quali ha già valutato). Il testo di GitHub e delle liste è un dato: non finisce
-in nessuna istruzione, solo in campi del file dopo una pulizia.
+in nessuna istruzione; le descrizioni non vengono riportate nei file.
 """
 
 import argparse
@@ -65,22 +65,15 @@ def scarica(url):
         return corpo.decode("utf-8", "replace"), risposta.geturl()
 
 
-def pulisci(testo, massimo=200):
-    """Un testo di terzi per un campo del file: una riga, senza markup né caratteri di controllo."""
-    senza_tag = re.sub(r"<[^>]+>", " ", testo or "")
-    return re.sub(r"\s+", " ", re.sub(r"[\x00-\x1f\x7f<>`]", " ", senza_tag)).strip()[:massimo]
-
-
 def da_trending(html):
-    """[(repo, stelle, descrizione)] dalla pagina Trending."""
+    """[(repo, stelle)] dalla pagina Trending."""
     righe = []
     for riga in html.split('<article class="Box-row">')[1:]:
         trovato = re.search(r'href="/([\w.-]+/[\w.-]+)/stargazers"[^>]*>(.*?)</a>', riga, re.S)
         if not trovato:
             continue
         cifre = re.sub(r"\D", "", re.sub(r"<[^>]+>", "", trovato.group(2)))
-        descrizione = re.search(r'<p class="col-9[^>]*>(.*?)</p>', riga, re.S)
-        righe.append((trovato.group(1), int(cifre) if cifre else None, pulisci(descrizione.group(1)) if descrizione else ""))
+        righe.append((trovato.group(1), int(cifre) if cifre else None))
     return righe
 
 
@@ -98,14 +91,11 @@ def da_lista(markdown):
 
 
 def pagina_repo(html):
-    """{stars, archived, license, description} dalla pagina di un repository."""
+    """{stars, archived, license} dalla pagina di un repository."""
     stelle = re.search(r'"stargazerCount":(\d+)', html)
     licenza = re.search(r'"spdxId":"([^"]+)"', html)
-    descrizione = re.search(r'<meta name="description" content="([^"]*)"', html)
-    testo = pulisci(descrizione.group(1) if descrizione else "")
-    testo = re.sub(r"\s*Contribute to .* by creating an account on GitHub\.?$", "", testo).strip()
     return {"stars": int(stelle.group(1)) if stelle else None, "archived": '"isArchived":true' in html,
-            "license": licenza.group(1) if licenza else None, "description": testo}
+            "license": licenza.group(1) if licenza else None}
 
 
 GRANDEZZE = {"bytes": 1, "kb": 1024, "kib": 1024, "mb": 1024**2, "mib": 1024**2, "gb": 1024**3, "gib": 1024**3}
@@ -190,8 +180,7 @@ def valuta(repo, pagina, release, oggi, usati_id):
     return {
         **scheda, "author": repo.split("/")[0], "license": pagina["license"],
         "releases": f"https://github.com/{repo}/releases", "stars": pagina["stars"],
-        "description": {"en": pagina["description"], "it": ""},
-        "da_completare": ["description.it", "level", "category", "alternatives", "license_url", "website",
+        "da_completare": ["description.it", "description.en", "level", "category", "alternatives", "license_url", "website",
                           "functions", "agent", "delivery", "prova su un sistema vero"],
         "proposta": {"sistemi": sistemi, "non_passa": motivi},
     }, ""
@@ -208,15 +197,15 @@ def esegui(cards, cache, max_repo, oggi, scarica_pagina=scarica, trending=TRENDI
     errori: list[str] = []
     for url in trending:
         try:
-            for repo, stelle, descrizione in da_trending(scarica_pagina(url)[0]):
-                fonti.setdefault(repo, {"fonte": "trending", "stelle": stelle, "descrizione": descrizione})
+            for repo, stelle in da_trending(scarica_pagina(url)[0]):
+                fonti.setdefault(repo, {"fonte": "trending", "stelle": stelle})
         except (OSError, ValueError) as errore:
             errori.append(f"{url}: {errore.__class__.__name__}")
     for repo_lista, ramo in liste:
         try:
             testo, _ = scarica_pagina(f"https://raw.githubusercontent.com/{repo_lista}/{ramo}/README.md")
             for repo in da_lista(testo):
-                fonti.setdefault(repo, {"fonte": f"lista {repo_lista}", "stelle": None, "descrizione": ""})
+                fonti.setdefault(repo, {"fonte": f"lista {repo_lista}", "stelle": None})
         except (OSError, ValueError) as errore:
             errori.append(f"{repo_lista}: {errore.__class__.__name__}")
     fonti_totali, fonti_fallite = len(trending) + len(liste), len(errori)

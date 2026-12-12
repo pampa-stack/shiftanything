@@ -1,0 +1,454 @@
+{
+ "giorno": "2026-12-10",
+ "schede": [
+  {
+   "id": "note-gen",
+   "name": "note-gen",
+   "repo": "https://github.com/codexu/note-gen",
+   "author": "codexu",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/codexu/note-gen/releases",
+   "stars": 13116,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "NoteGen_0.40.1_aarch64.dmg",
+      "tag": "note-gen-v0.40.1",
+      "sha256": "2c33c4706b7c9a6bede998fc254748bb4ae57e2e430643f827538bb98b69df8e",
+      "url": "https://github.com/codexu/note-gen/releases/download/note-gen-v0.40.1/NoteGen_0.40.1_aarch64.dmg",
+      "release_date": "2026-11-29",
+      "bytes_approssimati": 20447232
+     },
+     "linux/x64": {
+      "asset": "NoteGen_0.40.1_amd64.AppImage",
+      "tag": "note-gen-v0.40.1",
+      "sha256": "8e43990fcfd7be8b2705e57aca169968a15eeaeca3137d999a50b9e83ceb4588",
+      "url": "https://github.com/codexu/note-gen/releases/download/note-gen-v0.40.1/NoteGen_0.40.1_amd64.AppImage",
+      "release_date": "2026-11-29",
+      "bytes_approssimati": 101711872
+     },
+     "windows/x64": {
+      "asset": "NoteGen_0.40.1_x64-setup.exe",
+      "tag": "note-gen-v0.40.1",
+      "sha256": "22b61bbce134a38e3d2f62233006b5c872beea1e1d12a2f8dba7ccd022e95d30",
+      "url": "https://github.com/codexu/note-gen/releases/download/note-gen-v0.40.1/NoteGen_0.40.1_x64-setup.exe",
+      "release_date": "2026-11-29",
+      "bytes_approssimati": 17720934
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "vnote",
+   "name": "vnote",
+   "repo": "https://github.com/vnotex/vnote",
+   "author": "vnotex",
+   "license": "LGPL-3.0",
+   "releases": "https://github.com/vnotex/vnote/releases",
+   "stars": 13094,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "VNote-4.17.1-mac-universal.dmg",
+      "tag": "v4.17.1",
+      "sha256": "a4a554266cdb095cf4e039b7b9b2c53e59044f2075ae53a017c980683b6d1476",
+      "url": "https://github.com/vnotex/vnote/releases/download/v4.17.1/VNote-4.17.1-mac-universal.dmg",
+      "release_date": "2026-12-10",
+      "bytes_approssimati": 340787200
+     },
+     "linux/x64": {
+      "asset": "VNote-4.17.1-linux-x64.AppImage",
+      "tag": "v4.17.1",
+      "sha256": "0732ce2c5f86c06fc7d4ea34654c3b14a44231a8577c6bc5f10d8aa223f5d133",
+      "url": "https://github.com/vnotex/vnote/releases/download/v4.17.1/VNote-4.17.1-linux-x64.AppImage",
+      "release_date": "2026-12-10",
+      "bytes_approssimati": 236978176
+     },
+     "windows/x64": {
+      "asset": "VNote-4.17.1-win64.zip",
+      "tag": "v4.17.1",
+      "sha256": "65d22cbf085ff8305d8c8d35f6ba586fb2d011624398699735e7309442c6cb4f",
+      "url": "https://github.com/vnotex/vnote/releases/download/v4.17.1/VNote-4.17.1-win64.zip",
+      "release_date": "2026-12-10",
+      "bytes_approssimati": 191889408
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "koodo-reader",
+   "name": "koodo-reader",
+   "repo": "https://github.com/koodo-reader/koodo-reader",
+   "author": "koodo-reader",
+   "license": "AGPL-3.0",
+   "releases": "https://github.com/koodo-reader/koodo-reader/releases",
+   "stars": 29128,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Koodo-Reader-2.4.9-arm64.dmg",
+      "tag": "v2.4.9",
+      "sha256": "ea8b05dc16c9f720293c0a3cadcf47c62be979a1bf75422665e5c8b783e94403",
+      "url": "https://github.com/koodo-reader/koodo-reader/releases/download/v2.4.9/Koodo-Reader-2.4.9-arm64.dmg",
+      "release_date": "2026-11-28",
+      "bytes_approssimati": 152043520
+     },
+     "linux/x64": {
+      "asset": "Koodo-Reader-2.4.9-x86_64.AppImage",
+      "tag": "v2.4.9",
+      "sha256": "568c5ff86fadf04c06801e18c0e8bcb0a48cfe2530eb9334dceb73a0728bf309",
+      "url": "https://github.com/koodo-reader/koodo-reader/releases/download/v2.4.9/Koodo-Reader-2.4.9-x86_64.AppImage",
+      "release_date": "2026-11-28",
+      "bytes_approssimati": 153092096
+     },
+     "windows/x64": {
+      "asset": "Koodo-Reader-2.4.9-x64.exe",
+      "tag": "v2.4.9",
+      "sha256": "e8eeac8c65734eed1c2aec15a3f4630905b330ace2e66de77d51dbcc55b79cf2",
+      "url": "https://github.com/koodo-reader/koodo-reader/releases/download/v2.4.9/Koodo-Reader-2.4.9-x64.exe",
+      "release_date": "2026-11-28",
+      "bytes_approssimati": 118489088
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "readest",
+   "name": "readest",
+   "repo": "https://github.com/readest/readest",
+   "author": "readest",
+   "license": "AGPL-3.0",
+   "releases": "https://github.com/readest/readest/releases",
+   "stars": 27182,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Readest_0.12.26_universal.dmg",
+      "tag": "v0.12.26",
+      "sha256": "18057053f5f4c243ad4dc1417536a4dce840e1ac71119f7f36f468b564c36437",
+      "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_universal.dmg",
+      "release_date": "2026-11-26",
+      "bytes_approssimati": 72456601
+     },
+     "linux/x64": {
+      "asset": "Readest_0.12.26_amd64.AppImage",
+      "tag": "v0.12.26",
+      "sha256": "52e36a5c8c38ed4d37e593a78da6825f3231a55db1fcdbd2564c1107ac86a25a",
+      "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_amd64.AppImage",
+      "release_date": "2026-11-26",
+      "bytes_approssimati": 212860928
+     },
+     "windows/x64": {
+      "asset": "Readest_0.12.26_x64-setup.exe",
+      "tag": "v0.12.26",
+      "sha256": "589808032b97b8fac7107adbf69d02476d361df220baabd410d530b854aebdb8",
+      "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_x64-setup.exe",
+      "release_date": "2026-11-26",
+      "bytes_approssimati": 63019417
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "tad",
+   "name": "tad",
+   "repo": "https://github.com/antonycourtney/tad",
+   "author": "antonycourtney",
+   "license": "MIT",
+   "releases": "https://github.com/antonycourtney/tad/releases",
+   "stars": 3518,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Tad-1.0.0-arm64.dmg",
+      "tag": "v1.0.0",
+      "sha256": "e6ab5f3cca33612c97b1741cc7555db5728acfe3d200523f30549bd629cad511",
+      "url": "https://github.com/antonycourtney/tad/releases/download/v1.0.0/Tad-1.0.0-arm64.dmg",
+      "release_date": "2026-12-01",
+      "bytes_approssimati": 166723584
+     },
+     "windows/x64": {
+      "asset": "Tad-Setup-1.0.0.exe",
+      "tag": "v1.0.0",
+      "sha256": "cd7efd957dc577a6bb68382e45c325a86540002670b3a80b2e3be6b28e49012b",
+      "url": "https://github.com/antonycourtney/tad/releases/download/v1.0.0/Tad-Setup-1.0.0.exe",
+      "release_date": "2026-12-01",
+      "bytes_approssimati": 154140672
+     }
+    },
+    "non_passa": {
+     "linux/x64": "solo pacchetti di un altro componente"
+    }
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "cate",
+   "name": "cate",
+   "repo": "https://github.com/0-AI-UG/cate",
+   "author": "0-AI-UG",
+   "license": "MIT",
+   "releases": "https://github.com/0-AI-UG/cate/releases",
+   "stars": 2276,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Cate-2.1.3-arm64.dmg",
+      "tag": "v2.1.3",
+      "sha256": "043e5ce24b77fcfa5eefe8995a58f5b6c118c08c0d691076acf6f1c043c1b06b",
+      "url": "https://github.com/0-AI-UG/cate/releases/download/v2.1.3/Cate-2.1.3-arm64.dmg",
+      "release_date": "2026-11-28",
+      "bytes_approssimati": 447741952
+     },
+     "linux/x64": {
+      "asset": "Cate-2.1.3.AppImage",
+      "tag": "v2.1.3",
+      "sha256": "30662b3db43832c855646ce1aa171a73fc50991566b1ae936f03633b9990565d",
+      "url": "https://github.com/0-AI-UG/cate/releases/download/v2.1.3/Cate-2.1.3.AppImage",
+      "release_date": "2026-11-28",
+      "bytes_approssimati": 405798912
+     },
+     "windows/x64": {
+      "asset": "Cate-Setup-2.1.3.exe",
+      "tag": "v2.1.3",
+      "sha256": "17ac35f2d5e4caf1a866205fe343117e5a8b241c4cfa95631ad8f80964af23bb",
+      "url": "https://github.com/0-AI-UG/cate/releases/download/v2.1.3/Cate-Setup-2.1.3.exe",
+      "release_date": "2026-11-28",
+      "bytes_approssimati": 364904448
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "traycer",
+   "name": "traycer",
+   "repo": "https://github.com/traycerai/traycer",
+   "author": "traycerai",
+   "license": "MIT",
+   "releases": "https://github.com/traycerai/traycer/releases",
+   "stars": 1892,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "traycer-desktop-macos-arm64.dmg",
+      "tag": "desktop-v1.5.4",
+      "sha256": "ab5b18057c411f349c145609866996e5c8d376ede7943b0293367addf0d025a6",
+      "url": "https://github.com/traycerai/traycer/releases/download/desktop-v1.5.4/traycer-desktop-macos-arm64.dmg",
+      "release_date": "2026-11-13",
+      "bytes_approssimati": 227540992
+     },
+     "linux/x64": {
+      "asset": "traycer-desktop-linux-x86_64.AppImage",
+      "tag": "desktop-v1.5.4",
+      "sha256": "2478395d24d3a53fc17f45e3d2667dea93413e214383f6830a9a7b796e5f2e93",
+      "url": "https://github.com/traycerai/traycer/releases/download/desktop-v1.5.4/traycer-desktop-linux-x86_64.AppImage",
+      "release_date": "2026-11-13",
+      "bytes_approssimati": 196083712
+     },
+     "windows/x64": {
+      "asset": "traycer-desktop-windows-x64.msi",
+      "tag": "desktop-v1.5.4",
+      "sha256": "d0ad204177278c5a6352cca84c76656a094f54a6c485bdd68eaa1e476684a460",
+      "url": "https://github.com/traycerai/traycer/releases/download/desktop-v1.5.4/traycer-desktop-windows-x64.msi",
+      "release_date": "2026-11-13",
+      "bytes_approssimati": 170917888
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "axe",
+   "name": "AXe",
+   "repo": "https://github.com/cameroncooke/AXe",
+   "author": "cameroncooke",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/cameroncooke/AXe/releases",
+   "stars": 2443,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "AXe-macOS-v2.2.0-universal.tar.gz",
+      "tag": "v2.2.0",
+      "sha256": "456772eeec29cc3a4bcdf7f8fa46dfea39aa5e21350feea027e7e7c2f1c76922",
+      "url": "https://github.com/cameroncooke/AXe/releases/download/v2.2.0/AXe-macOS-v2.2.0-universal.tar.gz",
+      "release_date": "2026-11-25",
+      "bytes_approssimati": 23802675
+     }
+    },
+    "non_passa": {
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    }
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "cc-switch",
+   "name": "cc-switch",
+   "repo": "https://github.com/farion1231/cc-switch",
+   "author": "farion1231",
+   "license": "MIT",
+   "releases": "https://github.com/farion1231/cc-switch/releases",
+   "stars": 160228,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "CC-Switch-v4.0.51-macOS.dmg",
+      "tag": "v4.0.51",
+      "sha256": "3cdab9f340c132f02fe54ebf9cbf2ba713d8ec2e0823e15b1c39ef5e52a61d86",
+      "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.51/CC-Switch-v4.0.51-macOS.dmg",
+      "release_date": "2026-12-08",
+      "bytes_approssimati": 45613056
+     },
+     "linux/x64": {
+      "asset": "CC-Switch-v4.0.51-Linux-x86_64.AppImage",
+      "tag": "v4.0.51",
+      "sha256": "3fe6aa461ae0f7a4be777eceaca737dc2531713d06b423aa27128d0c1c66126d",
+      "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.51/CC-Switch-v4.0.51-Linux-x86_64.AppImage",
+      "release_date": "2026-12-08",
+      "bytes_approssimati": 101187584
+     },
+     "windows/x64": {
+      "asset": "CC-Switch-v4.0.51-Windows.msi",
+      "tag": "v4.0.51",
+      "sha256": "01e4872affe99a504bd04cc48205c36de296f7de6aee23cece5ce5cf14caad75",
+      "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.51/CC-Switch-v4.0.51-Windows.msi",
+      "release_date": "2026-12-08",
+      "bytes_approssimati": 22649241
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  }
+ ]
+}

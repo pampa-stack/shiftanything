@@ -788,7 +788,15 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         repo: "oobabooga/textgen",
         layout: ArchiveLayout {
             entry: "textgen",
-            keep: &["user_data/CMD_FLAGS.txt"],
+            // `CMD_FLAGS.txt` is the file the user edits to start the server with their flags; the
+            // presets are saved from the interface, over the shipped names. Both survive an update
+            // as the user's own, like every other kept file.
+            keep: &[
+                "user_data/CMD_FLAGS.txt",
+                "user_data/presets/Creative.yaml",
+                "user_data/presets/Deterministic.yaml",
+                "user_data/presets/Top-P.yaml",
+            ],
             user_folders: &TEXTGEN_USER_FOLDERS,
             libraries: &NO_LIBRARIES,
             plain_path_only: false,
@@ -1677,6 +1685,18 @@ mod tests {
             for kept in layout.keep {
                 assert!(!layout.user_folders.iter().any(|folder| folder.path == *kept), "{} keeps the folder {kept}", recipe.id);
             }
+        }
+    }
+
+    #[test]
+    fn textgen_keeps_the_presets_the_interface_saves_over_the_shipped_names() {
+        let recipe = recipe_of("textgen", "oobabooga/textgen").expect("textgen has a recipe");
+        // A preset the user saves over a shipped name survives the update as the user's own,
+        // like `CMD_FLAGS.txt`: the update puts the release's file only where the user has none.
+        for kept in
+            ["user_data/CMD_FLAGS.txt", "user_data/presets/Creative.yaml", "user_data/presets/Deterministic.yaml", "user_data/presets/Top-P.yaml"]
+        {
+            assert!(recipe.layout.keep.contains(&kept), "{kept} survives the update");
         }
     }
 

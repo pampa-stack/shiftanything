@@ -523,6 +523,167 @@ class ReleaseWatchTests(unittest.TestCase):
             self.assertEqual(result["packages"], [
                 {"platform": "windows", "size_min": min(real), "size_max": max(real)}])
 
+    def test_card_without_receipt_keeps_the_interval(self):
+        # CodeNomad v1.3.0 (ticket #324) has no receipt on Linux: the launcher installs
+        # nothing of it, so the card keeps the interval instead of weighing the Tauri file
+        # it cannot install (review of #533). Elsewhere the choice is unknown too.
+        # Three app builds per system plus a server (#299).
+        repo = "NeuralNomadsAI/CodeNomad"
+        base = f"https://github.com/{repo}/releases"
+        tag = "v1.3.0"
+        sizes = {
+            "CodeNomad-Electron-linux-x64-1.3.0.deb": 162418992,
+            "CodeNomad-Rune-linux-arm64-1.3.0.AppImage": 58812936,
+            "CodeNomad-Rune-linux-x64-1.3.0.AppImage": 61467128,
+            "CodeNomad-Server-linux-arm64-1.3.0.tar.gz": 25827174,
+            "CodeNomad-Server-linux-x64-1.3.0.tar.gz": 26710638,
+            "CodeNomad-Tauri-linux-x64-1.3.0.AppImage": 213727736,
+            "CodeNomad-Electron-macos-arm64-1.3.0.zip": 205643871,
+            "CodeNomad-Electron-macos-x64-1.3.0.zip": 211445638,
+            "CodeNomad-Rune-macos-arm64-1.3.0.app.tar.gz": 58441633,
+            "CodeNomad-Rune-macos-x64-1.3.0.app.tar.gz": 61992892,
+            "CodeNomad-Tauri-macos-arm64-1.3.0.app.tar.gz": 139035165,
+            "CodeNomad-Tauri-macos-arm64-1.3.0.zip": 144544445,
+            "CodeNomad-Tauri-macos-x64-1.3.0.app.tar.gz": 140449971,
+            "CodeNomad-Tauri-macos-x64-1.3.0.zip": 146228029,
+            "CodeNomad-Server-macos-arm64-1.3.0.tar.gz": 25499217,
+            "CodeNomad-Server-macos-x64-1.3.0.tar.gz": 26708515,
+            "CodeNomad-Electron-windows-x64-1.3.0.zip": 233339954,
+            "CodeNomad-Rune-windows-x64-1.3.0-setup.exe": 62912512,
+            "CodeNomad-Tauri-windows-x64-1.3.0.exe": 85202327,
+            "CodeNomad-Server-windows-x64-1.3.0.zip": 27948102,
+        }
+        release = {
+            "tag_name": tag, "html_url": f"{base}/tag/{tag}", "published_at": "2026-12-05T00:00:00Z",
+            "assets": [{"name": name, "size": size, "browser_download_url": f"{base}/download/{tag}/{name}"}
+                       for name, size in sizes.items()],
+        }
+        result, _ = updater.github_release(repo, release, "codenomad")
+        self.assertEqual(result["packages"], [
+            {"platform": "linux", "size_min": 58812936, "size_max": 213727736},
+            {"platform": "macos", "size_min": 58441633, "size_max": 211445638},
+            {"platform": "windows", "size_min": 62912512, "size_max": 233339954},
+        ])
+        # Without the app the watcher cannot know the choice: the interval stays everywhere.
+        result, _ = updater.github_release(repo, release)
+        self.assertEqual(result["packages"], [
+            {"platform": "linux", "size_min": 58812936, "size_max": 213727736},
+            {"platform": "macos", "size_min": 58441633, "size_max": 211445638},
+            {"platform": "windows", "size_min": 62912512, "size_max": 233339954},
+        ])
+
+    def test_card_weighs_the_receipted_codenomad(self):
+        # A receipted release weighs the receipted file, the one Install takes: CodeNomad
+        # v1.2.0 on Linux x64 weighs the Tauri AppImage, not the Rune minimum (#324).
+        repo = "NeuralNomadsAI/CodeNomad"
+        base = f"https://github.com/{repo}/releases"
+        tag = "v1.2.0"
+        sizes = {
+            "CodeNomad-Rune-linux-x64-1.2.0.AppImage": 61000000,
+            "CodeNomad-Tauri-linux-x64-1.2.0.AppImage": 229386744,
+        }
+        release = {
+            "tag_name": tag, "html_url": f"{base}/tag/{tag}", "published_at": "2026-12-05T00:00:00Z",
+            "assets": [{"name": name, "size": size, "browser_download_url": f"{base}/download/{tag}/{name}"}
+                       for name, size in sizes.items()],
+        }
+        result, _ = updater.github_release(repo, release, "codenomad")
+        self.assertEqual(result["packages"], [
+            {"platform": "linux", "size_min": 229386744, "size_max": 229386744},
+        ])
+
+    def test_card_weighs_the_receipted_file(self):
+        # A release with a receipt weighs the receipted file even when the variant matches
+        # several files (#324). Synthetic release metadata, written here: no upstream code or
+        # fixture copied; names and receipt sizes are the published ones.
+        cases = [
+            ("beekeeper-studio", "beekeeper-studio/beekeeper-studio", "v6.3.5", {
+                "Beekeeper-Studio-6.3.5-arm64.AppImage": 363233178,
+                "Beekeeper-Studio-6.3.5.AppImage": 364281356,
+                "Beekeeper-Studio-6.3.5-x86_64.flatpak": 232836216,
+            }, {"platform": "linux", "size_min": 364281356, "size_max": 364281356}),
+            ("koboldcpp", "LostRuins/koboldcpp", "v1.126.2", {
+                "koboldcpp-linux-x64-nocuda": 109352008,
+                "koboldcpp-linux-x64-cuda": 668218528,
+            }, {"platform": "linux", "size_min": 109352008, "size_max": 109352008}),
+        ]
+        for app_id, repo, tag, sizes, package in cases:
+            with self.subTest(app=app_id):
+                base = f"https://github.com/{repo}/releases"
+                release = {
+                    "tag_name": tag, "html_url": f"{base}/tag/{tag}", "published_at": "2026-12-05T00:00:00Z",
+                    "assets": [{"name": name, "size": size, "browser_download_url": f"{base}/download/{tag}/{name}"}
+                               for name, size in sizes.items()],
+                }
+                result, _ = updater.github_release(repo, release, app_id)
+                self.assertIn(package, result["packages"])
+
+    def test_card_weighs_the_receipted_windows_msi_for_anicraft(self):
+        # AniCraft v0.3.0 (current catalog tag): the watcher weighs the receipted MSI, not
+        # the interval with the setup sidecar (#324, review of #533). The receipted name and
+        # size are the published ones; the sidecar size is the catalog minimum from the
+        # original refresh, its name follows the house setup naming (inclusion as a Windows
+        # installer is checked below, offline). Without the app the watcher cannot know the
+        # choice and the interval stays, as before.
+        repo = "storytold/anicraft"
+        base = f"https://github.com/{repo}/releases"
+        tag = "v0.3.0"
+        sizes = {
+            "anicraft-0.3.0-windows-x64.msi": 29470720,
+            "anicraft-0.3.0-windows-x64-setup.exe": 26714112,
+        }
+        release = {
+            "tag_name": tag, "html_url": f"{base}/tag/{tag}", "published_at": "2026-11-28T00:00:00Z",
+            "assets": [{"name": name, "size": size, "browser_download_url": f"{base}/download/{tag}/{name}"}
+                       for name, size in sizes.items()],
+        }
+        for name in sizes:
+            self.assertEqual(updater.package_platform(name, repo), "windows")
+        result, _ = updater.github_release(repo, release, "anicraft")
+        self.assertIn({"platform": "windows", "size_min": 29470720, "size_max": 29470720}, result["packages"])
+        result, _ = updater.github_release(repo, release)
+        self.assertIn({"platform": "windows", "size_min": 26714112, "size_max": 29470720}, result["packages"])
+
+    def test_card_weighs_a_historic_receipted_windows_msi(self):
+        # MailCraft v0.15.0: a historic tag with a receipt. The card weighs the receipted
+        # MSI once the index carries it; until then the interval stays (red before the
+        # historic enumeration, green after). Receipted name and size are the published ones.
+        repo = "UCSLabs/mailcraft"
+        base = f"https://github.com/{repo}/releases"
+        tag = "v0.15.0"
+        sizes = {
+            "mailcraft-0.15.0-windows-x64.msi": 29908992,
+            "mailcraft-0.15.0-windows-x64-setup.exe": 27000000,
+        }
+        release = {
+            "tag_name": tag, "html_url": f"{base}/tag/{tag}", "published_at": "2026-10-02T00:00:00Z",
+            "assets": [{"name": name, "size": size, "browser_download_url": f"{base}/download/{tag}/{name}"}
+                       for name, size in sizes.items()],
+        }
+        result, _ = updater.github_release(repo, release, "mailcraft")
+        self.assertIn({"platform": "windows", "size_min": 29908992, "size_max": 29908992}, result["packages"])
+
+    def test_card_weighs_the_receipted_windows_msi(self):
+        # A Windows release with a receipt weighs the receipted MSI, the one Install takes:
+        # Mailcraft v0.16.0 (verified on Windows x64) weighs its installer, not the interval
+        # with the setup sidecar (#324). The receipted name and size are the published ones;
+        # the exact row comes from crates/core/card-weights.json, regenerated from the receipts,
+        # so this test fails until the file carries the Windows rows.
+        repo = "UCSLabs/mailcraft"
+        base = f"https://github.com/{repo}/releases"
+        tag = "v0.16.0"
+        sizes = {
+            "mailcraft-0.16.0-windows-x64.msi": 32894976,
+            "mailcraft-0.16.0-windows-x64-setup.exe": 31000000,
+        }
+        release = {
+            "tag_name": tag, "html_url": f"{base}/tag/{tag}", "published_at": "2026-12-05T00:00:00Z",
+            "assets": [{"name": name, "size": size, "browser_download_url": f"{base}/download/{tag}/{name}"}
+                       for name, size in sizes.items()],
+        }
+        result, _ = updater.github_release(repo, release, "mailcraft")
+        self.assertIn({"platform": "windows", "size_min": 32894976, "size_max": 32894976}, result["packages"])
+
     def test_flathub_fallback_keeps_the_curated_source_link(self):
         # The card links the official downloads page; Flathub only supplies version and date (#379).
         curated = "https://example.org/downloads/"

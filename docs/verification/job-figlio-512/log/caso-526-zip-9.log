@@ -1,0 +1,24 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+BUILT-FROM commit=592f4a20530875bc91c9d2ca1c52b29ee88df543 launcher-binary-sha256=f719dfc9b3ac223f59af9efb692f2349ce18ae0b85db5f99c68b825a16f01af2
+### standard user
+STD_USER=W7Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+### zip install (LocalSend 1.19.0, 26 MB)
+  | ACCEPT kind=PortableZip path=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\localsend\localsend_app.exe registered_version=-
+  | PASS install LocalSend portable ZIP version=1.19.0 path=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\localsend\localsend_app.exe
+  EXIT=0 SECONDS=0.8
+### zip remove
+  | PASS remove LocalSend
+  EXIT=0 SECONDS=0.3
+### leftovers
+  | SWEEP staging=C:\Users\W7Std\AppData\Local\ShiftAnything\staging before=8 after=8
+  | SWEEP_LEFT generic-localsend-9504-1796934545480746400
+  | SWEEP_LEFT generic-normcap-2352-1796869788255335100
+  | SWEEP_LEFT generic-normcap-2872-1796865209514008000
+  | SWEEP_LEFT generic-portmaster-1468-1796850357660458600
+  | SWEEP_LEFT generic-sniffnet-4572-1796869794765963500
+  | SWEEP_LEFT generic-sniffnet-5672-1796865215619183100
+  | SWEEP_LEFT generic-vikunja-5780-1796865197000681500
+  | SWEEP_LEFT generic-vikunja-6372-1796869771246834300
+  EXIT=0 SECONDS=0.1
+### done

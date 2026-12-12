@@ -86,6 +86,10 @@ mslnk = "0.1.8"
 # Safe wrappers for waiting for another process, reading a file's VERSIONINFO, this account's
 # SID and the one elevation prompt a batch of installs shares (ShellExecuteEx).
 winsafe = { version = "0.0.29", features = ["kernel", "version", "advapi", "shell"] }
+# The PID list of a job object (#512): the same `windows` the locked `process-wrap` already
+# brings, no new crate. Only `Win32_Foundation` and `Win32_System_JobObjects` are used, and only
+# in one Windows-only module; naming a PID stays on the safe `winsafe` wrappers above.
+windows = { version = "0.101.0", features = ["Win32_Foundation", "Win32_System_JobObjects"] }
 # Starts an installer inside a Windows job object, so every program it starts is known to the system (the generic install waits for them).
 # Apache-2.0 OR MIT, from the watchexec group; `windows` 0.62.2 and `nix` are already in Cargo.lock.
 process-wrap = { version = "11.1", default-features = false, features = ["std", "job-object", "creation-flags"] }

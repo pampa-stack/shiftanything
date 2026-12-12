@@ -1,0 +1,15 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+BUILT-FROM commit=66486d13361867ae278bf122f83adb86c0d1e1e1 launcher-binary-sha256=933ca26581debdf2c1c5c5d340ce44f2a280315f8a435970bfd0071f13f95533
+### standard user
+STD_USER=W7Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+### case A: hung setup with heavy children (90 s limit + 5 s grace)
+  | REFUSED seconds=98 The installer C:\Windows\System32\cmd.exe did not finish in half an hour, so the launcher ended it and the programs it started; the job was empty 5 seconds later.
+  EXIT=0 SECONDS=99.1
+CHILDREN_ALIVE_BEFORE_END powershell_count=18 ping_count=50
+LEFTOVER after-A ping_total=0 ping_w7std=0
+### case B: hung setup alone (60 s limit + 5 s grace)
+  | REFUSED seconds=66 The installer C:\Windows\System32\cmd.exe did not finish in half an hour, so the launcher ended it and the programs it started; the job was empty 5 seconds later.
+  EXIT=0 SECONDS=67.3
+LEFTOVER after-B ping_total=0 ping_w7std=0
+### done

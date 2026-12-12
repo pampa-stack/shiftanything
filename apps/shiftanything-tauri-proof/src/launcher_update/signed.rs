@@ -631,8 +631,8 @@ mod tests {
         std::fs::write(
             &signer,
             "#!/bin/sh\n\
-             if [ \"$1\" = --version ]; then\n\
-             [ -n \"$TAURI_SIGNING_PRIVATE_KEY$TAURI_SIGNING_PRIVATE_KEY_PASSWORD\" ] && echo leaked > \"$SIGNER_RECEIVED.version\"\n\
+             if [ \"${1-}\" = --version ]; then\n\
+             [ -n \"${TAURI_SIGNING_PRIVATE_KEY-}${TAURI_SIGNING_PRIVATE_KEY_PASSWORD-}\" ] && echo leaked > \"$SIGNER_RECEIVED.version\"\n\
              echo 'tauri-cli 2.12.6'; exit 0\n\
              fi\n\
              echo \"key=$TAURI_SIGNING_PRIVATE_KEY password=$TAURI_SIGNING_PRIVATE_KEY_PASSWORD\"\n\

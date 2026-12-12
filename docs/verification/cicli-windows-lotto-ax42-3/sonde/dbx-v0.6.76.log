@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE DBX_0.6.76_x64_en-US.msi bytes=45981696 sha256=84a2c83ccfc8e7dcc48f03bc4fea75c5b6fd38d8af388b1fa16d64899bbff1ad
+PROP UpgradeCode={F84FBC88-9F5B-5466-950D-4F27019F9A75}
+PROP ALLUSERS=1
+PROP Manufacturer=dbx
+PROP ProductCode={DBCCB984-845F-4DB5-849F-22C175DDD715}
+PROP ProductName=DBX
+PROP ProductVersion=0.6.76.33201
+MSIEXEC_INSTALL_EXIT=0
+REG {DBCCB984-845F-4DB5-849F-22C175DDD715} | DisplayName=DBX | Publisher=dbx | DisplayVersion=0.6.76.33201 | InstallLocation=C:\Program Files\DBX\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\DBX
+EXE dbx.exe FileVersion=0.6.76-beta.20261128.1 Signed=Valid
+LNK DBX.lnk -> C:\Program Files\DBX\dbx.exe
+LNK DBX.lnk -> C:\Program Files\DBX\dbx.exe
+MSIEXEC_REMOVE {DBCCB984-845F-4DB5-849F-22C175DDD715} EXIT=0
+LEFT 0 uninstall records

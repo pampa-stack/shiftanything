@@ -278,16 +278,30 @@ pub fn payload_companions(payload: &Path, app_dir: &Path) -> Result<Vec<PathBuf>
 }
 
 /// The companions from every payload: the app's own payload contributes everything but the app,
-/// the other payloads contribute all their top-level entries (they hold no app: `single_app`
+/// other payloads contribute all their top-level entries (they hold no app: `single_app`
 /// found exactly one). Two payloads delivering the same name are refused, never merged: the
-/// install cannot tell which copy belongs in `/Applications`.
-pub fn payload_companions_all(payloads: &[PathBuf], home: &Path, app_dir: &Path) -> Result<Vec<PathBuf>, String> {
+/// install cannot tell which copy belongs in `/Applications`. A payload whose destination is
+/// `/` keeps its entries under its `Applications` folder, like the app's own home: listing
+/// the folder itself would install `Applications/Applications/...`.
+pub fn payload_companions_all(components: &[Component], home: &Path, app_dir: &Path) -> Result<Vec<PathBuf>, String> {
     let unreadable = |e: std::io::Error| format!("The package content cannot be read ({e}).");
+    let app_name = app_dir.file_name().ok_or("unusual characters in a package path")?;
     let mut companions = Vec::new();
-    for payload in payloads {
-        for entry in std::fs::read_dir(payload).map_err(unreadable)? {
+    for component in components {
+        let mut root = component.payload.clone();
+        if component.location == "/" {
+            let nested = component.payload.join("Applications");
+            if nested.is_dir() {
+                root = nested;
+            }
+        }
+        let is_home = root == *home;
+        for entry in std::fs::read_dir(&root).map_err(unreadable)? {
             let path = entry.map_err(unreadable)?.path();
-            if payload == home && path == *app_dir {
+            if is_home && path == *app_dir {
+                continue;
+            }
+            if !is_home && path.file_name().is_some_and(|name| name == app_name) {
                 continue;
             }
             companions.push(path);
@@ -516,8 +530,28 @@ mod tests {
         let payloads: Vec<PathBuf> = components.iter().map(|component| component.payload.clone()).collect();
         let app_dir = single_app(&payloads).unwrap();
         assert_eq!(app_dir, home.join("Foo.app"));
-        let companions = payload_companions_all(&payloads, &home, &app_dir).unwrap();
+        let companions = payload_companions_all(&components, &home, &app_dir).unwrap();
         assert!(companions.contains(&home.join("Read me.txt")), "{companions:?}");
+        assert_eq!(companions.len(), 2, "{companions:?}");
+        assert!(companions.iter().any(|path| path.file_name().unwrap() == "Helpers"), "{companions:?}");
+    }
+
+    /// Codex #517: a second payload bound for `/` contributes its `Applications` folder's
+    /// children, not the folder itself. Listing it would install the folder as one more
+    /// companion, creating `Applications/Applications/...` next to the app.
+    #[test]
+    fn a_second_root_payload_contributes_inside_its_applications_folder() {
+        let (_root, expanded) = scratch();
+        let home = component_named(&expanded, "org.own.app", Some("/Applications"), &[], &["Foo.app", "Read me.txt"]);
+        component_named(&expanded, "org.own.helpers", Some("/"), &[], &["Applications/Helpers/tool"]);
+        let components = read_components(&expanded).unwrap();
+        assert_eq!(components.len(), 2);
+        let payloads: Vec<PathBuf> = components.iter().map(|component| component.payload.clone()).collect();
+        let app_dir = single_app(&payloads).unwrap();
+        assert_eq!(app_dir, home.join("Foo.app"));
+        let companions = payload_companions_all(&components, &home, &app_dir).unwrap();
+        assert!(companions.contains(&home.join("Read me.txt")), "{companions:?}");
+        assert!(!companions.iter().any(|path| path.file_name().unwrap() == "Applications"), "{companions:?}");
         assert_eq!(companions.len(), 2, "{companions:?}");
         assert!(companions.iter().any(|path| path.file_name().unwrap() == "Helpers"), "{companions:?}");
     }
@@ -532,7 +566,7 @@ mod tests {
         let components = read_components(&expanded).unwrap();
         let payloads: Vec<PathBuf> = components.iter().map(|component| component.payload.clone()).collect();
         let app_dir = single_app(&payloads).unwrap();
-        let refused = payload_companions_all(&payloads, &home, &app_dir).unwrap_err();
+        let refused = payload_companions_all(&components, &home, &app_dir).unwrap_err();
         assert!(refused.contains("twice"), "{refused}");
     }
 

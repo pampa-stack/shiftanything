@@ -21,6 +21,10 @@ const MAX_BYTES: u64 = 768 * 1024 * 1024;
 /// The longest entry name the reader allocates: PAX and GNU long names stay usable, hostile
 /// headers cannot make it allocate.
 const MAX_NAME: usize = 4096;
+/// The most bytes a single PAX header block may carry: GNU long names carry only the path
+/// itself (bounded by `MAX_NAME` below), but a PAX block mixes the path with other keys.
+/// Far above any legitimate block, far below an allocation worth fearing.
+const MAX_PAX: u64 = 64 * 1024;
 
 /// First bytes of an AppleDouble file: the magic `0x00051607` and version 2.
 const APPLEDOUBLE_V2: [u8; 8] = [0, 5, 0x16, 7, 0, 2, 0, 0];
@@ -28,6 +32,101 @@ const APPLEDOUBLE_V2: [u8; 8] = [0, 5, 0x16, 7, 0, 2, 0, 0];
 /// Unpacks `archive` (gzip-compressed tar) into `staging`, keeping only the `bundle` directory
 /// (`<name>.app`) and the data files inside it. AppleDouble `._*` sidecars are metadata, never part
 /// of the signed bundle, and are skipped after their magic is checked.
+/// Refuses an archive whose PAX or GNU long-name headers carry more data than any
+/// legitimate block. `tar` reads those blocks whole before the main loop ever sees the
+/// entry name, so the name-length check there would come too late and a hostile header
+/// could exhaust the memory first. The walk reads only 512-byte headers plus bounded
+/// skips and never holds the data itself; anything it cannot parse it leaves to the
+/// main loop, which owns format validation.
+fn check_extension_sizes(archive: &Path) -> Result<(), String> {
+    use std::io::Read;
+    let oversized = "The app archive has an oversized extended header.".to_string();
+    let too_large = || "The unpacked app archive is too large.".to_string();
+    let file = std::fs::File::open(archive).map_err(|e| e.to_string())?;
+    let mut gz = flate2::read::GzDecoder::new(file);
+    let mut header = [0u8; 512];
+    let mut zeros = 0u8;
+    let mut streamed = 0u64;
+    loop {
+        match gz.read_exact(&mut header) {
+            Ok(()) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::UnexpectedEof => return Ok(()),
+            Err(error) => return Err(error.to_string()),
+        }
+        // Only entry data counts toward the budget, exactly as the main loop counts it:
+        // headers and padding stay free there, so they stay free here and no legitimate
+        // archive of many small files is refused for its padding.
+        if header.iter().all(|byte| *byte == 0) {
+            zeros += 1;
+            if zeros >= 2 {
+                return Ok(());
+            }
+            continue;
+        }
+        zeros = 0;
+        let entry_type = header[156];
+        if !matches!(entry_type, b'L' | b'K' | b'x' | b'g') {
+            streamed = streamed.saturating_add(skip_blocks(&mut gz, header_size(&header))?);
+            if streamed > MAX_BYTES {
+                return Err(too_large());
+            }
+            continue;
+        }
+        let Some(size) = header_size(&header) else {
+            return Ok(());
+        };
+        let limit = if entry_type == b'x' || entry_type == b'g' { MAX_PAX } else { MAX_NAME as u64 + 1 };
+        if size > limit {
+            return Err(oversized);
+        }
+        streamed = streamed.saturating_add(skip_blocks(&mut gz, Some(size))?);
+        if streamed > MAX_BYTES {
+            return Err(too_large());
+        }
+    }
+}
+
+/// The data size a raw tar header names, octal or base-256: `None` when it names none the
+/// pre-scan can parse, which the main loop then validates or refuses on its own terms.
+fn header_size(header: &[u8; 512]) -> Option<u64> {
+    let raw = header.get(124..136)?;
+    if raw[0] & 0x80 != 0 {
+        let mut size = 0u64;
+        for byte in &raw[1..] {
+            size = size.checked_mul(256)?.checked_add(*byte as u64)?;
+        }
+        return Some(size);
+    }
+    let end = raw.iter().position(|byte| *byte == 0 || *byte == b' ').unwrap_or(raw.len());
+    if end == 0 {
+        return Some(0);
+    }
+    std::str::from_utf8(&raw[..end]).ok().and_then(|digits| u64::from_str_radix(digits, 8).ok())
+}
+
+/// Streams `size` bytes of entry data past in small chunks, returning how many streamed:
+/// the pre-scan skips what it does not need without ever holding it.
+fn skip_blocks(gz: &mut flate2::read::GzDecoder<std::fs::File>, size: Option<u64>) -> Result<u64, String> {
+    use std::io::Read;
+    let Some(size) = size else {
+        return Ok(0);
+    };
+    let mut rest = size.div_ceil(512) * 512;
+    let mut streamed = 0u64;
+    let mut chunk = [0u8; 8192];
+    while rest > 0 {
+        let take = rest.min(8192) as usize;
+        match gz.read_exact(&mut chunk[..take]) {
+            Ok(()) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::UnexpectedEof => return Ok(streamed),
+            Err(error) => return Err(error.to_string()),
+        }
+        rest -= take as u64;
+        streamed = streamed.saturating_add(take as u64);
+    }
+    Ok(streamed)
+}
+
 pub fn extract_app_tar(archive: &Path, staging: &Path, bundle: &str) -> Result<(), String> {
     use std::io::Read;
     use std::os::unix::fs::PermissionsExt;
@@ -35,6 +134,7 @@ pub fn extract_app_tar(archive: &Path, staging: &Path, bundle: &str) -> Result<(
     if bundle.is_empty() || bundle.split('/').any(|part| matches!(part, "" | "." | "..")) || bundle.contains([':', '\\']) {
         return Err("The app archive names no bundle the launcher can take.".into());
     }
+    check_extension_sizes(archive)?;
     let root = Path::new(bundle);
     let home = staging.join(root);
     let file = std::fs::File::open(archive).map_err(|e| e.to_string())?;
@@ -370,6 +470,59 @@ mod tests {
         let refused = extract_app_tar(&archive, &output, BUNDLE).unwrap_err();
         assert!(refused.contains("unsafe or duplicate"), "{refused}");
         let _ = (root, output);
+    }
+
+    /// Codex #517: an extension header bigger than any legitimate block is refused from
+    /// its raw header, before `tar` holds its whole data in memory. The assertion names
+    /// the pre-scan's message on purpose: without it the same archive is still refused,
+    /// but only later, by the missing-app check, after the allocation these sizes stand
+    /// in for.
+    #[test]
+    fn a_gnu_long_name_past_the_limit_is_refused_up_front() {
+        let dir = tempfile::tempdir().unwrap();
+        let archive = dir.path().join("hostile.tar.gz");
+        write_raw_archive(&archive, b'L', MAX_NAME as u64 + 100);
+        let refused = extract_app_tar(&archive, &dir.path().join("out"), "Foo.app").unwrap_err();
+        assert!(refused.contains("oversized extended header"), "{refused}");
+    }
+
+    #[test]
+    fn a_pax_block_past_the_limit_is_refused_up_front() {
+        let dir = tempfile::tempdir().unwrap();
+        let archive = dir.path().join("hostile.tar.gz");
+        write_raw_archive(&archive, b'x', MAX_PAX + 1);
+        let refused = extract_app_tar(&archive, &dir.path().join("out"), "Foo.app").unwrap_err();
+        assert!(refused.contains("oversized extended header"), "{refused}");
+    }
+
+    /// One raw extension header of `kind` carrying `size` bytes of data, then the
+    /// end-of-archive zeros: the smallest archive that reaches the reader's extension
+    /// handling with a hostile size.
+    fn write_raw_archive(archive: &Path, kind: u8, size: u64) {
+        use std::io::Write;
+        let mut header = [0u8; 512];
+        let name = b"././@LongLink";
+        header[..name.len()].copy_from_slice(name);
+        header[100..108].copy_from_slice(b"0000777\0");
+        header[124..136].copy_from_slice(format!("{size:011o}\0").as_bytes());
+        header[156] = kind;
+        header[257..262].copy_from_slice(b"ustar");
+        header[148..156].fill(b' ');
+        let sum: u32 = header.iter().map(|byte| *byte as u32).sum();
+        header[148..156].copy_from_slice(format!("{sum:06o}\0 ").as_bytes());
+        let file = std::fs::File::create(archive).unwrap();
+        let mut gz = flate2::write::GzEncoder::new(file, flate2::Compression::default());
+        gz.write_all(&header).unwrap();
+        let chunk = [b'A'; 8192];
+        let mut rest = size;
+        while rest > 0 {
+            let take = rest.min(8192) as usize;
+            gz.write_all(&chunk[..take]).unwrap();
+            rest -= take as u64;
+        }
+        gz.write_all(&vec![0u8; (512 - (size % 512)) as usize % 512]).unwrap();
+        gz.write_all(&[0u8; 1024]).unwrap();
+        gz.finish().unwrap();
     }
 
     #[test]

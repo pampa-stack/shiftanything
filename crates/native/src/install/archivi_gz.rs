@@ -51,7 +51,9 @@ pub fn install(app: &CraftApp, file: &Path, recipe: &ArchiveRecipe, paths: &Path
         entries: recipe.limits.entries,
         bytes: recipe.limits.bytes,
         flat: recipe.flat,
-        busy: Some(folder_in_use),
+        // The re-check right before the swap reads like the running check: the working folder only
+        // counts for apps that start through a program from the system.
+        busy: Some(if recipe.programs.is_empty() { exe_in_use } else { folder_in_use }),
         entry_from: recipe.entry_from,
         deb_root: recipe.deb_root,
     };
@@ -188,13 +190,29 @@ pub fn secret_values(folder: &Path, recipe: &ArchiveRecipe) -> Result<Vec<(&'sta
 /// folder is (a `java` or `python` started by the app's script has neither the entry nor the folder
 /// in its command line). Read from `/proc`; a process that can't be read counts as not running.
 pub fn folder_in_use(folder: &Path) -> bool {
+    exe_in_use(folder) || workdir_in_use(folder)
+}
+
+/// Whether a process of this machine runs with its program inside `folder`.
+pub fn exe_in_use(folder: &Path) -> bool {
+    running_with(folder, "exe")
+}
+
+/// Whether a process of this machine works inside `folder`: its working folder is inside it. A
+/// terminal left open inside the folder counts too, so this is only asked for apps that start
+/// through a program from the system (see [`super::is_app_running`]).
+fn workdir_in_use(folder: &Path) -> bool {
+    running_with(folder, "cwd")
+}
+
+fn running_with(folder: &Path, what: &str) -> bool {
     let Ok(processes) = std::fs::read_dir("/proc") else {
         return false;
     };
     processes
         .flatten()
         .filter(|entry| entry.file_name().to_str().is_some_and(|name| name.bytes().all(|b| b.is_ascii_digit())))
-        .any(|entry| ["exe", "cwd"].iter().any(|link| std::fs::read_link(entry.path().join(link)).is_ok_and(|target| target.starts_with(folder))))
+        .any(|entry| std::fs::read_link(entry.path().join(what)).is_ok_and(|target| target.starts_with(folder)))
 }
 
 #[cfg(test)]

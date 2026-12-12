@@ -8,6 +8,8 @@
 //!   installs.
 //! - FreeBSD: tarball installs and `/usr/local/bin/<app>`.
 
+/// Only the Windows helpers (and the tests, through `super::*`) name paths here.
+#[cfg(any(windows, test))]
 use std::path::{Path, PathBuf};
 
 use artcraft_launcher_core::{CraftApp, InstallSource, Installed, version};
@@ -15,12 +17,13 @@ use artcraft_launcher_core::{CraftApp, InstallSource, Installed, version};
 use crate::manifest::Manifest;
 
 /// One look at the system, shared by every app's detection (package lists are read once).
+/// Only Linux detection reads it: elsewhere the snapshot carries nothing.
 #[derive(Default)]
 pub struct Snapshot {
-    #[allow(dead_code)]
+    #[cfg(target_os = "linux")]
     packages: Vec<crate::packages::Package>,
     /// What apt offers for the installed Debian packages the catalog knows (#161), asked once.
-    #[allow(dead_code)]
+    #[cfg(target_os = "linux")]
     apt: crate::packages::AptView,
 }
 
@@ -135,7 +138,8 @@ pub(crate) fn record_describes(found: Option<&Installed>, recorded: Option<&crat
 /// name gives. Matches only the names a release AppImage ends up with: the release's own
 /// (`photocraft-0.6.0-linux-x86_64.AppImage`) and the bare app name Gear Lever renames it to
 /// (`photocraft.appimage`, version unknown). The extension's case doesn't matter.
-#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+/// Only Linux detection and the tests read AppImage names.
+#[cfg(any(target_os = "linux", test))]
 pub(crate) fn appimage_version(name: &str, stems: &[&str]) -> Option<Option<String>> {
     let split = name.len().checked_sub(".appimage".len())?;
     let (base, ext) = (name.get(..split)?, name.get(split..)?);
@@ -151,12 +155,14 @@ pub(crate) fn appimage_version(name: &str, stems: &[&str]) -> Option<Option<Stri
 
 /// Who our Windows Installer packages name as their publisher. A community app's names its own
 /// ([`CraftApp::msi_publisher`]).
-#[cfg_attr(not(windows), allow(dead_code))]
+/// Only Windows detection and the tests name installer publishers.
+#[cfg(any(windows, test))]
 const PUBLISHER: &str = "Learning Machines LLC";
 
 /// Whether an uninstall entry's `DisplayName` and `Publisher` are `app`'s, under any name its
 /// installers have registered.
-#[cfg_attr(not(windows), allow(dead_code))]
+/// Only Windows detection and the tests read uninstall entries.
+#[cfg(any(windows, test))]
 fn is_installer_entry(app: &CraftApp, display_name: &str, publisher: &str) -> bool {
     if let Some(recipe) = artcraft_launcher_core::release::windows_msi_recipe(app.id)
         && (!recipe.publishers.is_empty() || !recipe.display_names.is_empty() || recipe.display_prefix.is_some())
@@ -180,7 +186,8 @@ fn is_installer_entry(app: &CraftApp, display_name: &str, publisher: &str) -> bo
 /// `InstallLocation`, then `<App>` under each install root (the `ArtCraft` suite folder first, then the
 /// root itself, for Program Files and the per-user Programs folder) for each name the app has had,
 /// and in each folder `<stem>.exe` for each stem, current first. Doesn't touch the disk.
-#[cfg_attr(not(windows), allow(dead_code))]
+/// Only Windows detection and the tests list exe candidates.
+#[cfg(any(windows, test))]
 fn exe_candidates(app: &CraftApp, location: Option<&Path>, program_files: &[PathBuf]) -> Vec<PathBuf> {
     let recipe = artcraft_launcher_core::release::windows_msi_recipe(app.id);
     let folders = recipe.map_or(&[][..], |recipe| recipe.folders);
@@ -196,7 +203,8 @@ fn exe_candidates(app: &CraftApp, location: Option<&Path>, program_files: &[Path
 
 /// The folder under `ArtCraft` that the MSI installs to when it is not the display name: the launcher
 /// installs to `ArtCraft\Launcher`, the apps to `ArtCraft\<App>`.
-#[cfg_attr(not(windows), allow(dead_code))]
+/// Only Windows detection and the tests look under the suite folder.
+#[cfg(any(windows, test))]
 fn suite_folders(app: &CraftApp, roots: &[PathBuf]) -> Vec<PathBuf> {
     if app.id != artcraft_launcher_core::catalog::LAUNCHER_ID {
         return Vec::new();
@@ -206,7 +214,8 @@ fn suite_folders(app: &CraftApp, roots: &[PathBuf]) -> Vec<PathBuf> {
 
 /// The registry keys an MSI records its install folder in (value `InstallDir`). The launcher's package
 /// keeps its own key, under the publisher name.
-#[cfg_attr(not(windows), allow(dead_code))]
+/// Only Windows detection and the tests read the recorded install folder.
+#[cfg(any(windows, test))]
 fn install_dir_keys(app: &CraftApp) -> Vec<String> {
     let mut keys = vec![format!(r"SOFTWARE\{}", app.name)];
     if app.id == artcraft_launcher_core::catalog::LAUNCHER_ID {
@@ -217,7 +226,8 @@ fn install_dir_keys(app: &CraftApp) -> Vec<String> {
 
 /// Version from `<app> --version` output. Binaries print the machine id (`photocraft 0.7.0`),
 /// the display name (`SoundCraft 0.5.0`), or a former id (`printcraft 0.2.1` for PdfCraft).
-#[cfg_attr(not(any(target_os = "linux", target_os = "freebsd")), allow(dead_code))]
+/// Only Linux and FreeBSD detection and the tests read `--version` output.
+#[cfg(any(target_os = "linux", target_os = "freebsd", test))]
 fn parse_cli_version(line: &str, app: &CraftApp) -> Option<version::Version> {
     let line = line.trim();
     for prefix in app.stems().chain(std::iter::once(app.name)) {
@@ -231,6 +241,7 @@ fn parse_cli_version(line: &str, app: &CraftApp) -> Option<version::Version> {
     version::parse_package(line)
 }
 
+#[cfg(any(target_os = "linux", target_os = "freebsd", test))]
 fn strip_cli_prefix<'a>(line: &'a str, prefix: &str) -> Option<&'a str> {
     let (head, rest) = line.split_at_checked(prefix.len())?;
     if !head.eq_ignore_ascii_case(prefix) {
@@ -663,7 +674,8 @@ fn msi_display_version(app: &CraftApp, text: &str) -> Option<version::Version> {
     version::parse(text)
 }
 
-#[cfg_attr(not(any(windows, test)), allow(dead_code))]
+/// Only Windows detection and the tests read the MSI's four-part version.
+#[cfg(any(windows, test))]
 fn libreoffice_msi_version(raw: &str) -> Option<version::Version> {
     // The MSI registers all four numeric components. The release channel names the first three.
     let (stable, build) = raw.rsplit_once('.')?;

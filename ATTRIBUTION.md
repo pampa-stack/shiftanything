@@ -226,3 +226,11 @@ The KoboldCpp Linux screenshots in `docs/verification/cicli-linux-a-7dic/koboldc
 are original initials generated on 2026-12-12 with the letter forms in
 `tools/ai_icone.py` by ShiftAnything contributors, MIT OR Apache-2.0.
 `assets/ai-icons/SOURCES.json` records their provenance and content hash.
+
+The bounded file-comparison fixtures in `crates/native/src/install/archive_tree.rs`
+(`regular_file_comparison_checks_past_the_first_block_and_keeps_conflicts` and
+`stream_comparison_handles_short_reads_interruptions_and_io_errors`) are original
+work by the project contributors, MIT OR Apache-2.0, generated in those tests
+from repeated ASCII bytes and a cycling byte sequence. Files are created only
+in temporary directories; no external files, app data or third-party assets
+were used (2026-12-10, #541).

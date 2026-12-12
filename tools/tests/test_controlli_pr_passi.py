@@ -3,6 +3,7 @@
 Il Python del venv è un parametro; `cargo` è un programma finto nel PATH; la cartella di lavoro è una cartella temporanea.
 """
 
+import concurrent.futures
 import os
 import subprocess
 import sys
@@ -73,6 +74,37 @@ class CatturePasso(Workdir):
         result = self.run_step()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_two_simultaneous_checks_keep_their_own_error(self):
+        self.write("tools/controllo_catture.py", '''import os, time
+from pathlib import Path
+gate = Path(os.environ["CAPTURE_GATE"])
+case = os.environ["CAPTURE_CASE"]
+deadline = time.monotonic() + 10
+if case == "first":
+    print("  first.png: [schermo] first", flush=True)
+    (gate / "first").touch()
+    while not (gate / "second").exists() and time.monotonic() < deadline:
+        time.sleep(0.01)
+else:
+    while not (gate / "first").exists() and time.monotonic() < deadline:
+        time.sleep(0.01)
+    print("  second.png: [schermo] second", flush=True)
+    (gate / "second").touch()
+raise SystemExit(1)
+''')
+        script = next(step.script for step in checks.STEPS if step.key == "catture")
+
+        def run(case):
+            env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}", "CAPTURE_GATE": str(self.root), "CAPTURE_CASE": case}
+            return subprocess.run(["bash", "-c", "set -o pipefail; " + script], cwd=self.work, env=env, capture_output=True, text=True, timeout=30)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            first, second = list(pool.map(run, ["first", "second"]))
+        self.assertEqual(first.returncode, 1, first.stdout + first.stderr)
+        self.assertEqual(second.returncode, 1, second.stdout + second.stderr)
+        self.assertIn("SENZA-CONFRONTO: catture: first.png:", first.stdout)
+        self.assertIn("SENZA-CONFRONTO: catture: second.png:", second.stdout)
+
     def test_a_full_screen_image_is_red_and_the_description_names_it_without_a_comparison_with_the_base(self):
         self.png("docs/verification/x/intera.png", 1440, 900)
         result = self.run_step()
@@ -81,6 +113,15 @@ class CatturePasso(Workdir):
         self.assertEqual(len(line), 1, result.stdout)
         self.assertIn("docs/verification/x/intera.png", line[0])
         self.assertIn("catture", checks.NO_COMPARE_STEPS)
+
+    def test_an_error_without_an_image_line_still_says_what_broke(self):
+        self.write("tools/controllo_catture.py", 'import sys\nprint("controllo delle immagini: ElencoNonValido: rotto", file=sys.stderr)\nraise SystemExit(1)\n')
+        result = self.run_step()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        line = [item for item in result.stdout.splitlines() if item.startswith("SENZA-CONFRONTO: catture: ")]
+        self.assertEqual(len(line), 1, result.stdout)
+        self.assertIn("rotto", line[0])
+        self.assertNotIn("uscita 1", line[0])
 
     def test_a_missing_script_is_red_not_green(self):
         (self.work / "tools" / "controllo_catture.py").unlink()

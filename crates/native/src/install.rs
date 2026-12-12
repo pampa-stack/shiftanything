@@ -309,7 +309,11 @@ struct Failure {
 fn is_app_running(app: &CraftApp, entry: &Path) -> bool {
     #[cfg(target_os = "linux")]
     if let Some(folder) = archivi_gz::app_folder(app, entry) {
-        let wide = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).is_some_and(|recipe| !recipe.programs.is_empty());
+        let wide = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).is_some_and(|recipe| !recipe.programs.is_empty())
+            || std::fs::File::open(entry).is_ok_and(|mut file| {
+                let mut prefix = [0; 2];
+                std::io::Read::read_exact(&mut file, &mut prefix).is_ok() && prefix == *b"#!"
+            });
         return if wide { archivi_gz::folder_in_use(&folder) } else { archivi_gz::exe_in_use(&folder) };
     }
     #[cfg(not(target_os = "linux"))]
@@ -5666,6 +5670,22 @@ mod tests {
         child.kill().unwrap();
         child.wait().unwrap();
         assert!(!is_app_running(app, &entry));
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_script_without_system_programs_counts_its_working_folder() {
+        let dir = tempfile::tempdir().unwrap();
+        let app = CraftApp::by_id("filee").unwrap();
+        let folder = dir.path().join("filee");
+        std::fs::create_dir(&folder).unwrap();
+        let entry = folder.join("Filee");
+        std::fs::write(&entry, b"#!/bin/sh\n").unwrap();
+        let mut child = std::process::Command::new("sleep").arg("30").current_dir(&folder).spawn().unwrap();
+        let running = is_app_running(app, &entry);
+        child.kill().unwrap();
+        child.wait().unwrap();
+        assert!(running);
     }
 
     #[cfg(target_os = "linux")]

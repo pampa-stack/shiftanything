@@ -815,6 +815,13 @@ fn check_layout(layout: &ArchiveLayout) -> Result<(), String> {
 fn carry_user_data(dest: &Path, top: &Path, layout: &ArchiveLayout) -> Result<(), String> {
     for relative in layout.keep {
         let relative = Path::new(relative);
+        // A linked user folder is carried intact below; never traverse it while copying files.
+        if layout.user_folders.iter().any(|folder| {
+            let parent = Path::new(folder.path);
+            relative.starts_with(parent) && std::fs::symlink_metadata(dest.join(parent)).is_ok_and(|meta| meta.file_type().is_symlink())
+        }) {
+            continue;
+        }
         let old = dest.join(relative);
         // A file, or a link to one the user keeps elsewhere: both are carried as they are.
         if !std::fs::symlink_metadata(&old).is_ok_and(|meta| meta.file_type().is_file() || meta.file_type().is_symlink()) {
@@ -1622,6 +1629,49 @@ mod tests {
         let layout = ArchiveLayout {
             entry: "run.sh",
             keep: &[],
+            user_folders: &[
+                UserFolder { path: "user_data", shipped: &["characters", "presets"] },
+                UserFolder { path: "user_data/characters", shipped: &["Example.yaml"] },
+                UserFolder { path: "user_data/presets", shipped: &["Creative.yaml"] },
+            ],
+            libraries: &[],
+            plain_path_only: false,
+        };
+        let items = |version: &str| {
+            let script: &'static [u8] = Box::leak(format!("#!/bin/sh\necho {version}\n").into_bytes().into_boxed_slice());
+            vec![
+                Item::Dir("demo/", 0o755),
+                Item::File("demo/run.sh", script, 0o755),
+                Item::Dir("demo/user_data/", 0o755),
+                Item::Dir("demo/user_data/characters/", 0o755),
+                Item::File("demo/user_data/characters/Example.yaml", b"shipped", 0o644),
+                Item::Dir("demo/user_data/presets/", 0o755),
+                Item::File("demo/user_data/presets/Creative.yaml", b"shipped", 0o644),
+            ]
+        };
+        install(&app(), &archive(root.path(), "v1.tar.xz", &items("1")), &layout, &paths).unwrap();
+        let folder = paths.apps().join("umi-ocr");
+        // The user moves the whole folder to another disk and adds entries in the subfolders.
+        std::fs::remove_dir_all(folder.join("user_data")).unwrap();
+        std::os::unix::fs::symlink(&disk, folder.join("user_data")).unwrap();
+        install(&app(), &archive(root.path(), "v2.tar.xz", &items("2")), &layout, &paths)
+            .expect("a folder the user keeps elsewhere as a link updates through the link, not against it");
+        assert!(std::fs::read_to_string(folder.join("run.sh")).unwrap().contains("echo 2"), "the program is updated");
+        assert_eq!(std::fs::read_link(folder.join("user_data")).unwrap(), disk, "the folder is still where the user put it");
+        assert_eq!(std::fs::read_to_string(disk.join("characters/mine.txt")).unwrap(), "mine", "nothing under the link was read or changed");
+        assert_eq!(std::fs::read_to_string(disk.join("presets/Creative.yaml")).unwrap(), "mine");
+        assert!(!paths.apps().join(".umi-ocr.new").exists());
+    }
+
+    #[test]
+    fn a_kept_file_under_a_linked_user_folder_survives_an_update() {
+        let (root, paths) = setup();
+        let disk = root.path().join("other-disk-data");
+        write(&disk.join("characters/mine.txt"), "mine");
+        write(&disk.join("presets/Creative.yaml"), "mine");
+        let layout = ArchiveLayout {
+            entry: "run.sh",
+            keep: &["user_data/presets/Creative.yaml"],
             user_folders: &[
                 UserFolder { path: "user_data", shipped: &["characters", "presets"] },
                 UserFolder { path: "user_data/characters", shipped: &["Example.yaml"] },

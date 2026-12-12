@@ -1,6 +1,6 @@
-# Traditional Chinese (Taiwan) catalog for ArtCraft Launcher.
+# Traditional Chinese (Taiwan) catalog for Sh*ftAnything.
 # Format: context<TAB>English source<TAB>translation.
-# Original translations from the English UI. Product and app names (ArtCraft Launcher and its
+# Original translations from the English UI. Product and app names (Sh*ftAnything and its
 # "Launcher" tag, Craft App Suite, PhotoCraft...) stay unchanged.
 # Shown with the system's Traditional Chinese font (Noto Sans CJK TC, PingFang TC, Microsoft
 # JhengHei...: see cjk_font.rs). Chinese has one plural form. Placeholders and trailing ellipses
@@ -38,9 +38,9 @@
 	Open	開啟
 	Open {version}	開啟 {version}
 	Open {installed} without updating. {latest} stays available.	開啟 {installed}，不更新。{latest} 仍可稍後安裝。
-	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} 已發布，但 ArtCraft Launcher 無法用它取代此副本。
+	{latest} is out, but Sh*ftAnything can't install it over this copy.	{latest} 已發布，但 Sh*ftAnything 無法用它取代此副本。
 	{latest} has no package for this system yet.	{latest} 尚無適用於此系統的套件。
-	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher 無法用版本 {version} 取代此副本。
+	Sh*ftAnything can't install version {version} over this copy.	Sh*ftAnything 無法用版本 {version} 取代此副本。
 	Download for {os}	下載 {os} 版
 	Download	下載
 	Coming soon	即將推出
@@ -63,7 +63,7 @@
 	Add desktop shortcut	新增桌面捷徑
 	Uninstall…	解除安裝…
 	All releases	所有版本
-	ArtCraft Launcher {version} is available.	ArtCraft Launcher {version} 已推出。
+	Sh*ftAnything {version} is available.	Sh*ftAnything {version} 已推出。
 	Dismiss	關閉
 	Update and restart	更新並重新啟動
 	A new version is available. Would you like to relaunch with the updated version?	有新版本可以使用。要使用更新後的版本重新啟動嗎？
@@ -74,7 +74,7 @@
 	Released {date}	發行於 {date}
 	Open on GitHub	在 GitHub 上開啟
 	Close	關閉
-	ArtCraft Launcher {version}	ArtCraft Launcher {version}
+	Sh*ftAnything {version}	Sh*ftAnything {version}
 	Only when I ask	僅在我要求時
 	Automatically download and install updates	自動下載並安裝更新
 	Ask for permission once when updating all apps	更新所有應用程式時僅請求一次權限
@@ -87,15 +87,12 @@
 	Updates always use the format an app was installed with.	更新一律沿用應用程式安裝時的格式。
 	Running in the background	在背景執行
 	Keep running in the tray when the window is closed	關閉視窗後仍在系統匣中執行
-	Hide ArtCraft Launcher from the Dock while in the background	在背景執行時從 Dock 隱藏 ArtCraft Launcher
-	ArtCraft Launcher is still running	ArtCraft Launcher 仍在執行
+	Sh*ftAnything is still running	Sh*ftAnything 仍在執行
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	它位於系統匣中：請從系統匣圖示開啟或結束，或在設定中關閉此功能。
 	Show the window on the current desktop	在目前的桌面顯示視窗
-	Start ArtCraft Launcher when I log in	登入時啟動 ArtCraft Launcher
 	Community	社群
 	Questions, ideas and news from the ArtCraft team	來自 ArtCraft 團隊的提問、想法與最新消息
 	Appearance	外觀
-	Quit ArtCraft Launcher	結束 ArtCraft Launcher
 	Done	完成
 	Uninstall {name}?	要解除安裝 {name} 嗎？
 	The app will be moved to the Trash. Your documents and settings stay.	應用程式會移到垃圾桶，你的文件與設定會保留。
@@ -151,7 +148,7 @@ month	Dec	12月
 	Version {version} installed	已安裝版本 {version}
 	Version {latest}	版本 {latest}
 	No release published yet	尚未發行任何版本
-	ArtCraft Launcher	ArtCraft Launcher
+	Sh*ftAnything	Sh*ftAnything
 	App	應用程式
 	Latest	最新
 	Released	發行日期
@@ -184,7 +181,7 @@ month	Dec	12月
 	Full changelog	完整變更記錄
 	link	連結
 	No apps match	沒有符合的應用程式
-	Open ArtCraft Launcher to update.	開啟 ArtCraft Launcher 以進行更新。
+	Open Sh*ftAnything to update.	開啟 Sh*ftAnything 以進行更新。
 	{name} {v} is available	{name} {v} 已推出
 	{count} updates are available	有 {count} 項更新可用
 	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	無法擷取這些說明（已達到 GitHub 的請求上限）。請至發行頁面查看。
@@ -215,7 +212,7 @@ filter	Installed	已安裝
 @id	launcher.notes	更新說明
 @id	launcher.dismiss	關閉
 @id	settings.open	設定
-@id	settings.quit	結束 ArtCraft Launcher
+@id	settings.quit	結束 Sh*ftAnything
 @id	view.grid	網格
 @id	view.table	表格
 @id	filter.all	全部
@@ -238,7 +235,7 @@ filter	Installed	已安裝
 @id	linux.preferred_kind	新應用程式安裝格式
 @id	tray.close_to_tray	關閉視窗後繼續在系統匣執行
 @id	tray.show_on_current_desktop	在目前桌面顯示視窗
-@id	tray.login_item	登入時啟動 ArtCraft Launcher
+@id	tray.login_item	登入時啟動 Sh*ftAnything
 @id	appearance.theme	外觀
 	Update	更新
 	New	新
@@ -249,12 +246,10 @@ filter	Installed	已安裝
 	Restore	還原
 	Show in Finder	在 Finder 中顯示
 	Show in Explorer	在檔案總管中顯示
-	Show ArtCraft Launcher	顯示 ArtCraft Launcher
 	Check for Updates	檢查更新
 	Visit getartcraft.com	前往 getartcraft.com
 	ArtCraft on GitHub	GitHub 上的 ArtCraft
 	Join the ArtCraft Discord	加入 ArtCraft Discord
-@plural	ArtCraft Launcher · {n} update available|ArtCraft Launcher · {n} updates available	ArtCraft Launcher · {n} 個更新可用
 @plural	{n} app|{n} apps	{n} 個應用程式
 artcraft	AI image and video creation	AI 影像與影片創作
 photocraft	Image editing	影像編輯
@@ -274,7 +269,7 @@ cadcraft	Computer-aided design and drafting	電腦輔助設計與製圖
 soundcraft	Recording, editing and mixing audio	錄音、剪輯與混音
 figcraft	Interface design and prototyping	介面設計與原型製作
 	Show in Files	在檔案管理員中顯示
-	Loading ArtCraft Launcher…	正在載入 ArtCraft Launcher…
+	Loading Sh*ftAnything…	正在載入 Sh*ftAnything…
 	Download cancelled	已取消下載
 	Automatically	自動
 	Checked {ago} · using {sources}	上次檢查：{ago} · 使用 {sources}
@@ -341,7 +336,7 @@ figcraft	Interface design and prototyping	介面設計與原型製作
 	Loading pictures…	正在載入圖片…
 	Pictures couldn't be loaded. Reopen this page to try again.	無法載入圖片。請重新開啟此頁面再試一次。
 @msg	Couldn't open {name}: {e}	無法開啟 {name}：{e}
-@msg	ArtCraft Launcher couldn't start its window on {backend}: {e}	無法在 {backend} 上啟動 ArtCraft Launcher 的視窗：{e}
+@msg	Sh*ftAnything couldn't start its window on {backend}: {e}	無法在 {backend} 上啟動 Sh*ftAnything 的視窗：{e}
 @msg	Download cancelled	已取消下載
 @msg	{name} updated to {version}	{name} 已更新至 {version}
 @msg	{name} installed: {version}	{name} 已安裝：{version}
@@ -365,7 +360,7 @@ figcraft	Interface design and prototyping	介面設計與原型製作
 @msg	couldn't use install folder {path}: {reason}	無法使用安裝資料夾 {path}：{reason}
 @msg	this release has no AppImage for a custom install folder	此版本沒有適用於自訂安裝資料夾的 AppImage
 @msg	custom install folders aren't supported on this system	此系統不支援自訂安裝資料夾
-@msg	{path} already exists and wasn't installed by ArtCraft Launcher	{path} 已存在，且不是由 ArtCraft Launcher 安裝的
+@msg	{path} already exists and wasn't installed by Sh*ftAnything	{path} 已存在，且不是由 Sh*ftAnything 安裝的
 @msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	無法將 {path} 移至垃圾桶（{reason}）。請改在 Finder 中將其移除。
 @msg	Desktop shortcut created for {name}	已為 {name} 建立桌面捷徑
 @msg	Couldn't create the desktop shortcut: {e}	無法建立桌面捷徑：{e}
@@ -669,11 +664,11 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Source	來源
 	From your system's software sources	來自系統的軟體來源
 	Origin can't be told	無法判斷來源
-	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} 是從你系統的軟體來源（{origin}）安裝的。ArtCraft Launcher 把它交給 apt 管理：請在那裡更新或移除。
-	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} 是以系統套件安裝的，但 apt 在這裡沒有套件清單（未執行過 apt update），所以 ArtCraft Launcher 無法判斷它的來源，也不會動它。請執行 apt update，然後重新檢查。
-	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} 是以系統套件安裝的，其版本沒有任何軟體來源提供，而軟體來源裡有它的其他版本。ArtCraft Launcher 無法判斷它來自軟體來源還是手動安裝，所以不會動它。請用 apt 更新或移除。
-	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} 是以系統套件安裝的，但 apt 沒有說明它的來源，所以 ArtCraft Launcher 不會動它。請重試，或用 apt 更新或移除。
-	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} 是以系統套件安裝的，其確切版本沒有任何軟體來源提供，但某個軟體來源列出了相同版本號的另一個修訂版。ArtCraft Launcher 無法判斷它是哪一個，所以不會動它。請用 apt 更新或移除。
+	{app} is installed from your system's software sources ({origin}). Sh*ftAnything leaves it to apt: update or remove it there.	{app} 是從你系統的軟體來源（{origin}）安裝的。Sh*ftAnything 把它交給 apt 管理：請在那裡更新或移除。
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so Sh*ftAnything can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} 是以系統套件安裝的，但 apt 在這裡沒有套件清單（未執行過 apt update），所以 Sh*ftAnything 無法判斷它的來源，也不會動它。請執行 apt update，然後重新檢查。
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. Sh*ftAnything can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} 是以系統套件安裝的，其版本沒有任何軟體來源提供，而軟體來源裡有它的其他版本。Sh*ftAnything 無法判斷它來自軟體來源還是手動安裝，所以不會動它。請用 apt 更新或移除。
+	{app} is installed as a system package, but apt didn't say where it came from, so Sh*ftAnything leaves it alone. Try again, or update or remove it with apt.	{app} 是以系統套件安裝的，但 apt 沒有說明它的來源，所以 Sh*ftAnything 不會動它。請重試，或用 apt 更新或移除。
+	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. Sh*ftAnything can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} 是以系統套件安裝的，其確切版本沒有任何軟體來源提供，但某個軟體來源列出了相同版本號的另一個修訂版。Sh*ftAnything 無法判斷它是哪一個，所以不會動它。請用 apt 更新或移除。
 @msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	{name} 的安裝程式需要系統管理員權限才能為整部電腦安裝。啟動器只為你自己的帳戶安裝，因此沒有執行它。
 @msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	啟動器正以系統管理員權限執行，安裝程式也會以同樣權限執行並為整部電腦安裝。請以一般使用者身分執行啟動器來安裝或移除 {name}。
 @msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	下載的安裝程式屬於 {found} 類型，而不是該應用程式經過審核的 {expected} 類型。沒有執行它。

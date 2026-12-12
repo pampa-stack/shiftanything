@@ -1,6 +1,6 @@
-# Simplified Chinese (zh-CN) catalog for ArtCraft Launcher.
+# Simplified Chinese (zh-CN) catalog for Sh*ftAnything.
 # Format: context<TAB>English source<TAB>translation.
-# Original translations from the English UI. Product and app names (ArtCraft Launcher and its
+# Original translations from the English UI. Product and app names (Sh*ftAnything and its
 # "Launcher" tag, Craft App Suite, PhotoCraft…) and third-party names stay unchanged.
 # Shown with the system's Chinese font (PingFang, Microsoft YaHei, Noto Sans CJK…): see cjk_font.rs.
 # Chinese has one plural form. Placeholders and trailing ellipses are preserved.
@@ -37,9 +37,9 @@
 	Open	打开
 	Open {version}	打开 {version}
 	Open {installed} without updating. {latest} stays available.	打开 {installed}，不更新。{latest} 仍可稍后安装。
-	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} 已发布，但 ArtCraft Launcher 无法用它替换此副本。
+	{latest} is out, but Sh*ftAnything can't install it over this copy.	{latest} 已发布，但 Sh*ftAnything 无法用它替换此副本。
 	{latest} has no package for this system yet.	{latest} 尚无适用于此系统的软件包。
-	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher 无法用版本 {version} 替换此副本。
+	Sh*ftAnything can't install version {version} over this copy.	Sh*ftAnything 无法用版本 {version} 替换此副本。
 	Download for {os}	下载 {os} 版
 	Download	下载
 	Coming soon	即将推出
@@ -69,7 +69,7 @@
 	{name} wasn't opened: a quote in its launch options isn't closed.	未打开 {name}：其启动选项中有引号未闭合。
 	Save	保存
 	All releases	所有版本
-	ArtCraft Launcher {version} is available.	ArtCraft Launcher {version} 已可更新。
+	Sh*ftAnything {version} is available.	Sh*ftAnything {version} 已可更新。
 	Dismiss	忽略
 	Update and restart	更新并重启
 	A new version is available. Would you like to relaunch with the updated version?	有新版本可用。是否使用更新后的版本重新启动？
@@ -80,7 +80,7 @@
 	Released {date}	发布于 {date}
 	Open on GitHub	在 GitHub 上打开
 	Close	关闭
-	ArtCraft Launcher {version}	ArtCraft Launcher {version}
+	Sh*ftAnything {version}	Sh*ftAnything {version}
 	Only when I ask	仅手动检查
 	Automatically download and install updates	自动下载并安装更新
 	Ask for permission once when updating all apps	更新所有应用时仅请求一次授权
@@ -93,15 +93,12 @@
 	Updates always use the format an app was installed with.	更新时始终使用应用原来的安装格式。
 	Running in the background	后台运行
 	Keep running in the tray when the window is closed	关闭窗口后继续在系统托盘中运行
-	Hide ArtCraft Launcher from the Dock while in the background	在后台运行时从 Dock 中隐藏 ArtCraft Launcher
-	ArtCraft Launcher is still running	ArtCraft Launcher 仍在运行
+	Sh*ftAnything is still running	Sh*ftAnything 仍在运行
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	它已进入系统托盘：可通过托盘图标打开或退出，也可在设置中关闭此行为。
 	Show the window on the current desktop	在当前桌面显示窗口
-	Start ArtCraft Launcher when I log in	登录时启动 ArtCraft Launcher
 	Community	社区
 	Questions, ideas and news from the ArtCraft team	与 ArtCraft 团队交流问题、想法和动态
 	Appearance	外观
-	Quit ArtCraft Launcher	退出 ArtCraft Launcher
 	Done	完成
 	Uninstall {name}?	卸载 {name}？
 	The app will be moved to the Trash. Your documents and settings stay.	应用将移到废纸篓。你的文档和设置会保留。
@@ -150,7 +147,7 @@ month	Dec	12月
 	Version {version} installed	已安装版本 {version}
 	Version {latest}	版本 {latest}
 	No release published yet	尚未发布版本
-	ArtCraft Launcher	ArtCraft Launcher
+	Sh*ftAnything	Sh*ftAnything
 	App	应用
 	Latest	最新
 	Released	发布日期
@@ -183,7 +180,7 @@ month	Dec	12月
 	Full changelog	完整更新日志
 	link	链接
 	No apps match	没有匹配的应用
-	Open ArtCraft Launcher to update.	打开 ArtCraft Launcher 进行更新。
+	Open Sh*ftAnything to update.	打开 Sh*ftAnything 进行更新。
 	{name} {v} is available	{name} {v} 已可更新
 	{count} updates are available	有 {count} 个可用更新
 	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	未能获取更新说明（已达到 GitHub 请求上限）。可前往版本发布页面查看。
@@ -214,7 +211,7 @@ filter	Installed	已安装
 @id	launcher.notes	更新内容
 @id	launcher.dismiss	忽略
 @id	settings.open	设置
-@id	settings.quit	退出 ArtCraft Launcher
+@id	settings.quit	退出 Sh*ftAnything
 @id	view.grid	网格
 @id	view.table	表格
 @id	filter.all	全部
@@ -237,7 +234,7 @@ filter	Installed	已安装
 @id	linux.preferred_kind	新应用安装格式
 @id	tray.close_to_tray	关闭窗口后继续在系统托盘中运行
 @id	tray.show_on_current_desktop	在当前桌面显示窗口
-@id	tray.login_item	登录时启动 ArtCraft Launcher
+@id	tray.login_item	登录时启动 Sh*ftAnything
 @id	appearance.theme	外观
 	Update	更新
 	New	新
@@ -248,12 +245,10 @@ filter	Installed	已安装
 	Restore	还原
 	Show in Finder	在访达中显示
 	Show in Explorer	在资源管理器中显示
-	Show ArtCraft Launcher	显示 ArtCraft Launcher
 	Check for Updates	检查更新
 	Visit getartcraft.com	访问 getartcraft.com
 	ArtCraft on GitHub	ArtCraft 的 GitHub 主页
 	Join the ArtCraft Discord	加入 ArtCraft Discord 社区
-@plural	ArtCraft Launcher · {n} update available|ArtCraft Launcher · {n} updates available	ArtCraft Launcher · 有 {n} 个可用更新
 @plural	{n} app|{n} apps	{n} 个应用
 artcraft	AI image and video creation	AI 图像与视频创作
 photocraft	Image editing	图像编辑
@@ -274,7 +269,7 @@ soundcraft	Recording, editing and mixing audio	音频录制、编辑与混音
 figcraft	Interface design and prototyping	界面设计与原型制作
 
 	Show in Files	在文件管理器中显示
-	Loading ArtCraft Launcher…	正在加载 ArtCraft Launcher…
+	Loading Sh*ftAnything…	正在加载 Sh*ftAnything…
 	Download cancelled	下载已取消
 	Automatically	自动
 	Checked {ago} · using {sources}	上次检查：{ago} · 来源：{sources}
@@ -345,7 +340,7 @@ figcraft	Interface design and prototyping	界面设计与原型制作
 
 # Message templates (@msg): toasts from the backend. {placeholders} match any text.
 @msg	Couldn't open {name}: {e}	无法打开 {name}：{e}
-@msg	ArtCraft Launcher couldn't start its window on {backend}: {e}	无法在 {backend} 上启动 ArtCraft Launcher 的窗口：{e}
+@msg	Sh*ftAnything couldn't start its window on {backend}: {e}	无法在 {backend} 上启动 Sh*ftAnything 的窗口：{e}
 @msg	Download cancelled	下载已取消
 @msg	{name} updated to {version}	{name} 已更新至 {version}
 @msg	{name} installed: {version}	{name} 已安装：{version}
@@ -371,7 +366,7 @@ figcraft	Interface design and prototyping	界面设计与原型制作
 @msg	couldn't use install folder {path}: {reason}	无法使用安装文件夹 {path}：{reason}
 @msg	this release has no AppImage for a custom install folder	此版本没有可用于自定义安装文件夹的 AppImage
 @msg	custom install folders aren't supported on this system	此系统不支持自定义安装文件夹
-@msg	{path} already exists and wasn't installed by ArtCraft Launcher	{path} 已存在，且并非由 ArtCraft Launcher 安装
+@msg	{path} already exists and wasn't installed by Sh*ftAnything	{path} 已存在，且并非由 Sh*ftAnything 安装
 @msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	无法将 {path} 移到废纸篓（{reason}）。请在 Finder 中移除。
 @msg	Desktop shortcut created for {name}	已为 {name} 创建桌面快捷方式
 @msg	Couldn't create the desktop shortcut: {e}	无法创建桌面快捷方式：{e}
@@ -677,11 +672,11 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Source	来源
 	From your system's software sources	来自系统的软件源
 	Origin can't be told	无法判断来源
-	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} 是从你系统的软件源（{origin}）安装的。ArtCraft Launcher 把它交给 apt 管理：请在那里更新或移除。
-	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} 是作为系统软件包安装的，但 apt 在这里没有软件包列表（未运行过 apt update），所以 ArtCraft Launcher 无法判断它的来源，也不会动它。请运行 apt update，然后重新检查。
-	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} 是作为系统软件包安装的，其版本没有任何软件源提供，而软件源里有它的其他版本。ArtCraft Launcher 无法判断它来自软件源还是手动安装，所以不会动它。请用 apt 更新或移除。
-	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} 是作为系统软件包安装的，但 apt 没有说明它的来源，所以 ArtCraft Launcher 不会动它。请重试，或用 apt 更新或移除。
-	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} 是作为系统软件包安装的，其确切版本没有任何软件源提供，但某个软件源列出了相同版本号的另一个修订版。ArtCraft Launcher 无法判断它是哪一个，所以不会动它。请用 apt 更新或移除。
+	{app} is installed from your system's software sources ({origin}). Sh*ftAnything leaves it to apt: update or remove it there.	{app} 是从你系统的软件源（{origin}）安装的。Sh*ftAnything 把它交给 apt 管理：请在那里更新或移除。
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so Sh*ftAnything can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} 是作为系统软件包安装的，但 apt 在这里没有软件包列表（未运行过 apt update），所以 Sh*ftAnything 无法判断它的来源，也不会动它。请运行 apt update，然后重新检查。
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. Sh*ftAnything can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} 是作为系统软件包安装的，其版本没有任何软件源提供，而软件源里有它的其他版本。Sh*ftAnything 无法判断它来自软件源还是手动安装，所以不会动它。请用 apt 更新或移除。
+	{app} is installed as a system package, but apt didn't say where it came from, so Sh*ftAnything leaves it alone. Try again, or update or remove it with apt.	{app} 是作为系统软件包安装的，但 apt 没有说明它的来源，所以 Sh*ftAnything 不会动它。请重试，或用 apt 更新或移除。
+	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. Sh*ftAnything can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} 是作为系统软件包安装的，其确切版本没有任何软件源提供，但某个软件源列出了相同版本号的另一个修订版。Sh*ftAnything 无法判断它是哪一个，所以不会动它。请用 apt 更新或移除。
 @msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	{name} 的安装程序需要管理员权限才能为整台电脑安装。启动器只为你自己的账户安装，因此没有运行它。
 @msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	启动器正以管理员权限运行，安装程序也会以同样权限运行并为整台电脑安装。请以普通用户身份运行启动器来安装或移除 {name}。
 @msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	下载的安装程序属于 {found} 类型，而不是该应用经过审核的 {expected} 类型。没有运行它。

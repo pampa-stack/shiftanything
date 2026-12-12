@@ -1235,7 +1235,7 @@ impl NativeBackend {
         match self.shared.reserve_job(app.id, stop.clone()) {
             Admission::AlreadyActive => return None,
             Admission::Restarting => {
-                let result = Err("ArtCraft Launcher is restarting to finish its update. Try again once it's back.".into());
+                let result = Err("Sh*ftAnything is restarting to finish its update. Try again once it's back.".into());
                 self.shared.emit(Event::JobFinished { app: app.id.to_string(), result });
                 return None;
             }
@@ -1438,7 +1438,7 @@ impl NativeBackend {
         let refuse = || {
             self.shared.emit(Event::JobFinished {
                 app: id.clone(),
-                result: Err("this copy of ArtCraft Launcher can't update itself; download the new version instead".into()),
+                result: Err("this copy of Sh*ftAnything can't update itself; download the new version instead".into()),
             });
         };
         if self.shared.self_install.get().cloned().flatten().is_none() || self.platform.is_none() {
@@ -2427,7 +2427,7 @@ fn restart_blocked(mut busy: Vec<&str>) -> String {
         _ => (busy.join(", "), "were", "them"),
     };
     format!(
-        "ArtCraft Launcher didn't restart to update: {names} {were} still installing. Answer or close any password prompt, \
+        "Sh*ftAnything didn't restart to update: {names} {were} still installing. Answer or close any password prompt, \
          let {them} finish or cancel {them}, then press Update and restart again."
     )
 }

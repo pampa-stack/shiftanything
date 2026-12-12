@@ -69,13 +69,13 @@ WINDOWS = re.compile(rf"(?<![A-Za-z0-9])[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME
 # `C:\\Users\\Mario D'Angelo\\AppData`): si legge fino alla barra che segue. Il trattino c'era già (`Anne-Marie`).
 NOME_BIN = r"(?:[^\x00-\x1f/\\\"<>|:*?%{}$()\[\]@;,'’]|(?<=[^\W\d_])['’](?=[^\W\d_])){1,64}"
 UNIX_BIN = re.compile(rf"(?:/cygdrive/[a-z]|/mnt/[a-z]|/[a-z])?/(?:users|home)/(?P<nome>{NOME_BIN})/", re.I)
-WINDOWS_BIN = re.compile(rf"[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME_BIN})[\\/]", re.I)
+WINDOWS_BIN = re.compile(rf"[A-Za-z]:(?:\\|/(?!/))[\\/]*users[\\/]+(?P<nome>{NOME_BIN})[\\/]", re.I)
 
 # I percorsi che il compilatore lascia nel programma: la cartella di Cargo (registry, git), quella di rustup e i file `.rs` sotto una radice
 # della macchina (un disco con la lettera, /Users, /home, /root, /opt, ...). Non contengono sempre un nome di persona (`C:\\sq\\cargo\\registry`)
 # ma sono il segno che `--remap-path-prefix` non c'era. Rimappati diventano `/cargo/registry/...`, `/shiftanything/...rs`, `/rustc/<hash>/...`: radici
 # che qui non compaiono.
-RADICI_MACCHINA = r"(?:[A-Za-z]:[\\/]|/(?:Users|home|root|opt|var|mnt|tmp|private|Volumes|builds?|srv)/)"
+RADICI_MACCHINA = r"(?:[A-Za-z]:(?:\\|/(?!/))|/(?:Users|home|root|opt|var|mnt|tmp|private|Volumes|builds?|srv)/)"
 PERCORSO_BUILD = re.compile(RADICI_MACCHINA + r"[^\x00\r\n\"<>|*?]{0,300}?(?:[\\/]\.?cargo[\\/](?:registry|git)[\\/]|[\\/]\.?rustup[\\/]toolchains[\\/]|\.rs\b)", re.I)
 
 SUFFISSI_TESTO = {".json", ".html", ".htm", ".js", ".mjs", ".css", ".txt", ".md", ".svg", ".signed", ".toml", ".yml", ".yaml", ".xml",

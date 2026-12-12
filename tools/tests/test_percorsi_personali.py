@@ -75,6 +75,19 @@ def deb(membri: dict, tar_nome="data.tar.gz", dati_tar=None) -> bytes:
 
 
 class TestPercorsiPersonali(unittest.TestCase):
+    def test_binari_url_non_sono_percorsi_windows(self):
+        for testo in ("https://ruffle.rs/", "https://docs.rs/rustls/latest/",
+                      "https://raw.githubusercontent.com/x/y/main/src/cli.rs", "file:///x/src/main.rs"):
+            with self.subTest(testo=testo):
+                self.assertEqual(cp.cerca_binario_testo(testo, []), [])
+
+    def test_binari_percorsi_windows_restano_rilevati(self):
+        for testo in (r"C:\sq\cargo\registry\src\a.rs", "c:/x/src/main.rs",
+                      r"C:\Users\Mario\x", "(D:/a/b.rs", "zzC:/x/src/main.rs",
+                      "file:///C:/Users/Mario/x"):
+            with self.subTest(testo=testo):
+                self.assertTrue(cp.cerca_binario_testo(testo, []))
+
     def test_il_repo_non_ha_percorsi_locali_ne_nomi_di_persona(self):
         # Con SHIFT_NOMI_PERSONE nell'ambiente di chi lancia il test, cerca anche quei nomi.
         elenco = cp.file_del_repo(cp.ROOT)

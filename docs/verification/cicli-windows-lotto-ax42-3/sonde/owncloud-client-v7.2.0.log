@@ -1,0 +1,17 @@
+CURL_EXIT=0
+FILE ownCloud-7.2.0.20063.x64.msi bytes=39469056 sha256=633054823376fa1590ed467dc45e44ab8c70b3ea60004727b4849ef61eaa190c
+PROP UpgradeCode={EB15081D-1892-4DB5-872C-9424BFFFF22F}
+PROP ALLUSERS=1
+PROP Manufacturer=ownCloud GmbH
+PROP ProductCode={B9419ED8-537B-44F1-95BF-2ABFB526298B}
+PROP ProductName=ownCloud
+PROP ProductVersion=7.2.0.20063
+MSIEXEC_INSTALL_EXIT=3010
+REG {B9419ED8-537B-44F1-95BF-2ABFB526298B} | DisplayName=ownCloud | Publisher=ownCloud GmbH | DisplayVersion=7.2.0.20063 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\ownCloud
+EXE owncloud.exe FileVersion=7.2.0.20063 Signed=NotSigned
+EXE owncloud_crash_reporter.exe FileVersion=7.2.0.20063 Signed=NotSigned
+LNK ownCloud.lnk -> C:\Program Files\ownCloud\owncloud.exe
+LNK ownCloud.lnk -> C:\Program Files\ownCloud\owncloud.exe
+MSIEXEC_REMOVE {B9419ED8-537B-44F1-95BF-2ABFB526298B} EXIT=3010
+LEFT 0 uninstall records

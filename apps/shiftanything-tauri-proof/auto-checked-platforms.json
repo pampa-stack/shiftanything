@@ -46,6 +46,26 @@
         "source": "digest",
         "tag": "v0.9.0"
       },
+      "feishin": {
+        "asset": "Feishin-linux-x86_64.AppImage",
+        "date": "2026-12-12",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "31cc5ac1ab0ac1ea87d5b8b7128638eef7af9e145fa87f9edbd61da4d4f14ba1",
+        "size": 211054541,
+        "source": "digest",
+        "tag": "v1.17.0"
+      },
+      "flutter-server-box": {
+        "asset": "ServerBox_v1.0.2072_amd64.AppImage",
+        "date": "2026-12-12",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "3389a5f4a3f094ec357f6349410b747c4fa968b1eadf6644c929d539e677ae2d",
+        "size": 53350816,
+        "source": "digest",
+        "tag": "v1.0.2072"
+      },
       "game-save-manager": {
         "asset": "RGSM_1.8.0_amd64.AppImage",
         "date": "2026-12-12",
@@ -164,6 +184,36 @@
         "source": "digest",
         "tag": "v7.2.0"
       },
+      "pomatez": {
+        "asset": "Pomatez-v1.11.0-linux-x86_64.AppImage",
+        "date": "2026-12-12",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "3e7b7eec58e3d644aabc7adf849469f4251d60d1f33072db84902ebb86a5837a",
+        "size": 110859505,
+        "source": "digest",
+        "tag": "v1.11.0"
+      },
+      "pomotroid": {
+        "asset": "Pomotroid_1.7.1_amd64.AppImage",
+        "date": "2026-12-12",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "a7d19c65aae9707eb5de524689dbec9db36e90541e9a80a533ba4aee04762266",
+        "size": 95373816,
+        "source": "digest",
+        "tag": "v1.7.1"
+      },
+      "ripes": {
+        "asset": "Ripes-v2.3.1-linux-x86_64.AppImage",
+        "date": "2026-12-12",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "cda993447e3415e82630c00bc777caf7dd1c57acb84c42e5cb32184a5e722ccb",
+        "size": 34396664,
+        "source": "digest",
+        "tag": "v2.3.1"
+      },
       "speech-note": {
         "asset": "net.mkiol.SpeechNote",
         "date": "2026-12-12",
@@ -183,6 +233,16 @@
         "size": 43883000,
         "source": "digest",
         "tag": "v2026.914.233613"
+      },
+      "tagspaces": {
+        "asset": "tagspaces-linux-x86_64-6.15.1.AppImage",
+        "date": "2026-12-12",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "a2ca0b2f33049e24fb61325265171256c37eb5746a301f5a79db67c257b5cf09",
+        "size": 167948806,
+        "source": "digest",
+        "tag": "v6.15.1"
       },
       "wealthfolio": {
         "asset": "Wealthfolio_3.13.1_amd64.AppImage",
@@ -1605,6 +1665,16 @@
         "source": "digest",
         "tag": "v2.2.0"
       },
+      "feishin": {
+        "asset": "Feishin-1.17.0-win-x64.exe",
+        "date": "2026-12-12",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "31c43bba4b5aff2d558598a9be5103228b2e92cb442e91cb0e2d0e0a02e70051",
+        "size": 187002825,
+        "source": "digest",
+        "tag": "v1.17.0"
+      },
       "filee": {
         "asset": "Filee-2.6.0-win-Setup.exe",
         "date": "2026-12-12",
@@ -1634,6 +1704,16 @@
         "size": 101789184,
         "source": "digest",
         "tag": "v2.1.4"
+      },
+      "flutter-server-box": {
+        "asset": "ServerBox_v1.0.2072_windows_amd64.exe",
+        "date": "2026-12-12",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "646821829b08b957572d60db4598098c088e548f95510ab0f5e41ca93c88a050",
+        "size": 40446151,
+        "source": "digest",
+        "tag": "v1.0.2072"
       },
       "fontforge": {
         "asset": "FontForge-2025-10-09-Windows-x64.exe",
@@ -2085,6 +2165,26 @@
         "source": "digest",
         "tag": "v3.0.0"
       },
+      "pomatez": {
+        "asset": "Pomatez-v1.11.0-win-x64-setup.exe",
+        "date": "2026-12-12",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "eaef8805002a035c3b645cf0ec0838858780578b2258faea0d70108de6781796",
+        "size": 78298920,
+        "source": "digest",
+        "tag": "v1.11.0"
+      },
+      "pomotroid": {
+        "asset": "Pomotroid_1.7.1_x64-setup.exe",
+        "date": "2026-12-12",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "a64e2a8c5d292720355033e26525fa751f226a1c5660b946857fbf114ef25fa1",
+        "size": 5770979,
+        "source": "digest",
+        "tag": "v1.7.1"
+      },
       "powertoys": {
         "asset": "PowerToysSetup-0.102.3290.0-x64.exe",
         "date": "2026-12-12",
@@ -2164,6 +2264,16 @@
         "size": 4137452,
         "source": "digest",
         "tag": "v0.3.3"
+      },
+      "ripes": {
+        "asset": "Ripes-v2.3.1-win-x86_64.zip",
+        "date": "2026-12-12",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "610f7753685064a905e113475c648412157e5ec4d361348f5fedc389f843c9af",
+        "size": 25525029,
+        "source": "digest",
+        "tag": "v2.3.1"
       },
       "rizzo-pii": {
         "asset": "Rizzo-PII-2.2.0-Windows-Setup.exe",
@@ -2345,6 +2455,16 @@
         "source": "digest",
         "tag": "v0.1.16"
       },
+      "tagspaces": {
+        "asset": "tagspaces-win-x64-6.15.1.exe",
+        "date": "2026-12-12",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "1c4e7af23d8a7a463eecff4c2654a7a8a90cc7d19e030ac654b96401c45416a7",
+        "size": 152645760,
+        "source": "digest",
+        "tag": "v6.15.1"
+      },
       "taskexplorer": {
         "asset": "TaskExplorer-v2.1.1.exe",
         "date": "2026-12-12",
@@ -2374,6 +2494,16 @@
         "size": 334937733,
         "source": "digest",
         "tag": "v4.9"
+      },
+      "tribler": {
+        "asset": "Tribler_8.4.3_x64.exe",
+        "date": "2026-12-12",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "af007ac7e77d823ea7beba1e4762fcf112a50e710b668f2ba923feceeac038dd",
+        "size": 25763992,
+        "source": "digest",
+        "tag": "v8.4.3"
       },
       "trilium": {
         "asset": "TriliumNotes-v0.108.1-windows-x64.exe",
@@ -2444,6 +2574,16 @@
         "size": 96924916,
         "source": "digest",
         "tag": "v1.3.8"
+      },
+      "yesplaymusic": {
+        "asset": "YesPlayMusic-3.1.1-windows-x64-setup.exe",
+        "date": "2026-12-12",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "d143eed3c446f08b6effa8755195e426be7bf1626652641ec4e6fbae8b3db1a6",
+        "size": 21404277,
+        "source": "digest",
+        "tag": "v3.1.1"
       },
       "zed": {
         "asset": "Zed-x86_64.exe",

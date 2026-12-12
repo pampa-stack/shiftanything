@@ -166,7 +166,7 @@ def proven(verified, system, app_id):
 def to_ask(cards, verified):
     """Le schede su GitHub non provate su almeno un sistema, con le stelle oltre la soglia."""
     return [card for card in cards
-            if repository(card) and ((card.get("stars") or {}).get("count") or 0) > standard.MIN_STARS
+            if card.get("delivery") != "repo" and repository(card) and ((card.get("stars") or {}).get("count") or 0) > standard.MIN_STARS
             and any(not proven(verified, system, card["id"]) for system in standard.SYSTEMS)]
 
 
@@ -239,6 +239,9 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
         release = found.get(card["id"])
         for system in standard.SYSTEMS:
             if proven(verified, system, card["id"]):
+                continue
+            if card.get("delivery") == "repo":
+                result[system][card["id"]] = {"passes": False, "why": "scheda del repository"}
                 continue
             row = standard.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
                                     preferred=picks.get(card["id"], {}).get(system))
@@ -608,7 +611,7 @@ def evaluate_flathub(cards, verified, found, today, commits=None):
     allowed = standard.flathub_verificati()
     fetch = commits.__getitem__ if isinstance(commits, dict) else None
     for card in cards:
-        if not repository(card) or proven(verified, "linux/x64", card["id"]):
+        if card.get("delivery") == "repo" or not repository(card) or proven(verified, "linux/x64", card["id"]):
             continue
         flatpak_id = standard.flathub_id_of(card)
         if not flatpak_id or flatpak_id not in allowed:
@@ -695,7 +698,9 @@ def repo_list(cards, verified, results, mac):
         if any(proven(verified, system, app_id) for system in standard.SYSTEMS):
             continue
         rows = [results[system].get(app_id) for system in standard.SYSTEMS]
-        if all(row and not row["passes"] and row["why"] in empty for row in rows):
+        if card.get("delivery") == "repo":
+            listed[app_id] = "scheda del repository"
+        elif all(row and not row["passes"] and row["why"] in empty for row in rows):
             listed[app_id] = "nessun pacchetto per Mac, Linux o Windows nell'ultima release"
         elif (mac.get(app_id) or {}).get("rule") == "eseguibile_senza_app" and card.get("delivery") != "desktop":
             listed[app_id] = "solo un programma da terminale o un server: nessuna app"

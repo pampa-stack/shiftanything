@@ -38,6 +38,17 @@ fn fresh_card() -> Value {
     })
 }
 
+#[test]
+fn a_signed_repository_card_can_omit_artwork() {
+    let mut remote = fresh_card();
+    remote["delivery"] = json!("repo");
+    remote["logo"] = json!("");
+    remote["screenshots"] = json!([]);
+    let result = merged(&[remote]);
+    assert!(result.discarded.is_empty());
+    assert_eq!(result.new[0]["delivery"], "repo");
+}
+
 fn with(mut base: Value, path: &str, value: Value) -> Value {
     let mut at = &mut base;
     let keys: Vec<&str> = path.split('.').collect();

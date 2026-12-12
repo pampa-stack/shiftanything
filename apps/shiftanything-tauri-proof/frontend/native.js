@@ -245,7 +245,7 @@
   window.nativeAppActivity = appActivity;
   function missingDownloadSize(snapshot, appId) {
     const delivery = catalogById.get(appId)?.delivery;
-    if (delivery === 'web') return it?'Nessun download':'No download';
+    if (delivery === 'web' || delivery === 'repo') return it?'Nessun download':'No download';
     if (delivery === 'self-hosted') return it?'Dipende dalla configurazione':'Varies by setup';
     const system = platformLabels[snapshot.platform?.os];
     // An app the project does not build for this system has no size to detect here (#480): say nothing, never «unavailable · <this system>».
@@ -329,6 +329,9 @@
     }
     if (unsupportedHere(entry, platform)) {
       return {label:it?'🔒 Non supportata':'🔒 Unsupported', reason:it?'Il progetto non supporta questo sistema.':'The project does not support this system.'};
+    }
+    if (entry?.delivery === 'repo' && https(entry.repo)) {
+      return {label:it?'Codice sorgente':'Source code', target:entry.repo};
     }
     if (verified && app?.detected && app.compatible && app.installable) return {label:labels.install, enabled:snapshot.lifecycle_enabled, operation:'install', reason:standIn};
     if (entry?.delivery === 'web' && !entry.remote && https(entry.website)) {

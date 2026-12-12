@@ -87,6 +87,8 @@
     return anchor('star-count', found.href, found.text, {title, 'aria-label': title});
   }
   const sourceLink = card => anchor('source-link', card.repo, card.repo.startsWith('https://github.com/') ? T.github : T.code);
+  const deliveryLabel = card => ({'self-hosted': T.selfHosted, repo: T.code}[card.delivery] || T.desktop);
+  const actionLabel = card => card.delivery === 'repo' ? T.code : T.install;
 
   // The agent label: the same rule as tools/etichette_agente.py and agent_control::best_label.
   function agentLabel(entries) {
@@ -127,7 +129,7 @@
     const label = agentLabel(card.agent);
     const platforms = platformsOf(card);
     const badges = el('div', {class: 'badges'},
-      el('span', {class: 'bdg'}, card.delivery === 'self-hosted' ? T.selfHosted : T.desktop),
+      el('span', {class: 'bdg'}, deliveryLabel(card)),
       el('span', {class: 'bdg acc remote-badge', title: T.addedTip}, T.added),
       agentBadge(label, false),
       platforms.length ? el('span', {class: 'platform-badges', role: 'group', 'aria-label': T.platforms}, ...platforms.map(([key, name, icon]) =>
@@ -149,7 +151,7 @@
         el('div', null, el('div', {class: ''}, T.updated), el('div', null, card.release?.date ? timeTag(card.release.date) : T.notStated)),
         el('div', null, el('div', {class: ''}, T.size), el('div', null, T.notStated))),
       el('div', {class: 'c-acts'},
-        el('button', {class: 'btn', type: 'button', 'data-native-app': card.id, disabled: true, title: T.readOnly}, T.install),
+        el('button', {class: 'btn', type: 'button', 'data-native-app': card.id, disabled: true, title: T.readOnly}, actionLabel(card)),
         el('button', {type: 'button', class: 'btn', 'data-app-detail': card.id}, T.view)));
   }
 
@@ -163,7 +165,7 @@
       el('span', {class: 'byline-meta'}, starLink(card), sourceLink(card)),
       el('div', {class: 'c-acts'},
         heart(card.id, card.name),
-        el('button', {class: 'btn', type: 'button', 'data-native-app': card.id, disabled: true, title: T.readOnly}, T.install),
+        el('button', {class: 'btn', type: 'button', 'data-native-app': card.id, disabled: true, title: T.readOnly}, actionLabel(card)),
         el('button', {class: 'btn', type: 'button', 'data-app-detail': card.id}, T.view)));
   }
 
@@ -193,7 +195,7 @@
           el('div', {class: 'byline-meta'}, el('span', null, `${card.author} · ${categories.get(card.category) || card.category}`), starLink(card), sourceLink(card)),
           el('div', {class: 'detail-description'}, card.description[language])),
         el('div', {class: 'detail-actions'}, heart(card.id, card.name),
-          el('button', {class: 'btn', type: 'button', 'data-native-app': card.id, disabled: true, title: T.readOnly}, T.install))),
+          el('button', {class: 'btn', type: 'button', 'data-native-app': card.id, disabled: true, title: T.readOnly}, actionLabel(card)))),
       el('div', {class: 'detail-facts'},
         el('div', null, el('div', {class: 'h'}, T.version), el('div', null, card.release?.version || T.notStated)),
         el('div', null, el('div', {class: 'h'}, T.updated), el('div', null, card.release?.date ? timeTag(card.release.date) : T.notStated)),

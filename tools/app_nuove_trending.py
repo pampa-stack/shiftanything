@@ -48,6 +48,7 @@ from aggiorna_release import github, github_api
 
 ROOT = Path(__file__).resolve().parents[1]
 CARDS = ROOT / "crates" / "core" / "curated.json"
+AI_CARDS = ROOT / "crates" / "core" / "ai.json"
 USCITA = ROOT / "docs" / "proposte" / "app-nuove"
 USER_AGENT = "ShiftAnything-app-nuove/1.0 (+https://github.com/pampa-stack/shiftanything)"
 MAX_PAGINA = 6 * 1024 * 1024
@@ -446,6 +447,7 @@ def main(argv=None):
             parser.error("--topic-uso scrive proposte da completare prima dell'apertura della PR")
         try:
             cards = json.loads(CARDS.read_text(encoding="utf-8"))
+            cards += json.loads(AI_CARDS.read_text(encoding="utf-8"))["entries"]
             esclusi = []
             stato_precedente = argomenti.stato_precedente or argomenti.cache / "stato.json"
             if argomenti.stato_precedente or stato_precedente.is_file():

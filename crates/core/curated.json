@@ -63359,5 +63359,5352 @@
         }
       ]
     }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "hoppscotch",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Build API requests, save collections, and inspect responses.",
+      "it": "Compone richieste API, salva raccolte e ispeziona le risposte."
+    },
+    "id": "hoppscotch",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/hoppscotch/hoppscotch/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Hoppscotch",
+    "release": {
+      "date": "2026-11-30",
+      "packages": [],
+      "source": "https://github.com/hoppscotch/hoppscotch/releases/tag/2026.11.1",
+      "version": "2026.11.1"
+    },
+    "releases": "https://github.com/hoppscotch/hoppscotch/releases",
+    "repo": "https://github.com/hoppscotch/hoppscotch",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/hoppscotch/hoppscotch"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 81105,
+      "date": "2026-12-12",
+      "source": "https://github.com/hoppscotch/hoppscotch/stargazers"
+    },
+    "website": "https://github.com/hoppscotch/hoppscotch",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "caddyserver",
+    "category": "infra",
+    "delivery": "repo",
+    "description": {
+      "en": "Serve sites and proxy HTTP requests with automatic TLS certificate management.",
+      "it": "Serve siti e inoltra richieste HTTP con gestione automatica dei certificati TLS."
+    },
+    "id": "caddy",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/caddyserver/caddy/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Caddy",
+    "release": {
+      "date": "2026-11-05",
+      "packages": [],
+      "source": "https://github.com/caddyserver/caddy/releases/tag/v2.11.9",
+      "version": "v2.11.9"
+    },
+    "releases": "https://github.com/caddyserver/caddy/releases",
+    "repo": "https://github.com/caddyserver/caddy",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/caddyserver/caddy"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 80138,
+      "date": "2026-12-12",
+      "source": "https://github.com/caddyserver/caddy/stargazers"
+    },
+    "website": "https://github.com/caddyserver/caddy",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "go-gitea",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Host Git repositories, issues, and code reviews on your own server.",
+      "it": "Ospita repository Git, segnalazioni e revisioni del codice su un server proprio."
+    },
+    "id": "gitea",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/go-gitea/gitea/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Gitea",
+    "release": {
+      "date": "2026-11-15",
+      "packages": [],
+      "source": "https://github.com/go-gitea/gitea/releases/tag/v28.4.0",
+      "version": "v28.4.0"
+    },
+    "releases": "https://github.com/go-gitea/gitea/releases",
+    "repo": "https://github.com/go-gitea/gitea",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/go-gitea/gitea"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 59604,
+      "date": "2026-12-12",
+      "source": "https://github.com/go-gitea/gitea/stargazers"
+    },
+    "website": "https://github.com/go-gitea/gitea",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "appwrite",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Manage accounts, data, and server functions for web and mobile apps.",
+      "it": "Gestisce account, dati e funzioni server per applicazioni web e mobili."
+    },
+    "id": "appwrite",
+    "level": "avanz",
+    "license": "BSD-3-Clause",
+    "license_url": "https://github.com/appwrite/appwrite/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Appwrite",
+    "release": {
+      "date": "2026-12-08",
+      "packages": [],
+      "source": "https://github.com/appwrite/appwrite/releases/tag/2.8.0",
+      "version": "2.8.0"
+    },
+    "releases": "https://github.com/appwrite/appwrite/releases",
+    "repo": "https://github.com/appwrite/appwrite",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/appwrite/appwrite"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 58882,
+      "date": "2026-12-12",
+      "source": "https://github.com/appwrite/appwrite/stargazers"
+    },
+    "website": "https://github.com/appwrite/appwrite",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "ClickHouse",
+    "category": "dati",
+    "delivery": "repo",
+    "description": {
+      "en": "Column-oriented database for querying large event collections with SQL.",
+      "it": "Database a colonne per interrogare grandi volumi di eventi con SQL."
+    },
+    "id": "clickhouse",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/ClickHouse/ClickHouse/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "ClickHouse",
+    "release": {
+      "date": "2026-12-12",
+      "packages": [],
+      "source": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.54.4-stable",
+      "version": "v26.9.54.4-stable"
+    },
+    "releases": "https://github.com/ClickHouse/ClickHouse/releases",
+    "repo": "https://github.com/ClickHouse/ClickHouse",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/ClickHouse/ClickHouse"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 51527,
+      "date": "2026-12-12",
+      "source": "https://github.com/ClickHouse/ClickHouse/stargazers"
+    },
+    "website": "https://github.com/ClickHouse/ClickHouse",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "gogs",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Lightweight Git server with a web interface for teams and projects.",
+      "it": "Server Git leggero con interfaccia web per gruppi e progetti."
+    },
+    "id": "gogs",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/gogs/gogs/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Gogs",
+    "release": {
+      "date": "2026-11-12",
+      "packages": [],
+      "source": "https://github.com/gogs/gogs/releases/tag/v0.14.4",
+      "version": "v0.14.4"
+    },
+    "releases": "https://github.com/gogs/gogs/releases",
+    "repo": "https://github.com/gogs/gogs",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/gogs/gogs"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 48044,
+      "date": "2026-12-12",
+      "source": "https://github.com/gogs/gogs/stargazers"
+    },
+    "website": "https://github.com/gogs/gogs",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "CorentinTh",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Use data converters and technical calculators together in a browser.",
+      "it": "Riunisce convertitori di dati e calcolatori tecnici utilizzabili nel browser."
+    },
+    "id": "it-tools",
+    "level": "base",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/CorentinTh/it-tools/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "IT Tools",
+    "release": {
+      "date": "2024-10-22",
+      "packages": [],
+      "source": "https://github.com/CorentinTh/it-tools/releases/tag/v2024.10.22-7ca5933",
+      "version": "v2024.10.22-7ca5933"
+    },
+    "releases": "https://github.com/CorentinTh/it-tools/releases",
+    "repo": "https://github.com/CorentinTh/it-tools",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/CorentinTh/it-tools"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 41490,
+      "date": "2026-12-12",
+      "source": "https://github.com/CorentinTh/it-tools/stargazers"
+    },
+    "website": "https://github.com/CorentinTh/it-tools",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "appsmithorg",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Build admin panels with visual components, queries, and JavaScript logic.",
+      "it": "Costruisce pannelli amministrativi con componenti visuali, query e logica JavaScript."
+    },
+    "id": "appsmith",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/appsmithorg/appsmith/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Appsmith",
+    "release": {
+      "date": "2026-12-11",
+      "packages": [],
+      "source": "https://github.com/appsmithorg/appsmith/releases/tag/v2.8.1",
+      "version": "v2.8.1"
+    },
+    "releases": "https://github.com/appsmithorg/appsmith/releases",
+    "repo": "https://github.com/appsmithorg/appsmith",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/appsmithorg/appsmith"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 41375,
+      "date": "2026-12-12",
+      "source": "https://github.com/appsmithorg/appsmith/stargazers"
+    },
+    "website": "https://github.com/appsmithorg/appsmith",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "koalaman",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Flag errors and fragile constructs in shell scripts.",
+      "it": "Segnala errori e costrutti fragili negli script di shell."
+    },
+    "id": "shellcheck",
+    "level": "avanz",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/koalaman/shellcheck/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "ShellCheck",
+    "release": {
+      "date": "2026-12-03",
+      "packages": [],
+      "source": "https://github.com/koalaman/shellcheck/releases/tag/v0.12.0",
+      "version": "v0.12.0"
+    },
+    "releases": "https://github.com/koalaman/shellcheck/releases",
+    "repo": "https://github.com/koalaman/shellcheck",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/koalaman/shellcheck"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 40454,
+      "date": "2026-12-12",
+      "source": "https://github.com/koalaman/shellcheck/stargazers"
+    },
+    "website": "https://github.com/koalaman/shellcheck",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "httpie",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Send readable HTTP requests from the terminal and format responses.",
+      "it": "Invia richieste HTTP leggibili dal terminale e formatta le risposte."
+    },
+    "id": "cli",
+    "level": "avanz",
+    "license": "BSD-3-Clause",
+    "license_url": "https://github.com/httpie/cli/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "HTTPie CLI",
+    "release": {
+      "date": "2024-11-01",
+      "packages": [],
+      "source": "https://github.com/httpie/cli/releases/tag/3.2.4",
+      "version": "3.2.4"
+    },
+    "releases": "https://github.com/httpie/cli/releases",
+    "repo": "https://github.com/httpie/cli",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/httpie/cli"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 38760,
+      "date": "2026-12-12",
+      "source": "https://github.com/httpie/cli/stargazers"
+    },
+    "website": "https://github.com/httpie/cli",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "glanceapp",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Collect feeds, updates, and bookmarks in a personal dashboard.",
+      "it": "Raccoglie feed, aggiornamenti e segnalibri in una pagina personale."
+    },
+    "id": "glance",
+    "level": "base",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/glanceapp/glance/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Glance",
+    "release": {
+      "date": "2026-11-07",
+      "packages": [],
+      "source": "https://github.com/glanceapp/glance/releases/tag/v0.8.8",
+      "version": "v0.8.8"
+    },
+    "releases": "https://github.com/glanceapp/glance/releases",
+    "repo": "https://github.com/glanceapp/glance",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/glanceapp/glance"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 38608,
+      "date": "2026-12-12",
+      "source": "https://github.com/glanceapp/glance/stargazers"
+    },
+    "website": "https://github.com/glanceapp/glance",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "IceWhaleTech",
+    "category": "infra",
+    "delivery": "repo",
+    "description": {
+      "en": "Manage applications and files on a home server through a web dashboard.",
+      "it": "Gestisce applicazioni e file su un server domestico da un pannello web."
+    },
+    "id": "casaos",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/IceWhaleTech/CasaOS/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "CasaOS",
+    "release": {
+      "date": "2024-12-19",
+      "packages": [],
+      "source": "https://github.com/IceWhaleTech/CasaOS/releases/tag/v0.4.15",
+      "version": "v0.4.15"
+    },
+    "releases": "https://github.com/IceWhaleTech/CasaOS/releases",
+    "repo": "https://github.com/IceWhaleTech/CasaOS",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/IceWhaleTech/CasaOS"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 37853,
+      "date": "2026-12-12",
+      "source": "https://github.com/IceWhaleTech/CasaOS/stargazers"
+    },
+    "website": "https://github.com/IceWhaleTech/CasaOS",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "dgtlmoon",
+    "category": "rete",
+    "delivery": "repo",
+    "description": {
+      "en": "Watch web pages and get notified when selected content changes.",
+      "it": "Tiene d'occhio le pagine web e avvisa quando cambia il contenuto scelto."
+    },
+    "id": "changedetection-io",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/dgtlmoon/changedetection.io/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "changedetection.io",
+    "release": {
+      "date": "2026-12-11",
+      "packages": [],
+      "source": "https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.3",
+      "version": "0.71.3"
+    },
+    "releases": "https://github.com/dgtlmoon/changedetection.io/releases",
+    "repo": "https://github.com/dgtlmoon/changedetection.io",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/dgtlmoon/changedetection.io"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 36361,
+      "date": "2026-12-12",
+      "source": "https://github.com/dgtlmoon/changedetection.io/stargazers"
+    },
+    "website": "https://github.com/dgtlmoon/changedetection.io",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "gethomepage",
+    "category": "infra",
+    "delivery": "repo",
+    "description": {
+      "en": "Build a start page with links and status for home services.",
+      "it": "Costruisce una pagina di avvio con collegamenti e stato dei servizi domestici."
+    },
+    "id": "homepage",
+    "level": "avanz",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/gethomepage/homepage/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Homepage",
+    "release": {
+      "date": "2026-12-11",
+      "packages": [],
+      "source": "https://github.com/gethomepage/homepage/releases/tag/v2.10.0",
+      "version": "v2.10.0"
+    },
+    "releases": "https://github.com/gethomepage/homepage/releases",
+    "repo": "https://github.com/gethomepage/homepage",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/gethomepage/homepage"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 34053,
+      "date": "2026-12-12",
+      "source": "https://github.com/gethomepage/homepage/stargazers"
+    },
+    "website": "https://github.com/gethomepage/homepage",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "qier222",
+    "category": "video",
+    "delivery": "desktop",
+    "description": {
+      "en": "Play and organize NetEase music from a graphical client.",
+      "it": "Riproduce e organizza musica di NetEase da un client con interfaccia grafica."
+    },
+    "id": "yesplaymusic",
+    "level": "base",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/qier222/YesPlayMusic/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "YesPlayMusic",
+    "release": {
+      "date": "2026-12-01",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_max": 23935706,
+          "size_min": 23935706
+        },
+        {
+          "platform": "linux",
+          "size_max": 14644315,
+          "size_min": 14644315
+        },
+        {
+          "platform": "windows",
+          "size_max": 21404277,
+          "size_min": 21404277
+        }
+      ],
+      "source": "https://github.com/qier222/YesPlayMusic/releases/tag/v3.1.1",
+      "version": "v3.1.1"
+    },
+    "releases": "https://github.com/qier222/YesPlayMusic/releases",
+    "repo": "https://github.com/qier222/YesPlayMusic",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/qier222/YesPlayMusic"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 34027,
+      "date": "2026-12-12",
+      "source": "https://github.com/qier222/YesPlayMusic/stargazers"
+    },
+    "website": "https://github.com/qier222/YesPlayMusic",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "dokku",
+    "category": "infra",
+    "delivery": "repo",
+    "description": {
+      "en": "Deploy applications from Git to a server you run with containers.",
+      "it": "Distribuisce applicazioni da Git su un proprio server usando container."
+    },
+    "id": "dokku",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/dokku/dokku/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Dokku",
+    "release": {
+      "date": "2026-10-30",
+      "packages": [],
+      "source": "https://github.com/dokku/dokku/releases/tag/v0.38.34",
+      "version": "v0.38.34"
+    },
+    "releases": "https://github.com/dokku/dokku/releases",
+    "repo": "https://github.com/dokku/dokku",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/dokku/dokku"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 32270,
+      "date": "2026-12-12",
+      "source": "https://github.com/dokku/dokku/stargazers"
+    },
+    "website": "https://github.com/dokku/dokku",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "GoogleChrome",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Audit web page performance and accessibility with repeatable reports.",
+      "it": "Analizza prestazioni e accessibilità delle pagine web con rapporti ripetibili."
+    },
+    "id": "lighthouse",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/GoogleChrome/lighthouse/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Lighthouse",
+    "release": {
+      "date": "2026-12-09",
+      "packages": [],
+      "source": "https://github.com/GoogleChrome/lighthouse/releases/tag/v13.8.0",
+      "version": "v13.8.0"
+    },
+    "releases": "https://github.com/GoogleChrome/lighthouse/releases",
+    "repo": "https://github.com/GoogleChrome/lighthouse",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/GoogleChrome/lighthouse"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 31363,
+      "date": "2026-12-12",
+      "source": "https://github.com/GoogleChrome/lighthouse/stargazers"
+    },
+    "website": "https://github.com/GoogleChrome/lighthouse",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "plausible",
+    "category": "marketing",
+    "delivery": "repo",
+    "description": {
+      "en": "Measure website traffic and conversions with aggregate statistics.",
+      "it": "Misura traffico e conversioni di un sito con statistiche aggregate."
+    },
+    "id": "analytics",
+    "level": "avanz",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/plausible/analytics/blob/HEAD/LICENSE.md",
+    "logo": "",
+    "media_source": null,
+    "name": "Plausible Analytics",
+    "release": {
+      "date": "2026-11-23",
+      "packages": [],
+      "source": "https://github.com/plausible/analytics/releases/tag/v3.2.2",
+      "version": "v3.2.2"
+    },
+    "releases": "https://github.com/plausible/analytics/releases",
+    "repo": "https://github.com/plausible/analytics",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/plausible/analytics"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 30087,
+      "date": "2026-12-12",
+      "source": "https://github.com/plausible/analytics/stargazers"
+    },
+    "website": "https://github.com/plausible/analytics",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "ossrs",
+    "category": "video",
+    "delivery": "repo",
+    "description": {
+      "en": "Receive and distribute live video across streaming protocols.",
+      "it": "Riceve e distribuisce dirette video fra protocolli di streaming diversi."
+    },
+    "id": "srs",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/ossrs/srs/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "SRS",
+    "release": {
+      "date": "2026-12-05",
+      "packages": [],
+      "source": "https://github.com/ossrs/srs/releases/tag/v6.0-r4",
+      "version": "v6.0-r4"
+    },
+    "releases": "https://github.com/ossrs/srs/releases",
+    "repo": "https://github.com/ossrs/srs",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/ossrs/srs"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 29504,
+      "date": "2026-12-12",
+      "source": "https://github.com/ossrs/srs/stargazers"
+    },
+    "website": "https://github.com/ossrs/srs",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "ArchiveBox",
+    "category": "backup",
+    "delivery": "repo",
+    "description": {
+      "en": "Save copies of web pages and collect them in a browsable archive.",
+      "it": "Salva copie di pagine web e le raccoglie in un archivio consultabile."
+    },
+    "id": "archivebox",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "ArchiveBox",
+    "release": {
+      "date": "2026-10-27",
+      "packages": [],
+      "source": "https://github.com/ArchiveBox/ArchiveBox/releases/tag/v0.9.77",
+      "version": "v0.9.77"
+    },
+    "releases": "https://github.com/ArchiveBox/ArchiveBox/releases",
+    "repo": "https://github.com/ArchiveBox/ArchiveBox",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/ArchiveBox/ArchiveBox"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 29203,
+      "date": "2026-12-12",
+      "source": "https://github.com/ArchiveBox/ArchiveBox/stargazers"
+    },
+    "website": "https://github.com/ArchiveBox/ArchiveBox",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "mlflow",
+    "category": "dati",
+    "delivery": "repo",
+    "description": {
+      "en": "Record machine learning experiments and track their resulting models.",
+      "it": "Registra esperimenti di apprendimento automatico e tiene traccia dei modelli prodotti."
+    },
+    "id": "mlflow",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/mlflow/mlflow/blob/HEAD/LICENSE.txt",
+    "logo": "",
+    "media_source": null,
+    "name": "MLflow",
+    "release": {
+      "date": "2026-12-09",
+      "packages": [],
+      "source": "https://github.com/mlflow/mlflow/releases/tag/v3.18.1",
+      "version": "v3.18.1"
+    },
+    "releases": "https://github.com/mlflow/mlflow/releases",
+    "repo": "https://github.com/mlflow/mlflow",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/mlflow/mlflow"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 29203,
+      "date": "2026-12-12",
+      "source": "https://github.com/mlflow/mlflow/stargazers"
+    },
+    "website": "https://github.com/mlflow/mlflow",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "lissy93",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Collect service shortcuts and status indicators in a configurable start page.",
+      "it": "Raccoglie collegamenti e indicatori dei servizi in una pagina di avvio configurabile."
+    },
+    "id": "dashy",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/lissy93/dashy/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Dashy",
+    "release": {
+      "date": "2026-11-22",
+      "packages": [],
+      "source": "https://github.com/lissy93/dashy/releases/tag/4.10.0",
+      "version": "4.10.0"
+    },
+    "releases": "https://github.com/lissy93/dashy/releases",
+    "repo": "https://github.com/lissy93/dashy",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/lissy93/dashy"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 27205,
+      "date": "2026-12-12",
+      "source": "https://github.com/lissy93/dashy/stargazers"
+    },
+    "website": "https://github.com/lissy93/dashy",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "d2lang",
+    "category": "design",
+    "delivery": "repo",
+    "description": {
+      "en": "Generate diagrams from plain-text definitions.",
+      "it": "Genera diagrammi da file di descrizione testuale."
+    },
+    "id": "d2",
+    "level": "avanz",
+    "license": "MPL-2.0",
+    "license_url": "https://github.com/d2lang/d2/blob/HEAD/LICENSE.txt",
+    "logo": "",
+    "media_source": null,
+    "name": "D2",
+    "release": {
+      "date": "2026-12-09",
+      "packages": [],
+      "source": "https://github.com/d2lang/d2/releases/tag/v0.11.0",
+      "version": "v0.11.0"
+    },
+    "releases": "https://github.com/d2lang/d2/releases",
+    "repo": "https://github.com/d2lang/d2",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/d2lang/d2"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 26125,
+      "date": "2026-12-12",
+      "source": "https://github.com/d2lang/d2/stargazers"
+    },
+    "website": "https://github.com/d2lang/d2",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "responsively-org",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "View the same web page at several screen sizes side by side.",
+      "it": "Mostra la stessa pagina web in più dimensioni di schermo affiancate."
+    },
+    "id": "responsively-app",
+    "level": "avanz",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/responsively-org/responsively-app/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Responsively App",
+    "release": {
+      "date": "2026-12-06",
+      "packages": [],
+      "source": "https://github.com/responsively-org/responsively-app/releases/tag/v2.0.0",
+      "version": "v2.0.0"
+    },
+    "releases": "https://github.com/responsively-org/responsively-app/releases",
+    "repo": "https://github.com/responsively-org/responsively-app",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/responsively-org/responsively-app"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 25625,
+      "date": "2026-12-12",
+      "source": "https://github.com/responsively-org/responsively-app/stargazers"
+    },
+    "website": "https://github.com/responsively-org/responsively-app",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "louislam",
+    "category": "infra",
+    "delivery": "repo",
+    "description": {
+      "en": "Edit and manage Docker Compose stacks through a web interface.",
+      "it": "Modifica e gestisce stack Docker Compose da un'interfaccia web."
+    },
+    "id": "dockge",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/louislam/dockge/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Dockge",
+    "release": {
+      "date": "2025-03-30",
+      "packages": [],
+      "source": "https://github.com/louislam/dockge/releases/tag/1.5.0",
+      "version": "1.5.0"
+    },
+    "releases": "https://github.com/louislam/dockge/releases",
+    "repo": "https://github.com/louislam/dockge",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/louislam/dockge"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 25013,
+      "date": "2026-12-12",
+      "source": "https://github.com/louislam/dockge/stargazers"
+    },
+    "website": "https://github.com/louislam/dockge",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "marimo-team",
+    "category": "dati",
+    "delivery": "repo",
+    "description": {
+      "en": "Build Python notebooks that update results when their source cells change.",
+      "it": "Crea notebook Python che aggiornano i risultati quando cambiano le celle da cui dipendono."
+    },
+    "id": "marimo",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/marimo-team/marimo/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "marimo",
+    "release": {
+      "date": "2026-12-03",
+      "packages": [],
+      "source": "https://github.com/marimo-team/marimo/releases/tag/0.26.1",
+      "version": "0.26.1"
+    },
+    "releases": "https://github.com/marimo-team/marimo/releases",
+    "repo": "https://github.com/marimo-team/marimo",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/marimo-team/marimo"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 24021,
+      "date": "2026-12-12",
+      "source": "https://github.com/marimo-team/marimo/stargazers"
+    },
+    "website": "https://github.com/marimo-team/marimo",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "imputnet",
+    "category": "rete",
+    "delivery": "repo",
+    "description": {
+      "en": "Chromium-based browser with privacy-oriented settings.",
+      "it": "Browser basato su Chromium con impostazioni orientate alla riservatezza."
+    },
+    "id": "helium",
+    "level": "base",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/imputnet/helium/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Helium",
+    "release": {
+      "date": "2026-12-09",
+      "packages": [],
+      "source": "https://github.com/imputnet/helium/releases/tag/0.23.1",
+      "version": "0.23.1"
+    },
+    "releases": "https://github.com/imputnet/helium/releases",
+    "repo": "https://github.com/imputnet/helium",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/imputnet/helium"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 23704,
+      "date": "2026-12-12",
+      "source": "https://github.com/imputnet/helium/stargazers"
+    },
+    "website": "https://github.com/imputnet/helium",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "chaitin",
+    "category": "sic",
+    "delivery": "repo",
+    "description": {
+      "en": "Filter HTTP requests before they reach protected web applications.",
+      "it": "Filtra richieste HTTP prima che raggiungano le applicazioni web protette."
+    },
+    "id": "safeline",
+    "level": "avanz",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/chaitin/SafeLine/blob/HEAD/LICENSE.md",
+    "logo": "",
+    "media_source": null,
+    "name": "SafeLine",
+    "release": {
+      "date": "2026-11-23",
+      "packages": [],
+      "source": "https://github.com/chaitin/SafeLine/releases/tag/v9.4.7",
+      "version": "v9.4.7"
+    },
+    "releases": "https://github.com/chaitin/SafeLine/releases",
+    "repo": "https://github.com/chaitin/SafeLine",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/chaitin/SafeLine"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 23597,
+      "date": "2026-12-12",
+      "source": "https://github.com/chaitin/SafeLine/stargazers"
+    },
+    "website": "https://github.com/chaitin/SafeLine",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "m1k1o",
+    "category": "comm",
+    "delivery": "repo",
+    "description": {
+      "en": "Share a remote browser session with multiple participants.",
+      "it": "Condivide una sessione di browser remoto fra più partecipanti."
+    },
+    "id": "neko",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/m1k1o/neko/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Neko",
+    "release": {
+      "date": "2026-10-15",
+      "packages": [],
+      "source": "https://github.com/m1k1o/neko/releases/tag/v3.2.0",
+      "version": "v3.2.0"
+    },
+    "releases": "https://github.com/m1k1o/neko/releases",
+    "repo": "https://github.com/m1k1o/neko",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/m1k1o/neko"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 22802,
+      "date": "2026-12-12",
+      "source": "https://github.com/m1k1o/neko/stargazers"
+    },
+    "website": "https://github.com/m1k1o/neko",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "ImranR98",
+    "category": "sistema",
+    "delivery": "repo",
+    "description": {
+      "en": "Update Android apps by following their release pages directly.",
+      "it": "Aggiorna applicazioni Android seguendo direttamente le loro pagine di rilascio."
+    },
+    "id": "obtainium",
+    "level": "avanz",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/ImranR98/Obtainium/blob/HEAD/LICENSE.txt",
+    "logo": "",
+    "media_source": null,
+    "name": "Obtainium",
+    "release": {
+      "date": "2026-11-23",
+      "packages": [],
+      "source": "https://github.com/ImranR98/Obtainium/releases/tag/v1.7.5",
+      "version": "v1.7.5"
+    },
+    "releases": "https://github.com/ImranR98/Obtainium/releases",
+    "repo": "https://github.com/ImranR98/Obtainium",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/ImranR98/Obtainium"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 22563,
+      "date": "2026-12-12",
+      "source": "https://github.com/ImranR98/Obtainium/stargazers"
+    },
+    "website": "https://github.com/ImranR98/Obtainium",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "jarun",
+    "category": "sistema",
+    "delivery": "repo",
+    "description": {
+      "en": "Navigate folders in a terminal and extend commands with plugins.",
+      "it": "Naviga cartelle dal terminale e amplia i comandi con plugin."
+    },
+    "id": "nnn",
+    "level": "avanz",
+    "license": "BSD-2-Clause",
+    "license_url": "https://github.com/jarun/nnn/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "nnn",
+    "release": {
+      "date": "2026-08-15",
+      "packages": [],
+      "source": "https://github.com/jarun/nnn/releases/tag/v5.3",
+      "version": "v5.3"
+    },
+    "releases": "https://github.com/jarun/nnn/releases",
+    "repo": "https://github.com/jarun/nnn",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/jarun/nnn"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 22177,
+      "date": "2026-12-12",
+      "source": "https://github.com/jarun/nnn/stargazers"
+    },
+    "website": "https://github.com/jarun/nnn",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "liriliri",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Add a console and inspection tools to a page opened in a mobile browser.",
+      "it": "Aggiunge console e strumenti di ispezione a una pagina aperta da browser mobile."
+    },
+    "id": "eruda",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/liriliri/eruda/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Eruda",
+    "release": {
+      "date": "2025-06-15",
+      "packages": [],
+      "source": "https://github.com/liriliri/eruda/releases/tag/v3.4.3",
+      "version": "v3.4.3"
+    },
+    "releases": "https://github.com/liriliri/eruda/releases",
+    "repo": "https://github.com/liriliri/eruda",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/liriliri/eruda"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 21273,
+      "date": "2026-12-12",
+      "source": "https://github.com/liriliri/eruda/stargazers"
+    },
+    "website": "https://github.com/liriliri/eruda",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "linkwarden",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Organize shared bookmarks and keep copies of linked pages.",
+      "it": "Organizza i segnalibri condivisi e conserva copie delle pagine collegate."
+    },
+    "id": "linkwarden",
+    "level": "base",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/linkwarden/linkwarden/blob/HEAD/LICENSE.md",
+    "logo": "",
+    "media_source": null,
+    "name": "Linkwarden",
+    "release": {
+      "date": "2026-11-10",
+      "packages": [],
+      "source": "https://github.com/linkwarden/linkwarden/releases/tag/v2.17.0",
+      "version": "v2.17.0"
+    },
+    "releases": "https://github.com/linkwarden/linkwarden/releases",
+    "repo": "https://github.com/linkwarden/linkwarden",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/linkwarden/linkwarden"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 20676,
+      "date": "2026-12-12",
+      "source": "https://github.com/linkwarden/linkwarden/stargazers"
+    },
+    "website": "https://github.com/linkwarden/linkwarden",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "C4illin",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Convert documents, images, and other files uploaded to a server you run.",
+      "it": "Converte documenti, immagini e altri file caricati su un servizio proprio."
+    },
+    "id": "convertx",
+    "level": "base",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/C4illin/ConvertX/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "ConvertX",
+    "release": {
+      "date": "2026-10-28",
+      "packages": [],
+      "source": "https://github.com/C4illin/ConvertX/releases/tag/v0.20.0",
+      "version": "v0.20.0"
+    },
+    "releases": "https://github.com/C4illin/ConvertX/releases",
+    "repo": "https://github.com/C4illin/ConvertX",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/C4illin/ConvertX"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 19863,
+      "date": "2026-12-12",
+      "source": "https://github.com/C4illin/ConvertX/stargazers"
+    },
+    "website": "https://github.com/C4illin/ConvertX",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "alyssaxuu",
+    "category": "video",
+    "delivery": "repo",
+    "description": {
+      "en": "Record your screen or browser tabs and annotate what happens.",
+      "it": "Registra schermo e schede del browser e annota quello che succede."
+    },
+    "id": "screenity",
+    "level": "base",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/alyssaxuu/screenity/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Screenity",
+    "release": {
+      "date": "2026-11-25",
+      "packages": [],
+      "source": "https://github.com/alyssaxuu/screenity/releases/tag/v4.8.2",
+      "version": "v4.8.2"
+    },
+    "releases": "https://github.com/alyssaxuu/screenity/releases",
+    "repo": "https://github.com/alyssaxuu/screenity",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/alyssaxuu/screenity"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 19056,
+      "date": "2026-12-12",
+      "source": "https://github.com/alyssaxuu/screenity/stargazers"
+    },
+    "website": "https://github.com/alyssaxuu/screenity",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "Automattic",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Find grammar and typography issues in English writing.",
+      "it": "Individua problemi grammaticali e tipografici nei testi inglesi."
+    },
+    "id": "harper",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/Automattic/harper/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Harper",
+    "release": {
+      "date": "2026-12-08",
+      "packages": [],
+      "source": "https://github.com/Automattic/harper/releases/tag/v3.4.0",
+      "version": "v3.4.0"
+    },
+    "releases": "https://github.com/Automattic/harper/releases",
+    "repo": "https://github.com/Automattic/harper",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/Automattic/harper"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 18338,
+      "date": "2026-12-12",
+      "source": "https://github.com/Automattic/harper/stargazers"
+    },
+    "website": "https://github.com/Automattic/harper",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "rmyndharis",
+    "category": "comm",
+    "delivery": "repo",
+    "description": {
+      "en": "Connect application workflows to WhatsApp messages through a self-hosted service.",
+      "it": "Collega flussi applicativi ai messaggi WhatsApp attraverso un servizio da ospitare."
+    },
+    "id": "openwa",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/rmyndharis/OpenWA/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "OpenWA",
+    "release": {
+      "date": "2026-12-11",
+      "packages": [],
+      "source": "https://github.com/rmyndharis/OpenWA/releases/tag/v0.37.0",
+      "version": "v0.37.0"
+    },
+    "releases": "https://github.com/rmyndharis/OpenWA/releases",
+    "repo": "https://github.com/rmyndharis/OpenWA",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/rmyndharis/OpenWA"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 17825,
+      "date": "2026-12-12",
+      "source": "https://github.com/rmyndharis/OpenWA/stargazers"
+    },
+    "website": "https://github.com/rmyndharis/OpenWA",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "suitenumerique",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Co-edit documents and organize them in shared workspaces.",
+      "it": "Scrive documenti in collaborazione e li ordina in spazi condivisi."
+    },
+    "id": "docs-2",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/suitenumerique/docs/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Docs",
+    "release": {
+      "date": "2026-11-26",
+      "packages": [],
+      "source": "https://github.com/suitenumerique/docs/releases/tag/v6.1.1",
+      "version": "v6.1.1"
+    },
+    "releases": "https://github.com/suitenumerique/docs/releases",
+    "repo": "https://github.com/suitenumerique/docs",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/suitenumerique/docs"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 17029,
+      "date": "2026-12-12",
+      "source": "https://github.com/suitenumerique/docs/stargazers"
+    },
+    "website": "https://github.com/suitenumerique/docs",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "alam00000",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Merge, split, and edit PDF pages in a browser.",
+      "it": "Unisce, divide e modifica pagine PDF dal browser."
+    },
+    "id": "bentopdf",
+    "level": "base",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/alam00000/bentopdf/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "BentoPDF",
+    "release": {
+      "date": "2026-11-19",
+      "packages": [],
+      "source": "https://github.com/alam00000/bentopdf/releases/tag/v2.8.12",
+      "version": "v2.8.12"
+    },
+    "releases": "https://github.com/alam00000/bentopdf/releases",
+    "repo": "https://github.com/alam00000/bentopdf",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/alam00000/bentopdf"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 16675,
+      "date": "2026-12-12",
+      "source": "https://github.com/alam00000/bentopdf/stargazers"
+    },
+    "website": "https://github.com/alam00000/bentopdf",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "treeverse",
+    "category": "dati",
+    "delivery": "repo",
+    "description": {
+      "en": "Version data and models and make processing steps reproducible.",
+      "it": "Versiona dati e modelli e rende ripetibili i passaggi di elaborazione."
+    },
+    "id": "dvc",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/treeverse/dvc/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "DVC",
+    "release": {
+      "date": "2026-03-31",
+      "packages": [],
+      "source": "https://github.com/treeverse/dvc/releases/tag/3.67.1",
+      "version": "3.67.1"
+    },
+    "releases": "https://github.com/treeverse/dvc/releases",
+    "repo": "https://github.com/treeverse/dvc",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/treeverse/dvc"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 16040,
+      "date": "2026-12-12",
+      "source": "https://github.com/treeverse/dvc/stargazers"
+    },
+    "website": "https://github.com/treeverse/dvc",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "plandex-ai",
+    "category": "agenti",
+    "delivery": "repo",
+    "description": {
+      "en": "Plan and review changes across multiple files from a terminal workflow.",
+      "it": "Prepara e rivede cambiamenti su più file da un flusso di lavoro nel terminale."
+    },
+    "id": "plandex",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/plandex-ai/plandex/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Plandex",
+    "release": {
+      "date": "2025-07-16",
+      "packages": [],
+      "source": "https://github.com/plandex-ai/plandex/releases/tag/cli%2Fv2.2.1",
+      "version": "cli/v2.2.1"
+    },
+    "releases": "https://github.com/plandex-ai/plandex/releases",
+    "repo": "https://github.com/plandex-ai/plandex",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/plandex-ai/plandex"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 15939,
+      "date": "2026-12-12",
+      "source": "https://github.com/plandex-ai/plandex/stargazers"
+    },
+    "website": "https://github.com/plandex-ai/plandex",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "GoogleContainerTools",
+    "category": "infra",
+    "delivery": "repo",
+    "description": {
+      "en": "Connect builds and deployments during Kubernetes development.",
+      "it": "Collega compilazione e distribuzione durante lo sviluppo su Kubernetes."
+    },
+    "id": "skaffold",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/GoogleContainerTools/skaffold/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Skaffold",
+    "release": {
+      "date": "2026-12-11",
+      "packages": [],
+      "source": "https://github.com/GoogleContainerTools/skaffold/releases/tag/v2.26.0",
+      "version": "v2.26.0"
+    },
+    "releases": "https://github.com/GoogleContainerTools/skaffold/releases",
+    "repo": "https://github.com/GoogleContainerTools/skaffold",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/GoogleContainerTools/skaffold"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 15930,
+      "date": "2026-12-12",
+      "source": "https://github.com/GoogleContainerTools/skaffold/stargazers"
+    },
+    "website": "https://github.com/GoogleContainerTools/skaffold",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "oblien",
+    "category": "ecommerce",
+    "delivery": "repo",
+    "description": {
+      "en": "Route store orders to the channels responsible for fulfilling them.",
+      "it": "Instrada gli ordini di un negozio verso i canali incaricati di evaderli."
+    },
+    "id": "openship",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/oblien/openship/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Openship",
+    "release": {
+      "date": "2026-12-12",
+      "packages": [],
+      "source": "https://github.com/oblien/openship/releases/tag/v2.0.0",
+      "version": "v2.0.0"
+    },
+    "releases": "https://github.com/oblien/openship/releases",
+    "repo": "https://github.com/oblien/openship",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/oblien/openship"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 15559,
+      "date": "2026-12-12",
+      "source": "https://github.com/oblien/openship/stargazers"
+    },
+    "website": "https://github.com/oblien/openship",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "alexta69",
+    "category": "video",
+    "delivery": "repo",
+    "description": {
+      "en": "Manage a queue of permitted video downloads from a web page.",
+      "it": "Gestisce da una pagina web la coda dei download di video consentiti."
+    },
+    "id": "metube",
+    "level": "base",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/alexta69/metube/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "MeTube",
+    "release": {
+      "date": "2026-12-11",
+      "packages": [],
+      "source": "https://github.com/alexta69/metube/releases/tag/2026.12.11",
+      "version": "2026.12.11"
+    },
+    "releases": "https://github.com/alexta69/metube/releases",
+    "repo": "https://github.com/alexta69/metube",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/alexta69/metube"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 15466,
+      "date": "2026-12-12",
+      "source": "https://github.com/alexta69/metube/stargazers"
+    },
+    "website": "https://github.com/alexta69/metube",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "theonedev",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Host Git repositories, issues, reviews, and integration pipelines together.",
+      "it": "Riunisce repository Git, issue, revisioni e pipeline di integrazione in un server."
+    },
+    "id": "onedev",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/theonedev/onedev/blob/HEAD/license.txt",
+    "logo": "",
+    "media_source": null,
+    "name": "OneDev",
+    "release": {
+      "date": "2026-12-08",
+      "packages": [],
+      "source": "https://github.com/theonedev/onedev/releases/tag/v17.2.11",
+      "version": "v17.2.11"
+    },
+    "releases": "https://github.com/theonedev/onedev/releases",
+    "repo": "https://github.com/theonedev/onedev",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/theonedev/onedev"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 15406,
+      "date": "2026-12-12",
+      "source": "https://github.com/theonedev/onedev/stargazers"
+    },
+    "website": "https://github.com/theonedev/onedev",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "loft-sh",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Start container-based development environments on local or remote machines.",
+      "it": "Avvia ambienti di sviluppo in container su macchine locali o remote."
+    },
+    "id": "devpod",
+    "level": "avanz",
+    "license": "MPL-2.0",
+    "license_url": "https://github.com/loft-sh/devpod/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "DevPod",
+    "release": {
+      "date": "2025-03-10",
+      "packages": [],
+      "source": "https://github.com/loft-sh/devpod/releases/tag/v0.6.15",
+      "version": "v0.6.15"
+    },
+    "releases": "https://github.com/loft-sh/devpod/releases",
+    "repo": "https://github.com/loft-sh/devpod",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/loft-sh/devpod"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 15366,
+      "date": "2026-12-12",
+      "source": "https://github.com/loft-sh/devpod/stargazers"
+    },
+    "website": "https://github.com/loft-sh/devpod",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "Bash-it",
+    "category": "sistema",
+    "delivery": "repo",
+    "description": {
+      "en": "Manage themes, aliases, and completions for interactive Bash sessions.",
+      "it": "Gestisce temi, alias e completamenti per sessioni Bash interattive."
+    },
+    "id": "bash-it",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/Bash-it/bash-it/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Bash-it",
+    "release": {
+      "date": "2026-12-06",
+      "packages": [],
+      "source": "https://github.com/Bash-it/bash-it/releases/tag/v3.3.0",
+      "version": "v3.3.0"
+    },
+    "releases": "https://github.com/Bash-it/bash-it/releases",
+    "repo": "https://github.com/Bash-it/bash-it",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/Bash-it/bash-it"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 15317,
+      "date": "2026-12-12",
+      "source": "https://github.com/Bash-it/bash-it/stargazers"
+    },
+    "website": "https://github.com/Bash-it/bash-it",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "plait-board",
+    "category": "design",
+    "delivery": "repo",
+    "description": {
+      "en": "Draw diagrams, mind maps, and sketches on a browser whiteboard.",
+      "it": "Disegna diagrammi, mappe mentali e schizzi su una lavagna nel browser."
+    },
+    "id": "drawnix",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/plait-board/drawnix/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Drawnix",
+    "release": {
+      "date": "2026-04-19",
+      "packages": [],
+      "source": "https://github.com/plait-board/drawnix/releases/tag/v0.4.0",
+      "version": "v0.4.0"
+    },
+    "releases": "https://github.com/plait-board/drawnix/releases",
+    "repo": "https://github.com/plait-board/drawnix",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/plait-board/drawnix"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 15174,
+      "date": "2026-12-12",
+      "source": "https://github.com/plait-board/drawnix/stargazers"
+    },
+    "website": "https://github.com/plait-board/drawnix",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "AlexxIT",
+    "category": "video",
+    "delivery": "repo",
+    "description": {
+      "en": "Relay camera streams in formats suited to different players.",
+      "it": "Ridistribuisce flussi delle telecamere in formati adatti a diversi lettori."
+    },
+    "id": "go2rtc",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/AlexxIT/go2rtc/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "go2rtc",
+    "release": {
+      "date": "2026-11-29",
+      "packages": [],
+      "source": "https://github.com/AlexxIT/go2rtc/releases/tag/v1.10.0",
+      "version": "v1.10.0"
+    },
+    "releases": "https://github.com/AlexxIT/go2rtc/releases",
+    "repo": "https://github.com/AlexxIT/go2rtc",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/AlexxIT/go2rtc"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 14894,
+      "date": "2026-12-12",
+      "source": "https://github.com/AlexxIT/go2rtc/stargazers"
+    },
+    "website": "https://github.com/AlexxIT/go2rtc",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "rommapp",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Catalog personal game collections and browse their metadata online.",
+      "it": "Cataloga le raccolte di giochi personali e ne mostra i metadati nel browser."
+    },
+    "id": "romm",
+    "level": "avanz",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/rommapp/romm/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "RomM",
+    "release": {
+      "date": "2026-12-08",
+      "packages": [],
+      "source": "https://github.com/rommapp/romm/releases/tag/5.5.2",
+      "version": "5.5.2"
+    },
+    "releases": "https://github.com/rommapp/romm/releases",
+    "repo": "https://github.com/rommapp/romm",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/rommapp/romm"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 14659,
+      "date": "2026-12-12",
+      "source": "https://github.com/rommapp/romm/stargazers"
+    },
+    "website": "https://github.com/rommapp/romm",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "mealie-recipes",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Save recipes, plan meals, and assemble shared shopping lists.",
+      "it": "Conserva ricette, pianifica i pasti e prepara liste della spesa condivise."
+    },
+    "id": "mealie",
+    "level": "base",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/mealie-recipes/mealie/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Mealie",
+    "release": {
+      "date": "2026-12-12",
+      "packages": [],
+      "source": "https://github.com/mealie-recipes/mealie/releases/tag/v3.33.0",
+      "version": "v3.33.0"
+    },
+    "releases": "https://github.com/mealie-recipes/mealie/releases",
+    "repo": "https://github.com/mealie-recipes/mealie",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/mealie-recipes/mealie"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 14149,
+      "date": "2026-12-12",
+      "source": "https://github.com/mealie-recipes/mealie/stargazers"
+    },
+    "website": "https://github.com/mealie-recipes/mealie",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "libre-tube",
+    "category": "video",
+    "delivery": "repo",
+    "description": {
+      "en": "Browse and play YouTube videos from an Android app.",
+      "it": "Esplora e riproduce video di YouTube da un'app Android."
+    },
+    "id": "libretube",
+    "level": "base",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/libre-tube/LibreTube/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "LibreTube",
+    "release": {
+      "date": "2026-08-20",
+      "packages": [],
+      "source": "https://github.com/libre-tube/LibreTube/releases/tag/v32.1",
+      "version": "v32.1"
+    },
+    "releases": "https://github.com/libre-tube/LibreTube/releases",
+    "repo": "https://github.com/libre-tube/LibreTube",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/libre-tube/LibreTube"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 13170,
+      "date": "2026-12-12",
+      "source": "https://github.com/libre-tube/LibreTube/stargazers"
+    },
+    "website": "https://github.com/libre-tube/LibreTube",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "wallabag",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Save articles for later reading in a simplified view.",
+      "it": "Archivia articoli per leggerli più tardi in una vista semplificata."
+    },
+    "id": "wallabag",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/wallabag/wallabag/blob/HEAD/COPYING.md",
+    "logo": "",
+    "media_source": null,
+    "name": "wallabag",
+    "release": {
+      "date": "2026-11-24",
+      "packages": [],
+      "source": "https://github.com/wallabag/wallabag/releases/tag/2.6.19",
+      "version": "2.6.19"
+    },
+    "releases": "https://github.com/wallabag/wallabag/releases",
+    "repo": "https://github.com/wallabag/wallabag",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/wallabag/wallabag"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 13091,
+      "date": "2026-12-12",
+      "source": "https://github.com/wallabag/wallabag/stargazers"
+    },
+    "website": "https://github.com/wallabag/wallabag",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "darrenburns",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Build and send HTTP requests from an interactive terminal interface.",
+      "it": "Costruisce e invia richieste HTTP da un'interfaccia testuale interattiva."
+    },
+    "id": "posting",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/darrenburns/posting/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Posting",
+    "release": {
+      "date": "2026-10-05",
+      "packages": [],
+      "source": "https://github.com/darrenburns/posting/releases/tag/2.11.2",
+      "version": "2.11.2"
+    },
+    "releases": "https://github.com/darrenburns/posting/releases",
+    "repo": "https://github.com/darrenburns/posting",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/darrenburns/posting"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 12683,
+      "date": "2026-12-12",
+      "source": "https://github.com/darrenburns/posting/stargazers"
+    },
+    "website": "https://github.com/darrenburns/posting",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "illacloud",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Assemble internal tools with visual components connected to data and APIs.",
+      "it": "Assembla strumenti interni con componenti visuali collegati a dati e API."
+    },
+    "id": "illa-builder",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/illacloud/illa-builder/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "ILLA Builder",
+    "release": {
+      "date": "2024-08-05",
+      "packages": [],
+      "source": "https://github.com/illacloud/illa-builder/releases/tag/illa-builder%404.8.5",
+      "version": "illa-builder@4.8.5"
+    },
+    "releases": "https://github.com/illacloud/illa-builder/releases",
+    "repo": "https://github.com/illacloud/illa-builder",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/illacloud/illa-builder"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 12368,
+      "date": "2026-12-12",
+      "source": "https://github.com/illacloud/illa-builder/stargazers"
+    },
+    "website": "https://github.com/illacloud/illa-builder",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "homer-dashboard",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Create a start page for quick access to home services.",
+      "it": "Crea una pagina iniziale per raggiungere i servizi di casa con pochi clic."
+    },
+    "id": "homer",
+    "level": "base",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/homer-dashboard/homer/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Homer",
+    "release": {
+      "date": "2026-12-07",
+      "packages": [],
+      "source": "https://github.com/homer-dashboard/homer/releases/tag/v26.12.1",
+      "version": "v26.12.1"
+    },
+    "releases": "https://github.com/homer-dashboard/homer/releases",
+    "repo": "https://github.com/homer-dashboard/homer",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/homer-dashboard/homer"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 11789,
+      "date": "2026-12-12",
+      "source": "https://github.com/homer-dashboard/homer/stargazers"
+    },
+    "website": "https://github.com/homer-dashboard/homer",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "owncast",
+    "category": "video",
+    "delivery": "repo",
+    "description": {
+      "en": "Stream live video from your server with a chat for viewers.",
+      "it": "Trasmette video in diretta dal proprio server con una chat per il pubblico."
+    },
+    "id": "owncast",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/owncast/owncast/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Owncast",
+    "release": {
+      "date": "2026-09-03",
+      "packages": [],
+      "source": "https://github.com/owncast/owncast/releases/tag/v0.3.0",
+      "version": "v0.3.0"
+    },
+    "releases": "https://github.com/owncast/owncast/releases",
+    "repo": "https://github.com/owncast/owncast",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/owncast/owncast"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 11748,
+      "date": "2026-12-12",
+      "source": "https://github.com/owncast/owncast/stargazers"
+    },
+    "website": "https://github.com/owncast/owncast",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "sissbruecker",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Save and find bookmarks with tags and text search.",
+      "it": "Salva e ritrova segnalibri con tag e ricerca testuale."
+    },
+    "id": "linkding",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/sissbruecker/linkding/blob/HEAD/LICENSE.txt",
+    "logo": "",
+    "media_source": null,
+    "name": "linkding",
+    "release": {
+      "date": "2026-09-13",
+      "packages": [],
+      "source": "https://github.com/sissbruecker/linkding/releases/tag/v1.47.0",
+      "version": "v1.47.0"
+    },
+    "releases": "https://github.com/sissbruecker/linkding/releases",
+    "repo": "https://github.com/sissbruecker/linkding",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/sissbruecker/linkding"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 11515,
+      "date": "2026-12-12",
+      "source": "https://github.com/sissbruecker/linkding/stargazers"
+    },
+    "website": "https://github.com/sissbruecker/linkding",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "voxel51",
+    "category": "dati",
+    "delivery": "repo",
+    "description": {
+      "en": "Explore image collections and compare computer vision model outputs.",
+      "it": "Esplora raccolte di immagini e confronta risultati di modelli di visione."
+    },
+    "id": "fiftyone",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/voxel51/fiftyone/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "FiftyOne",
+    "release": {
+      "date": "2026-09-29",
+      "packages": [],
+      "source": "https://github.com/voxel51/fiftyone/releases/tag/v1.22.1",
+      "version": "v1.22.1"
+    },
+    "releases": "https://github.com/voxel51/fiftyone/releases",
+    "repo": "https://github.com/voxel51/fiftyone",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/voxel51/fiftyone"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 11388,
+      "date": "2026-12-12",
+      "source": "https://github.com/voxel51/fiftyone/stargazers"
+    },
+    "website": "https://github.com/voxel51/fiftyone",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "Freika",
+    "category": "gis",
+    "delivery": "repo",
+    "description": {
+      "en": "Import location history and explore it on maps and timelines.",
+      "it": "Importa la cronologia di posizione e la esplora su mappe e linee temporali."
+    },
+    "id": "dawarich",
+    "level": "avanz",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/Freika/dawarich/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Dawarich",
+    "release": {
+      "date": "2026-12-10",
+      "packages": [],
+      "source": "https://github.com/Freika/dawarich/releases/tag/1.25.0",
+      "version": "1.25.0"
+    },
+    "releases": "https://github.com/Freika/dawarich/releases",
+    "repo": "https://github.com/Freika/dawarich",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/Freika/dawarich"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 11123,
+      "date": "2026-12-12",
+      "source": "https://github.com/Freika/dawarich/stargazers"
+    },
+    "website": "https://github.com/Freika/dawarich",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "getarcaneapp",
+    "category": "infra",
+    "delivery": "repo",
+    "description": {
+      "en": "Administer Docker resources and projects from a web dashboard.",
+      "it": "Amministra risorse e progetti Docker da una dashboard web."
+    },
+    "id": "arcane",
+    "level": "avanz",
+    "license": "BSD-3-Clause",
+    "license_url": "https://github.com/getarcaneapp/arcane/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Arcane",
+    "release": {
+      "date": "2026-12-11",
+      "packages": [],
+      "source": "https://github.com/getarcaneapp/arcane/releases/tag/v3.3.1",
+      "version": "v3.3.1"
+    },
+    "releases": "https://github.com/getarcaneapp/arcane/releases",
+    "repo": "https://github.com/getarcaneapp/arcane",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/getarcaneapp/arcane"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 11005,
+      "date": "2026-12-12",
+      "source": "https://github.com/getarcaneapp/arcane/stargazers"
+    },
+    "website": "https://github.com/getarcaneapp/arcane",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "getlago",
+    "category": "contabilita",
+    "delivery": "repo",
+    "description": {
+      "en": "Calculate usage charges and generate invoices from application events.",
+      "it": "Calcola addebiti a consumo e genera fatture a partire da eventi applicativi."
+    },
+    "id": "lago",
+    "level": "avanz",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/getlago/lago/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Lago",
+    "release": {
+      "date": "2026-12-08",
+      "packages": [],
+      "source": "https://github.com/getlago/lago/releases/tag/v1.58.0",
+      "version": "v1.58.0"
+    },
+    "releases": "https://github.com/getlago/lago/releases",
+    "repo": "https://github.com/getlago/lago",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/getlago/lago"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 10989,
+      "date": "2026-12-12",
+      "source": "https://github.com/getlago/lago/stargazers"
+    },
+    "website": "https://github.com/getlago/lago",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "Mail-0",
+    "category": "comm",
+    "delivery": "repo",
+    "description": {
+      "en": "Read and organize mail through a web interface with drafting tools.",
+      "it": "Legge e organizza la posta da un'interfaccia web con strumenti di composizione."
+    },
+    "id": "zero",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/Mail-0/Zero/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Zero",
+    "release": {
+      "date": "2025-07-18",
+      "packages": [],
+      "source": "https://github.com/Mail-0/Zero/releases/tag/v0.1",
+      "version": "v0.1"
+    },
+    "releases": "https://github.com/Mail-0/Zero/releases",
+    "repo": "https://github.com/Mail-0/Zero",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/Mail-0/Zero"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 10927,
+      "date": "2026-12-12",
+      "source": "https://github.com/Mail-0/Zero/stargazers"
+    },
+    "website": "https://github.com/Mail-0/Zero",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "iib0011",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Run conversions and operations on text, images, and documents in a browser.",
+      "it": "Esegue conversioni e operazioni su testo, immagini e documenti dal browser."
+    },
+    "id": "omni-tools",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/iib0011/omni-tools/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Omni Tools",
+    "release": {
+      "date": "2026-10-20",
+      "packages": [],
+      "source": "https://github.com/iib0011/omni-tools/releases/tag/v0.7.0",
+      "version": "v0.7.0"
+    },
+    "releases": "https://github.com/iib0011/omni-tools/releases",
+    "repo": "https://github.com/iib0011/omni-tools",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/iib0011/omni-tools"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 10894,
+      "date": "2026-12-12",
+      "source": "https://github.com/iib0011/omni-tools/stargazers"
+    },
+    "website": "https://github.com/iib0011/omni-tools",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "screego",
+    "category": "comm",
+    "delivery": "repo",
+    "description": {
+      "en": "Share a screen among participants through browser sessions.",
+      "it": "Condivide uno schermo fra partecipanti mediante sessioni nel browser."
+    },
+    "id": "server",
+    "level": "avanz",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/screego/server/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Screego",
+    "release": {
+      "date": "2026-09-27",
+      "packages": [],
+      "source": "https://github.com/screego/server/releases/tag/v1.12.6",
+      "version": "v1.12.6"
+    },
+    "releases": "https://github.com/screego/server/releases",
+    "repo": "https://github.com/screego/server",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/screego/server"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 10768,
+      "date": "2026-12-12",
+      "source": "https://github.com/screego/server/stargazers"
+    },
+    "website": "https://github.com/screego/server",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "chaitin",
+    "category": "note",
+    "delivery": "repo",
+    "description": {
+      "en": "Publish a knowledge base with tools for finding its content.",
+      "it": "Pubblica una base di conoscenza consultabile con strumenti di ricerca."
+    },
+    "id": "pandawiki",
+    "level": "avanz",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/chaitin/PandaWiki/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "PandaWiki",
+    "release": {
+      "date": "2026-12-02",
+      "packages": [],
+      "source": "https://github.com/chaitin/PandaWiki/releases/tag/v3.87.9",
+      "version": "v3.87.9"
+    },
+    "releases": "https://github.com/chaitin/PandaWiki/releases",
+    "repo": "https://github.com/chaitin/PandaWiki",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/chaitin/PandaWiki"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 10669,
+      "date": "2026-12-12",
+      "source": "https://github.com/chaitin/PandaWiki/stargazers"
+    },
+    "website": "https://github.com/chaitin/PandaWiki",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "jeffvli",
+    "category": "video",
+    "delivery": "desktop",
+    "description": {
+      "en": "Play music libraries from compatible servers in a desktop player.",
+      "it": "Riproduce le librerie musicali di server compatibili in un lettore desktop."
+    },
+    "id": "feishin",
+    "level": "base",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/jeffvli/feishin/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Feishin",
+    "release": {
+      "date": "2026-09-15",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_max": 214442295,
+          "size_min": 214442295
+        },
+        {
+          "platform": "linux",
+          "size_max": 211054541,
+          "size_min": 211054541
+        },
+        {
+          "platform": "windows",
+          "size_max": 187002825,
+          "size_min": 187002825
+        }
+      ],
+      "source": "https://github.com/jeffvli/feishin/releases/tag/v1.17.0",
+      "version": "v1.17.0"
+    },
+    "releases": "https://github.com/jeffvli/feishin/releases",
+    "repo": "https://github.com/jeffvli/feishin",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/jeffvli/feishin"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 10654,
+      "date": "2026-12-12",
+      "source": "https://github.com/jeffvli/feishin/stargazers"
+    },
+    "website": "https://github.com/jeffvli/feishin",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "Flagsmith",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Control feature rollouts and configuration for groups of users.",
+      "it": "Controlla l'attivazione di funzioni e configurazioni per gruppi di utenti."
+    },
+    "id": "flagsmith",
+    "level": "avanz",
+    "license": "BSD-3-Clause",
+    "license_url": "https://github.com/Flagsmith/flagsmith/blob/HEAD/LICENSE.md",
+    "logo": "",
+    "media_source": null,
+    "name": "Flagsmith",
+    "release": {
+      "date": "2026-12-11",
+      "packages": [],
+      "source": "https://github.com/Flagsmith/flagsmith/releases/tag/v2.299.0",
+      "version": "v2.299.0"
+    },
+    "releases": "https://github.com/Flagsmith/flagsmith/releases",
+    "repo": "https://github.com/Flagsmith/flagsmith",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/Flagsmith/flagsmith"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 10613,
+      "date": "2026-12-12",
+      "source": "https://github.com/Flagsmith/flagsmith/stargazers"
+    },
+    "website": "https://github.com/Flagsmith/flagsmith",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "gruntwork-io",
+    "category": "infra",
+    "delivery": "repo",
+    "description": {
+      "en": "Manage repeated configuration and dependencies across infrastructure modules.",
+      "it": "Gestisce configurazioni ripetute e dipendenze fra moduli infrastrutturali."
+    },
+    "id": "terragrunt",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/gruntwork-io/terragrunt/blob/HEAD/LICENSE.txt",
+    "logo": "",
+    "media_source": null,
+    "name": "Terragrunt",
+    "release": {
+      "date": "2026-12-03",
+      "packages": [],
+      "source": "https://github.com/gruntwork-io/terragrunt/releases/tag/v1.2.4",
+      "version": "v1.2.4"
+    },
+    "releases": "https://github.com/gruntwork-io/terragrunt/releases",
+    "repo": "https://github.com/gruntwork-io/terragrunt",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/gruntwork-io/terragrunt"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 9959,
+      "date": "2026-12-12",
+      "source": "https://github.com/gruntwork-io/terragrunt/stargazers"
+    },
+    "website": "https://github.com/gruntwork-io/terragrunt",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "grocy",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Track household inventory, shopping lists, and recurring chores.",
+      "it": "Registra scorte di casa, liste della spesa e attività ricorrenti."
+    },
+    "id": "grocy",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/grocy/grocy/blob/HEAD/LICENSE.md",
+    "logo": "",
+    "media_source": null,
+    "name": "Grocy",
+    "release": {
+      "date": "2026-09-04",
+      "packages": [],
+      "source": "https://github.com/grocy/grocy/releases/tag/v4.7.1",
+      "version": "v4.7.1"
+    },
+    "releases": "https://github.com/grocy/grocy/releases",
+    "repo": "https://github.com/grocy/grocy",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/grocy/grocy"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 9749,
+      "date": "2026-12-12",
+      "source": "https://github.com/grocy/grocy/stargazers"
+    },
+    "website": "https://github.com/grocy/grocy",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "teslamate-org",
+    "category": "dati",
+    "delivery": "repo",
+    "description": {
+      "en": "Log trips and charging from your vehicle and explore them in charts.",
+      "it": "Registra viaggi e ricariche del proprio veicolo e li esplora in grafici."
+    },
+    "id": "teslamate",
+    "level": "avanz",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/teslamate-org/teslamate/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "TeslaMate",
+    "release": {
+      "date": "2026-11-17",
+      "packages": [],
+      "source": "https://github.com/teslamate-org/teslamate/releases/tag/v4.5.0",
+      "version": "v4.5.0"
+    },
+    "releases": "https://github.com/teslamate-org/teslamate/releases",
+    "repo": "https://github.com/teslamate-org/teslamate",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/teslamate-org/teslamate"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 9393,
+      "date": "2026-12-12",
+      "source": "https://github.com/teslamate-org/teslamate/stargazers"
+    },
+    "website": "https://github.com/teslamate-org/teslamate",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "lollipopkit",
+    "category": "infra",
+    "delivery": "desktop",
+    "description": {
+      "en": "Monitor resources and manage server connections from a graphical client.",
+      "it": "Monitora risorse e gestisce connessioni a server da un client grafico."
+    },
+    "id": "flutter-server-box",
+    "level": "avanz",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/lollipopkit/flutter_server_box/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Server Box",
+    "release": {
+      "date": "2026-12-08",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_max": 56408349,
+          "size_min": 56408349
+        },
+        {
+          "platform": "linux",
+          "size_max": 53350816,
+          "size_min": 53350816
+        },
+        {
+          "platform": "windows",
+          "size_max": 40446151,
+          "size_min": 40446151
+        }
+      ],
+      "source": "https://github.com/lollipopkit/flutter_server_box/releases/tag/v1.0.2072",
+      "version": "v1.0.2072"
+    },
+    "releases": "https://github.com/lollipopkit/flutter_server_box/releases",
+    "repo": "https://github.com/lollipopkit/flutter_server_box",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/lollipopkit/flutter_server_box"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 9192,
+      "date": "2026-12-12",
+      "source": "https://github.com/lollipopkit/flutter_server_box/stargazers"
+    },
+    "website": "https://github.com/lollipopkit/flutter_server_box",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "karatelabs",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Define repeatable scenarios to test HTTP services and compare their responses.",
+      "it": "Definisce scenari ripetibili per verificare servizi HTTP e confrontarne le risposte."
+    },
+    "id": "karate",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/karatelabs/karate/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Karate",
+    "release": {
+      "date": "2026-10-22",
+      "packages": [],
+      "source": "https://github.com/karatelabs/karate/releases/tag/v2.1.4",
+      "version": "v2.1.4"
+    },
+    "releases": "https://github.com/karatelabs/karate/releases",
+    "repo": "https://github.com/karatelabs/karate",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/karatelabs/karate"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 9026,
+      "date": "2026-12-12",
+      "source": "https://github.com/karatelabs/karate/stargazers"
+    },
+    "website": "https://github.com/karatelabs/karate",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "ellite",
+    "category": "contabilita",
+    "delivery": "repo",
+    "description": {
+      "en": "Track renewal dates and costs for personal subscriptions.",
+      "it": "Controlla scadenze e costi degli abbonamenti personali."
+    },
+    "id": "wallos",
+    "level": "base",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/ellite/Wallos/blob/HEAD/LICENSE.md",
+    "logo": "",
+    "media_source": null,
+    "name": "Wallos",
+    "release": {
+      "date": "2026-12-09",
+      "packages": [],
+      "source": "https://github.com/ellite/Wallos/releases/tag/v6.1.0",
+      "version": "v6.1.0"
+    },
+    "releases": "https://github.com/ellite/Wallos/releases",
+    "repo": "https://github.com/ellite/Wallos",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/ellite/Wallos"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 8979,
+      "date": "2026-12-12",
+      "source": "https://github.com/ellite/Wallos/stargazers"
+    },
+    "website": "https://github.com/ellite/Wallos",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "owncloud",
+    "category": "backup",
+    "delivery": "repo",
+    "description": {
+      "en": "Host shared files with web access and device synchronization.",
+      "it": "Ospita file condivisi con accesso web e sincronizzazione fra dispositivi."
+    },
+    "id": "core",
+    "level": "avanz",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/owncloud/core/blob/HEAD/COPYING",
+    "logo": "",
+    "media_source": null,
+    "name": "ownCloud Server",
+    "release": {
+      "date": "2026-11-20",
+      "packages": [],
+      "source": "https://github.com/owncloud/core/releases/tag/v10.16.8",
+      "version": "v10.16.8"
+    },
+    "releases": "https://github.com/owncloud/core/releases",
+    "repo": "https://github.com/owncloud/core",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/owncloud/core"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 8854,
+      "date": "2026-12-12",
+      "source": "https://github.com/owncloud/core/stargazers"
+    },
+    "website": "https://github.com/owncloud/core",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "xwmx",
+    "category": "note",
+    "delivery": "repo",
+    "description": {
+      "en": "Save notes and bookmarks in terminal-managed collections that Git can track.",
+      "it": "Salva note e segnalibri in raccolte gestite dal terminale e versionabili con Git."
+    },
+    "id": "nb",
+    "level": "avanz",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/xwmx/nb/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "nb",
+    "release": {
+      "date": "2026-10-31",
+      "packages": [],
+      "source": "https://github.com/xwmx/nb/releases/tag/7.25.6",
+      "version": "7.25.6"
+    },
+    "releases": "https://github.com/xwmx/nb/releases",
+    "repo": "https://github.com/xwmx/nb",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/xwmx/nb"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 8502,
+      "date": "2026-12-12",
+      "source": "https://github.com/xwmx/nb/stargazers"
+    },
+    "website": "https://github.com/xwmx/nb",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "ducaale",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Send HTTP requests from the terminal and format responses for reading.",
+      "it": "Invia richieste HTTP dal terminale e presenta le risposte con formattazione."
+    },
+    "id": "xh",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/ducaale/xh/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "xh",
+    "release": {
+      "date": "2026-10-21",
+      "packages": [],
+      "source": "https://github.com/ducaale/xh/releases/tag/v0.26.3",
+      "version": "v0.26.3"
+    },
+    "releases": "https://github.com/ducaale/xh/releases",
+    "repo": "https://github.com/ducaale/xh",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/ducaale/xh"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 8370,
+      "date": "2026-12-12",
+      "source": "https://github.com/ducaale/xh/stargazers"
+    },
+    "website": "https://github.com/ducaale/xh",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "traccar",
+    "category": "gis",
+    "delivery": "repo",
+    "description": {
+      "en": "Receive positions from GPS trackers and show them in maps and reports.",
+      "it": "Riceve posizioni da localizzatori GPS e le mostra su mappe e rapporti."
+    },
+    "id": "traccar",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/traccar/traccar/blob/HEAD/LICENSE.txt",
+    "logo": "",
+    "media_source": null,
+    "name": "Traccar",
+    "release": {
+      "date": "2026-12-03",
+      "packages": [],
+      "source": "https://github.com/traccar/traccar/releases/tag/v6.18.1",
+      "version": "v6.18.1"
+    },
+    "releases": "https://github.com/traccar/traccar/releases",
+    "repo": "https://github.com/traccar/traccar",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/traccar/traccar"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 8310,
+      "date": "2026-12-12",
+      "source": "https://github.com/traccar/traccar/stargazers"
+    },
+    "website": "https://github.com/traccar/traccar",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "Suwayomi",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Manage a manga library that connected devices can read from the server.",
+      "it": "Gestisce una libreria di manga con lettura da dispositivi collegati al server."
+    },
+    "id": "suwayomi-server",
+    "level": "avanz",
+    "license": "MPL-2.0",
+    "license_url": "https://github.com/Suwayomi/Suwayomi-Server/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Suwayomi Server",
+    "release": {
+      "date": "2026-11-21",
+      "packages": [],
+      "source": "https://github.com/Suwayomi/Suwayomi-Server/releases/tag/v2.4.2373",
+      "version": "v2.4.2373"
+    },
+    "releases": "https://github.com/Suwayomi/Suwayomi-Server/releases",
+    "repo": "https://github.com/Suwayomi/Suwayomi-Server",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/Suwayomi/Suwayomi-Server"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 8185,
+      "date": "2026-12-12",
+      "source": "https://github.com/Suwayomi/Suwayomi-Server/stargazers"
+    },
+    "website": "https://github.com/Suwayomi/Suwayomi-Server",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "logisim-evolution",
+    "category": "didattica",
+    "delivery": "desktop",
+    "description": {
+      "en": "Draw and simulate digital circuits to practice logic design.",
+      "it": "Disegna e simula circuiti digitali per esercitarsi con la logica."
+    },
+    "id": "logisim-evolution",
+    "level": "base",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/logisim-evolution/logisim-evolution/blob/HEAD/LICENSE.md",
+    "logo": "",
+    "media_source": null,
+    "name": "Logisim-evolution",
+    "release": {
+      "date": "2026-11-26",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_max": 82517270,
+          "size_min": 82517270
+        },
+        {
+          "platform": "linux",
+          "size_max": 72038198,
+          "size_min": 72038198
+        },
+        {
+          "platform": "windows",
+          "size_max": 79507844,
+          "size_min": 79507844
+        }
+      ],
+      "source": "https://github.com/logisim-evolution/logisim-evolution/releases/tag/v5.1.0",
+      "version": "v5.1.0"
+    },
+    "releases": "https://github.com/logisim-evolution/logisim-evolution/releases",
+    "repo": "https://github.com/logisim-evolution/logisim-evolution",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/logisim-evolution/logisim-evolution"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 8026,
+      "date": "2026-12-12",
+      "source": "https://github.com/logisim-evolution/logisim-evolution/stargazers"
+    },
+    "website": "https://github.com/logisim-evolution/logisim-evolution",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "aceberg",
+    "category": "rete",
+    "delivery": "repo",
+    "description": {
+      "en": "Show devices detected on the local network and record their history.",
+      "it": "Mostra i dispositivi rilevati sulla rete locale e ne tiene la cronologia."
+    },
+    "id": "watchyourlan",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/aceberg/WatchYourLAN/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "WatchYourLAN",
+    "release": {
+      "date": "2025-09-10",
+      "packages": [],
+      "source": "https://github.com/aceberg/WatchYourLAN/releases/tag/2.1.4",
+      "version": "2.1.4"
+    },
+    "releases": "https://github.com/aceberg/WatchYourLAN/releases",
+    "repo": "https://github.com/aceberg/WatchYourLAN",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/aceberg/WatchYourLAN"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 7678,
+      "date": "2026-12-12",
+      "source": "https://github.com/aceberg/WatchYourLAN/stargazers"
+    },
+    "website": "https://github.com/aceberg/WatchYourLAN",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "glushchenko",
+    "category": "note",
+    "delivery": "repo",
+    "description": {
+      "en": "Edit plain-text notes in local folders on the Mac.",
+      "it": "Modifica note in testo semplice usando cartelle locali sul Mac."
+    },
+    "id": "fsnotes",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/glushchenko/fsnotes/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "FSNotes",
+    "release": {
+      "date": "2026-12-06",
+      "packages": [],
+      "source": "https://github.com/glushchenko/fsnotes/releases/tag/v7.6.4",
+      "version": "v7.6.4"
+    },
+    "releases": "https://github.com/glushchenko/fsnotes/releases",
+    "repo": "https://github.com/glushchenko/fsnotes",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/glushchenko/fsnotes"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 7636,
+      "date": "2026-12-12",
+      "source": "https://github.com/glushchenko/fsnotes/stargazers"
+    },
+    "website": "https://github.com/glushchenko/fsnotes",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "nicotsx",
+    "category": "backup",
+    "delivery": "repo",
+    "description": {
+      "en": "Schedule backups from a web page for data in folders and services.",
+      "it": "Programma copie di sicurezza da una pagina web per dati in cartelle e servizi."
+    },
+    "id": "zerobyte",
+    "level": "avanz",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/nicotsx/zerobyte/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Zerobyte",
+    "release": {
+      "date": "2026-11-29",
+      "packages": [],
+      "source": "https://github.com/nicotsx/zerobyte/releases/tag/v0.46.0",
+      "version": "v0.46.0"
+    },
+    "releases": "https://github.com/nicotsx/zerobyte/releases",
+    "repo": "https://github.com/nicotsx/zerobyte",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/nicotsx/zerobyte"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 7516,
+      "date": "2026-12-12",
+      "source": "https://github.com/nicotsx/zerobyte/stargazers"
+    },
+    "website": "https://github.com/nicotsx/zerobyte",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "wger-project",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Plan workouts and log exercises, measurements, and nutrition.",
+      "it": "Pianifica allenamenti e registra esercizi, misure e alimentazione."
+    },
+    "id": "wger",
+    "level": "base",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/wger-project/wger/blob/HEAD/LICENSE.txt",
+    "logo": "",
+    "media_source": null,
+    "name": "wger",
+    "release": {
+      "date": "2026-09-03",
+      "packages": [],
+      "source": "https://github.com/wger-project/wger/releases/tag/2.7",
+      "version": "2.7"
+    },
+    "releases": "https://github.com/wger-project/wger/releases",
+    "repo": "https://github.com/wger-project/wger",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/wger-project/wger"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 7396,
+      "date": "2026-12-12",
+      "source": "https://github.com/wger-project/wger/stargazers"
+    },
+    "website": "https://github.com/wger-project/wger",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "jrnl-org",
+    "category": "note",
+    "delivery": "repo",
+    "description": {
+      "en": "Write journal entries from the terminal and retrieve them by date or tag.",
+      "it": "Scrive voci di diario dal terminale e le recupera per data o tag."
+    },
+    "id": "jrnl",
+    "level": "base",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/jrnl-org/jrnl/blob/HEAD/LICENSE.md",
+    "logo": "",
+    "media_source": null,
+    "name": "jrnl",
+    "release": {
+      "date": "2026-08-07",
+      "packages": [],
+      "source": "https://github.com/jrnl-org/jrnl/releases/tag/v4.6",
+      "version": "v4.6"
+    },
+    "releases": "https://github.com/jrnl-org/jrnl/releases",
+    "repo": "https://github.com/jrnl-org/jrnl",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/jrnl-org/jrnl"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 7375,
+      "date": "2026-12-12",
+      "source": "https://github.com/jrnl-org/jrnl/stargazers"
+    },
+    "website": "https://github.com/jrnl-org/jrnl",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "universal-ctags",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Index source symbols so editors can jump to their definitions.",
+      "it": "Indicizza simboli del codice per navigare tra le definizioni negli editor."
+    },
+    "id": "ctags",
+    "level": "avanz",
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/universal-ctags/ctags/blob/HEAD/COPYING",
+    "logo": "",
+    "media_source": null,
+    "name": "Universal Ctags",
+    "release": {
+      "date": "2025-10-25",
+      "packages": [],
+      "source": "https://github.com/universal-ctags/ctags/releases/tag/v6.2.1",
+      "version": "v6.2.1"
+    },
+    "releases": "https://github.com/universal-ctags/ctags/releases",
+    "repo": "https://github.com/universal-ctags/ctags",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/universal-ctags/ctags"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 7331,
+      "date": "2026-12-12",
+      "source": "https://github.com/universal-ctags/ctags/stargazers"
+    },
+    "website": "https://github.com/universal-ctags/ctags",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "0xERR0R",
+    "category": "rete",
+    "delivery": "repo",
+    "description": {
+      "en": "Resolve DNS requests using blocklists and a local cache.",
+      "it": "Risolve richieste DNS applicando elenchi di blocco e cache locale."
+    },
+    "id": "blocky",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/0xERR0R/blocky/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Blocky",
+    "release": {
+      "date": "2026-12-04",
+      "packages": [],
+      "source": "https://github.com/0xERR0R/blocky/releases/tag/v0.38.0",
+      "version": "v0.38.0"
+    },
+    "releases": "https://github.com/0xERR0R/blocky/releases",
+    "repo": "https://github.com/0xERR0R/blocky",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/0xERR0R/blocky"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 7320,
+      "date": "2026-12-12",
+      "source": "https://github.com/0xERR0R/blocky/stargazers"
+    },
+    "website": "https://github.com/0xERR0R/blocky",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "openstyles",
+    "category": "design",
+    "delivery": "repo",
+    "description": {
+      "en": "Apply your own stylesheets to websites in the browser.",
+      "it": "Applica fogli di stile personali ai siti nel browser."
+    },
+    "id": "stylus",
+    "level": "base",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/openstyles/stylus/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Stylus",
+    "release": {
+      "date": "2026-11-23",
+      "packages": [],
+      "source": "https://github.com/openstyles/stylus/releases/tag/v2.4.19",
+      "version": "v2.4.19"
+    },
+    "releases": "https://github.com/openstyles/stylus/releases",
+    "repo": "https://github.com/openstyles/stylus",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/openstyles/stylus"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 7068,
+      "date": "2026-12-12",
+      "source": "https://github.com/openstyles/stylus/stargazers"
+    },
+    "website": "https://github.com/openstyles/stylus",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "oppia",
+    "category": "didattica",
+    "delivery": "repo",
+    "description": {
+      "en": "Create interactive lessons that guide students through exercises.",
+      "it": "Crea lezioni interattive che guidano lo studente attraverso esercizi."
+    },
+    "id": "oppia",
+    "level": "base",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/oppia/oppia/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Oppia",
+    "release": {
+      "date": "2026-11-30",
+      "packages": [],
+      "source": "https://github.com/oppia/oppia/releases/tag/v3.5.4",
+      "version": "v3.5.4"
+    },
+    "releases": "https://github.com/oppia/oppia/releases",
+    "repo": "https://github.com/oppia/oppia",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/oppia/oppia"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 7038,
+      "date": "2026-12-12",
+      "source": "https://github.com/oppia/oppia/stargazers"
+    },
+    "website": "https://github.com/oppia/oppia",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "CTFd",
+    "category": "didattica",
+    "delivery": "repo",
+    "description": {
+      "en": "Run challenge-based competitions with submissions, scores, and rankings.",
+      "it": "Organizza gare a sfide con consegne, punteggi e classifiche."
+    },
+    "id": "ctfd",
+    "level": "avanz",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/CTFd/CTFd/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "CTFd",
+    "release": {
+      "date": "2026-10-22",
+      "packages": [],
+      "source": "https://github.com/CTFd/CTFd/releases/tag/3.8.9",
+      "version": "3.8.9"
+    },
+    "releases": "https://github.com/CTFd/CTFd/releases",
+    "repo": "https://github.com/CTFd/CTFd",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/CTFd/CTFd"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 6946,
+      "date": "2026-12-12",
+      "source": "https://github.com/CTFd/CTFd/stargazers"
+    },
+    "website": "https://github.com/CTFd/CTFd",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "crocodilestick",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Import ebooks and keep a Calibre library accessible through a browser.",
+      "it": "Importa ebook e mantiene una libreria Calibre accessibile via browser."
+    },
+    "id": "calibre-web-automated",
+    "level": "avanz",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/crocodilestick/Calibre-Web-Automated/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Calibre-Web Automated",
+    "release": {
+      "date": "2026-09-28",
+      "packages": [],
+      "source": "https://github.com/crocodilestick/Calibre-Web-Automated/releases/tag/v4.0.8",
+      "version": "v4.0.8"
+    },
+    "releases": "https://github.com/crocodilestick/Calibre-Web-Automated/releases",
+    "repo": "https://github.com/crocodilestick/Calibre-Web-Automated",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/crocodilestick/Calibre-Web-Automated"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 6758,
+      "date": "2026-12-12",
+      "source": "https://github.com/crocodilestick/Calibre-Web-Automated/stargazers"
+    },
+    "website": "https://github.com/crocodilestick/Calibre-Web-Automated",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "pawelmalak",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Keep links and bookmarks on a self-hosted start page.",
+      "it": "Tiene collegamenti e segnalibri su una pagina iniziale ospitata in proprio."
+    },
+    "id": "flame",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/pawelmalak/flame/blob/HEAD/LICENSE.md",
+    "logo": "",
+    "media_source": null,
+    "name": "Flame",
+    "release": {
+      "date": "2026-04-24",
+      "packages": [],
+      "source": "https://github.com/pawelmalak/flame/releases/tag/v2.4.0",
+      "version": "v2.4.0"
+    },
+    "releases": "https://github.com/pawelmalak/flame/releases",
+    "repo": "https://github.com/pawelmalak/flame",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/pawelmalak/flame"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 6700,
+      "date": "2026-12-12",
+      "source": "https://github.com/pawelmalak/flame/stargazers"
+    },
+    "website": "https://github.com/pawelmalak/flame",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "kucherenko",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Find repeated code sections to help review a project.",
+      "it": "Cerca porzioni di codice ripetute per facilitare la revisione di un progetto."
+    },
+    "id": "jscpd",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/kucherenko/jscpd/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "jscpd",
+    "release": {
+      "date": "2026-11-08",
+      "packages": [],
+      "source": "https://github.com/kucherenko/jscpd/releases/tag/v5.4.3",
+      "version": "v5.4.3"
+    },
+    "releases": "https://github.com/kucherenko/jscpd/releases",
+    "repo": "https://github.com/kucherenko/jscpd",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/kucherenko/jscpd"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 6689,
+      "date": "2026-12-12",
+      "source": "https://github.com/kucherenko/jscpd/stargazers"
+    },
+    "website": "https://github.com/kucherenko/jscpd",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "hneemann",
+    "category": "didattica",
+    "delivery": "repo",
+    "description": {
+      "en": "Design and test logic circuits in a visual simulator.",
+      "it": "Progetta e prova circuiti logici in un simulatore visuale."
+    },
+    "id": "digital",
+    "level": "base",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/hneemann/Digital/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Digital",
+    "release": {
+      "date": "2024-09-03",
+      "packages": [],
+      "source": "https://github.com/hneemann/Digital/releases/tag/v0.31",
+      "version": "v0.31"
+    },
+    "releases": "https://github.com/hneemann/Digital/releases",
+    "repo": "https://github.com/hneemann/Digital",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/hneemann/Digital"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 6228,
+      "date": "2026-12-12",
+      "source": "https://github.com/hneemann/Digital/stargazers"
+    },
+    "website": "https://github.com/hneemann/Digital",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "ankitpokhrel",
+    "category": "progetti",
+    "delivery": "repo",
+    "description": {
+      "en": "Search and update Jira issues from the terminal.",
+      "it": "Cerca e aggiorna attività Jira dal terminale."
+    },
+    "id": "jira-cli",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/ankitpokhrel/jira-cli/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Jira CLI",
+    "release": {
+      "date": "2025-08-31",
+      "packages": [],
+      "source": "https://github.com/ankitpokhrel/jira-cli/releases/tag/v1.7.0",
+      "version": "v1.7.0"
+    },
+    "releases": "https://github.com/ankitpokhrel/jira-cli/releases",
+    "repo": "https://github.com/ankitpokhrel/jira-cli",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/ankitpokhrel/jira-cli"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 6107,
+      "date": "2026-12-12",
+      "source": "https://github.com/ankitpokhrel/jira-cli/stargazers"
+    },
+    "website": "https://github.com/ankitpokhrel/jira-cli",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "Slackadays",
+    "category": "sistema",
+    "delivery": "repo",
+    "description": {
+      "en": "Copy text or files between commands and keep multiple terminal clipboards.",
+      "it": "Copia testi o file fra comandi e mantiene più appunti dal terminale."
+    },
+    "id": "clipboard",
+    "level": "avanz",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/Slackadays/Clipboard/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Clipboard",
+    "release": {
+      "date": "2024-11-17",
+      "packages": [],
+      "source": "https://github.com/Slackadays/Clipboard/releases/tag/0.10.0",
+      "version": "0.10.0"
+    },
+    "releases": "https://github.com/Slackadays/Clipboard/releases",
+    "repo": "https://github.com/Slackadays/Clipboard",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/Slackadays/Clipboard"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 5957,
+      "date": "2026-12-12",
+      "source": "https://github.com/Slackadays/Clipboard/stargazers"
+    },
+    "website": "https://github.com/Slackadays/Clipboard",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "alainm23",
+    "category": "progetti",
+    "delivery": "repo",
+    "description": {
+      "en": "Organize task lists, due dates, and reminders in a Linux app.",
+      "it": "Organizza liste di attività, scadenze e promemoria in un'app per Linux."
+    },
+    "id": "planify",
+    "level": "base",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/alainm23/planify/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Planify",
+    "release": {
+      "date": "2026-12-08",
+      "packages": [],
+      "source": "https://github.com/alainm23/planify/releases/tag/v4.21.3",
+      "version": "v4.21.3"
+    },
+    "releases": "https://github.com/alainm23/planify/releases",
+    "repo": "https://github.com/alainm23/planify",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/alainm23/planify"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 5850,
+      "date": "2026-12-12",
+      "source": "https://github.com/alainm23/planify/stargazers"
+    },
+    "website": "https://github.com/alainm23/planify",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "umputun",
+    "category": "comm",
+    "delivery": "repo",
+    "description": {
+      "en": "Add moderated comments to a website through a service you host.",
+      "it": "Aggiunge commenti moderati a un sito tramite un servizio proprio."
+    },
+    "id": "remark42",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/umputun/remark42/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Remark42",
+    "release": {
+      "date": "2026-12-09",
+      "packages": [],
+      "source": "https://github.com/umputun/remark42/releases/tag/v1.19.0",
+      "version": "v1.19.0"
+    },
+    "releases": "https://github.com/umputun/remark42/releases",
+    "repo": "https://github.com/umputun/remark42",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/umputun/remark42"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 5662,
+      "date": "2026-12-12",
+      "source": "https://github.com/umputun/remark42/stargazers"
+    },
+    "website": "https://github.com/umputun/remark42",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "Splode",
+    "category": "ufficio",
+    "delivery": "desktop",
+    "description": {
+      "en": "Alternate focus sessions and breaks with a desktop timer.",
+      "it": "Alterna sessioni di concentrazione e pause con un timer da scrivania."
+    },
+    "id": "pomotroid",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/Splode/pomotroid/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Pomotroid",
+    "release": {
+      "date": "2026-05-11",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_max": 16584248,
+          "size_min": 16584248
+        },
+        {
+          "platform": "linux",
+          "size_max": 95373816,
+          "size_min": 95373816
+        },
+        {
+          "platform": "windows",
+          "size_max": 5770979,
+          "size_min": 5770979
+        }
+      ],
+      "source": "https://github.com/Splode/pomotroid/releases/tag/v1.7.1",
+      "version": "v1.7.1"
+    },
+    "releases": "https://github.com/Splode/pomotroid/releases",
+    "repo": "https://github.com/Splode/pomotroid",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/Splode/pomotroid"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 5660,
+      "date": "2026-12-12",
+      "source": "https://github.com/Splode/pomotroid/stargazers"
+    },
+    "website": "https://github.com/Splode/pomotroid",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "homarr-labs",
+    "category": "infra",
+    "delivery": "repo",
+    "description": {
+      "en": "Build dashboards for home services with shortcuts and widgets.",
+      "it": "Compone dashboard per servizi domestici con collegamenti e widget."
+    },
+    "id": "homarr",
+    "level": "base",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/homarr-labs/homarr/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Homarr",
+    "release": {
+      "date": "2026-12-05",
+      "packages": [],
+      "source": "https://github.com/homarr-labs/homarr/releases/tag/v2.16.0",
+      "version": "v2.16.0"
+    },
+    "releases": "https://github.com/homarr-labs/homarr/releases",
+    "repo": "https://github.com/homarr-labs/homarr",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/homarr-labs/homarr"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 5545,
+      "date": "2026-12-12",
+      "source": "https://github.com/homarr-labs/homarr/stargazers"
+    },
+    "website": "https://github.com/homarr-labs/homarr",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "tagspaces",
+    "category": "sistema",
+    "delivery": "desktop",
+    "description": {
+      "en": "Organize local files with tags, folder browsing, and previews.",
+      "it": "Organizza file locali con tag, navigazione per cartelle e anteprime."
+    },
+    "id": "tagspaces",
+    "level": "base",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/tagspaces/tagspaces/blob/HEAD/LICENSE.txt",
+    "logo": "",
+    "media_source": null,
+    "name": "TagSpaces",
+    "release": {
+      "date": "2026-11-16",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_max": 163679428,
+          "size_min": 163679428
+        },
+        {
+          "platform": "linux",
+          "size_max": 167948806,
+          "size_min": 167948806
+        },
+        {
+          "platform": "windows",
+          "size_max": 152645760,
+          "size_min": 152645760
+        }
+      ],
+      "source": "https://github.com/tagspaces/tagspaces/releases/tag/v6.15.1",
+      "version": "v6.15.1"
+    },
+    "releases": "https://github.com/tagspaces/tagspaces/releases",
+    "repo": "https://github.com/tagspaces/tagspaces",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/tagspaces/tagspaces"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 5426,
+      "date": "2026-12-12",
+      "source": "https://github.com/tagspaces/tagspaces/stargazers"
+    },
+    "website": "https://github.com/tagspaces/tagspaces",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "JuliaPluto",
+    "category": "didattica",
+    "delivery": "repo",
+    "description": {
+      "en": "Run Julia notebooks whose cells respond to changes in their dependencies.",
+      "it": "Esegue notebook Julia in cui le celle reagiscono alle modifiche delle dipendenze."
+    },
+    "id": "pluto-jl",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/JuliaPluto/Pluto.jl/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Pluto",
+    "release": {
+      "date": "2026-10-27",
+      "packages": [],
+      "source": "https://github.com/JuliaPluto/Pluto.jl/releases/tag/v1.1.0",
+      "version": "v1.1.0"
+    },
+    "releases": "https://github.com/JuliaPluto/Pluto.jl/releases",
+    "repo": "https://github.com/JuliaPluto/Pluto.jl",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/JuliaPluto/Pluto.jl"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 5421,
+      "date": "2026-12-12",
+      "source": "https://github.com/JuliaPluto/Pluto.jl/stargazers"
+    },
+    "website": "https://github.com/JuliaPluto/Pluto.jl",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "Tribler",
+    "category": "rete",
+    "delivery": "desktop",
+    "description": {
+      "en": "Search and manage BitTorrent transfers from a desktop client.",
+      "it": "Cerca e gestisce trasferimenti BitTorrent da un client desktop."
+    },
+    "id": "tribler",
+    "level": "avanz",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/Tribler/tribler/blob/HEAD/LICENSE.txt",
+    "logo": "",
+    "media_source": null,
+    "name": "Tribler",
+    "release": {
+      "date": "2026-06-18",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_max": 42157323,
+          "size_min": 42157323
+        },
+        {
+          "platform": "linux",
+          "size_max": 29375204,
+          "size_min": 29375204
+        },
+        {
+          "platform": "windows",
+          "size_max": 25763992,
+          "size_min": 25763992
+        }
+      ],
+      "source": "https://github.com/Tribler/tribler/releases/tag/v8.4.3",
+      "version": "v8.4.3"
+    },
+    "releases": "https://github.com/Tribler/tribler/releases",
+    "repo": "https://github.com/Tribler/tribler",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/Tribler/tribler"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 5372,
+      "date": "2026-12-12",
+      "source": "https://github.com/Tribler/tribler/stargazers"
+    },
+    "website": "https://github.com/Tribler/tribler",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "ClearURLs",
+    "category": "rete",
+    "delivery": "repo",
+    "description": {
+      "en": "Remove tracking parameters from addresses in the browser.",
+      "it": "Elimina parametri di tracciamento dagli indirizzi nel browser."
+    },
+    "id": "addon",
+    "level": "base",
+    "license": "LGPL-3.0",
+    "license_url": "https://github.com/ClearURLs/Addon/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "ClearURLs",
+    "release": {
+      "date": "2026-11-21",
+      "packages": [],
+      "source": "https://github.com/ClearURLs/Addon/releases/tag/1.28.0",
+      "version": "1.28.0"
+    },
+    "releases": "https://github.com/ClearURLs/Addon/releases",
+    "repo": "https://github.com/ClearURLs/Addon",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/ClearURLs/Addon"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 5173,
+      "date": "2026-12-12",
+      "source": "https://github.com/ClearURLs/Addon/stargazers"
+    },
+    "website": "https://github.com/ClearURLs/Addon",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "zidoro",
+    "category": "ufficio",
+    "delivery": "desktop",
+    "description": {
+      "en": "Use work and break intervals with a timer and task list.",
+      "it": "Usa intervalli di lavoro e pause con un timer e una lista di attività."
+    },
+    "id": "pomatez",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/zidoro/pomatez/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Pomatez",
+    "release": {
+      "date": "2026-05-19",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_max": 101349383,
+          "size_min": 101349383
+        },
+        {
+          "platform": "linux",
+          "size_max": 110859505,
+          "size_min": 110859505
+        },
+        {
+          "platform": "windows",
+          "size_max": 78298920,
+          "size_min": 78298920
+        }
+      ],
+      "source": "https://github.com/zidoro/pomatez/releases/tag/v1.11.0",
+      "version": "v1.11.0"
+    },
+    "releases": "https://github.com/zidoro/pomatez/releases",
+    "repo": "https://github.com/zidoro/pomatez",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/zidoro/pomatez"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 4935,
+      "date": "2026-12-12",
+      "source": "https://github.com/zidoro/pomatez/stargazers"
+    },
+    "website": "https://github.com/zidoro/pomatez",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "M66B",
+    "category": "comm",
+    "delivery": "repo",
+    "description": {
+      "en": "Manage IMAP mailboxes on Android with privacy settings.",
+      "it": "Gestisce caselle di posta IMAP su Android con impostazioni di riservatezza."
+    },
+    "id": "fairemail",
+    "level": "base",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/M66B/FairEmail/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "FairEmail",
+    "release": {
+      "date": "2026-12-12",
+      "packages": [],
+      "source": "https://github.com/M66B/FairEmail/releases/tag/1.2344",
+      "version": "1.2344"
+    },
+    "releases": "https://github.com/M66B/FairEmail/releases",
+    "repo": "https://github.com/M66B/FairEmail",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/M66B/FairEmail"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 4879,
+      "date": "2026-12-12",
+      "source": "https://github.com/M66B/FairEmail/stargazers"
+    },
+    "website": "https://github.com/M66B/FairEmail",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "sayanarijit",
+    "category": "sistema",
+    "delivery": "repo",
+    "description": {
+      "en": "Manage files in the terminal with a configurable interface and shortcuts.",
+      "it": "Gestisce file nel terminale con un'interfaccia configurabile e scorciatoie."
+    },
+    "id": "xplr",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/sayanarijit/xplr/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "xplr",
+    "release": {
+      "date": "2026-10-25",
+      "packages": [],
+      "source": "https://github.com/sayanarijit/xplr/releases/tag/v1.2.2",
+      "version": "v1.2.2"
+    },
+    "releases": "https://github.com/sayanarijit/xplr/releases",
+    "repo": "https://github.com/sayanarijit/xplr",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/sayanarijit/xplr"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 4860,
+      "date": "2026-12-12",
+      "source": "https://github.com/sayanarijit/xplr/stargazers"
+    },
+    "website": "https://github.com/sayanarijit/xplr",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "huynhsontung",
+    "category": "video",
+    "delivery": "repo",
+    "description": {
+      "en": "Play local video on Windows through a desktop interface.",
+      "it": "Riproduce video locali su Windows da un'interfaccia desktop."
+    },
+    "id": "screenbox",
+    "level": "base",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/huynhsontung/Screenbox/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Screenbox",
+    "release": {
+      "date": "2026-12-04",
+      "packages": [],
+      "source": "https://github.com/huynhsontung/Screenbox/releases/tag/v0.25.1",
+      "version": "v0.25.1"
+    },
+    "releases": "https://github.com/huynhsontung/Screenbox/releases",
+    "repo": "https://github.com/huynhsontung/Screenbox",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/huynhsontung/Screenbox"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 4821,
+      "date": "2026-12-12",
+      "source": "https://github.com/huynhsontung/Screenbox/stargazers"
+    },
+    "website": "https://github.com/huynhsontung/Screenbox",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "meetfranz",
+    "category": "comm",
+    "delivery": "repo",
+    "description": {
+      "en": "Bring messaging services together in a desktop window.",
+      "it": "Raggruppa servizi di messaggistica in una finestra desktop."
+    },
+    "id": "franz",
+    "level": "base",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/meetfranz/franz/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Franz",
+    "release": {
+      "date": "2025-04-09",
+      "packages": [],
+      "source": "https://github.com/meetfranz/franz/releases/tag/v5.11.0",
+      "version": "v5.11.0"
+    },
+    "releases": "https://github.com/meetfranz/franz/releases",
+    "repo": "https://github.com/meetfranz/franz",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/meetfranz/franz"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 4732,
+      "date": "2026-12-12",
+      "source": "https://github.com/meetfranz/franz/stargazers"
+    },
+    "website": "https://github.com/meetfranz/franz",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "muety",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Collect coding-time measurements and chart how they change.",
+      "it": "Raccoglie misure del tempo trascorso a programmare e ne mostra l'andamento."
+    },
+    "id": "wakapi",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/muety/wakapi/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Wakapi",
+    "release": {
+      "date": "2026-12-06",
+      "packages": [],
+      "source": "https://github.com/muety/wakapi/releases/tag/2.19.0",
+      "version": "2.19.0"
+    },
+    "releases": "https://github.com/muety/wakapi/releases",
+    "repo": "https://github.com/muety/wakapi",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/muety/wakapi"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 4489,
+      "date": "2026-12-12",
+      "source": "https://github.com/muety/wakapi/stargazers"
+    },
+    "website": "https://github.com/muety/wakapi",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "PurpleI2P",
+    "category": "rete",
+    "delivery": "repo",
+    "description": {
+      "en": "Route supported applications through the I2P network.",
+      "it": "Instrada il traffico di applicazioni compatibili attraverso la rete I2P."
+    },
+    "id": "i2pd",
+    "level": "avanz",
+    "license": "BSD-3-Clause",
+    "license_url": "https://github.com/PurpleI2P/i2pd/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "i2pd",
+    "release": {
+      "date": "2026-10-20",
+      "packages": [],
+      "source": "https://github.com/PurpleI2P/i2pd/releases/tag/3.0.0",
+      "version": "3.0.0"
+    },
+    "releases": "https://github.com/PurpleI2P/i2pd/releases",
+    "repo": "https://github.com/PurpleI2P/i2pd",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/PurpleI2P/i2pd"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 4303,
+      "date": "2026-12-12",
+      "source": "https://github.com/PurpleI2P/i2pd/stargazers"
+    },
+    "website": "https://github.com/PurpleI2P/i2pd",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "nuttyartist",
+    "category": "note",
+    "delivery": "repo",
+    "description": {
+      "en": "Write notes in a desktop editor and find them in a local collection.",
+      "it": "Scrive appunti in un editor desktop e li ritrova in una raccolta locale."
+    },
+    "id": "notes",
+    "level": "base",
+    "license": "MPL-2.0",
+    "license_url": "https://github.com/nuttyartist/notes/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Notes",
+    "release": {
+      "date": "2024-10-01",
+      "packages": [],
+      "source": "https://github.com/nuttyartist/notes/releases/tag/v2.3.1",
+      "version": "v2.3.1"
+    },
+    "releases": "https://github.com/nuttyartist/notes/releases",
+    "repo": "https://github.com/nuttyartist/notes",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/nuttyartist/notes"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 4268,
+      "date": "2026-12-12",
+      "source": "https://github.com/nuttyartist/notes/stargazers"
+    },
+    "website": "https://github.com/nuttyartist/notes",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "redlib-org",
+    "category": "rete",
+    "delivery": "repo",
+    "description": {
+      "en": "Read public Reddit discussions through an interface you host yourself.",
+      "it": "Mostra discussioni pubbliche di Reddit attraverso un'interfaccia ospitata in proprio."
+    },
+    "id": "redlib",
+    "level": "avanz",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/redlib-org/redlib/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Redlib",
+    "release": {
+      "date": "2026-10-22",
+      "packages": [],
+      "source": "https://github.com/redlib-org/redlib/releases/tag/v0.40.0",
+      "version": "v0.40.0"
+    },
+    "releases": "https://github.com/redlib-org/redlib/releases",
+    "repo": "https://github.com/redlib-org/redlib",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/redlib-org/redlib"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 4081,
+      "date": "2026-12-12",
+      "source": "https://github.com/redlib-org/redlib/stargazers"
+    },
+    "website": "https://github.com/redlib-org/redlib",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "ivoronin",
+    "category": "ufficio",
+    "delivery": "repo",
+    "description": {
+      "en": "Keep a work-and-break timer in the Mac menu bar.",
+      "it": "Tiene un timer per lavoro e pause nella barra dei menu del Mac."
+    },
+    "id": "tomatobar",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/ivoronin/TomatoBar/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "TomatoBar",
+    "release": {
+      "date": "2026-02-19",
+      "packages": [],
+      "source": "https://github.com/ivoronin/TomatoBar/releases/tag/v3.6.1",
+      "version": "v3.6.1"
+    },
+    "releases": "https://github.com/ivoronin/TomatoBar/releases",
+    "repo": "https://github.com/ivoronin/TomatoBar",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/ivoronin/TomatoBar"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 3621,
+      "date": "2026-12-12",
+      "source": "https://github.com/ivoronin/TomatoBar/stargazers"
+    },
+    "website": "https://github.com/ivoronin/TomatoBar",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "mortbopet",
+    "category": "didattica",
+    "delivery": "desktop",
+    "description": {
+      "en": "Explore RISC-V instruction execution with a graphical simulator.",
+      "it": "Esplora l'esecuzione di istruzioni RISC-V con un simulatore grafico."
+    },
+    "id": "ripes",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/mortbopet/Ripes/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Ripes",
+    "release": {
+      "date": "2026-10-28",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_max": 69210520,
+          "size_min": 69210520
+        },
+        {
+          "platform": "linux",
+          "size_max": 34396664,
+          "size_min": 34396664
+        },
+        {
+          "platform": "windows",
+          "size_max": 25525029,
+          "size_min": 25525029
+        }
+      ],
+      "source": "https://github.com/mortbopet/Ripes/releases/tag/v2.3.1",
+      "version": "v2.3.1"
+    },
+    "releases": "https://github.com/mortbopet/Ripes/releases",
+    "repo": "https://github.com/mortbopet/Ripes",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/mortbopet/Ripes"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 3541,
+      "date": "2026-12-12",
+      "source": "https://github.com/mortbopet/Ripes/stargazers"
+    },
+    "website": "https://github.com/mortbopet/Ripes",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "frappe",
+    "category": "didattica",
+    "delivery": "repo",
+    "description": {
+      "en": "Publish courses with lessons, assessments, and learner management.",
+      "it": "Pubblica corsi con lezioni, valutazioni e gestione degli studenti."
+    },
+    "id": "lms",
+    "level": "base",
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/frappe/lms/blob/HEAD/license.txt",
+    "logo": "",
+    "media_source": null,
+    "name": "Frappe Learning",
+    "release": {
+      "date": "2026-12-09",
+      "packages": [],
+      "source": "https://github.com/frappe/lms/releases/tag/v16.7.0",
+      "version": "v16.7.0"
+    },
+    "releases": "https://github.com/frappe/lms/releases",
+    "repo": "https://github.com/frappe/lms",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/frappe/lms"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 3485,
+      "date": "2026-12-12",
+      "source": "https://github.com/frappe/lms/stargazers"
+    },
+    "website": "https://github.com/frappe/lms",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "artempyanykh",
+    "category": "note",
+    "delivery": "repo",
+    "description": {
+      "en": "Add Markdown link completion and navigation to compatible editors.",
+      "it": "Aggiunge completamento e navigazione dei collegamenti Markdown agli editor compatibili."
+    },
+    "id": "marksman",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/artempyanykh/marksman/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Marksman",
+    "release": {
+      "date": "2026-02-08",
+      "packages": [],
+      "source": "https://github.com/artempyanykh/marksman/releases/tag/2026-02-08",
+      "version": "2026-02-08"
+    },
+    "releases": "https://github.com/artempyanykh/marksman/releases",
+    "repo": "https://github.com/artempyanykh/marksman",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/artempyanykh/marksman"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 3424,
+      "date": "2026-12-12",
+      "source": "https://github.com/artempyanykh/marksman/stargazers"
+    },
+    "website": "https://github.com/artempyanykh/marksman",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "git-town",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Automate recurring Git branch operations during development.",
+      "it": "Automatizza operazioni ricorrenti sui rami Git durante lo sviluppo."
+    },
+    "id": "git-town",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/git-town/git-town/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "Git Town",
+    "release": {
+      "date": "2026-11-17",
+      "packages": [],
+      "source": "https://github.com/git-town/git-town/releases/tag/v24.2.0",
+      "version": "v24.2.0"
+    },
+    "releases": "https://github.com/git-town/git-town/releases",
+    "repo": "https://github.com/git-town/git-town",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/git-town/git-town"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 3412,
+      "date": "2026-12-12",
+      "source": "https://github.com/git-town/git-town/stargazers"
+    },
+    "website": "https://github.com/git-town/git-town",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "dullage",
+    "category": "note",
+    "delivery": "repo",
+    "description": {
+      "en": "Edit Markdown notes on the web and keep them in plain files.",
+      "it": "Modifica note Markdown via web conservandole in file semplici."
+    },
+    "id": "flatnotes",
+    "level": "base",
+    "license": "MIT",
+    "license_url": "https://github.com/dullage/flatnotes/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "flatnotes",
+    "release": {
+      "date": "2026-08-29",
+      "packages": [],
+      "source": "https://github.com/dullage/flatnotes/releases/tag/v5.5.5",
+      "version": "v5.5.5"
+    },
+    "releases": "https://github.com/dullage/flatnotes/releases",
+    "repo": "https://github.com/dullage/flatnotes",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/dullage/flatnotes"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 3295,
+      "date": "2026-12-12",
+      "source": "https://github.com/dullage/flatnotes/stargazers"
+    },
+    "website": "https://github.com/dullage/flatnotes",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "joshmedeski",
+    "category": "sviluppo",
+    "delivery": "repo",
+    "description": {
+      "en": "Open and find tmux sessions associated with directories and projects.",
+      "it": "Apre e ritrova sessioni tmux associate a directory e progetti."
+    },
+    "id": "sesh",
+    "level": "avanz",
+    "license": "MIT",
+    "license_url": "https://github.com/joshmedeski/sesh/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "sesh",
+    "release": {
+      "date": "2026-12-12",
+      "packages": [],
+      "source": "https://github.com/joshmedeski/sesh/releases/tag/v2.37.0",
+      "version": "v2.37.0"
+    },
+    "releases": "https://github.com/joshmedeski/sesh/releases",
+    "repo": "https://github.com/joshmedeski/sesh",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/joshmedeski/sesh"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 2952,
+      "date": "2026-12-12",
+      "source": "https://github.com/joshmedeski/sesh/stargazers"
+    },
+    "website": "https://github.com/joshmedeski/sesh",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
+  },
+  {
+    "agent": [],
+    "alternatives": [],
+    "author": "zk-org",
+    "category": "note",
+    "delivery": "repo",
+    "description": {
+      "en": "Index linked Markdown notes and access them from an editor or terminal.",
+      "it": "Indicizza note Markdown interconnesse e le rende accessibili da editor e terminale."
+    },
+    "id": "zk",
+    "level": "avanz",
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/zk-org/zk/blob/HEAD/LICENSE",
+    "logo": "",
+    "media_source": null,
+    "name": "zk",
+    "release": {
+      "date": "2026-10-15",
+      "packages": [],
+      "source": "https://github.com/zk-org/zk/releases/tag/v0.15.7",
+      "version": "v0.15.7"
+    },
+    "releases": "https://github.com/zk-org/zk/releases",
+    "repo": "https://github.com/zk-org/zk",
+    "review": {
+      "date": "2026-12-12",
+      "method": "fonti_ufficiali",
+      "source": "https://github.com/zk-org/zk"
+    },
+    "screenshots": [],
+    "stars": {
+      "count": 2940,
+      "date": "2026-12-12",
+      "source": "https://github.com/zk-org/zk/stargazers"
+    },
+    "website": "https://github.com/zk-org/zk",
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    }
   }
 ]

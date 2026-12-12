@@ -1,0 +1,4577 @@
+{
+ "giorno": "2026-12-12",
+ "schede": [
+  {
+   "author": "hoppscotch",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Build API requests, save collections, and inspect responses.",
+    "it": "Compone richieste API, salva raccolte e ispeziona le risposte."
+   },
+   "fonte": "topic developer-tools",
+   "id": "hoppscotch",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/hoppscotch/hoppscotch/blob/HEAD/LICENSE",
+   "name": "Hoppscotch",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-30",
+    "packages": [],
+    "source": "https://github.com/hoppscotch/hoppscotch/releases/tag/2026.11.1",
+    "version": "2026.11.1"
+   },
+   "releases": "https://github.com/hoppscotch/hoppscotch/releases",
+   "repo": "https://github.com/hoppscotch/hoppscotch",
+   "stars": 81105
+  },
+  {
+   "author": "caddyserver",
+   "category": "infra",
+   "delivery": "repo",
+   "description": {
+    "en": "Serve sites and proxy HTTP requests with automatic TLS certificate management.",
+    "it": "Serve siti e inoltra richieste HTTP con gestione automatica dei certificati TLS."
+   },
+   "fonte": "topic privacy",
+   "id": "caddy",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/caddyserver/caddy/blob/HEAD/LICENSE",
+   "name": "Caddy",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-05",
+    "packages": [],
+    "source": "https://github.com/caddyserver/caddy/releases/tag/v2.11.9",
+    "version": "v2.11.9"
+   },
+   "releases": "https://github.com/caddyserver/caddy/releases",
+   "repo": "https://github.com/caddyserver/caddy",
+   "stars": 80138
+  },
+  {
+   "author": "go-gitea",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Host Git repositories, issues, and code reviews on your own server.",
+    "it": "Ospita repository Git, segnalazioni e revisioni del codice su un server proprio."
+   },
+   "fonte": "topic self-hosted",
+   "id": "gitea",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/go-gitea/gitea/blob/HEAD/LICENSE",
+   "name": "Gitea",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-15",
+    "packages": [],
+    "source": "https://github.com/go-gitea/gitea/releases/tag/v28.4.0",
+    "version": "v28.4.0"
+   },
+   "releases": "https://github.com/go-gitea/gitea/releases",
+   "repo": "https://github.com/go-gitea/gitea",
+   "stars": 59604
+  },
+  {
+   "author": "appwrite",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Manage accounts, data, and server functions for web and mobile apps.",
+    "it": "Gestisce account, dati e funzioni server per applicazioni web e mobili."
+   },
+   "fonte": "topic self-hosted",
+   "id": "appwrite",
+   "level": "avanz",
+   "license": "BSD-3-Clause",
+   "license_url": "https://github.com/appwrite/appwrite/blob/HEAD/LICENSE",
+   "name": "Appwrite",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-08",
+    "packages": [],
+    "source": "https://github.com/appwrite/appwrite/releases/tag/2.8.0",
+    "version": "2.8.0"
+   },
+   "releases": "https://github.com/appwrite/appwrite/releases",
+   "repo": "https://github.com/appwrite/appwrite",
+   "stars": 58882
+  },
+  {
+   "author": "ClickHouse",
+   "category": "dati",
+   "delivery": "repo",
+   "description": {
+    "en": "Column-oriented database for querying large event collections with SQL.",
+    "it": "Database a colonne per interrogare grandi volumi di eventi con SQL."
+   },
+   "fonte": "topic self-hosted",
+   "id": "clickhouse",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/ClickHouse/ClickHouse/blob/HEAD/LICENSE",
+   "name": "ClickHouse",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-12",
+    "packages": [],
+    "source": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.54.4-stable",
+    "version": "v26.9.54.4-stable"
+   },
+   "releases": "https://github.com/ClickHouse/ClickHouse/releases",
+   "repo": "https://github.com/ClickHouse/ClickHouse",
+   "stars": 51527
+  },
+  {
+   "author": "gogs",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Lightweight Git server with a web interface for teams and projects.",
+    "it": "Server Git leggero con interfaccia web per gruppi e progetti."
+   },
+   "fonte": "topic self-hosted",
+   "id": "gogs",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/gogs/gogs/blob/HEAD/LICENSE",
+   "name": "Gogs",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-12",
+    "packages": [],
+    "source": "https://github.com/gogs/gogs/releases/tag/v0.14.4",
+    "version": "v0.14.4"
+   },
+   "releases": "https://github.com/gogs/gogs/releases",
+   "repo": "https://github.com/gogs/gogs",
+   "stars": 48044
+  },
+  {
+   "author": "CorentinTh",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Use data converters and technical calculators together in a browser.",
+    "it": "Riunisce convertitori di dati e calcolatori tecnici utilizzabili nel browser."
+   },
+   "fonte": "topic productivity",
+   "id": "it-tools",
+   "level": "base",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/CorentinTh/it-tools/blob/HEAD/LICENSE",
+   "name": "IT Tools",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2024-10-22",
+    "packages": [],
+    "source": "https://github.com/CorentinTh/it-tools/releases/tag/v2024.10.22-7ca5933",
+    "version": "v2024.10.22-7ca5933"
+   },
+   "releases": "https://github.com/CorentinTh/it-tools/releases",
+   "repo": "https://github.com/CorentinTh/it-tools",
+   "stars": 41490
+  },
+  {
+   "author": "appsmithorg",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Build admin panels with visual components, queries, and JavaScript logic.",
+    "it": "Costruisce pannelli amministrativi con componenti visuali, query e logica JavaScript."
+   },
+   "fonte": "topic self-hosted",
+   "id": "appsmith",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/appsmithorg/appsmith/blob/HEAD/LICENSE",
+   "name": "Appsmith",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-11",
+    "packages": [],
+    "source": "https://github.com/appsmithorg/appsmith/releases/tag/v2.8.1",
+    "version": "v2.8.1"
+   },
+   "releases": "https://github.com/appsmithorg/appsmith/releases",
+   "repo": "https://github.com/appsmithorg/appsmith",
+   "stars": 41375
+  },
+  {
+   "author": "koalaman",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Flag errors and fragile constructs in shell scripts.",
+    "it": "Segnala errori e costrutti fragili negli script di shell."
+   },
+   "fonte": "topic developer-tools",
+   "id": "shellcheck",
+   "level": "avanz",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/koalaman/shellcheck/blob/HEAD/LICENSE",
+   "name": "ShellCheck",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-03",
+    "packages": [],
+    "source": "https://github.com/koalaman/shellcheck/releases/tag/v0.12.0",
+    "version": "v0.12.0"
+   },
+   "releases": "https://github.com/koalaman/shellcheck/releases",
+   "repo": "https://github.com/koalaman/shellcheck",
+   "stars": 40454
+  },
+  {
+   "author": "httpie",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Send readable HTTP requests from the terminal and format responses.",
+    "it": "Invia richieste HTTP leggibili dal terminale e formatta le risposte."
+   },
+   "fonte": "topic developer-tools",
+   "id": "cli",
+   "level": "avanz",
+   "license": "BSD-3-Clause",
+   "license_url": "https://github.com/httpie/cli/blob/HEAD/LICENSE",
+   "name": "HTTPie CLI",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2024-11-01",
+    "packages": [],
+    "source": "https://github.com/httpie/cli/releases/tag/3.2.4",
+    "version": "3.2.4"
+   },
+   "releases": "https://github.com/httpie/cli/releases",
+   "repo": "https://github.com/httpie/cli",
+   "stars": 38760
+  },
+  {
+   "author": "glanceapp",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Collect feeds, updates, and bookmarks in a personal dashboard.",
+    "it": "Raccoglie feed, aggiornamenti e segnalibri in una pagina personale."
+   },
+   "fonte": "topic self-hosted",
+   "id": "glance",
+   "level": "base",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/glanceapp/glance/blob/HEAD/LICENSE",
+   "name": "Glance",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-07",
+    "packages": [],
+    "source": "https://github.com/glanceapp/glance/releases/tag/v0.8.8",
+    "version": "v0.8.8"
+   },
+   "releases": "https://github.com/glanceapp/glance/releases",
+   "repo": "https://github.com/glanceapp/glance",
+   "stars": 38608
+  },
+  {
+   "author": "IceWhaleTech",
+   "category": "infra",
+   "delivery": "repo",
+   "description": {
+    "en": "Manage applications and files on a home server through a web dashboard.",
+    "it": "Gestisce applicazioni e file su un server domestico da un pannello web."
+   },
+   "fonte": "topic self-hosted",
+   "id": "casaos",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/IceWhaleTech/CasaOS/blob/HEAD/LICENSE",
+   "name": "CasaOS",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2024-12-19",
+    "packages": [],
+    "source": "https://github.com/IceWhaleTech/CasaOS/releases/tag/v0.4.15",
+    "version": "v0.4.15"
+   },
+   "releases": "https://github.com/IceWhaleTech/CasaOS/releases",
+   "repo": "https://github.com/IceWhaleTech/CasaOS",
+   "stars": 37853
+  },
+  {
+   "author": "dgtlmoon",
+   "category": "rete",
+   "delivery": "repo",
+   "description": {
+    "en": "Watch web pages and get notified when selected content changes.",
+    "it": "Tiene d'occhio le pagine web e avvisa quando cambia il contenuto scelto."
+   },
+   "fonte": "topic self-hosted",
+   "id": "changedetection-io",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/dgtlmoon/changedetection.io/blob/HEAD/LICENSE",
+   "name": "changedetection.io",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-11",
+    "packages": [],
+    "source": "https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.3",
+    "version": "0.71.3"
+   },
+   "releases": "https://github.com/dgtlmoon/changedetection.io/releases",
+   "repo": "https://github.com/dgtlmoon/changedetection.io",
+   "stars": 36361
+  },
+  {
+   "author": "gethomepage",
+   "category": "infra",
+   "delivery": "repo",
+   "description": {
+    "en": "Build a start page with links and status for home services.",
+    "it": "Costruisce una pagina di avvio con collegamenti e stato dei servizi domestici."
+   },
+   "fonte": "topic self-hosted",
+   "id": "homepage",
+   "level": "avanz",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/gethomepage/homepage/blob/HEAD/LICENSE",
+   "name": "Homepage",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-11",
+    "packages": [],
+    "source": "https://github.com/gethomepage/homepage/releases/tag/v2.10.0",
+    "version": "v2.10.0"
+   },
+   "releases": "https://github.com/gethomepage/homepage/releases",
+   "repo": "https://github.com/gethomepage/homepage",
+   "stars": 34053
+  },
+  {
+   "author": "qier222",
+   "category": "video",
+   "delivery": "desktop",
+   "description": {
+    "en": "Play and organize NetEase music from a graphical client.",
+    "it": "Riproduce e organizza musica di NetEase da un client con interfaccia grafica."
+   },
+   "fonte": "topic self-hosted",
+   "id": "yesplaymusic",
+   "level": "base",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/qier222/YesPlayMusic/blob/HEAD/LICENSE",
+   "name": "YesPlayMusic",
+   "proposta": {
+    "sistemi": {
+     "linux/x64": {
+      "asset": "YesPlayMusic-3.1.1-linux-x64.tar.gz",
+      "bytes": 14644315,
+      "passes": true,
+      "release_date": "2026-12-01",
+      "sha256": "c22b46e276f0a776e8bd0f64da13500cbe3676cbc8ba965527b2ca66a554ddd5",
+      "suffix": ".tar.gz",
+      "tag": "v3.1.1",
+      "url": "https://github.com/qier222/YesPlayMusic/releases/download/v3.1.1/YesPlayMusic-3.1.1-linux-x64.tar.gz",
+      "why": ""
+     },
+     "macos/arm64": {
+      "asset": "YesPlayMusic-3.1.1-macos.dmg",
+      "bytes": 23935706,
+      "passes": true,
+      "release_date": "2026-12-01",
+      "sha256": "073b67d35dea5fff8b7a9d4cfd812a250f6f3c5a268ad382139dced9e87290bb",
+      "suffix": ".dmg",
+      "tag": "v3.1.1",
+      "url": "https://github.com/qier222/YesPlayMusic/releases/download/v3.1.1/YesPlayMusic-3.1.1-macos.dmg",
+      "why": ""
+     },
+     "windows/x64": {
+      "asset": "YesPlayMusic-3.1.1-windows-x64-setup.exe",
+      "bytes": 21404277,
+      "passes": true,
+      "release_date": "2026-12-01",
+      "sha256": "d143eed3c446f08b6effa8755195e426be7bf1626652641ec4e6fbae8b3db1a6",
+      "suffix": ".exe",
+      "tag": "v3.1.1",
+      "url": "https://github.com/qier222/YesPlayMusic/releases/download/v3.1.1/YesPlayMusic-3.1.1-windows-x64-setup.exe",
+      "why": ""
+     }
+    },
+    "installa": [
+     "windows/x64"
+    ],
+    "mac_da_leggere": true,
+    "non_passa": {
+     "linux/x64": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+     "macos/arm64": "pacchetto Mac non ancora letto"
+    }
+   },
+   "release": {
+    "date": "2026-12-01",
+    "packages": [
+     {
+      "platform": "macos",
+      "size_max": 23935706,
+      "size_min": 23935706
+     },
+     {
+      "platform": "linux",
+      "size_max": 14644315,
+      "size_min": 14644315
+     },
+     {
+      "platform": "windows",
+      "size_max": 21404277,
+      "size_min": 21404277
+     }
+    ],
+    "source": "https://github.com/qier222/YesPlayMusic/releases/tag/v3.1.1",
+    "version": "v3.1.1"
+   },
+   "releases": "https://github.com/qier222/YesPlayMusic/releases",
+   "repo": "https://github.com/qier222/YesPlayMusic",
+   "stars": 34027
+  },
+  {
+   "author": "dokku",
+   "category": "infra",
+   "delivery": "repo",
+   "description": {
+    "en": "Deploy applications from Git to a server you run with containers.",
+    "it": "Distribuisce applicazioni da Git su un proprio server usando container."
+   },
+   "fonte": "topic self-hosted",
+   "id": "dokku",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/dokku/dokku/blob/HEAD/LICENSE",
+   "name": "Dokku",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-30",
+    "packages": [],
+    "source": "https://github.com/dokku/dokku/releases/tag/v0.38.34",
+    "version": "v0.38.34"
+   },
+   "releases": "https://github.com/dokku/dokku/releases",
+   "repo": "https://github.com/dokku/dokku",
+   "stars": 32270
+  },
+  {
+   "author": "GoogleChrome",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Audit web page performance and accessibility with repeatable reports.",
+    "it": "Analizza prestazioni e accessibilità delle pagine web con rapporti ripetibili."
+   },
+   "fonte": "topic developer-tools",
+   "id": "lighthouse",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/GoogleChrome/lighthouse/blob/HEAD/LICENSE",
+   "name": "Lighthouse",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-09",
+    "packages": [],
+    "source": "https://github.com/GoogleChrome/lighthouse/releases/tag/v13.8.0",
+    "version": "v13.8.0"
+   },
+   "releases": "https://github.com/GoogleChrome/lighthouse/releases",
+   "repo": "https://github.com/GoogleChrome/lighthouse",
+   "stars": 31363
+  },
+  {
+   "author": "plausible",
+   "category": "marketing",
+   "delivery": "repo",
+   "description": {
+    "en": "Measure website traffic and conversions with aggregate statistics.",
+    "it": "Misura traffico e conversioni di un sito con statistiche aggregate."
+   },
+   "fonte": "topic self-hosted",
+   "id": "analytics",
+   "level": "avanz",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/plausible/analytics/blob/HEAD/LICENSE.md",
+   "name": "Plausible Analytics",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-23",
+    "packages": [],
+    "source": "https://github.com/plausible/analytics/releases/tag/v3.2.2",
+    "version": "v3.2.2"
+   },
+   "releases": "https://github.com/plausible/analytics/releases",
+   "repo": "https://github.com/plausible/analytics",
+   "stars": 30087
+  },
+  {
+   "author": "ossrs",
+   "category": "video",
+   "delivery": "repo",
+   "description": {
+    "en": "Receive and distribute live video across streaming protocols.",
+    "it": "Riceve e distribuisce dirette video fra protocolli di streaming diversi."
+   },
+   "fonte": "topic multimedia",
+   "id": "srs",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/ossrs/srs/blob/HEAD/LICENSE",
+   "name": "SRS",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-05",
+    "packages": [],
+    "source": "https://github.com/ossrs/srs/releases/tag/v6.0-r4",
+    "version": "v6.0-r4"
+   },
+   "releases": "https://github.com/ossrs/srs/releases",
+   "repo": "https://github.com/ossrs/srs",
+   "stars": 29504
+  },
+  {
+   "author": "ArchiveBox",
+   "category": "backup",
+   "delivery": "repo",
+   "description": {
+    "en": "Save copies of web pages and collect them in a browsable archive.",
+    "it": "Salva copie di pagine web e le raccoglie in un archivio consultabile."
+   },
+   "fonte": "topic self-hosted",
+   "id": "archivebox",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/LICENSE",
+   "name": "ArchiveBox",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-27",
+    "packages": [],
+    "source": "https://github.com/ArchiveBox/ArchiveBox/releases/tag/v0.9.77",
+    "version": "v0.9.77"
+   },
+   "releases": "https://github.com/ArchiveBox/ArchiveBox/releases",
+   "repo": "https://github.com/ArchiveBox/ArchiveBox",
+   "stars": 29203
+  },
+  {
+   "author": "mlflow",
+   "category": "dati",
+   "delivery": "repo",
+   "description": {
+    "en": "Record machine learning experiments and track their resulting models.",
+    "it": "Registra esperimenti di apprendimento automatico e tiene traccia dei modelli prodotti."
+   },
+   "fonte": "topic self-hosted",
+   "id": "mlflow",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/mlflow/mlflow/blob/HEAD/LICENSE.txt",
+   "name": "MLflow",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-09",
+    "packages": [],
+    "source": "https://github.com/mlflow/mlflow/releases/tag/v3.18.1",
+    "version": "v3.18.1"
+   },
+   "releases": "https://github.com/mlflow/mlflow/releases",
+   "repo": "https://github.com/mlflow/mlflow",
+   "stars": 29203
+  },
+  {
+   "author": "lissy93",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Collect service shortcuts and status indicators in a configurable start page.",
+    "it": "Raccoglie collegamenti e indicatori dei servizi in una pagina di avvio configurabile."
+   },
+   "fonte": "topic productivity",
+   "id": "dashy",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/lissy93/dashy/blob/HEAD/LICENSE",
+   "name": "Dashy",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-22",
+    "packages": [],
+    "source": "https://github.com/lissy93/dashy/releases/tag/4.10.0",
+    "version": "4.10.0"
+   },
+   "releases": "https://github.com/lissy93/dashy/releases",
+   "repo": "https://github.com/lissy93/dashy",
+   "stars": 27205
+  },
+  {
+   "author": "d2lang",
+   "category": "design",
+   "delivery": "repo",
+   "description": {
+    "en": "Generate diagrams from plain-text definitions.",
+    "it": "Genera diagrammi da file di descrizione testuale."
+   },
+   "fonte": "topic developer-tools",
+   "id": "d2",
+   "level": "avanz",
+   "license": "MPL-2.0",
+   "license_url": "https://github.com/d2lang/d2/blob/HEAD/LICENSE.txt",
+   "name": "D2",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-09",
+    "packages": [],
+    "source": "https://github.com/d2lang/d2/releases/tag/v0.11.0",
+    "version": "v0.11.0"
+   },
+   "releases": "https://github.com/d2lang/d2/releases",
+   "repo": "https://github.com/d2lang/d2",
+   "stars": 26125
+  },
+  {
+   "author": "responsively-org",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "View the same web page at several screen sizes side by side.",
+    "it": "Mostra la stessa pagina web in più dimensioni di schermo affiancate."
+   },
+   "fonte": "topic developer-tools",
+   "id": "responsively-app",
+   "level": "avanz",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/responsively-org/responsively-app/blob/HEAD/LICENSE",
+   "name": "Responsively App",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-06",
+    "packages": [],
+    "source": "https://github.com/responsively-org/responsively-app/releases/tag/v2.0.0",
+    "version": "v2.0.0"
+   },
+   "releases": "https://github.com/responsively-org/responsively-app/releases",
+   "repo": "https://github.com/responsively-org/responsively-app",
+   "stars": 25625
+  },
+  {
+   "author": "louislam",
+   "category": "infra",
+   "delivery": "repo",
+   "description": {
+    "en": "Edit and manage Docker Compose stacks through a web interface.",
+    "it": "Modifica e gestisce stack Docker Compose da un'interfaccia web."
+   },
+   "fonte": "topic self-hosted",
+   "id": "dockge",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/louislam/dockge/blob/HEAD/LICENSE",
+   "name": "Dockge",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2025-03-30",
+    "packages": [],
+    "source": "https://github.com/louislam/dockge/releases/tag/1.5.0",
+    "version": "1.5.0"
+   },
+   "releases": "https://github.com/louislam/dockge/releases",
+   "repo": "https://github.com/louislam/dockge",
+   "stars": 25013
+  },
+  {
+   "author": "marimo-team",
+   "category": "dati",
+   "delivery": "repo",
+   "description": {
+    "en": "Build Python notebooks that update results when their source cells change.",
+    "it": "Crea notebook Python che aggiornano i risultati quando cambiano le celle da cui dipendono."
+   },
+   "fonte": "topic developer-tools",
+   "id": "marimo",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/marimo-team/marimo/blob/HEAD/LICENSE",
+   "name": "marimo",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-03",
+    "packages": [],
+    "source": "https://github.com/marimo-team/marimo/releases/tag/0.26.1",
+    "version": "0.26.1"
+   },
+   "releases": "https://github.com/marimo-team/marimo/releases",
+   "repo": "https://github.com/marimo-team/marimo",
+   "stars": 24021
+  },
+  {
+   "author": "imputnet",
+   "category": "rete",
+   "delivery": "repo",
+   "description": {
+    "en": "Chromium-based browser with privacy-oriented settings.",
+    "it": "Browser basato su Chromium con impostazioni orientate alla riservatezza."
+   },
+   "fonte": "topic privacy",
+   "id": "helium",
+   "level": "base",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/imputnet/helium/blob/HEAD/LICENSE",
+   "name": "Helium",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-09",
+    "packages": [],
+    "source": "https://github.com/imputnet/helium/releases/tag/0.23.1",
+    "version": "0.23.1"
+   },
+   "releases": "https://github.com/imputnet/helium/releases",
+   "repo": "https://github.com/imputnet/helium",
+   "stars": 23704
+  },
+  {
+   "author": "chaitin",
+   "category": "sic",
+   "delivery": "repo",
+   "description": {
+    "en": "Filter HTTP requests before they reach protected web applications.",
+    "it": "Filtra richieste HTTP prima che raggiungano le applicazioni web protette."
+   },
+   "fonte": "topic self-hosted",
+   "id": "safeline",
+   "level": "avanz",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/chaitin/SafeLine/blob/HEAD/LICENSE.md",
+   "name": "SafeLine",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-23",
+    "packages": [],
+    "source": "https://github.com/chaitin/SafeLine/releases/tag/v9.4.7",
+    "version": "v9.4.7"
+   },
+   "releases": "https://github.com/chaitin/SafeLine/releases",
+   "repo": "https://github.com/chaitin/SafeLine",
+   "stars": 23597
+  },
+  {
+   "author": "m1k1o",
+   "category": "comm",
+   "delivery": "repo",
+   "description": {
+    "en": "Share a remote browser session with multiple participants.",
+    "it": "Condivide una sessione di browser remoto fra più partecipanti."
+   },
+   "fonte": "topic self-hosted",
+   "id": "neko",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/m1k1o/neko/blob/HEAD/LICENSE",
+   "name": "Neko",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-15",
+    "packages": [],
+    "source": "https://github.com/m1k1o/neko/releases/tag/v3.2.0",
+    "version": "v3.2.0"
+   },
+   "releases": "https://github.com/m1k1o/neko/releases",
+   "repo": "https://github.com/m1k1o/neko",
+   "stars": 22802
+  },
+  {
+   "author": "ImranR98",
+   "category": "sistema",
+   "delivery": "repo",
+   "description": {
+    "en": "Update Android apps by following their release pages directly.",
+    "it": "Aggiorna applicazioni Android seguendo direttamente le loro pagine di rilascio."
+   },
+   "fonte": "topic privacy",
+   "id": "obtainium",
+   "level": "avanz",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/ImranR98/Obtainium/blob/HEAD/LICENSE.txt",
+   "name": "Obtainium",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-23",
+    "packages": [],
+    "source": "https://github.com/ImranR98/Obtainium/releases/tag/v1.7.5",
+    "version": "v1.7.5"
+   },
+   "releases": "https://github.com/ImranR98/Obtainium/releases",
+   "repo": "https://github.com/ImranR98/Obtainium",
+   "stars": 22563
+  },
+  {
+   "author": "jarun",
+   "category": "sistema",
+   "delivery": "repo",
+   "description": {
+    "en": "Navigate folders in a terminal and extend commands with plugins.",
+    "it": "Naviga cartelle dal terminale e amplia i comandi con plugin."
+   },
+   "fonte": "topic productivity",
+   "id": "nnn",
+   "level": "avanz",
+   "license": "BSD-2-Clause",
+   "license_url": "https://github.com/jarun/nnn/blob/HEAD/LICENSE",
+   "name": "nnn",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-08-15",
+    "packages": [],
+    "source": "https://github.com/jarun/nnn/releases/tag/v5.3",
+    "version": "v5.3"
+   },
+   "releases": "https://github.com/jarun/nnn/releases",
+   "repo": "https://github.com/jarun/nnn",
+   "stars": 22177
+  },
+  {
+   "author": "liriliri",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Add a console and inspection tools to a page opened in a mobile browser.",
+    "it": "Aggiunge console e strumenti di ispezione a una pagina aperta da browser mobile."
+   },
+   "fonte": "topic developer-tools",
+   "id": "eruda",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/liriliri/eruda/blob/HEAD/LICENSE",
+   "name": "Eruda",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2025-06-15",
+    "packages": [],
+    "source": "https://github.com/liriliri/eruda/releases/tag/v3.4.3",
+    "version": "v3.4.3"
+   },
+   "releases": "https://github.com/liriliri/eruda/releases",
+   "repo": "https://github.com/liriliri/eruda",
+   "stars": 21273
+  },
+  {
+   "author": "linkwarden",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Organize shared bookmarks and keep copies of linked pages.",
+    "it": "Organizza i segnalibri condivisi e conserva copie delle pagine collegate."
+   },
+   "fonte": "topic self-hosted",
+   "id": "linkwarden",
+   "level": "base",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/linkwarden/linkwarden/blob/HEAD/LICENSE.md",
+   "name": "Linkwarden",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-10",
+    "packages": [],
+    "source": "https://github.com/linkwarden/linkwarden/releases/tag/v2.17.0",
+    "version": "v2.17.0"
+   },
+   "releases": "https://github.com/linkwarden/linkwarden/releases",
+   "repo": "https://github.com/linkwarden/linkwarden",
+   "stars": 20676
+  },
+  {
+   "author": "C4illin",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Convert documents, images, and other files uploaded to a server you run.",
+    "it": "Converte documenti, immagini e altri file caricati su un servizio proprio."
+   },
+   "fonte": "topic self-hosted",
+   "id": "convertx",
+   "level": "base",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/C4illin/ConvertX/blob/HEAD/LICENSE",
+   "name": "ConvertX",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-28",
+    "packages": [],
+    "source": "https://github.com/C4illin/ConvertX/releases/tag/v0.20.0",
+    "version": "v0.20.0"
+   },
+   "releases": "https://github.com/C4illin/ConvertX/releases",
+   "repo": "https://github.com/C4illin/ConvertX",
+   "stars": 19863
+  },
+  {
+   "author": "alyssaxuu",
+   "category": "video",
+   "delivery": "repo",
+   "description": {
+    "en": "Record your screen or browser tabs and annotate what happens.",
+    "it": "Registra schermo e schede del browser e annota quello che succede."
+   },
+   "fonte": "topic productivity",
+   "id": "screenity",
+   "level": "base",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/alyssaxuu/screenity/blob/HEAD/LICENSE",
+   "name": "Screenity",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-25",
+    "packages": [],
+    "source": "https://github.com/alyssaxuu/screenity/releases/tag/v4.8.2",
+    "version": "v4.8.2"
+   },
+   "releases": "https://github.com/alyssaxuu/screenity/releases",
+   "repo": "https://github.com/alyssaxuu/screenity",
+   "stars": 19056
+  },
+  {
+   "author": "Automattic",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Find grammar and typography issues in English writing.",
+    "it": "Individua problemi grammaticali e tipografici nei testi inglesi."
+   },
+   "fonte": "topic developer-tools",
+   "id": "harper",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/Automattic/harper/blob/HEAD/LICENSE",
+   "name": "Harper",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-08",
+    "packages": [],
+    "source": "https://github.com/Automattic/harper/releases/tag/v3.4.0",
+    "version": "v3.4.0"
+   },
+   "releases": "https://github.com/Automattic/harper/releases",
+   "repo": "https://github.com/Automattic/harper",
+   "stars": 18338
+  },
+  {
+   "author": "rmyndharis",
+   "category": "comm",
+   "delivery": "repo",
+   "description": {
+    "en": "Connect application workflows to WhatsApp messages through a self-hosted service.",
+    "it": "Collega flussi applicativi ai messaggi WhatsApp attraverso un servizio da ospitare."
+   },
+   "fonte": "topic self-hosted",
+   "id": "openwa",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/rmyndharis/OpenWA/blob/HEAD/LICENSE",
+   "name": "OpenWA",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-11",
+    "packages": [],
+    "source": "https://github.com/rmyndharis/OpenWA/releases/tag/v0.37.0",
+    "version": "v0.37.0"
+   },
+   "releases": "https://github.com/rmyndharis/OpenWA/releases",
+   "repo": "https://github.com/rmyndharis/OpenWA",
+   "stars": 17825
+  },
+  {
+   "author": "suitenumerique",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Co-edit documents and organize them in shared workspaces.",
+    "it": "Scrive documenti in collaborazione e li ordina in spazi condivisi."
+   },
+   "fonte": "topic self-hosted",
+   "id": "docs-2",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/suitenumerique/docs/blob/HEAD/LICENSE",
+   "name": "Docs",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-26",
+    "packages": [],
+    "source": "https://github.com/suitenumerique/docs/releases/tag/v6.1.1",
+    "version": "v6.1.1"
+   },
+   "releases": "https://github.com/suitenumerique/docs/releases",
+   "repo": "https://github.com/suitenumerique/docs",
+   "stars": 17029
+  },
+  {
+   "author": "alam00000",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Merge, split, and edit PDF pages in a browser.",
+    "it": "Unisce, divide e modifica pagine PDF dal browser."
+   },
+   "fonte": "topic self-hosted",
+   "id": "bentopdf",
+   "level": "base",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/alam00000/bentopdf/blob/HEAD/LICENSE",
+   "name": "BentoPDF",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-19",
+    "packages": [],
+    "source": "https://github.com/alam00000/bentopdf/releases/tag/v2.8.12",
+    "version": "v2.8.12"
+   },
+   "releases": "https://github.com/alam00000/bentopdf/releases",
+   "repo": "https://github.com/alam00000/bentopdf",
+   "stars": 16675
+  },
+  {
+   "author": "treeverse",
+   "category": "dati",
+   "delivery": "repo",
+   "description": {
+    "en": "Version data and models and make processing steps reproducible.",
+    "it": "Versiona dati e modelli e rende ripetibili i passaggi di elaborazione."
+   },
+   "fonte": "topic developer-tools",
+   "id": "dvc",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/treeverse/dvc/blob/HEAD/LICENSE",
+   "name": "DVC",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-03-31",
+    "packages": [],
+    "source": "https://github.com/treeverse/dvc/releases/tag/3.67.1",
+    "version": "3.67.1"
+   },
+   "releases": "https://github.com/treeverse/dvc/releases",
+   "repo": "https://github.com/treeverse/dvc",
+   "stars": 16040
+  },
+  {
+   "author": "plandex-ai",
+   "category": "agenti",
+   "delivery": "repo",
+   "description": {
+    "en": "Plan and review changes across multiple files from a terminal workflow.",
+    "it": "Prepara e rivede cambiamenti su più file da un flusso di lavoro nel terminale."
+   },
+   "fonte": "topic developer-tools",
+   "id": "plandex",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/plandex-ai/plandex/blob/HEAD/LICENSE",
+   "name": "Plandex",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2025-07-16",
+    "packages": [],
+    "source": "https://github.com/plandex-ai/plandex/releases/tag/cli%2Fv2.2.1",
+    "version": "cli/v2.2.1"
+   },
+   "releases": "https://github.com/plandex-ai/plandex/releases",
+   "repo": "https://github.com/plandex-ai/plandex",
+   "stars": 15939
+  },
+  {
+   "author": "GoogleContainerTools",
+   "category": "infra",
+   "delivery": "repo",
+   "description": {
+    "en": "Connect builds and deployments during Kubernetes development.",
+    "it": "Collega compilazione e distribuzione durante lo sviluppo su Kubernetes."
+   },
+   "fonte": "topic developer-tools",
+   "id": "skaffold",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/GoogleContainerTools/skaffold/blob/HEAD/LICENSE",
+   "name": "Skaffold",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-11",
+    "packages": [],
+    "source": "https://github.com/GoogleContainerTools/skaffold/releases/tag/v2.26.0",
+    "version": "v2.26.0"
+   },
+   "releases": "https://github.com/GoogleContainerTools/skaffold/releases",
+   "repo": "https://github.com/GoogleContainerTools/skaffold",
+   "stars": 15930
+  },
+  {
+   "author": "oblien",
+   "category": "ecommerce",
+   "delivery": "repo",
+   "description": {
+    "en": "Route store orders to the channels responsible for fulfilling them.",
+    "it": "Instrada gli ordini di un negozio verso i canali incaricati di evaderli."
+   },
+   "fonte": "topic self-hosted",
+   "id": "openship",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/oblien/openship/blob/HEAD/LICENSE",
+   "name": "Openship",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-12",
+    "packages": [],
+    "source": "https://github.com/oblien/openship/releases/tag/v2.0.0",
+    "version": "v2.0.0"
+   },
+   "releases": "https://github.com/oblien/openship/releases",
+   "repo": "https://github.com/oblien/openship",
+   "stars": 15559
+  },
+  {
+   "author": "alexta69",
+   "category": "video",
+   "delivery": "repo",
+   "description": {
+    "en": "Manage a queue of permitted video downloads from a web page.",
+    "it": "Gestisce da una pagina web la coda dei download di video consentiti."
+   },
+   "fonte": "topic self-hosted",
+   "id": "metube",
+   "level": "base",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/alexta69/metube/blob/HEAD/LICENSE",
+   "name": "MeTube",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-11",
+    "packages": [],
+    "source": "https://github.com/alexta69/metube/releases/tag/2026.12.11",
+    "version": "2026.12.11"
+   },
+   "releases": "https://github.com/alexta69/metube/releases",
+   "repo": "https://github.com/alexta69/metube",
+   "stars": 15466
+  },
+  {
+   "author": "theonedev",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Host Git repositories, issues, reviews, and integration pipelines together.",
+    "it": "Riunisce repository Git, issue, revisioni e pipeline di integrazione in un server."
+   },
+   "fonte": "topic self-hosted",
+   "id": "onedev",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/theonedev/onedev/blob/HEAD/license.txt",
+   "name": "OneDev",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-08",
+    "packages": [],
+    "source": "https://github.com/theonedev/onedev/releases/tag/v17.2.11",
+    "version": "v17.2.11"
+   },
+   "releases": "https://github.com/theonedev/onedev/releases",
+   "repo": "https://github.com/theonedev/onedev",
+   "stars": 15406
+  },
+  {
+   "author": "loft-sh",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Start container-based development environments on local or remote machines.",
+    "it": "Avvia ambienti di sviluppo in container su macchine locali o remote."
+   },
+   "fonte": "topic developer-tools",
+   "id": "devpod",
+   "level": "avanz",
+   "license": "MPL-2.0",
+   "license_url": "https://github.com/loft-sh/devpod/blob/HEAD/LICENSE",
+   "name": "DevPod",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2025-03-10",
+    "packages": [],
+    "source": "https://github.com/loft-sh/devpod/releases/tag/v0.6.15",
+    "version": "v0.6.15"
+   },
+   "releases": "https://github.com/loft-sh/devpod/releases",
+   "repo": "https://github.com/loft-sh/devpod",
+   "stars": 15366
+  },
+  {
+   "author": "Bash-it",
+   "category": "sistema",
+   "delivery": "repo",
+   "description": {
+    "en": "Manage themes, aliases, and completions for interactive Bash sessions.",
+    "it": "Gestisce temi, alias e completamenti per sessioni Bash interattive."
+   },
+   "fonte": "topic productivity",
+   "id": "bash-it",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/Bash-it/bash-it/blob/HEAD/LICENSE",
+   "name": "Bash-it",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-06",
+    "packages": [],
+    "source": "https://github.com/Bash-it/bash-it/releases/tag/v3.3.0",
+    "version": "v3.3.0"
+   },
+   "releases": "https://github.com/Bash-it/bash-it/releases",
+   "repo": "https://github.com/Bash-it/bash-it",
+   "stars": 15317
+  },
+  {
+   "author": "plait-board",
+   "category": "design",
+   "delivery": "repo",
+   "description": {
+    "en": "Draw diagrams, mind maps, and sketches on a browser whiteboard.",
+    "it": "Disegna diagrammi, mappe mentali e schizzi su una lavagna nel browser."
+   },
+   "fonte": "topic productivity",
+   "id": "drawnix",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/plait-board/drawnix/blob/HEAD/LICENSE",
+   "name": "Drawnix",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-04-19",
+    "packages": [],
+    "source": "https://github.com/plait-board/drawnix/releases/tag/v0.4.0",
+    "version": "v0.4.0"
+   },
+   "releases": "https://github.com/plait-board/drawnix/releases",
+   "repo": "https://github.com/plait-board/drawnix",
+   "stars": 15174
+  },
+  {
+   "author": "AlexxIT",
+   "category": "video",
+   "delivery": "repo",
+   "description": {
+    "en": "Relay camera streams in formats suited to different players.",
+    "it": "Ridistribuisce flussi delle telecamere in formati adatti a diversi lettori."
+   },
+   "fonte": "topic self-hosted",
+   "id": "go2rtc",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/AlexxIT/go2rtc/blob/HEAD/LICENSE",
+   "name": "go2rtc",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-29",
+    "packages": [],
+    "source": "https://github.com/AlexxIT/go2rtc/releases/tag/v1.10.0",
+    "version": "v1.10.0"
+   },
+   "releases": "https://github.com/AlexxIT/go2rtc/releases",
+   "repo": "https://github.com/AlexxIT/go2rtc",
+   "stars": 14894
+  },
+  {
+   "author": "rommapp",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Catalog personal game collections and browse their metadata online.",
+    "it": "Cataloga le raccolte di giochi personali e ne mostra i metadati nel browser."
+   },
+   "fonte": "topic self-hosted",
+   "id": "romm",
+   "level": "avanz",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/rommapp/romm/blob/HEAD/LICENSE",
+   "name": "RomM",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-08",
+    "packages": [],
+    "source": "https://github.com/rommapp/romm/releases/tag/5.5.2",
+    "version": "5.5.2"
+   },
+   "releases": "https://github.com/rommapp/romm/releases",
+   "repo": "https://github.com/rommapp/romm",
+   "stars": 14659
+  },
+  {
+   "author": "mealie-recipes",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Save recipes, plan meals, and assemble shared shopping lists.",
+    "it": "Conserva ricette, pianifica i pasti e prepara liste della spesa condivise."
+   },
+   "fonte": "topic self-hosted",
+   "id": "mealie",
+   "level": "base",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/mealie-recipes/mealie/blob/HEAD/LICENSE",
+   "name": "Mealie",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-12",
+    "packages": [],
+    "source": "https://github.com/mealie-recipes/mealie/releases/tag/v3.33.0",
+    "version": "v3.33.0"
+   },
+   "releases": "https://github.com/mealie-recipes/mealie/releases",
+   "repo": "https://github.com/mealie-recipes/mealie",
+   "stars": 14149
+  },
+  {
+   "author": "libre-tube",
+   "category": "video",
+   "delivery": "repo",
+   "description": {
+    "en": "Browse and play YouTube videos from an Android app.",
+    "it": "Esplora e riproduce video di YouTube da un'app Android."
+   },
+   "fonte": "topic privacy",
+   "id": "libretube",
+   "level": "base",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/libre-tube/LibreTube/blob/HEAD/LICENSE",
+   "name": "LibreTube",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-08-20",
+    "packages": [],
+    "source": "https://github.com/libre-tube/LibreTube/releases/tag/v32.1",
+    "version": "v32.1"
+   },
+   "releases": "https://github.com/libre-tube/LibreTube/releases",
+   "repo": "https://github.com/libre-tube/LibreTube",
+   "stars": 13170
+  },
+  {
+   "author": "wallabag",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Save articles for later reading in a simplified view.",
+    "it": "Archivia articoli per leggerli più tardi in una vista semplificata."
+   },
+   "fonte": "topic self-hosted",
+   "id": "wallabag",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/wallabag/wallabag/blob/HEAD/COPYING.md",
+   "name": "wallabag",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-24",
+    "packages": [],
+    "source": "https://github.com/wallabag/wallabag/releases/tag/2.6.19",
+    "version": "2.6.19"
+   },
+   "releases": "https://github.com/wallabag/wallabag/releases",
+   "repo": "https://github.com/wallabag/wallabag",
+   "stars": 13091
+  },
+  {
+   "author": "darrenburns",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Build and send HTTP requests from an interactive terminal interface.",
+    "it": "Costruisce e invia richieste HTTP da un'interfaccia testuale interattiva."
+   },
+   "fonte": "topic developer-tools",
+   "id": "posting",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/darrenburns/posting/blob/HEAD/LICENSE",
+   "name": "Posting",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-05",
+    "packages": [],
+    "source": "https://github.com/darrenburns/posting/releases/tag/2.11.2",
+    "version": "2.11.2"
+   },
+   "releases": "https://github.com/darrenburns/posting/releases",
+   "repo": "https://github.com/darrenburns/posting",
+   "stars": 12683
+  },
+  {
+   "author": "illacloud",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Assemble internal tools with visual components connected to data and APIs.",
+    "it": "Assembla strumenti interni con componenti visuali collegati a dati e API."
+   },
+   "fonte": "topic self-hosted",
+   "id": "illa-builder",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/illacloud/illa-builder/blob/HEAD/LICENSE",
+   "name": "ILLA Builder",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2024-08-05",
+    "packages": [],
+    "source": "https://github.com/illacloud/illa-builder/releases/tag/illa-builder%404.8.5",
+    "version": "illa-builder@4.8.5"
+   },
+   "releases": "https://github.com/illacloud/illa-builder/releases",
+   "repo": "https://github.com/illacloud/illa-builder",
+   "stars": 12368
+  },
+  {
+   "author": "homer-dashboard",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Create a start page for quick access to home services.",
+    "it": "Crea una pagina iniziale per raggiungere i servizi di casa con pochi clic."
+   },
+   "fonte": "topic self-hosted",
+   "id": "homer",
+   "level": "base",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/homer-dashboard/homer/blob/HEAD/LICENSE",
+   "name": "Homer",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-07",
+    "packages": [],
+    "source": "https://github.com/homer-dashboard/homer/releases/tag/v26.12.1",
+    "version": "v26.12.1"
+   },
+   "releases": "https://github.com/homer-dashboard/homer/releases",
+   "repo": "https://github.com/homer-dashboard/homer",
+   "stars": 11789
+  },
+  {
+   "author": "owncast",
+   "category": "video",
+   "delivery": "repo",
+   "description": {
+    "en": "Stream live video from your server with a chat for viewers.",
+    "it": "Trasmette video in diretta dal proprio server con una chat per il pubblico."
+   },
+   "fonte": "topic self-hosted",
+   "id": "owncast",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/owncast/owncast/blob/HEAD/LICENSE",
+   "name": "Owncast",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-09-03",
+    "packages": [],
+    "source": "https://github.com/owncast/owncast/releases/tag/v0.3.0",
+    "version": "v0.3.0"
+   },
+   "releases": "https://github.com/owncast/owncast/releases",
+   "repo": "https://github.com/owncast/owncast",
+   "stars": 11748
+  },
+  {
+   "author": "sissbruecker",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Save and find bookmarks with tags and text search.",
+    "it": "Salva e ritrova segnalibri con tag e ricerca testuale."
+   },
+   "fonte": "topic self-hosted",
+   "id": "linkding",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/sissbruecker/linkding/blob/HEAD/LICENSE.txt",
+   "name": "linkding",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-09-13",
+    "packages": [],
+    "source": "https://github.com/sissbruecker/linkding/releases/tag/v1.47.0",
+    "version": "v1.47.0"
+   },
+   "releases": "https://github.com/sissbruecker/linkding/releases",
+   "repo": "https://github.com/sissbruecker/linkding",
+   "stars": 11515
+  },
+  {
+   "author": "voxel51",
+   "category": "dati",
+   "delivery": "repo",
+   "description": {
+    "en": "Explore image collections and compare computer vision model outputs.",
+    "it": "Esplora raccolte di immagini e confronta risultati di modelli di visione."
+   },
+   "fonte": "topic developer-tools",
+   "id": "fiftyone",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/voxel51/fiftyone/blob/HEAD/LICENSE",
+   "name": "FiftyOne",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-09-29",
+    "packages": [],
+    "source": "https://github.com/voxel51/fiftyone/releases/tag/v1.22.1",
+    "version": "v1.22.1"
+   },
+   "releases": "https://github.com/voxel51/fiftyone/releases",
+   "repo": "https://github.com/voxel51/fiftyone",
+   "stars": 11388
+  },
+  {
+   "author": "Freika",
+   "category": "gis",
+   "delivery": "repo",
+   "description": {
+    "en": "Import location history and explore it on maps and timelines.",
+    "it": "Importa la cronologia di posizione e la esplora su mappe e linee temporali."
+   },
+   "fonte": "topic self-hosted",
+   "id": "dawarich",
+   "level": "avanz",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/Freika/dawarich/blob/HEAD/LICENSE",
+   "name": "Dawarich",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-10",
+    "packages": [],
+    "source": "https://github.com/Freika/dawarich/releases/tag/1.25.0",
+    "version": "1.25.0"
+   },
+   "releases": "https://github.com/Freika/dawarich/releases",
+   "repo": "https://github.com/Freika/dawarich",
+   "stars": 11123
+  },
+  {
+   "author": "getarcaneapp",
+   "category": "infra",
+   "delivery": "repo",
+   "description": {
+    "en": "Administer Docker resources and projects from a web dashboard.",
+    "it": "Amministra risorse e progetti Docker da una dashboard web."
+   },
+   "fonte": "topic self-hosted",
+   "id": "arcane",
+   "level": "avanz",
+   "license": "BSD-3-Clause",
+   "license_url": "https://github.com/getarcaneapp/arcane/blob/HEAD/LICENSE",
+   "name": "Arcane",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-11",
+    "packages": [],
+    "source": "https://github.com/getarcaneapp/arcane/releases/tag/v3.3.1",
+    "version": "v3.3.1"
+   },
+   "releases": "https://github.com/getarcaneapp/arcane/releases",
+   "repo": "https://github.com/getarcaneapp/arcane",
+   "stars": 11005
+  },
+  {
+   "author": "getlago",
+   "category": "contabilita",
+   "delivery": "repo",
+   "description": {
+    "en": "Calculate usage charges and generate invoices from application events.",
+    "it": "Calcola addebiti a consumo e genera fatture a partire da eventi applicativi."
+   },
+   "fonte": "topic self-hosted",
+   "id": "lago",
+   "level": "avanz",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/getlago/lago/blob/HEAD/LICENSE",
+   "name": "Lago",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-08",
+    "packages": [],
+    "source": "https://github.com/getlago/lago/releases/tag/v1.58.0",
+    "version": "v1.58.0"
+   },
+   "releases": "https://github.com/getlago/lago/releases",
+   "repo": "https://github.com/getlago/lago",
+   "stars": 10989
+  },
+  {
+   "author": "Mail-0",
+   "category": "comm",
+   "delivery": "repo",
+   "description": {
+    "en": "Read and organize mail through a web interface with drafting tools.",
+    "it": "Legge e organizza la posta da un'interfaccia web con strumenti di composizione."
+   },
+   "fonte": "topic privacy",
+   "id": "zero",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/Mail-0/Zero/blob/HEAD/LICENSE",
+   "name": "Zero",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2025-07-18",
+    "packages": [],
+    "source": "https://github.com/Mail-0/Zero/releases/tag/v0.1",
+    "version": "v0.1"
+   },
+   "releases": "https://github.com/Mail-0/Zero/releases",
+   "repo": "https://github.com/Mail-0/Zero",
+   "stars": 10927
+  },
+  {
+   "author": "iib0011",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Run conversions and operations on text, images, and documents in a browser.",
+    "it": "Esegue conversioni e operazioni su testo, immagini e documenti dal browser."
+   },
+   "fonte": "topic productivity",
+   "id": "omni-tools",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/iib0011/omni-tools/blob/HEAD/LICENSE",
+   "name": "Omni Tools",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-20",
+    "packages": [],
+    "source": "https://github.com/iib0011/omni-tools/releases/tag/v0.7.0",
+    "version": "v0.7.0"
+   },
+   "releases": "https://github.com/iib0011/omni-tools/releases",
+   "repo": "https://github.com/iib0011/omni-tools",
+   "stars": 10894
+  },
+  {
+   "author": "screego",
+   "category": "comm",
+   "delivery": "repo",
+   "description": {
+    "en": "Share a screen among participants through browser sessions.",
+    "it": "Condivide uno schermo fra partecipanti mediante sessioni nel browser."
+   },
+   "fonte": "topic privacy",
+   "id": "server",
+   "level": "avanz",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/screego/server/blob/HEAD/LICENSE",
+   "name": "Screego",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-09-27",
+    "packages": [],
+    "source": "https://github.com/screego/server/releases/tag/v1.12.6",
+    "version": "v1.12.6"
+   },
+   "releases": "https://github.com/screego/server/releases",
+   "repo": "https://github.com/screego/server",
+   "stars": 10768
+  },
+  {
+   "author": "chaitin",
+   "category": "note",
+   "delivery": "repo",
+   "description": {
+    "en": "Publish a knowledge base with tools for finding its content.",
+    "it": "Pubblica una base di conoscenza consultabile con strumenti di ricerca."
+   },
+   "fonte": "topic self-hosted",
+   "id": "pandawiki",
+   "level": "avanz",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/chaitin/PandaWiki/blob/HEAD/LICENSE",
+   "name": "PandaWiki",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-02",
+    "packages": [],
+    "source": "https://github.com/chaitin/PandaWiki/releases/tag/v3.87.9",
+    "version": "v3.87.9"
+   },
+   "releases": "https://github.com/chaitin/PandaWiki/releases",
+   "repo": "https://github.com/chaitin/PandaWiki",
+   "stars": 10669
+  },
+  {
+   "author": "jeffvli",
+   "category": "video",
+   "delivery": "desktop",
+   "description": {
+    "en": "Play music libraries from compatible servers in a desktop player.",
+    "it": "Riproduce le librerie musicali di server compatibili in un lettore desktop."
+   },
+   "fonte": "topic self-hosted",
+   "id": "feishin",
+   "level": "base",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/jeffvli/feishin/blob/HEAD/LICENSE",
+   "name": "Feishin",
+   "proposta": {
+    "sistemi": {
+     "linux/x64": {
+      "asset": "Feishin-linux-x86_64.AppImage",
+      "bytes": 211054541,
+      "passes": true,
+      "release_date": "2026-09-15",
+      "sha256": "31cc5ac1ab0ac1ea87d5b8b7128638eef7af9e145fa87f9edbd61da4d4f14ba1",
+      "suffix": ".appimage",
+      "tag": "v1.17.0",
+      "url": "https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-linux-x86_64.AppImage",
+      "why": ""
+     },
+     "macos/arm64": {
+      "asset": "Feishin-1.17.0-mac-arm64.dmg",
+      "bytes": 214442295,
+      "passes": true,
+      "release_date": "2026-09-15",
+      "sha256": "48d3f97408b616ca6a4262371a7daefda2ea29d6922717dede40fbf91ffb31b8",
+      "suffix": ".dmg",
+      "tag": "v1.17.0",
+      "url": "https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-mac-arm64.dmg",
+      "why": ""
+     },
+     "windows/x64": {
+      "asset": "Feishin-1.17.0-win-x64.exe",
+      "bytes": 187002825,
+      "passes": true,
+      "release_date": "2026-09-15",
+      "sha256": "31c43bba4b5aff2d558598a9be5103228b2e92cb442e91cb0e2d0e0a02e70051",
+      "suffix": ".exe",
+      "tag": "v1.17.0",
+      "url": "https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-win-x64.exe",
+      "why": ""
+     }
+    },
+    "installa": [
+     "linux/x64",
+     "windows/x64"
+    ],
+    "mac_da_leggere": true,
+    "non_passa": {
+     "macos/arm64": "pacchetto Mac non ancora letto"
+    }
+   },
+   "release": {
+    "date": "2026-09-15",
+    "packages": [
+     {
+      "platform": "macos",
+      "size_max": 214442295,
+      "size_min": 214442295
+     },
+     {
+      "platform": "linux",
+      "size_max": 211054541,
+      "size_min": 211054541
+     },
+     {
+      "platform": "windows",
+      "size_max": 187002825,
+      "size_min": 187002825
+     }
+    ],
+    "source": "https://github.com/jeffvli/feishin/releases/tag/v1.17.0",
+    "version": "v1.17.0"
+   },
+   "releases": "https://github.com/jeffvli/feishin/releases",
+   "repo": "https://github.com/jeffvli/feishin",
+   "stars": 10654
+  },
+  {
+   "author": "Flagsmith",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Control feature rollouts and configuration for groups of users.",
+    "it": "Controlla l'attivazione di funzioni e configurazioni per gruppi di utenti."
+   },
+   "fonte": "topic self-hosted",
+   "id": "flagsmith",
+   "level": "avanz",
+   "license": "BSD-3-Clause",
+   "license_url": "https://github.com/Flagsmith/flagsmith/blob/HEAD/LICENSE.md",
+   "name": "Flagsmith",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-11",
+    "packages": [],
+    "source": "https://github.com/Flagsmith/flagsmith/releases/tag/v2.299.0",
+    "version": "v2.299.0"
+   },
+   "releases": "https://github.com/Flagsmith/flagsmith/releases",
+   "repo": "https://github.com/Flagsmith/flagsmith",
+   "stars": 10613
+  },
+  {
+   "author": "gruntwork-io",
+   "category": "infra",
+   "delivery": "repo",
+   "description": {
+    "en": "Manage repeated configuration and dependencies across infrastructure modules.",
+    "it": "Gestisce configurazioni ripetute e dipendenze fra moduli infrastrutturali."
+   },
+   "fonte": "topic developer-tools",
+   "id": "terragrunt",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/gruntwork-io/terragrunt/blob/HEAD/LICENSE.txt",
+   "name": "Terragrunt",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-03",
+    "packages": [],
+    "source": "https://github.com/gruntwork-io/terragrunt/releases/tag/v1.2.4",
+    "version": "v1.2.4"
+   },
+   "releases": "https://github.com/gruntwork-io/terragrunt/releases",
+   "repo": "https://github.com/gruntwork-io/terragrunt",
+   "stars": 9959
+  },
+  {
+   "author": "grocy",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Track household inventory, shopping lists, and recurring chores.",
+    "it": "Registra scorte di casa, liste della spesa e attività ricorrenti."
+   },
+   "fonte": "topic self-hosted",
+   "id": "grocy",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/grocy/grocy/blob/HEAD/LICENSE.md",
+   "name": "Grocy",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-09-04",
+    "packages": [],
+    "source": "https://github.com/grocy/grocy/releases/tag/v4.7.1",
+    "version": "v4.7.1"
+   },
+   "releases": "https://github.com/grocy/grocy/releases",
+   "repo": "https://github.com/grocy/grocy",
+   "stars": 9749
+  },
+  {
+   "author": "teslamate-org",
+   "category": "dati",
+   "delivery": "repo",
+   "description": {
+    "en": "Log trips and charging from your vehicle and explore them in charts.",
+    "it": "Registra viaggi e ricariche del proprio veicolo e li esplora in grafici."
+   },
+   "fonte": "topic self-hosted",
+   "id": "teslamate",
+   "level": "avanz",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/teslamate-org/teslamate/blob/HEAD/LICENSE",
+   "name": "TeslaMate",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-17",
+    "packages": [],
+    "source": "https://github.com/teslamate-org/teslamate/releases/tag/v4.5.0",
+    "version": "v4.5.0"
+   },
+   "releases": "https://github.com/teslamate-org/teslamate/releases",
+   "repo": "https://github.com/teslamate-org/teslamate",
+   "stars": 9393
+  },
+  {
+   "author": "lollipopkit",
+   "category": "infra",
+   "delivery": "desktop",
+   "description": {
+    "en": "Monitor resources and manage server connections from a graphical client.",
+    "it": "Monitora risorse e gestisce connessioni a server da un client grafico."
+   },
+   "fonte": "topic self-hosted",
+   "id": "flutter-server-box",
+   "level": "avanz",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/lollipopkit/flutter_server_box/blob/HEAD/LICENSE",
+   "name": "Server Box",
+   "proposta": {
+    "sistemi": {
+     "linux/x64": {
+      "asset": "ServerBox_v1.0.2072_amd64.AppImage",
+      "bytes": 53350816,
+      "passes": true,
+      "release_date": "2026-12-08",
+      "sha256": "3389a5f4a3f094ec357f6349410b747c4fa968b1eadf6644c929d539e677ae2d",
+      "suffix": ".appimage",
+      "tag": "v1.0.2072",
+      "url": "https://github.com/lollipopkit/flutter_server_box/releases/download/v1.0.2072/ServerBox_v1.0.2072_amd64.AppImage",
+      "why": ""
+     },
+     "macos/arm64": {
+      "asset": "ServerBox-1.0.2072-arm64.dmg",
+      "bytes": 56408349,
+      "passes": true,
+      "release_date": "2026-12-08",
+      "sha256": "504d0382686e4eecbf3f807e9b57fd096ba4aff486045f8a1852799018a1cd86",
+      "suffix": ".dmg",
+      "tag": "v1.0.2072",
+      "url": "https://github.com/lollipopkit/flutter_server_box/releases/download/v1.0.2072/ServerBox-1.0.2072-arm64.dmg",
+      "why": ""
+     },
+     "windows/x64": {
+      "asset": "ServerBox_v1.0.2072_windows_amd64.exe",
+      "bytes": 40446151,
+      "passes": true,
+      "release_date": "2026-12-08",
+      "sha256": "646821829b08b957572d60db4598098c088e548f95510ab0f5e41ca93c88a050",
+      "suffix": ".exe",
+      "tag": "v1.0.2072",
+      "url": "https://github.com/lollipopkit/flutter_server_box/releases/download/v1.0.2072/ServerBox_v1.0.2072_windows_amd64.exe",
+      "why": ""
+     }
+    },
+    "installa": [
+     "linux/x64",
+     "windows/x64"
+    ],
+    "mac_da_leggere": true,
+    "non_passa": {
+     "macos/arm64": "pacchetto Mac non ancora letto"
+    }
+   },
+   "release": {
+    "date": "2026-12-08",
+    "packages": [
+     {
+      "platform": "macos",
+      "size_max": 56408349,
+      "size_min": 56408349
+     },
+     {
+      "platform": "linux",
+      "size_max": 53350816,
+      "size_min": 53350816
+     },
+     {
+      "platform": "windows",
+      "size_max": 40446151,
+      "size_min": 40446151
+     }
+    ],
+    "source": "https://github.com/lollipopkit/flutter_server_box/releases/tag/v1.0.2072",
+    "version": "v1.0.2072"
+   },
+   "releases": "https://github.com/lollipopkit/flutter_server_box/releases",
+   "repo": "https://github.com/lollipopkit/flutter_server_box",
+   "stars": 9192
+  },
+  {
+   "author": "karatelabs",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Define repeatable scenarios to test HTTP services and compare their responses.",
+    "it": "Definisce scenari ripetibili per verificare servizi HTTP e confrontarne le risposte."
+   },
+   "fonte": "topic developer-tools",
+   "id": "karate",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/karatelabs/karate/blob/HEAD/LICENSE",
+   "name": "Karate",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-22",
+    "packages": [],
+    "source": "https://github.com/karatelabs/karate/releases/tag/v2.1.4",
+    "version": "v2.1.4"
+   },
+   "releases": "https://github.com/karatelabs/karate/releases",
+   "repo": "https://github.com/karatelabs/karate",
+   "stars": 9026
+  },
+  {
+   "author": "ellite",
+   "category": "contabilita",
+   "delivery": "repo",
+   "description": {
+    "en": "Track renewal dates and costs for personal subscriptions.",
+    "it": "Controlla scadenze e costi degli abbonamenti personali."
+   },
+   "fonte": "topic self-hosted",
+   "id": "wallos",
+   "level": "base",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/ellite/Wallos/blob/HEAD/LICENSE.md",
+   "name": "Wallos",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-09",
+    "packages": [],
+    "source": "https://github.com/ellite/Wallos/releases/tag/v6.1.0",
+    "version": "v6.1.0"
+   },
+   "releases": "https://github.com/ellite/Wallos/releases",
+   "repo": "https://github.com/ellite/Wallos",
+   "stars": 8979
+  },
+  {
+   "author": "owncloud",
+   "category": "backup",
+   "delivery": "repo",
+   "description": {
+    "en": "Host shared files with web access and device synchronization.",
+    "it": "Ospita file condivisi con accesso web e sincronizzazione fra dispositivi."
+   },
+   "fonte": "topic self-hosted",
+   "id": "core",
+   "level": "avanz",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/owncloud/core/blob/HEAD/COPYING",
+   "name": "ownCloud Server",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-20",
+    "packages": [],
+    "source": "https://github.com/owncloud/core/releases/tag/v10.16.8",
+    "version": "v10.16.8"
+   },
+   "releases": "https://github.com/owncloud/core/releases",
+   "repo": "https://github.com/owncloud/core",
+   "stars": 8854
+  },
+  {
+   "author": "xwmx",
+   "category": "note",
+   "delivery": "repo",
+   "description": {
+    "en": "Save notes and bookmarks in terminal-managed collections that Git can track.",
+    "it": "Salva note e segnalibri in raccolte gestite dal terminale e versionabili con Git."
+   },
+   "fonte": "topic productivity",
+   "id": "nb",
+   "level": "avanz",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/xwmx/nb/blob/HEAD/LICENSE",
+   "name": "nb",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-31",
+    "packages": [],
+    "source": "https://github.com/xwmx/nb/releases/tag/7.25.6",
+    "version": "7.25.6"
+   },
+   "releases": "https://github.com/xwmx/nb/releases",
+   "repo": "https://github.com/xwmx/nb",
+   "stars": 8502
+  },
+  {
+   "author": "ducaale",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Send HTTP requests from the terminal and format responses for reading.",
+    "it": "Invia richieste HTTP dal terminale e presenta le risposte con formattazione."
+   },
+   "fonte": "topic developer-tools",
+   "id": "xh",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/ducaale/xh/blob/HEAD/LICENSE",
+   "name": "xh",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-21",
+    "packages": [],
+    "source": "https://github.com/ducaale/xh/releases/tag/v0.26.3",
+    "version": "v0.26.3"
+   },
+   "releases": "https://github.com/ducaale/xh/releases",
+   "repo": "https://github.com/ducaale/xh",
+   "stars": 8370
+  },
+  {
+   "author": "traccar",
+   "category": "gis",
+   "delivery": "repo",
+   "description": {
+    "en": "Receive positions from GPS trackers and show them in maps and reports.",
+    "it": "Riceve posizioni da localizzatori GPS e le mostra su mappe e rapporti."
+   },
+   "fonte": "topic self-hosted",
+   "id": "traccar",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/traccar/traccar/blob/HEAD/LICENSE.txt",
+   "name": "Traccar",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-03",
+    "packages": [],
+    "source": "https://github.com/traccar/traccar/releases/tag/v6.18.1",
+    "version": "v6.18.1"
+   },
+   "releases": "https://github.com/traccar/traccar/releases",
+   "repo": "https://github.com/traccar/traccar",
+   "stars": 8310
+  },
+  {
+   "author": "Suwayomi",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Manage a manga library that connected devices can read from the server.",
+    "it": "Gestisce una libreria di manga con lettura da dispositivi collegati al server."
+   },
+   "fonte": "topic self-hosted",
+   "id": "suwayomi-server",
+   "level": "avanz",
+   "license": "MPL-2.0",
+   "license_url": "https://github.com/Suwayomi/Suwayomi-Server/blob/HEAD/LICENSE",
+   "name": "Suwayomi Server",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-21",
+    "packages": [],
+    "source": "https://github.com/Suwayomi/Suwayomi-Server/releases/tag/v2.4.2373",
+    "version": "v2.4.2373"
+   },
+   "releases": "https://github.com/Suwayomi/Suwayomi-Server/releases",
+   "repo": "https://github.com/Suwayomi/Suwayomi-Server",
+   "stars": 8185
+  },
+  {
+   "author": "logisim-evolution",
+   "category": "didattica",
+   "delivery": "desktop",
+   "description": {
+    "en": "Draw and simulate digital circuits to practice logic design.",
+    "it": "Disegna e simula circuiti digitali per esercitarsi con la logica."
+   },
+   "fonte": "topic education",
+   "id": "logisim-evolution",
+   "level": "base",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/logisim-evolution/logisim-evolution/blob/HEAD/LICENSE.md",
+   "name": "Logisim-evolution",
+   "proposta": {
+    "sistemi": {
+     "linux/x64": {
+      "asset": "logisim-evolution_5.1.0_amd64.deb",
+      "bytes": 72038198,
+      "passes": true,
+      "release_date": "2026-11-26",
+      "sha256": "0a4fb28da379e5a035f1b223bcd0827b2d7ef3d11d5e09b35a61e95f83d3ce70",
+      "suffix": ".deb",
+      "tag": "v5.1.0",
+      "url": "https://github.com/logisim-evolution/logisim-evolution/releases/download/v5.1.0/logisim-evolution_5.1.0_amd64.deb",
+      "why": ""
+     },
+     "macos/arm64": {
+      "asset": "logisim-evolution-5.1.0-aarch64.dmg",
+      "bytes": 82517270,
+      "passes": true,
+      "release_date": "2026-11-26",
+      "sha256": "6a4a41115b9e348c5bdee88d1744bbad97e5fa8a3d80fc8bee5722bc9c580ed8",
+      "suffix": ".dmg",
+      "tag": "v5.1.0",
+      "url": "https://github.com/logisim-evolution/logisim-evolution/releases/download/v5.1.0/logisim-evolution-5.1.0-aarch64.dmg",
+      "why": ""
+     },
+     "windows/x64": {
+      "asset": "logisim-evolution-5.1.0-amd64.msi",
+      "bytes": 79507844,
+      "passes": true,
+      "release_date": "2026-11-26",
+      "sha256": "18142a3a874925f3a60ea951b70dba67317e12c2c08f153297e968e344ba87c0",
+      "suffix": ".msi",
+      "tag": "v5.1.0",
+      "url": "https://github.com/logisim-evolution/logisim-evolution/releases/download/v5.1.0/logisim-evolution-5.1.0-amd64.msi",
+      "why": ""
+     }
+    },
+    "installa": [],
+    "mac_da_leggere": true,
+    "non_passa": {
+     "linux/x64": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+     "macos/arm64": "pacchetto Mac non ancora letto",
+     "windows/x64": "ALLUSERS=1: installazione per macchina"
+    }
+   },
+   "release": {
+    "date": "2026-11-26",
+    "packages": [
+     {
+      "platform": "macos",
+      "size_max": 82517270,
+      "size_min": 82517270
+     },
+     {
+      "platform": "linux",
+      "size_max": 72038198,
+      "size_min": 72038198
+     },
+     {
+      "platform": "windows",
+      "size_max": 79507844,
+      "size_min": 79507844
+     }
+    ],
+    "source": "https://github.com/logisim-evolution/logisim-evolution/releases/tag/v5.1.0",
+    "version": "v5.1.0"
+   },
+   "releases": "https://github.com/logisim-evolution/logisim-evolution/releases",
+   "repo": "https://github.com/logisim-evolution/logisim-evolution",
+   "stars": 8026
+  },
+  {
+   "author": "aceberg",
+   "category": "rete",
+   "delivery": "repo",
+   "description": {
+    "en": "Show devices detected on the local network and record their history.",
+    "it": "Mostra i dispositivi rilevati sulla rete locale e ne tiene la cronologia."
+   },
+   "fonte": "topic self-hosted",
+   "id": "watchyourlan",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/aceberg/WatchYourLAN/blob/HEAD/LICENSE",
+   "name": "WatchYourLAN",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2025-09-10",
+    "packages": [],
+    "source": "https://github.com/aceberg/WatchYourLAN/releases/tag/2.1.4",
+    "version": "2.1.4"
+   },
+   "releases": "https://github.com/aceberg/WatchYourLAN/releases",
+   "repo": "https://github.com/aceberg/WatchYourLAN",
+   "stars": 7678
+  },
+  {
+   "author": "glushchenko",
+   "category": "note",
+   "delivery": "repo",
+   "description": {
+    "en": "Edit plain-text notes in local folders on the Mac.",
+    "it": "Modifica note in testo semplice usando cartelle locali sul Mac."
+   },
+   "fonte": "topic note-taking",
+   "id": "fsnotes",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/glushchenko/fsnotes/blob/HEAD/LICENSE",
+   "name": "FSNotes",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-06",
+    "packages": [],
+    "source": "https://github.com/glushchenko/fsnotes/releases/tag/v7.6.4",
+    "version": "v7.6.4"
+   },
+   "releases": "https://github.com/glushchenko/fsnotes/releases",
+   "repo": "https://github.com/glushchenko/fsnotes",
+   "stars": 7636
+  },
+  {
+   "author": "nicotsx",
+   "category": "backup",
+   "delivery": "repo",
+   "description": {
+    "en": "Schedule backups from a web page for data in folders and services.",
+    "it": "Programma copie di sicurezza da una pagina web per dati in cartelle e servizi."
+   },
+   "fonte": "topic self-hosted",
+   "id": "zerobyte",
+   "level": "avanz",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/nicotsx/zerobyte/blob/HEAD/LICENSE",
+   "name": "Zerobyte",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-29",
+    "packages": [],
+    "source": "https://github.com/nicotsx/zerobyte/releases/tag/v0.46.0",
+    "version": "v0.46.0"
+   },
+   "releases": "https://github.com/nicotsx/zerobyte/releases",
+   "repo": "https://github.com/nicotsx/zerobyte",
+   "stars": 7516
+  },
+  {
+   "author": "wger-project",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Plan workouts and log exercises, measurements, and nutrition.",
+    "it": "Pianifica allenamenti e registra esercizi, misure e alimentazione."
+   },
+   "fonte": "topic self-hosted",
+   "id": "wger",
+   "level": "base",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/wger-project/wger/blob/HEAD/LICENSE.txt",
+   "name": "wger",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-09-03",
+    "packages": [],
+    "source": "https://github.com/wger-project/wger/releases/tag/2.7",
+    "version": "2.7"
+   },
+   "releases": "https://github.com/wger-project/wger/releases",
+   "repo": "https://github.com/wger-project/wger",
+   "stars": 7396
+  },
+  {
+   "author": "jrnl-org",
+   "category": "note",
+   "delivery": "repo",
+   "description": {
+    "en": "Write journal entries from the terminal and retrieve them by date or tag.",
+    "it": "Scrive voci di diario dal terminale e le recupera per data o tag."
+   },
+   "fonte": "topic productivity",
+   "id": "jrnl",
+   "level": "base",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/jrnl-org/jrnl/blob/HEAD/LICENSE.md",
+   "name": "jrnl",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-08-07",
+    "packages": [],
+    "source": "https://github.com/jrnl-org/jrnl/releases/tag/v4.6",
+    "version": "v4.6"
+   },
+   "releases": "https://github.com/jrnl-org/jrnl/releases",
+   "repo": "https://github.com/jrnl-org/jrnl",
+   "stars": 7375
+  },
+  {
+   "author": "universal-ctags",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Index source symbols so editors can jump to their definitions.",
+    "it": "Indicizza simboli del codice per navigare tra le definizioni negli editor."
+   },
+   "fonte": "topic developer-tools",
+   "id": "ctags",
+   "level": "avanz",
+   "license": "GPL-2.0",
+   "license_url": "https://github.com/universal-ctags/ctags/blob/HEAD/COPYING",
+   "name": "Universal Ctags",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2025-10-25",
+    "packages": [],
+    "source": "https://github.com/universal-ctags/ctags/releases/tag/v6.2.1",
+    "version": "v6.2.1"
+   },
+   "releases": "https://github.com/universal-ctags/ctags/releases",
+   "repo": "https://github.com/universal-ctags/ctags",
+   "stars": 7331
+  },
+  {
+   "author": "0xERR0R",
+   "category": "rete",
+   "delivery": "repo",
+   "description": {
+    "en": "Resolve DNS requests using blocklists and a local cache.",
+    "it": "Risolve richieste DNS applicando elenchi di blocco e cache locale."
+   },
+   "fonte": "topic self-hosted",
+   "id": "blocky",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/0xERR0R/blocky/blob/HEAD/LICENSE",
+   "name": "Blocky",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-04",
+    "packages": [],
+    "source": "https://github.com/0xERR0R/blocky/releases/tag/v0.38.0",
+    "version": "v0.38.0"
+   },
+   "releases": "https://github.com/0xERR0R/blocky/releases",
+   "repo": "https://github.com/0xERR0R/blocky",
+   "stars": 7320
+  },
+  {
+   "author": "openstyles",
+   "category": "design",
+   "delivery": "repo",
+   "description": {
+    "en": "Apply your own stylesheets to websites in the browser.",
+    "it": "Applica fogli di stile personali ai siti nel browser."
+   },
+   "fonte": "topic privacy",
+   "id": "stylus",
+   "level": "base",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/openstyles/stylus/blob/HEAD/LICENSE",
+   "name": "Stylus",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-23",
+    "packages": [],
+    "source": "https://github.com/openstyles/stylus/releases/tag/v2.4.19",
+    "version": "v2.4.19"
+   },
+   "releases": "https://github.com/openstyles/stylus/releases",
+   "repo": "https://github.com/openstyles/stylus",
+   "stars": 7068
+  },
+  {
+   "author": "oppia",
+   "category": "didattica",
+   "delivery": "repo",
+   "description": {
+    "en": "Create interactive lessons that guide students through exercises.",
+    "it": "Crea lezioni interattive che guidano lo studente attraverso esercizi."
+   },
+   "fonte": "topic education",
+   "id": "oppia",
+   "level": "base",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/oppia/oppia/blob/HEAD/LICENSE",
+   "name": "Oppia",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-30",
+    "packages": [],
+    "source": "https://github.com/oppia/oppia/releases/tag/v3.5.4",
+    "version": "v3.5.4"
+   },
+   "releases": "https://github.com/oppia/oppia/releases",
+   "repo": "https://github.com/oppia/oppia",
+   "stars": 7038
+  },
+  {
+   "author": "CTFd",
+   "category": "didattica",
+   "delivery": "repo",
+   "description": {
+    "en": "Run challenge-based competitions with submissions, scores, and rankings.",
+    "it": "Organizza gare a sfide con consegne, punteggi e classifiche."
+   },
+   "fonte": "topic education",
+   "id": "ctfd",
+   "level": "avanz",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/CTFd/CTFd/blob/HEAD/LICENSE",
+   "name": "CTFd",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-22",
+    "packages": [],
+    "source": "https://github.com/CTFd/CTFd/releases/tag/3.8.9",
+    "version": "3.8.9"
+   },
+   "releases": "https://github.com/CTFd/CTFd/releases",
+   "repo": "https://github.com/CTFd/CTFd",
+   "stars": 6946
+  },
+  {
+   "author": "crocodilestick",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Import ebooks and keep a Calibre library accessible through a browser.",
+    "it": "Importa ebook e mantiene una libreria Calibre accessibile via browser."
+   },
+   "fonte": "topic self-hosted",
+   "id": "calibre-web-automated",
+   "level": "avanz",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/crocodilestick/Calibre-Web-Automated/blob/HEAD/LICENSE",
+   "name": "Calibre-Web Automated",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-09-28",
+    "packages": [],
+    "source": "https://github.com/crocodilestick/Calibre-Web-Automated/releases/tag/v4.0.8",
+    "version": "v4.0.8"
+   },
+   "releases": "https://github.com/crocodilestick/Calibre-Web-Automated/releases",
+   "repo": "https://github.com/crocodilestick/Calibre-Web-Automated",
+   "stars": 6758
+  },
+  {
+   "author": "pawelmalak",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Keep links and bookmarks on a self-hosted start page.",
+    "it": "Tiene collegamenti e segnalibri su una pagina iniziale ospitata in proprio."
+   },
+   "fonte": "topic self-hosted",
+   "id": "flame",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/pawelmalak/flame/blob/HEAD/LICENSE.md",
+   "name": "Flame",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-04-24",
+    "packages": [],
+    "source": "https://github.com/pawelmalak/flame/releases/tag/v2.4.0",
+    "version": "v2.4.0"
+   },
+   "releases": "https://github.com/pawelmalak/flame/releases",
+   "repo": "https://github.com/pawelmalak/flame",
+   "stars": 6700
+  },
+  {
+   "author": "kucherenko",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Find repeated code sections to help review a project.",
+    "it": "Cerca porzioni di codice ripetute per facilitare la revisione di un progetto."
+   },
+   "fonte": "topic developer-tools",
+   "id": "jscpd",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/kucherenko/jscpd/blob/HEAD/LICENSE",
+   "name": "jscpd",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-08",
+    "packages": [],
+    "source": "https://github.com/kucherenko/jscpd/releases/tag/v5.4.3",
+    "version": "v5.4.3"
+   },
+   "releases": "https://github.com/kucherenko/jscpd/releases",
+   "repo": "https://github.com/kucherenko/jscpd",
+   "stars": 6689
+  },
+  {
+   "author": "hneemann",
+   "category": "didattica",
+   "delivery": "repo",
+   "description": {
+    "en": "Design and test logic circuits in a visual simulator.",
+    "it": "Progetta e prova circuiti logici in un simulatore visuale."
+   },
+   "fonte": "topic education",
+   "id": "digital",
+   "level": "base",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/hneemann/Digital/blob/HEAD/LICENSE",
+   "name": "Digital",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2024-09-03",
+    "packages": [],
+    "source": "https://github.com/hneemann/Digital/releases/tag/v0.31",
+    "version": "v0.31"
+   },
+   "releases": "https://github.com/hneemann/Digital/releases",
+   "repo": "https://github.com/hneemann/Digital",
+   "stars": 6228
+  },
+  {
+   "author": "ankitpokhrel",
+   "category": "progetti",
+   "delivery": "repo",
+   "description": {
+    "en": "Search and update Jira issues from the terminal.",
+    "it": "Cerca e aggiorna attività Jira dal terminale."
+   },
+   "fonte": "topic productivity",
+   "id": "jira-cli",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/ankitpokhrel/jira-cli/blob/HEAD/LICENSE",
+   "name": "Jira CLI",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2025-08-31",
+    "packages": [],
+    "source": "https://github.com/ankitpokhrel/jira-cli/releases/tag/v1.7.0",
+    "version": "v1.7.0"
+   },
+   "releases": "https://github.com/ankitpokhrel/jira-cli/releases",
+   "repo": "https://github.com/ankitpokhrel/jira-cli",
+   "stars": 6107
+  },
+  {
+   "author": "Slackadays",
+   "category": "sistema",
+   "delivery": "repo",
+   "description": {
+    "en": "Copy text or files between commands and keep multiple terminal clipboards.",
+    "it": "Copia testi o file fra comandi e mantiene più appunti dal terminale."
+   },
+   "fonte": "topic productivity",
+   "id": "clipboard",
+   "level": "avanz",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/Slackadays/Clipboard/blob/HEAD/LICENSE",
+   "name": "Clipboard",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2024-11-17",
+    "packages": [],
+    "source": "https://github.com/Slackadays/Clipboard/releases/tag/0.10.0",
+    "version": "0.10.0"
+   },
+   "releases": "https://github.com/Slackadays/Clipboard/releases",
+   "repo": "https://github.com/Slackadays/Clipboard",
+   "stars": 5957
+  },
+  {
+   "author": "alainm23",
+   "category": "progetti",
+   "delivery": "repo",
+   "description": {
+    "en": "Organize task lists, due dates, and reminders in a Linux app.",
+    "it": "Organizza liste di attività, scadenze e promemoria in un'app per Linux."
+   },
+   "fonte": "topic productivity",
+   "id": "planify",
+   "level": "base",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/alainm23/planify/blob/HEAD/LICENSE",
+   "name": "Planify",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-08",
+    "packages": [],
+    "source": "https://github.com/alainm23/planify/releases/tag/v4.21.3",
+    "version": "v4.21.3"
+   },
+   "releases": "https://github.com/alainm23/planify/releases",
+   "repo": "https://github.com/alainm23/planify",
+   "stars": 5850
+  },
+  {
+   "author": "umputun",
+   "category": "comm",
+   "delivery": "repo",
+   "description": {
+    "en": "Add moderated comments to a website through a service you host.",
+    "it": "Aggiunge commenti moderati a un sito tramite un servizio proprio."
+   },
+   "fonte": "topic self-hosted",
+   "id": "remark42",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/umputun/remark42/blob/HEAD/LICENSE",
+   "name": "Remark42",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-09",
+    "packages": [],
+    "source": "https://github.com/umputun/remark42/releases/tag/v1.19.0",
+    "version": "v1.19.0"
+   },
+   "releases": "https://github.com/umputun/remark42/releases",
+   "repo": "https://github.com/umputun/remark42",
+   "stars": 5662
+  },
+  {
+   "author": "Splode",
+   "category": "ufficio",
+   "delivery": "desktop",
+   "description": {
+    "en": "Alternate focus sessions and breaks with a desktop timer.",
+    "it": "Alterna sessioni di concentrazione e pause con un timer da scrivania."
+   },
+   "fonte": "topic productivity",
+   "id": "pomotroid",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/Splode/pomotroid/blob/HEAD/LICENSE",
+   "name": "Pomotroid",
+   "proposta": {
+    "sistemi": {
+     "linux/x64": {
+      "asset": "Pomotroid_1.7.1_amd64.AppImage",
+      "bytes": 95373816,
+      "passes": true,
+      "release_date": "2026-05-11",
+      "sha256": "a7d19c65aae9707eb5de524689dbec9db36e90541e9a80a533ba4aee04762266",
+      "suffix": ".appimage",
+      "tag": "v1.7.1",
+      "url": "https://github.com/Splode/pomotroid/releases/download/v1.7.1/Pomotroid_1.7.1_amd64.AppImage",
+      "why": ""
+     },
+     "macos/arm64": {
+      "asset": "Pomotroid_1.7.1_universal.dmg",
+      "bytes": 16584248,
+      "passes": true,
+      "release_date": "2026-05-11",
+      "sha256": "2ccc0f4d64a8491f9771cb5a3c8df46b37ead752bd6592dcc9d562e4c139fd4a",
+      "suffix": ".dmg",
+      "tag": "v1.7.1",
+      "url": "https://github.com/Splode/pomotroid/releases/download/v1.7.1/Pomotroid_1.7.1_universal.dmg",
+      "why": ""
+     },
+     "windows/x64": {
+      "asset": "Pomotroid_1.7.1_x64-setup.exe",
+      "bytes": 5770979,
+      "passes": true,
+      "release_date": "2026-05-11",
+      "sha256": "a64e2a8c5d292720355033e26525fa751f226a1c5660b946857fbf114ef25fa1",
+      "suffix": ".exe",
+      "tag": "v1.7.1",
+      "url": "https://github.com/Splode/pomotroid/releases/download/v1.7.1/Pomotroid_1.7.1_x64-setup.exe",
+      "why": ""
+     }
+    },
+    "installa": [
+     "linux/x64",
+     "windows/x64"
+    ],
+    "mac_da_leggere": true,
+    "non_passa": {
+     "macos/arm64": "pacchetto Mac non ancora letto"
+    }
+   },
+   "release": {
+    "date": "2026-05-11",
+    "packages": [
+     {
+      "platform": "macos",
+      "size_max": 16584248,
+      "size_min": 16584248
+     },
+     {
+      "platform": "linux",
+      "size_max": 95373816,
+      "size_min": 95373816
+     },
+     {
+      "platform": "windows",
+      "size_max": 5770979,
+      "size_min": 5770979
+     }
+    ],
+    "source": "https://github.com/Splode/pomotroid/releases/tag/v1.7.1",
+    "version": "v1.7.1"
+   },
+   "releases": "https://github.com/Splode/pomotroid/releases",
+   "repo": "https://github.com/Splode/pomotroid",
+   "stars": 5660
+  },
+  {
+   "author": "homarr-labs",
+   "category": "infra",
+   "delivery": "repo",
+   "description": {
+    "en": "Build dashboards for home services with shortcuts and widgets.",
+    "it": "Compone dashboard per servizi domestici con collegamenti e widget."
+   },
+   "fonte": "topic privacy",
+   "id": "homarr",
+   "level": "base",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/homarr-labs/homarr/blob/HEAD/LICENSE",
+   "name": "Homarr",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-05",
+    "packages": [],
+    "source": "https://github.com/homarr-labs/homarr/releases/tag/v2.16.0",
+    "version": "v2.16.0"
+   },
+   "releases": "https://github.com/homarr-labs/homarr/releases",
+   "repo": "https://github.com/homarr-labs/homarr",
+   "stars": 5545
+  },
+  {
+   "author": "tagspaces",
+   "category": "sistema",
+   "delivery": "desktop",
+   "description": {
+    "en": "Organize local files with tags, folder browsing, and previews.",
+    "it": "Organizza file locali con tag, navigazione per cartelle e anteprime."
+   },
+   "fonte": "topic note-taking",
+   "id": "tagspaces",
+   "level": "base",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/tagspaces/tagspaces/blob/HEAD/LICENSE.txt",
+   "name": "TagSpaces",
+   "proposta": {
+    "sistemi": {
+     "linux/x64": {
+      "asset": "tagspaces-linux-x86_64-6.15.1.AppImage",
+      "bytes": 167948806,
+      "passes": true,
+      "release_date": "2026-11-16",
+      "sha256": "a2ca0b2f33049e24fb61325265171256c37eb5746a301f5a79db67c257b5cf09",
+      "suffix": ".appimage",
+      "tag": "v6.15.1",
+      "url": "https://github.com/tagspaces/tagspaces/releases/download/v6.15.1/tagspaces-linux-x86_64-6.15.1.AppImage",
+      "why": ""
+     },
+     "macos/arm64": {
+      "asset": "tagspaces-mac-arm64-6.15.1.dmg",
+      "bytes": 163679428,
+      "passes": true,
+      "release_date": "2026-11-16",
+      "sha256": "dbff1fe428fa0a838b3f2c72b24722b853e8a7b0472194d92cb22ba9225d573d",
+      "suffix": ".dmg",
+      "tag": "v6.15.1",
+      "url": "https://github.com/tagspaces/tagspaces/releases/download/v6.15.1/tagspaces-mac-arm64-6.15.1.dmg",
+      "why": ""
+     },
+     "windows/x64": {
+      "asset": "tagspaces-win-x64-6.15.1.exe",
+      "bytes": 152645760,
+      "passes": true,
+      "release_date": "2026-11-16",
+      "sha256": "1c4e7af23d8a7a463eecff4c2654a7a8a90cc7d19e030ac654b96401c45416a7",
+      "suffix": ".exe",
+      "tag": "v6.15.1",
+      "url": "https://github.com/tagspaces/tagspaces/releases/download/v6.15.1/tagspaces-win-x64-6.15.1.exe",
+      "why": ""
+     }
+    },
+    "installa": [
+     "linux/x64",
+     "windows/x64"
+    ],
+    "mac_da_leggere": true,
+    "non_passa": {
+     "macos/arm64": "pacchetto Mac non ancora letto"
+    }
+   },
+   "release": {
+    "date": "2026-11-16",
+    "packages": [
+     {
+      "platform": "macos",
+      "size_max": 163679428,
+      "size_min": 163679428
+     },
+     {
+      "platform": "linux",
+      "size_max": 167948806,
+      "size_min": 167948806
+     },
+     {
+      "platform": "windows",
+      "size_max": 152645760,
+      "size_min": 152645760
+     }
+    ],
+    "source": "https://github.com/tagspaces/tagspaces/releases/tag/v6.15.1",
+    "version": "v6.15.1"
+   },
+   "releases": "https://github.com/tagspaces/tagspaces/releases",
+   "repo": "https://github.com/tagspaces/tagspaces",
+   "stars": 5426
+  },
+  {
+   "author": "JuliaPluto",
+   "category": "didattica",
+   "delivery": "repo",
+   "description": {
+    "en": "Run Julia notebooks whose cells respond to changes in their dependencies.",
+    "it": "Esegue notebook Julia in cui le celle reagiscono alle modifiche delle dipendenze."
+   },
+   "fonte": "topic education",
+   "id": "pluto-jl",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/JuliaPluto/Pluto.jl/blob/HEAD/LICENSE",
+   "name": "Pluto",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-27",
+    "packages": [],
+    "source": "https://github.com/JuliaPluto/Pluto.jl/releases/tag/v1.1.0",
+    "version": "v1.1.0"
+   },
+   "releases": "https://github.com/JuliaPluto/Pluto.jl/releases",
+   "repo": "https://github.com/JuliaPluto/Pluto.jl",
+   "stars": 5421
+  },
+  {
+   "author": "Tribler",
+   "category": "rete",
+   "delivery": "desktop",
+   "description": {
+    "en": "Search and manage BitTorrent transfers from a desktop client.",
+    "it": "Cerca e gestisce trasferimenti BitTorrent da un client desktop."
+   },
+   "fonte": "topic privacy",
+   "id": "tribler",
+   "level": "avanz",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/Tribler/tribler/blob/HEAD/LICENSE.txt",
+   "name": "Tribler",
+   "proposta": {
+    "sistemi": {
+     "linux/x64": {
+      "asset": "tribler_8.4.3_x64.deb",
+      "bytes": 29375204,
+      "passes": true,
+      "release_date": "2026-06-18",
+      "sha256": "260c612286e0c0747d5a83df89cf47a078839d665d14a3e379c810fcfd75c186",
+      "suffix": ".deb",
+      "tag": "v8.4.3",
+      "url": "https://github.com/Tribler/tribler/releases/download/v8.4.3/tribler_8.4.3_x64.deb",
+      "why": ""
+     },
+     "macos/arm64": {
+      "asset": "tribler-8.4.3-arm.dmg",
+      "bytes": 42157323,
+      "passes": true,
+      "release_date": "2026-06-18",
+      "sha256": "5f6541b71f5537469728db8b7cda2fd0e2a11a33a3185db3339c518843b33e3c",
+      "suffix": ".dmg",
+      "tag": "v8.4.3",
+      "url": "https://github.com/Tribler/tribler/releases/download/v8.4.3/tribler-8.4.3-arm.dmg",
+      "why": ""
+     },
+     "windows/x64": {
+      "asset": "Tribler_8.4.3_x64.exe",
+      "bytes": 25763992,
+      "passes": true,
+      "release_date": "2026-06-18",
+      "sha256": "af007ac7e77d823ea7beba1e4762fcf112a50e710b668f2ba923feceeac038dd",
+      "suffix": ".exe",
+      "tag": "v8.4.3",
+      "url": "https://github.com/Tribler/tribler/releases/download/v8.4.3/Tribler_8.4.3_x64.exe",
+      "why": ""
+     }
+    },
+    "installa": [
+     "windows/x64"
+    ],
+    "mac_da_leggere": true,
+    "non_passa": {
+     "linux/x64": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
+     "macos/arm64": "pacchetto Mac non ancora letto"
+    }
+   },
+   "release": {
+    "date": "2026-06-18",
+    "packages": [
+     {
+      "platform": "macos",
+      "size_max": 42157323,
+      "size_min": 42157323
+     },
+     {
+      "platform": "linux",
+      "size_max": 29375204,
+      "size_min": 29375204
+     },
+     {
+      "platform": "windows",
+      "size_max": 25763992,
+      "size_min": 25763992
+     }
+    ],
+    "source": "https://github.com/Tribler/tribler/releases/tag/v8.4.3",
+    "version": "v8.4.3"
+   },
+   "releases": "https://github.com/Tribler/tribler/releases",
+   "repo": "https://github.com/Tribler/tribler",
+   "stars": 5372
+  },
+  {
+   "author": "ClearURLs",
+   "category": "rete",
+   "delivery": "repo",
+   "description": {
+    "en": "Remove tracking parameters from addresses in the browser.",
+    "it": "Elimina parametri di tracciamento dagli indirizzi nel browser."
+   },
+   "fonte": "topic privacy",
+   "id": "addon",
+   "level": "base",
+   "license": "LGPL-3.0",
+   "license_url": "https://github.com/ClearURLs/Addon/blob/HEAD/LICENSE",
+   "name": "ClearURLs",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-21",
+    "packages": [],
+    "source": "https://github.com/ClearURLs/Addon/releases/tag/1.28.0",
+    "version": "1.28.0"
+   },
+   "releases": "https://github.com/ClearURLs/Addon/releases",
+   "repo": "https://github.com/ClearURLs/Addon",
+   "stars": 5173
+  },
+  {
+   "author": "zidoro",
+   "category": "ufficio",
+   "delivery": "desktop",
+   "description": {
+    "en": "Use work and break intervals with a timer and task list.",
+    "it": "Usa intervalli di lavoro e pause con un timer e una lista di attività."
+   },
+   "fonte": "topic productivity",
+   "id": "pomatez",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/zidoro/pomatez/blob/HEAD/LICENSE",
+   "name": "Pomatez",
+   "proposta": {
+    "sistemi": {
+     "linux/x64": {
+      "asset": "Pomatez-v1.11.0-linux-x86_64.AppImage",
+      "bytes": 110859505,
+      "passes": true,
+      "release_date": "2026-05-19",
+      "sha256": "3e7b7eec58e3d644aabc7adf849469f4251d60d1f33072db84902ebb86a5837a",
+      "suffix": ".appimage",
+      "tag": "v1.11.0",
+      "url": "https://github.com/zidoro/pomatez/releases/download/v1.11.0/Pomatez-v1.11.0-linux-x86_64.AppImage",
+      "why": ""
+     },
+     "macos/arm64": {
+      "asset": "Pomatez-v1.11.0-mac-arm64.dmg",
+      "bytes": 101349383,
+      "passes": true,
+      "release_date": "2026-05-19",
+      "sha256": "7c24b6ddf6f913ec4eec26f097788d42eb0ead3c96560f579d0fd8babb6f405b",
+      "suffix": ".dmg",
+      "tag": "v1.11.0",
+      "url": "https://github.com/zidoro/pomatez/releases/download/v1.11.0/Pomatez-v1.11.0-mac-arm64.dmg",
+      "why": ""
+     },
+     "windows/x64": {
+      "asset": "Pomatez-v1.11.0-win-x64-setup.exe",
+      "bytes": 78298920,
+      "passes": true,
+      "release_date": "2026-05-19",
+      "sha256": "eaef8805002a035c3b645cf0ec0838858780578b2258faea0d70108de6781796",
+      "suffix": ".exe",
+      "tag": "v1.11.0",
+      "url": "https://github.com/zidoro/pomatez/releases/download/v1.11.0/Pomatez-v1.11.0-win-x64-setup.exe",
+      "why": ""
+     }
+    },
+    "installa": [
+     "linux/x64",
+     "windows/x64"
+    ],
+    "mac_da_leggere": true,
+    "non_passa": {
+     "macos/arm64": "pacchetto Mac non ancora letto"
+    }
+   },
+   "release": {
+    "date": "2026-05-19",
+    "packages": [
+     {
+      "platform": "macos",
+      "size_max": 101349383,
+      "size_min": 101349383
+     },
+     {
+      "platform": "linux",
+      "size_max": 110859505,
+      "size_min": 110859505
+     },
+     {
+      "platform": "windows",
+      "size_max": 78298920,
+      "size_min": 78298920
+     }
+    ],
+    "source": "https://github.com/zidoro/pomatez/releases/tag/v1.11.0",
+    "version": "v1.11.0"
+   },
+   "releases": "https://github.com/zidoro/pomatez/releases",
+   "repo": "https://github.com/zidoro/pomatez",
+   "stars": 4935
+  },
+  {
+   "author": "M66B",
+   "category": "comm",
+   "delivery": "repo",
+   "description": {
+    "en": "Manage IMAP mailboxes on Android with privacy settings.",
+    "it": "Gestisce caselle di posta IMAP su Android con impostazioni di riservatezza."
+   },
+   "fonte": "topic privacy",
+   "id": "fairemail",
+   "level": "base",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/M66B/FairEmail/blob/HEAD/LICENSE",
+   "name": "FairEmail",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-12",
+    "packages": [],
+    "source": "https://github.com/M66B/FairEmail/releases/tag/1.2344",
+    "version": "1.2344"
+   },
+   "releases": "https://github.com/M66B/FairEmail/releases",
+   "repo": "https://github.com/M66B/FairEmail",
+   "stars": 4879
+  },
+  {
+   "author": "sayanarijit",
+   "category": "sistema",
+   "delivery": "repo",
+   "description": {
+    "en": "Manage files in the terminal with a configurable interface and shortcuts.",
+    "it": "Gestisce file nel terminale con un'interfaccia configurabile e scorciatoie."
+   },
+   "fonte": "topic productivity",
+   "id": "xplr",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/sayanarijit/xplr/blob/HEAD/LICENSE",
+   "name": "xplr",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-25",
+    "packages": [],
+    "source": "https://github.com/sayanarijit/xplr/releases/tag/v1.2.2",
+    "version": "v1.2.2"
+   },
+   "releases": "https://github.com/sayanarijit/xplr/releases",
+   "repo": "https://github.com/sayanarijit/xplr",
+   "stars": 4860
+  },
+  {
+   "author": "huynhsontung",
+   "category": "video",
+   "delivery": "repo",
+   "description": {
+    "en": "Play local video on Windows through a desktop interface.",
+    "it": "Riproduce video locali su Windows da un'interfaccia desktop."
+   },
+   "fonte": "topic multimedia",
+   "id": "screenbox",
+   "level": "base",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/huynhsontung/Screenbox/blob/HEAD/LICENSE",
+   "name": "Screenbox",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-04",
+    "packages": [],
+    "source": "https://github.com/huynhsontung/Screenbox/releases/tag/v0.25.1",
+    "version": "v0.25.1"
+   },
+   "releases": "https://github.com/huynhsontung/Screenbox/releases",
+   "repo": "https://github.com/huynhsontung/Screenbox",
+   "stars": 4821
+  },
+  {
+   "author": "meetfranz",
+   "category": "comm",
+   "delivery": "repo",
+   "description": {
+    "en": "Bring messaging services together in a desktop window.",
+    "it": "Raggruppa servizi di messaggistica in una finestra desktop."
+   },
+   "fonte": "topic productivity",
+   "id": "franz",
+   "level": "base",
+   "license": "Apache-2.0",
+   "license_url": "https://github.com/meetfranz/franz/blob/HEAD/LICENSE",
+   "name": "Franz",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2025-04-09",
+    "packages": [],
+    "source": "https://github.com/meetfranz/franz/releases/tag/v5.11.0",
+    "version": "v5.11.0"
+   },
+   "releases": "https://github.com/meetfranz/franz/releases",
+   "repo": "https://github.com/meetfranz/franz",
+   "stars": 4732
+  },
+  {
+   "author": "muety",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Collect coding-time measurements and chart how they change.",
+    "it": "Raccoglie misure del tempo trascorso a programmare e ne mostra l'andamento."
+   },
+   "fonte": "topic productivity",
+   "id": "wakapi",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/muety/wakapi/blob/HEAD/LICENSE",
+   "name": "Wakapi",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-06",
+    "packages": [],
+    "source": "https://github.com/muety/wakapi/releases/tag/2.19.0",
+    "version": "2.19.0"
+   },
+   "releases": "https://github.com/muety/wakapi/releases",
+   "repo": "https://github.com/muety/wakapi",
+   "stars": 4489
+  },
+  {
+   "author": "PurpleI2P",
+   "category": "rete",
+   "delivery": "repo",
+   "description": {
+    "en": "Route supported applications through the I2P network.",
+    "it": "Instrada il traffico di applicazioni compatibili attraverso la rete I2P."
+   },
+   "fonte": "topic privacy",
+   "id": "i2pd",
+   "level": "avanz",
+   "license": "BSD-3-Clause",
+   "license_url": "https://github.com/PurpleI2P/i2pd/blob/HEAD/LICENSE",
+   "name": "i2pd",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-20",
+    "packages": [],
+    "source": "https://github.com/PurpleI2P/i2pd/releases/tag/3.0.0",
+    "version": "3.0.0"
+   },
+   "releases": "https://github.com/PurpleI2P/i2pd/releases",
+   "repo": "https://github.com/PurpleI2P/i2pd",
+   "stars": 4303
+  },
+  {
+   "author": "nuttyartist",
+   "category": "note",
+   "delivery": "repo",
+   "description": {
+    "en": "Write notes in a desktop editor and find them in a local collection.",
+    "it": "Scrive appunti in un editor desktop e li ritrova in una raccolta locale."
+   },
+   "fonte": "topic productivity",
+   "id": "notes",
+   "level": "base",
+   "license": "MPL-2.0",
+   "license_url": "https://github.com/nuttyartist/notes/blob/HEAD/LICENSE",
+   "name": "Notes",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2024-10-01",
+    "packages": [],
+    "source": "https://github.com/nuttyartist/notes/releases/tag/v2.3.1",
+    "version": "v2.3.1"
+   },
+   "releases": "https://github.com/nuttyartist/notes/releases",
+   "repo": "https://github.com/nuttyartist/notes",
+   "stars": 4268
+  },
+  {
+   "author": "redlib-org",
+   "category": "rete",
+   "delivery": "repo",
+   "description": {
+    "en": "Read public Reddit discussions through an interface you host yourself.",
+    "it": "Mostra discussioni pubbliche di Reddit attraverso un'interfaccia ospitata in proprio."
+   },
+   "fonte": "topic privacy",
+   "id": "redlib",
+   "level": "avanz",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/redlib-org/redlib/blob/HEAD/LICENSE",
+   "name": "Redlib",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-22",
+    "packages": [],
+    "source": "https://github.com/redlib-org/redlib/releases/tag/v0.40.0",
+    "version": "v0.40.0"
+   },
+   "releases": "https://github.com/redlib-org/redlib/releases",
+   "repo": "https://github.com/redlib-org/redlib",
+   "stars": 4081
+  },
+  {
+   "author": "ivoronin",
+   "category": "ufficio",
+   "delivery": "repo",
+   "description": {
+    "en": "Keep a work-and-break timer in the Mac menu bar.",
+    "it": "Tiene un timer per lavoro e pause nella barra dei menu del Mac."
+   },
+   "fonte": "topic productivity",
+   "id": "tomatobar",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/ivoronin/TomatoBar/blob/HEAD/LICENSE",
+   "name": "TomatoBar",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-02-19",
+    "packages": [],
+    "source": "https://github.com/ivoronin/TomatoBar/releases/tag/v3.6.1",
+    "version": "v3.6.1"
+   },
+   "releases": "https://github.com/ivoronin/TomatoBar/releases",
+   "repo": "https://github.com/ivoronin/TomatoBar",
+   "stars": 3621
+  },
+  {
+   "author": "mortbopet",
+   "category": "didattica",
+   "delivery": "desktop",
+   "description": {
+    "en": "Explore RISC-V instruction execution with a graphical simulator.",
+    "it": "Esplora l'esecuzione di istruzioni RISC-V con un simulatore grafico."
+   },
+   "fonte": "topic education",
+   "id": "ripes",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/mortbopet/Ripes/blob/HEAD/LICENSE",
+   "name": "Ripes",
+   "proposta": {
+    "sistemi": {
+     "linux/x64": {
+      "asset": "Ripes-v2.3.1-linux-x86_64.AppImage",
+      "bytes": 34396664,
+      "passes": true,
+      "release_date": "2026-10-28",
+      "sha256": "cda993447e3415e82630c00bc777caf7dd1c57acb84c42e5cb32184a5e722ccb",
+      "suffix": ".appimage",
+      "tag": "v2.3.1",
+      "url": "https://github.com/mortbopet/Ripes/releases/download/v2.3.1/Ripes-v2.3.1-linux-x86_64.AppImage",
+      "why": ""
+     },
+     "macos/arm64": {
+      "asset": "Ripes-v2.3.1-mac-universal2.zip",
+      "bytes": 69210520,
+      "passes": true,
+      "release_date": "2026-10-28",
+      "sha256": "17028445e74666360f3db6f6bded52187e52a0dcffce4e1f1b20bb59db84f81a",
+      "suffix": ".zip",
+      "tag": "v2.3.1",
+      "url": "https://github.com/mortbopet/Ripes/releases/download/v2.3.1/Ripes-v2.3.1-mac-universal2.zip",
+      "why": ""
+     },
+     "windows/x64": {
+      "asset": "Ripes-v2.3.1-win-x86_64.zip",
+      "bytes": 25525029,
+      "passes": true,
+      "release_date": "2026-10-28",
+      "sha256": "610f7753685064a905e113475c648412157e5ec4d361348f5fedc389f843c9af",
+      "suffix": ".zip",
+      "tag": "v2.3.1",
+      "url": "https://github.com/mortbopet/Ripes/releases/download/v2.3.1/Ripes-v2.3.1-win-x86_64.zip",
+      "why": ""
+     }
+    },
+    "installa": [
+     "linux/x64",
+     "windows/x64"
+    ],
+    "mac_da_leggere": true,
+    "non_passa": {
+     "macos/arm64": "pacchetto Mac non ancora letto"
+    }
+   },
+   "release": {
+    "date": "2026-10-28",
+    "packages": [
+     {
+      "platform": "macos",
+      "size_max": 69210520,
+      "size_min": 69210520
+     },
+     {
+      "platform": "linux",
+      "size_max": 34396664,
+      "size_min": 34396664
+     },
+     {
+      "platform": "windows",
+      "size_max": 25525029,
+      "size_min": 25525029
+     }
+    ],
+    "source": "https://github.com/mortbopet/Ripes/releases/tag/v2.3.1",
+    "version": "v2.3.1"
+   },
+   "releases": "https://github.com/mortbopet/Ripes/releases",
+   "repo": "https://github.com/mortbopet/Ripes",
+   "stars": 3541
+  },
+  {
+   "author": "frappe",
+   "category": "didattica",
+   "delivery": "repo",
+   "description": {
+    "en": "Publish courses with lessons, assessments, and learner management.",
+    "it": "Pubblica corsi con lezioni, valutazioni e gestione degli studenti."
+   },
+   "fonte": "topic education",
+   "id": "lms",
+   "level": "base",
+   "license": "AGPL-3.0",
+   "license_url": "https://github.com/frappe/lms/blob/HEAD/license.txt",
+   "name": "Frappe Learning",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-09",
+    "packages": [],
+    "source": "https://github.com/frappe/lms/releases/tag/v16.7.0",
+    "version": "v16.7.0"
+   },
+   "releases": "https://github.com/frappe/lms/releases",
+   "repo": "https://github.com/frappe/lms",
+   "stars": 3485
+  },
+  {
+   "author": "artempyanykh",
+   "category": "note",
+   "delivery": "repo",
+   "description": {
+    "en": "Add Markdown link completion and navigation to compatible editors.",
+    "it": "Aggiunge completamento e navigazione dei collegamenti Markdown agli editor compatibili."
+   },
+   "fonte": "topic note-taking",
+   "id": "marksman",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/artempyanykh/marksman/blob/HEAD/LICENSE",
+   "name": "Marksman",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-02-08",
+    "packages": [],
+    "source": "https://github.com/artempyanykh/marksman/releases/tag/2026-02-08",
+    "version": "2026-02-08"
+   },
+   "releases": "https://github.com/artempyanykh/marksman/releases",
+   "repo": "https://github.com/artempyanykh/marksman",
+   "stars": 3424
+  },
+  {
+   "author": "git-town",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Automate recurring Git branch operations during development.",
+    "it": "Automatizza operazioni ricorrenti sui rami Git durante lo sviluppo."
+   },
+   "fonte": "topic productivity",
+   "id": "git-town",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/git-town/git-town/blob/HEAD/LICENSE",
+   "name": "Git Town",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-11-17",
+    "packages": [],
+    "source": "https://github.com/git-town/git-town/releases/tag/v24.2.0",
+    "version": "v24.2.0"
+   },
+   "releases": "https://github.com/git-town/git-town/releases",
+   "repo": "https://github.com/git-town/git-town",
+   "stars": 3412
+  },
+  {
+   "author": "dullage",
+   "category": "note",
+   "delivery": "repo",
+   "description": {
+    "en": "Edit Markdown notes on the web and keep them in plain files.",
+    "it": "Modifica note Markdown via web conservandole in file semplici."
+   },
+   "fonte": "topic note-taking",
+   "id": "flatnotes",
+   "level": "base",
+   "license": "MIT",
+   "license_url": "https://github.com/dullage/flatnotes/blob/HEAD/LICENSE",
+   "name": "flatnotes",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-08-29",
+    "packages": [],
+    "source": "https://github.com/dullage/flatnotes/releases/tag/v5.5.5",
+    "version": "v5.5.5"
+   },
+   "releases": "https://github.com/dullage/flatnotes/releases",
+   "repo": "https://github.com/dullage/flatnotes",
+   "stars": 3295
+  },
+  {
+   "author": "joshmedeski",
+   "category": "sviluppo",
+   "delivery": "repo",
+   "description": {
+    "en": "Open and find tmux sessions associated with directories and projects.",
+    "it": "Apre e ritrova sessioni tmux associate a directory e progetti."
+   },
+   "fonte": "topic productivity",
+   "id": "sesh",
+   "level": "avanz",
+   "license": "MIT",
+   "license_url": "https://github.com/joshmedeski/sesh/blob/HEAD/LICENSE",
+   "name": "sesh",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-12-12",
+    "packages": [],
+    "source": "https://github.com/joshmedeski/sesh/releases/tag/v2.37.0",
+    "version": "v2.37.0"
+   },
+   "releases": "https://github.com/joshmedeski/sesh/releases",
+   "repo": "https://github.com/joshmedeski/sesh",
+   "stars": 2952
+  },
+  {
+   "author": "zk-org",
+   "category": "note",
+   "delivery": "repo",
+   "description": {
+    "en": "Index linked Markdown notes and access them from an editor or terminal.",
+    "it": "Indicizza note Markdown interconnesse e le rende accessibili da editor e terminale."
+   },
+   "fonte": "topic note-taking",
+   "id": "zk",
+   "level": "avanz",
+   "license": "GPL-3.0",
+   "license_url": "https://github.com/zk-org/zk/blob/HEAD/LICENSE",
+   "name": "zk",
+   "proposta": {
+    "sistemi": {},
+    "installa": [],
+    "mac_da_leggere": false,
+    "non_passa": {
+     "linux/x64": "scheda del repository",
+     "macos/arm64": "scheda del repository",
+     "windows/x64": "scheda del repository"
+    }
+   },
+   "release": {
+    "date": "2026-10-15",
+    "packages": [],
+    "source": "https://github.com/zk-org/zk/releases/tag/v0.15.7",
+    "version": "v0.15.7"
+   },
+   "releases": "https://github.com/zk-org/zk/releases",
+   "repo": "https://github.com/zk-org/zk",
+   "stars": 2940
+  }
+ ]
+}

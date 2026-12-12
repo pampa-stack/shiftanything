@@ -176,6 +176,21 @@ class TestAppNuove(unittest.TestCase):
                 self.assertEqual(len(richieste), 6 if primo else 0)
                 richieste.clear()
 
+    def test_la_ricerca_topic_continua_oltre_la_prima_pagina(self):
+        richieste = []
+
+        def api(endpoint):
+            richieste.append(endpoint)
+            first_page = endpoint.endswith("page=1")
+            items = [{"full_name": f"org/app-{i}", "stargazers_count": 3000 - i}
+                     for i in (range(100) if first_page else range(100, 102))]
+            return {"total_count": 102, "items": items}
+
+        with tempfile.TemporaryDirectory() as cartella:
+            result = nuove.cerca_topic("education", Path(cartella), api)
+        self.assertEqual([row["repo"] for row in result[99:]], ["org/app-99", "org/app-100", "org/app-101"])
+        self.assertTrue(richieste[-1].endswith("page=2"))
+
 
 if __name__ == "__main__":
     unittest.main()

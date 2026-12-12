@@ -167,7 +167,8 @@ def _letture_testo(percorso: Path) -> list[str]:
             dati.decode("utf-16-be", errors="replace")]
 
 
-# `netbox/users/models/tokens.py` (una fonte citata in una scheda): dopo /users/ c'è una cartella di codice, non una persona.
+# `netbox/users/models/tokens.py` (una fonte citata in una scheda): dopo /users/ minuscolo c'è una cartella di codice, non una persona.
+# Le home vere (`/Users/` di macOS, `/home/`, `/mnt/c/users/`) restano trovate con qualunque nome.
 CARTELLE_DI_CODICE = {"models", "api", "views", "serializers", "migrations", "templates", "forms", "management", "fixtures",
                       "graphql", "signals", "filters", "tables", "urls", "tests", "admin_views"}
 
@@ -206,7 +207,7 @@ def cerca_binario_testo(testo: str, modelli_nomi) -> list[tuple[int, str]]:
     """(posizione, tipo) in un pezzo di un binario già decodificato."""
     trovati = []
     for m in UNIX_BIN.finditer(testo):
-        if not e_finto(m.group("nome")) and m.group("nome") not in CARTELLE_DI_CODICE:
+        if not e_finto(m.group("nome")) and not (m.group(0).startswith("/users/") and m.group("nome") in CARTELLE_DI_CODICE):
             trovati.append((m.start(), "percorso /Users o /home con un nome di persona"))
     for m in WINDOWS_BIN.finditer(testo):
         if not e_finto(m.group("nome")):

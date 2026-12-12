@@ -173,7 +173,8 @@ CARTELLE_DI_CODICE = {"models", "api", "views", "serializers", "migrations", "te
                       "graphql", "signals", "filters", "tables", "urls", "tests", "admin_views"}
 
 
-SCHEMI_INDIRIZZO = {"http", "https", "ftp", "ftps", "sftp", "file", "ws", "wss", "git", "ssh", "svn", "s3", "gs", "data", "blob"}
+SCHEMI_INDIRIZZO = {"http", "https", "ftp", "ftps", "sftp", "file", "ws", "wss", "git", "ssh", "svn", "s3", "gs", "data", "blob",
+                    "tauri", "asset", "ipc"}  # gli indirizzi interni di Tauri (`tauri://window-created`)
 
 
 def _schema_di_un_indirizzo(testo: str, inizio: int) -> bool:

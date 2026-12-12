@@ -78,7 +78,8 @@ class TestPercorsiPersonali(unittest.TestCase):
     def test_binari_url_non_sono_percorsi_windows(self):
         for testo in ("https://ruffle.rs/", "https://docs.rs/rustls/latest/",
                       "https://raw.githubusercontent.com/x/y/main/src/cli.rs", "file:///x/src/main.rs",
-                      "contributorshttps://vikunja.io/a/src/main.rs"):
+                      "contributorshttps://vikunja.io/a/src/main.rs",
+                      "tauri://window-created/cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\tauri-2.12.5\\src\\window\\plugin.rs"):
             with self.subTest(testo=testo):
                 self.assertEqual(cp.cerca_binario_testo(testo, []), [])
 

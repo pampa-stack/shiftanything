@@ -16425,44 +16425,6 @@
       }
     },
     {
-      "id": "ai-punkpeye--awesome-mcp-clients",
-      "name": "awesome-mcp-clients",
-      "author": "punkpeye",
-      "repo": "https://github.com/punkpeye/awesome-mcp-clients",
-      "kind": "repo",
-      "category": "ai-guide",
-      "level": "base",
-      "lists": [
-        "awesome-mcp-servers"
-      ],
-      "stars": {
-        "count": 6653,
-        "date": "2026-12-07",
-        "source": "https://github.com/punkpeye/awesome-mcp-clients/stargazers"
-      },
-      "last_commit": "2026-06-07",
-      "license": {
-        "spdx": "MIT",
-        "declared": true
-      },
-      "copyleft": false,
-      "compatible": [],
-      "text": {
-        "beginner": {
-          "it": "Un elenco dei programmi (client) che sanno usare i server MCP.",
-          "en": "A list of the programs (clients) that can use MCP servers."
-        },
-        "intermediate": {
-          "it": "Utile per scegliere un programma compatibile; verifica sempre le funzioni sulla documentazione ufficiale del programma.",
-          "en": "Useful for picking a compatible program; always check features against the program's official documentation."
-        },
-        "expert": {
-          "it": "Elenco curato di client MCP della comunità. Aiuta a scegliere il client giusto confrontando funzioni e programmi.",
-          "en": "A curated community list of MCP clients. It helps pick the right client by comparing features and programs."
-        }
-      }
-    },
-    {
       "id": "ai-getsentry--mobilebuildmcp",
       "name": "MobileBuildMCP",
       "author": "getsentry",
@@ -21198,10 +21160,10 @@
       }
     },
     {
-      "id": "ai-ibm--assetopsbench",
+      "id": "ai-ibm-opensource--assetopsbench",
       "name": "AssetOpsBench",
       "author": "IBM",
-      "repo": "https://github.com/IBM/AssetOpsBench",
+      "repo": "https://github.com/ibm-opensource/AssetOpsBench",
       "kind": "repo",
       "category": "ai-hack",
       "level": "base",
@@ -21211,7 +21173,7 @@
       "stars": {
         "count": 2576,
         "date": "2026-12-07",
-        "source": "https://github.com/IBM/AssetOpsBench/stargazers"
+        "source": "https://github.com/ibm-opensource/AssetOpsBench/stargazers"
       },
       "last_commit": "2026-11-30",
       "license": {

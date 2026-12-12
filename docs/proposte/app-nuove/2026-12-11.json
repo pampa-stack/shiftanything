@@ -1,0 +1,458 @@
+{
+ "giorno": "2026-12-11",
+ "schede": [
+  {
+   "id": "worldmonitor",
+   "name": "worldmonitor",
+   "repo": "https://github.com/koala73/worldmonitor",
+   "author": "koala73",
+   "license": "AGPL-3.0",
+   "releases": "https://github.com/koala73/worldmonitor/releases",
+   "stars": 92437,
+   "da_completare": [
+    "description.it",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "World.Monitor_2.11.11_aarch64.dmg",
+      "tag": "v2.11.11",
+      "sha256": "d9dc7d1a694260b7f8a51536331a2dd2c570f12fd3e77ae26d22e3b6802bc0e1",
+      "url": "https://github.com/koala73/worldmonitor/releases/download/v2.11.11/World.Monitor_2.11.11_aarch64.dmg",
+      "release_date": "2026-12-07",
+      "bytes_approssimati": 68891443
+     },
+     "linux/x64": {
+      "asset": "World.Monitor_2.11.11_amd64.AppImage",
+      "tag": "v2.11.11",
+      "sha256": "315785c51dfc5125ca0e1ae3f88f0a02bf4d2aff69dd266720b63b55a805015d",
+      "url": "https://github.com/koala73/worldmonitor/releases/download/v2.11.11/World.Monitor_2.11.11_amd64.AppImage",
+      "release_date": "2026-12-07",
+      "bytes_approssimati": 231735296
+     },
+     "windows/x64": {
+      "asset": "World.Monitor_2.11.11_x64-setup.exe",
+      "tag": "v2.11.11",
+      "sha256": "cd2d3f506eaf115ebfa4458c49a1d0be5576fba88f646cf0394ed05f0b2eb920",
+      "url": "https://github.com/koala73/worldmonitor/releases/download/v2.11.11/World.Monitor_2.11.11_x64-setup.exe",
+      "release_date": "2026-12-07",
+      "bytes_approssimati": 45298483
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "trending"
+  },
+  {
+   "id": "eleven",
+   "name": "eleven",
+   "repo": "https://github.com/Zfinix/eleven",
+   "author": "Zfinix",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/Zfinix/eleven/releases",
+   "stars": 1066,
+   "da_completare": [
+    "description.it",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "linux/x64": {
+      "asset": "Eleven-0.1.16-x86_64.AppImage",
+      "tag": "v0.1.16",
+      "sha256": "eb62af6df02fa8326157c14c9713d8e98da8f29fdc91bbe6111faf5485917c70",
+      "url": "https://github.com/Zfinix/eleven/releases/download/v0.1.16/Eleven-0.1.16-x86_64.AppImage",
+      "release_date": "2026-11-24",
+      "bytes_approssimati": 199229440
+     },
+     "windows/x64": {
+      "asset": "Eleven-0.1.16-windows-x64.zip",
+      "tag": "v0.1.16",
+      "sha256": "1423c141729aa1fa422165b0f9620e261cca4b380bf52c4f9866a8080462a402",
+      "url": "https://github.com/Zfinix/eleven/releases/download/v0.1.16/Eleven-0.1.16-windows-x64.zip",
+      "release_date": "2026-11-24",
+      "bytes_approssimati": 213909504
+     }
+    },
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip"
+    }
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "flyenv",
+   "name": "FlyEnv",
+   "repo": "https://github.com/xpf0000/FlyEnv",
+   "author": "xpf0000",
+   "license": "BSD-3-Clause",
+   "releases": "https://github.com/xpf0000/FlyEnv/releases",
+   "stars": 3416,
+   "da_completare": [
+    "description.it",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "FlyEnv-4.21.2-arm64.dmg",
+      "tag": "v4.21.2",
+      "sha256": "8aaeed634334a63bb341b5f837b153ebc3de538a5899cc7aad6e6d5e04b0fcc4",
+      "url": "https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-4.21.2-arm64.dmg",
+      "release_date": "2026-12-07",
+      "bytes_approssimati": 177209344
+     },
+     "linux/x64": {
+      "asset": "FlyEnv-4.21.2-x64.deb",
+      "tag": "v4.21.2",
+      "sha256": "ece48a5e026560f0033b57182b2bddc44c62c520f9eb4876f575e1758d04bc9f",
+      "url": "https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-4.21.2-x64.deb",
+      "release_date": "2026-12-07",
+      "bytes_approssimati": 142606336
+     },
+     "windows/x64": {
+      "asset": "FlyEnv-Setup-4.21.2.exe",
+      "tag": "v4.21.2",
+      "sha256": "bfe35bc524b27dc736734d399b23a00208ad1fee5f6430667f5a2e927d9de050",
+      "url": "https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-Setup-4.21.2.exe",
+      "release_date": "2026-12-07",
+      "bytes_approssimati": 157286400
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "imhex",
+   "name": "ImHex",
+   "repo": "https://github.com/WerWolv/ImHex",
+   "author": "WerWolv",
+   "license": "GPL-2.0",
+   "releases": "https://github.com/WerWolv/ImHex/releases",
+   "stars": 56273,
+   "da_completare": [
+    "description.it",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "imhex-1.38.1-macOS-arm64.dmg",
+      "tag": "v1.38.1",
+      "sha256": "cbe57f8f16fd9a63bf0bd393d2db695ed201948a8f9167fd10b4af96847b0ee8",
+      "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-macOS-arm64.dmg",
+      "release_date": "2025-12-21",
+      "bytes_approssimati": 47395635
+     },
+     "linux/x64": {
+      "asset": "imhex-1.38.1-x86_64.AppImage",
+      "tag": "v1.38.1",
+      "sha256": "20417481f9c05f0f4f633f9cd590e53ab6596fd755cc5b4c53374e5ae198e864",
+      "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-x86_64.AppImage",
+      "release_date": "2025-12-21",
+      "bytes_approssimati": 189792256
+     },
+     "windows/x64": {
+      "asset": "imhex-1.38.1-Windows-x86_64.msi",
+      "tag": "v1.38.1",
+      "sha256": "f0be16446f546ade94e55c3626a67c831cc85c03965a9c12bacf0c076214851c",
+      "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-Windows-x86_64.msi",
+      "release_date": "2025-12-21",
+      "bytes_approssimati": 38273024
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "muxy",
+   "name": "muxy",
+   "repo": "https://github.com/muxy-app/muxy",
+   "author": "muxy-app",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/muxy-app/muxy/releases",
+   "stars": 2404,
+   "da_completare": [
+    "description.it",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Muxy-2.6.0-arm64.dmg",
+      "tag": "v2.6.0",
+      "sha256": "bac567988079e07b8f450d428c3dd124005295e0aded0ff48706fb388b10f500",
+      "url": "https://github.com/muxy-app/muxy/releases/download/v2.6.0/Muxy-2.6.0-arm64.dmg",
+      "release_date": "2026-11-29",
+      "bytes_approssimati": 29464985
+     },
+     "linux/x64": {
+      "asset": "Muxy-2.6.0-linux-x86_64.AppImage",
+      "tag": "v2.6.0",
+      "sha256": "1ad542c0c5c64ade7dcdaaac6b2bea59bca99f8120e3e0dcfffa9819f4b34fb1",
+      "url": "https://github.com/muxy-app/muxy/releases/download/v2.6.0/Muxy-2.6.0-linux-x86_64.AppImage",
+      "release_date": "2026-11-29",
+      "bytes_approssimati": 35756441
+     },
+     "windows/x64": {
+      "asset": "muxy-2.6.0-windows-x86_64.zip",
+      "tag": "v2.6.0",
+      "sha256": "819207f49a0c904523da194d8d939c0a03e8651d851a6472088033f2f49ceef9",
+      "url": "https://github.com/muxy-app/muxy/releases/download/v2.6.0/muxy-2.6.0-windows-x86_64.zip",
+      "release_date": "2026-11-29",
+      "bytes_approssimati": 27892121
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "port-killer",
+   "name": "port-killer",
+   "repo": "https://github.com/productdevbook/port-killer",
+   "author": "productdevbook",
+   "license": "MIT",
+   "releases": "https://github.com/productdevbook/port-killer/releases",
+   "stars": 5189,
+   "da_completare": [
+    "description.it",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "PortKiller-v3.4.0-macos.dmg",
+      "tag": "v3.4.0",
+      "sha256": "5265966e7308461b76f8bc35a4b0d28ba6f72150e4715d9a68b8c91b11d8fa60",
+      "url": "https://github.com/productdevbook/port-killer/releases/download/v3.4.0/PortKiller-v3.4.0-macos.dmg",
+      "release_date": "2026-10-15",
+      "bytes_approssimati": 8304721
+     },
+     "linux/x64": {
+      "asset": "PortKiller-v3.4.0-linux-x86_64.AppImage",
+      "tag": "v3.4.0",
+      "sha256": "63330290a1b6e671e6ba4da3e607879666281bb48fd26a52d17af2bb2606286e",
+      "url": "https://github.com/productdevbook/port-killer/releases/download/v3.4.0/PortKiller-v3.4.0-linux-x86_64.AppImage",
+      "release_date": "2026-10-15",
+      "bytes_approssimati": 972800
+     },
+     "windows/x64": {
+      "asset": "PortKiller-v3.4.0-windows-x64.zip",
+      "tag": "v3.4.0",
+      "sha256": "1e5cfacc2e7e1f99fc889c10d7fba66671d2336d3bd08a2d4e1a533a40f2182b",
+      "url": "https://github.com/productdevbook/port-killer/releases/download/v3.4.0/PortKiller-v3.4.0-windows-x64.zip",
+      "release_date": "2026-10-15",
+      "bytes_approssimati": 567296
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "switchhosts",
+   "name": "SwitchHosts",
+   "repo": "https://github.com/oldj/SwitchHosts",
+   "author": "oldj",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/oldj/SwitchHosts/releases",
+   "stars": 27545,
+   "da_completare": [
+    "description.it",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "SwitchHosts-5.0.3-mac-aarch64.dmg",
+      "tag": "v5.0.3",
+      "sha256": "dcc3feabcea1906941532150f13fd6d8a30e52d21d7dcccd6df65704ffc0792c",
+      "url": "https://github.com/oldj/SwitchHosts/releases/download/v5.0.3/SwitchHosts-5.0.3-mac-aarch64.dmg",
+      "release_date": "2026-10-20",
+      "bytes_approssimati": 4729077
+     },
+     "linux/x64": {
+      "asset": "SwitchHosts-5.0.3-linux-amd64.AppImage",
+      "tag": "v5.0.3",
+      "sha256": "fa6b2ac5eed7163eed2f7a777b5294e30b651c7a3afc7dc367bbad6f471960f0",
+      "url": "https://github.com/oldj/SwitchHosts/releases/download/v5.0.3/SwitchHosts-5.0.3-linux-amd64.AppImage",
+      "release_date": "2026-10-20",
+      "bytes_approssimati": 83781222
+     },
+     "windows/x64": {
+      "asset": "SwitchHosts-5.0.3-windows-x64-setup.exe",
+      "tag": "v5.0.3",
+      "sha256": "0f0af3e5f4bae316eede8ff1299f15e7cca8da81be33e3aac7153a278d434ed1",
+      "url": "https://github.com/oldj/SwitchHosts/releases/download/v5.0.3/SwitchHosts-5.0.3-windows-x64-setup.exe",
+      "release_date": "2026-10-20",
+      "bytes_approssimati": 3533701
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "mockoon",
+   "name": "mockoon",
+   "repo": "https://github.com/mockoon/mockoon",
+   "author": "mockoon",
+   "license": "MIT",
+   "releases": "https://github.com/mockoon/mockoon/releases",
+   "stars": 8519,
+   "da_completare": [
+    "description.it",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "mockoon.setup.9.11.0.arm64.dmg",
+      "tag": "v9.11.0",
+      "sha256": "0f1a41b56d7b67474854c2f65fed638f6975a84535db469225da84aa3dadad8f",
+      "url": "https://github.com/mockoon/mockoon/releases/download/v9.11.0/mockoon.setup.9.11.0.arm64.dmg",
+      "release_date": "2026-12-03",
+      "bytes_approssimati": 131072000
+     },
+     "linux/x64": {
+      "asset": "mockoon-9.11.0.x86_64.AppImage",
+      "tag": "v9.11.0",
+      "sha256": "aca589c1661d9e7aaee0aa16a2a1588ecbe135a07dd9418cb2334119e69aae5b",
+      "url": "https://github.com/mockoon/mockoon/releases/download/v9.11.0/mockoon-9.11.0.x86_64.AppImage",
+      "release_date": "2026-12-03",
+      "bytes_approssimati": 136314880
+     },
+     "windows/x64": {
+      "asset": "mockoon.setup.9.11.0.exe",
+      "tag": "v9.11.0",
+      "sha256": "be6358d1e50a413367251b313b302c284c497ff928918f15281d56c4d962601c",
+      "url": "https://github.com/mockoon/mockoon/releases/download/v9.11.0/mockoon.setup.9.11.0.exe",
+      "release_date": "2026-12-03",
+      "bytes_approssimati": 127926272
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  },
+  {
+   "id": "yaak",
+   "name": "yaak",
+   "repo": "https://github.com/mountain-loop/yaak",
+   "author": "mountain-loop",
+   "license": "MIT",
+   "releases": "https://github.com/mountain-loop/yaak/releases",
+   "stars": 19623,
+   "da_completare": [
+    "description.it",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery",
+    "prova su un sistema vero"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Yaak_2026.9.1_aarch64.dmg",
+      "tag": "v2026.9.1",
+      "sha256": "9e33bd239292fca9645a4ee6c29ced1cd40ca7a741d9dbcc18a3b1e142594ee8",
+      "url": "https://github.com/mountain-loop/yaak/releases/download/v2026.9.1/Yaak_2026.9.1_aarch64.dmg",
+      "release_date": "2026-11-01",
+      "bytes_approssimati": 69206016
+     },
+     "linux/x64": {
+      "asset": "yaak_2026.9.1_amd64.AppImage",
+      "tag": "v2026.9.1",
+      "sha256": "e9d0eb791a34c8d1278b359e732bbdc1626ff26a2c1766672b248f41f544d59b",
+      "url": "https://github.com/mountain-loop/yaak/releases/download/v2026.9.1/yaak_2026.9.1_amd64.AppImage",
+      "release_date": "2026-11-01",
+      "bytes_approssimati": 154140672
+     },
+     "windows/x64": {
+      "asset": "Yaak_2026.9.1_x64-setup.exe",
+      "tag": "v2026.9.1",
+      "sha256": "823084c8833add90c5ffd35bf38f49d2b9867f054920b2f22e00662b88a05750",
+      "url": "https://github.com/mountain-loop/yaak/releases/download/v2026.9.1/Yaak_2026.9.1_x64-setup.exe",
+      "release_date": "2026-11-01",
+      "bytes_approssimati": 46766489
+     }
+    },
+    "non_passa": {}
+   },
+   "fonte": "lista jaywcjlove/awesome-mac"
+  }
+ ]
+}

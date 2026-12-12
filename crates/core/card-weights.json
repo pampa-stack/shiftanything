@@ -65,6 +65,14 @@
       "tag": "26.09.4"
     },
     {
+      "id": "anki",
+      "kind": "Msi",
+      "name": "anki-26.11-win-x64.msi",
+      "platform": "windows",
+      "size": 202170368,
+      "tag": "26.11"
+    },
+    {
       "id": "anythingllm",
       "kind": "AppImage",
       "name": "AnythingLLMDesktop.AppImage",
@@ -337,6 +345,14 @@
       "tag": "v1.7.4"
     },
     {
+      "id": "clypra",
+      "kind": "Msi",
+      "name": "Clypra_1.9.3_x64_en-US.msi",
+      "platform": "windows",
+      "size": 95731712,
+      "tag": "v1.9.3"
+    },
+    {
       "id": "codenomad",
       "kind": "AppImage",
       "name": "CodeNomad-Tauri-linux-x64-1.1.0.AppImage",
@@ -463,6 +479,14 @@
       "platform": "windows",
       "size": 45981696,
       "tag": "v0.6.76"
+    },
+    {
+      "id": "dbx",
+      "kind": "Msi",
+      "name": "DBX_0.6.79_x64_en-US.msi",
+      "platform": "windows",
+      "size": 50163712,
+      "tag": "v0.6.79"
     },
     {
       "id": "deckcraft",
@@ -929,6 +953,14 @@
       "tag": "v3.11.0"
     },
     {
+      "id": "geolibre",
+      "kind": "Msi",
+      "name": "GeoLibre.Desktop_3.13.0_x64_en-US.msi",
+      "platform": "windows",
+      "size": 50812094,
+      "tag": "v3.13.0"
+    },
+    {
       "id": "gmpublisher",
       "kind": "Msi",
       "name": "gmpublisher_2.12.2_x64_en-US.msi",
@@ -1161,6 +1193,14 @@
       "tag": "0.102.2"
     },
     {
+      "id": "koharu",
+      "kind": "Msi",
+      "name": "Koharu_0.119.1_x64_en-US.msi",
+      "platform": "windows",
+      "size": 242593792,
+      "tag": "0.119.1"
+    },
+    {
       "id": "ksnip",
       "kind": "Msi",
       "name": "ksnip-1.10.0.msi",
@@ -1377,6 +1417,14 @@
       "tag": "v0.16.0"
     },
     {
+      "id": "mailcraft",
+      "kind": "Msi",
+      "name": "mailcraft-0.17.1-windows-x64.msi",
+      "platform": "windows",
+      "size": 38785024,
+      "tag": "v0.17.1"
+    },
+    {
       "id": "markeron",
       "kind": "Msi",
       "name": "MarkerOn_2.35.4_x64_zh-CN.msi",
@@ -1393,6 +1441,14 @@
       "tag": "v2.35.5"
     },
     {
+      "id": "markeron",
+      "kind": "Msi",
+      "name": "MarkerOn_2.49.0_x64_zh-CN.msi",
+      "platform": "windows",
+      "size": 5013504,
+      "tag": "v2.49.0"
+    },
+    {
       "id": "markflowy",
       "kind": "Msi",
       "name": "MarkFlowy_v1.4.0_x64.msi",
@@ -1407,6 +1463,14 @@
       "platform": "windows",
       "size": 30261248,
       "tag": "v1.4.1"
+    },
+    {
+      "id": "markflowy",
+      "kind": "Msi",
+      "name": "MarkFlowy_v1.4.2_x64.msi",
+      "platform": "windows",
+      "size": 30437376,
+      "tag": "v1.4.2"
     },
     {
       "id": "mattermost",
@@ -1599,6 +1663,14 @@
       "platform": "windows",
       "size": 38293504,
       "tag": "v1.4.1"
+    },
+    {
+      "id": "nightingale",
+      "kind": "Msi",
+      "name": "Nightingale_1.5.0_x64_en-US.msi",
+      "platform": "windows",
+      "size": 38391808,
+      "tag": "v1.5.0"
     },
     {
       "id": "nomacs",
@@ -1905,6 +1977,14 @@
       "tag": "v0.23.1"
     },
     {
+      "id": "photocraft",
+      "kind": "Msi",
+      "name": "photocraft-0.24.6-windows-x64.msi",
+      "platform": "windows",
+      "size": 171552768,
+      "tag": "v0.24.6"
+    },
+    {
       "id": "qalculate",
       "kind": "Msi",
       "name": "qalculate-5.11.0-x64.msi",
@@ -1935,6 +2015,14 @@
       "platform": "windows",
       "size": 39235584,
       "tag": "v26.11.16"
+    },
+    {
+      "id": "qownnotes",
+      "kind": "Msi",
+      "name": "QOwnNotes.msi",
+      "platform": "windows",
+      "size": 40341504,
+      "tag": "v26.12.9"
     },
     {
       "id": "rapidraw",
@@ -2113,6 +2201,14 @@
       "tag": "v0.51.2"
     },
     {
+      "id": "solidcraft",
+      "kind": "Msi",
+      "name": "solidcraft-0.62.0-windows-x64.msi",
+      "platform": "windows",
+      "size": 155193344,
+      "tag": "v0.62.0"
+    },
+    {
       "id": "solomd",
       "kind": "Deb",
       "name": "SoloMD_5.4.6_amd64.deb",
@@ -2143,6 +2239,14 @@
       "platform": "windows",
       "size": 15261696,
       "tag": "v5.4.6"
+    },
+    {
+      "id": "solomd",
+      "kind": "Msi",
+      "name": "SoloMD_5.5.6_x64_en-US.msi",
+      "platform": "windows",
+      "size": 15634432,
+      "tag": "v5.5.6"
     },
     {
       "id": "sonic-visualiser",

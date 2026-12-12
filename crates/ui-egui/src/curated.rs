@@ -255,7 +255,7 @@ impl LauncherUi {
                 self.favorite_button(ui, app);
             });
         });
-        ui.add(egui::Label::new(if crate::i18n::current().code() == "it" { &app.description.it } else { &app.description.en }).truncate());
+        ui.label(if crate::i18n::current().code() == "it" { &app.description.it } else { &app.description.en });
         let size = egui::vec2(width, 134.0);
         let (rect, response) = ui.allocate_exact_size(size, egui::Sense::click());
         ui.painter().rect_filled(rect, 4.0, t.sunken);

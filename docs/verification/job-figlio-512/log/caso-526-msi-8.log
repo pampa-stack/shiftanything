@@ -1,0 +1,15 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+BUILT-FROM commit=592f4a20530875bc91c9d2ca1c52b29ee88df543 launcher-binary-sha256=f719dfc9b3ac223f59af9efb692f2349ce18ae0b85db5f99c68b825a16f01af2
+### standard user
+STD_USER=W7Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+### msi install (DeskFlow 1.27.0 x64, per user)
+  | Error: "Run only in the disposable Windows verification VM (SHIFT_WINDOWS_MSI_QA=disposable-vm)"
+  EXIT=1 SECONDS=0.3
+### msi remove
+  | Error: "Run only in the disposable Windows verification VM (SHIFT_WINDOWS_MSI_QA=disposable-vm)"
+  EXIT=1 SECONDS=0.2
+### leftovers
+  | Error: "Run only in the disposable Windows verification VM (SHIFT_WINDOWS_MSI_QA=disposable-vm)"
+  EXIT=1 SECONDS=0.2
+### done

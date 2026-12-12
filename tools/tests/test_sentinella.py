@@ -163,6 +163,26 @@ class SentinelTests(unittest.TestCase):
         edit, = [args for args, _ in gh.calls if args[:2] == ["issue", "edit"]]
         self.assertEqual(edit[2], "4")
 
+    def test_digest_includes_entries_beyond_display_limit(self):
+        changes = [{"id": f"app-{i:03}", "kind": "release", "before": {"version": "1"},
+                    "release": {"version": "2"}} for i in range(201)]
+        first = sentinel.body({"changes": changes})
+        changes[-1]["release"]["version"] = "3"
+        self.assertNotEqual(sentinel.MARKER.search(first)[1], sentinel.MARKER.search(sentinel.body({"changes": changes}))[1])
+
+    def test_invalid_api_response_is_refused(self):
+        text = sentinel.body(self.run_watch("v1.1.0"))
+        with self.assertRaises(ValueError):
+            sentinel.publish(text, "o/r", lambda *args, **kwargs: '{}')
+
+    def test_duplicate_open_issues_are_reported(self):
+        text = sentinel.body(self.run_watch("v1.1.0"))
+        gh = FakeIssues([{"number": 1, "body": text}, {"number": 2, "body": text}])
+        output = io.StringIO()
+        with redirect_stderr(output):
+            sentinel.publish(text, "o/r", gh)
+        self.assertIn("più issue", output.getvalue())
+
     def test_doc_change_and_release_of_the_same_app_share_one_issue(self):
         report = self.run_watch("v1.1.0")
         report["doc_changes"] = [{"id": "prova", "source": "https://docs.example/api",
@@ -200,6 +220,23 @@ class DocumentationTests(unittest.TestCase):
 
         with patch.object(updater, "doc_hash", side_effect=fake):
             return updater.check_docs(self.catalog, baseline, set())
+
+    def test_second_source_is_checked_and_reported(self):
+        first, second = "https://docs.example/uno", "https://docs.example/second"
+        self.catalog[0]["agent"].append({"source": second})
+        baseline = {"apps": {"uno": {"sources": [{"source": first, "hash": HASH_A},
+                                                        {"source": second, "hash": HASH_A}]}}}
+        report, pages = self.check({first: HASH_A, second: HASH_B,
+                                    "https://github.com/example/due/blob/main/docs/api.md": HASH_B}, baseline)
+        self.assertEqual(report["doc_changes"][0]["source"], second)
+        updater.docs_baseline(pages)
+        self.assertIn(second, sentinel.body(report))
+
+    def test_numeric_hex_host_is_refused_before_network_access(self):
+        with patch.object(updater, "build_opener") as opener:
+            with self.assertRaises(ValueError):
+                updater.fetch_page("https://0x7f.0.0.1/x")
+            opener.assert_not_called()
 
     def test_first_sight_is_recorded_but_is_not_a_change(self):
         report, pages = self.check({"https://docs.example/uno": HASH_A,

@@ -631,7 +631,7 @@ def page_hash(payload, content_type):
 def fetch_page(url):
     parts = urlsplit(url)
     host = parts.hostname or ""
-    if parts.scheme != "https" or not host or host == "localhost" or ":" in host or re.fullmatch(r"[\d.]+", host):
+    if parts.scheme != "https" or not host or host == "localhost" or ":" in host or re.fullmatch(r"(?:0x[0-9a-f]+|[0-9]+)(?:\.(?:0x[0-9a-f]+|[0-9]+))*\.?", host, re.IGNORECASE):
         raise ValueError("Pagina non ammessa")
     request = Request(url, headers={"Accept": "text/html,text/plain,*/*;q=0.5", "User-Agent": "ShiftAnything-Catalog/1.0"})
     with build_opener(SameOriginRedirect()).open(request, timeout=20) as res:
@@ -682,17 +682,25 @@ def check_docs(catalog, baseline, selected):
         sources = [entry.get("source") for entry in app.get("agent") or [] if entry.get("source")]
         if not sources:
             continue
-        url = sources[0]
-        try:
-            digest = doc_hash(url)
-        except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
-            skipped.append({"id": app_id, "reason": "doc_source_error"})
-            continue
-        checked.add(app_id)
-        pages[app_id] = {"source": url, "hash": digest}
-        before = previous.get(app_id)
-        if before and before.get("source") == url and before.get("hash") != digest:
-            changes.append({"id": app_id, "source": url, "before": before["hash"], "after": digest})
+        before = previous.get(app_id) or {}
+        old = before.get("sources", [before] if before else [])
+        old_by_url = {entry["source"]: entry for entry in old}
+        results = []
+        for url in dict.fromkeys(sources):
+            try:
+                digest = doc_hash(url)
+            except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
+                skipped.append({"id": app_id, "reason": "doc_source_error"})
+                if url in old_by_url:
+                    results.append(old_by_url[url])
+                continue
+            checked.add(app_id)
+            results.append({"source": url, "hash": digest})
+            prior = old_by_url.get(url)
+            if prior and prior.get("hash") != digest:
+                changes.append({"id": app_id, "source": url, "before": prior["hash"], "after": digest})
+        if results:
+            pages[app_id] = results[0] if len(results) == 1 else {"sources": results}
     return {"doc_checked": sorted(checked), "doc_changes": changes, "doc_skipped": skipped}, {"schema": 1, "apps": pages}
 
 
@@ -700,7 +708,8 @@ def docs_baseline(document):
     if not isinstance(document, dict) or document.get("schema") != 1 or not isinstance(document.get("apps"), dict):
         raise ValueError("Baseline delle pagine non valida")
     for entry in document["apps"].values():
-        if not isinstance(entry, dict) or not isinstance(entry.get("source"), str) or not isinstance(entry.get("hash"), str):
+        rows = entry.get("sources", [entry]) if isinstance(entry, dict) else None
+        if not isinstance(rows, list) or not rows or any(not isinstance(row, dict) or not isinstance(row.get("source"), str) or not isinstance(row.get("hash"), str) for row in rows):
             raise ValueError("Riga della baseline delle pagine non valida")
     return document
 

@@ -73,9 +73,9 @@ def entries(report):
         app_id = clean(change.get("id"), APP_ID) if isinstance(change, dict) else ABSENT
         if app_id == ABSENT:
             continue
-        apps.setdefault(app_id, {})["docs"] = (
+        apps.setdefault(app_id, {}).setdefault("docs", []).append((
             (clean(change.get("before"), HASH), clean(change.get("after"), HASH), clean_url(change.get("source"))),
-            [change.get("before"), change.get("after"), change.get("source")])
+            [change.get("before"), change.get("after"), change.get("source")]))
     # Voci della sezione AI (#115): solo id, tipo di cambio, licenza o stelle e l'indirizzo del repo, ognuno da una lista di caratteri.
     for change in report.get("ai_changes") or []:
         if not isinstance(change, dict):
@@ -103,8 +103,10 @@ def lines(found):
     for app_id, kinds in found:
         for kind, label in (("release", "release"), ("docs", "documentazione"), ("ai", "AI")):
             if kind in kinds:
-                before, after, url = kinds[kind][0]
-                result.append(f"- `{app_id}` · {label} · {before} → {after} · {url}")
+                values = kinds[kind] if kind == "docs" else [kinds[kind]]
+                for value in values:
+                    before, after, url = value[0]
+                    result.append(f"- `{app_id}` · {label} · {before} → {after} · {url}")
     return result
 
 
@@ -116,7 +118,7 @@ def body(report):
         return None
     if len(every) > MAX_APPS:
         shown.append(f"- … altre {len(every) - MAX_APPS} voci non mostrate (oltre {MAX_APPS}): si leggono nel rapporto dello snapshot")
-    raw = json.dumps([[app_id, {kind: value[1] for kind, value in kinds.items()}] for app_id, kinds in found],
+    raw = json.dumps([[app_id, {kind: [item[1] for item in value] if kind == "docs" else value[1] for kind, value in kinds.items()}] for app_id, kinds in every],
                      sort_keys=True, default=str)
     digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()
     intro = ("Elenco generato dallo script giornaliero. Contiene solo id, versioni, URL e hash: "
@@ -138,10 +140,14 @@ def publish(text, repo, run=gh, author=TRUSTED_AUTHOR):
     Only issues written by `author` count: someone else putting the label on their own issue
     must not take over the list the Manager trusts."""
     digest = MARKER.search(text)[1]
-    found = json.loads(run(["api", f"repos/{repo}/issues?labels={LABEL}&state=all&per_page=100"], repo) or "[]")
+    found = json.loads(run(["api", f"repos/{repo}/issues?labels={LABEL}&state=all&per_page=100"], repo))
+    if not isinstance(found, list) or not all(isinstance(issue, dict) for issue in found):
+        raise ValueError("Risposta issue non valida")
     listing = [issue for issue in found if "pull_request" not in issue
                and (issue.get("user") or {}).get("login") == author]
     opened = sorted((issue for issue in listing if issue["state"] == "open"), key=lambda issue: issue["number"])
+    if len(opened) > 1:
+        print("Attenzione: più issue degli aggiornamenti aperte; aggiornare i duplicati a mano", file=sys.stderr)
     if opened:
         current = opened[0]
         marker = MARKER.search(current.get("body") or "")

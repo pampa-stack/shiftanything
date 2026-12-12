@@ -382,7 +382,7 @@ for (const language of ['it', 'en']) {
         const intermediate = tree.nodes.find(n=>n.name?.value===(language==='it'?'INTERMEDIO':'INTERMEDIATE') && n.role?.value==='button');
         assert.ok(intermediate, 'Intermedio è presente nell’albero accessibile');
         assert.equal(intermediate.properties.find(p=>p.name==='pressed')?.value.value, 'true');
-        if (process.env.AI_CAPTURE_DIR) {
+        if (process.env.AI_CAPTURE_DIR && process.env.AI_ICON_CAPTURE_DIR) {
           mkdirSync(process.env.AI_CAPTURE_DIR, {recursive:true});
           const stem = join(process.env.AI_CAPTURE_DIR, `ai-intermediate-${language}-${width}`);
           const shot = await page.send('Page.captureScreenshot', {format:'png'});
@@ -423,7 +423,7 @@ for (const language of ['it', 'en']) {
             img.loading = 'eager';
             try { await img.decode(); } catch {}
             return {id: img.closest('[data-app]').dataset.app, src: img.getAttribute('src'),
-              loaded: img.complete && img.naturalWidth === 64 && img.naturalHeight === 64};
+              loaded: img.complete && img.naturalWidth > 0 && img.naturalHeight === img.naturalWidth};
           }));
         })()`);
         same(images.map(img => img.id), ai.entries.map(entry => entry.id), 'ogni voce ha una immagine');

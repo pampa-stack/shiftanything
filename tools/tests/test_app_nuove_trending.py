@@ -133,6 +133,49 @@ class TestAppNuove(unittest.TestCase):
                                        trending=("https://github.com/trending?since=daily",), liste=())
             self.assertEqual(proposte[0]["id"], "app-2")
 
+    def test_topic_riusa_api_e_licenze_in_cache_ed_esclude_repository_gia_noti(self):
+        def riga(repo, stelle=2000, licenza="MIT"):
+            return {"full_name": repo, "stargazers_count": stelle, "license": {"spdx_id": licenza},
+                    "description": "testo della fonte da non copiare"}
+
+        def api(endpoint):
+            richieste.append(endpoint)
+            self.assertIn("sort=stars&order=desc", endpoint)
+            righe = [riga("Origine/Server"), riga("Origine/Stabile"), riga("Origine/Anteprima"),
+                     riga("Origine/Gia"), riga("Origine/Scartata"), riga("Origine/Chiusa", licenza="NOASSERTION")]
+            if "topic%3Aprivacy" in endpoint:
+                righe = [riga("origine/server")]
+            return {"total_count": len(righe), "items": righe}
+
+        def release(repo):
+            richieste.append(repo)
+            if repo.endswith("/Stabile"):
+                return None
+            return {"tag_name": "v1.0", "draft": False, "prerelease": repo.endswith("/Anteprima"),
+                    "published_at": OGGI.isoformat(), "assets": []}
+
+        def pagina(url):
+            richieste.append(url)
+            self.assertTrue(url.endswith("/Origine/Server/HEAD/LICENSE"))
+            return "MIT License\nPermission is hereby granted, free of charge", url
+
+        cards = [{"id": "gia", "repo": "https://github.com/origine/gia/releases"}]
+        richieste = []
+        with tempfile.TemporaryDirectory() as cartella:
+            for primo in (True, False):
+                proposte, rapporto = nuove.esegui_topic(
+                    cards, Path(cartella), OGGI, {"origine/scartata"}, api, release, pagina,
+                    topics=("self-hosted", "privacy"))
+                self.assertEqual([p["id"] for p in proposte], ["server"])
+                self.assertEqual(proposte[0]["proposta"]["sistemi"], {})
+                self.assertTrue(proposte[0]["license_url"].endswith("/HEAD/LICENSE"))
+                self.assertEqual(rapporto["gia_in_catalogo"], 1)
+                self.assertEqual(rapporto["gia_valutati"], 1)
+                self.assertNotIn("testo della fonte", json.dumps(proposte))
+                self.assertEqual(rapporto["richieste_release"], 3 if primo else 0)
+                self.assertEqual(len(richieste), 6 if primo else 0)
+                richieste.clear()
+
 
 if __name__ == "__main__":
     unittest.main()

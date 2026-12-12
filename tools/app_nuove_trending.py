@@ -11,6 +11,10 @@ pagina della release, e applica lo STESSO standard di `standard_installabile.py`
 copia. Chi passa per almeno un sistema entra nel file delle proposte.
 
     python3 tools/app_nuove_trending.py --cache CARTELLA [--max-repo 80] [--out docs/proposte/app-nuove] [--apri-pr]
+    python3 tools/app_nuove_trending.py --topic-uso --cache CARTELLA [--stato-precedente FILE] [--out CARTELLA]
+
+Il giro dei topic usa la ricerca GitHub e una richiesta per repository per la release stabile. La cache conserva
+pagine ridotte, metadati delle release e riferimenti alle licenze lette. Comprende anche le proposte senza pacchetto.
 
 Uscita: `AAAA-MM-GG.json` (le schede proposte: i campi che le pagine danno, `da_completare` per il resto, i pacchetti
 trovati per sistema) e `AAAA-MM-GG.md` (il rapporto: cosa si è letto, cosa è passato, perché gli altri no). Le dimensioni
@@ -28,16 +32,19 @@ in nessuna istruzione; le descrizioni non vengono riportate nei file.
 import argparse
 import json
 import re
+import subprocess
 import sys
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
-from urllib.parse import quote, unquote
+from urllib.error import HTTPError
+from urllib.parse import quote, unquote, urlencode
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pr_automatica
 import standard_installabile as standard
+from aggiorna_release import github, github_api
 
 ROOT = Path(__file__).resolve().parents[1]
 CARDS = ROOT / "crates" / "core" / "curated.json"
@@ -53,16 +60,163 @@ LISTE = (  # (repository, ramo): README grezzo senza API
 REPO = re.compile(r"https://github\.com/([A-Za-z0-9][\w.-]*/[A-Za-z0-9_][\w.-]*)")
 NON_REPO = {"topics", "sponsors", "orgs", "features", "marketplace", "settings", "login", "about", "pricing", "collections", "apps"}
 GIORNI_RIPETIZIONE = 14  # un repository scartato si rilegge dopo due settimane (può aver pubblicato una release)
+TOPIC_USO = ("productivity", "self-hosted", "note-taking", "privacy", "developer-tools", "multimedia", "education")
+NOME_REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+")
+LICENZE_TOPIC = {
+    "MIT": "permission is hereby granted, free of charge",
+    "Apache-2.0": "apache license version 2.0",
+    "BSD-2-Clause": "redistribution and use in source and binary forms",
+    "BSD-3-Clause": "neither the name",
+    "ISC": "permission to use, copy, modify, and/or distribute",
+    "MPL-2.0": "mozilla public license version 2.0",
+    "EPL-2.0": "eclipse public license - v 2.0",
+    "Unlicense": "free and unencumbered software released into the public domain",
+    "Zlib": "the origin of this software must not be misrepresented",
+    **{f"{spdx}-{version}": f"{nome} version {version}" for spdx, nome, version in (
+        ("GPL", "gnu general public license", "2.0"),
+        ("GPL", "gnu general public license", "3.0"),
+        ("AGPL", "gnu affero general public license", "3.0"),
+        ("LGPL", "gnu lesser general public license", "2.1"),
+        ("LGPL", "gnu lesser general public license", "3.0"),
+    )},
+}
+FILE_LICENZA = ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING", "COPYING.md", "LICENCE",
+                "LICENCE.md", "LICENCE.txt", "license", "license.md", "license.txt", "License.md")
 
 
-def scarica(url):
-    """(testo, url finale): una pagina web, mai oltre MAX_PAGINA, con una pausa gentile di 1 secondo."""
-    time.sleep(1)
+def cerca_topic(topic, cache, api):
+    """Pagine ordinate per stelle. L'API di ricerca espone al massimo mille risultati per query."""
+    trovati = []
+    for pagina in range(1, 11):
+        file = cache / f"{topic}-{pagina}.json"
+        if file.is_file():
+            risposta = json.loads(file.read_text(encoding="utf-8"))
+        else:
+            query = urlencode({"q": f"topic:{topic} stars:>{standard.MIN_STARS} archived:false fork:false",
+                               "sort": "stars", "order": "desc", "per_page": 100, "page": pagina})
+            dati = api(f"search/repositories?{query}")
+            if dati.get("incomplete_results"):
+                raise ValueError(f"ricerca incompleta per {topic}")
+            risposta = {"total_count": dati["total_count"], "items": [
+                {"repo": r["full_name"], "stars": r["stargazers_count"],
+                 "license": (r.get("license") or {}).get("spdx_id")}
+                for r in dati["items"]
+            ]}
+            file.write_text(json.dumps(risposta) + "\n", encoding="utf-8")
+        trovati.extend(risposta["items"])
+        if len(trovati) >= risposta["total_count"] or len(risposta["items"]) < 100:
+            break
+    return trovati
+
+
+def leggi_licenza(repo, spdx, cache, pagina):
+    file = cache / (repo.lower().replace("/", "__") + ".json")
+    note = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
+    if spdx in note:
+        return note[spdx]
+    firma = LICENZE_TOPIC[spdx.removesuffix("-only").removesuffix("-or-later")]
+    for nome in FILE_LICENZA:
+        try:
+            testo, _ = pagina(f"https://raw.githubusercontent.com/{repo}/HEAD/{nome}")
+        except HTTPError as errore:
+            if errore.code == 404:
+                continue
+            raise
+        normalizzato = re.sub(r"\s+", " ", testo.lower()).replace("version 2,", "version 2.0,").replace("version 3,", "version 3.0,")
+        if firma in normalizzato:
+            url = f"https://github.com/{repo}/blob/HEAD/{nome}"
+            file.write_text(json.dumps({spdx: url}) + "\n", encoding="utf-8")
+            return url
+    note[spdx] = None
+    file.write_text(json.dumps(note) + "\n", encoding="utf-8")
+    return None
+
+
+def esegui_topic(cards, cache, oggi, esclusi=(), api=github_api, release=github, pagina=None, topics=TOPIC_USO):
+    """Ricerca per topic, con una sola lettura API di release per repository nuovo."""
+    cache_ricerca, cache_licenza = cache / "search", cache / "licenses"
+    for directory in (cache_ricerca, cache_licenza):
+        directory.mkdir(parents=True, exist_ok=True)
+    letture = standard.Cache(cache / "releases", release)
+    fonti, errori, scartati, proposte = {}, [], {}, []
+    fonti_fallite = 0
+    for topic in topics:
+        try:
+            for dati in cerca_topic(topic, cache_ricerca, api):
+                repo = dati["repo"]
+                if NOME_REPO.fullmatch(repo) and repo.split("/")[1] not in (".", ".."):
+                    fonti.setdefault(repo.lower(), {**dati, "fonte": f"topic {topic}"})
+        except (OSError, ValueError, subprocess.TimeoutExpired) as errore:
+            fonti_fallite += 1
+            errori.append(f"{topic}: {errore.__class__.__name__}")
+    in_catalogo = repo_del_catalogo(cards)
+    usati_id = {c["id"] for c in cards}
+    esclusi = set(esclusi)
+    gia_in_catalogo, gia_scartati = len(fonti.keys() & in_catalogo), len((fonti.keys() - in_catalogo) & esclusi)
+    for chiave, dati in sorted(fonti.items(), key=lambda item: -item[1]["stars"]):
+        if chiave in in_catalogo or chiave in esclusi:
+            continue
+        repo, spdx = dati["repo"], dati["license"] or ""
+        try:
+            scheda, motivo = valuta_topic(repo, dati, spdx, letture, cache_licenza, pagina or scarica_licenza, oggi, usati_id)
+        except (OSError, ValueError, subprocess.TimeoutExpired) as errore:
+            if "rate limit" in str(errore).lower():
+                raise
+            errori.append(f"{repo}: {errore.__class__.__name__}")
+            continue
+        if scheda:
+            usati_id.add(scheda["id"])
+            proposte.append(scheda)
+        else:
+            scartati[motivo] = scartati.get(motivo, 0) + 1
+    return proposte, {
+        "giorno": oggi.isoformat(), "fonti_totali": len(topics), "fonti_fallite": fonti_fallite,
+        "letti_dalle_fonti": len(fonti), "gia_in_catalogo": gia_in_catalogo, "gia_valutati": gia_scartati,
+        "valutati_oggi": len(fonti) - gia_in_catalogo - gia_scartati, "ancora_da_valutare": 0,
+        "proposte": len(proposte), "scartati_perche": scartati, "errori": errori,
+        "richieste_release": letture.calls,
+    }
+
+
+def valuta_topic(repo, dati, spdx, letture, cache_licenza, pagina, oggi, usati_id):
+    if dati["stars"] <= standard.MIN_STARS:
+        return None, "stelle non oltre 1000"
+    if spdx.removesuffix("-only").removesuffix("-or-later") not in LICENZE_TOPIC:
+        return None, "licenza open source non riconosciuta"
+    release = letture.release(repo)
+    if release.get("missing"):
+        return None, "nessuna release GitHub stabile"
+    if not standard.stable_release(release):
+        return None, "release non stabile"
+    eta = standard.age_days(release, oggi)
+    if eta is None or not 0 <= eta <= standard.RELEASE_MAX_DAYS:
+        return None, "release con data mancante, futura o oltre tre anni"
+    url = leggi_licenza(repo, spdx, cache_licenza, pagina)
+    if not url:
+        return None, "testo della licenza non confermato"
+    scheda, _ = valuta(repo, dati, release, oggi, usati_id, ammetti_repo=True)
+    scheda["license_url"] = url
+    scheda["da_completare"].remove("license_url")
+    scheda["da_completare"].remove("prova su un sistema vero")
+    scheda["fonte"] = dati["fonte"]
+    for pacchetto in scheda["proposta"]["sistemi"].values():
+        pacchetto["bytes"] = pacchetto.pop("bytes_approssimati")
+    return scheda, ""
+
+
+def scarica_licenza(url):
+    """Legge un documento pubblico entro il limite di dimensione."""
     with urlopen(Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "en"}), timeout=30) as risposta:
         corpo = risposta.read(MAX_PAGINA + 1)
         if len(corpo) > MAX_PAGINA:
             raise ValueError("pagina troppo grande")
         return corpo.decode("utf-8", "replace"), risposta.geturl()
+
+
+def scarica(url):
+    """(testo, url finale): una pagina web, con una pausa gentile di 1 secondo."""
+    time.sleep(1)
+    return scarica_licenza(url)
 
 
 def da_trending(html):
@@ -136,7 +290,8 @@ def leggi_release(repo, scarica_pagina):
 
 
 def chiave_repo(url_o_repo):
-    trovato = standard.GITHUB_REPO.match(url_o_repo.rstrip("/") if url_o_repo.startswith("http") else f"https://github.com/{url_o_repo}")
+    url = url_o_repo.rstrip("/").removesuffix("/releases").removesuffix(".git")
+    trovato = standard.GITHUB_REPO.fullmatch(url if url.startswith("http") else f"https://github.com/{url}")
     return trovato.group(1).lower() if trovato else url_o_repo.lower()
 
 
@@ -157,11 +312,11 @@ def id_libero(nome, usati):
     return candidato
 
 
-def valuta(repo, pagina, release, oggi, usati_id):
+def valuta(repo, pagina, release, oggi, usati_id, ammetti_repo=False):
     """La scheda proposta, o (None, motivo). `pagina` da pagina_repo, `release` da release_da_pagine."""
     if pagina["stars"] is None:
         return None, "stelle non lette"
-    if pagina["archived"]:
+    if pagina.get("archived"):
         return None, "repository archiviato"
     if not pagina["license"] or pagina["license"] in ("NOASSERTION", "NONE"):
         return None, "nessuna licenza open source dichiarata"
@@ -175,7 +330,7 @@ def valuta(repo, pagina, release, oggi, usati_id):
                                 "release_date": esito["release_date"], "bytes_approssimati": esito["bytes"]}
         else:
             motivi[sistema] = esito["why"]
-    if not sistemi:
+    if not sistemi and not ammetti_repo:
         return None, "; ".join(sorted(set(motivi.values())))[:160]
     return {
         **scheda, "author": repo.split("/")[0], "license": pagina["license"],
@@ -251,7 +406,7 @@ def esegui(cards, cache, max_repo, oggi, scarica_pagina=scarica, trending=TRENDI
     return proposte, rapporto
 
 
-def testo_rapporto(proposte, rapporto):
+def testo_rapporto(proposte, rapporto, topic=False):
     righe = [f"# App nuove, giro del {rapporto['giorno']}", "",
              f"Letti dalle fonti: {rapporto['letti_dalle_fonti']} repository. Già nel catalogo: {rapporto['gia_in_catalogo']}. "
              f"Già valutati nei giorni scorsi: {rapporto['gia_valutati']}. Valutati oggi: {rapporto['valutati_oggi']} "
@@ -260,14 +415,17 @@ def testo_rapporto(proposte, rapporto):
         righe += ["| App | Stelle | Licenza | Sistemi che passano | Fonte |", "|---|---:|---|---|---|"]
         for p in proposte:
             sistemi = ", ".join(f"{s} ({v['asset']})" for s, v in p["proposta"]["sistemi"].items())
-            righe.append(f"| [{p['name']}]({p['repo']}) | {p['stars']} | {p['license']} | {sistemi} | {p['fonte']} |")
+            righe.append(f"| [{p['name']}]({p['repo']}) | {p['stars']} | {p['license']} | {sistemi or 'repo'} | {p['fonte']} |")
         righe.append("")
     if rapporto["scartati_perche"]:
         righe += ["Scartati, per motivo:", ""] + [f"- {motivo}: {n}" for motivo, n in rapporto["scartati_perche"].items()] + [""]
     if rapporto["errori"]:
         righe += ["Pagine non lette (si ritenta domani):", ""] + [f"- {e}" for e in rapporto["errori"]] + [""]
-    righe += ["Le schede proposte hanno solo i campi che le pagine danno; `da_completare` elenca il resto. Nessuna app è nel catalogo "
-              "finché una persona non l'ha provata e completata."]
+    if topic:
+        righe += ["I pacchetti in tabella sono candidati. Gli esiti effettivi di «Installa» vengono dal controllo automatico."]
+    else:
+        righe += ["Le schede proposte hanno solo i campi che le pagine danno; `da_completare` elenca il resto. Nessuna app è nel catalogo "
+                  "finché una persona non l'ha provata e completata."]
     return "\n".join(righe) + "\n"
 
 
@@ -277,8 +435,35 @@ def main(argv=None):
     parser.add_argument("--max-repo", type=int, default=80, help="repository nuovi da valutare in un giro")
     parser.add_argument("--out", type=Path, help="dove scrivere le proposte (con --apri-pr: docs/proposte/app-nuove del repo; senza: CACHE/proposte, fuori dalla copia)")
     parser.add_argument("--apri-pr", action="store_true", help="ramo, commit, push e gh pr create")
+    parser.add_argument("--topic-uso", action="store_true", help="cerca solo nei topic GitHub d'uso, senza limite giornaliero")
+    parser.add_argument("--stato-precedente", type=Path, help="stato.json di un giro precedente per escludere gli scarti")
     argomenti = parser.parse_args(argv)
     oggi = datetime.now(timezone.utc).date()
+    if argomenti.stato_precedente and not argomenti.topic_uso:
+        parser.error("--stato-precedente richiede --topic-uso")
+    if argomenti.topic_uso:
+        if argomenti.apri_pr:
+            parser.error("--topic-uso scrive proposte da completare prima dell'apertura della PR")
+        try:
+            cards = json.loads(CARDS.read_text(encoding="utf-8"))
+            esclusi = []
+            stato_precedente = argomenti.stato_precedente or argomenti.cache / "stato.json"
+            if argomenti.stato_precedente or stato_precedente.is_file():
+                stato = json.loads(stato_precedente.read_text(encoding="utf-8"))
+                esclusi = [repo.lower() for repo, esito in stato.items() if esito.get("proposta") is False]
+            proposte, rapporto = esegui_topic(cards, argomenti.cache, oggi, esclusi)
+            uscita = argomenti.out or argomenti.cache / "proposte"
+            uscita.mkdir(parents=True, exist_ok=True)
+            base = uscita / f"{oggi.isoformat()}-topic-uso"
+            base.with_suffix(".json").write_text(
+                json.dumps({"giorno": oggi.isoformat(), "schede": proposte}, ensure_ascii=False, indent=1) + "\n",
+                encoding="utf-8")
+            base.with_suffix(".md").write_text(testo_rapporto(proposte, rapporto, topic=True), encoding="utf-8")
+            print(json.dumps(rapporto, ensure_ascii=False))
+            return int(bool(rapporto["fonti_fallite"] or rapporto["errori"]))
+        except (OSError, ValueError) as errore:
+            print(f"RIFIUTATO: {errore}", file=sys.stderr)
+            return 1
     ramo = f"f/app-nuove-{oggi.isoformat()}"
     titolo_generico = f"App nuove: proposte del {oggi.isoformat()}"
     # Senza PR niente entra nella copia: le proposte stanno nella cache (una copia con un file in più non è pulita e il giro dopo si fermerebbe).

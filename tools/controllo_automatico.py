@@ -47,6 +47,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CARDS = ROOT / "crates" / "core" / "curated.json"
 VERIFIED = ROOT / "apps" / "shiftanything-tauri-proof" / "verified-platforms.json"
 AUTO = ROOT / "apps" / "shiftanything-tauri-proof" / "auto-checked-platforms.json"
+EDITION = ROOT / "apps" / "shiftanything-tauri-proof" / "catalog-edition.json"
 REPORT = ROOT / "docs" / "verification" / "standard-installabile"
 STALE_DAYS = 30  # la stessa soglia di `STALE_AFTER_DAYS` in crates/core/src/auto_check.rs
 SHA256_RULE = re.compile(r"[0-9a-f]{64}")
@@ -813,21 +814,44 @@ def consent_ids(path=MAC_CONSENT):
     return set(re.findall(r'\.\.(?:dmg|zip)\(\s*"([^"]+)"', Path(path).read_text(encoding="utf-8")))
 
 
-def counts(verified, auto=None, today=None, consent=()):
+def edition_day(path=EDITION):
+    """Il giorno dell'edizione firmata del catalogo (`v2.date`), o oggi quando illeggibile: senza
+    edizione non c'è scarto. L'app scarta gli esiti più nuovi dell'edizione che ha dentro
+    (`read_auto_entries` in crates/core/src/shift_catalog.rs), e i conti fanno lo stesso."""
+    try:
+        return date.fromisoformat(read_json(path)["v2"]["date"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return datetime.now(timezone.utc).date()
+
+
+def counts(verified, auto=None, today=None, consent=(), edition=None):
     """Le app offerte per sistema: prima (solo le provate) e dopo (più il controllo automatico fresco e, su Apple Silicon,
-    le ricette di consenso del launcher). Lo stesso numero dell'app (`Active::offered_ids`, #474)."""
+    le ricette di consenso del launcher). Lo stesso numero dell'app (`Active::offered_ids`, #474): come il launcher,
+    un esito più nuovo dell'edizione firmata non conta finché l'edizione non lo raggiunge."""
+    if edition is None:
+        edition = edition_day()
     rows = {}
     for system, arch in SYSTEMS:
         proven = verified.get(system, {}).get(arch, [])
-        # Contano solo gli esiti che accendono il tasto: freschi e senza una regola che manca.
+        # Contano solo gli esiti che accendono il tasto: freschi, senza una regola che manca e non
+        # più nuovi dell'edizione che l'app ha dentro.
         offered = set(proven)
         if f"{system}/{arch}" in PROVEN_KINDS:
             offered |= {app_id for app_id, entry in (auto or {}).get(system, {}).get(arch, {}).items()
-                        if offers(entry) and is_fresh(entry, today or datetime.now(timezone.utc).date())}
+                        if offers(entry) and is_fresh(entry, today or datetime.now(timezone.utc).date())
+                        and check_day(entry) <= edition}
         if (system, arch) == ("macos", "arm64"):
             offered |= set(consent)
         rows[f"{system}/{arch}"] = {"prima": len(proven), "dopo": len(offered)}
     return rows
+
+
+def check_day(entry):
+    """Il giorno dell'esito, o uno oltre l'edizione quando illeggibile: un esito senza data non conta."""
+    try:
+        return date.fromisoformat(entry["date"])
+    except (KeyError, TypeError, ValueError):
+        return date.max
 
 
 def windows_da_esiti(esiti, cards, verified, auto, today, fetch=None):

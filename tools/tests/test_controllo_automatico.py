@@ -859,6 +859,16 @@ class Conteggi(unittest.TestCase):
         rows = tool.counts(verified, auto, DAY, consent={"a", "m", "k"})
         self.assertEqual(rows["macos/arm64"], {"prima": 1, "dopo": 3}, "a e m ci sono già: conta solo k")
         self.assertEqual(tool.counts(verified, auto, DAY, consent={"k"})["linux/x64"], {"prima": 0, "dopo": 0}, "il consenso è solo di Apple Silicon")
+
+    def test_gli_esiti_piu_nuovi_dell_edizione_firmata_non_contano(self):
+        """L'app scarta gli esiti più nuovi dell'edizione che ha dentro (`read_auto_entries`): i conti
+        fanno lo stesso, altrimenti un esito valido ma non ancora firmato rompe il pari #474."""
+        auto = {"macos": {"arm64": {"m": {"date": "2026-12-10", "kind": "Dmg"}}}}
+        day = date(2026, 12, 12)
+        rows = tool.counts({}, auto, day, edition=date(2026, 12, 9))
+        self.assertEqual(rows["macos/arm64"], {"prima": 0, "dopo": 0}, "l'esito è fresco ma l'edizione è ferma al giorno prima")
+        rows = tool.counts({}, auto, day, edition=date(2026, 12, 10))
+        self.assertEqual(rows["macos/arm64"], {"prima": 0, "dopo": 1}, "con l'edizione raggiunta l'esito conta")
         self.assertIn("czkawka", tool.consent_ids(), "le ricette si leggono da mac_consent.rs, anche quelle scritte su più righe")
         self.assertIn("rawtherapee", tool.consent_ids())
 

@@ -1,7 +1,21 @@
 # Prova Linux della PR #551
 
-Verifica: 2026-12-12 07:31 UTC. Commit esaminato: `0028e635` (ramo `f/nome-pacchetti-174`).
+Commit di prodotto `0028e635`, 2026-12-12 07:52 UTC. Build: `~/lavori/cargo-slot cargo build -p artcraft-launcher` (riuscita). Sessione Linux Xvfb 1600×1000, senza gestore di finestre, profilo isolato. Con `dbus-run-session` è stato abilitato `org.a11y.Status.IsEnabled`; il binario desktop è stato avviato nel display virtuale.
 
-Il comando `~/lavori/cargo-slot cargo build -p artcraft-launcher` è rimasto in attesa di uno slot Cargo condiviso: entrambi erano occupati da altri lavori. È stato interrotto prima dell'avvio di Cargo; non ha creato `target` in questo worktree. Xvfb e AT-SPI sono disponibili.
+`xwininfo -root -tree` riporta la finestra `"Sh*ftAnything"`, 1213×823. La [cattura della sola finestra](finestra-linux.png), eseguita con `ffmpeg -f x11grab -video_size 1213x823 -i :189 -frames:v 1 ...`, è stata aperta e letta: l'intestazione visibile dice **Sh*ftAnything**. Senza gestore di finestre il titolo X11 è rilevato da `xwininfo`, non da una decorazione sulla cattura.
 
-Non sono stati compilati o avviati l'app e la finestra; non sono stati letti PNG, titolo, intestazione o albero AccessKit. Nessuna cattura è stata prodotta. La prova dal vivo rimane da eseguire; non è possibile dichiararla superata. Nessun `cargo clean` è stato necessario perché Cargo non è partito e il worktree non aveva un target.
+Nella stessa sessione, lettura dell'albero AccessKit via AT-SPI (`Atspi.get_desktop(0)` e attraversamento dei figli):
+
+```text
+'main' | desktop frame
+  'artcraft-launcher' | application
+    '' | frame
+      '' | panel
+        'Sh*ftAnything' | image
+        'Sh*ftAnything' | label
+        'Sh*ftAnything' | label
+```
+
+Il **ruolo della finestra è `frame` e il nome accessibile è vuoto**: il titolo X11 e l'intestazione sono corretti, ma il nome accessibile della finestra non è dimostrato e risulta assente in questa prova. Il controllo della cattura `python3 tools/controllo_catture.py file ...` passa.
+
+Non sono stati verificati i nomi all'interno dei pacchetti, altri sistemi operativi, la navigazione da tastiera o l'intero audit di accessibilità. Nessun codice prodotto è stato modificato.

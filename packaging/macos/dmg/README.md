@@ -45,3 +45,7 @@ outline it (`usvg --skip-system-fonts --use-font-file assets/fonts/Inter-Variabl
 
 This follows the other Craft apps' `packaging/macos/dmg/` (storytold/wordcraft#21,
 storytold/photocraft#1201, first in storytold/vectorcraft#493).
+
+The egui package uses the `shiftanything/` layout as well: its volume and app are named
+`Sh*ftAnything`, with icons at (355, 213) and (617, 213). Regenerate it with
+`python3 packaging/macos/dmg/generate.py --shiftanything`.

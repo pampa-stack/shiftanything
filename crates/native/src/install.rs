@@ -301,12 +301,16 @@ struct Failure {
 }
 
 /// Whether `app`, installed with `entry` as its program, is running. For an app folder from a `.tar.gz`
-/// a process that runs from the folder counts (see `archivi_gz::folder_in_use`), not only one with the
-/// entry in its command line: the app's script often ends in a `java` or `python`.
+/// a process whose program is inside the folder counts, not only one with the entry in its command
+/// line. A process merely working inside the folder (a terminal left open in it) counts too, but only
+/// for apps that start through a program from the system (a `java` or `python` the recipe names,
+/// which runs with neither its entry nor its program inside the folder): for the other apps it is
+/// too wide.
 fn is_app_running(app: &CraftApp, entry: &Path) -> bool {
     #[cfg(target_os = "linux")]
     if let Some(folder) = archivi_gz::app_folder(app, entry) {
-        return archivi_gz::folder_in_use(&folder);
+        let wide = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).is_some_and(|recipe| !recipe.programs.is_empty());
+        return if wide { archivi_gz::folder_in_use(&folder) } else { archivi_gz::exe_in_use(&folder) };
     }
     #[cfg(not(target_os = "linux"))]
     let _ = app;
@@ -705,7 +709,7 @@ fn install_at_with_profile(
         // No team to check the signature against: refuse rather than install it unchecked.
         #[cfg(target_os = "macos")]
         PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacPkg if !app.installs(kind) => {
-            Err("ArtCraft Launcher has no macOS signing team recorded for this app, so it wasn't installed here".into())
+            Err("Sh*ftAnything has no macOS signing team recorded for this app, so it wasn't installed here".into())
         }
         #[cfg(target_os = "macos")]
         PackageKind::Dmg => macos::install_dmg(
@@ -1897,21 +1901,19 @@ pub fn left_alone_message(app: &str, why: &artcraft_launcher_core::LeftAlone) ->
     use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
     match why {
         LeftAlone::FromSources { origin } => {
-            format!(
-                "{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there."
-            )
+            format!("{app} is installed from your system's software sources ({origin}). Sh*ftAnything leaves it to apt: update or remove it there.")
         }
         LeftAlone::UnknownOrigin(UnknownOrigin::NoIndex) => format!(
-            "{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again."
+            "{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so Sh*ftAnything can't tell where it came from and leaves it alone. Run apt update, then check again."
         ),
         LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion) => format!(
-            "{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt."
+            "{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. Sh*ftAnything can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt."
         ),
         LeftAlone::UnknownOrigin(UnknownOrigin::SameNumber) => format!(
-            "{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt."
+            "{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. Sh*ftAnything can't tell which one it is, so it leaves it alone. Update or remove it with apt."
         ),
         LeftAlone::UnknownOrigin(UnknownOrigin::NoAnswer) => format!(
-            "{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt."
+            "{app} is installed as a system package, but apt didn't say where it came from, so Sh*ftAnything leaves it alone. Try again, or update or remove it with apt."
         ),
     }
 }
@@ -2846,7 +2848,7 @@ pub(crate) mod linux {
         }
         let ours = previous.is_some_and(|r| r.kind == kind && r.path == dest);
         if std::fs::symlink_metadata(&dest).is_ok_and(|m| m.is_dir() || !(replace || ours && m.is_file())) {
-            return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
+            return Err(format!("{} already exists and wasn't installed by Sh*ftAnything", dest.display()));
         }
         let staging = super::staging_dir(&dir)?;
         let partial = staging.path().join(name);
@@ -4100,7 +4102,7 @@ pub mod macos {
         if let Some(approved) = approved_replace
             && dest != approved
         {
-            return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
+            return Err(format!("{} already exists and wasn't installed by Sh*ftAnything", dest.display()));
         }
         let logseq_db = artcraft_launcher_core::curated::LOGSEQ_DB;
         // The file edition shares the bundle name and ID. A generic overwrite confirmation is
@@ -4110,7 +4112,7 @@ pub mod macos {
             && std::fs::symlink_metadata(&dest).is_ok()
             && (std::fs::symlink_metadata(&dest).is_ok_and(|m| m.file_type().is_symlink()) || crate::detect::macos::read_bundle(app, &dest).is_none())
         {
-            return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
+            return Err(format!("{} already exists and wasn't installed by Sh*ftAnything", dest.display()));
         }
         Ok(dest)
     }
@@ -5630,15 +5632,35 @@ mod tests {
 
     #[cfg(target_os = "linux")]
     #[test]
-    fn an_app_folder_counts_as_running_when_a_process_runs_from_it_whatever_its_command_line_says() {
-        let app = CraftApp::by_id("filee").unwrap();
+    fn an_app_folder_counts_a_working_folder_only_where_the_app_runs_through_the_system() {
         let dir = tempfile::tempdir().unwrap();
+        // Filee starts its own program: a terminal left open in its folder is not the app, but a
+        // program running from inside it is.
+        let app = CraftApp::by_id("filee").unwrap();
         let folder = dir.path().join("filee");
         std::fs::create_dir(&folder).unwrap();
         let entry = folder.join("Filee");
         std::fs::write(&entry, b"").unwrap();
         assert!(!is_app_running(app, &entry));
-        // What the app's script ends in (a `java` or a `python`) has neither the entry nor the folder in its command line.
+        let mut terminal = std::process::Command::new("sleep").arg("30").current_dir(&folder).spawn().unwrap();
+        assert!(!is_app_running(app, &entry), "a working folder inside the app folder is not the app");
+        terminal.kill().unwrap();
+        terminal.wait().unwrap();
+        let program = folder.join("sleep");
+        std::fs::copy("/bin/sleep", &program).unwrap();
+        let mut inside = std::process::Command::new(&program).arg("30").spawn().unwrap();
+        assert!(is_app_running(app, &entry), "a program inside the app folder is the app");
+        inside.kill().unwrap();
+        inside.wait().unwrap();
+        assert!(!is_app_running(app, &entry));
+        // OpenRefine starts as a `java` from the system's runtime, with neither its entry nor its
+        // program inside the folder: a process working inside the folder counts there.
+        let app = CraftApp::by_id("openrefine").unwrap();
+        let folder = dir.path().join("openrefine");
+        std::fs::create_dir(&folder).unwrap();
+        let entry = folder.join("refine");
+        std::fs::write(&entry, b"").unwrap();
+        assert!(!is_app_running(app, &entry));
         let mut child = std::process::Command::new("sleep").arg("30").current_dir(&folder).spawn().unwrap();
         assert!(is_app_running(app, &entry), "a process whose working folder is the app folder is the app");
         child.kill().unwrap();

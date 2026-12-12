@@ -197,9 +197,11 @@ pub fn spawn_detached(mut cmd: Command) -> Result<(), String> {
 }
 
 /// How long a desktop app has to stay up before its launch counts as done. One that fails
-/// sooner (a missing system library, a broken package) is reported instead of a silent success.
+/// sooner (a missing system library, a broken package, an AppImage that extracts for seconds
+/// and then dies without a window, as in #289) is reported instead of a silent success. The
+/// watch polls the child (see [`check_desktop_start`]), it never sleeps through this span.
 #[cfg(target_os = "linux")]
-pub(crate) const DESKTOP_START_GRACE: Duration = Duration::from_secs(5);
+pub(crate) const DESKTOP_START_GRACE: Duration = Duration::from_secs(15);
 
 /// The most of an app's output its launch log keeps from the start, and [`LAUNCH_END_LIMIT`]
 /// from the end. The rest is read and thrown away, so an app that stays open and prints a lot
@@ -1209,6 +1211,14 @@ mod tests {
             let mut ready = String::new();
             BufReader::new(probe.0.stdout.take().unwrap()).read_line(&mut ready).unwrap();
             assert_eq!(ready, "ready\n");
+            // The process list can lag behind a fresh spawn under load (#390): wait until
+            // the probe is actually visible there instead of checking it once. The deadline
+            // bounds the wait; every assertion below stays exactly as it was.
+            let start = Instant::now();
+            while !is_running(Path::new(path)) {
+                assert!(start.elapsed() < Duration::from_secs(10), "probe {path} never became visible in the process list");
+                std::thread::sleep(Duration::from_millis(25));
+            }
             probe
         }
     }

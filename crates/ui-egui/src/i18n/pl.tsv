@@ -1,4 +1,4 @@
-# Polish (pl) catalog for ArtCraft Launcher.
+# Polish (pl) catalog for Sh*ftAnything.
 # Format: context<TAB>source<TAB>translation
 # Empty context = plain UI string (tl!, t).
 # @id = command-id keyed (tr_id).
@@ -6,12 +6,12 @@
 # @msg = status/error message template (message, msg).
 # Other context = disambiguation for tr_ctx.
 #
-# Clean-room: written from the meaning of ArtCraft Launcher's English labels in neutral Polish,
+# Clean-room: written from the meaning of Sh*ftAnything's English labels in neutral Polish,
 # using the terms Polish users of creative and system software know. The user is addressed
 # informally ("twoje", "cię"), as in Polish system interfaces.
 #
 # Coverage: the whole interface — every menu string and tl! literal (complete_menus = true).
-# Left in English on purpose: product name "ArtCraft Launcher" (and its "Launcher" tag), suite
+# Left in English on purpose: product name "Sh*ftAnything" (and its "Launcher" tag), suite
 # name "Craft App Suite", app names (PhotoCraft, LightCraft, FilmCraft, DesignCraft, VectorCraft,
 # PdfCraft, EffectCraft, WordCraft, DeckCraft, GridCraft, CADCraft, SoundCraft, FigCraft), "GitHub",
 # "Discord".
@@ -53,9 +53,9 @@
 	Open	Otwórz
 	Open {version}	Otwórz {version}
 	Open {installed} without updating. {latest} stays available.	Otwórz {installed} bez aktualizacji. Wersja {latest} pozostanie dostępna.
-	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Wersja {latest} jest już dostępna, ale ArtCraft Launcher nie może zainstalować jej w miejsce tej kopii.
+	{latest} is out, but Sh*ftAnything can't install it over this copy.	Wersja {latest} jest już dostępna, ale Sh*ftAnything nie może zainstalować jej w miejsce tej kopii.
 	{latest} has no package for this system yet.	Wersja {latest} nie ma jeszcze pakietu dla tego systemu.
-	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher nie może zainstalować wersji {version} w miejsce tej kopii.
+	Sh*ftAnything can't install version {version} over this copy.	Sh*ftAnything nie może zainstalować wersji {version} w miejsce tej kopii.
 	Download for {os}	Pobierz dla {os}
 	Download	Pobierz
 	Coming soon	Wkrótce
@@ -88,7 +88,7 @@
 	{name} wasn't opened: a quote in its launch options isn't closed.	Nie otwarto aplikacji {name}: cudzysłów w jej opcjach uruchamiania nie jest zamknięty.
 	Save	Zapisz
 	All releases	Wszystkie wydania
-	ArtCraft Launcher {version} is available.	Dostępna jest nowa wersja ArtCraft Launcher ({version}).
+	Sh*ftAnything {version} is available.	Dostępna jest nowa wersja Sh*ftAnything ({version}).
 	Dismiss	Zamknij
 	Update and restart	Zaktualizuj i zrestartuj
 	A new version is available. Would you like to relaunch with the updated version?	Nowa wersja jest dostępna. Czy chcesz uruchomić ponownie ze zaktualizowaną wersją
@@ -99,7 +99,7 @@
 	Released {date}	Wydano {date}
 	Open on GitHub	Otwórz na GitHubie
 	Close	Zamknij
-	ArtCraft Launcher {version}	ArtCraft Launcher {version}
+	Sh*ftAnything {version}	Sh*ftAnything {version}
 	Only when I ask	Tylko kiedy zapytam
 	Automatically download and install updates	Automatycznie pobieraj i instaluj aktualizacje
 	Ask for permission once when updating all apps	Pytaj o uprawnienia tylko raz przy aktualizacji wszystkich aplikacji
@@ -112,15 +112,12 @@
 	Updates always use the format an app was installed with.	Aktualizacje zawsze używają formatu, w jakim pierwotnie zainstalowano aplikację.
 	Running in the background	Działanie w tle
 	Keep running in the tray when the window is closed	Po zamknięciu okna działaj w zasobniku systemowym
-	Hide ArtCraft Launcher from the Dock while in the background	Ukrywaj ArtCraft Launcher w Docku podczas działania w tle
-	ArtCraft Launcher is still running	ArtCraft Launcher nadal działa
+	Sh*ftAnything is still running	Sh*ftAnything nadal działa
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Jest w zasobniku systemowym: otwórz go lub zamknij z jego ikony, albo wyłącz to w ustawieniach.
 	Show the window on the current desktop	Pokaż okno na bieżącym pulpicie
-	Start ArtCraft Launcher when I log in	Uruchom ArtCraft Launcher po zalogowaniu
 	Community	Społeczność
 	Questions, ideas and news from the ArtCraft team	Pytania, pomysły i nowości od zespołu ArtCraft
 	Appearance	Motyw
-	Quit ArtCraft Launcher	Wyjdź z ArtCraft Launcher
 	Done	Gotowe
 	Uninstall {name}?	Odinstalować {name}?
 	The app will be moved to the Trash. Your documents and settings stay.	Aplikacja zostanie przeniesiona do kosza. Twoje dokumenty i ustawienia pozostaną.
@@ -163,7 +160,7 @@
 	Open link	Otwórz link
 	Update	Aktualizacja
 	{name} icon	Ikona {name}
-	Loading ArtCraft Launcher…	Ładowanie ArtCraft Launcher…
+	Loading Sh*ftAnything…	Ładowanie Sh*ftAnything…
 	Cancel update	Anuluj aktualizację
 	Stop waiting; the update can be started again later	Przerwij oczekiwanie; aktualizację można uruchomić ponownie później
 	Download again	Pobierz ponownie
@@ -252,7 +249,7 @@ month	Dec	gru
 	Version {version} installed	Wersja {version} zainstalowana
 	Version {latest}	Wersja {latest}
 	No release published yet	Nie opublikowano jeszcze wydania
-	ArtCraft Launcher	ArtCraft Launcher
+	Sh*ftAnything	Sh*ftAnything
 	App	Aplikacja
 	Latest	Najnowsza
 	Released	Wydano
@@ -287,7 +284,7 @@ month	Dec	gru
 	Full changelog	Pełna lista zmian
 	link	link
 	No apps match	Brak pasujących aplikacji
-	Open ArtCraft Launcher to update.	Otwórz ArtCraft Launcher, aby zaktualizować aplikacje.
+	Open Sh*ftAnything to update.	Otwórz Sh*ftAnything, aby zaktualizować aplikacje.
 	{name} {v} is available	Dostępna jest nowa wersja {name} {v}
 	{count} updates are available	Dostępne aktualizacje: {count}
 	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Nie udało się pobrać tych notatek (osiągnięto limit zapytań GitHuba). Znajdziesz je na stronie wydania.
@@ -326,7 +323,7 @@ filter	Installed	Zainstalowane
 
 # Message templates (@msg): toasts from the backend. {placeholders} match any text.
 @msg	Couldn't open {name}: {e}	Nie udało się otworzyć {name}: {e}
-@msg	ArtCraft Launcher couldn't start its window on {backend}: {e}	Nie udało się uruchomić okna ArtCraft Launcher na {backend}: {e}
+@msg	Sh*ftAnything couldn't start its window on {backend}: {e}	Nie udało się uruchomić okna Sh*ftAnything na {backend}: {e}
 @msg	Download cancelled	Anulowano pobieranie
 @msg	{name} updated to {version}	Zaktualizowano {name} do wersji {version}
 @msg	{name} installed: {version}	Zainstalowano {name} w wersji {version}
@@ -357,7 +354,7 @@ filter	Installed	Zainstalowane
 @id	launcher.notes	Co nowego
 @id	launcher.dismiss	Zamknij
 @id	settings.open	Ustawienia
-@id	settings.quit	Wyjdź z ArtCraft Launcher
+@id	settings.quit	Wyjdź z Sh*ftAnything
 @id	view.grid	Siatka
 @id	view.table	Tabela
 @id	filter.all	Wszystkie
@@ -381,16 +378,14 @@ filter	Installed	Zainstalowane
 @id	linux.preferred_kind	Instaluj nowe aplikacje jako
 @id	tray.close_to_tray	Po zamknięciu okna działaj w zasobniku systemowym
 @id	tray.show_on_current_desktop	Pokaż okno na bieżącym pulpicie
-@id	tray.login_item	Uruchom ArtCraft Launcher po zalogowaniu
+@id	tray.login_item	Uruchom Sh*ftAnything po zalogowaniu
 @id	appearance.theme	Wygląd
 
 # Tray (menu bar) menu and tooltip
-	Show ArtCraft Launcher	Pokaż ArtCraft Launcher
 	Check for Updates	Sprawdź dostępność aktualizacji
 	Visit getartcraft.com	Odwiedź getartcraft.com
 	ArtCraft on GitHub	ArtCraft na GitHubie
 	Join the ArtCraft Discord	Dołącz do Discorda ArtCraft
-@plural	ArtCraft Launcher · {n} update available|ArtCraft Launcher · {n} updates available	ArtCraft Launcher · {n} dostępna aktualizacja|ArtCraft Launcher · {n} dostępne aktualizacje|ArtCraft Launcher · {n} dostępnych aktualizacji
 
 	Download size: {size}	Rozmiar pobierania: {size}
 	Install folder	Folder instalacji
@@ -405,7 +400,7 @@ filter	Installed	Zainstalowane
 @msg	couldn't use install folder {path}: {reason}	nie można użyć folderu instalacji {path}: {reason}
 @msg	this release has no AppImage for a custom install folder	to wydanie nie zawiera AppImage dla własnego folderu instalacji
 @msg	custom install folders aren't supported on this system	własne foldery instalacji nie są obsługiwane w tym systemie
-@msg	{path} already exists and wasn't installed by ArtCraft Launcher	{path} już istnieje i nie został zainstalowany przez ArtCraft Launcher
+@msg	{path} already exists and wasn't installed by Sh*ftAnything	{path} już istnieje i nie został zainstalowany przez Sh*ftAnything
 @msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	nie można przenieść {path} do Kosza ({reason}). Usuń go w Finderze.
 @msg	Desktop shortcut created for {name}	Utworzono skrót na pulpicie dla {name}
 @msg	Couldn't create the desktop shortcut: {e}	Nie można utworzyć skrótu na pulpicie: {e}
@@ -717,11 +712,11 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Remove from favorites	Usuń z ulubionych
 	From your system's software sources	Ze źródeł oprogramowania systemu
 	Origin can't be told	Pochodzenie nieznane
-	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} jest zainstalowany ze źródeł oprogramowania Twojego systemu ({origin}). ArtCraft Launcher zostawia go apt: zaktualizuj lub usuń go tam.
-	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} jest zainstalowany jako pakiet systemowy, ale apt nie ma tu list pakietów (nie uruchomiono apt update), więc ArtCraft Launcher nie wie, skąd pochodzi, i go nie rusza. Uruchom apt update i sprawdź ponownie.
-	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, którego wersji nie oferuje żadne źródło oprogramowania, choć źródła zawierają inne jego wersje. ArtCraft Launcher nie wie, czy pochodzi z nich, czy został zainstalowany ręcznie, i go nie rusza. Zaktualizuj go lub usuń za pomocą apt.
-	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, ale apt nie powiedział, skąd pochodzi, więc ArtCraft Launcher go nie rusza. Spróbuj ponownie albo zaktualizuj lub usuń go za pomocą apt.
-	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, którego dokładnej wersji nie oferuje żadne źródło oprogramowania, ale jedno ze źródeł zawiera ten sam numer wersji z inną rewizją. ArtCraft Launcher nie wie, który to pakiet, i go nie rusza. Zaktualizuj go lub usuń za pomocą apt.
+	{app} is installed from your system's software sources ({origin}). Sh*ftAnything leaves it to apt: update or remove it there.	{app} jest zainstalowany ze źródeł oprogramowania Twojego systemu ({origin}). Sh*ftAnything zostawia go apt: zaktualizuj lub usuń go tam.
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so Sh*ftAnything can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} jest zainstalowany jako pakiet systemowy, ale apt nie ma tu list pakietów (nie uruchomiono apt update), więc Sh*ftAnything nie wie, skąd pochodzi, i go nie rusza. Uruchom apt update i sprawdź ponownie.
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. Sh*ftAnything can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, którego wersji nie oferuje żadne źródło oprogramowania, choć źródła zawierają inne jego wersje. Sh*ftAnything nie wie, czy pochodzi z nich, czy został zainstalowany ręcznie, i go nie rusza. Zaktualizuj go lub usuń za pomocą apt.
+	{app} is installed as a system package, but apt didn't say where it came from, so Sh*ftAnything leaves it alone. Try again, or update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, ale apt nie powiedział, skąd pochodzi, więc Sh*ftAnything go nie rusza. Spróbuj ponownie albo zaktualizuj lub usuń go za pomocą apt.
+	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. Sh*ftAnything can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, którego dokładnej wersji nie oferuje żadne źródło oprogramowania, ale jedno ze źródeł zawiera ten sam numer wersji z inną rewizją. Sh*ftAnything nie wie, który to pakiet, i go nie rusza. Zaktualizuj go lub usuń za pomocą apt.
 @msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	Instalator aplikacji {name} potrzebuje uprawnień administratora, by zainstalować ją dla całego komputera. Launcher instaluje tylko dla Twojego konta, więc go nie uruchomił.
 @msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	Launcher działa z uprawnieniami administratora, więc program instalacyjny też by je miał i zainstalował aplikację dla całego komputera. Uruchom launchera jako zwykły użytkownik, aby zainstalować lub usunąć {name}.
 @msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	Pobrany instalator jest typu {found}, a nie typu {expected}, z którym ta aplikacja była sprawdzana. Nie został uruchomiony.
@@ -751,3 +746,10 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Działa bez okna, tylko na tym komputerze ({address}) i zatrzymuje się po zamknięciu launchera.
 	Windows will ask for administrator permission to install {name}.	Windows will ask for administrator permission to install {name}.
 	Removing {name} will ask Windows for administrator permission too.	Removing {name} will ask Windows for administrator permission too.
+	{app} is open	{app} is open
+	{app} closed right after it started: {details}	{app} closed right after it started: {details}
+@msg	{name} is open	{name} is open
+@msg	{name} is running without a window and answers on 127.0.0.1:{port}	{name} is running without a window and answers on 127.0.0.1:{port}
+@msg	it closed right after it started ({how}).	it closed right after it started ({how}).
+@msg	it closed right after it started ({how}). It said:\n{said}	it closed right after it started ({how}). It said:\n{said}
+@msg	Launch request accepted	Launch request accepted

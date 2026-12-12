@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "total_bytes": 2406873,
+  "total_bytes": 2399679,
   "icons": [
     {
       "id": "ai-morluto--rea",
@@ -13015,45 +13015,6 @@
       "transform": "Contained, centered on transparent 64x64 canvas, optimized PNG; generated initials use opaque dark background."
     },
     {
-      "id": "ai-punkpeye--awesome-mcp-clients",
-      "title": "awesome-mcp-clients",
-      "author": "punkpeye",
-      "repo": "https://github.com/punkpeye/awesome-mcp-clients",
-      "retrieved_at": "2026-12-07T18:16:28.035261+00:00",
-      "attempts": [
-        {
-          "url": "https://github.com/punkpeye/awesome-mcp-clients",
-          "purpose": "README image metadata",
-          "error": null
-        },
-        {
-          "url": "https://github.com/punkpeye.png",
-          "purpose": "owner-avatar",
-          "error": null
-        }
-      ],
-      "license": null,
-      "license_note": "Image licence not declared; project code licence is not assumed.",
-      "use": "Project identification only, explicitly authorized in #272.",
-      "commit": "aeb965ecf9f29e367faff6425a2507c5e8eb26c7",
-      "project_license": {
-        "spdx": "MIT",
-        "declared": true
-      },
-      "logo_discovery": "No repository-hosted README/root logo found in the available page.",
-      "kind": "owner-avatar",
-      "source": "https://github.com/punkpeye.png",
-      "source_sha256": "a7416dafb8095fd89c7749a6af18f4328b07e6a26ce131b04ed11a1979aa2b2f",
-      "file": "assets/ai-icons/ai-punkpeye--awesome-mcp-clients.png",
-      "sha256": "6e7b63704f0f710a6d1d8d90c63f55735e0ac81aeb081d755d9e3065f8e9785d",
-      "bytes": 5380,
-      "size": [
-        64,
-        64
-      ],
-      "transform": "Contained, centered on transparent 64x64 canvas, optimized PNG; generated initials use opaque dark background."
-    },
-    {
       "id": "ai-getsentry--mobilebuildmcp",
       "title": "MobileBuildMCP",
       "author": "getsentry",
@@ -16135,43 +16096,26 @@
       "transform": "Contained, centered on transparent 64x64 canvas, optimized PNG; generated initials use opaque dark background."
     },
     {
-      "id": "ai-ibm--assetopsbench",
+      "id": "ai-ibm-opensource--assetopsbench",
       "title": "AssetOpsBench",
       "author": "IBM",
-      "repo": "https://github.com/IBM/AssetOpsBench",
-      "retrieved_at": "2026-12-07T18:19:20.783231+00:00",
-      "attempts": [
-        {
-          "url": "https://github.com/IBM/AssetOpsBench",
-          "purpose": "README image metadata",
-          "error": null
-        },
-        {
-          "url": "https://github.com/IBM.png",
-          "purpose": "owner-avatar",
-          "error": null
-        }
-      ],
-      "license": null,
-      "license_note": "Image licence not declared; project code licence is not assumed.",
-      "use": "Project identification only, explicitly authorized in #272.",
-      "commit": "7f1c092f533c23bab6dc60cfefc2681ae70534cd",
-      "project_license": {
-        "spdx": "Apache-2.0",
-        "declared": true
-      },
-      "logo_discovery": "No repository-hosted README/root logo found in the available page.",
-      "kind": "owner-avatar",
-      "source": "https://github.com/IBM.png",
-      "source_sha256": "8b9a33866878dbe13c598f9e334beb0c33e40181f930d4e3b57f02b977585938",
-      "file": "assets/ai-icons/ai-ibm--assetopsbench.png",
-      "sha256": "efafcf65d183873866e1cc43b323cf953006247c11f1b85f0a26534e8838ce96",
-      "bytes": 2017,
+      "repo": "https://github.com/ibm-opensource/AssetOpsBench",
+      "retrieved_at": "2026-12-12T04:19:36.214303+00:00",
+      "attempts": [],
+      "license": "MIT OR Apache-2.0",
+      "license_note": "Original script and letter forms by ShiftAnything contributors.",
+      "use": "Project identification.",
+      "kind": "generated-initials",
+      "source": "tools/ai_icone.py:initials",
+      "fallback_reason": "Repository transferred; use original initials rather than the previous owner avatar.",
+      "file": "assets/ai-icons/ai-ibm-opensource--assetopsbench.png",
+      "sha256": "b7af1fa0c27f297f8f1f75bcd3f3c7364b9193cec7a6e3d850e98d7eac1fc457",
+      "bytes": 203,
       "size": [
         64,
         64
       ],
-      "transform": "Contained, centered on transparent 64x64 canvas, optimized PNG; generated initials use opaque dark background."
+      "transform": "Original initials generated with repository letter forms."
     },
     {
       "id": "ai-antonbabenko--terraform-skill",

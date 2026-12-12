@@ -1,4 +1,4 @@
-# Bosnian (bs) catalog for ArtCraft Launcher.
+# Bosnian (bs) catalog for Sh*ftAnything.
 # Format: context<TAB>source<TAB>translation
 # Empty context = plain UI string (tl!, t). @id = command-id keyed. @plural = one|few|other.
 # @msg = status/error message template. Other context = disambiguation for tr_ctx.
@@ -61,7 +61,7 @@
 	Reinstall	Ponovo instaliraj
 	Uninstall…	Deinstaliraj…
 	All releases	Sva izdanja
-	ArtCraft Launcher {version} is available.	Dostupan je ArtCraft Launcher {version}.
+	Sh*ftAnything {version} is available.	Dostupan je Sh*ftAnything {version}.
 	Dismiss	Odbaci
 	Update and restart	Ažuriraj i ponovo pokreni
 	A new version is available. Would you like to relaunch with the updated version?	Dostupna je nova verzija. Želite li ponovo pokrenuti ažuriranu verziju?
@@ -72,7 +72,7 @@
 	Released {date}	Objavljeno {date}
 	Open on GitHub	Otvori na GitHubu
 	Close	Zatvori
-	ArtCraft Launcher {version}	ArtCraft Launcher {version}
+	Sh*ftAnything {version}	Sh*ftAnything {version}
 	Only when I ask	Samo kad zatražim
 	Automatically download and install updates	Automatski preuzmi i instaliraj ažuriranja
 	Notify me when an installed app has an update	Obavijesti me kad instalirana aplikacija ima ažuriranje
@@ -84,14 +84,12 @@
 	Updates always use the format an app was installed with.	Ažuriranja uvijek koriste format s kojim je aplikacija instalirana.
 	Running in the background	Radi u pozadini
 	Keep running in the tray when the window is closed	Nastavi raditi u sistemskoj traci kad se prozor zatvori
-	ArtCraft Launcher is still running	ArtCraft Launcher i dalje radi
+	Sh*ftAnything is still running	Sh*ftAnything i dalje radi
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Nalazi se u sistemskoj traci: otvorite ga ili zatvorite preko ikone u traci ili ovo isključite u postavkama.
 	Show the window on the current desktop	Prikaži prozor na trenutnoj radnoj površini
-	Start ArtCraft Launcher when I log in	Pokreni ArtCraft Launcher pri prijavi
 	Community	Zajednica
 	Questions, ideas and news from the ArtCraft team	Pitanja, ideje i novosti od ArtCraft tima
 	Appearance	Izgled
-	Quit ArtCraft Launcher	Zatvori ArtCraft Launcher
 	Done	Gotovo
 	Uninstall {name}?	Deinstalirati {name}?
 	The app will be moved to the Trash. Your documents and settings stay.	Aplikacija će biti premještena u Smeće. Vaši dokumenti i postavke ostaju.
@@ -131,7 +129,7 @@
 	Open link	Otvori vezu
 	Update	Ažuriraj
 	{name} icon	Ikona: {name}
-	Loading ArtCraft Launcher…	Učitavanje ArtCraft Launchera…
+	Loading Sh*ftAnything…	Učitavanje Sh*ftAnythinga…
 	Cancel update	Otkaži ažuriranje
 	Stop waiting; the update can be started again later	Prestani čekati; ažuriranje se može ponovo pokrenuti kasnije
 	Download again	Preuzmi ponovo
@@ -208,7 +206,7 @@ month	Dec	dec
 	Version {version} installed	Instalirana verzija {version}
 	Version {latest}	Verzija {latest}
 	No release published yet	Još nije objavljeno nijedno izdanje
-	ArtCraft Launcher	ArtCraft Launcher
+	Sh*ftAnything	Sh*ftAnything
 	App	Aplikacija
 	Latest	Najnovije
 	Released	Objavljeno
@@ -243,7 +241,7 @@ month	Dec	dec
 	Full changelog	Potpuni popis izmjena
 	link	veza
 	No apps match	Nijedna aplikacija ne odgovara
-	Open ArtCraft Launcher to update.	Otvorite ArtCraft Launcher za ažuriranje.
+	Open Sh*ftAnything to update.	Otvorite Sh*ftAnything za ažuriranje.
 	{name} {v} is available	Dostupno je {name} {v}
 	{count} updates are available	Dostupno je ažuriranja: {count}
 	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Ove bilješke nisu preuzete (dostignuto je ograničenje zahtjeva GitHuba). Nalaze se na stranici izdanja.
@@ -301,7 +299,7 @@ filter	Installed	Instalirano
 @id	launcher.notes	Šta je novo
 @id	launcher.dismiss	Odbaci
 @id	settings.open	Postavke
-@id	settings.quit	Zatvori ArtCraft Launcher
+@id	settings.quit	Zatvori Sh*ftAnything
 @id	view.grid	Mreža
 @id	view.table	Tabela
 @id	filter.all	Sve
@@ -325,14 +323,12 @@ filter	Installed	Instalirano
 @id	linux.preferred_kind	Instaliraj nove aplikacije kao
 @id	tray.close_to_tray	Nastavi raditi u sistemskoj traci kad se prozor zatvori
 @id	tray.show_on_current_desktop	Prikaži prozor na trenutnoj radnoj površini
-@id	tray.login_item	Pokreni ArtCraft Launcher pri prijavi
+@id	tray.login_item	Pokreni Sh*ftAnything pri prijavi
 @id	appearance.theme	Izgled
-	Show ArtCraft Launcher	Prikaži ArtCraft Launcher
 	Check for Updates	Provjeri ažuriranja
 	Visit getartcraft.com	Posjetite getartcraft.com
 	ArtCraft on GitHub	ArtCraft na GitHubu
 	Join the ArtCraft Discord	Pridružite se ArtCraft Discordu
-@plural	ArtCraft Launcher · {n} update available|ArtCraft Launcher · {n} updates available	ArtCraft Launcher · dostupno {n} ažuriranje|ArtCraft Launcher · dostupna {n} ažuriranja|ArtCraft Launcher · dostupno {n} ažuriranja
 	Install folder	Folder za instalaciju
 	Default install folder	Zadani folder za instalaciju
 	System default	Zadano sistemom
@@ -345,7 +341,7 @@ filter	Installed	Instalirano
 @msg	couldn't use install folder {path}: {reason}	nije moguće koristiti folder za instalaciju {path}: {reason}
 @msg	this release has no AppImage for a custom install folder	ovo izdanje nema AppImage za prilagođeni folder za instalaciju
 @msg	custom install folders aren't supported on this system	prilagođeni folderi za instalaciju nisu podržani na ovom sistemu
-@msg	{path} already exists and wasn't installed by ArtCraft Launcher	{path} već postoji i nije ga instalirao ArtCraft Launcher
+@msg	{path} already exists and wasn't installed by Sh*ftAnything	{path} već postoji i nije ga instalirao Sh*ftAnything
 @msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	nije moguće premjestiti {path} u Smeće ({reason}). Uklonite ga u Finderu.
 	Apps are placed inside this folder.	Aplikacije se smještaju u ovaj folder.
 	Replace what's there?	Zamijeniti postojeće?
@@ -423,7 +419,7 @@ materialcraft	Preview materials in 2D and on 3D models.	Pregledajte materijale u
 	Simultaneous downloads	Istovremena preuzimanja
 	The Craft gateway (craft-ai-mcp) is not installed beside the launcher.	Craft gateway (craft-ai-mcp) nije instaliran pored pokretača.
 	Waiting for another download…	Čeka se drugo preuzimanje…
-	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Izašla je verzija {latest}, ali ArtCraft Launcher je ne može instalirati preko ove kopije.
+	{latest} is out, but Sh*ftAnything can't install it over this copy.	Izašla je verzija {latest}, ali Sh*ftAnything je ne može instalirati preko ove kopije.
 	{latest} has no package for this system yet.	Verzija {latest} još nema paket za ovaj sistem.
 	{name} launch options	{name}: opcije pokretanja
 	{name} wasn't opened: a quote in its launch options isn't closed.	{name} nije otvoren: navodnik u opcijama pokretanja nije zatvoren.
@@ -439,7 +435,7 @@ anicraft	Vector animation on a timeline you know.	Vektorska animacija na vremens
 mailcraft	Mail, calendar and contacts	Pošta, kalendar i kontakti
 
 # Version pinning, desktop shortcuts and the MCP setting.
-	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher ne može instalirati verziju {version} preko ove kopije.
+	Sh*ftAnything can't install version {version} over this copy.	Sh*ftAnything ne može instalirati verziju {version} preko ove kopije.
 	Add desktop shortcut	Dodaj prečicu na radnu površinu
 	Version pinned to {version}. Click to unlock.	Verzija je zaključana na {version}. Kliknite da je otključate.
 	Unlock version?	Otključati verziju?
@@ -448,7 +444,7 @@ mailcraft	Mail, calendar and contacts	Pošta, kalendar i kontakti
 	While this is on, AI apps that use MCP, such as Claude, Cursor or LM Studio, can work with every installed Craft app through one entry. While it is off, no agent can reach them, and the entries added here are removed.	Dok je ovo uključeno, AI aplikacije koje koriste MCP, poput Claudea, Cursora ili LM Studija, mogu raditi sa svakom instaliranom Craft aplikacijom preko jednog unosa. Dok je isključeno, nijedan agent ih ne može dosegnuti, a unosi dodani ovdje se uklanjaju.
 	{client} loads its MCP servers only when it starts, so the Craft apps appear after a restart. Restarting closes {client}, including a reply it is still writing.	{client} učitava svoje MCP servere samo pri pokretanju, pa se Craft aplikacije pojavljuju nakon ponovnog pokretanja. Ponovno pokretanje zatvara {client}, uključujući odgovor koji još piše.
 artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
-@msg	ArtCraft Launcher couldn't start its window on {backend}: {e}	ArtCraft Launcher nije mogao otvoriti svoj prozor na {backend}: {e}
+@msg	Sh*ftAnything couldn't start its window on {backend}: {e}	Sh*ftAnything nije mogao otvoriti svoj prozor na {backend}: {e}
 @msg	Desktop shortcut created for {name}	Prečica na radnoj površini je kreirana za {name}
 @msg	Couldn't create the desktop shortcut: {e}	Nije moguće kreirati prečicu na radnoj površini: {e}
 @msg	A desktop shortcut named {name} already exists	Prečica na radnoj površini s nazivom {name} već postoji
@@ -461,7 +457,6 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 # Pinning apps to the top and the macOS Dock setting.
 	Pin {name} to top	Prikači {name} na vrh
 	Unpin {name}	Otkači {name}
-	Hide ArtCraft Launcher from the Dock while in the background	Sakrij ArtCraft Launcher iz Docka dok radi u pozadini
 # The page toggle (Apps, Fonts), the Fonts page and its download switch in Settings.
 	Fonts	Fontovi
 	Allow font downloads	Dozvoli preuzimanje fontova
@@ -683,11 +678,11 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	Source	Izvor
 	From your system's software sources	Iz softverskih izvora sistema
 	Origin can't be told	Porijeklo se ne može utvrditi
-	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} je instaliran iz softverskih izvora vašeg sistema ({origin}). ArtCraft Launcher ga prepušta aptu: ažurirajte ga ili uklonite tamo.
-	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} je instaliran kao sistemski paket, ali apt ovdje nema liste paketa (apt update nije pokrenut), pa ArtCraft Launcher ne može utvrditi odakle potiče i ne dira ga. Pokrenite apt update, pa provjerite ponovo.
-	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} je instaliran kao sistemski paket čiju verziju nijedan softverski izvor ne nudi, iako izvori navode druge njegove verzije. ArtCraft Launcher ne može utvrditi potiče li iz njih ili je instaliran ručno, pa ga ne dira. Ažurirajte ga ili uklonite pomoću apt.
-	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} je instaliran kao sistemski paket, ali apt nije rekao odakle potiče, pa ga ArtCraft Launcher ne dira. Pokušajte ponovo ili ga ažurirajte ili uklonite pomoću apt.
-	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} je instaliran kao sistemski paket čiju tačnu verziju nijedan softverski izvor ne nudi, ali jedan izvor navodi isti broj verzije s drugom revizijom. ArtCraft Launcher ne može utvrditi o kojem je riječ, pa ga ne dira. Ažurirajte ga ili uklonite pomoću apt.
+	{app} is installed from your system's software sources ({origin}). Sh*ftAnything leaves it to apt: update or remove it there.	{app} je instaliran iz softverskih izvora vašeg sistema ({origin}). Sh*ftAnything ga prepušta aptu: ažurirajte ga ili uklonite tamo.
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so Sh*ftAnything can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} je instaliran kao sistemski paket, ali apt ovdje nema liste paketa (apt update nije pokrenut), pa Sh*ftAnything ne može utvrditi odakle potiče i ne dira ga. Pokrenite apt update, pa provjerite ponovo.
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. Sh*ftAnything can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} je instaliran kao sistemski paket čiju verziju nijedan softverski izvor ne nudi, iako izvori navode druge njegove verzije. Sh*ftAnything ne može utvrditi potiče li iz njih ili je instaliran ručno, pa ga ne dira. Ažurirajte ga ili uklonite pomoću apt.
+	{app} is installed as a system package, but apt didn't say where it came from, so Sh*ftAnything leaves it alone. Try again, or update or remove it with apt.	{app} je instaliran kao sistemski paket, ali apt nije rekao odakle potiče, pa ga Sh*ftAnything ne dira. Pokušajte ponovo ili ga ažurirajte ili uklonite pomoću apt.
+	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. Sh*ftAnything can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} je instaliran kao sistemski paket čiju tačnu verziju nijedan softverski izvor ne nudi, ali jedan izvor navodi isti broj verzije s drugom revizijom. Sh*ftAnything ne može utvrditi o kojem je riječ, pa ga ne dira. Ažurirajte ga ili uklonite pomoću apt.
 @msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	Instalacijski program za {name} treba administratorska prava da bi instalirao za cijeli računar. Pokretač instalira samo za vaš račun, pa ga nije pokrenuo.
 @msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	Pokretač radi s administratorskim pravima, pa bi ih imao i instalacijski program i instalirao bi za cijeli računar. Pokrenite pokretač kao običan korisnik da instalirate ili uklonite {name}.
 @msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	Preuzeti instalacijski program je tipa {found}, a ne tipa {expected} s kojim je ova aplikacija provjerena. Nije pokrenut.
@@ -717,3 +712,10 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Radi bez prozora, samo na ovom računaru ({address}) i zaustavlja se kada zatvorite launcher.
 	Windows will ask for administrator permission to install {name}.	Windows will ask for administrator permission to install {name}.
 	Removing {name} will ask Windows for administrator permission too.	Removing {name} will ask Windows for administrator permission too.
+	{app} is open	{app} is open
+	{app} closed right after it started: {details}	{app} closed right after it started: {details}
+@msg	{name} is open	{name} is open
+@msg	{name} is running without a window and answers on 127.0.0.1:{port}	{name} is running without a window and answers on 127.0.0.1:{port}
+@msg	it closed right after it started ({how}).	it closed right after it started ({how}).
+@msg	it closed right after it started ({how}). It said:\n{said}	it closed right after it started ({how}). It said:\n{said}
+@msg	Launch request accepted	Launch request accepted

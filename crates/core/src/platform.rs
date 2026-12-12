@@ -8,6 +8,8 @@
 
 use serde::{Deserialize, Serialize};
 
+use std::collections::BTreeSet;
+
 use crate::release::{Asset, Release};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -1229,6 +1231,273 @@ pub fn offered_on(app_id: &str, stems: &[&str], platform: Platform) -> bool {
     recipe_platform_verified(stems, platform) || crate::flathub::supported(app_id, platform)
 }
 
+/// A receipted file a card weighs exactly: the package Install takes for that version on
+/// that system, by name and size. The `card_weights` example writes them to
+/// `crates/core/card-weights.json`; a test fails when the file drifts from the receipts.
+pub struct CardExact {
+    pub id: &'static str,
+    /// The card's platform: `"linux"`, `"macos"` or `"windows"`.
+    pub system: &'static str,
+    pub tag: String,
+    pub name: String,
+    pub size: u64,
+    pub kind: PackageKind,
+}
+
+/// Every reviewed Windows installer the cards may weigh, as (app id, [(tag, file name)]):
+/// the index the MSI selection test and `card_exact` share. Sizes and digests always come
+/// from the reviewed receipts at generation time, never from here: when a recipe gains a
+/// receipt tag, add its row here too, or the test fails and the file misses it (#324).
+/// New MSI recipes (such as the six in #552) extend this same list on their own branch.
+pub(crate) const WINDOWS_MSI_RECEIPTS: &[(&str, &[(&str, &str)])] = &[
+    (
+        "lightcraft",
+        &[
+            ("v0.21.0", "lightcraft-0.21.0-windows-x64.msi"),
+            ("v0.21.1", "lightcraft-0.21.1-windows-x64.msi"),
+            ("v0.22.0", "lightcraft-0.22.0-windows-x64.msi"),
+        ],
+    ),
+    (
+        "photocraft",
+        &[
+            ("v0.23.0", "photocraft-0.23.0-windows-x64.msi"),
+            ("v0.23.1", "photocraft-0.23.1-windows-x64.msi"),
+            ("v0.24.6", "photocraft-0.24.6-windows-x64.msi"),
+        ],
+    ),
+    ("soundcraft", &[("v0.20.0", "soundcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "soundcraft-0.20.1-windows-x64.msi")]),
+    ("texturecraft", &[("v0.6.0", "texturecraft-0.6.0-windows-x64.msi"), ("v0.6.1", "texturecraft-0.6.1-windows-x64.msi")]),
+    ("wordcraft", &[("v0.18.0", "wordcraft-0.18.0-windows-x64.msi"), ("v0.19.1", "wordcraft-0.19.1-windows-x64.msi")]),
+    (
+        "mailcraft",
+        &[
+            ("v0.15.0", "mailcraft-0.15.0-windows-x64.msi"),
+            ("v0.16.0", "mailcraft-0.16.0-windows-x64.msi"),
+            ("v0.17.1", "mailcraft-0.17.1-windows-x64.msi"),
+        ],
+    ),
+    ("normcap", &[("v0.5.9", "NormCap-0.5.9-x86_64-Windows.msi"), ("v0.6.0", "NormCap-0.6.0-x86_64-Windows.msi")]),
+    (
+        "duplicati",
+        &[
+            ("v2.4.1.1_stable_2026-11-25", "duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.msi"),
+            ("v2.4.1.2_stable_2026-11-30", "duplicati-2.4.1.2_stable_2026-11-30-win-x64-gui.msi"),
+        ],
+    ),
+    ("nextcloud-desktop", &[("v35.0.3", "Nextcloud-35.0.3-x64.msi"), ("v35.0.5", "Nextcloud-35.0.5-x64.msi")]),
+    ("keepassxc", &[("2.7.12", "KeePassXC-2.7.12-Win64.msi"), ("2.8.0", "KeePassXC-2.8.0-x64.msi")]),
+    ("drawio", &[("v31.5.2", "draw.io-31.5.2.msi"), ("v32.7.4", "draw.io-32.7.4.msi")]),
+    ("cadcraft", &[("v0.20.0", "cadcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "cadcraft-0.20.1-windows-x64.msi")]),
+    ("craft-anything", &[("v0.6.0", "craft-anything-0.6.0-windows-x64.msi"), ("v0.6.1", "craft-anything-0.6.1-windows-x64.msi")]),
+    ("deckcraft", &[("v0.18.1", "deckcraft-0.18.1-windows-x64.msi"), ("v0.19.1", "deckcraft-0.19.1-windows-x64.msi")]),
+    ("designcraft", &[("v0.20.1", "designcraft-0.20.1-windows-x64.msi"), ("v0.21.1", "designcraft-0.21.1-windows-x64.msi")]),
+    ("effectcraft", &[("v0.24.1", "effectcraft-0.24.1-windows-x64.msi"), ("v0.25.1", "effectcraft-0.25.1-windows-x64.msi")]),
+    ("figcraft", &[("v0.18.0", "figcraft-0.18.0-windows-x64.msi"), ("v0.18.1", "figcraft-0.18.1-windows-x64.msi")]),
+    ("filmcraft", &[("v0.20.0", "filmcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "filmcraft-0.20.1-windows-x64.msi")]),
+    (
+        "gridcraft",
+        &[
+            ("v0.19.0", "gridcraft-0.19.0-windows-x64.msi"),
+            ("v0.19.1", "gridcraft-0.19.1-windows-x64.msi"),
+            ("v0.20.0", "gridcraft-0.20.0-windows-x64.msi"),
+        ],
+    ),
+    ("pdfcraft", &[("v0.21.1", "pdfcraft-0.21.1-windows-x64.msi"), ("v0.22.0", "pdfcraft-0.22.0-windows-x64.msi")]),
+    ("vectorcraft", &[("v0.24.0", "vectorcraft-0.24.0-windows-x64.msi"), ("v0.24.1", "vectorcraft-0.24.1-windows-x64.msi")]),
+    (
+        "solidcraft",
+        &[
+            ("v0.51.1", "solidcraft-0.51.1-windows-x64.msi"),
+            ("v0.51.2", "solidcraft-0.51.2-windows-x64.msi"),
+            ("v0.62.0", "solidcraft-0.62.0-windows-x64.msi"),
+        ],
+    ),
+    ("handy", &[("v0.10.1", "Handy_0.10.1_x64_en-US.msi"), ("v0.10.2", "Handy_0.10.2_x64_en-US.msi")]),
+    ("naps2", &[("v8.6.0", "naps2-8.6.0-win-x64.msi"), ("v8.6.1", "naps2-8.6.1-win-x64.msi")]),
+    ("onionshare", &[("v2.7.2", "OnionShare-win64-2.7.2.msi"), ("v2.7.3", "OnionShare-win64-2.7.3.msi")]),
+    ("rapidraw", &[("v1.6.9", "01_RapidRAW_v1.6.9_windows_x64.msi"), ("v1.7.0", "01_RapidRAW_v1.7.0_windows_x64.msi")]),
+    ("rustdesk", &[("1.5.1", "rustdesk-1.5.1-x86_64.msi"), ("1.5.3", "rustdesk-1.5.3-x86_64.msi")]),
+    ("bruno", &[("v4.3.0", "bruno_4.3.0_x64_win.msi"), ("v4.4.0", "bruno_4.4.0_x64_win.msi")]),
+    ("zulip", &[("v5.14.2", "Zulip-5.14.2-x64.msi"), ("v5.14.3", "Zulip-5.14.3-x64.msi")]),
+    ("termix", &[("v26.11.2", "termix_windows_x64_msi.msi"), ("v26.11.3", "termix_windows_x64_msi.msi")]),
+    ("cryptomator", &[("1.19.6", "Cryptomator-1.19.6-x64.msi"), ("1.19.7", "Cryptomator-1.19.7-x64.msi")]),
+    ("onlyoffice", &[("v9.3.1", "DesktopEditors_x64.msi"), ("v9.4.0", "DesktopEditors_x64.msi")]),
+    ("deskreen", &[("v3.2.15", "deskreen-ce-3.2.15-x64.msi"), ("v3.2.16", "deskreen-ce-3.2.16-x64.msi")]),
+    ("simplex-chat", &[("v7.1.4", "simplex-desktop-windows-x86_64.msi"), ("v7.1.5", "simplex-desktop-windows-x86_64.msi")]),
+    ("epicenter-whispering", &[("v7.9.0", "Whispering_7.9.0_x64_en-US.msi"), ("v7.11.0", "Whispering_7.11.0_x64_en-US.msi")]),
+    ("meetily", &[("v0.4.1", "meetily_0.4.1_x64_en-US.msi"), ("v0.5.0", "meetily_0.5.0_x64_en-US.msi")]),
+    ("vscodium", &[("1.143.17183", "VSCodium-x64-1.143.17183.msi"), ("1.143.17232", "VSCodium-x64-1.143.17232.msi")]),
+    ("db-browser-for-sqlite", &[("v3.12.2", "DB.Browser.for.SQLite-3.12.2-win64.msi"), ("v3.13.1", "DB.Browser.for.SQLite-v3.13.1-win64.msi")]),
+    ("lapce", &[("v0.4.5", "Lapce-windows.msi"), ("v0.4.6", "Lapce-windows.msi")]),
+    ("transmission", &[("4.1.3", "transmission-4.1.3-x64.msi"), ("4.1.4", "transmission-4.1.4-x64.msi")]),
+    ("neovide", &[("0.17.4", "neovide.msi"), ("0.17.5", "neovide.msi")]),
+    ("frescobaldi", &[("v4.0.6", "Frescobaldi-4.0.6.msi"), ("v4.0.7", "Frescobaldi-4.0.7.msi")]),
+    ("ksnip", &[("v1.10.0", "ksnip-1.10.0.msi"), ("v1.10.1", "ksnip-1.10.1.msi")]),
+    ("pdf4qt", &[("v1.7.0.0", "JakubMelka.PDF4QT_1.7.0.0.msi"), ("v1.7.1.0", "JakubMelka.PDF4QT_1.7.1.0.msi")]),
+    ("sonic-visualiser", &[("sv_v5.2", "sonic-visualiser-5.2-win64.msi"), ("sv_v5.2.1", "sonic-visualiser-5.2.1-win64.msi")]),
+    ("mumble", &[("v1.5.634", "mumble_client-1.5.634.x64.msi"), ("v1.5.735", "mumble_client-1.5.735.x64.msi")]),
+    ("headlamp", &[("v0.45.0", "Headlamp-0.45.0-win-x64.msi"), ("v0.46.0", "Headlamp-0.46.0-win-x64.msi")]),
+    ("logseq", &[("0.10.14", "Logseq-win-x64-0.10.14.msi"), ("0.10.15", "Logseq-win-x64-0.10.15.msi")]),
+    ("mattermost", &[("v6.3.2", "mattermost-desktop-6.3.2-win-x64.msi"), ("v6.4.0", "mattermost-desktop-6.4.0-win-x64.msi")]),
+    ("rocketchat", &[("4.19.3", "rocketchat-4.19.3-win-x64.msi"), ("4.19.4", "rocketchat-4.19.4-win-x64.msi")]),
+    ("zeal", &[("v0.9.1", "zeal-0.9.1-windows-x64.msi"), ("v0.9.2", "zeal-0.9.2-windows-x64.msi")]),
+    ("yubico-authenticator", &[("7.5.0", "yubico-authenticator-7.5.0-win-x64.msi"), ("7.5.1", "yubico-authenticator-7.5.1-win-x64.msi")]),
+    ("blinko", &[("1.8.8", "Blinko_1.8.8_x64_en-US.msi"), ("1.8.9", "Blinko_1.8.9_x64_en-US.msi")]),
+    ("lap", &[("v0.4.0", "Lap_0.4.0_x64_en-US.msi"), ("v0.4.1", "Lap_0.4.1_x64_en-US.msi")]),
+    ("lrcget", &[("2.2.1", "LRCGET_2.2.1_x64_en-US.msi"), ("2.2.2", "LRCGET_2.2.2_x64_en-US.msi")]),
+    ("solomd", &[("v5.4.5", "SoloMD_5.4.5_x64_en-US.msi"), ("v5.4.6", "SoloMD_5.4.6_x64_en-US.msi"), ("v5.5.6", "SoloMD_5.5.6_x64_en-US.msi")]),
+    ("opendeck", &[("v2.14.2", "OpenDeck_2.14.2_x64_en-US.msi"), ("v2.14.3", "OpenDeck_2.14.3_x64_en-US.msi")]),
+    ("beekeeper-studio", &[("v6.3.2", "Beekeeper-Studio-6.3.2.msi"), ("v6.3.3", "Beekeeper-Studio-6.3.3.msi")]),
+    ("clypra", &[("v1.7.3", "Clypra_1.7.3_x64_en-US.msi"), ("v1.7.4", "Clypra_1.7.4_x64_en-US.msi"), ("v1.9.3", "Clypra_1.9.3_x64_en-US.msi")]),
+    ("wasabi-wallet", &[("v2.8.4", "Wasabi-2.8.4.msi"), ("v2.8.5", "Wasabi-2.8.5.msi")]),
+    ("dashbeam", &[("v0.7.1", "DashBeam_0.7.1_x64_en-US.msi"), ("v0.7.2", "DashBeam_0.7.2_x64_en-US.msi")]),
+    ("capptivo", &[("v1.0.3", "Capptivo_1.0.3_x64_en-US.msi"), ("v1.0.4", "Capptivo_1.0.4_x64_en-US.msi")]),
+    ("game-save-manager", &[("v1.6.0", "RGSM_1.6.0_x64_en-US.msi"), ("v1.8.0", "RGSM_1.8.0_x64_en-US.msi")]),
+    ("linux-command-library", &[("v4.9.1", "LinuxCommandLibrary-4.9.1-windows.msi"), ("v4.9.2", "LinuxCommandLibrary-4.9.2-windows.msi")]),
+    ("mouzi", &[("v0.2.0", "Mouzi_0.2.0_x64_en-US.msi"), ("v0.2.1", "Mouzi_0.2.1_x64_en-US.msi")]),
+    ("hula", &[("v3.0.8", "HuLa_3.0.8_x64_zh-CN.msi"), ("v3.0.9", "HuLa_3.0.9_x64_zh-CN.msi")]),
+    (
+        "markeron",
+        &[("v2.35.4", "MarkerOn_2.35.4_x64_zh-CN.msi"), ("v2.35.5", "MarkerOn_2.35.5_x64_zh-CN.msi"), ("v2.49.0", "MarkerOn_2.49.0_x64_zh-CN.msi")],
+    ),
+    ("mimi", &[("v1.7.10", "mimi_1.7.10_x64_en-US.msi"), ("v1.7.11", "mimi_1.7.11_x64_en-US.msi")]),
+    ("readany", &[("v1.3.6", "ReadAny_1.3.6_x64_en-US.msi"), ("v1.3.7", "ReadAny_1.3.7_x64_en-US.msi")]),
+    ("open-dronelog", &[("3.3.3", "Open.DroneLog_3.3.3_x64_en-US.msi"), ("3.4.0", "Open.DroneLog_3.4.0_x64_en-US.msi")]),
+    (
+        "koharu",
+        &[("0.102.1", "koharu_0.102.1_x64_en-US.msi"), ("0.102.2", "koharu_0.102.2_x64_en-US.msi"), ("0.119.1", "Koharu_0.119.1_x64_en-US.msi")],
+    ),
+    ("ueli", &[("v9.29.0", "Ueli-9.29.0.msi"), ("v9.29.1", "Ueli-9.29.1.msi")]),
+    ("kensaku", &[("v1.0.19", "kensaku_1.0.19_x64_en-US.msi"), ("v1.0.20", "kensaku_1.0.20_x64_en-US.msi")]),
+    ("gmpublisher", &[("2.12.2", "gmpublisher_2.12.2_x64_en-US.msi"), ("3.0.0", "gmpublisher_3.0.0_x64_en-US.msi")]),
+    ("frpc-desktop", &[("v2.0.2", "Frpc-Desktop_2.0.2_x64_en-US.msi"), ("v2.0.3", "Frpc-Desktop_2.0.3_x64_en-US.msi")]),
+    ("anki", &[("26.09.3", "anki-26.09.3-win-x64.msi"), ("26.11", "anki-26.11-win-x64.msi")]),
+    ("atomic-chat", &[("v2.4.7", "Atomic.Chat_2.4.7_x64_en-US.msi")]),
+    ("audacity", &[("Audacity-4.0.1", "audacity-win-4.0.1-x86_64.msi"), ("Audacity-4.0.2", "audacity-win-4.0.2-x86_64.msi")]),
+    ("drawpile", &[("2.3.0", "Drawpile-2.3.0-x86_64.msi")]),
+    ("flameshot", &[("v14.0.0", "Flameshot-14.0.0-win64.msi")]),
+    ("jasp", &[("v0.98.8", "JASP-0.98.8-Community.msi"), ("v0.99.0", "JASP-0.99.0-Community.msi")]),
+    ("locally-uncensored", &[("v3.1.2", "Locally.Uncensored_3.1.2_x64_en-US.msi"), ("v3.1.3", "Locally.Uncensored_3.1.3_x64_en-US.msi")]),
+    ("musescore", &[("v4.7.6", "MuseScore-Studio-4.7.6.261022093-x86_64.msi")]),
+    ("nomacs", &[("3.22.4", "nomacs-setup-x64.msi")]),
+    ("openpencil", &[("v0.16.0", "OpenPencil_0.16.0_x64_en-US.msi"), ("v0.17.0", "OpenPencil_0.17.0_x64_en-US.msi")]),
+    ("pdfarranger", &[("1.13.0", "pdfarranger-1.13.0-windows-installer.msi")]),
+    ("pdfsam-basic", &[("v6.0.10", "pdfsam-basic-6.0.10-windows-x64.msi")]),
+    ("qalculate", &[("v5.11.0", "qalculate-5.11.0-x64.msi"), ("v5.12.0", "qalculate-5.12.0-x64.msi")]),
+    ("qownnotes", &[("v26.11.15", "QOwnNotes.msi"), ("v26.12.9", "QOwnNotes.msi")]),
+    ("screentogif", &[("2.43.1", "ScreenToGif.2.43.1.Setup.x64.msi")]),
+    (
+        "nightingale",
+        &[
+            ("v1.4.0", "Nightingale_1.4.0_x64_en-US.msi"),
+            ("v1.4.1", "Nightingale_1.4.1_x64_en-US.msi"),
+            ("v1.5.0", "Nightingale_1.5.0_x64_en-US.msi"),
+        ],
+    ),
+    ("markflowy", &[("v1.4.0", "MarkFlowy_v1.4.0_x64.msi"), ("v1.4.1", "MarkFlowy_v1.4.1_x64.msi"), ("v1.4.2", "MarkFlowy_v1.4.2_x64.msi")]),
+    ("dbx", &[("v0.6.75", "DBX_0.6.75_x64_en-US.msi"), ("v0.6.76", "DBX_0.6.76_x64_en-US.msi"), ("v0.6.79", "DBX_0.6.79_x64_en-US.msi")]),
+    (
+        "geolibre",
+        &[
+            ("v3.10.1", "GeoLibre.Desktop_3.10.1_x64_en-US.msi"),
+            ("v3.11.0", "GeoLibre.Desktop_3.11.0_x64_en-US.msi"),
+            ("v3.13.0", "GeoLibre.Desktop_3.13.0_x64_en-US.msi"),
+        ],
+    ),
+    ("wealthfolio", &[("v3.13.0", "Wealthfolio_3.13.0_x64_en-US.msi"), ("v3.13.1", "Wealthfolio_3.13.1_x64_en-US.msi")]),
+    ("owncloud-client", &[("v7.1.1", "ownCloud-7.1.1.19543.x64.msi"), ("v7.2.0", "ownCloud-7.2.0.20063.x64.msi")]),
+];
+
+/// Every receipted file the cards weigh exactly: the lot's third-party packages on Linux x64,
+/// the reviewed AppImages on Linux x64, the reviewed disk images on macOS, and every reviewed
+/// Windows installer the catalog, the verified versions, and the shared index name.
+/// Sorted by id, system, tag.
+pub fn card_exact() -> Vec<CardExact> {
+    let mut out = Vec::new();
+    for recipe in crate::linux_lot::RECIPES {
+        for receipt in crate::linux_lot::receipts_of(recipe.id) {
+            out.push(CardExact { id: recipe.id, system: "linux", tag: receipt.tag, name: receipt.name, size: receipt.size, kind: recipe.kind });
+        }
+    }
+    for &(id, repo) in crate::linux_receipts::APPS {
+        for receipt in crate::linux_receipts::RECEIPTS.iter().filter(|receipt| receipt.repo == repo) {
+            out.push(CardExact {
+                id,
+                system: "linux",
+                tag: receipt.tag.to_string(),
+                name: receipt.name.to_string(),
+                size: receipt.size,
+                kind: PackageKind::AppImage,
+            });
+        }
+    }
+    for &(id, repo) in crate::mac_receipts::APPS {
+        for receipt in crate::mac_receipts::RECEIPTS.iter().filter(|receipt| receipt.repo == repo) {
+            out.push(CardExact {
+                id,
+                system: "macos",
+                tag: receipt.tag.to_string(),
+                name: receipt.name.to_string(),
+                size: receipt.size,
+                kind: PackageKind::Dmg,
+            });
+        }
+    }
+    // The reviewed Windows installers: the real tags of the catalog (`curated.json`) and
+    // of the verified versions, plus every receipted (id, tag) of the shared index, so the
+    // file also carries the historic tags the first two sources no longer name. Only the
+    // files the receipts pin are emitted, with their sizes.
+    let mut windows: BTreeSet<(&'static str, String, String, u64)> = BTreeSet::new();
+    for app in crate::curated::bundled() {
+        if let Some(release) = &app.release {
+            for asset in crate::release::reviewed_windows_msi_exact(&app.id, &release.version) {
+                windows.insert((app.id.as_str(), release.version.clone(), asset.name, asset.size));
+            }
+        }
+    }
+    if let Some(rows) = crate::verified_versions::bundled().get("windows").and_then(|architectures| architectures.get("x64")) {
+        for (id, tag) in rows {
+            if tag.as_str() == crate::verified_versions::UNKNOWN {
+                continue;
+            }
+            for asset in crate::release::reviewed_windows_msi_exact(id, tag) {
+                windows.insert((id.as_str(), tag.clone(), asset.name, asset.size));
+            }
+        }
+    }
+    for &(id, releases) in WINDOWS_MSI_RECEIPTS {
+        for &(tag, name) in releases {
+            for asset in crate::release::reviewed_windows_msi_exact(id, tag).into_iter().filter(|asset| asset.name == name) {
+                windows.insert((id, tag.to_string(), asset.name, asset.size));
+            }
+        }
+    }
+    for (id, tag, name, size) in windows {
+        out.push(CardExact { id, system: "windows", tag, name, size, kind: PackageKind::Msi });
+    }
+    out.sort_by(|a, b| (a.id, a.system, a.tag.as_str()).cmp(&(b.id, b.system, b.tag.as_str())));
+    out
+}
+
+/// The file a card weighs for `release` on `system` (`"linux"`, `"macos"`, `"windows"`):
+/// the receipted file when the release carries it, the one Install takes, else `None`, and the
+/// card keeps its interval (or nothing) as before. On Windows the core already has the tag and
+/// the id, so it verifies the recipe and queries the reviewed receipts directly, for any
+/// receipted tag. Without a receipt no file is installable, so a newer release never weighs
+/// a file the launcher cannot install (review of #533). The release watcher applies the same
+/// rule from `card-weights.json` (#324).
+pub fn card_asset<'a>(release: &'a Release, id: &str, system: &str) -> Option<(&'a Asset, PackageKind)> {
+    if system == "windows" {
+        let receipted = crate::release::reviewed_windows_msi_exact(id, &release.tag);
+        let found = release.assets.iter().find(|asset| receipted.iter().any(|receipt| receipt.name == asset.name && receipt.size == asset.size))?;
+        return Some((found, PackageKind::Msi));
+    }
+    let exact = card_exact().into_iter().find(|exact| exact.id == id && exact.system == system && exact.tag == release.tag)?;
+    let found = release.assets.iter().find(|asset| asset.name == exact.name && asset.size == exact.size)?;
+    Some((found, exact.kind))
+}
+
 const VERIFIED_ON_WINDOWS: Platform = Platform { os: Os::Windows, arch: Arch::X64 };
 const VERIFIED_ON_MAC: Platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
 const VERIFIED_ON_LINUX: Platform = Platform { os: Os::Linux, arch: Arch::X64 };
@@ -1450,6 +1719,12 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         crate::curated::KENSAKU.id,
         crate::curated::GMPUBLISHER.id,
         crate::curated::FRPC_DESKTOP.id,
+        crate::curated::NIGHTINGALE.id,
+        crate::curated::MARKFLOWY.id,
+        crate::curated::DBX.id,
+        crate::curated::GEOLIBRE.id,
+        crate::curated::WEALTHFOLIO.id,
+        crate::curated::OWNCLOUD_CLIENT.id,
     ]
     .iter()
     .any(|id| stems.contains(id))
@@ -2121,6 +2396,12 @@ mod tests {
             "kensaku",
             "gmpublisher",
             "frpc-desktop",
+            "nightingale",
+            "markflowy",
+            "dbx",
+            "geolibre",
+            "wealthfolio",
+            "owncloud-client",
         ] {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
@@ -2681,106 +2962,7 @@ mod tests {
         use crate::release::release_from_sums;
 
         let windows = Platform { os: Os::Windows, arch: Arch::X64 };
-        for (id, releases) in [
-            (
-                "lightcraft",
-                &[
-                    ("v0.21.0", "lightcraft-0.21.0-windows-x64.msi"),
-                    ("v0.21.1", "lightcraft-0.21.1-windows-x64.msi"),
-                    ("v0.22.0", "lightcraft-0.22.0-windows-x64.msi"),
-                ][..],
-            ),
-            ("photocraft", &[("v0.23.0", "photocraft-0.23.0-windows-x64.msi"), ("v0.23.1", "photocraft-0.23.1-windows-x64.msi")]),
-            ("soundcraft", &[("v0.20.0", "soundcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "soundcraft-0.20.1-windows-x64.msi")]),
-            ("texturecraft", &[("v0.6.0", "texturecraft-0.6.0-windows-x64.msi"), ("v0.6.1", "texturecraft-0.6.1-windows-x64.msi")]),
-            ("wordcraft", &[("v0.18.0", "wordcraft-0.18.0-windows-x64.msi"), ("v0.19.1", "wordcraft-0.19.1-windows-x64.msi")]),
-            ("mailcraft", &[("v0.15.0", "mailcraft-0.15.0-windows-x64.msi"), ("v0.16.0", "mailcraft-0.16.0-windows-x64.msi")]),
-            ("normcap", &[("v0.5.9", "NormCap-0.5.9-x86_64-Windows.msi"), ("v0.6.0", "NormCap-0.6.0-x86_64-Windows.msi")]),
-            (
-                "duplicati",
-                &[
-                    ("v2.4.1.1_stable_2026-11-25", "duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.msi"),
-                    ("v2.4.1.2_stable_2026-11-30", "duplicati-2.4.1.2_stable_2026-11-30-win-x64-gui.msi"),
-                ],
-            ),
-            ("nextcloud-desktop", &[("v35.0.3", "Nextcloud-35.0.3-x64.msi"), ("v35.0.5", "Nextcloud-35.0.5-x64.msi")]),
-            ("keepassxc", &[("2.7.12", "KeePassXC-2.7.12-Win64.msi"), ("2.8.0", "KeePassXC-2.8.0-x64.msi")]),
-            ("drawio", &[("v31.5.2", "draw.io-31.5.2.msi"), ("v32.7.4", "draw.io-32.7.4.msi")]),
-            ("cadcraft", &[("v0.20.0", "cadcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "cadcraft-0.20.1-windows-x64.msi")]),
-            ("craft-anything", &[("v0.6.0", "craft-anything-0.6.0-windows-x64.msi"), ("v0.6.1", "craft-anything-0.6.1-windows-x64.msi")]),
-            ("deckcraft", &[("v0.18.1", "deckcraft-0.18.1-windows-x64.msi"), ("v0.19.1", "deckcraft-0.19.1-windows-x64.msi")]),
-            ("designcraft", &[("v0.20.1", "designcraft-0.20.1-windows-x64.msi"), ("v0.21.1", "designcraft-0.21.1-windows-x64.msi")]),
-            ("effectcraft", &[("v0.24.1", "effectcraft-0.24.1-windows-x64.msi"), ("v0.25.1", "effectcraft-0.25.1-windows-x64.msi")]),
-            ("figcraft", &[("v0.18.0", "figcraft-0.18.0-windows-x64.msi"), ("v0.18.1", "figcraft-0.18.1-windows-x64.msi")]),
-            ("filmcraft", &[("v0.20.0", "filmcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "filmcraft-0.20.1-windows-x64.msi")]),
-            (
-                "gridcraft",
-                &[
-                    ("v0.19.0", "gridcraft-0.19.0-windows-x64.msi"),
-                    ("v0.19.1", "gridcraft-0.19.1-windows-x64.msi"),
-                    ("v0.20.0", "gridcraft-0.20.0-windows-x64.msi"),
-                ],
-            ),
-            ("pdfcraft", &[("v0.21.1", "pdfcraft-0.21.1-windows-x64.msi"), ("v0.22.0", "pdfcraft-0.22.0-windows-x64.msi")]),
-            ("vectorcraft", &[("v0.24.0", "vectorcraft-0.24.0-windows-x64.msi"), ("v0.24.1", "vectorcraft-0.24.1-windows-x64.msi")]),
-            ("solidcraft", &[("v0.51.1", "solidcraft-0.51.1-windows-x64.msi"), ("v0.51.2", "solidcraft-0.51.2-windows-x64.msi")]),
-            ("handy", &[("v0.10.1", "Handy_0.10.1_x64_en-US.msi"), ("v0.10.2", "Handy_0.10.2_x64_en-US.msi")]),
-            ("naps2", &[("v8.6.0", "naps2-8.6.0-win-x64.msi"), ("v8.6.1", "naps2-8.6.1-win-x64.msi")]),
-            ("onionshare", &[("v2.7.2", "OnionShare-win64-2.7.2.msi"), ("v2.7.3", "OnionShare-win64-2.7.3.msi")]),
-            ("rapidraw", &[("v1.6.9", "01_RapidRAW_v1.6.9_windows_x64.msi"), ("v1.7.0", "01_RapidRAW_v1.7.0_windows_x64.msi")]),
-            ("rustdesk", &[("1.5.1", "rustdesk-1.5.1-x86_64.msi"), ("1.5.3", "rustdesk-1.5.3-x86_64.msi")]),
-            ("bruno", &[("v4.3.0", "bruno_4.3.0_x64_win.msi"), ("v4.4.0", "bruno_4.4.0_x64_win.msi")]),
-            ("zulip", &[("v5.14.2", "Zulip-5.14.2-x64.msi"), ("v5.14.3", "Zulip-5.14.3-x64.msi")]),
-            ("termix", &[("v26.11.2", "termix_windows_x64_msi.msi"), ("v26.11.3", "termix_windows_x64_msi.msi")]),
-            ("cryptomator", &[("1.19.6", "Cryptomator-1.19.6-x64.msi"), ("1.19.7", "Cryptomator-1.19.7-x64.msi")]),
-            ("onlyoffice", &[("v9.3.1", "DesktopEditors_x64.msi"), ("v9.4.0", "DesktopEditors_x64.msi")]),
-            ("deskreen", &[("v3.2.15", "deskreen-ce-3.2.15-x64.msi"), ("v3.2.16", "deskreen-ce-3.2.16-x64.msi")]),
-            ("simplex-chat", &[("v7.1.4", "simplex-desktop-windows-x86_64.msi"), ("v7.1.5", "simplex-desktop-windows-x86_64.msi")]),
-            ("epicenter-whispering", &[("v7.9.0", "Whispering_7.9.0_x64_en-US.msi"), ("v7.11.0", "Whispering_7.11.0_x64_en-US.msi")]),
-            ("meetily", &[("v0.4.1", "meetily_0.4.1_x64_en-US.msi"), ("v0.5.0", "meetily_0.5.0_x64_en-US.msi")]),
-            ("vscodium", &[("1.143.17183", "VSCodium-x64-1.143.17183.msi"), ("1.143.17232", "VSCodium-x64-1.143.17232.msi")]),
-            (
-                "db-browser-for-sqlite",
-                &[("v3.12.2", "DB.Browser.for.SQLite-3.12.2-win64.msi"), ("v3.13.1", "DB.Browser.for.SQLite-v3.13.1-win64.msi")],
-            ),
-            ("lapce", &[("v0.4.5", "Lapce-windows.msi"), ("v0.4.6", "Lapce-windows.msi")]),
-            ("transmission", &[("4.1.3", "transmission-4.1.3-x64.msi"), ("4.1.4", "transmission-4.1.4-x64.msi")]),
-            ("neovide", &[("0.17.4", "neovide.msi"), ("0.17.5", "neovide.msi")]),
-            ("frescobaldi", &[("v4.0.6", "Frescobaldi-4.0.6.msi"), ("v4.0.7", "Frescobaldi-4.0.7.msi")]),
-            ("ksnip", &[("v1.10.0", "ksnip-1.10.0.msi"), ("v1.10.1", "ksnip-1.10.1.msi")]),
-            ("pdf4qt", &[("v1.7.0.0", "JakubMelka.PDF4QT_1.7.0.0.msi"), ("v1.7.1.0", "JakubMelka.PDF4QT_1.7.1.0.msi")]),
-            ("sonic-visualiser", &[("sv_v5.2", "sonic-visualiser-5.2-win64.msi"), ("sv_v5.2.1", "sonic-visualiser-5.2.1-win64.msi")]),
-            ("mumble", &[("v1.5.634", "mumble_client-1.5.634.x64.msi"), ("v1.5.735", "mumble_client-1.5.735.x64.msi")]),
-            ("headlamp", &[("v0.45.0", "Headlamp-0.45.0-win-x64.msi"), ("v0.46.0", "Headlamp-0.46.0-win-x64.msi")]),
-            ("logseq", &[("0.10.14", "Logseq-win-x64-0.10.14.msi"), ("0.10.15", "Logseq-win-x64-0.10.15.msi")]),
-            ("mattermost", &[("v6.3.2", "mattermost-desktop-6.3.2-win-x64.msi"), ("v6.4.0", "mattermost-desktop-6.4.0-win-x64.msi")]),
-            ("rocketchat", &[("4.19.3", "rocketchat-4.19.3-win-x64.msi"), ("4.19.4", "rocketchat-4.19.4-win-x64.msi")]),
-            ("zeal", &[("v0.9.1", "zeal-0.9.1-windows-x64.msi"), ("v0.9.2", "zeal-0.9.2-windows-x64.msi")]),
-            ("yubico-authenticator", &[("7.5.0", "yubico-authenticator-7.5.0-win-x64.msi"), ("7.5.1", "yubico-authenticator-7.5.1-win-x64.msi")]),
-            ("blinko", &[("1.8.8", "Blinko_1.8.8_x64_en-US.msi"), ("1.8.9", "Blinko_1.8.9_x64_en-US.msi")]),
-            ("lap", &[("v0.4.0", "Lap_0.4.0_x64_en-US.msi"), ("v0.4.1", "Lap_0.4.1_x64_en-US.msi")]),
-            ("lrcget", &[("2.2.1", "LRCGET_2.2.1_x64_en-US.msi"), ("2.2.2", "LRCGET_2.2.2_x64_en-US.msi")]),
-            ("solomd", &[("v5.4.5", "SoloMD_5.4.5_x64_en-US.msi"), ("v5.4.6", "SoloMD_5.4.6_x64_en-US.msi")]),
-            ("opendeck", &[("v2.14.2", "OpenDeck_2.14.2_x64_en-US.msi"), ("v2.14.3", "OpenDeck_2.14.3_x64_en-US.msi")]),
-            ("beekeeper-studio", &[("v6.3.2", "Beekeeper-Studio-6.3.2.msi"), ("v6.3.3", "Beekeeper-Studio-6.3.3.msi")]),
-            ("clypra", &[("v1.7.3", "Clypra_1.7.3_x64_en-US.msi"), ("v1.7.4", "Clypra_1.7.4_x64_en-US.msi")]),
-            ("wasabi-wallet", &[("v2.8.4", "Wasabi-2.8.4.msi"), ("v2.8.5", "Wasabi-2.8.5.msi")]),
-            ("dashbeam", &[("v0.7.1", "DashBeam_0.7.1_x64_en-US.msi"), ("v0.7.2", "DashBeam_0.7.2_x64_en-US.msi")]),
-            ("capptivo", &[("v1.0.3", "Capptivo_1.0.3_x64_en-US.msi"), ("v1.0.4", "Capptivo_1.0.4_x64_en-US.msi")]),
-            ("game-save-manager", &[("v1.6.0", "RGSM_1.6.0_x64_en-US.msi"), ("v1.8.0", "RGSM_1.8.0_x64_en-US.msi")]),
-            ("linux-command-library", &[("v4.9.1", "LinuxCommandLibrary-4.9.1-windows.msi"), ("v4.9.2", "LinuxCommandLibrary-4.9.2-windows.msi")]),
-            ("mouzi", &[("v0.2.0", "Mouzi_0.2.0_x64_en-US.msi"), ("v0.2.1", "Mouzi_0.2.1_x64_en-US.msi")]),
-            ("hula", &[("v3.0.8", "HuLa_3.0.8_x64_zh-CN.msi"), ("v3.0.9", "HuLa_3.0.9_x64_zh-CN.msi")]),
-            ("markeron", &[("v2.35.4", "MarkerOn_2.35.4_x64_zh-CN.msi"), ("v2.35.5", "MarkerOn_2.35.5_x64_zh-CN.msi")]),
-            ("mimi", &[("v1.7.10", "mimi_1.7.10_x64_en-US.msi"), ("v1.7.11", "mimi_1.7.11_x64_en-US.msi")]),
-            ("readany", &[("v1.3.6", "ReadAny_1.3.6_x64_en-US.msi"), ("v1.3.7", "ReadAny_1.3.7_x64_en-US.msi")]),
-            ("open-dronelog", &[("3.3.3", "Open.DroneLog_3.3.3_x64_en-US.msi"), ("3.4.0", "Open.DroneLog_3.4.0_x64_en-US.msi")]),
-            ("koharu", &[("0.102.1", "koharu_0.102.1_x64_en-US.msi"), ("0.102.2", "koharu_0.102.2_x64_en-US.msi")]),
-            ("ueli", &[("v9.29.0", "Ueli-9.29.0.msi"), ("v9.29.1", "Ueli-9.29.1.msi")]),
-            ("kensaku", &[("v1.0.19", "kensaku_1.0.19_x64_en-US.msi"), ("v1.0.20", "kensaku_1.0.20_x64_en-US.msi")]),
-            ("gmpublisher", &[("2.12.2", "gmpublisher_2.12.2_x64_en-US.msi"), ("3.0.0", "gmpublisher_3.0.0_x64_en-US.msi")]),
-            ("frpc-desktop", &[("v2.0.2", "Frpc-Desktop_2.0.2_x64_en-US.msi"), ("v2.0.3", "Frpc-Desktop_2.0.3_x64_en-US.msi")]),
-        ] {
+        for &(id, releases) in WINDOWS_MSI_RECEIPTS {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {
                 pick_asset(release, &[id], platform, kinds).map(|(asset, kind)| (asset.clone(), kind))
@@ -3272,7 +3454,7 @@ mod tests {
             release.assets[0].sha256 = None;
             assert!(!selected(&release, mac));
         }
-        assert!(!selected(&firefox_mac_release("162.0").unwrap(), mac));
+        assert!(!selected(&firefox_mac_release("163.0").unwrap(), mac));
     }
 
     #[test]
@@ -3834,5 +4016,452 @@ mod tests {
         for kind in [PackageKind::AppImage, PackageKind::Deb, PackageKind::Rpm, PackageKind::ArchPkg, PackageKind::Flatpak, PackageKind::TarGz] {
             assert_eq!(pick_asset(&arm_only_release, &[EXAMPLE], p_x64, &[kind]), None, "x86_64 must never match an aarch64 asset for {kind:?}");
         }
+    }
+
+    /// The checked-in weights are the receipts' own: the watcher reads the file, so it must not drift (#324).
+    #[test]
+    fn card_weights_file_matches_the_receipts() {
+        let file: serde_json::Value = serde_json::from_str(include_str!("../card-weights.json")).expect("card weights file reads");
+        assert_eq!(file["schema"], serde_json::Value::from(1));
+        let rows: Vec<serde_json::Value> = card_exact()
+            .into_iter()
+            .map(|receipt| serde_json::json!({"id": receipt.id, "platform": receipt.system, "tag": receipt.tag, "name": receipt.name, "size": receipt.size}))
+            .collect();
+        let filed: Vec<serde_json::Value> = file["exact"]
+            .as_array()
+            .expect("exact array")
+            .iter()
+            .map(|row| serde_json::json!({"id": row["id"], "platform": row["platform"], "tag": row["tag"], "name": row["name"], "size": row["size"]}))
+            .collect();
+        assert_eq!(filed, rows);
+    }
+
+    /// A release with a receipt weighs the receipted file: Beekeeper Studio v6.3.5 ships x64
+    /// and arm64 AppImages, and the launcher installs the receipted x64 one (#324).
+    #[test]
+    fn card_weighs_the_receipted_file() {
+        let repo = "beekeeper-studio/beekeeper-studio";
+        let tag = "v6.3.5";
+        let sha = "89ddb6e274e04432a33341e7db0e5e81cecef4a387cffd9f32c4a44e6c3c4985";
+        let assets: Vec<Asset> = [("Beekeeper-Studio-6.3.5-arm64.AppImage", 363_233_178), ("Beekeeper-Studio-6.3.5.AppImage", 364_281_356)]
+            .into_iter()
+            .map(|(name, size)| Asset {
+                name: name.into(),
+                size,
+                url: format!("https://github.com/{repo}/releases/download/{tag}/{name}"),
+                sha256: Some(sha.into()),
+            })
+            .collect();
+        let release = Release { tag: tag.into(), version: crate::release::release_tag_version(repo, tag), assets, ..Release::default() };
+        let (asset, kind) = card_asset(&release, "beekeeper-studio", "linux").expect("the receipted x64 AppImage");
+        assert_eq!(asset.name, "Beekeeper-Studio-6.3.5.AppImage");
+        assert_eq!(asset.size, 364_281_356);
+        assert_eq!(kind, PackageKind::AppImage);
+    }
+
+    /// CodeNomad v1.3.0 (ticket #324) has no receipt on Linux: the launcher installs nothing
+    /// of it, so the card keeps the interval instead of weighing the Tauri file it cannot
+    /// install (review of #533). Where the launcher takes nothing the choice stays unknown.
+    #[test]
+    fn card_without_receipt_keeps_the_interval() {
+        let repo = crate::curated::CODENOMAD.repo;
+        let tag = "v1.3.0";
+        let assets: Vec<Asset> = [
+            ("CodeNomad-Electron-linux-x64-1.3.0.deb", 162_418_992),
+            ("CodeNomad-Rune-linux-arm64-1.3.0.AppImage", 58_812_936),
+            ("CodeNomad-Rune-linux-x64-1.3.0.AppImage", 61_467_128),
+            ("CodeNomad-Server-linux-arm64-1.3.0.tar.gz", 25_827_174),
+            ("CodeNomad-Server-linux-x64-1.3.0.tar.gz", 26_710_638),
+            ("CodeNomad-Tauri-linux-x64-1.3.0.AppImage", 213_727_736),
+        ]
+        .into_iter()
+        .map(|(name, size)| Asset { name: name.into(), size, url: format!("https://github.com/{repo}/releases/download/{tag}/{name}"), sha256: None })
+        .collect();
+        let release = Release { tag: tag.into(), version: crate::release::release_tag_version(repo, tag), assets, ..Release::default() };
+        assert!(card_asset(&release, "codenomad", "linux").is_none());
+        assert!(card_asset(&release, "codenomad", "macos").is_none());
+        assert!(card_asset(&release, "codenomad", "windows").is_none());
+        assert!(card_asset(&release, "unknown-app", "linux").is_none());
+    }
+
+    /// A Windows release with a receipt weighs the receipted MSI, decoys aside: Mailcraft's
+    /// verified tag resolves the installer Install takes on Windows x64 (#324).
+    #[test]
+    fn card_weighs_the_receipted_windows_msi() {
+        let id = "mailcraft";
+        let tag = crate::verified_versions::bundled()["windows"]["x64"][id].clone();
+        let receipted = crate::release::reviewed_windows_msi_exact(id, &tag);
+        assert!(!receipted.is_empty(), "the verified tag keeps its Windows receipt");
+        let receipt = &receipted[0];
+        let repo = crate::release::reviewed_windows_msi_repo(id).expect("a Windows recipe");
+        let mut assets = vec![Asset {
+            name: receipt.name.clone(),
+            size: receipt.size,
+            url: format!("https://github.com/{repo}/releases/download/{tag}/{}", receipt.name),
+            sha256: receipt.sha256.clone(),
+        }];
+        assets.push(Asset {
+            name: receipt.name.replace(".msi", "-portable.zip"),
+            size: receipt.size + 1,
+            url: format!("https://github.com/{repo}/releases/download/{tag}/portable.zip"),
+            sha256: None,
+        });
+        let release = Release { tag: tag.clone(), version: crate::release::release_tag_version(repo, &tag), assets, ..Release::default() };
+        let (asset, kind) = card_asset(&release, id, "windows").expect("the receipted MSI");
+        assert_eq!(asset.name, receipt.name);
+        assert_eq!(asset.size, receipt.size);
+        assert_eq!(kind, PackageKind::Msi);
+    }
+
+    /// Without a Windows receipt the card keeps the interval even where a recipe exists:
+    /// a tag the receipts do not know resolves nothing, like an id without a recipe.
+    #[test]
+    fn card_without_windows_receipt_keeps_the_interval() {
+        let id = "mailcraft";
+        let tag = "v99.99.99";
+        let known = crate::verified_versions::bundled()["windows"]["x64"][id].clone();
+        let receipted = crate::release::reviewed_windows_msi_exact(id, &known);
+        assert!(!receipted.is_empty(), "the test tag below stays unknown");
+        let receipt = &receipted[0];
+        let repo = crate::release::reviewed_windows_msi_repo(id).expect("a Windows recipe");
+        let release = Release {
+            tag: tag.into(),
+            version: crate::release::release_tag_version(repo, tag),
+            assets: vec![Asset {
+                name: receipt.name.clone(),
+                size: receipt.size,
+                url: format!("https://github.com/{repo}/releases/download/{tag}/{}", receipt.name),
+                sha256: receipt.sha256.clone(),
+            }],
+            ..Release::default()
+        };
+        assert!(card_asset(&release, id, "windows").is_none());
+    }
+
+    /// The index also carries historic receipted tags: Mailcraft v0.15.0 is neither the
+    /// catalog nor the verified tag, yet its reviewed MSI is listed with the pinned size.
+    #[test]
+    fn card_exact_contains_the_historic_windows_receipt() {
+        let found = card_exact().into_iter().find(|exact| exact.id == "mailcraft" && exact.system == "windows" && exact.tag == "v0.15.0");
+        let receipt = found.expect("the historic receipted tag stays in the file");
+        assert_eq!(receipt.name, "mailcraft-0.15.0-windows-x64.msi");
+        assert_eq!(receipt.size, 29_908_992);
+        assert_eq!(receipt.kind, PackageKind::Msi);
+    }
+
+    /// Arm keys of `reviewed_assets` for the receipt guard: literal (`repo`, `tag`)
+    /// keys plus the two explicit exceptions (Godot, Zotero). Values always come from
+    /// the compiled selectors, never from this text.
+    fn receipt_arm_keys() -> Vec<(String, String)> {
+        // The arm span of `reviewed_assets`, string-aware so a `=>` inside a receipt can
+        // never split an arm.
+        fn balanced<'a>(source: &'a str, from: &str, open: u8, shut: u8) -> &'a str {
+            let mut rest = &source[source.find(from).unwrap_or_else(|| panic!("unknown {from}"))..];
+            rest = &rest[rest.find(open as char).unwrap_or_else(|| panic!("open {from}"))..];
+            let bytes = rest.as_bytes();
+            let mut depth = 0usize;
+            let mut at = 0usize;
+            let mut quote = false;
+            while at < bytes.len() {
+                let byte = bytes[at];
+                if quote {
+                    if byte == b'\\' {
+                        at += 1;
+                    } else if byte == b'"' {
+                        quote = false;
+                    }
+                } else if byte == b'"' {
+                    quote = true;
+                } else if byte == open {
+                    depth += 1;
+                } else if byte == shut {
+                    depth -= 1;
+                    if depth == 0 {
+                        return &rest[..=at];
+                    }
+                }
+                at += 1;
+            }
+            panic!("shut {from}");
+        }
+        // Two views of the arm span: keys keep their strings but lose comments and
+        // whitespace (format-proof parsing); the arrow count additionally loses strings,
+        // so a `=>` inside a receipt can never split an arm.
+        fn views(span: &str) -> (String, String) {
+            let mut bare = String::with_capacity(span.len());
+            let mut quote = false;
+            let mut escape = false;
+            let mut line_comment = false;
+            let mut chars = span.chars();
+            while let Some(cell) = chars.next() {
+                if line_comment {
+                    if cell == '\n' {
+                        line_comment = false;
+                    }
+                    continue;
+                }
+                if quote {
+                    bare.push(cell);
+                    if escape {
+                        escape = false;
+                    } else if cell == '\\' {
+                        escape = true;
+                    } else if cell == '"' {
+                        quote = false;
+                    }
+                    continue;
+                }
+                if cell == '"' {
+                    quote = true;
+                    bare.push(cell);
+                    continue;
+                }
+                if cell == '/' && chars.clone().next() == Some('/') {
+                    line_comment = true;
+                    chars.next();
+                    continue;
+                }
+                bare.push(cell);
+            }
+            let keys: String = bare.split_whitespace().collect();
+            let mut count = String::with_capacity(keys.len());
+            let mut rest = keys.as_str();
+            while let Some(open) = rest.find('"') {
+                count.push_str(&rest[..open]);
+                let mut shut = open + 1;
+                while rest.as_bytes()[shut] != b'"' {
+                    shut += 1 + usize::from(rest.as_bytes()[shut] == b'\\');
+                }
+                rest = &rest[shut + 1..];
+            }
+            count.push_str(rest);
+            (keys, count)
+        }
+        let source = include_str!("release.rs");
+        let span = balanced(source, "match (repo, tag)", b'{', b'}');
+        let (mut keys, count) = views(span);
+        // Godot keeps its repo in the compiled const: tags stay literal, the repo value
+        // comes from `crate::curated::GODOT_RELEASES_REPO`, never from this text.
+        let godot = "(crate::curated::GODOT_RELEASES_REPO,\"";
+        let mut godot_tags: Vec<String> = Vec::new();
+        while let Some(open) = keys.find(godot) {
+            let after = &keys[open + godot.len()..];
+            let shut = after.find('"').unwrap_or_else(|| panic!("shut godot tag"));
+            godot_tags.push(after[..shut].to_string());
+            keys.replace_range(open..open + godot.len() + shut + "\")=>".len(), "");
+        }
+        // Zotero is the one dynamic arm: a tag binding over the dmg table. The table is
+        // proven msi-free below, so this arm contributes no Windows weight by
+        // construction; any other binding form fails.
+        let mut dynamic = 0;
+        let zotero = "(\"zotero/zotero\",";
+        if let Some(open) = keys.find(zotero) {
+            let after = &keys[open + zotero.len()..];
+            let shut = after.find(")=>").unwrap_or_else(|| panic!("shut zotero key"));
+            let binding = &after[..shut];
+            if binding.starts_with('"') {
+                panic!("zotero turned literal: weigh it as a receipted pair");
+            }
+            assert!(!binding.is_empty() && binding.chars().all(|cell| cell.is_ascii_alphanumeric() || cell == '_'), "unknown zotero key");
+            assert!(span.contains("ZOTERO_DMG_RECEIPTS"), "unknown zotero body");
+            keys.replace_range(open..open + zotero.len() + shut + ")=>".len(), "");
+            dynamic += 1;
+        }
+        let decl = &source[source.find("const ZOTERO_DMG_RECEIPTS").unwrap_or_else(|| panic!("unknown zotero table"))..];
+        let init = decl.find("= &[").unwrap_or_else(|| panic!("open zotero table"));
+        // Balance from the initializer: the first `[` after the name belongs to the type.
+        let receipts = balanced(&decl[init + 3..], "[", b'[', b']');
+        assert!(!views(receipts).0.contains(".msi"), "zotero table must stay msi-free");
+        assert!(!receipts.contains("DigestReceipt"), "the zotero span is the table, not its type");
+        assert!(receipts.contains("Zotero-") && receipts.contains(".dmg"), "the zotero span holds table entries");
+        // The next code point outside a receipt string: a `(` inside a file name must
+        // never open a group.
+        fn outside(hay: &str, needle: char) -> Option<usize> {
+            let mut quote = false;
+            let mut escape = false;
+            for (at, cell) in hay.char_indices() {
+                if quote {
+                    if escape {
+                        escape = false;
+                    } else if cell == '\\' {
+                        escape = true;
+                    } else if cell == '"' {
+                        quote = false;
+                    }
+                    continue;
+                }
+                if cell == '"' {
+                    quote = true;
+                } else if cell == needle {
+                    return Some(at);
+                }
+            }
+            None
+        }
+        // Literal arm keys: a parenthesised group followed by `=>`. Body tuples, calls
+        // and closures are skipped: only `=>` marks a key. Names, sizes and admissibility
+        // always come from the compiled selectors below, never from this text.
+        let mut pairs: Vec<(String, String)> = Vec::new();
+        let mut rest = keys.as_str();
+        while let Some(open) = outside(rest, '(') {
+            let len = balanced(&rest[open..], "(", b'(', b')').len();
+            let group = rest[open..open + len].to_string();
+            rest = &rest[open + len..];
+            if !rest.starts_with("=>") {
+                continue;
+            }
+            let inner = &group[1..group.len() - 1];
+            let Some(inner) = inner.strip_prefix('"') else {
+                panic!("unknown receipt key {group}");
+            };
+            let Some(comma) = inner.find("\",\"") else {
+                panic!("unknown receipt key {group}");
+            };
+            let (repo, tag) = (&inner[..comma], &inner[comma + 3..]);
+            let Some(tag) = tag.strip_suffix('"') else {
+                panic!("unknown receipt key {group}");
+            };
+            pairs.push((repo.to_string(), tag.to_string()));
+        }
+        for tag in &godot_tags {
+            pairs.push((crate::curated::GODOT_RELEASES_REPO.to_string(), tag.clone()));
+        }
+        // Every `=>` is accounted for: literal keys, the explicit exceptions, and the one
+        // empty catch-all. A new arm shape leaves a surplus and fails here.
+        let total = count.matches("=>").count();
+        assert_eq!(total, pairs.len() + dynamic + 1, "unparsed receipt arm");
+        assert!(keys.contains("_=>&[],"), "the receipt catch-all must stay empty");
+        pairs
+    }
+
+    /// A weighed Windows file: app id, tag, asset name and bytes.
+    type WindowsWeight = (String, String, String, u64);
+
+    /// Expected Windows weights from the compiled selectors: the receipted MSI files
+    /// Install takes for each (`id`, `tag`); repos without a recipe come back as orphans.
+    fn expected_msi_weights(pairs: &[(String, String)]) -> (std::collections::BTreeSet<WindowsWeight>, Vec<(String, u64)>) {
+        use std::collections::{BTreeMap, BTreeSet};
+        // Recipe repos to app ids, from the compiled selectors.
+        let mut repo_to_id: BTreeMap<String, String> = BTreeMap::new();
+        for app in crate::curated::apps() {
+            if let Some(repo) = crate::release::reviewed_windows_msi_repo(&app.id) {
+                assert!(repo_to_id.insert(repo.to_string(), app.id.clone()).is_none(), "two ids share a windows recipe repo");
+            }
+        }
+        // Expected weights, resolved by the compiled selectors: the receipted MSI files
+        // Install takes for each (`id`, `tag`). Repos without a recipe are orphans.
+        let mut expected: BTreeSet<(String, String, String, u64)> = BTreeSet::new();
+        let mut orphans: Vec<(String, u64)> = Vec::new();
+        for (repo, tag) in pairs {
+            match repo_to_id.get(repo.as_str()) {
+                Some(id) => {
+                    for asset in crate::release::reviewed_windows_msi_exact(id, tag) {
+                        assert!(asset.name.ends_with(".msi"), "the exact selector weighs only msi");
+                        expected.insert((id.clone(), tag.clone(), asset.name, asset.size));
+                    }
+                }
+                None => {
+                    for asset in crate::release::reviewed_assets_of(repo, tag) {
+                        if asset.name.ends_with(".msi") {
+                            orphans.push((asset.name, asset.size));
+                        }
+                    }
+                }
+            }
+        }
+        (expected, orphans)
+    }
+
+    /// Windows rows the cards generate in memory.
+    fn generated_windows_weights() -> std::collections::BTreeSet<WindowsWeight> {
+        use std::collections::BTreeSet;
+        // The generated card and the checked-in file must carry exactly the expected set.
+        let mut generated: BTreeSet<(String, String, String, u64)> = BTreeSet::new();
+        for receipt in card_exact().into_iter().filter(|receipt| receipt.system == "windows") {
+            generated.insert((receipt.id.to_string(), receipt.tag, receipt.name, receipt.size));
+        }
+        generated
+    }
+
+    /// Windows rows of the checked-in weights file.
+    fn filed_windows_weights() -> std::collections::BTreeSet<WindowsWeight> {
+        use std::collections::BTreeSet;
+        let filed: BTreeSet<(String, String, String, u64)> = {
+            let document: serde_json::Value = serde_json::from_str(include_str!("../card-weights.json")).expect("weights file reads");
+            let rows = document["exact"].as_array().unwrap_or_else(|| panic!("weights file shape"));
+            rows.iter()
+                .filter(|row| row["platform"].as_str() == Some("windows"))
+                .map(|row| {
+                    (
+                        row["id"].as_str().unwrap_or_else(|| panic!("weights id")).to_string(),
+                        row["tag"].as_str().unwrap_or_else(|| panic!("weights tag")).to_string(),
+                        row["name"].as_str().unwrap_or_else(|| panic!("weights name")).to_string(),
+                        row["size"].as_u64().unwrap_or_else(|| panic!("weights size")),
+                    )
+                })
+                .collect()
+        };
+        filed
+    }
+
+    /// Every reviewed Windows MSI receipt is weighed on the card, and nothing is weighed
+    /// without one: the guard reads only the arm keys of the receipt source and resolves
+    /// names, sizes and admissibility through the compiled selectors, so omitting a
+    /// receipted pair from the shared index and the file (like Anki 26.09.3) fails here.
+    /// It also fails on invented rows, on orphan receipts, and on any receipt arm shape it
+    /// does not know, while CodeNomad without any recipe keeps every interval (#324).
+    #[test]
+    fn every_reviewed_msi_receipt_is_weighed() {
+        // Windows MSI receipts live only in `reviewed_assets`: the chained receipt tables
+        // must stay msi-free.
+        for chained in
+            [include_str!("linux_receipts.rs"), include_str!("mac_receipts.rs"), include_str!("windows_zips.rs"), include_str!("windows_setups.rs")]
+        {
+            assert!(!chained.contains(".msi"), "chained receipts must stay msi-free");
+        }
+
+        let pairs = receipt_arm_keys();
+        let (expected, orphans) = expected_msi_weights(&pairs);
+        let generated = generated_windows_weights();
+        let filed = filed_windows_weights();
+        let missing: Vec<(String, String, String, u64)> = expected.difference(&generated).cloned().collect();
+        assert!(missing.is_empty(), "receipted pairs missing from the card weights: {missing:?}");
+        let missing_file: Vec<(String, String, String, u64)> = expected.difference(&filed).cloned().collect();
+        assert!(missing_file.is_empty(), "receipted pairs missing from the checked-in weights: {missing_file:?}");
+        let invented: Vec<(String, String, String, u64)> = generated.difference(&expected).cloned().collect();
+        assert!(invented.is_empty(), "card weights without a receipt: {invented:?}");
+        let invented_file: Vec<(String, String, String, u64)> = filed.difference(&expected).cloned().collect();
+        assert!(invented_file.is_empty(), "checked-in weights without a receipt: {invented_file:?}");
+        for (name, size) in &orphans {
+            assert!(!generated.iter().any(|row| &row.2 == name && &row.3 == size), "orphan receipt weighed on the card: {name}");
+            assert!(!filed.iter().any(|row| &row.2 == name && &row.3 == size), "orphan receipt weighed on file: {name}");
+        }
+        // CodeNomad has no Windows recipe, so a receipt-less release weighs nothing: the
+        // card and the file keep the interval.
+        assert!(crate::release::reviewed_windows_msi_repo("codenomad").is_none(), "codenomad must stay recipe-less");
+        assert!(crate::release::reviewed_windows_msi_exact("codenomad", "v1.3.0").is_empty(), "a receipt-less release weighs nothing");
+        assert!(generated.iter().all(|row| row.0 != "codenomad"), "codenomad must keep the interval");
+        assert!(filed.iter().all(|row| row.0 != "codenomad"), "codenomad must keep the interval on file");
+    }
+    /// A receipted release weighs the receipted file, the one Install takes: CodeNomad v1.2.0
+    /// on Linux x64 weighs the Tauri AppImage, not the Rune minimum (#324).
+    #[test]
+    fn card_weighs_the_receipted_codenomad() {
+        let repo = crate::curated::CODENOMAD.repo;
+        let tag = "v1.2.0";
+        let assets: Vec<Asset> = [("CodeNomad-Rune-linux-x64-1.2.0.AppImage", 61_000_000), ("CodeNomad-Tauri-linux-x64-1.2.0.AppImage", 229_386_744)]
+            .into_iter()
+            .map(|(name, size)| Asset {
+                name: name.into(),
+                size,
+                url: format!("https://github.com/{repo}/releases/download/{tag}/{name}"),
+                sha256: None,
+            })
+            .collect();
+        let release = Release { tag: tag.into(), version: crate::release::release_tag_version(repo, tag), assets, ..Release::default() };
+        let (asset, kind) = card_asset(&release, "codenomad", "linux").expect("the receipted Tauri AppImage");
+        assert_eq!(asset.name, "CodeNomad-Tauri-linux-x64-1.2.0.AppImage");
+        assert_eq!(asset.size, 229_386_744);
+        assert_eq!(kind, PackageKind::AppImage);
     }
 }

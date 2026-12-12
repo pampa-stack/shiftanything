@@ -121,6 +121,13 @@ class TestAppNuove(unittest.TestCase):
             nuove.esegui([], cache, None, OGGI, rete, liste=(("o/awesome", "main"),), leggi_release=release)
         self.assertEqual(richieste_api, ["O/App"])
 
+    def test_repo_con_lo_stesso_prefisso_non_sono_duplicati(self):
+        schede = [{"repo": "https://github.com/o/alpha", "releases": "https://github.com/o/alpha/releases"}]
+        chiavi = nuove.repo_del_catalogo(schede)
+        self.assertIn(nuove.chiave_repo("O/Alpha"), chiavi)
+        self.assertNotIn(nuove.chiave_repo("o/alphabet"), chiavi)
+        self.assertNotIn(nuove.chiave_repo("o/android"), chiavi)
+
     def test_il_tetto_e_gli_errori(self):
         pagine = {"https://github.com/trending?since=daily": "".join(riga_trending(f"o/app{i}", "5,000", "x") for i in range(5))}
         for i in range(5):

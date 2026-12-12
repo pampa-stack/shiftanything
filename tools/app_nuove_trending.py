@@ -92,8 +92,9 @@ def pagina_repo(html):
 
 
 def chiave_repo(url_o_repo):
-    trovato = standard.GITHUB_REPO.match(url_o_repo.rstrip("/") if url_o_repo.startswith("http") else f"https://github.com/{url_o_repo}")
-    return trovato.group(1).lower() if trovato else url_o_repo.lower()
+    url = url_o_repo if url_o_repo.startswith("http") else f"https://github.com/{url_o_repo}"
+    trovato = re.match(r"https://github\.com/([\w.-]+/[\w.-]+)(?:/|$)", url, re.I)
+    return trovato.group(1).removesuffix(".git").lower() if trovato else url_o_repo.lower()
 
 
 def repo_del_catalogo(schede):

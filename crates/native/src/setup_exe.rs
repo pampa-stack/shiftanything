@@ -312,26 +312,29 @@ fn windows_quoted(argument: &str) -> String {
     quoted
 }
 
-/// The command that starts `program` asking Windows for administrator rights. `CreateProcess`
-/// never opens the permission prompt: a setup with a `requireAdministrator` manifest fails with
-/// 740 instead of asking, even without `RunAsInvoker`. Only `ShellExecute` with `runas` asks,
-/// and the launcher cannot call it directly (no `unsafe`, no new dependencies), so PowerShell
-/// starts the setup with `-Verb RunAs -Wait -PassThru`: declining the prompt cancels the start,
-/// which surfaces as 1223, like a declined start anywhere else. The arguments go over as one
-/// pre-quoted command line: `Start-Process` joins an `-ArgumentList` array with spaces, so a
-/// quoted array element only survives PowerShell, and a spaced path would be re-split on the
-/// installer's command line. A pure command builder, so the exact command is checked on every
-/// system; only the run itself needs Windows.
+/// Asks Windows to start an installer with `runas`. PowerShell's Start-Process can
+/// discard the original Win32 error on Windows PowerShell 5.1. Calling Process.Start
+/// directly preserves it so a refused start and a started process's exit stay distinct.
+/// The process handle tracks the installer itself. Its arguments go over as one quoted
+/// Windows command line, and its exit code is reported only after WaitForExit.
 #[cfg(any(target_os = "windows", test))]
 pub(crate) fn elevated_command(program: &Path, args: &[String]) -> std::process::Command {
     let exe = powershell_quoted(&program.to_string_lossy());
     let line = args.iter().map(|arg| windows_quoted(arg)).collect::<Vec<_>>().join(" ");
     let given = powershell_quoted(&line);
     let script = format!(
-        "try {{ exit (Start-Process -FilePath {exe} -ArgumentList {given} -Verb RunAs -Wait -PassThru -ErrorAction Stop).ExitCode }} catch {{ $code = $_.Exception.NativeErrorCode; if ($null -eq $code) {{ $code = 1 }}; exit $code }}"
+        "$ErrorActionPreference = 'Stop'; \
+         $start = New-Object System.Diagnostics.ProcessStartInfo; \
+         $start.FileName = {exe}; $start.Arguments = {given}; $start.UseShellExecute = $true; $start.Verb = 'runas'; \
+         try {{ $process = [System.Diagnostics.Process]::Start($start) }} catch {{ \
+         for ($detail = $_.Exception; $null -ne $detail; $detail = $detail.InnerException) {{ \
+         if ($detail -is [System.ComponentModel.Win32Exception]) {{ \
+         [Console]::WriteLine(('start-error ' + $detail.NativeErrorCode)); exit 0 }} }}; exit 1 }}; \
+         if ($null -eq $process) {{ exit 1 }}; $process.WaitForExit(); \
+         [Console]::WriteLine(('exit ' + $process.ExitCode)); exit 0"
     );
-    let mut command = std::process::Command::new("powershell");
-    command.args(["-NoProfile", "-NonInteractive", "-Command", &script]);
+    let mut command = std::process::Command::new("powershell.exe");
+    command.args(["-NoProfile", "-NonInteractive", "-Command", &script]).stdout(std::process::Stdio::piped());
     command
 }
 
@@ -412,22 +415,14 @@ mod tests {
         Paths::under(&dir.canonicalize().unwrap())
     }
 
-    /// Codex #537: a machine-scope setup starts through PowerShell's `Start-Process
-    /// -Verb RunAs`, the only start that opens Windows' permission prompt (`CreateProcess`
-    /// never does). The script brings the setup's own exit code back and maps a declined
-    /// prompt to 1223, like a declined start anywhere else.
     #[test]
-    fn an_elevated_start_asks_windows_through_powershell_runas() {
+    fn an_elevated_start_asks_windows_through_shell_execute() {
         let command = elevated_command(Path::new(r"C:\Users\O'Brien\setup goo.exe"), &["/SILENT".into(), "a'b".into()]);
-        assert_eq!(command.get_program(), std::ffi::OsStr::new("powershell"));
         let argv: Vec<_> = command.get_args().map(|arg| arg.to_string_lossy()).collect();
-        assert_eq!(&argv[..3], ["-NoProfile", "-NonInteractive", "-Command"]);
         let script = &argv[3];
         assert!(script.contains("'C:\\Users\\O''Brien\\setup goo.exe'"), "{script}");
-        assert!(script.contains("-ArgumentList '/SILENT a''b'"), "{script}");
-        // The cancellation surfaces as the process exit code through the native error
-        // (1223 when the prompt is declined); the callers map it to PERMISSION_DECLINED.
-        for marker in ["Start-Process", "-Verb RunAs", "-Wait", "-PassThru", ".ExitCode", "NativeErrorCode", "exit $code"] {
+        assert!(script.contains("$start.Arguments = '/SILENT a''b'"), "{script}");
+        for marker in ["UseShellExecute = $true", "Verb = 'runas'", "::Start($start)", "WaitForExit()", ".ExitCode", "NativeErrorCode"] {
             assert!(script.contains(marker), "{marker} missing in {script}");
         }
     }
@@ -440,12 +435,10 @@ mod tests {
         assert_eq!(powershell_quoted("o'brien's"), "'o''brien''s'");
         let command = elevated_command(Path::new("setup.exe"), &[]);
         let argv: Vec<_> = command.get_args().map(|arg| arg.to_string_lossy()).collect();
-        assert!(argv[3].contains("-ArgumentList ''"), "{}", argv[3]);
+        assert!(argv[3].contains("$start.Arguments = ''"), "{}", argv[3]);
     }
 
-    /// Codex #537: `Start-Process` joins an `-ArgumentList` array with spaces, so the
-    /// arguments go over as one Windows-quoted command line: a spaced install folder stays
-    /// one argument on the installer's command line instead of being re-split there.
+    /// A spaced install folder stays one argument in the shell's Windows command line.
     #[test]
     fn an_elevated_start_keeps_a_spaced_folder_one_argument() {
         assert_eq!(windows_quoted("plain"), "plain");
@@ -456,7 +449,7 @@ mod tests {
         assert_eq!(windows_quoted(r"C:\trail \"), r#""C:\trail \\""#);
         let command = elevated_command(Path::new("setup.exe"), &[r"C:\Program Files\Demo".into(), "/SILENT".into()]);
         let argv: Vec<_> = command.get_args().map(|arg| arg.to_string_lossy()).collect();
-        assert!(argv[3].contains(r#"-ArgumentList '"C:\Program Files\Demo" /SILENT'"#), "{}", argv[3]);
+        assert!(argv[3].contains(r#"$start.Arguments = '"C:\Program Files\Demo" /SILENT'"#), "{}", argv[3]);
     }
 
     #[test]

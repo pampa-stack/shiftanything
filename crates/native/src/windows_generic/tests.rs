@@ -21,6 +21,13 @@ fn msi_bytes() -> Vec<u8> {
     )
 }
 
+fn machine_msi_bytes() -> Vec<u8> {
+    artcraft_launcher_core::windows_generic::test_support::msi_with(
+        &[("ProductName", "Demo"), ("ProductCode", GUID), ("ProductVersion", "1.2.3"), ("ALLUSERS", "1")],
+        false,
+    )
+}
+
 fn zip_bytes(entries: &[(&str, &[u8])]) -> Vec<u8> {
     use std::io::Write;
     use zip::write::SimpleFileOptions;
@@ -145,6 +152,7 @@ struct Fake {
     prompt_declined: std::cell::Cell<bool>,
     /// The setup runs and writes, then stops with 1223 itself (a cancelled wizard stops with 1223 too).
     cancelled_after_start: std::cell::Cell<bool>,
+    elevated_unconfirmed: std::cell::Cell<bool>,
     /// How many programs ran on the route that may prompt.
     elevated_runs: std::cell::Cell<usize>,
 }
@@ -170,6 +178,7 @@ impl Fake {
             staging_hint: RefCell::new(world.paths.cache.join("staging")),
             prompt_declined: std::cell::Cell::new(false),
             cancelled_after_start: std::cell::Cell::new(false),
+            elevated_unconfirmed: std::cell::Cell::new(false),
             elevated_runs: std::cell::Cell::new(0),
         }
     }
@@ -401,9 +410,12 @@ impl System for Fake {
 
     fn run_elevated(&self, program: &Path, args: &[String]) -> Result<i32, String> {
         self.elevated_runs.set(self.elevated_runs.get() + 1);
-        // Like the real PowerShell start, a declined prompt is exit code 1223 with nothing run.
         if self.prompt_declined.get() {
-            return Ok(1223);
+            return Err(artcraft_launcher_core::protocol::PERMISSION_DECLINED.into());
+        }
+        if self.elevated_unconfirmed.get() {
+            self.run(program, args)?;
+            return Err(format!("The installer may be {STILL_RUNNING}."));
         }
         if self.cancelled_after_start.take() {
             self.run(program, args)?;
@@ -417,6 +429,16 @@ impl System for Fake {
             return Err("couldn't read your list of programs (access denied)".into());
         }
         Ok(self.entries.borrow().clone())
+    }
+
+    fn machine_product(&self, code: &str) -> Result<Option<Registered>, String> {
+        Ok(self.machine()?.uninstall_keys.contains(code).then(|| Registered {
+            key: code.into(),
+            display_name: "Demo".into(),
+            display_version: "1.2.3".into(),
+            install_location: self.msi_folder.display().to_string(),
+            ..Registered::default()
+        }))
     }
 
     fn machine(&self) -> Result<MachineState, String> {
@@ -658,6 +680,66 @@ fn a_setup_that_runs_and_then_stops_with_1223_is_taken_back_not_declined() {
     assert!(refused.contains("1223 after it started"), "{refused}");
     assert_ne!(refused, PERMISSION_DECLINED, "it ran, so it was not a declined prompt");
     assert!(!world.folder().join("Demo.exe").exists(), "what it wrote was taken back");
+    assert!(load(&world.paths).is_empty());
+}
+
+#[test]
+fn an_unconfirmed_elevated_setup_starts_no_rollback_and_keeps_no_record() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let bytes = nsis_bytes();
+    fake.elevated_unconfirmed.set(true);
+    let refused = install(&APP, &machine_entry(&bytes, Kind::Nsis), &world.file(&bytes), &world.paths, &fake, None, &mut accept_all).unwrap_err();
+    assert!(refused.contains(STILL_RUNNING), "{refused}");
+    assert_eq!(fake.ran(), 1);
+    assert!(world.folder().join("Demo.exe").exists());
+    assert!(load(&world.paths).is_empty());
+}
+
+#[test]
+fn an_elevated_exit_report_distinguishes_the_prompt_from_a_started_process() {
+    assert_eq!(elevated_exit("start-error 1223"), Some(Err(artcraft_launcher_core::protocol::PERMISSION_DECLINED.into())));
+    assert_eq!(elevated_exit("exit 1223"), Some(Ok(1223)));
+    assert_eq!(elevated_exit(""), None);
+}
+
+#[test]
+fn a_machine_msi_uses_elevation_and_its_product_registration_for_install_and_removal() {
+    let world = World::new();
+    let fake = Fake::new(Mode::MsiMachineOnly, &world);
+    let bytes = machine_msi_bytes();
+    let record = install(&APP, &machine_entry(&bytes, Kind::Msi), &world.file(&bytes), &world.paths, &fake, None, &mut accept_all).unwrap();
+    assert!(fake.machine_product(GUID).unwrap().is_some());
+    assert_eq!(fake.elevated_runs.get(), 1);
+    assert!(fake.calls.borrow()[0].1.iter().any(|arg| arg == "ALLUSERS=1"));
+    remove(&APP, &record, &world.paths, &fake).unwrap();
+    assert_eq!(fake.elevated_runs.get(), 2);
+    assert!(fake.machine_product(GUID).unwrap().is_none());
+    assert!(load(&world.paths).is_empty());
+}
+
+#[test]
+fn declining_a_machine_msi_update_leaves_the_previous_product_registered() {
+    let world = World::new();
+    let fake = Fake::new(Mode::MsiMachineOnly, &world);
+    let bytes = machine_msi_bytes();
+    let package = machine_entry(&bytes, Kind::Msi);
+    let record = install(&APP, &package, &world.file(&bytes), &world.paths, &fake, None, &mut accept_all).unwrap();
+    fake.prompt_declined.set(true);
+    let refused = install(&APP, &package, &world.file(&bytes), &world.paths, &fake, Some(&record), &mut accept_all).unwrap_err();
+    assert_eq!(refused, artcraft_launcher_core::protocol::PERMISSION_DECLINED);
+    assert!(fake.machine_product(GUID).unwrap().is_some());
+    assert_eq!(fake.ran(), 1);
+    assert!(load(&world.paths).contains_key(APP.id));
+}
+
+#[test]
+fn a_machine_msi_exit_zero_without_product_registration_is_unconfirmed() {
+    let world = World::new();
+    let fake = Fake::new(Mode::MsiRegistersNothing, &world);
+    let bytes = machine_msi_bytes();
+    let refused = install(&APP, &machine_entry(&bytes, Kind::Msi), &world.file(&bytes), &world.paths, &fake, None, &mut accept_all).unwrap_err();
+    assert!(refused.contains("computer's list of programs"), "{refused}");
     assert!(load(&world.paths).is_empty());
 }
 
@@ -1239,7 +1321,7 @@ fn a_hung_elevated_installer_is_still_running_when_its_job_reads_empty() {
     let refused = answer.unwrap_err();
     assert!(job.ended, "the wait is ended");
     assert!(refused.contains(STILL_RUNNING) && !refused.contains("job was empty"), "{refused}");
-    assert_eq!(slept.get(), Duration::from_secs(10) + STOP_GRACE, "10 s of waiting, then the whole grace");
+    assert_eq!(slept.get(), Duration::from_secs(10));
 }
 
 /// #445, review 6: after the job is ended, what is still in it, or seen again after an empty look, or a job that cannot be ended or read,

@@ -75,8 +75,8 @@ SYSTEMS = (("macos", "arm64"), ("macos", "x64"), ("linux", "x64"), ("linux", "ar
 PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder", "Flatpak"}), "macos/arm64": frozenset({"Dmg", "MacZip", "MacTarGz", "MacPkg"}),
                 "windows/x64": frozenset({"PortableZip", "SetupExe", "Msi"})}
 # Il formato di un pacchetto Windows dal suffisso del file; un MSI riceve il tasto solo se la
-# lettura statica delle sue proprietà (`msi_scope`, come windows_generic.rs) dice per utente:
-# niente ALLUSERS=1, niente azioni da amministratore. Senza lettura non c'è tasto.
+# lettura statica delle sue proprietà (`msi_scope`, come windows_generic.rs) determina
+# l’ambito: per utente, oppure ALLUSERS=1 con consenso amministratore.
 WINDOWS_KINDS = {".exe": "SetupExe", ".zip": "PortableZip", ".msi": "Msi"}
 # Le regole che il launcher non ha ancora, e i formati che possono portarle: l'esito le registra e non offre niente.
 RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso", "eseguibile_senza_app",
@@ -282,6 +282,8 @@ FAT_FREE = 0xFFFFFFFF
 # Pacchetti che nelle proprietà promettono per utente ma, girando da utente standard, scrivono
 # per macchina: gli stessi byte della prova dal vivo (l'identità è tag e hash), niente tasto
 # finché una nuova prova sugli stessi byte non dice altro. La prova resta nel referto citato.
+MSI_ALLUSERS_MACHINE = "ALLUSERS=1: installazione per macchina"
+
 MSI_LIVE_MACHINE_WRITES = {
     ("vikunja", "799544a17624f130eb8892405ad4dbd7c49fe60a01826367a867e3798c968ca6"):
         "l'installazione scrive per macchina (prova7, docs/verification/formati-mancanti/log/prova7-source-msi-2byte.log)",
@@ -459,7 +461,7 @@ def msi_scope(data):
         return False, "proprietà MSI illeggibili"
     for key, value in properties:
         if key == b"ALLUSERS" and (value or b"") == b"1":
-            return False, "ALLUSERS=1: installazione per macchina"
+            return False, MSI_ALLUSERS_MACHINE
     try:
         customs = _msi_rows(streams, strings, width, "CustomAction", (True, False, True, True))
         sequence = _msi_rows(streams, strings, width, "InstallExecuteSequence", (True, True, False))
@@ -472,7 +474,7 @@ def msi_scope(data):
         if kind & MSI_NOADMIN:
             return False, f"azione da amministratore: {action.decode('utf-8', 'replace')}"
         if kind & 63 == MSI_PROPERTY_SET and source == b"ALLUSERS" and (target or b"").strip() == b"1":
-            return False, "ALLUSERS=1: installazione per macchina"
+            return False, MSI_ALLUSERS_MACHINE
     return True, ""
 
 
@@ -541,7 +543,9 @@ def entry_of(app_id, system, row, mac, today, linux=None, windows=None):
             if not reading or reading.get("sha256") != row["sha256"]:
                 return None, "pacchetto Windows non ancora letto"
             if not reading.get("per_user", False):
-                return None, reading.get("why") or "MSI per macchina"
+                if reading.get("why") != MSI_ALLUSERS_MACHINE or base["source"] != "digest":
+                    return None, reading.get("why") or "ambito MSI sconosciuto"
+                base["scope"] = "machine"
             return {**base, "kind": windows_kind, "sample": in_sample(app_id)}, ""
         return {**base, "kind": windows_kind, "sample": in_sample(app_id)}, ""
     if system != "macos/arm64":
@@ -785,8 +789,11 @@ def validate(auto, card_ids, verified):
                             or not any(c.isdigit() for c in file_version)
                             or any(c.isspace() or c in "/\\" or ord(c) < 32 for c in file_version)):
                         raise Refused(f"{where}: versione del file del canale terzo non valida")
-                elif entry.get("scope") is not None or entry.get("file_version") is not None:
-                    raise Refused(f"{where}: ambito e versione del file stanno solo in un esito da canale terzo")
+                elif entry.get("file_version") is not None or (
+                    entry.get("scope") is not None
+                    and (entry["source"], entry["kind"], entry["scope"]) != ("digest", "Msi", "machine")
+                ):
+                    raise Refused(f"{where}: ambito o versione del file incompatibili con la fonte")
                 if (entry["kind"] == "Flatpak") != (entry["source"] == "flathub"):
                     raise Refused(f"{where}: Flatpak va solo con fonte flathub e viceversa")
                 if entry["sample"] != (in_sample(app_id) or entry["kind"] in FIRST_TIME_KINDS):

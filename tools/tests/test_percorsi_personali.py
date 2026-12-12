@@ -81,6 +81,25 @@ class TestPercorsiPersonali(unittest.TestCase):
             with self.subTest(testo=testo):
                 self.assertEqual(cp.cerca_binario_testo(testo, []), [])
 
+    def test_binari_percorsi_relativi_non_sono_cartelle_di_persone(self):
+        for testo in ('"c": ["netbox/users/models/tokens.py:28"]',
+                      "\x00/cargo/registry/src/index.crates.io-1949/serde-1.0.229/src/private/de.rs\x00"):
+            with self.subTest(testo=testo):
+                self.assertEqual(cp.cerca_binario_testo(testo, []), [])
+
+    def test_binari_percorsi_assoluti_attaccati_restano_rilevati(self):
+        for testo in ("\x00\x01zz/Users/pampa/progetti/src/main.rs", '"/Users/pampa/progetti/x"',
+                      "xx/home/runner/work/a/src/lib.rs", "/opt/x/src/main.rs"):
+            with self.subTest(testo=testo):
+                self.assertTrue(cp.cerca_binario_testo(testo, []))
+
+    def test_binari_il_nome_sul_certificato_apple_non_conta(self):
+        nomi = cp._modelli_nomi(["Mario Rossi"])
+        firma = "\x0c8Developer ID Application: Mario Rossi (AB12CD34EF)1\x13"
+        self.assertEqual(cp.cerca_binario_testo(firma, nomi), [])
+        self.assertTrue(cp.cerca_binario_testo(firma + "\x00autore Mario Rossi\x00", nomi))
+        self.assertTrue(cp.cerca_binario_testo("Developer ID Application: Mario Rossi", nomi))
+
     def test_binari_percorsi_windows_restano_rilevati(self):
         for testo in (r"C:\sq\cargo\registry\src\a.rs", "c:/x/src/main.rs",
                       r"C:\Users\Mario\x", "(D:/a/b.rs", "zzC:/x/src/main.rs",

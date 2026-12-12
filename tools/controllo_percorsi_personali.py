@@ -78,6 +78,10 @@ WINDOWS_BIN = re.compile(rf"[A-Za-z]:(?:\\|/(?!/))[\\/]*users[\\/]+(?P<nome>{NOM
 RADICI_MACCHINA = r"(?:[A-Za-z]:(?:\\|/(?!/))|/(?:Users|home|root|opt|var|mnt|tmp|private|Volumes|builds?|srv)/)"
 PERCORSO_BUILD = re.compile(RADICI_MACCHINA + r"[^\x00\r\n\"<>|*?]{0,300}?(?:[\\/]\.?cargo[\\/](?:registry|git)[\\/]|[\\/]\.?rustup[\\/]toolchains[\\/]|\.rs\b)", re.I)
 
+# Il nome sul certificato Apple con cui si firma l'app (`Developer ID Application: <nome> (<team>)`) sta per forza nella firma del
+# programma e del .dmg, e Gatekeeper lo mostra a chi apre l'app: è pubblico per come funziona la firma, non un dato lasciato per errore.
+CERTIFICATO_APPLE = re.compile(r"Developer ID (?:Application|Installer): [^\x00-\x1f()]{1,128} \([A-Z0-9]{10}\)")
+
 SUFFISSI_TESTO = {".json", ".html", ".htm", ".js", ".mjs", ".css", ".txt", ".md", ".svg", ".signed", ".toml", ".yml", ".yaml", ".xml",
                   ".map", ".webmanifest", ".csv"}
 CONTENITORI_TAR = (".tar.gz", ".tgz", ".tar.xz", ".tar.bz2", ".tar")
@@ -163,21 +167,36 @@ def _letture_testo(percorso: Path) -> list[str]:
             dati.decode("utf-16-be", errors="replace")]
 
 
+def _dentro_un_percorso_relativo(testo: str, inizio: int) -> bool:
+    """La radice segue un pezzo di nome che a sua volta segue una barra o una virgoletta: è un tratto in mezzo a un
+    percorso (`/cargo/registry/src/serde/src/private/de.rs`, già rimappato) o un percorso relativo tra virgolette
+    (`"netbox/users/models/tokens.py"`), non la cartella di una persona. Una radice attaccata a un'altra stringa (`zz/Users/...`)
+    o all'inizio del blocco resta trovata."""
+    i = inizio
+    while i > 0 and (testo[i - 1].isalnum() or testo[i - 1] in "._~-"):
+        i -= 1
+    return 0 < i < inizio and testo[i - 1] in "/\\\"'"
+
+
 def cerca_binario_testo(testo: str, modelli_nomi) -> list[tuple[int, str]]:
     """(posizione, tipo) in un pezzo di un binario già decodificato."""
     trovati = []
     for m in UNIX_BIN.finditer(testo):
-        if not e_finto(m.group("nome")):
+        if not e_finto(m.group("nome")) and not _dentro_un_percorso_relativo(testo, m.start()):
             trovati.append((m.start(), "percorso /Users o /home con un nome di persona"))
     for m in WINDOWS_BIN.finditer(testo):
         if not e_finto(m.group("nome")):
             trovati.append((m.start(), "percorso C:\\Users\\<nome>"))
     for m in PERCORSO_BUILD.finditer(testo):
+        if m.group(0)[0] == "/" and _dentro_un_percorso_relativo(testo, m.start()):
+            continue
         trovati.append((m.start(), "percorso di build (cargo, rustup o sorgente) sulla macchina di chi ha compilato"))
+    certificati = [m.span() for m in CERTIFICATO_APPLE.finditer(testo)]
     for modello in modelli_nomi:
-        m = modello.search(testo)
-        if m:
-            trovati.append((m.start(), f"nome di persona dall'elenco {VARIABILE_NOMI}"))
+        for m in modello.finditer(testo):
+            if not any(a <= m.start() and m.end() <= b for a, b in certificati):
+                trovati.append((m.start(), f"nome di persona dall'elenco {VARIABILE_NOMI}"))
+                break
     return trovati
 
 

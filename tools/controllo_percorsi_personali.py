@@ -75,7 +75,7 @@ WINDOWS_BIN = re.compile(rf"[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME_BIN})[\\/]"
 # della macchina (un disco con la lettera, /Users, /home, /root, /opt, ...). Non contengono sempre un nome di persona (`C:\\sq\\cargo\\registry`)
 # ma sono il segno che `--remap-path-prefix` non c'era. Rimappati diventano `/cargo/registry/...`, `/shiftanything/...rs`, `/rustc/<hash>/...`: radici
 # che qui non compaiono.
-RADICI_MACCHINA = r"(?:[A-Za-z]:(?:\\|/(?!/))|(?<![A-Za-z])[A-Za-z]://|/(?:Users|home|root|opt|var|mnt|tmp|private|Volumes|builds?|srv)/)"
+RADICI_MACCHINA = r"(?:[A-Za-z]:[\\/]|/(?:Users|home|root|opt|var|mnt|tmp|private|Volumes|builds?|srv)/)"
 PERCORSO_BUILD = re.compile(RADICI_MACCHINA + r"[^\x00\r\n\"<>|*?]{0,300}?(?:[\\/]\.?cargo[\\/](?:registry|git)[\\/]|[\\/]\.?rustup[\\/]toolchains[\\/]|\.rs\b)", re.I)
 
 # Il nome sul certificato Apple con cui si firma l'app (`Developer ID Application: <nome> (<team>)`) sta per forza nella firma del
@@ -180,6 +180,20 @@ def _percorso_relativo_tra_virgolette(testo: str, inizio: int) -> bool:
     return fine != -1 and re.fullmatch(r"[\w.~-]+(?:/[\w.~-]+)+(?::\d+)?", testo[i:fine]) is not None
 
 
+SCHEMI_INDIRIZZO = {"http", "https", "ftp", "ftps", "sftp", "file", "ws", "wss", "git", "ssh", "svn", "s3", "gs", "data", "blob"}
+
+
+def _schema_di_un_indirizzo(testo: str, inizio: int) -> bool:
+    """`https://ruffle.rs/`: la «lettera di unità» `s:` è la fine di uno schema di indirizzo noto seguito da `//`, non un disco.
+    `zzC://work/src/main.rs` (schema sconosciuto) e `C:\\x` restano trovati."""
+    if testo[inizio + 1:inizio + 4] != "://":
+        return False
+    i = inizio
+    while i > 0 and testo[i - 1].isascii() and testo[i - 1].isalpha():
+        i -= 1
+    return testo[i:inizio + 1].casefold() in SCHEMI_INDIRIZZO
+
+
 def _percorso_gia_rimappato(testo: str, inizio: int) -> bool:
     """Il percorso intero (all'indietro fino al primo carattere che non sta in un percorso) comincia da una radice rimappata
     (`/cargo/registry/src/.../serde/src/private/de.rs`): la radice trovata è un tratto in mezzo, non la macchina di chi ha compilato."""
@@ -198,11 +212,17 @@ def cerca_binario_testo(testo: str, modelli_nomi) -> list[tuple[int, str]]:
     for m in WINDOWS_BIN.finditer(testo):
         if not e_finto(m.group("nome")):
             trovati.append((m.start(), "percorso C:\\Users\\<nome>"))
-    for m in PERCORSO_BUILD.finditer(testo):
+    # Dopo un ritrovamento scartato si riparte dal carattere seguente, così un percorso vero dentro lo stesso tratto non si perde.
+    pos = 0
+    while (m := PERCORSO_BUILD.search(testo, pos)) is not None:
+        pos = m.start() + 1
         if m.group(0)[0] == "/" and (_percorso_relativo_tra_virgolette(testo, m.start())
                                      or _percorso_gia_rimappato(testo, m.start())):
             continue
+        if _schema_di_un_indirizzo(testo, m.start()):
+            continue
         trovati.append((m.start(), "percorso di build (cargo, rustup o sorgente) sulla macchina di chi ha compilato"))
+        pos = m.end()
     # Vale solo se il soggetto intero è uno dei nomi dell'elenco (chi firma): `Acme, autore Mario Rossi` resta trovato.
     certificati = [m.span("nome") for m in CERTIFICATO_APPLE.finditer(testo)
                    if any(modello.fullmatch(m.group("nome")) for modello in modelli_nomi)]

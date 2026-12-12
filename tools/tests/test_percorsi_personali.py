@@ -91,7 +91,8 @@ class TestPercorsiPersonali(unittest.TestCase):
         for testo in ("\x00\x01zz/Users/pampa/progetti/src/main.rs", '"/Users/pampa/progetti/x"',
                       "xx/home/runner/work/a/src/lib.rs", "/opt/x/src/main.rs", "\x00/mnt/data/home/alice/file\x00",
                       "\x00/usr/local/opt/build/src/main.rs\x00", "C://Users/alice/file\x00",
-                      "C://work/src/main.rs\x00", '\x00"zz/home/alice/file\x00'):
+                      "C://work/src/main.rs\x00", '\x00"zz/home/alice/file\x00', "zzC://work/src/main.rs\x00",
+                      "https://x.io/a C:\\w\\src\\main.rs"):
             with self.subTest(testo=testo):
                 self.assertTrue(cp.cerca_binario_testo(testo, []))
 

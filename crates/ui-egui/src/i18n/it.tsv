@@ -289,3 +289,5 @@ month	Dec	dic
 	{latest} has no package for this system yet.	La {latest} non ha ancora un pacchetto per questo sistema.
 	Start without a window	Avvia senza finestra
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Funziona senza finestra, solo su questo computer ({address}), e si ferma quando chiudi il launcher.
+
+	{name} is running. Quit it, then try again.	{name} è ancora in esecuzione. Chiudi l'app e riprova.

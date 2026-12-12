@@ -1977,6 +1977,19 @@ fn install_plan(
             format!("{} {} has no download for {}", app.name, release.version_label(), platform.label())
         }
     })?;
+    // An app folder always goes to the launcher's apps folder: a custom install folder is for
+    // AppImages and the like, so a fresh install that would silently land elsewhere stops here,
+    // before anything is downloaded, and names the choice that doesn't apply to it.
+    if kind == PackageKind::TarGzFolder
+        && existing.is_none()
+        && record.is_none()
+        && let Some(chosen) = options.install_locations.folder(app.id)
+    {
+        return Err(format!(
+            "{} always installs into the launcher's apps folder, not into the install folder chosen for it ({}). Clear that choice to install it.",
+            app.name, chosen
+        ));
+    }
     Ok(InstallPlan { release, platform, asset, kind })
 }
 
@@ -3822,7 +3835,7 @@ mod tests {
 
     #[cfg(target_os = "linux")]
     #[test]
-    fn a_chosen_install_folder_does_not_stop_an_app_that_only_comes_as_a_folder() {
+    fn a_chosen_install_folder_stops_an_app_that_only_comes_as_a_folder_with_a_sentence() {
         use artcraft_launcher_core::archivi_linux::RECIPES;
         use artcraft_launcher_core::protocol::InstallLocations;
         use artcraft_launcher_core::release::{Asset, Release, download_prefix, release_tag_version};
@@ -3842,14 +3855,26 @@ mod tests {
             assets: vec![asset.clone()],
             ..Release::default()
         };
-        // The person chose a folder for their AppImages: it is the default of the whole profile in a test profile too.
-        let options = BackendOptions {
-            install_locations: InstallLocations { root: Some("/somewhere/Applications".into()), ..Default::default() },
-            ..Default::default()
-        };
+        // The archive is still the planned download, but the plan stops before it: the choice is
+        // for AppImages, and the app folder would silently land elsewhere.
+        for locations in [
+            InstallLocations { root: Some("/somewhere/Applications".into()), ..Default::default() },
+            InstallLocations { per_app: [(app.id.to_string(), "/somewhere/Cardinal".to_string())].into(), ..Default::default() },
+        ] {
+            let options = BackendOptions { install_locations: locations, ..Default::default() };
+            let platform = Platform { os: Os::Linux, arch: Arch::X64 };
+            let planned = planned_asset_on(app, &release, platform, &options, (None, None), None);
+            assert_eq!(planned.map(|(planned, kind)| (planned.name, kind)), Some((asset.name.clone(), PackageKind::TarGzFolder)));
+            let error = match install_plan(app, Some(release.clone()), Some(platform), &options, (None, None), Asking::Install) {
+                Ok(_) => panic!("a custom install folder stops an app that only comes as a folder"),
+                Err(error) => error,
+            };
+            let chosen = options.install_locations.folder(app.id).unwrap();
+            assert!(error.contains("launcher's apps folder") && error.contains(chosen), "{error}");
+        }
+        // Without a choice the same plan goes through.
+        let options = BackendOptions::default();
         let platform = Platform { os: Os::Linux, arch: Arch::X64 };
-        let planned = planned_asset_on(app, &release, platform, &options, (None, None), None);
-        assert_eq!(planned.map(|(planned, kind)| (planned.name, kind)), Some((asset.name, PackageKind::TarGzFolder)));
         let plan = install_plan(app, Some(release), Some(platform), &options, (None, None), Asking::Install);
         assert!(plan.is_ok_and(|plan| plan.kind == PackageKind::TarGzFolder));
     }

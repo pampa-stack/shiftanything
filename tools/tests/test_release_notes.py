@@ -76,13 +76,13 @@ def commit(root, version, windows, stale_edition=False, proven=None, auto=None, 
 
 
 class ReleaseNotesTests(unittest.TestCase):
-    def test_windows_verifications_reach_the_release_target(self):
+    def test_previous_release_does_not_require_new_verifications(self):
         notes = load_script()
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             subprocess.run(["git", "init", "-q", str(root)], check=True)
             previous = commit(root, "0.1.0", windows=2)
-            current = commit(root, "0.2.0", windows=2 + notes.MIN_NEW_VERIFICATIONS)
+            current = commit(root, "0.2.0", windows=2)
             out = io.StringIO()
             argv = ["release-notes.py", current, "--previous", previous]
             with patch.object(notes, "ROOT", root), patch("sys.argv", argv), \
@@ -91,7 +91,7 @@ class ReleaseNotesTests(unittest.TestCase):
                     notes.main()
                 except SystemExit as exit_:
                     self.fail(f"release-notes.py stopped: exit {exit_.code}")
-        self.assertIn(f"Windows {2 + notes.MIN_NEW_VERIFICATIONS}.", out.getvalue())
+        self.assertIn("Si installano con un clic: Mac 2, Linux 2, Windows 2.", out.getvalue())
 
     def test_an_app_verified_once_stays_counted_and_the_proven_version_is_only_information(self):
         # #387: every listed app is counted, whatever version it was tested on; the notes do not say how many were tested on the current one.

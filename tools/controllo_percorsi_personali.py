@@ -75,7 +75,7 @@ WINDOWS_BIN = re.compile(rf"[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME_BIN})[\\/]"
 # della macchina (un disco con la lettera, /Users, /home, /root, /opt, ...). Non contengono sempre un nome di persona (`C:\\sq\\cargo\\registry`)
 # ma sono il segno che `--remap-path-prefix` non c'era. Rimappati diventano `/cargo/registry/...`, `/shiftanything/...rs`, `/rustc/<hash>/...`: radici
 # che qui non compaiono.
-RADICI_MACCHINA = r"(?:[A-Za-z]:(?:\\|/(?!/))|/(?:Users|home|root|opt|var|mnt|tmp|private|Volumes|builds?|srv)/)"
+RADICI_MACCHINA = r"(?:[A-Za-z]:(?:\\|/(?!/))|(?<![A-Za-z])[A-Za-z]://|/(?:Users|home|root|opt|var|mnt|tmp|private|Volumes|builds?|srv)/)"
 PERCORSO_BUILD = re.compile(RADICI_MACCHINA + r"[^\x00\r\n\"<>|*?]{0,300}?(?:[\\/]\.?cargo[\\/](?:registry|git)[\\/]|[\\/]\.?rustup[\\/]toolchains[\\/]|\.rs\b)", re.I)
 
 # Il nome sul certificato Apple con cui si firma l'app (`Developer ID Application: <nome> (<team>)`) sta per forza nella firma del
@@ -168,12 +168,16 @@ def _letture_testo(percorso: Path) -> list[str]:
 
 
 def _percorso_relativo_tra_virgolette(testo: str, inizio: int) -> bool:
-    """La radice segue un pezzo di nome che segue una virgoletta: `"netbox/users/models/tokens.py"` è un percorso relativo
-    (una fonte citata), non la cartella di una persona. `zz/Users/...`, `/mnt/data/home/<nome>/` e l'inizio del blocco restano trovati."""
+    """Tutta la stringa tra due virgolette uguali è un percorso relativo, con al più `:riga` in fondo:
+    `"netbox/users/models/tokens.py:28"` è una fonte citata, non la cartella di una persona.
+    `zz/Users/...`, `"zz/home/<nome>/file` senza la virgoletta di chiusura e l'inizio del blocco restano trovati."""
     i = inizio
     while i > 0 and (testo[i - 1].isalnum() or testo[i - 1] in "._~-"):
         i -= 1
-    return 0 < i < inizio and testo[i - 1] in "\"'"
+    if not (0 < i < inizio and testo[i - 1] in "\"'"):
+        return False
+    fine = testo.find(testo[i - 1], inizio, inizio + 300)
+    return fine != -1 and re.fullmatch(r"[\w.~-]+(?:/[\w.~-]+)+(?::\d+)?", testo[i:fine]) is not None
 
 
 def _percorso_gia_rimappato(testo: str, inizio: int) -> bool:

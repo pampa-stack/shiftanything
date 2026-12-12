@@ -497,7 +497,7 @@ def fetch_msi_reading(app_id, repo, row):
         return msi_scope(target.read_bytes())
 
 
-def entry_of(app_id, system, row, mac, today, linux=None, windows=None):
+def entry_of(app_id, system, row, mac, today, linux=None, windows=None, flathub_ids=None):
     """La voce del dato per un esito che passa lo standard, o `(None, motivo)` se il launcher non la prende."""
     base = {"date": today.isoformat(), "tag": row["tag"], "asset": row["asset"], "sha256": row["sha256"], "size": row["bytes"],
             "source": row.get("source", "digest")}
@@ -517,7 +517,8 @@ def entry_of(app_id, system, row, mac, today, linux=None, windows=None):
     kind = standard.KINDS.get(row["suffix"])
     if system == "linux/x64":
         if base["source"] == "flathub":
-            if kind != "Flatpak" or row["asset"] not in standard.flathub_verified_ids():
+            allowed = standard.flathub_verified_ids() if flathub_ids is None else flathub_ids
+            if kind != "Flatpak" or row["asset"] not in allowed:
                 return None, "id Flathub non verificato: nessun tasto"
             return {**base, "kind": "Flatpak", "sample": in_sample(app_id)}, ""
         if row["asset"].endswith(ARCHIVE_SUFFIXES):

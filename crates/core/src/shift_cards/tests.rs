@@ -184,6 +184,14 @@ fn a_new_card_is_read_marked_remote_and_listed_after_the_built_in_ones() {
 }
 
 #[test]
+fn a_source_only_card_keeps_its_delivery_after_remote_validation() {
+    let result = merged(&[with(fresh_card(), "delivery", json!("repo"))]);
+    assert_eq!(result.discarded, vec![]);
+    assert_eq!(result.new[0]["delivery"], "repo");
+    assert_eq!(result.new[0]["remote"], true);
+}
+
+#[test]
 fn a_new_card_cannot_take_the_id_of_a_recipe_or_a_name_or_repo_already_taken() {
     let context = context();
     let all = embedded();

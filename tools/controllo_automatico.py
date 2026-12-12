@@ -166,7 +166,8 @@ def proven(verified, system, app_id):
 def to_ask(cards, verified):
     """Le schede su GitHub non provate su almeno un sistema, con le stelle oltre la soglia."""
     return [card for card in cards
-            if repository(card) and ((card.get("stars") or {}).get("count") or 0) > standard.MIN_STARS
+            if card.get("delivery") != "repo" and repository(card)
+            and ((card.get("stars") or {}).get("count") or 0) > standard.MIN_STARS
             and any(not proven(verified, system, card["id"]) for system in standard.SYSTEMS)]
 
 
@@ -234,7 +235,7 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
     resolve = resolve or third.resolve_chain
     result = {system: {} for system in standard.SYSTEMS}
     for card in cards:
-        if not repository(card):
+        if card.get("delivery") == "repo" or not repository(card):
             continue
         release = found.get(card["id"])
         for system in standard.SYSTEMS:
@@ -608,7 +609,7 @@ def evaluate_flathub(cards, verified, found, today, commits=None):
     allowed = standard.flathub_verificati()
     fetch = commits.__getitem__ if isinstance(commits, dict) else None
     for card in cards:
-        if not repository(card) or proven(verified, "linux/x64", card["id"]):
+        if card.get("delivery") == "repo" or not repository(card) or proven(verified, "linux/x64", card["id"]):
             continue
         flatpak_id = standard.flathub_id_of(card)
         if not flatpak_id or flatpak_id not in allowed:

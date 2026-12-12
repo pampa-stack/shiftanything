@@ -134,5 +134,66 @@ class TestAppNuove(unittest.TestCase):
             self.assertEqual(proposte[0]["id"], "app-2")
 
 
+class TestHackerNews(unittest.TestCase):
+    def test_fonti_paginazione_deduplica_e_cache(self):
+        from urllib.parse import parse_qs, urlsplit
+
+        richieste = []
+
+        def scarica(url):
+            richieste.append(url)
+            parti = urlsplit(url)
+            if parti.hostname == "hn.algolia.com":
+                query = parse_qs(parti.query)
+                self.assertEqual(query["tags"], ["show_hn"])
+                self.assertEqual(query["restrictSearchableAttributes"], ["url"])
+                self.assertIn("created_at_i>=", query["numericFilters"][0])
+                if query["page"] == ["0"]:
+                    hits = [{"url": "https://github.com/Autore/App/releases", "objectID": "1", "points": 17},
+                            {"url": "https://github.com.example.com/a/r", "objectID": "2", "points": 20}]
+                else:
+                    hits = [{"url": "https://github.com/autore/app", "objectID": "3", "points": 10}]
+                return json.dumps({"nbPages": 2, "hits": hits}), url
+            self.assertEqual(parti.hostname, "news.ycombinator.com")
+            return ('<span class="titleline"><a href="https://github.com/Altro/Editor">'
+                    '<span class="titleline"><a href="https://github.com/topics/editor">'), url
+
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory)
+            righe, errori = nuove.fonti_hacker_news(cache, OGGI, scarica)
+            self.assertFalse(errori)
+            self.assertEqual([riga["repo"] for riga in righe], ["Autore/App", "Altro/Editor"])
+            self.assertEqual(righe[0]["fonti"], ["https://news.ycombinator.com/item?id=1",
+                                                 "https://news.ycombinator.com/item?id=3"])
+            self.assertIn("https://news.ycombinator.com/front?day=2026-06-09", righe[1]["fonti"])
+            richieste.clear()
+            self.assertEqual(nuove.fonti_hacker_news(cache, OGGI, scarica), (righe, []))
+            self.assertFalse(richieste)
+
+    def test_lettura_gh_unica_e_ammissione_release_senza_file(self):
+        repo = "Autore/Programma"
+        candidato = {"repo": repo}
+        dato = {
+            "stargazerCount": 1001, "isArchived": False, "licenseInfo": {"spdxId": "MIT"},
+            "latestRelease": {"tagName": "v1.0", "name": "", "isDraft": False, "isPrerelease": False,
+                              "publishedAt": "2026-12-01", "url": "https://github.com/Autore/Programma/releases/tag/v1.0",
+                              "releaseAssets": {"nodes": [], "pageInfo": {"hasNextPage": False}}},
+        }
+        chiamate = []
+
+        def leggi(repos):
+            chiamate.extend(repos)
+            return [dato]
+
+        with tempfile.TemporaryDirectory() as directory:
+            for _ in range(2):
+                righe = list(nuove.metadati_hn([candidato], Path(directory), leggi))
+                self.assertEqual(righe, [(candidato, dato)])
+                self.assertFalse(nuove.filtro_hn(righe[0][1], OGGI))
+        self.assertEqual(chiamate, [repo])
+        dato["latestRelease"]["isPrerelease"] = True
+        self.assertEqual(nuove.filtro_hn(dato, OGGI), "release non stabile")
+
+
 if __name__ == "__main__":
     unittest.main()

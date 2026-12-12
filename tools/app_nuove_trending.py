@@ -12,6 +12,10 @@ copia. Chi passa per almeno un sistema entra nel file delle proposte.
 
     python3 tools/app_nuove_trending.py --cache CARTELLA [--max-repo 80] [--out docs/proposte/app-nuove] [--apri-pr]
 
+Con `--hacker-news` il giro separato legge solo Show HN tramite Algolia e le prime pagine
+dall'archivio di Hacker News. Usa una lettura GraphQL per repository, con cache su disco,
+e include anche i progetti con release stabile senza asset installabili. Non ha un tetto giornaliero.
+
 Uscita: `AAAA-MM-GG.json` (le schede proposte: i campi che le pagine danno, `da_completare` per il resto, i pacchetti
 trovati per sistema) e `AAAA-MM-GG.md` (il rapporto: cosa si è letto, cosa è passato, perché gli altri no). Le dimensioni
 dei file vengono dalla pagina (una cifra con decimali: sono approssimate, `bytes_approssimati`); il digest è quello esatto.
@@ -26,13 +30,15 @@ in nessuna istruzione; le descrizioni non vengono riportate nei file.
 """
 
 import argparse
+from collections import Counter
 import json
 import re
+import subprocess
 import sys
 import time
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote, unquote
+from urllib.parse import quote, unquote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -88,6 +94,296 @@ def da_lista(markdown):
         visti.add(repo.lower())
         ordine.append(repo)
     return ordine
+
+
+def repo_hn(url):
+    """Accetta solo link diretti a repository GitHub (anche release e documentazione)."""
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return None
+    if parts.scheme != "https" or parts.netloc.lower() != "github.com":
+        return None
+    trovato = re.fullmatch(r"/([A-Za-z0-9][A-Za-z0-9-]*)/([A-Za-z0-9_.-]+)(?:/.*)?", parts.path)
+    if not trovato:
+        return None
+    owner, name = trovato.groups()
+    name = name.removesuffix(".git")
+    if owner.lower() in NON_REPO or not name or name in {".", ".."}:
+        return None
+    return f"{owner}/{name}"
+
+
+def cache_json(path, leggi):
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    dati = leggi()
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(dati, ensure_ascii=False) + "\n", encoding="utf-8")
+    temp.replace(path)
+    return dati
+
+
+def fonti_hacker_news(cache, oggi, scarica_pagina=scarica):
+    """Sei mesi di Show HN via Algolia e di prime pagine dall'archivio ufficiale HN.
+
+    Algolia documenta front_page come la prima pagina corrente:
+    https://hn.algolia.com/api
+    """
+    mese = oggi.month - 6
+    anno = oggi.year
+    if mese <= 0:
+        mese += 12
+        anno -= 1
+    successivo = date(anno + (mese == 12), mese % 12 + 1, 1)
+    inizio = date(anno, mese, min(oggi.day, (successivo - timedelta(days=1)).day))
+    trovati = {}
+    errori = []
+
+    def aggiungi(url, fonte, punti):
+        repo = repo_hn(url)
+        if repo:
+            voce = trovati.setdefault(repo.lower(), {"repo": repo, "fonti": [], "punti": 0})
+            if fonte not in voce["fonti"]:
+                voce["fonti"].append(fonte)
+            voce["punti"] = max(voce["punti"], punti)
+
+    def algolia(da, fino, pagina):
+        filtri = ",".join(
+            f"created_at_i{operatore}{int(datetime.combine(giorno, datetime.min.time(), timezone.utc).timestamp())}"
+            for giorno, operatore in ((da, ">="), (fino, "<"))
+        )
+        url = "https://hn.algolia.com/api/v1/search?" + urlencode({
+            "tags": "show_hn", "query": "github.com", "restrictSearchableAttributes": "url",
+            "numericFilters": filtri, "hitsPerPage": 100, "page": pagina,
+        })
+        dati = json.loads(scarica_pagina(url)[0])
+        return {
+            "pagine": dati["nbPages"],
+            "hits": [[hit["url"], hit["objectID"], hit.get("points") or 0]
+                     for hit in dati["hits"] if hit.get("url") and str(hit["objectID"]).isdigit()],
+        }
+
+    da = inizio
+    while da <= oggi:
+        fino = min(da + timedelta(days=7), oggi + timedelta(days=1))
+        pagina = 0
+        try:
+            while True:
+                dati = cache_json(cache / "show-hn" / f"{da}-{fino}-{pagina}.json",
+                                  lambda: algolia(da, fino, pagina))
+                for url, id_storia, punti in dati["hits"]:
+                    aggiungi(url, f"https://news.ycombinator.com/item?id={id_storia}", punti)
+                pagina += 1
+                if pagina >= dati["pagine"]:
+                    break
+        except (OSError, ValueError, KeyError) as errore:
+            errori.append(f"Show HN {da}: {type(errore).__name__}")
+        da = fino
+
+    giorno = inizio
+    while giorno <= oggi:
+        url = f"https://news.ycombinator.com/front?day={giorno}"
+        try:
+            def link_prima_pagina():
+                html, _ = scarica_pagina(url)
+                link = re.findall(r'<span class="titleline"><a href="([^"]+)"', html)
+                if not link:
+                    raise ValueError("prima pagina vuota")
+                return [link_url for link_url in link if repo_hn(link_url)]
+
+            for link in cache_json(cache / "prima-pagina" / f"{giorno}.json", link_prima_pagina):
+                aggiungi(link, url, 0)
+        except (OSError, ValueError) as errore:
+            errori.append(f"{url}: {type(errore).__name__}")
+        giorno += timedelta(days=1)
+    return sorted(trovati.values(), key=lambda voce: -voce["punti"]), errori
+
+
+def github_hn(repos):
+    """Una lettura GraphQL per repository, con metadati e asset della stessa release."""
+    campi = """
+        name nameWithOwner stargazerCount isArchived description
+        licenseInfo { spdxId }
+        defaultBranchRef { name target { oid } }
+        object(expression: "HEAD:") { ... on Tree { entries { name type } } }
+        latestRelease {
+            tagName name isDraft isPrerelease publishedAt url
+            releaseAssets(first: 100) {
+                nodes { name size digest downloadUrl }
+                pageInfo { hasNextPage }
+            }
+        }
+    """
+    selezioni = []
+    for indice, repo in enumerate(repos):
+        owner, name = map(json.dumps, repo.split("/"))
+        selezioni.append(f"r{indice}: repository(owner: {owner}, name: {name}) {{ {campi} }}")
+    esito = subprocess.run(
+        ["gh", "api", "graphql", "--hostname", "github.com", "-f", "query={" + " ".join(selezioni) + "}"],
+        capture_output=True, text=True, timeout=60, check=False,
+    )
+    try:
+        risposta = json.loads(esito.stdout)
+        dati = risposta["data"]
+    except (ValueError, KeyError) as errore:
+        raise ValueError("metadati GitHub non disponibili") from errore
+    if not isinstance(dati, dict) or any(
+        errore.get("type") != "NOT_FOUND" for errore in risposta.get("errors", ())
+    ):
+        raise ValueError("metadati GitHub incompleti")
+    return [dati[f"r{indice}"] for indice in range(len(repos))]
+
+
+def metadati_hn(candidati, cache, leggi=github_hn):
+    directory = cache / "github"
+    for indice in range(0, len(candidati), 12):
+        gruppo = []
+        for voce in candidati[indice:indice + 12]:
+            repo = voce["repo"]
+            owner, name = repo.lower().split("/")
+            gruppo.append((voce, directory / owner / f"{name}.json"))
+        mancanti = [(voce["repo"], path) for voce, path in gruppo if not path.exists()]
+        if mancanti:
+            dati = leggi([repo for repo, _ in mancanti])
+            for (_, path), dato in zip(mancanti, dati, strict=True):
+                cache_json(path, lambda: dato)
+        for voce, path in gruppo:
+            yield voce, json.loads(path.read_text(encoding="utf-8"))
+
+
+def release_hn(dato):
+    if not dato:
+        return {"missing": True}
+    return {
+        "tag_name": dato["tagName"], "name": dato["name"], "draft": dato["isDraft"],
+        "prerelease": dato["isPrerelease"], "published_at": dato["publishedAt"], "html_url": dato["url"],
+        "assets": [{"name": asset["name"], "size": asset["size"], "digest": asset["digest"],
+                    "browser_download_url": asset["downloadUrl"]} for asset in dato["releaseAssets"]["nodes"]]
+        if not dato["releaseAssets"]["pageInfo"]["hasNextPage"] else [],
+    }
+
+
+TESTO_LICENZA = {
+    "0BSD": "permission to use, copy, modify, and/or distribute",
+    "Apache-2.0": "apache license",
+    "AGPL-3.0": "gnu affero general public license",
+    "BSD-2-Clause": "redistribution and use in source and binary forms",
+    "BSD-3-Clause": "redistribution and use in source and binary forms",
+    "BSL-1.0": "boost software license",
+    "EPL-1.0": "eclipse public license",
+    "EPL-2.0": "eclipse public license",
+    "EUPL-1.2": "european union public licence",
+    "GPL-2.0": "gnu general public license",
+    "GPL-3.0": "gnu general public license",
+    "ISC": "permission to use, copy, modify, and/or distribute",
+    "LGPL-2.1": "gnu lesser general public license",
+    "LGPL-3.0": "gnu lesser general public license",
+    "MIT": "permission is hereby granted, free of charge",
+    "MPL-2.0": "mozilla public license",
+    "MS-PL": "microsoft public license",
+    "Unlicense": "free and unencumbered software released into the public domain",
+    "Zlib": "this software is provided",
+}
+NOME_LICENZA = re.compile(r"(?:licen[cs]e|copying)(?:[._-][a-z0-9._-]+)?", re.I)
+
+
+def filtro_hn(dato, oggi):
+    if not dato:
+        return "repository non disponibile"
+    if dato["isArchived"]:
+        return "repository archiviato"
+    if dato["stargazerCount"] <= standard.MIN_STARS:
+        return "stelle non oltre 1000"
+    if (dato.get("licenseInfo") or {}).get("spdxId") not in TESTO_LICENZA:
+        return "licenza open source non riconosciuta"
+    release = release_hn(dato.get("latestRelease"))
+    if release.get("missing"):
+        return "nessuna release"
+    if not standard.stable_release(release):
+        return "release non stabile"
+    anni = standard.age_days(release, oggi)
+    if anni is None or not 0 <= anni <= standard.RELEASE_MAX_DAYS:
+        return "data della release assente o fuori dal periodo"
+    return ""
+
+
+def licenza_hn(dato, cache, scarica_pagina=scarica):
+    repo = dato["nameWithOwner"]
+    owner, name = repo.lower().split("/")
+    revisione = dato["defaultBranchRef"]["target"]["oid"]
+    nomi = sorted(
+        (entry["name"] for entry in (dato["object"] or {}).get("entries", [])
+         if entry["type"] == "blob" and NOME_LICENZA.fullmatch(entry["name"])),
+        key=lambda nome: (len(nome), nome),
+    )
+    firma = TESTO_LICENZA[dato["licenseInfo"]["spdxId"]]
+    for nome in nomi:
+        percorso = f"{repo}/{revisione}/{quote(nome)}"
+        raw = f"https://raw.githubusercontent.com/{percorso}"
+        testo = cache_json(cache / "licenze" / owner / name / f"{revisione}-{nome}.json",
+                           lambda: scarica_pagina(raw)[0])
+        if len(testo.strip()) >= 200 and firma in " ".join(testo.lower().split()):
+            return f"https://github.com/{repo}/blob/{revisione}/{quote(nome)}"
+    return None
+
+
+def giro_hacker_news(cards, cache, oggi, scarica_pagina=scarica, leggi=github_hn):
+    candidati, errori = fonti_hacker_news(cache, oggi, scarica_pagina)
+    noti = repo_del_catalogo(cards)
+    storico = cache / "stato.json"
+    gia_valutati = json.loads(storico.read_text(encoding="utf-8")) if storico.exists() else {}
+    usati = {c["id"] for c in cards}
+    scarti, proposte = Counter(), []
+    nuovi = []
+    for voce in candidati:
+        repo = voce["repo"].lower()
+        if repo in noti:
+            scarti["già nel catalogo"] += 1
+        elif repo in gia_valutati and not gia_valutati[repo]["proposta"]:
+            scarti["già scartati"] += 1
+        else:
+            nuovi.append(voce)
+    for voce, dato in metadati_hn(nuovi, cache, leggi):
+        motivo = filtro_hn(dato, oggi)
+        if motivo:
+            scarti[motivo] += 1
+            continue
+        repo = dato["nameWithOwner"]
+        if repo.lower() in noti:
+            scarti["già nel catalogo"] += 1
+            continue
+        try:
+            licenza = licenza_hn(dato, cache, scarica_pagina)
+        except (OSError, ValueError, KeyError) as errore:
+            errori.append(f"{repo}: licenza non letta ({type(errore).__name__})")
+            continue
+        if not licenza:
+            scarti["testo della licenza non trovato"] += 1
+            continue
+        release = release_hn(dato["latestRelease"])
+        nome = dato["name"]
+        scheda = {"id": id_libero(nome, usati), "name": nome, "repo": f"https://github.com/{repo}"}
+        sistemi, motivi = {}, {}
+        for sistema in standard.SYSTEMS:
+            esito = standard.evaluate(scheda, dato["stargazerCount"], release, sistema, oggi)
+            if esito["passes"]:
+                sistemi[sistema] = {k: esito[k] for k in ("asset", "tag", "sha256", "url", "release_date", "bytes")}
+            else:
+                motivi[sistema] = esito["why"]
+        proposte.append({
+            **scheda, "author": repo.split("/")[0], "stars": dato["stargazerCount"],
+            "license": dato["licenseInfo"]["spdxId"], "license_url": licenza,
+            "releases": f"https://github.com/{repo}/releases",
+            "fonte": voce["fonti"][0], "fonti": voce["fonti"],
+            "release": {"version": release["tag_name"], "date": release["published_at"][:10], "source": release["html_url"]},
+            "da_completare": ["description.it", "description.en", "level", "category", "delivery"],
+            "proposta": {"sistemi": sistemi, "non_passa": motivi},
+        })
+        usati.add(scheda["id"])
+        noti.add(repo.lower())
+    return proposte, {"trovate": len(candidati), "scartate_per_motivo": dict(scarti), "errori": errori}
 
 
 def pagina_repo(html):
@@ -277,8 +573,25 @@ def main(argv=None):
     parser.add_argument("--max-repo", type=int, default=80, help="repository nuovi da valutare in un giro")
     parser.add_argument("--out", type=Path, help="dove scrivere le proposte (con --apri-pr: docs/proposte/app-nuove del repo; senza: CACHE/proposte, fuori dalla copia)")
     parser.add_argument("--apri-pr", action="store_true", help="ramo, commit, push e gh pr create")
+    parser.add_argument("--hacker-news", action="store_true", help="solo Hacker News, senza tetto di repository")
     argomenti = parser.parse_args(argv)
     oggi = datetime.now(timezone.utc).date()
+    if argomenti.hacker_news:
+        if argomenti.apri_pr:
+            parser.error("--hacker-news richiede la revisione delle proposte prima di aprire una PR")
+        try:
+            cards = json.loads(CARDS.read_text(encoding="utf-8"))
+            proposte, rapporto = giro_hacker_news(cards, argomenti.cache, oggi)
+            uscita = argomenti.out or argomenti.cache / "proposte"
+            uscita.mkdir(parents=True, exist_ok=True)
+            file = uscita / f"{oggi.isoformat()}-hacker-news.json"
+            file.write_text(json.dumps({"giorno": oggi.isoformat(), "schede": proposte, "rapporto": rapporto},
+                                       ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            print(f"{file}: {len(proposte)} proposte su {rapporto['trovate']} repository")
+            return int(bool(rapporto["errori"]))
+        except (OSError, ValueError, subprocess.TimeoutExpired) as errore:
+            print(f"Giro Hacker News interrotto: {errore}", file=sys.stderr)
+            return 1
     ramo = f"f/app-nuove-{oggi.isoformat()}"
     titolo_generico = f"App nuove: proposte del {oggi.isoformat()}"
     # Senza PR niente entra nella copia: le proposte stanno nella cache (una copia con un file in più non è pulita e il giro dopo si fermerebbe).

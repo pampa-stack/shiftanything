@@ -12,11 +12,11 @@ import gzip
 import hashlib
 import json
 import re
-from time import time
 import zipfile
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from time import time
 from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree
 
@@ -187,11 +187,16 @@ def flathub_match(card, app_id, reader, allowed, today, release):
         return None, None, "ref stabile x86_64 o dimensione assente"
     channel = {"platform": "linux", "manager": "flatpak", "id": app_id, "source": source,
                "download_size": size, "download_size_source": size_url, "download_size_checked": today.isoformat()}
-    if any(d.get("manager") == "flatpak" and d.get("platform") == "linux" and d.get("id") != app_id
-           for d in card.get("distribution", [])):
-        return None, None, "la scheda dichiara già un altro id Flatpak"
-    channels = [d for d in card.get("distribution", []) if (d.get("platform"), d.get("manager"), d.get("id"))
-                != ("linux", "flatpak", app_id)]
+    channels = list(card.get("distribution") or [])
+    for i, existing in enumerate(channels):
+        if (existing.get("platform"), existing.get("manager")) != ("linux", "flatpak"):
+            continue
+        if existing.get("id") != app_id or existing.get("source") != source:
+            return None, None, "la scheda dichiara già un altro canale Flatpak"
+        channels[i] = {**existing, **channel}
+        break
+    else:
+        channels.append(channel)
     if app_id in allowed and allowed[app_id] != card["repo"]:
         return None, None, "id Flathub legato a un altro repo nel catalogo"
     ref_url = f"https://dl.flathub.org/repo/refs/heads/app/{app_id}/x86_64/stable"
@@ -199,7 +204,7 @@ def flathub_match(card, app_id, reader, allowed, today, release):
     if ref is studio.NON_LETTO:
         return None, None, "ref Flathub non letto"
     commit = standard.flathub_commit(app_id, reader=lambda _: (ref or b"").decode("ascii", "replace"))
-    updated = dict(card, distribution=[*channels, channel])
+    updated = dict(card, distribution=channels)
     row = standard.evaluate_flathub(updated, card["stars"]["count"], release, LINUX, today,
                                     {**allowed, app_id: card["repo"]}, commit)
     if not row["passes"]:
@@ -313,12 +318,13 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
 
     additions = {system: {} for system in standard.SYSTEMS}
     flatpak_updates = {}
-    mac_list = []
+    mac_list = {}
 
     def record(system, card, source, state, reason):
         report[system][card["id"]].append({"fonte": source, "esito": state, "motivo": reason})
 
-    claimed_bundles = {entry["mac"]["bundle_id"] for entry in entries.get("macos", {}).get("arm64", {}).values()
+    claimed_bundles = {entry["mac"]["bundle_id"]: app_id
+                       for app_id, entry in entries.get("macos", {}).get("arm64", {}).items()
                        if (entry.get("mac") or {}).get("bundle_id")}
     compiled = None
     for system, matches in ((MAC, cask_matches(candidates[MAC], casks)),
@@ -345,16 +351,18 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
                 bundle_id = (entry.get("mac") or {}).get("bundle_id")
                 if bundle_id and compiled is None:
                     compiled = compiled_bundles()
-                if bundle_id and (bundle_id in claimed_bundles or (compiled or {}).get(bundle_id, app_id) != app_id):
+                if bundle_id and (claimed_bundles.get(bundle_id, app_id) != app_id
+                                  or (compiled or {}).get(bundle_id, app_id) != app_id):
                     state, reason = "senza_canale", "identità Mac già attribuita a un'altra scheda"
                 else:
                     auto.validate({system.split("/")[0]: {system.split("/")[1]: {app_id: entry}}}, card_ids, verified)
                     additions[system][app_id] = entry
                     if bundle_id:
-                        claimed_bundles.add(bundle_id)
+                        claimed_bundles[bundle_id] = app_id
             elif system == MAC and entry:
                 if (mac.get(app_id) or {}).get("sha256") != entry["sha256"]:
-                    mac_list.append({"id": app_id, **{key: entry[key] for key in ("url", "asset", "sha256", "bytes")}})
+                    if app_id not in mac_list or (state == "da_leggere_mac" and mac_list[app_id][0] != state):
+                        mac_list[app_id] = (state, {"id": app_id, **{key: entry[key] for key in ("url", "asset", "sha256", "bytes")}})
             record(system, card, source, state, reason)
 
     allowed = allowed_data["verificati"]
@@ -401,7 +409,7 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
             counts[system][state] += 1
             rows[app_id] = {"esito": state, "candidati": evidence}
     result = {"data": today.isoformat(), "esiti_base": esiti["date"], "totali": counts, "schede": report,
-              "lettura_mac": mac_list, "aggiunte": additions}
+              "lettura_mac": [row for _, row in mac_list.values()], "aggiunte": additions}
     return result, flatpak_updates
 
 

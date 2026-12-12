@@ -1,5 +1,6 @@
 """Dati sintetici scritti per questi test, con la licenza del repository."""
 
+import json
 from datetime import date
 from io import BytesIO
 from pathlib import Path
@@ -70,6 +71,30 @@ Installers:
         </component></components>"""
         index = tool.flathub_index(BytesIO(xml))
         self.assertEqual(index["upstream/cerulean"], {"org.upstream.OtherName"})
+
+
+    def test_flathub_conserva_il_canale_esistente_e_richiede_un_ref_stabile(self):
+        app_id = "org.upstream.Cerulean"
+        source = tool.standard.FLATHUB_APPS + app_id
+        card = dict(self.card, distribution=[
+            {"platform": "linux", "manager": "flatpak", "id": app_id, "source": source, "note": "dato già presente"}
+        ])
+        ref_url = f"https://dl.flathub.org/repo/refs/heads/app/{app_id}/x86_64/stable"
+        data = {
+            f"{tool.studio.URL_FLATHUB}/{app_id}": json.dumps({
+                "metadata": {"flathub::verification::verified": "true"},
+                "urls": {"vcs-browser": self.card["repo"]},
+            }).encode(),
+            f"https://flathub.org/api/v2/summary/{app_id}": b'{"branch":"stable","arches":["x86_64"],"download_size":2500}',
+            ref_url: b"a" * 64,
+        }
+        row, updated, _ = tool.flathub_match(card, app_id, data.get, {}, self.today, self.release)
+        self.assertTrue(row["passes"])
+        self.assertEqual(updated["distribution"][0]["note"], "dato già presente")
+        del data[ref_url]
+        row, updated, _ = tool.flathub_match(card, app_id, data.get, {}, self.today, self.release)
+        self.assertIsNone(row)
+        self.assertIsNone(updated)
 
 
 if __name__ == "__main__":

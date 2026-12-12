@@ -1,0 +1,54 @@
+0 AXWindow | Own WebKit dialog lab
+1  AXGroup
+2   AXGroup
+3    AXScrollArea
+4     AXWebArea
+5      AXGroup | Dove installare · superpowers
+6       AXGroup
+7        AXHeading | Dove installare · superpowers | 2
+8         AXStaticText | Dove installare · superpowers
+9        AXGroup | Dove installarlo
+10         AXStaticText | Dove installarlo
+11         AXGroup
+12          AXRadioButton | In un progetto | 1
+13          AXStaticText | In un progetto
+14         AXTextField | Percorso della cartella | Percorso della cartella
+15         AXButton | SCEGLI CARTELLA
+16         AXGroup
+17          AXRadioButton | Globale, in tutti i progetti | 0
+18          AXStaticText | Globale, in tutti i progetti
+19        AXGroup | In quali programmi
+20         AXStaticText | In quali programmi
+21         AXGroup
+22          AXCheckBox | Claude Code Trovato | 1
+23          AXStaticText | Claude Code
+24          AXGroup
+25           AXStaticText | Trovato
+26         AXGroup
+27          AXCheckBox | Codex Non trovato | 0
+28          AXStaticText | Codex
+29          AXGroup
+30           AXStaticText | Non trovato
+31         AXGroup
+32          AXCheckBox | Cursor Trovato | 1
+33          AXStaticText | Cursor
+34          AXGroup
+35           AXStaticText | Trovato
+36         AXGroup
+37          AXCheckBox | VS Code Non trovato | 0
+38          AXStaticText | VS Code
+39          AXGroup
+40           AXStaticText | Non trovato
+41        AXGroup
+42         AXStaticText | Cosa succede
+43        AXGroup
+44         AXStaticText | Claude Code: copia le cartelle skill in .claude/skills. Cursor: copia le cartelle skill in .cursor/skills.
+45        AXButton | ANNULLA
+46        AXButton | INSTALLA IN …
+47       AXStaticText | Scegli una cartella
+48  AXButton
+49  AXButton
+50   AXGroup
+51    AXGroup
+52  AXButton
+53  AXStaticText | Own WebKit dialog lab

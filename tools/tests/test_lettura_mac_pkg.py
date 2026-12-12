@@ -155,6 +155,14 @@ class PkgExpansion(unittest.TestCase):
         self.assertIsNone(reason)
         self.assertEqual(len(found["bundles"]), 1)
 
+    def test_collegamento_con_destinazione_fuori_da_applications_rifiutato(self):
+        with tempfile.TemporaryDirectory() as raw:
+            load = component(Path(raw), location="/") / "Payload"
+            app_bundle(load / "Applications", "Foo.app")
+            (load / "alias").symlink_to("Applications", target_is_directory=True)
+            reason, _ = self.expand(Path(raw))
+        self.assertIn("fuori da /Applications", reason)
+
     def test_script_con_nome_non_standard_rifiutato(self):
         with tempfile.TemporaryDirectory() as raw:
             load = component(Path(raw), scripts=("setup",)) / "Payload"

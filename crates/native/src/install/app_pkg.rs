@@ -191,9 +191,9 @@ fn read_component(dir: &Path) -> Result<Component, String> {
     if linked(&scripts)? {
         return Err("The package reaches outside what it installs through a link.".into());
     }
-    if scripts.is_dir() {
-        let names = std::fs::read_dir(&scripts).map_err(|e| format!("The package's install scripts cannot be read ({e})."))?;
-        if let Some(name) = names.into_iter().next() {
+    if scripts.exists() {
+        let mut names = std::fs::read_dir(&scripts).map_err(|e| format!("The package's install scripts cannot be read ({e})."))?;
+        if let Some(name) = names.next() {
             name.map_err(|e| format!("The package's install scripts cannot be read ({e})."))?;
             return Err("The package runs install scripts, so it wasn't installed.".into());
         }

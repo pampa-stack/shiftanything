@@ -49,7 +49,16 @@ def reading(rule="nessuna", sha=SHA, **app):
     return {"sha256": sha, "rule": rule, "why": "" if rule == "nessuna" else "motivo", "app": {**found, **app}}
 
 
-class SevenZip(unittest.TestCase):
+class FormatiAggiuntivi(unittest.TestCase):
+    def test_mac_pkg_richiede_la_notarizzazione_dell_installer(self):
+        row = {"tag": "v1", "asset": "sample.pkg", "suffix": ".pkg", "sha256": "a" * 64, "bytes": 100}
+        reading = {"rule": "nessuna", "why": "", "sha256": row["sha256"]}
+        def offer(notarized):
+            mac = {"test": {**reading, "pkg_notarized": notarized}}
+            return tool.entry_of("test", "macos/arm64", row, mac, date(2026, 12, 12))[0]
+        self.assertEqual(offer(False)["rule"], "installatore_pkg")
+        self.assertNotIn("rule", offer(True))
+
     def test_solo_gli_stessi_byte_di_un_archivio_avviabile_offrono_installa(self):
         row = {"tag": "v1", "asset": "test-win-x64.7z", "suffix": ".7z", "sha256": "a" * 64, "bytes": 100}
         reading = {key: row[key] for key in ("tag", "asset", "sha256")}

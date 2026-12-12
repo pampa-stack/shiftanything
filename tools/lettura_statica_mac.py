@@ -254,7 +254,9 @@ def expand_and_read_pkg(package, folder, found, run=command):
         return "pacchetto non espandibile: " + err.strip()[-200:]
     if expanded.is_symlink() or not expanded.is_dir():
         return "contenuto espanso illeggibile"
-    wrappers = sorted(path for path in expanded.iterdir() if path.is_dir() and not path.is_symlink() and path.name.endswith(".pkg"))
+    wrappers = sorted(path for path in expanded.iterdir() if path.name.endswith(".pkg") and (path.is_dir() or path.is_symlink()))
+    if any(path.is_symlink() for path in wrappers):
+        return "collegamento nel contenuto installato"
     if wrappers:
         components = wrappers
     elif (
@@ -271,7 +273,9 @@ def expand_and_read_pkg(package, folder, found, run=command):
         scripts = component / "Scripts"
         if scripts.is_symlink():
             return "collegamento nel contenuto installato"
-        if scripts.is_dir():
+        if scripts.exists():
+            if not scripts.is_dir():
+                return "script di installazione illeggibili"
             try:
                 present = sorted(path.name for path in scripts.iterdir())
             except OSError:
@@ -308,6 +312,10 @@ def expand_and_read_pkg(package, folder, found, run=command):
         for parent, dirs, files in os.walk(payload, followlinks=False):
             for name in list(dirs):
                 path = Path(parent) / name
+                here = path.relative_to(payload)
+                installed = installed_under_applications(location, here)
+                if installed is None:
+                    return "installa fuori da /Applications: " + str(here)[:100]
                 if path.is_symlink():
                     if not name.endswith(".app") and link_stays_inside(payload, path):
                         dirs.remove(name)
@@ -315,10 +323,6 @@ def expand_and_read_pkg(package, folder, found, run=command):
                     return "collegamento nel contenuto installato"
                 if not path.is_dir():
                     return "collegamento nel contenuto installato"
-                here = path.relative_to(payload)
-                installed = installed_under_applications(location, here)
-                if installed is None:
-                    return "installa fuori da /Applications: " + str(here)[:100]
                 # /Applications/Foo.app can come from location=/, or from location=/Applications.
                 # Walk its internals as well, so package links are still checked.
                 if name.endswith(".app") and PurePosixPath(installed).parent == PurePosixPath("/Applications"):
@@ -414,9 +418,11 @@ def inspect(item, work, plan):
                 digest.update(block)
         if digest.hexdigest() != item["sha256"]:
             return {**result, "rule": OUT, "why": "il file scaricato non ha l'hash pubblicato"}
-        if package_name.lower().endswith(".pkg"):
+        is_pkg = package_name.lower().endswith(".pkg")
+        if is_pkg:
             code, out, _ = command(["/usr/sbin/pkgutil", "--check-signature", str(package)])
-            result["pkg_notarized"] = not code and "trusted by the Apple notary service" in out
+            signature = {line.strip() for line in out.splitlines()}
+            result["pkg_notarized"] = not code and "Notarization: trusted by the Apple notary service" in signature
             blocked = expand_and_read_pkg(package, folder, found)
             if blocked is not None:
                 return {**result, "rule": PKG, "why": blocked, "license": False,
@@ -447,6 +453,13 @@ def inspect(item, work, plan):
                 current = nested[0]
         rule, why = classify(found)
         apps = found.get("bundles") or []
+        if is_pkg and rule == NONE:
+            team = apps[0].get("team")
+            if not result["pkg_notarized"] or not team or not any(
+                line.startswith("1. Developer ID Installer: ") and line.endswith(f" ({team})")
+                for line in signature
+            ):
+                rule, why = PKG, "firma notarizzata del pacchetto o team dell'app non verificati"
         return {**result, "rule": rule, "why": why, "license": bool(found.get("license")),
                 "inner": found.get("inner"), "programs": found.get("programs") if not apps else None,
                 "apps": len(apps), "app": apps[0] if len(apps) == 1 else None}

@@ -2322,6 +2322,31 @@ struct CompanionInstall {
     installed: Vec<PathBuf>,
     backups: Vec<(PathBuf, tempfile::TempDir)>,
     fresh: Vec<PathBuf>,
+    rename: fn(&Path, &Path) -> Result<(), String>,
+}
+
+/// `std::fs::rename` with the error as text: the rename seam `install_pkg_companions` tests
+/// inject failures through, so a backup, a move or a restore can fail on purpose.
+#[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
+fn rename_fs(from: &Path, to: &Path) -> Result<(), String> {
+    std::fs::rename(from, to).map_err(|error| error.to_string())
+}
+
+/// Stops the install with `message` after bringing back every companion the swap phase already
+/// replaced: a backup, move-aside or placement failure must never leave new copies behind
+/// while the old ones are deleted.
+#[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
+fn fail_with_rollback(
+    message: String,
+    backups: Vec<(PathBuf, tempfile::TempDir)>,
+    fresh: Vec<PathBuf>,
+    rename: fn(&Path, &Path) -> Result<(), String>,
+) -> Result<CompanionInstall, String> {
+    let failed = CompanionInstall { installed: Vec::new(), backups, fresh, rename };
+    if let Err(why) = failed.rollback() {
+        return Err(format!("{message}; {why}"));
+    }
+    Err(message)
 }
 
 #[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
@@ -2331,11 +2356,20 @@ impl CompanionInstall {
     }
 
     fn rollback(self) -> Result<(), String> {
-        let CompanionInstall { installed: _, backups, fresh } = self;
+        let CompanionInstall { installed: _, backups, fresh, rename } = self;
         let mut kept = Vec::new();
         for (dest, backup) in backups {
             let old = backup.path().join("old");
-            if let Err(error) = std::fs::rename(&old, &dest) {
+            // A replaced folder still sits where the old one goes back: renaming over a
+            // non-empty folder fails, so the new copy (the swap just put it there) leaves
+            // first. Files rename over at once.
+            let dest_is_dir = matches!(std::fs::symlink_metadata(&dest), Ok(kind) if kind.file_type().is_dir());
+            if dest_is_dir && let Err(error) = std::fs::remove_dir_all(&dest) {
+                let saved = backup.keep();
+                kept.push(format!("{} ({error}; the previous copy was kept at {})", dest.display(), saved.display()));
+                continue;
+            }
+            if let Err(error) = rename(&old, &dest) {
                 let saved = backup.keep();
                 kept.push(format!("{} ({error}; the previous copy was kept at {})", dest.display(), saved.display()));
             }
@@ -2370,6 +2404,7 @@ fn install_pkg_companions(
     dir: &Path,
     previous: Option<&Record>,
     copy: impl Fn(&Path, &Path) -> Result<(), String>,
+    rename: fn(&Path, &Path) -> Result<(), String>,
 ) -> Result<CompanionInstall, String> {
     let ours = |dest: &Path| previous.is_some_and(|record| record.files.iter().any(|file| file == dest));
     let mut planned = Vec::new();
@@ -2393,26 +2428,26 @@ fn install_pkg_companions(
     let mut fresh = Vec::new();
     for (dest, staging, staged_path) in staged {
         if std::fs::symlink_metadata(&dest).is_ok() {
-            let backup = tempfile::Builder::new()
-                .prefix(".artcraft-launcher-backup-")
-                .tempdir_in(dir)
-                .map_err(|e| format!("couldn't create a backup folder in {} ({e})", dir.display()))?;
-            std::fs::rename(&dest, backup.path().join("old")).map_err(|e| format!("couldn't move the old copy aside ({e})"))?;
+            let backup = match tempfile::Builder::new().prefix(".artcraft-launcher-backup-").tempdir_in(dir) {
+                Ok(backup) => backup,
+                Err(error) => {
+                    return fail_with_rollback(format!("couldn't create a backup folder in {} ({error})", dir.display()), backups, fresh, rename);
+                }
+            };
+            if let Err(error) = rename(&dest, &backup.path().join("old")) {
+                return fail_with_rollback(format!("couldn't move the old copy aside ({error})"), backups, fresh, rename);
+            }
             backups.push((dest.clone(), backup));
         } else {
             fresh.push(dest.clone());
         }
-        if let Err(error) = std::fs::rename(&staged_path, &dest) {
-            let failed = CompanionInstall { installed: Vec::new(), backups, fresh };
+        if let Err(error) = rename(&staged_path, &dest) {
             drop(staging);
-            if let Err(why) = failed.rollback() {
-                return Err(format!("couldn't put {} in place ({error}); {why}", dest.display()));
-            }
-            return Err(format!("couldn't put {} in place ({error})", dest.display()));
+            return fail_with_rollback(format!("couldn't put {} in place ({error})", dest.display()), backups, fresh, rename);
         }
         installed.push(dest);
     }
-    Ok(CompanionInstall { installed, backups, fresh })
+    Ok(CompanionInstall { installed, backups, fresh, rename })
 }
 
 fn swap_into_place_via(staged: &Path, dest: &Path, rename: impl Fn(&Path, &Path) -> std::io::Result<()>) -> Result<(), String> {
@@ -3735,7 +3770,7 @@ pub mod macos {
         // The companions land before the app: if one is refused or its copy fails, the app
         // stays as it was; if the app then fails, the companions roll back, so a failed
         // update changes nothing and never leaves a new app with half its accessories.
-        let placed = super::install_pkg_companions(&payloads, home, &app_dir, &dir, previous, ditto_copy)?;
+        let placed = super::install_pkg_companions(&payloads, home, &app_dir, &dir, previous, ditto_copy, rename_fs)?;
         let dest = match copy_app(app, home, existing, destination, None, expect) {
             Ok(dest) => dest,
             Err(error) => {
@@ -5439,7 +5474,7 @@ mod tests {
         let dir = root.path().join("Applications");
         std::fs::create_dir(&dir).unwrap();
 
-        let placed = install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, None, portable_copy).unwrap();
+        let placed = install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, None, portable_copy, rename_fs).unwrap();
         let installed = placed.commit();
         assert_eq!(installed, vec![dir.join("Read me.txt"), dir.join("docs")]);
         assert_eq!(std::fs::read(dir.join("Read me.txt")).unwrap(), b"read me");
@@ -5448,14 +5483,15 @@ mod tests {
 
         // A fresh install never writes over anything already there.
         let before = std::fs::read(dir.join("Read me.txt")).unwrap();
-        let refused = install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, None, portable_copy).unwrap_err();
+        let refused = install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, None, portable_copy, rename_fs).unwrap_err();
         assert!(refused.contains("wasn't installed by ArtCraft Launcher"), "{refused}");
         assert_eq!(std::fs::read(dir.join("Read me.txt")).unwrap(), before);
 
         // An update replaces the companions the record names.
         let previous = record("1.0", PackageKind::MacPkg, dir.join("Foo.app"), installed.clone(), false);
-        let replaced =
-            install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, Some(&previous), portable_copy).unwrap().commit();
+        let replaced = install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, Some(&previous), portable_copy, rename_fs)
+            .unwrap()
+            .commit();
         assert_eq!(replaced, installed);
     }
 
@@ -5476,7 +5512,8 @@ mod tests {
         // Nothing recorded: the same-named file must be the person's, and the install stops
         // before touching anything.
         let previous = record("1.0", PackageKind::MacPkg, dir.join("Foo.app"), Vec::new(), false);
-        let refused = install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, Some(&previous), portable_copy).unwrap_err();
+        let refused =
+            install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, Some(&previous), portable_copy, rename_fs).unwrap_err();
         assert!(refused.contains("wasn't installed by ArtCraft Launcher"), "{refused}");
         assert_eq!(std::fs::read(dir.join("Read me.txt")).unwrap(), b"the person's own notes");
     }
@@ -5503,7 +5540,7 @@ mod tests {
             }
             portable_copy(src, staged)
         };
-        let failed = install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, None, failing).unwrap_err();
+        let failed = install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, None, failing, rename_fs).unwrap_err();
         assert!(failed.contains("the disk is full"), "{failed}");
         assert!(!dir.join("aaa.txt").exists(), "the first companion must not stay behind");
         assert!(!dir.join("zzz").exists());
@@ -5525,11 +5562,72 @@ mod tests {
         std::fs::write(dir.join("Read me.txt"), b"old read me").unwrap();
         let previous = record("1.0", PackageKind::MacPkg, dir.join("Foo.app"), vec![dir.join("Read me.txt")], false);
 
-        let placed = install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, Some(&previous), portable_copy).unwrap();
+        let placed =
+            install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, Some(&previous), portable_copy, rename_fs).unwrap();
         assert_eq!(std::fs::read(dir.join("Read me.txt")).unwrap(), b"new read me");
         placed.rollback().unwrap();
         assert_eq!(std::fs::read(dir.join("Read me.txt")).unwrap(), b"old read me");
         assert!(!dir.join("Fresh.txt").exists(), "a companion that did not exist before leaves with the rollback");
+    }
+
+    /// Codex #517 (GRAVE): a backup or move-aside failure restores the companions already
+    /// replaced instead of leaving them new while the old copies are deleted. The old code
+    /// returned with `?`, dropping every backup.
+    #[cfg(target_family = "unix")]
+    #[test]
+    fn a_move_aside_that_fails_restores_the_companions_already_replaced() {
+        fn rename_unless_second(from: &Path, to: &Path) -> Result<(), String> {
+            if from.file_name().is_some_and(|name| name == "second.txt") {
+                return Err("no room for the move".to_string());
+            }
+            rename_fs(from, to)
+        }
+        let root = tempfile::tempdir().unwrap();
+        let payload = root.path().join("Payload");
+        let app_dir = payload.join("Foo.app");
+        std::fs::create_dir_all(app_dir.join("Contents")).unwrap();
+        std::fs::write(payload.join("first.txt"), b"new first").unwrap();
+        std::fs::write(payload.join("second.txt"), b"new second").unwrap();
+        let dir = root.path().join("Applications");
+        std::fs::create_dir(&dir).unwrap();
+        std::fs::write(dir.join("first.txt"), b"old first").unwrap();
+        std::fs::write(dir.join("second.txt"), b"old second").unwrap();
+        let previous = record("1.0", PackageKind::MacPkg, dir.join("Foo.app"), vec![dir.join("first.txt"), dir.join("second.txt")], false);
+
+        let failed =
+            install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, Some(&previous), portable_copy, rename_unless_second)
+                .unwrap_err();
+        assert!(failed.contains("couldn't move the old copy aside"), "{failed}");
+        assert_eq!(std::fs::read(dir.join("first.txt")).unwrap(), b"old first", "the replaced companion comes back");
+        assert_eq!(std::fs::read(dir.join("second.txt")).unwrap(), b"old second", "the failed move touches nothing");
+        let mut leftovers: Vec<_> = std::fs::read_dir(&dir).unwrap().map(|entry| entry.unwrap().file_name()).collect();
+        leftovers.sort();
+        assert_eq!(leftovers, vec![std::ffi::OsString::from("first.txt"), std::ffi::OsString::from("second.txt")]);
+    }
+
+    /// Codex #517 (MEDIO): rolling back a replaced folder brings the old one back. Renaming
+    /// over the new folder still in place fails, so the new copy leaves first. The old code
+    /// renamed over it and failed, keeping the new companions with the old app.
+    #[cfg(target_family = "unix")]
+    #[test]
+    fn rolling_back_a_replaced_folder_brings_the_old_one_back() {
+        let root = tempfile::tempdir().unwrap();
+        let payload = root.path().join("Payload");
+        let app_dir = payload.join("Foo.app");
+        std::fs::create_dir_all(app_dir.join("Contents")).unwrap();
+        std::fs::create_dir(payload.join("docs")).unwrap();
+        std::fs::write(payload.join("docs").join("guide.txt"), b"new guide").unwrap();
+        let dir = root.path().join("Applications");
+        std::fs::create_dir(&dir).unwrap();
+        std::fs::create_dir(dir.join("docs")).unwrap();
+        std::fs::write(dir.join("docs").join("guide.txt"), b"old guide").unwrap();
+        let previous = record("1.0", PackageKind::MacPkg, dir.join("Foo.app"), vec![dir.join("docs")], false);
+
+        let placed =
+            install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, Some(&previous), portable_copy, rename_fs).unwrap();
+        assert_eq!(std::fs::read(dir.join("docs").join("guide.txt")).unwrap(), b"new guide");
+        placed.rollback().unwrap();
+        assert_eq!(std::fs::read(dir.join("docs").join("guide.txt")).unwrap(), b"old guide");
     }
 
     #[test]

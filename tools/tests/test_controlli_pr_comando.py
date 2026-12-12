@@ -90,7 +90,7 @@ class CommandTests(unittest.TestCase):
 
     def test_the_lock_is_not_inherited_by_the_script(self):
         # Il blocco è il descrittore 9: lo script lanciato non deve averlo, o un contenitore rimasto vivo lo terrebbe.
-        probe = "#!/usr/bin/env python3\nimport os\nprint('FD9', os.path.exists('/proc/self/fd/9'))\n"
+        probe = "#!/usr/bin/env python3\nimport os\ntry:\n os.fstat(9)\nexcept OSError:\n print('FD9 False')\nelse:\n print('FD9 True')\n"
         (self.seed / "tools" / "controlli_pr.py").write_text(probe, encoding="utf-8")
         self.git(self.seed, "commit", "-q", "-am", "sonda")
         self.assertIn("FD9 False", self.run_command().stdout)

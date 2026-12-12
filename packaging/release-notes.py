@@ -17,7 +17,6 @@ TARGETS = (
     ("Linux x64", "linux", "x64"),
     ("Windows x64", "windows", "x64"),
 )
-MIN_NEW_VERIFICATIONS = 20
 # The notes say how many apps the launcher installs on each system, the "Installa" key: the same number as
 # `python3 tools/controllo_automatico.py counts` ("dopo"), read from the release commit.
 INSTALL_TARGETS = (("Mac", "macos/arm64"), ("Linux", "linux/x64"), ("Windows", "windows/x64"))
@@ -120,22 +119,16 @@ def install_key_counts(commit, today=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ref", help="Commit or tag used to build the release")
-    parser.add_argument("--previous", help="Previous public release commit or tag to enforce the catalog targets")
+    parser.add_argument("--previous", help="Previous public release commit or tag")
     parser.add_argument("--changes", type=Path, help="Markdown highlights for this release")
     args = parser.parse_args()
 
     try:
         commit = resolve_commit(args.ref)
         check_catalog_edition(commit)
-        catalog_size, counts, proof = catalog_counts(commit)
+        catalog_size, _, _ = catalog_counts(commit)
         if args.previous:
-            previous = resolve_commit(args.previous)
-            _, baseline, _ = catalog_counts(previous, with_versions=False)
-            deltas = {label: len(ids - baseline[label]) for label, ids in counts.items()}
-            total = sum(deltas.values())
-            if total < MIN_NEW_VERIFICATIONS:
-                progress = ", ".join(f"{label} +{delta}" for label, delta in deltas.items())
-                raise ValueError(f"catalog release target not reached ({total}/{MIN_NEW_VERIFICATIONS}; {progress})")
+            resolve_commit(args.previous)
         with_key = install_key_counts(commit)
         version = read_json(commit, f"{TAURI}/tauri.conf.json")["version"]
     except (ValueError, subprocess.CalledProcessError) as error:

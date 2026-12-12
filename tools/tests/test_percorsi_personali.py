@@ -75,6 +75,46 @@ def deb(membri: dict, tar_nome="data.tar.gz", dati_tar=None) -> bytes:
 
 
 class TestPercorsiPersonali(unittest.TestCase):
+    def test_binari_url_non_sono_percorsi_windows(self):
+        for testo in ("https://ruffle.rs/", "https://docs.rs/rustls/latest/",
+                      "https://raw.githubusercontent.com/x/y/main/src/cli.rs", "file:///x/src/main.rs",
+                      "contributorshttps://vikunja.io/a/src/main.rs",
+                      "tauri://window-created/cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\tauri-2.12.5\\src\\window\\plugin.rs"):
+            with self.subTest(testo=testo):
+                self.assertEqual(cp.cerca_binario_testo(testo, []), [])
+
+    def test_binari_percorsi_relativi_non_sono_cartelle_di_persone(self):
+        for testo in ('"c": ["netbox/users/models/tokens.py:28"]',
+                      "\x00/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs\x00"):
+            with self.subTest(testo=testo):
+                self.assertEqual(cp.cerca_binario_testo(testo, []), [])
+
+    def test_binari_percorsi_assoluti_attaccati_restano_rilevati(self):
+        for testo in ("\x00\x01zz/Users/pampa/progetti/src/main.rs", '"/Users/pampa/progetti/x"',
+                      "xx/home/runner/work/a/src/lib.rs", "/opt/x/src/main.rs", "\x00/mnt/data/home/alice/file\x00",
+                      "\x00/usr/local/opt/build/src/main.rs\x00", "C://Users/alice/file\x00",
+                      "C://work/src/main.rs\x00", '\x00"zz/home/alice/file\x00', "zzC://work/src/main.rs\x00",
+                      '"zz/home/alice/file"', "httpS://work/src/main.rs\x00", "\x00/home/models/project/config.json\x00", "\x00/Users/models/x\x00", "\x00/cargo/registry/x/opt/build/src/main.rs\x00",
+                      "https://x.io/a C:\\w\\src\\main.rs"):
+            with self.subTest(testo=testo):
+                self.assertTrue(cp.cerca_binario_testo(testo, []))
+
+    def test_binari_il_nome_sul_certificato_apple_non_conta(self):
+        nomi = cp._modelli_nomi(["Mario Rossi", "Rossi"])
+        firma = "\x0c8Developer ID Application: Mario Rossi (AB12CD34EF)1\x13"
+        self.assertEqual(cp.cerca_binario_testo(firma, nomi), [])
+        self.assertTrue(cp.cerca_binario_testo(firma + "\x00autore Mario Rossi\x00", nomi))
+        self.assertTrue(cp.cerca_binario_testo("Developer ID Application: Mario Rossi", nomi))
+        self.assertTrue(cp.cerca_binario_testo("Developer ID Application: Acme, autore Mario Rossi (AB12CD34EF)", nomi))
+        self.assertTrue(cp.cerca_binario_testo("Developer ID Application: Acme Mario Rossi (AB12CD34EF)", nomi))
+
+    def test_binari_percorsi_windows_restano_rilevati(self):
+        for testo in (r"C:\sq\cargo\registry\src\a.rs", "c:/x/src/main.rs",
+                      r"C:\Users\Mario\x", "(D:/a/b.rs", "zzC:/x/src/main.rs",
+                      "file:///C:/Users/Mario/x"):
+            with self.subTest(testo=testo):
+                self.assertTrue(cp.cerca_binario_testo(testo, []))
+
     def test_il_repo_non_ha_percorsi_locali_ne_nomi_di_persona(self):
         # Con SHIFT_NOMI_PERSONE nell'ambiente di chi lancia il test, cerca anche quei nomi.
         elenco = cp.file_del_repo(cp.ROOT)

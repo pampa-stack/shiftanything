@@ -78,6 +78,10 @@ WINDOWS_BIN = re.compile(rf"[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME_BIN})[\\/]"
 RADICI_MACCHINA = r"(?:[A-Za-z]:[\\/]|/(?:Users|home|root|opt|var|mnt|tmp|private|Volumes|builds?|srv)/)"
 PERCORSO_BUILD = re.compile(RADICI_MACCHINA + r"[^\x00\r\n\"<>|*?]{0,300}?(?:[\\/]\.?cargo[\\/](?:registry|git)[\\/]|[\\/]\.?rustup[\\/]toolchains[\\/]|\.rs\b)", re.I)
 
+# Il nome sul certificato Apple con cui si firma l'app (`Developer ID Application: <nome> (<team>)`) sta per forza nella firma del
+# programma e del .dmg, e Gatekeeper lo mostra a chi apre l'app: è pubblico per come funziona la firma, non un dato lasciato per errore.
+CERTIFICATO_APPLE = re.compile(r"Developer ID (?:Application|Installer): (?P<nome>[^\x00-\x1f(),]{1,128}) \([A-Z0-9]{10}\)")
+
 SUFFISSI_TESTO = {".json", ".html", ".htm", ".js", ".mjs", ".css", ".txt", ".md", ".svg", ".signed", ".toml", ".yml", ".yaml", ".xml",
                   ".map", ".webmanifest", ".csv"}
 CONTENITORI_TAR = (".tar.gz", ".tgz", ".tar.xz", ".tar.bz2", ".tar")
@@ -163,21 +167,70 @@ def _letture_testo(percorso: Path) -> list[str]:
             dati.decode("utf-16-be", errors="replace")]
 
 
+# `netbox/users/models/tokens.py` (una fonte citata in una scheda): dopo /users/ minuscolo c'è una cartella di codice, non una persona.
+# Le home vere (`/Users/` di macOS, `/home/`, `/mnt/c/users/`) restano trovate con qualunque nome.
+CARTELLE_DI_CODICE = {"models", "api", "views", "serializers", "migrations", "templates", "forms", "management", "fixtures",
+                      "graphql", "signals", "filters", "tables", "urls", "tests", "admin_views"}
+
+
+SCHEMI_INDIRIZZO = {"http", "https", "ftp", "ftps", "sftp", "file", "ws", "wss", "git", "ssh", "svn", "s3", "gs", "data", "blob",
+                    "tauri", "asset", "ipc"}  # gli indirizzi interni di Tauri (`tauri://window-created`)
+
+
+def _schema_di_un_indirizzo(testo: str, inizio: int) -> bool:
+    """`https://ruffle.rs/`: la «lettera di unità» `s:` è la fine di uno schema di indirizzo noto seguito da `//`, non un disco.
+    `zzC://work/src/main.rs` (schema sconosciuto) e `C:\\x` restano trovati."""
+    if testo[inizio + 1:inizio + 4] != "://":
+        return False
+    i = inizio
+    while i > 0 and testo[i - 1].isascii() and testo[i - 1].isalpha():
+        i -= 1
+    # Nei binari lo schema è spesso attaccato alla stringa prima (`contributorshttps://vikunja.io/`): conta come finisce la parola.
+    parola = testo[i:inizio + 1]
+    return any(parola.endswith(schema) for schema in SCHEMI_INDIRIZZO)
+
+
+RIMAPPATO = re.compile(r"/cargo/registry/src/index\.crates\.io-[0-9a-f]{16}/[A-Za-z0-9_.+-]+-\d+\.\d+\.\d+[A-Za-z0-9_.+-]*/"
+                       r"|/cargo/git/checkouts/[A-Za-z0-9_.-]+/[0-9a-f]{7,40}/|/rustc/[0-9a-f]{40}/")
+
+
+def _percorso_gia_rimappato(testo: str, inizio: int) -> bool:
+    """La radice trovata sta dentro un percorso che comincia con la forma esatta di un percorso rimappato
+    (`/cargo/registry/src/index.crates.io-<16 hex>/serde-1.0.229/src/private/de.rs`): è un file del crate, non la macchina di chi ha compilato."""
+    i = inizio
+    while i > 0 and (testo[i - 1].isalnum() or testo[i - 1] in "._+~-/"):
+        i -= 1
+    m = RIMAPPATO.match(testo, i)
+    return m is not None and m.end() <= inizio + 1
+
+
 def cerca_binario_testo(testo: str, modelli_nomi) -> list[tuple[int, str]]:
     """(posizione, tipo) in un pezzo di un binario già decodificato."""
     trovati = []
     for m in UNIX_BIN.finditer(testo):
-        if not e_finto(m.group("nome")):
+        if not e_finto(m.group("nome")) and not (m.group(0).startswith("/users/") and m.group("nome") in CARTELLE_DI_CODICE):
             trovati.append((m.start(), "percorso /Users o /home con un nome di persona"))
     for m in WINDOWS_BIN.finditer(testo):
         if not e_finto(m.group("nome")):
             trovati.append((m.start(), "percorso C:\\Users\\<nome>"))
-    for m in PERCORSO_BUILD.finditer(testo):
+    # Dopo un ritrovamento scartato si riparte dal carattere seguente, così un percorso vero dentro lo stesso tratto non si perde.
+    pos = 0
+    while (m := PERCORSO_BUILD.search(testo, pos)) is not None:
+        pos = m.start() + 1
+        if m.group(0)[0] == "/" and _percorso_gia_rimappato(testo, m.start()):
+            continue
+        if _schema_di_un_indirizzo(testo, m.start()):
+            continue
         trovati.append((m.start(), "percorso di build (cargo, rustup o sorgente) sulla macchina di chi ha compilato"))
+        pos = m.end()
+    # Vale solo se il soggetto intero è uno dei nomi dell'elenco (chi firma): `Acme, autore Mario Rossi` resta trovato.
+    certificati = [m.span("nome") for m in CERTIFICATO_APPLE.finditer(testo)
+                   if any(modello.fullmatch(m.group("nome")) for modello in modelli_nomi)]
     for modello in modelli_nomi:
-        m = modello.search(testo)
-        if m:
-            trovati.append((m.start(), f"nome di persona dall'elenco {VARIABILE_NOMI}"))
+        for m in modello.finditer(testo):
+            if not any(a <= m.start() and m.end() <= b for a, b in certificati):
+                trovati.append((m.start(), f"nome di persona dall'elenco {VARIABILE_NOMI}"))
+                break
     return trovati
 
 

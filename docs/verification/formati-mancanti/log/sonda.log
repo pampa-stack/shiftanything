@@ -1,0 +1,4 @@
+VM_A_OK DESKTOP-36VK9R3
+W7COMMON_SHA=c1f4824fd9e652e01bc7801f614a348ea32e90c74e0d0ceaeb82b9d5e1da9611
+W7DIR=ambiguous.zip,generic4.exe,generic4.exe.built-from,generic5.exe,generic5.exe.built-from,generic6.exe,generic6.exe.built-from,generic7.exe,generic7.exe.built-from,hostile-build.cmd,hostile-build.log,hostile-plain.exe,hostile-plain.pdb,hostile-setup.exe,hostile_setup.rs,w7common.ps1
+W7STD=True

@@ -56,14 +56,19 @@ main() {
   # Lucchetto con un link simbolico: `ln -s` è atomico e il testo del link (pid|ora di partenza di quel processo) nasce insieme al lucchetto, quindi
   # nessun altro giro lo vede mai senza pid (con mkdir + file dentro, sì). L'ora di partenza distingue il vero proprietario da un altro processo che,
   # dopo un riavvio, ha preso lo stesso pid. Niente flock: su macOS non c'è.
-  local lucchetto mio tenuto pid quando
+  local lucchetto mio tenuto pid quando attuale
   lucchetto="$(git -C "$copia" rev-parse --absolute-git-dir)/giro-automatico.lock"
   mio="$$|$(identita "$$")"
+  if [ "${mio#*|}" = "" ]; then
+    echo "Impossibile leggere l’identità del giro" >&2
+    exit 3
+  fi
   if ! ln -s "$mio" "$lucchetto" 2>/dev/null; then
     tenuto="$(readlink "$lucchetto" 2>/dev/null || true)"
     pid="${tenuto%%|*}"
     quando="${tenuto#*|}"
-    if [ -n "$tenuto" ] && [ -n "$pid" ] && [ -n "$quando" ] && [ "$(identita "$pid")" = "$quando" ]; then
+    attuale="$(identita "$pid")"
+    if [ -n "$tenuto" ] && [ -n "$pid" ] && [ -n "$quando" ] && { [ "$attuale" = "$quando" ] || { [ -z "$attuale" ] && kill -0 "$pid" 2>/dev/null; }; }; then
       echo "Un altro giro è già in corso su $copia (pid $pid)" >&2
       exit 3
     fi
@@ -75,10 +80,10 @@ main() {
     echo "Un altro giro è già in corso su $copia" >&2
     exit 3
   fi
-  # shellcheck disable=SC2064  # il percorso va fissato ora: alla chiusura la variabile locale non esiste più
-  trap "rm -f '$lucchetto'" EXIT
+  lock_exit_path=$lucchetto lock_exit_owner=$mio
+  trap 'if [ "$(readlink "$lock_exit_path" 2>/dev/null || true)" = "$lock_exit_owner" ]; then rm -f "$lock_exit_path"; fi' EXIT
   trap 'exit 143' TERM INT HUP
-  if [ -n "$(git -C "$copia" status --porcelain)" ]; then
+  if [ -n "$(git -C "$copia" status --porcelain --untracked-files=no)" ]; then
     echo "La copia dedicata $copia ha modifiche: ripulirla prima del giro" >&2
     exit 5
   fi

@@ -277,6 +277,33 @@ pub fn payload_companions(payload: &Path, app_dir: &Path) -> Result<Vec<PathBuf>
     Ok(companions)
 }
 
+/// The companions from every payload: the app's own payload contributes everything but the app,
+/// the other payloads contribute all their top-level entries (they hold no app: `single_app`
+/// found exactly one). Two payloads delivering the same name are refused, never merged: the
+/// install cannot tell which copy belongs in `/Applications`.
+pub fn payload_companions_all(payloads: &[PathBuf], home: &Path, app_dir: &Path) -> Result<Vec<PathBuf>, String> {
+    let unreadable = |e: std::io::Error| format!("The package content cannot be read ({e}).");
+    let mut companions = Vec::new();
+    for payload in payloads {
+        for entry in std::fs::read_dir(payload).map_err(unreadable)? {
+            let path = entry.map_err(unreadable)?.path();
+            if payload == home && path == *app_dir {
+                continue;
+            }
+            companions.push(path);
+        }
+    }
+    companions.sort();
+    let mut names = std::collections::BTreeSet::new();
+    for companion in &companions {
+        let name = companion.file_name().ok_or("unusual characters in a package path")?;
+        if !names.insert(name.to_os_string()) {
+            return Err(format!("The package delivers {} twice, so it wasn't installed.", companion.display()));
+        }
+    }
+    Ok(companions)
+}
+
 fn collect(home: &Path, dir: &Path, apps: &mut Vec<PathBuf>) -> Result<(), String> {
     let entries = std::fs::read_dir(dir).map_err(|e| format!("The package content cannot be read ({e})."))?;
     for entry in entries {
@@ -344,7 +371,11 @@ mod tests {
     /// (`<pkg-info install-location="…">`, absent when the location is missing), `Scripts` only
     /// when it runs scripts, and the `Payload`.
     fn component(expanded: &Path, location: Option<&str>, scripts: &[&str], files: &[&str]) -> PathBuf {
-        let dir = expanded.join("org.own.pkg.pkg");
+        component_named(expanded, "org.own.pkg", location, scripts, files)
+    }
+
+    fn component_named(expanded: &Path, id: &str, location: Option<&str>, scripts: &[&str], files: &[&str]) -> PathBuf {
+        let dir = expanded.join(format!("{id}.pkg"));
         std::fs::create_dir(&dir).unwrap();
         if !scripts.is_empty() {
             let scripts_dir = dir.join("Scripts");
@@ -470,6 +501,39 @@ mod tests {
         let (_, folder) = checked(&expanded);
         let app_dir = single_app(std::slice::from_ref(&folder)).unwrap();
         assert_eq!(payload_companions(&folder, &app_dir).unwrap(), vec![folder.join("Read me.txt"), folder.join("docs")]);
+    }
+
+    /// Codex #517 (MEDIO): a second component's entries install too. Only the app's own
+    /// payload was listed, so a needed entry from another component was silently omitted
+    /// while the install still succeeded.
+    #[test]
+    fn companions_come_from_every_payload() {
+        let (_root, expanded) = scratch();
+        let home = component_named(&expanded, "org.own.app", Some("/Applications"), &[], &["Foo.app", "Read me.txt"]);
+        component_named(&expanded, "org.own.helpers", Some("/Applications"), &[], &["Helpers"]);
+        let components = read_components(&expanded).unwrap();
+        assert_eq!(components.len(), 2);
+        let payloads: Vec<PathBuf> = components.iter().map(|component| component.payload.clone()).collect();
+        let app_dir = single_app(&payloads).unwrap();
+        assert_eq!(app_dir, home.join("Foo.app"));
+        let companions = payload_companions_all(&payloads, &home, &app_dir).unwrap();
+        assert!(companions.contains(&home.join("Read me.txt")), "{companions:?}");
+        assert_eq!(companions.len(), 2, "{companions:?}");
+        assert!(companions.iter().any(|path| path.file_name().unwrap() == "Helpers"), "{companions:?}");
+    }
+
+    /// Two payloads delivering the same name are refused, never merged: the install
+    /// cannot tell which copy belongs in `/Applications`.
+    #[test]
+    fn two_payloads_delivering_the_same_name_are_refused() {
+        let (_root, expanded) = scratch();
+        let home = component_named(&expanded, "org.own.app", Some("/Applications"), &[], &["Foo.app", "docs"]);
+        component_named(&expanded, "org.own.helpers", Some("/Applications"), &[], &["docs"]);
+        let components = read_components(&expanded).unwrap();
+        let payloads: Vec<PathBuf> = components.iter().map(|component| component.payload.clone()).collect();
+        let app_dir = single_app(&payloads).unwrap();
+        let refused = payload_companions_all(&payloads, &home, &app_dir).unwrap_err();
+        assert!(refused.contains("twice"), "{refused}");
     }
 
     #[test]

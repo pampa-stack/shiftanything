@@ -7727,25 +7727,6 @@
         }
       }
     },
-    "IBM/AssetOpsBench": {
-      "kind": "repo",
-      "category": "ai-hack",
-      "level": "base",
-      "text": {
-        "beginner": {
-          "en": "A benchmark for industrial asset-ops AI agents.",
-          "it": "Benchmark per agenti AI della manutenzione industriale 4.0."
-        },
-        "expert": {
-          "en": "IBM's AssetOpsBench unifies the benchmark and framework for industrial asset-ops AI agents, with 5 specialist agents. It scores agents on industrial scenarios with IoT and predictive upkeep.",
-          "it": "AssetOpsBench di IBM unifica benchmark e framework per agenti AI delle operazioni industriali, con 5 agenti specialisti. Valuta agenti su scenari industriali con IoT e manutenzione predittiva."
-        },
-        "intermediate": {
-          "en": "Evaluate agents over 460+ scenarios: predictive maintenance, IoT and time series over MCP.",
-          "it": "Valuta agenti su oltre 460 scenari: manutenzione predittiva, IoT e serie temporali via MCP."
-        }
-      }
-    },
     "SonicloudTech/mouse-mcp": {
       "kind": "mcp",
       "category": "ai-hack",
@@ -8959,6 +8940,25 @@
         "expert": {
           "it": "Sistema di memoria per agenti che impara dall'esperienza, con interfaccia MCP. La qualità della memoria dipende da quante sessioni ha già visto.",
           "en": "An agent-memory system that learns from experience, with an MCP interface. Memory quality follows how many sessions it has already seen."
+        }
+      }
+    },
+    "ibm-opensource/AssetOpsBench": {
+      "kind": "repo",
+      "category": "ai-hack",
+      "level": "base",
+      "text": {
+        "beginner": {
+          "en": "A benchmark for industrial asset-ops AI agents.",
+          "it": "Benchmark per agenti AI della manutenzione industriale 4.0."
+        },
+        "expert": {
+          "en": "IBM's AssetOpsBench unifies the benchmark and framework for industrial asset-ops AI agents, with 5 specialist agents. It scores agents on industrial scenarios with IoT and predictive upkeep.",
+          "it": "AssetOpsBench di IBM unifica benchmark e framework per agenti AI delle operazioni industriali, con 5 agenti specialisti. Valuta agenti su scenari industriali con IoT e manutenzione predittiva."
+        },
+        "intermediate": {
+          "en": "Evaluate agents over 460+ scenarios: predictive maintenance, IoT and time series over MCP.",
+          "it": "Valuta agenti su oltre 460 scenari: manutenzione predittiva, IoT e serie temporali via MCP."
         }
       }
     }

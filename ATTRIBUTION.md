@@ -222,6 +222,11 @@ The Doop Linux screenshots in `docs/verification/cicli-linux-a-7dic/doop/` were 
 
 The KoboldCpp Linux screenshots in `docs/verification/cicli-linux-a-7dic/koboldcpp/` were captured from application windows in an Ubuntu guest on 2026-12-07 and read before commit; they document the package cycle. KoboldCpp's interface and marks belong to its authors. The captured releases are 1.125.1 and 1.126.2, from [the official repository](https://github.com/LostRuins/koboldcpp); the project declares AGPL-3.0. The report records each release and package hash.
 
+`assets/ai-icons/ai-ibm-opensource--assetopsbench.png` and its frontend copy
+are original initials generated on 2026-12-12 with the letter forms in
+`tools/ai_icone.py` by ShiftAnything contributors, MIT OR Apache-2.0.
+`assets/ai-icons/SOURCES.json` records their provenance and content hash.
+
 The bounded file-comparison fixtures in `crates/native/src/install/archive_tree.rs`
 (`regular_file_comparison_checks_past_the_first_block_and_keeps_conflicts` and
 `stream_comparison_handles_short_reads_interruptions_and_io_errors`) are original

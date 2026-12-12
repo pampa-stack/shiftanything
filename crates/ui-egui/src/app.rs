@@ -1862,9 +1862,11 @@ mod tests {
         h.get_by_label("SH*FTER");
         h.get_by_label("Settings");
         assert!(
-            h.get_by_label("Image editing").rect().min.y >= h.get_by_label("PhotoCraft").rect().max.y,
+            h.get_by_label_contains("Image editing").rect().min.y >= h.get_by_label("PhotoCraft").rect().max.y,
             "card description must be below its title"
         );
+        h.get_by_label_contains("Install uses v0.23.1");
+        h.check_accessibility();
         assert!(h.query_all_by_label("PromptiCraft").next().is_none());
         assert!(h.query_all_by_label("EyeCraft").next().is_none());
         assert!(h.query_all_by_label("OneshotAnything").next().is_none());

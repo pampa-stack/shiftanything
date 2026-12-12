@@ -1247,11 +1247,25 @@ pub(crate) const WINDOWS_MSI_RECEIPTS: &[(&str, &[(&str, &str)])] = &[
             ("v0.22.0", "lightcraft-0.22.0-windows-x64.msi"),
         ],
     ),
-    ("photocraft", &[("v0.23.0", "photocraft-0.23.0-windows-x64.msi"), ("v0.23.1", "photocraft-0.23.1-windows-x64.msi")]),
+    (
+        "photocraft",
+        &[
+            ("v0.23.0", "photocraft-0.23.0-windows-x64.msi"),
+            ("v0.23.1", "photocraft-0.23.1-windows-x64.msi"),
+            ("v0.24.6", "photocraft-0.24.6-windows-x64.msi"),
+        ],
+    ),
     ("soundcraft", &[("v0.20.0", "soundcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "soundcraft-0.20.1-windows-x64.msi")]),
     ("texturecraft", &[("v0.6.0", "texturecraft-0.6.0-windows-x64.msi"), ("v0.6.1", "texturecraft-0.6.1-windows-x64.msi")]),
     ("wordcraft", &[("v0.18.0", "wordcraft-0.18.0-windows-x64.msi"), ("v0.19.1", "wordcraft-0.19.1-windows-x64.msi")]),
-    ("mailcraft", &[("v0.15.0", "mailcraft-0.15.0-windows-x64.msi"), ("v0.16.0", "mailcraft-0.16.0-windows-x64.msi")]),
+    (
+        "mailcraft",
+        &[
+            ("v0.15.0", "mailcraft-0.15.0-windows-x64.msi"),
+            ("v0.16.0", "mailcraft-0.16.0-windows-x64.msi"),
+            ("v0.17.1", "mailcraft-0.17.1-windows-x64.msi"),
+        ],
+    ),
     ("normcap", &[("v0.5.9", "NormCap-0.5.9-x86_64-Windows.msi"), ("v0.6.0", "NormCap-0.6.0-x86_64-Windows.msi")]),
     (
         "duplicati",
@@ -1280,7 +1294,14 @@ pub(crate) const WINDOWS_MSI_RECEIPTS: &[(&str, &[(&str, &str)])] = &[
     ),
     ("pdfcraft", &[("v0.21.1", "pdfcraft-0.21.1-windows-x64.msi"), ("v0.22.0", "pdfcraft-0.22.0-windows-x64.msi")]),
     ("vectorcraft", &[("v0.24.0", "vectorcraft-0.24.0-windows-x64.msi"), ("v0.24.1", "vectorcraft-0.24.1-windows-x64.msi")]),
-    ("solidcraft", &[("v0.51.1", "solidcraft-0.51.1-windows-x64.msi"), ("v0.51.2", "solidcraft-0.51.2-windows-x64.msi")]),
+    (
+        "solidcraft",
+        &[
+            ("v0.51.1", "solidcraft-0.51.1-windows-x64.msi"),
+            ("v0.51.2", "solidcraft-0.51.2-windows-x64.msi"),
+            ("v0.62.0", "solidcraft-0.62.0-windows-x64.msi"),
+        ],
+    ),
     ("handy", &[("v0.10.1", "Handy_0.10.1_x64_en-US.msi"), ("v0.10.2", "Handy_0.10.2_x64_en-US.msi")]),
     ("naps2", &[("v8.6.0", "naps2-8.6.0-win-x64.msi"), ("v8.6.1", "naps2-8.6.1-win-x64.msi")]),
     ("onionshare", &[("v2.7.2", "OnionShare-win64-2.7.2.msi"), ("v2.7.3", "OnionShare-win64-2.7.3.msi")]),
@@ -1314,10 +1335,10 @@ pub(crate) const WINDOWS_MSI_RECEIPTS: &[(&str, &[(&str, &str)])] = &[
     ("blinko", &[("1.8.8", "Blinko_1.8.8_x64_en-US.msi"), ("1.8.9", "Blinko_1.8.9_x64_en-US.msi")]),
     ("lap", &[("v0.4.0", "Lap_0.4.0_x64_en-US.msi"), ("v0.4.1", "Lap_0.4.1_x64_en-US.msi")]),
     ("lrcget", &[("2.2.1", "LRCGET_2.2.1_x64_en-US.msi"), ("2.2.2", "LRCGET_2.2.2_x64_en-US.msi")]),
-    ("solomd", &[("v5.4.5", "SoloMD_5.4.5_x64_en-US.msi"), ("v5.4.6", "SoloMD_5.4.6_x64_en-US.msi")]),
+    ("solomd", &[("v5.4.5", "SoloMD_5.4.5_x64_en-US.msi"), ("v5.4.6", "SoloMD_5.4.6_x64_en-US.msi"), ("v5.5.6", "SoloMD_5.5.6_x64_en-US.msi")]),
     ("opendeck", &[("v2.14.2", "OpenDeck_2.14.2_x64_en-US.msi"), ("v2.14.3", "OpenDeck_2.14.3_x64_en-US.msi")]),
     ("beekeeper-studio", &[("v6.3.2", "Beekeeper-Studio-6.3.2.msi"), ("v6.3.3", "Beekeeper-Studio-6.3.3.msi")]),
-    ("clypra", &[("v1.7.3", "Clypra_1.7.3_x64_en-US.msi"), ("v1.7.4", "Clypra_1.7.4_x64_en-US.msi")]),
+    ("clypra", &[("v1.7.3", "Clypra_1.7.3_x64_en-US.msi"), ("v1.7.4", "Clypra_1.7.4_x64_en-US.msi"), ("v1.9.3", "Clypra_1.9.3_x64_en-US.msi")]),
     ("wasabi-wallet", &[("v2.8.4", "Wasabi-2.8.4.msi"), ("v2.8.5", "Wasabi-2.8.5.msi")]),
     ("dashbeam", &[("v0.7.1", "DashBeam_0.7.1_x64_en-US.msi"), ("v0.7.2", "DashBeam_0.7.2_x64_en-US.msi")]),
     ("capptivo", &[("v1.0.3", "Capptivo_1.0.3_x64_en-US.msi"), ("v1.0.4", "Capptivo_1.0.4_x64_en-US.msi")]),
@@ -1325,16 +1346,22 @@ pub(crate) const WINDOWS_MSI_RECEIPTS: &[(&str, &[(&str, &str)])] = &[
     ("linux-command-library", &[("v4.9.1", "LinuxCommandLibrary-4.9.1-windows.msi"), ("v4.9.2", "LinuxCommandLibrary-4.9.2-windows.msi")]),
     ("mouzi", &[("v0.2.0", "Mouzi_0.2.0_x64_en-US.msi"), ("v0.2.1", "Mouzi_0.2.1_x64_en-US.msi")]),
     ("hula", &[("v3.0.8", "HuLa_3.0.8_x64_zh-CN.msi"), ("v3.0.9", "HuLa_3.0.9_x64_zh-CN.msi")]),
-    ("markeron", &[("v2.35.4", "MarkerOn_2.35.4_x64_zh-CN.msi"), ("v2.35.5", "MarkerOn_2.35.5_x64_zh-CN.msi")]),
+    (
+        "markeron",
+        &[("v2.35.4", "MarkerOn_2.35.4_x64_zh-CN.msi"), ("v2.35.5", "MarkerOn_2.35.5_x64_zh-CN.msi"), ("v2.49.0", "MarkerOn_2.49.0_x64_zh-CN.msi")],
+    ),
     ("mimi", &[("v1.7.10", "mimi_1.7.10_x64_en-US.msi"), ("v1.7.11", "mimi_1.7.11_x64_en-US.msi")]),
     ("readany", &[("v1.3.6", "ReadAny_1.3.6_x64_en-US.msi"), ("v1.3.7", "ReadAny_1.3.7_x64_en-US.msi")]),
     ("open-dronelog", &[("3.3.3", "Open.DroneLog_3.3.3_x64_en-US.msi"), ("3.4.0", "Open.DroneLog_3.4.0_x64_en-US.msi")]),
-    ("koharu", &[("0.102.1", "koharu_0.102.1_x64_en-US.msi"), ("0.102.2", "koharu_0.102.2_x64_en-US.msi")]),
+    (
+        "koharu",
+        &[("0.102.1", "koharu_0.102.1_x64_en-US.msi"), ("0.102.2", "koharu_0.102.2_x64_en-US.msi"), ("0.119.1", "Koharu_0.119.1_x64_en-US.msi")],
+    ),
     ("ueli", &[("v9.29.0", "Ueli-9.29.0.msi"), ("v9.29.1", "Ueli-9.29.1.msi")]),
     ("kensaku", &[("v1.0.19", "kensaku_1.0.19_x64_en-US.msi"), ("v1.0.20", "kensaku_1.0.20_x64_en-US.msi")]),
     ("gmpublisher", &[("2.12.2", "gmpublisher_2.12.2_x64_en-US.msi"), ("3.0.0", "gmpublisher_3.0.0_x64_en-US.msi")]),
     ("frpc-desktop", &[("v2.0.2", "Frpc-Desktop_2.0.2_x64_en-US.msi"), ("v2.0.3", "Frpc-Desktop_2.0.3_x64_en-US.msi")]),
-    ("anki", &[("26.09.3", "anki-26.09.3-win-x64.msi")]),
+    ("anki", &[("26.09.3", "anki-26.09.3-win-x64.msi"), ("26.11", "anki-26.11-win-x64.msi")]),
     ("atomic-chat", &[("v2.4.7", "Atomic.Chat_2.4.7_x64_en-US.msi")]),
     ("audacity", &[("Audacity-4.0.1", "audacity-win-4.0.1-x86_64.msi"), ("Audacity-4.0.2", "audacity-win-4.0.2-x86_64.msi")]),
     ("drawpile", &[("2.3.0", "Drawpile-2.3.0-x86_64.msi")]),
@@ -1347,12 +1374,26 @@ pub(crate) const WINDOWS_MSI_RECEIPTS: &[(&str, &[(&str, &str)])] = &[
     ("pdfarranger", &[("1.13.0", "pdfarranger-1.13.0-windows-installer.msi")]),
     ("pdfsam-basic", &[("v6.0.10", "pdfsam-basic-6.0.10-windows-x64.msi")]),
     ("qalculate", &[("v5.11.0", "qalculate-5.11.0-x64.msi"), ("v5.12.0", "qalculate-5.12.0-x64.msi")]),
-    ("qownnotes", &[("v26.11.15", "QOwnNotes.msi")]),
+    ("qownnotes", &[("v26.11.15", "QOwnNotes.msi"), ("v26.12.9", "QOwnNotes.msi")]),
     ("screentogif", &[("2.43.1", "ScreenToGif.2.43.1.Setup.x64.msi")]),
-    ("nightingale", &[("v1.4.0", "Nightingale_1.4.0_x64_en-US.msi"), ("v1.4.1", "Nightingale_1.4.1_x64_en-US.msi")]),
-    ("markflowy", &[("v1.4.0", "MarkFlowy_v1.4.0_x64.msi"), ("v1.4.1", "MarkFlowy_v1.4.1_x64.msi")]),
-    ("dbx", &[("v0.6.75", "DBX_0.6.75_x64_en-US.msi"), ("v0.6.76", "DBX_0.6.76_x64_en-US.msi")]),
-    ("geolibre", &[("v3.10.1", "GeoLibre.Desktop_3.10.1_x64_en-US.msi"), ("v3.11.0", "GeoLibre.Desktop_3.11.0_x64_en-US.msi")]),
+    (
+        "nightingale",
+        &[
+            ("v1.4.0", "Nightingale_1.4.0_x64_en-US.msi"),
+            ("v1.4.1", "Nightingale_1.4.1_x64_en-US.msi"),
+            ("v1.5.0", "Nightingale_1.5.0_x64_en-US.msi"),
+        ],
+    ),
+    ("markflowy", &[("v1.4.0", "MarkFlowy_v1.4.0_x64.msi"), ("v1.4.1", "MarkFlowy_v1.4.1_x64.msi"), ("v1.4.2", "MarkFlowy_v1.4.2_x64.msi")]),
+    ("dbx", &[("v0.6.75", "DBX_0.6.75_x64_en-US.msi"), ("v0.6.76", "DBX_0.6.76_x64_en-US.msi"), ("v0.6.79", "DBX_0.6.79_x64_en-US.msi")]),
+    (
+        "geolibre",
+        &[
+            ("v3.10.1", "GeoLibre.Desktop_3.10.1_x64_en-US.msi"),
+            ("v3.11.0", "GeoLibre.Desktop_3.11.0_x64_en-US.msi"),
+            ("v3.13.0", "GeoLibre.Desktop_3.13.0_x64_en-US.msi"),
+        ],
+    ),
     ("wealthfolio", &[("v3.13.0", "Wealthfolio_3.13.0_x64_en-US.msi"), ("v3.13.1", "Wealthfolio_3.13.1_x64_en-US.msi")]),
     ("owncloud-client", &[("v7.1.1", "ownCloud-7.1.1.19543.x64.msi"), ("v7.2.0", "ownCloud-7.2.0.20063.x64.msi")]),
 ];
@@ -3285,7 +3326,7 @@ mod tests {
             release.assets[0].sha256 = None;
             assert!(!selected(&release, mac));
         }
-        assert!(!selected(&firefox_mac_release("162.0").unwrap(), mac));
+        assert!(!selected(&firefox_mac_release("163.0").unwrap(), mac));
     }
 
     #[test]

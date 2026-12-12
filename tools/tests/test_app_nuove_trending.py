@@ -61,10 +61,10 @@ def mondo(repo, stelle, *, release=True, licenza="MIT", file=None):
 
 class TestAppNuove(unittest.TestCase):
     def test_trending_liste_e_pagine_si_leggono(self):
-        self.assertEqual(nuove.da_trending(riga_trending("o/app", "12,345", "Un <b>editor</b>")), [("o/app", 12345, "Un editor")])
+        self.assertEqual(nuove.da_trending(riga_trending("o/app", "12,345", "Un <b>editor</b>")), [("o/app", 12345)])
         testo = "[a](https://github.com/o/uno) https://github.com/O/Uno.git [b](https://github.com/topics/ai) https://github.com/p/due."
         self.assertEqual(nuove.da_lista(testo), ["o/uno", "p/due"])
-        self.assertEqual(nuove.pagina_repo(pagina_repo(1500, "GPL-3.0", True, "Foto")), {"stars": 1500, "archived": True, "license": "GPL-3.0", "description": "Foto"})
+        self.assertEqual(nuove.pagina_repo(pagina_repo(1500, "GPL-3.0", True, "Foto")), {"stars": 1500, "archived": True, "license": "GPL-3.0"})
         release = nuove.release_da_pagine("o/app", '<relative-time datetime="2026-11-20T10:00:00Z">', "https://github.com/o/app/releases/tag/v1.0",
                                           pagina_file("o/app", "v1.0", ("app%201.dmg", SHA, "1.5"), ("note.txt", None, "300 KB")))
         self.assertEqual((release["tag_name"], release["published_at"], [a["name"] for a in release["assets"]]), ("v1.0", "2026-11-20T10:00:00Z", ["app 1.dmg", "note.txt"]))
@@ -92,6 +92,10 @@ class TestAppNuove(unittest.TestCase):
             self.assertEqual(scheda["proposta"]["sistemi"]["windows/x64"]["sha256"], SHA)
             self.assertEqual((scheda["license"], scheda["stars"], scheda["fonte"]), ("MIT", 5000, "trending"))
             self.assertIn("description.it", scheda["da_completare"])
+            self.assertIn("description.en", scheda["da_completare"])
+            self.assertNotIn("description", scheda)
+            self.assertNotIn("Un programma", json.dumps({"giorno": OGGI.isoformat(), "schede": proposte}))
+            self.assertNotIn("Va", json.dumps({"giorno": OGGI.isoformat(), "schede": proposte}))
             self.assertEqual(rapporto["gia_in_catalogo"], 1)
             motivi = " ".join(rapporto["scartati_perche"])
             for atteso in ("stelle non oltre 1000", "nessuna licenza", "nessuna release", "nessun hash pubblicato"):

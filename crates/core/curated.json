@@ -63757,7 +63757,7 @@
       "en": "Send readable HTTP requests from the terminal and format responses.",
       "it": "Invia richieste HTTP leggibili dal terminale e formatta le risposte."
     },
-    "id": "cli",
+    "id": "httpie-cli",
     "level": "avanz",
     "license": "BSD-3-Clause",
     "license_url": "https://github.com/httpie/cli/blob/HEAD/LICENSE",

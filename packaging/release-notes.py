@@ -100,6 +100,16 @@ def install_key_counts(commit, today=None):
     auto = read_json(commit, auto_file) if present else {}
     consent_file = "crates/core/src/mac_consent.rs"
     has_consent = subprocess.run(["git", "cat-file", "-e", f"{commit}:{consent_file}"], cwd=ROOT, stderr=subprocess.DEVNULL).returncode == 0
+    # L'edizione del commit, non della cartella: l'app conta gli esiti fino al giorno dell'edizione che ha dentro.
+    edition = None
+    shown = subprocess.run(["git", "show", f"{commit}:{TAURI}/catalog-edition.json"], cwd=ROOT, capture_output=True, text=True)
+    if shown.returncode == 0:
+        try:
+            import datetime
+
+            edition = datetime.date.fromisoformat(json.loads(shown.stdout)["v2"]["date"])
+        except (ValueError, KeyError, TypeError):
+            edition = None
     sys.path.insert(0, str(ROOT / "tools"))
     try:
         import controllo_automatico
@@ -111,7 +121,7 @@ def install_key_counts(commit, today=None):
                 recipes = Path(tmp) / "mac_consent.rs"
                 recipes.write_bytes(subprocess.check_output(["git", "show", f"{commit}:{consent_file}"], cwd=ROOT))
                 consent = controllo_automatico.consent_ids(recipes)
-        rows = controllo_automatico.counts(verified, auto, today, consent=consent)
+        rows = controllo_automatico.counts(verified, auto, today, consent=consent, edition=edition)
     finally:
         sys.path.remove(str(ROOT / "tools"))
     return {label: rows[key]["dopo"] for label, key in INSTALL_TARGETS}

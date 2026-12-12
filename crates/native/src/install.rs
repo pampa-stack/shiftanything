@@ -505,14 +505,16 @@ fn install_at_with_profile(
         }
     }
     check_reviewed_linux_package(app, release, asset, kind, existing, job.paths)?;
-    if kind == PackageKind::MacTarGz {
-        let ruffle = artcraft_launcher_core::curated::RUFFLE;
-        if !cfg!(all(target_os = "macos", target_arch = "aarch64"))
-            || (app.id, app.repo, app.bundle, app.mac_team) != (ruffle.id, ruffle.repo, ruffle.bundle, ruffle.mac_team)
-            || !release::ruffle_mac_asset(release, asset)
-        {
-            return Err("This macOS app archive has not been verified for this system.".into());
-        }
+    if kind == PackageKind::MacTarGz
+        && !mac_tar_gz_admitted(
+            app,
+            release,
+            asset,
+            &artcraft_launcher_core::auto_check::active(),
+            cfg!(all(target_os = "macos", target_arch = "aarch64")),
+        )
+    {
+        return Err("This macOS app archive has not been verified for this system.".into());
     }
     if kind == PackageKind::MacTarXz {
         let sigil = artcraft_launcher_core::curated::SIGIL;
@@ -690,7 +692,9 @@ fn install_at_with_profile(
         }
         // An app installed with the person's consent has its own checks.
         #[cfg(target_os = "macos")]
-        PackageKind::Dmg | PackageKind::MacZip if artcraft_launcher_core::mac_consent::recipe_of(app.id, app.repo).is_some() => {
+        PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacTarGz
+            if artcraft_launcher_core::mac_consent::recipe_of(app.id, app.repo).is_some() =>
+        {
             macos_consent::recipe_for(app, release, asset)
                 .and_then(|recipe| {
                     macos_consent::install(
@@ -733,8 +737,10 @@ fn install_at_with_profile(
         )
         .map(|path| Some(record(&version, kind, path, Vec::new(), false))),
         #[cfg(target_os = "macos")]
-        PackageKind::MacPkg => macos::install_pkg(app, &file, existing, destination.as_deref(), job.paths, &macos::Expect::release(app, release))
-            .map(|path| Some(record(&version, kind, path, Vec::new(), false))),
+        PackageKind::MacPkg => {
+            macos::install_pkg(app, &file, existing, previous, destination.as_deref(), job.paths, &macos::Expect::release(app, release))
+                .map(|(path, files)| Some(record(&version, kind, path, files, false)))
+        }
         #[cfg(target_os = "macos")]
         PackageKind::MacTarGz | PackageKind::MacTarXz => macos::install_tar(
             app,
@@ -1036,6 +1042,29 @@ fn bound_by_check(
     // inside the author's own repository or domain (`third_party_url_ok`).
     let bound = passed && (asset.url == official || (asset.url != official && auto_check::third_party_url_ok(app, &asset.url)));
     Some(bound.then_some(()).ok_or_else(|| unchecked_update(app.name, &release.version_label())))
+}
+
+/// Whether this macOS archive may install here: Ruffle's reviewed file, or exactly the package
+/// the automatic check passed for this app. Anything else shows no «Installa» and stops before
+/// the download; an app the list read takes only its checked file (#208).
+fn mac_tar_gz_admitted(
+    app: &CraftApp,
+    release: &Release,
+    asset: &Asset,
+    auto: &artcraft_launcher_core::auto_check::AutoChecked,
+    host_is_mac_arm64: bool,
+) -> bool {
+    if !host_is_mac_arm64 {
+        return false;
+    }
+    let ruffle = artcraft_launcher_core::curated::RUFFLE;
+    if (app.id, app.repo, app.bundle, app.mac_team) == (ruffle.id, ruffle.repo, ruffle.bundle, ruffle.mac_team)
+        && release::ruffle_mac_asset(release, asset)
+    {
+        return true;
+    }
+    let mac = artcraft_launcher_core::Platform { os: artcraft_launcher_core::Os::MacOs, arch: artcraft_launcher_core::Arch::Arm64 };
+    bound_by_check(auto, mac, app, release, asset).is_some_and(|bound| bound.is_ok())
 }
 
 /// Said when a version of a checked app has not passed the check, or the check expired.
@@ -2044,7 +2073,19 @@ pub fn uninstall(
         #[cfg(windows)]
         InstallSource::Msi => windows::uninstall_msi(app, stop, phase),
         #[cfg(target_os = "macos")]
-        InstallSource::MacApp | InstallSource::Launcher => macos::move_to_trash(&path),
+        InstallSource::MacApp | InstallSource::Launcher => {
+            macos::move_to_trash(&path)?;
+            // A package install records the companions it put beside the app: they leave with it,
+            // so a reinstall never mistakes them for someone else's files.
+            if let Some(files) = record.filter(|record| record.kind == PackageKind::MacPkg).map(|record| record.files.iter()) {
+                for file in files {
+                    if std::fs::symlink_metadata(file).is_ok() {
+                        macos::move_to_trash(file)?;
+                    }
+                }
+            }
+            Ok(())
+        }
         #[cfg(target_os = "linux")]
         InstallSource::Deb | InstallSource::Rpm | InstallSource::Pacman | InstallSource::Flatpak => {
             linux::remove_package(app, installed, stop, phase)
@@ -2269,6 +2310,144 @@ fn staging_dir(dir: &Path) -> Result<tempfile::TempDir, String> {
 #[allow(dead_code)]
 fn swap_into_place(staged: &Path, dest: &Path) -> Result<(), String> {
     swap_into_place_via(staged, dest, |from, to| std::fs::rename(from, to))
+}
+
+/// What `install_pkg_companions` put beside the app: the installed paths, the old copies kept
+/// until the whole install succeeds, and the paths it created from nothing. `commit` drops the
+/// old copies; `rollback` brings them back and removes what did not exist before. Either consumes
+/// the install, so a backup is never silently dropped while the new copy stays.
+#[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
+#[derive(Debug)]
+struct CompanionInstall {
+    installed: Vec<PathBuf>,
+    backups: Vec<(PathBuf, tempfile::TempDir)>,
+    fresh: Vec<PathBuf>,
+    rename: fn(&Path, &Path) -> Result<(), String>,
+}
+
+/// `std::fs::rename` with the error as text: the rename seam `install_pkg_companions` tests
+/// inject failures through, so a backup, a move or a restore can fail on purpose.
+#[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
+fn rename_fs(from: &Path, to: &Path) -> Result<(), String> {
+    std::fs::rename(from, to).map_err(|error| error.to_string())
+}
+
+/// Stops the install with `message` after bringing back every companion the swap phase already
+/// replaced: a backup, move-aside or placement failure must never leave new copies behind
+/// while the old ones are deleted.
+#[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
+fn fail_with_rollback(
+    message: String,
+    backups: Vec<(PathBuf, tempfile::TempDir)>,
+    fresh: Vec<PathBuf>,
+    rename: fn(&Path, &Path) -> Result<(), String>,
+) -> Result<CompanionInstall, String> {
+    let failed = CompanionInstall { installed: Vec::new(), backups, fresh, rename };
+    if let Err(why) = failed.rollback() {
+        return Err(format!("{message}; {why}"));
+    }
+    Err(message)
+}
+
+#[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
+impl CompanionInstall {
+    fn commit(self) -> Vec<PathBuf> {
+        self.installed
+    }
+
+    fn rollback(self) -> Result<(), String> {
+        let CompanionInstall { installed: _, backups, fresh, rename } = self;
+        let mut kept = Vec::new();
+        for (dest, backup) in backups {
+            let old = backup.path().join("old");
+            // A replaced folder still sits where the old one goes back: renaming over a
+            // non-empty folder fails, so the new copy (the swap just put it there) leaves
+            // first. Files rename over at once.
+            let dest_is_dir = matches!(std::fs::symlink_metadata(&dest), Ok(kind) if kind.file_type().is_dir());
+            if dest_is_dir && let Err(error) = std::fs::remove_dir_all(&dest) {
+                let saved = backup.keep();
+                kept.push(format!("{} ({error}; the previous copy was kept at {})", dest.display(), saved.display()));
+                continue;
+            }
+            if let Err(error) = rename(&old, &dest) {
+                let saved = backup.keep();
+                kept.push(format!("{} ({error}; the previous copy was kept at {})", dest.display(), saved.display()));
+            }
+        }
+        let mut stayed = Vec::new();
+        for dest in &fresh {
+            if let Err(error) = std::fs::remove_file(dest).or_else(|_| std::fs::remove_dir_all(dest)) {
+                stayed.push(format!("{} ({error})", dest.display()));
+            }
+        }
+        if kept.is_empty() && stayed.is_empty() {
+            return Ok(());
+        }
+        kept.extend(stayed);
+        Err(format!("the previous companions couldn't be restored: {}", kept.join(", ")))
+    }
+}
+
+/// Installs every payload's companions beside the app: all the check approved, from the app's
+/// payload and the others, so an app that needs them works. Nothing is written over a file the
+/// launcher didn't put there: an existing entry must be in the previous record's files, even on
+/// an update, or the install stops before touching anything. Every companion is staged first, so
+/// a failed copy places nothing; the swaps keep their backups until the caller commits, so a
+/// later failure rolls every companion back. `copy` is `ditto` on a Mac; tests pass their own.
+/// Lives here, not in the macOS-only module, so the behaviour is checked on every Unix system;
+/// gated like `app_pkg` itself.
+#[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
+fn install_pkg_companions(
+    payloads: &[PathBuf],
+    home: &Path,
+    app_dir: &Path,
+    dir: &Path,
+    previous: Option<&Record>,
+    copy: impl Fn(&Path, &Path) -> Result<(), String>,
+    rename: fn(&Path, &Path) -> Result<(), String>,
+) -> Result<CompanionInstall, String> {
+    let ours = |dest: &Path| previous.is_some_and(|record| record.files.iter().any(|file| file == dest));
+    let mut planned = Vec::new();
+    for src in app_pkg::payload_companions_all(payloads, home, app_dir)? {
+        let name = src.file_name().ok_or("unusual characters in a package path")?;
+        let dest = dir.join(name);
+        if std::fs::symlink_metadata(&dest).is_ok() && !ours(&dest) {
+            return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
+        }
+        planned.push((name.to_os_string(), src, dest));
+    }
+    let mut staged = Vec::new();
+    for (name, src, dest) in planned {
+        let staging = staging_dir(dir)?;
+        let staged_path = staging.path().join(&name);
+        copy(&src, &staged_path)?;
+        staged.push((dest, staging, staged_path));
+    }
+    let mut installed = Vec::new();
+    let mut backups = Vec::new();
+    let mut fresh = Vec::new();
+    for (dest, staging, staged_path) in staged {
+        if std::fs::symlink_metadata(&dest).is_ok() {
+            let backup = match tempfile::Builder::new().prefix(".artcraft-launcher-backup-").tempdir_in(dir) {
+                Ok(backup) => backup,
+                Err(error) => {
+                    return fail_with_rollback(format!("couldn't create a backup folder in {} ({error})", dir.display()), backups, fresh, rename);
+                }
+            };
+            if let Err(error) = rename(&dest, &backup.path().join("old")) {
+                return fail_with_rollback(format!("couldn't move the old copy aside ({error})"), backups, fresh, rename);
+            }
+            backups.push((dest.clone(), backup));
+        } else {
+            fresh.push(dest.clone());
+        }
+        if let Err(error) = rename(&staged_path, &dest) {
+            drop(staging);
+            return fail_with_rollback(format!("couldn't put {} in place ({error})", dest.display()), backups, fresh, rename);
+        }
+        installed.push(dest);
+    }
+    Ok(CompanionInstall { installed, backups, fresh, rename })
 }
 
 fn swap_into_place_via(staged: &Path, dest: &Path, rename: impl Fn(&Path, &Path) -> std::io::Result<()>) -> Result<(), String> {
@@ -3084,6 +3263,12 @@ pub(crate) mod linux {
     }
 }
 
+/// macOS install code, compiled on Unix for its tests too: the helpers refuse hostile packages
+/// without Apple tools, so Linux runs the same checks the Mac install relies on.
+#[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
+mod app_pkg;
+#[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
+mod app_tar;
 #[cfg(target_os = "linux")]
 mod archive_tree;
 #[cfg(target_os = "linux")]
@@ -3113,6 +3298,12 @@ pub mod macos {
     use super::{CraftApp, InstallSource, Installed, Path, PathBuf, Paths, Release, process, swap_into_place};
 
     const SYSTEM_APPLICATIONS: &str = "/Applications";
+
+    const PKGUTIL: &str = "/usr/sbin/pkgutil";
+    const SPCTL: &str = "/usr/sbin/spctl";
+    const SANDBOX: &str = "/usr/bin/sandbox-exec";
+    const PROFILE: &str = r#"(version 1) (allow default) (deny network*) (deny file-write*)
+            (allow file-write* (subpath (param "PACKAGE_STAGE")))"#;
 
     /// `/Applications` when we can write there, else `~/Applications`, which is created.
     pub(super) fn applications_dir(existing: Option<&Installed>, destination: Option<&Path>) -> Result<PathBuf, String> {
@@ -3382,8 +3573,11 @@ pub mod macos {
         let unpacked = tempfile::tempdir_in(&paths.cache).map_err(|e| format!("couldn't create a folder to unpack the app ({e})"))?;
         if app.mac_package_kind() == PackageKind::MacTarXz {
             extract_sigil_archive(archive, unpacked.path())?;
-        } else {
+        } else if artcraft_launcher_core::standard::mac_kind(app.id).is_none() {
             extract_ruffle_tar(archive, unpacked.path())?;
+        } else {
+            // An app the list read itself: the single bundle it names, with no reviewed layout.
+            super::app_tar::extract_app_tar(archive, unpacked.path(), &format!("{}.app", app.mac_bundle_name()))?;
         }
         copy_app(app, unpacked.path(), existing, destination, approved_replace, expect)
     }
@@ -3471,17 +3665,19 @@ pub mod macos {
         app: &CraftApp,
         package: &Path,
         existing: Option<&Installed>,
+        previous: Option<&Record>,
         destination: Option<&Path>,
         paths: &Paths,
         expect: &Expect<'_>,
-    ) -> Result<PathBuf, String> {
+    ) -> Result<(PathBuf, Vec<PathBuf>), String> {
         use artcraft_launcher_core::curated::NAPS2;
 
-        const PKGUTIL: &str = "/usr/sbin/pkgutil";
-        const SPCTL: &str = "/usr/sbin/spctl";
-        const SANDBOX: &str = "/usr/bin/sandbox-exec";
-        const PROFILE: &str = r#"(version 1) (allow default) (deny network*) (deny file-write*)
-            (allow file-write* (subpath (param "PACKAGE_STAGE")))"#;
+        // An app the list read itself installs without its own installer: the expanded package must
+        // hold exactly one app in `/Applications` and run no install script. Anything else keeps the
+        // refusal it already got; NAPS2 keeps its reviewed layout below.
+        if artcraft_launcher_core::standard::mac_kind(app.id).is_some() {
+            return install_pkg_from_expansion(app, package, existing, previous, destination, paths, expect);
+        }
         let team = NAPS2.mac_team.ok_or("NAPS2 has no configured macOS signing team")?;
         if (app.id, app.repo, expect.team) != (NAPS2.id, NAPS2.repo, Some(team)) {
             return Err("This macOS installer has not been reviewed.".into());
@@ -3521,7 +3717,78 @@ pub mod macos {
         {
             return Err("The macOS package does not have the reviewed NAPS2 payload layout.".into());
         }
-        copy_app(app, &payload, existing, destination, None, expect)
+        copy_app(app, &payload, existing, destination, None, expect).map(|dest| (dest, Vec::new()))
+    }
+
+    /// Installs the single `/Applications` app of an expanded product package the list read, with
+    /// the other approved top-level entries beside it: never an installer, never its receipt
+    /// database. The team and the notarization Apple checked travel in `expect`, from the same
+    /// reading. Returns the app and the installed companions, recorded so they leave with it.
+    pub(super) fn install_pkg_from_expansion(
+        app: &CraftApp,
+        package: &Path,
+        existing: Option<&Installed>,
+        previous: Option<&Record>,
+        destination: Option<&Path>,
+        paths: &Paths,
+        expect: &Expect<'_>,
+    ) -> Result<(PathBuf, Vec<PathBuf>), String> {
+        let team = expect.team.ok_or("ArtCraft Launcher has no macOS signing team recorded for this app, so it wasn't installed here")?;
+        let package = package.to_str().ok_or("unusual characters in the macOS package path")?;
+        let deadline = Duration::from_secs(60);
+        let mut signature = process::command(PKGUTIL);
+        signature.args(["--check-signature", package]).env("LC_ALL", "C");
+        let signature = process::run_command(signature, PKGUTIL, deadline)?;
+        let team_suffix = format!(" ({team})");
+        if !signature.lines().map(str::trim).any(|line| line.starts_with("1. Developer ID Installer: ") && line.ends_with(&team_suffix))
+            || !signature.lines().map(str::trim).any(|line| line == "Notarization: trusted by the Apple notary service")
+        {
+            return Err("The macOS package did not pass installer identity and notarization checks.".into());
+        }
+        let assessment = process::run(SPCTL, &["--assess", "--type", "install", "--ignore-cache", "--no-cache", "--raw", package], deadline)?;
+        if !super::macos_verify::assessment_accepted(&assessment) {
+            return Err("macOS did not accept the signed installer package.".into());
+        }
+        let stage = tempfile::tempdir_in(&paths.cache).map_err(|error| format!("couldn't stage the macOS package ({error})"))?;
+        let stage_path = stage.path().canonicalize().map_err(|error| error.to_string())?;
+        let expanded = stage_path.join("expanded");
+        let area = stage_path.to_str().ok_or("unusual characters in the staging path")?;
+        let expanded_path = expanded.to_str().ok_or("unusual characters in the expanded staging path")?;
+        let mut unpack = process::command(SANDBOX);
+        unpack
+            .args(["-D", &format!("PACKAGE_STAGE={area}"), "-p", PROFILE, PKGUTIL, "--expand-full", package, expanded_path])
+            .env("TMPDIR", &stage_path);
+        process::run_command(unpack, SANDBOX, deadline)?;
+        let components = super::app_pkg::read_components(&expanded)?;
+        let payloads: Vec<PathBuf> = components.iter().map(|component| component.payload.clone()).collect();
+        for component in &components {
+            super::app_pkg::check_destinations(&component.location, &component.payload)?;
+        }
+        let app_dir = super::app_pkg::single_app(&payloads)?;
+        let home = app_dir.parent().ok_or("The package installs no app in /Applications.")?;
+        let dir = applications_dir(existing, destination)?;
+        // The companions land before the app: if one is refused or its copy fails, the app
+        // stays as it was; if the app then fails, the companions roll back, so a failed
+        // update changes nothing and never leaves a new app with half its accessories.
+        let placed = super::install_pkg_companions(&payloads, home, &app_dir, &dir, previous, ditto_copy, rename_fs)?;
+        let dest = match copy_app(app, home, existing, destination, None, expect) {
+            Ok(dest) => dest,
+            Err(error) => {
+                if let Err(why) = placed.rollback() {
+                    return Err(format!("{error}; the previous companions couldn't be restored ({why})"));
+                }
+                return Err(error);
+            }
+        };
+        Ok((dest, placed.commit()))
+    }
+
+    /// Copies one approved companion the way bundles travel: forks, attributes and links intact.
+    fn ditto_copy(src: &Path, staged: &Path) -> Result<(), String> {
+        let (Some(src_s), Some(staged_s)) = (src.to_str(), staged.to_str()) else { return Err("unusual characters in a path".into()) };
+        process::run(DITTO, &["--rsrc", "--extattr", "--noacl", src_s, staged_s], Duration::from_secs(600))
+            .map(|_| ())
+            .map_err(|reason| format!("couldn't copy the app companion: {reason}"))
     }
 
     fn exact_directory(path: &Path, expected: &[&str]) -> bool {
@@ -5169,6 +5436,199 @@ fn complete_nightly_install(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Codex #517: the payload's companions install beside the app; the old code copied only the
+    /// bundle and declared success while an app needing them did not work. Unix-only, like the
+    /// `app_pkg` checks it exercises: Windows has no `std::os::unix` and its own install paths.
+    #[cfg(target_family = "unix")]
+    fn portable_copy(src: &Path, staged: &Path) -> Result<(), String> {
+        let kind = std::fs::symlink_metadata(src).map_err(|error| error.to_string())?.file_type();
+        if kind.is_symlink() {
+            let target = std::fs::read_link(src).map_err(|error| error.to_string())?;
+            std::os::unix::fs::symlink(target, staged).map_err(|error| error.to_string())?;
+        } else if kind.is_dir() {
+            std::fs::create_dir(staged).map_err(|error| error.to_string())?;
+            for entry in std::fs::read_dir(src).map_err(|error| error.to_string())? {
+                let entry = entry.map_err(|error| error.to_string())?;
+                portable_copy(&entry.path(), &staged.join(entry.file_name()))?;
+            }
+        } else {
+            std::fs::copy(src, staged).map_err(|error| error.to_string())?;
+        }
+        Ok(())
+    }
+
+    /// Codex #517: the payload's companions install beside the app; the old code copied only the
+    /// bundle and declared success while an app needing them did not work. Unix-only, like the
+    /// `app_pkg` checks it exercises: Windows has no `std::os::unix` and its own install paths.
+    #[cfg(target_family = "unix")]
+    #[test]
+    fn pkg_companions_install_beside_the_app_and_never_over_foreign_files() {
+        let root = tempfile::tempdir().unwrap();
+        let payload = root.path().join("Payload");
+        let app_dir = payload.join("Foo.app");
+        std::fs::create_dir_all(app_dir.join("Contents")).unwrap();
+        std::fs::write(payload.join("Read me.txt"), b"read me").unwrap();
+        std::fs::create_dir(payload.join("docs")).unwrap();
+        std::fs::write(payload.join("docs").join("guide.txt"), b"guide").unwrap();
+        let dir = root.path().join("Applications");
+        std::fs::create_dir(&dir).unwrap();
+
+        let placed = install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, None, portable_copy, rename_fs).unwrap();
+        let installed = placed.commit();
+        assert_eq!(installed, vec![dir.join("Read me.txt"), dir.join("docs")]);
+        assert_eq!(std::fs::read(dir.join("Read me.txt")).unwrap(), b"read me");
+        assert_eq!(std::fs::read(dir.join("docs").join("guide.txt")).unwrap(), b"guide");
+        assert!(!dir.join("Foo.app").exists());
+
+        // A fresh install never writes over anything already there.
+        let before = std::fs::read(dir.join("Read me.txt")).unwrap();
+        let refused = install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, None, portable_copy, rename_fs).unwrap_err();
+        assert!(refused.contains("wasn't installed by ArtCraft Launcher"), "{refused}");
+        assert_eq!(std::fs::read(dir.join("Read me.txt")).unwrap(), before);
+
+        // An update replaces the companions the record names.
+        let previous = record("1.0", PackageKind::MacPkg, dir.join("Foo.app"), installed.clone(), false);
+        let replaced = install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, Some(&previous), portable_copy, rename_fs)
+            .unwrap()
+            .commit();
+        assert_eq!(replaced, installed);
+    }
+
+    /// Codex #517 (GRAVE): an update never writes over a file it didn't put there. The old
+    /// code replaced any same-named entry, so a file of the person's own could be lost.
+    #[cfg(target_family = "unix")]
+    #[test]
+    fn an_update_never_replaces_a_companion_the_record_does_not_name() {
+        let root = tempfile::tempdir().unwrap();
+        let payload = root.path().join("Payload");
+        let app_dir = payload.join("Foo.app");
+        std::fs::create_dir_all(app_dir.join("Contents")).unwrap();
+        std::fs::write(payload.join("Read me.txt"), b"new read me").unwrap();
+        let dir = root.path().join("Applications");
+        std::fs::create_dir(&dir).unwrap();
+        std::fs::write(dir.join("Read me.txt"), b"the person's own notes").unwrap();
+
+        // Nothing recorded: the same-named file must be the person's, and the install stops
+        // before touching anything.
+        let previous = record("1.0", PackageKind::MacPkg, dir.join("Foo.app"), Vec::new(), false);
+        let refused =
+            install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, Some(&previous), portable_copy, rename_fs).unwrap_err();
+        assert!(refused.contains("wasn't installed by ArtCraft Launcher"), "{refused}");
+        assert_eq!(std::fs::read(dir.join("Read me.txt")).unwrap(), b"the person's own notes");
+    }
+
+    /// Codex #517 (MEDIO): a copy that fails halfway places nothing: every companion is
+    /// staged before the first swap. The old code installed one by one, leaving the
+    /// earlier ones behind on a later failure.
+    #[cfg(target_family = "unix")]
+    #[test]
+    fn a_copy_that_fails_halfway_places_no_companion() {
+        let root = tempfile::tempdir().unwrap();
+        let payload = root.path().join("Payload");
+        let app_dir = payload.join("Foo.app");
+        std::fs::create_dir_all(app_dir.join("Contents")).unwrap();
+        std::fs::write(payload.join("aaa.txt"), b"aaa").unwrap();
+        std::fs::create_dir(payload.join("zzz")).unwrap();
+        std::fs::write(payload.join("zzz").join("guide.txt"), b"guide").unwrap();
+        let dir = root.path().join("Applications");
+        std::fs::create_dir(&dir).unwrap();
+
+        let failing = |src: &Path, staged: &Path| {
+            if src.file_name().is_some_and(|name| name == "zzz") {
+                return Err("the disk is full".to_string());
+            }
+            portable_copy(src, staged)
+        };
+        let failed = install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, None, failing, rename_fs).unwrap_err();
+        assert!(failed.contains("the disk is full"), "{failed}");
+        assert!(!dir.join("aaa.txt").exists(), "the first companion must not stay behind");
+        assert!(!dir.join("zzz").exists());
+    }
+
+    /// Codex #517 (MEDIO): rolling back an update brings the old companions back and
+    /// removes the new ones, so a failed app copy leaves the previous install intact.
+    #[cfg(target_family = "unix")]
+    #[test]
+    fn rolling_back_an_update_restores_the_old_companions() {
+        let root = tempfile::tempdir().unwrap();
+        let payload = root.path().join("Payload");
+        let app_dir = payload.join("Foo.app");
+        std::fs::create_dir_all(app_dir.join("Contents")).unwrap();
+        std::fs::write(payload.join("Read me.txt"), b"new read me").unwrap();
+        std::fs::write(payload.join("Fresh.txt"), b"fresh").unwrap();
+        let dir = root.path().join("Applications");
+        std::fs::create_dir(&dir).unwrap();
+        std::fs::write(dir.join("Read me.txt"), b"old read me").unwrap();
+        let previous = record("1.0", PackageKind::MacPkg, dir.join("Foo.app"), vec![dir.join("Read me.txt")], false);
+
+        let placed =
+            install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, Some(&previous), portable_copy, rename_fs).unwrap();
+        assert_eq!(std::fs::read(dir.join("Read me.txt")).unwrap(), b"new read me");
+        placed.rollback().unwrap();
+        assert_eq!(std::fs::read(dir.join("Read me.txt")).unwrap(), b"old read me");
+        assert!(!dir.join("Fresh.txt").exists(), "a companion that did not exist before leaves with the rollback");
+    }
+
+    /// Codex #517 (GRAVE): a backup or move-aside failure restores the companions already
+    /// replaced instead of leaving them new while the old copies are deleted. The old code
+    /// returned with `?`, dropping every backup.
+    #[cfg(target_family = "unix")]
+    #[test]
+    fn a_move_aside_that_fails_restores_the_companions_already_replaced() {
+        fn rename_unless_second(from: &Path, to: &Path) -> Result<(), String> {
+            if from.file_name().is_some_and(|name| name == "second.txt") {
+                return Err("no room for the move".to_string());
+            }
+            rename_fs(from, to)
+        }
+        let root = tempfile::tempdir().unwrap();
+        let payload = root.path().join("Payload");
+        let app_dir = payload.join("Foo.app");
+        std::fs::create_dir_all(app_dir.join("Contents")).unwrap();
+        std::fs::write(payload.join("first.txt"), b"new first").unwrap();
+        std::fs::write(payload.join("second.txt"), b"new second").unwrap();
+        let dir = root.path().join("Applications");
+        std::fs::create_dir(&dir).unwrap();
+        std::fs::write(dir.join("first.txt"), b"old first").unwrap();
+        std::fs::write(dir.join("second.txt"), b"old second").unwrap();
+        let previous = record("1.0", PackageKind::MacPkg, dir.join("Foo.app"), vec![dir.join("first.txt"), dir.join("second.txt")], false);
+
+        let failed =
+            install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, Some(&previous), portable_copy, rename_unless_second)
+                .unwrap_err();
+        assert!(failed.contains("couldn't move the old copy aside"), "{failed}");
+        assert_eq!(std::fs::read(dir.join("first.txt")).unwrap(), b"old first", "the replaced companion comes back");
+        assert_eq!(std::fs::read(dir.join("second.txt")).unwrap(), b"old second", "the failed move touches nothing");
+        let mut leftovers: Vec<_> = std::fs::read_dir(&dir).unwrap().map(|entry| entry.unwrap().file_name()).collect();
+        leftovers.sort();
+        assert_eq!(leftovers, vec![std::ffi::OsString::from("first.txt"), std::ffi::OsString::from("second.txt")]);
+    }
+
+    /// Codex #517 (MEDIO): rolling back a replaced folder brings the old one back. Renaming
+    /// over the new folder still in place fails, so the new copy leaves first. The old code
+    /// renamed over it and failed, keeping the new companions with the old app.
+    #[cfg(target_family = "unix")]
+    #[test]
+    fn rolling_back_a_replaced_folder_brings_the_old_one_back() {
+        let root = tempfile::tempdir().unwrap();
+        let payload = root.path().join("Payload");
+        let app_dir = payload.join("Foo.app");
+        std::fs::create_dir_all(app_dir.join("Contents")).unwrap();
+        std::fs::create_dir(payload.join("docs")).unwrap();
+        std::fs::write(payload.join("docs").join("guide.txt"), b"new guide").unwrap();
+        let dir = root.path().join("Applications");
+        std::fs::create_dir(&dir).unwrap();
+        std::fs::create_dir(dir.join("docs")).unwrap();
+        std::fs::write(dir.join("docs").join("guide.txt"), b"old guide").unwrap();
+        let previous = record("1.0", PackageKind::MacPkg, dir.join("Foo.app"), vec![dir.join("docs")], false);
+
+        let placed =
+            install_pkg_companions(std::slice::from_ref(&payload), &payload, &app_dir, &dir, Some(&previous), portable_copy, rename_fs).unwrap();
+        assert_eq!(std::fs::read(dir.join("docs").join("guide.txt")).unwrap(), b"new guide");
+        placed.rollback().unwrap();
+        assert_eq!(std::fs::read(dir.join("docs").join("guide.txt")).unwrap(), b"old guide");
+    }
 
     #[test]
     fn reviewed_windows_zip_binding_rejects_changed_artifacts_and_architectures() {
@@ -7700,7 +8160,7 @@ mod foreign_package_guard_tests {
 
 #[cfg(test)]
 mod checked_update_tests {
-    use artcraft_launcher_core::auto_check::{AutoCheck, AutoChecked, Source};
+    use artcraft_launcher_core::auto_check::{AutoCheck, AutoChecked, MacIdentity, Source};
     use artcraft_launcher_core::{Arch, Os, PackageKind, Platform};
     use std::collections::BTreeMap;
 
@@ -8092,5 +8552,47 @@ mod checked_update_tests {
             assert!(refused.is_some_and(|why| why.contains("nothing was installed or changed")), "{expired} {tag} {hash}");
         }
         assert_eq!(bound_by_check(&AutoChecked::new(), linux, &app, &release("v2.0"), &asset("v2.0", "b")), None);
+    }
+
+    /// Codex #517: a `.tar.gz` the automatic check read installs its checked file; the Ruffle-only
+    /// gate refused it before the download even though the list shows «Installa».
+    #[test]
+    fn a_checked_mac_tar_gz_is_admitted_and_an_unchecked_one_is_not() {
+        let app = artcraft_launcher_core::curated::HANDY;
+        let name = "Handy-macOS-arm64.tar.gz";
+        let asset = |tag: &str, hash: &str| Asset {
+            name: name.into(),
+            size: 1,
+            url: format!("{}{tag}/{name}", release::download_prefix(app.release_repository())),
+            sha256: Some(hash.repeat(64)),
+        };
+        let release = |tag: &str| Release { tag: tag.into(), ..Default::default() };
+        let entry = AutoCheck {
+            date: "2026-12-08".into(),
+            tag: "v1.0".into(),
+            asset: name.into(),
+            kind: PackageKind::MacTarGz,
+            sha256: "a".repeat(64),
+            size: 1,
+            source: Source::Digest,
+            url: None,
+            sample: false,
+            mac: Some(MacIdentity {
+                bundle_id: Some("io.handy.Handy".into()),
+                bundle_name: Some("Handy".into()),
+                team: Some("TEAMID1234".into()),
+                ..Default::default()
+            }),
+            rule: None,
+            archive: None,
+            expired: false,
+        };
+        let auto: AutoChecked =
+            BTreeMap::from([("macos".to_string(), BTreeMap::from([("arm64".to_string(), BTreeMap::from([("handy".to_string(), entry)]))]))]);
+        assert!(super::mac_tar_gz_admitted(&app, &release("v1.0"), &asset("v1.0", "a"), &auto, true));
+        // Another tag, another file, another host: still no install.
+        assert!(!super::mac_tar_gz_admitted(&app, &release("v2.0"), &asset("v1.0", "a"), &auto, true));
+        assert!(!super::mac_tar_gz_admitted(&app, &release("v1.0"), &asset("v1.0", "a"), &AutoChecked::new(), true));
+        assert!(!super::mac_tar_gz_admitted(&app, &release("v1.0"), &asset("v1.0", "a"), &auto, false));
     }
 }

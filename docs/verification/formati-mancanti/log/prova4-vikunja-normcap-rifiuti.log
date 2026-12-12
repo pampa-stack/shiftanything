@@ -1,0 +1,46 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+FETCH_OK f517-generic.exe 4116296cd8d61860a30c4f61e449c9e97291bb5f0314d3f5d1bc3e813257e103
+FETCH_OK Vikunja.Desktop-v2.8.0.msi 799544a17624f130eb8892405ad4dbd7c49fe60a01826367a867e3798c968ca6
+FETCH_OK NormCap-0.6.0-x86_64-Windows.msi 3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e
+FETCH_OK Sniffnet_Windows_x64.msi 37da7e813f75a9881a3a7133d60b7e634ac0c97edf7df66e9fc94022ad4f2f00
+FETCH_OK Zulip-5.14.3-x64.msi 975955cbee2af945e8c4875c99dadddcf9ecc3d7a0a6a3d9ccdfe8c423cffbdc
+BUILT-FROM f517 b042759f launcher-binary-sha256=4116296cd8d61860a30c4f61e449c9e97291bb5f0314d3f5d1bc3e813257e103
+### standard user
+STD_USER=W7Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+### 1 identify: due per utente e uno per macchina, dal contenuto
+  | IDENTIFIED kind=Windows Installer asks_administrator=false
+  | PRODUCT_CODE {DF7C1EEA-3AA1-49ED-A26C-7758D56B8CC2}
+  | PER_MACHINE false
+  EXIT=0 SECONDS=2.3
+  OUTCOME pass
+  | IDENTIFIED kind=Windows Installer asks_administrator=false
+  | PRODUCT_CODE {30FCDD4D-8A38-4F91-85D7-EE59833E0A55}
+  | PER_MACHINE false
+  EXIT=0 SECONDS=2
+  OUTCOME pass
+  | IDENTIFIED kind=Windows Installer asks_administrator=false
+  | PRODUCT_CODE {EEA4E4CC-87EF-4549-9DBD-89C65512FD7A}
+  | PER_MACHINE true
+  EXIT=0 SECONDS=0.4
+  OUTCOME pass
+### 2 vikunja (controllo automatico, promette per utente ma scrive per macchina) rifiutato dopo aver girato, niente resta
+SNAP f517-before-vikunja 390
+  | Error: "Vikunja's installer wrote for the whole computer (the machine's list of programs: {DF7C1EEA-3AA1-49ED-A26C-7758D56B8CC2}), which the launcher does not do. Nothing was kept."
+  EXIT=1 SECONDS=8.6
+VIKUNJA_REFUSED_AS_EXPECTED
+VIKUNJA_FOLDER_LEFT=False
+SNAP f517-after-vikunja 390
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+### 3 normcap (ricetta, per utente) si installa e si rimuove
+SNAP f517-before-normcap 390
+  | Error: "NormCap's installer wrote for the whole computer (the machine's list of programs: {30FCDD4D-8A38-4F91-85D7-EE59833E0A55}), which the launcher does not do. Nothing was kept."
+  EXIT=1 SECONDS=24.9
+
+ERROR: STEP_FAILED install normcap NormCap msi C:\sq\w7\NormCap-0.6.0-x86_64-Windows.msi v0.6.0 3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e 118881634 EXIT=1
+At C:\sq\runner-jobs\f517-prova4.ps1:43 char:70
++ ... atch $pass) { throw "STEP_FAILED $argline EXIT=$($global:LastCode)" }
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (STEP_FAILED ins...18881634 EXIT=1:String) [], RuntimeException
+    + FullyQualifiedErrorId : STEP_FAILED install normcap NormCap msi C:\sq\w7\NormCap-0.6.0-x86_64-Windows.msi v0.6.0     3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e 118881634 EXIT=1
+ 

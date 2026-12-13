@@ -83,7 +83,7 @@
     },
     "comfyui": {
       "source": "https://github.com/Comfy-Org/comfy-mcp",
-      "hash": "1b6a0111c416bb14746a61b4dc947a8fcea81050"
+      "hash": "d920780cf25090268d07e741d368513ffd4ca40e"
     },
     "copyq": {
       "hash": "6cb9c662807bca6df7c6b70b773e5d1ece808329779214a9a245f8cdd57f4ad8",
@@ -95,7 +95,7 @@
     },
     "deckcraft": {
       "source": "https://github.com/storytold/deckcraft/blob/main/README.md",
-      "hash": "126d56c157bcbf005d98b4b25c7334ddd3640fda"
+      "hash": "1243f552a35f2752a0ccf7df9af21d73d36280ae"
     },
     "deepchat": {
       "source": "https://github.com/ThinkInAIXYZ/deepchat/blob/v1.1.4/docs/guides/cli.md",
@@ -127,7 +127,7 @@
     },
     "ebook2audiobook": {
       "source": "https://github.com/DrewThomasson/ebook2audiobook#readme",
-      "hash": "6ad58028b9b18366098ff9a0acd6d25728933fa7"
+      "hash": "3b9ac02763e0e5643b6c5e98952453324c45a696"
     },
     "effectcraft": {
       "source": "https://github.com/storytold/effectcraft/blob/main/docs/control-protocol.md",
@@ -143,7 +143,7 @@
     },
     "figcraft": {
       "source": "https://github.com/storytold/figcraft/blob/main/docs/mcp.md",
-      "hash": "f34d183d4b489586da177f3611e83a95f3c3e2c7"
+      "hash": "97c26df815cff5b513eba60520f1fb1ab8abebda"
     },
     "filmcraft": {
       "source": "https://github.com/storytold/filmcraft/blob/main/docs/control-protocol.md",
@@ -282,7 +282,7 @@
       "source": "https://docs.jan.ai/desktop/api-server"
     },
     "joplin": {
-      "hash": "bf8a2c68dc224862c8c21614fe2b1c7733c280d3f63687c611ab19533021fa83",
+      "hash": "e1459e4964a5307963234dcd533b2b9c40fc234ffe06ce95d08e87b01cc6ae24",
       "source": "https://joplinapp.org/help/api/references/rest_api/"
     },
     "kaneo": {
@@ -339,7 +339,7 @@
     },
     "lightcraft": {
       "source": "https://github.com/storytold/lightcraft/blob/main/docs/mcp.md",
-      "hash": "573395d7524d20bb699309183685cda06bb8a571"
+      "hash": "96e9e3b9f9ec791ac872e1fecc8ac32b21ad8785"
     },
     "listmonk": {
       "hash": "d5f8bf9df1c1f607083b486d08567e3e1ae0e941d966c81c055b037c6f06d34e",
@@ -443,11 +443,11 @@
     },
     "openmausbot": {
       "source": "https://github.com/milind-soni/OpenMausBot/blob/main/README.md#orchestrate-openmausbot-over-mcp",
-      "hash": "00d9ff436138e4103da717a14600968d1db7673d"
+      "hash": "19959ae45305e1c77674562db3b9254c32809f06"
     },
     "openpencil": {
       "source": "https://openpencil.dev/programmable/mcp-server",
-      "hash": "008b4b4222b22550b1abc9931277df706935f2d85f5a4476fd7acdc16a043321"
+      "hash": "3d8c4ae4724b49290839caab44dc718bb9336a1fc6b8dfd77fa221e2381fc3e3"
     },
     "openproject": {
       "source": "https://www.openproject.org/docs/api/",
@@ -551,15 +551,15 @@
     },
     "solidcraft": {
       "source": "https://github.com/tangency-labs/solidcraft/blob/main/docs/mcp.md",
-      "hash": "291137522ad9a15ed94f7baf14a8ef0d9df8cc6b"
+      "hash": "c325f37833079792a4f02ec72176d5cb4dd92811"
     },
     "soundcraft": {
       "source": "https://github.com/storytold/soundcraft/blob/main/docs/mcp.md",
-      "hash": "44c49277bf43d82b5a090d1903fd4da59f281ddd"
+      "hash": "d38bdd9f90faed5d2cb5b5fe6b192ed67247d46e"
     },
     "subtitle-edit": {
       "source": "https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/reference/command-line.md",
-      "hash": "45f0ec5823bf40d6ec1afad927b213bdb80dde23"
+      "hash": "4de43128aa6e2844fed296ea22d06c160e77e777"
     },
     "suitecrm": {
       "hash": "d1a6ee88d293e7c571dd8b7a6075c2085678fe7f4ed221e83cb00027d8c05f4b",
@@ -579,7 +579,7 @@
     },
     "texturecraft": {
       "source": "https://github.com/storytold/texturecraft/blob/main/docs/control-protocol.md",
-      "hash": "8fa4f42ec2d0e93046877bf4ffc94cc894551c44"
+      "hash": "7c1bc78115930fa84caaa543ef3e56896bc56ecc"
     },
     "trilium": {
       "hash": "b1787b4460485aa461c747dd39da9ac6eebbdbbb43b2a3e9fa30748d487f3afe",
@@ -591,7 +591,7 @@
     },
     "vectorcraft": {
       "source": "https://github.com/storytold/vectorcraft/blob/main/docs/mcp.md",
-      "hash": "458a59279fb95fa059000cfd8f65614d043d36b2"
+      "hash": "53104b3214cfa2406e7f22bb3fdd0ecef5ce132c"
     },
     "vibe-kanban": {
       "source": "https://vibekanban.com/docs/integrations/vibe-kanban-mcp-server",
@@ -759,7 +759,7 @@
     },
     "aiderdesk": {
       "source": "https://aiderdesk.dev/docs/integrations/rest-api",
-      "hash": "ac9980711f86295ca074b12e8b24d4196212dd527a14a5e8e4b6e7b98347606c"
+      "hash": "c35d318245aa80eae3cf58d65235ec42226d3a2478e035135f8fb094c1c4f42b"
     },
     "dozzle": {
       "source": "https://dozzle.dev/guide/mcp",
@@ -903,7 +903,7 @@
     },
     "markeron": {
       "source": "https://github.com/ifer47/markeron#readme",
-      "hash": "446bf66a374bb78ef572268947c4d12157a7fd66"
+      "hash": "8ad37db06b12a440f4ee3ef166892a1c40e37c63"
     },
     "mimi": {
       "source": "https://github.com/yuxino/Mimi#readme",
@@ -935,7 +935,7 @@
     },
     "voice-studio": {
       "source": "https://github.com/debpalash/VoiceStudio/blob/main/docs/mcp.md",
-      "hash": "9f49238743ce430bc684cf7023b694034dddd5b1"
+      "hash": "43f6756c8d61b6c2d29d725dc9ef71e6e75849df"
     },
     "ghost-downloader-3": {
       "source": "https://github.com/XiaoYouChR/Ghost-Downloader-3/blob/main/README.md",

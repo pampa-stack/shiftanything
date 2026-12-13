@@ -843,8 +843,13 @@ def ricostruisci_hacker_news(rilevazioni, uscita):
     esiti_auto = controllo.read_json(esiti_path)
     data_esiti = date.fromisoformat(esiti_auto["date"])
     esiti_freschi = 0 <= (giorno - data_esiti).days <= controllo.STALE_DAYS
-    cards = {card["id"]: card for card in controllo.read_json(CARDS)}
-    auto = controllo.read_json(controllo.AUTO)
+    if "catalogo_del_giro" in snapshot:
+        catalogo = snapshot["catalogo_del_giro"]
+        cards = catalogo["schede"]
+        auto = catalogo["controllo_automatico"]
+    else:
+        cards = {card["id"]: card for card in controllo.read_json(CARDS)}
+        auto = controllo.read_json(controllo.AUTO)
     schede, mac = [], []
     offerte = {sistema: set() for sistema in ("macos", "linux", "windows")}
     for app_id, rilevata in snapshot["schede"].items():

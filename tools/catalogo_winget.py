@@ -5,9 +5,7 @@ import json
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote, urlsplit
-
-import yaml
+from urllib.parse import urlsplit
 
 import canali_catalogo as channels
 import canali_terzi as third
@@ -29,25 +27,6 @@ class ReleaseCache(standard.BatchReleaseCache):
     def path(self, repo):
         owner, name = repo.lower().split("/")
         return studio.percorso_cache(self.directory, f"repo-{owner}/{name}.json")
-
-
-def manifests(matches, reader):
-    for package_id, _, version, folder in matches:
-        base = f"{studio.RAW_WINGET}{quote(folder)}/{quote(package_id)}"
-        source = base + ".installer.yaml"
-        raw = reader(source)
-        if raw is None:
-            source = base + ".yaml"
-            raw = reader(source)
-        if raw is None or raw is studio.NON_LETTO:
-            yield source, None
-            continue
-        try:
-            rows = list(channels.winget_rows(raw, package_id, version))
-        except (ValueError, yaml.YAMLError):
-            rows = []
-        for row in rows or [None]:
-            yield source, row
 
 
 def manifest_refusal(card, row):
@@ -101,13 +80,8 @@ def package(card, row, release, today, resolve, read_msi, read_hash):
 
 
 def measure(cards, index, aliases, reader, release_reader, check):
-    names, packages = defaultdict(set), {}
-    for entry in index:
-        package_id, name, _, _ = entry
-        packages[package_id] = entry
-        for key in {studio.squash(name), studio.squash(package_id.rsplit(".", 1)[-1]),
-                    *aliases.get(package_id, ())} - {""}:
-            names[key].add(entry)
+    names = channels.winget_names(index, aliases)
+    packages = {entry[0]: entry for entry in index}
     evidence, pending = {}, defaultdict(list)
     for card in cards:
         app_id = card["id"]
@@ -123,7 +97,7 @@ def measure(cards, index, aliases, reader, release_reader, check):
             matches = sorted({entry for key in keys for entry in names[key]})
         if not matches:
             evidence[app_id].append({"motivo": "nessun abbinamento con l'indice"})
-        for source, row in manifests(matches, reader):
+        for source, row in channels.winget_manifests(matches, reader):
             reason = manifest_refusal(card, row)
             if reason:
                 evidence[app_id].append({"manifest": source, "motivo": reason})

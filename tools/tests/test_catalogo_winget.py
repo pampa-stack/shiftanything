@@ -3,7 +3,7 @@ from datetime import date
 from pathlib import Path
 import sys
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import catalogo_winget as winget
@@ -64,10 +64,16 @@ Installers:
     def test_singleton_e_chiavi_duplicate(self):
         matches = [("Prova.Editor", "Test Editor", "1.2.0", "manifests/p/Prova/Editor/1.2.0")]
         for raw, expected in ((self.manifest, self.row), (self.manifest + "\nScope: machine\n", None)):
-            [(url, row)] = winget.manifests(matches, lambda url: None if url.endswith(".installer.yaml") else raw)
+            [(url, row)] = winget.channels.winget_manifests(matches, lambda url: None if url.endswith(".installer.yaml") else raw)
             self.assertTrue(url.endswith("Prova.Editor.yaml"))
             self.assertEqual(row, expected)
 
+
+    def test_indice_non_puo_uscire_dalla_directory_dei_manifest(self):
+        matches = [("Prova.Editor", "Test Editor", "1.2.0", "manifests/../../altra-fonte")]
+        reader = Mock()
+        self.assertEqual(list(winget.channels.winget_manifests(matches, reader)), [])
+        reader.assert_not_called()
 
     def test_promozione_ricalcola_il_campione_sull_id_finale(self):
         _, entry = self.check(self.row)

@@ -57,6 +57,8 @@ pub struct Feed {
     /// Unix seconds.
     pub expires: i64,
     releases: BTreeMap<String, String>,
+    /// Per repo, the tag GitHub answers `releases/latest` with. A repo without one is for the API.
+    latest: BTreeMap<String, String>,
 }
 
 impl Feed {
@@ -66,11 +68,14 @@ impl Feed {
         self.releases.get(repo).map(String::as_str).filter(|list| *list != "[]")
     }
 
-    /// What `GET /repos/<repo>/releases/latest` answers: the first release in GitHub's order that
-    /// is neither a draft nor a pre-release.
+    /// What `GET /repos/<repo>/releases/latest` answers: the release of the list that carries the
+    /// tag the file names under `latest`. `None` when the file names none for `repo` (an older
+    /// file, or a repo GitHub has no latest for): the caller then asks GitHub. The first stable
+    /// release of the list is not a stand-in, as monorepos publish other packages' tags first.
     pub fn latest(&self, repo: &str) -> Option<String> {
+        let tag = self.latest.get(repo)?;
         let all: Vec<Value> = serde_json::from_str(self.list(repo)?).ok()?;
-        all.into_iter().find(|release| !flag(release, "draft") && !flag(release, "prerelease")).map(|release| release.to_string())
+        all.into_iter().find(|release| release["tag_name"].as_str() == Some(tag)).map(|release| release.to_string())
     }
 
     pub fn repos(&self) -> impl Iterator<Item = &str> {
@@ -80,10 +85,6 @@ impl Feed {
     pub fn expired(&self, now: i64) -> bool {
         now >= self.expires
     }
-}
-
-fn flag(release: &Value, name: &str) -> bool {
-    release[name].as_bool().unwrap_or(false)
 }
 
 /// Checks a whole downloaded or saved file. Order: size → signature → parse → schema → dates →
@@ -110,6 +111,9 @@ pub fn read(body: &[u8], last_sequence: u64, now: i64) -> Result<Feed, FeedRejec
         generated: String,
         expires: String,
         releases: BTreeMap<String, Vec<Value>>,
+        /// Absent in files written before the field existed: they stay valid.
+        #[serde(default)]
+        latest: BTreeMap<String, String>,
     }
     let document: Document = serde_json::from_slice(body).map_err(|_| FeedReject::Malformed)?;
     if document.schema != SCHEMA {
@@ -140,7 +144,24 @@ pub fn read(body: &[u8], last_sequence: u64, now: i64) -> Result<Feed, FeedRejec
         }
         releases.insert(repo, serde_json::to_string(&list).map_err(|_| FeedReject::Malformed)?);
     }
-    Ok(Feed { sequence: document.sequence, generated, expires, releases })
+    let mut latest = BTreeMap::new();
+    for (repo, tag) in document.latest {
+        if !repo_ok(&repo) {
+            return Err(FeedReject::InvalidRepo);
+        }
+        // A tag the list does not hold cannot be trusted: that repo is refused, so the caller asks
+        // GitHub for it, and the other repos of the file stay in use.
+        if releases.get(&repo).is_some_and(|list| holds_tag(list, &tag)) {
+            latest.insert(repo, tag);
+        } else {
+            releases.remove(&repo);
+        }
+    }
+    Ok(Feed { sequence: document.sequence, generated, expires, releases, latest })
+}
+
+fn holds_tag(list: &str, tag: &str) -> bool {
+    serde_json::from_str::<Vec<Value>>(list).is_ok_and(|all| all.iter().any(|release| release["tag_name"].as_str() == Some(tag)))
 }
 
 /// `owner/name`, as GitHub spells them.
@@ -192,7 +213,7 @@ mod tests {
 
     fn body(sequence: u64, expires: &str, repo: &str, url_repo: &str) -> String {
         format!(
-            r#"{{"schema":"shift-releases-v1","sequence":{sequence},"generated":"{GENERATED}","expires":"{expires}","releases":{{"{repo}":[{{"tag_name":"v1.2.3","name":"1.2.3","draft":false,"prerelease":false,"published_at":"2026-12-01T10:00:00Z","assets":[{}]}}]}}}}"#,
+            r#"{{"schema":"shift-releases-v1","sequence":{sequence},"generated":"{GENERATED}","expires":"{expires}","latest":{{"{repo}":"v1.2.3"}},"releases":{{"{repo}":[{{"tag_name":"v1.2.3","name":"1.2.3","draft":false,"prerelease":false,"published_at":"2026-12-01T10:00:00Z","assets":[{}]}}]}}}}"#,
             asset(url_repo)
         )
     }
@@ -216,6 +237,41 @@ mod tests {
         assert_eq!((found.tag.as_str(), found.assets.len()), ("v1.2.3", 1));
         assert!(found.assets[0].sha256.is_some(), "the digest travels as GitHub's API gives it");
         assert!(feed.list("owner/other").is_none(), "a repo the file does not hold is for the API");
+    }
+
+    /// A monorepo: the plugin's release is first in the list, the app's is the one GitHub marks latest.
+    fn monorepo(latest: &str) -> Vec<u8> {
+        let release = |tag: &str| format!(r#"{{"tag_name":"{tag}","draft":false,"prerelease":false,"assets":[]}}"#);
+        let text = format!(
+            r#"{{"schema":"shift-releases-v1","sequence":1,"generated":"{GENERATED}","expires":"{EXPIRES}","latest":{{"o/mono":"{latest}"}},"releases":{{"o/mono":[{},{}],"o/plain":[{}]}}}}"#,
+            release("plugin-1.0.0"),
+            release("app-2.0.0"),
+            release("v1")
+        );
+        signed_with(&key(), &text)
+    }
+
+    #[test]
+    fn latest_is_the_tag_the_file_names_not_the_first_stable_release() {
+        let feed = verify(&monorepo("app-2.0.0"), &key().verifying_key(), 0, NOW).unwrap();
+        assert!(feed.latest("o/mono").unwrap().contains("app-2.0.0"));
+        assert!(feed.list("o/mono").unwrap().contains("plugin-1.0.0"), "the list stays whole");
+        assert!(feed.latest("o/plain").is_none(), "a repo with no `latest` is for the API");
+        assert!(feed.list("o/plain").is_some());
+    }
+
+    #[test]
+    fn a_latest_tag_missing_from_the_list_refuses_that_repo_only() {
+        let feed = verify(&monorepo("app-9.9.9"), &key().verifying_key(), 0, NOW).unwrap();
+        assert!(feed.latest("o/mono").is_none() && feed.list("o/mono").is_none());
+        assert!(feed.list("o/plain").is_some());
+    }
+
+    #[test]
+    fn a_file_without_latest_is_still_valid() {
+        let text = body(1, EXPIRES, "owner/app", "owner/app").replace(r#""latest":{"owner/app":"v1.2.3"},"#, "");
+        let feed = verify(&signed_with(&key(), &text), &key().verifying_key(), 0, NOW).unwrap();
+        assert!(feed.list("owner/app").is_some() && feed.latest("owner/app").is_none());
     }
 
     #[test]

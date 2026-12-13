@@ -181,6 +181,18 @@ class PageTests(unittest.TestCase):
             self.assertEqual(sorted(report["drawn"]), ["prova-ostile", "prova-scheda-nuova"], language)
             self.assertEqual(report["failed"], [], language)
 
+    def test_a_remote_repo_links_to_source_in_each_view(self):
+        new, _ = sample_cards()
+        new["delivery"] = "repo"
+        app_id = new["id"]
+        for language, label in (("it", "Codice sorgente"), ("en", "Source code")):
+            dom = run_page(language, {"new": [new], "patches": []})
+            self.assertFalse(dom.find("button", data_native_app=app_id), language)
+            links = dom.find("a", data_catalog_link=app_id)
+            self.assertGreaterEqual(len(links), 3, language)
+            for link in links:
+                self.assertEqual((link["attrs"]["href"], link["text"]), (new["repo"], label), language)
+
     def test_a_card_that_cannot_be_drawn_leaves_the_others_and_is_named(self):
         new, hostile = sample_cards()
         broken = {"id": "rotta", "name": None}

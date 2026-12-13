@@ -62,6 +62,15 @@ class Standard(unittest.TestCase):
         self.assertTrue(row["passes"], row["why"])
         self.assertEqual((row["asset"], row["sha256"]), (self.APPIMAGE["name"], SHA))
 
+    def test_una_scheda_repo_non_offre_installa_anche_con_un_asset_omonimo(self):
+        project = {**card("gimlet"), "delivery": "repo"}
+        data = release("x/gimlet", "v1.2.3", self.APPIMAGE)
+        auto, results = tool.build([project], {}, {"gimlet": data}, today=DAY,
+                                   head=lambda url: self.fail("una scheda repo non legge il pacchetto"))
+        self.assertFalse(auto)
+        self.assertFalse(results["linux/x64"]["gimlet"]["passes"])
+        self.assertIn("gimlet", tool.repo_list([project], {}, results, {}))
+
     def test_le_stelle_devono_essere_oltre_la_soglia(self):
         data = release("x/gimlet", "v1.2.3", self.APPIMAGE)
         self.assertFalse(self.row(data, stars=standard.MIN_STARS)["passes"])

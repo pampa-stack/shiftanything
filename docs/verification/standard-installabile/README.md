@@ -109,3 +109,23 @@ input-remapper, v2raya, utm, arkime, euro-office, etherpad, plakar, syncthing), 
 nessun programma ELF (restic-browser) o sono da terminale. Grafana (`deb_root usr/share/grafana`, servizio su 127.0.0.1)
 ha la sua ricetta da provare in `docs/verification/cicli-linux-linux-h/ricette-da-provare.rs.txt`; la rimozione a servizio
 acceso è l'issue #448.
+
+## Controllo dei candidati e traguardi
+
+`python3 tools/controllo_automatico.py candidati data/importatore/candidati/*.jsonl --cache CARTELLA --out ESITI.json`
+legge il formato di #575. Le release pubbliche GitHub sono raggruppate in richieste da massimo 100
+repository. La cache conserva il giorno UTC e la release completa. Riavviare con la stessa cache
+riprende dalle risposte mancanti o scadute e riusa gli esiti completi dei candidati del giorno con
+gli stessi metadati. I risultati positivi del controllo sono distinti dai pulsanti «Installa» attivi.
+Per i canali senza evidenza verificabile lo script registra il motivo. Il referto non pubblica schede.
+
+La soglia di 1.000 stelle riguarda i progetti GitHub destinati a Repo. Una scheda con pacchetto che
+supera lo standard su un solo sistema, anche se manca ancora la ricetta per offrirlo, resta nel catalogo.
+Su Mac si riusa la lettura statica per hash. Il controllo della firma al momento dell’installazione
+non individua in anticipo il bundle, l’architettura o il formato richiesto per una ricetta.
+
+Il giro mensile scrive [counts.json](counts.json) con l’unione dei pulsanti attivi sui diversi sistemi
+e le voci uniche di `data/repo.json`. Le classificazioni preliminari sono riportate come
+`repo_classificati`. Il giro con PR accoda un messaggio alla Regia per ciascun traguardo
+attraversato (Installa 1.000, 2.000, 3.000; Repo 5.000, 10.000). Il comando
+`packaging/release-notes.py --counts-out counts.json` esporta i conteggi dal commit della release.

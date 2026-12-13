@@ -324,13 +324,15 @@ class Flusso(unittest.TestCase):
         self.assertEqual(asked, [{"gimlet"}])
 
     def test_un_repository_che_non_risponde_non_ferma_gli_altri(self):
-        class Cache:
-            def release(self, repo):
-                if repo == "x/gimlet":
-                    raise ValueError("GitHub API non disponibile")
-                return release(repo, "v1")
+        class GitHub:
+            def read(self, repos, save):
+                self_asked = set(repos)
+                if "x/other" in self_asked:
+                    save("x/other", release("x/other", "v1"))
+                return {"x/gimlet": "GitHub API non disponibile"}
 
-        found, errors = tool.read_releases([card("gimlet"), card("other")], Cache())
+        with tempfile.TemporaryDirectory() as folder:
+            found, errors = tool.grouped_releases([card("gimlet"), card("other")], standard.Cache(Path(folder), DAY), GitHub())
         self.assertEqual((list(found), list(errors)), (["other"], ["gimlet"]))
 
     def test_la_cache_riprende_dopo_il_primo_gruppo(self):
@@ -351,12 +353,38 @@ class Flusso(unittest.TestCase):
             return {}
 
         with tempfile.TemporaryDirectory() as folder:
-            cache = standard.Cache(Path(folder), None, DAY)
+            cache = standard.Cache(Path(folder), DAY)
             with self.assertRaises(KeyboardInterrupt):
                 cache.batch(repos, interrupted)
-            found, errors = standard.Cache(Path(folder), None, DAY).batch(repos, finish)
+            found, errors = standard.Cache(Path(folder), DAY).batch(repos, finish)
             self.assertEqual(set(found), set(repos))
             self.assertFalse(errors)
+
+    def test_il_formato_comune_riprende_anche_dopo_la_verifica_del_pacchetto(self):
+        class GitHub:
+            calls = points = 0
+
+            def read(self, repos, save):
+                self.calls += 1
+                for repo in repos:
+                    save(repo, {**release(repo, "v1.2.3", DIGEST), "license": "MIT", "stars": 9})
+                return {}
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            candidates = path / "homebrew.jsonl"
+            candidates.write_text(json.dumps({"fonte": "homebrew", "id_fonte": "alpha", "nome": "alpha",
+                                              "repo": "https://github.com/x/alpha", "pacchetti": []}) + "\n")
+            cache = standard.Cache(path / "cache", DAY)
+            with mock.patch.object(tool, "downloadable", return_value=True) as head:
+                first = tool.audit_candidates([candidates], cache, GitHub(), DAY)
+                self.assertEqual(first["passes"], 1)
+                self.assertEqual(first["requests"], 1)
+            head.assert_called_once()
+            with mock.patch.object(tool, "downloadable", side_effect=AssertionError("esito già scritto")):
+                second = tool.audit_candidates([candidates], cache, GitHub(), DAY)
+            self.assertEqual(second["requests"], 0)
+            self.assertEqual(second["results"], first["results"])
 
     def test_github_riprende_dopo_il_reset_e_legge_le_pagine_di_asset(self):
         def page(name, more):
@@ -400,13 +428,21 @@ class Flusso(unittest.TestCase):
             self.assertFalse(tool.downloadable("https://example.test/pkg"))
         self.assertEqual(opened.call_args.args[0].get_method(), "HEAD")
 
-    def test_una_release_si_chiede_una_volta_sola(self):
+    def test_una_release_scaduta_si_rilegge(self):
+        def read(repos, save):
+            calls.extend(repos)
+            for repo in repos:
+                save(repo, release(repo, "v1"))
+            return {}
+
         calls = []
         with tempfile.TemporaryDirectory() as folder:
-            cache = standard.Cache(Path(folder), lambda repo: calls.append(repo) or release(repo, "v1"))
-            cache.release("x/gimlet")
-            standard.Cache(Path(folder), lambda repo: self.fail("già in cache")).release("x/gimlet")
-        self.assertEqual(calls, ["x/gimlet"])
+            path = Path(folder)
+            standard.Cache(path, DAY).batch(["x/gimlet"], read)
+            standard.Cache(path, DAY + timedelta(days=1)).batch(["x/gimlet"], read)
+            self.assertEqual(calls, ["x/gimlet"])
+            standard.Cache(path, DAY + timedelta(days=2)).batch(["x/gimlet"], read)
+        self.assertEqual(calls, ["x/gimlet", "x/gimlet"])
 
 
 def msi_bytes(properties=(), customs=(), sequences=(), wide=False, omit=()):

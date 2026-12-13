@@ -9,7 +9,7 @@ Gli esiti di `auto-checked-platforms.json` scadono dopo 30 giorni (`STALE_DAYS`)
 2. `picks`: la scelta del pacchetto del launcher (serve `cargo`: AX42 o un Mac, mai VPS1; senza, lo script si ferma e lo dice);
 3. le letture Mac: su un Mac `mac-list` + `lettura_statica_mac.py` (rilegge solo i file cambiati: ciò che è già in
    `lettura-mac.json` si salta); altrove si riusa `lettura-mac.json` com'è e si scrive nella PR che le letture non sono rinnovate;
-4. `build` (una richiesta all'API di GitHub per repository, in cache), poi gli archivi Linux (`lettura_archivio_linux.py` +
+4. `build` (GraphQL a gruppi e cache su disco), poi gli archivi Linux (`lettura_archivio_linux.py` +
    `linux-merge`) e le voci Windows (`windows-da-esiti`);
 5. `check` del dato, `counts` prima e dopo, il test del controllo automatico;
 6. commit dei soli file del controllo e PR con i conteggi (`--apri-pr`; altrimenti solo il testo in `CARTELLA/pr/pr.md`, fuori dalla copia).
@@ -32,6 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pr_automatica
+from standard_installabile import write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
@@ -122,13 +123,32 @@ def copia_risultato(cache, radice=None):
     return destinazione
 
 
-def avvisa_traguardi(prima, dopo, link):
+def registra_traguardi(prima, dopo, pending):
+    nuovi = []
     for categoria, raggiunti in dopo.get("traguardi", {}).items():
         precedenti = set(prima.get("traguardi", {}).get(categoria, []))
         for numero in sorted(set(raggiunti) - precedenti):
+            nuovi.append({"categoria": categoria, "numero": numero, "totale": dopo[categoria]})
+    write_json(pending, nuovi)
+
+
+def avvisa_traguardi(pending, link):
+    if not pending.is_file():
+        return
+    messaggi = json.loads(pending.read_text(encoding="utf-8"))
+    for indice, item in enumerate(messaggi):
+        oggetto = f"Sh*ftAnything: traguardo {item['numero']} {item['categoria']}"
+        testo = f"Conteggio misurato: {item['totale']}. Dati del giro: {link}"
+        try:
             esegui(["orca", "orchestration", "send", "--to", "bot:Regia", "--type", "status",
-                    "--subject", f"Sh*ftAnything: traguardo {numero} {categoria}",
-                    "--body", f"Conteggio misurato: {dopo[categoria]}. Dati del giro: {link}"], ROOT, subprocess.run)
+                    "--subject", oggetto, "--body", testo], ROOT, subprocess.run, timeout=30)
+        except (Fermo, FileNotFoundError):
+            ripiego = subprocess.run(["scrivi-alla-regia", oggetto], input=testo + "\n", text=True,
+                                    capture_output=True, check=False, timeout=30)
+            if ripiego.returncode:
+                raise Fermo(f"consegna alla Regia fallita: {oggetto}")
+            print(ripiego.stdout.strip())
+        write_json(pending, messaggi[indice + 1:])
 
 
 def main(argv=None):
@@ -142,6 +162,7 @@ def main(argv=None):
     oggi = datetime.now(timezone.utc).date().isoformat()
     ramo = f"f/controllo-automatico-{oggi}"  # la data intera: un giro al giorno al massimo, il 1 e il 15 non si pestano mai
     titolo = f"Controllo automatico: rinnovo del {oggi}"
+    pending = argomenti.cache / f"traguardi-{oggi}.json"
     try:
         with pr_automatica.Guardia() as guardia:
             pr_automatica.verifica_pulita()  # una copia già modificata si ferma qui e NON si ripristina: le modifiche non sono del giro
@@ -151,16 +172,20 @@ def main(argv=None):
             if argomenti.apri_pr and not pr_automatica.prepara_ramo(ramo):
                 esito = pr_automatica.riprendi(ramo, titolo, argomenti.cache / "pr")
                 guardia.finito()
+                if not esito["errore"] and esito["pr"]:
+                    avvisa_traguardi(pending, esito["pr"])
                 print(f"{esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)
                 return 1 if esito["errore"] else 0
             guardia.attiva(lambda: FILE_DEL_CONTROLLO)  # il giro modifica i JSON del controllo: se non arriva in fondo (errore, SIGTERM) tornano com'erano
             prima, dopo, note = giro(argomenti.cache, picks=argomenti.picks)
+            if argomenti.apri_pr:
+                registra_traguardi(prima, dopo, pending)
             esito = pr_automatica.pubblica(ramo, titolo, testo_pr(oggi, prima, dopo, note), FILE_DEL_CONTROLLO, titolo, argomenti.cache / "pr",
                                            apri_pr=argomenti.apri_pr)
             if argomenti.apri_pr:
                 guardia.finito()
                 if not esito["errore"] and esito["pr"]:
-                    avvisa_traguardi(prima, dopo, esito["pr"])
+                    avvisa_traguardi(pending, esito["pr"])
             else:
                 esito["nota"] += f" Risultato in {copia_risultato(argomenti.cache)} (la copia è tornata pulita)."
             print(f"{titolo}. {esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)

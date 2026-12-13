@@ -182,17 +182,6 @@ def grouped_releases(cards, cache, github):
             {app_id: errors[repo] for app_id, repo in cards if repo in errors})
 
 
-def read_releases(cards, cache):
-    """Una release per scheda; chi non risponde resta senza, col motivo."""
-    found, errors = {}, {}
-    for card in cards:
-        try:
-            found[card["id"]] = cache.release(repository(card))
-        except (ValueError, OSError, subprocess.TimeoutExpired) as why:
-            errors[card["id"]] = str(why)[:200]
-    return found, errors
-
-
 def read_candidates(paths):
     """Adatta il JSONL di #575 senza usare testi o indirizzi estranei allo standard."""
     cards, identities = {}, {}
@@ -257,6 +246,8 @@ def candidate_store_packages(card, release):
 def audit_candidates(paths, cache, github, today):
     cards = read_candidates(paths)
     found, errors = grouped_releases(cards, cache, github)
+    checkpoint = cache.directory / "esiti-candidati" / today.isoformat()
+
     def check(card):
         app_id = card["id"]
         release = found.get(app_id)
@@ -267,13 +258,23 @@ def audit_candidates(paths, cache, github, today):
             if card["stars"]["count"] is None:
                 card["stars"]["count"] = release.get("stars")
         if card["license"] and release and not release.get("unavailable"):
+            inputs = json.dumps([1, {key: value for key, value in card.items() if key != "_keys"}, release],
+                                ensure_ascii=False, sort_keys=True).encode()
+            path = checkpoint / (hashlib.sha256(inputs).hexdigest() + ".json")
+            try:
+                return app_id, read_json(path)
+            except (FileNotFoundError, ValueError):
+                pass
             third_party = {app_id: dict(candidate_store_packages(card, release))}
             rows = evaluate([card], {}, found, {}, today, third_party=third_party)
             evidence = {system: row[app_id] for system, row in rows.items() if app_id in row}
-        return app_id, {"systems": evidence, "reason": errors.get(app_id) or (
-            "licenza non verificata" if not card["license"] else
-            "release non verificata" if not release or release.get("unavailable") else
-            "release assente o non stabile" if not standard.stable_release(release) else "")}
+            record = {"systems": evidence, "reason": "" if standard.stable_release(release) else "release assente o non stabile"}
+            temporary = {"il file non si scarica", "il digest di GitHub e SHA256SUMS non coincidono"}
+            if not any(row["why"] in temporary for row in evidence.values()):
+                write(record, path)
+            return app_id, record
+        return app_id, {"systems": evidence, "reason": errors.get(app_id) or
+                        ("licenza non verificata" if not card["license"] else "release non verificata")}
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         evaluated = dict(pool.map(check, cards))
@@ -1109,7 +1110,7 @@ def main(argv=None):
             cards, verified = read_json(CARDS), read_json(VERIFIED)
             today = datetime.now(timezone.utc).date()
             github = controllo_github.Releases()
-            cache = standard.Cache(args.cache, None, today)
+            cache = standard.Cache(args.cache, today)
             found, errors = grouped_releases(to_ask(cards, verified), cache, github)
             if errors:
                 raise Refused(f"{len(errors)} schede con risposta incompleta; riprendere dalla stessa cache")
@@ -1132,7 +1133,7 @@ def main(argv=None):
             print(f"{github.calls} richieste GraphQL, {github.points} punti GitHub")
         elif args.command == "candidati":
             today = datetime.now(timezone.utc).date()
-            report = audit_candidates(args.files, standard.Cache(args.cache, None, today),
+            report = audit_candidates(args.files, standard.Cache(args.cache, today),
                                       controllo_github.Releases(), today)
             write(report, args.out)
             print(json.dumps({key: value for key, value in report.items() if key not in ("results", "repo_ids")}))

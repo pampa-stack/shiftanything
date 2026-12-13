@@ -379,15 +379,6 @@ def evaluate(card, stars, release, system, today, preferred=None, former=()):
     return no("nessun hash pubblicato per il pacchetto")
 
 
-def reduce_release(data):
-    """What the cache keeps of GitHub's answer: no description, no author."""
-    if not data:
-        return {"missing": True}
-    fields = ("tag_name", "name", "draft", "prerelease", "html_url", "published_at")
-    return {**{k: data.get(k) for k in fields},
-            "assets": [{k: a.get(k) for k in ("name", "size", "digest", "browser_download_url")} for a in data.get("assets") or []]}
-
-
 def write_json(path, value):
     """Sostituisce un JSON completo anche se più processi usano la stessa cache."""
     path = Path(path)
@@ -406,8 +397,8 @@ def write_json(path, value):
 class Cache:
     """Una release datata per repository, con ripresa fra richieste."""
 
-    def __init__(self, directory, reader, today=None):
-        self.directory, self.reader, self.calls = directory, reader, 0
+    def __init__(self, directory, today=None):
+        self.directory = directory
         self.today = today or datetime.now(timezone.utc).date()
 
     def path(self, repo):
@@ -425,15 +416,6 @@ class Cache:
 
     def save(self, repo, release):
         write_json(self.path(repo), {"date": self.today.isoformat(), "release": release})
-
-    def release(self, repo):
-        cached = self.get(repo)
-        if cached is not None:
-            return cached
-        self.calls += 1
-        value = reduce_release(self.reader(repo))
-        self.save(repo, value)
-        return value
 
     def batch(self, repos, read):
         found, pending = {}, []

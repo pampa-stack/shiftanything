@@ -228,8 +228,8 @@ def acquire(cache, pause, accept_avatar_change=False):
     is left in place until the change is accepted with ``accept_avatar_change``;
     the cache record is not stored, so the next run checks the avatar again.
     When no download succeeds, the registered logo or eligible avatar is kept
-    instead of degrading to initials. SOURCES.json is rewritten once at the end, so an
-    interrupted run leaves the full baseline for the resume to compare against.
+    instead of degrading to initials. SOURCES.json is replaced atomically at the
+    end, so an interrupted run leaves the baseline and exclusions readable.
     """
     cache.mkdir(parents=True, exist_ok=True)
     ASSETS.mkdir(parents=True, exist_ok=True)
@@ -331,7 +331,10 @@ def acquire(cache, pause, accept_avatar_change=False):
         records.append(record)
         print(f'{index + 1}/{len(entries)} {record["id"]}: {record["kind"]}', flush=True)
     manifest.update(format=1, total_bytes=sum(r['bytes'] for r in records), icons=records)
-    MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
+    with tempfile.TemporaryDirectory(dir=MANIFEST.parent, prefix='.ai-icons-') as directory:
+        staged_manifest = Path(directory) / MANIFEST.name
+        staged_manifest.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        staged_manifest.replace(MANIFEST)
     return changed
 
 

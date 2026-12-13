@@ -277,6 +277,28 @@ class IconeAI(unittest.TestCase):
             self.assertFalse((cache / (voci[0]['id'] + '.json')).exists())
 
     @unittest.skipUnless(HAS_PILLOW, NEEDS_PILLOW)
+    def test_scrittura_interrotta_del_manifest_conserva_le_esclusioni(self):
+        with tempfile.TemporaryDirectory() as lavoro:
+            radice, icone, manifest, voci, _, _, finta, _ = self._finto_acquire(
+                lavoro, [('#3279cb', '#3279cb')])
+            documento = json.loads(manifest.read_text())
+            documento['owner_avatar_exclusions'] = {voci[0]['id']: 'photographic'}
+            manifest.write_text(json.dumps(documento))
+            prima = manifest.read_bytes()
+            scrivi = Path.write_text
+
+            def scrittura_interrotta(path, testo, *args, **kwargs):
+                if path.name == manifest.name:
+                    scrivi(path, testo[:10], *args, **kwargs)
+                    raise OSError('scrittura interrotta')
+                return scrivi(path, testo, *args, **kwargs)
+
+            with patch.object(Path, 'write_text', scrittura_interrotta):
+                with self.assertRaisesRegex(OSError, 'scrittura interrotta'):
+                    self._esegui_acquire(radice, icone, manifest, finta, lavoro)
+            self.assertEqual(manifest.read_bytes(), prima)
+
+    @unittest.skipUnless(HAS_PILLOW, NEEDS_PILLOW)
     def test_interruzione_non_perde_il_confronto_alla_ripresa(self):
         with tempfile.TemporaryDirectory() as lavoro:
             coppie = [('#3279cb', '#3279cb'), ('#2279cb', '#cb2279')]

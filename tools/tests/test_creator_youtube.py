@@ -753,6 +753,25 @@ class TestFonti587(unittest.TestCase):
         generico = {"snippet": {"description": "Decoding family relationships"}}
         self.assertEqual(cy.argomenti_del(generico)[0], [])
 
+    def test_una_citazione_in_altra_scrittura_non_cambia_la_lingua(self):
+        self.assertEqual(cy.lingua_dal_testo(
+            "I teach software engineering on this channel and on my blog. 中文"), "en")
+        self.assertEqual(cy.lingua_dal_testo("이 채널에서는 인공지능을 공부합니다."), "ko")
+
+    def test_la_ricerca_facoltativa_conserva_le_due_fonti(self):
+        id_video = "UC" + "E" * 22
+        voce = canale(id_video, "Voce", "voce", iscritti=50_000, attivo_giorni_fa=1,
+                      descrizione="Learn Linux and programming with us.", lingua_audio="en")
+        doc, report, _, _ = giro_isolato(
+            [], [voce], {"tech": [id_video]}, cerca_anche=True,
+            scoperta=({("id", id_video): ["lista"]}, {"lista": {"errore": None}}))
+        scheda, = doc["entries"]
+        fonti = report["fonti_per_scheda"][scheda["id"]]
+        self.assertIn("lista", fonti)
+        ricerca, = set(fonti) - {"lista"}
+        self.assertEqual(report["fonti_ricerche"][ricerca], OGGI.isoformat())
+        self.assertNotIn("key=", ricerca)
+
     def test_scoperta_unisce_le_fonti_senza_visitare_i_link(self):
         from unittest import mock
 

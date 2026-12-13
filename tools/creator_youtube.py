@@ -7,6 +7,7 @@ Uso:
   python3 tools/creator_youtube.py --scopri               # fonti pubbliche, senza chiave
   # Per --aggiorna, iniettare YOUTUBE_API_KEY da 1Password nell’ambiente.
   python3 tools/creator_youtube.py --aggiorna --da-fonti   # verifica i candidati scoperti
+  python3 tools/creator_youtube.py --aggiorna --da-fonti --cerca-anche --paesi IT,ES,BR,US
   python3 tools/creator_youtube.py --aggiorna [--paesi IT,DE]
                                                           # rilegge i canali e riscrive creator.json
 
@@ -343,6 +344,10 @@ FONTI_AWESOME = (
     "wesleyheron/youtube-br-desenvolvimento",
     "linsa-io/youtube",
     "PrejudiceNeutrino/YouTube_Channels",
+    "rcarubbi/awesome-spanish-youtubers",
+    "ArisGuimera/Tutoriales-programacion",
+    "MrDonkey08/Recursos-de-computacion-e-informatica",
+    "syntaxerror404page/concocimiento_en_programacion",
 )
 REPO_GITHUB = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+")
 LINK_PROFILO = re.compile(
@@ -434,6 +439,10 @@ def url_canale(custom_url: str | None, channel_id: str) -> str:
 
 def fonte_api(channel_id: str) -> str:
     return f"{FONTI_API}?part=snippet,statistics,contentDetails&id={channel_id}"
+
+
+def url_api(metodo: str, parametri: dict[str, str]) -> str:
+    return f"{API}/{metodo}?{urllib.parse.urlencode(sorted(parametri.items()))}"
 
 
 class ErroreApi(Exception):
@@ -530,8 +539,7 @@ class Api:
             pass  # la cache è solo un risparmio di quota: se non si scrive, il giro continua
 
     def _get(self, metodo: str, parametri: dict[str, str], costo_unita: int = 1) -> dict:
-        query = urllib.parse.urlencode(sorted(parametri.items()))
-        url_senza_chiave = f"{API}/{metodo}?{query}"
+        url_senza_chiave = url_api(metodo, parametri)
         digest = hashlib.sha256(url_senza_chiave.encode()).hexdigest()[:24]
         percorso = self.cache / f"{digest}.json"
         if self.usa_cache and percorso.exists():
@@ -684,14 +692,18 @@ PAROLE_LINGUA: dict[str, set[str]] = {
 def lingua_dal_testo(testo: str) -> str | None:
     """Lingua del testo: alfabeto (cirillico, cinese, giapponese) o parole frequenti; None se non
     c'è un vincitore netto (almeno 3 parole e il doppio della seconda)."""
-    if re.search(r"[\u10a0-\u10ff]", testo):
-        return "ka"
-    if re.search(r"[\u3040-\u30ff]", testo):
-        return "ja"
-    if re.search(r"[\u4e00-\u9fff]", testo):
-        return "zh"
-    if re.search(r"[\u0400-\u04ff]", testo):
-        return "uk" if re.search(r"[іїєґ]", testo.lower()) else "ru"
+    lettere = sum(c.isalpha() for c in testo)
+    cinese_giapponese = "ja" if re.search(r"[\u3040-\u30ff]", testo) else "zh"
+    cirillico = "uk" if re.search(r"[іїєґ]", testo.lower()) else "ru"
+    for intervallo, lingua in (
+        (r"[\u10a0-\u10ff]", "ka"),
+        (r"[\u3040-\u30ff\u4e00-\u9fff]", cinese_giapponese),
+        (r"[\u0400-\u04ff]", cirillico),
+        (r"[\uac00-\ud7af]", "ko"),
+    ):
+        caratteri = len(re.findall(intervallo, testo))
+        if caratteri and 2 * caratteri >= lettere:
+            return lingua
     parole = re.findall(r"[^\W\d_]+", testo.lower())
     punti = sorted(((sum(1 for p in parole if p in lessico), lingua) for lingua, lessico in PAROLE_LINGUA.items()), reverse=True)
     (migliore, lingua), (secondo, _) = punti[0], punti[1]
@@ -809,7 +821,7 @@ def motivo_criteri(canale: dict, limite_attivita: dt.date) -> str | None:
 
 
 def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche: int, usa_cache: bool,
-                     transport=None, scoperta=None) -> int:
+                     transport=None, scoperta=None, cerca_anche: bool = False) -> int:
     chiave = os.environ.get("YOUTUBE_API_KEY", "").strip()
     if not chiave:
         print("Serve YOUTUBE_API_KEY nell'ambiente (mai in argv, mai nei file).", file=sys.stderr)
@@ -965,30 +977,35 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             piano.append((paese, lingua, nome))
 
     candidati: dict[str, str] = {}
-    for paese, lingua, domanda in ([] if parziale or scoperta is not None else piano):
+    fonti_per_id: dict[str, set[str]] = {}
+    fonti_ricerche: dict[str, str] = {}
+    for paese, lingua, domanda in ([] if parziale or (scoperta is not None and not cerca_anche) else piano):
         if api.ricerche_spese >= max_ricerche:
             motivo_fuori.append({"ricerca": domanda, "motivo": "tetto ricerche raggiunto"})
             parziale = True
             break
         try:
-            risultati = api.cerca(
-                part="snippet", q=domanda, type="channel", regionCode=paese,
-                relevanceLanguage="zh-Hans" if lingua == "zh" else "zh-Hant" if lingua == "zh-TW" else lingua,
-                order="viewCount", maxResults="50",
-            )
+            parametri = {
+                "part": "snippet", "q": domanda, "type": "channel", "regionCode": paese,
+                "relevanceLanguage": {"zh": "zh-Hans", "zh-TW": "zh-Hant"}.get(lingua, lingua),
+                "order": "viewCount", "maxResults": "50",
+            }
+            risultati = api.cerca(**parametri)
         except QuotaFinita as errore:
             # Quota finita lato Google (anche per ricerche di altri): si tengono i candidati già trovati.
             parziale = True
             motivo_fuori.append({"ricerca": domanda, "motivo": "quota ricerche del giorno finita", "errore": str(errore)[:120]})
             break
+        fonte = url_api("search", parametri)
+        fonti_ricerche[fonte] = api.letta_il
         for voce_ricerca in risultati.get("items", []):
             identificativo = voce_ricerca.get("id", {}).get("channelId")
             if identificativo:
                 candidati.setdefault(identificativo, lingua)
+                fonti_per_id.setdefault(identificativo, set()).add(fonte)
 
     # 3) Dati completi dei candidati nuovi. Gli alias vengono uniti per ID ufficiale.
     scoperti = {}
-    fonti_per_id = {}
     if scoperta is not None:
         riferimenti, fonti = scoperta
         parziale |= any(f["errore"] == "lettura fallita" for f in fonti.values())
@@ -1147,6 +1164,8 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
         rapporto["scoperta"] = rapporto_fonti(*scoperta)
         rapporto["nuovi_per_fonte"] = dict(sorted(aggiunti_per_fonte.items()))
         rapporto["fonti_per_scheda"] = fonti_per_scheda
+        if cerca_anche:
+            rapporto["fonti_ricerche"] = fonti_ricerche
     scrivi_atomico(REPORT, json.dumps(rapporto, ensure_ascii=False, indent=2) + "\n")
     print(f"Scritte {len(doc['entries'])} voci ({riletti_ok} rilette, {rapporto['nuovi']} nuove, {rapporto['rimossi']} uscite)"
           f"{' · GIRO PARZIALE (quota o tetto)' if parziale else ''}; "
@@ -1161,6 +1180,7 @@ def main() -> int:
     parser.add_argument("--aggiorna", action="store_true", help="rilegge i canali e riscrive creator.json")
     parser.add_argument("--scopri", action="store_true", help="elenca candidati pubblici senza chiave YouTube")
     parser.add_argument("--da-fonti", action="store_true", help="con --aggiorna, usa le fonti pubbliche invece della ricerca API")
+    parser.add_argument("--cerca-anche", action="store_true", help="con --da-fonti, aggiunge la ricerca YouTube nei paesi scelti")
     parser.add_argument("--lista", action="append", default=[], metavar="OWNER/REPO",
                         help="lista GitHub pubblica aggiuntiva, anche trovata su awesome.ecosyste.ms")
     parser.add_argument("--paesi", default="", help="limita --aggiorna a questi paesi (es. IT,DE)")
@@ -1175,8 +1195,12 @@ def main() -> int:
     if any(not REPO_GITHUB.fullmatch(nome) or any(p in {".", ".."} for p in nome.split("/"))
            for nome in argomenti.lista):
         parser.error("--lista richiede OWNER/REPO")
-    if argomenti.da_fonti and (not argomenti.aggiorna or argomenti.paesi):
-        parser.error("--da-fonti richiede --aggiorna e non usa --paesi")
+    if argomenti.da_fonti and not argomenti.aggiorna:
+        parser.error("--da-fonti richiede --aggiorna")
+    if argomenti.cerca_anche and not (argomenti.da_fonti and argomenti.paesi):
+        parser.error("--cerca-anche richiede --da-fonti e --paesi")
+    if argomenti.da_fonti and argomenti.paesi and not argomenti.cerca_anche:
+        parser.error("--da-fonti usa --paesi solo con --cerca-anche")
     if argomenti.lista and not (argomenti.scopri or argomenti.da_fonti):
         parser.error("--lista richiede --scopri o --da-fonti")
     if argomenti.scopri:
@@ -1188,7 +1212,7 @@ def main() -> int:
         scoperta = (scopri_fonti(oggi, argomenti.lista)
                     if argomenti.da_fonti and os.environ.get("YOUTUBE_API_KEY", "").strip() else None)
         return comando_aggiorna(oggi, paesi, argomenti.max_ricerche, not argomenti.nocache,
-                                transport=_leggi_url, scoperta=scoperta)
+                                transport=_leggi_url, scoperta=scoperta, cerca_anche=argomenti.cerca_anche)
     parser.print_help()
     return 0
 

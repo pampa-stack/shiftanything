@@ -209,6 +209,21 @@ def check_tcc_evidence(log, bid, applications, process_ids, phase_name, reread=N
     return evidence
 
 
+def prepare_window_observers(root, common):
+    # Run the actual binaries through macOS first-run checks while no app is open.
+    # Their self-tests work on synthetic data and do not request access or click.
+    deadline = time.monotonic() + common.VERIFICATION_TIMEOUT
+    for name in ('window-info', 'verification-window'):
+        try:
+            result = subprocess.run([str(root / name), '--test'], capture_output=True, text=True,
+                                    timeout=common.remaining_wait(deadline, common.VERIFICATION_TIMEOUT))
+        except subprocess.TimeoutExpired as error:
+            raise RuntimeError(f'STOP preflight of {name} timed out; never answered') from error
+        if result.returncode != 0 or not result.stdout.startswith('PASS '):
+            raise RuntimeError(f'STOP preflight of {name} failed: ' + (result.stdout + result.stderr)[-1400:])
+        print(f'PASS {name} executed its self-test before app opening', flush=True)
+
+
 def main():
     if not __debug__:
         raise RuntimeError('STOP proof requires enabled assertions')
@@ -243,6 +258,7 @@ def main():
     assert 'NO WINDOWS' in observer.stdout and 'trusted=true' in observer.stdout
     print('PASS own AX observer trusted; no permission requested', flush=True)
     if app_id == 'labplot':
+        prepare_window_observers(root, common)
         print('LABPLOT PROOF: stage the reviewed private DMGs, observe both openings and move the copy to private Trash', flush=True)
     else:
         print('NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout', flush=True)
@@ -282,9 +298,9 @@ def main():
         main_pattern = '^' + re.escape(str(bundle / 'Contents/MacOS')) + '/'
         ids = []
         for _ in range(40):
+            common.system_windows(root, verifying_app=recipe['name'])
             if app is not None and app.poll() is not None:
                 raise RuntimeError(f"STOP sandboxed {recipe['name']} exited during startup (status {app.returncode})")
-            common.system_windows(root, verifying_app=recipe['name'])
             ids = common.pids(['-f', main_pattern])
             if ids:
                 break

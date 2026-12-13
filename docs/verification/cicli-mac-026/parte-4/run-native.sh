@@ -14,9 +14,12 @@ source "$root/permission-keys.sh"
 [[ -f "$root/.air-authorized" ]] || { echo "STOP Air authorization marker missing"; exit 77; }
 if [[ "$id" == labplot ]]; then
     guard=(--preferences-only)
+    # Both opens can spend up to 300 seconds in Gatekeeper before TCC sampling.
+    cycle_seconds=1800
 else
     /usr/bin/python3 -B "$root/prepare-identity-seed.py" "$root" "$id"
     guard=(--identity-guard "$root/app-identities-$id.json")
+    cycle_seconds=300
 fi
 echo "AIR assigned by MAIN; no personal-input idle wait"
 free=$(df -g "$root" | awk 'NR==2 {print $4}'); (( free >= 9 )) || { echo "STOP disk $free GiB"; exit 3; }
@@ -107,4 +110,4 @@ fi
 printf 'synthetic user data\n' > "$profile/synthetic-user-data.txt"
 mkdir -p "$profile/"{tmp,Applications,.Trash,Library/Caches/ShiftAnything,Library/Keychains}
 touch "$profile/.shift280-profile"
-/usr/bin/python3 -B "$root/keychain-session.py" "$profile" "${guard[@]}" --timeout "${SHIFT_CYCLE_SECONDS:-300}" -- /usr/bin/python3 -B "$root/native-cycle.py" "$id" "$profile" "$out"
+/usr/bin/python3 -B "$root/keychain-session.py" "$profile" "${guard[@]}" --timeout "${SHIFT_CYCLE_SECONDS:-$cycle_seconds}" -- /usr/bin/python3 -B "$root/native-cycle.py" "$id" "$profile" "$out"

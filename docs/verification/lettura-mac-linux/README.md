@@ -1,6 +1,6 @@
 # Lettura statica dei pacchetti Mac su Linux
 
-La lettura controlla il digest e la dimensione dell'asset, individua le app e legge identità, architetture e forma di installazione senza avviare gli eseguibili. Il profilo utente indica la destinazione della ricetta di copia. Il lettore risale da `LC_CODE_SIGNATURE` al blob CMS e chiede a OpenSSL di verificare il collegamento al CodeDirectory e individuare il certificato che ha firmato. Registra il Team ID quando l'OU del firmatario Developer ID Application coincide con il Team ID del CodeDirectory su tutte le architetture del binario. Il launcher applica su macOS i controlli di firma, catena Apple, Gatekeeper e notarizzazione al momento di installare.
+La lettura controlla il digest e la dimensione dell'asset, individua le app e legge identità, architetture e forma di installazione senza avviare gli eseguibili. Il profilo utente indica la destinazione della ricetta di copia. Il lettore risale da `LC_CODE_SIGNATURE` al CMS del CodeDirectory. OpenSSL verifica il contenuto firmato e la catena fino alla radice Apple fissata nel repository. La catena del firmatario viene ricostruita usando solo gli intermedi Developer ID G1 e G2 fissati, anche se il CMS contiene altri certificati. La lettura accetta un certificato Developer ID Application con uso Code Signing quando l'OU coincide con il Team ID del CodeDirectory per tutte le architetture. I certificati DER, i digest e [la loro provenienza](../../../ATTRIBUTION.md#apple-pki-for-offline-developer-id-verification) permettono il controllo senza consultare la rete. OpenSSL accetta le estensioni critiche private di Apple e il lettore controlla esplicitamente l'OID Developer ID Application del firmatario. La regola `copia_developer_id_verifica_mac` usa il percorso nativo che verifica firma Developer ID, Gatekeeper e notarizzazione su macOS al momento di installare.
 
 Il lettore segue la documentazione pubblica del formato Mach-O e di OpenSSL. [Mach-O File Format Reference, 2009, mach_header e fat_header](https://leopard-adc.pepas.com/documentation/DeveloperTools/Conceptual/MachORuntime/Reference/reference.html), [Apple TN3126, Code signature storage](https://developer.apple.com/documentation/technotes/tn3126-inside-code-signing-hashes), [OpenSSL 3.0, cms](https://docs.openssl.org/3.0/man1/openssl-cms/).
 
@@ -32,7 +32,7 @@ systemd-run --user --scope -p MemoryMax=4G python3 tools/lettura_statica_mac_lin
 
 `lettura_statica_mac_confronta.py --recipe-only` seleziona le ricevute Air con i sette dati richiesti per la ricetta: identificatore del bundle, nome dell'eseguibile, insieme delle architetture, archivi annidati, numero di app, scope e Team ID. La copia di un singolo bundle alla radice dell'archivio documenta lo scope utente. Il Team ID Air viene da `codesign`. Un confronto conta solo se Linux ha riverificato i byte e tutti e sette i dati coincidono.
 
-AX42 ha letto 70 dei 75 asset con ricevuta completa, con 66 digest riconfermati e **52 coincidenze complete**. Dopo il superamento della soglia il giro è passato alla coda #581, con cinque immagini grandi ancora prive di referto. Il [referto CMS](confronto-cms.json) conserva i valori Air e Linux per asset.
+AX42 ha letto 70 dei 75 asset con ricevuta completa, con 66 digest riconfermati e **50 coincidenze complete**. Dopo il superamento della soglia il giro è passato alla coda #581, con cinque immagini grandi ancora prive di referto. La verifica della catena Apple ha ridotto da 52 a 50 i referti coincidenti. Il [referto CMS](confronto-cms.json) conserva i valori Air e Linux per asset.
 
 Le ricevute Air contengono anche i risultati di `codesign --verify`, di Gatekeeper e della notarizzazione, i permessi ed entitlement TCC/AppleEvents/App Sandbox, la rilevazione di Qt, gli import e le destinazioni delle preferenze e gli strumenti di estrazione utilizzati sull'Air. I risultati di fiducia dipendono da macOS e si ricontrollano all'installazione. Permessi, framework, sonde sulle preferenze e aggiornatori descrivono il comportamento dell'app o controlli ulteriori dell'Air. Gli estrattori descrivono l'ambiente di misura. La ricetta di copia usa i sette dati strutturali.
 
@@ -48,19 +48,19 @@ python3 tools/catalogo_mac_linux.py \
 
 `CODA_581_CONFORME` contiene la data della misura e le righe della coda #581 con struttura conforme e provenienza `schede` o `candidati`. `BUNDLE_COMPILATI` è il risultato di `cargo run -p artcraft-launcher-core --example auto_check -- bundles` sulla base del catalogo. Il generatore riusa la misura #581 e i metadati #583, abbina la lettura a URL, nome, digest e lunghezza e controlla i conflitti di identità. Per le nuove schede verifica la licenza al tag e sceglie le descrizioni bilingui dalla tassonomia #579 o dalla [redazione per questo lotto](../../../tools/catalogo_mac_linux.tsv), legata al digest del sommario Homebrew. I sommari hanno [attribuzione BSD-2-Clause](../schede-da-script-579/LICENSE.homebrew-cask). Scrive i due dati incorporati e un referto con l'esito di ciascun asset.
 
-## Esito della coda con Team ID
+## Esito indicato dalla catena Apple
 
-La rilettura CMS ha riconfermato struttura, digest e Team ID per tutti i **341 asset** conformi della #581, per **36.596.501.021 byte**. I pacchetti e le estrazioni sono stati rimossi a fine lettura.
+Sono stati riletti **341 asset** della coda #581, per **36.596.501.021 byte**. Risultano 341 digest riconfermati e 341 letture strutturali conformi. I pacchetti e le estrazioni sono stati rimossi a fine lettura.
 
-| Origine nella #581 | Letti con Team ID | Nuove offerte |
-| --- | ---: | ---: |
-| Schede esistenti | 51 | 50 |
-| Candidati | 290 | 276 |
-| Totale | **341** | **326** |
+| Provenienza | Asset riletti | Team ID convalidati | Nuove offerte |
+| --- | ---: | ---: | ---: |
+| Schede della #581 | 51 | 51 | 50 |
+| Candidati della #581 | 290 | 280 | 266 |
+| Totale | **341** | **331** | **316** |
 
-Dei 276 candidati ammessi, 109 hanno già una scheda nella base aggiornata e 167 entrano nel catalogo. In totale si attivano 159 offerte su schede già presenti e 167 su schede nuove. `install_key_counts` su macOS Apple Silicon passa da **240 a 566**.
+`install_key_counts` su macOS Apple Silicon passa da **240 a 556** nella PR corretta (il giro precedente riportava 566). Sono 316 nuove offerte, di cui 156 su schede già presenti e 160 su nuove schede.
 
-Il [referto del catalogo](catalogo-cms.json) conserva anche i 15 esiti esclusi. Sette identità erano già riservate, sette versioni interne differivano dalla release e l'identificatore del bundle di KCC conteneva spazi, che il launcher esclude. Si può usare il referto come `CODA_581_CONFORME` per rigenerare il dato sulla stessa base.
+Il [referto del catalogo](catalogo-cms.json) conserva i motivi dei 25 esiti esclusi. Può essere usato come `CODA_581_CONFORME` per rigenerare il dato sulla stessa base.
 
 ## Misura storica su AX42 prima del Team ID
 

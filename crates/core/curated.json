@@ -102485,66 +102485,6 @@
     }
   },
   {
-    "id": "cask-chrysalis-25026fc7daf3e10d",
-    "name": "Chrysalis",
-    "repo": "https://github.com/keyboardio/Chrysalis",
-    "author": "keyboardio",
-    "level": "avanz",
-    "category": "sistema",
-    "description": {
-      "it": "Configura un dispositivo o prepara il software che gli serve.",
-      "en": "Configure a device or prepare the software it needs."
-    },
-    "alternatives": [],
-    "license": "GPL-3.0",
-    "license_url": "https://github.com/keyboardio/Chrysalis/blob/v0.13.3/COPYING",
-    "website": "https://github.com/keyboardio/Chrysalis",
-    "releases": "https://github.com/keyboardio/Chrysalis/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://formulae.brew.sh/cask/chrysalis"
-    },
-    "release": {
-      "version": "0.13.3",
-      "date": "2023-12-19",
-      "source": "https://github.com/keyboardio/Chrysalis/releases/tag/v0.13.3",
-      "packages": [
-        {
-          "platform": "macos",
-          "size_min": 192771636,
-          "size_max": 192771636
-        }
-      ]
-    },
-    "distribution": [
-      {
-        "platform": "macos",
-        "manager": "homebrew",
-        "id": "chrysalis",
-        "source": "https://formulae.brew.sh/cask/chrysalis",
-        "download_size": 192771636,
-        "download_size_source": "https://github.com/keyboardio/Chrysalis/releases/download/v0.13.3/Chrysalis-0.13.3-universal.dmg",
-        "download_size_checked": "2026-12-13"
-      }
-    ],
-    "stars": {
-      "count": 529,
-      "date": "2026-12-13",
-      "source": "https://github.com/keyboardio/Chrysalis/stargazers"
-    }
-  },
-  {
     "id": "cask-claude-status-bar-2050eabc64f9d6a1",
     "name": "Claude Status Bar",
     "repo": "https://github.com/m1ckc3s/claude-status-bar",
@@ -103262,66 +103202,6 @@
       "count": 5878,
       "date": "2026-12-13",
       "source": "https://github.com/freedomofpress/dangerzone/stargazers"
-    }
-  },
-  {
-    "id": "cask-datweatherdoe-7c8ef5ddbd01f26d",
-    "name": "DatWeatherDoe",
-    "repo": "https://github.com/inderdhir/DatWeatherDoe",
-    "author": "inderdhir",
-    "level": "avanz",
-    "category": "sistema",
-    "description": {
-      "it": "Consulta le condizioni meteo nella barra dei menu.",
-      "en": "Check weather conditions from the menu bar."
-    },
-    "alternatives": [],
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/inderdhir/DatWeatherDoe/blob/5.6.2/LICENSE",
-    "website": "https://github.com/inderdhir/DatWeatherDoe",
-    "releases": "https://github.com/inderdhir/DatWeatherDoe/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://formulae.brew.sh/cask/datweatherdoe"
-    },
-    "release": {
-      "version": "5.6.2",
-      "date": "2026-03-06",
-      "source": "https://github.com/inderdhir/DatWeatherDoe/releases/tag/5.6.2",
-      "packages": [
-        {
-          "platform": "macos",
-          "size_min": 599138,
-          "size_max": 599138
-        }
-      ]
-    },
-    "distribution": [
-      {
-        "platform": "macos",
-        "manager": "homebrew",
-        "id": "datweatherdoe",
-        "source": "https://formulae.brew.sh/cask/datweatherdoe",
-        "download_size": 599138,
-        "download_size_source": "https://github.com/inderdhir/DatWeatherDoe/releases/download/5.6.2/DatWeatherDoe-5.6.2.dmg",
-        "download_size_checked": "2026-12-13"
-      }
-    ],
-    "stars": {
-      "count": 535,
-      "date": "2026-12-13",
-      "source": "https://github.com/inderdhir/DatWeatherDoe/stargazers"
     }
   },
   {
@@ -104225,66 +104105,6 @@
     }
   },
   {
-    "id": "cask-gitahead-4e01ba76e75a629d",
-    "name": "GitAhead",
-    "repo": "https://github.com/gitahead/gitahead",
-    "author": "gitahead",
-    "level": "avanz",
-    "category": "sviluppo",
-    "description": {
-      "it": "Gestisci le modifiche di un progetto Git da un'interfaccia grafica.",
-      "en": "Manage changes to a Git project through a graphical interface."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/gitahead/gitahead/blob/v2.7.1/LICENSE.md",
-    "website": "https://github.com/gitahead/gitahead",
-    "releases": "https://github.com/gitahead/gitahead/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://formulae.brew.sh/cask/gitahead"
-    },
-    "release": {
-      "version": "2.7.1",
-      "date": "2023-12-20",
-      "source": "https://github.com/gitahead/gitahead/releases/tag/v2.7.1",
-      "packages": [
-        {
-          "platform": "macos",
-          "size_min": 40405692,
-          "size_max": 40405692
-        }
-      ]
-    },
-    "distribution": [
-      {
-        "platform": "macos",
-        "manager": "homebrew",
-        "id": "gitahead",
-        "source": "https://formulae.brew.sh/cask/gitahead",
-        "download_size": 40405692,
-        "download_size_source": "https://github.com/gitahead/gitahead/releases/download/v2.7.1/GitAhead-2.7.1.dmg",
-        "download_size_checked": "2026-12-13"
-      }
-    ],
-    "stars": {
-      "count": 1961,
-      "date": "2026-12-13",
-      "source": "https://github.com/gitahead/gitahead/stargazers"
-    }
-  },
-  {
     "id": "cask-gitcomet-18252d8b55393277",
     "name": "GitComet",
     "repo": "https://github.com/Auto-Explore/GitComet",
@@ -104462,66 +104282,6 @@
       "count": 1425,
       "date": "2026-12-13",
       "source": "https://github.com/gopher64/gopher64/stargazers"
-    }
-  },
-  {
-    "id": "cask-gqrx-7427491ef9e6a602",
-    "name": "Gqrx",
-    "repo": "https://github.com/gqrx-sdr/gqrx",
-    "author": "gqrx-sdr",
-    "level": "avanz",
-    "category": "rete",
-    "description": {
-      "it": "Controlla segnali, connessioni o dati scambiati con altri dispositivi.",
-      "en": "Monitor signals, connections or data exchanged with other devices."
-    },
-    "alternatives": [],
-    "license": "GPL-3.0",
-    "license_url": "https://github.com/gqrx-sdr/gqrx/blob/v2.17.7/COPYING",
-    "website": "https://www.gqrx.dk/",
-    "releases": "https://github.com/gqrx-sdr/gqrx/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://formulae.brew.sh/cask/gqrx"
-    },
-    "release": {
-      "version": "2.17.7",
-      "date": "2025-05-27",
-      "source": "https://github.com/gqrx-sdr/gqrx/releases/tag/v2.17.7",
-      "packages": [
-        {
-          "platform": "macos",
-          "size_min": 52257893,
-          "size_max": 52257893
-        }
-      ]
-    },
-    "distribution": [
-      {
-        "platform": "macos",
-        "manager": "homebrew",
-        "id": "gqrx",
-        "source": "https://formulae.brew.sh/cask/gqrx",
-        "download_size": 52257893,
-        "download_size_source": "https://github.com/gqrx-sdr/gqrx/releases/download/v2.17.7/Gqrx-2.17.7-arm64.dmg",
-        "download_size_checked": "2026-12-13"
-      }
-    ],
-    "stars": {
-      "count": 3734,
-      "date": "2026-12-13",
-      "source": "https://github.com/gqrx-sdr/gqrx/stargazers"
     }
   },
   {
@@ -106445,66 +106205,6 @@
     }
   },
   {
-    "id": "cask-monokle-de7bf21a62d4714d",
-    "name": "Monokle",
-    "repo": "https://github.com/kubeshop/monokle",
-    "author": "kubeshop",
-    "level": "avanz",
-    "category": "infra",
-    "description": {
-      "it": "Esamina e modifica i manifesti YAML di Kubernetes.",
-      "en": "Review and edit Kubernetes YAML manifests."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/kubeshop/monokle/blob/v2.4.8/LICENSE",
-    "website": "https://github.com/kubeshop/monokle",
-    "releases": "https://github.com/kubeshop/monokle/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://formulae.brew.sh/cask/monokle"
-    },
-    "release": {
-      "version": "2.4.8",
-      "date": "2024-05-16",
-      "source": "https://github.com/kubeshop/monokle/releases/tag/v2.4.8",
-      "packages": [
-        {
-          "platform": "macos",
-          "size_min": 263352966,
-          "size_max": 263352966
-        }
-      ]
-    },
-    "distribution": [
-      {
-        "platform": "macos",
-        "manager": "homebrew",
-        "id": "monokle",
-        "source": "https://formulae.brew.sh/cask/monokle",
-        "download_size": 263352966,
-        "download_size_source": "https://github.com/kubeshop/monokle/releases/download/v2.4.8/Monokle-mac-2.4.8-universal.dmg",
-        "download_size_checked": "2026-12-13"
-      }
-    ],
-    "stars": {
-      "count": 2139,
-      "date": "2026-12-13",
-      "source": "https://github.com/kubeshop/monokle/stargazers"
-    }
-  },
-  {
     "id": "cask-mountmate-a6dc53f0f8c170fd",
     "name": "MountMate",
     "repo": "https://github.com/homielab/mountmate",
@@ -107825,66 +107525,6 @@
     }
   },
   {
-    "id": "cask-pluginval-008ccc96dfb0be9e",
-    "name": "pluginval",
-    "repo": "https://github.com/Tracktion/pluginval",
-    "author": "Tracktion",
-    "level": "avanz",
-    "category": "video",
-    "description": {
-      "it": "Esegui prove e controlli di compatibilità sui plug-in audio.",
-      "en": "Run validation and compatibility checks on audio plug-ins."
-    },
-    "alternatives": [],
-    "license": "GPL-3.0",
-    "license_url": "https://github.com/Tracktion/pluginval/blob/v1.0.4/LICENSE",
-    "website": "https://www.tracktion.com/develop/pluginval",
-    "releases": "https://github.com/Tracktion/pluginval/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://formulae.brew.sh/cask/pluginval"
-    },
-    "release": {
-      "version": "1.0.4",
-      "date": "2024-12-04",
-      "source": "https://github.com/Tracktion/pluginval/releases/tag/v1.0.4",
-      "packages": [
-        {
-          "platform": "macos",
-          "size_min": 9202795,
-          "size_max": 9202795
-        }
-      ]
-    },
-    "distribution": [
-      {
-        "platform": "macos",
-        "manager": "homebrew",
-        "id": "pluginval",
-        "source": "https://formulae.brew.sh/cask/pluginval",
-        "download_size": 9202795,
-        "download_size_source": "https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_macOS.zip",
-        "download_size_checked": "2026-12-13"
-      }
-    ],
-    "stars": {
-      "count": 629,
-      "date": "2026-12-13",
-      "source": "https://github.com/Tracktion/pluginval/stargazers"
-    }
-  },
-  {
     "id": "cask-programmable-tooltip-09a6854a8cc2c537",
     "name": "Programmable Tooltip",
     "repo": "https://github.com/tanin47/programmable-tooltip",
@@ -107942,66 +107582,6 @@
       "count": 952,
       "date": "2026-12-13",
       "source": "https://github.com/tanin47/programmable-tooltip/stargazers"
-    }
-  },
-  {
-    "id": "cask-prompt-declaration-language-a497651596aef580",
-    "name": "PDL",
-    "repo": "https://github.com/IBM/prompt-declaration-language",
-    "author": "IBM",
-    "level": "avanz",
-    "category": "agenti",
-    "description": {
-      "it": "Usa o configura un'applicazione basata su modelli generativi.",
-      "en": "Use or configure an application built around generative models."
-    },
-    "alternatives": [],
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/IBM/prompt-declaration-language/blob/v0.9.3/LICENSE",
-    "website": "https://ibm.github.io/prompt-declaration-language/",
-    "releases": "https://github.com/IBM/prompt-declaration-language/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "review": {
-      "method": "fonti_ufficiali",
-      "date": "2026-12-13",
-      "source": "https://formulae.brew.sh/cask/pdl"
-    },
-    "release": {
-      "version": "0.9.3",
-      "date": "2026-02-26",
-      "source": "https://github.com/IBM/prompt-declaration-language/releases/tag/v0.9.3",
-      "packages": [
-        {
-          "platform": "macos",
-          "size_min": 10727294,
-          "size_max": 10727294
-        }
-      ]
-    },
-    "distribution": [
-      {
-        "platform": "macos",
-        "manager": "homebrew",
-        "id": "pdl",
-        "source": "https://formulae.brew.sh/cask/pdl",
-        "download_size": 10727294,
-        "download_size_source": "https://github.com/IBM/prompt-declaration-language/releases/download/v0.9.3/PDL_0.9.3_universal.dmg",
-        "download_size_checked": "2026-12-13"
-      }
-    ],
-    "stars": {
-      "count": 320,
-      "date": "2026-12-13",
-      "source": "https://github.com/IBM/prompt-declaration-language/stargazers"
     }
   },
   {

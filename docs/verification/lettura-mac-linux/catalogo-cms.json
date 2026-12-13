@@ -1152,9 +1152,8 @@
       "bytes": 209149567,
       "hash_verified": true,
       "structural_pass": true,
-      "team": "Z4W3B3QCM5",
-      "offered": "breaktimer",
-      "new_card": false
+      "team": null,
+      "reason": "Team ID Developer ID Application non confermato dalla catena Apple"
     },
     {
       "id": "cask-buzz-330ad940695ffc65",
@@ -1300,11 +1299,8 @@
       "bytes": 192771636,
       "hash_verified": true,
       "structural_pass": true,
-      "team": "8AUZGMT2H5",
-      "license_source": "https://github.com/keyboardio/Chrysalis/blob/v0.13.3/COPYING",
-      "cask_source": "https://formulae.brew.sh/cask/chrysalis",
-      "offered": "cask-chrysalis-25026fc7daf3e10d",
-      "new_card": true
+      "team": null,
+      "reason": "Team ID Developer ID Application non confermato dalla catena Apple"
     },
     {
       "id": "cask-clashmi-79ecc38118b2b73c",
@@ -1571,11 +1567,8 @@
       "bytes": 599138,
       "hash_verified": true,
       "structural_pass": true,
-      "team": "Q8X4D3A8MT",
-      "license_source": "https://github.com/inderdhir/DatWeatherDoe/blob/5.6.2/LICENSE",
-      "cask_source": "https://formulae.brew.sh/cask/datweatherdoe",
-      "offered": "cask-datweatherdoe-7c8ef5ddbd01f26d",
-      "new_card": true
+      "team": null,
+      "reason": "Team ID Developer ID Application non confermato dalla catena Apple"
     },
     {
       "id": "cask-deadbolt-5655099608737b37",
@@ -1951,9 +1944,8 @@
       "bytes": 7721877,
       "hash_verified": true,
       "structural_pass": true,
-      "team": "69R669CQU7",
-      "offered": "fs-uae-emulator",
-      "new_card": false
+      "team": null,
+      "reason": "Team ID Developer ID Application non confermato dalla catena Apple"
     },
     {
       "id": "cask-furtherance-0d342c12e24e3cd6",
@@ -2043,11 +2035,8 @@
       "bytes": 40405692,
       "hash_verified": true,
       "structural_pass": true,
-      "team": "CNU9P2K643",
-      "license_source": "https://github.com/gitahead/gitahead/blob/v2.7.1/LICENSE.md",
-      "cask_source": "https://formulae.brew.sh/cask/gitahead",
-      "offered": "cask-gitahead-4e01ba76e75a629d",
-      "new_card": true
+      "team": null,
+      "reason": "Team ID Developer ID Application non confermato dalla catena Apple"
     },
     {
       "id": "cask-gitcomet-18252d8b55393277",
@@ -2129,11 +2118,8 @@
       "bytes": 52257893,
       "hash_verified": true,
       "structural_pass": true,
-      "team": "Y3GC27WZ4S",
-      "license_source": "https://github.com/gqrx-sdr/gqrx/blob/v2.17.7/COPYING",
-      "cask_source": "https://formulae.brew.sh/cask/gqrx",
-      "offered": "cask-gqrx-7427491ef9e6a602",
-      "new_card": true
+      "team": null,
+      "reason": "Team ID Developer ID Application non confermato dalla catena Apple"
     },
     {
       "id": "cask-gramps-214a91c6760a4bb2",
@@ -2416,9 +2402,8 @@
       "bytes": 252502835,
       "hash_verified": true,
       "structural_pass": true,
-      "team": "9KR53J86Q2",
-      "offered": "jbrowse",
-      "new_card": false
+      "team": null,
+      "reason": "Team ID Developer ID Application non confermato dalla catena Apple"
     },
     {
       "id": "cask-jubler-8c2b2fbc1df9cea3",
@@ -2870,11 +2855,8 @@
       "bytes": 263352966,
       "hash_verified": true,
       "structural_pass": true,
-      "team": "EJ53GLCU2E",
-      "license_source": "https://github.com/kubeshop/monokle/blob/v2.4.8/LICENSE",
-      "cask_source": "https://formulae.brew.sh/cask/monokle",
-      "offered": "cask-monokle-de7bf21a62d4714d",
-      "new_card": true
+      "team": null,
+      "reason": "Team ID Developer ID Application non confermato dalla catena Apple"
     },
     {
       "id": "cask-moonfin-core-5560950e37fb9572",
@@ -3471,11 +3453,8 @@
       "bytes": 9202795,
       "hash_verified": true,
       "structural_pass": true,
-      "team": "YLB5W3GE5T",
-      "license_source": "https://github.com/Tracktion/pluginval/blob/v1.0.4/LICENSE",
-      "cask_source": "https://formulae.brew.sh/cask/pluginval",
-      "offered": "cask-pluginval-008ccc96dfb0be9e",
-      "new_card": true
+      "team": null,
+      "reason": "Team ID Developer ID Application non confermato dalla catena Apple"
     },
     {
       "id": "cask-programmable-tooltip-09a6854a8cc2c537",
@@ -3501,11 +3480,8 @@
       "bytes": 10727294,
       "hash_verified": true,
       "structural_pass": true,
-      "team": "5CR4UDT5VY",
-      "license_source": "https://github.com/IBM/prompt-declaration-language/blob/v0.9.3/LICENSE",
-      "cask_source": "https://formulae.brew.sh/cask/pdl",
-      "offered": "cask-prompt-declaration-language-a497651596aef580",
-      "new_card": true
+      "team": null,
+      "reason": "Team ID Developer ID Application non confermato dalla catena Apple"
     },
     {
       "id": "cask-provisionql-a4a0d4984bdefaf2",

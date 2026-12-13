@@ -2562,6 +2562,7 @@
           "minimum_macos": "13.0",
           "team": "X9LNSP8MC2"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "3abf949afda44423cc7ec3cbb4a0d94f9cd569a37955ad35984575f3f54ba603",
         "size": 280222300,
@@ -2579,6 +2580,7 @@
           "minimum_macos": "11.0",
           "team": "F5VF635APT"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "31c94225c45e8ea04064cd0077ce14c857fb00caed1f5fa023efdfb8c68eeef5",
         "size": 77086332,
@@ -2596,6 +2598,7 @@
           "minimum_macos": "12.0",
           "team": "XSN9V8JZ75"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "2e00d552a3de834e3a5c7a1a929a6ca41423f164608ef0085ecc8b433c542c77",
         "size": 191496050,
@@ -2613,6 +2616,7 @@
           "minimum_macos": "10.13",
           "team": "D77MCV9NZ7"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "c97e7db79283d0410c649e7ebe205b52fe04a14c907883861af55839bb95f8b6",
         "size": 332579937,
@@ -2629,6 +2633,7 @@
           "bundle_name": "Amiberry",
           "team": "5GQP72592A"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "002bb71af68a86a23c2779258248af71683c6a56caf74cf716e40081b5df9e7a",
         "size": 85910510,
@@ -2646,6 +2651,7 @@
           "minimum_macos": "12.0",
           "team": "CE35MAVD43"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "60b4947872e1b508f1e57e6aaaef5bf100b0da9b90e7ca1c0b68afc0e24c8adf",
         "size": 135748280,
@@ -2663,6 +2669,7 @@
           "minimum_macos": "10.11.0",
           "team": "68JN8DV835"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "8300c994b183f300d922afed2b223d14af04240b627bd40672239968d0186a50",
         "size": 87386065,
@@ -2680,6 +2687,7 @@
           "minimum_macos": "14.0",
           "team": "9CLTNBW4Z3"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "94955981298a61ae2d3094c04e2089eefa70d2ceb0099ef2ce0c9ab0af4e6306",
         "size": 7935548,
@@ -2697,6 +2705,7 @@
           "minimum_macos": "12.0",
           "team": "85A3HR7688"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "e58d8b05dc58db6e2f3b1958b7768c33f5fa3702b91853a37e63534a272871cf",
         "size": 219784343,
@@ -2714,6 +2723,7 @@
           "minimum_macos": "14.4",
           "team": "6M3Z6W45L4"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "ea491952b75a3e87de47a29d4b3a131d0105aa89c6e0dd46bc81733b9a4fcb4c",
         "size": 152378860,
@@ -2731,6 +2741,7 @@
           "minimum_macos": "12.0",
           "team": "XT349SJG9U"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "f3d457f103df4e14d2fcff2a6a833898b8c359f4cec5a60db396a3a1b6195881",
         "size": 30134453,
@@ -2748,6 +2759,7 @@
           "minimum_macos": "13.0",
           "team": "877MKJ6983"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "48899cca1d8e2d540663628b2ae438023eec62a613b3d7eac533deca9b5a075e",
         "size": 33934368,
@@ -2765,6 +2777,7 @@
           "minimum_macos": "10.15.7",
           "team": "N43BXFX4H4"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "2cf489f2136241a6a1c7254d8207942dca0bd59d78285e78c88cd684169e102e",
         "size": 46255969,
@@ -2798,6 +2811,7 @@
           "minimum_macos": "12.0",
           "team": "74WL62P295"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "c8469a7b83344aad7cb830a16fd01a91b8369ffebcb785196d136fa50045505e",
         "size": 235734919,
@@ -2815,6 +2829,7 @@
           "minimum_macos": "10.15",
           "team": "6V6J76BLR9"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "44343bea5e4bcbba09deae815698765a7831bfcde358bf6a32a5f5162619577d",
         "size": 111093866,
@@ -2858,6 +2873,7 @@
           "minimum_macos": "12.0",
           "team": "4GERXBURZN"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "e93e926dcbef09c50df8a99eb3b19b739ab003b8f6586836641e7ce6cd1a6f80",
         "size": 250110387,
@@ -2875,6 +2891,7 @@
           "minimum_macos": "12.0",
           "team": "F8U6VTU2DJ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "689eabc198121d61fe0b4f4d35d7ea77e9f67ad198242fec5ea750e153bb8e27",
         "size": 25215736,
@@ -2938,6 +2955,7 @@
           "minimum_macos": "15.2",
           "team": "DMX24B5FC3"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "6173b64653b0f2605c069f31e18e955ca9db2513ea10633b3a4d96763a9da7b1",
         "size": 3587408,
@@ -2955,6 +2973,7 @@
           "minimum_macos": "12.0",
           "team": "25Z4SKT2U5"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "85c86f509d35fc7adc52468b3876d721c6c962c628a9cf30e05dcaa14157fc92",
         "size": 117111720,
@@ -2994,23 +3013,6 @@
         "source": "digest",
         "tag": "v2.7.3"
       },
-      "breaktimer": {
-        "asset": "BreakTimer.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.tomjwatson.breaktimer",
-          "bundle_name": "BreakTimer",
-          "minimum_macos": "11.0",
-          "team": "Z4W3B3QCM5"
-        },
-        "sample": false,
-        "sha256": "2b5d3d3a8b9b85c5f41b4eb4384a341ecf6d7d2c0b377619e051a97ceb9ebfdd",
-        "size": 209149567,
-        "source": "homebrew",
-        "tag": "v2.0.3",
-        "url": "https://github.com/tom-james-watson/breaktimer-app/releases/download/v2.0.3/BreakTimer.dmg"
-      },
       "buzz-2": {
         "asset": "Buzz-1.4.5-mac-ARM64.dmg",
         "date": "2026-12-13",
@@ -3020,6 +3022,7 @@
           "bundle_name": "Buzz",
           "team": "G2V69FA555"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "db705058144c859e15d410e11a2b7a4b6faeb6994aab8e8101bd0bb5a05a06a8",
         "size": 469325527,
@@ -3037,6 +3040,7 @@
           "minimum_macos": "12.0",
           "team": "3HHYN68G6F"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "38c0baebc7b783ced56252d64dd56f5a545fbe1694d370bc7a5afa32a96ec2ac",
         "size": 326701968,
@@ -3095,6 +3099,7 @@
           "minimum_macos": "26.4",
           "team": "52K336H235"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "828f1146fcf937bcfc2163ad763ff87a5b4a3a195e2b526046365df2ae893149",
         "size": 4979813,
@@ -3112,6 +3117,7 @@
           "minimum_macos": "12.0",
           "team": "DRRUF49NQ2"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "1a312c713b2b6bdd94638121345db14c339089a686b208e684b2f5a3d3d2edf8",
         "size": 232881430,
@@ -3129,6 +3135,7 @@
           "minimum_macos": "11.0",
           "team": "V5SYU7LHMG"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "990a683d6200fe595da3963bbcb0ec806d7f4d755a1ec73bd1ae21e50a5079fd",
         "size": 37526878,
@@ -3146,6 +3153,7 @@
           "minimum_macos": "12.0",
           "team": "433DLLA855"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "817bb770286f5736a0f337c425e4697871a3c026def440a2d44f7efc56833d1e",
         "size": 605848033,
@@ -3163,6 +3171,7 @@
           "minimum_macos": "12.0",
           "team": "UBF8T346G9"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "5ad7c1c77d5ac9561cda2e818ddc947964e8351481d4700da6930616377708ad",
         "size": 194873312,
@@ -3180,6 +3189,7 @@
           "minimum_macos": "13.0",
           "team": "59CRJ9SJ4N"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "38a4a4d913bb3823ce5f57a82a3dbb8f8518403ed911df8a42de370a6a9b35d7",
         "size": 222006470,
@@ -3197,6 +3207,7 @@
           "minimum_macos": "14.0",
           "team": "W4KL8P2T39"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "656758cd048738a047d68e8c3ac95d9623f14231564b1146f079dc7a963238d7",
         "size": 3745700,
@@ -3214,6 +3225,7 @@
           "minimum_macos": "13.0",
           "team": "584KQTRF3B"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "07963c7439c2498460d06e24ee55f25ca7627e833a39150b631f9cea30536fab",
         "size": 5014418,
@@ -3231,6 +3243,7 @@
           "minimum_macos": "10.13",
           "team": "XX457Q8D6V"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "91b673c58c1c531f3dd7c16d7a2c2f4a4bc7e5cde04e04fa54f54e50214e1233",
         "size": 159909662,
@@ -3248,6 +3261,7 @@
           "minimum_macos": "13.0.0",
           "team": "VQ67YPQKGV"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "23cfc0c0ec0ae7daaaf74024bb7a78ebeb014c97a1ce0caaa51b614519f69f15",
         "size": 29054113,
@@ -3265,6 +3279,7 @@
           "minimum_macos": "15.0",
           "team": "4F37PG84XD"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "a8993a495e0a40e44700ddc55b98256520321e2a2fbda5b9c65c0104caba44fc",
         "size": 118525479,
@@ -3282,6 +3297,7 @@
           "minimum_macos": "10.11",
           "team": "R9WQ9B9566"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "eb4510935a93df580633a7508be2c719f827a889ea6ded72f2a5956ba3b1a9a8",
         "size": 247275850,
@@ -3299,6 +3315,7 @@
           "minimum_macos": "12.0",
           "team": "RXKCUSCKL7"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "f6678d95fe67cb23b1e5ad7bd76a20f835c70ff7c79db1986a81e510e645794f",
         "size": 137570462,
@@ -3316,6 +3333,7 @@
           "minimum_macos": "14.6",
           "team": "9Y64TRM77N"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "5325014340144d02db0ff4f1c667c9c3a2cfe84c872c4fc4847967233aeeab2b",
         "size": 24697642,
@@ -3333,6 +3351,7 @@
           "minimum_macos": "12.0",
           "team": "7HJ5MVBL7T"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "0f3cfca6a7cc68261ff302f7b5163cfd9b8b6cc6c30417580c0d537a35c84629",
         "size": 115050362,
@@ -3350,6 +3369,7 @@
           "minimum_macos": "10.15",
           "team": "CAWM399GFD"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "4510a3c3fc772f57a1a7fa595604002458120b55b83364edb98b762d4e19ab14",
         "size": 91734980,
@@ -3367,6 +3387,7 @@
           "minimum_macos": "10.11",
           "team": "9M6LKU948Y"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "31b53cad22f15c515f33065b0a0a4fa62af5ea6c1e8b6f9174931c23bfb0f3e5",
         "size": 170793816,
@@ -3384,6 +3405,7 @@
           "minimum_macos": "13.0",
           "team": "N529W98U62"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "351932d5ca1ac054a786466c122843273f650e9cec06814e386cd632d0bf4caa",
         "size": 6104436,
@@ -3401,6 +3423,7 @@
           "minimum_macos": "11.0",
           "team": "3GDX95D5NT"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b9edc029e6f9c7f8a2ec4f9ca66bcf6067fa40f7db876da7e9ceb38705ad2bb2",
         "size": 112127613,
@@ -3418,6 +3441,7 @@
           "minimum_macos": "11.5",
           "team": "YD6LEYT6WZ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "1ad34c3299a0c866873c4feb432c3e11186375adb6f43c5f481ae9d46d06d723",
         "size": 827593,
@@ -3435,6 +3459,7 @@
           "minimum_macos": "10.11.0",
           "team": "U6X2HP972P"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "fa9a7d9efb07c9ed837ab856be7ed9e503a01a7614c8bedaeb11420bc647bcfd",
         "size": 78982927,
@@ -3452,6 +3477,7 @@
           "minimum_macos": "12.0",
           "team": "53692XKS3X"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "72fbcf6d486e6f1e8bc26a19b7374322d2898426f67f269534d196cdbffa2aea",
         "size": 6165726,
@@ -3469,29 +3495,13 @@
           "minimum_macos": "15",
           "team": "JVJ6QQB8PJ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "3a8b14d9701eb212caf8cff6ea74b1d27175a92ca04fabe55f668a9227b88beb",
         "size": 449845586,
         "source": "homebrew",
         "tag": "2.7.6",
         "url": "https://github.com/Chia-Network/chia-blockchain/releases/download/2.7.6/Chia-2.7.6-arm64.dmg"
-      },
-      "cask-chrysalis-25026fc7daf3e10d": {
-        "asset": "Chrysalis-0.13.3-universal.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "keyboardio.chrysalis",
-          "bundle_name": "Chrysalis",
-          "minimum_macos": "10.13",
-          "team": "8AUZGMT2H5"
-        },
-        "sample": false,
-        "sha256": "307c17836e901fb26bccfdbfad50744ea1b3c00536306c1dd06a63c430602f06",
-        "size": 192771636,
-        "source": "homebrew",
-        "tag": "v0.13.3",
-        "url": "https://github.com/keyboardio/Chrysalis/releases/download/v0.13.3/Chrysalis-0.13.3-universal.dmg"
       },
       "cask-claude-status-bar-2050eabc64f9d6a1": {
         "asset": "ClaudeStatusBar.dmg",
@@ -3503,6 +3513,7 @@
           "minimum_macos": "12.0",
           "team": "W9JZ4932LA"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "dc42a480a86288b3a5ffd65d4f905460608b3fd25600efe5704b59275cb643eb",
         "size": 836871,
@@ -3520,6 +3531,7 @@
           "minimum_macos": "15.0",
           "team": "Y5856NSDZU"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "6523b685b24f331a83f5f4a530551258e779c9c43513dcac4587fea5a6ab4dfa",
         "size": 22186511,
@@ -3537,6 +3549,7 @@
           "minimum_macos": "14.0",
           "team": "DN8M2CQ4D2"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "05085c2bb9ba0657e723883480a6884723e87ecce4f84c7d896906b5bbf2281c",
         "size": 28738281,
@@ -3554,6 +3567,7 @@
           "minimum_macos": "14.0",
           "team": "87WJ58S66M"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "ff6f8fdd2358e316d855cd61229e1c40dfddbe4af790cdbacab9ce1d2be42b72",
         "size": 6472703,
@@ -3571,6 +3585,7 @@
           "minimum_macos": "15.0",
           "team": "CZ8XD8GTGZ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "289e246542636ea136afff6254961e0e7bef154033ba8d175c20fa85beed4489",
         "size": 96412155,
@@ -3588,6 +3603,7 @@
           "minimum_macos": "15.0",
           "team": "GP78T2GNXD"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "4353828e77a46e39c44041aebfb65474e41eb18c7237ac16e9fc21841959877a",
         "size": 55229620,
@@ -3605,6 +3621,7 @@
           "minimum_macos": "26.0",
           "team": "3E4X3B9Z9T"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "9264fca5dcc2bc1622263f3ee7e114781dd2ab6de299c53dcd10defd757211bb",
         "size": 9412220,
@@ -3622,6 +3639,7 @@
           "minimum_macos": "15.0",
           "team": "H73VKH7W9W"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "40279911df2fd5177c5c85f9fe2a0d7bc2b0ab4b0fab36f07b477e82f0eb751a",
         "size": 33802192,
@@ -3639,6 +3657,7 @@
           "minimum_macos": "11.0",
           "team": "DJ6XS33FX8"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "22ca068a3484c049f269b15d55c5eeb8a3f1ea6816ef50e3acb318f4941b6f89",
         "size": 45589492,
@@ -3656,6 +3675,7 @@
           "minimum_macos": "15.0",
           "team": "3U2R97HLXF"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "7d4e4a174f6a04374fcdcbf704082ecd039918c07696f1b257e8f1091bfe405d",
         "size": 423947692,
@@ -3673,6 +3693,7 @@
           "minimum_macos": "12.0",
           "team": "WDNLXAD4W8"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "6e428a419bc5deded21da0c9eafae4507fd5b2fb6e2c8cf8b59f97522f01deee",
         "size": 4373785,
@@ -3689,29 +3710,13 @@
           "bundle_name": "Dangerzone",
           "team": "94ZZGGGJ3W"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "acc8336c119f6437040979af6ac4efafc6dd9592c138c7cdb84e317d2df69f1a",
         "size": 1673059069,
         "source": "homebrew",
         "tag": "v0.11.2",
         "url": "https://github.com/freedomofpress/dangerzone/releases/download/v0.11.2/Dangerzone-0.11.2-arm64.dmg"
-      },
-      "cask-datweatherdoe-7c8ef5ddbd01f26d": {
-        "asset": "DatWeatherDoe-5.6.2.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.inderdhir.DatWeatherDoe",
-          "bundle_name": "DatWeatherDoe",
-          "minimum_macos": "13.0",
-          "team": "Q8X4D3A8MT"
-        },
-        "sample": false,
-        "sha256": "584675744f74286eb03ff5e877c7f70a3764465ac8d59e49c21f3a279193e450",
-        "size": 599138,
-        "source": "homebrew",
-        "tag": "5.6.2",
-        "url": "https://github.com/inderdhir/DatWeatherDoe/releases/download/5.6.2/DatWeatherDoe-5.6.2.dmg"
       },
       "cask-dimble-299908d8ce1b2da9": {
         "asset": "Dimble-1.0.0.dmg",
@@ -3723,6 +3728,7 @@
           "minimum_macos": "27.0",
           "team": "YW9UY68SQ7"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "1969cbb8060eb5dda3989d2d4d0dd95f5044da86884eaf67298618bf47a35f86",
         "size": 6929240,
@@ -3740,6 +3746,7 @@
           "minimum_macos": "13.5",
           "team": "PKTAQE4A5U"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "5dea2941858de1ee7f37d45e86ae4ed2a0bb017a526126fa12a69e8f925d8547",
         "size": 1546930,
@@ -3757,6 +3764,7 @@
           "minimum_macos": "13.0",
           "team": "KBF2YGT2KP"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "7463f92ea0413c4e87111ceda7584308eede6716aace987782a392d577f0a5a4",
         "size": 9561773,
@@ -3774,6 +3782,7 @@
           "minimum_macos": "13.0",
           "team": "4XNCYX7TP7"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "619a06d882d34211f3bcee16efaddef4aae6dea82c48ac217478227fc3f13cd1",
         "size": 135758026,
@@ -3791,6 +3800,7 @@
           "minimum_macos": "14.0",
           "team": "D6S52ZLMR3"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b3802349b92fcec86728f31b32d1c827330a23b26000b2dc0084ce55c6829661",
         "size": 8354319,
@@ -3807,6 +3817,7 @@
           "bundle_name": "Dusklight",
           "team": "N98X7L627T"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b3e6aae6c7fc6a4f863b45b64e3bdcf12e5d88213f82bc5a08e215c39e4682f2",
         "size": 38440850,
@@ -3824,6 +3835,7 @@
           "minimum_macos": "13.0",
           "team": "2AZ6648627"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "a6f5828383a135fd5198937ba4f8f7d802369efde9ad21d0d99dd37815680af7",
         "size": 238807092,
@@ -3841,6 +3853,7 @@
           "minimum_macos": "10.13",
           "team": "JZA6C97KJA"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b70af007a66efb5e25d368ae51f8510a23e1fc0e016a0891f3d1692caed226c2",
         "size": 19147100,
@@ -3858,6 +3871,7 @@
           "minimum_macos": "12.0",
           "team": "ANWX99972B"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "26b2fae0ad89cf2ffafa898e4ca5b7b7566272a6a36ccc26007e314a7f747127",
         "size": 8772607,
@@ -3875,6 +3889,7 @@
           "minimum_macos": "13.0",
           "team": "66H43P8FRG"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "93e01f2fc970e8f6d6fd3a5eded7c3e3bf102a31514476868a9dd72113691ebf",
         "size": 201357364,
@@ -3892,6 +3907,7 @@
           "minimum_macos": "13.0",
           "team": "FXYEF3T36V"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "66c0fa044d68c86743f228df1d3f10c9182b344c74fac731334a1faae25085f9",
         "size": 246172419,
@@ -3909,6 +3925,7 @@
           "minimum_macos": "14.0",
           "team": "W8P3Z5M86T"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "005dbf9a4c08eee19f0d55cecf144d82e80f7a6e3bedd218a1be3aee7a13ef58",
         "size": 5473524,
@@ -3926,6 +3943,7 @@
           "minimum_macos": "12.0",
           "team": "345756K43U"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "bfae777c393a2608a26f93fd6de5c3d0a163f2da04d7740c3fddf8fe3fdea14b",
         "size": 127617221,
@@ -3943,6 +3961,7 @@
           "minimum_macos": "10.15.0",
           "team": "8VG8TNH2F2"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "95741be668c24b6bbc258adaa168b77bdd8dec5903e2c621b1e03aa0a69c735a",
         "size": 455926495,
@@ -3959,28 +3978,13 @@
           "bundle_name": "Furtherance",
           "team": "Z5MKQX2NCZ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "8b57438402f37bc648f34eb62c95efac42d67fc3121ae914a6d3f6a7b34071c2",
         "size": 21956808,
         "source": "homebrew",
         "tag": "26.7.0",
         "url": "https://github.com/unobserved-io/Furtherance/releases/download/26.7.0/furtherance-26.7.0.dmg"
-      },
-      "cask-gitahead-4e01ba76e75a629d": {
-        "asset": "GitAhead-2.7.1.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.gitahead.GitAhead",
-          "bundle_name": "GitAhead",
-          "team": "CNU9P2K643"
-        },
-        "sample": false,
-        "sha256": "32c17d345fedc869efd37080d0905aa1a85d8d5ba5a4509058fdd35f224f2a04",
-        "size": 40405692,
-        "source": "homebrew",
-        "tag": "v2.7.1",
-        "url": "https://github.com/gitahead/gitahead/releases/download/v2.7.1/GitAhead-2.7.1.dmg"
       },
       "cask-gitcomet-18252d8b55393277": {
         "asset": "gitcomet-v0.3.6-macos-arm64.dmg",
@@ -3992,6 +3996,7 @@
           "minimum_macos": "13.0",
           "team": "S9VC7VBH5H"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "6247078c2c39904f69d80e3e20a9481865145ad74890bde7145455734541464e",
         "size": 64051825,
@@ -4009,6 +4014,7 @@
           "minimum_macos": "13.0",
           "team": "474883KAH3"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "2d4c6dcd3422efc0573151415f7cad56bc0ef3f8423784047a50ad43091ffd1f",
         "size": 4112562,
@@ -4026,28 +4032,13 @@
           "minimum_macos": "15.0",
           "team": "AB349XV2U7"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "15ac6dcc135c4de5ed5160067d0dde1f9cdbb06ee6361fa66b9ef720bf6189c4",
         "size": 31853794,
         "source": "homebrew",
         "tag": "v1.2.4",
         "url": "https://github.com/gopher64/gopher64/releases/download/v1.2.4/gopher64-macos-aarch64.zip"
-      },
-      "cask-gqrx-7427491ef9e6a602": {
-        "asset": "Gqrx-2.17.7-arm64.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "dk.gqrx.gqrx",
-          "bundle_name": "Gqrx",
-          "team": "Y3GC27WZ4S"
-        },
-        "sample": false,
-        "sha256": "772a826fd47f4deb099be8fe9204ab76ba7d234293a4bb8fb93003c55d4f4976",
-        "size": 52257893,
-        "source": "homebrew",
-        "tag": "v2.17.7",
-        "url": "https://github.com/gqrx-sdr/gqrx/releases/download/v2.17.7/Gqrx-2.17.7-arm64.dmg"
       },
       "cask-gyroflow-f5062795d4afe8cf": {
         "asset": "Gyroflow-mac-universal.dmg",
@@ -4059,6 +4050,7 @@
           "minimum_macos": "10.15",
           "team": "RR3ZC2L4DF"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "2e2f3337c6fdda5db34d0f548c77542930fed8b0e1691723684078b62c46b406",
         "size": 155088255,
@@ -4076,6 +4068,7 @@
           "minimum_macos": "15.0",
           "team": "VTQ6S5M4K3"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "0c5a85b4198242e87a0414685667fbc8dfb221f867928aa771f6b780d7730e6d",
         "size": 7142153,
@@ -4093,6 +4086,7 @@
           "minimum_macos": "14.0",
           "team": "ZA6LNF9PF9"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "0cc22620cd69f2e6b1983afc627aae26ad595b637ec01520e2f248c3dc10b72e",
         "size": 22533633,
@@ -4110,6 +4104,7 @@
           "minimum_macos": "15.0",
           "team": "5NZ4Q7NXJ4"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "6241d7bba6169257c976c7f01a5d292b45a529664a6d2d20321d8548ac62e27d",
         "size": 46412728,
@@ -4127,6 +4122,7 @@
           "minimum_macos": "14.0",
           "team": "FBT967MAS7"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "0452bc9cd3fc8143775b0865874d26330a0d4cf594f37cad681cd913ff843ca2",
         "size": 1067900,
@@ -4144,6 +4140,7 @@
           "minimum_macos": "12.0",
           "team": "8LCZSXKVZY"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "06397ca729d7c77fbb43fc27029301b782f5fed4917b7b9f3c2394a56c3808be",
         "size": 178537689,
@@ -4161,6 +4158,7 @@
           "minimum_macos": "13.0",
           "team": "WYY8494SWG"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "9d7d32f3e977d77000472f477988046d4cb4344a94bd71151b2b1f8faa5f4359",
         "size": 12641234,
@@ -4178,6 +4176,7 @@
           "minimum_macos": "12.0",
           "team": "GCU493MNF8"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "5361c62551d5db4cb93c5f012e50b268a5367b8148d54b54987dba43f5149645",
         "size": 146841667,
@@ -4195,6 +4194,7 @@
           "minimum_macos": "14.0",
           "team": "R892A93W42"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "c33ad743698a1375809352ed1bd4d822f66abc2a7831663c6dd7074a0a227096",
         "size": 4984851,
@@ -4212,6 +4212,7 @@
           "minimum_macos": "14.0",
           "team": "R892A93W42"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "6a0a395015d396ea641eb0239a6aa4bb525d5bd1f772539a5f66ba4e5db6f00f",
         "size": 6308386,
@@ -4229,6 +4230,7 @@
           "minimum_macos": "10.9",
           "team": "6792V39SK3"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "c4637b9bbfa075c9e25636203e0fda73bbf8ef0166ca35866dbdd13d9f589430",
         "size": 204228122,
@@ -4246,6 +4248,7 @@
           "minimum_macos": "13.0",
           "team": "U6GQL8JQMT"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b2bf4a52247f171d19412b23e5d8a7f461b3d54c2cf3fc7b13bde5afe5457895",
         "size": 1920868,
@@ -4263,6 +4266,7 @@
           "minimum_macos": "11.0",
           "team": "G3Z4F76FBZ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "8abec3cc20eec28f55df7d886927d325dfd1f1bb4479e73c9f36ac11edeace32",
         "size": 128517400,
@@ -4280,6 +4284,7 @@
           "minimum_macos": "12.0",
           "team": "CF67NZZ27B"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "26d79f41caf001d0f2a31bf722aa79b16704dbeb35690b3cdfde51a33de08e64",
         "size": 241577091,
@@ -4297,6 +4302,7 @@
           "minimum_macos": "11.0",
           "team": "NEVA4MAZBL"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "43f05fd29e6c80cce9761e7987bb07ef55146cad61eab357cf0552935b936dba",
         "size": 3566337,
@@ -4314,6 +4320,7 @@
           "minimum_macos": "14.0",
           "team": "5F6WB999FZ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "05672c65ffbfc81e24dec3d495bd1e7bcf1fd7c5b8adb68de1a3914c908c5a7d",
         "size": 12664715,
@@ -4331,6 +4338,7 @@
           "minimum_macos": "14.0",
           "team": "NCFNX3LJ83"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "0118f6d96b6e8df496fb157220ebea606e8c2c68b230b8326b78a7a8d8591fd0",
         "size": 12264230,
@@ -4347,6 +4355,7 @@
           "bundle_name": "RuneLite",
           "team": "3LYSNN53H8"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "133f28126a528d851cc0688ebcf5ca3c4630a0f6ba00e834bbafed47b595577e",
         "size": 43525501,
@@ -4364,6 +4373,7 @@
           "minimum_macos": "14.0",
           "team": "KG6GWND6BG"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "62f1d5f21027f93aa7a5500b0fcd8b4747a00280d9dd872c666be3fce3b1f972",
         "size": 840316888,
@@ -4381,6 +4391,7 @@
           "minimum_macos": "26.0",
           "team": "TCKG8FBVG6"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "20bbb944baaf68e32a77f87cbfca908cfb3a1459d5f1d9bad50566725c42e37b",
         "size": 2004292,
@@ -4398,6 +4409,7 @@
           "minimum_macos": "15.0",
           "team": "38TP6LZLJ5"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "48f0ea7f02301534575355b6476156b1bbf615f839ba34943146f50a3cb93df2",
         "size": 28665487,
@@ -4415,6 +4427,7 @@
           "minimum_macos": "14.0",
           "team": "29V29Y67P2"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "bb4236495a0a9ac3de9590b629346b83c04d66a36f56743b8c972a089c21b688",
         "size": 211571151,
@@ -4432,6 +4445,7 @@
           "minimum_macos": "14.0",
           "team": "7U624389H9"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "63f46c841d5134bad4b44adbf249048db09acec78ffb18c71700eb790e30a15a",
         "size": 117232591,
@@ -4449,6 +4463,7 @@
           "minimum_macos": "10.9",
           "team": "DHK4829982"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "67071f4e91167360e4881ed2532cf6cc3cdcc4850b1ccbcaf4e13f270465f878",
         "size": 6747197,
@@ -4466,6 +4481,7 @@
           "minimum_macos": "26.0",
           "team": "9K3SQ64X5H"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "97ffc45c49845cd733d025039ca415c0d491e6e5f904ea3a09e586db59dafe12",
         "size": 460694,
@@ -4483,6 +4499,7 @@
           "minimum_macos": "10.15",
           "team": "538RQNWSWT"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "86a1996c6843078baea7fe5bae1060127c96f423484dcbe103ef7cf0a2d730b3",
         "size": 3664260,
@@ -4500,6 +4517,7 @@
           "minimum_macos": "14.0",
           "team": "H3XLS95QV4"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "77f2d7ab13253d1ddba13d97dc91448cdc3df84cc65895ee2761a65887e33883",
         "size": 19561223,
@@ -4517,6 +4535,7 @@
           "minimum_macos": "13.5",
           "team": "MUQ3H79Y4N"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "6f4585dc75d4bbb47d05935b475ca342d4dc0c0caa3f2bca6c007e37596c1b5c",
         "size": 8932793,
@@ -4534,6 +4553,7 @@
           "minimum_macos": "14.0",
           "team": "DC57SSRSQE"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "2cdf2e07bb9df2ccc378991f9c5191390b560d9561a1b60da8a7231e19906a6e",
         "size": 1019485,
@@ -4551,6 +4571,7 @@
           "minimum_macos": "11.0",
           "team": "DJ6XS33FX8"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "a471ee23105a7d18f8a1805f9beb72c74793fbb1ed4e6a2b8f9d506893f25191",
         "size": 174794187,
@@ -4568,6 +4589,7 @@
           "minimum_macos": "13.0.0",
           "team": "SUR5MVXA4C"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b24c4134b98d75218282e11477710656f53e9d507047cf1a98dbc31933bc8f6d",
         "size": 126191990,
@@ -4584,29 +4606,13 @@
           "bundle_name": "mGBA",
           "team": "VY3RGA6GFN"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "443b490ec728293dfcde1cb9db160f73d94c457cb1864f3ce0407e60e174b09c",
         "size": 33363374,
         "source": "homebrew",
         "tag": "0.10.5",
         "url": "https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-macos.dmg"
-      },
-      "cask-monokle-de7bf21a62d4714d": {
-        "asset": "Monokle-mac-2.4.8-universal.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "io.kubeshop.monokle",
-          "bundle_name": "Monokle",
-          "minimum_macos": "10.15",
-          "team": "EJ53GLCU2E"
-        },
-        "sample": false,
-        "sha256": "43e45f9d67ffec7bcfc4c23ad1adaef6ef81fe4a8d1b95837d18b0ef39b9df84",
-        "size": 263352966,
-        "source": "homebrew",
-        "tag": "v2.4.8",
-        "url": "https://github.com/kubeshop/monokle/releases/download/v2.4.8/Monokle-mac-2.4.8-universal.dmg"
       },
       "cask-mountmate-a6dc53f0f8c170fd": {
         "asset": "MountMate_6.11.dmg",
@@ -4618,6 +4624,7 @@
           "minimum_macos": "13.0",
           "team": "79LQ4MHVMG"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "9293e0ab4233d8b6af8e5f9b2f57cc05d3dd1eab67aff3bcd4e410f8406f1265",
         "size": 6208947,
@@ -4634,6 +4641,7 @@
           "bundle_name": "StructuredLogViewer",
           "team": "QP8N82KG6B"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "480e1ceed3555580874bb36026963ad28f3a8ea6b9bc400936cde61b7d2e287b",
         "size": 45452240,
@@ -4651,6 +4659,7 @@
           "minimum_macos": "12.0",
           "team": "MUMWZ78YDU"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "99186cef98284fbb01ce44fa4ee34db83b9acca83d6318a3056e5a278512ab46",
         "size": 3250524,
@@ -4668,6 +4677,7 @@
           "minimum_macos": "14.2",
           "team": "58W55QJ567"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "f678384cd10c1907f034cd1b8e35d32a5541c74c979d54f59f871fcbaaa5f6a3",
         "size": 162620063,
@@ -4685,6 +4695,7 @@
           "minimum_macos": "10.13",
           "team": "8XXWJ76X9Y"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "29a4c5ba0ba9cddde9045a78098d7426d1972ff516707af77cd43c3b82b2222f",
         "size": 4938388,
@@ -4702,6 +4713,7 @@
           "minimum_macos": "26.0",
           "team": "DDNTKAY4TR"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "d09ba7225051c682c0511b1ab0b636dca5569a746bc66c2b23d57b9a3e51a3c9",
         "size": 445233054,
@@ -4719,6 +4731,7 @@
           "minimum_macos": "10.11.0",
           "team": "5DRRKCU6DK"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "6b4b6008d2984484e2848d352616ef3263529ca5d0f0738ebf04300e6e6beb02",
         "size": 179253431,
@@ -4736,6 +4749,7 @@
           "minimum_macos": "13.0",
           "team": "W72HKFW6P5"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "9993789150d33d735851421492c0134e438b68ec0849ddd07e3079cfc3c38944",
         "size": 221159999,
@@ -4753,6 +4767,7 @@
           "minimum_macos": "12.0",
           "team": "5X78EYG9RH"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "28f6e6b0e8c37e0f49227de5efb45262678e5cbd9512f28efc7d1528773a4710",
         "size": 145765627,
@@ -4770,6 +4785,7 @@
           "minimum_macos": "15.5",
           "team": "ZHB786H6YN"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "54d0db8e13934da97568f4a693a7b3f2eb5654a2578b701c433cc1e0c21af201",
         "size": 17170102,
@@ -4787,6 +4803,7 @@
           "minimum_macos": "15.0",
           "team": "SXT98GH5HN"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "4f17da1adc6b5741a34b6213b369292d0696d19893fca6466d518cbddc692989",
         "size": 6918181,
@@ -4804,6 +4821,7 @@
           "minimum_macos": "26.4",
           "team": "FGW3Z8B82D"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "6328ed4fde614dd210c5ee7c1caee09730f26cba72c7a14c9d75cf19d502993c",
         "size": 37417064,
@@ -4821,6 +4839,7 @@
           "minimum_macos": "14.0",
           "team": "5YCK3ZT7XN"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "5eda41d7952a337f2d09e264d873c26c0caebf0c0ea5b3a9dccb75bb5b357081",
         "size": 15381836,
@@ -4838,6 +4857,7 @@
           "minimum_macos": "10.12",
           "team": "XQ3TNHB55H"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "86a448900d664e36376bf2dd64cc36b13d5cbd3c49240d00cbab8fcfd705e5a5",
         "size": 127061954,
@@ -4855,6 +4875,7 @@
           "minimum_macos": "14.0",
           "team": "FCL75KKM67"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "b30d1c9dc99fe44a587c8e4e5d1803b81eb726563883944e8bc77b022094137b",
         "size": 2508746,
@@ -4872,6 +4893,7 @@
           "minimum_macos": "15.0",
           "team": "QC3D3H67V9"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "8992f3033bd542b5554898d9eae02b31e40bdc72c59cd093a885df2b41f1e3d6",
         "size": 20848173,
@@ -4889,6 +4911,7 @@
           "minimum_macos": "26.0",
           "team": "AKC33ZRNL9"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "485efd65cd3740c618e7b1be5784fcad181802778de5285b7fa11751d11f1832",
         "size": 32798236,
@@ -4906,6 +4929,7 @@
           "minimum_macos": "13.0",
           "team": "PM784W7B8X"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b494328fcb8f8feb6c20251add31eadda3e6736cf82617e59a5ac392f550ad4d",
         "size": 4144831,
@@ -4923,6 +4947,7 @@
           "minimum_macos": "14.0",
           "team": "DTDYD63ZX9"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b39eee6240a2f1975b28768133bc01ed99a651a16a54a076709a06340b56101f",
         "size": 9052087,
@@ -4940,6 +4965,7 @@
           "minimum_macos": "26.0",
           "team": "52K336H235"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "978b4569e13529661ecca8f9411f99aaa3ee5fa65abc5986027f9a4a0f83fabf",
         "size": 9133069,
@@ -4957,6 +4983,7 @@
           "minimum_macos": "14.0",
           "team": "95AKA2N383"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "74f1b6015bc2c5144ba98115e3f484678bf91be6730cab5d79902b02ba3e72f1",
         "size": 10869612,
@@ -4974,28 +5001,13 @@
           "minimum_macos": "14.0",
           "team": "K46RM9974S"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "8064a19429d3217e960658e68aee3f1e60b5495883b5924c6035166d6b9385b6",
         "size": 18826009,
         "source": "homebrew",
         "tag": "v0.33.0",
         "url": "https://github.com/erha19/ping-island/releases/download/v0.33.0/PingIsland-0.33.0.dmg"
-      },
-      "cask-pluginval-008ccc96dfb0be9e": {
-        "asset": "pluginval_macOS.zip",
-        "date": "2026-12-13",
-        "kind": "MacZip",
-        "mac": {
-          "bundle_id": "com.Tracktion.pluginval",
-          "bundle_name": "pluginval",
-          "team": "YLB5W3GE5T"
-        },
-        "sample": false,
-        "sha256": "3c4c533bda0c5059eea3ddaea752d757ee2025041f0f47e6bcb0e87f6082b29f",
-        "size": 9202795,
-        "source": "homebrew",
-        "tag": "v1.0.4",
-        "url": "https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_macOS.zip"
       },
       "cask-programmable-tooltip-09a6854a8cc2c537": {
         "asset": "ProgrammableTooltip-5.1.1-arm64.dmg",
@@ -5007,29 +5019,13 @@
           "minimum_macos": "15.0",
           "team": "S6482XAL5E"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "910574c9bf19bf563f1869f474acbd3cf7b3d76a8b566414f58da21b68d184c2",
         "size": 2418924,
         "source": "homebrew",
         "tag": "v5.1.1",
         "url": "https://github.com/tanin47/programmable-tooltip/releases/download/v5.1.1/ProgrammableTooltip-5.1.1-arm64.dmg"
-      },
-      "cask-prompt-declaration-language-a497651596aef580": {
-        "asset": "PDL_0.9.3_universal.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.ibm.prompt-declaration-language.app",
-          "bundle_name": "PDL",
-          "minimum_macos": "10.13",
-          "team": "5CR4UDT5VY"
-        },
-        "sample": false,
-        "sha256": "e01c41cb198f05dec7c3fb08b479ae50ee90e385406c1b95561f55d400bf76d9",
-        "size": 10727294,
-        "source": "homebrew",
-        "tag": "v0.9.3",
-        "url": "https://github.com/IBM/prompt-declaration-language/releases/download/v0.9.3/PDL_0.9.3_universal.dmg"
       },
       "cask-provisionql-a4a0d4984bdefaf2": {
         "asset": "ProvisionQL.dmg",
@@ -5041,6 +5037,7 @@
           "minimum_macos": "15.0",
           "team": "5567X9EQ9Q"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "949a7a69d2920c2f00a1246c65d0fd93b78ef8237a88af5ac4dd0f24245bd01a",
         "size": 4513927,
@@ -5058,6 +5055,7 @@
           "minimum_macos": "10.14",
           "team": "ATVCND8EAP"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "47d4fdfb128109e213ee21c272a100fa0408d389932c47f66b0440b5a0d32c8c",
         "size": 8357996,
@@ -5075,6 +5073,7 @@
           "minimum_macos": "13.0",
           "team": "6BX4777J5K"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "ca31088b3e31f4b45cbe4b6e0bdcce67e1cb9ef9901dad74d10ba9668e9e9d53",
         "size": 135295603,
@@ -5092,6 +5091,7 @@
           "minimum_macos": "12.0",
           "team": "6H86XUVS7L"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "44b26ebfa37a6d29a41c4e2d140db7c2003f5e191675ee0b79847c4940b86db3",
         "size": 197620308,
@@ -5109,6 +5109,7 @@
           "minimum_macos": "14",
           "team": "93M47F4H9T"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "89feade62f9ce5ec50eba07d081f4c09092b66e07876cb29d6dab3d12da87f00",
         "size": 4982091,
@@ -5126,6 +5127,7 @@
           "minimum_macos": "13.0",
           "team": "9GEWCZ59HK"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "9803286ef6caa92811441372a1fe74b45e916caa3edb42c8540308146364c350",
         "size": 4975885,
@@ -5143,6 +5145,7 @@
           "minimum_macos": "15.0",
           "team": "B7HSFEB698"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "694a381e7dcef5a237e2eedb203c4fb63008faea7e3615c0070c437a53740403",
         "size": 1432856,
@@ -5159,6 +5162,7 @@
           "bundle_name": "SatDump",
           "team": "B46G593P4D"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "a84cdf81b27a8b484b654ccafe6072cd5b3e7dc06fc3280dd2b801a2ffeef93c",
         "size": 51760495,
@@ -5176,6 +5180,7 @@
           "minimum_macos": "14.0",
           "team": "2WUMX954UB"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "482341d649c72d13c8ee266456325e74e498bc848c7f6af03609549d022aaff3",
         "size": 5161970,
@@ -5193,6 +5198,7 @@
           "minimum_macos": "26.0",
           "team": "TB2S44TFQS"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "5e0d710674a1df0a967a22cd3777b426e0056912fe015f4fc689f8ddf54fc004",
         "size": 11732095,
@@ -5210,6 +5216,7 @@
           "minimum_macos": "14.0",
           "team": "7BYKA895MC"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "5613dc24b03fd66d01230b5bd33b785357a762990d4c779d5cd7bec9231549ac",
         "size": 9958623,
@@ -5227,6 +5234,7 @@
           "minimum_macos": "10.13",
           "team": "R4MX2B96J2"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "fb823f17eeedf367c7af5f969d9a569a6e432440baacdc2de23d26577459e27d",
         "size": 2081280,
@@ -5244,6 +5252,7 @@
           "minimum_macos": "13.0",
           "team": "G43BCU2T37"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "c0bc769204c53c8729a35c74161fb08f089cb517bf00832fc386ba29c5cc6feb",
         "size": 4348201,
@@ -5261,6 +5270,7 @@
           "minimum_macos": "13.0",
           "team": "7S422NVLUK"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "5f1f4c930e183410df855555085831cc722e5a09a55abe51ae84de0d03fcd9c9",
         "size": 11707102,
@@ -5278,6 +5288,7 @@
           "minimum_macos": "12.0",
           "team": "SMM2U3ND73"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "6eeb811aa36db6948e9f214c651ad6204255caa8347dc5f5c9175cd8bff2e315",
         "size": 133831142,
@@ -5295,6 +5306,7 @@
           "minimum_macos": "11.0",
           "team": "PZYM8XX95Q"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "0080503aed133ed392533df17c2cd42bbe4709ff7500c520ed55e77b9323e179",
         "size": 221293232,
@@ -5312,6 +5324,7 @@
           "minimum_macos": "12.0",
           "team": "V22Z3Q79K6"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "1b0ef86d94e7a45c512f3c395e9ac8ce0dadb070c8f5a99e5c796c007ec7a7c9",
         "size": 164277465,
@@ -5329,6 +5342,7 @@
           "minimum_macos": "15.0",
           "team": "48D3M857Z7"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "5c5ac6c7eba03d41acf1a327cd85d7b0a9ef3a853e6067030c164e53e935e809",
         "size": 4185847,
@@ -5346,6 +5360,7 @@
           "minimum_macos": "11.0",
           "team": "XF923AZS22"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "d018fa1a3b312d480b972700df7a5722f22da2a16d6ad8c997667f6708e70b47",
         "size": 83734297,
@@ -5363,6 +5378,7 @@
           "minimum_macos": "10.9",
           "team": "UPLVMSK9D7"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "c4b7d4a2f7030950f79df47b3250d76b0c3519177fdf01c482780e1fc4fa6d7c",
         "size": 97035651,
@@ -5380,6 +5396,7 @@
           "minimum_macos": "14.4",
           "team": "LL3YR2LX39"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "63eec4217498234dd5bc240ec0c08a3359ede110e1af0afc7fc0d577921fc44c",
         "size": 29241819,
@@ -5397,6 +5414,7 @@
           "minimum_macos": "14.0",
           "team": "278M87RK3R"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "cd65c7fb2b0b11f94f23f32a979ba8d1643483186819adad9a819d04e1ab355c",
         "size": 15121369,
@@ -5414,6 +5432,7 @@
           "minimum_macos": "13.0",
           "team": "HCB7JKMQ2F"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "521a6554a6aa7e2b5fd66218d7dfc306841dbbe3e2fe3d7688e9ea47632cd60e",
         "size": 22187816,
@@ -5431,6 +5450,7 @@
           "minimum_macos": "12.0",
           "team": "TG2466LDSJ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "4d93276d367b183c6959284ba06cc1b909e48594c821a292d541bc662359cf46",
         "size": 147879918,
@@ -5448,6 +5468,7 @@
           "minimum_macos": "15.6",
           "team": "T49MMX5J28"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "eaa84fe25979df8523d2334e6c491240d0bb55723cc950fa2b151eebcdbc328f",
         "size": 38082542,
@@ -5465,6 +5486,7 @@
           "minimum_macos": "10.13",
           "team": "Y82Q3U47CB"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "8e2aab892b4aff92f8211f5dd299f3e915c65f7c38b90053fbb5c43a96dfb389",
         "size": 61403708,
@@ -5482,6 +5504,7 @@
           "minimum_macos": "10.15",
           "team": "FJF9JSB63G"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "cef00c8a54bebcdeb1de5c03b7384f18da0bcaa2cb67c0ad5773c3c5da305671",
         "size": 10690340,
@@ -5499,6 +5522,7 @@
           "minimum_macos": "26.0",
           "team": "TCKG8FBVG6"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "3294d464cda1652be11c1cbd960cd8aaafc447e3c1561549051aaf6243e19157",
         "size": 2096772,
@@ -5516,6 +5540,7 @@
           "minimum_macos": "13.0",
           "team": "J529S6NXTQ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "f7460bc38d07b57b63a15b5dcdb464e01f68f507b781e652b1554dfcd9c4bc59",
         "size": 224783362,
@@ -5533,6 +5558,7 @@
           "minimum_macos": "13.0",
           "team": "6QG84AK9XP"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "7ada4aa2ff1b2075c0bb9516374dd22dcf0f54fa86aa977cfa8e6769adbc4702",
         "size": 69697199,
@@ -5550,6 +5576,7 @@
           "minimum_macos": "13.0",
           "team": "XMNPBXU9PV"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "f4f2586ea9139d5d85462630cae22774ac09e32c6e1b001776c8dca80cd25eeb",
         "size": 184569785,
@@ -5567,6 +5594,7 @@
           "minimum_macos": "12.0.0",
           "team": "9593XYN4QK"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "be7bff4c535e4f6d26a105d951cc13c31cc2c5f64d87e58fd32dc6ac1cdcd87f",
         "size": 258977572,
@@ -5584,6 +5612,7 @@
           "minimum_macos": "12.0",
           "team": "HDQS7DYW74"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "33de0146b3ac39db8746ed3bd670ff57ae47c75518d151f4276c08370a1edaab",
         "size": 244578198,
@@ -5601,6 +5630,7 @@
           "minimum_macos": "14.0",
           "team": "2D8ALY3LCL"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "f3a56295af0ff489d4be43a8f4bfbd193e592d3eb2bf6dc4cb12bc0cd09cc421",
         "size": 27342423,
@@ -5618,6 +5648,7 @@
           "minimum_macos": "10.13",
           "team": "VH8UL6UKQL"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b75c3e5ebb13f94053e593d33f4e1019327d7cb60342214beae65aab7843eb88",
         "size": 4305173,
@@ -5635,6 +5666,7 @@
           "minimum_macos": "27.0",
           "team": "C39GZ239GY"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "1792a8e14848046729ee6594852a5fdcef8b9bd1a05527eb34445beadf4a8d23",
         "size": 59679419,
@@ -5652,6 +5684,7 @@
           "minimum_macos": "11.0",
           "team": "4XHN44TEVG"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b56b55d0671ae604effb12d0394b74a552f203426cafa165f82488505fb465e3",
         "size": 35462171,
@@ -5669,6 +5702,7 @@
           "minimum_macos": "15.6",
           "team": "2DKS5U9LV4"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "c7595669d24cb7c05da490fae4fbee2b412c07ba0a215f86dad6d410cd0ddcc0",
         "size": 4221560,
@@ -5686,6 +5720,7 @@
           "minimum_macos": "13.0",
           "team": "GJ2RT96SZT"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "c19af248f27f9495190cacbe807eee21e4d4847cfcf8dc337df4cf51d5125f7e",
         "size": 35422407,
@@ -5703,6 +5738,7 @@
           "minimum_macos": "26.0",
           "team": "PL2FTGT24W"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "3195e903aeecd1c1c32e8a61ac01ce819613cca854d2056dc14ede97a86cb038",
         "size": 1946624,
@@ -5720,6 +5756,7 @@
           "minimum_macos": "10.15",
           "team": "5V2U6YLLKC"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "87fcc6b32ba68675974dc5771c99d73f71be23db20b5e47ea830d6e414edbd91",
         "size": 177155762,
@@ -5737,6 +5774,7 @@
           "minimum_macos": "15.0",
           "team": "DT6YQU64FF"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "f53167fdbb6ae9f75903f220c554a12b4079c04bec9d17e6c2af7fd3060e46b0",
         "size": 43629654,
@@ -5754,6 +5792,7 @@
           "minimum_macos": "12.3",
           "team": "DNP7DGUB7B"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "6fb14d6b6c631f0977a34828e7c76840dd1e54054461516e005415430621ced4",
         "size": 43080343,
@@ -5771,6 +5810,7 @@
           "minimum_macos": "10.13.0",
           "team": "F32XW59S3D"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "8118a840e89427459730646b3463b5e70859f01a2a228b6e3eebe64f8299b9b2",
         "size": 146882655,
@@ -5788,6 +5828,7 @@
           "minimum_macos": "12.0",
           "team": "TP8BYQ64C4"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "e9c8e371362c43b41812b17f7280807a5feb3cb9a4829ca0909824639ca23205",
         "size": 307862436,
@@ -5805,6 +5846,7 @@
           "minimum_macos": "12.0",
           "team": "L8KCUHBSU7"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "0ad632f5c8810bc2ee5477769103a409c787a7a035470ae9629a9b21a2c8d176",
         "size": 132289287,
@@ -5822,6 +5864,7 @@
           "minimum_macos": "10.15",
           "team": "5AEGZ7W8KM"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b651ddd976417404a85afd24684078d98c6551078691cfbafd2eee3373f37300",
         "size": 6117128,
@@ -5839,6 +5882,7 @@
           "minimum_macos": "26.0",
           "team": "2JNSQVN3N8"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "8daf1c5f6c714d66fccfaedcc82b2a5144d8b4598c1a34eacfaae86eaef954b7",
         "size": 1157636,
@@ -5856,6 +5900,7 @@
           "minimum_macos": "11.0",
           "team": "78Z5H3M6RJ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "46def4264ad5f8d5dfdf38ff0f503e38e1a62e2c510059960b0c292ec3dc1e62",
         "size": 25359639,
@@ -5873,6 +5918,7 @@
           "minimum_macos": "13.0",
           "team": "RDDXV84A73"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "f94b255f1cc580ab250541581104d1b5ee65542fdd7694c7f9b20c30b86b4659",
         "size": 1308726,
@@ -5890,6 +5936,7 @@
           "minimum_macos": "12.0",
           "team": "4G5PXJXZTU"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "cdf62997d220e91ca8fca86ca1d31188617c564fe75a6b47847c6789c54d579a",
         "size": 19876989,
@@ -5907,6 +5954,7 @@
           "minimum_macos": "13.0",
           "team": "25TVW8MSGJ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "cf74a3aab82d0094bc46d89d16e77abf3efc8a5385b56301d40cd7dd7863ac46",
         "size": 34375494,
@@ -5954,6 +6002,7 @@
           "minimum_macos": "11.0",
           "team": "3WLM2LK977"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "4345fb04985656b5bca3da6ddc5b4e510120444f395e2b4be6e2eb1ff614e1ca",
         "size": 22156073,
@@ -5971,6 +6020,7 @@
           "minimum_macos": "12.0",
           "team": "55PSHY2MW6"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "f37ec018a4052aa7b73e8ece741cf864bd2ee20c0e25b911211616f672bef441",
         "size": 157809161,
@@ -6020,6 +6070,7 @@
           "minimum_macos": "10.15",
           "team": "CRHL85PH9Y"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "f0ff69fdf4565a485ee5043e3e03e4e4a68480d53d2dd8ceb58edce0035e75fb",
         "size": 13926955,
@@ -6053,6 +6104,7 @@
           "minimum_macos": "14.0",
           "team": "Y5PE65HELJ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "311b095abb53c95eecebf4ff2735bf92d81b0d34391022d223b8e112420e3e0b",
         "size": 89857368,
@@ -6070,6 +6122,7 @@
           "minimum_macos": "13.0",
           "team": "CJSWWQ2B9V"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "3337917c11fe85d91d7569215a5d3dac07ca3ff60fe0c896e38e638bca2fbf85",
         "size": 110031338,
@@ -6087,6 +6140,7 @@
           "minimum_macos": "14.0",
           "team": "HQHWD6JXX7"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "36776fb864f224c095c1e3b0fa28126bc81585ca204f2f08cc3913379c6a52e9",
         "size": 6122047,
@@ -6104,6 +6158,7 @@
           "minimum_macos": "14.0",
           "team": "L75WYD8X4Y"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "64a4224c186ad301495e4a2b47f0cbd8af5dace6fac73323886325b166fa2a75",
         "size": 110435775,
@@ -6121,6 +6176,7 @@
           "minimum_macos": "13.0",
           "team": "79WVL87KXQ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "fc12d8507ac7905a57784973615f116d61f9d959941085cde9459eec19679547",
         "size": 302495920,
@@ -6154,6 +6210,7 @@
           "minimum_macos": "10.15",
           "team": "BF3UMC9FSZ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "c8ce77caf427d24730fe0e9abd34cc49ebcb1650952cbbc79a2da180e7c8bee0",
         "size": 100107053,
@@ -6203,6 +6260,7 @@
           "minimum_macos": "11.0",
           "team": "UVHV88WFW9"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "daa722e8891530519f85bd434d690eb986cf165eeeb28b2c05f0057e0d80f00a",
         "size": 680573941,
@@ -6220,6 +6278,7 @@
           "minimum_macos": "10.15",
           "team": "9L4YGY6JVY"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "ead3641731c9e50883c4577f00098ea282183417030832c69084924728b15995",
         "size": 9196754,
@@ -6237,6 +6296,7 @@
           "minimum_macos": "13.0",
           "team": "DHZPT6PQLD"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "9686f0d6c6c03190585408526b7f69cf9efaf8d2f81ae2ef6c4e7fff6808a2b3",
         "size": 225282051,
@@ -6269,6 +6329,7 @@
           "bundle_name": "Espanso",
           "team": "6424323YUH"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "e6aee2d9446d7625e57dafc6613add21fc7c9f709ba42f08b5ada844c6f7110a",
         "size": 16716368,
@@ -6286,6 +6347,7 @@
           "minimum_macos": "10.15",
           "team": "GUYFAK8DC6"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "ad72ec0eda7e771a2f0ef6ea2ee6cdbe8032d776cdca774fd51998c5951b1322",
         "size": 98384141,
@@ -6303,6 +6365,7 @@
           "minimum_macos": "10.13",
           "team": "2MH3LA25SK"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "7a5eb15dfc66556ee6f2ec0480605db587ef74b6a4f9e9e028df73d296b90623",
         "size": 36198709,
@@ -6331,6 +6394,7 @@
           "minimum_macos": "14.0",
           "team": "3XKM749Y3L"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "15d40d27cc0f7e354de3079afb9c07010e43ca2168b22d4f0452d73b0865b075",
         "size": 72995537,
@@ -6362,6 +6426,7 @@
           "minimum_macos": "14",
           "team": "48W3886PAT"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "606c04f910c10dca41bbec735d395206202c068a8049470219250be641915305",
         "size": 26219860,
@@ -6379,6 +6444,7 @@
           "minimum_macos": "14.0",
           "team": "HB4N6B2YVM"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "f0dadba664235e5aa5c85357dc776db8817b143becb2c697d4a99d06e8515266",
         "size": 28995750,
@@ -6396,6 +6462,7 @@
           "minimum_macos": "12.0",
           "team": "55E9FPJ93P"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "478842403c103837b3ba3bae4b9b86df1fb4f8f1da41dc642440ac1fdd51b5b0",
         "size": 167567454,
@@ -6413,6 +6480,7 @@
           "minimum_macos": "12.0",
           "team": "UY52UFTVTM"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "98206b1b49729c0bb011c3302f06bc84c1b79bd8805c908f43a8dc196eaf7fda",
         "size": 117759874,
@@ -6446,6 +6514,7 @@
           "minimum_macos": "15.4",
           "team": "MA94NC8B2C"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "2b8af93c0f1be1870d490ffe3e8a5ef2e17bc83bf48cfc5b4b83791861cdf22e",
         "size": 5436346,
@@ -6479,6 +6548,7 @@
           "minimum_macos": "13.0.0",
           "team": "P2CG8QD3BP"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "a5088738449c84c2e713ed36e00f6c032d3d15dba0fe4220fe0f560cd46af712",
         "size": 228694669,
@@ -6496,6 +6566,7 @@
           "minimum_macos": "13.0",
           "team": "BA88US33G6"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "504d0382686e4eecbf3f807e9b57fd096ba4aff486045f8a1852799018a1cd86",
         "size": 56408349,
@@ -6513,6 +6584,7 @@
           "minimum_macos": "11.0",
           "team": "KD4N89AAF5"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "8e53aa8a9aa58d21c14cf1bdc033702251784a604e3bc14168af4ffc4b35d8b4",
         "size": 83490029,
@@ -6530,6 +6602,7 @@
           "minimum_macos": "12.0",
           "team": "956BZQ2F2P"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "c6d15ade0e9c1f88e9ed5c01279af40bd14da273d7a046a756de3e59b5561b11",
         "size": 168595456,
@@ -6547,29 +6620,13 @@
           "minimum_macos": "13.0",
           "team": "TFR6NT55MB"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "d4e0155c429e828edd5c0fdd111e0dfd21810e638d2baac951a677f7d89e6300",
         "size": 206022229,
         "source": "homebrew",
         "tag": "v2.1.0",
         "url": "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-macos-arm64.dmg"
-      },
-      "fs-uae-emulator": {
-        "asset": "FS-UAE_3.2.35_macOS_ARM64.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "no.fengestad.fs-uae",
-          "bundle_name": "FS-UAE",
-          "minimum_macos": "10.9.0",
-          "team": "69R669CQU7"
-        },
-        "sample": false,
-        "sha256": "ef8115986c0ddb987dc024f159da59f788b96d20f7b77ca97b465a9f4492eff8",
-        "size": 7721877,
-        "source": "homebrew",
-        "tag": "v3.2.35",
-        "url": "https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_macOS_ARM64.dmg"
       },
       "furnace": {
         "asset": "furnace-0.6.8.3-mac-arm64.dmg",
@@ -6612,6 +6669,7 @@
           "minimum_macos": "11.0",
           "team": "PDL2XXWAW8"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b3216928efd0e44c0c8fe86615e4fd885d890d2952cf883026e52cb8d719bcd2",
         "size": 37746015,
@@ -6628,6 +6686,7 @@
           "bundle_name": "GeoDa",
           "team": "26M5NG43GP"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "c58ca95992fc93391b02c4cb5fa1597ac0bb73b03884007685893a53a6ca0a38",
         "size": 88989204,
@@ -6661,6 +6720,7 @@
           "minimum_macos": "11.0",
           "team": "3D8H75J8UL"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "77400998065042d3cd25c7d5be6a69bdf0ad6ac7b61216186d342f0ffdc9e598",
         "size": 156706603,
@@ -6678,6 +6738,7 @@
           "minimum_macos": "10.13",
           "team": "Q9GND772LL"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "3b1c360bf8e95f8ff16b78c86471982553416dc46efaae289fd831b262cf01f8",
         "size": 24320939,
@@ -6695,6 +6756,7 @@
           "minimum_macos": "13.0",
           "team": "5KD23H9729"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "e6d6dd6cdbf09050a414e108658b067cdf42dfacaad774d9625599fb03e8aead",
         "size": 217927332,
@@ -6712,6 +6774,7 @@
           "minimum_macos": "10.11",
           "team": "KU2YLNU3N3"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "859075fca0003d8d8c01f63b5f3deb3385a4c4193db110e5890baa0c0a094714",
         "size": 20890375,
@@ -6745,6 +6808,7 @@
           "minimum_macos": "13.4",
           "team": "F9DZD77C46"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "be30db3289ea588f53fee34cf954b981be2248ba081b21e7b6f4306fc0dbe6cc",
         "size": 63175149,
@@ -6761,6 +6825,7 @@
           "bundle_name": "Halloy",
           "team": "HNFK32UW56"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "ed68eff66295ae1fa950eca112a5c4221b632154e501a4960c7cf4cfa4e8e093",
         "size": 45169193,
@@ -6778,6 +6843,7 @@
           "minimum_macos": "12.0",
           "team": "DLB2RYLUDX"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "29d5476a4bf1aea4dd3c907253a49ba3272223b420c5bac8c72995b36b57cd89",
         "size": 169869962,
@@ -6795,6 +6861,7 @@
           "minimum_macos": "14.0",
           "team": "B95M7DARU4"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "2d3e1689d54f73743039df7afdfc7110983db9e23556e05709f409db84303247",
         "size": 11602344,
@@ -6812,6 +6879,7 @@
           "minimum_macos": "12.0",
           "team": "SQ65AQ9V2J"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "ae4fd7f5d38c7d7f8658864cf0f3f1f11c2f8960d2b5a9690c4bd72ed11fb51e",
         "size": 203465799,
@@ -6829,6 +6897,7 @@
           "minimum_macos": "12.0",
           "team": "CNP6UV7S33"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "48cc76af39f078875e5808dd161c2cd0e8910f2b083885811d4c2d3d78acfb1c",
         "size": 54747117,
@@ -6862,6 +6931,7 @@
           "minimum_macos": "13.0",
           "team": "7Y229E2YRL"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "d06f4a74f9a368300f653d71c9bb0145a8740ac36c5f14a3f4c818975dbb067b",
         "size": 334544314,
@@ -6879,6 +6949,7 @@
           "minimum_macos": "12.0",
           "team": "CSX8YFB2DM"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "1f710667cc4c10245c4ac0a18da3aa0b811e195191460c3e851ccb5f54c94178",
         "size": 212799873,
@@ -6902,23 +6973,6 @@
         "source": "digest",
         "tag": "v0.99.0"
       },
-      "jbrowse": {
-        "asset": "jbrowse-desktop-v4.3.0-mac.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "org.jbrowse2.app",
-          "bundle_name": "JBrowse 2",
-          "minimum_macos": "12.0",
-          "team": "9KR53J86Q2"
-        },
-        "sample": false,
-        "sha256": "92174e68abf9bc088983c2c32f3d76921a56938436476fc46441b3b694d7b6d2",
-        "size": 252502835,
-        "source": "homebrew",
-        "tag": "v4.3.0",
-        "url": "https://github.com/GMOD/jbrowse-components/releases/download/v4.3.0/jbrowse-desktop-v4.3.0-mac.dmg"
-      },
       "jubler": {
         "asset": "Jubler-10.0.0-arm64.dmg",
         "date": "2026-12-13",
@@ -6929,6 +6983,7 @@
           "minimum_macos": "10.11",
           "team": "2EPBLQ4224"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "68b241a9fa4dd1d1d9c747871664d506be01df9fdd8b683976ed5cf107fc9ccb",
         "size": 43625610,
@@ -6957,6 +7012,7 @@
           "minimum_macos": "10.13",
           "team": "8VFAY2H953"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "72b1590a5478d45e00689ecb61459edff40160c1849249ee5cf97e1523099e7e",
         "size": 2709363,
@@ -7006,6 +7062,7 @@
           "minimum_macos": "10.13",
           "team": "TMUUX657FU"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "9832252d1cbeda10774df7a95777e3589ccc144fcd4a7fe55bdc363bb5fd722a",
         "size": 79796553,
@@ -7023,6 +7080,7 @@
           "minimum_macos": "13.0",
           "team": "TZ447KHNZL"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "445cc21a4e99cc877a495fa44f4050d9596343e2380ea940a7cdf2dcca515df9",
         "size": 189844875,
@@ -7040,6 +7098,7 @@
           "minimum_macos": "12.0",
           "team": "K378MFWK59"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "82af43917c0aa0ce2e12949f741c527b8eaf71522223981317751c51487d7797",
         "size": 199413382,
@@ -7057,6 +7116,7 @@
           "minimum_macos": "15.0",
           "team": "C9696FJKQV"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "6a01024ad0cda4098645500debe6c1448b53f18fe94d886ab4e78380b66b9c50",
         "size": 6735058,
@@ -7106,6 +7166,7 @@
           "minimum_macos": "14.6",
           "team": "27NC66L8P2"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "2e48bc5d316d859aa74429f471501726e7dccb4ffcb4e3ab1e36d6fa7defe254",
         "size": 34720358,
@@ -7123,6 +7184,7 @@
           "minimum_macos": "10.13",
           "team": "F738CM77MJ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "7dcbe5399735cd44766c9a46e4e97480c0d4791999aa7796cec142925f2528c0",
         "size": 25630925,
@@ -7172,6 +7234,7 @@
           "minimum_macos": "10.13",
           "team": "GN56VLVTJ6"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "6605c7600a06a01534b07785c75ed04bb147142d56b19c928bb8010912a21792",
         "size": 19589408,
@@ -7189,6 +7252,7 @@
           "minimum_macos": "10.13",
           "team": "5H2ALXUCTU"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b92b8542d61cf04621d49897e83796e8369f6a9f037a633dbb0df507e81183ac",
         "size": 7965392,
@@ -7206,6 +7270,7 @@
           "minimum_macos": "11.0",
           "team": "GCU493MNF8"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "e2e4262153343d954a0887128bc0c6dbe7895fc1ef17984df4572bfd31e885f7",
         "size": 279316094,
@@ -7239,6 +7304,7 @@
           "minimum_macos": "10.13",
           "team": "FYY8NCXVZN"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "7478767ea4f0e4a62e90e4005fba1ef8debdbc23edb6f9af9081bd55f9e539d5",
         "size": 11584309,
@@ -7286,6 +7352,7 @@
           "minimum_macos": "10.15",
           "team": "5X9JC5PL7T"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "c80b5d2dd0f73c04cf604020dacd48237b34f053531133e3fc2b019091331464",
         "size": 17460263,
@@ -7302,6 +7369,7 @@
           "bundle_name": "MiniZincIDE",
           "team": "8545YFG77T"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "4ac0f50a5b504bebc34eb82ee34daeb094a25e012ba5d424b8c3641b4e37c2e1",
         "size": 66008360,
@@ -7319,6 +7387,7 @@
           "minimum_macos": "12.0",
           "team": "5EL4S7LCG6"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "2cd02d6376a503a71e178ccf45dc6cf2cf841a7900b1beaa8122f8fae9f63d49",
         "size": 56372049,
@@ -7336,6 +7405,7 @@
           "minimum_macos": "15.6",
           "team": "9VV558X8J3"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "7d3a998442075d463d8e6b72ccbbc811996e5e8c948099b4190be82a54391129",
         "size": 11224593,
@@ -7353,6 +7423,7 @@
           "minimum_macos": "13.0",
           "team": "8443RQQKK6"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "0f1a41b56d7b67474854c2f65fed638f6975a84535db469225da84aa3dadad8f",
         "size": 131022776,
@@ -7370,6 +7441,7 @@
           "minimum_macos": "11.0",
           "team": "BKJ3T6HL57"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "2f17427d5da52ff1491d8d3a15b3120bc4e3ca79adde4333cb61d339bdb926e2",
         "size": 19318052,
@@ -7405,6 +7477,7 @@
           "minimum_macos": "15.0",
           "team": "CCBYLPUSVH"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "15eeb4f1c282795999d8c2ba8ebc307f18a501382323f9408c00b01eb166da59",
         "size": 165955292,
@@ -7422,6 +7495,7 @@
           "minimum_macos": "12.0",
           "team": "TVDM965TDL"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "30f515b6a2af9cd8cc71437a38a3e3d6b920fa63400873a7df2e6e41724c2478",
         "size": 22010050,
@@ -7454,6 +7528,7 @@
           "minimum_macos": "12.0",
           "team": "26N6HYJLZA"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "1113d6f099665ac51b867444032be40f6dd14d3b7c6e7340c675238d36116ecc",
         "size": 128964578,
@@ -7471,6 +7546,7 @@
           "minimum_macos": "10.13",
           "team": "YK6MWU3892"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "ff8b3053fefdabb99c54868e74b4857087ac501bf91a026df60776bded2befb7",
         "size": 8946394,
@@ -7502,6 +7578,7 @@
           "minimum_macos": "14.0",
           "team": "946FF8VJK4"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "6c5bb7b5620994203d8b7d0680110ef0c61937c62c3b0e42da28808f781767b6",
         "size": 8992853,
@@ -7519,6 +7596,7 @@
           "minimum_macos": "10.13",
           "team": "785JV74B9Y"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "f631f1cd7aea3d6536ea790bf8bd75ddbcbb1461bbff1851e129db6d50487c53",
         "size": 3679984,
@@ -7610,6 +7688,7 @@
           "minimum_macos": "10.12.0",
           "team": "53CWBG3QUC"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "87c2bc86cdbe192618296fa31127550bfd09d29724a4764f93a0f738b9397535",
         "size": 125559926,
@@ -7627,6 +7706,7 @@
           "minimum_macos": "13.0",
           "team": "2VP53YFAQP"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "faee51461075d857978252d61f4801121b7995b7ad555be0ff4d35f7e76b0393",
         "size": 112284615,
@@ -7644,6 +7724,7 @@
           "minimum_macos": "10.15",
           "team": "9RGK3KH92K"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "8993a5143a13b8668483a93f640a73a599472c6e2c97052ceb6c2d73398cc7ed",
         "size": 258753067,
@@ -7661,6 +7742,7 @@
           "minimum_macos": "13.0",
           "team": "2CKAULFA9J"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "cb5aa6329b34aad819c7d4388984c1d427b77d86f116d65b688f834d64fca70a",
         "size": 110201672,
@@ -7710,6 +7792,7 @@
           "minimum_macos": "13.0",
           "team": "5943X3W722"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "91265013455cc699f94adc4d8f91167ca411a770ff88e1e0792c19b50c2b4af3",
         "size": 135159437,
@@ -7727,6 +7810,7 @@
           "minimum_macos": "10.15.0",
           "team": "PYL75U2XYR"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "10b66565e2ada64a9faa0d20c9eb96137fc85810fe22b4b3d01b590904b09cb8",
         "size": 177829481,
@@ -7760,6 +7844,7 @@
           "minimum_macos": "10.15",
           "team": "2F593PMM9M"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "961ac84fdec16ea7e2734763f1528159cad32a82281bbb786e905748c74d802b",
         "size": 76811695,
@@ -7788,6 +7873,7 @@
           "minimum_macos": "12.0",
           "team": "4D4TN54F7T"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "3fb2f1731e4cdb87c8b9c30ee1158841f93e1a71c551c2c16395e6b92b1982dc",
         "size": 81889024,
@@ -7816,6 +7902,7 @@
           "minimum_macos": "13.0",
           "team": "G624XFP9TR"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "ebfbe25199e3f3cbb029960a09dd9399c6fafea1760192a0e5c8fbd76900d883",
         "size": 232211318,
@@ -7833,6 +7920,7 @@
           "minimum_macos": "10.11",
           "team": "C77T3Q8VPT"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "38380df6905d452927010b968d0ba859b343c29fa621fe85041ed3a8388098db",
         "size": 30480969,
@@ -7850,6 +7938,7 @@
           "minimum_macos": "26.0",
           "team": "MMFLRC7562"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "877fafc4518d48fbd0cc4fa6e00225eaa877e40f2e825121910bfbe370341462",
         "size": 116618890,
@@ -7866,6 +7955,7 @@
           "bundle_name": "Paperback",
           "team": "63Z3C555W6"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "912bd0966b23325762171a6092b15cfb7708d9dccd0a2e3f261e0e2ea794c8b8",
         "size": 35994281,
@@ -7915,6 +8005,7 @@
           "minimum_macos": "14.0",
           "team": "B53W6J5RWK"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "3d38af469ccda3df1e423d8209e8f29970190cc49f6e67193493eb3a0690ecc6",
         "size": 21448164,
@@ -7932,6 +8023,7 @@
           "minimum_macos": "13.0",
           "team": "7C54QA3LLS"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "69dbd1a5e217697f645f3475e9fac3d45e9c037f6223314fa9d6a2e158a9f177",
         "size": 239196116,
@@ -7949,6 +8041,7 @@
           "minimum_macos": "12.0",
           "team": "QDG8UZ6TCP"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "a98a87a9fb2a6d52c981ab9c70e0dedf87d711289d2fa040676231e13b2bdf6e",
         "size": 160182386,
@@ -7966,6 +8059,7 @@
           "minimum_macos": "13.0",
           "team": "GDW4YTJP22"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "8f55bf1a5df1d039e495dadae691cb0e10c3e90983e692da2858bd07eec101d8",
         "size": 172224409,
@@ -8012,6 +8106,7 @@
           "minimum_macos": "11.0",
           "team": "RY2LFV2C36"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "7c24b6ddf6f913ec4eec26f097788d42eb0ead3c96560f579d0fd8babb6f405b",
         "size": 101349383,
@@ -8029,6 +8124,7 @@
           "minimum_macos": "15.0",
           "team": "QPH96J479A"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "5265966e7308461b76f8bc35a4b0d28ba6f72150e4715d9a68b8c91b11d8fa60",
         "size": 8307985,
@@ -8045,6 +8141,7 @@
           "bundle_name": "Prism Launcher",
           "team": "MZM5U2NVNH"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b39642404030a6200d3b064a5975a47c3dc32bc863e13554c46149a79d6b808b",
         "size": 44667007,
@@ -8109,6 +8206,7 @@
           "minimum_macos": "13.0",
           "team": "2Q6FHJR3H3"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "17b93863838fc3860d4adb0fa58a76a283011c3ea8743205b306e23f5282c671",
         "size": 670867784,
@@ -8159,6 +8257,7 @@
           "minimum_macos": "12.0",
           "team": "8FT82R3S6A"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "22ccdac4323e682246921fb24c9be6b20eaebb31c02a8f13d0945812e4568249",
         "size": 62743550,
@@ -8192,6 +8291,7 @@
           "minimum_macos": "12.0",
           "team": "J5W48D69VR"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "18057053f5f4c243ad4dc1417536a4dce840e1ac71119f7f36f468b564c36437",
         "size": 72439899,
@@ -8209,6 +8309,7 @@
           "minimum_macos": "12.0.0",
           "team": "6QX3VAS2ZQ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "99efc97a71a81198c8d8040b0e2cf9fb302ca8c1e0b7d42ff330b3e5d98fe764",
         "size": 18925408,
@@ -8226,6 +8327,7 @@
           "minimum_macos": "11.0",
           "team": "32B4PT2579"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "fbf10e620fea1c959b8c3dbe3ed494552d6098632c6fc60a826b1b905da0947d",
         "size": 16448850,
@@ -8243,6 +8345,7 @@
           "minimum_macos": "13.0",
           "team": "85A3HR7688"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "24b8928756571c0192889ed45761ed607e02c2e539827f2bebbb249a552acd25",
         "size": 234961199,
@@ -8276,6 +8379,7 @@
           "minimum_macos": "15.0",
           "team": "W5CQXR2L4P"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "b8bfb0f5ab2874bfe7aa369d8f0eeb388545a24cca7a1afb37df66fd9063f2a0",
         "size": 79790976,
@@ -8293,6 +8397,7 @@
           "minimum_macos": "12.0",
           "team": "MC3FLX2T59"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "cbc9350a51aa90698258a6288c4f3f011fb6d4ad86f2f885a62ad1e6e6316ba6",
         "size": 150133693,
@@ -8310,6 +8415,7 @@
           "minimum_macos": "10.13",
           "team": "UFBL3F444A"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "73aa7c7d0146d20a67e5f8dee0fb671e491b4bb9bc862424e432fe26efb316ce",
         "size": 49727612,
@@ -8343,6 +8449,7 @@
           "minimum_macos": "11.0",
           "team": "Z6ABKZWLA7"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "2fa685b7bcebfad66910d9d6a9312bae802c1bd30099929c2f2e6dfb1d7477be",
         "size": 63758979,
@@ -8360,6 +8467,7 @@
           "minimum_macos": "12.0",
           "team": "KYFTPP92KJ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "ab36bc11fd971bedb704f56d6880d29d91c6edd052c6b0e1f180df3e67788d98",
         "size": 126602081,
@@ -8377,6 +8485,7 @@
           "minimum_macos": "10.15",
           "team": "8JU6XWK784"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "1f6e1ba203876214a147618fb5c93376d13c02090c4bfe17cbb6a7cffbc21d45",
         "size": 43463960,
@@ -8394,6 +8503,7 @@
           "minimum_macos": "12.0",
           "team": "LN52N928QQ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "91abfc66159c3a9398800b878d8b9d3e18a590acd4832c1411be90dd99f79a0c",
         "size": 221124032,
@@ -8422,6 +8532,7 @@
           "minimum_macos": "13.0.0",
           "team": "SUQ8J2PCT7"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "2b24557c2b63d61ff446da1061da8481c6816dd24496df0d45ef765374f7bb05",
         "size": 160544681,
@@ -8439,6 +8550,7 @@
           "minimum_macos": "10.13",
           "team": "2A5UB5KQ66"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "48ad5318d39de523c8b6f7478031572e996a5bd6472d665e971376aeda3318aa",
         "size": 10153052,
@@ -8456,6 +8568,7 @@
           "minimum_macos": "11.0",
           "team": "J57N366627"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "36e4cf4820f32260e7b173d536adf74229727e75e396ba927ff515a81537d844",
         "size": 26048146,
@@ -8473,6 +8586,7 @@
           "minimum_macos": "10.15",
           "team": "D983H3RN86"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "849fd26e236feee1c3628732a73c72bb43c6765fbfe7cf4c6d0805d089f59f0a",
         "size": 12208518,
@@ -8490,6 +8604,7 @@
           "minimum_macos": "14.0",
           "team": "8677QL77VJ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "77a221fbe234420dad1130c5b8ec2a74cf7cb69a3eaadf288c92214e952817dd",
         "size": 5245705,
@@ -8521,6 +8636,7 @@
           "minimum_macos": "10.13",
           "team": "HK6N26354D"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "9632965cdfaf908fa4562821eda0e8d541e25d2ee68a14c03127575b73a65ca2",
         "size": 19141630,
@@ -8538,6 +8654,7 @@
           "minimum_macos": "10.15",
           "team": "M3ZGH58NNF"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "e53dbb8112895fc7e2765282e59f356153b0ea18f14b8c9dbd96a83aeec02dd2",
         "size": 20319776,
@@ -8555,6 +8672,7 @@
           "minimum_macos": "13.0",
           "team": "8QSR3UZXP8"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "78d54cf1692336f160d7c14d625931e836e0a2e69f2fea2a6f0ca30771b4b88c",
         "size": 134914328,
@@ -8572,6 +8690,7 @@
           "minimum_macos": "13.0",
           "team": "XMHV5GH2Z7"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b6272767c972ab61bc067b7fa8d0f9c4cd7c8491bb33c6559dc21c3d86c2f44b",
         "size": 62989986,
@@ -8588,6 +8707,7 @@
           "bundle_name": "Stability Matrix",
           "team": "78LBV9V26G"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "3301b7efae60ac96ccf51600f016a03a1e6ebc0843e2aea7f66b66d70d188565",
         "size": 110337607,
@@ -8605,6 +8725,7 @@
           "minimum_macos": "10.15",
           "team": "J5J6USUX2F"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "dcc3feabcea1906941532150f13fd6d8a30e52d21d7dcccd6df65704ffc0792c",
         "size": 4729522,
@@ -8636,6 +8757,7 @@
           "minimum_macos": "12.0",
           "team": "V4JSMC46SY"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "c877d8962f63a67baf40f3400b2d57a195f97d7b3547d7e804adae0e7df6754c",
         "size": 157072503,
@@ -8653,6 +8775,7 @@
           "minimum_macos": "13.0",
           "team": "D7HJ5TFYCU"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b8d6079922e3ece6f57b1e8b78f8444101665be36635f6a3e5b137a8ad5ba29f",
         "size": 69017922,
@@ -8670,6 +8793,7 @@
           "minimum_macos": "11.0",
           "team": "D3NKSKSU7Q"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "34ae98f482178e48ba15ae4176519b6e6fee59a75aaf8005e12d22a0a595cafc",
         "size": 83306986,
@@ -8687,6 +8811,7 @@
           "minimum_macos": "10.13",
           "team": "824Y42SFN3"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "579766df2751a168c0da7e917014c13bde7fb45ac0967e404627a7c081c4e010",
         "size": 28659227,
@@ -8704,6 +8829,7 @@
           "minimum_macos": "13.0",
           "team": "VPS8BQAV8D"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "e6ab5f3cca33612c97b1741cc7555db5728acfe3d200523f30549bd629cad511",
         "size": 167018363,
@@ -8721,6 +8847,7 @@
           "minimum_macos": "13.0",
           "team": "DLK22E2679"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "dbff1fe428fa0a838b3f2c72b24722b853e8a7b0472194d92cb22ba9225d573d",
         "size": 163679428,
@@ -8737,6 +8864,7 @@
           "bundle_name": "TapMap",
           "team": "FUV73783MZ"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "851afa8361a4fd8960979ed22488bb8551ac416829e55572174cbadc2285adc8",
         "size": 49987835,
@@ -8754,6 +8882,7 @@
           "minimum_macos": "13.0",
           "team": "4FLB46KK27"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "e87dcaf5b50d6afc7fd42bb024404c06326e7ec5f41c0d0e0be5c3824ba3e25e",
         "size": 7257412,
@@ -8771,6 +8900,7 @@
           "minimum_macos": "15.0",
           "team": "RJA7656U34"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "7b9fbaee3554f9ecc47f86d5a7044a093006228efa62aafedd5255392a60d8a2",
         "size": 5780066,
@@ -8788,6 +8918,7 @@
           "minimum_macos": "11.0",
           "team": "74WR45TF7C"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "94fe942d85b1c5f4fccdf7cccccb3ef0093ec605f3537dd55deaf5840487c26d",
         "size": 14326685,
@@ -8805,6 +8936,7 @@
           "minimum_macos": "12.0",
           "team": "327YA3JNGT"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "23b7d9ab62eaae7a7ef67cbbef579a655c556dce5877278be8c28e96d1fca3a5",
         "size": 130155509,
@@ -8822,6 +8954,7 @@
           "minimum_macos": "12.0",
           "team": "HHX3739CJK"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "849dacb07dca52d14b514d18094d50397a3b87301a5bebedf2ca91d18a9d9310",
         "size": 156670586,
@@ -8839,6 +8972,7 @@
           "minimum_macos": "12.3",
           "team": "RQ5V4LK7N2"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "ac4abfc2f8ffd7e37e87f38ccf9b98cce17989adfa860f62bac6c5be84b09ce7",
         "size": 53386905,
@@ -8856,6 +8990,7 @@
           "minimum_macos": "12.0",
           "team": "A7T99N972Y"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "862cdb44d5fc006d2c858add489c5c17796e4dbad7df154dd79f4c69ffd258da",
         "size": 136665442,
@@ -8873,6 +9008,7 @@
           "minimum_macos": "13.0",
           "team": "Z9JR236A9N"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "d8f7420408cee3cd6c795d82adda0712bceac95237d4ed7a928eaaefff7bacb7",
         "size": 139628701,
@@ -8890,6 +9026,7 @@
           "minimum_macos": "10.15",
           "team": "3AKXFMV43J"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": true,
         "sha256": "7ebde241770ae124a646d46899f27779269002ade84d5e894753992f364b09c6",
         "size": 115821280,
@@ -8939,6 +9076,7 @@
           "minimum_macos": "12.0",
           "team": "4FAU79UG64"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "ab3cd6cf5857fd141b223666c3417b5d4d493b716b472e2987324b2ddad2775d",
         "size": 122620825,
@@ -8956,6 +9094,7 @@
           "minimum_macos": "13.0",
           "team": "N3WUQV79ZX"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "a98c4f5f9d5ad5387558c27355ad684e9c4a221ec0e8068a62f782b11a3f0a06",
         "size": 227279854,
@@ -9003,6 +9142,7 @@
           "minimum_macos": "13.0",
           "team": "GJE9R5VE87"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "b01d0cbc3cc6f4e4717d4be56e2f58b46114ad2f9439cf28a228e4a7585e53ce",
         "size": 29044985,
@@ -9036,6 +9176,7 @@
           "minimum_macos": "11.0",
           "team": "7NGC2P87LM"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "a7e5f0b8bcb0599ce36c3eaefa0ae9e0a248de1719c8a5a74532f895316079e3",
         "size": 86034063,
@@ -9053,6 +9194,7 @@
           "minimum_macos": "13.0",
           "team": "QBXRSTU938"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "00168c89b8737503a54b3228bf6958f81aa016ce7c75bf7d9cbc4df5c288ce48",
         "size": 249107364,
@@ -9070,6 +9212,7 @@
           "minimum_macos": "14.0",
           "team": "HB4N6B2YVM"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "35d3661cfa25f976e0e24dd13268c72013be831d940442c103d4b4913a01eb0c",
         "size": 267369634,
@@ -9087,6 +9230,7 @@
           "minimum_macos": "11.0",
           "team": "Y45GJWGCV5"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "f766b967e6c5bb4262a84dd4ed74887eb718e1f67a3bd861513e09d42f7bc403",
         "size": 11427479,
@@ -9104,6 +9248,7 @@
           "minimum_macos": "12.0",
           "team": "AGYCFD2ZGN"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "7d18207c5ec0976360cd407a87f28d1c3314b7a8c7a6116e9324c53412421a19",
         "size": 17892905,
@@ -9137,6 +9282,7 @@
           "minimum_macos": "13.0",
           "team": "7PU3P6ELJ8"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "9e33bd239292fca9645a4ee6c29ced1cd40ca7a741d9dbcc18a3b1e142594ee8",
         "size": 69188323,
@@ -9154,6 +9300,7 @@
           "minimum_macos": "12.0",
           "team": "J8L5FR7WZ3"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "073b67d35dea5fff8b7a9d4cfd812a250f6f3c5a268ad382139dced9e87290bb",
         "size": 23935706,
@@ -9171,6 +9318,7 @@
           "minimum_macos": "14.4",
           "team": "2JNSQVN3N8"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "88e187e5cfd96caad5223349a8bd533d13db403088c734a14638b5a9e48ad181",
         "size": 196404201,
@@ -9188,6 +9336,7 @@
           "minimum_macos": "14.0",
           "team": "4FLB46KK27"
         },
+        "rule": "copia_developer_id_verifica_mac",
         "sample": false,
         "sha256": "11c35eace71e21af87ccdbc3049f96d028850faf1c2013bcfc36d4b9b7d4bcdc",
         "size": 25732209,

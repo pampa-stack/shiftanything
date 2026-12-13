@@ -810,7 +810,7 @@ impl NativeBackend {
         for app in artcraft_launcher_core::hosted_catalog::apps().iter().filter(|a| self.platform.is_none_or(|p| a.runs_on(p.os))) {
             let feed = feed_for_app(feed.as_ref(), app);
             let answer = match feed.map(|f| f.answer(app, now)) {
-                Some(FeedAnswer::Fresh(Some(r))) => Some((LatestRelease::Found(r), Origin::ArtCraftApi)),
+                Some(FeedAnswer::Fresh(Some(r))) => Some((LatestRelease::Found(*r), Origin::ArtCraftApi)),
                 Some(FeedAnswer::Fresh(None)) => Some((LatestRelease::None, Origin::ArtCraftApi)),
                 _ => self.source.as_ref().and_then(|s| s.cached(&release_query(feed, app), pre)).map(|l| (l, release_origin(app))),
             };
@@ -2917,9 +2917,9 @@ fn latest_for(
             // looks past it when GitHub's quota-free redirect names something newer (#91); one
             // reusing the last forced check's answers then takes GitHub's saved answer.
             Some(FeedAnswer::Fresh(found))
-                if !((force || shared.reusing_forced.load(Ordering::SeqCst)) && feed_is_behind(source, &repo, found.as_ref())) =>
+                if !((force || shared.reusing_forced.load(Ordering::SeqCst)) && feed_is_behind(source, &repo, found.as_deref())) =>
             {
-                return (Some(found.map_or(LatestRelease::None, LatestRelease::Found)), Origin::ArtCraftApi, Some(Source::Feed));
+                return (Some(found.map_or(LatestRelease::None, |release| LatestRelease::Found(*release))), Origin::ArtCraftApi, Some(Source::Feed));
             }
             Some(FeedAnswer::Fresh(_) | FeedAnswer::AskGitHub) | None => {}
         }
@@ -2966,7 +2966,7 @@ fn feed_if_newer(feed: Option<&Feed>, app: &CraftApp, now: i64, github: Option<&
         }
         _ => true,
     };
-    newer.then_some(stable)
+    newer.then_some(*stable)
 }
 
 impl Shared {
@@ -3410,7 +3410,7 @@ fn local_feed(http: &Http, base: &str) -> Option<Feed> {
 /// `app`'s latest release according to the local mirror. An app it doesn't list has no release.
 fn mirror_latest(app: &CraftApp, feed: Option<&Feed>, now: i64) -> (Option<LatestRelease>, Origin, Option<Source>) {
     let latest = match feed.map(|f| f.answer(app, now)) {
-        Some(FeedAnswer::Fresh(Some(r))) => LatestRelease::Found(r),
+        Some(FeedAnswer::Fresh(Some(r))) => LatestRelease::Found(*r),
         Some(FeedAnswer::Fresh(None) | FeedAnswer::AskGitHub) => LatestRelease::None,
         None => LatestRelease::Failed("the local mirror didn't answer".into()),
     };

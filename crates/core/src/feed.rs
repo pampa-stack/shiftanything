@@ -84,7 +84,7 @@ pub struct RepoRename {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum FeedAnswer {
     /// Fresh: the app's latest release, or `None` when it has none.
-    Fresh(Option<Release>),
+    Fresh(Option<Box<Release>>),
     /// Not listed, never fetched, or older than [`MAX_AGE`]: ask GitHub.
     AskGitHub,
 }
@@ -153,7 +153,7 @@ impl Feed {
             None if app.former_repo.is_some() => FeedAnswer::AskGitHub,
             None => FeedAnswer::Fresh(None),
             Some(r) => match r.to_release(&repo, self.mirror.as_deref()) {
-                Some(release) => FeedAnswer::Fresh(Some(release)),
+                Some(release) => FeedAnswer::Fresh(Some(Box::new(release))),
                 None => FeedAnswer::AskGitHub,
             },
         }

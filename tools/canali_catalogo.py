@@ -13,9 +13,9 @@ import hashlib
 import json
 import re
 import sqlite3
-import zipfile
 from collections import defaultdict
 from datetime import datetime, timezone
+from io import BytesIO
 from pathlib import Path
 from time import time
 from urllib.parse import quote, unquote, urlsplit
@@ -27,6 +27,7 @@ import canali_terzi as third
 import controllo_automatico as auto
 import standard_installabile as standard
 import studio_installa_su_tutte as studio
+from agente_schema import write_atomic
 
 MAC, LINUX, WINDOWS = standard.SYSTEMS
 APPSTREAM = "https://dl.flathub.org/repo/appstream/x86_64/appstream.xml.gz"
@@ -201,10 +202,9 @@ def flathub_match(card, app_id, reader, allowed, today, release):
     selected_parts = studio.versione_chiave(selected or "")[0]
     required_parts = studio.versione_chiave(required or "")[0]
     width = max(len(selected_parts), len(required_parts))
-    if not selected_parts or not required_parts or (
-        selected_parts + (0,) * (width - len(selected_parts))
-        < required_parts + (0,) * (width - len(required_parts))
-    ):
+    selected_version = selected_parts + (0,) * (width - len(selected_parts))
+    required_version = required_parts + (0,) * (width - len(required_parts))
+    if not selected_parts or not required_parts or selected_version < required_version:
         return None, None, "versione stabile Flathub indietro o non confrontabile"
     size = summary.get("download_size")
     if summary.get("branch") != "stable" or "x86_64" not in (summary.get("arches") or []) \
@@ -232,7 +232,8 @@ def flathub_match(card, app_id, reader, allowed, today, release):
     updated = dict(card, distribution=channels)
     if not commit:
         return None, None, "ref stabile Flathub senza commit valido"
-    tag = release.get("tag_name") or selected
+    tag = release.get("tag_name") if selected_version == required_version else selected
+    tag = tag or selected
     if not auto.NAME_RULE.fullmatch(tag):
         tag = selected
     return {"tag": tag, "asset": app_id, "suffix": ".flatpak", "sha256": commit, "bytes": size,
@@ -313,6 +314,9 @@ def mac_from_receipt(receipt, row):
 
 
 def checked_file(card, system, row, release, today, resolve, mac, read_msi, read_hash):
+    age = standard.age_days(release, today)
+    if age is None or age > standard.RELEASE_MAX_DAYS:
+        return "senza_canale", "data della release assente o troppo vecchia", None
     if system == WINDOWS:
         scope = (row.get("scope") or "").lower()
         if scope != "user" and not (scope == "" and row.get("kind") in {"zip", "portable"}):
@@ -366,18 +370,23 @@ def checked_file(card, system, row, release, today, resolve, mac, read_msi, read
 def resolve_cached(network, url, card):
     # Il risultato dipende anche dal sito e dal repository autorizzati, non solo dall'URL.
     key = hashlib.sha256(json.dumps([url, card["repo"], card.get("website")]).encode()).hexdigest()
-    path = network.cache / f"pacchetto-{key}.json"
-    if path.is_file() and time() - path.stat().st_mtime < 3 * 86400:
-        return url, auto.read_json(path), None
-    _, size, error = third.resolve_chain(url, card)
-    if size and not error:
-        auto.write(size, path)
+    name = f"pacchetto-{key}.json"
+    try:
+        path = studio.percorso_cache(network.cache, name)
+        if path.is_file() and time() - path.stat().st_mtime < 3 * 86400:
+            return url, auto.read_json(path), None
+        _, size, error = third.resolve_chain(url, card)
+        if size and not error:
+            studio.salva_cache(network.cache, name, BytesIO(json.dumps(size).encode()))
+    except (OSError, ValueError):
+        return url, None, "cache della dimensione non valida"
     return url, size, error
 
 
 def sha_of_asset(cache, url, card, size, today):
     key = hashlib.sha256(json.dumps([url, size, today.isoformat()]).encode()).hexdigest()
-    path = cache / f"sha256-{key}.json"
+    name = f"sha256-{key}.json"
+    path = studio.percorso_cache(cache, name)
     if path.is_file():
         return auto.read_json(path)
     final, total, error = third.resolve_chain(url, card)
@@ -395,7 +404,7 @@ def sha_of_asset(cache, url, card, size, today):
     if remaining:
         raise ValueError("file incompleto")
     value = sha.hexdigest()
-    auto.write(value, path)
+    studio.salva_cache(cache, name, BytesIO(json.dumps(value).encode()))
     return value
 
 
@@ -441,16 +450,14 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
     resolve = lambda url, card: resolve_cached(network, url, card)
     read_hash = lambda url, card, size: sha_of_asset(network.cache, url, card, size, today)
     casks = json.loads(studio.scarica(studio.URL_CASK, network.cache / "cask.json"))
-    msix = network.cache / "winget-source.msix"
-    studio.scarica(studio.URL_WINGET, msix)
-    with zipfile.ZipFile(msix) as archive:
-        archive.extract("Public/index.db", network.cache)
-    winget_db = network.cache / "Public/index.db"
+    msix = "winget-source.msix"
+    studio.scarica(studio.URL_WINGET, network.cache / msix)
+    winget_db = studio.estrai_indice_winget(network.cache, msix, "Public/index.db")
     index = studio.indice_winget(winget_db)
     aliases = winget_aliases(winget_db)
-    flat_archive = network.cache / "flathub-appstream.xml.gz"
-    studio.scarica(APPSTREAM, flat_archive)
-    with gzip.open(flat_archive) as stream:
+    flat_archive = "flathub-appstream.xml.gz"
+    studio.scarica(APPSTREAM, network.cache / flat_archive)
+    with gzip.open(studio.percorso_cache(network.cache, flat_archive)) as stream:
         flatpak_ids = flathub_index(stream)
 
     additions = {system: {} for system in standard.SYSTEMS}
@@ -548,7 +555,7 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
 
     counts = {}
     # Una riga per scheda: quando un match riesce, altri candidati carenti non la fanno contare due volte.
-    priority = ("sbloccata", "solo_537", "da_leggere_mac", "pacchetto_autore", "non_misurato", "senza_canale")
+    priority = ("sbloccata", "solo_537", "da_leggere_mac", "non_misurato", "senza_canale")
     for system, rows in report.items():
         counts[system] = dict.fromkeys(priority, 0)
         for app_id, evidence in rows.items():
@@ -586,11 +593,11 @@ def main():
     auto.validate(entries, {card["id"] for card in cards}, verified)
     if args.apply and updates:
         updated = [updates.get(card["id"], card) for card in cards]
-        auto.CARDS.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_atomic(auto.CARDS, json.dumps(updated, ensure_ascii=False, indent=2) + "\n")
         allowed["nota_catalogo"] = "Canali prodotti dalla regola del 13 dicembre: AppStream e ref stabile x86_64 dello stesso progetto, senza soglia di stelle. Le altre sezioni conservano il referto storico della #519."
-        allowlist.write_text(json.dumps(allowed, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+        write_atomic(allowlist, json.dumps(allowed, ensure_ascii=False, sort_keys=True) + "\n")
     if args.apply and any(result["aggiunte"].values()):
-        auto.write(entries, auto.AUTO)
+        write_atomic(auto.AUTO, json.dumps(entries, indent=2, sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":

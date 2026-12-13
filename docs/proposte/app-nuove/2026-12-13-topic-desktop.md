@@ -40,7 +40,7 @@ Il controllo automatico legge gli asset di release e conferma URL, digest e requ
 | Già nella selezione del giro Hacker News | 1 |
 | Candidati lasciati in coda per una lettura editoriale | 355 |
 
-I file di licenza sono stati letti dal repository di origine. Il JSON contiene i testi originali in italiano e inglese, il livello, la categoria e le fonti di ogni scheda ammessa. Nel cache disponibile su questa macchina non risultavano scarti storici.
+I file di licenza sono stati letti dal repository di origine. Il JSON contiene i testi originali in italiano e inglese, il livello, la categoria e le fonti di ogni scheda ammessa. Lo storico degli scarti del timer non era disponibile su VPS1. Le schede citano anche le fonti esaminate per il controllo via agente.
 
 | App | Stelle | Licenza letta | Installa | Fonte |
 |---|---:|---|---|---|

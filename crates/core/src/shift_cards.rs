@@ -516,7 +516,9 @@ fn fresh_links(object: &Map<String, Value>, repo: &Link) -> Verdict<()> {
     if !website.is_some_and(|found| !found.host.split('.').any(|label| label.starts_with("xn--"))) {
         return Err(why("bad_link", "website"));
     }
-    link_in(object, "logo", repo, REPO | RAW)?;
+    if object.get("logo").and_then(Value::as_str) != Some("") {
+        link_in(object, "logo", repo, REPO | RAW)?;
+    }
     link_in(object, "license_url", repo, REPO | FLATHUB)?;
     if let Some(found) = object.get("media_source").filter(|found| !found.is_null()) {
         let ok = found.as_str().is_some_and(|url| allowed(url, repo, Allow(REPO | RAW)));

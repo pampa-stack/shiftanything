@@ -185,9 +185,11 @@ fn a_new_card_is_read_marked_remote_and_listed_after_the_built_in_ones() {
 
 #[test]
 fn a_source_only_card_keeps_its_delivery_after_remote_validation() {
-    let result = merged(&[with(fresh_card(), "delivery", json!("repo"))]);
+    let card = with(with(fresh_card(), "delivery", json!("repo")), "logo", json!(""));
+    let result = merged(&[card]);
     assert_eq!(result.discarded, vec![]);
     assert_eq!(result.new[0]["delivery"], "repo");
+    assert_eq!(result.new[0]["logo"], "");
     assert_eq!(result.new[0]["remote"], true);
 }
 

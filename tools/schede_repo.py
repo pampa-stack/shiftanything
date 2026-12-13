@@ -33,8 +33,8 @@ FREE = {
 }
 AWESOME = re.compile(r"(?:^|[-_])awesome(?:[-_]|$)", re.I)
 README_FIELDS = ("README.md", "README.rst", "README", "readme.md", ".github/README.md", "docs/README.md")
-COLLECTION = re.compile(r"\b(?:curated list|collection of (?:links|resources)|list of awesome|"
-                        r"penetration testing|exploitation framework|exploit collection)\b", re.I)
+COLLECTION = re.compile(r"\b(?:curated list|collection of (?:links|resources|papers)|list of awesome|"
+                        r"documents,\s*papers and codes?|penetration testing|exploitation framework|exploit collection)\b", re.I)
 
 
 def cutoff(today):
@@ -46,10 +46,14 @@ def read(path):
 
 
 def taxa():
-    for line in Path(__file__).with_suffix(".tsv").read_text(encoding="utf-8").splitlines():
-        if line and not line.startswith("#"):
-            category, pattern, it, en, who_it, who_en = line.split("\t")
-            yield re.compile(rf"\b(?:{pattern})\b", re.I), category, (it, en), (who_it, who_en)
+    """Regole di classificazione; le righe di riserva (categoria con «~») valgono solo se nessuna regola primaria combacia."""
+    tsv = Path(__file__).with_suffix(".tsv")
+    for path in (tsv, *sorted(tsv.parent.glob(tsv.stem + "_*.tsv"))):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line and not line.startswith("#"):
+                category, pattern, it, en, who_it, who_en = line.split("\t")
+                tier = category.startswith("~")
+                yield (re.compile(rf"\b(?:{pattern})\b", re.I), category.lstrip("~"), (it, en), (who_it, who_en), tier)
 
 
 def reviewed_copy():
@@ -148,12 +152,16 @@ def selected(node, today, installed, taxonomy, review=None):
     if review and (copy := review.get(node["nameWithOwner"].lower())):
         return repo, license_id, *copy
     # Prefer the declared purpose to features mentioned later in the summary.
+    # The description comes first, so its earliest match wins over a topic. Fallback rules count only without a primary match.
+    text = " ".join([description, *topics])
     matches = []
-    for pattern, category, what, who in taxonomy:
-        if match := pattern.search(description):
-            matches.append((match.start(), category, what, who))
+    for pattern, category, what, who, *tier in taxonomy:
+        fallback = bool(tier and tier[0])
+        # A fallback rule is too generic to trust a topic: it reads the description only.
+        if match := pattern.search(description if fallback else text):
+            matches.append((fallback, match.start(), category, what, who))
     if matches:
-        _, category, what, who = min(matches, key=lambda match: match[0])
+        _, _, category, what, who = min(matches, key=lambda match: match[:2])
         return repo, license_id, category, what, who
 
 
@@ -213,10 +221,16 @@ def make_card(node, chosen, release, today, blobs):
     return entry, evidence
 
 
-def project_cards(nodes, directory, today, count, github=None):
+def priority_text(node):
+    topics = [row["topic"]["name"] for row in node["repositoryTopics"]["nodes"]]
+    return " ".join([node["name"], node.get("description") or "", *topics])
+
+
+def project_cards(nodes, directory, today, count, github=None, *, exclude=(), rank=False, first=None):
     apps = read(ROOT / "crates/core/curated.json")
     installed = {app["repo"].lower().rstrip("/") for app in apps}
     installed.update(repo.lower().rstrip("/") for repo in standard.flathub_verificati().values())
+    installed.update(repo.lower().rstrip("/") for repo in exclude)
     taxonomy = list(taxa())
     review = reviewed_copy()
     github = github or controllo_github.Releases()
@@ -224,13 +238,23 @@ def project_cards(nodes, directory, today, count, github=None):
     seen, entries, evidence = set(), [], []
     stats = Counter()
     batch = []
-    for node in nodes:
-        if not node or node["nameWithOwner"].lower() in seen:
-            continue
-        seen.add(node["nameWithOwner"].lower())
-        stats["read"] += 1
-        if chosen := selected(node, today, installed, taxonomy, review):
-            batch.append((node, chosen))
+
+    def candidates():
+        for node in nodes:
+            if not node or node["nameWithOwner"].lower() in seen:
+                continue
+            seen.add(node["nameWithOwner"].lower())
+            stats["read"] += 1
+            if chosen := selected(node, today, installed, taxonomy, review):
+                yield node, chosen
+
+    eligible = candidates()
+    if rank:
+        eligible = sorted(eligible, key=lambda item: (
+            not (first and first.search(priority_text(item[0]))),
+            *catalogo_repo.utility_order(item[1][2], item[0]["stargazerCount"], item[1][0])))
+    for candidate in eligible:
+        batch.append(candidate)
         if len(batch) == 60:
             assess(batch, github, releases, directory, today, entries, evidence, stats)
             batch.clear()
@@ -280,9 +304,16 @@ def main():
     parser.add_argument("--cache", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--count", type=int, default=1000, choices=range(1, catalogo_repo.MAX_ENTRIES + 1), metavar="N")
-    parser.add_argument("--ecos-pages", type=int, default=10, metavar="N")
+    parser.add_argument("--ecos-pages", type=int, default=10, metavar="N",
+                        help="pagine ecosyste.ms da leggere (0 per saltare anche il confronto)")
     parser.add_argument("--github-pages", nargs="+", type=Path, help="pagine GraphQL Search già raccolte")
+    parser.add_argument("--prima", type=re.compile, help="espressione: i progetti che combaciano precedono gli altri nel lotto")
+    parser.add_argument("--exclude-existing", type=Path, help="lotto JSONL già incluso nel catalogo")
     args = parser.parse_args()
+    exclude = []
+    if args.exclude_existing:
+        with args.exclude_existing.open(encoding="utf-8") as source:
+            exclude = [json.loads(line)["repo"] for line in source if line.strip()]
     directory = args.cache / args.date.isoformat()
     directory.mkdir(parents=True, exist_ok=True)
     github = controllo_github.Releases()
@@ -297,17 +328,19 @@ def main():
     if args.github_pages:
         rows = [node for path in args.github_pages for node in read(path)["nodes"] if node]
         rows.extend(extra)
-        nodes = sorted(rows, key=lambda node: (-node["stargazerCount"], node["nameWithOwner"].lower()))
+        nodes = rows
     else:
         nodes = chain(extra, search_index(github, directory, args.date, 1001, 2**31 - 1))
-    entries, evidence = project_cards(nodes, directory, args.date, args.count, github)
+    entries, evidence = project_cards(
+        nodes, directory, args.date, args.count, github, exclude=exclude, rank=bool(args.github_pages or args.exclude_existing), first=args.prima)
     if len(entries) != args.count:
         parser.exit(1, f"Solo {len(entries)} schede pubblicabili su {args.count} richieste\n")
     args.out.mkdir(parents=True, exist_ok=True)
     by_repo = {entry["repo"]: entry for entry in entries}
     sample = sorted(evidence, key=lambda row: hashlib.sha256(row["repo"].lower().encode()).digest())[:20]
-    for row in sample:
-        row["ecosyste"] = matching_ecos(ecos, by_repo[row["repo"]])
+    if args.ecos_pages > 0:
+        for row in sample:
+            row["ecosyste"] = matching_ecos(ecos, by_repo[row["repo"]])
     write_atomic(args.out / "repo-verificati.jsonl", schede_importate.jsonl(entries))
     write_atomic(args.out / "campione.jsonl", schede_importate.jsonl(sample))
 

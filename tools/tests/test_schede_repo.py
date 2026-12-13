@@ -51,3 +51,33 @@ class SchedeRepoTest(unittest.TestCase):
         readme = {"README.md": {"text": "Helps present data visually in charts."}}
         with self.assertRaisesRegex(ValueError, "testo coincidente"):
             schede_repo.make_card(node, chosen, {"missing": True}, day, readme)
+
+
+def project(description, topics=(), name="esempio"):
+    day = date.today()
+    return {
+        "name": name, "nameWithOwner": f"prova/{name}", "description": description,
+        "licenseInfo": {"spdxId": "MIT"}, "pushedAt": day.isoformat(), "isArchived": False, "isFork": False,
+        "stargazerCount": 1500, "repositoryTopics": {"nodes": [{"topic": {"name": topic}} for topic in topics]},
+    }
+
+
+class ClassificazioneTest(unittest.TestCase):
+    def choose(self, node):
+        return schede_repo.selected(node, date.today(), set(), list(schede_repo.taxa()))
+
+    def test_uncensored_language_models_are_not_filtered_out(self):
+        chosen = self.choose(project("Fully automatic censorship removal for language models", ["uncensored"]))
+        self.assertEqual(chosen[2], "agenti")
+
+    def test_explicit_adult_projects_stay_out_even_when_a_rule_matches(self):
+        self.assertIsNone(self.choose(project("A hentai image generator built on stable diffusion")))
+        self.assertIsNone(self.choose(project("Local chat client", ["nsfw"])))
+
+    def test_a_specific_rule_beats_a_generic_word_that_comes_first(self):
+        chosen = self.choose(project("Fast and lightweight tools for PostgreSQL"))
+        self.assertEqual(chosen[2], "dati")
+
+    def test_topics_classify_a_project_whose_description_matches_nothing(self):
+        self.assertIsNone(self.choose(project("Our team's notes")))
+        self.assertEqual(self.choose(project("Our team's notes", ["mcp-server"]))[2], "agenti")

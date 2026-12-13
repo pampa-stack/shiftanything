@@ -5,8 +5,8 @@
 
 Input: [{id, asset, url, sha256, bytes}], optionally with a unique key per asset.
 Run with 7zip, libarchive-tools, llvm-18 and bubblewrap (Ubuntu Noble).
-The receipt keeps the Mac fields and adds structural_pass. Apple trust is
-pending on Linux, so these receipts cannot activate an existing recipe.
+The receipt records the CMS signer team separately from Apple trust, which
+is checked by the launcher at install time.
 """
 
 import argparse
@@ -25,6 +25,8 @@ import time
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.parsers.expat import ExpatError
+
+from macho_team import read_team
 
 from lettura_statica_mac import (
     ARCHIVES, MIN_FREE, NESTED, NO_BUNDLE, OUT, PKG, load_plist, read_bundle_metadata,
@@ -151,12 +153,21 @@ def bundle_reading(bundle):
     if info_path.resolve().is_relative_to(bundle.resolve()) and info_path.is_file():
         if info_path.stat().st_size > MAX_PLIST:
             return {"error": "Info.plist illeggibile"}
-    reading = read_bundle_metadata(bundle, archs)
+    team = None
+
+    def read_main(executable):
+        nonlocal team
+        architectures = archs(executable)
+        if architectures != ["script"]:
+            team = read_team(executable.resolve(), sandbox)
+        return architectures
+
+    reading = read_bundle_metadata(bundle, read_main)
     for key in ("bundle_id", "version", "minimum_macos"):
         if key in reading:
             reading[key] = plist_string(reading, key)
     if "error" not in reading:
-        reading.update(signature=None, team=None)
+        reading.update(signature=None, team=team)
     return reading
 
 
@@ -222,6 +233,7 @@ def read_archive(package, folder, found, checks):
             details = {"bundle": str(bundle.relative_to(root)), "archs": " ".join(reading["archs"])}
             details["identity"] = {key: plist_string(info, key) for key in (
                 "CFBundleIdentifier", "CFBundleShortVersionString", "CFBundleVersion", "CFBundleExecutable")}
+            details["team"] = reading["team"]
             details["privileged_helper"] = bool(info.get("SMPrivilegedExecutables"))
             checks.setdefault("bundle_checks", []).append(details)
 
@@ -308,7 +320,7 @@ def validate(item):
 
 def inspect(item, folder):
     result = {key: item[key] for key in ("id", "asset", "url", "sha256", "bytes")}
-    result.update(at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), checks={}, structural_pass=False, hash_verified=False)
+    result.update(reader="linux-cms-v1", at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), checks={}, structural_pass=False, hash_verified=False)
     found = {}
     checks = result["checks"]
     try:
@@ -349,7 +361,7 @@ def main():
         validate(item)
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=True)
-    for binary in ("curl", "bwrap", "7z", "bsdtar", "llvm-lipo-18"):
+    for binary in ("curl", "bwrap", "7z", "bsdtar", "llvm-lipo-18", "openssl"):
         if not shutil.which(binary):
             parser.error(f"programma richiesto: {binary}")
     with (work / ".linux-static.lock").open("a") as lock:
@@ -360,7 +372,7 @@ def main():
         done = json.loads(args.esiti.read_text()) if args.esiti.exists() else {}
         for key, item in zip(keys, items):
             matched = done.get(key, {})
-            if all(matched.get(field) == item[field] for field in ("asset", "url", "sha256", "bytes")) and not matched.get("retry"):
+            if matched.get("reader") == "linux-cms-v1" and all(matched.get(field) == item[field] for field in ("asset", "url", "sha256", "bytes")) and not matched.get("retry"):
                 continue
             if shutil.disk_usage(work).free < MIN_FREE + 3 * item["bytes"]:
                 raise SystemExit("Spazio insufficiente per continuare")

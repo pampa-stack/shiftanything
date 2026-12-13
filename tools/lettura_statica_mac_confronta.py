@@ -70,10 +70,45 @@ def field_diff(air, linux, path, differences):
         differences[path] = "valori diversi"
 
 
+def recipe_fields(checks, bundle, team, scope):
+    identity = bundle.get("identity") or {}
+    return {
+        "bundle_id": identity.get("CFBundleIdentifier"),
+        "executable": identity.get("CFBundleExecutable"),
+        "architectures": sorted(comparable_archs(bundle.get("archs") or "").split()),
+        "nested_archives": checks.get("nested_archives", []),
+        "app_count": len(checks["bundles"]),
+        "scope": scope,
+        "team": team,
+    }
+
+
+def air_recipe(air):
+    """Project complete Air evidence for a single top-level app copy."""
+    checks = air["checks"]
+    bundles = checks.get("bundles") or []
+    if len(bundles) != 1 or "/" in bundles[0] or not bundles[0].endswith(".app"):
+        return None
+    bundle = next((entry for entry in checks.get("bundle_checks", []) if entry.get("bundle") == bundles[0]), checks)
+    team = next((entry.removeprefix("TeamIdentifier=") for entry in bundle.get("signature_identity", [])
+                 if re.fullmatch(r"TeamIdentifier=[A-Z0-9]{10}", entry)), None)
+    if not team:
+        return None
+    fields = recipe_fields(checks, bundle, team, "user")
+    # Air does not record a scope flag for copies. A unique top-level .app,
+    # no inner archive, and a passing static preflight establish the copy.
+    if (air.get("static_pass") is not True or not fields["bundle_id"] or not fields["executable"]
+            or "arm64" not in fields["architectures"] or fields["nested_archives"]):
+        return None
+    return fields
+
+
 def compare(sample, receipts):
-    counts = Counter(expected=len(sample), verified=0, exact=0, structural=0)
+    counts = Counter(expected=len(sample), verified=0, exact=0, structural=0, recipe_expected=0, recipe_complete=0)
     rows = []
     for source, air, item in sample:
+        expected_recipe = air_recipe(air)
+        counts["recipe_expected"] += expected_recipe is not None
         linux = receipts.get(item["key"], {})
         verified = linux.get("hash_verified") and all(linux.get(key) == item[key] for key in ("sha256", "bytes", "url"))
         row = {"id": item["id"], "asset": item["asset"], "source": source, "sha256": item["sha256"]}
@@ -103,6 +138,14 @@ def compare(sample, receipts):
         structural_diff = {}
         field_diff(structural_air, projected, "checks", structural_diff)
         counts["structural"] += bool(structural_air) and not structural_diff
+        if expected_recipe is not None:
+            actual = None
+            if len(bundle_checks) == 1 and checks.get("bundles"):
+                bundle = bundle_checks[0]
+                actual = recipe_fields(checks, bundle, bundle.get("team"), checks.get("scope"))
+            if actual == expected_recipe:
+                counts["recipe_complete"] += 1
+            row["recipe"] = {"air": expected_recipe, "linux": actual, "match": actual == expected_recipe}
         rows.append({**row, "status": "hash verificato", "differences": differences, "structural_differences": structural_diff})
     return {"summary": dict(counts), "packages": rows}
 

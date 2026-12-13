@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Own Air proof: old install/open, normal update, new open, native remove."""
 import datetime
+import errno as errno_names
 from contextlib import contextmanager
 import hashlib
 import importlib.util
@@ -89,11 +90,51 @@ def recorded_pids_alive(pids):
     return False
 
 
+# Command names macOS itself starts on behalf of an app (LaunchServices and friends).
+KNOWN_SYSTEM_HELPERS = {'lsd', 'lsboxd', 'coreservicesd', 'launchservicesd', 'iconservicesagent'}
+
+
+def group_members(group):
+    """Live members of the group, read with ps -g. Command name only, never a path."""
+    try:
+        out = subprocess.run(['/bin/ps', '-g', str(group), '-o', 'pid=,ppid=,pgid=,uid=,comm='],
+                             capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    members = []
+    for line in out.splitlines():
+        fields = line.split(None, 4)
+        if len(fields) == 5 and fields[0].isdigit():
+            members.append({'pid': fields[0], 'ppid': fields[1], 'pgid': fields[2],
+                            'uid': fields[3], 'comm': os.path.basename(fields[4].strip())})
+    return members
+
+
+def survivors_report(group, error):
+    """One line for the receipt: the exact errno and who is alive in the group."""
+    code = 'none'
+    if error is not None and error.errno is not None:
+        code = f'{errno_names.errorcode.get(error.errno, "unknown")} ({error.errno})'
+    members = group_members(group)
+    if members is None:
+        return f'errno {code}; ps could not list group {group}'
+    if not members:
+        return f'errno {code}; ps lists no live process in group {group}'
+    listing = '; '.join(f"pid {m['pid']} ppid {m['ppid']} pgid {m['pgid']} uid {m['uid']} comm {m['comm']}"
+                        for m in members)
+    names = {m['comm'] for m in members}
+    kind = ''
+    if names <= KNOWN_SYSTEM_HELPERS:
+        kind = ' [only a known macOS system helper is alive; regia decides]'
+    return f'errno {code}; live in group {group}: {listing}{kind}'
+
+
 def stop_preference_proof_group(process):
     # A worker can outlive the app. Address its group even if the leader exited.
     # macOS killpg answers EPERM when a target has another user's id (killpg(2)),
     # POSIX kill(2) when no target may be signalled; neither says one of ours lives.
     recorded = {process.pid}
+    last_error = None
     for sig in (signal.SIGTERM, signal.SIGKILL):
         try:
             recorded |= proof_group_pids(process.pid)
@@ -107,12 +148,14 @@ def stop_preference_proof_group(process):
         except ProcessLookupError:
             process.wait(timeout=5)
             return
-        except PermissionError:
+        except PermissionError as error:
+            last_error = error
             if not recorded_pids_alive(recorded):
                 process.poll()
                 return
             # One of our processes still lives: keep going to the next signal.
-    raise RuntimeError('STOP preference proof processes survived shutdown')
+    raise RuntimeError('STOP preference proof processes survived shutdown: '
+                       + survivors_report(process.pid, last_error))
 
 
 def preference_sandbox_command(preferences, executable):

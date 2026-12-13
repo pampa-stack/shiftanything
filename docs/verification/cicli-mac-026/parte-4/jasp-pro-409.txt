@@ -1,0 +1,30 @@
+JASP 0.98.8.0 — MacBook Pro Mac15,6, arm64, macOS 26.4 (25E246)
+13 dicembre 2026, 03:40–03:50 UTC · Refs #409
+
+Esito della prova nativa: STOP prima della richiesta di apertura di JASP.
+
+Il DMG ufficiale JASP-0.98.8.0-MacOS-arm64.dmg di jasp-stats/jasp-desktop
+(v0.98.8) misura 1656189843 byte. SHA-256 verificato sul Pro:
+402a56bf0e3a50194197e6ee6f47e925f830043c1a94464d8aca243c14d11b98
+Montaggio in sola lettura, copia nel profilo temporaneo, immagine smontata.
+La copia ha superato codesign --verify --all-architectures --deep --strict
+e spctl -a -vv -t execute con source=Notarized Developer ID.
+Bundle org.jaspstats.jasp, team AWJJ3YVK9B, eseguibile arm64, PERMISSION none.
+
+Prima dell'apertura: nessuna installazione JASP nelle due cartelle Applications,
+osservatori CG/AX nativi disponibili, nessuna finestra di sistema rilevata.
+Il portachiavi privato ha superato i controlli Security.framework e GUI.
+Durante la preparazione, keychain-session.py con --identity-guard ha rilevato
+un nuovo plist al primo livello di Library/Preferences del profilo personale.
+La guardia ha interrotto la prova prima di avviare JASP. Zero clic o risposte.
+All'uscita: preferenze del portachiavi personale invariate, zero processi JASP
+privati e nessuna finestra di sistema rilevata. Profilo e DMG temporanei rimossi.
+La comparsa e la scomparsa di «Verifico “JASP”…» sul Pro restano da osservare.
+
+Regressioni mirate eseguite sul Pro con /usr/bin/python3 (3.9.6):
+12 test in test_verification_window e 2 casi CG/AX in test_open_evidence, 14 OK.
+Prima della correzione fallivano i casi con due finestre CG (uno o due PID),
+enumerazione con soli 125 ms residui e lettura AX fallita alla scomparsa.
+Con le fixture la singola verifica consente la ripresa solo quando scompare.
+Ancora visibile a 300 s, la guardia si ferma. Il tempo dei test è simulato.
+Osservatore Swift compilato sul Pro: verification-window --test, exit 0.

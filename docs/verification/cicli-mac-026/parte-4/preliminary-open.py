@@ -22,8 +22,11 @@ def run(args, timeout=120):
     return result.stdout
 
 
-def pids(args):
-    result = subprocess.run(['/usr/bin/pgrep', *args], capture_output=True, text=True, timeout=10)
+def pids(args, timeout=10):
+    try:
+        result = subprocess.run(['/usr/bin/pgrep', *args], capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as error:
+        raise RuntimeError('STOP process enumeration timed out; never answered') from error
     if result.returncode not in (0, 1):
         raise RuntimeError('STOP process enumeration failed')
     return result.stdout.split()
@@ -61,40 +64,47 @@ def verification_only(observation, app_name):
     return title > 0 and progress == 1 and cancel == 1
 
 
+VERIFICATION_TIMEOUT = 300
+
+
+def remaining_wait(deadline, limit):
+    if deadline is None:
+        return limit
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise RuntimeError(f'STOP macOS verification timeout after {VERIFICATION_TIMEOUT}s; never answered')
+    return min(limit, remaining)
+
+
 def system_windows(root, verifying_app=None):
-    started = None
+    deadline = None
     while True:
-        if started is not None and time.monotonic() - started >= 300:
-            raise RuntimeError('STOP macOS verification timeout after 300s; never answered')
         verification_seen = False
         for agent in ('UserNotificationCenter', 'SecurityAgent', 'universalAccessAuthWarn', 'CoreServicesUIAgent'):
-            for pid in pids(['-x', agent]):
-                if system_window(root, agent, pid, verifying_app, None if started is None else started + 300):
-                    if started is None:
-                        started = time.monotonic()
+            for pid in pids(['-x', agent], timeout=remaining_wait(deadline, 10)):
+                if system_window(root, agent, pid, verifying_app, deadline):
+                    if verification_seen:
+                        raise RuntimeError('STOP multiple verification windows; never answered')
+                    if deadline is None:
+                        deadline = time.monotonic() + VERIFICATION_TIMEOUT
                         print('NOTICE macOS verification only; never touched: ' + verifying_app, flush=True)
-                    if time.monotonic() - started >= 300:
-                        raise RuntimeError('STOP macOS verification timeout after 300s; never answered')
                     verification_seen = True
         if not verification_seen:
-            if started is not None:
-                if time.monotonic() - started >= 300:
-                    raise RuntimeError('STOP macOS verification timeout after 300s; never answered')
-                print(f'PASS macOS verification disappeared after {time.monotonic() - started:.3f}s: {verifying_app}', flush=True)
+            if deadline is not None:
+                elapsed = VERIFICATION_TIMEOUT - remaining_wait(deadline, VERIFICATION_TIMEOUT)
+                print(f'PASS macOS verification disappeared after {elapsed:.3f}s: {verifying_app}', flush=True)
             return
-        time.sleep(0.5)
+        time.sleep(remaining_wait(deadline, 0.5))
 
 
 def system_window(root, agent, pid, verifying_app, deadline=None):
     read_deadline = time.monotonic() + 3 if agent == 'CoreServicesUIAgent' and verifying_app else None
     def observe(args):
-        timeout = 20 if deadline is None else min(20, deadline - time.monotonic())
+        timeout = remaining_wait(deadline, 20)
         if read_deadline is not None:
             timeout = min(timeout, read_deadline - time.monotonic())
             if timeout <= 0:
                 raise RuntimeError('STOP system window unreadable after 3s; never answered')
-        if timeout <= 0:
-            raise RuntimeError('STOP macOS verification timeout after 300s; never answered')
         try:
             return subprocess.run(args, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired as error:
@@ -103,7 +113,10 @@ def system_window(root, agent, pid, verifying_app, deadline=None):
     while True:
         windows = observe([str(root / 'window-info'), pid])
         window_state = windows.stdout + windows.stderr
-        visible = windows.returncode == 0 and any(line.startswith('CGWINDOW pid=' + pid + ' ') for line in window_state.splitlines())
+        visible_count = sum(line.startswith('CGWINDOW pid=' + pid + ' ') for line in window_state.splitlines())
+        if visible_count > 1:
+            raise RuntimeError('STOP system window: multiple visible windows for ' + agent)
+        visible = windows.returncode == 0 and visible_count == 1
         if not visible and not (windows.returncode == 1 and window_state.strip() == 'NO ONSCREEN WINDOW FOR PRIVATE PID ' + pid):
             raise RuntimeError('STOP cannot read system CG windows: ' + agent)
         tree = observe([str(root / 'ax'), pid, 'tree'])
@@ -113,6 +126,9 @@ def system_window(root, agent, pid, verifying_app, deadline=None):
         if not visible and 'AXWindow' not in state:
             if pending is not None:
                 raise RuntimeError('STOP system window disappeared before identification; never answered')
+            if (deadline is not None and agent == 'CoreServicesUIAgent'
+                    and (tree.returncode != 1 or state.strip() != 'NO WINDOWS AXStatus=0 trusted=true')):
+                raise RuntimeError('STOP AX could not confirm the end of macOS verification; never answered')
             return False
         retry = False
         if agent == 'CoreServicesUIAgent' and verifying_app:
@@ -135,7 +151,7 @@ def system_window(root, agent, pid, verifying_app, deadline=None):
                 pending = time.monotonic()
                 print('STOP pending identification; read-only retries for at most 3s; no app action', flush=True)
             if time.monotonic() - pending < 3:
-                time.sleep(0.25)
+                time.sleep(remaining_wait(deadline, 0.25))
                 continue
         raise RuntimeError('STOP system window; never answered')
 

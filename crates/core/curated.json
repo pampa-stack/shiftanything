@@ -113711,5 +113711,57 @@
         }
       ]
     }
+  },
+  {
+    "id": "openchatcut",
+    "name": "OpenChatCut",
+    "repo": "https://github.com/0xsline/OpenChatCut",
+    "author": "0xsline",
+    "level": "avanz",
+    "category": "video",
+    "description": {
+      "it": "Monta sequenze video.",
+      "en": "Edit footage into a video sequence."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/0xsline/OpenChatCut/blob/v0.2.17/LICENSE",
+    "website": "https://github.com/0xsline/OpenChatCut",
+    "releases": "https://github.com/0xsline/OpenChatCut/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "auth": "key",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/0xsline/OpenChatCut/tree/v0.2.17#using-openchatcut-with-codex--claude-code",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 3603,
+      "date": "2026-12-13",
+      "source": "https://github.com/0xsline/OpenChatCut/stargazers"
+    },
+    "release": {
+      "version": "0.2.17",
+      "date": "2026-10-15",
+      "source": "https://github.com/0xsline/OpenChatCut/releases/tag/v0.2.17",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 739569414,
+          "size_max": 739569414
+        }
+      ]
+    }
   }
 ]

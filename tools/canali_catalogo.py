@@ -59,9 +59,16 @@ def winget_rows(raw, package_id, version):
     """I campi dei manifest installer (schema pubblico winget), con scope e tipo ereditati."""
     import yaml  # già usato dallo studio #508
 
-    data = yaml.load(raw, Loader=yaml.BaseLoader)
+    class ManifestLoader(yaml.BaseLoader):
+        def construct_mapping(self, node, deep=False):
+            mapping = super().construct_mapping(node, deep=deep)
+            if len(mapping) != len(node.value):
+                raise ValueError("chiave duplicata nel manifest")
+            return mapping
+
+    data = yaml.load(raw, Loader=ManifestLoader)
     if not isinstance(data, dict) or data.get("PackageIdentifier") != package_id \
-            or data.get("PackageVersion") != version or data.get("ManifestType") != "installer":
+            or data.get("PackageVersion") != version or data.get("ManifestType") not in ("installer", "singleton"):
         raise ValueError("manifest installer diverso dall'indice")
     installers = data.get("Installers")
     if not isinstance(installers, list):
@@ -69,11 +76,16 @@ def winget_rows(raw, package_id, version):
     for row in installers:
         if not isinstance(row, dict):
             raise ValueError("installer winget non valido")
-        yield third.file_record(
+        record = third.file_record(
             "winget", row.get("InstallerUrl"), row.get("InstallerSha256"),
             kind=row.get("InstallerType", data.get("InstallerType")), version=version,
             arch=row.get("Architecture"), scope=row.get("Scope", data.get("Scope")),
         )
+        record["elevation"] = row.get("ElevationRequirement", data.get("ElevationRequirement"))
+        record["nested_kind"] = row.get("NestedInstallerType", data.get("NestedInstallerType"))
+        if any(value is not None and not isinstance(value, str) for key, value in record.items() if key != "size"):
+            raise ValueError("campo installer winget non scalare")
+        yield record
 
 
 def winget_aliases(path):
@@ -91,37 +103,55 @@ def winget_aliases(path):
     return aliases
 
 
-def winget_matches(cards, index, reader, aliases=None):
-    import yaml
-
-    names = defaultdict(list)
+def winget_names(index, aliases=None):
+    names = defaultdict(set)
     for entry in index:
         package_id, name, _, _ = entry
         for key in {studio.squash(name), studio.squash(package_id.rsplit(".", 1)[-1]),
-                    *((aliases or {}).get(package_id, ()))}:
-            names[key].append(entry)
+                    *((aliases or {}).get(package_id, ()))} - {""}:
+            names[key].add(entry)
+    return names
+
+
+def winget_manifests(matches, reader):
+    import yaml
+
+    for package_id, _, version, folder in matches:
+        if not folder.startswith("manifests/") or any(part in {"", ".", ".."} for part in folder.split("/")):
+            continue
+        base = f"{studio.RAW_WINGET}{quote(folder)}/{quote(package_id, safe='')}"
+        source = base + ".installer.yaml"
+        raw = reader(source)
+        if raw is None:
+            source = base + ".yaml"
+            raw = reader(source)
+        if raw is None or raw is studio.NON_LETTO:
+            yield source, None
+            continue
+        try:
+            rows = list(winget_rows(raw, package_id, version))
+        except (ValueError, yaml.YAMLError):
+            rows = []
+        for row in rows or [None]:
+            yield source, row
+
+
+def winget_matches(cards, index, reader, aliases=None):
+    names = winget_names(index, aliases)
     for card in cards:
         keys = standard.aliases(card) | studio.nomi_di(card)
-        for package_id, _, version, folder in sorted({entry for key in keys for entry in names[key]}):
-            base = f"{studio.RAW_WINGET}{quote(folder)}/{quote(package_id)}"
-            manifest_url = base + ".installer.yaml"
-            raw = reader(manifest_url)
-            if raw is studio.NON_LETTO or raw is None:
-                yield card, manifest_url, None
+        matches = sorted({entry for key in keys for entry in names[key]})
+        for source, row in winget_manifests(matches, reader):
+            if row is None:
+                yield card, source, None
                 continue
-            try:
-                rows = list(winget_rows(raw, package_id, version))
-            except (ValueError, yaml.YAMLError):
-                yield card, manifest_url, None
+            url = row["url"]
+            if not isinstance(url, str) or row["arch"] != "x64" or not third.clean_sha(row["sha256"]):
                 continue
-            for row in rows:
-                url = row["url"]
-                if not isinstance(url, str) or row["arch"] != "x64" or not third.clean_sha(row["sha256"]):
-                    continue
-                suffix = standard.suffix_of(url.split("?", 1)[0], WINDOWS)
-                if row["kind"] not in INSTALLER_TYPES.get(suffix, ()):
-                    continue
-                yield card, manifest_url, row
+            suffix = standard.suffix_of(url.split("?", 1)[0], WINDOWS)
+            if row["kind"] not in INSTALLER_TYPES.get(suffix, ()):
+                continue
+            yield card, source, row
 
 
 def cask_matches(cards, casks):

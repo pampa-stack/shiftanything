@@ -92,15 +92,19 @@ def build(files, installed_repos):
     return blob
 
 
+def feed(files, apps):
+    """The published Repo feed as a dict: the same bytes `main` writes, so a count of it is a count of what the launcher downloads."""
+    return json.loads(build(files, {app.get("repo", "").lower().rstrip("/") for app in apps}))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reviewed", nargs="+", type=Path, help="JSONL selected as Repo-only by catalog review")
     args = parser.parse_args()
     apps = json.loads((ROOT / "crates/core/curated.json").read_text(encoding="utf-8"))
-    installed_repos = {app["repo"].lower().rstrip("/") for app in apps}
     try:
         # Emit only complete, validated catalogs. The caller can redirect to a staging file.
-        sys.stdout.buffer.write(build(args.reviewed, installed_repos))
+        sys.stdout.buffer.write(build(args.reviewed, {app["repo"].lower().rstrip("/") for app in apps}))
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
 

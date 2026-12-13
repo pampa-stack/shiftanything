@@ -398,6 +398,31 @@ def write_json(path, value):
             temporary.unlink(missing_ok=True)
 
 
+def reduce_release(data):
+    """What the cache keeps of GitHub's answer: no description, no author."""
+    if not data:
+        return {"missing": True}
+    fields = ("tag_name", "name", "draft", "prerelease", "html_url", "published_at")
+    return {**{k: data.get(k) for k in fields},
+            "assets": [{k: a.get(k) for k in ("name", "size", "digest", "browser_download_url")} for a in data.get("assets") or []]}
+
+
+class SingleReleaseCache:
+    """One release per repository for discovery, in the existing on-disk format."""
+
+    def __init__(self, directory, reader):
+        self.directory = directory
+        self.reader = reader
+
+    def release(self, repo):
+        path = self.directory / (re.sub(r"[^A-Za-z0-9._-]", "__", repo.lower()) + ".json")
+        if path.is_file():
+            return json.loads(path.read_text(encoding="utf-8"))
+        value = reduce_release(self.reader(repo))
+        write_json(path, value)
+        return value
+
+
 class Cache:
     """Una release datata per repository, con ripresa fra richieste."""
 

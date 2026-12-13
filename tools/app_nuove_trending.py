@@ -179,7 +179,7 @@ def esegui(cards, cache, max_repo, oggi, scarica_pagina=scarica, trending=TRENDI
             saltati_stato += 1
             continue
         da_valutare.append((repo, fonte, stelle))
-    release_cache = standard.Cache(cache / "release", leggi_release)
+    release_cache = standard.SingleReleaseCache(cache / "release", leggi_release)
     selezionati = da_valutare[:max_repo]
     proposte, scartati = [], {}
     for repo, fonte, stelle in selezionati:

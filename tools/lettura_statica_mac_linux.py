@@ -44,6 +44,10 @@ class Unreadable(ValueError):
     """The package could not be inspected with the supported readers."""
 
 
+class Retryable(Unreadable):
+    """An environmental failure that may clear on retry."""
+
+
 def set_file_limit():
     resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_FILE, MAX_FILE))
 
@@ -66,7 +70,7 @@ def sandbox(args, source, output=None):
             try:
                 while process.poll() is None:
                     if time.monotonic() >= deadline or (output and shutil.disk_usage(output).free < MIN_FREE):
-                        raise Unreadable("limite di tempo o spazio durante l'estrazione")
+                        raise Retryable("limite di tempo o spazio durante l'estrazione")
                     try:
                         process.wait(timeout=0.25)
                     except subprocess.TimeoutExpired:
@@ -92,6 +96,8 @@ def extract(args, source, directory):
         and lines[-1:] == [f"Sub items Errors: {len(errors)}"]
     )
     if code and not ignored_shortcuts:
+        if code < 0 or code == 137 or "no space left on device" in diagnostic.lower():
+            raise Retryable(f"estrazione interrotta ({args[0]}, codice {code})")
         raise Unreadable(f"estrazione rifiutata ({args[0]}, codice {code})")
     for parent, directories, files in os.walk(directory, followlinks=False):
         for name in directories + files:
@@ -303,7 +309,7 @@ def download(item, path):
             stdout=stream, stderr=subprocess.DEVNULL, check=False,
         )
     if result.returncode:
-        raise Unreadable(f"download non riuscito (curl {result.returncode})")
+        raise Retryable(f"download non riuscito (curl {result.returncode})")
     with path.open("rb") as stream:
         return path.stat().st_size == item["bytes"] and hashlib.file_digest(stream, "sha256").hexdigest() == item["sha256"]
 
@@ -320,7 +326,7 @@ def validate(item):
 
 def inspect(item, folder):
     result = {key: item[key] for key in ("id", "asset", "url", "sha256", "bytes")}
-    result.update(reader="linux-cms-v1", at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), checks={}, structural_pass=False, hash_verified=False)
+    result.update(reader="linux-cms-v2", at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), checks={}, structural_pass=False, hash_verified=False)
     found = {}
     checks = result["checks"]
     try:
@@ -344,7 +350,7 @@ def inspect(item, folder):
                 "stop": air_stop(found, checks, why), "structural_pass": checks.get("scope") == "user"}
     except (OSError, ValueError, RuntimeError, ExpatError) as error:
         return {**result, "rule": OUT, "why": str(error) if isinstance(error, Unreadable) else type(error).__name__,
-                "retry": str(error).startswith("download non riuscito")}
+                "retry": isinstance(error, (Retryable, OSError))}
 
 
 def main():
@@ -365,14 +371,17 @@ def main():
         if not shutil.which(binary):
             parser.error(f"programma richiesto: {binary}")
     with (work / ".linux-static.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            parser.error("lettura già in corso nella directory di lavoro")
         code, diagnostic = sandbox(["true"], Path(lock.name))
         if code:
             parser.error(f"sandbox non disponibile: {diagnostic.strip()}")
         done = json.loads(args.esiti.read_text()) if args.esiti.exists() else {}
         for key, item in zip(keys, items):
             matched = done.get(key, {})
-            if matched.get("reader") == "linux-cms-v1" and all(matched.get(field) == item[field] for field in ("asset", "url", "sha256", "bytes")) and not matched.get("retry"):
+            if matched.get("reader") == "linux-cms-v2" and all(matched.get(field) == item[field] for field in ("asset", "url", "sha256", "bytes")) and not matched.get("retry"):
                 continue
             if shutil.disk_usage(work).free < MIN_FREE + 3 * item["bytes"]:
                 raise SystemExit("Spazio insufficiente per continuare")

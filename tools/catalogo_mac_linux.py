@@ -152,7 +152,7 @@ def regenerate(measured, receipts, casks, releases, cards, entries, verified, bu
             if not reading.get("structural_pass"):
                 raise ValueError(reading["why"])
             if not result["team"]:
-                raise ValueError("Team ID Developer ID Application assente o discordante")
+                raise ValueError("Team ID Developer ID Application non confermato dalla catena Apple")
             suffix = standard.suffix_of(item["asset"], SYSTEM)
             if suffix not in COPY_FORMATS or not item["asset"].endswith(suffix):
                 raise ValueError("formato di copia non supportato dal launcher")

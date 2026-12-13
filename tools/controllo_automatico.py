@@ -85,9 +85,11 @@ PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder", "Flatpak"}), 
 # lettura statica delle sue proprietà (`msi_scope`, come windows_generic.rs) determina
 # l’ambito: per utente, oppure ALLUSERS=1 con consenso amministratore.
 WINDOWS_KINDS = {".exe": "SetupExe", ".zip": "PortableZip", ".msi": "Msi"}
-# Le regole che il launcher non ha ancora, e i formati che possono portarle: l'esito le registra e non offre niente.
+# Le regole registrate nell'esito e i formati che possono portarle.
+MAC_CMS_RULE = "copia_developer_id_verifica_mac"
+MAC_CMS_KINDS = frozenset({"Dmg", "MacZip", "MacTarGz"})
 RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso", "eseguibile_senza_app",
-                   "archivio_nell_archivio", "installatore_pkg", "archivio_tar"})
+                   "archivio_nell_archivio", "installatore_pkg", "archivio_tar", MAC_CMS_RULE})
 RULE_KINDS = {"macos/arm64": frozenset({"Dmg", "MacZip", "MacPkg", "MacTarGz", "MacTarXz"})}
 FIRST_TIME_KINDS = frozenset()
 # Le regole che il launcher ha (crates/core/src/standard.rs): con queste il tasto c'è, dietro il sì della persona.
@@ -706,22 +708,24 @@ def entry_of(app_id, system, row, mac, today, linux=None, windows=None, flathub_
     if not reading or reading.get("sha256") != row["sha256"]:
         return None, "pacchetto Mac non ancora letto"
     rule = reading["rule"]
-    if reading.get("reader") == MAC_CMS_READER:
+    if str(reading.get("reader", "")).startswith("linux-cms-"):
         if not linux_mac_copy(reading, row):
             return None, "lettura Linux senza ricetta di copia Mac e Team ID per gli stessi byte"
-        rule = "nessuna"
+        rule = MAC_CMS_RULE
     if rule == "fuori":
         return None, reading["why"]
     app = reading.get("app") or {}
     entry = {**base, "kind": kind, "sample": in_sample(app_id)}
     if rule == "nessuna" and kind not in PROVEN_KINDS[system]:
         rule = "archivio_tar"
+    if rule == MAC_CMS_RULE and (kind not in MAC_CMS_KINDS or not row["asset"].endswith((".dmg", ".zip", ".tar.gz", ".tgz"))):
+        return None, "formato di copia non supportato dal launcher"
     # The launcher reads the file name's suffix as it is written: `.dmg`, `.zip`, `.tar.gz`, `.tgz` and `.pkg` only.
     if rule == "nessuna" and not row["asset"].endswith((".dmg", ".zip", ".tar.gz", ".tgz", ".pkg")):
         return None, "estensione del file che il launcher non riconosce"
     # The launcher installs only a bundle whose version is the release's own, with or without a consent.
     if app and (plain_version(row["tag"]) is None or plain_version(row["tag"]) != plain_version(app.get("version"))):
-        if rule == "nessuna" or (rule in CONSENT_RULES and plain_version(row["tag"]) is not None):
+        if rule in ("nessuna", MAC_CMS_RULE) or (rule in CONSENT_RULES and plain_version(row["tag"]) is not None):
             return None, f"la versione dentro l'app ({app.get('version')}) non è quella della release ({row['tag']})"
     # Found installing LibreCAD v2.2.1.6: a tag the launcher cannot read is never installed. Furnace has its own reader.
     if rule in CONSENT_RULES and plain_version(row["tag"]) is None and app_id != "furnace":
@@ -729,17 +733,18 @@ def entry_of(app_id, system, row, mac, today, linux=None, windows=None, flathub_
     identity = mac_identity(reading, app_id)
     if identity:
         entry["mac"] = identity
+    if rule == MAC_CMS_RULE:
+        try:
+            check_identity(identity, app_id, complete=True)
+        except Refused as error:
+            return None, str(error)
+        return {**entry, "rule": rule}, ""
     if rule == "nessuna":
-        if reading.get("reader") == MAC_CMS_READER:
-            try:
-                check_identity(identity, app_id, complete=True)
-            except Refused as error:
-                return None, str(error)
         return entry, ""
     return {**entry, "rule": rule}, reading["why"]
 
 
-MAC_CMS_READER = "linux-cms-v1"
+MAC_CMS_READER = "linux-cms-v2"
 
 
 def linux_mac_copy(reading, row):
@@ -940,8 +945,13 @@ def validate(auto, card_ids, verified):
                 allowed = RULE_KINDS.get(f"{system}/{arch}", frozenset()) if rule else kinds
                 if entry["kind"] not in allowed:
                     raise Refused(f"{where}: formato {entry['kind']} non provato su questo sistema")
-                if system == "macos" and (rule is None or identity is not None):
-                    check_identity(identity, where, complete=rule is None)
+                if rule == MAC_CMS_RULE:
+                    if f"{system}/{arch}" != "macos/arm64" or entry["kind"] not in MAC_CMS_KINDS:
+                        raise Refused(f"{where}: la copia Developer ID richiede un archivio Mac Apple Silicon")
+                    if isinstance(identity, dict) and identity.keys() & {"inner", "program"}:
+                        raise Refused(f"{where}: la copia Developer ID richiede un bundle alla radice")
+                if system == "macos" and (rule in (None, MAC_CMS_RULE) or identity is not None):
+                    check_identity(identity, where, complete=rule in (None, MAC_CMS_RULE))
                 elif identity is not None:
                     raise Refused(f"{where}: l'identità Mac sta solo in un esito Mac")
                 if not isinstance(entry["sha256"], str) or not SHA256_RULE.fullmatch(entry["sha256"]):
@@ -1036,6 +1046,9 @@ def offers(entry):
     if "rule" not in entry:
         return True
     identity = entry.get("mac") or {}
+    if entry["rule"] == MAC_CMS_RULE:
+        return (entry["kind"] in MAC_CMS_KINDS and not identity.keys() & {"inner", "program"}
+                and all(identity.get(field) for field in ("bundle_id", "bundle_name", "team")))
     return (entry["rule"] in CONSENT_RULES and entry["kind"] in ("Dmg", "MacZip", "MacTarGz") and "program" not in identity
             and identity.get("bundle_id") not in (None, "com.github.Electron") and bool(identity.get("bundle_name")))
 

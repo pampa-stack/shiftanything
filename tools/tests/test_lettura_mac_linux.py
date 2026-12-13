@@ -1,7 +1,9 @@
 """Own synthetic archives and receipts. No package is executed."""
 
 import plistlib
+import shutil
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -95,18 +97,65 @@ class Reading(unittest.TestCase):
             if command[1] == "cms":
                 self.assertIn("-verify", command)
                 self.assertNotIn("-no_content_verify", command)
+                self.assertNotIn("-noverify", command)
+                self.assertIn("/input/root.pem", command)
                 self.assertEqual(cms, (source / "signature").read_bytes())
                 if (source / "directory").read_bytes() != directory:
                     return 1, "content verification failure"
                 (output / "signer.pem").write_text("-----BEGIN CERTIFICATE-----\nOWN\n-----END CERTIFICATE-----\n")
                 return 0, ""
-            return 0, f"subject=\n    OU={ou}\nCertificate:\n  1.2.840.113635.100.6.1.13:\n"
+            if command[1] == "verify":
+                return 0, "depth=2: Apple Root CA\n"
+            return 0, (f"subject=\n    OU={ou}\nCertificate:\n  1.2.840.113635.100.6.1.13:\n"
+                       "    X509v3 Extended Key Usage: critical\n        Code Signing\n")
 
         ou = "OWNTEAM123"
         self.assertEqual(ou, macho_team.read_team(executable(directory), sandbox))
         self.assertIsNone(macho_team.read_team(executable(directory.replace(b"OWNTEAM123", b"OTHERTEAM1")), sandbox))
         ou = "OTHERTEAM1"
         self.assertIsNone(macho_team.read_team(executable(directory), sandbox))
+
+    @unittest.skipUnless(shutil.which("openssl"), "requires the Linux reader's OpenSSL tool")
+    def test_a_self_signed_signer_cannot_claim_the_team_in_a_code_directory(self):
+        # Original ephemeral certificate and CMS for a fictional test team.
+        directory = bytearray(63)
+        struct.pack_into(">III", directory, 0, 0xFADE0C02, len(directory), 0x20200)
+        struct.pack_into(">I", directory, 48, 52)
+        directory[52:] = b"OWNTEAM123\0"
+        self.root.joinpath("input").write_bytes(directory)
+        subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1",
+                        "-subj", "/CN=Own Fixture/OU=OWNTEAM123", "-addext", "extendedKeyUsage=codeSigning",
+                        "-addext", "1.2.840.113635.100.6.1.13=DER:05:00", "-keyout", "key.pem", "-out", "cert.pem"],
+                       cwd=self.root, capture_output=True, check=True)
+        subprocess.run(["openssl", "cms", "-sign", "-binary", "-outform", "DER", "-in", "input",
+                        "-signer", "cert.pem", "-inkey", "key.pem", "-out", "cms"],
+                       cwd=self.root, capture_output=True, check=True)
+
+        def run_openssl(command, source, output=None):
+            def local_path(argument):
+                if argument == "/input":
+                    return str(source)
+                if argument.startswith("/input/"):
+                    return str(source / argument.removeprefix("/input/"))
+                if argument.startswith("/output/"):
+                    return str(output / argument.removeprefix("/output/"))
+                return argument
+
+            result = subprocess.run([local_path(argument) for argument in command],
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False)
+            return result.returncode, result.stdout
+
+        self.assertIsNone(macho_team.signer_team(directory, self.root.joinpath("cms").read_bytes(),
+                                                self.root, run_openssl))
+
+    def test_an_environmental_extraction_failure_can_be_retried(self):
+        item = {"id": "own", "url": "https://own.invalid/a.zip", "asset": "a.zip", "bytes": 200, "sha256": "a" * 64}
+        with patch.object(linux, "download", return_value=True), patch.object(
+            linux, "sandbox", return_value=(1, "No space left on device")
+        ):
+            receipt = linux.inspect(item, self.root)
+        self.assertTrue(receipt["retry"])
+        self.assertFalse(receipt["structural_pass"])
 
     def test_unverified_bytes_never_reach_the_archive_reader(self):
         item = {"id": "own", "url": "https://own.invalid/a.zip", "asset": "a.zip", "bytes": 200, "sha256": "a" * 64}

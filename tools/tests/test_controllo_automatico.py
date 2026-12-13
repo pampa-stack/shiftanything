@@ -1019,8 +1019,9 @@ class MacLinux(unittest.TestCase):
         entry, reason = tool.entry_of("own", "macos/arm64", row, {"own": reading}, DAY)
         self.assertIsNotNone(entry, reason)
         self.assertEqual(entry["mac"]["team"], reading["app"]["team"])
-        self.assertNotIn("rule", entry)
-        for changes in ({"sha256": OTHER}, {"bytes": 201}, {"url": row["url"] + "?other"},
+        self.assertEqual(entry["rule"], tool.MAC_CMS_RULE)
+        self.assertTrue(tool.offers(entry))
+        for changes in ({"reader": "linux-cms-v1", "rule": "nessuna"}, {"sha256": OTHER}, {"bytes": 201}, {"url": row["url"] + "?other"},
                         {"hash_verified": False}, {"checks": {"scope": "machine"}},
                         {"app": {**reading["app"], "team": None}}):
             with self.subTest(changes=changes):

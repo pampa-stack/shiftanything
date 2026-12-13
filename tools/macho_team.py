@@ -5,7 +5,9 @@ Apple TN3126: LC_CODE_SIGNATURE, CodeDirectory and CMS.
 OpenSSL cms(1): detached content verification and signer extraction.
 """
 
+import hashlib
 import re
+import ssl
 import struct
 import tempfile
 from pathlib import Path
@@ -91,6 +93,25 @@ def signature_parts(signature):
     return slots[0], slots[0x10000][8:]
 
 
+APPLE_CERTIFICATES = {
+    "AppleIncRootCertificate.cer": "b0b1730ecbc7ff4505142c49f1295e6eda6bcaed7e2c68c5be91b5a11001f024",
+    "DeveloperIDCA.cer": "7afc9d01a62f03a2de9637936d4afe68090d2de18d03f29c88cfb0b1ba63587f",
+    "DeveloperIDG2CA.cer": "f16cd3c54c7f83cea4bf1a3e6a0819c8aaa8e4a1528fd144715f350643d2df3a",
+}
+NO_DEFAULT_TRUST = ["-no-CAfile", "-no-CApath", "-no-CAstore"]
+
+
+def apple_trust(scratch):
+    certificates = []
+    for name, digest in APPLE_CERTIFICATES.items():
+        der = (Path(__file__).with_name("apple-pki") / name).read_bytes()
+        if hashlib.sha256(der).hexdigest() != digest:
+            raise OSError(f"SHA-256 discordante per {name}")
+        certificates.append(ssl.DER_cert_to_PEM_cert(der))
+    (scratch / "root.pem").write_text(certificates[0], encoding="ascii")
+    (scratch / "intermediates.pem").write_text("".join(certificates[1:]), encoding="ascii")
+
+
 def signer_team(directory, cms, scratch, sandbox):
     version, = struct.unpack_from(">I", directory, 8)
     offset, = struct.unpack_from(">I", directory, 48)
@@ -102,15 +123,17 @@ def signer_team(directory, cms, scratch, sandbox):
     team = match[1].decode("ascii")
     (scratch / "directory").write_bytes(directory)
     (scratch / "signature").write_bytes(cms)
-    # Verify the CMS-to-CodeDirectory binding and select the actual signer.
-    # Certificate trust and the validity of the app itself are checked on macOS.
+    apple_trust(scratch)
+    # Apple uses private critical extensions that OpenSSL does not know.
+    # Require the Developer ID Application extension and code-signing EKU below.
     output = scratch / "output"
     output.mkdir(exist_ok=True)
     signer = output / "signer.pem"
     signer.unlink(missing_ok=True)
     code, _ = sandbox(
         ["openssl", "cms", "-verify", "-binary", "-inform", "DER", "-in", "/input/signature",
-         "-content", "/input/directory", "-noverify", "-out", "/dev/null", "-signer", "/output/signer.pem"],
+         "-content", "/input/directory", "-purpose", "any", "-ignore_critical", *NO_DEFAULT_TRUST, "-CAfile", "/input/root.pem",
+         "-certfile", "/input/intermediates.pem", "-out", "/dev/null", "-signer", "/output/signer.pem"],
         scratch, output,
     )
     if code or not signer.is_file() or signer.stat().st_size > MAX_BLOB:
@@ -121,13 +144,23 @@ def signer_team(directory, cms, scratch, sandbox):
         return None
     cert = scratch / "signer.pem"
     cert.write_text(certs[0], encoding="ascii")
+    # Rebuild the signer's chain using only the pinned intermediates, ignoring
+    # every other certificate supplied by the bundle.
+    code, chain = sandbox(
+        ["openssl", "verify", "-ignore_critical", *NO_DEFAULT_TRUST, "-CAfile", "/input/root.pem",
+         "-untrusted", "/input/intermediates.pem", "-verify_depth", "1", "-show_chain", "/input/signer.pem"],
+        scratch,
+    )
+    if code or not re.search(r"^depth=2:", chain, re.M):
+        return None
     code, details = sandbox(
         ["openssl", "x509", "-in", "/input", "-noout", "-subject", "-nameopt", "sep_multiline", "-text"], cert,
     )
     subject = details.split("Certificate:", 1)[0]
     ous = re.findall(r"^\s*OU\s*=\s*(.*?)\s*$", subject, re.M)
     developer_id = re.search(r"^\s+1\.2\.840\.113635\.100\.6\.1\.13:", details, re.M)
-    return team if not code and ous == [team] and developer_id else None
+    code_signing = re.search(r"X509v3 Extended Key Usage:[^\n]*\n[ \t]+Code Signing(?:,|[ \t]*\n)", details)
+    return team if not code and ous == [team] and developer_id and code_signing else None
 
 
 def read_team(executable, sandbox):

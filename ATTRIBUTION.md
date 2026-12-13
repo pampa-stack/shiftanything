@@ -254,3 +254,13 @@ The test for the I/O limit generates an ASCII file in a temporary directory.
 | `docs/verification/schede-da-script-579/` (other JSON and JSONL files) | Generated cards, review sample and evidence | Sh*ftAnything contributors | Original bilingual text and generated reports from the 13 Dec 2026 run. [Method and upstream sources](docs/verification/schede-da-script-579/README.md) | MIT OR Apache-2.0 |
 | `docs/verification/schede-da-script-579/linux-windows.json` (campo `summary`) | Homebrew Cask candidate summaries | Homebrew contributors | [Homebrew Cask API](https://formulae.brew.sh/api/cask.json), snapshot del 13 dicembre 2026 | BSD-2-Clause, [licenza](docs/verification/schede-da-script-579/LICENSE.homebrew-cask) |
 | `docs/verification/schede-da-script-579/linux-windows.json` (altri campi), `tools/tests/test_schede_installabili.py` | Evidenze dei pacchetti e casi sintetici | Sh*ftAnything contributors | Dati fattuali raccolti su AX42 il 13 dicembre 2026 da release GitHub e, dove indicato, [Flathub AppStream API](https://flathub.org/api/v2/appstream). I test usano URL ed hash sintetici. | MIT OR Apache-2.0 |
+
+## Apple PKI for offline Developer ID verification
+
+The public DER certificates below are unchanged X.509 trust material issued by Apple Inc. and downloaded from the [Apple PKI repository](https://www.apple.com/certificateauthority/). They are used by the Linux reader only. The reader pins each DER SHA-256 in [macho_team.py](tools/macho_team.py).
+
+| File under `tools/apple-pki/` | Apple download |
+| --- | --- |
+| `AppleIncRootCertificate.cer` | [Apple Inc. Root](https://www.apple.com/appleca/AppleIncRootCertificate.cer) |
+| `DeveloperIDCA.cer` | [Developer ID G1](https://www.apple.com/certificateauthority/DeveloperIDCA.cer) |
+| `DeveloperIDG2CA.cer` | [Developer ID G2](https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer) |

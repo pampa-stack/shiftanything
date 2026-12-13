@@ -116,3 +116,9 @@ Le schede senza «Installa» su nessun sistema passano al feed Repo (`tools/spos
 catalogo nascoste in App perché SH*FTER, Explain, `ee/sorgenti.json` o `verified-platforms.json` le citano (un'app provata resta provata anche
 se oggi il feed non le dà un pacchetto). Le righe di un repository che `repo-verificati.jsonl` ha già non si riscrivono (due righe diverse per
 lo stesso repository fanno rifiutare il feed). Schede nel catalogo: 1.333 → 1.298.
+
+## Con il feed sequenza 2 (14 dicembre 2026, `shift-releases-v1.json` sha256 `066077e7…`, ricevute e indice leggero)
+
+`installabili.json`: Mac arm64 **533**, Linux x64 **750**, Windows x64 **547** (sequenza 1: 520, 737, 532). Nessuna app tolta rispetto alla
+sequenza 1; tornate 13 su Mac, 13 su Linux, 15 su Windows, tra cui `wordcraft` su Windows (la ricevuta v0.19.1 ora è nel feed). Nessuna scheda
+in più da spostare nel feed Repo: restano 153 nascoste in App e nel feed, 1.298 schede nel catalogo.

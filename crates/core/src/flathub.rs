@@ -545,13 +545,12 @@ mod tests {
 
     #[test]
     fn catalog_route_requires_the_recorded_project_and_exact_flathub_channel() {
-        let app = crate::curated::bundled().iter().find(|app| app.id == "papers").unwrap().clone();
+        let app = crate::curated::bundled().iter().find(|app| app.id == "papers").unwrap();
         let id = "org.gnome.Papers".to_owned();
-        let routes = CatalogRoutes { catalogo: BTreeMap::from([(app.id.clone(), CatalogRoute { flatpak: id.clone(), repo: app.repo.clone() })]) };
-        assert_eq!(catalog_identity(&routes, &app), Some(id.as_str()));
-        let mut changed = app;
-        changed.repo = "https://github.com/unrelated/papers".into();
-        assert_eq!(catalog_identity(&routes, &changed), None);
+        let mut routes = CatalogRoutes { catalogo: BTreeMap::from([(app.id.clone(), CatalogRoute { flatpak: id.clone(), repo: app.repo.clone() })]) };
+        assert_eq!(catalog_identity(&routes, app), Some(id.as_str()));
+        routes.catalogo.get_mut(&app.id).unwrap().repo = "https://github.com/unrelated/papers".into();
+        assert_eq!(catalog_identity(&routes, app), None);
     }
 
     #[test]

@@ -1,0 +1,29 @@
+{
+  "catalog": 733,
+  "install": {
+    "freebsd/x64": {
+      "dopo": 0,
+      "prima": 0
+    },
+    "linux/arm64": {
+      "dopo": 0,
+      "prima": 0
+    },
+    "linux/x64": {
+      "dopo": 403,
+      "prima": 351
+    },
+    "macos/arm64": {
+      "dopo": 237,
+      "prima": 184
+    },
+    "macos/x64": {
+      "dopo": 0,
+      "prima": 0
+    },
+    "windows/x64": {
+      "dopo": 294,
+      "prima": 130
+    }
+  }
+}

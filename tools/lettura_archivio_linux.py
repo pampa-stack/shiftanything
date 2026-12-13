@@ -21,6 +21,7 @@ import sys
 import tarfile
 import zipfile
 from pathlib import Path
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 ARCHIVE_SUFFIXES = (".tar.gz", ".tgz", ".zip", ".deb")
@@ -172,6 +173,7 @@ def main(argv=None):
     parser.add_argument("--cartella", required=True, type=Path, help="vuota: ci si scaricano i file")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--solo", nargs="*", help="solo questi id")
+    parser.add_argument("--strict", action="store_true", help="ferma il giro su errori di trasporto")
     args = parser.parse_args(argv)
     args.cartella.mkdir(parents=True, exist_ok=True)
     if any(args.cartella.iterdir()):
@@ -185,12 +187,14 @@ def main(argv=None):
         # Il file è sempre quello della release GitHub del dato; il repository sta nella scheda, qui si rilegge dalla scheda.
         cards = {c["id"]: c for c in json.loads((Path(__file__).resolve().parents[1] / "crates/core/curated.json").read_text())}
         repo = cards[app_id]["repo"].removeprefix("https://github.com/").strip("/")
-        url = f"https://github.com/{repo}/releases/download/{row['tag']}/{row['asset']}"
+        url = f"https://github.com/{repo}/releases/download/{quote(row['tag'], safe='')}/{quote(row['asset'], safe='')}"
         target = args.cartella / f"{app_id}-{hashlib.sha256(row['asset'].encode()).hexdigest()[:8]}"
         try:
             download(url, target, row["sha256"], row["bytes"])
             reading, why = read_archive(app_id, target, row["asset"])
         except (OSError, ValueError, tarfile.TarError, zipfile.BadZipFile) as error:
+            if args.strict and isinstance(error, OSError):
+                raise
             reading, why = None, f"non letto: {str(error)[:120]}"
         finally:
             target.unlink(missing_ok=True)

@@ -36,6 +36,7 @@ import sys
 import tempfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -483,7 +484,7 @@ def fetch_msi_reading(app_id, repo, row):
     _ = app_id
     if not repo:
         raise ValueError("repository sconosciuto")
-    url = f"https://github.com/{repo}/releases/download/{row['tag']}/{row['asset']}"
+    url = f"https://github.com/{repo}/releases/download/{quote(row['tag'], safe='')}/{quote(row['asset'], safe='')}"
     digest, size = hashlib.sha256(), 0
     with tempfile.TemporaryDirectory() as work:
         target = Path(work) / "package.msi"
@@ -550,6 +551,8 @@ def entry_of(app_id, system, row, mac, today, linux=None, windows=None):
         return {**base, "kind": windows_kind, "sample": in_sample(app_id)}, ""
     if system != "macos/arm64":
         return None, "sistema senza installazione senza ricetta"
+    if kind not in RULE_KINDS[system]:
+        return None, f"il launcher non installa un pacchetto {row['suffix']} su Mac"
     reading = mac.get(app_id)
     if not reading or reading.get("sha256") != row["sha256"]:
         return None, "pacchetto Mac non ancora letto"
@@ -640,6 +643,12 @@ def build(cards, verified, found, picks=None, mac=None, previous=None, today=Non
     for app_id, row in evaluate_flathub(cards, verified, found, today, flathub).items():
         if not results["linux/x64"].get(app_id, {}).get("passes"):
             results["linux/x64"][app_id] = row
+    auto = entries_from_results(cards, verified, results, picks, mac, previous, today, linux)
+    return auto, results
+
+
+def entries_from_results(cards, verified, results, picks, mac, previous, today, linux=None):
+    """Converte gli esiti già valutati in voci del launcher, dopo le letture statiche."""
     # Le identità delle ricette compilate sono già di qualcuno: il launcher non le dà a un'altra scheda.
     auto, taken = {}, dict((picks or {}).get("_bundles", {}))
     for system, rows in results.items():
@@ -668,7 +677,7 @@ def build(cards, verified, found, picks=None, mac=None, previous=None, today=Non
                 if app_id in ids and "rule" not in entry and not proven(verified, f"{os_name}/{arch}", app_id) \
                         and app_id not in auto.get(os_name, {}).get(arch, {}):
                     auto.setdefault(os_name, {}).setdefault(arch, {})[app_id] = {**entry, "date": min(entry["date"], expired)}
-    return auto, results
+    return auto
 
 
 def merge_linux(auto, esiti, readings, today):
@@ -881,7 +890,7 @@ def counts(verified, auto=None, today=None, consent=()):
     return rows
 
 
-def windows_da_esiti(esiti, cards, verified, auto, today, fetch=None):
+def windows_da_esiti(esiti, cards, verified, auto, today, fetch=None, strict=False):
     """Le voci Windows x64 per gli esiti dello standard che passano: tag, file, hash e byte sono quelli
     già misurati (`esiti.json`); le proprietà degli MSI si leggono scaricando il file, come il launcher
     le leggerebbe prima di girare. Tocca solo Windows x64 del dato e di `esiti`; i motivi per cui un esito
@@ -898,6 +907,8 @@ def windows_da_esiti(esiti, cards, verified, auto, today, fetch=None):
         try:
             per_user, why = (fetch or fetch_msi_reading)(app_id, repos.get(app_id), row)
         except (OSError, ValueError) as error:
+            if strict and isinstance(error, OSError):
+                raise
             per_user, why = False, f"MSI non ancora letto: {str(error)[:120]}"
         live = MSI_LIVE_MACHINE_WRITES.get((app_id, row["sha256"]))
         if live is not None:

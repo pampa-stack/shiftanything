@@ -1,44 +1,87 @@
-# Giri automatici: app nuove (ogni giorno) e rinnovo del controllo automatico (il 1 e il 15 di ogni mese)
+# Giri automatici del catalogo
 
-Due script, non agenti: percorso fisso, nessuna valutazione a giudizio. Finiscono in una PR che resta aperta per una persona; nessun merge.
+| Giro | Quando | Dati |
+|---|---|---|
+| App nuove, `tools/app_nuove_trending.py` | ogni giorno alle 06:41 | Proposte in `docs/proposte/app-nuove/` |
+| Controllo, `tools/controllo_notturno.py` | ogni giorno alle 04:17 UTC | Esiti, impronte, conteggi e note del catalogo |
 
-| Giro | Script | Quando | Cosa scrive |
-|---|---|---|---|
-| App nuove | `tools/app_nuove_trending.py` | ogni giorno 06:41 | `docs/proposte/app-nuove/AAAA-MM-GG.json` (schede proposte) e `.md` (rapporto), solo se c'è almeno una proposta |
-| Rinnovo del controllo | `tools/controllo_automatico_mensile.py` | il giorno 1 e il 15 di ogni mese, 04:17 | `auto-checked-platforms.json`, `esiti.json`, `lettura-mac.json`, `senza-app.json` |
+## Controllo notturno
 
-## Dove girano (UNA macchina per giro)
+Il bot Linux legge i metadati delle release con una cache nuova per ogni giro. Il confronto con
+`docs/verification/standard-installabile/impronte.json` rileva schede, tag, file e digest cambiati,
+il passaggio oltre la soglia d'età, gli aggiornamenti Flathub e i cambiamenti nelle verifiche.
+Solo quelle schede passano per la scelta del pacchetto, i controlli degli URL e le letture statiche.
+Il primo giro costruisce le impronte con una lettura completa. Il giro della domenica UTC rilegge
+tutto il catalogo e rinnova le date degli esiti. Se la domenica salta, lo fa il primo giro utile.
+Una notte senza cambiamenti e con gli stessi conteggi termina prima della creazione della PR.
 
-Su una macchina con `gh` loggato dove `gh pr create` è permesso. **Ogni giro su una macchina sola**: due macchine con lo stesso timer pusherebbero lo stesso ramo e il secondo push fallirebbe.
+Il Mac Apple Silicon del bot riceve dal bot Linux solo la lista dei pacchetti Mac da leggere e
+restituisce il JSON delle letture. Non esegue le app. Il timer sta sul bot Linux: sul Mac il comando
+parte su richiesta via SSH, così la lista coincide con i picks e con gli hash dello stesso giro.
+Un errore nella raccolta dei metadati o una lettura Mac mancante ferma il giro prima del commit.
+Il giro modifica solo gli esiti e i riepiloghi del catalogo. Le PR di dati non aggiornano
+l'edizione firmata o le note storiche di una release.
 
-- **App nuove**: AX42 (timer systemd dell'utente) oppure un Mac, non tutti e due.
-- **PATH**: launchd e systemd partono con un PATH quasi vuoto (e su macOS `flock` non c'è: il lucchetto è un link simbolico con pid e ora di partenza); `giro-con-pr.sh` aggiunge Homebrew e cargo, il plist ha il suo PATH, e se manca `git`, `gh`, `python3` (o `cargo` per il rinnovo) esce con 7 dicendo quali.
-- **Rinnovo del controllo**: SOLO un Mac, con `cargo` (`launchd`, plist in `deploy/`). Le letture Mac vogliono un Mac: da una macchina diversa lo script con `--apri-pr` si
-  rifiuta (`--consenti-senza-mac` lo forza, ma i pacchetti Mac cambiati perdono «Installa»). Non installare `shiftanything-controllo-mensile.timer` su AX42.
-- Su VPS1 un controllo blocca `gh pr create`: lì lo script va lanciato SENZA `--apri-pr` (`giro-con-pr.sh NOME --senza-pr`). Senza `--apri-pr` la copia NON si sporca:
-  le proposte stanno in `CACHE/NOME/proposte/` e il risultato del rinnovo in `CACHE/NOME/risultato/`, il testo della PR in `CACHE/NOME/pr/pr.md`. Con `--apri-pr` e `gh` che fallisce
-  (login scaduto, hook) lo script esce con 1 e systemd lo ritenta: il ramo resta pushato e il giro dopo apre solo la PR che mancava (con il testo di prima, conteggi compresi).
-- Una copia già modificata a mano fa fermare lo script subito (uscita 1; il wrapper esce 5) senza toccare niente. Un giro che non arriva in fondo (errore, SIGTERM di systemd
-  per il tempo massimo, Ctrl-C) riporta i suoi file com'erano (anche dall'indice), così il giro dopo trova una copia pulita.
+`counts.json` e `note-catalogo.md` nella cartella dello standard usano entrambi
+`controllo_automatico.counts`. Le note di una futura release usano la stessa funzione,
+ricalcolata dal commit di build tramite `packaging/release-notes.py`.
+
+### Installazione sui bot
+
+Sul Mac del bot, da un account dedicato, predisporre una copia del candidato e usare
+`deploy/lettura-mac-ssh.sh` come comando forzato per la chiave pubblica del bot Linux.
+La voce di `authorized_keys` usa `restrict,command="PERCORSO_ASSOLUTO/shiftanything-automatico/deploy/lettura-mac-ssh.sh"`.
+L'account non ha privilegi amministrativi. Sul bot Linux configurare l'alias SSH con la chiave host
+già verificata. Prima di attivare il timer, controllare il collegamento con
+`printf '[]' | ssh -T -oBatchMode=yes -oStrictHostKeyChecking=yes ALIAS shiftanything-mac-read`
+(risultato atteso `{}`). Il Mac di Pampa serve solo per le letture Mac se la Regia lo indica come lettore.
+
+Sul bot Linux con cargo, Python 3.10+, git, gh e Orca, usare una copia dedicata
+`$HOME/shiftanything-automatico` e creare `$HOME/.config/shiftanything/controllo-notturno.env`
+con `SHIFT_NOTTURNO_MAC=ALIAS` e `SHIFT_NOTTURNO_REGIA=SERVER_ORCA`. Sono nomi di configurazione,
+senza credenziali. Installare i file dopo la prova del candidato e l'integrazione su main.
 
 ```bash
-gh repo clone pampa-stack/shiftanything "$HOME/shiftanything-automatico"          # una volta: la copia dedicata
-# Linux (AX42), SOLO come utente (le unità hanno ConditionUser=!root e il wrapper esce con 6 da root); con linger acceso partono anche senza login:
-loginctl enable-linger "$USER"
 mkdir -p ~/.config/systemd/user
-cp "$HOME/shiftanything-automatico/deploy/shiftanything-app-nuove."{service,timer} ~/.config/systemd/user/
+cp "$HOME/shiftanything-automatico/deploy/shiftanything-controllo-notturno."{service,timer} ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user enable --now shiftanything-app-nuove.timer
-# Mac (rinnovo del controllo): launchd agent dell'utente
-cp "$HOME/shiftanything-automatico/deploy/it.promptica.shiftanything-controllo-mensile.plist" ~/Library/LaunchAgents/
-launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/it.promptica.shiftanything-controllo-mensile.plist
-# prova a mano, senza PR e senza sporcare la copia:
-"$HOME/shiftanything-automatico/deploy/giro-con-pr.sh" app-nuove --senza-pr
+systemctl --user enable --now shiftanything-controllo-notturno.timer
+systemctl --user list-timers shiftanything-controllo-notturno.timer
+journalctl --user -u shiftanything-controllo-notturno.service
 ```
 
-`giro-con-pr.sh` prende un blocco (un giro alla volta), parte sempre da `origin/main` con la copia pulita e lancia lo script con `--apri-pr`.
+Nel passaggio al nuovo giro disabilitare l'eventuale timer mensile Linux
+(`systemctl --user disable --now shiftanything-controllo-mensile.timer`) o l'agent
+`it.promptica.shiftanything-controllo-mensile` sul Mac
+(`launchctl bootout gui/$(id -u)/it.promptica.shiftanything-controllo-mensile`).
+Con systemd usare un account con linger già attivo quando il timer deve partire senza login.
 
-## App nuove: da dove legge e cosa scarta
+Prima dell'integrazione, sul bot Linux avviare lo stesso script dalla copia pulita del commit
+candidato con `python3 -B tools/controllo_notturno.py --cache CARTELLA_ESTERNA --mac-host ALIAS`.
+Il wrapper di produzione parte da `origin/main`. Il collaudo salva referto e risultati nella cache.
+Registrare nella PR data UTC, SHA, schede rilette, numeri per i tre sistemi e stato del timer.
+
+### PR dei dati e ritorno indietro
+
+Il bot Linux crea una PR in bozza solo per un giro con dati diversi e avvisa la Regia quando
+`SHIFT_NOTTURNO_REGIA` è impostato. Il MAIN riceve i risultati e la base esatta per il rollback,
+fa rivedere il candidato da un'altra famiglia, esegue la suite, allega la prova sui bot e verifica
+il tag di rollback prima dell'unione. Finché una bozza è aperta i giri successivi la segnalano e
+aspettano l'esito, così non accumulano PR parallele. In caso di errore di apertura o di consegna,
+il tentativo dello stesso giorno riparte dal ramo pubblicato e dal referto conservato in cache.
+
+Per fermare i nuovi giri disabilitare `shiftanything-controllo-notturno.timer`. Se il problema è
+nei dati già uniti, il MAIN ripristina con un revert il commit dei dati e verifica il catalogo
+contro la base citata nella PR.
+
+## App nuove
+
+Usare una sola macchina con `gh` configurato, per esempio il bot Linux. Installare la coppia
+`shiftanything-app-nuove.{service,timer}` nel manager systemd dell'utente.
+Per preparare le proposte senza PR dalla copia dedicata:
+`"$HOME/shiftanything-automatico/deploy/giro-con-pr.sh" app-nuove --senza-pr`.
+
+### Fonti delle proposte
 
 - GitHub Trending (pagina web, giornaliero e settimanale): nessuna chiamata all'API.
 - Tre liste curate di app open source, README grezzo: jaywcjlove/awesome-mac (120.564 stelle, ultimo commit 9 dic 2026), tauri-apps/awesome-tauri
@@ -50,10 +93,3 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/it.promptica.shiftanyt
 - Al massimo 80 repository nuovi per giro (una pagina al secondo): la lista da 1.500 si consuma in qualche settimana. Le dimensioni dei file vengono dalla pagina
   (approssimate); il digest è esatto.
 - La scheda proposta ha solo i campi che le pagine danno; `da_completare` elenca il resto (descrizione italiana, livello, categoria, funzioni, prova su un sistema vero).
-
-## Rinnovo mensile: l'ordine
-
-`picks` (cargo) → letture Mac (su un Mac; altrove si riusa `lettura-mac.json` e la PR lo scrive) → `build` → archivi Linux + `linux-merge` → `windows-da-esiti` → `check` → test del controllo
-automatico → commit dei soli file del controllo. Un passo che fallisce ferma lo script prima del commit. Perché il 1 e il 15 e non una volta al mese: un esito vale 30 giorni, e con un giro al mese (31 giorni nei mesi lunghi) più il
-tempo per unire la PR gli esiti scadrebbero prima del giro dopo, e «Installa» sparirebbe per qualche giorno. Ogni 14-17 giorni c'è sempre margine. Il nome
-«controllo-mensile» è rimasto quello della richiesta. La PR riporta i conteggi prima e dopo: va guardata e unita nei giorni stessi.

@@ -132,11 +132,14 @@ def scrivi_testo_pr(titolo, corpo, cartella):
     (cartella / "pr-corpo.md").write_text(corpo + "\n", encoding="utf-8")  # solo il corpo, per `gh pr create --body-file`
 
 
-def _crea_pr(ramo, titolo, cartella, radice, run, base):
+def _crea_pr(ramo, titolo, cartella, radice, run, base, draft=False):
     radice = Path(radice) if radice else Path(ROOT)
     run = run or subprocess.run
-    risultato = run(["gh", "pr", "create", "--base", base, "--head", ramo, "--title", titolo, "--body-file",
-                     str(Path(cartella) / "pr-corpo.md")], cwd=radice, capture_output=True, text=True, check=False)
+    comando = ["gh", "pr", "create", "--base", base, "--head", ramo, "--title", titolo, "--body-file",
+               str(Path(cartella) / "pr-corpo.md")]
+    if draft:
+        comando.append("--draft")
+    risultato = run(comando, cwd=radice, capture_output=True, text=True, check=False)
     if risultato.returncode:
         return {"pr": None, "errore": True,
                 "nota": f"ramo {ramo} pushato, PR NON aperta ({(risultato.stderr or risultato.stdout).strip()[-200:]}); "
@@ -145,7 +148,8 @@ def _crea_pr(ramo, titolo, cartella, radice, run, base):
     return {"pr": righe[-1].strip() if righe else None, "errore": False, "nota": "PR aperta" if righe else "PR aperta (gh non ha scritto l'indirizzo)"}
 
 
-def pubblica(ramo, titolo, corpo, file, messaggio, cartella_testo, radice=None, run=None, apri_pr=False, base="main"):
+def pubblica(ramo, titolo, corpo, file, messaggio, cartella_testo, radice=None, run=None, apri_pr=False, base="main",
+             draft=False):
     """Commit dei `file`, push del ramo e, con `apri_pr`, la PR. Torna `{"pr": url|None, "errore": bool, "nota": str}`.
 
     Senza `apri_pr` non tocca la copia: i file del giro stanno già in una cartella fuori dalla copia (chi chiama li ha scritti lì)."""
@@ -160,16 +164,16 @@ def pubblica(ramo, titolo, corpo, file, messaggio, cartella_testo, radice=None, 
         return {"pr": None, "errore": False, "nota": "nessun file cambiato: niente commit"}
     git(["commit", "-m", messaggio], radice, run)
     git(["push", "-u", "origin", ramo], radice, run)
-    return _crea_pr(ramo, titolo, cartella_testo, radice, run, base)
+    return _crea_pr(ramo, titolo, cartella_testo, radice, run, base, draft)
 
 
-def riprendi(ramo, titolo, cartella_testo, radice=None, run=None, base="main"):
+def riprendi(ramo, titolo, cartella_testo, radice=None, run=None, base="main", draft=False, require_body=False):
     """Il ramo è già online: se ha la sua PR (aperta o già unita) il giro è finito; se no (nessuna, o chiusa senza unire) si apre solo la
     PR che mancava, con il testo di prima (i conteggi) se è ancora in cache."""
     radice = Path(radice) if radice else Path(ROOT)
     run = run or subprocess.run
-    esistente = run(["gh", "pr", "list", "--head", ramo, "--state", "all", "--json", "url,state", "--jq",
-                     '[.[] | select(.state == "OPEN" or .state == "MERGED")][0].url // empty'],
+    query = '.[0].url // empty' if require_body else '[.[] | select(.state == "OPEN" or .state == "MERGED")][0].url // empty'
+    esistente = run(["gh", "pr", "list", "--head", ramo, "--state", "all", "--json", "url,state", "--jq", query],
                     cwd=radice, capture_output=True, text=True, check=False)
     if esistente.returncode:
         return {"pr": None, "errore": True, "nota": f"gh non risponde sul ramo {ramo}: {(esistente.stderr or '').strip()[-200:]}"}
@@ -178,6 +182,8 @@ def riprendi(ramo, titolo, cartella_testo, radice=None, run=None, base="main"):
     cartella = Path(cartella_testo)
     salvato = cartella / "ramo.txt"
     if not (salvato.is_file() and salvato.read_text(encoding="utf-8").strip() == ramo and (cartella / "pr-corpo.md").is_file()):
+        if require_body:
+            return {"pr": None, "errore": True, "nota": f"manca il referto del giro per {ramo}"}
         scrivi_testo_pr(titolo, f"Il ramo `{ramo}` era già online, senza la sua PR (un giro precedente si era fermato prima): il contenuto è nei suoi file.",
                         cartella_testo)
-    return _crea_pr(ramo, titolo, cartella_testo, radice, run, base)
+    return _crea_pr(ramo, titolo, cartella_testo, radice, run, base, draft)

@@ -19,12 +19,15 @@ import hashlib
 import json
 import os
 import plistlib
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path, PurePosixPath
+from urllib.parse import unquote, urlsplit
 
 MIN_FREE = 6 * 1024**3
 MACHO = (b"\xcf\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"\xca\xfe\xba\xbe", b"\xbe\xba\xfe\xca", b"\xca\xfe\xba\xbf", b"\xce\xfa\xed\xfe")
@@ -461,29 +464,82 @@ def inspect(item, work, plan):
         shutil.rmtree(folder)
 
 
+def leggi_lotto(jobs, work, done):
+    for item in jobs:
+        old = done.get(item["id"])
+        if old and old["sha256"] == item["sha256"] and not old.get("retry"):
+            continue
+        if shutil.disk_usage(work).free < MIN_FREE + 3 * item.get("bytes", 0):
+            print(item["id"], "saltata: spazio insufficiente", file=sys.stderr, flush=True)
+            continue
+        reading = inspect(item, work, work / "da-cancellare.txt")
+        done[item["id"]] = reading
+        yield reading
+
+
+def valida_lotto(jobs):
+    import controllo_automatico as controllo
+    if not isinstance(jobs, list) or len(jobs) > 2000:
+        raise ValueError("attesa una lista di al massimo 2000 pacchetti")
+    ids = set()
+    for item in jobs:
+        if not isinstance(item, dict) or item.keys() != {"id", "asset", "url", "sha256", "bytes"}:
+            raise ValueError("campi del pacchetto non validi")
+        ident, asset, url, digest, size = (item[key] for key in ("id", "asset", "url", "sha256", "bytes"))
+        if (not isinstance(ident, str) or not controllo.NAME_RULE.fullmatch(ident)
+                or not all(char.isalnum() or char == "-" for char in ident) or ident in ids
+                or not controllo.asset_name_ok(asset) or not asset.lower().endswith(ARCHIVES)
+                or not isinstance(digest, str) or not controllo.SHA256_RULE.fullmatch(digest)
+                or type(size) is not int or size <= 0
+                or not isinstance(url, str) or not url.startswith("https://github.com/")):
+            raise ValueError("identità del pacchetto non valida")
+        parsed = urlsplit(url)
+        parts = parsed.path.split("/")
+        if (parsed.query or parsed.fragment or len(parts) != 7 or parts[3:5] != ["releases", "download"]
+                or not all(controllo.NAME_RULE.fullmatch(part) and part not in {".", ".."} for part in parts[1:3])
+                or not all(re.fullmatch(r"[A-Za-z0-9._+@~-]+", part) and part not in {".", ".."}
+                           for part in unquote(parts[5]).split("/"))
+                or unquote(parts[6]) != asset):
+            raise ValueError("atteso un pacchetto di una release GitHub")
+        ids.add(ident)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("elenco", type=Path)
-    parser.add_argument("esiti", type=Path)
-    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("elenco", type=Path, nargs="?")
+    parser.add_argument("esiti", type=Path, nargs="?")
+    parser.add_argument("--work", type=Path)
+    parser.add_argument("--stdio", action="store_true", help="legge il lotto JSON da stdin e restituisce gli esiti JSON")
     args = parser.parse_args(argv)
     assert sys.platform == "darwin" and os.uname().machine == "arm64", "serve un Mac Apple Silicon"
+    if args.stdio:
+        if args.elenco or args.esiti or args.work:
+            parser.error("--stdio si usa da solo")
+        try:
+            payload = sys.stdin.buffer.read((4 << 20) + 1)
+            if len(payload) > 4 << 20:
+                raise ValueError("lotto troppo grande")
+            jobs = json.loads(payload)
+            valida_lotto(jobs)
+        except ValueError as error:
+            parser.error(str(error))
+        work = Path(tempfile.mkdtemp(prefix="shiftanything-mac-"))
+        readings = {row["id"]: row for row in leggi_lotto(jobs, work, {})}
+        # Un errore di smontaggio in inspect richiede intervento: lascia intatta la cartella.
+        shutil.rmtree(work)
+        print(json.dumps(readings))
+        return 0
+    if not all((args.elenco, args.esiti, args.work)):
+        parser.error("servono elenco, esiti e --work")
     work = args.work.resolve()
     if not work.exists():
         work.mkdir(parents=True)
         (work / ".lettura-statica").touch()
     assert (work / ".lettura-statica").is_file(), "la cartella di lavoro non è di questo script"
     done = json.loads(args.esiti.read_text(encoding="utf-8")) if args.esiti.exists() else {}
-    for item in json.loads(args.elenco.read_text(encoding="utf-8")):
-        old = done.get(item["id"])
-        if old and old["sha256"] == item["sha256"] and not old.get("retry"):
-            continue
-        if shutil.disk_usage(work).free < MIN_FREE + 3 * item.get("bytes", 0):
-            print(item["id"], "saltata: spazio insufficiente", flush=True)
-            continue
-        done[item["id"]] = inspect(item, work, work / "da-cancellare.txt")
+    for reading in leggi_lotto(json.loads(args.elenco.read_text(encoding="utf-8")), work, done):
         args.esiti.write_text(json.dumps(done, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
-        print(len(done), item["id"], done[item["id"]]["rule"], done[item["id"]]["why"], flush=True)
+        print(len(done), reading["id"], reading["rule"], reading["why"], flush=True)
     print("FINE", flush=True)
     return 0
 

@@ -8,6 +8,9 @@ sistema e chip; digest SHA-256 pubblicato da GitHub (e uguale a `SHA256SUMS` qua
 
 ## Conteggi
 
+Il giro notturno aggiorna `counts.json` e `note-catalogo.md` in questa cartella.
+I numeri qui sotto descrivono le prove del 9 dicembre.
+
 App con «Installa» (`python3 tools/controllo_automatico.py counts`):
 
 | Sistema | Prima | Dopo |
@@ -70,7 +73,7 @@ dato, e tre con un numero di versione che il launcher non legge (darktable, libr
 
 ## Da tenere in conto
 
-Un esito vale 30 giorni: dopo non offre niente e l'app installata non si aggiorna a un pacchetto non controllato. `build` va rilanciato almeno ogni mese (le letture Mac solo per i file cambiati), e il dato
+Un esito vale 30 giorni: dopo non offre niente e l'app installata non si aggiorna a un pacchetto non controllato. Il [giro notturno](../../giri-automatici.md) rilegge le schede cambiate e la domenica rinnova gli esiti del catalogo. Il dato
 arriva agli utenti con l'elenco firmato.
 
 ## Archivi Linux dal dato (9 dicembre 2026, `f/linux-archivi-dal-dato`)

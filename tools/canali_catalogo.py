@@ -30,6 +30,7 @@ import studio_installa_su_tutte as studio
 
 MAC, LINUX, WINDOWS = standard.SYSTEMS
 APPSTREAM = "https://dl.flathub.org/repo/appstream/x86_64/appstream.xml.gz"
+MAC_RECEIPTS = auto.ROOT / "docs/verification/cicli-mac-026/parte-4/receipts"
 FLATHUB_ID = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*(?:\.[A-Za-z_][A-Za-z0-9_-]*){2,}")
 INSTALLER_TYPES = {".exe": {"inno", "nullsoft", "exe", "portable"}, ".zip": {"zip"}, ".msi": {"msi", "wix"}}
 # Decisioni sulle versioni già misurate, da docs/verification/canali-terzi.
@@ -272,6 +273,34 @@ def published_asset(card, system, package, release):
     return None
 
 
+def mac_from_receipt(receipt, row):
+    """Riusa i fatti verificati da static-air per gli stessi byte, senza eseguire l'app."""
+    for attempt in receipt.get("attempts", []):
+        if any(attempt.get(key) != row[field] for key, field in (
+                ("sha256", "sha256"), ("url", "url"), ("bytes", "bytes"))):
+            continue
+        checks = attempt.get("checks") or {}
+        archs = (checks.get("archs") or "").split()
+        if archs and set(archs) <= {"x86_64", "i386"}:
+            return {"sha256": row["sha256"], "rule": "fuori", "why": "lettura Air: eseguibile principale solo Intel"}
+        bundles = checks.get("bundles") or []
+        if "arm64" not in archs or len(bundles) != 1 or "/" in bundles[0] or not bundles[0].endswith(".app") \
+                or checks.get("nested_archives") or row["suffix"] not in {".dmg", ".zip"}:
+            continue
+        if checks.get("codesign") != "PASS" or "source=Notarized Developer ID" not in checks.get("gatekeeper", ()):
+            continue
+        team = next((item.removeprefix("TeamIdentifier=") for item in checks.get("signature_identity", [])
+                     if re.fullmatch(r"TeamIdentifier=[A-Z0-9]{10}", item)), None)
+        identity = checks.get("identity") or {}
+        if not team or not identity.get("CFBundleIdentifier") or not identity.get("CFBundleShortVersionString"):
+            continue
+        return {"sha256": row["sha256"], "rule": "nessuna", "app": {
+            "bundle_id": identity["CFBundleIdentifier"], "bundle_name": bundles[0].removesuffix(".app"),
+            "version": identity["CFBundleShortVersionString"], "team": team, "signature": "developer_id_notarizzata",
+        }}
+    return None
+
+
 def checked_file(card, system, row, release, today, resolve, mac, read_msi, read_hash):
     if system == WINDOWS:
         scope = (row.get("scope") or "").lower()
@@ -311,7 +340,12 @@ def checked_file(card, system, row, release, today, resolve, mac, read_msi, read
         except (OSError, ValueError) as error:
             return "non_misurato", f"MSI non letto ({type(error).__name__})", None
         windows[card["id"]] = {"sha256": verdict["sha256"], "per_user": per_user, "why": why}
-    entry, why = auto.entry_of(card["id"], system, verdict, mac, today, windows=windows)
+    app_id = card["id"]
+    if system == MAC and (mac.get(app_id) or {}).get("sha256") != digest:
+        receipt_path = MAC_RECEIPTS / f"{app_id}.json"
+        if receipt_path.is_file() and (reading := mac_from_receipt(auto.read_json(receipt_path), verdict)):
+            mac = {**mac, app_id: reading}
+    entry, why = auto.entry_of(app_id, system, verdict, mac, today, windows=windows)
     if not entry or not auto.offers(entry):
         state = "da_leggere_mac" if why == "pacchetto Mac non ancora letto" else "senza_canale"
         return state, why, verdict if state == "da_leggere_mac" else None
@@ -521,6 +555,7 @@ def main():
     parser.add_argument("--cache", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--mac", type=Path, default=auto.REPORT / "lettura-mac.json")
+    parser.add_argument("--bundles", type=Path, help="identità Mac dell'esempio auto_check bundles per lo stesso checkout")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
@@ -528,8 +563,9 @@ def main():
     allowlist = auto.ROOT / standard.FLATHUB_ALLOWLIST
     allowed = auto.read_json(allowlist)
     today = datetime.now(timezone.utc).date()
+    bundles = lambda: auto.read_json(args.bundles) if args.bundles else auto.rust("bundles")
     result, updates = measure(cards, verified, entries, auto.read_json(studio.ESITI), auto.read_json(args.mac),
-                              allowed, studio.Rete(args.cache, 1500), today, lambda: auto.rust("bundles"))
+                              allowed, studio.Rete(args.cache, 1500), today, bundles)
     auto.write(result, args.report)
     print(json.dumps(result["totali"], ensure_ascii=False, indent=2))
     for system, additions in result["aggiunte"].items():

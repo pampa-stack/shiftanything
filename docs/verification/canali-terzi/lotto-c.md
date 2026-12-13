@@ -1,14 +1,20 @@
-# Canali per le schede senza pacchetto
+# Canali per le schede senza Installa
 
-Misura del 12 dicembre 2026 su `origin/main` (`fc0c2d0a`) e sugli esiti del controllo automatico dello stesso giorno. Il denominatore include le schede che lo standard ferma perché manca un pacchetto per il sistema e il chip.
+Misura del 13 dicembre 2026 su `origin/main` (`fc0c2d0a`), dopo la decisione di Pampa sulla #574. Il denominatore include tutte le schede prive di Installa sul sistema, indipendentemente dalle stelle. Le schede con una ricetta Flathub già attiva escono dal denominatore Linux.
 
-| Sistema | Schede misurate | Nuove con Installa | Candidati solo con #537 | Senza un canale idoneo |
-|---|---:|---:|---:|---:|
-| Mac arm64 | 199 | 0 | 1 | 198 |
-| Linux x64 | 195 | 0 | 0 | 195 |
-| Windows x64 | 220 | 0 | 0 | 220 |
+| Sistema | Schede misurate | Nuove con Installa | In attesa di lettura Mac | Scope macchina | Senza canale idoneo |
+|---|---:|---:|---:|---:|---:|
+| Mac arm64 | 387 | 4 | 1 | 0 | 382 |
+| Linux x64 | 254 | 5 | 0 | 0 | 249 |
+| Windows x64 | 377 | 2 | 0 | 8 | 367 |
 
-Tutte le schede hanno un esito. Nessuna nuova voce passa la regola stretta, quindi il catalogo conserva i dati di partenza. Il candidato per la regola larga è [Langflow](https://formulae.brew.sh/api/cask/langflow.json). Il cask offre 1.13.1 e la release dell'autore è 1.14.0. L'hash della variante arm64 coincide con quello della [lettura Air del 10 dicembre](https://github.com/pampa-stack/shiftanything/commit/f7aeadc66fb5d4eb7ead0bac56be75f81f10b64a). Su Linux, l'AppStream conferma il repo di Jellyfin, che resta escluso per la decisione sui server della [#519](https://github.com/pampa-stack/shiftanything/pull/519).
+- **Mac arm64** — Bespoke Synth, Celestia, Goxel e Money Manager Ex.
+- **Linux x64** — Firmware, Jellyfin, Signal Desktop, Sioyek e TigerVNC.
+- **Windows x64** — Natron e Sioyek.
+
+Le otto schede Windows con un pacchetto a scope macchina restano fuori dal catalogo prodotto dal lotto C. Sono Bespoke Synth, Deskflow, LMMS, Navidrome, NetBird, Sunshine, Ultimaker Cura e Upscayl.
+
+Le [ricevute Air del giro precedente](../cicli-mac-026/parte-4/receipts) documentano lo stesso SHA-256, un singolo bundle arm64 alla radice e una firma Developer ID notarizzata per Bespoke Synth, Celestia e Goxel. Le ricevute escludono GPT4All e ksnip perché l'eseguibile principale è solo Intel. NetBird resta in attesa della lettura statica sul file esatto `netbird_0.85.1_darwin.pkg`. La lettura esistente di un altro file della stessa versione ha uno SHA-256 diverso.
 
 ## Ripetere la misura
 
@@ -17,6 +23,8 @@ mkdir -p /tmp/shift-canali
 python3 tools/canali_catalogo.py --cache /tmp/shift-canali --report /tmp/shift-canali/esiti.json
 ```
 
-Il JSON elenca ogni scheda e le fonti valutate. Le risposte mancanti e i pacchetti Mac in attesa di lettura statica hanno esiti propri. `--apply` scrive le sole nuove voci che passano e offrono il tasto. `--mac` prende le letture statiche già disponibili per hash.
+Il rapporto JSON elenca le schede, le fonti valutate e l'elenco `lettura_mac` per `tools/lettura_statica_mac.py`. `--mac` prende le letture statiche per hash. `--apply` scrive le sole voci che offrono Installa. `--bundles` può usare le identità prodotte da `cargo run -p artcraft-launcher-core --example auto_check -- bundles` nello stesso checkout. Il comando va rilanciato dopo un aggiornamento del controllo automatico per rinnovare i canali.
 
-Homebrew usa i cask attivi e le loro varianti. Winget cerca gli alias della scheda nell'indice e verifica il manifest dell'ultima versione indicizzata. Un pacchetto winget pubblicato con un nome del tutto diverso resta fuori dalla ricerca; per i file sul sito dell'autore serve anche il collegamento al repo nel manifest locale en-US. Su Linux, lo scanner incrocia l'intero AppStream x86_64 con il repo della scheda e richiede la conferma dell'API Flathub prima di usare il ref stabile OSTree. I test usano manifest e AppStream sintetici originali, inclusi nel file di test con la licenza del progetto.
+Il catalogo salva l'URL canonico dell'asset della release GitHub del repository della scheda se il cask o il manifest della comunità ha lo stesso SHA-256. Quando GitHub non pubblica il digest, lo scanner misura direttamente i byte dell'asset indicato. Winget cerca nome, moniker e nomi registrati nell'indice. Una voce senza alias riconoscibili può sfuggire alla ricerca. L'ambito utente dev'essere dichiarato per i setup Windows. Gli archivi portabili si estraggono nello spazio utente. Per Flathub lo scanner verifica il progetto nell'AppStream, confronta la versione stabile e lega l'ID al commit x86_64 del remote ufficiale. Il launcher verifica quel commit prima di installare o aggiornare.
+
+I test nuovi usano manifest e AppStream sintetici originali, inclusi nel file di test con la licenza del progetto.

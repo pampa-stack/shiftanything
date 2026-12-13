@@ -72,6 +72,20 @@ Installers:
         self.assertEqual(entry["scope"], "user")
         self.assertEqual(entry["arch"], "x64")
 
+    def test_lettura_mac_su_stesso_hash_rifiuta_intel_e_riusa_una_notarizzazione(self):
+        row = {"url": "https://github.com/upstream/Cerulean/releases/download/v1.2.0/Cerulean.dmg",
+               "sha256": "a" * 64, "bytes": 50, "suffix": ".dmg"}
+        attempt = {"url": row["url"], "sha256": row["sha256"], "bytes": row["bytes"], "checks": {
+            "archs": "x86_64 arm64", "bundles": ["Cerulean.app"], "codesign": "PASS",
+            "gatekeeper": ["source=Notarized Developer ID"], "signature_identity": ["TeamIdentifier=TEAMABCDE1"],
+            "identity": {"CFBundleIdentifier": "org.upstream.Cerulean", "CFBundleShortVersionString": "1.2.0"},
+        }}
+        receipt = {"attempts": [attempt]}
+        self.assertEqual(tool.mac_from_receipt(receipt, row)["rule"], "nessuna")
+        self.assertIsNone(tool.mac_from_receipt(receipt, dict(row, sha256="b" * 64)))
+        attempt["checks"]["archs"] = "x86_64"
+        self.assertEqual(tool.mac_from_receipt(receipt, row)["rule"], "fuori")
+
     def test_appstream_abbina_repo_esatto_anche_per_un_pacchetto_community(self):
         xml = b"""<components>
         <component type="desktop-application"><id>org.upstream.OtherName</id>

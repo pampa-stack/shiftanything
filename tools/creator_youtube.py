@@ -57,6 +57,7 @@ import os
 import re
 import sys
 import tempfile
+import time
 import unicodedata
 import urllib.error
 import urllib.parse
@@ -193,6 +194,14 @@ ANCORE_AI = [
     "生成ai", "机器学习", "機械学習", "大模型", "智能体", "大语言模型", "langchain", "llamaindex", "crewai",
     "huggingface", "hugging face", "neural network", "neural networks", "large language model", "vibe coding",
 ]
+ANCORE_TECH = [
+    "open source", "linux", "software development", "software engineering", "software engineer",
+    "computer science", "programming", "coding", "cybersecurity", "devops", "web development",
+    "game development", "data engineering", "data science", "tech reviews", "tech news",
+    "programación", "desarrollo web", "ciberseguridad", "programação", "desenvolvimento web",
+    "programmazione", "sviluppo web", "informatica", "programmation", "développement web",
+    "cybersécurité", "programmierung", "softwareentwicklung", "webentwicklung",
+]
 
 # La sezione raccoglie persone e piccoli studi che insegnano o raccontano AI (creator.rs): un
 # canale dove l'azienda è il soggetto resta fuori, con il motivo scritto nel report. Le formule
@@ -203,6 +212,7 @@ AZIENDE_PAROLE = [
     "the official channel of", "welcome to the official", "global leader", "world's leading",
     "world leader in", " kgaa", "se & co", "manufacturer", "supplier of", "our products",
     "our solutions", "our company", "is a company", "is a corporation", "we are a company",
+    "online training provider", "professional training platform", "edtech company",
 ]
 
 # Convenzione del livello (nostra, scritta, ripetibile): le parole del canale decidono.
@@ -329,6 +339,10 @@ FONTI_AWESOME = (
     "wpacademy/educational-youtube-channels",
     "best-of-ai/best-ai-youtube-channels",
     "dgwyer/ml-resources",
+    "victor-explore/AI-Content-Creators",
+    "wesleyheron/youtube-br-desenvolvimento",
+    "linsa-io/youtube",
+    "PrejudiceNeutrino/YouTube_Channels",
 )
 REPO_GITHUB = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+")
 LINK_PROFILO = re.compile(
@@ -469,20 +483,26 @@ def riduci(metodo: str, corpo: dict) -> dict:
 def _leggi_url(url: str) -> bytes:
     """La rete vera: urllib, con la chiave mai nell'eventuale messaggio d'errore."""
     richiesta = urllib.request.Request(url, headers={"User-Agent": "ShiftAnything-creator/1.0"})
-    try:
-        with urllib.request.urlopen(richiesta, timeout=30) as risposta:
-            corpo = risposta.read(LIMITE_RISPOSTA + 1)
-            if len(corpo) > LIMITE_RISPOSTA:
-                raise ErroreApi("risposta troppo grande")
-            return corpo
-    except urllib.error.HTTPError as errore:
-        completo = errore.read(LIMITE_RISPOSTA).decode("utf-8", "replace")
-        quota = e_quota(errore.code, completo)
-        classe = QuotaFinita if quota else ErroreApi
-        motivo = "quota finita" if quota else "risposta HTTP non riuscita"
-        raise classe(f"{errore.code} {motivo}") from None
-    except (urllib.error.URLError, TimeoutError, OSError) as errore:
-        raise ErroreApi(f"rete: {type(errore).__name__}") from None
+    for tentativo in range(3):
+        try:
+            with urllib.request.urlopen(richiesta, timeout=30) as risposta:
+                corpo = risposta.read(LIMITE_RISPOSTA + 1)
+                if len(corpo) > LIMITE_RISPOSTA:
+                    raise ErroreApi("risposta troppo grande")
+                return corpo
+        except urllib.error.HTTPError as errore:
+            completo = errore.read(LIMITE_RISPOSTA).decode("utf-8", "replace")
+            quota = e_quota(errore.code, completo)
+            if quota:
+                raise QuotaFinita(f"{errore.code} quota finita") from None
+            problema = f"{errore.code} risposta HTTP non riuscita"
+            if errore.code not in {500, 502, 503, 504}:
+                raise ErroreApi(problema) from None
+        except (urllib.error.URLError, TimeoutError, OSError) as errore:
+            problema = f"rete: {type(errore).__name__}"
+        if tentativo < 2:
+            time.sleep(2 ** tentativo)
+    raise ErroreApi(problema)
 
 
 class Api:
@@ -620,9 +640,7 @@ def argomenti_del(canale: dict) -> tuple[list[str], bool]:
     snippet = canale.get("snippet", {})
     testo = f"{snippet.get('title', '')} {snippet.get('description', '')}"
     if not ha_tema_ai(testo):
-        tech = ("open source", "linux", "software development", "programming", "coding",
-                "cybersecurity", "devops", "web development", "programación", "programmazione")
-        return (["strumenti-notizie"] if match_parole(testo, tech) else []), False
+        return (["strumenti-notizie"] if parole_intere(testo, ANCORE_TECH) else []), False
     trovati = [argomento for argomento in ARGOMENTI_PAROLE if match_parole(testo, ARGOMENTI_PAROLE[argomento])]
     if trovati:
         return trovati, False

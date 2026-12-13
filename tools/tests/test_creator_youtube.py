@@ -736,6 +736,23 @@ class TestRevisione494Quinta(unittest.TestCase):
 
 
 class TestFonti587(unittest.TestCase):
+    def test_una_lettura_riprende_dopo_timeout(self):
+        from unittest import mock
+
+        risposta = mock.MagicMock()
+        risposta.__enter__.return_value.read.return_value = b"risposta"
+        with mock.patch.object(cy.urllib.request, "urlopen", side_effect=[TimeoutError, risposta]) as rete:
+            with mock.patch.object(cy.time, "sleep"):
+                self.assertEqual(cy._leggi_url("https://example.test/readme"), b"risposta")
+        self.assertEqual(rete.call_count, 2)
+
+    def test_temi_tech_anche_nella_lingua_del_canale(self):
+        for descrizione in ("Cursos de desenvolvimento web", "Tutoriels de cybersécurité"):
+            canale = {"snippet": {"description": descrizione}}
+            self.assertEqual(cy.argomenti_del(canale)[0], ["strumenti-notizie"])
+        generico = {"snippet": {"description": "Decoding family relationships"}}
+        self.assertEqual(cy.argomenti_del(generico)[0], [])
+
     def test_scoperta_unisce_le_fonti_senza_visitare_i_link(self):
         from unittest import mock
 

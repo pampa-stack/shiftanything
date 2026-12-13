@@ -5842,6 +5842,32 @@ mod tests {
         fn save(&self) {}
     }
 
+    #[test]
+    fn a_stable_package_without_a_checksum_falls_back_to_the_verified_release() {
+        let app = CraftApp::by_id("photocraft").unwrap();
+        let platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let dir = tempfile::tempdir().unwrap();
+        let backend = backend_for(app, dir.path(), platform, None);
+        let published = |tag: &str, hash: Option<String>| {
+            let version = version::parse(tag).unwrap();
+            let name = format!("photocraft-{version}-macos-universal.dmg");
+            let url = format!("{}{tag}/{name}", artcraft_launcher_core::release::download_prefix(app.repo));
+            Release { tag: tag.into(), version: Some(version), assets: vec![Asset { name, url, size: 10, sha256: hash }], ..Release::default() }
+        };
+        let mut latest = published("v0.24.6", None);
+        let intermediate = published("v0.24.5", Some("a".repeat(64)));
+        let verified = artcraft_launcher_core::release::release_from_sums(app.repo, "v0.23.1", &[]);
+        let source = TwoReleases(vec![latest.clone(), intermediate, verified]);
+        resolve_release_checksums(app, &mut latest, platform, &Http::new().unwrap());
+        let LatestRelease::Found(offered) =
+            with_package_here(app, LatestRelease::Found(latest), Some(platform), None, &source, &backend.shared, false, true)
+        else {
+            panic!("expected a verified fallback");
+        };
+        assert_eq!(offered.tag, "v0.23.1");
+        assert_eq!(offered.update_without_checksum.as_deref(), Some("0.24.6"));
+    }
+
     /// #204: an installed copy of the 15 keeps the latest release when it still has a package
     /// for it here, instead of falling back to the stand-in (#105) of an older release.
     #[test]

@@ -76,6 +76,19 @@ def failing_pkgutil(args, timeout=300):
     return 1, "", "pkgutil: unknown error"
 
 
+def pkgutil_with_oversized_package_info(fixture, relative):
+    """Simula l'espansione di PackageInfo oltre soglia con un file sparso."""
+    expand = fake_pkgutil(fixture)
+
+    def fake(args, timeout=300):
+        result = expand(args, timeout)
+        with (Path(args[-1]) / relative).open("r+b") as stream:
+            stream.truncate(1_000_001)
+        return result
+
+    return fake
+
+
 class PkgExpansion(unittest.TestCase):
     def expand(self, fixture, run=None):
         folder = Path(tempfile.mkdtemp())
@@ -192,31 +205,25 @@ class PkgExpansion(unittest.TestCase):
     def test_packageinfo_enorme_rifiutato_senza_leggerlo(self):
         with tempfile.TemporaryDirectory() as raw:
             expanded = Path(raw)
-            load = component(expanded, payload=("Foo.app/x",))
-            with (load / "PackageInfo").open("wb") as stream:
-                stream.write(b"<?xml version=\"1.0\"?><pkg-info install-location=\"/Applications\">")
-                stream.write(b"x" * 1_000_001)
-            reason, _ = self.expand(expanded)
+            info = component(expanded, payload=("Foo.app/x",)) / "PackageInfo"
+            reason, _ = self.expand(expanded, run=pkgutil_with_oversized_package_info(expanded, info.relative_to(expanded)))
         self.assertIn("troppo grande", reason)
 
     def test_packageinfo_enorme_mai_letto(self):
         with tempfile.TemporaryDirectory() as raw:
             expanded = Path(raw)
-            load = component(expanded, payload=("Foo.app/x",))
-            with (load / "PackageInfo").open("wb") as stream:
-                stream.write(b"<?xml version=\"1.0\"?><pkg-info install-location=\"/Applications\">")
-                stream.write(b"x" * 1_000_001)
+            info = component(expanded, payload=("Foo.app/x",)) / "PackageInfo"
+            run = pkgutil_with_oversized_package_info(expanded, info.relative_to(expanded))
             real_read_bytes = Path.read_bytes
 
             def spy(self):
-                data = real_read_bytes(self)
-                if (self.name == "PackageInfo" and len(data) > lettura.PACKAGE_INFO_MAX_BYTES
+                if (self.name == "PackageInfo" and self.stat().st_size > lettura.PACKAGE_INFO_MAX_BYTES
                         and expanded not in self.parents):
                     raise AssertionError("PackageInfo oltre 1 MB letto dal codice")
-                return data
+                return real_read_bytes(self)
 
             with mock.patch.object(Path, "read_bytes", autospec=True, side_effect=spy):
-                reason, _ = self.expand(expanded)
+                reason, _ = self.expand(expanded, run=run)
         self.assertIn("troppo grande", reason)
 
     def test_packageinfo_non_pkginfo_rifiutato(self):

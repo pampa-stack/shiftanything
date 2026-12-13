@@ -183,7 +183,10 @@ class ClassificaTests(unittest.TestCase):
     def test_a_declared_huge_width_does_not_make_the_check_allocate_gigabytes(self):
         larghezza = 1 << 21
         testa = chunk(b"IHDR", struct.pack(">IIBBBBB", larghezza, 64, 8, 2, 0, 0, 0))
-        bomba = b"\x89PNG\r\n\x1a\n" + testa + chunk(b"IDAT", zlib.compress(b"\0" * (64 * (1 + larghezza * 3)), 9)) + chunk(b"IEND", b"")
+        compressore = zlib.compressobj(9)
+        riga = b"\0" * (1 + larghezza * 3)
+        idat = b"".join(compressore.compress(riga) for _ in range(64)) + compressore.flush()
+        bomba = b"\x89PNG\r\n\x1a\n" + testa + chunk(b"IDAT", idat) + chunk(b"IEND", b"")
         inizio = time.monotonic()
         cc.classifica("docs/x/a.png", bomba)
         self.assertLess(time.monotonic() - inizio, 10)
@@ -397,8 +400,9 @@ class TreeAndPushTests(unittest.TestCase):
         self.git(self.radice, "clone", "-q", str(remoto), str(copia))
         self.git(copia, "checkout", "-q", "-b", "main")
         (copia / "tools" / "hooks").mkdir(parents=True)
-        for nome in ("controllo_catture.py", "catture-eccezioni.json", "installa-hook-catture.sh", "hooks/pre-push"):
+        for nome in ("controllo_catture.py", "installa-hook-catture.sh", "hooks/pre-push"):
             shutil.copy(ROOT / "tools" / nome, copia / "tools" / nome)
+        self.scrivi(copia, "tools/catture-eccezioni.json", b'{"gruppi": []}')
         self.scrivi(copia, "README.md", b"prova\n")
         self.git(copia, "add", "-A")
         self.git(copia, "commit", "-q", "-m", "inizio")
@@ -541,6 +545,7 @@ class TreeAndPushTests(unittest.TestCase):
     def test_the_installer_does_not_overwrite_someone_elses_hook(self):
         copia = self.repo_con_remoto()
         altrui = copia / ".git" / "hooks" / "pre-push"
+        altrui.parent.mkdir(exist_ok=True)
         altrui.write_text("#!/bin/sh\necho di altri\n", encoding="utf-8")
         risultato = self.installa(copia)
         self.assertEqual(risultato.returncode, 1)

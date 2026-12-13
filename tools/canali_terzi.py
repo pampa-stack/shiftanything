@@ -17,10 +17,11 @@ altro lavoro) e Flathub non ha hash di file, quindi non si costruisce. Le voci
 "per nome" (senza indirizzo ne' hash) non si contano.
 """
 
+import hashlib
 import json
 import re
 from urllib.error import HTTPError
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 import standard_installabile as standard
@@ -156,8 +157,8 @@ def _hop_ok(url, card, initial_host):
     return initial_host == "github.com" and host.lower() in GITHUB_CDN
 
 
-def resolve_chain(url, card, limit=6, opener=None):
-    """La catena dei redirect senza scaricare, salto per salto.
+def resolve_chain(url, card, limit=6, opener=None, *, expected=None):
+    """La catena dei redirect, salto per salto. Con expected=(sha256, size) verifica il corpo in streaming.
 
     Ritorna `(finale, byte_totali_o_None, errore_o_None)`. Ogni salto deve
     restare https e dentro l'autore (stessa regola dell'indirizzo iniziale);
@@ -176,12 +177,18 @@ def resolve_chain(url, card, limit=6, opener=None):
         if not _hop_ok(current, card, initial_host):
             return current, None, "un salto esce dal repository o dal dominio esatto dell'autore"
         try:
-            req = Request(current, headers={"User-Agent": "ArtCraft-Launcher", "Range": "bytes=0-0"})
+            request_headers = {"User-Agent": "ArtCraft-Launcher", "Accept-Encoding": "identity"}
+            if expected is None:
+                request_headers["Range"] = "bytes=0-0"
+            req = Request(current, headers=request_headers)
             with opener.open(req, timeout=30) as response:
                 status = response.status
                 headers = response.headers
+                if expected is not None and status == 200:
+                    return verify_body(current, response, *expected)
         except HTTPError as error:
             status, headers = error.code, error.headers or {}
+            error.close()
             if status not in (301, 302, 303, 307, 308):
                 return current, None, f"il file non si raggiunge (HTTP {status})"
         except Exception as error:
@@ -193,10 +200,9 @@ def resolve_chain(url, card, limit=6, opener=None):
                 location = None
             if not location:
                 return current, None, "redirect senza destinazione"
-            from urllib.parse import urljoin
             current = urljoin(current, location)
             continue
-        if status in (200, 206):
+        if expected is None and status in (200, 206):
             total = None
             try:
                 if status == 206:
@@ -211,6 +217,21 @@ def resolve_chain(url, card, limit=6, opener=None):
             return current, total, None
         return current, None, f"il file non si scarica (HTTP {status})"
     return current, None, "troppi redirect"
+
+
+def verify_body(url, response, sha256, size):
+    digest = hashlib.sha256()
+    total = 0
+    while block := response.read(1 << 20):
+        total += len(block)
+        if total > size:
+            return url, None, "il file supera la dimensione della release"
+        digest.update(block)
+    if total != size:
+        return url, None, "la dimensione del file non coincide con quella della release"
+    if digest.hexdigest() != sha256:
+        return url, None, "lo SHA-256 scaricato non coincide con quello del cask"
+    return url, total, None
 
 
 def file_record(source, url, sha256, size=0, kind=None, version=None, arch=None, scope=None):
@@ -449,8 +470,14 @@ def evaluate(card, stars, release, system, today, third, former=(), *, store_pol
     if store_policy:
         if not str(card.get("license") or "").strip():
             return no("licenza della scheda mancante")
-        if not any(asset.get("browser_download_url") == third["url"] for asset in (release or {}).get("assets", [])):
+        assets = (release or {}).get("assets") or []
+        if not any(asset.get("browser_download_url") == third["url"] for asset in assets):
             return no("il file non è pubblicato nella release corrente del repository")
+        if system == "macos/arm64":
+            repo = standard.GITHUB_REPO.fullmatch(card.get("repo") or "")
+            if not repo or not standard.official_url(
+                    {"browser_download_url": third["url"]}, repo[1], (release or {}).get("tag_name")):
+                return no("il file non è pubblicato nella release corrente del repository")
     if system == "windows/x64" and (not store_policy or scope != "machine"):
         if why := winget_scope_refusal(card.get("id"), scope):
             return no(why)
@@ -462,7 +489,7 @@ def evaluate(card, stars, release, system, today, third, former=(), *, store_pol
         return no("il manifest non dice la versione del file")
     if PRE_RELEASE.search(str(third["version"])):
         return no("il file del canale terzo è una versione di prova, non quella stabile della release")
-    tag = release.get("tag_name")
+    tag = (release or {}).get("tag_name")
     if tag is None:
         return no("nessuna release")
     # Il launcher legge la versione solo da un tag in chiaro (`version::parse`): un tag che non si

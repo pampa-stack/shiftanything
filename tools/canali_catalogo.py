@@ -5,6 +5,9 @@ python3 tools/canali_catalogo.py --cache DIR --report DIR/esiti.json [--apply]
 Il rapporto contiene i candidati, le esclusioni e l'elenco per lettura_statica_mac.py.
 L'opzione --mac aggiunge letture statiche (legate allo SHA-256). La misura parte
 dagli esiti del controllo automatico e salva solo le nuove voci strette con --apply.
+--homebrew-only interroga soltanto Homebrew e GitHub. --candidates aggiunge la
+misura dei repository del JSONL dell'importatore che non hanno ancora una
+scheda. --release-snapshot riusa la cache a lotti con le licenze dei repository.
 """
 
 import argparse
@@ -14,6 +17,7 @@ import json
 import re
 import zipfile
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from time import time
@@ -23,6 +27,7 @@ from xml.etree import ElementTree
 import aggiorna_release as releases
 import canali_terzi as third
 import controllo_automatico as auto
+from importatore_fonti import licenza, repo_github
 import standard_installabile as standard
 import studio_installa_su_tutte as studio
 
@@ -107,22 +112,26 @@ def winget_matches(cards, index, reader):
 
 
 def cask_matches(cards, casks):
-    indexed = [(cask, third.homebrew_files(cask)) for cask in casks
-               if not cask.get("disabled") and not cask.get("deprecated")]
+    indexed = defaultdict(list)
+    for cask in casks:
+        if cask.get("disabled") or cask.get("deprecated"):
+            continue
+        seen_files = set()
+        for row in third.homebrew_files(cask):
+            url = row["url"]
+            repo = studio.repo_di({"repo": url})
+            if not repo or studio.solo_intel(url) or not third.clean_sha(row["sha256"]):
+                continue
+            key = url, row["sha256"], str(row["version"])
+            if key in seen_files:
+                continue
+            seen_files.add(key)
+            source = f"https://formulae.brew.sh/api/cask/{quote(cask['token'], safe='')}.json"
+            indexed[repo].append((source, third.file_record("homebrew", url, row["sha256"], version=row["version"])))
     for card in cards:
-        for cask, files in indexed:
-            seen_files = set()
-            for row in files:
-                url = row["url"]
-                if not same_repo(url, card) or not third.url_inside_author(url, card) \
-                        or studio.solo_intel(url) or not third.clean_sha(row["sha256"]):
-                    continue
-                key = url, row["sha256"], str(row["version"])
-                if key in seen_files:
-                    continue
-                seen_files.add(key)
-                source = f"https://formulae.brew.sh/api/cask/{quote(cask['token'], safe='')}.json"
-                yield card, source, third.file_record("homebrew", url, row["sha256"], version=row["version"])
+        for source, row in indexed[studio.repo_di(card)]:
+            if same_repo(row["url"], card) and third.url_inside_author(row["url"], card):
+                yield card, source, row
 
 
 def flathub_index(stream):
@@ -261,7 +270,7 @@ def snap_match(card, name, release, today, reader):
     return "senza_canale", "nessuna revisione stabile amd64 con versione e hash richiesti"
 
 
-def checked_file(card, system, row, release, today, resolve, mac):
+def checked_file(card, system, row, release, today, resolve, mac, verify=third.resolve_chain):
     if not release:
         return "senza_canale", "nessuna release", None
     known_failure = WINDOWS_REFUSALS.get((card["id"], third._numeric_core(row.get("version")))) if system == WINDOWS else None
@@ -273,13 +282,22 @@ def checked_file(card, system, row, release, today, resolve, mac):
         if preliminary.get("scope") == "machine":
             return "solo_537", "scope macchina", None
         return "senza_canale", preliminary["why"], None
-    _, size, error = resolve(row["url"], card)
+    if system == MAC:
+        asset = next(asset for asset in release["assets"] if asset.get("browser_download_url") == row["url"])
+        expected_size = asset.get("size")
+        if type(expected_size) is not int or not 0 < expected_size <= 2_200_000_000:
+            return "non_misurato", "dimensione della release mancante o oltre il limite della lettura Mac", None
+        _, size, error = verify(row["url"], card, expected=(preliminary["sha256"], expected_size))
+        if not error and size != expected_size:
+            error = "la dimensione del file non coincide con quella della release"
+    else:
+        _, size, error = resolve(row["url"], card)
     if error or not size:
         return "non_misurato", error or "dimensione del file non ottenuta", None
     verdict = dict(preliminary, bytes=size)
     entry_row = {k: v for k, v in verdict.items() if k not in {"scope", "file_version"}}
     entry, why = auto.entry_of(card["id"], system, entry_row, mac, today)
-    if not entry or not auto.offers(entry):
+    if not entry or (system == MAC and "rule" in entry) or not auto.offers(entry):
         state = "da_leggere_mac" if why == "pacchetto Mac non ancora letto" else "senza_canale"
         return state, why, verdict if state == "da_leggere_mac" else None
     return "sbloccata", "", entry
@@ -303,45 +321,62 @@ def already_offered(card, system, verified, entries, consent, today):
         or bool(entry and auto.is_fresh(entry, today) and auto.offers(entry))
 
 
-def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, compiled_bundles, snaps=None):
+def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, compiled_bundles, snaps=None,
+            *, homebrew_only=False, casks=None, release_snapshot=None, candidate_run=False):
+    systems = (MAC,) if homebrew_only else standard.SYSTEMS
     consent = auto.consent_ids()
     card_ids = {card["id"] for card in cards}
-    report = {system: {} for system in standard.SYSTEMS}
-    candidates = {system: [] for system in standard.SYSTEMS}
+    report = {system: {} for system in systems}
+    candidates = {system: [] for system in systems}
     release_cache = standard.Cache(network.cache / "release", releases.github)
     found = {}
 
     def release_for(card):
         app_id = card["id"]
         if app_id not in found:
-            rows, errors = auto.read_releases([card], release_cache)
-            found[app_id] = (rows.get(app_id) or {}, errors.get(app_id))
+            repo = auto.repository(card).lower()
+            if release_snapshot:
+                owner, name = repo.split("/")
+                path = release_snapshot / f"repo-{owner}" / f"{name}.json"
+                if path.is_file():
+                    found[app_id] = (auto.read_json(path)["release"] or {}, None)
+                else:
+                    found[app_id] = ({}, "release assente dalla cache")
+            else:
+                rows, errors = auto.read_releases([card], release_cache)
+                found[app_id] = (rows.get(app_id) or {}, errors.get(app_id))
         return found[app_id]
 
-    for system in standard.SYSTEMS:
+    for system in systems:
         os_name, arch = system.split("/")
         system_entries = entries.get(os_name, {}).get(arch, {})
         for card in cards:
             app_id = card["id"]
-            if not auto.repository(card) or already_offered(card, system, verified, system_entries, consent, today):
+            if (system == MAC and card.get("delivery") == "repo") or not auto.repository(card):
+                continue
+            if already_offered(card, system, verified, system_entries, consent, today):
                 continue
             candidates[system].append(card)
             report[system][app_id] = []
 
     reader = lambda url: read_cached(network, url)
     resolve = lambda url, card: resolve_cached(network, url, card)
-    casks = json.loads(studio.scarica(studio.URL_CASK, network.cache / "cask.json"))
-    msix = network.cache / "winget-source.msix"
-    studio.scarica(studio.URL_WINGET, msix)
-    with zipfile.ZipFile(msix) as archive:
-        archive.extract("Public/index.db", network.cache)
-    index = studio.indice_winget(network.cache / "Public/index.db")
-    flat_archive = network.cache / "flathub-appstream.xml.gz"
-    studio.scarica(APPSTREAM, flat_archive)
-    with gzip.open(flat_archive) as stream:
-        flatpak_ids = flathub_index(stream)
+    if casks is None:
+        casks = json.loads(studio.scarica(studio.URL_CASK, network.cache / "cask.json"))
+    matches_by_system = [(MAC, cask_matches(candidates[MAC], casks))]
+    if not homebrew_only:
+        msix = network.cache / "winget-source.msix"
+        studio.scarica(studio.URL_WINGET, msix)
+        with zipfile.ZipFile(msix) as archive:
+            archive.extract("Public/index.db", network.cache)
+        index = studio.indice_winget(network.cache / "Public/index.db")
+        flat_archive = network.cache / "flathub-appstream.xml.gz"
+        studio.scarica(APPSTREAM, flat_archive)
+        with gzip.open(flat_archive) as stream:
+            flatpak_ids = flathub_index(stream)
+        matches_by_system.append((WINDOWS, winget_matches(candidates[WINDOWS], index, reader)))
 
-    additions = {system: {} for system in standard.SYSTEMS}
+    additions = {system: {} for system in systems}
     flatpak_updates = {}
     mac_list = {}
 
@@ -352,26 +387,36 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
                        for app_id, entry in entries.get("macos", {}).get("arm64", {}).items()
                        if (entry.get("mac") or {}).get("bundle_id")}
     compiled = None
-    for system, matches in ((MAC, cask_matches(candidates[MAC], casks)),
-                            (WINDOWS, winget_matches(candidates[WINDOWS], index, reader))):
-        for card, source, row in matches:
+    for system, matches in matches_by_system:
+        def jobs():
+            for card, source, row in matches:
+                if row is None:
+                    record(system, card, source, "non_misurato", "manifest winget non letto")
+                    continue
+                release, error = release_for(card)
+                if error:
+                    record(system, card, source, "non_misurato", error)
+                    continue
+                if candidate_run and not card.get("license"):
+                    card = dict(card, license=licenza(release.get("license")))
+                if standard.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today)["passes"]:
+                    record(system, card, source, "pacchetto_autore", "la release corrente offre un pacchetto diretto")
+                    continue
+                yield card, source, row, release
+
+        def check(job):
+            card, source, row, release = job
+            return card, source, *checked_file(card, system, row, release, today, resolve, mac)
+
+        if system == MAC:
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                checked = list(pool.map(check, jobs()))
+        else:
+            checked = map(check, jobs())
+        for card, source, state, reason, entry in checked:
             app_id = card["id"]
             if app_id in additions[system]:
                 continue
-            if row is None:
-                record(system, card, source, "non_misurato", "manifest winget non letto")
-                continue
-            if third.PRE_RELEASE.search(str(row["version"])):
-                record(system, card, source, "senza_canale", "il manifest offre una versione di prova")
-                continue
-            release, error = release_for(card)
-            if error:
-                record(system, card, source, "non_misurato", "release GitHub non letta")
-                continue
-            if standard.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today)["passes"]:
-                record(system, card, source, "pacchetto_autore", "la release corrente offre un pacchetto diretto")
-                continue
-            state, reason, entry = checked_file(card, system, row, release, today, resolve, mac)
             if state == "sbloccata":
                 bundle_id = (entry.get("mac") or {}).get("bundle_id")
                 if bundle_id and compiled is None:
@@ -389,6 +434,9 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
                     if app_id not in mac_list or (state == "da_leggere_mac" and mac_list[app_id][0] != state):
                         mac_list[app_id] = (state, {"id": app_id, **{key: entry[key] for key in ("url", "asset", "sha256", "bytes")}})
             record(system, card, source, state, reason)
+
+    if homebrew_only:
+        return report_of(report, additions, mac_list, esiti, today), flatpak_updates
 
     allowed = allowed_data["verificati"]
     excluded = {entry["flathub"] for entry in allowed_data.get("escluse", [])}
@@ -434,6 +482,10 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
                                        lambda url, headers: read_cached(network, url, headers=headers))
             record(LINUX, card, source, state, reason)
 
+    return report_of(report, additions, mac_list, esiti, today), flatpak_updates
+
+
+def report_of(report, additions, mac_list, esiti, today):
     counts = {}
     # Una riga per scheda: quando un match riesce, altri candidati carenti non la fanno contare due volte.
     priority = ("sbloccata", "solo_537", "da_leggere_mac", "pacchetto_autore", "non_misurato", "senza_canale")
@@ -446,7 +498,36 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
             rows[app_id] = {"esito": state, "candidati": evidence}
     result = {"data": today.isoformat(), "esiti_base": esiti["date"], "totali": counts, "schede": report,
               "lettura_mac": [row for _, row in mac_list.values()], "aggiunte": additions}
-    return result, flatpak_updates
+    return result
+
+
+def candidate_id(repo):
+    name = "/".join(repo)
+    slug = re.sub(r"[^a-z0-9-]", "-", repo[1])[:40].strip("-")
+    return f"cask-{slug}-{hashlib.sha256(name.encode()).hexdigest()[:16]}"
+
+
+def homebrew_candidates(paths, cards):
+    current = {studio.repo_di(card) for card in cards}
+    by_repo = {}
+    for path in paths:
+        with path.open(encoding="utf-8") as stream:
+            for line in stream:
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                repo = repo_github(row.get("repo"))
+                key = studio.repo_di({"repo": repo or ""})
+                if not key or key in current:
+                    continue
+                badge = licenza(row.get("licenza"))
+                card = by_repo.setdefault(key, {
+                    "id": candidate_id(key), "repo": repo, "name": row["nome"],
+                    "license": badge, "website": row.get("homepage"), "stars": {"count": row.get("stelle")},
+                })
+                if not card["license"] and badge:
+                    card["license"] = badge
+    return list(by_repo.values())
 
 
 def main():
@@ -457,14 +538,35 @@ def main():
     parser.add_argument("--snap", type=Path, default=auto.ROOT / "data/importatore/candidati/snap.jsonl",
                         help="candidati Snap nel formato comune dell'importatore")
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--homebrew-only", action="store_true")
+    parser.add_argument("--casks", type=Path, help="snapshot dell’indice cask")
+    parser.add_argument("--candidates", type=Path, nargs="+", help="JSONL dell’importatore per la misura dei candidati")
+    parser.add_argument("--release-snapshot", type=Path, help="cache release del controllo a lotti (#583)")
     args = parser.parse_args()
+    if (args.candidates or args.release_snapshot) and not args.homebrew_only:
+        parser.error("--candidates e --release-snapshot richiedono --homebrew-only")
     args.cache.mkdir(parents=True, exist_ok=True)
     cards, verified, entries = map(auto.read_json, (auto.CARDS, auto.VERIFIED, auto.AUTO))
     allowlist = auto.ROOT / standard.FLATHUB_ALLOWLIST
     allowed = auto.read_json(allowlist)
     today = datetime.now(timezone.utc).date()
-    result, updates = measure(cards, verified, entries, auto.read_json(studio.ESITI), auto.read_json(args.mac),
-                              allowed, studio.Rete(args.cache, 1500), today, lambda: auto.rust("bundles"), snap_candidates(args.snap))
+    network = studio.Rete(args.cache, 1500)
+    casks = auto.read_json(args.casks) if args.casks else None
+    if args.candidates and casks is None:
+        casks = json.loads(studio.scarica(studio.URL_CASK, args.cache / "cask.json"))
+    mac = auto.read_json(args.mac)
+    esiti = auto.read_json(studio.ESITI)
+    result, updates = measure(cards, verified, entries, esiti, mac, allowed, network, today,
+                              lambda: auto.rust("bundles"), None if args.homebrew_only else snap_candidates(args.snap),
+                              homebrew_only=args.homebrew_only, casks=casks, release_snapshot=args.release_snapshot)
+    if args.candidates:
+        extra = homebrew_candidates(args.candidates, cards)
+        claimed = dict(entries.get("macos", {}).get("arm64", {}), **result["aggiunte"][MAC])
+        candidate_result, _ = measure(extra, {}, {"macos": {"arm64": claimed}}, esiti, mac, allowed, network, today,
+                                      lambda: auto.rust("bundles"), homebrew_only=True, casks=casks,
+                                      release_snapshot=args.release_snapshot, candidate_run=True)
+        result["candidati"] = candidate_result
+        print(json.dumps(candidate_result["totali"], ensure_ascii=False, indent=2))
     auto.write(result, args.report)
     print(json.dumps(result["totali"], ensure_ascii=False, indent=2))
     for system, additions in result["aggiunte"].items():

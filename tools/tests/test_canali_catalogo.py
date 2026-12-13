@@ -65,10 +65,37 @@ Installers:
                 name = f"Cerulean-{version}-macos-{arch}.dmg"
                 url = f'{self.card["repo"]}/releases/download/v{version}/{name}'
                 [file] = third.homebrew_files({"url": url, "version": version, "sha256": manifest_hash})
-                release = dict(self.release, assets=[{"name": name, "browser_download_url": url, "digest": "sha256:" + "a" * 64}])
+                release = dict(self.release, assets=[{"name": name, "browser_download_url": url, "digest": "sha256:" + "a" * 64, "size": 50}])
                 state, _, _ = tool.checked_file(self.card, tool.MAC, dict(file, source="homebrew"), release,
-                                                self.today, lambda *args: (url, 50, None), {})
+                                                self.today, None, {}, verify=lambda *args, **kwargs: (url, 50, None))
                 self.assertEqual(state, expected)
+
+    def test_homebrew_offre_solo_dopo_hash_e_lettura_sugli_stessi_byte(self):
+        name = "Cerulean-1.2.0-macos-arm64.dmg"
+        url = f'{self.card["repo"]}/releases/download/v1.2.0/{name}'
+        sha = "a" * 64
+        file = third.file_record("homebrew", url, sha, version="1.2.0")
+        release = dict(self.release, assets=[{"name": name, "browser_download_url": url, "size": 50}])
+        reading = {self.card["id"]: {"sha256": sha, "rule": "nessuna", "app": {
+            "version": "1.2.0", "bundle_id": "org.example.cerulean", "bundle_name": "Cerulean.app",
+            "team": "AB12345678",
+        }}}
+
+        def verify(download_url, card, *, expected):
+            self.assertEqual(download_url, url)
+            self.assertEqual(expected, (sha, 50))
+            return download_url, 50, None
+
+        def check(readings, verify_file=verify):
+            return tool.checked_file(self.card, tool.MAC, file, release, self.today, None, readings,
+                                     verify=verify_file)
+
+        self.assertEqual(check(reading, lambda *args, **kwargs: (url, None, "hash errato"))[0], "non_misurato")
+        self.assertEqual(check({})[0], "da_leggere_mac")
+        self.assertEqual(check(reading)[0], "sbloccata")
+        reading[self.card["id"]]["rule"] = "fuori"
+        reading[self.card["id"]]["why"] = "programma solo Intel"
+        self.assertEqual(check(reading)[0], "senza_canale")
 
     def test_appstream_abbina_repo_esatto_con_verifica_senza_usare_il_nome(self):
         xml = b"""<components>

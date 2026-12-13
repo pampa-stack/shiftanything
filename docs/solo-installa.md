@@ -16,7 +16,8 @@ restano nei rispettivi sistemi o vanno nel feed Repo; niente «Rilasci GitHub» 
 ## Come funziona
 
 1. **Filtro per sistema.** `catalog.js` mostra nella sezione App solo gli id dell'elenco del sistema corrente. Nella Tauri l'elenco
-   è quello vivo del launcher (`native-installable`, campo `base`: le app offerte più quelle già installate); sulla pagina web è
+   è quello vivo del launcher (`native-installable`, campo `base`: le app offerte da `Active::offered_ids` più quelle già installate,
+   senza guardare la lettura delle release di oggi); sulla pagina web è
    `installabili.json`, scelto dal sistema del visitatore (`navigator.userAgentData.platform` o `userAgent`). Un sistema non
    riconosciuto (telefono, FreeBSD) vede le app con «Installa» su almeno uno dei tre sistemi. Finché non c'è un elenco la sezione
    resta vuota, così nessuna scheda senza «Installa» compare per un istante.
@@ -69,3 +70,20 @@ Per ogni pacchetto che il launcher sa installare esistono il percorso di aggiorn
 «Elimina» resta spento per le copie che il launcher non ha installato lui (`left_alone`, #161): un pacchetto di sistema, un Flatpak
 non adottato (`can_remove: managed`), NAPS2 gestito altrove. «Aggiorna» compare solo se la release è più nuova (`update_available`).
 Le installazioni vere per sistema le prova il MAIN dopo la PR.
+
+## Un'app offerta ma bloccata oggi (regola cambiata nella revisione della 651)
+
+In App stanno tutte le app che l'elenco offre per il sistema, anche quelle che oggi non si possono installare. Il filtro non guarda
+`install_blocked`: la prova dal vivo (Linux 113 nascoste, Windows 71) ha mostrato che nasconderle toglieva dalla sezione app
+che hanno «Installa» per l'elenco. Un'app offerta ma bloccata mostra **«Installa» spento con il motivo scritto** e mai «Rilasci GitHub» né
+«Fonte ufficiale» (`primaryAction`, `native.js`). Per questo `test_motivo_installa.mjs` è stato riscritto: la regola è cambiata, non
+è stato indebolito (le app *non* offerte hanno ancora il motivo e niente «Installa»).
+
+**Limite di GitHub.** Senza login GitHub dà 60 richieste l'ora. Quando la lettura della release non riesce per il limite
+(`resolve` in `crates/native/src/source.rs`: «GitHub's request limit was reached», o il limite riportato dall'ultimo controllo),
+il blocco ha il suo codice, `github_limit`, e la frase «Limite di richieste di GitHub raggiunto: riprova più tardi, questo pulsante si
+riattiva da solo quando il limite scade». Alla scadenza (`rate_limited_until` di `CheckFinished`) la sessione rilegge le release da sola
+(`session.rs`); se il controllo non ha riportato l'ora, vale il controllo ogni 15 minuti già esistente. Il limite come causa delle 113
+dei guest non è provato da un log: è la lettura del codice e l'indizio del MAIN.
+
+Un'unica fonte per l'elenco (comando Rust al posto della copia Python): #662, per la 0.30.

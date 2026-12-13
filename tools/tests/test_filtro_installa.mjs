@@ -88,7 +88,8 @@ async function filtered(language, {toggle = true} = {}) {
   await waitFor(async () => assert.equal(await run(`!!document.querySelector('${filter}') && !document.querySelector('${filter}').disabled`), true), {timeout: 120000});
   if (toggle) await run(`document.querySelector('${filter}').click()`);
   const visible = "[...document.querySelectorAll('.catalog-grid .cell')].filter(c=>!c.hidden).map(c=>c.dataset.app).sort()";
-  return {visible: () => run(visible), close: async () => { ws.close(); await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); }};
+  const button = id => run(`(() => { const b = document.querySelector('.catalog-grid .cell[data-app="${id}"] [data-native-app]'); return b ? {text: b.textContent.trim(), disabled: b.disabled, reason: b.parentElement.querySelector('.install-reason')?.textContent.trim() ?? ''} : null; })()`);
+  return {visible: () => run(visible), button, close: async () => { ws.close(); await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); }};
 }
 
 for (const language of ['it', 'en']) {
@@ -111,15 +112,26 @@ for (const language of ['it', 'en']) {
     await page.close();
   });
 
-  // #642: the App section itself (no click on «Si installano qui») keeps only what has «Installa» here: no reason, no block, no manual download.
-  test(`${language}: la sezione App, senza toccare il filtro, non mostra le app con un motivo, un blocco o «non supportata»`, {skip, timeout: 300000}, async () => {
-    const [blocked, reasoned, ok1, ok2] = first;
+  // #642: the App section itself (no click on «Si installano qui») lists the apps the list offers «Installa» on this system, plus the installed ones,
+  // whatever today's release says: an app whose release cannot be installed now keeps a disabled «Installa» with its reason, never «GitHub releases».
+  test(`${language}: la sezione App, senza toccare il filtro, elenca le app offerte e quelle bloccate oggi hanno «Installa» spento con il motivo`, {skip, timeout: 300000}, async () => {
+    const [blocked, reasoned, ok1] = first;
     const installed = apps.find(app => !first.includes(app.id) && app.id !== 'powertoys').id;
     Object.assign(state, {offered: [...first, 'powertoys'], installed: [installed], blocked: {[blocked]: 'no_package'}, reasons: {[reasoned]: 'unchecked'}});
     const page = await filtered(language, {toggle: false});
-    const expected = [...first.filter(id => id !== blocked && id !== reasoned), installed].sort();
-    await waitFor(async () => assert.deepEqual(await page.visible(), expected, 'in App: Installa e Apri sì; motivo, blocco e «non supportata» no'), {timeout: 60000});
-    assert.ok(expected.includes(ok1) && expected.includes(ok2) && !(await page.visible()).includes(blocked));
+    const expected = [...first, installed].sort();
+    await waitFor(async () => assert.deepEqual(await page.visible(), expected, 'in App: tutte le offerte e le installate; «non supportata» no'), {timeout: 60000});
+    const install = language === 'it' ? 'Installa' : 'Install';
+    for (const id of [blocked, reasoned]) {
+      await waitFor(async () => {
+        const button = await page.button(id);
+        assert.equal(button.text, install, `${id}: resta «Installa»`);
+        assert.equal(button.disabled, true, `${id}: spento`);
+        assert.ok(!/GitHub|Rilasci|releases|Fonte ufficiale|Official source/.test(button.text), `${id}: niente download altrove`);
+        assert.notEqual(button.reason, '', `${id}: dice il motivo`);
+      }, {timeout: 60000});
+    }
+    assert.ok(expected.includes(ok1));
     await page.close();
   });
 }

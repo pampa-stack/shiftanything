@@ -89,10 +89,7 @@ function mount(panel) {
     return node;
   }
 
-  function card(entry) {
-    const row = element('li', '', 'card');
-    const details = element('details');
-    const summary = element('summary', entry.name, 'c-name');
+  function populateDetails(details, entry) {
     const about = element('p', entry.description[locale]);
     const audience = element('p');
     audience.append(element('strong', labels.audience), ' · ', entry.audience[locale]);
@@ -114,8 +111,17 @@ function mount(panel) {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
     }
-    details.append(summary, about, audience, element('p', metadata.join(' · ')),
+    details.append(about, audience, element('p', metadata.join(' · ')),
       element('p', labels.free + ' · ' + labels.reason), link);
+  }
+
+  function card(entry) {
+    const row = element('li', '', 'card');
+    const details = element('details');
+    details.append(element('summary', entry.name, 'c-name'));
+    details.addEventListener('toggle', () => {
+      if (details.open && details.childElementCount === 1) populateDetails(details, entry);
+    });
     row.append(details);
     return row;
   }

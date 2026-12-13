@@ -241,6 +241,31 @@ class TestRete(unittest.TestCase):
         r.__enter__.return_value.read.return_value = corpo
         return r
 
+    def test_la_cache_accetta_solo_nomi_di_file_semplici(self):
+        with tempfile.TemporaryDirectory() as t:
+            cache = Path(t)
+            (cache / "nested").mkdir()
+            rete = st.Rete(cache, 10, pausa=0)
+            with mock.patch.object(st, "urlopen", return_value=self.risposta(b"{}")) as richiesta:
+                for nome in ("nested/manifest.json", r"nested\manifest.json", "D:manifest.json"):
+                    with self.subTest(nome=nome):
+                        self.assertIs(rete.leggi("https://x.example/manifest", nome), NL)
+                richiesta.assert_not_called()
+            self.assertEqual(rete.fatte, 0)
+
+    def test_la_cache_non_legge_un_collegamento_simbolico(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            cache = root / "cache"
+            cache.mkdir()
+            file = root / "manifest.json"
+            file.write_bytes(b"{}")
+            (cache / file.name).symlink_to(file)
+            rete = st.Rete(cache, 10, pausa=0)
+            with mock.patch.object(st, "urlopen") as richiesta:
+                self.assertIs(rete.leggi("https://x.example/manifest", file.name), NL)
+                richiesta.assert_not_called()
+
     def test_un_429_si_aspetta_una_volta_poi_e_non_letto_e_il_404_e_assente(self):
         with tempfile.TemporaryDirectory() as t:
             rete = st.Rete(Path(t), 10, pausa=0)

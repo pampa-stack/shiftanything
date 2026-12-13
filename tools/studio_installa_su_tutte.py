@@ -59,6 +59,7 @@ URL_FLATHUB = "https://flathub.org/api/v2/appstream"
 URL_WINGET = "https://cdn.winget.microsoft.com/cache/source.msix"
 RAW_WINGET = "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/"
 SHA = re.compile(r"[0-9a-f]{64}")
+NOME_CACHE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,254}")
 GITHUB = re.compile(r"github\.com/([A-Za-z0-9][\w.-]*)/([A-Za-z0-9_][\w.-]*)", re.I)
 # Quello che il launcher installa già senza niente scritto per l'app (`PROVEN_KINDS` di controllo_automatico.py).
 FORMATI_INSTALLATI = {"macos/arm64": (".dmg", ".zip"), "linux/x64": (".appimage", ".tar.gz", ".tgz", ".zip", ".deb"),
@@ -91,7 +92,14 @@ class Rete:
             return NON_LETTO
 
     def leggi(self, url, nome_file, giorni=7, dati=None):
+        # Gli identificatori delle fonti esterne possono scegliere un nome semplice, mai un percorso.
+        if not NOME_CACHE.fullmatch(nome_file):
+            self.fallite += 1
+            return NON_LETTO
         percorso = self.cache / nome_file
+        if percorso.is_symlink():
+            self.fallite += 1
+            return NON_LETTO
         if percorso.is_file() and time.time() - percorso.stat().st_mtime < giorni * 86400:
             return percorso.read_bytes()
         if self.fatte >= self.tetto:

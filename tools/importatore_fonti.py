@@ -27,7 +27,19 @@ GITTREND = "https://gittrend.io"
 GITTREND_ROBOTS = GITTREND + "/robots.txt"
 GITTREND_ELENCO = GITTREND + "/llms.txt"
 GITHUB_TRENDING = "https://github.com/trending/"
-REGISTRI = {"homebrew": "formulae.brew.sh", "snap": "snapcraft.io", "flathub": "flathub.org", "winget": "winget"}
+REGISTRI = {"homebrew": "formulae.brew.sh", "snap": "snapcraft.io", "flathub": "flathub.org", "winget": "winget",
+            "nixpkgs": "nixpkgs-unstable", "scoop": "scoop", "chocolatey": "chocolatey"}
+# Liste awesome di app desktop (awesome.ecosyste.ms). Non si cercano per tema: i temi macos, linux e
+# windows includono anche librerie, guide e strumenti per la sicurezza. Il rapporto dice quali liste
+# la fonte non espone piu.
+LISTE_AWESOME = (
+    "jaywcjlove/awesome-mac", "serhii-londar/open-source-mac-os-apps",
+    "correia-jpv/fucking-open-source-mac-os-apps", "correia-jpv/fucking-awesome-mac",
+    "jaywcjlove/awesome-swift-macos-apps", "phmullins/awesome-macos", "abordage/awesome-mac",
+    "Awesome-Windows/Awesome", "thechampagne/awesome-windows", "0pandadev/awesome-windows",
+    "axorax/awesome-free-apps", "Correia-jpv/fucking-Awesome-Linux-Software",
+    "sindresorhus/awesome-electron", "correia-jpv/fucking-awesome-electron",
+)
 LINGUE = ("c", "c++", "c#", "dart", "go", "java", "javascript", "kotlin", "lua", "python",
           "ruby", "rust", "shell", "swift", "typescript")
 TELEGRAM = ("githubtrending", "r_coolgithubprojects", "githubfeedx")
@@ -206,21 +218,56 @@ def da_repo(fonte, r):
 
 
 def ecos_repos(cache, fonte, limite, _oggi):
-    percorso = "projects" if fonte == "ecosyste-awesome" else "hosts/GitHub/repositories?sort=stargazers_count&order=desc"
-    base = ECOS.format("awesome" if fonte == "ecosyste-awesome" else "repos")
-    for riga in pagine(cache, base + percorso, limite or (100 if fonte == "ecosyste-repos" else 0)):
+    url = ECOS.format("repos") + "hosts/GitHub/repositories?sort=stargazers_count&order=desc"
+    for riga in pagine(cache, url, limite or 100):
         if app := da_repo(fonte, riga):
             yield app
 
 
+def ecos_awesome(cache, fonte, limite, _oggi):
+    """I progetti delle liste awesome di app desktop che ecosyste.ms collega a un repository GitHub."""
+    base = ECOS.format("awesome") + "lists/"
+    trovate = 0
+    for nome in LISTE_AWESOME:
+        url = f"{base}{quote(nome, safe='')}/projects"
+        try:
+            righe = list(pagine(cache, url, limite))
+        except HTTPError as errore:
+            if errore.code != 404:
+                raise
+            cache.assenti += 1
+            continue
+        trovate += 1
+        for riga in righe:
+            if riga.get("repository") and (app := da_repo(fonte, riga["repository"])):
+                yield app
+    if not trovate:
+        raise FonteAssente("nessuna lista awesome esposta da awesome.ecosyste.ms")
+
+
+def registro_packages(cache, ecosistema):
+    """Il registro piu recente di un ecosistema (nixpkgs ha un registro per ogni canale)."""
+    base = ECOS.format("packages")
+    registri = []
+    for numero in range(1, 6):
+        pagina = cache.json(f"{base}registries?per_page=100&page={numero}")
+        registri.extend(r for r in pagina if r.get("ecosystem") == ecosistema)
+        if len(pagina) < 100:
+            break
+    if not registri:
+        return None
+    return max(registri, key=lambda r: (r["name"].endswith("-unstable"), r.get("packages_count") or 0))["name"]
+
+
 def ecos_packages(cache, fonte, limite, _oggi):
     base = ECOS.format("packages")
-    canale = fonte.removeprefix("ecosyste-")
-    registri = cache.json(base + "registries")
-    nome = next((r["name"] for r in registri if r["ecosystem"] == canale), None)
+    nome = registro_packages(cache, fonte.removeprefix("ecosyste-"))
     if not nome:
         raise FonteAssente("registro non esposto da packages.ecosyste.ms")
     for r in pagine(cache, f"{base}registries/{quote(nome, safe='')}/packages", limite):
+        # Gli attributi annidati di nixpkgs (python3Packages.x, emacsPackages.y) sono librerie.
+        if "." in r["name"] and fonte == "ecosyste-nixpkgs":
+            continue
         repo = r.get("repo_metadata") or {}
         yield candidato(fonte, r["name"], (r.get("metadata") or {}).get("title") or r["name"],
                          repo=r.get("repository_url") or repo.get("html_url"), homepage=r.get("homepage"),

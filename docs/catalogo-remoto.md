@@ -288,12 +288,16 @@ così non le chiede uno per uno. Lo scrive `tools/feed_rilasci.py` con lo schema
 
 - **Quali repo** (`python3 tools/feed_rilasci.py repos`): le app di `crates/core/catalog.toml`, le ricette `COMMUNITY_RECIPES` di `curated.rs`
   e le schede di `curated.json` che `auto-checked-platforms.json` trasforma in ricetta; il repo chiesto è `release_repository()`
-  (godot-builds, nextcloud-releases) e, quando non ha release, il `former_repo`. Fuori: le costanti che `crates/native/src/source.rs`
-  importa da `curated` (Blender, Firefox, VLC...), Termix, Magpie, OpenCode ed Ente Auth (regole proprie sul pacchetto) e ogni repo non GitHub.
+  (godot-builds, nextcloud-releases) e, quando non ha release, il `former_repo`. Fuori:
+  le costanti che `crates/native/src/source.rs` importa da `curated` (Blender, Firefox, VLC...: pubblicano altrove) e ogni repo non GitHub. Fuori, con il motivo
+  (decisione della Regia, 13 dic 2026): **Termix** e **Magpie**, il cui pacchetto Mac si completa con la misura letta dalla CDN (`complete_termix_package`,
+  `complete_magpie_package`) e con filtri propri su tag e asset; **OpenCode**, la cui versione desktop viene dal suo manifest e da un filtro sul tag
+  (`opencode_desktop_manifest`, `opencode_desktop_version`); **Ente Auth**, il cui repo è condiviso con altre app e la cui ultima versione si legge da ente.com;
+  **`LAUNCHER_REPO`**, che non è un'app dell'elenco: l'auto-aggiornamento del launcher ha il suo percorso (`self_update.rs`). Questi restano chiesti all'API come oggi.
   Se un pezzo non si legge, lo script si ferma (`RIFIUTATO`) invece di indovinare. `per_page` è quello del launcher: 100 per le app con il canale
   Nightly a parte (`SEPARATE_NIGHTLY_CHANNELS`), 30 per le altre.
 - **Cosa entra**: senza bozze, con tutti gli asset il cui `browser_download_url` comincia con `https://github.com/<repo>/releases/download/`
-  (gli altri si scartano e si contano: succede con i repo rinominati); `digest` è quello di GitHub (`sha256:<64 esadecimali>`), altrimenti `null`.
+  (gli altri si scartano e si contano: succede con i repo rinominati; il core fa lo stesso, anzi più stretto: `release::download_url_under` vuole il prefisso identico, maiuscole comprese, e `<tag>/<nome>`); `digest` è quello di GitHub (`sha256:<64 esadecimali>`), altrimenti `null`.
   Le release più nuove di ogni repo sono al massimo `--max-releases` (predefinito 5): con `per_page` pieno il file era di 84,9 MB (13 dic 2026,
   1058 repo), con 5 per repo di 18,9 MB; il tetto è 24 MiB e sopra il generatore non scrive niente.
 - **`sequence`** = quella del file già pubblicato + 1 (letta dall'URL pubblico, o da `--previous FILE|URL`; un 404 vuol dire 1, ogni altro errore ferma).

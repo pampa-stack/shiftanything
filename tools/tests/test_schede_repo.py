@@ -81,3 +81,38 @@ class ClassificazioneTest(unittest.TestCase):
     def test_topics_classify_a_project_whose_description_matches_nothing(self):
         self.assertIsNone(self.choose(project("Our team's notes")))
         self.assertEqual(self.choose(project("Our team's notes", ["mcp-server"]))[2], "agenti")
+
+
+class StrumentiDannosiTest(unittest.TestCase):
+    def test_declared_harmful_tools_are_excluded(self):
+        for description, topics in (
+            ("A verified tool that lets you bypass discord verification", []),
+            ("Grab cam shots and GPS location from the target's phone camera by sending a link", ["hacking"]),
+            ("Phishing toolkit with ready-made login pages", []),
+            ("The best open source sms bomber", ["spammer"]),
+            ("Remote access trojan builder for Windows", []),
+            ("Cracked software activation keygen", []),
+            ("A free Minecraft hacked client", []),
+        ):
+            with self.subTest(description):
+                node = project(description, topics)
+                self.assertIsNone(schede_repo.selected(node, date.today(), set(), list(schede_repo.taxa())))
+                self.assertTrue(schede_repo.controllo_github.harmful_reason({**node, "topics": topics}))
+
+    def test_defensive_and_neutral_tools_stay_in(self):
+        for description in (
+            "Spam filter for mail servers", "Ransomware decryptor and recovery tool", "Efficient DDoS protection proxy",
+            "Open-source anti-phishing training", "Malware analysis sandbox", "DPI bypass tool to circumvent censorship",
+            "An Android library that prevents your app from being pirated or cracked",
+            "Proxy panel for VLESS, Trojan and Warp configurations",
+        ):
+            with self.subTest(description):
+                self.assertEqual(schede_repo.controllo_github.harmful_reason({"description": description}), "")
+
+    def test_a_platform_name_alone_does_not_make_a_messaging_tool(self):
+        taxonomy = list(schede_repo.taxa())
+        node = project("Scrapes public posts and exports them as spreadsheets for twitter research")
+        chosen = schede_repo.selected(node, date.today(), set(), taxonomy)
+        self.assertNotEqual(chosen and chosen[2], "comm")
+        self.assertEqual(schede_repo.selected(project("A Telegram bot for ticket support"),
+                                              date.today(), set(), taxonomy)[2], "comm")

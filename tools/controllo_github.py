@@ -30,6 +30,46 @@ def adult_reason(metadata):
     return ""
 
 
+HARM_TERMS = re.compile(
+    r"(?<![^\W_])(?:phishing|phisher|pishing|(?:info|password|cookie|token|crypto|credential|session)[\s_-]*stealers?|stealers?|"
+    r"remote[\s_-]+access[\s_-]+troj\w+|(?:rat|rats)(?=[\s_-]*(?:builder|client|server|payload|malware|trojan))|"
+    r"keyloggers?|ransomware|botnets?|ddos(?:er|ing)?|ddos[\s_-]*booter|booter[\s_-]*(?:service|panel)|ip[\s_-]*stresser|"
+    r"spam(?:mer|ming)|spam[\s_-]*(?:bots?|tools?|senders?|bomb\w*)|sms[\s_-]*bomb\w*|"
+    r"token[\s_-]*grabbers?|ip[\s_-]*grabbers?|credential[\s_-]*(?:harvest\w*|stuffing)|account[\s_-]*checkers?|combo[\s_-]*lists?|"
+    r"doxx?(?:ing)?|hwid[\s_-]*spoof\w*|keygens?|cracked|crack(?:s|ing)?(?=[\s_-]*(?:for|of|software|license|activation|tool|patch))|"
+    r"aimbots?|wall[\s_-]*hacks?|cheats?(?=[\s_-]*(?:for|menu|engine|client|tool|software))|game[\s_-]*cheats?|hacked[\s_-]+clients?|"
+    r"camera[\s_-]*hacking|webcam[\s_-]*hack\w*|(?:grab|steal|capture)s?[^.]{0,40}\btarget'?s?\b|"
+    r"malware[\s_-]*(?:builders?|generators?|creators?|droppers?|loaders?|toolkits?|makers?)|(?:write|create|build|develop)\s+malware|"
+    r"fully[\s_-]+undetectable|rootkit[\s_-]*builders?|trojan[\s_-]*(?:builders?|horses?|generators?|payloads?)|"
+    r"(?:bypass(?:es|ing)?|circumvent\w*|defeat\w*)\s+(?:the\s+)?(?:\w+\s+){0,2}"
+    r"(?:verification|age[\s_-]*(?:check|gate|verification|restriction)s?|captchas?|paywalls?|licen[sc]es?|activation|trial|kyc|otp|2fa|drm)\b)(?![^\W_])",
+    re.IGNORECASE,
+)
+DEFENSIVE = re.compile(
+    r"\b(?:detect\w*|protect\w*|prevent\w*|defen[cs]\w*|block\w*|filter\w*|anti[\s_-]?\w+|mitigat\w*|scanner|awareness|"
+    r"analy[sz]\w*|decrypt\w*|recover\w*|removal|remov\w*|forensic\w*|sandbox\w*|research\w*|honeypot\w*|stops?|avoid\w*)\b",
+    re.IGNORECASE,
+)
+
+
+def harmful_reason(metadata):
+    """Strumenti dannosi dichiarati: phishing, stealer, RAT, keylogger, ransomware, botnet, DDoS, spam, bypass di verifiche, crack e cheat."""
+    topics = metadata.get("topics") or []
+    parts = [metadata.get("description"), metadata.get("name"), *(topics if isinstance(topics, list) else [])]
+    text = " ".join(part for part in parts if isinstance(part, str))
+    if not HARM_TERMS.search(text):
+        return ""
+    # A defensive word near the tool's purpose turns «spam filter» or «ransomware decryptor» into a protection tool.
+    description = metadata.get("description") if isinstance(metadata.get("description"), str) else ""
+    if re.search(r"(?:prevent\w*|protect\w*|detect\w*|block\w*|against|anti[\s_-]?)\W+(?:\w+\W+){0,6}?"
+                 r"(?:crack|pirat|phish|spam|malware|ransom|botnet|ddos|keylog|steal|bypass|cheat)", description, re.I):
+        return ""
+    offensive = re.sub(r"anti[\s_-]*phish\w*", "", description, flags=re.I)
+    if DEFENSIVE.search(description) and not re.search(r"\b(?:bypass|crack|keygen|cheat|aimbot|phish\w*|stealer)\w*", offensive, re.I):
+        return ""
+    return "strumento dannoso dichiarato"
+
+
 def request(query):
     response = subprocess.run(
         ["gh", "api", "--hostname", "github.com", "graphql", "--include", "--input", "-"],

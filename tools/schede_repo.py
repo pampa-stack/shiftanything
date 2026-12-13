@@ -53,7 +53,7 @@ def taxa():
             if line and not line.startswith("#"):
                 category, pattern, it, en, who_it, who_en = line.split("\t")
                 tier = category.startswith("~")
-                yield (re.compile(rf"\b(?:{pattern})\b", re.I), category.lstrip("~"), (it, en), (who_it, who_en), tier)
+                yield (re.compile(rf"\b(?:{pattern})\b" if pattern.isascii() else pattern, re.I), category.lstrip("~"), (it, en), (who_it, who_en), tier)
 
 
 def reviewed_copy():
@@ -147,7 +147,8 @@ def selected(node, today, installed, taxonomy, review=None):
             or node["stargazerCount"] <= 1000 or not cutoff(today).isoformat() <= (node["pushedAt"] or "")[:10] <= today.isoformat()
             or AWESOME.search(node["name"]) or "awesome-list" in topics
             or COLLECTION.search(description)
-            or controllo_github.adult_reason({**node, "topics": topics})):
+            or controllo_github.adult_reason({**node, "topics": topics})
+            or controllo_github.harmful_reason({**node, "topics": topics})):
         return None
     if review and (copy := review.get(node["nameWithOwner"].lower())):
         return repo, license_id, *copy

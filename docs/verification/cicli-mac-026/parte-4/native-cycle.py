@@ -150,9 +150,11 @@ def native_phase(root, app_id, name, env):
 
 
 def seed_downloads(root, home, app_id, packages):
-    """Optional MAIN-authorized predownload, still rechecked by the native backend."""
+    """Stage reviewed downloads for the native installer or isolated LabPlot proof."""
     source = root / 'prefetch' / app_id
     if not source.exists() and not source.is_symlink():
+        if app_id == 'labplot':
+            raise RuntimeError('STOP LabPlot requires the two reviewed DMGs in prefetch/labplot')
         return
     approved = {'grass-gis', 'jasp', 'frescobaldi', 'tigervnc', 'librepcb', 'kid3', 'labplot', 'wireshark'}
     if app_id not in approved or source.resolve() != source or not source.is_dir():
@@ -240,7 +242,10 @@ def main():
                               capture_output=True, text=True, timeout=20)
     assert 'NO WINDOWS' in observer.stdout and 'trusted=true' in observer.stdout
     print('PASS own AX observer trusted; no permission requested', flush=True)
-    print('NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout', flush=True)
+    if app_id == 'labplot':
+        print('LABPLOT PROOF: stage the reviewed private DMGs, observe both openings and move the copy to private Trash', flush=True)
+    else:
+        print('NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout', flush=True)
     env = {key: value for key, value in os.environ.items()
            if key in {'HOME', 'CFFIXED_USER_HOME', 'TMPDIR', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME',
                       'XDG_CACHE_HOME', 'CRAFT_VERSIONS_FILE'}}

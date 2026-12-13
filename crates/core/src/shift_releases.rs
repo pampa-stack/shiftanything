@@ -24,6 +24,10 @@ use crate::shift_catalog::{Reject, VerifyingKey, verified_body};
 pub const SCHEMA: &str = "shift-releases-v1";
 /// Asset of the project's `catalogo` release, beside the catalogs.
 pub const ASSET_URL: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-releases-v1.signed";
+/// Its gzip, and the small index that says which sequence the file is (neither is signed: the index is a hint, the trust is
+/// the signature of the file itself).
+pub const GZIP_URL: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-releases-v1.signed.gz";
+pub const INDEX_URL: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-releases-v1.indice.json";
 /// Its own cap: this file holds every asset of many releases, far more than the 4 MiB catalog.
 pub const MAX_BODY_BYTES: usize = 24 << 20;
 pub const MAX_FILE_BYTES: usize = MAX_BODY_BYTES + MAX_SIGNATURE_BYTES + 1;

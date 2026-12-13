@@ -44,6 +44,8 @@ Se un pezzo non si legge (una costante senza `repo`, un elenco che non torna) lo
 import argparse
 import contextlib
 import fcntl
+import gzip
+import hashlib
 import json
 import os
 import re
@@ -93,6 +95,7 @@ DEFAULT_MAX_RELEASES = 20
 # Sopra questa quota di richieste fallite (e con 0 release) il file non si scrive e non si firma.
 MAX_FAILED_SHARE = 0.02
 FEED_NAME = "shift-releases-v1"
+INDEX_SCHEMA = "shift-releases-indice-v1"
 # Le variabili che il programma di pubblicazione non vede: il nome dice «segreto». `gh` ha bisogno del suo token per caricare.
 SECRET_NAME = re.compile(r"KEY|TOKEN|SECRET|PASSW|CREDENTIAL|AUTH|PRIVATE|CHIAV|SEGRET|PAROLA|CREDENZ|PRIVAT", re.I)
 KEPT_FOR_GH = ("GH_TOKEN", "GITHUB_TOKEN")
@@ -839,6 +842,18 @@ def build(out, api, previous=None, now=None, plan=None, say=print, max_releases=
     return report
 
 
+def write_light_files(signed_path, sequence):
+    """Accanto al `.signed`: il suo gzip (byte esatti, senza data, così lo stesso file dà lo stesso gzip) e l'indice piccolo che il lettore
+    scarica ogni 6 ore. L'indice non è firmato: è un suggerimento, la fiducia resta la firma del `.signed`."""
+    signed_path = Path(signed_path)
+    data = signed_path.read_bytes()
+    gz_path, index_path = signed_path.with_name(signed_path.name + ".gz"), signed_path.with_name(f"{FEED_NAME}.indice.json")
+    gz_path.write_bytes(gzip.compress(data, compresslevel=9, mtime=0))
+    index = {"schema": INDEX_SCHEMA, "sequence": sequence, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
+    index_path.write_text(json.dumps(index, separators=(",", ":")) + "\n", encoding="utf-8")
+    return gz_path, index_path
+
+
 def publish(out_dir, api, key, publisher, previous=None, now=None, plan=None, say=print, max_releases=DEFAULT_MAX_RELEASES, first=False, public_pem=None, lock=None, receipts=None):
     """Genera, firma e pubblica sotto lo stesso lock; prima di caricare rilegge la sequenza online e deve essere ancora quella letta."""
     import catalogo_remoto
@@ -850,6 +865,7 @@ def publish(out_dir, api, key, publisher, previous=None, now=None, plan=None, sa
         source, signed_path = out_dir / f"{FEED_NAME}.json", out_dir / f"{FEED_NAME}.signed"
         report, base = _generate(source, api, previous, public_pem, first, now, plan, say, max_releases, receipts)
         signed_path.write_bytes(catalogo_remoto.sign(source.read_bytes(), key, public_pem))
+        write_light_files(signed_path, report["sequenza"])
         online = previous_sequence(previous, public_pem, first)
         if online != base:
             raise Refused(f"la sequenza online è passata da {base} a {online} mentre generavo: non pubblico, riparti da capo")
@@ -867,7 +883,9 @@ def child_env(hidden=()):
 def publish_with_script(signed_path, hidden=()):
     env = child_env(hidden)
     env.setdefault("GH_REPO", "pampa-stack/shiftanything")
-    done = subprocess.run([str(ROOT / "packaging" / "pubblica-release.sh"), "catalogo", str(signed_path)], env=env)
+    signed_path = Path(signed_path)
+    files = [signed_path, signed_path.with_name(signed_path.name + ".gz"), signed_path.with_name(f"{FEED_NAME}.indice.json")]
+    done = subprocess.run([str(ROOT / "packaging" / "pubblica-release.sh"), "catalogo", *map(str, files)], env=env)
     if done.returncode != 0:
         raise Refused(f"pubblica-release.sh ha risposto {done.returncode}")
 

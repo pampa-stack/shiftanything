@@ -1,6 +1,6 @@
 # Primo lotto da ecosyste.ms (quinta corsia)
 
-Il lotto aggiunge **234 schede Repo** al catalogo Repo, scelte da progetti che
+Il lotto aggiunge **228 schede Repo** al catalogo Repo, scelte da progetti che
 ecosyste.ms collega a un repository GitHub. Nessuna scheda Installa: i candidati con un
 pacchetto valido sono elencati in [con-pacchetto.json](con-pacchetto.json) per il lotto successivo.
 `install_key_counts` non cambia: Mac 240, Linux 768, Windows 564 prima e dopo.
@@ -18,7 +18,7 @@ attivo contro il README e la descrizione GitHub.
   Chocolatey non hanno una fonte propria in questo lotto.
 - L'API arriva fino alla pagina 100 (10.000 righe) per ordinamento. L'importatore legge ogni
   registro in due versi (`created_at` crescente e decrescente): snap è letto per intero
-  (14.158 su 14.157), nixpkgs in parte (20.000 pacchetti su 160.024, saltando gli attributi annidati).
+  (14.158 righe), nixpkgs in parte (20.000 pacchetti su 160.024, saltando gli attributi annidati).
 - `awesome.ecosyste.ms`: 14 liste di app desktop scelte per nome (`LISTE_AWESOME`), 6.087 progetti
   con repository GitHub.
 
@@ -45,10 +45,10 @@ Controllo automatico: 12.064 candidati, 3.466 con almeno un sistema che passa
 `schede_repo.py --candidati` legge i 14.414 repository dei candidati: 14.218 trovati su GitHub,
 7.256 con 1.000 stelle o meno, 2.699 con licenza non ammessa, 775 archiviati o fork, 312 senza push
 negli ultimi due anni. Poi esclude i repository già nel catalogo o negli altri lotti aperti
-(#629, #630, #631, #634, #617, #618), quelli con un pacchetto valido sul repository (360, per
-l'Installa) e quelli senza una categoria riconoscibile. Restano **234**.
+(#629, #630, #631, #634, #617, #618, #642), quelli con un pacchetto valido sul repository (360, per
+l'Installa) e quelli senza una categoria riconoscibile. Restano **228**.
 Il limite di 500 non è raggiunto: la regola delle 1.000 stelle del feed Repo e la tassonomia
-delle descrizioni lasciano fuori il resto. Categorie: {'rete': 17, 'sviluppo': 147, 'agenti': 14, 'infra': 11, 'dati': 10, 'voce': 1, 'sic': 11, 'sistema': 17, 'ufficio': 5, 'video': 1}.
+delle descrizioni lasciano fuori il resto. Categorie: {'rete': 17, 'sviluppo': 146, 'agenti': 13, 'infra': 10, 'dati': 10, 'sic': 11, 'sistema': 17, 'ufficio': 3, 'video': 1}. Sei schede (FluidVoice, aiac, Pagekin, WeChatBridge, nv, autorestic) sono state tolte perché il lotto 3a della #642 le contiene già: le generate erano 234.
 
 Candidati con pacchetto valido per l'Installa del prossimo lotto: 360
 (macOS arm64 281, Windows x64 270, Linux x64 233).

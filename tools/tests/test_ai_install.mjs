@@ -169,14 +169,21 @@ test.before(async () => {
   const generate = spawnSync('python3', ['-c', `
 import pathlib, sys
 sys.path.insert(0, 'tools')
-import sezioni_tauri
+import re
+import ai_pagine, ai_scheda, sezioni_tauri
 sezioni_tauri.SEZIONI = tuple((i, n, True) if i == 'ai' else (i, n, a) for i, n, a in sezioni_tauri.SEZIONI)
 app, ai, programmi = sezioni_tauri.carica()
 out = pathlib.Path(sys.argv[1])
 for lingua in ('it', 'en'):
     pagina = (sezioni_tauri.FRONTEND / f'{lingua}.html').read_text(encoding='utf-8')
-    (out / f'{lingua}-ai.html').write_text(sezioni_tauri.apply(pagina, lingua, app, ai, programmi), encoding='utf-8')
-`, fixture], {cwd: root, encoding: 'utf8'});
+    pagina = sezioni_tauri.apply(pagina, lingua, app, ai, programmi)
+    # No shipped repository has a pinned tag yet (the data comes later), so its button is «in arrivo» in the page. The
+    # window is proved for a repository that has one: this entry's button is the active one, as the generator makes it.
+    voce = next(v for v in ai['entries'] if v['id'] == sys.argv[2])
+    attivo = ai_pagine.pulsante_installa(lingua, ai_scheda.come_app(voce, lingua, programmi), 'repo')
+    pagina = re.sub(r'<button[^>]*data-ai-install="' + re.escape(voce['id']) + r'"[^>]*>[^<]*</button>', lambda _: attivo, pagina)
+    (out / f'{lingua}-ai.html').write_text(pagina, encoding='utf-8')
+`, fixture, repoEntry.id], {cwd: root, encoding: 'utf8'});
   if (generate.status !== 0) throw new Error('fixture AI attiva: ' + generate.stderr);
   debugPort = 9400 + Math.floor(Math.random() * 400);
   browser = spawn(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`, 'about:blank'], {detached: true, stdio: 'ignore'});

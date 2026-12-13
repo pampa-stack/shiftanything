@@ -1,5 +1,6 @@
 """Il feed delle release (#661): forma dello schema, URL fuori repo, sequenza che cresce, token mai nei log."""
 
+import base64
 import contextlib
 import io
 import json
@@ -7,6 +8,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,11 +18,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import catalogo_remoto
 import feed_rilasci as feed
 
-try:
-    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-    from cryptography.hazmat.primitives.serialization import Encoding, NoEncryption, PrivateFormat, PublicFormat
-except ImportError:  # pragma: no cover
-    Ed25519PrivateKey = None
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.serialization import Encoding, NoEncryption, PrivateFormat, PublicFormat
+
+KEY = Ed25519PrivateKey.generate()
+PUBLIC = KEY.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo)
+OTHER_KEY = Ed25519PrivateKey.generate()
 
 NOW = datetime(2026, 12, 13, 20, 0, 0, tzinfo=timezone.utc)
 SECRET = "ghp_SEGRETO_DI_PROVA_1234567890"
@@ -64,11 +67,26 @@ class FakeApi:
         return answer
 
 
-def build_to(directory, api, previous, plan):
+def signed_feed(sequence, key=KEY):
+    data = feed.render({}, sequence, NOW)
+    if key is KEY:
+        return catalogo_remoto.sign(data, key, PUBLIC)
+    return base64.b64encode(key.sign(data)) + b"\n" + data  # firmato con una chiave che non è quella del catalogo
+
+
+def previous_file(directory, sequence, key=KEY):
+    path = Path(directory) / "prima.signed"
+    path.write_bytes(signed_feed(sequence, key))
+    return str(path)
+
+
+def build_to(directory, api, previous, plan, **options):
     out = Path(directory) / "feed.json"
     log = io.StringIO()
+    options.setdefault("public_pem", PUBLIC)
+    options.setdefault("lock", Path(directory) / "lock")
     with contextlib.redirect_stderr(log):
-        feed.build(out, api, previous=previous, now=NOW, plan=plan, say=lambda *a, **k: print(*a, file=log))
+        feed.build(out, api, previous=previous, now=NOW, plan=plan, say=lambda *a, **k: print(*a, file=log), **options)
     return out, log.getvalue()
 
 
@@ -80,9 +98,7 @@ class Shape(unittest.TestCase):
         self.missing = missing
 
     def previous(self, sequence):
-        path = Path(self.dir.name) / "prima.signed"
-        path.write_bytes(b"c2lnbmF0dXJl\n" + json.dumps({"schema": feed.SCHEMA, "sequence": sequence}).encode())
-        return str(path)
+        return previous_file(self.dir.name, sequence)
 
     def test_fields_are_the_schema_and_nothing_else(self):
         api = FakeApi({"o/r": [release("o/r", "v1.0.0"), release("o/r", "v0.9.0", draft=True)]})
@@ -136,63 +152,198 @@ class Shape(unittest.TestCase):
         broken(lambda d: d.update(expires="2027-01-20T20:00:00Z"))
         broken(lambda d: d.update(schema="shift-releases-v2"))
         broken(lambda d: d["releases"].update({"non un repo": []}))
+        broken(lambda d: d["releases"]["o/r"][0].update(name=123))
+        broken(lambda d: d["releases"]["o/r"][0].update(published_at=False))
+        broken(lambda d: d["releases"]["o/r"][0].update(published_at=20261201))
 
     def test_size_cap_is_checked(self):
         with self.assertRaises(feed.Refused):
             feed.check_document(b" " * (feed.MAX_BYTES + 1))
 
     def test_a_repo_that_fails_stays_out_and_is_reported(self):
-        api = FakeApi({"o/ok": [release("o/ok", "v1")], "o/gone": feed.NotFound("x"), "o/down": OSError("HTTP 502")})
-        out, log = build_to(self.dir.name, api, self.previous(1), {"o/ok": 30, "o/gone": 30, "o/down": 30})
-        self.assertEqual(list(json.loads(out.read_text())["releases"]), ["o/ok"])
+        plan = {f"o/ok{n}": 30 for n in range(60)} | {"o/gone": 30}
+        api = FakeApi({repo: [release(repo, "v1")] for repo in plan} | {"o/gone": feed.NotFound("x")})
+        out, log = build_to(self.dir.name, api, self.previous(1), plan)
+        self.assertNotIn("o/gone", json.loads(out.read_text())["releases"])
         self.assertIn("o/gone", log)
-        self.assertIn("o/down", log)
 
-    def test_only_the_newest_releases_enter_the_file(self):
-        api = FakeApi({"o/r": [release("o/r", f"v{n}") for n in range(9, 0, -1)]})
+    def tags(self, document, repo="o/r"):
+        return [r["tag_name"] for r in document["releases"][repo]]
+
+    def build_list(self, items, **options):
         out = Path(self.dir.name) / "feed.json"
-        feed.build(out, api, previous=self.previous(1), now=NOW, plan={"o/r": 30}, say=lambda *a, **k: None, max_releases=3)
-        self.assertEqual([r["tag_name"] for r in json.loads(out.read_text())["releases"]["o/r"]], ["v9", "v8", "v7"])
+        feed.build(out, FakeApi({"o/r": items}), previous=self.previous(1), now=NOW, plan={"o/r": 30}, say=lambda *a, **k: None,
+                   public_pem=PUBLIC, lock=Path(self.dir.name) / "lock", **options)
+        return json.loads(out.read_text())
+
+    def test_the_cut_keeps_everything_newer_than_the_third_stable_and_that_stable(self):
+        items = [release("o/r", "v9", prerelease=True), release("o/r", "v8", prerelease=True), release("o/r", "v7"),
+                 release("o/r", "v6-rc", prerelease=True), release("o/r", "v6"), release("o/r", "v5"), release("o/r", "v4"), release("o/r", "v3")]
+        self.assertEqual(self.tags(self.build_list(items)), ["v9", "v8", "v7", "v6-rc", "v6", "v5"])
+
+    def test_the_stable_behind_many_prereleases_is_not_lost(self):
+        items = [release("o/r", f"v2-rc{n}", prerelease=True) for n in range(6)] + [release("o/r", "v1")]
+        self.assertIn("v1", self.tags(self.build_list(items)))
+
+    def test_drafts_do_not_count_as_stable(self):
+        items = [release("o/r", "v4", draft=True), release("o/r", "v3"), release("o/r", "v2", draft=True), release("o/r", "v1")]
+        self.assertEqual(self.tags(self.build_list(items)), ["v3", "v1"])
+
+    def test_without_a_stable_only_what_is_there_up_to_the_cap(self):
+        few = [release("o/r", f"n{n}", prerelease=True) for n in range(3)]
+        self.assertEqual(len(self.tags(self.build_list(few))), 3)
+        many = [release("o/r", f"n{n}", prerelease=True) for n in range(30)]
+        self.assertEqual(len(self.tags(self.build_list(many))), feed.DEFAULT_MAX_RELEASES)
+        self.assertEqual(len(self.tags(self.build_list(many, max_releases=4))), 4)
 
     def test_a_file_over_the_cap_is_refused_and_not_written(self):
         big = [release("o/r", f"v{n}", assets=[asset("o/r", f"v{n}", "x" * 200 + str(i)) for i in range(50)]) for n in range(5)]
         out = Path(self.dir.name) / "feed.json"
         with mock.patch.object(feed, "MAX_BYTES", 10_000), self.assertRaises(feed.Refused):
-            feed.build(out, FakeApi({"o/r": big}), previous=self.previous(1), now=NOW, plan={"o/r": 30}, say=lambda *a, **k: None)
+            feed.build(out, FakeApi({"o/r": big}), previous=self.previous(1), now=NOW, plan={"o/r": 30}, say=lambda *a, **k: None,
+                       public_pem=PUBLIC, lock=Path(self.dir.name) / "lock")
         self.assertFalse(out.exists())
 
     def test_per_page_follows_the_plan(self):
-        api = FakeApi({"o/a": [], "o/b": []})
+        api = FakeApi({"o/a": [release("o/a", "v1")], "o/b": []})
         build_to(self.dir.name, api, self.previous(1), {"o/a": 30, "o/b": 100})
         self.assertEqual(sorted(api.asked), [("o/a", 30), ("o/b", 100)])
 
 
 class Sequence(unittest.TestCase):
-    def test_grows_from_the_previous_file(self):
-        with tempfile.TemporaryDirectory() as directory:
-            previous = Path(directory) / "p.signed"
-            previous.write_bytes(b"AAAA\n" + json.dumps({"schema": feed.SCHEMA, "sequence": 41}).encode())
-            out, _ = build_to(directory, FakeApi({}), str(previous), {})
-            self.assertEqual(json.loads(out.read_text())["sequence"], 42)
-            previous.write_bytes(b"AAAA\n" + json.dumps({"schema": feed.SCHEMA, "sequence": 42}).encode())
-            again, _ = build_to(directory, FakeApi({}), str(previous), {})
-            self.assertGreater(json.loads(again.read_text())["sequence"], 42)
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
 
-    def test_a_missing_publication_starts_at_one_but_an_unreadable_one_stops(self):
+    def test_grows_from_the_previous_file(self):
+        out, _ = build_to(self.dir.name, FakeApi({"o/r": [release("o/r", "v1")]}), previous_file(self.dir.name, 41), {"o/r": 30})
+        self.assertEqual(json.loads(out.read_text())["sequence"], 42)
+        again, _ = build_to(self.dir.name, FakeApi({"o/r": [release("o/r", "v1")]}), previous_file(self.dir.name, 42), {"o/r": 30})
+        self.assertGreater(json.loads(again.read_text())["sequence"], 42)
+
+    def test_a_404_without_prima_is_an_error_and_with_prima_starts_at_one(self):
         error = feed.urllib.error.HTTPError("u", 404, "no", {}, None)
         with mock.patch.object(feed.urllib.request, "urlopen", side_effect=error):
-            self.assertEqual(feed.previous_sequence(None), 0)
+            with self.assertRaises(feed.Refused):
+                feed.previous_sequence(None, PUBLIC)
+            self.assertEqual(feed.previous_sequence(None, PUBLIC, first=True), 0)
+            missing = str(Path(self.dir.name) / "nessuno.signed")
+            with self.assertRaises(feed.Refused):
+                build_to(self.dir.name, FakeApi({"o/r": [release("o/r", "v1")]}), missing, {"o/r": 30})
+            self.assertFalse((Path(self.dir.name) / "feed.json").exists())
+            out, _ = build_to(self.dir.name, FakeApi({"o/r": [release("o/r", "v1")]}), missing, {"o/r": 30}, first=True)
+            self.assertEqual(json.loads(out.read_text())["sequence"], 1)
+
+    def test_a_server_error_stops_even_with_prima(self):
         error = feed.urllib.error.HTTPError("u", 500, "no", {}, None)
         with mock.patch.object(feed.urllib.request, "urlopen", side_effect=error):
-            with self.assertRaises(feed.Refused):
-                feed.previous_sequence(None)
+            for first in (False, True):
+                with self.assertRaises(feed.Refused):
+                    feed.previous_sequence(None, PUBLIC, first=first)
 
-    def test_a_previous_file_with_another_schema_stops(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "p"
-            path.write_bytes(b"AAAA\n" + json.dumps({"format": 2, "sequence": 9}).encode())
-            with self.assertRaises(feed.Refused):
-                feed.previous_sequence(str(path))
+    def test_prima_with_a_feed_already_there_stops(self):
+        with self.assertRaises(feed.Refused):
+            feed.previous_sequence(previous_file(self.dir.name, 8), PUBLIC, first=True)
+
+    def test_a_previous_signed_with_another_key_stops(self):
+        forged = previous_file(self.dir.name, 999, key=OTHER_KEY)
+        with self.assertRaises(feed.Refused):
+            feed.previous_sequence(forged, PUBLIC)
+        with self.assertRaises(feed.Refused):
+            build_to(self.dir.name, FakeApi({"o/r": [release("o/r", "v1")]}), forged, {"o/r": 30})
+
+    def test_a_previous_without_a_signature_or_with_another_schema_stops(self):
+        path = Path(self.dir.name) / "p"
+        path.write_bytes(b"AAAA\n" + json.dumps({"schema": feed.SCHEMA, "sequence": 9}).encode())
+        with self.assertRaises(feed.Refused):
+            feed.previous_sequence(str(path), PUBLIC)
+        signed = signed_feed(3)
+        path.write_bytes(signed.replace(b'"sequence":3', b'"sequence":9'))  # firma su byte diversi
+        with self.assertRaises(feed.Refused):
+            feed.previous_sequence(str(path), PUBLIC)
+
+    def test_two_parallel_publications_get_different_sequences(self):
+        online = Path(self.dir.name) / "online.signed"
+        online.write_bytes(signed_feed(8))
+        sequences, errors = [], []
+
+        def publisher(signed_path):
+            # Un caricamento lento: senza il lock l'altra generazione leggerebbe ancora 8.
+            threading.Event().wait(0.3)
+            online.write_bytes(Path(signed_path).read_bytes())
+
+        def run(name):
+            try:
+                report = feed.publish(Path(self.dir.name) / name, FakeApi({"o/r": [release("o/r", "v1")]}), KEY, publisher, previous=str(online), now=NOW,
+                                      plan={"o/r": 30}, say=lambda *a, **k: None, public_pem=PUBLIC, lock=Path(self.dir.name) / "lock")
+                sequences.append(report["sequenza"])
+            except Exception as error:  # pragma: no cover
+                errors.append(error)
+
+        threads = [threading.Thread(target=run, args=(name,)) for name in ("a", "b")]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        self.assertEqual(errors, [])
+        self.assertEqual(sorted(sequences), [9, 10])
+
+    def test_publishing_stops_when_the_online_sequence_moved_meanwhile(self):
+        online = Path(self.dir.name) / "online.signed"
+        online.write_bytes(signed_feed(8))
+        uploaded = []
+
+        class Racing(FakeApi):
+            def releases(self, repo, per_page):
+                online.write_bytes(signed_feed(9))  # qualcuno pubblica mentre generiamo (fuori dal nostro lock)
+                return super().releases(repo, per_page)
+
+        with self.assertRaises(feed.Refused):
+            feed.publish(Path(self.dir.name) / "o", Racing({"o/r": [release("o/r", "v1")]}), KEY, uploaded.append, previous=str(online), now=NOW,
+                         plan={"o/r": 30}, say=lambda *a, **k: None, public_pem=PUBLIC, lock=Path(self.dir.name) / "lock")
+        self.assertEqual(uploaded, [])
+
+
+class NoEmptyFeed(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.previous = previous_file(self.dir.name, 4)
+        self.out = Path(self.dir.name) / "feed.json"
+        self.out.write_bytes(b"FILE PRECEDENTE")
+
+    def refused(self, api, plan, **options):
+        with self.assertRaises(feed.Refused):
+            build_to(self.dir.name, api, self.previous, plan, **options)
+        self.assertEqual(self.out.read_bytes(), b"FILE PRECEDENTE")
+        self.assertFalse(self.out.with_name("feed.json.tmp").exists())
+
+    def test_all_requests_failing_keeps_the_previous_file(self):
+        self.refused(FakeApi({"o/a": OSError("HTTP 502"), "o/b": OSError("HTTP 502")}), {"o/a": 30, "o/b": 30})
+
+    def test_zero_releases_keeps_the_previous_file(self):
+        self.refused(FakeApi({"o/a": [], "o/b": [release("o/b", "v1", draft=True)]}), {"o/a": 30, "o/b": 30})
+
+    def test_more_than_two_percent_failed_keeps_the_previous_file(self):
+        plan = {f"o/r{n}": 30 for n in range(50)}
+        answers = {repo: [release(repo, "v1")] for repo in plan}
+        answers["o/r0"] = answers["o/r1"] = OSError("HTTP 502")  # 4%
+        self.refused(FakeApi(answers), plan)
+
+    def test_up_to_two_percent_is_accepted(self):
+        plan = {f"o/r{n}": 30 for n in range(50)}
+        answers = {repo: [release(repo, "v1")] for repo in plan}
+        answers["o/r0"] = OSError("HTTP 502")  # 2%
+        build_to(self.dir.name, FakeApi(answers), self.previous, plan)
+        self.assertNotEqual(self.out.read_bytes(), b"FILE PRECEDENTE")
+
+    def test_the_empty_feed_is_not_signed_either(self):
+        uploaded = []
+        with self.assertRaises(feed.Refused):
+            feed.publish(Path(self.dir.name) / "o", FakeApi({"o/a": OSError("HTTP 502")}), KEY, uploaded.append, previous=self.previous, now=NOW,
+                         plan={"o/a": 30}, say=lambda *a, **k: None, public_pem=PUBLIC, lock=Path(self.dir.name) / "lock")
+        self.assertEqual(uploaded, [])
+        self.assertFalse((Path(self.dir.name) / "o" / "shift-releases-v1.signed").exists())
 
 
 class TokenNeverShows(unittest.TestCase):
@@ -223,22 +374,34 @@ class TokenNeverShows(unittest.TestCase):
             feed.Api(token=None).releases("o/r", 30)
         self.assertEqual(calls, [["gh", "api", "repos/o/r/releases?per_page=30"]])
 
+    def test_gh_stderr_is_not_repeated_only_the_code(self):
+        def run(argv, **kwargs):
+            return subprocess.CompletedProcess(argv, 1, stdout="", stderr=f"error connecting with {SECRET} at /home/persona/x")
+
+        with mock.patch.object(feed.subprocess, "run", run), mock.patch.object(feed.time, "sleep"):
+            with self.assertRaises(OSError) as raised:
+                feed.Api(token=None).releases("o/r", 30)
+        self.assertNotIn(SECRET, str(raised.exception))
+        self.assertNotIn("persona", str(raised.exception))
+        self.assertIn("1", str(raised.exception))
+
     def test_a_whole_run_leaves_the_token_out_of_stdout_stderr_and_file(self):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory) / "feed.json"
-            previous = Path(directory) / "p"
-            previous.write_bytes(b"AAAA\n" + json.dumps({"schema": feed.SCHEMA, "sequence": 1}).encode())
+            previous = previous_file(directory, 1)
             stdout, stderr = io.StringIO(), io.StringIO()
             with (
                 mock.patch.dict(os.environ, {feed.DEFAULT_TOKEN_ENV: SECRET}),
+                mock.patch.object(feed, "public_key_bytes", return_value=PUBLIC),
                 mock.patch.object(feed, "repo_plan", return_value={"o/r": 30}),
                 mock.patch.object(feed.Api, "_get", side_effect=OSError(f"boom {SECRET}")),
                 mock.patch.object(feed.time, "sleep"),
                 contextlib.redirect_stdout(stdout),
                 contextlib.redirect_stderr(stderr),
             ):
-                feed.main(["build", "--out", str(out), "--previous", str(previous)])
-            self.assertNotIn(SECRET, stdout.getvalue() + stderr.getvalue() + out.read_text())
+                feed.main(["build", "--out", str(out), "--previous", str(previous), "--lock", str(Path(directory) / "lock")])
+            self.assertNotIn(SECRET, stdout.getvalue() + stderr.getvalue())
+            self.assertFalse(out.exists())
             self.assertIn("o/r", stderr.getvalue())
 
 
@@ -269,7 +432,6 @@ class Plan(unittest.TestCase):
                 feed.repo_plan()
 
 
-@unittest.skipIf(Ed25519PrivateKey is None, "serve `cryptography`")
 class SignedWithTheCatalogChain(unittest.TestCase):
     def test_sign_and_verify_with_a_test_key_without_the_edition_checks(self):
         key = Ed25519PrivateKey.generate()

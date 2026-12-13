@@ -5,9 +5,14 @@ con la stessa catena del catalogo e si pubblica nella release `catalogo`:
 
     python3 tools/feed_rilasci.py repos                                   # l'elenco dei repo e il `per_page` di ciascuno
     python3 tools/feed_rilasci.py build --out DIR/shift-releases-v1.json  # chiede l'API, scrive il file, stampa i numeri
-    python3 tools/catalogo_remoto.py sign --in DIR/shift-releases-v1.json --out DIR/shift-releases-v1.signed
     python3 tools/feed_rilasci.py check --in DIR/shift-releases-v1.json
-    GH_REPO=pampa-stack/shiftanything packaging/pubblica-release.sh catalogo DIR/shift-releases-v1.signed
+    python3 tools/feed_rilasci.py pubblica --out-dir DIR                  # build + firma + ricontrollo + pubblicazione, sotto un solo lock
+
+Il precedente si legge dal feed già pubblicato (o da `--previous`) e se ne verifica la FIRMA con la chiave pubblica del catalogo:
+la sequenza nuova è precedente + 1. Un 404 sul precedente è un errore; solo la prima pubblicazione, con `--prima`, parte da 1.
+`build` e `pubblica` prendono un `flock` (`--lock`, predefinito nella cartella temporanea): generare, firmare e pubblicare non si
+sovrappongono. Prima di caricare, `pubblica` rilegge la sequenza online e si ferma se non è più quella da cui è partita.
+Le release sono 0, o le richieste fallite sono più del 2%: nessun file scritto, nessuna firma, il file precedente resta com'è.
 
 Login: `gh api` (predefinito) oppure un token letto SOLO dalla variabile d'ambiente `SHIFT_FEED_TOKEN` (`--token-env`
 cambia il nome): va nell'intestazione HTTP, mai in argv e mai in un messaggio o in un log.
@@ -23,11 +28,13 @@ Se un pezzo non si legge (una costante senza `repo`, un elenco che non torna) lo
 """
 
 import argparse
+import contextlib
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import tomllib
 import urllib.error
@@ -62,9 +69,14 @@ TIME_RULE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 RELEASE_KEYS = ("tag_name", "name", "draft", "prerelease", "published_at", "assets")
 ASSET_KEYS = ("name", "browser_download_url", "size", "digest")
 DEFAULT_TOKEN_ENV = "SHIFT_FEED_TOKEN"
-# Quante release per repo entrano nel file. Con `per_page` pieno il file reale era di 84,9 MB (13 dic 2026, 1058 repo):
-# con 5 per repo sta sotto il tetto (circa 18 MiB). Il valore è una proposta da confermare con il MAIN.
-DEFAULT_MAX_RELEASES = 5
+# Quali release di ogni repo entrano nel file (decisione del MAIN): tutte quelle più nuove della terza stabile (non prerelease,
+# non bozza) e la terza stabile stessa, al massimo DEFAULT_MAX_RELEASES. Con `per_page` pieno il file reale era di 84,9 MB.
+STABLES_KEPT = 3
+DEFAULT_MAX_RELEASES = 10
+# Sopra questa quota di richieste fallite (e con 0 release) il file non si scrive e non si firma.
+MAX_FAILED_SHARE = 0.02
+LOCK_PATH = Path(tempfile.gettempdir()) / "shift-feed-rilasci.lock"
+FEED_NAME = "shift-releases-v1"
 
 
 class Unreliable(Exception):
@@ -278,7 +290,8 @@ class Api:
         if done.returncode != 0:
             if "404" in done.stderr or "Not Found" in done.stderr:
                 raise NotFound(path)
-            raise OSError(done.stderr.strip().splitlines()[-1][:200] if done.stderr.strip() else f"gh ha risposto {done.returncode}")
+            # Solo l'esito e il codice: lo stderr di `gh` non entra nei log.
+            raise OSError(f"gh ha risposto {done.returncode}")
         try:
             return json.loads(done.stdout)
         except ValueError:
@@ -329,6 +342,23 @@ def trim_release(item, repo, stats):
     }
 
 
+def select_releases(releases, stables=STABLES_KEPT, max_releases=DEFAULT_MAX_RELEASES):
+    """Le release (già senza bozze, dalla più nuova) fino alla `stables`-esima stabile compresa, al massimo `max_releases`.
+
+    Senza abbastanza stabili tra quelle lette si tiene quello che c'è, sempre entro il tetto.
+    """
+    kept, seen = [], 0
+    for release in releases:
+        if len(kept) >= max_releases:
+            break
+        kept.append(release)
+        if not release["prerelease"]:
+            seen += 1
+            if seen >= stables:
+                break
+    return kept
+
+
 def collect(plan, api, workers=6, max_releases=DEFAULT_MAX_RELEASES):
     """({repo: [release]}, errori, statistiche) interrogando l'API per ogni repo del piano."""
     stats = {"drafts": 0, "unreadable_releases": 0, "dropped_assets": 0}
@@ -351,7 +381,7 @@ def collect(plan, api, workers=6, max_releases=DEFAULT_MAX_RELEASES):
                 problems[repo] = "la risposta non è una lista"
             else:
                 kept = [trim_release(item, repo, stats) for item in answer]
-                releases[repo] = [release for release in kept if release][:max_releases]
+                releases[repo] = select_releases([release for release in kept if release], max_releases=max_releases)
     return releases, problems, stats
 
 
@@ -359,34 +389,71 @@ def timestamp(moment):
     return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def previous_sequence(source):
-    """La sequenza del file già pubblicato: `source` è un percorso, un URL, o `None` per quello pubblicato; 404 vuol dire 0."""
+def _fetch_previous(source):
+    """I byte del feed firmato già pubblicato, o `None` se non c'è (404, o un percorso locale che non esiste)."""
     if source is None:
         source = PUBLISHED_URL
-    if source.startswith("https://"):
+    if not source.startswith("https://"):
         try:
-            with urllib.request.urlopen(urllib.request.Request(source, headers={"User-Agent": "shift-feed-rilasci"}), timeout=120) as response:
-                data = response.read(MAX_BYTES + 4096)
-        except urllib.error.HTTPError as error:
-            if error.code == 404:
-                return 0
-            raise Refused(f"non riesco a leggere il feed già pubblicato (HTTP {error.code}): senza la sequenza precedente non si riparte") from None
-        except (urllib.error.URLError, TimeoutError) as error:
-            raise Refused(f"non riesco a leggere il feed già pubblicato ({type(error).__name__}): senza la sequenza precedente non si riparte") from None
-    else:
-        data = Path(source).read_bytes()
-    # Il file firmato ha la riga della firma (base64, senza `{`) e poi il JSON.
-    start = data.find(b"{")
+            return Path(source).read_bytes()
+        except FileNotFoundError:
+            return None
     try:
-        document = json.loads(data[start:]) if start >= 0 else None
-    except ValueError:
-        document = None
+        with urllib.request.urlopen(urllib.request.Request(source, headers={"User-Agent": "shift-feed-rilasci"}), timeout=120) as response:
+            return response.read(MAX_BYTES + 4096)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise Refused(f"non riesco a leggere il feed già pubblicato (HTTP {error.code}): senza la sequenza precedente non si riparte") from None
+    except (urllib.error.URLError, TimeoutError) as error:
+        raise Refused(f"non riesco a leggere il feed già pubblicato ({type(error).__name__}): senza la sequenza precedente non si riparte") from None
+
+
+def public_key_bytes():
+    import catalogo_remoto
+
+    return catalogo_remoto.PUBLIC_KEY.read_bytes()
+
+
+def previous_sequence(source, public_pem, first=False):
+    """La sequenza del feed già pubblicato, dopo aver verificato la sua firma con la chiave pubblica del catalogo.
+
+    `source`: un percorso, un URL, o `None` per quello pubblicato. Se non c'è (404) è un errore, tranne con `first=True`
+    (la prima pubblicazione, `--prima`), che dà 0; con `first=True` un feed che esiste già è invece un errore.
+    """
+    import catalogo_remoto
+
+    data = _fetch_previous(source)
+    if data is None:
+        if first:
+            return 0
+        raise Refused("il feed precedente non c'è (404): se è la prima pubblicazione dillo con `--prima`, altrimenti non si riparte da 1")
+    if first:
+        raise Refused("`--prima` ma un feed è già pubblicato: ripartire da 1 farebbe scartare il nuovo ai client che hanno visto una sequenza più alta")
+    try:
+        catalogo_remoto.verify(data, public_pem)
+        document = json.loads(data.partition(b"\n")[2].decode("utf-8"))
+    except Exception:  # firma, base64, JSON o schema: per chi chiama è tutto "non verificato"
+        raise Refused("il feed precedente non ha una firma valida con la chiave pubblica del catalogo") from None
     if not isinstance(document, dict):
         raise Refused("il feed precedente non si legge")
     sequence = document.get("sequence")
-    if document.get("schema") != SCHEMA or not isinstance(sequence, int) or sequence < 1:
+    if document.get("schema") != SCHEMA or not isinstance(sequence, int) or isinstance(sequence, bool) or sequence < 1:
         raise Refused("il feed precedente non ha lo schema o la sequenza attesi")
     return sequence
+
+
+@contextlib.contextmanager
+def locked(path=None):
+    """Un `flock` esclusivo: chi arriva dopo aspetta. Serve a non far sovrapporre generazione, firma e pubblicazione."""
+    import fcntl
+
+    with open(path or LOCK_PATH, "a+") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
 
 
 def render(releases, sequence, now):
@@ -461,6 +528,10 @@ def check_parsed(document):
                 raise Refused(f"{repo}: una release non ha i campi dello schema")
             if not isinstance(release["tag_name"], str) or not release["tag_name"] or release["draft"] is not False:
                 raise Refused(f"{repo}: tag mancante o bozza")
+            if release["name"] is not None and not isinstance(release["name"], str):
+                raise Refused(f"{repo} {release['tag_name']}: `name` non è una stringa né null")
+            if release["published_at"] is not None and not isinstance(release["published_at"], str):
+                raise Refused(f"{repo} {release['tag_name']}: `published_at` non è una stringa né null")
             if not isinstance(release["prerelease"], bool) or not isinstance(release["assets"], list):
                 raise Refused(f"{repo} {release['tag_name']}: `prerelease` o `assets` non validi")
             for asset in release["assets"]:
@@ -480,23 +551,75 @@ def check_parsed(document):
 # --- Riga di comando -----------------------------------------------------------------------------------------------------
 
 
-def build(out, api, previous=None, now=None, plan=None, say=print, max_releases=DEFAULT_MAX_RELEASES):
+def _check_collected(releases, problems, requested):
+    """Il file vuoto, o con troppe richieste fallite, non si scrive e non si firma."""
+    total = sum(len(items) for items in releases.values())
+    if total == 0:
+        raise Refused("le release sono 0: non scrivo né firmo un feed vuoto (il file precedente resta)")
+    if len(problems) > MAX_FAILED_SHARE * requested:
+        raise Refused(
+            f"{len(problems)} richieste fallite su {requested} (più del {MAX_FAILED_SHARE:.0%}): non scrivo né firmo (il file precedente resta)"
+        )
+
+
+def _generate(out, api, previous, public_pem, first, now, plan, say, max_releases):
     now = (now or datetime.now(timezone.utc)).replace(microsecond=0)
     plan = plan if plan is not None else repo_plan()
+    # Il precedente prima delle richieste all'API: senza una sequenza verificata non serve chiedere niente.
+    base = previous_sequence(previous, public_pem, first)
     releases, problems, stats = collect(plan, api, max_releases=max_releases)
     for repo, why in sorted(problems.items()):
         say(f"ATTENZIONE {repo}: {why} (resta fuori dal file, il launcher lo chiede all'API)", file=sys.stderr)
-    sequence = previous_sequence(previous) + 1
+    _check_collected(releases, problems, len(plan))
+    sequence = base + 1
     data = render(releases, sequence, now)
     check_document(data)
-    Path(out).write_bytes(data)
+    out = Path(out)
+    temporary = out.with_name(out.name + ".tmp")
+    temporary.write_bytes(data)
+    os.replace(temporary, out)
     report = numbers(releases, len(data))
     report.update(repo_senza_risposta=len(problems), bozze_scartate=stats["drafts"], asset_scartati=stats["dropped_assets"], sequenza=sequence)
     say(
         "repo {repo}, release {release}, asset {asset}, asset senza digest {asset_senza_digest}, byte {byte} "
         "(sequenza {sequenza}; repo senza risposta {repo_senza_risposta}, bozze scartate {bozze_scartate}, asset scartati {asset_scartati})".format(**report)
     )
+    return report, base
+
+
+def build(out, api, previous=None, now=None, plan=None, say=print, max_releases=DEFAULT_MAX_RELEASES, first=False, public_pem=None, lock=None):
+    """Scrive il feed (non firmato) sotto il lock. Rifiuta, senza toccare `out`, se il precedente non torna o il risultato è vuoto."""
+    public_pem = public_pem if public_pem is not None else public_key_bytes()
+    with locked(lock):
+        report, _ = _generate(out, api, previous, public_pem, first, now, plan, say, max_releases)
     return report
+
+
+def publish(out_dir, api, key, publisher, previous=None, now=None, plan=None, say=print, max_releases=DEFAULT_MAX_RELEASES, first=False, public_pem=None, lock=None):
+    """Genera, firma e pubblica sotto lo stesso lock; prima di caricare rilegge la sequenza online e deve essere ancora quella letta."""
+    import catalogo_remoto
+
+    public_pem = public_pem if public_pem is not None else public_key_bytes()
+    out_dir = Path(out_dir)
+    with locked(lock):
+        out_dir.mkdir(parents=True, exist_ok=True)
+        source, signed_path = out_dir / f"{FEED_NAME}.json", out_dir / f"{FEED_NAME}.signed"
+        report, base = _generate(source, api, previous, public_pem, first, now, plan, say, max_releases)
+        signed_path.write_bytes(catalogo_remoto.sign(source.read_bytes(), key, public_pem))
+        online = previous_sequence(previous, public_pem, first)
+        if online != base:
+            raise Refused(f"la sequenza online è passata da {base} a {online} mentre generavo: non pubblico, riparti da capo")
+        publisher(signed_path)
+    say(f"pubblicata la sequenza {report['sequenza']}")
+    return report
+
+
+def publish_with_script(signed_path):
+    env = dict(os.environ)
+    env.setdefault("GH_REPO", "pampa-stack/shiftanything")
+    done = subprocess.run([str(ROOT / "packaging" / "pubblica-release.sh"), "catalogo", str(signed_path)], env=env)
+    if done.returncode != 0:
+        raise Refused(f"pubblica-release.sh ha risposto {done.returncode}")
 
 
 def main(argv=None):
@@ -505,24 +628,36 @@ def main(argv=None):
     commands.add_parser("repos", help="stampa i repo e il per_page")
     build_cmd = commands.add_parser("build")
     build_cmd.add_argument("--out", required=True)
-    build_cmd.add_argument("--previous", help="il feed precedente (file o URL) per la sequenza; predefinito: quello pubblicato")
-    build_cmd.add_argument("--max-releases", type=int, default=DEFAULT_MAX_RELEASES, help="le release più nuove di ogni repo che entrano nel file (predefinito %(default)s)")
-    build_cmd.add_argument("--token-env", help=f"legge il token da questa variabile d'ambiente (predefinito {DEFAULT_TOKEN_ENV}); senza, usa `gh api`")
+    publish_cmd = commands.add_parser("pubblica", help="build, firma, ricontrollo della sequenza e pubblicazione sotto un solo lock")
+    publish_cmd.add_argument("--out-dir", required=True)
+    publish_cmd.add_argument("--key-env", default="SHIFT_CATALOG_SIGNING_KEY")
+    for command in (build_cmd, publish_cmd):
+        command.add_argument("--previous", help="il feed precedente (file o URL) per la sequenza; predefinito: quello pubblicato")
+        command.add_argument("--prima", action="store_true", help="la prima pubblicazione: senza un precedente la sequenza parte da 1 (altrimenti un 404 è un errore)")
+        command.add_argument("--lock", help=f"il file del flock (predefinito {LOCK_PATH})")
+        command.add_argument("--max-releases", type=int, default=DEFAULT_MAX_RELEASES, help="il tetto di release per repo (predefinito %(default)s)")
+        command.add_argument("--token-env", help=f"legge il token da questa variabile d'ambiente (predefinito {DEFAULT_TOKEN_ENV}); senza, usa `gh api`")
     check_cmd = commands.add_parser("check")
     check_cmd.add_argument("--in", dest="source", required=True)
     args = parser.parse_args(argv)
+    import catalogo_remoto
+
     try:
         if args.command == "repos":
             for repo, per_page in repo_plan().items():
                 print(f"{repo} {per_page}")
-        elif args.command == "build":
+        elif args.command in ("build", "pubblica"):
             env_name = args.token_env or DEFAULT_TOKEN_ENV
             api = Api(token=os.environ.get(env_name) or None)
-            build(args.out, api, previous=args.previous, max_releases=args.max_releases)
+            common = dict(previous=args.previous, max_releases=args.max_releases, first=args.prima, lock=args.lock)
+            if args.command == "build":
+                build(args.out, api, **common)
+            else:
+                publish(args.out_dir, api, catalogo_remoto.private_key(args.key_env), publish_with_script, **common)
         else:
             check_document(Path(args.source).read_bytes())
             print("feed valido")
-    except (Refused, Unreliable) as why:
+    except (Refused, Unreliable, catalogo_remoto.Refused) as why:
         print(f"RIFIUTATO: {why}", file=sys.stderr)
         return 1
     return 0

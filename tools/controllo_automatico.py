@@ -282,7 +282,7 @@ def audit_candidates(paths, cache, github, today):
                        if system in row["systems"]} for system in standard.SYSTEMS}
     listed = repo_list([card for card in cards if not any(
         p.get("canale") in {"homebrew", "winget", "flathub", "snap"} for p in card["packages"]
-    )], {}, results, {})
+    )], {}, results)
     return {"date": today.isoformat(), "candidates": len(cards), "github_repos": len({repository(c).lower() for c in cards if repository(c)}),
             "requests": github.calls, "points": github.points, "errors": len(errors),
             "passes": sum(any(row["passes"] for row in item["systems"].values()) for item in evaluated.values()),
@@ -797,13 +797,13 @@ def merge_linux(auto, esiti, readings, today):
     return auto, esiti
 
 
-def repo_list(cards, verified, results, mac=None):
+def repo_list(cards, verified, results):
     """Progetti GitHub con evidenza di assenza di pacchetti su tutti i sistemi controllati."""
     listed = {}
     empty = {"nessun pacchetto per questo sistema e chip", "nessuna release", "solo pacchetti di un altro componente"}
     for card in cards:
         app_id = card["id"]
-        if any(proven(verified, system, app_id) for system in standard.SYSTEMS):
+        if any(proven(verified, f"{system}/{arch}", app_id) for system, arch in SYSTEMS):
             continue
         rows = [results[system].get(app_id) for system in standard.SYSTEMS]
         if any(row and row["passes"] for row in rows):
@@ -1128,7 +1128,7 @@ def main(argv=None):
                 auto, results = build(cards, verified, found, picks, mac, previous, today, linux=linux)
                 validate(auto, {card["id"] for card in cards}, verified)
                 write(auto, args.out)
-                summary = write_report(args.report, results, repo_list(cards, verified, results, mac), mac, today)
+                summary = write_report(args.report, results, repo_list(cards, verified, results), mac, today)
                 print(json.dumps(summary, indent=2, ensure_ascii=False))
             print(f"{github.calls} richieste GraphQL, {github.points} punti GitHub")
         elif args.command == "candidati":

@@ -6,13 +6,16 @@ statico sul sorgente gira sempre. In CI questi test non vedono il browser: li la
 """
 
 import glob
+import gzip
 import html.parser
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 import re
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -57,7 +60,7 @@ class Dom(html.parser.HTMLParser):
         return [n for n in self.elements if (tag is None or n["tag"] == tag) and all(n["attrs"].get(k[:-1] if k.endswith("_") else k.replace("_", "-")) == v for k, v in attrs.items())]
 
 
-def run_page(language, cards, baseline=False):
+def run_page(language, cards):
     """Il DOM finale di `{language}.html` con gli script della catena del catalogo e `cards` come file firmato."""
     page = (FRONTEND / f"{language}.html").read_text()
     start, end = page.index('<script src="numbers.js">'), page.index("</body>")
@@ -67,22 +70,42 @@ def run_page(language, cards, baseline=False):
     shim = "<script>window.__TAURI__={core:{invoke:()=>Promise.resolve(null)}};window.__shiftCards=" + json.dumps(cards).replace("</", "<\\/") + ";</script>"
     report = "<script>document.body.setAttribute('data-report',JSON.stringify({drawn:[...(window.__shiftCardsDrawn||{drawn:[]}).drawn],failed:(window.__shiftCardsDrawn||{failed:[]}).failed}))</script>"
     text = page[:start] + shim + scripts + report + page[end:]
-    text = text.replace("<head>", f'<head><base href="{FRONTEND.as_uri()}/">', 1)
-    with tempfile.TemporaryDirectory() as folder:
-        target = Path(folder) / "page.html"
-        target.write_text(text)
-        # Il profilo va in una cartella nostra dentro la temporanea: headless-shell ne
-        # crea una per ogni avvio sotto /tmp senza pulirla, e su macchine cariche lo
-        # scratch accumulato rallenta ogni dump. Le immagini non si caricano: il test
-        # legge solo elementi, attributi e testo, e il DOM restituito è identico a quello
-        # con le immagini (stesso hash), senza le ~4900 letture/decodifiche di file
-        # locali per dump su cui `--dump-dom` aspetta il caricamento completo.
-        out = subprocess.run(
-            [chrome(), "--no-sandbox", "--disable-gpu", "--allow-file-access-from-files",
-             f"--user-data-dir={Path(folder) / 'profile'}", "--blink-settings=imagesEnabled=false",
-             "--dump-dom", target.as_uri()],
-            capture_output=True, text=True, timeout=120, check=True,
-        ).stdout
+    # Chromium riceve la pagina integrale solo in memoria. I file JS e CSS
+    # si leggono dalla stessa directory di prima, tramite l'indirizzo locale.
+    payload = gzip.compress(text.encode("utf-8"), compresslevel=1)
+
+    class FixtureHandler(SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=FRONTEND, **kwargs)
+
+        def do_GET(self):
+            if self.path != "/page.html":
+                super().do_GET()
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Encoding", "gzip")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(payload)
+
+        def log_message(self, format, *args):
+            pass
+
+    with tempfile.TemporaryDirectory() as folder, ThreadingHTTPServer(("127.0.0.1", 0), FixtureHandler) as server:
+        thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.1})
+        thread.start()
+        try:
+            out = subprocess.run(
+                [chrome(), "--no-sandbox", "--disable-gpu",
+                 f"--user-data-dir={Path(folder) / 'profile'}", "--blink-settings=imagesEnabled=false",
+                 "--dump-dom", f"http://127.0.0.1:{server.server_port}/page.html"],
+                capture_output=True, text=True, timeout=120, check=True,
+            ).stdout
+        finally:
+            server.shutdown()
+            thread.join()
     dom = Dom()
     dom.feed(out)
     return dom

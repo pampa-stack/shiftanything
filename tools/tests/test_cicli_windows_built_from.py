@@ -110,7 +110,7 @@ class BuildScript(unittest.TestCase):
         (self.lot / "strumenti/cycle.sh").write_text("# job prefix w9-\n")
         (self.root / "crates").mkdir()
         (self.root / "crates/lib.rs").write_text("fn main() {}\n")
-        self.git("init", "-q")
+        self.git("init", "-q", "--template=")
         self.git("add", "-A")
         self.git("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", "c")
         self.commit = self.git("rev-parse", "HEAD").strip()

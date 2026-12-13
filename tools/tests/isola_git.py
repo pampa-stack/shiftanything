@@ -25,6 +25,8 @@ def isola() -> None:
         os.environ.pop(name, None)
     os.environ["GIT_CONFIG_NOSYSTEM"] = "1"
     os.environ["GIT_TERMINAL_PROMPT"] = "0"
+    # I repo temporanei non usano i template installati (fra cui i file hook .sample).
+    os.environ["GIT_TEMPLATE_DIR"] = ""
     # git legge anche `$XDG_CONFIG_HOME/git/ignore` (un file ignorato globalmente sparisce da `git add -A`) e `attributes`.
     # Una volta sola per processo: il segno è la variabile che porta la cartella che abbiamo creato noi.
     if MARCA not in os.environ or os.environ[MARCA] != os.environ.get("XDG_CONFIG_HOME"):

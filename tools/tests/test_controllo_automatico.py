@@ -367,14 +367,14 @@ class Flusso(unittest.TestCase):
             def read(self, repos, save):
                 self.calls += 1
                 for repo in repos:
-                    save(repo, {**release(repo, "v1.2.3", DIGEST), "license": "MIT", "stars": 9})
+                    save(repo, {**release(repo, "v1.2.3", asset(repo, "v1.2.3", "gimlet-1.2.3-linux-x86_64.AppImage")), "license": "MIT", "stars": 9})
                 return {}
 
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)
             candidates = path / "homebrew.jsonl"
-            candidates.write_text(json.dumps({"fonte": "homebrew", "id_fonte": "alpha", "nome": "alpha",
-                                              "repo": "https://github.com/x/alpha", "pacchetti": []}) + "\n")
+            candidates.write_text(json.dumps({"fonte": "homebrew", "id_fonte": "gimlet", "nome": "gimlet",
+                                              "repo": "https://github.com/x/gimlet", "pacchetti": []}) + "\n")
             cache = standard.Cache(path / "cache", DAY)
             with mock.patch.object(tool, "downloadable", return_value=True) as head:
                 first = tool.audit_candidates([candidates], cache, GitHub(), DAY)

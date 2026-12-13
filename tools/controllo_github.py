@@ -14,16 +14,25 @@ releaseAssets(first: 25, after: %s) {
 
 def request(query):
     response = subprocess.run(
-        ["gh", "api", "--hostname", "github.com", "graphql", "--input", "-"],
+        ["gh", "api", "--hostname", "github.com", "graphql", "--include", "--input", "-"],
         input=json.dumps({"query": query}), capture_output=True, text=True, timeout=120, check=False,
     )
+    header, separator, body = response.stdout.partition("\n\n")
     try:
-        reply = json.loads(response.stdout)
+        reply = json.loads(body if separator else header)
     except ValueError:
         reply = {"message": "risposta non JSON"}
+    headers = {}
+    for line in header.splitlines()[1:]:
+        key, colon, value = line.partition(":")
+        if colon:
+            headers[key.lower()] = value.strip()
+    if headers.get("x-ratelimit-remaining") == "0" and headers.get("x-ratelimit-reset", "").isdigit():
+        reply["reset"] = datetime.fromtimestamp(int(headers["x-ratelimit-reset"]), timezone.utc).isoformat()
     diagnostic = response.stderr.lower()
     if "secondary rate limit" in diagnostic or "(http 429)" in diagnostic:
-        reply["secondary_limit"] = True
+        retry = headers.get("retry-after", "")
+        reply["secondary_limit"] = int(retry) if retry.isdigit() else 60
     return reply
 
 
@@ -52,16 +61,18 @@ class Releases:
                 self.points += data["rateLimit"]["cost"]
             errors = reply.get("errors", [])
             secondary = reply.get("secondary_limit")
+            reset = reply.get("reset")
             limited = any(error.get("type") == "RATE_LIMITED" for error in errors)
+            limited |= bool(reset and reply.get("message"))
             if secondary and attempt == 0:
-                self.wait(60)
+                self.wait(max(60, secondary))
                 continue
             if not (limited or secondary):
                 if reply.get("message"):
                     raise RuntimeError("GitHub GraphQL ha rifiutato la richiesta")
                 return data, errors
-            if attempt == 0 and self.budget:
-                self._after_reset(self.budget["resetAt"])
+            if attempt == 0 and (reset or self.budget):
+                self._after_reset(reset or self.budget["resetAt"])
             else:
                 raise RuntimeError("quota GitHub GraphQL esaurita; riprendere dalla stessa cache")
 

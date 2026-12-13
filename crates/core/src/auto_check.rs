@@ -241,6 +241,11 @@ pub fn fresh(entry: &AutoCheck, today: Date) -> bool {
         .is_ok_and(|checked| today.since(checked).is_ok_and(|span| (0..=STALE_AFTER_DAYS).contains(&i64::from(span.get_days()))))
 }
 
+// A package digest cannot verify Mouzi's first-run folder selection on Linux (#336).
+pub(crate) fn suspended(id: &str, system: &str) -> bool {
+    system == "linux" && id == crate::curated::MOUZI.id
+}
+
 /// The entries worth using in this run: fresh on `today` (none when the day is unknown) and with
 /// a recipe compiled into this version of the app.
 pub fn usable(auto: &AutoChecked, today: Option<Date>, known: impl Fn(&str) -> bool) -> AutoChecked {
@@ -248,8 +253,11 @@ pub fn usable(auto: &AutoChecked, today: Option<Date>, known: impl Fn(&str) -> b
     let Some(today) = today else { return kept };
     for (system, architectures) in auto {
         for (architecture, entries) in architectures {
-            let fresh: BTreeMap<_, _> =
-                entries.iter().filter(|(id, entry)| known(id) && fresh(entry, today)).map(|(id, entry)| (id.clone(), entry.clone())).collect();
+            let fresh: BTreeMap<_, _> = entries
+                .iter()
+                .filter(|(id, entry)| !suspended(id, system) && known(id) && fresh(entry, today))
+                .map(|(id, entry)| (id.clone(), entry.clone()))
+                .collect();
             if !fresh.is_empty() {
                 kept.entry(system.clone()).or_default().insert(architecture.clone(), fresh);
             }
@@ -267,8 +275,14 @@ pub fn mark_expired(auto: &mut AutoChecked, today: Option<Date>) {
 
 /// The entries of one of `stems` on `platform` that install something with this version of the launcher.
 fn entries_of<'a>(auto: &'a AutoChecked, stems: &'a [&str], platform: Platform) -> impl Iterator<Item = &'a AutoCheck> {
-    let entries = names(platform).and_then(|(system, architecture)| auto.get(system).and_then(|architectures| architectures.get(architecture)));
-    stems.iter().filter_map(move |id| entries.and_then(|entries| entries.get(*id))).filter(move |entry| crate::standard::installable(entry, platform))
+    let location = names(platform);
+    stems
+        .iter()
+        .filter_map(move |id| {
+            let (system, architecture) = location.filter(|(system, _)| !suspended(id, system))?;
+            auto.get(system)?.get(architecture)?.get(*id)
+        })
+        .filter(move |entry| crate::standard::installable(entry, platform))
 }
 
 /// The app's entry here, of any tag, expired or not: what an update of an installed copy carries over
@@ -593,6 +607,9 @@ pub fn not_offered(recipes: &AutoChecked, id: &str, platform: Platform) -> Optio
     let Some((system, architecture)) = names(platform).filter(|_| !proven_kinds(platform).is_empty()) else {
         return Some(NotOffered::System);
     };
+    if suspended(id, system) {
+        return Some(NotOffered::Unchecked);
+    }
     let Some(entry) = recipes.get(system).and_then(|architectures| architectures.get(architecture)).and_then(|entries| entries.get(id)) else {
         return Some(NotOffered::Unchecked);
     };
@@ -886,6 +903,19 @@ mod tests {
     }
     fn checked_on(system: &str, architecture: &str, entry: AutoCheck) -> AutoChecked {
         BTreeMap::from([(system.to_string(), BTreeMap::from([(architecture.to_string(), BTreeMap::from([("alpha".to_string(), entry)]))]))])
+    }
+
+    #[test]
+    fn old_catalog_cannot_offer_mouzi_on_linux() {
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let mut auto = auto_with(PackageKind::AppImage, DAY);
+        auto.get_mut("linux").unwrap().get_mut("x64").unwrap().insert("mouzi".into(), entry(PackageKind::AppImage, DAY));
+        let fresh = usable(&auto, Some(DAY.parse().unwrap()), |_| true);
+
+        assert!(!ids(&fresh, "linux", "x64").contains("mouzi"));
+        assert!(ids(&fresh, "linux", "x64").contains("alpha"));
+        assert!(entry_of(&auto, &["mouzi"], linux).is_none());
+        assert_eq!(not_offered(&auto, "mouzi", linux), Some(NotOffered::Unchecked));
     }
 
     /// Each reason the page can show is told apart by what the list says, and a fresh installable check gives none.

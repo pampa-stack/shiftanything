@@ -249,6 +249,9 @@ fn recipe_present(copy: &Copy<'_>, kind: PackageKind) -> bool {
 /// (of any tag, expired or not) says its format, folder shape and pinned publisher; an app of a reviewed recipe goes by the
 /// newest receipt of that recipe.
 pub fn package<'a>(auto: &AutoChecked, copy: Copy<'_>, release: &'a Release, kinds: &[PackageKind]) -> Option<Live<'a>> {
+    if crate::auto_check::names(copy.platform).is_some_and(|(system, _)| copy.stems.iter().any(|id| crate::auto_check::suspended(id, system))) {
+        return None;
+    }
     let version = stable(release)?;
     // Never an older release, nor the same one: only a version the installed copy can move up to.
     if !release.version.as_ref().zip(copy.installed).is_some_and(|(new, installed)| crate::version::is_update(new, installed)) {
@@ -423,6 +426,20 @@ mod tests {
             package(&AutoChecked::new(), Copy { repo: REPO, stems: &["alpha"], platform: mac, installed: Some(&OLD) }, &new, &[PackageKind::Dmg])
                 .is_none()
         );
+    }
+
+    #[test]
+    fn mouzi_does_not_follow_linux_releases_without_a_catalog_entry() {
+        let app = crate::curated::MOUZI;
+        let repo = app.release_repository();
+        let tag = "v0.2.1";
+        let name = "Mouzi_0.2.1_amd64.AppImage";
+        let file = Asset { url: format!("{}{tag}/{name}", download_prefix(repo)), ..asset(tag, name, Some(&"b".repeat(64))) };
+        let new = release(tag, vec![file]);
+        let installed = crate::version::parse("0.2.0").unwrap();
+        let copy = Copy { repo, stems: &[app.id], platform: LINUX, installed: Some(&installed) };
+
+        assert!(package(&AutoChecked::new(), copy, &new, &[PackageKind::AppImage]).is_none());
     }
 
     #[test]

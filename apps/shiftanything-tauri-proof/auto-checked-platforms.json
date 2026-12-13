@@ -430,16 +430,6 @@
         "source": "digest",
         "tag": "v9.11.0"
       },
-      "mouzi": {
-        "asset": "Mouzi_0.2.1_amd64.AppImage",
-        "date": "2026-12-12",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "85a9e63c1c35c37269b77044613dc9e78e12fa62f0c1c94f7201e12407ad72d7",
-        "size": 86604280,
-        "source": "digest",
-        "tag": "v0.2.1"
-      },
       "museeks": {
         "asset": "Museeks_0.23.4_amd64.AppImage",
         "date": "2026-12-13",

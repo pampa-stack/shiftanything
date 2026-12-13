@@ -306,6 +306,7 @@
     no_package:['This release has no package this launcher can install on this system.','Questa release non ha un pacchetto che questo launcher sa installare per questo sistema.'],
     release_not_checked:['The latest release has not been checked yet.','L’ultima release non è ancora stata controllata.'],
     checked_file_gone:['The release no longer carries the exact file the check approved.','La release non ha più il file esatto approvato dal controllo.'],
+    github_limit:['GitHub’s request limit was reached: try again later, this button turns on by itself when the limit ends.','Limite di richieste di GitHub raggiunto: riprova più tardi, questo pulsante si riattiva da solo quando il limite scade.'],
     flatpak_unavailable:['Flatpak cannot install this app on this system now.','Flatpak non può installare questa app su questo sistema ora.'],
   };
   const notOfferedReason = code => notOfferedReasons[code]?.[it ? 1 : 0];
@@ -341,6 +342,15 @@
       return {label:it?'Codice sorgente':'Source code', target:entry.repo};
     }
     if (verified && app?.detected && app.compatible && app.installable) return {label:labels.install, enabled:snapshot.lifecycle_enabled, operation:'install', reason:standIn};
+    // An app the list offers «Install» on this system keeps the «Install» button when today's release cannot be installed (a reason, a release
+    // not read or not checked yet): never a download elsewhere. The App section lists these apps (#642), so none shows «GitHub releases».
+    if (verified) {
+      const why = standIn || notOfferedReason(reasonCode(snapshot, appId));
+      if (!why && snapshot.install_checks_pending?.includes(appId)) {
+        return {label:it?'Controllo…':'Checking…', enabled:false, busy:true, reason:it?'Controllo del pacchetto…':'Checking package…'};
+      }
+      return {label:labels.install, enabled:false, reason:why || (it?'Il pacchetto di questa release non è pronto ora.':'The package of this release is not ready now.')};
+    }
     if (entry?.delivery === 'web' && !entry.remote && https(entry.website)) {
       return {label:it?'Apri nel browser':'Open in browser', target:entry.website};
     }
@@ -422,7 +432,11 @@
     // ones, minus those whose button shows a reason or a manual download (#477). It does not wait for a release read (#473).
     const installableIds = [...new Set([...offered, ...snapshot.inventory.apps.filter(app => app.installed).map(app => app.id)])]
       .filter(id => installsHere(snapshot, id, inventory.get(id), offered));
-    window.dispatchEvent(new CustomEvent('native-installable', {detail:{available:snapshot.lifecycle_enabled, ids:installableIds}}));
+    // `base`: what the App section lists (#642): the apps the list offers «Install» on this system and the installed ones, whatever today's
+    // release says (an offered app whose release cannot be installed now keeps a disabled «Install» with its reason, see `primaryAction`).
+    const baseIds = [...new Set([...offered, ...snapshot.inventory.apps.filter(app => app.installed).map(app => app.id)])]
+      .filter(id => inventory.get(id)?.installed || !unsupportedHere(catalogById.get(id), snapshot.platform?.os?.toLowerCase()));
+    window.dispatchEvent(new CustomEvent('native-installable', {detail:{available:snapshot.lifecycle_enabled, ids:installableIds, base:baseIds, system:snapshot.platform?.os?.toLowerCase()}}));
     const detail = document.querySelector('.catalog-detail:not([hidden]) [data-app-content]');
     const primary = detail?.querySelector('[data-native-app]');
     if (primary && !detail.querySelector('.native-management')) {

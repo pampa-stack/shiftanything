@@ -45,6 +45,17 @@ class Reading(unittest.TestCase):
                 linux.classify({**found, **extra}, checks)
                 self.assertNotIn("scope", checks)
 
+    def test_dmg_shortcut_name_varies_but_other_extraction_errors_still_fail(self):
+        shortcut = "ERROR: Dangerous link path was ignored : Own/Drag here : /Applications"
+        output = self.root / "output"
+        output.mkdir()
+        with patch.object(linux, "sandbox", return_value=(2, shortcut + "\nSub items Errors: 1")):
+            linux.extract(["7z"], self.root / "own.dmg", output)
+        errors = shortcut + "\nERROR: Unsupported Method : Own\nSub items Errors: 2"
+        with patch.object(linux, "sandbox", return_value=(2, errors)), self.assertRaises(linux.Unreadable):
+            linux.extract(["7z"], self.root / "own.dmg", output)
+
+
     def test_metadata_with_non_string_identity_cannot_break_the_receipt(self):
         bundle = self.root / "Own.app"
         executable = bundle / "Contents/MacOS/Own"

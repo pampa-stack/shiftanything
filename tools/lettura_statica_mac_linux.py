@@ -79,13 +79,17 @@ def sandbox(args, source, output=None):
 
 def extract(args, source, directory):
     code, diagnostic = sandbox(args, source, directory)
-    errors = [line for line in diagnostic.splitlines() if line.startswith("ERROR:")]
-    # The standard DMG drag-and-drop shortcut names the system Applications
-    # directory. The extractor already suppressed it.
-    ignored_shortcut = (args[0] == "7z" and code == 2 and len(errors) == 1
-                        and re.fullmatch(r"ERROR: Dangerous link path was ignored : [^:]+/Applications : /Applications", errors[0])
-                        and diagnostic.splitlines()[-1:] == ["Sub items Errors: 1"])
-    if code and not ignored_shortcut:
+    lines = diagnostic.splitlines()
+    errors = [line for line in lines if line.startswith("ERROR:")]
+    # Authors can give the drag-and-drop shortcut any name. Match its target
+    # and require that the extractor suppressed every reported error.
+    ignored_shortcuts = (
+        args[0] == "7z" and code == 2 and errors
+        and all(re.fullmatch(r"ERROR: Dangerous link path was ignored : [^:]+ : /Applications", line)
+                for line in errors)
+        and lines[-1:] == [f"Sub items Errors: {len(errors)}"]
+    )
+    if code and not ignored_shortcuts:
         raise Unreadable(f"estrazione rifiutata ({args[0]}, codice {code})")
     for parent, directories, files in os.walk(directory, followlinks=False):
         for name in directories + files:

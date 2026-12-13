@@ -3,6 +3,12 @@
 import json
 from html import escape
 
+from catalogo_remoto import PUBLIC_KEY
+
+
+def repo_public_key():
+    return "".join(line for line in PUBLIC_KEY.read_text(encoding="ascii").splitlines() if not line.startswith("-----"))
+
 TEXT = {
     "Search repositories": "Cerca repository",
     "Category": "Categoria",
@@ -57,8 +63,9 @@ def pannello_repo(language, categories, *, hidden=True):
     )
     visibility = ' hidden' if hidden else ''
     category_labels = escape(json.dumps(categories, ensure_ascii=False), quote=True)
+    public_key = escape(repo_public_key(), quote=True)
     return (
-        f'<main class="main repo-panel" data-repo-panel{visibility} aria-labelledby="repo-title" data-category-labels="{category_labels}" {data}>'
+        f'<main class="main repo-panel" data-repo-panel{visibility} aria-labelledby="repo-title" data-repo-key="{public_key}" data-category-labels="{category_labels}" {data}>'
         '<div class="mhead"><h1 id="repo-title" class="h">Repo</h1></div>'
         '<form class="catalog-filters">'
         f'<label>{tl("Search repositories")}<input class="inp" type="search" name="query"></label>'

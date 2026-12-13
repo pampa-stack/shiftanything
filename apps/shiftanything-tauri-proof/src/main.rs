@@ -61,6 +61,21 @@ fn dispatch_social_link(link: SocialLink, opener: impl FnOnce(&std::ffi::OsStr) 
     Ok(())
 }
 #[tauri::command]
+async fn repo_catalog() -> Result<tauri::ipc::Response, String> {
+    use artcraft_launcher_core::shift_catalog::{MAX_REPO_FILE_BYTES, RELEASE_ASSET_PREFIX, REPO_ASSET_URL, verify_repo_payload};
+
+    tauri::async_runtime::spawn_blocking(|| {
+        let http = artcraft_launcher_native::http::Http::new()?;
+        let file = http
+            .get_release_asset(REPO_ASSET_URL, RELEASE_ASSET_PREFIX, MAX_REPO_FILE_BYTES, std::time::Duration::from_secs(20))?
+            .ok_or("Repository catalog unavailable")?;
+        let body = verify_repo_payload(&file).map_err(|why| format!("Repository catalog rejected: {why:?}"))?;
+        Ok(tauri::ipc::Response::new(body.to_vec()))
+    })
+    .await
+    .map_err(|why| why.to_string())?
+}
+#[tauri::command]
 fn open_repo_link(url: String) -> Result<(), String> {
     if !artcraft_launcher_core::shift_cards::is_github_repository(&url) {
         return Err("Invalid repository link".into());
@@ -317,6 +332,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             open_social_link,
             open_catalog_link,
             open_repo_link,
+            repo_catalog,
             native_snapshot,
             record_visual_metrics,
             request_native_action,

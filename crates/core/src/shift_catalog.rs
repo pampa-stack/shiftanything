@@ -24,6 +24,9 @@ pub const RELEASE_ASSET_PREFIX: &str = "https://github.com/pampa-stack/shiftanyt
 pub const ASSET_URL: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-catalog-v1.signed";
 /// The file that also carries cards (#81). The v1 file stays as it is for the apps that only read it (0.22.0).
 pub const ASSET_URL_V2: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-catalog-v2.signed";
+pub const REPO_ASSET_URL: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-repo-v1.signed";
+pub const MAX_REPO_BODY_BYTES: usize = 16 << 20;
+pub const MAX_REPO_FILE_BYTES: usize = MAX_REPO_BODY_BYTES + MAX_SIGNATURE_BYTES + 1;
 pub const PUBLIC_KEY_PEM: &str = include_str!("../assets/shift-catalog-public-key.pem");
 /// Signed JSON only; the signature line comes on top of this.
 pub const MAX_BODY_BYTES: usize = 4 << 20;
@@ -329,7 +332,11 @@ pub fn key_from_pem(pem: &str) -> Result<VerifyingKey, Reject> {
 
 /// Splits the file into the signature line and the signed bytes.
 pub fn split(file: &[u8]) -> Result<(&[u8], &[u8]), Reject> {
-    if file.len() > MAX_BODY_BYTES + MAX_SIGNATURE_BYTES + 1 {
+    split_capped(file, MAX_BODY_BYTES)
+}
+
+fn split_capped(file: &[u8], max_bytes: usize) -> Result<(&[u8], &[u8]), Reject> {
+    if file.len() > max_bytes + MAX_SIGNATURE_BYTES + 1 {
         return Err(Reject::TooLarge);
     }
     let end = file.iter().position(|b| *b == b'\n').ok_or(Reject::MissingSignature)?;
@@ -337,6 +344,20 @@ pub fn split(file: &[u8]) -> Result<(&[u8], &[u8]), Reject> {
         return Err(Reject::MissingSignature);
     }
     Ok((&file[..end], &file[end + 1..]))
+}
+
+/// Authenticates the Repo payload with the same envelope and pinned key as the app catalog.
+pub fn verify_repo_payload(file: &[u8]) -> Result<&[u8], Reject> {
+    verified_body(file, &pinned_key()?, MAX_REPO_BODY_BYTES)
+}
+
+fn verified_body<'a>(file: &'a [u8], key: &VerifyingKey, max_bytes: usize) -> Result<&'a [u8], Reject> {
+    let (signature, body) = split_capped(file, max_bytes)?;
+    if body.len() > max_bytes {
+        return Err(Reject::TooLarge);
+    }
+    check_signature(body, signature, max_bytes, key).map_err(|_| Reject::BadSignature)?;
+    Ok(body)
 }
 
 /// Checks a whole downloaded or cached v1 file. Order: size → signature → parse → format → age →
@@ -352,11 +373,7 @@ pub fn verify_v2(file: &[u8], key: &VerifyingKey, baseline: &Baseline, today: Op
 }
 
 pub fn verify_as(format: Format, file: &[u8], key: &VerifyingKey, baseline: &Baseline, today: Option<Date>) -> Result<Catalog, Reject> {
-    let (signature, body) = split(file)?;
-    if body.len() > MAX_BODY_BYTES {
-        return Err(Reject::TooLarge);
-    }
-    check_signature(body, signature, MAX_BODY_BYTES, key).map_err(|_| Reject::BadSignature)?;
+    let body = verified_body(file, key, MAX_BODY_BYTES)?;
     #[derive(Deserialize)]
     struct Head {
         format: u32,
@@ -552,6 +569,16 @@ mod tests {
         file.push(b'\n');
         file.extend_from_slice(body);
         file
+    }
+
+    #[test]
+    fn repo_envelope_checks_the_same_signature_over_the_exact_bytes() {
+        let payload = br#"{"format":"shift-repo-v1","entries":[]}"#;
+        let mut file = signed_with(&key(), payload);
+        assert_eq!(verified_body(&file, &key().verifying_key(), MAX_REPO_BODY_BYTES), Ok(payload.as_slice()));
+        file.push(b' ');
+        assert_eq!(verified_body(&file, &key().verifying_key(), MAX_REPO_BODY_BYTES), Err(Reject::BadSignature));
+        assert_eq!(verified_body(payload, &key().verifying_key(), MAX_REPO_BODY_BYTES), Err(Reject::MissingSignature));
     }
 
     fn none() -> Baseline {

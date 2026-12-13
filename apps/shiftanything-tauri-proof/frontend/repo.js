@@ -1,4 +1,5 @@
-const SOURCE = 'https://raw.githubusercontent.com/pampa-stack/shiftanything/main/data/repo.json';
+const SOURCE = 'shift-repo-v1.signed';
+const MAX_SIGNATURE_BYTES = 128;
 const MAX_BYTES = 16 * 1024 * 1024;
 const PAGE_SIZE = 30;
 const FILTERS = ['category', 'language', 'license'];
@@ -8,7 +9,7 @@ const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').t
 const text = (value, limit) => typeof value === 'string' && value.trim() && value.length <= limit;
 
 export function indexCatalog(catalog, locale, categories = new Map()) {
-  if (catalog?.format !== 1 || !Array.isArray(catalog.entries) || catalog.entries.length > 10_000) {
+  if (catalog?.format !== 'shift-repo-v1' || !Array.isArray(catalog.entries) || catalog.entries.length > 10_000) {
     throw new Error('Unsupported repository catalog');
   }
   const seen = new Set();
@@ -30,33 +31,61 @@ export function indexCatalog(catalog, locale, categories = new Map()) {
   });
 }
 
-export function filterRepos(entries, filters, now = Date.now()) {
-  const words = normalize(filters.query).trim().split(/\s+/).filter(Boolean);
-  const cutoff = Math.floor(now / DAY_MS) * DAY_MS - Number(filters.days) * DAY_MS;
-  const minStars = Number(filters.stars);
+export function filterRepos(entries, filters = {}, now = Date.now()) {
+  const words = normalize(filters.query ?? '').trim().split(/\s+/).filter(Boolean);
+  const cutoff = Math.floor(now / DAY_MS) * DAY_MS - Number(filters.days ?? 0) * DAY_MS;
+  const minStars = Number(filters.stars ?? 0);
   return entries.filter(entry => entry.stars >= minStars
     && (!filters.days || entry.updatedAt >= cutoff)
     && FILTERS.every(key => !filters[key] || entry[key] === filters[key])
     && words.every(word => entry.search.includes(word)));
 }
 
-async function download() {
+function decodeCatalog(bytes) {
+  if (bytes.length > MAX_BYTES) throw new Error('Repository catalog too large');
+  return JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(bytes));
+}
+
+export async function verifyEnvelope(bytes, publicKey) {
+  const end = bytes.subarray(0, MAX_SIGNATURE_BYTES + 1).indexOf(10);
+  if (end < 0) throw new Error('Missing repository catalog signature');
+  const body = bytes.subarray(end + 1);
+  if (body.length > MAX_BYTES) throw new Error('Repository catalog too large');
+  const signature = new TextDecoder('utf-8', {fatal: true}).decode(bytes.subarray(0, end)).trim();
+  const decoded = atob(signature);
+  if (decoded.length !== 64 || btoa(decoded) !== signature) throw new Error('Invalid repository catalog signature');
+  const bytesOf = value => Uint8Array.from(value, character => character.charCodeAt(0));
+  const algorithm = 'Ed25519';
+  const key = await crypto.subtle.importKey('spki', bytesOf(atob(publicKey)), algorithm, false, ['verify']);
+  if (!await crypto.subtle.verify(algorithm, key, bytesOf(decoded), body)) {
+    throw new Error('Invalid repository catalog signature');
+  }
+  return decodeCatalog(body);
+}
+
+async function download(publicKey) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20_000);
   try {
     const response = await fetch(SOURCE, {credentials: 'omit', redirect: 'error', signal: controller.signal});
     if (!response.ok || !response.body) throw new Error('Repository catalog unavailable');
     const reader = response.body.getReader();
-    const decoder = new TextDecoder('utf-8', {fatal: true});
+    const chunks = [];
     let size = 0;
-    let json = '';
     for (;;) {
       const {done, value} = await reader.read();
-      if (done) return JSON.parse(json + decoder.decode());
+      if (done) break;
       size += value.byteLength;
-      if (size > MAX_BYTES) throw new Error('Repository catalog too large');
-      json += decoder.decode(value, {stream: true});
+      if (size > MAX_BYTES + MAX_SIGNATURE_BYTES + 1) throw new Error('Repository catalog too large');
+      chunks.push(value);
     }
+    const bytes = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return await verifyEnvelope(bytes, publicKey);
   } finally {
     clearTimeout(timeout);
     controller.abort();
@@ -158,7 +187,10 @@ function mount(panel) {
     status.textContent = labels.loading;
     try {
       // The window remains interactive during the remote download.
-      catalog = indexCatalog(await download(), locale, categories);
+      const document = invoke
+        ? decodeCatalog(new Uint8Array(await invoke('repo_catalog')))
+        : await download(labels.repoKey);
+      catalog = indexCatalog(document, locale, categories);
       for (const key of FILTERS) {
         const choices = new Map(catalog.map(entry => [entry[key], key === 'category' ? entry.categoryLabel : entry[key]]));
         const sorted = [...choices].sort((a, b) => collator.compare(a[1], b[1]));

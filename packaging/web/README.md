@@ -21,6 +21,11 @@ files on GitHub. Release data comes straight from the GitHub REST API (`api.gith
 cross-origin requests), so the page needs no backend. Unauthenticated visitors share GitHub's
 limit of 60 API requests per hour per IP address.
 
+The Repo section loads the same signed `shift-repo-v1.signed` asset as the
+desktop app. Serve an exact copy of the `catalogo` release asset next to
+`repo-en.html` and `repo-it.html`. Set `Cache-Control: no-cache` for the feed.
+Use HTTPS so the browser can verify its signature with Web Crypto.
+
 ## Any path works
 
 All URLs in `index.html` are relative (`public_url = "./"` in `apps/artcraft-launcher-web/Trunk.toml`),

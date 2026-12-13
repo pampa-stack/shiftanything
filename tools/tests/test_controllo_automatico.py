@@ -112,6 +112,15 @@ class Standard(unittest.TestCase):
         for other in ("open-webui-cli-1.2.0-linux-amd64.tar.gz", "pipelines-1.2.0-linux-amd64.zip", "open-webui-server.AppImage"):
             self.assertFalse(standard.same_component(other, names), other)
 
+    def test_codexbar_desktop_non_e_il_componente_della_barra_menu(self):
+        repo = "steipete/CodexBar"
+        scheda = card("codexbar", repo=f"https://github.com/{repo}", name="CodexBar")
+        linux = asset(repo, "v1.0", "CodexBarDesktop-v1.0-linux-x86_64.tar.gz")
+        mac = asset(repo, "v1.0", "CodexBar-macos-universal-1.0.zip")
+        data = release(repo, "v1.0", linux, mac)
+        self.assertFalse(standard.evaluate(scheda, 5000, data, "linux/x64", DAY, preferred=linux["name"])["passes"])
+        self.assertEqual(standard.evaluate(scheda, 5000, data, "macos/arm64", DAY)["asset"], mac["name"])
+
     def test_il_nome_del_file_puo_avere_spazi_dentro_come_nel_launcher(self):
         # Come `valid_file_name` in Rust: spazi dentro, mai ai bordi, niente `..` ne' nomi da Windows.
         self.assertTrue(tool.asset_name_ok("Shutter Encoder 20.5 Windows 64bits.exe"))

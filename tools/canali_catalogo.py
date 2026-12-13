@@ -207,10 +207,12 @@ def snap_candidates(path):
         return {}
     by_repo = defaultdict(set)
     with path.open(encoding="utf-8") as stream:
-        for line in stream:
+        for number, line in enumerate(stream, 1):
             candidate = json.loads(line)
+            if not isinstance(candidate, dict):
+                raise ValueError(f"{path}:{number}: candidato Snap non valido")
             name = candidate.get("id_fonte")
-            repo = standard.GITHUB_REPO.fullmatch(candidate.get("repo") or "")
+            repo = standard.GITHUB_REPO.fullmatch(str(candidate.get("repo") or ""))
             if candidate.get("fonte") == "snap" and repo and isinstance(name, str) \
                     and len(name) <= 40 and SNAP_NAME.fullmatch(name):
                 by_repo[repo[1].lower()].add(name)
@@ -248,7 +250,9 @@ def snap_match(card, name, release, today, reader):
             if not isinstance(snap_id, str) or not re.fullmatch(r"[a-zA-Z0-9]{32}", snap_id) \
                     or type(revision) is not int or revision <= 0:
                 continue
+            size = download.get("size")
             if download.get("url") != f"https://api.snapcraft.io/api/v1/snaps/download/{snap_id}_{revision}.snap" \
+                    or type(size) is not int or size <= 0 \
                     or not re.fullmatch(r"[a-f0-9]{96}", download.get("sha3-384") or ""):
                 continue
             return "solo_537", "snapd richiede un'installazione con scope macchina"
@@ -260,15 +264,14 @@ def snap_match(card, name, release, today, reader):
 def checked_file(card, system, row, release, today, resolve, mac):
     if not release:
         return "senza_canale", "nessuna release", None
-    scope = (row.get("scope") or "").lower()
-    if system == WINDOWS and scope == "machine":
-        return "solo_537", "scope macchina", None
     known_failure = WINDOWS_REFUSALS.get((card["id"], third._numeric_core(row.get("version")))) if system == WINDOWS else None
     if known_failure:
         return "senza_canale", known_failure, None
     # Verifica i metadati prima di contattare l'indirizzo.
     preliminary = third.evaluate(card, None, release, system, today, dict(row, size=1), store_policy=True)
     if not preliminary["passes"]:
+        if preliminary.get("scope") == "machine":
+            return "solo_537", "scope macchina", None
         return "senza_canale", preliminary["why"], None
     _, size, error = resolve(row["url"], card)
     if error or not size:

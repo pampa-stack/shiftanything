@@ -125,7 +125,7 @@ Installers:
             "channel-map": [{
                 "channel": {"track": "latest", "risk": "stable", "architecture": "amd64"},
                 "version": "1.2.0", "revision": 2, "confinement": "strict",
-                "download": {"sha3-384": "b" * 96,
+                "download": {"sha3-384": "b" * 96, "size": 20,
                              "url": f"https://api.snapcraft.io/api/v1/snaps/download/{snap_id}_2.snap"},
             }],
         }

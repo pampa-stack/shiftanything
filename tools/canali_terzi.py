@@ -472,6 +472,8 @@ def evaluate(card, stars, release, system, today, third, former=(), *, store_pol
     """Lo standard per un file di winget/Homebrew: come `standard.evaluate`.
 
     `third` e' `file_record(source, url, sha256)` con versione dal manifest.
+    La politica del lotto C (#577) richiede licenza, asset della release
+    corrente e scope utente su Windows, a prescindere dalle stelle.
     Rifiuta l'indirizzo fuori dall'autore, l'hash mancante, i formati e i tipi
     fuori elenco, il file di un'altra versione o architettura e le voci "per
     nome". Un manifest indietro rispetto alla release passa con la sua
@@ -496,8 +498,6 @@ def evaluate(card, stars, release, system, today, third, former=(), *, store_pol
     if store_policy:
         if not str(card.get("license") or "").strip():
             return no("licenza della scheda mancante")
-        if system == "windows/x64" and scope != "user":
-            return no("il manifest non dichiara scope utente")
         if not any(asset.get("browser_download_url") == third["url"] for asset in (release or {}).get("assets", [])):
             return no("il file non è pubblicato nella release corrente del repository")
     if not url_inside_author(third["url"], card):
@@ -552,8 +552,8 @@ def evaluate(card, stars, release, system, today, third, former=(), *, store_pol
         return no("il nome del file non dice l'architettura giusta o è di un altro componente")
     if not third.get("size"):
         return no("lunghezza del file sconosciuta")
-    kind = THIRD_KINDS[".zip-windows" if suffix == ".zip" and system == "windows/x64"
-                       else ".zip-mac" if suffix == ".zip" else suffix]
+    if store_policy and system == "windows/x64" and scope != "user":
+        return no("il manifest non dichiara scope utente", scope=scope)
     row = {"passes": True, "why": "", "tag": tag, "asset": name, "suffix": suffix, "sha256": clean_sha(third["sha256"]),
            "bytes": third.get("size") or 0, "url": third["url"], "source": third["source"],
            "file_version": str(third["version"]).strip(),

@@ -2639,6 +2639,62 @@
     }
   },
   {
+    "id": "wazuh",
+    "name": "Wazuh",
+    "repo": "https://github.com/wazuh/wazuh",
+    "author": "Wazuh",
+    "level": "avanz",
+    "category": "sic",
+    "description": {
+      "it": "Monitoraggio difensivo di endpoint ed eventi",
+      "en": "Defensive endpoint and event monitoring"
+    },
+    "alternatives": [
+      "Splunk Enterprise Security"
+    ],
+    "license": "GPL-2.0 / AGPL-3.0",
+    "license_url": "https://github.com/wazuh/wazuh/blob/main/LICENSE",
+    "website": "https://wazuh.com/",
+    "releases": "https://github.com/wazuh/wazuh/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://documentation.wazuh.com/current/user-manual/api/reference.html",
+        "verified_at": "2026-11-26",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/wazuh/wazuh-dashboard-plugins/main/plugins/main/public/assets/images/themes/light/icon.svg",
+    "screenshots": [
+      "https://raw.githubusercontent.com/wazuh/wazuh-dashboard-plugins/main/screenshots/app.png"
+    ],
+    "media_source": "https://github.com/wazuh/wazuh-dashboard-plugins/tree/main/screenshots",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-26",
+      "source": "https://github.com/wazuh/wazuh-dashboard-plugins/tree/main/screenshots"
+    },
+    "stars": {
+      "count": 17919,
+      "source": "https://github.com/wazuh/wazuh/stargazers",
+      "date": "2026-11-26"
+    },
+    "release": {
+      "version": "v4.14.11",
+      "date": "2026-11-25",
+      "source": "https://github.com/wazuh/wazuh/releases/tag/v4.14.11",
+      "packages": []
+    }
+  },
+  {
     "id": "uptime",
     "name": "Uptime Kuma",
     "repo": "https://github.com/louislam/uptime-kuma",
@@ -22161,6 +22217,56 @@
     }
   },
   {
+    "id": "rizzo-flow",
+    "name": "Rizzo Flow",
+    "repo": "https://github.com/Rizzo-AI-Academy/rizzo-flow",
+    "author": "Rizzo AI Academy",
+    "level": "avanz",
+    "category": "agenti",
+    "description": {
+      "it": "Trasforma testo libero in decisioni strutturate tramite un modello locale",
+      "en": "Turn free text into structured decisions using a local model"
+    },
+    "alternatives": [
+      "TypeSafe Jev"
+    ],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/Rizzo-AI-Academy/rizzo-flow/blob/main/LICENSE",
+    "website": "https://rizzo-ai-academy.github.io/rizzo-flow/",
+    "releases": "https://github.com/Rizzo-AI-Academy/rizzo-flow/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/Rizzo-AI-Academy/rizzo-flow/blob/main/README.md#quick-start",
+        "verified_at": "2026-11-26",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/Rizzo-AI-Academy/rizzo-flow/HEAD/src/rizzo_flow/logo.png",
+    "screenshots": [
+      "https://raw.githubusercontent.com/Rizzo-AI-Academy/rizzo-flow/main/assets/playground.webp"
+    ],
+    "media_source": "https://github.com/Rizzo-AI-Academy/rizzo-flow/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-26",
+      "source": "https://github.com/Rizzo-AI-Academy/rizzo-flow/blob/main/README.md"
+    },
+    "stars": {
+      "count": 972,
+      "source": "https://github.com/Rizzo-AI-Academy/rizzo-flow/stargazers",
+      "date": "2026-11-26"
+    }
+  },
+  {
     "id": "onlyoffice",
     "name": "ONLYOFFICE Desktop Editors",
     "repo": "https://github.com/ONLYOFFICE/DesktopEditors",
@@ -30325,6 +30431,66 @@
     "platform_scope_complete": true
   },
   {
+    "id": "back-in-time",
+    "name": "Back In Time",
+    "repo": "https://github.com/bit-team/backintime",
+    "author": "Back In Time Team",
+    "level": "base",
+    "category": "backup",
+    "description": {
+      "it": "Copie incrementali di documenti e cartelle su disco o via SSH",
+      "en": "Incremental file and folder backups to a local drive or via SSH"
+    },
+    "alternatives": [
+      "Time Machine"
+    ],
+    "license": "GPL-2.0-or-later",
+    "license_url": "https://github.com/bit-team/backintime/blob/dev/LICENSES.md",
+    "website": "https://backintime.readthedocs.io",
+    "releases": "https://github.com/bit-team/backintime/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/bit-team/backintime/blob/dev/doc/manpages/backintime.1.adoc",
+        "verified_at": "2026-11-26",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/bit-team/backintime/dev/qt/icons/scalable/apps/backintime.svg",
+    "screenshots": [
+      "https://raw.githubusercontent.com/bit-team/backintime/dev/doc/manual/src/_images/dark/main_window.png"
+    ],
+    "media_source": "https://backintime.readthedocs.io/en/latest/main_window.html",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-26",
+      "source": "https://backintime.readthedocs.io/en/latest/main_window.html"
+    },
+    "stars": {
+      "count": 2682,
+      "source": "https://github.com/bit-team/backintime/stargazers",
+      "date": "2026-11-26"
+    },
+    "release": {
+      "version": "v1.7.0",
+      "date": "2026-11-29",
+      "source": "https://github.com/bit-team/backintime/releases/tag/v1.7.0",
+      "packages": []
+    },
+    "platform_support": {
+      "linux": "https://github.com/bit-team/backintime#installation"
+    },
+    "platform_scope_complete": true
+  },
+  {
     "id": "invoiceshelf",
     "name": "InvoiceShelf 2",
     "repo": "https://github.com/InvoiceShelf/InvoiceShelf",
@@ -30534,6 +30700,64 @@
     }
   },
   {
+    "id": "firefly-iii",
+    "name": "Firefly III",
+    "repo": "https://github.com/firefly-iii/firefly-iii",
+    "author": "James Cole and contributors",
+    "level": "avanz",
+    "category": "contabilita",
+    "description": {
+      "it": "Conti personali, budget, categorie e rendiconti con regole automatiche.",
+      "en": "Personal accounts, budgets, categories and reports with automatic rules."
+    },
+    "alternatives": [
+      "YNAB",
+      "Quicken"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/firefly-iii/firefly-iii/blob/main/LICENSE",
+    "website": "https://github.com/firefly-iii/firefly-iii",
+    "releases": "https://github.com/firefly-iii/firefly-iii/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/firefly-iii/api-docs/blob/main/dist/firefly-iii-v6.7.8-v1.yaml",
+        "verified_at": "2026-11-26",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/firefly-iii/firefly-iii/main/public/apple-touch-icon.png",
+    "screenshots": [
+      "https://raw.githubusercontent.com/firefly-iii/firefly-iii/develop/.github/assets/img/imac-complete.png",
+      "https://raw.githubusercontent.com/firefly-iii/firefly-iii/develop/.github/assets/img/ipad-complete.png"
+    ],
+    "media_source": "https://github.com/firefly-iii/firefly-iii",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-26",
+      "source": "https://github.com/firefly-iii/docs/blob/main/docs/docs/how-to/firefly-iii/installation/docker.md"
+    },
+    "stars": {
+      "count": 25347,
+      "source": "https://github.com/firefly-iii/firefly-iii/stargazers",
+      "date": "2026-11-26"
+    },
+    "release": {
+      "version": "v6.7.17",
+      "date": "2026-12-11",
+      "source": "https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.17",
+      "packages": []
+    }
+  },
+  {
     "id": "money-manager-ex",
     "name": "Money Manager Ex",
     "repo": "https://github.com/moneymanagerex/moneymanagerex",
@@ -30618,6 +30842,121 @@
           "size_max": 25835949
         }
       ]
+    }
+  },
+  {
+    "id": "erpnext",
+    "name": "ERPNext",
+    "repo": "https://github.com/frappe/erpnext",
+    "author": "Frappe",
+    "level": "avanz",
+    "category": "crm",
+    "description": {
+      "it": "Gestionale con contabilità, vendite, acquisti, magazzino e produzione.",
+      "en": "ERP for accounting, sales, purchasing, inventory and manufacturing."
+    },
+    "alternatives": [
+      "NetSuite",
+      "Microsoft Dynamics 365 Business Central"
+    ],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/frappe/erpnext/blob/develop/license.txt",
+    "website": "https://frappe.io/erpnext",
+    "releases": "https://github.com/frappe/erpnext/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.frappe.io/framework/user/en/guides/integration/rest_api",
+        "verified_at": "2026-11-26",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/frappe/erpnext/HEAD/erpnext/public/images/v16/erpnext.svg",
+    "screenshots": [
+      "https://raw.githubusercontent.com/frappe/erpnext/develop/erpnext/public/images/v16/hero_image.png",
+      "https://erpnext.com/files/v16_stock_summary.png"
+    ],
+    "media_source": "https://github.com/frappe/erpnext",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-26",
+      "source": "https://github.com/frappe/erpnext"
+    },
+    "stars": {
+      "count": 41661,
+      "source": "https://github.com/frappe/erpnext/stargazers",
+      "date": "2026-11-26"
+    },
+    "release": {
+      "version": "v16.63.0",
+      "date": "2026-12-09",
+      "source": "https://github.com/frappe/erpnext/releases/tag/v16.63.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "dolibarr",
+    "name": "Dolibarr",
+    "repo": "https://github.com/Dolibarr/dolibarr",
+    "author": "Dolibarr Association and contributors",
+    "level": "avanz",
+    "category": "crm",
+    "description": {
+      "it": "Gestisci clienti, preventivi, ordini, fatture e magazzino in un unico gestionale modulare.",
+      "en": "Manage customers, quotes, orders, invoices and inventory in one modular ERP."
+    },
+    "alternatives": [
+      "Zoho One",
+      "Microsoft Dynamics 365 Business Central"
+    ],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/Dolibarr/dolibarr/blob/develop/COPYING",
+    "website": "https://www.dolibarr.org/",
+    "releases": "https://www.dolibarr.org/download.php",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://wiki.dolibarr.org/index.php/Module_Web_Services_REST",
+        "verified_at": "2026-11-26",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/Dolibarr/dolibarr/develop/htdocs/install/doctemplates/websites/website_template-corporate/medias/image/websitekey/dolibarr_256x256.png",
+    "screenshots": [
+      "https://www.dolibarr.org/medias/dolibarr_screenshot1_1920x1080.jpg"
+    ],
+    "media_source": "https://github.com/Dolibarr/dolibarr",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-26",
+      "source": "https://www.dolibarr.org/download.php"
+    },
+    "stars": {
+      "count": 7904,
+      "source": "https://github.com/Dolibarr/dolibarr/stargazers",
+      "date": "2026-11-26"
+    },
+    "release": {
+      "version": "24.0.4",
+      "date": "2026-11-25",
+      "source": "https://github.com/Dolibarr/dolibarr/releases/tag/24.0.4",
+      "packages": []
     }
   },
   {
@@ -30903,6 +31242,121 @@
       "version": "v2.2.8",
       "date": "2026-11-06",
       "source": "https://github.com/krayin/laravel-crm/releases/tag/v2.2.8",
+      "packages": []
+    }
+  },
+  {
+    "id": "prestashop",
+    "name": "PrestaShop Core",
+    "repo": "https://github.com/PrestaShop/PrestaShop",
+    "author": "PrestaShop Project",
+    "level": "avanz",
+    "category": "ecommerce",
+    "description": {
+      "it": "Negozio online self-hosted con catalogo, ordini, spedizione e gestione clienti.",
+      "en": "Self-hosted online shop with a product catalog, orders, shipping and customer management."
+    },
+    "alternatives": [
+      "Shopify",
+      "BigCommerce"
+    ],
+    "license": "OSL-3.0",
+    "license_url": "https://github.com/PrestaShop/PrestaShop/blob/develop/LICENSE.md",
+    "website": "https://www.prestashop-project.org/",
+    "releases": "https://github.com/PrestaShop/PrestaShop/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://devdocs.prestashop-project.org/9/webservice/reference/",
+        "verified_at": "2026-11-26",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://www.prestashop-project.org/images/favicon.svg",
+    "screenshots": [
+      "https://github.com/user-attachments/assets/e6342778-e528-4ae7-acf2-f0d097a1e932"
+    ],
+    "media_source": "https://github.com/PrestaShop/PrestaShop",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-26",
+      "source": "https://www.prestashop-project.org/download/"
+    },
+    "stars": {
+      "count": 9268,
+      "source": "https://github.com/PrestaShop/PrestaShop/stargazers",
+      "date": "2026-11-26"
+    },
+    "release": {
+      "version": "9.2.1",
+      "date": "2026-11-09",
+      "source": "https://github.com/PrestaShop/PrestaShop/releases/tag/9.2.1",
+      "packages": []
+    }
+  },
+  {
+    "id": "woocommerce",
+    "name": "WooCommerce",
+    "repo": "https://github.com/woocommerce/woocommerce",
+    "author": "Automattic and contributors",
+    "level": "avanz",
+    "category": "ecommerce",
+    "description": {
+      "it": "Plugin WordPress per vendere prodotti fisici e digitali con catalogo, carrello e ordini.",
+      "en": "WordPress plugin for selling physical and digital products with a catalog, cart and orders."
+    },
+    "alternatives": [
+      "Shopify",
+      "BigCommerce"
+    ],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/woocommerce/woocommerce/blob/trunk/license.txt",
+    "website": "https://woocommerce.com/",
+    "releases": "https://wordpress.org/plugins/woocommerce/",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://developer.woocommerce.com/docs/apis/rest-api/",
+        "verified_at": "2026-11-26",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://ps.w.org/woocommerce/assets/icon.svg?rev=3640790",
+    "screenshots": [
+      "https://raw.githubusercontent.com/woocommerce/woocommerce/trunk/plugins/woocommerce/.wordpress-org/screenshot-1.png",
+      "https://raw.githubusercontent.com/woocommerce/woocommerce/trunk/plugins/woocommerce/.wordpress-org/screenshot-3.png"
+    ],
+    "media_source": "https://wordpress.org/plugins/woocommerce/#screenshots",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-26",
+      "source": "https://wordpress.org/plugins/woocommerce/"
+    },
+    "stars": {
+      "count": 10610,
+      "source": "https://github.com/woocommerce/woocommerce/stargazers",
+      "date": "2026-11-26"
+    },
+    "release": {
+      "version": "11.3.2",
+      "date": "2026-12-10",
+      "source": "https://github.com/woocommerce/woocommerce/releases/tag/11.3.2",
       "packages": []
     }
   },
@@ -32332,6 +32786,72 @@
     }
   },
   {
+    "id": "input-remapper",
+    "name": "Input Remapper",
+    "repo": "https://github.com/sezanzeb/input-remapper",
+    "author": "Lennart Z. / contributors",
+    "category": "accessibilita",
+    "level": "avanz",
+    "description": {
+      "it": "Riassegna tasti, pulsanti del mouse e comandi dei controller per adattare i dispositivi al tuo uso.",
+      "en": "Remap keys, mouse buttons and gamepad controls to adapt input devices to your needs."
+    },
+    "alternatives": [
+      "reWASD"
+    ],
+    "website": "https://github.com/sezanzeb/input-remapper",
+    "releases": "https://github.com/sezanzeb/input-remapper/releases",
+    "delivery": "desktop",
+    "license": "GPL-3.0-or-later",
+    "license_url": "https://github.com/sezanzeb/input-remapper/blob/main/LICENSE",
+    "agent": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/sezanzeb/input-remapper/blob/main/readme/usage.md#cli",
+        "verified_at": "2026-12-09",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/sezanzeb/input-remapper/main/data/input-remapper-large.png",
+    "screenshots": [
+      "https://raw.githubusercontent.com/sezanzeb/input-remapper/main/readme/screenshot.png",
+      "https://raw.githubusercontent.com/sezanzeb/input-remapper/main/readme/screenshot_2.png"
+    ],
+    "media_source": "https://github.com/sezanzeb/input-remapper/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-26",
+      "source": "https://github.com/sezanzeb/input-remapper/releases"
+    },
+    "platform_support": {
+      "linux": "https://github.com/sezanzeb/input-remapper/releases"
+    },
+    "stars": {
+      "count": 6072,
+      "source": "https://github.com/sezanzeb/input-remapper/stargazers",
+      "date": "2026-11-26"
+    },
+    "release": {
+      "version": "2.2.1",
+      "date": "2026-06-12",
+      "source": "https://github.com/sezanzeb/input-remapper/releases/tag/2.2.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 222972,
+          "size_max": 222972
+        }
+      ]
+    }
+  },
+  {
     "id": "speech-note",
     "name": "Speech Note",
     "repo": "https://github.com/mkiol/dsnote",
@@ -32796,6 +33316,72 @@
       "source": "https://flathub.org/apps/org.tuxpaint.Tuxpaint",
       "packages": []
     }
+  },
+  {
+    "id": "hermes-agent",
+    "name": "Hermes Agent",
+    "repo": "https://github.com/NousResearch/hermes-agent",
+    "author": "Nous Research",
+    "category": "agenti",
+    "level": "avanz",
+    "description": {
+      "it": "Assistente con app desktop, memoria e strumenti. Può usare modelli locali con Ollama o llama.cpp. Provider cloud opzionali.",
+      "en": "Assistant with a desktop app, memory and tools. Supports local Ollama or llama.cpp models. Optional cloud providers."
+    },
+    "alternatives": [],
+    "website": "https://hermes-agent.nousresearch.com/docs/",
+    "releases": "https://github.com/NousResearch/hermes-agent/releases",
+    "delivery": "desktop",
+    "license": "MIT",
+    "license_url": "https://github.com/NousResearch/hermes-agent/blob/main/LICENSE",
+    "agent": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://hermes-agent.nousresearch.com/docs/reference/cli-commands",
+        "verified_at": "2026-12-01",
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/apps/desktop/assets/icon.png",
+    "screenshots": [
+      "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/apps/desktop/pr-assets/session-source-folders.png"
+    ],
+    "media_source": "https://github.com/NousResearch/hermes-agent/tree/main/apps/desktop",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://hermes-agent.nousresearch.com/docs/user-guide/desktop"
+    },
+    "stars": {
+      "count": 266378,
+      "date": "2026-11-27",
+      "source": "https://github.com/NousResearch/hermes-agent/stargazers"
+    },
+    "platform_support": {
+      "macos": "https://hermes-agent.nousresearch.com/docs/user-guide/desktop",
+      "linux": "https://hermes-agent.nousresearch.com/docs/user-guide/desktop",
+      "windows": "https://hermes-agent.nousresearch.com/docs/user-guide/desktop"
+    },
+    "release": {
+      "version": "v1.0.3",
+      "date": "2026-12-12",
+      "source": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3",
+      "packages": []
+    },
+    "distribution": [
+      {
+        "platform": "macos",
+        "manager": "direct",
+        "id": "HermesBundled-0.22.0-mac-arm64.dmg",
+        "source": "https://hermes-assets.nousresearch.com/releases/tag/rc.3-v0.22.0/HermesBundled-0.22.0-mac-arm64.dmg"
+      }
+    ]
   },
   {
     "id": "openclaw",
@@ -34679,6 +35265,68 @@
     }
   },
   {
+    "id": "pensieve",
+    "name": "Pensieve",
+    "repo": "https://github.com/arkohut/pensieve",
+    "author": "arkohut / contributors",
+    "level": "avanz",
+    "category": "dati",
+    "description": {
+      "it": "Memoria visiva con screenshot, OCR e ricerca in una dashboard sul computer. Si installa con il pacchetto Python memos.",
+      "en": "Visual memory with screenshots, OCR, and a local search dashboard. Installed via the memos Python package."
+    },
+    "alternatives": [
+      "Windows Recall",
+      "Rewind"
+    ],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/arkohut/pensieve/blob/master/LICENSE",
+    "website": "https://github.com/arkohut/pensieve",
+    "releases": "https://pypi.org/project/memos/0.37.0/",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/arkohut/pensieve/tree/master/skills/pensieve-search",
+        "verified_at": "2026-11-27",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/arkohut/pensieve/master/web/public/logos/pensieve_logo_256.png",
+    "screenshots": [
+      "https://raw.githubusercontent.com/arkohut/pensieve/master/docs/images/single-screenshot-view-with-minicpm-result.png",
+      "https://raw.githubusercontent.com/arkohut/pensieve/master/docs/images/init-page-en.png"
+    ],
+    "media_source": "https://github.com/arkohut/pensieve",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://github.com/arkohut/pensieve"
+    },
+    "stars": {
+      "count": 1405,
+      "source": "https://github.com/arkohut/pensieve/stargazers",
+      "date": "2026-11-27"
+    },
+    "platform_support": {
+      "macos": "https://github.com/arkohut/pensieve",
+      "windows": "https://github.com/arkohut/pensieve"
+    },
+    "release": {
+      "version": "v0.37.0",
+      "date": "2026-06-19",
+      "source": "https://pypi.org/project/memos/0.37.0/",
+      "packages": []
+    }
+  },
+  {
     "id": "deepchat",
     "name": "DeepChat",
     "repo": "https://github.com/ThinkInAIXYZ/deepchat",
@@ -35430,6 +36078,62 @@
           "size_max": 140755608
         }
       ]
+    }
+  },
+  {
+    "id": "libretranslate",
+    "name": "LibreTranslate",
+    "repo": "https://github.com/LibreTranslate/LibreTranslate",
+    "author": "LibreTranslate contributors",
+    "level": "avanz",
+    "category": "ufficio",
+    "description": {
+      "it": "Traduzione di testo e documenti con server proprio e modelli Argos eseguiti localmente.",
+      "en": "Text and document translation with a self-hosted server and locally run Argos models."
+    },
+    "alternatives": [
+      "Google Translate",
+      "DeepL"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/LibreTranslate/LibreTranslate/blob/main/LICENSE",
+    "website": "https://libretranslate.com",
+    "releases": "https://github.com/LibreTranslate/LibreTranslate/releases/tag/v1.10.0",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.libretranslate.com/",
+        "verified_at": "2026-11-27",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/LibreTranslate/LibreTranslate/HEAD/libretranslate/static/favicon.ico",
+    "screenshots": [],
+    "media_source": "https://github.com/LibreTranslate/LibreTranslate",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://docs.libretranslate.com/"
+    },
+    "stars": {
+      "count": 17859,
+      "source": "https://github.com/LibreTranslate/LibreTranslate/stargazers",
+      "date": "2026-11-27"
+    },
+    "platform_support": {},
+    "release": {
+      "version": "v1.10.0",
+      "date": "2026-11-24",
+      "source": "https://github.com/LibreTranslate/LibreTranslate/releases/tag/v1.10.0",
+      "packages": []
     }
   },
   {
@@ -45910,6 +46614,63 @@
     }
   },
   {
+    "id": "easyappointments",
+    "name": "Easy!Appointments",
+    "category": "crm",
+    "level": "avanz",
+    "author": "Alex Tselegidis and contributors",
+    "description": {
+      "it": "Prenotazioni online, orari dei collaboratori e gestione degli appuntamenti nella web app self-hosted.",
+      "en": "Online bookings, staff availability, and appointment management in a self-hosted web app."
+    },
+    "alternatives": [
+      "Calendly",
+      "Acuity Scheduling"
+    ],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/alextselegidis/easyappointments/blob/main/LICENSE",
+    "repo": "https://github.com/alextselegidis/easyappointments",
+    "website": "https://easyappointments.org",
+    "releases": "https://github.com/alextselegidis/easyappointments/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://easyappointments.org/documentation/rest-api/",
+        "verified_at": "2026-11-27",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/alextselegidis/easyappointments/main/assets/img/logo.png",
+    "screenshots": [
+      "https://raw.githubusercontent.com/alextselegidis/easyappointments/main/screenshot.png"
+    ],
+    "media_source": "https://github.com/alextselegidis/easyappointments#installation",
+    "release": {
+      "version": "1.6.1",
+      "date": "2026-10-19",
+      "source": "https://github.com/alextselegidis/easyappointments/releases/tag/1.6.1",
+      "packages": []
+    },
+    "stars": {
+      "count": 4508,
+      "date": "2026-11-27",
+      "source": "https://github.com/alextselegidis/easyappointments"
+    },
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://github.com/alextselegidis/easyappointments#installation"
+    }
+  },
+  {
     "id": "live-helper-chat",
     "name": "Live Helper Chat",
     "category": "marketing",
@@ -47228,6 +47989,119 @@
     }
   },
   {
+    "id": "technitium-dns-server",
+    "name": "Technitium DNS Server",
+    "repo": "https://github.com/TechnitiumSoftware/DnsServer",
+    "author": "Technitium",
+    "level": "avanz",
+    "category": "rete",
+    "description": {
+      "it": "Server DNS con pannello web, risoluzione ricorsiva, zone e filtro di domini.",
+      "en": "DNS server with a web console, recursive resolution, zones and domain filtering."
+    },
+    "alternatives": [
+      "Infoblox DDI",
+      "NextDNS"
+    ],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/TechnitiumSoftware/DnsServer/blob/master/LICENSE",
+    "website": "https://technitium.com/dns/",
+    "releases": "https://github.com/TechnitiumSoftware/DnsServer/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/TechnitiumSoftware/DnsServer/blob/master/APIDOCS.md",
+        "verified_at": "2026-11-27",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/TechnitiumSoftware/DnsServer/HEAD/DnsServerCore/www/img/logo.png",
+    "screenshots": [
+      "https://technitium.com/dns/ScreenShot1.png"
+    ],
+    "media_source": "https://technitium.com/dns/",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://technitium.com/dns/"
+    },
+    "stars": {
+      "count": 10466,
+      "source": "https://github.com/TechnitiumSoftware/DnsServer/stargazers",
+      "date": "2026-11-27"
+    },
+    "release": {
+      "version": "v15.6.2",
+      "date": "2026-10-17",
+      "source": "https://github.com/TechnitiumSoftware/DnsServer/releases/tag/v15.6.2",
+      "packages": []
+    }
+  },
+  {
+    "id": "librenms",
+    "name": "LibreNMS",
+    "repo": "https://github.com/librenms/librenms",
+    "author": "LibreNMS contributors",
+    "level": "avanz",
+    "category": "rete",
+    "description": {
+      "it": "Monitoraggio web dei dispositivi di rete via SNMP, con grafici e avvisi.",
+      "en": "Web-based SNMP network device monitoring, with charts and alerts."
+    },
+    "alternatives": [
+      "PRTG Network Monitor",
+      "SolarWinds NPM"
+    ],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/librenms/librenms/blob/master/LICENSE.txt",
+    "website": "https://www.librenms.org",
+    "releases": "https://github.com/librenms/librenms/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.librenms.org/API/",
+        "verified_at": "2026-12-07",
+        "auth": "key"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/librenms/librenms/HEAD/html/images/apple-touch-icon.png",
+    "screenshots": [
+      "https://www.librenms.org/images/screenshots/screenshot_device_list.png"
+    ],
+    "media_source": "https://www.librenms.org/",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://www.librenms.org/"
+    },
+    "stars": {
+      "count": 5034,
+      "source": "https://github.com/librenms/librenms/stargazers",
+      "date": "2026-11-27"
+    },
+    "release": {
+      "version": "26.11.0",
+      "date": "2026-11-16",
+      "source": "https://github.com/librenms/librenms/releases/tag/26.11.0",
+      "packages": []
+    }
+  },
+  {
     "id": "malcolm",
     "name": "Malcolm",
     "repo": "https://github.com/cisagov/Malcolm",
@@ -47703,6 +48577,116 @@
       "version": "v1.2.0",
       "date": "2026-11-24",
       "source": "https://github.com/openobserve/openobserve/releases/tag/v1.2.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "checkmk-community",
+    "name": "Checkmk Community",
+    "repo": "https://github.com/Checkmk/checkmk",
+    "author": "Checkmk",
+    "level": "avanz",
+    "category": "infra",
+    "description": {
+      "it": "Monitoraggio di server, reti e servizi con interfaccia web, edizione Community.",
+      "en": "Monitoring for servers, networks and services with a web interface in the Community edition."
+    },
+    "alternatives": [
+      "PRTG Network Monitor"
+    ],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/Checkmk/checkmk/blob/master/COPYING",
+    "website": "https://checkmk.com/",
+    "releases": "https://checkmk.com/download",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.checkmk.com/latest/en/rest_api.html",
+        "verified_at": "2026-11-27",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/Checkmk/checkmk/e8ccf22d68c18d875f9a3005cc273b45b7fa1549/omd/license_sources/icon_mk.png",
+    "screenshots": [],
+    "media_source": "https://github.com/Checkmk/checkmk",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://github.com/Checkmk/checkmk#readme"
+    },
+    "stars": {
+      "count": 2664,
+      "source": "https://github.com/Checkmk/checkmk/stargazers",
+      "date": "2026-11-27"
+    },
+    "release": {
+      "version": "2.5.0p21",
+      "date": "2026-11-24",
+      "source": "https://checkmk.com/download/archive",
+      "packages": []
+    }
+  },
+  {
+    "id": "glances",
+    "name": "Glances",
+    "repo": "https://github.com/nicolargo/glances",
+    "author": "Nicolas Hennion e collaboratori",
+    "level": "avanz",
+    "category": "infra",
+    "description": {
+      "it": "Legge risorse e metriche del computer in terminale, via web o MCP. La versione 5 usa REST /api/5 e sostituisce XML-RPC.",
+      "en": "Read system resources and metrics in a terminal, browser or MCP client. Version 5 uses REST /api/5 and replaces XML-RPC."
+    },
+    "alternatives": [
+      "Datadog Infrastructure Monitoring"
+    ],
+    "license": "LGPL-3.0",
+    "license_url": "https://github.com/nicolargo/glances/blob/develop/COPYING",
+    "website": "https://glances.readthedocs.io/en/latest/",
+    "releases": "https://github.com/nicolargo/glances/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://glances.readthedocs.io/en/latest/api/mcp.html",
+        "verified_at": "2026-12-07",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/nicolargo/glances/HEAD/glances/outputs/static/images/glances.png",
+    "screenshots": [
+      "https://raw.githubusercontent.com/nicolargo/glances/3d40746fc91c3c88e45d4b17837c7bf583f3ff6b/docs/_static/screenshot-web.png"
+    ],
+    "media_source": "https://github.com/nicolargo/glances",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://glances.readthedocs.io/en/latest/"
+    },
+    "stars": {
+      "count": 34017,
+      "source": "https://github.com/nicolargo/glances/stargazers",
+      "date": "2026-11-27"
+    },
+    "release": {
+      "version": "v5.0.0",
+      "date": "2026-12-05",
+      "source": "https://github.com/nicolargo/glances/releases/tag/v5.0.0",
       "packages": []
     }
   },
@@ -48492,6 +49476,62 @@
         "download_size_checked": "2026-11-27"
       }
     ]
+  },
+  {
+    "id": "invidious",
+    "name": "Invidious",
+    "repo": "https://github.com/iv-org/invidious",
+    "author": "Invidious",
+    "level": "avanz",
+    "category": "video",
+    "description": {
+      "it": "Interfaccia web self-hosted per guardare video di YouTube e seguire canali con un account locale.",
+      "en": "Self-hosted web interface for watching YouTube videos and following channels with a local account."
+    },
+    "alternatives": [
+      "YouTube"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/iv-org/invidious/blob/master/LICENSE",
+    "website": "https://invidious.io/",
+    "releases": "https://github.com/iv-org/invidious/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.invidious.io/api/",
+        "verified_at": "2026-11-27",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/iv-org/invidious/0f5e4945b3c762e5cdd49b61c8ce11b48fe483d7/assets/invidious-colored-vector.svg",
+    "screenshots": [
+      "https://raw.githubusercontent.com/iv-org/invidious/0f5e4945b3c762e5cdd49b61c8ce11b48fe483d7/screenshots/01_player.png"
+    ],
+    "media_source": "https://github.com/iv-org/invidious",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://docs.invidious.io/installation/"
+    },
+    "stars": {
+      "count": 26169,
+      "source": "https://github.com/iv-org/invidious/stargazers",
+      "date": "2026-11-27"
+    },
+    "release": {
+      "version": "v2.20261114.0",
+      "date": "2026-11-14",
+      "source": "https://github.com/iv-org/invidious/releases/tag/v2.20261114.0",
+      "packages": []
+    }
   },
   {
     "id": "defectdojo-community",
@@ -49652,6 +50692,124 @@
     ]
   },
   {
+    "id": "azuracast",
+    "name": "AzuraCast",
+    "repo": "https://github.com/AzuraCast/AzuraCast",
+    "author": "AzuraCast",
+    "category": "video",
+    "level": "avanz",
+    "delivery": "self-hosted",
+    "description": {
+      "it": "Gestisci una web radio autogestita con playlist, AutoDJ, dirette e statistiche d’ascolto.",
+      "en": "Run a self-hosted internet radio station with playlists, AutoDJ, live shows and listener statistics."
+    },
+    "alternatives": [
+      "Radio.co",
+      "Airtime Pro"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/AzuraCast/AzuraCast/blob/main/LICENSE.md",
+    "website": "https://www.azuracast.com/",
+    "releases": "https://github.com/AzuraCast/AzuraCast/tags",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://www.azuracast.com/docs/developers/apis/",
+        "verified_at": "2026-11-27",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/AzuraCast/AzuraCast/main/resources/icon.png",
+    "screenshots": [
+      "https://www.azuracast.com/img/ScreenshotTour.gif"
+    ],
+    "media_source": "https://www.azuracast.com/",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://www.azuracast.com/docs/"
+    },
+    "stars": {
+      "count": 4118,
+      "date": "2026-11-27",
+      "source": "https://api.github.com/repos/AzuraCast/AzuraCast"
+    },
+    "release": {
+      "version": "0.24.1",
+      "date": "2026-11-19",
+      "source": "https://github.com/AzuraCast/AzuraCast/tree/0.24.1",
+      "packages": []
+    },
+    "screenshot_credits": [
+      "Fotogramma dal tour ufficiale del pannello"
+    ]
+  },
+  {
+    "id": "kimai",
+    "name": "Kimai",
+    "repo": "https://github.com/kimai/kimai",
+    "author": "Kevin Papst",
+    "category": "progetti",
+    "level": "avanz",
+    "delivery": "self-hosted",
+    "description": {
+      "it": "Registra le ore per cliente e progetto, controlla i budget ed esporta le rendicontazioni.",
+      "en": "Track time by client and project, check budgets and export timesheets."
+    },
+    "alternatives": [
+      "Toggl Track",
+      "Harvest"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/kimai/kimai/blob/main/LICENSE",
+    "website": "https://www.kimai.org/en/",
+    "releases": "https://github.com/kimai/kimai/releases",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://www.kimai.org/documentation/rest-api.html",
+        "verified_at": "2026-11-27",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/kimai/kimai/main/public/touch-icon-512x512.png",
+    "screenshots": [
+      "https://www.kimai.org/images/screenshots/screenshot-dashboard.webp",
+      "https://www.kimai.org/images/screenshots/screenshot-reporting.webp"
+    ],
+    "media_source": "https://www.kimai.org/en/",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://www.kimai.org/en/download.html"
+    },
+    "stars": {
+      "count": 5182,
+      "date": "2026-11-27",
+      "source": "https://api.github.com/repos/kimai/kimai"
+    },
+    "release": {
+      "version": "2.74.0",
+      "date": "2026-11-28",
+      "source": "https://github.com/kimai/kimai/releases/tag/2.74.0",
+      "packages": []
+    }
+  },
+  {
     "id": "corteza",
     "name": "Corteza",
     "repo": "https://github.com/cortezaproject/corteza",
@@ -49716,6 +50874,184 @@
     "screenshot_credits": [
       "Dashboard di Corteza"
     ]
+  },
+  {
+    "id": "zammad",
+    "name": "Zammad",
+    "repo": "https://github.com/zammad/zammad",
+    "author": "Zammad Foundation",
+    "level": "avanz",
+    "category": "crm",
+    "description": {
+      "it": "Gestisci richieste di assistenza con ticket, code, regole di assegnazione e storico delle conversazioni.",
+      "en": "Manage support requests with tickets, queues, assignment rules and conversation history."
+    },
+    "alternatives": [
+      "Zendesk",
+      "Freshdesk"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/zammad/zammad/blob/develop/LICENSE",
+    "website": "https://zammad.org/",
+    "releases": "https://github.com/zammad/zammad/tags",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://docs.zammad.org/en/latest/api/mcp.html",
+        "verified_at": "2026-12-07",
+        "auth": "key"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/zammad/zammad/develop/public/apple-touch-icon.png",
+    "screenshots": [
+      "https://zammad.com/media/pages/product/releases/7-3/615aa7e408-1795105202/overview-popover_en-1280x.png",
+      "https://zammad.com/media/pages/product/releases/7-3/ec3155e6ce-1795102640/mcp_admin_en-1280x.png"
+    ],
+    "media_source": "https://zammad.com/en/product/releases/7-3",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://docs.zammad.org/en/latest/install/docker-compose.html"
+    },
+    "stars": {
+      "count": 6151,
+      "date": "2026-11-27",
+      "source": "https://api.github.com/repos/zammad/zammad"
+    },
+    "release": {
+      "version": "7.3.0",
+      "date": "2026-11-25",
+      "source": "https://zammad.com/en/product/releases/7-3",
+      "packages": []
+    }
+  },
+  {
+    "id": "frappe-helpdesk",
+    "name": "Frappe Helpdesk",
+    "repo": "https://github.com/frappe/helpdesk",
+    "author": "Frappe Technologies",
+    "level": "avanz",
+    "category": "crm",
+    "description": {
+      "it": "Gestisci le richieste dei clienti con portale, base di conoscenza e obiettivi di risposta per l’assistenza.",
+      "en": "Manage customer requests with a portal, knowledge base and support response targets."
+    },
+    "alternatives": [
+      "Freshdesk",
+      "Zendesk"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/frappe/helpdesk/blob/develop/LICENSE",
+    "website": "https://frappe.io/helpdesk",
+    "releases": "https://github.com/frappe/helpdesk/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://docs.frappe.io/helpdesk/ai-agents",
+        "verified_at": "2026-12-07",
+        "auth": "oauth"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/frappe/frappectl#readme",
+        "verified_at": "2026-11-30",
+        "auth": "oauth"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/frappe/helpdesk/develop/.github/hd-logo.svg",
+    "screenshots": [
+      "https://raw.githubusercontent.com/frappe/helpdesk/develop/.github/AgentListView.png",
+      "https://frappe.io/files/hd-ticket-analytics-v3-dark.webp"
+    ],
+    "media_source": "https://github.com/frappe/helpdesk#screenshots",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://docs.frappe.io/helpdesk/installation"
+    },
+    "stars": {
+      "count": 3520,
+      "date": "2026-11-27",
+      "source": "https://api.github.com/repos/frappe/helpdesk"
+    },
+    "release": {
+      "version": "v16.3.0",
+      "date": "2026-12-04",
+      "source": "https://github.com/frappe/helpdesk/releases/tag/v16.3.0",
+      "packages": []
+    }
+  },
+  {
+    "id": "glpi",
+    "name": "GLPI Community",
+    "repo": "https://github.com/glpi-project/glpi",
+    "author": "Teclib’ e comunità GLPI",
+    "level": "avanz",
+    "category": "crm",
+    "description": {
+      "it": "Tieni insieme inventario IT, dispositivi, contratti e ticket di assistenza in un pannello.",
+      "en": "Manage IT inventory, devices, contracts and support tickets in one dashboard."
+    },
+    "alternatives": [
+      "Freshservice",
+      "ServiceNow ITSM"
+    ],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/glpi-project/glpi/blob/12.0/bugfixes/LICENSE",
+    "website": "https://www.glpi-project.org/",
+    "releases": "https://github.com/glpi-project/glpi/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://help.glpi-project.org/documentation/modules/configuration/general/api/restful-api-v2",
+        "verified_at": "2026-12-01",
+        "auth": "oauth"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://www.glpi-project.org/wp-content/uploads/2025/10/cropped-glpi-logo-ig-192x192.png",
+    "screenshots": [
+      "https://raw.githubusercontent.com/glpi-project/glpi/12.0/bugfixes/public/pics/screenshots/dashboard.png",
+      "https://raw.githubusercontent.com/glpi-project/glpi/12.0/bugfixes/public/pics/screenshots/ticket.png"
+    ],
+    "media_source": "https://github.com/glpi-project/glpi#readme",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://www.glpi-project.org/downloads/"
+    },
+    "stars": {
+      "count": 6674,
+      "date": "2026-11-27",
+      "source": "https://api.github.com/repos/glpi-project/glpi"
+    },
+    "release": {
+      "version": "12.0.3",
+      "date": "2026-12-02",
+      "source": "https://github.com/glpi-project/glpi/releases/tag/12.0.3",
+      "packages": []
+    }
   },
   {
     "id": "softether-vpn-client",
@@ -51148,6 +52484,86 @@
     ]
   },
   {
+    "id": "infisical",
+    "name": "Infisical Community",
+    "repo": "https://github.com/Infisical/infisical",
+    "author": "Infisical",
+    "level": "avanz",
+    "category": "sic",
+    "description": {
+      "it": "Custodisci i segreti delle applicazioni in progetti separati per ambiente e gestiscili da una dashboard autogestita.",
+      "en": "Store application secrets in projects split by environment and manage them from a self-hosted dashboard."
+    },
+    "alternatives": [
+      "Doppler",
+      "AWS Secrets Manager"
+    ],
+    "license": "MIT",
+    "license_url": "https://github.com/Infisical/infisical/blob/v0.167.16/LICENSE",
+    "website": "https://infisical.com/",
+    "releases": "https://github.com/Infisical/infisical/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://infisical.com/docs/api-reference/overview/introduction",
+        "verified_at": "2026-11-29",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://infisical.com/docs/cli/reference-agents",
+        "verified_at": "2026-11-29",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://infisical.com/docs/documentation/platform/mcp-server",
+        "verified_at": "2026-11-29",
+        "auth": "oauth"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/Infisical/infisical-mcp-server",
+        "verified_at": "2026-11-29",
+        "auth": "key"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/Infisical/infisical/v0.167.16/img/logotransparent.png",
+    "screenshots": [
+      "https://raw.githubusercontent.com/Infisical/infisical/v0.167.16/img/infisical_github_repo4.png"
+    ],
+    "media_source": "https://github.com/Infisical/infisical#readme",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://infisical.com/docs/self-hosting/overview"
+    },
+    "stars": {
+      "count": 30820,
+      "date": "2026-11-27",
+      "source": "https://api.github.com/repos/Infisical/infisical"
+    },
+    "release": {
+      "version": "v0.167.26",
+      "date": "2026-12-11",
+      "source": "https://github.com/Infisical/infisical/releases/tag/v0.167.26",
+      "packages": []
+    },
+    "platform_support": {
+      "linux": "https://infisical.com/docs/self-hosting/overview"
+    }
+  },
+  {
     "id": "opencti",
     "name": "OpenCTI Community",
     "repo": "https://github.com/OpenCTI-Platform/opencti",
@@ -51221,6 +52637,127 @@
     },
     "platform_support": {
       "linux": "https://docs.opencti.io/latest/deployment/overview/"
+    }
+  },
+  {
+    "id": "simplelogin",
+    "name": "SimpleLogin",
+    "repo": "https://github.com/simple-login/app",
+    "author": "SimpleLogin",
+    "level": "avanz",
+    "category": "sic",
+    "description": {
+      "it": "Crea alias per ricevere e rispondere alle email mantenendo separato il tuo indirizzo principale.",
+      "en": "Create email aliases for receiving and replying while keeping your primary address separate."
+    },
+    "alternatives": [
+      "Firefox Relay",
+      "Hide My Email"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/simple-login/app/blob/v4.83.7/LICENSE",
+    "website": "https://simplelogin.io/",
+    "releases": "https://github.com/simple-login/app/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/simple-login/app/blob/v4.83.7/docs/api.md",
+        "verified_at": "2026-11-27",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/simple-login/app/v4.83.7/static/logo-without-text.svg",
+    "screenshots": [
+      "https://simplelogin.io/docs/getting-started/create-custom-alias.png",
+      "https://simplelogin.io/docs/getting-started/create-random-alias.png"
+    ],
+    "media_source": "https://simplelogin.io/docs/getting-started/create-alias/",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://github.com/simple-login/app#self-hosting"
+    },
+    "stars": {
+      "count": 7165,
+      "date": "2026-11-27",
+      "source": "https://api.github.com/repos/simple-login/app"
+    },
+    "release": {
+      "version": "v4.83.9",
+      "date": "2026-12-03",
+      "source": "https://github.com/simple-login/app/releases/tag/v4.83.9",
+      "packages": []
+    },
+    "platform_support": {
+      "linux": "https://github.com/simple-login/app#self-hosting"
+    }
+  },
+  {
+    "id": "addyio",
+    "name": "addy.io",
+    "repo": "https://github.com/anonaddy/anonaddy",
+    "author": "Will Browning",
+    "level": "avanz",
+    "category": "sic",
+    "description": {
+      "it": "Gestisci alias e inoltri della posta da un pannello web sul tuo server.",
+      "en": "Manage email aliases and forwarding from a web dashboard on your own server."
+    },
+    "alternatives": [
+      "Firefox Relay",
+      "Hide My Email"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/anonaddy/anonaddy/blob/v1.7.4/LICENSE.md",
+    "website": "https://addy.io/",
+    "releases": "https://github.com/anonaddy/anonaddy/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://app.addy.io/docs/",
+        "verified_at": "2026-11-27",
+        "auth": "unknown",
+        "migrated": true
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/anonaddy/anonaddy/v1.7.4/public/svg/icon-logo.svg",
+    "screenshots": [
+      "https://addy.io/assets/img/help/getting-started/navigating-the-web-application.png"
+    ],
+    "media_source": "https://addy.io/help/navigating-the-web-application/",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://github.com/anonaddy/docker#readme"
+    },
+    "stars": {
+      "count": 4964,
+      "date": "2026-11-27",
+      "source": "https://api.github.com/repos/anonaddy/anonaddy"
+    },
+    "release": {
+      "version": "v1.7.4",
+      "date": "2026-10-29",
+      "source": "https://github.com/anonaddy/anonaddy/releases/tag/v1.7.4",
+      "packages": []
+    },
+    "platform_support": {
+      "linux": "https://github.com/anonaddy/docker#readme"
     }
   },
   {
@@ -51549,6 +53086,70 @@
     "platform_support": {
       "linux": "https://docs.meshcentral.com/install/quickstart/",
       "windows": "https://docs.meshcentral.com/install/quickstart/"
+    }
+  },
+  {
+    "id": "bunkerweb",
+    "name": "BunkerWeb Community",
+    "repo": "https://github.com/bunkerity/bunkerweb",
+    "author": "Bunkerity",
+    "level": "avanz",
+    "category": "sic",
+    "description": {
+      "it": "Proteggi applicazioni web che gestisci con un firewall applicativo e controlla servizi e attività da una dashboard.",
+      "en": "Protect web applications you operate with a web application firewall and monitor services and activity from a dashboard."
+    },
+    "alternatives": [
+      "Cloudflare WAF",
+      "AWS WAF"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/bunkerity/bunkerweb/blob/v1.6.18/LICENSE.md",
+    "website": "https://www.bunkerweb.io/",
+    "releases": "https://github.com/bunkerity/bunkerweb/releases",
+    "delivery": "self-hosted",
+    "agent": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.bunkerweb.io/latest/api/",
+        "verified_at": "2026-12-12",
+        "auth": "key"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/bunkerity/bunkerweb/v1.6.18/docs/assets/favicon.png",
+    "screenshots": [
+      "https://raw.githubusercontent.com/bunkerity/bunkerweb/v1.6.18/docs/assets/img/ui-home.png",
+      "https://raw.githubusercontent.com/bunkerity/bunkerweb/v1.6.18/docs/assets/img/ui-services.png"
+    ],
+    "media_source": "https://docs.bunkerweb.io/latest/web-ui/",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-11-27",
+      "source": "https://docs.bunkerweb.io/latest/quickstart-guide/",
+      "sources": [
+        "https://docs.bunkerweb.io/latest/quickstart-guide/",
+        "https://docs.bunkerweb.io/latest/web-ui/"
+      ]
+    },
+    "stars": {
+      "count": 11330,
+      "date": "2026-11-27",
+      "source": "https://api.github.com/repos/bunkerity/bunkerweb"
+    },
+    "release": {
+      "version": "v1.6.20",
+      "date": "2026-12-10",
+      "source": "https://github.com/bunkerity/bunkerweb/releases/tag/v1.6.20",
+      "packages": []
+    },
+    "platform_support": {
+      "linux": "https://docs.bunkerweb.io/latest/quickstart-guide/"
     }
   },
   {

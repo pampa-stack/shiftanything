@@ -7,7 +7,7 @@ Per ogni scheda di `curated.json` che non ha «Installa» su macOS arm64, Linux 
    (descrizione italiana e inglese della scheda riusate; pubblico generico dalla categoria; linguaggio e ultimo
    aggiornamento dalla lettura di GitHub, salvata in `data/repo/spostate-github.json`);
 2. toglie la scheda da `curated.json`, salvo quelle che altre parti citano per id (confronti, kit e domande di SH*FTER,
-   spiegazioni di Explain, `ee/sorgenti.json`): quelle restano nel catalogo dell'app, la sezione App non le mostra
+   spiegazioni di Explain, `ee/sorgenti.json`, fonti note dello schema agenti): quelle restano nel catalogo dell'app, la sezione App non le mostra
    (filtro per sistema) e il feed Repo le elenca;
 3. toglie dalle tre pagine (`it.html`, `en.html`, `index.html`) la scheda, la riga della tabella, la finestra del
    dettaglio e la voce dell'elenco, e il logo locale che nessun'altra scheda usa.
@@ -36,6 +36,7 @@ FRONTEND = installabili.APP / "frontend"
 PAGES = ("it.html", "en.html", "index.html")
 OUTPUT = ROOT / "data" / "repo" / "spostate-da-app.jsonl"
 AUTO = installabili.APP / "auto-checked-platforms.json"
+KNOWN_SOURCES = ROOT / "tools" / "tests" / "fixtures" / "agent" / "sources-v1.json"
 GITHUB = ROOT / "data" / "repo" / "spostate-github.json"
 FONTE = "catalogo-app"
 OTHER_LANGUAGE = "Other"
@@ -62,6 +63,8 @@ def needed_ids(cards):
     (SH*FTER e Explain continuano a funzionare), la sezione App non la mostra e il feed Repo la elenca."""
     ids = {path.stem for path in (ROOT / "ee" / "spiegazioni").glob("*.json")}
     ids |= set(json.loads((ROOT / "ee" / "sorgenti.json").read_text(encoding="utf-8")))
+    # Le 170 fonti note dello schema agenti: il test `test_the_170_known_sources_are_still_there` le cerca nelle schede del catalogo.
+    ids |= {row[0] for row in json.loads(KNOWN_SOURCES.read_text(encoding="utf-8"))["sources"]}
     ids |= {card["id"] for card in cards if any((card.get("functions") or {}).get(key) for key in ("compare", "kit", "find"))}
     return ids
 

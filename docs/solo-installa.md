@@ -25,7 +25,7 @@ restano nei rispettivi sistemi o vanno nel feed Repo; niente «Rilasci GitHub» 
      linguaggio e ultimo aggiornamento sono letti da GitHub e salvati in `data/repo/spostate-github.json`);
    - toglie dal catalogo dell'app (`curated.json`, le tre pagine, i controlli automatici) quelle che nessuno cita;
    - tiene nel catalogo, nascoste in App dal filtro, quelle che SH*FTER (confronti, kit, domande), Explain o `ee/sorgenti.json` citano
-     per id: sono 126 su 548. Toglierle ha fatto fallire 8 test del core (passi di kit e domande di Trova app senza app, confronti di SH*FTER con meno alternative) e lasciava 85 spiegazioni di Explain senza scheda.
+     per id: sono 153 su 548. Toglierle ha fatto fallire 8 test del core (passi di kit e domande di Trova app senza app, confronti di SH*FTER con meno alternative) e lasciava 85 spiegazioni di Explain senza scheda.
    - lascia dov'è `yakuake`: il suo repository è su invent.kde.org e il feed Repo descrive solo repository GitHub; il filtro lo nasconde.
 3. **Feed.** `catalogo_repo.py` esclude dal feed i repository delle app che App mostra (`installabili_sistema.shown_ids()`), non più
    tutti quelli di `curated.json`:
@@ -58,8 +58,8 @@ mostra l'elenco della data scritta nel file.
 | **senza «Installa» e visibili in App dopo** | **0** | **0** | **0** |
 
 Schede senza «Installa» su nessun sistema: 549. Di queste 548 sono nel feed Repo (righe in `spostate-da-app.jsonl`; il feed con il primo lotto
-e le righe spostate ha 1.547 schede: 999 + 548), 422 non sono più nel catalogo dell'app e 126 restano nel catalogo, nascoste in
-App. `yakuake` (repository su invent.kde.org) non entra nel feed e il filtro lo nasconde. Schede nel catalogo dell'app: da 1.728 a 1.306.
+e le righe spostate ha 1.547 schede: 999 + 548), 395 non sono più nel catalogo dell'app e 153 restano nel catalogo, nascoste in
+App. `yakuake` (repository su invent.kde.org) non entra nel feed e il filtro lo nasconde. Schede nel catalogo dell'app: da 1.728 a 1.333.
 
 ## «Aggiorna» ed «Elimina» (lettura del codice, non prova dal vivo)
 

@@ -42,12 +42,17 @@ elif args[:1] == ["api"] and "-X" in args:
     sha = [a for a in args if a.startswith("repos/")][0].rsplit("/", 1)[1]
     entry = {"sha": sha, "state": fields["state"], "context": fields["context"], "description": fields["description"], "url": fields.get("target_url", ""), "target_url": fields.get("target_url", "")}
     log({"post": entry})
-    statuses = load("statuses-" + sha + ".json", [])
-    statuses.insert(0, entry)
-    json.dump(statuses, open(os.path.join(home, "statuses-" + sha + ".json"), "w"))
+    with open(os.path.join(home, "statuses-" + sha + ".jsonl"), "a") as stream:
+        stream.write(json.dumps(entry) + "\n")
 elif args[:1] == ["api"] and "/statuses?" in args[-1]:
     log({"letto": args})
-    print(json.dumps(load("statuses-" + args[-1].split("/commits/")[1].split("/")[0] + ".json", [])))
+    sha = args[-1].split("/commits/")[1].split("/")[0]
+    path = os.path.join(home, "statuses-" + sha + ".jsonl")
+    statuses = []
+    if os.path.exists(path):
+        with open(path) as stream:
+            statuses = [json.loads(line) for line in reversed(stream.readlines())]
+    print(json.dumps(statuses))
 elif args[:1] == ["api"] and "--paginate" in args:
     pulls = load("pulls.json", [])
     print(json.dumps(pulls[:1]) + json.dumps(pulls[1:]))
@@ -345,6 +350,11 @@ class CycleTests(unittest.TestCase):
     def scenario(self, data):
         (self.fake / "scenario.json").write_text(json.dumps(data), encoding="utf-8")
 
+    def filter_statuses(self, keep):
+        path = self.fake / f"statuses-{self.head}.jsonl"
+        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+        path.write_text("".join(line for line in lines if keep(json.loads(line))), encoding="utf-8")
+
     def run_cycle(self, *extra, **env):
         environment = {"PATH": f"{self.bin}:{os.environ['PATH']}", "CONTROLLI_SONDA": "0.1", "GH_TOKEN": "hunter2-segreto",
                        # Le tre soglie di disco sono dell'ambiente (nell'immagine dei controlli lo stato sta in un tmpfs da 3 GB, sotto i 4 GB
@@ -491,6 +501,15 @@ class CycleTests(unittest.TestCase):
         self.scenario({"head:test-python": {"exit": 0, "out": "Ran 0 tests in 0.000s\n\nOK\n"}})
         self.run_cycle()
         self.assertEqual(self.final("vps/test-python")["state"], "failure")
+
+    def test_python_io_over_budget_is_a_failure_even_when_unittest_passes(self):
+        reason = "limite di scritture dei test Python superato"
+        self.scenario({"head:test-python": {"exit": 1, "out": f"Ran 3 tests\n\nOK\nSENZA-CONFRONTO: {reason}\n"}})
+        self.run_cycle()
+        post = self.final("vps/test-python")
+        self.assertEqual(post["state"], "failure")
+        self.assertIn(reason, post["description"])
+        self.assertFalse(any(entry["key"] == "base:test-python" for entry in self.runs()))
 
     def test_a_cargo_lock_source_outside_the_list_stops_every_rust_step_without_downloading(self):
         self.build_repos(lock=LOCK_BAD)
@@ -655,9 +674,7 @@ class CycleTests(unittest.TestCase):
 
     def test_an_old_result_without_the_edition_status_gets_it_once(self):
         self.run_cycle()
-        path = self.fake / f"statuses-{self.head}.json"
-        old = [post for post in json.loads(path.read_text(encoding="utf-8")) if post["context"] != "vps/edizione"]
-        path.write_text(json.dumps(old), encoding="utf-8")
+        self.filter_statuses(lambda post: post["context"] != "vps/edizione")
         self.run_cycle()
         self.assertEqual(self.final("vps/edizione")["state"], "success")
         before = len(self.runs())
@@ -751,9 +768,7 @@ class CycleTests(unittest.TestCase):
 
     def test_a_red_edition_never_leaves_a_green_summary_even_if_the_other_statuses_cannot_be_read(self):
         self.run_cycle()
-        path = self.fake / f"statuses-{self.head}.json"
-        kept = [post for post in json.loads(path.read_text(encoding="utf-8")) if post["context"] in (checks.SUMMARY, "vps/edizione")]
-        path.write_text(json.dumps(kept), encoding="utf-8")
+        self.filter_statuses(lambda post: post["context"] in (checks.SUMMARY, "vps/edizione"))
         self.advance_base()
         self.scenario({"head:edizione": {"exit": 1, "out": "SENZA-CONFRONTO: catalogo_remoto.py check\n"}})
         self.run_cycle()

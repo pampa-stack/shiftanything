@@ -83,11 +83,20 @@ def good_sections():
 
 
 class Fixture(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        folder = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(folder.cleanup)
+        cls.seed, cls.first, cls.second = make_origin(Path(folder.name))
+
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
         self.addCleanup(self.dir.cleanup)
         self.root = Path(self.dir.name)
-        self.origin, self.first, self.second = make_origin(self.root)
+        # Il seed resta in sola lettura. Ogni caso ha indice, riferimenti e file di lavoro propri.
+        self.origin = self.root / "origin"
+        git(self.root, "clone", "-q", "--shared", str(self.seed), str(self.origin))
         self.clone = self.root / "clone"
         ee.fetch_commit(str(self.origin), self.first, self.clone, protocols=("file",))
         self.data = self.root / "data"

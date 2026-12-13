@@ -21,6 +21,7 @@ mod github_budget;
 pub mod hosted_catalog;
 pub mod http;
 pub mod install;
+pub mod installabili;
 pub mod login;
 pub mod mac_consent;
 pub mod manifest;

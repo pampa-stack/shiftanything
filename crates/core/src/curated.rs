@@ -183,6 +183,18 @@ fn overlay(mut cards: Vec<serde_json::Value>, remote: &Remote) -> Vec<serde_json
     cards.extend(remote.new.iter().cloned());
     cards
 }
+/// Whether this version has a recipe for `id`, so a signed list may name it as installable: a native recipe, or an
+/// approved Flathub identity for its card. A filter on what a list can name, not the install gate (every install
+/// request is still checked by `automation::Request::validate`, then by asset, checksum and publisher checks); a
+/// stricter copy of `validate` here would drop `invoke-community`, whose recipe downloads from `invoke-ai/launcher`
+/// while its card points at `invoke-ai/InvokeAI`. Only the cards built into this version count: a card from the signed
+/// file never has a recipe.
+pub fn has_recipe(id: &str) -> bool {
+    use crate::flathub;
+    NATIVE_APPS.iter().any(|app| app.id == id)
+        || bundled().iter().any(|card| card.id == id && (flathub::approved_catalog_identity(card) || flathub::catalog_flatpak_id(card).is_some()))
+}
+
 /// Every card, as JSON, with the signed file's changes and new cards (the built-in set when there are none).
 pub fn snapshot_values() -> Vec<serde_json::Value> {
     let cards = bundled_values();

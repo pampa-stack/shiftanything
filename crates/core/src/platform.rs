@@ -1245,6 +1245,12 @@ fn has_package_for_inner(
     }
 }
 
+/// Whether the search for an older release with a package (#105) may run for `stems` on `platform`: for a copy that is
+/// installed, always; for a new install, only when the recipe is proven here and its receipts are reviewed.
+pub fn stand_in_allowed(stems: &[&str], platform: Platform, has_copy: bool) -> bool {
+    has_copy || (recipe_platform_verified(stems, platform) && reviewed_recipe_on(stems, platform))
+}
+
 /// Whether the card may offer an install on `platform`: a verified GitHub recipe or a Flathub route.
 pub fn offered_on(app_id: &str, stems: &[&str], platform: Platform) -> bool {
     recipe_platform_verified(stems, platform) || crate::flathub::supported(app_id, platform)

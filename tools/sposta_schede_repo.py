@@ -155,12 +155,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--today", type=date.fromisoformat, default=None)
     args = parser.parse_args(argv)
     cards = json.loads(installabili.CURATED.read_text(encoding="utf-8"))
-    stamp = json.loads(installabili.OUTPUT.read_text(encoding="utf-8")).get("date") if installabili.OUTPUT.exists() else None
-    today = args.today or (date.fromisoformat(stamp) if stamp else date.today())
-    go, hidden, stay = moved(cards, installabili.sets(today))
+    go, hidden, stay = moved(cards, installabili.committed_sets())
     listed = {json.loads(line)["repo"].lower() for line in OUTPUT.read_text(encoding="utf-8").splitlines() if line.strip()} if OUTPUT.exists() else set()
     unlisted = [card["id"] for card in go + hidden if card["repo"].lower() not in listed]
     report = {"da_togliere_dal_catalogo": len(go), "nascoste_in_app_e_nel_feed_repo": len(hidden), "senza_riga_nel_feed": unlisted,

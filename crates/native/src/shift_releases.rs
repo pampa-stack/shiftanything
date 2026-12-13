@@ -179,38 +179,41 @@ impl<S: ReleaseSource> FeedSource<S> {
     pub fn new(inner: S, feed: Option<ReleaseFeed>) -> Self {
         Self { inner, feed }
     }
+}
 
-    fn feed_latest(feed: &Feed, query: &ReleaseQuery, prereleases: bool) -> Option<Release> {
-        let repo = query.repo.as_str();
-        if has_own_route(repo) {
-            return None;
-        }
-        // The same reading of the answer as the API's: `releases/latest` for most apps, the list
-        // for the ones with a channel of their own or when pre-releases are wanted.
-        let release = if prereleases || has_named_channel(repo) {
-            release::parse_github_release_list(feed.list(repo)?, repo, prereleases).ok()??
-        } else {
-            release::parse_github_release(&feed.latest(repo)?, repo).ok()?
-        };
-        // A page full of Nightlies says nothing about the newest ordinary release: GitHub is asked.
-        release::ordinary_release_allowed(&release).then_some(release)
+/// The newest release of `query`'s repo as the signed file holds it: what [`FeedSource`] answers a latest check with,
+/// and what the command that lists the installable apps (`examples/installabili.rs`) asks to get the very same one.
+pub fn latest_in(feed: &Feed, query: &ReleaseQuery, prereleases: bool) -> Option<Release> {
+    let repo = query.repo.as_str();
+    if has_own_route(repo) {
+        return None;
     }
+    // The same reading of the answer as the API's: `releases/latest` for most apps, the list
+    // for the ones with a channel of their own or when pre-releases are wanted.
+    let release = if prereleases || has_named_channel(repo) {
+        release::parse_github_release_list(feed.list(repo)?, repo, prereleases).ok()??
+    } else {
+        release::parse_github_release(&feed.latest(repo)?, repo).ok()?
+    };
+    // A page full of Nightlies says nothing about the newest ordinary release: GitHub is asked.
+    release::ordinary_release_allowed(&release).then_some(release)
+}
 
-    fn feed_versions(feed: &Feed, query: &ReleaseQuery) -> Option<Vec<Release>> {
-        let repo = query.repo.as_str();
-        if has_own_route(repo) {
-            return None;
-        }
-        let list = release::parse_github_versions(feed.list(repo)?, repo).ok()?;
-        // As with the API's pages: a list with no ordinary release may hide them behind more pages.
-        list.iter().any(release::ordinary_release_allowed).then_some(list)
+/// The releases of `query`'s repo as the signed file holds them (the list a stand-in release is searched in).
+pub fn versions_in(feed: &Feed, query: &ReleaseQuery) -> Option<Vec<Release>> {
+    let repo = query.repo.as_str();
+    if has_own_route(repo) {
+        return None;
     }
+    let list = release::parse_github_versions(feed.list(repo)?, repo).ok()?;
+    // As with the API's pages: a list with no ordinary release may hide them behind more pages.
+    list.iter().any(release::ordinary_release_allowed).then_some(list)
 }
 
 impl<S: ReleaseSource> ReleaseSource for FeedSource<S> {
     fn latest(&self, query: &ReleaseQuery, prereleases: bool) -> Answer {
         if let Some(feed) = self.feed.as_ref().and_then(ReleaseFeed::current)
-            && let Some(release) = Self::feed_latest(&feed, query, prereleases)
+            && let Some(release) = latest_in(&feed, query, prereleases)
         {
             return Answer { latest: LatestRelease::Found(release), source: Source::GitHubApi };
         }
@@ -225,7 +228,7 @@ impl<S: ReleaseSource> ReleaseSource for FeedSource<S> {
     fn versions_within(&self, query: &ReleaseQuery, max_age: i64) -> Result<Vec<Release>, String> {
         if max_age > 0
             && let Some(feed) = self.feed.as_ref().and_then(ReleaseFeed::current)
-            && let Some(list) = Self::feed_versions(&feed, query)
+            && let Some(list) = versions_in(&feed, query)
         {
             return Ok(list);
         }
@@ -244,7 +247,7 @@ impl<S: ReleaseSource> ReleaseSource for FeedSource<S> {
         self.feed
             .as_ref()
             .and_then(ReleaseFeed::saved)
-            .and_then(|feed| Self::feed_latest(&feed, query, prereleases))
+            .and_then(|feed| latest_in(&feed, query, prereleases))
             .map(LatestRelease::Found)
             .or_else(|| self.inner.cached(query, prereleases))
     }

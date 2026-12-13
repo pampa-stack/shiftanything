@@ -3029,8 +3029,7 @@ fn with_package_here(
     if app.id == LAUNCHER_ID
         || shared.channel != artcraft_launcher_core::nightly::InstallChannel::Stable
         || routes_to_flathub(app.id, Some(platform), shared.channel)
-        || !(shared.has_copy(app) || artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform))
-        || !(shared.has_copy(app) || artcraft_launcher_core::platform::reviewed_recipe_on(&stems, platform))
+        || !artcraft_launcher_core::platform::stand_in_allowed(&stems, platform, shared.has_copy(app))
         || has_package(release)
     {
         return latest;

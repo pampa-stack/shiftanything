@@ -97,6 +97,12 @@ pub fn verify(file: &[u8], key: &VerifyingKey, last_sequence: u64, now: i64) -> 
         Reject::KeyNotConfigured => FeedReject::KeyNotConfigured,
         _ => FeedReject::Malformed,
     })?;
+    read(body, last_sequence, now)
+}
+
+/// The checks that follow the signature, for a body already authenticated, or one read from a file of our own
+/// (the generator's `shift-releases-v1.json`, which `cargo run --example installabili` reads before it is signed).
+pub fn read(body: &[u8], last_sequence: u64, now: i64) -> Result<Feed, FeedReject> {
     #[derive(Deserialize)]
     struct Document {
         schema: String,

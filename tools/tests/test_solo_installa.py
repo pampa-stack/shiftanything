@@ -41,21 +41,35 @@ class ElencoPerSistemaTest(unittest.TestCase):
         self.assertEqual(installabili.day(date(2026, 12, 1), now), date(2026, 12, 1), "una data storica solo se esplicita")
 
     def test_un_file_scaduto_non_passa_il_controllo(self):
-        # Gli esiti del controllo automatico scadono dopo 30 giorni: il file del 13 dicembre, controllato il 20 gennaio, non coincide più.
+        # Gli esiti del controllo automatico scadono dopo 30 giorni: l'elenco di 38 giorni dopo si restringe, e il file del
+        # 13 dicembre ha app che l'elenco di allora non ha più, quindi `--check` senza feed (il file è contenuto nell'elenco) fallisce.
         doc = json.loads(installabili.OUTPUT.read_text(encoding="utf-8"))
-        later = installabili.document(date.fromisoformat(doc["date"]) + timedelta(days=38))
-        self.assertNotEqual(installabili.render(later), installabili.OUTPUT.read_text(encoding="utf-8"))
-        self.assertLess(sum(len(ids) for ids in later["systems"].values()), sum(len(ids) for ids in doc["systems"].values()),
+        today = date.fromisoformat(doc["date"])
+        later = installabili.document(today + timedelta(days=38))
+        self.assertLess(sum(len(ids) for ids in later["systems"].values()), sum(len(ids) for ids in installabili.document(today)["systems"].values()),
                         "con gli esiti scaduti l'elenco si restringe")
+        self.assertEqual(installabili.main(["--check", "--today", (today + timedelta(days=38)).isoformat()]), 1)
 
-    def test_il_conteggio_per_sistema_e_quello_del_file_e_ogni_sistema_ne_ha_di_piu_dei_provati(self):
+    def test_il_file_e_contenuto_nell_elenco_del_launcher_e_ogni_sistema_ne_ha_di_piu_dei_provati(self):
         doc = json.loads(installabili.OUTPUT.read_text(encoding="utf-8"))
         today = date.fromisoformat(doc["date"])
         verified = json.loads((installabili.APP / "verified-platforms.json").read_text(encoding="utf-8"))
         for name, ids in installabili.sets(today).items():
             system, arch = installabili.SYSTEMS[name]
-            self.assertEqual(sorted(ids), doc["systems"][name])
-            self.assertGreater(len(ids), len(verified[system][arch]), name)
+            self.assertLessEqual(set(doc["systems"][name]), ids, f"{name}: il file ha app che l'elenco del launcher non offre")
+            self.assertGreater(len(doc["systems"][name]), len(verified[system][arch]), name)
+
+    def test_il_comando_rust_offre_a_ogni_sistema_le_stesse_app_della_regola_in_python(self):
+        # La regola in Python (`controllo_automatico.offered_sets`) resta per i suoi rapporti; il launcher è quello di Rust.
+        # Sono insiemi, non solo conteggi: se una delle due regole cambia da sola, qui si vede quali app.
+        import controllo_automatico as auto
+        today = date.fromisoformat(json.loads(installabili.OUTPUT.read_text(encoding="utf-8"))["date"])
+        verified = json.loads((installabili.APP / "verified-platforms.json").read_text(encoding="utf-8"))
+        checked = json.loads((installabili.APP / "auto-checked-platforms.json").read_text(encoding="utf-8"))
+        python = auto.offered_sets(verified, checked, today, auto.consent_ids())
+        for name, ids in installabili.sets(today).items():
+            system, arch = installabili.SYSTEMS[name]
+            self.assertEqual(ids, set(python[f"{system}/{arch}"][1]), name)
 
 
 class SpostamentoTest(unittest.TestCase):

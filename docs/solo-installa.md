@@ -7,7 +7,7 @@ restano nei rispettivi sistemi o vanno nel feed Repo; niente «Rilasci GitHub» 
 
 | Pezzo | Chi lo fa già | Qui |
 |---|---|---|
-| Quali app hanno «Installa» su un sistema | `Active::offered_ids` (`crates/core/src/shift_catalog.rs`) e il suo gemello Python `controllo_automatico.offered_sets` | riuso: `tools/installabili_sistema.py` lo chiama e scrive `frontend/installabili.json`; la parità con l'app la prova il test già esistente `test_i_conti_di_python_sono_quelli_dell_app` |
+| Quali app hanno «Installa» su un sistema | `Active::offered_ids` (`crates/core/src/shift_catalog.rs`), poi `has_package_for` sulla release di oggi (#662) | un solo comando Rust, `cargo run -p artcraft-launcher-native --example installabili -- --feed shift-releases-v1.json` (`crates/native/src/installabili.rs`): stesse funzioni del launcher, nessuna copia della regola. `tools/installabili_sistema.py` lo chiama e scrive `frontend/installabili.json`. La regola in Python (`controllo_automatico.offered_sets`) resta solo per i rapporti di quello script; `test_il_comando_rust_offre_a_ogni_sistema_le_stesse_app_della_regola_in_python` confronta gli insiemi |
 | Filtro «Si installano qui» | `catalog.js`, `native.js` (#473, #477) | riuso: resta il filtro in più (toglie anche chi oggi ha un motivo o un download manuale); sotto c'è ora il filtro fisso della sezione |
 | Feed Repo firmato | `tools/catalogo_repo.py`, `tools/catalogo_remoto.py`, `docs/catalogo-repo.md` (#582) | riuso: stesso formato; `tools/sposta_schede_repo.py` scrive le righe in `data/repo/spostate-da-app.jsonl` |
 | Pannello Explain, filtri, `index.html` | `tools/sezioni_tauri.py` | riuso: lo script lo richiama dopo lo spostamento |
@@ -38,15 +38,24 @@ python3 tools/catalogo_repo.py data/repo/repo-verificati.jsonl data/repo/spostat
 ## Riprodurre
 
 ```sh
-python3 tools/installabili_sistema.py --numeri     # app con «Installa» per sistema
-python3 tools/installabili_sistema.py --check      # installabili.json coincide con l'elenco di oggi (fallisce se gli esiti sono scaduti)
+python3 tools/installabili_sistema.py --feed shift-releases-v1.json            # riscrive installabili.json (elenco del launcher + release di oggi)
+python3 tools/installabili_sistema.py --feed FILE --report numeri.json         # e scrive per sistema le app tolte, con la release e perché
+python3 tools/installabili_sistema.py --numeri --feed FILE                     # app con «Installa» per sistema
+python3 tools/installabili_sistema.py --check --feed FILE                      # installabili.json coincide con il calcolo di oggi (fallisce se gli esiti sono scaduti)
+python3 tools/installabili_sistema.py --check                                  # senza feed: il file è contenuto nell'elenco del launcher di oggi
 python3 tools/sposta_schede_repo.py --check        # nessuna scheda da togliere, tutte nel feed
 python3 -m unittest tools.tests.test_solo_installa
 node --test tools/tests/test_solo_installa.mjs     # Chrome: 0 app senza Installa in App per Mac, Linux e Windows, IT ed EN
 ```
 
-`installabili.json` va rifatto quando cambiano i controlli automatici (ogni esito scade dopo 30 giorni): senza, la pagina web
-mostra l'elenco della data scritta nel file.
+`installabili.json` va rifatto quando cambiano i controlli automatici (ogni esito scade dopo 30 giorni) o il feed delle release:
+senza, la pagina web mostra l'elenco della data scritta nel file. `FILE` è il `shift-releases-v1.json` del generatore
+(`tools/feed_rilasci.py build`) o il `.signed` pubblicato.
+
+La release di oggi viene dal feed, e il verdetto è quello che il launcher darebbe con quel feed: il feed tiene poche release per
+repo (finestra del generatore), e la ricerca di una release più vecchia con un pacchetto (#105) si ferma a quella finestra, come nel
+launcher. Un'app che il feed non ha, o che ha una via propria (Flathub, indice dell'editore), resta com'è e si legge in `--report`
+alla voce `unjudged`.
 
 ## Numeri prima e dopo (13 dicembre 2026, `installabili_sistema.py --numeri`)
 

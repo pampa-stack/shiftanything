@@ -276,21 +276,25 @@ for (const language of ['it', 'en']) {
         assert.equal(await page.run("document.querySelector('[data-catalog-level]').closest('.seg').getClientRects().length"), 0);
 
       });
-      // ogni scheda ha il suo tasto Installa: attivo per le voci con installazione verificata (#211), «in arrivo»
-      // per le altre; nessuno porta un comando nativo, anche dopo che il ciclo di native.js ha girato
+      // il tasto Installa c'è solo sulle voci con installazione verificata (#211) ed è attivo; le altre non hanno nessun tasto,
+      // né spento né «in arrivo», in card, riga e dettaglio; nessuno porta un comando nativo, anche dopo che il ciclo di native.js ha girato
       await sleep(3000);
-      const install = await page.run("[...document.querySelectorAll('.cell[data-section=\"ai\"] .c-acts > :first-child')].map(b=>({id:b.dataset.aiInstall,tag:b.tagName,disabled:b.disabled,text:b.textContent,kind:b.dataset.aiKind||null,native:b.hasAttribute('data-native-app')}))");
+      const install = await page.run("[...document.querySelectorAll('.cell[data-section=\"ai\"]')].map(c=>({id:c.dataset.app,buttons:[...c.querySelectorAll('[data-ai-install]')].map(b=>({tag:b.tagName,disabled:b.disabled,text:b.textContent,kind:b.dataset.aiKind||null,native:b.hasAttribute('data-native-app')}))}))");
       assert.equal(install.length, ai.entries.length);
-      assert.ok(install.every(b => b.tag === 'BUTTON' && !b.native), 'nessun comando nativo sui tasti AI');
-      for (const b of install) {
-        if (installable.has(b.id)) {
-          assert.equal(b.disabled, false, b.id);
-          assert.equal(b.text, language === 'it' ? 'Installa' : 'Install', b.id);
-          assert.equal(b.kind, ai.entries.find(entry => entry.id === b.id).kind, b.id);
+      for (const c of install) {
+        if (installable.has(c.id)) {
+          assert.equal(c.buttons.length, 1, c.id);
+          const b = c.buttons[0];
+          assert.ok(b.tag === 'BUTTON' && !b.native, `${c.id}: nessun comando nativo sul tasto AI`);
+          assert.equal(b.disabled, false, c.id);
+          assert.equal(b.text, language === 'it' ? 'Installa' : 'Install', c.id);
+          assert.equal(b.kind, ai.entries.find(entry => entry.id === c.id).kind, c.id);
         } else {
-          assert.ok(b.disabled && w.install.test(b.text), `${b.id}: Installa disattivato con «in arrivo»`);
+          assert.equal(c.buttons.length, 0, `${c.id}: nessun tasto Installa spento`);
         }
       }
+      assert.equal(await page.run("document.querySelectorAll('[data-ai-install][disabled]').length"), 0, 'nessun Installa spento nella pagina');
+      assert.equal(await page.run("/in arrivo|coming soon/i.test([...document.querySelectorAll('.cell[data-section=\"ai\"] button')].map(b=>b.textContent).join(' '))"), false, 'nessun tasto «in arrivo» nelle schede AI');
       // ogni scheda: l'etichetta del livello, il tipo e la funzione sotto il nome
       const cards = await page.run("Object.fromEntries([...document.querySelectorAll('.catalog-grid .cell[data-section=\"ai\"]')].map(c => [c.dataset.app, {level: c.querySelector('[data-ai-level]')?.textContent, tag: c.querySelector('.c-tag').textContent, box: c.querySelector('.ai-explain p')?.textContent}]))");
       for (const entry of ai.entries) {

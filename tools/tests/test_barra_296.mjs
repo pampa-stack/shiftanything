@@ -125,7 +125,7 @@ for (const language of ['it', 'en']) {
       try {
         await page.run(injectOf(false));
         await sleep(300);
-        for (const section of ['app', 'ai', 'explain', 'creator']) {
+        for (const section of ['app', 'repo', 'ai', 'explain', 'creator']) {
           await page.run(`document.querySelector('[data-section-tab="${section}"]').click()`);
           await sleep(500);
           const layout = await page.run(layoutOf);
@@ -180,7 +180,7 @@ for (const language of ['it', 'en']) {
           assert.equal(active, true, `a ${width} px «${name}» prende il fuoco`);
           assert.equal(sized, true, `a ${width} px «${name}» ha un rettangolo visibile`);
         }
-        assert.deepEqual(keyboard.order, ['app', 'ai', 'explain', 'creator', 'app'], `a ${width} px le frecce girano fra le cinque voci`);
+        assert.deepEqual(keyboard.order, ['app', 'repo', 'ai', 'explain', 'creator', 'app'], `a ${width} px le frecce girano fra le cinque voci (App, Repo, AI, Explain, Creator)`);
       } finally {
         await page.close();
       }

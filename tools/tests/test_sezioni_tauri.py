@@ -47,25 +47,24 @@ class Pagine(unittest.TestCase):
             self.assertEqual([i for i in card if i not in set(AI_IDS)], APP_IDS, nome)
             self.assertEqual(sorted(i for i in card if i in set(AI_IDS)), sorted(AI_IDS), nome)
 
-    def test_il_tasto_installa_ai_e_attivo_solo_con_installazione_verificata_e_mai_nativo(self):
+    def test_il_tasto_installa_ai_c_e_solo_con_installazione_verificata_ed_e_attivo_e_mai_nativo(self):
         _kind = {voce["id"]: voce["kind"] for voce in AI["entries"]}
         for nome in ("it", "en"):
             pagina = PAGES[nome]
-            parola = "in arrivo" if nome == "it" else "coming soon"
             attivo = "Installa" if nome == "it" else "Install"
             for identificativo in AI_IDS:
                 bottoni = re.findall(r'<button[^>]*data-ai-install="' + re.escape(identificativo) + r'"[^>]*>[^<]*</button>', pagina)
+                if identificativo not in INSTALLABILI:
+                    self.assertEqual(bottoni, [], f"{identificativo}: nessun tasto Installa, né spento né «in arrivo»")
+                    continue
                 self.assertTrue(bottoni, identificativo)
                 for bottone in bottoni:
                     self.assertNotIn("data-native-app", bottone)
-                    if identificativo in INSTALLABILI:
-                        self.assertNotIn(" disabled", bottone, identificativo)
-                        self.assertIn(f'data-ai-kind="{_kind[identificativo]}"', bottone)
-                        self.assertIn(f">{attivo}</button>", bottone)
-                    else:
-                        self.assertIn(" disabled", bottone)
-                        self.assertIn(parola, bottone.lower())
-                self.assertNotIn(f'data-native-app="{identificativo}"', pagina)
+                    self.assertNotIn(" disabled", bottone, identificativo)
+                    self.assertIn(f'data-ai-kind="{_kind[identificativo]}"', bottone)
+                    self.assertIn(f">{attivo}</button>", bottone)
+            self.assertNotIn("data-ai-install", "".join(re.findall(r"<button[^>]*\bdisabled\b[^>]*>", pagina)), nome)
+            self.assertNotIn("data-native-app=\"ai-", pagina)
             self.assertEqual(len(re.findall(r'data-ai-kind="', pagina)), 3 * len(INSTALLABILI), nome)
 
     def test_la_barra_ha_solo_le_cinque_sezioni_che_funzionano(self):
@@ -198,7 +197,7 @@ class Adattatore(unittest.TestCase):
     def test_il_generatore_sceglie_il_tasto_in_base_alla_verifica(self):
         verificata = next(v for v in AI["entries"] if v["id"] in INSTALLABILI)
         senza = next(v for v in AI["entries"] if v["id"] not in INSTALLABILI)
-        for lingua, attivo, parola in (("it", "Installa", "in arrivo"), ("en", "Install", "coming soon")):
+        for lingua, attivo in (("it", "Installa"), ("en", "Install")):
             app = ai_scheda.come_app(verificata, lingua, PROGRAMMI)
             bottone = ai_pagine.pulsante_installa(lingua, app, verificata["kind"])
             self.assertNotIn(" disabled", bottone)
@@ -206,11 +205,9 @@ class Adattatore(unittest.TestCase):
             self.assertIn(f'data-ai-name="{escape(app["name"])}"', bottone)
             self.assertIn(f">{attivo}</button>", bottone)
             self.assertNotIn("data-native-app", bottone)
-            app = ai_scheda.come_app(senza, lingua, PROGRAMMI)
-            bottone = ai_pagine.pulsante_in_arrivo(lingua, app)
-            self.assertIn(" disabled", bottone)
-            self.assertIn(parola, bottone.lower())
-            self.assertNotIn("data-native-app", bottone)
+        # senza verifica nessun tasto: la prova sulle pagine è `test_il_tasto_installa_ai_c_e_solo_con_installazione_verificata_ed_e_attivo_e_mai_nativo`
+        self.assertFalse(hasattr(ai_pagine, "pulsante_in_arrivo"))
+        self.assertNotIn(senza["id"], INSTALLABILI)
 
 
 if __name__ == "__main__":

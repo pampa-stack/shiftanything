@@ -1,0 +1,1324 @@
+{
+  "giorno": "2026-12-13",
+  "trovate": 8017,
+  "esiti": {
+    "alias dello stesso repository": 3,
+    "data della release assente o fuori dal periodo": 3,
+    "già nel catalogo": 36,
+    "già scartati": 8,
+    "licenza open source non riconosciuta": 62,
+    "nessuna release": 66,
+    "release non stabile": 6,
+    "repository archiviato": 47,
+    "repository non disponibile": 206,
+    "stelle non oltre 1000": 7296,
+    "testo della licenza non confermato": 1,
+    "superato il prefiltro, scheda non preparata": 148
+  },
+  "schede": {
+    "fugleramme": {},
+    "colibri": {},
+    "turbo-fieldfare": {},
+    "zigzag": {
+      "release": {
+        "tagName": "v0.1.22",
+        "name": "v0.1.22",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-12T21:50:59Z",
+        "url": "https://github.com/simpsoka/zigzag/releases/tag/v0.1.22",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "ZigZag.dmg",
+              "size": 79508897,
+              "digest": "sha256:9b7a91ec2dff3c5217121f7843eb2e886a40e866fbc0ffe086350641326ea449",
+              "downloadUrl": "https://github.com/simpsoka/zigzag/releases/download/v0.1.22/ZigZag.dmg"
+            },
+            {
+              "name": "ZigZag-0.1.22-x86_64-linux.tar.gz",
+              "size": 32880342,
+              "digest": "sha256:bee21e083d8209b622e4ed78f70286d3589a960520c1884492f4c7655d38bd93",
+              "downloadUrl": "https://github.com/simpsoka/zigzag/releases/download/v0.1.22/ZigZag-0.1.22-x86_64-linux.tar.gz"
+            },
+            {
+              "name": "ZigZag-0.1.22-x86_64-windows-setup.exe",
+              "size": 23574048,
+              "digest": "sha256:98f69d237b88d0da5d4e1c5b3d876715d531e685fa35e61e7ae8477b842ee17b",
+              "downloadUrl": "https://github.com/simpsoka/zigzag/releases/download/v0.1.22/ZigZag-0.1.22-x86_64-windows-setup.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "ZigZag.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "ZigZag-0.1.22-x86_64-linux.tar.gz",
+          "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
+        },
+        "windows/x64": {
+          "asset": "ZigZag-0.1.22-x86_64-windows-setup.exe"
+        }
+      }
+    },
+    "kage": {},
+    "whiteboard": {
+      "release": {
+        "tagName": "v0.5.2",
+        "name": "v0.5.2",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-11-09T22:36:41Z",
+        "url": "https://github.com/devdotfast/whiteboard/releases/tag/v0.5.2",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "Whiteboard-darwin-arm64-0.5.2.dmg",
+              "size": 254436066,
+              "digest": "sha256:121f6cab03aa767c2497f9467a963d34e18cd742136478dd06a882282ef1f5eb",
+              "downloadUrl": "https://github.com/devdotfast/whiteboard/releases/download/v0.5.2/Whiteboard-darwin-arm64-0.5.2.dmg"
+            },
+            {
+              "name": "whiteboard_0.5.2-1_amd64.deb",
+              "size": 149173028,
+              "digest": "sha256:001928463071181b69c1a7a0889b3b3e8ade299ede264ae8ea5428750086263d",
+              "downloadUrl": "https://github.com/devdotfast/whiteboard/releases/download/v0.5.2/whiteboard_0.5.2-1_amd64.deb"
+            },
+            {
+              "name": "Whiteboard-0.5.2-Setup.exe",
+              "size": 161986984,
+              "digest": "sha256:b6347e4c0c5870a352a0c3e6e66ce9287ba2095b83c78072f9d99db6ad256347",
+              "downloadUrl": "https://github.com/devdotfast/whiteboard/releases/download/v0.5.2/Whiteboard-0.5.2-Setup.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "Whiteboard-darwin-arm64-0.5.2.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "whiteboard_0.5.2-1_amd64.deb",
+          "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
+        },
+        "windows/x64": {
+          "asset": "Whiteboard-0.5.2-Setup.exe"
+        }
+      }
+    },
+    "reladraw": {},
+    "open-knowledge": {
+      "release": {
+        "tagName": "v0.89.22",
+        "name": "v0.89.22",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-09T14:29:04Z",
+        "url": "https://github.com/inkeep/open-knowledge/releases/tag/v0.89.22",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "OpenKnowledge-arm64.dmg",
+              "size": 183714659,
+              "digest": "sha256:f5ead65c7fe8b1ffc7abd0c1cc87130ce431044c2675f623534a6ccb930677f5",
+              "downloadUrl": "https://github.com/inkeep/open-knowledge/releases/download/v0.89.22/OpenKnowledge-arm64.dmg"
+            },
+            {
+              "name": "OpenKnowledge-amd64.deb",
+              "size": 156431224,
+              "digest": "sha256:1639219c316d936e2e22773d05a76d35fe6e407b38ab978f1bd08ce5e1cc6c0b",
+              "downloadUrl": "https://github.com/inkeep/open-knowledge/releases/download/v0.89.22/OpenKnowledge-amd64.deb"
+            },
+            {
+              "name": "OpenKnowledge-Setup-x64.exe",
+              "size": 223959728,
+              "digest": "sha256:0f630f4234e5d866a124f2299b72d7c7b68dd38d285a9910b3c62fcbaa2592e0",
+              "downloadUrl": "https://github.com/inkeep/open-knowledge/releases/download/v0.89.22/OpenKnowledge-Setup-x64.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "OpenKnowledge-arm64.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "OpenKnowledge-amd64.deb",
+          "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
+        },
+        "windows/x64": {
+          "asset": "OpenKnowledge-Setup-x64.exe"
+        }
+      }
+    },
+    "yogurt": {
+      "release": {
+        "tagName": "v0.3.117",
+        "name": "v0.3.117",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-11T06:04:45Z",
+        "url": "https://github.com/FrigadeHQ/yogurt/releases/tag/v0.3.117",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "Yogurt-mac-arm64.dmg",
+              "size": 196404201,
+              "digest": "sha256:88e187e5cfd96caad5223349a8bd533d13db403088c734a14638b5a9e48ad181",
+              "downloadUrl": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.117/Yogurt-mac-arm64.dmg"
+            },
+            {
+              "name": "Yogurt-linux-x86_64.AppImage",
+              "size": 548860962,
+              "digest": "sha256:9b723bdca231af3a4d935b34930d63b38954637daf2a450762d17c92edd59219",
+              "downloadUrl": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.117/Yogurt-linux-x86_64.AppImage"
+            },
+            {
+              "name": "Yogurt-windows-x64.exe",
+              "size": 431373064,
+              "digest": "sha256:5e8fbb3ded7c3d2057e661198628b260a70cff24faee006c514a5eae5a80f110",
+              "downloadUrl": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.117/Yogurt-windows-x64.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "Yogurt-mac-arm64.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "Yogurt-linux-x86_64.AppImage"
+        },
+        "windows/x64": {
+          "asset": "Yogurt-windows-x64.exe"
+        }
+      }
+    },
+    "nub": {},
+    "experiential": {},
+    "rowboat": {
+      "release": {
+        "tagName": "v1.1.4",
+        "name": "v1.1.4",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-08T17:05:47Z",
+        "url": "https://github.com/rowboatlabs/rowboat/releases/tag/v1.1.4",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "Rowboat-darwin-arm64-1.1.4.dmg",
+              "size": 148882796,
+              "digest": "sha256:ba2ac1c9fc78bf26a7cccd399c5231c40978d7481f743505daa5a6e5ef101039",
+              "downloadUrl": "https://github.com/rowboatlabs/rowboat/releases/download/v1.1.4/Rowboat-darwin-arm64-1.1.4.dmg"
+            },
+            {
+              "name": "rowboat-linux_1.1.4_amd64.deb",
+              "size": 118136534,
+              "digest": "sha256:09427980b1530ecd073d5a9da8a5d5ac293e8e57ec05d66a79b04bf9e8f8613d",
+              "downloadUrl": "https://github.com/rowboatlabs/rowboat/releases/download/v1.1.4/rowboat-linux_1.1.4_amd64.deb"
+            },
+            {
+              "name": "Rowboat-win32-x64-1.1.4-setup.exe",
+              "size": 184863032,
+              "digest": "sha256:9943b3e33dd77c3996941763ccf0de515a3de435ea20b80c568a2fdc473d236a",
+              "downloadUrl": "https://github.com/rowboatlabs/rowboat/releases/download/v1.1.4/Rowboat-win32-x64-1.1.4-setup.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "Rowboat-darwin-arm64-1.1.4.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "rowboat-linux_1.1.4_amd64.deb",
+          "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
+        },
+        "windows/x64": {
+          "asset": "Rowboat-win32-x64-1.1.4-setup.exe"
+        }
+      }
+    },
+    "esp32sim": {
+      "release": {
+        "tagName": "v0.4.0",
+        "name": "v0.4.0",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-11-15T21:41:31Z",
+        "url": "https://github.com/mikroverk/esp32sim/releases/tag/v0.4.0",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "esp32sim-0.4.0-macos-arm64.tar.gz",
+              "size": 10093331,
+              "digest": "sha256:d9755dd8ab5ae29dba05df77162428ea9d67512d05db77330c1ad87ddac3a6ef",
+              "downloadUrl": "https://github.com/mikroverk/esp32sim/releases/download/v0.4.0/esp32sim-0.4.0-macos-arm64.tar.gz"
+            },
+            {
+              "name": "esp32sim-0.4.0-linux-x86_64.tar.gz",
+              "size": 38203359,
+              "digest": "sha256:9c8a963cc2945c127e96726104ff48129b2122032ddc532726ffdbd400ad6849",
+              "downloadUrl": "https://github.com/mikroverk/esp32sim/releases/download/v0.4.0/esp32sim-0.4.0-linux-x86_64.tar.gz"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "esp32sim-0.4.0-macos-arm64.tar.gz",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "esp32sim-0.4.0-linux-x86_64.tar.gz",
+          "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
+        }
+      }
+    },
+    "gander": {},
+    "palmier-pro": {
+      "release": {
+        "tagName": "v1.0.5",
+        "name": "v1.0.5",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-12T04:43:53Z",
+        "url": "https://github.com/palmier-io/palmier-pro/releases/tag/v1.0.5",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "PalmierPro.dmg",
+              "size": 116618890,
+              "digest": "sha256:877fafc4518d48fbd0cc4fa6e00225eaa877e40f2e825121910bfbe370341462",
+              "downloadUrl": "https://github.com/palmier-io/palmier-pro/releases/download/v1.0.5/PalmierPro.dmg"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "PalmierPro.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        }
+      }
+    },
+    "paca": {},
+    "holyarrs": {},
+    "ante": {},
+    "mindwalk": {},
+    "make-look-scanned": {},
+    "soup": {},
+    "agentrun": {},
+    "xy": {},
+    "opencomputer": {},
+    "omnara": {},
+    "onecli": {},
+    "weavon": {},
+    "spotatui": {
+      "release": {
+        "tagName": "v0.49.0",
+        "name": "v0.49.0",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-11-25T11:39:42Z",
+        "url": "https://github.com/LargeModGames/spotatui/releases/tag/v0.49.0",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "spotatui_0.49.0_aarch64.dmg",
+              "size": 11138985,
+              "digest": "sha256:1c157d22c2de1eaf667ad8f93d5304cec1ce79fcd23ec8eef5042624e1ded561",
+              "downloadUrl": "https://github.com/LargeModGames/spotatui/releases/download/v0.49.0/spotatui_0.49.0_aarch64.dmg"
+            },
+            {
+              "name": "spotatui-desktop_0.49.0_amd64.AppImage",
+              "size": 90843640,
+              "digest": "sha256:ff7d4b86242a61715dd2b336cadbb9b00e1886e8408abf16ec0d23a6cd92df9e",
+              "downloadUrl": "https://github.com/LargeModGames/spotatui/releases/download/v0.49.0/spotatui-desktop_0.49.0_amd64.AppImage"
+            },
+            {
+              "name": "spotatui-desktop_0.49.0_x64-setup.exe",
+              "size": 9217318,
+              "digest": "sha256:14b4daa23dc92fb02c157e578306058f11973fdf509bd5c60e20e5544bc6e8cc",
+              "downloadUrl": "https://github.com/LargeModGames/spotatui/releases/download/v0.49.0/spotatui-desktop_0.49.0_x64-setup.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "spotatui_0.49.0_aarch64.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "spotatui-desktop_0.49.0_amd64.AppImage"
+        },
+        "windows/x64": {
+          "asset": "spotatui-desktop_0.49.0_x64-setup.exe"
+        }
+      }
+    },
+    "kcc": {
+      "release": {
+        "tagName": "v13.0.4",
+        "name": "v13.0.4",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-11-22T23:20:44Z",
+        "url": "https://github.com/ciromattia/kcc/releases/tag/v13.0.4",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "kcc_macos_arm_13.0.4.dmg",
+              "size": 76243081,
+              "digest": "sha256:f1cbfe95b0e12b2386593d6b137a341b80673229f94c2973900a12335e19262f",
+              "downloadUrl": "https://github.com/ciromattia/kcc/releases/download/v13.0.4/kcc_macos_arm_13.0.4.dmg"
+            },
+            {
+              "name": "kcc_linux-13.0.4-x86_64.AppImage",
+              "size": 115783240,
+              "digest": "sha256:f5725e6b2f965569777aa980aaf428911f0cfbfa6ccafb19d0cc875c5678fb41",
+              "downloadUrl": "https://github.com/ciromattia/kcc/releases/download/v13.0.4/kcc_linux-13.0.4-x86_64.AppImage"
+            },
+            {
+              "name": "KCC_13.0.4.exe",
+              "size": 91912816,
+              "digest": "sha256:49bfbf122a53da0532251cbc9d7bffcfcc17d2081f503445006fd864f51b8699",
+              "downloadUrl": "https://github.com/ciromattia/kcc/releases/download/v13.0.4/KCC_13.0.4.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "kcc_macos_arm_13.0.4.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "kcc_linux-13.0.4-x86_64.AppImage"
+        },
+        "windows/x64": {
+          "asset": "KCC_13.0.4.exe"
+        }
+      }
+    },
+    "kividb": {},
+    "nanomuse": {},
+    "ctx": {},
+    "raven": {},
+    "trnrt": {},
+    "coral": {},
+    "meta": {},
+    "try-omarchy": {},
+    "buzz": {},
+    "agenticresourceregistry": {},
+    "openlake": {},
+    "tubehaus": {
+      "release": {
+        "tagName": "app-v2.9.0",
+        "name": "app-v2.9.0",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-12T06:15:56Z",
+        "url": "https://github.com/biolend83/tubehaus/releases/tag/app-v2.9.0",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "TubeHaus-2.9.0-mac-arm64.dmg",
+              "size": 116682000,
+              "digest": "sha256:5215ed74f4509dc6b43c1bfed9f752ef9816e991bf13fb0d3716d55da5911c53",
+              "downloadUrl": "https://github.com/biolend83/tubehaus/releases/download/app-v2.9.0/TubeHaus-2.9.0-mac-arm64.dmg"
+            },
+            {
+              "name": "TubeHaus-2.9.0-linux-x86_64.AppImage",
+              "size": 78993912,
+              "digest": "sha256:5523fbe488c6436d15e0907019f4347abbbf88fec364c1238966fd3531188092",
+              "downloadUrl": "https://github.com/biolend83/tubehaus/releases/download/app-v2.9.0/TubeHaus-2.9.0-linux-x86_64.AppImage"
+            },
+            {
+              "name": "TubeHaus-2.9.0.msi",
+              "size": 125038824,
+              "digest": "sha256:74350de5745cb7dd6f09523498d43995e94ed84e036df95290a6c173a9d4ae29",
+              "downloadUrl": "https://github.com/biolend83/tubehaus/releases/download/app-v2.9.0/TubeHaus-2.9.0.msi"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "TubeHaus-2.9.0-mac-arm64.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "TubeHaus-2.9.0-linux-x86_64.AppImage"
+        },
+        "windows/x64": {
+          "asset": "TubeHaus-2.9.0.msi",
+          "note": "proprietà MSI illeggibili"
+        }
+      }
+    },
+    "opentodo": {},
+    "otari": {},
+    "warp": {},
+    "cadam": {},
+    "codex": {},
+    "youre-the-os": {},
+    "copybara": {},
+    "peertube": {},
+    "claude-real-video": {},
+    "librepods": {},
+    "pxpipe": {},
+    "dnsglobe": {},
+    "riddle": {},
+    "moonshine": {},
+    "castor": {},
+    "julia": {},
+    "scriptc": {},
+    "qm": {},
+    "systemd": {},
+    "openexecutive": {},
+    "vphone-cli": {},
+    "stemdeck": {
+      "release": {
+        "tagName": "v0.22.3",
+        "name": "v0.22.3",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-12T13:04:33Z",
+        "url": "https://github.com/stemdeckapp/stemdeck/releases/tag/v0.22.3",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "StemDeck-macOS-arm64.dmg",
+              "size": 9287150,
+              "digest": "sha256:f1c46c648069308bd744c34a193e8ddf5480ccef1895488e05cd74f40c955a2b",
+              "downloadUrl": "https://github.com/stemdeckapp/stemdeck/releases/download/v0.22.3/StemDeck-macOS-arm64.dmg"
+            },
+            {
+              "name": "StemDeck-Linux-x64.tar.gz",
+              "size": 419865588,
+              "digest": "sha256:dd40882d0f60bb9fb294e1aa9609935cb655b0693a8f8446545a5bd967ab2975",
+              "downloadUrl": "https://github.com/stemdeckapp/stemdeck/releases/download/v0.22.3/StemDeck-Linux-x64.tar.gz"
+            },
+            {
+              "name": "StemDeck-Windows-x64.zip",
+              "size": 310201170,
+              "digest": "sha256:f749a675d441ce65c3456d166a26115396550bebd0f6ec8a0ebf4e4c09bcc4f3",
+              "downloadUrl": "https://github.com/stemdeckapp/stemdeck/releases/download/v0.22.3/StemDeck-Windows-x64.zip"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "StemDeck-macOS-arm64.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "StemDeck-Linux-x64.tar.gz",
+          "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
+        },
+        "windows/x64": {
+          "asset": "StemDeck-Windows-x64.zip"
+        }
+      }
+    },
+    "anki-android": {},
+    "web-llm": {},
+    "dreeve": {},
+    "openbot": {},
+    "wiretap": {},
+    "agensh": {},
+    "open-edit": {},
+    "monid": {},
+    "reticle": {},
+    "portaljs": {},
+    "harnessrouter": {},
+    "tether": {
+      "release": {
+        "tagName": "v0.3.9",
+        "name": "v0.3.9",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-05T20:20:24Z",
+        "url": "https://github.com/zackb/tether/releases/tag/v0.3.9",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "tether-0.3.9-x86_64.AppImage",
+              "size": 42260984,
+              "digest": "sha256:ee09ea1df2b8d15a2d0c07c43f5bf6033e6731c6f3c5531f6da81933019f6fe3",
+              "downloadUrl": "https://github.com/zackb/tether/releases/download/v0.3.9/tether-0.3.9-x86_64.AppImage"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "linux/x64": {
+          "asset": "tether-0.3.9-x86_64.AppImage"
+        }
+      }
+    },
+    "skills-hub": {
+      "release": {
+        "tagName": "v1.2.0",
+        "name": "v1.2.0",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-11-29T01:52:05Z",
+        "url": "https://github.com/qufei1993/skills-hub/releases/tag/v1.2.0",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "Skills-Hub-v1.2.0-macOS-aarch64.dmg",
+              "size": 11350360,
+              "digest": "sha256:6ea26095964820da81835f25129ebc525776e4d9babac914be834381f55a655b",
+              "downloadUrl": "https://github.com/qufei1993/skills-hub/releases/download/v1.2.0/Skills-Hub-v1.2.0-macOS-aarch64.dmg"
+            },
+            {
+              "name": "Skills-Hub-v1.2.0-Linux-x64.AppImage",
+              "size": 91343352,
+              "digest": "sha256:d0333ecc8e978cb682236815224807f140d12529cfb9791381c6593f46a2efd0",
+              "downloadUrl": "https://github.com/qufei1993/skills-hub/releases/download/v1.2.0/Skills-Hub-v1.2.0-Linux-x64.AppImage"
+            },
+            {
+              "name": "Skills-Hub-v1.2.0-Windows-x64.exe",
+              "size": 7022965,
+              "digest": "sha256:7d353fcffc20b31712a11ff9e1033bee7f1c2d5b838aae266212efb1717be07d",
+              "downloadUrl": "https://github.com/qufei1993/skills-hub/releases/download/v1.2.0/Skills-Hub-v1.2.0-Windows-x64.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "Skills-Hub-v1.2.0-macOS-aarch64.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "Skills-Hub-v1.2.0-Linux-x64.AppImage"
+        },
+        "windows/x64": {
+          "asset": "Skills-Hub-v1.2.0-Windows-x64.exe"
+        }
+      }
+    },
+    "manimgx": {},
+    "explainroo": {},
+    "rawmakase": {
+      "release": {
+        "tagName": "v0.13.0",
+        "name": "v0.13.0",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-12T11:00:50Z",
+        "url": "https://github.com/pch/rawmakase/releases/tag/v0.13.0",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "rawmakase-v0.13.0-macos-arm64.dmg",
+              "size": 57479858,
+              "digest": "sha256:8361f4a4171a9d3c25a1650ec2aa28f959df13b7680d0c3f95f32bfb83ba9372",
+              "downloadUrl": "https://github.com/pch/rawmakase/releases/download/v0.13.0/rawmakase-v0.13.0-macos-arm64.dmg"
+            },
+            {
+              "name": "rawmakase-0.13.0-x86_64.AppImage",
+              "size": 51444216,
+              "digest": "sha256:c718235d1d8627f790a691dd2b19e622e727cb24046d218b0350f317a60e6adf",
+              "downloadUrl": "https://github.com/pch/rawmakase/releases/download/v0.13.0/rawmakase-0.13.0-x86_64.AppImage"
+            },
+            {
+              "name": "rawmakase-v0.13.0-x86_64-pc-windows-msvc-setup.exe",
+              "size": 39223517,
+              "digest": "sha256:d704c2af63acaaa23c663b84cb10d125134a39a8ade7a982083e126a4f2f437b",
+              "downloadUrl": "https://github.com/pch/rawmakase/releases/download/v0.13.0/rawmakase-v0.13.0-x86_64-pc-windows-msvc-setup.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "rawmakase-v0.13.0-macos-arm64.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "rawmakase-0.13.0-x86_64.AppImage"
+        },
+        "windows/x64": {
+          "asset": "rawmakase-v0.13.0-x86_64-pc-windows-msvc-setup.exe"
+        }
+      }
+    },
+    "rowel": {
+      "release": {
+        "tagName": "v1.2.3",
+        "name": "v1.2.3",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-06T22:54:21Z",
+        "url": "https://github.com/fwdai/rowel/releases/tag/v1.2.3",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "Rowel_universal.dmg",
+              "size": 49727612,
+              "digest": "sha256:73aa7c7d0146d20a67e5f8dee0fb671e491b4bb9bc862424e432fe26efb316ce",
+              "downloadUrl": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_universal.dmg"
+            },
+            {
+              "name": "Rowel_amd64.AppImage",
+              "size": 108022264,
+              "digest": "sha256:ddcb8b8f595a9d179208e8c9afbb7cd560adbae0946003c309b02cccaeab9f4a",
+              "downloadUrl": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_amd64.AppImage"
+            },
+            {
+              "name": "Rowel_x64-setup.exe",
+              "size": 16004365,
+              "digest": "sha256:25cc0ddb7e38f5562ee189dbac89707723afb00beb98459f6a06430a78141604",
+              "downloadUrl": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_x64-setup.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "Rowel_universal.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "Rowel_amd64.AppImage"
+        },
+        "windows/x64": {
+          "asset": "Rowel_x64-setup.exe"
+        }
+      }
+    },
+    "macro": {
+      "release": {
+        "tagName": "v2026.12.10.2",
+        "name": "v2026.12.10.2",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-11T05:49:26Z",
+        "url": "https://github.com/macro-inc/macro/releases/tag/v2026.12.10.2",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "Macro-2026.1210.2-x86_64-linux.AppImage",
+              "size": 259140088,
+              "digest": "sha256:92724686423f9f3a45eafabb12f92cc38b3d7062f814bc4d468fcf6fbfdae6cd",
+              "downloadUrl": "https://github.com/macro-inc/macro/releases/download/v2026.12.10.2/Macro-2026.1210.2-x86_64-linux.AppImage"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "linux/x64": {
+          "asset": "Macro-2026.1210.2-x86_64-linux.AppImage"
+        }
+      }
+    },
+    "datalevin": {},
+    "macpacker": {
+      "release": {
+        "tagName": "v1.4.0",
+        "name": "v1.4.0",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-10T14:43:24Z",
+        "url": "https://github.com/MacPacker/MacPacker/releases/tag/v1.4.0",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "MacPacker_v1.4.0.dmg",
+              "size": 16362814,
+              "digest": "sha256:74cc9c1d56d78c007a0e6dd44601954bed85d0e153d75ae6e2c6968758492bfa",
+              "downloadUrl": "https://github.com/MacPacker/MacPacker/releases/download/v1.4.0/MacPacker_v1.4.0.dmg"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "MacPacker_v1.4.0.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        }
+      }
+    },
+    "wsl-dashboard": {
+      "release": {
+        "tagName": "v0.14.0",
+        "name": "v0.14.0",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-01T00:41:02Z",
+        "url": "https://github.com/owu/wsl-dashboard/releases/tag/v0.14.0",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "WSLDashboard.0.14.0.Setup.x64.exe",
+              "size": 11857758,
+              "digest": "sha256:a3282e01c025ef1564f8ce8c81ae8b92d794f0c22d1b1eb6deb90d25e9cf4d3a",
+              "downloadUrl": "https://github.com/owu/wsl-dashboard/releases/download/v0.14.0/WSLDashboard.0.14.0.Setup.x64.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "windows/x64": {
+          "asset": "WSLDashboard.0.14.0.Setup.x64.exe"
+        }
+      }
+    },
+    "gat": {},
+    "omnyssh": {
+      "release": {
+        "tagName": "v1.1.5",
+        "name": "v1.1.5",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-10-09T08:31:50Z",
+        "url": "https://github.com/timhartmann7/omnyssh/releases/tag/v1.1.5",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "OmnySSH-aarch64-apple-darwin.dmg",
+              "size": 6036936,
+              "digest": "sha256:d654b1769655974a1fc00aecf305b06f4d51185b8ad4bdd24de268a70b22552b",
+              "downloadUrl": "https://github.com/timhartmann7/omnyssh/releases/download/v1.1.5/OmnySSH-aarch64-apple-darwin.dmg"
+            },
+            {
+              "name": "OmnySSH-x86_64.AppImage",
+              "size": 85309944,
+              "digest": "sha256:d391229e74225582df7222b22602bd0a8aaae90585f1b039d05b1cf1d2bc0ecb",
+              "downloadUrl": "https://github.com/timhartmann7/omnyssh/releases/download/v1.1.5/OmnySSH-x86_64.AppImage"
+            },
+            {
+              "name": "OmnySSH-x86_64-setup.exe",
+              "size": 5029396,
+              "digest": "sha256:3f7db02824a1a0836af899793dcd51d8aec5873ff2bfe731a685df69353345e0",
+              "downloadUrl": "https://github.com/timhartmann7/omnyssh/releases/download/v1.1.5/OmnySSH-x86_64-setup.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "OmnySSH-aarch64-apple-darwin.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "OmnySSH-x86_64.AppImage"
+        },
+        "windows/x64": {
+          "asset": "OmnySSH-x86_64-setup.exe"
+        }
+      }
+    },
+    "vicinae": {
+      "release": {
+        "tagName": "v0.31.0",
+        "name": "v0.31.0",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-11-30T12:58:44Z",
+        "url": "https://github.com/vicinaehq/vicinae/releases/tag/v0.31.0",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "Vicinae.dmg",
+              "size": 36803818,
+              "digest": "sha256:0e0cec6e93deee98a55739d01fd3cdbf4cf8ea140277da404adfc7303e0e3268",
+              "downloadUrl": "https://github.com/vicinaehq/vicinae/releases/download/v0.31.0/Vicinae.dmg"
+            },
+            {
+              "name": "Vicinae-x86_64.AppImage",
+              "size": 129636856,
+              "digest": "sha256:7d389d5ec95efcd280a59bb7bb93b2edf568ce08345f78c7862901f42ddb307b",
+              "downloadUrl": "https://github.com/vicinaehq/vicinae/releases/download/v0.31.0/Vicinae-x86_64.AppImage"
+            },
+            {
+              "name": "vicinae-x64-setup.exe",
+              "size": 42233896,
+              "digest": "sha256:e6512d4917afef49d8b5173163d3f43b6d1ead7470383e9cd82f5d926ddc8f68",
+              "downloadUrl": "https://github.com/vicinaehq/vicinae/releases/download/v0.31.0/vicinae-x64-setup.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "Vicinae.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "Vicinae-x86_64.AppImage"
+        },
+        "windows/x64": {
+          "asset": "vicinae-x64-setup.exe"
+        }
+      }
+    },
+    "csvtotable": {},
+    "boop": {},
+    "pr-lens": {},
+    "donutbrowser": {},
+    "duckle": {},
+    "ttyd": {},
+    "skill-up": {},
+    "engram": {},
+    "sofka": {},
+    "highball": {
+      "release": {
+        "tagName": "v0.10.31",
+        "name": "v0.10.31",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-11T15:06:20Z",
+        "url": "https://github.com/gauthierpiarrette/highball/releases/tag/v0.10.31",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "Highball.dmg",
+              "size": 11602344,
+              "digest": "sha256:2d3e1689d54f73743039df7afdfc7110983db9e23556e05709f409db84303247",
+              "downloadUrl": "https://github.com/gauthierpiarrette/highball/releases/download/v0.10.31/Highball.dmg"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "Highball.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        }
+      }
+    },
+    "concat": {
+      "release": {
+        "tagName": "v0.2.14",
+        "name": "v0.2.14",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-09T12:59:07Z",
+        "url": "https://github.com/jub0t/Concat/releases/tag/v0.2.14",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "Concat-0.2.14-macos-arm64.dmg",
+              "size": 85370903,
+              "digest": "sha256:528de446a27c7933ab1109072c708a9cbcb66bcc93cc6f6a518e2e049ae84948",
+              "downloadUrl": "https://github.com/jub0t/Concat/releases/download/v0.2.14/Concat-0.2.14-macos-arm64.dmg"
+            },
+            {
+              "name": "Concat-0.2.14-x86_64.AppImage",
+              "size": 143313400,
+              "digest": "sha256:962a36402351b4d8c2d87f280094ec28628c184ccf36810fefb08138f34e26e8",
+              "downloadUrl": "https://github.com/jub0t/Concat/releases/download/v0.2.14/Concat-0.2.14-x86_64.AppImage"
+            },
+            {
+              "name": "Concat-0.2.14-windows-x86_64.msi",
+              "size": 126353408,
+              "digest": "sha256:796dc379ea7baba401d49c49ed2916c11162cad467463b7f9ec044d93f0a5e37",
+              "downloadUrl": "https://github.com/jub0t/Concat/releases/download/v0.2.14/Concat-0.2.14-windows-x86_64.msi"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "Concat-0.2.14-macos-arm64.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "Concat-0.2.14-x86_64.AppImage"
+        },
+        "windows/x64": {
+          "asset": "Concat-0.2.14-windows-x86_64.msi",
+          "note": "ALLUSERS=1: installazione per macchina"
+        }
+      }
+    },
+    "omnivore": {},
+    "opentag": {},
+    "helicalinsight": {},
+    "opentakeoff": {
+      "release": {
+        "tagName": "v1.0.53",
+        "name": "v1.0.53",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-11T19:25:53Z",
+        "url": "https://github.com/Kentucky-ai/opentakeoff/releases/tag/v1.0.53",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "OpenTakeoff_1.0.53_aarch64.dmg",
+              "size": 685551273,
+              "digest": "sha256:d0b77535406c4e4231ec63650f30c4c20c6078068fc3bb35ca21cec681cfd63b",
+              "downloadUrl": "https://github.com/Kentucky-ai/opentakeoff/releases/download/v1.0.53/OpenTakeoff_1.0.53_aarch64.dmg"
+            },
+            {
+              "name": "OpenTakeoff_1.0.53_amd64.AppImage",
+              "size": 783964664,
+              "digest": "sha256:364409114b373e0dc85ce5d857cbf047d9203b0d1e8cc179dff123f5f76c885f",
+              "downloadUrl": "https://github.com/Kentucky-ai/opentakeoff/releases/download/v1.0.53/OpenTakeoff_1.0.53_amd64.AppImage"
+            },
+            {
+              "name": "OpenTakeoff_1.0.53_x64-setup.exe",
+              "size": 625410624,
+              "digest": "sha256:be4d2b7feed6a76f8fb3e588786268c1fd47d00f69d3cfc0fe2db8696446b8eb",
+              "downloadUrl": "https://github.com/Kentucky-ai/opentakeoff/releases/download/v1.0.53/OpenTakeoff_1.0.53_x64-setup.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "OpenTakeoff_1.0.53_aarch64.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "OpenTakeoff_1.0.53_amd64.AppImage"
+        },
+        "windows/x64": {
+          "asset": "OpenTakeoff_1.0.53_x64-setup.exe"
+        }
+      }
+    },
+    "crisp": {
+      "release": {
+        "tagName": "v1.8.1",
+        "name": "v1.8.1",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-02T00:45:08Z",
+        "url": "https://github.com/didriksg/Crisp/releases/tag/v1.8.1",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "Crisp.dmg",
+              "size": 6122047,
+              "digest": "sha256:36776fb864f224c095c1e3b0fa28126bc81585ca204f2f08cc3913379c6a52e9",
+              "downloadUrl": "https://github.com/didriksg/Crisp/releases/download/v1.8.1/Crisp.dmg"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "Crisp.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        }
+      }
+    },
+    "agentconnect": {},
+    "libredb-studio": {},
+    "tooljet": {},
+    "openpost": {},
+    "mainplane": {},
+    "autocua": {},
+    "aurral": {},
+    "omnigraph": {},
+    "mycli": {},
+    "crw": {},
+    "sandboxd": {},
+    "itsaplan": {},
+    "serverkit": {},
+    "stop-that-shit": {},
+    "agenticos": {},
+    "hatchzip": {
+      "release": {
+        "tagName": "v0.1.14",
+        "name": "v0.1.14",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-05T11:20:38Z",
+        "url": "https://github.com/xevrion/hatchzip/releases/tag/v0.1.14",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "HatchZip-aarch64.dmg",
+              "size": 13109547,
+              "digest": "sha256:c0c77a963a63805cae6b3d1934214d47e0f4d014e5ef3a70db18424ade9ed2c3",
+              "downloadUrl": "https://github.com/xevrion/hatchzip/releases/download/v0.1.14/HatchZip-aarch64.dmg"
+            },
+            {
+              "name": "HatchZip-x86_64.AppImage",
+              "size": 13154808,
+              "digest": "sha256:e2cb928bc87776d8e71a39e135781aa27686e234145524b111b2d83d102f6f62",
+              "downloadUrl": "https://github.com/xevrion/hatchzip/releases/download/v0.1.14/HatchZip-x86_64.AppImage"
+            },
+            {
+              "name": "HatchZip-x64.msi",
+              "size": 11505664,
+              "digest": "sha256:60a69dda6df96cc3a2ce700526c6fdde26990550ea9b86d149d816b5da45a264",
+              "downloadUrl": "https://github.com/xevrion/hatchzip/releases/download/v0.1.14/HatchZip-x64.msi"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "HatchZip-aarch64.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "HatchZip-x86_64.AppImage"
+        },
+        "windows/x64": {
+          "asset": "HatchZip-x64.msi",
+          "note": "proprietà MSI illeggibili"
+        }
+      }
+    },
+    "tablepro": {
+      "release": {
+        "tagName": "v0.90.0",
+        "name": "v0.90.0",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-11T13:15:22Z",
+        "url": "https://github.com/TableProApp/TablePro/releases/tag/v0.90.0",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "TablePro-0.90.0-arm64.dmg",
+              "size": 69017922,
+              "digest": "sha256:b8d6079922e3ece6f57b1e8b78f8444101665be36635f6a3e5b137a8ad5ba29f",
+              "downloadUrl": "https://github.com/TableProApp/TablePro/releases/download/v0.90.0/TablePro-0.90.0-arm64.dmg"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "TablePro-0.90.0-arm64.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        }
+      }
+    },
+    "olake-go": {},
+    "zephium": {
+      "release": {
+        "tagName": "v1.0.5",
+        "name": "v1.0.5",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-11-11T14:19:53Z",
+        "url": "https://github.com/zephium-browser/Zephium/releases/tag/v1.0.5",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "Zephium-macOS-arm64.dmg",
+              "size": 25732209,
+              "digest": "sha256:11c35eace71e21af87ccdbc3049f96d028850faf1c2013bcfc36d4b9b7d4bcdc",
+              "downloadUrl": "https://github.com/zephium-browser/Zephium/releases/download/v1.0.5/Zephium-macOS-arm64.dmg"
+            },
+            {
+              "name": "Zephium-Windows-x64-setup.exe",
+              "size": 16934974,
+              "digest": "sha256:21f51a4b90a23317a7b07a86a8c63ecfa2dad5fd0996d12ba50bbadd3df0bbfe",
+              "downloadUrl": "https://github.com/zephium-browser/Zephium/releases/download/v1.0.5/Zephium-Windows-x64-setup.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "Zephium-macOS-arm64.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "windows/x64": {
+          "asset": "Zephium-Windows-x64-setup.exe"
+        }
+      }
+    },
+    "openshelf": {},
+    "skykeep": {
+      "release": {
+        "tagName": "v0.1.61",
+        "name": "v0.1.61",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-12T00:11:38Z",
+        "url": "https://github.com/YashwanthKamireddi/Skykeep/releases/tag/v0.1.61",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "Skykeep-linux-x86_64.AppImage",
+              "size": 151583224,
+              "digest": "sha256:582913ef3817a264a54ad36543f32cdab9bafc7b201e4bdabfe7553686433e51",
+              "downloadUrl": "https://github.com/YashwanthKamireddi/Skykeep/releases/download/v0.1.61/Skykeep-linux-x86_64.AppImage"
+            },
+            {
+              "name": "Skykeep-windows-x64.msi",
+              "size": 19226624,
+              "digest": "sha256:eca99f5cbc6d4d0e04f2d5a58ab335f1a941f9c2722f1caac38a65b78e42e3ae",
+              "downloadUrl": "https://github.com/YashwanthKamireddi/Skykeep/releases/download/v0.1.61/Skykeep-windows-x64.msi"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "linux/x64": {
+          "asset": "Skykeep-linux-x86_64.AppImage"
+        },
+        "windows/x64": {
+          "asset": "Skykeep-windows-x64.msi",
+          "note": "ALLUSERS=1: installazione per macchina"
+        }
+      }
+    },
+    "relaticle": {},
+    "chili3d": {},
+    "databasus": {},
+    "latitude-llm": {},
+    "flyline": {},
+    "kew": {},
+    "reactive-resume": {},
+    "fluxdown": {
+      "release": {
+        "tagName": "v0.6.14",
+        "name": "v0.6.14",
+        "isDraft": false,
+        "isPrerelease": false,
+        "publishedAt": "2026-12-11T04:12:44Z",
+        "url": "https://github.com/zerx-lab/FluxDown/releases/tag/v0.6.14",
+        "releaseAssets": {
+          "nodes": [
+            {
+              "name": "FluxDown-0.6.14-macos-arm64.dmg",
+              "size": 83490029,
+              "digest": "sha256:8e53aa8a9aa58d21c14cf1bdc033702251784a604e3bc14168af4ffc4b35d8b4",
+              "downloadUrl": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.14/FluxDown-0.6.14-macos-arm64.dmg"
+            },
+            {
+              "name": "FluxDown-0.6.14-linux-x64.AppImage",
+              "size": 83524088,
+              "digest": "sha256:e331f45fc9927db0126f1ac3f286918e35f077d3fb4c1e1b30a23d7eab48b3f3",
+              "downloadUrl": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.14/FluxDown-0.6.14-linux-x64.AppImage"
+            },
+            {
+              "name": "FluxDown-0.6.14-windows-x64-setup.exe",
+              "size": 56416154,
+              "digest": "sha256:8fdcb71bd14092060a7cb84debbf5f42b449b2d2fd8be4948371fe4e6708c913",
+              "downloadUrl": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.14/FluxDown-0.6.14-windows-x64-setup.exe"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      },
+      "letture": {
+        "macos/arm64": {
+          "asset": "FluxDown-0.6.14-macos-arm64.dmg",
+          "note": "pacchetto Mac non ancora letto"
+        },
+        "linux/x64": {
+          "asset": "FluxDown-0.6.14-linux-x64.AppImage"
+        },
+        "windows/x64": {
+          "asset": "FluxDown-0.6.14-windows-x64-setup.exe"
+        }
+      }
+    },
+    "greenlight": {},
+    "personal-management-system": {},
+    "microfeed": {}
+  }
+}

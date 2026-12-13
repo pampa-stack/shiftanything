@@ -1,6 +1,6 @@
-# App nuove da Hacker News, 13 dicembre 2026
+# App nuove da Hacker News, 2026-12-13
 
-Fonti consultate dal 13 giugno al 13 dicembre. Show HN e prima pagina corrente via Algolia, prime pagine storiche dall’archivio ufficiale. I collegamenti sono raggruppati per repository. [Algolia](https://hn.algolia.com/api) · [Archivio Hacker News](https://news.ycombinator.com/front)
+Show HN e prima pagina corrente via Algolia, prime pagine storiche dall’archivio ufficiale. [Algolia](https://hn.algolia.com/api) · [Archivio Hacker News](https://news.ycombinator.com/front)
 
 **8.017 repository trovati, 135 schede entrate, 106 solo repo.**
 Installa disponibile su macOS per 0 app, su Linux per 16 e su Windows per 17. Restano **25 letture statiche** di pacchetti per Mac Apple silicon. [Elenco per il MAIN](2026-12-13-hacker-news-mac-list.json)

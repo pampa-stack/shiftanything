@@ -135,6 +135,19 @@ class TestAppNuove(unittest.TestCase):
 
 
 class TestHackerNews(unittest.TestCase):
+    def test_riproduce_i_file_pubblicati_e_il_link_mac(self):
+        base = "2026-12-13-hacker-news"
+        rilevazioni = nuove.USCITA / f"{base}-rilevazioni.json"
+        with tempfile.TemporaryDirectory() as directory:
+            esito = nuove.main(["--riproduci-hacker-news", str(rilevazioni), "--out", directory])
+            self.assertEqual(esito, 0)
+            uscita = Path(directory)
+            for nome in (f"{base}.json", f"{base}.md", f"{base}-mac-list.json"):
+                with self.subTest(file=nome):
+                    self.assertEqual((uscita / nome).read_bytes(), (nuove.USCITA / nome).read_bytes())
+            rapporto = (uscita / f"{base}.md").read_text(encoding="utf-8")
+            self.assertIn(f"[Elenco per il MAIN]({base}-mac-list.json)", rapporto)
+
     def test_fonti_paginazione_deduplica_e_cache(self):
         from urllib.parse import parse_qs, urlsplit
 

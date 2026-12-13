@@ -592,14 +592,121 @@ def testo_rapporto(proposte, rapporto):
     return "\n".join(righe) + "\n"
 
 
+def ricostruisci_hacker_news(rilevazioni, uscita):
+    """Rigenera il rapporto pubblicato dai dati del giro, senza rileggere le fonti live."""
+    import controllo_automatico as controllo
+
+    snapshot = controllo.read_json(rilevazioni)
+    giorno = date.fromisoformat(snapshot["giorno"])
+    cards = {card["id"]: card for card in controllo.read_json(CARDS)}
+    auto = controllo.read_json(controllo.AUTO)
+    schede, mac = [], []
+    offerte = {sistema: set() for sistema in ("macos", "linux", "windows")}
+    for app_id, rilevata in snapshot["schede"].items():
+        card = cards[app_id]
+        stelle = card["stars"]["count"]
+        sistemi = {}
+        if rilevata:
+            release = release_hn(rilevata["release"])
+            if (release["tag_name"], release["html_url"]) != (card["release"]["version"], card["release"]["source"]):
+                raise ValueError(f"{app_id}: release diversa da quella del giro")
+            for sistema, lettura in rilevata["letture"].items():
+                if sistema not in standard.SYSTEMS:
+                    raise ValueError(f"{app_id}: sistema {sistema} sconosciuto")
+                nome = lettura["asset"]
+                esito = standard.evaluate(card, stelle, release, sistema, giorno, preferred=nome)
+                if not esito["passes"] or esito["asset"] != nome:
+                    raise ValueError(f"{app_id}: pacchetto {nome} senza riscontro nello standard")
+                os_name, arch = sistema.split("/")
+                voce = auto.get(os_name, {}).get(arch, {}).get(app_id)
+                offerta = bool(voce and controllo.is_fresh(voce, giorno) and controllo.offers(voce))
+                if offerta:
+                    for campo_auto, campo_esito in (("tag", "tag"), ("asset", "asset"), ("sha256", "sha256"), ("size", "bytes")):
+                        if voce[campo_auto] != esito[campo_esito]:
+                            raise ValueError(f"{app_id}: offerta {sistema} diversa dalla rilevazione")
+                    offerte[os_name].add(app_id)
+                esito["offered"] = offerta
+                if lettura.get("note"):
+                    esito["note"] = lettura["note"]
+                sistemi[sistema] = esito
+                if sistema == "macos/arm64" and not offerta:
+                    mac.append({"id": app_id, **{k: esito[k] for k in ("url", "asset", "sha256", "bytes")}})
+        schede.append({
+            **{k: card[k] for k in ("id", "name", "repo")}, "stars": stelle,
+            **{k: card[k] for k in ("license", "license_url", "release", "delivery")},
+            "fonte": card["review"]["sources"][0], "proposta": {"sistemi": sistemi},
+        })
+    esiti = snapshot["esiti"]
+    if snapshot["trovate"] != len(schede) + sum(esiti.values()):
+        raise ValueError("i totali del censimento Hacker News non coincidono")
+    rapporto = {
+        "trovate": snapshot["trovate"], "entrate": len(schede),
+        "installa": {os_name: len(ids) for os_name, ids in offerte.items()},
+        "solo_repo": sum(scheda["delivery"] == "repo" for scheda in schede),
+        "letture_mac": len(mac), "esiti": esiti,
+    }
+    risultato = {"giorno": giorno.isoformat(), "rapporto": rapporto, "schede": schede}
+    base = f"{giorno}-hacker-news"
+    nome_mac = f"{base}-mac-list.json"
+    uscita.mkdir(parents=True, exist_ok=True)
+    (uscita / f"{base}.json").write_text(json.dumps(risultato, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (uscita / nome_mac).write_text(json.dumps(sorted(mac, key=lambda voce: voce["id"]), indent=2) + "\n", encoding="utf-8")
+    (uscita / f"{base}.md").write_text(rapporto_hacker_news(risultato, nome_mac), encoding="utf-8")
+
+
+def rapporto_hacker_news(risultato, nome_mac):
+    rapporto = risultato["rapporto"]
+    installa = rapporto["installa"]
+    righe = [
+        f"# App nuove da Hacker News, {risultato['giorno']}", "",
+        "Show HN e prima pagina corrente via Algolia, prime pagine storiche dall’archivio ufficiale. "
+        "[Algolia](https://hn.algolia.com/api) · [Archivio Hacker News](https://news.ycombinator.com/front)", "",
+        f"**{numero_it(rapporto['trovate'])} repository trovati, {rapporto['entrate']} schede entrate, {rapporto['solo_repo']} solo repo.**",
+        f"Installa disponibile su macOS per {installa['macos']} app, su Linux per {installa['linux']} e su Windows per "
+        f"{installa['windows']}. Restano **{rapporto['letture_mac']} letture statiche** di pacchetti per Mac Apple silicon. "
+        f"[Elenco per il MAIN]({nome_mac})", "", "## Esiti del censimento", "",
+    ]
+    for motivo, n in sorted(rapporto["esiti"].items(), key=lambda riga: -riga[1]):
+        righe.append(f"- {motivo.capitalize()} — {numero_it(n)}")
+    righe += ["", "## Schede entrate", "", "| App | Stelle | Licenza letta | Installa | Lettura Mac | Fonte |",
+              "|---|---:|---|---|---|---|"]
+    for scheda in risultato["schede"]:
+        sistemi = scheda["proposta"]["sistemi"]
+        offerti = ", ".join(s for s, esito in sistemi.items() if esito["offered"]) or "—"
+        mac = sistemi.get("macos/arm64", {}).get("asset", "—")
+        righe.append(
+            f"| [{scheda['name']}]({scheda['repo']}) | {numero_it(scheda['stars'])} | "
+            f"[{scheda['license']}]({scheda['license_url']}) | {offerti} | {mac} | [Hacker News]({scheda['fonte']}) |"
+        )
+    return "\n".join(righe) + "\n"
+
+
+def numero_it(n):
+    return f"{n:,}".replace(",", ".")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--cache", required=True, type=Path, help="cartella che ricorda cosa è già stato valutato (e dove vanno il testo della PR e, senza --apri-pr, le proposte)")
+    parser.add_argument("--cache", type=Path, help="cartella che ricorda cosa è già stato valutato (e dove vanno il testo della PR e, senza --apri-pr, le proposte)")
     parser.add_argument("--max-repo", type=int, default=80, help="repository nuovi da valutare in un giro")
     parser.add_argument("--out", type=Path, help="dove scrivere le proposte (con --apri-pr: docs/proposte/app-nuove del repo; senza: CACHE/proposte, fuori dalla copia)")
     parser.add_argument("--apri-pr", action="store_true", help="ramo, commit, push e gh pr create")
-    parser.add_argument("--hacker-news", action="store_true", help="solo Hacker News, senza tetto di repository")
+    fonte = parser.add_mutually_exclusive_group()
+    fonte.add_argument("--hacker-news", action="store_true", help="solo Hacker News, senza tetto di repository")
+    fonte.add_argument("--riproduci-hacker-news", type=Path, metavar="RILEVAZIONI",
+                       help="rigenera offline le proposte pubblicate e la mac-list dalle rilevazioni del giro")
     argomenti = parser.parse_args(argv)
+    if argomenti.riproduci_hacker_news:
+        if not argomenti.out or argomenti.apri_pr:
+            parser.error("--riproduci-hacker-news richiede --out e non accetta --apri-pr")
+        try:
+            ricostruisci_hacker_news(argomenti.riproduci_hacker_news, argomenti.out)
+        except (OSError, ValueError, KeyError) as errore:
+            print(f"Rapporto Hacker News interrotto: {errore}", file=sys.stderr)
+            return 1
+        return 0
+    if argomenti.cache is None:
+        parser.error("--cache è obbligatorio per scoprire nuovi repository")
     oggi = datetime.now(timezone.utc).date()
     if argomenti.hacker_news:
         if argomenti.apri_pr:

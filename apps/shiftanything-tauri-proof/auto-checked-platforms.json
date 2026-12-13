@@ -350,16 +350,6 @@
         "source": "digest",
         "tag": "v0.26.0"
       },
-      "jellyfin": {
-        "asset": "org.jellyfin.JellyfinServer",
-        "date": "2026-12-13",
-        "kind": "Flatpak",
-        "sample": true,
-        "sha256": "86a2cf8b259e66b1487d90efd46f645aa80f7a1aae0bc8d7a1dfbadf09d1db32",
-        "size": 168874217,
-        "source": "flathub",
-        "tag": "v12.4"
-      },
       "kcc": {
         "asset": "kcc_linux-13.0.4-x86_64.AppImage",
         "date": "2026-12-13",

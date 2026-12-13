@@ -16,7 +16,7 @@ class CanaliCatalogoTests(unittest.TestCase):
     def setUp(self):
         self.today = date(2026, 12, 12)
         self.card = {"id": "cerulean", "name": "Cerulean", "repo": "https://github.com/upstream/Cerulean",
-                     "website": "https://cerulean.org", "stars": {"count": 3}}
+                     "website": "https://cerulean.org", "delivery": "desktop", "stars": {"count": 3}}
         self.release = {"tag_name": "v1.2.0", "published_at": "2026-11-01T00:00:00Z", "assets": [], "draft": False, "prerelease": False}
 
     def check(self, package, release=None, read_hash=lambda *args: "a" * 64):
@@ -125,6 +125,11 @@ Installers:
         row, updated, _ = tool.flathub_match(card, app_id, data.get, {}, self.today, self.release)
         self.assertEqual(row["sha256"], "a" * 64)
         self.assertEqual(updated["distribution"][0]["note"], "dato già presente")
+        for delivery in ("self-hosted", "web"):
+            with self.subTest(delivery=delivery):
+                row, updated, _ = tool.flathub_match(dict(card, delivery=delivery), app_id, data.get, {}, self.today, self.release)
+                self.assertIsNone(row)
+                self.assertIsNone(updated)
         del data[ref_url]
         row, updated, _ = tool.flathub_match(card, app_id, data.get, {}, self.today, self.release)
         self.assertIsNone(row)

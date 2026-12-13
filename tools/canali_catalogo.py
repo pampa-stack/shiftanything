@@ -173,6 +173,8 @@ def flathub_index(stream):
 
 
 def flathub_match(card, app_id, reader, allowed, today, release):
+    if card.get("delivery") != "desktop":
+        return None, None, "la scheda non è un'app desktop"
     source = standard.FLATHUB_APPS + app_id
     detail = reader(f"{studio.URL_FLATHUB}/{app_id}")
     size_url = f"https://flathub.org/api/v2/summary/{app_id}"

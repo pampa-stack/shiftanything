@@ -5,14 +5,16 @@ Misura del 13 dicembre 2026 su `origin/main` (`fc0c2d0a`), dopo la decisione di 
 | Sistema | Schede misurate | Nuove con Installa | In attesa di lettura Mac | Scope macchina | Senza canale idoneo |
 |---|---:|---:|---:|---:|---:|
 | Mac arm64 | 387 | 4 | 1 | 0 | 382 |
-| Linux x64 | 254 | 5 | 0 | 0 | 249 |
+| Linux x64 | 254 | 4 | 0 | 0 | 250 |
 | Windows x64 | 377 | 2 | 0 | 8 | 367 |
 
 - **Mac arm64** — Bespoke Synth, Celestia, Goxel e Money Manager Ex.
-- **Linux x64** — Firmware, Jellyfin, Signal Desktop, Sioyek e TigerVNC.
+- **Linux x64** — Firmware, Signal Desktop, Sioyek e TigerVNC.
 - **Windows x64** — Natron e Sioyek.
 
 Le otto schede Windows con un pacchetto a scope macchina restano fuori dal catalogo prodotto dal lotto C. Sono Bespoke Synth, Deskflow, LMMS, Navidrome, NetBird, Sunshine, Ultimaker Cura e Upscayl.
+
+Jellyfin Server resta escluso da Installa in base alla decisione della #519. Il client desktop del progetto resta installabile.
 
 Le [ricevute Air del giro precedente](../cicli-mac-026/parte-4/receipts) documentano lo stesso SHA-256, un singolo bundle arm64 alla radice e una firma Developer ID notarizzata per Bespoke Synth, Celestia e Goxel. Le ricevute escludono GPT4All e ksnip perché l'eseguibile principale è solo Intel. Il DMG di SonoBus contiene un installer PKG al posto di un bundle da copiare. NetBird resta in attesa della lettura statica sul file esatto `netbird_0.85.1_darwin.pkg`. La lettura esistente di un altro file della stessa versione ha uno SHA-256 diverso.
 

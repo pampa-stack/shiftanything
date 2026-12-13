@@ -30,7 +30,7 @@ pub fn catalog_flatpak_id(app: &App) -> Option<&'static str> {
 fn catalog_identity<'a>(routes: &'a CatalogRoutes, app: &App) -> Option<&'a str> {
     let route = routes.catalogo.get(&app.id)?;
     let id = &route.flatpak;
-    if app.remote || app.repo.trim_end_matches('/') != route.repo.trim_end_matches('/') {
+    if app.remote || app.delivery != "desktop" || app.repo.trim_end_matches('/') != route.repo.trim_end_matches('/') {
         return None;
     }
     app.distribution

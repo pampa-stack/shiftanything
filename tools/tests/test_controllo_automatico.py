@@ -212,6 +212,23 @@ class Flusso(unittest.TestCase):
         self.assertNotIn("rule", entry)
         tool.validate(auto, {"gimlet"}, {})
 
+    def test_clipy_resta_senza_offerta_dopo_la_lettura_mac(self):
+        repo = "Clipy/Clipy"
+        name = "Clipy_1.4.2.dmg"
+        cards = [card("clipy", repo=f"https://github.com/{repo}")]
+        found = {"clipy": release(repo, "1.4.2", asset(repo, "1.4.2", name))}
+        mac = {"clipy": reading(version="1.4.2", bundle_id="com.clipy-app.Clipy", bundle_name="Clipy")}
+        auto, results = self.build(cards, found, mac=mac)
+        self.assertFalse(results["macos/arm64"]["clipy"]["offered"])
+        self.assertIn("Accessibilità", results["macos/arm64"]["clipy"]["note"])
+        self.assertNotIn("clipy", auto.get("macos", {}).get("arm64", {}))
+
+        previous = {"macos": {"arm64": {"clipy": {"date": DAY.isoformat(), "asset": name}}}}
+        auto, _ = self.build(cards, found, mac=mac, previous=previous)
+        kept = auto["macos"]["arm64"]["clipy"]
+        self.assertEqual(kept["asset"], name)
+        self.assertFalse(tool.is_fresh(kept, DAY))
+
     def test_mac_con_una_regola_mancante_la_scrive_e_non_offre(self):
         auto, results = self.mac("installatore_pkg")
         entry = auto["macos"]["arm64"]["gimlet"]

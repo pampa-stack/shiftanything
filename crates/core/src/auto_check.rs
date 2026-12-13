@@ -88,8 +88,8 @@ pub struct AutoCheck {
     /// launcher can install it without a recipe compiled for this app ([`crate::standard`]).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub archive: Option<ArchiveShape>,
-    /// Set by this launcher at start-up when the check is older than [`STALE_AFTER_DAYS`]; never read
-    /// from a file. An expired check offers and installs nothing, but still binds its app: a copy it
+    /// Set by this launcher at start-up when the check is suspended or outside its freshness window;
+    /// never read from a file. An expired check offers and installs nothing, but still binds its app: a copy it
     /// once installed is never updated to a package nobody checked.
     #[serde(skip)]
     pub expired: bool,
@@ -241,15 +241,18 @@ pub fn fresh(entry: &AutoCheck, today: Date) -> bool {
         .is_ok_and(|checked| today.since(checked).is_ok_and(|span| (0..=STALE_AFTER_DAYS).contains(&i64::from(span.get_days()))))
 }
 
-/// The entries worth using in this run: fresh on `today` (none when the day is unknown) and with
-/// a recipe compiled into this version of the app.
+/// The entries worth using in this run: enabled, fresh on `today` (none when the day is unknown)
+/// and with a recipe compiled into this version of the app.
 pub fn usable(auto: &AutoChecked, today: Option<Date>, known: impl Fn(&str) -> bool) -> AutoChecked {
     let mut kept = AutoChecked::new();
     let Some(today) = today else { return kept };
     for (system, architectures) in auto {
         for (architecture, entries) in architectures {
-            let fresh: BTreeMap<_, _> =
-                entries.iter().filter(|(id, entry)| known(id) && fresh(entry, today)).map(|(id, entry)| (id.clone(), entry.clone())).collect();
+            let fresh: BTreeMap<_, _> = entries
+                .iter()
+                .filter(|(id, entry)| !entry.expired && known(id) && fresh(entry, today))
+                .map(|(id, entry)| (id.clone(), entry.clone()))
+                .collect();
             if !fresh.is_empty() {
                 kept.entry(system.clone()).or_default().insert(architecture.clone(), fresh);
             }

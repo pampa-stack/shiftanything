@@ -118,8 +118,8 @@ class RunnerTests(unittest.TestCase):
         subprocess.run([*GIT, "clone", "-q", str(self.remoto), str(self.lavoro)], check=True, capture_output=True)
         self.git(self.lavoro, "checkout", "-q", "-b", "main")
         (self.lavoro / "tools").mkdir()
-        for nome in ("controllo_catture.py", "catture-eccezioni.json"):
-            shutil.copy(ROOT / "tools" / nome, self.lavoro / "tools" / nome)
+        shutil.copy(ROOT / "tools" / "controllo_catture.py", self.lavoro / "tools")
+        (self.lavoro / "tools" / "catture-eccezioni.json").write_text('{"gruppi": []}', encoding="utf-8")
         self.git(self.lavoro, "add", "-A")
         self.git(self.lavoro, "commit", "-q", "-m", "base")
         self.git(self.lavoro, "push", "-q", "origin", "main")

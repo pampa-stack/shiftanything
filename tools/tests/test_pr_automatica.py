@@ -15,6 +15,7 @@ from types import SimpleNamespace
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import isola_git  # noqa: E402,F401  (git isolato dalla configurazione dell'utente, #144)
 import app_nuove_trending as nuove
 import controllo_automatico_mensile as mensile
 import pr_automatica
@@ -215,6 +216,7 @@ class TestGiriAllaProva(unittest.TestCase):
     def test_un_commit_che_fallisce_non_lascia_file_nuovi_nell_indice(self):
         with tempfile.TemporaryDirectory() as t, Copia(t) as c:
             hook = c.copia / ".git" / "hooks" / "pre-commit"
+            hook.parent.mkdir(exist_ok=True)
             hook.write_text("#!/bin/sh\necho 'hook: no' >&2\nexit 1\n", encoding="utf-8")
             os.chmod(hook, 0o755)
             codice, errori = giro_app_nuove(c, "--apri-pr")

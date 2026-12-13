@@ -250,6 +250,8 @@ The temporary lifecycle files and inline TCC records in
 `docs/verification/cicli-mac-026/parte-4/test_native_tcc.py` for #427 are
 original work by the project contributors, MIT OR Apache-2.0. The test creates
 them from its own invented application, request IDs and permission outcomes.
+The wrapper and Keychain tests for #427 also create their own temporary
+directories and simulate system reads and interruptions under the same licence.
 
 ## Editorial batch verification (#579)
 

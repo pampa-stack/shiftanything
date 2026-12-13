@@ -40,6 +40,11 @@ PREFERENCE_PROOFS = {
 
 
 def check_preferences(app_name, preferences, reason):
+    from system_preferences import retry_interrupted
+    retry_interrupted(scan_preference_names, app_name, preferences, reason)
+
+
+def scan_preference_names(app_name, preferences, reason):
     # Inspect entry names only. ByHost may be absent in a new account.
     for folder in (preferences, preferences / 'ByHost'):
         if folder.is_symlink():
@@ -292,9 +297,13 @@ def main():
         reject_known_startup_failure(app_id, state)
         bid = identity['CFBundleIdentifier']
 
+        from system_preferences import retry_interrupted
+
+        log_command = ['/usr/bin/log', 'show', '--start', opened, '--style', 'compact',
+                       '--predicate', 'subsystem == "com.apple.TCC"']
+
         def read_tcc_log():
-            return common.run(['/usr/bin/log', 'show', '--start', opened, '--style', 'compact',
-                               '--predicate', 'subsystem == "com.apple.TCC"'], 90)
+            return retry_interrupted(common.run, log_command, 90)
 
         def reread_tcc_log():
             time.sleep(1)

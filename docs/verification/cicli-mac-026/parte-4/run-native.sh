@@ -2,7 +2,7 @@
 # Protected native lifecycle, derived from our run-preliminary.sh.
 # Usage: run-native.sh <app-id>
 # from <worktree>/.prova/proof with preliminary-jobs.json and .shift-owned.
-# Private HOME/Keychain/Trash; identifier guard, no outside-entry deletion. No images.
+# Private HOME/Keychain/Trash; no outside-entry deletion. No images.
 set -euo pipefail
 umask 077
 root="$(cd "$(dirname "$0")" && pwd -P)"
@@ -12,7 +12,12 @@ source "$root/permission-keys.sh"
 [[ $id =~ ^[a-z0-9-]+$ && $(uname -m) == arm64 && "$(basename "$root")" == proof && "$(basename "$(dirname "$root")")" == .prova && -O "$root" && -f "$root/.shift-owned" && -f "$root/preliminary-jobs.json" ]]
 # MAIN assigned the unused Air explicitly on 7 December, exempting its idle wait.
 [[ -f "$root/.air-authorized" ]] || { echo "STOP Air authorization marker missing"; exit 77; }
-/usr/bin/python3 -B "$root/prepare-identity-seed.py" "$root" "$id"
+if [[ "$id" == labplot ]]; then
+    guard=(--preferences-only)
+else
+    /usr/bin/python3 -B "$root/prepare-identity-seed.py" "$root" "$id"
+    guard=(--identity-guard "$root/app-identities-$id.json")
+fi
 echo "AIR assigned by MAIN; no personal-input idle wait"
 free=$(df -g "$root" | awk 'NR==2 {print $4}'); (( free >= 9 )) || { echo "STOP disk $free GiB"; exit 3; }
 out="$root/out/$id"
@@ -43,7 +48,7 @@ cleanup() {
         status=1
     fi
     # Checked on every exit, also after a failure: new top-level names only, never contents.
-    if [[ -f "$out/outside-before.txt" ]]; then
+    if [[ "$id" != labplot && -f "$out/outside-before.txt" ]]; then
         left=$(outside | diff "$out/outside-before.txt" - | grep '^>' || true)
         rm -f "$out/outside-before.txt"
         if [[ -n "$left" ]]; then
@@ -96,8 +101,10 @@ outside() {
     ls -1A /Applications | sed 's|^|/Applications/|'
     security default-keychain -d user | sed 's|^|KEYCHAIN |'
 }
-outside > "$out/outside-before.txt"
+if [[ "$id" != labplot ]]; then
+    outside > "$out/outside-before.txt"
+fi
 printf 'synthetic user data\n' > "$profile/synthetic-user-data.txt"
 mkdir -p "$profile/"{tmp,Applications,.Trash,Library/Caches/ShiftAnything,Library/Keychains}
 touch "$profile/.shift280-profile"
-/usr/bin/python3 -B "$root/keychain-session.py" "$profile" --identity-guard "$root/app-identities-$id.json" --timeout "${SHIFT_CYCLE_SECONDS:-300}" -- /usr/bin/python3 -B "$root/native-cycle.py" "$id" "$profile" "$out"
+/usr/bin/python3 -B "$root/keychain-session.py" "$profile" "${guard[@]}" --timeout "${SHIFT_CYCLE_SECONDS:-300}" -- /usr/bin/python3 -B "$root/native-cycle.py" "$id" "$profile" "$out"

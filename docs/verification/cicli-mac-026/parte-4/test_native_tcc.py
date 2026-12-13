@@ -1,7 +1,11 @@
 """Own TCC log fixture; no macOS API or app operation."""
 import importlib.util
 from contextlib import nullcontext
+import errno
 import json
+import os
+import shutil
+import subprocess
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -91,6 +95,73 @@ class NativeTccTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'permission prompt'):
             self.run_cycle([self.first_request, self.first_request + self.first_result + prompt, self.second_request], events)
         self.assertEqual(events, ['install', 'open', 'read TCC', 'read TCC'])
+
+    def test_native_wrapper_keeps_labplot_out_of_the_personal_inventory(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            proof = root / '.prova/proof'
+            proof.mkdir(parents=True)
+            shutil.copyfile(Path(__file__).with_name('run-native.sh'), proof / 'run-native.sh')
+            shared = Path(__file__).resolve().parents[2] / 'mac-ssh-keychain-280'
+            shutil.copyfile(shared / 'permission-keys.sh', proof / 'permission-keys.sh')
+            for marker in ('.shift-owned', '.air-authorized', 'preliminary-jobs.json'):
+                (proof / marker).touch()
+            login = root / 'login'
+            (login / 'Library/Containers').mkdir(parents=True)
+            audit = root / 'audit'
+            stub_path = root / 'bin'
+            stub_path.mkdir()
+            for name, body in {
+                'uname': 'echo arm64',
+                'df': "printf 'header\\nfs 30 10 20\\n'",
+                'security': "printf '/synthetic/login.keychain\\n'",
+                'pgrep': 'exit 1',
+                'ls': 'printf "%s\\n" "$@" >> "$PROOF_AUDIT"',
+            }.items():
+                stub = stub_path / name
+                stub.write_text('#!/bin/sh\n' + body + '\n')
+                stub.chmod(0o700)
+            (proof / 'prepare-identity-seed.py').write_text("print('unexpected identity seed')\n")
+            (proof / 'keychain-session.py').write_text(
+                'import sys\nprint("guard mode", sys.argv[2])\n')
+            env = dict(os.environ, HOME=str(login), PROOF_AUDIT=str(audit),
+                       PATH=str(stub_path) + os.pathsep + os.environ['PATH'])
+            result = subprocess.run(['/bin/bash', str(proof / 'run-native.sh'), 'labplot'],
+                                    env=env, capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertFalse(audit.exists(), audit.read_text() if audit.exists() else '')
+            self.assertIn('guard mode --preferences-only', result.stdout)
+            self.assertNotIn('unexpected identity seed', result.stdout)
+
+    def test_preference_read_retries_only_eintr_and_has_a_limit(self):
+        with tempfile.TemporaryDirectory() as folder:
+            preferences = Path(folder).resolve()
+            byhost = preferences / 'ByHost'
+            byhost.mkdir()
+            scan = os.scandir
+
+            def interrupted_once(path):
+                if path == byhost and interrupt.call_count == 2:
+                    raise InterruptedError(errno.EINTR, 'synthetic interruption')
+                return scan(path)
+
+            with patch.object(m.os, 'scandir', side_effect=interrupted_once) as interrupt:
+                m.check_preferences('LabPlot', preferences, 'already exists')
+                self.assertGreater(interrupt.call_count, 2)
+
+            for number in (errno.EACCES, errno.EINTR):
+                def reject(_path):
+                    self.assertLessEqual(failing.call_count, 3)
+                    raise OSError(number, 'synthetic')
+
+                with self.subTest(errno=number), patch.object(m.os, 'scandir', side_effect=reject) as failing:
+                    with self.assertRaises(OSError) as error:
+                        m.check_preferences('LabPlot', preferences, 'already exists')
+                    self.assertEqual(error.exception.errno, number)
+                    if number == errno.EINTR:
+                        self.assertGreater(failing.call_count, 1)
+                    else:
+                        failing.assert_called_once()
 
     def test_subject_only_permission_prompt_stops_even_when_another_attributed_request_is_clear(self):
         log = """AUTHREQ_ATTRIBUTION: msgID=1.1, responsible={TCCDProcess: identifier=org.own.application, },

@@ -5,17 +5,23 @@
 //! [`REFRESH_AFTER`] old. [`FeedSource`] puts it in front of another [`ReleaseSource`]: an app the
 //! file holds is answered from it, anything else (or any trouble with the file) goes to the source
 //! behind, which asks GitHub as before. The checks live in `artcraft_launcher_core::shift_releases`;
-//! receipts, digests and the choice of package are untouched, because the file is read by the same
+//! Every [`REFRESH_AFTER`] only the small index (`shift-releases-v1.indice.json`) is downloaded: with the sequence the saved
+//! file already has, nothing else is; with a higher one the gzip is downloaded, unpacked under a cap and checked against the
+//! index's sha256 and size, then verified like any file. The index is not signed, only a hint: any trouble with it or the gzip
+//! leads to the `.signed` file itself, as before. Receipts, digests and the choice of package are untouched, because the file is read by the same
 //! parsers as the API's answer.
 
+use std::io::Read;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
-use std::time::Duration;
+use std::time::{Duration, UNIX_EPOCH};
+
+use sha2::{Digest, Sha256};
 
 use artcraft_launcher_core::protocol::{LatestRelease, Source, VersionTrack};
 use artcraft_launcher_core::release::{self, Release, ReleaseQuery};
 use artcraft_launcher_core::shift_catalog::{RELEASE_ASSET_PREFIX, VerifyingKey, pinned_key};
-use artcraft_launcher_core::shift_releases::{ASSET_URL, Feed, MAX_FILE_BYTES, verify};
+use artcraft_launcher_core::shift_releases::{ASSET_URL, Feed, GZIP_URL, INDEX_URL, MAX_BODY_BYTES, MAX_FILE_BYTES, verify};
 
 use crate::hosted_catalog::read_capped;
 use crate::http::Http;
@@ -29,7 +35,49 @@ const RETRY_AFTER: i64 = 10 * 60;
 /// The download is not worth a long wait: GitHub's API is the way out.
 const DOWNLOAD_BUDGET: Duration = Duration::from_secs(10);
 
-type Download = Box<dyn Fn() -> Result<Option<Vec<u8>>, String> + Send + Sync>;
+/// What the index is allowed to weigh.
+const MAX_INDEX_BYTES: usize = 4096;
+const INDEX_SCHEMA: &str = "shift-releases-indice-v1";
+
+/// The three files beside each other in the `catalogo` release.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Part {
+    Index,
+    Gzip,
+    Signed,
+}
+
+type Download = Box<dyn Fn(Part) -> Result<Option<Vec<u8>>, String> + Send + Sync>;
+
+/// What the index says about the `.signed` file. It is only a hint.
+#[derive(serde::Deserialize)]
+struct Index {
+    schema: String,
+    sequence: u64,
+    sha256: String,
+    bytes: u64,
+}
+
+impl Index {
+    fn parse(bytes: &[u8]) -> Option<Self> {
+        let index: Self = serde_json::from_slice(bytes).ok()?;
+        let hex = index.sha256.len() == 64 && index.sha256.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'));
+        (index.schema == INDEX_SCHEMA && hex && index.bytes <= MAX_BODY_BYTES as u64).then_some(index)
+    }
+}
+
+/// The bytes inside `gzip`, refused when they are more than `max` (a bomb) or are not what the index says.
+fn unpack(gzip: &[u8], index: &Index, max: usize) -> Result<Vec<u8>, String> {
+    let mut bytes = Vec::new();
+    flate2::read::GzDecoder::new(gzip).take(max as u64 + 1).read_to_end(&mut bytes).map_err(|why| format!("not a gzip ({why})"))?;
+    if bytes.len() > max {
+        return Err(format!("unpacks to more than {max} bytes"));
+    }
+    if bytes.len() as u64 != index.bytes || format!("{:x}", Sha256::digest(&bytes)) != index.sha256 {
+        return Err("is not what the index says".into());
+    }
+    Ok(bytes)
+}
 
 struct Loaded {
     feed: Arc<Feed>,
@@ -67,7 +115,14 @@ impl ReleaseFeed {
     pub fn new(paths: &Paths, http: Http) -> Option<Self> {
         let key = pinned_key().ok()?;
         let cache = paths.feed_cache().with_file_name("shift-releases-v1.signed");
-        let download: Download = Box::new(move || http.get_release_asset(ASSET_URL, RELEASE_ASSET_PREFIX, MAX_FILE_BYTES, DOWNLOAD_BUDGET));
+        let download: Download = Box::new(move |part| {
+            let (url, max) = match part {
+                Part::Index => (INDEX_URL, MAX_INDEX_BYTES),
+                Part::Gzip => (GZIP_URL, MAX_BODY_BYTES),
+                Part::Signed => (ASSET_URL, MAX_FILE_BYTES),
+            };
+            http.get_release_asset(url, RELEASE_ASSET_PREFIX, max, DOWNLOAD_BUDGET)
+        });
         Some(Self::with(cache, key, download, crate::now))
     }
 
@@ -128,7 +183,7 @@ impl ReleaseFeed {
         let due = locked(&self.state).last_try.is_none_or(|at| now - at >= RETRY_AFTER || at > now);
         if due {
             locked(&self.state).last_try = Some(now);
-            if let Some(loaded) = self.download_once(now) {
+            if let Some(loaded) = self.refresh(now) {
                 locked(&self.state).loaded = Some(loaded);
             }
         }
@@ -136,8 +191,53 @@ impl ReleaseFeed {
         state.loaded.as_ref().filter(|loaded| !loaded.feed.expired(now)).map(|loaded| loaded.feed.clone())
     }
 
+    /// A newer file, or the saved one with its hour renewed: first through the index, otherwise the `.signed` file.
+    fn refresh(&self, now: i64) -> Option<Loaded> {
+        let held = locked(&self.state).loaded.as_ref().filter(|loaded| !loaded.feed.expired(now)).map(|loaded| loaded.feed.clone());
+        let last = self.last_sequence();
+        let index = match (self.download)(Part::Index) {
+            Ok(Some(bytes)) => Index::parse(&bytes),
+            Ok(None) => None,
+            Err(why) => {
+                log::info!("the index of the signed file of releases was not downloaded: {why}");
+                None
+            }
+        };
+        if let Some(index) = index {
+            if let Some(feed) = held.filter(|feed| feed.sequence == index.sequence) {
+                self.renew(now);
+                return Some(Loaded { feed, fetched_at: now });
+            }
+            if index.sequence > last {
+                match self.packed(&index) {
+                    Ok(bytes) => {
+                        if let Some(loaded) = self.accept(&bytes, now) {
+                            return Some(loaded);
+                        }
+                    }
+                    Err(why) => log::info!("the gzip of the signed file of releases was not used: {why}"),
+                }
+            }
+        }
+        self.download_once(now)
+    }
+
+    fn packed(&self, index: &Index) -> Result<Vec<u8>, String> {
+        let gzip = (self.download)(Part::Gzip)?.ok_or("it is not published")?;
+        unpack(&gzip, index, MAX_BODY_BYTES)
+    }
+
+    /// The saved file is as young as the check: a restart must not ask again before its time.
+    fn renew(&self, now: i64) {
+        let when = UNIX_EPOCH + Duration::from_secs(u64::try_from(now).unwrap_or_default());
+        let done = std::fs::OpenOptions::new().write(true).open(&self.cache).and_then(|file| file.set_modified(when));
+        if let Err(why) = done {
+            log::info!("could not renew the time of the saved file of releases: {why}");
+        }
+    }
+
     fn download_once(&self, now: i64) -> Option<Loaded> {
-        let bytes = match (self.download)() {
+        let bytes = match (self.download)(Part::Signed) {
             Ok(Some(bytes)) => bytes,
             Ok(None) => {
                 log::info!("the signed file of releases is not published");
@@ -148,8 +248,13 @@ impl ReleaseFeed {
                 return None;
             }
         };
+        self.accept(&bytes, now)
+    }
+
+    /// The checks of the signature, then the saving: the same for either way the bytes came.
+    fn accept(&self, bytes: &[u8], now: i64) -> Option<Loaded> {
         let last = self.last_sequence();
-        let feed = match verify(&bytes, &self.key, last, now) {
+        let feed = match verify(bytes, &self.key, last, now) {
             Ok(feed) => feed,
             Err(why) => {
                 log::warn!("the signed file of releases was refused: {why:?}");
@@ -162,7 +267,7 @@ impl ReleaseFeed {
         {
             log::warn!("could not save the sequence of the signed file of releases: {why}");
         }
-        if let Err(why) = write_atomic(&self.cache, &bytes) {
+        if let Err(why) = write_atomic(&self.cache, bytes) {
             log::warn!("could not save the signed file of releases: {why}");
         }
         Some(Loaded { feed: Arc::new(feed), fetched_at: now })
@@ -328,7 +433,12 @@ mod tests {
     }
 
     fn source(dir: &std::path::Path, file: Result<Option<Vec<u8>>, String>) -> FeedSource<Api> {
-        let feed = ReleaseFeed::with(dir.join("shift-releases-v1.signed"), key().verifying_key(), Box::new(move || file.clone()), now);
+        let feed = ReleaseFeed::with(
+            dir.join("shift-releases-v1.signed"),
+            key().verifying_key(),
+            Box::new(move |part| if part == Part::Signed { file.clone() } else { Ok(None) }),
+            now,
+        );
         FeedSource::new(Api::default(), Some(feed))
     }
 
@@ -452,7 +562,10 @@ mod tests {
             let feed = ReleaseFeed::with(
                 dir.path().join("shift-releases-v1.signed"),
                 key().verifying_key(),
-                Box::new(move || {
+                Box::new(move |part| {
+                    if part != Part::Signed {
+                        return Ok(None);
+                    }
                     counted.fetch_add(1, Ordering::SeqCst);
                     file.clone()
                 }),
@@ -468,5 +581,126 @@ mod tests {
         renewed.latest(&query(OPEN), false);
         assert_eq!(asked.load(Ordering::SeqCst), 2);
         assert_eq!(renewed.inner.asked.load(Ordering::SeqCst), 0);
+    }
+
+    /// The three files of the release, and how many times each was asked for.
+    struct Host {
+        index: Option<Vec<u8>>,
+        gzip: Option<Vec<u8>>,
+        signed: Vec<u8>,
+        asked: [AtomicUsize; 3],
+    }
+
+    impl Host {
+        fn asked(&self, part: Part) -> usize {
+            self.asked[part as usize].load(Ordering::SeqCst)
+        }
+    }
+
+    fn gzip(bytes: &[u8]) -> Vec<u8> {
+        use std::io::Write;
+        let mut encoder = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
+        encoder.write_all(bytes).unwrap();
+        encoder.finish().unwrap()
+    }
+
+    fn index_of(sequence: u64, bytes: &[u8]) -> Vec<u8> {
+        format!(r#"{{"schema":"shift-releases-indice-v1","sequence":{sequence},"sha256":"{:x}","bytes":{}}}"#, Sha256::digest(bytes), bytes.len())
+            .into_bytes()
+    }
+
+    /// A release whose index and gzip describe `file` (with `sequence`).
+    fn host(sequence: u64) -> Host {
+        let file = signed(sequence);
+        Host { index: Some(index_of(sequence, &file)), gzip: Some(gzip(&file)), signed: file, asked: Default::default() }
+    }
+
+    fn reading(dir: &std::path::Path, host: &Arc<Host>, at: fn() -> i64) -> FeedSource<Api> {
+        let host = host.clone();
+        let download: Download = Box::new(move |part| {
+            host.asked[part as usize].fetch_add(1, Ordering::SeqCst);
+            Ok(match part {
+                Part::Index => host.index.clone(),
+                Part::Gzip => host.gzip.clone(),
+                Part::Signed => Some(host.signed.clone()),
+            })
+        });
+        FeedSource::new(Api::default(), Some(ReleaseFeed::with(dir.join("shift-releases-v1.signed"), key().verifying_key(), download, at)))
+    }
+
+    fn soon_after() -> i64 {
+        later() + 3600
+    }
+
+    #[test]
+    fn a_newer_index_downloads_the_gzip_and_not_the_signed_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let host = Arc::new(host(3));
+        let source = reading(dir.path(), &host, now);
+        assert_eq!(tag(&source.latest(&query(OPEN), false)), Some("v2.0.0"));
+        assert_eq!((host.asked(Part::Index), host.asked(Part::Gzip), host.asked(Part::Signed)), (1, 1, 0));
+        assert_eq!(std::fs::read(dir.path().join("shift-releases-v1.signed")).unwrap(), host.signed, "saved as the signed file, byte for byte");
+    }
+
+    #[test]
+    fn the_same_sequence_downloads_no_feed_and_renews_the_hour_even_after_a_restart() {
+        let dir = tempfile::tempdir().unwrap();
+        let host = Arc::new(host(3));
+        reading(dir.path(), &host, now).latest(&query(OPEN), false);
+        let renewing = reading(dir.path(), &host, later);
+        assert_eq!(tag(&renewing.latest(&query(OPEN), false)), Some("v2.0.0"));
+        assert_eq!((host.asked(Part::Index), host.asked(Part::Gzip), host.asked(Part::Signed)), (2, 1, 0), "only the index was asked");
+        // A new start an hour later finds the saved file young: not even the index.
+        let restarted = reading(dir.path(), &host, soon_after);
+        assert_eq!(tag(&restarted.latest(&query(OPEN), false)), Some("v2.0.0"));
+        assert_eq!(host.asked(Part::Index), 2);
+        assert_eq!(restarted.inner.asked.load(Ordering::SeqCst), 0);
+    }
+
+    #[test]
+    fn a_gzip_that_unpacks_over_the_cap_is_refused_and_the_signed_file_is_used() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut host = host(3);
+        host.gzip = Some(gzip(&vec![b'a'; MAX_BODY_BYTES + 1]));
+        let host = Arc::new(host);
+        assert_eq!(tag(&reading(dir.path(), &host, now).latest(&query(OPEN), false)), Some("v2.0.0"));
+        assert_eq!((host.asked(Part::Gzip), host.asked(Part::Signed)), (1, 1));
+    }
+
+    #[test]
+    fn a_gzip_that_is_not_what_the_index_says_is_refused_and_the_signed_file_is_used() {
+        for other in [signed(4), b"garbage".to_vec()] {
+            let dir = tempfile::tempdir().unwrap();
+            let mut host = host(3);
+            host.gzip = Some(gzip(&other));
+            let host = Arc::new(host);
+            assert_eq!(tag(&reading(dir.path(), &host, now).latest(&query(OPEN), false)), Some("v2.0.0"));
+            assert_eq!((host.asked(Part::Gzip), host.asked(Part::Signed)), (1, 1));
+        }
+    }
+
+    #[test]
+    fn a_missing_or_unreadable_index_goes_straight_to_the_signed_file() {
+        for index in [None, Some(b"{".to_vec()), Some(br#"{"schema":"other","sequence":3,"sha256":"","bytes":1}"#.to_vec())] {
+            let dir = tempfile::tempdir().unwrap();
+            let mut host = host(3);
+            host.index = index;
+            let host = Arc::new(host);
+            assert_eq!(tag(&reading(dir.path(), &host, now).latest(&query(OPEN), false)), Some("v2.0.0"));
+            assert_eq!((host.asked(Part::Gzip), host.asked(Part::Signed)), (0, 1));
+        }
+    }
+
+    #[test]
+    fn an_index_cannot_make_an_unsigned_file_pass() {
+        let dir = tempfile::tempdir().unwrap();
+        let forged = file_with(&SigningKey::from_bytes(&[1; 32]), 3, "2026-12-20T20:00:00Z", OPEN);
+        let mut host = host(3);
+        host.index = Some(index_of(3, &forged));
+        host.gzip = Some(gzip(&forged));
+        let host = Arc::new(host);
+        let source = reading(dir.path(), &host, now);
+        assert_eq!(tag(&source.latest(&query(OPEN), false)), Some("v2.0.0"), "the true signed file stands in after the forged gzip");
+        assert_eq!(host.asked(Part::Signed), 1);
     }
 }

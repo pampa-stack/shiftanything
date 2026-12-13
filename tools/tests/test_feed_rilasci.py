@@ -410,6 +410,28 @@ class SystemErrors(unittest.TestCase):
         self.assertNotEqual(Path(tempfile.gettempdir()), lock.parents[1])
 
 
+class LightFiles(unittest.TestCase):
+    def test_gz_and_index_describe_the_exact_bytes_of_the_signed_file(self):
+        import gzip, hashlib
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory) / "o"
+            online = Path(directory) / "online.signed"
+            online.write_bytes(signed_feed(8))
+            feed.publish(out, FakeApi({"o/r": [release("o/r", "v1")]}), KEY, lambda path: None, previous=str(online), now=NOW, plan={"o/r": 30},
+                         say=lambda *a, **k: None, public_pem=PUBLIC, lock=Path(directory) / "lock")
+            signed = (out / "shift-releases-v1.signed").read_bytes()
+            self.assertEqual(gzip.decompress((out / "shift-releases-v1.signed.gz").read_bytes()), signed)
+            index = json.loads((out / "shift-releases-v1.indice.json").read_text())
+            self.assertEqual(index, {"schema": "shift-releases-indice-v1", "sequence": 9, "sha256": hashlib.sha256(signed).hexdigest(), "bytes": len(signed)})
+
+    def test_the_script_uploads_all_three_files(self):
+        calls = []
+        with mock.patch.object(feed.subprocess, "run", lambda argv, **kw: calls.append(argv) or subprocess.CompletedProcess(argv, 0)):
+            feed.publish_with_script("/x/shift-releases-v1.signed")
+        [argv] = calls
+        self.assertEqual([Path(a).name for a in argv[2:]], ["shift-releases-v1.signed", "shift-releases-v1.signed.gz", "shift-releases-v1.indice.json"])
+
+
 class PublisherEnvironment(unittest.TestCase):
     SECRETS = {"SHIFT_CATALOG_SIGNING_KEY": "chiave-pem", "SHIFT_FEED_TOKEN": SECRET, "ALTRA_CHIAVE": "x", "MIO_SEGRETO": "x", "DB_PASSWORD": "x", "NOME_CUSTOM": "x"}
 

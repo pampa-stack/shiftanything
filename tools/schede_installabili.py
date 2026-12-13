@@ -25,6 +25,7 @@ LICENSE_MARKERS = {
 }
 LICENSES = frozenset(LICENSE_MARKERS)
 FORMATS = {".appimage": "AppImage", ".exe": "SetupExe", ".zip": "PortableZip", ".msi": "Msi"}
+LINUX_ARCHIVES = {suffix: "TarGzFolder" for suffix in controllo.ARCHIVE_SUFFIXES}
 
 
 def license_family(value):
@@ -85,25 +86,30 @@ def package_entry(app_id, system, repo, row, scan, today):
     url = f"{repo}/releases/download/{quote(tag, safe='')}/{quote(asset, safe='')}"
     upstream, _, download = unquote(row["url"]).partition("/releases/download/")
     expected_download = unquote(url).split("/releases/download/", 1)[1]
+    archive_format = LINUX_ARCHIVES.get(row["suffix"]) if system == "linux/x64" else None
+    expected_kind = archive_format or FORMATS.get(row["suffix"])
     if (row.get("passes") is not True or row.get("source", "digest") != "digest"
             or upstream.casefold() != repo.casefold() or download != expected_download
-            or not scan.get("kind") or scan["kind"] != FORMATS.get(row["suffix"])
+            or not scan.get("kind") or scan["kind"] != expected_kind
             or any(scan.get(key) != row[key] for key in ("url", "sha256", "bytes"))
             or not controllo.SHA256_RULE.fullmatch(row["sha256"])):
         return None
     if row["suffix"] == ".exe" and scan.get("installer") not in {"Inno", "Nsis"}:
         return None
-    if row["suffix"] == ".zip":
+    if scan["kind"] == "PortableZip":
         programs = scan.get("programs", [])
         if len(programs) != 1 and not any(program.casefold() == app_id.casefold() + ".exe"
                                            for program in programs):
             return None
-    windows = None
-    if row["suffix"] == ".msi":
-        if scan.get("per_user") is not True:
+    linux, windows = None, None
+    if archive_format:
+        if not isinstance(scan.get("archive"), dict):
             return None
-        windows = {app_id: {"sha256": row["sha256"], "per_user": True}}
-    entry, _ = controllo.entry_of(app_id, system, row, {}, today, windows=windows)
+        linux = {app_id: {"sha256": row["sha256"], "archive": scan["archive"]}}
+    if scan["kind"] == "Msi":
+        windows = {app_id: {"sha256": row["sha256"], "per_user": scan.get("per_user") is True,
+                            "why": scan.get("why", "")}}
+    entry, _ = controllo.entry_of(app_id, system, row, {}, today, linux, windows)
     return entry if entry and controllo.offers(entry) else None
 
 

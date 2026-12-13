@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ai_catalogo import TETTO
+from controllo_automatico import MSI_ALLUSERS_MACHINE
 from schede_installabili import package_entry, promote, read_tagged_license, release_license
 
 REPO = "https://github.com/example/app"
@@ -54,6 +55,25 @@ class SchedeInstallabili(unittest.TestCase):
         self.assertIsNotNone(package_entry("app", "windows/x64", REPO, row, scan, date.today()))
         for variant in ({"programs": ["Helper.exe", "Other.exe"]}, {"sha256": "b" * 64}):
             self.assertIsNone(package_entry("app", "windows/x64", REPO, row, {**scan, **variant}, date.today()))
+
+    def test_msi_per_macchina_richiede_la_lettura_delle_proprieta(self):
+        row = {"passes": True, "tag": TAG, "asset": "App-x64.msi", "suffix": ".msi",
+               "url": f"{REPO}/releases/download/{TAG}/App-x64.msi", "sha256": "a" * 64, "bytes": 104}
+        scan = {**row, "kind": "Msi", "per_user": False}
+        self.assertIsNone(package_entry("app", "windows/x64", REPO, row, scan, date.today()))
+        entry = package_entry("app", "windows/x64", REPO, row,
+                              {**scan, "why": MSI_ALLUSERS_MACHINE}, date.today())
+        self.assertEqual(entry["scope"], "machine")
+
+    def test_archivio_linux_richiede_una_app_ammessa_e_la_lettura(self):
+        row = {"passes": True, "tag": TAG, "asset": "App-x64.tar.gz", "suffix": ".tar.gz",
+               "url": f"{REPO}/releases/download/{TAG}/App-x64.tar.gz", "sha256": "a" * 64, "bytes": 104}
+        scan = {**row, "kind": "TarGzFolder", "archive": {"program": "app", "flat": False}}
+        entry = package_entry("open-brush", "linux/x64", REPO, row, scan, date.today())
+        self.assertEqual(entry["archive"], scan["archive"])
+        self.assertIsNone(package_entry("server", "linux/x64", REPO, row, scan, date.today()))
+        self.assertIsNone(package_entry("open-brush", "linux/x64", REPO, row,
+                                        {**scan, "sha256": "b" * 64}, date.today()))
 
     def test_testo_originale_richiede_fonti_e_controllo_agente(self):
         identity = "flathub:example.app"

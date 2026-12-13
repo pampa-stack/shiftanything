@@ -1,0 +1,708 @@
+{
+  "flathub:app.twintaillauncher.ttl": [
+    {
+      "kind": "none",
+      "source": "https://github.com/TwintailTeam/TwintailLauncher/blob/ttl-v2.5.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:cc.nift.nsm": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/nift-dev/nift/blob/v4.13.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:com.adilhanney.no_more_background": [
+    {
+      "kind": "none",
+      "source": "https://github.com/adil192/no_more_background/blob/v2.8.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.adilhanney.timing": [
+    {
+      "kind": "none",
+      "source": "https://github.com/adil192/timing_flutter/blob/v1.1.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.axantum.xecrets.ez": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/xecrets/xecrets-cli/blob/v2.3.1923/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:com.fafarunner.FaFaRunner": [
+    {
+      "kind": "none",
+      "source": "https://github.com/fafarunner/fafarunner/blob/v3.2.2.397/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.github.nihui.waifu2x-ncnn-vulkan": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/nihui/waifu2x-ncnn-vulkan/blob/20250915/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:com.matthiasn.lotti": [
+    {
+      "kind": "none",
+      "source": "https://github.com/matthiasn/lotti/blob/1.1.112%2B4502/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.neosubhamoy.neodlp": [
+    {
+      "kind": "none",
+      "source": "https://github.com/neosubhamoy/neodlp/blob/v0.4.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.one_ware.OneWare": [
+    {
+      "kind": "none",
+      "source": "https://github.com/one-ware/OneWare/blob/1.0.48/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.openterface.openterfaceQT": [
+    {
+      "kind": "mcp",
+      "source": "https://github.com/TechxArtisanStudio/Openterface_QT/blob/v0.5.34/docs/MCP_SERVER.md#running-modes",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:ee.ria.qdigidoc4": [
+    {
+      "kind": "none",
+      "source": "https://github.com/open-eid/DigiDoc4-Client/blob/v4.11.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:id.my.ttl.TruckersToolLinux": [
+    {
+      "kind": "none",
+      "source": "https://github.com/efzynx/truckers-tool-linux/blob/v1.2.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.Arisotura.CoinKiller": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ExplosBlue/CoinKiller/blob/Automated-2026-10-23/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.Icalingua.Icalingua": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus/blob/v2.26.10/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.aandrew_me.ytdn": [
+    {
+      "kind": "none",
+      "source": "https://github.com/aandrew-me/ytDownloader/blob/v4.2.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.am2r_community_developers.Atomic": [
+    {
+      "kind": "none",
+      "source": "https://github.com/AM2R-Community-Developers/Atomic/blob/2.2.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.appoutlet.GameOutlet": [
+    {
+      "kind": "none",
+      "source": "https://github.com/AppOutlet/GameOutlet/blob/v1.4.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.astralvixen.geforce-infinity": [
+    {
+      "kind": "none",
+      "source": "https://github.com/AstralVixen/GeForce-Infinity/blob/1.2.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.catpieleaf.Stud": [
+    {
+      "kind": "none",
+      "source": "https://github.com/CatPieLeaf/Stud/blob/2.1.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.dummerle.rare": [
+    {
+      "kind": "none",
+      "source": "https://github.com/RareDevs/Rare/blob/1.12.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.go_musicfox.go-musicfox": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/go-musicfox/go-musicfox/blob/v5.3.2/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.hedge_dev.hedgemodmanager": [
+    {
+      "kind": "none",
+      "source": "https://github.com/hedge-dev/HedgeModManager/blob/8.0.0-beta7/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.hmlendea.geforcenow-electron": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/hmlendea/gfn-electron/blob/v3.1.1/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.hrkfdn.ncspot": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/hrkfdn/ncspot/blob/v1.5.1/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.jardon.Outlet": [
+    {
+      "kind": "none",
+      "source": "https://github.com/jardon/outlet/blob/1.1.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.khaled_0.TubeSync": [
+    {
+      "kind": "none",
+      "source": "https://github.com/khaled-0/Syncara/blob/0.1.9/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.mhogomchungu.media-downloader": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mhogomchungu/media-downloader/blob/5.6.9/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.mimoguz.tripeaks_neue": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mimoguz/tripeaks_neue/blob/v0.9.66/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.olaproeis.Ferrite": [
+    {
+      "kind": "none",
+      "source": "https://github.com/OlaProeis/Ferrite/blob/v0.3.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.rizukirr.apic": [
+    {
+      "kind": "none",
+      "source": "https://github.com/rizukirr/apic/blob/v1.2.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.sugarycandybar.Hosty": [
+    {
+      "kind": "none",
+      "source": "https://github.com/sugarycandybar/Hosty/blob/V1.9.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.tntwise.REAL-Video-Enhancer": [
+    {
+      "kind": "none",
+      "source": "https://github.com/TNTwise/REAL-Video-Enhancer/blob/RVE-2.4.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.unknownskl.greenlight": [
+    {
+      "kind": "none",
+      "source": "https://github.com/unknownskl/greenlight/blob/v2.4.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.wiiznokes.fan-control": [
+    {
+      "kind": "none",
+      "source": "https://github.com/wiiznokes/fan-control/blob/26.01/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.yesser_studios.Pong": [
+    {
+      "kind": "none",
+      "source": "https://github.com/yesser-studios/Pong/blob/v1.2.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.thenexusavenger.Nexus-LU-Launcher": [
+    {
+      "kind": "none",
+      "source": "https://github.com/TheNexusAvenger/Nexus-LU-Launcher/blob/V.2.4.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:me.acristoffers.Lachesis": [
+    {
+      "kind": "none",
+      "source": "https://github.com/acristoffers/Lachesis/blob/v1.3.14/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:net.mccompanion.MCCompanion": [
+    {
+      "kind": "none",
+      "source": "https://github.com/MCCORG/MCCompanion/blob/v5.2.1/readme.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.audiveris.audiveris": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Audiveris/audiveris/blob/5.11.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.eu.wabarc.wayback": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/wabarc/wayback/blob/v0.21.1/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:rocks.poopjournal.librelinkupdesktop": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Crazy-Marvin/LibreLinkUpDesktop/blob/v0.1.17/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:run.chameleon.chameleonultragui": [
+    {
+      "kind": "none",
+      "source": "https://github.com/GameTec-live/ChameleonUltraGUI/blob/1.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:space.fips.Fips": [
+    {
+      "kind": "none",
+      "source": "https://github.com/matwey/fips3/blob/3.5.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:xyz.nokarin.aqloss": [
+    {
+      "kind": "none",
+      "source": "https://github.com/nokarin-dev/aqloss/blob/v1.1.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "gittrend:skuza-oss/vodka": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/skuza-oss/vodka/blob/v0.7.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:aleph-one": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Aleph-One-Marathon/alephone/blob/release-20260930/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:azure-cli": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/Azure/azure-cli/blob/azure-cli-2.94.1/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:bambu-studio": [
+    {
+      "kind": "none",
+      "source": "https://github.com/bambulab/BambuStudio/blob/v02.09.02.65/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:chromium-gost": [
+    {
+      "kind": "none",
+      "source": "https://github.com/deemru/Chromium-Gost/blob/156.0.8078.149/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:contour": [
+    {
+      "kind": "none",
+      "source": "https://github.com/contour-terminal/contour/blob/v0.8.0.9335/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:copilot-language-server": [
+    {
+      "kind": "none",
+      "source": "https://github.com/github/copilot-language-server-release/blob/1.580.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:dda": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/DataDog/datadog-agent-dev/blob/v0.41.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:drata-agent": [
+    {
+      "kind": "none",
+      "source": "https://github.com/drata/agent-releases/blob/3.9.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:exelearning": [
+    {
+      "kind": "none",
+      "source": "https://github.com/exelearning/exelearning/blob/v4.0.6/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:finch": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/runfinch/finch/blob/v1.19.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:fly": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/concourse/concourse/blob/v8.3.4/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:fontra-pak": [
+    {
+      "kind": "none",
+      "source": "https://github.com/fontra/fontra-pak/blob/2026.10.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:furtherance": [
+    {
+      "kind": "none",
+      "source": "https://github.com/unobserved-io/Furtherance/blob/26.7.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:gauntlet": [
+    {
+      "kind": "none",
+      "source": "https://github.com/project-gauntlet/gauntlet/blob/v21/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:go-shiori": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/go-shiori/shiori/blob/v1.8.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:headroom": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/gglucass/headroom-desktop/blob/v0.9.71/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:http-toolkit": [
+    {
+      "kind": "none",
+      "source": "https://github.com/httptoolkit/httptoolkit-desktop/blob/v1.27.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:inav-configurator": [
+    {
+      "kind": "none",
+      "source": "https://github.com/iNavFlight/inav-configurator/blob/9.1.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:ltx-desktop": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Lightricks/LTX-Desktop/blob/v1.3.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:maa": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/blob/v6.23.3/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:meru": [
+    {
+      "kind": "none",
+      "source": "https://github.com/zoidsh/meru/blob/v3.65.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:nodebox": [
+    {
+      "kind": "none",
+      "source": "https://github.com/nodebox/nodebox/blob/v3.2.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:nugget": [
+    {
+      "kind": "none",
+      "source": "https://github.com/leminlimez/Nugget/blob/v7.4.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:ob-xf": [
+    {
+      "kind": "none",
+      "source": "https://github.com/surge-synthesizer/OB-Xf/blob/v1.0.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:opensc-app": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/OpenSC/OpenSC/blob/0.27.1/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:owocr": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/AuroraWright/owocr/blob/1.26.8/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:paradev": [
+    {
+      "kind": "mcp",
+      "source": "https://docs.paradev.com/mcp-server",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "key"
+    }
+  ],
+  "homebrew:pdl": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/IBM/prompt-declaration-language/blob/v0.9.3/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:petdex": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/crafter-station/petdex/blob/desktop-v0.10.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:poi": [
+    {
+      "kind": "none",
+      "source": "https://github.com/poooi/poi/blob/v12.0.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:polkadot-js": [
+    {
+      "kind": "none",
+      "source": "https://github.com/polkadot-js/apps/blob/v0.171.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:psychopy": [
+    {
+      "kind": "none",
+      "source": "https://github.com/psychopy/psychopy/blob/2026.2.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:pyfa": [
+    {
+      "kind": "none",
+      "source": "https://github.com/pyfa-org/Pyfa/blob/v2.71.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:quba": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ZUGFeRD/quba-viewer/blob/v2.1.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:r-rig-app": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/r-lib/rig/blob/v0.12.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:rio": [
+    {
+      "kind": "none",
+      "source": "https://github.com/raphamorim/rio/blob/v0.5.32/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:rotki": [
+    {
+      "kind": "none",
+      "source": "https://github.com/rotki/rotki/blob/v1.44.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:runelite": [
+    {
+      "kind": "none",
+      "source": "https://github.com/runelite/launcher/blob/2.8.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:sidequest": [
+    {
+      "kind": "none",
+      "source": "https://github.com/SideQuestVR/SideQuest/blob/v1.4.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:solar2d": [
+    {
+      "kind": "none",
+      "source": "https://github.com/coronalabs/corona/blob/3739/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:swiftformat-for-xcode": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/nicklockwood/SwiftFormat/blob/0.64.8/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:tic80": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/nesbox/TIC-80/blob/v1.4.1/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:tone3000": [
+    {
+      "kind": "none",
+      "source": "https://github.com/tone-3000/tone3000-plugin/blob/v0.0.12/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:turbovnc-viewer": [
+    {
+      "kind": "none",
+      "source": "https://github.com/TurboVNC/turbovnc/blob/3.3.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:weakauras-companion": [
+    {
+      "kind": "none",
+      "source": "https://github.com/WeakAuras/WeakAuras-Companion/blob/v5.3.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:widelands-app": [
+    {
+      "kind": "none",
+      "source": "https://github.com/widelands/widelands/blob/v1.3.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:wowup": [
+    {
+      "kind": "none",
+      "source": "https://github.com/WowUp/WowUp/blob/v2.26.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:zedis": [
+    {
+      "kind": "none",
+      "source": "https://github.com/vicanso/zedis/blob/v0.19.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ]
+}

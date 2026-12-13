@@ -66,6 +66,10 @@ def needed_ids(cards):
     # Le 170 fonti note dello schema agenti: il test `test_the_170_known_sources_are_still_there` le cerca nelle schede del catalogo.
     ids |= {row[0] for row in json.loads(KNOWN_SOURCES.read_text(encoding="utf-8"))["sources"]}
     ids |= {card["id"] for card in cards if any((card.get("functions") or {}).get(key) for key in ("compare", "kit", "find"))}
+    # Un'app provata su un sistema resta provata anche se oggi il feed delle release non le dà un pacchetto lì: `verified-platforms.json`
+    # e `catalogo_remoto.py check` pretendono la sua scheda.
+    verified = json.loads((installabili.APP / "verified-platforms.json").read_text(encoding="utf-8"))
+    ids |= {app for architectures in verified.values() for apps in architectures.values() for app in apps}
     return ids
 
 
@@ -78,6 +82,12 @@ def moved(cards, offered):
     needed = needed_ids(cards)
     return ([card for card in github if card["id"] not in needed], [card for card in github if card["id"] in needed],
             [card for card in without if not catalogo_repo.REPO.fullmatch(card["repo"])])
+
+
+def in_the_feed_already():
+    """I repository che `repo-verificati.jsonl` ha già: il feed Repo non accetta due righe diverse per lo stesso repository."""
+    path = ROOT / "data" / "repo" / "repo-verificati.jsonl"
+    return {json.loads(line)["repo"].lower().rstrip("/") for line in path.read_text(encoding="utf-8").splitlines() if line.strip()}
 
 
 def repo_path(card):
@@ -155,19 +165,19 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--today", type=date.fromisoformat, default=None)
     args = parser.parse_args(argv)
     cards = json.loads(installabili.CURATED.read_text(encoding="utf-8"))
-    stamp = json.loads(installabili.OUTPUT.read_text(encoding="utf-8")).get("date") if installabili.OUTPUT.exists() else None
-    today = args.today or (date.fromisoformat(stamp) if stamp else date.today())
-    go, hidden, stay = moved(cards, installabili.sets(today))
+    go, hidden, stay = moved(cards, installabili.committed_sets())
     listed = {json.loads(line)["repo"].lower() for line in OUTPUT.read_text(encoding="utf-8").splitlines() if line.strip()} if OUTPUT.exists() else set()
-    unlisted = [card["id"] for card in go + hidden if card["repo"].lower() not in listed]
-    report = {"da_togliere_dal_catalogo": len(go), "nascoste_in_app_e_nel_feed_repo": len(hidden), "senza_riga_nel_feed": unlisted,
+    already = in_the_feed_already()
+    unlisted = [card["id"] for card in go + hidden if card["repo"].lower() not in listed and card["repo"].lower().rstrip("/") not in already]
+    back = catalogo_repo.shown_repos(cards)
+    stale_rows = sorted(repo for repo in listed if repo.rstrip("/") in back)
+    report = {"righe_di_schede_tornate_in_app": stale_rows, "da_togliere_dal_catalogo": len(go), "nascoste_in_app_e_nel_feed_repo": len(hidden), "senza_riga_nel_feed": unlisted,
               "senza_repository_github": [card["id"] for card in stay]}
     if args.check:
         print(json.dumps(report))
-        return 1 if go or unlisted else 0
+        return 1 if go or unlisted or stale_rows else 0
     if args.dry_run:
         print(json.dumps(report, ensure_ascii=False))
         return 0
@@ -176,8 +186,11 @@ def main(argv=None):
     if missing:
         cache.update(fetch_github(missing))
         GITHUB.write_text(json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    rows = [row(card, cache.get(repo_path(card), {})) for card in go + hidden]
+    rows = [row(card, cache.get(repo_path(card), {})) for card in go + hidden if card["repo"].lower().rstrip("/") not in already]
     previous = [json.loads(line) for line in OUTPUT.read_text(encoding="utf-8").splitlines() if line.strip()] if OUTPUT.exists() else []
+    # Una scheda spostata che una release più nuova ha riportato in App (di nuovo con «Installa») non ha più la riga: la mostra App.
+    back = catalogo_repo.shown_repos(cards)
+    previous = [entry for entry in previous if entry["repo"].lower().rstrip("/") not in back]
     known = {entry["repo"].lower() for entry in rows}
     rows = [entry for entry in previous if entry["repo"].lower() not in known] + rows
     rows.sort(key=lambda entry: (-entry["stelle"], entry["repo"].lower()))

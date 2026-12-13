@@ -27,6 +27,10 @@
   "language": "Go",
   "pushed": "2026-12-13"
  },
+ "Acreom/app": {
+  "language": "Vue",
+  "pushed": "2024-11-05"
+ },
  "Adam-CAD/CADAM": {
   "language": "TypeScript",
   "pushed": "2026-11-26"
@@ -87,6 +91,10 @@
   "language": "Python",
   "pushed": "2026-12-07"
  },
+ "CelestiaProject/Celestia": {
+  "language": "C++",
+  "pushed": "2026-12-07"
+ },
  "ChatGPTNextWeb/NextChat": {
   "language": "TypeScript",
   "pushed": "2026-10-20"
@@ -98,6 +106,10 @@
  "Chocobozzz/PeerTube": {
   "language": "TypeScript",
   "pushed": "2026-12-11"
+ },
+ "CityOfZion/neon-wallet": {
+  "language": "JavaScript",
+  "pushed": "2025-05-08"
  },
  "ClearURLs/Addon": {
   "language": "JavaScript",
@@ -171,6 +183,10 @@
   "language": "C",
   "pushed": "2026-11-21"
  },
+ "FezLight/mine4ease": {
+  "language": "TypeScript",
+  "pushed": "2026-07-21"
+ },
  "Flagsmith/flagsmith": {
   "language": "Python",
   "pushed": "2026-12-13"
@@ -186,6 +202,10 @@
  "FreshRSS/FreshRSS": {
   "language": "PHP",
   "pushed": "2026-12-13"
+ },
+ "FuzzyIdeas/YellowDot": {
+  "language": "Swift",
+  "pushed": "2026-11-29"
  },
  "GetPublii/Publii": {
   "language": "HTML",
@@ -253,6 +273,10 @@
  },
  "J-x-Z/cocoa-way": {
   "language": "Rust",
+  "pushed": "2026-12-12"
+ },
+ "JabRef/jabref": {
+  "language": "Java",
   "pushed": "2026-12-12"
  },
  "Ji4n1ng/OpenInTerminal": {
@@ -419,6 +443,10 @@
   "language": "Go",
   "pushed": "2026-08-05"
  },
+ "RickWong/Captain": {
+  "language": "TypeScript",
+  "pushed": "2024-04-18"
+ },
  "Rizzo-AI-Academy/rizzo-flow": {
   "language": "Python",
   "pushed": "2026-09-25"
@@ -426,6 +454,10 @@
  "RunanywhereAI/trnrt": {
   "language": "Python",
   "pushed": "2026-12-07"
+ },
+ "SatDump/SatDump": {
+  "language": "C++",
+  "pushed": "2026-11-03"
  },
  "SillyTavern/SillyTavern": {
   "language": "JavaScript",
@@ -487,6 +519,10 @@
   "language": "Objective-C",
   "pushed": "2026-12-13"
  },
+ "TuringSoftware/CrystalFetch": {
+  "language": "Swift",
+  "pushed": "2025-03-28"
+ },
  "TwiN/gatus": {
   "language": "Go",
   "pushed": "2026-12-12"
@@ -534,6 +570,10 @@
  "aceberg/WatchYourLAN": {
   "language": "Go",
   "pushed": "2025-09-10"
+ },
+ "acidanthera/MaciASL": {
+  "language": "Objective-C",
+  "pushed": "2024-09-07"
  },
  "advplyr/audiobookshelf": {
   "language": "JavaScript",
@@ -643,6 +683,10 @@
   "language": "Python",
   "pushed": "2026-11-22"
  },
+ "ardia-browser/ardia": {
+  "language": "Rust",
+  "pushed": "2026-12-13"
+ },
  "arkime/arkime": {
   "language": "C",
   "pushed": "2026-12-13"
@@ -659,6 +703,10 @@
   "language": "F#",
   "pushed": "2026-09-14"
  },
+ "asciidocfx/AsciidocFX": {
+  "language": "Java",
+  "pushed": "2026-04-05"
+ },
  "authelia/authelia": {
   "language": "Go",
   "pushed": "2026-12-13"
@@ -666,6 +714,10 @@
  "bagisto/bagisto": {
   "language": "PHP",
   "pushed": "2026-12-12"
+ },
+ "barebaric/rayforge": {
+  "language": "Python",
+  "pushed": "2026-12-13"
  },
  "bit-team/backintime": {
   "language": "Python",
@@ -755,6 +807,10 @@
   "language": "Go",
   "pushed": "2026-08-10"
  },
+ "cristicretu/diri": {
+  "language": "Odin",
+  "pushed": "2026-12-13"
+ },
  "crocodilestick/Calibre-Web-Automated": {
   "language": "JavaScript",
   "pushed": "2026-12-11"
@@ -802,6 +858,10 @@
  "dbcli/mycli": {
   "language": "Python",
   "pushed": "2026-12-12"
+ },
+ "debpalash/VoiceStudio": {
+  "language": "Python",
+  "pushed": "2026-12-13"
  },
  "dfir-iris/iris-web": {
   "language": "Shell",
@@ -854,6 +914,10 @@
  "donutbrowser/donutbrowser": {
   "language": "Rust",
   "pushed": "2026-12-12"
+ },
+ "doop-design/doop": {
+  "language": "TypeScript",
+  "pushed": "2026-12-13"
  },
  "dorssel/usbipd-win": {
   "language": "C#",
@@ -939,6 +1003,10 @@
   "language": "Rust",
   "pushed": "2026-12-13"
  },
+ "fastrepl/anarlog": {
+  "language": "Rust",
+  "pushed": "2026-12-13"
+ },
  "firefly-iii/firefly-iii": {
   "language": "PHP",
   "pushed": "2026-12-13"
@@ -958,6 +1026,10 @@
  "fosrl/pangolin": {
   "language": "TypeScript",
   "pushed": "2026-12-11"
+ },
+ "fossasia/pslab-app": {
+  "language": "Dart",
+  "pushed": "2026-12-13"
  },
  "frankea/Whisky": {
   "language": "Swift",
@@ -1006,6 +1078,10 @@
  "getopenpost/openpost": {
   "language": "Go",
   "pushed": "2026-12-13"
+ },
+ "gholmann16/janus": {
+  "language": "C",
+  "pushed": "2026-08-21"
  },
  "git-town/git-town": {
   "language": "Gherkin",
@@ -1069,6 +1145,14 @@
  },
  "grocy/grocy": {
   "language": "JavaScript",
+  "pushed": "2026-12-13"
+ },
+ "groestlcoin/electrum-grs": {
+  "language": "Python",
+  "pushed": "2026-12-12"
+ },
+ "groestlcoin/groestlcoin": {
+  "language": "C++",
   "pushed": "2026-12-13"
  },
  "gruntwork-io/terragrunt": {
@@ -1143,6 +1227,10 @@
   "language": "C#",
   "pushed": "2026-12-12"
  },
+ "ifer47/markeron": {
+  "language": "TypeScript",
+  "pushed": "2026-12-13"
+ },
  "iib0011/omni-tools": {
   "language": "TypeScript",
   "pushed": "2026-12-07"
@@ -1194,6 +1282,10 @@
  "jenius-apps/ambie": {
   "language": "C#",
   "pushed": "2026-12-02"
+ },
+ "jenyay/outwiker": {
+  "language": "Python",
+  "pushed": "2026-12-09"
  },
  "jesdga95/basalt": {
   "language": "C++",
@@ -1266,6 +1358,10 @@
  "koalaman/shellcheck": {
   "language": "Haskell",
   "pushed": "2026-12-09"
+ },
+ "koharu-rs/koharu": {
+  "language": "Rust",
+  "pushed": "2026-12-13"
  },
  "krayin/laravel-crm": {
   "language": "PHP",
@@ -1367,6 +1463,10 @@
   "language": "Go",
   "pushed": "2026-12-10"
  },
+ "macro-inc/macro": {
+  "language": "Rust",
+  "pushed": "2026-12-13"
+ },
  "magnitudedev/magnitude": {
   "language": "Rust",
   "pushed": "2026-12-13"
@@ -1431,6 +1531,10 @@
   "language": "PHP",
   "pushed": "2026-10-22"
  },
+ "mgba-emu/mgba": {
+  "language": "C",
+  "pushed": "2026-12-13"
+ },
  "microfeed/microfeed": {
   "language": "TypeScript",
   "pushed": "2026-12-05"
@@ -1471,6 +1575,10 @@
   "language": "Python",
   "pushed": "2026-12-13"
  },
+ "mlm-games/mages": {
+  "language": "Kotlin",
+  "pushed": "2026-12-11"
+ },
  "mokshablr/gander": {
   "language": "JavaScript",
   "pushed": "2026-12-13"
@@ -1486,6 +1594,10 @@
  "muety/wakapi": {
   "language": "Go",
   "pushed": "2026-12-13"
+ },
+ "mukonqi/nottodbox": {
+  "language": "Python",
+  "pushed": "2026-10-06"
  },
  "mullvad/mullvadvpn-app": {
   "language": "Rust",
@@ -1570,6 +1682,10 @@
  "node-red/node-red": {
   "language": "JavaScript",
   "pushed": "2026-12-11"
+ },
+ "nokarin-dev/frameextractor": {
+  "language": "Dart",
+  "pushed": "2026-05-15"
  },
  "novnc/noVNC": {
   "language": "JavaScript",
@@ -1803,6 +1919,10 @@
   "language": "TypeScript",
   "pushed": "2026-12-12"
  },
+ "riothedev/emojify": {
+  "language": "C++",
+  "pushed": "2026-05-26"
+ },
  "rmyndharis/OpenWA": {
   "language": "TypeScript",
   "pushed": "2026-12-13"
@@ -1863,6 +1983,10 @@
   "language": "Go",
   "pushed": "2026-12-12"
  },
+ "simonbengtsson/airdash": {
+  "language": "Dart",
+  "pushed": "2026-08-27"
+ },
  "simple-login/app": {
   "language": "Python",
   "pushed": "2026-12-03"
@@ -1891,9 +2015,17 @@
   "language": "Rust",
   "pushed": "2026-12-13"
  },
+ "snapmaker/orcaslicer": {
+  "language": "C++",
+  "pushed": "2026-12-12"
+ },
  "sozercan/kaset": {
   "language": "Swift",
   "pushed": "2026-12-12"
+ },
+ "spacedriveapp/spacedrive": {
+  "language": "Rust",
+  "pushed": "2026-12-07"
  },
  "spicetify/cli": {
   "language": "JavaScript",
@@ -1959,6 +2091,10 @@
   "language": "TypeScript",
   "pushed": "2026-12-11"
  },
+ "techinpark/Jandi": {
+  "language": "Swift",
+  "pushed": "2025-01-22"
+ },
  "teslamate-org/teslamate": {
   "language": "Elixir",
   "pushed": "2026-12-12"
@@ -1966,6 +2102,10 @@
  "thaw-app/Thaw": {
   "language": "Swift",
   "pushed": "2026-12-13"
+ },
+ "thealpa/SaneSideButtons": {
+  "language": "Swift",
+  "pushed": "2026-01-17"
  },
  "theonedev/onedev": {
   "language": "Java",
@@ -1979,6 +2119,10 @@
   "language": "TypeScript",
   "pushed": "2026-12-13"
  },
+ "tisfeng/Easydict": {
+  "language": "Swift",
+  "pushed": "2026-12-13"
+ },
  "tobychui/zoraxy": {
   "language": "HTML",
   "pushed": "2026-12-12"
@@ -1986,6 +2130,10 @@
  "todotxt/todo.txt-cli": {
   "language": "Shell",
   "pushed": "2026-12-10"
+ },
+ "toinane/colorpicker": {
+  "language": "JavaScript",
+  "pushed": "2026-08-20"
  },
  "tombonez/noTunes": {
   "language": "Swift",
@@ -1998,6 +2146,10 @@
  "treeverse/dvc": {
   "language": "Python",
   "pushed": "2026-12-01"
+ },
+ "trenchbroom/trenchbroom": {
+  "language": "C++",
+  "pushed": "2026-12-13"
  },
  "tsl0922/ttyd": {
   "language": "C",
@@ -2022,6 +2174,10 @@
  "twpayne/chezmoi": {
   "language": "Go",
   "pushed": "2026-12-10"
+ },
+ "tyleruploads/mdez": {
+  "language": "C++",
+  "pushed": "2026-11-19"
  },
  "ultravnc/UltraVNC": {
   "language": "C++",
@@ -2158,6 +2314,10 @@
  "xykong/flux-markdown": {
   "language": "Swift",
   "pushed": "2026-12-11"
+ },
+ "yattee/yattee": {
+  "language": "Swift",
+  "pushed": "2026-10-31"
  },
  "yc-software/qm": {
   "language": "TypeScript",

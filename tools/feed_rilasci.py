@@ -4,6 +4,7 @@ Scrive `shift-releases-v1.json` (schema FISSO, deciso dal MAIN nel commento 7676
 con la stessa catena del catalogo e si pubblica nella release `catalogo`:
 
     python3 tools/feed_rilasci.py repos                                   # l'elenco dei repo e il `per_page` di ciascuno
+    python3 tools/feed_rilasci.py ricevute                                # i tag che le ricevute del core citano
     python3 tools/feed_rilasci.py build --out DIR/shift-releases-v1.json  # chiede l'API, scrive il file, stampa i numeri
     python3 tools/feed_rilasci.py check --in DIR/shift-releases-v1.json
     python3 tools/feed_rilasci.py pubblica --out-dir DIR                  # build + firma + ricontrollo + pubblicazione, sotto un solo lock
@@ -18,10 +19,14 @@ parte senza la chiave di firma, senza il token del feed e senza ogni altra varia
 Le release sono 0, o le richieste fallite sono più del 2%: nessun file scritto, nessuna firma, il file precedente resta com'è.
 Ogni errore di sistema (file, lock, programma che non parte) è un `RIFIUTATO`, mai un'eccezione.
 
-Cosa entra per ogni repo: `latest` (il tag che risponde `releases/latest`, quella release sta sempre nella lista) e le release dalla più
-nuova fino alla terza release «ordinaria» compresa, più la `latest` se è fuori, al massimo 15. «Ordinaria» è la regola del core
-(`ordinary_release_allowed`): non bozza, non prerelease, non una nightly di canale separato; lo script ne controlla il testo nel codice e,
-se è cambiato, scrive le prime 15 release invece di indovinare.
+Cosa entra per ogni repo: `latest` (il tag che risponde `releases/latest`, quella release sta sempre nella lista), le release dalla più
+nuova fino alla quarta release «ordinaria» compresa, più la `latest` se è fuori, al massimo 20, e SEMPRE anche le release che le ricevute
+del core citano (decisione del MAIN, #661: sennò il launcher perde la versione più vecchia con ricevuta, #105). I tag delle ricevute si
+leggono dalle tabelle vere con `cargo run -p artcraft-launcher-core --example ricevute_tag` (o da `--ricevute FILE`, lo stesso JSON
+`{"owner/repo": ["tag", ...]}`); quelli che la pagina dell'API non ha si chiedono con `releases/tags/<tag>` e la lista resta ordinata per
+data. Un tag che non esiste più (404) si conta e si scrive nel rapporto; i tag delle ricevute non entrano nel tetto di 20.
+«Ordinaria» è la regola del core (`ordinary_release_allowed`): non bozza, non prerelease, non una nightly di canale separato; lo script ne
+controlla il testo nel codice e, se è cambiato, scrive le prime 20 release invece di indovinare.
 
 Login: `gh api` (predefinito) oppure un token letto SOLO dalla variabile d'ambiente `SHIFT_FEED_TOKEN` (`--token-env`
 cambia il nome): va nell'intestazione HTTP, mai in argv e mai in un messaggio o in un log.
@@ -39,6 +44,8 @@ Se un pezzo non si legge (una costante senza `repo`, un elenco che non torna) lo
 import argparse
 import contextlib
 import fcntl
+import gzip
+import hashlib
 import json
 import os
 import re
@@ -80,13 +87,15 @@ TIME_RULE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 RELEASE_KEYS = ("tag_name", "name", "draft", "prerelease", "published_at", "assets")
 ASSET_KEYS = ("name", "browser_download_url", "size", "digest")
 DEFAULT_TOKEN_ENV = "SHIFT_FEED_TOKEN"
-# Quali release di ogni repo entrano nel file (aggiunta del MAIN al #661, 13 dic 18:40 UTC): dalla più nuova fino alla terza release
-# «ordinaria» compresa, più la `latest` se è fuori, al massimo DEFAULT_MAX_RELEASES. Con `per_page` pieno il file reale era di 84,9 MB.
-ORDINARY_KEPT = 3
-DEFAULT_MAX_RELEASES = 15
+# Quali release di ogni repo entrano nel file (aggiunta del MAIN al #661, 13 dic 18:40 UTC, e finestra di 4 ordinarie e tetto 20 dalla
+# decisione sulle ricevute): dalla più nuova fino alla quarta release «ordinaria» compresa, più la `latest` se è fuori, al massimo
+# DEFAULT_MAX_RELEASES, più le release che le ricevute citano. Con `per_page` pieno il file reale era di 84,9 MB.
+ORDINARY_KEPT = 4
+DEFAULT_MAX_RELEASES = 20
 # Sopra questa quota di richieste fallite (e con 0 release) il file non si scrive e non si firma.
 MAX_FAILED_SHARE = 0.02
 FEED_NAME = "shift-releases-v1"
+INDEX_SCHEMA = "shift-releases-indice-v1"
 # Le variabili che il programma di pubblicazione non vede: il nome dice «segreto». `gh` ha bisogno del suo token per caricare.
 SECRET_NAME = re.compile(r"KEY|TOKEN|SECRET|PASSW|CREDENTIAL|AUTH|PRIVATE|CHIAV|SEGRET|PAROLA|CREDENZ|PRIVAT", re.I)
 KEPT_FOR_GH = ("GH_TOKEN", "GITHUB_TOKEN")
@@ -265,6 +274,38 @@ def repo_plan():
     return dict(sorted(plan.items()))
 
 
+# --- I tag delle ricevute ------------------------------------------------------------------------------------------------
+
+
+def receipt_tags(source=None):
+    """{repo: [tag]} dai tag che le tabelle di ricevute del core citano: dal file JSON `source` o dall'`example` del core (senza rete)."""
+    if source:
+        try:
+            text = Path(source).read_text(encoding="utf-8")
+        except OSError as error:
+            raise Refused(f"non leggo le ricevute {source} ({type(error).__name__})") from None
+    else:
+        try:
+            done = subprocess.run(
+                ["cargo", "run", "--quiet", "-p", "artcraft-launcher-core", "--example", "ricevute_tag"],
+                cwd=ROOT, env=child_env(), capture_output=True, text=True, timeout=1800,
+            )
+        except (OSError, subprocess.SubprocessError) as error:
+            raise Refused(f"non riesco a far girare l'example delle ricevute ({type(error).__name__})") from None
+        if done.returncode != 0:
+            raise Refused(f"l'example delle ricevute ha risposto {done.returncode}")
+        text = done.stdout
+    try:
+        found = json.loads(text)
+    except ValueError:
+        raise Refused("le ricevute non sono un JSON") from None
+    if not isinstance(found, dict) or not found or not all(
+        isinstance(repo, str) and isinstance(tags, list) and all(isinstance(tag, str) for tag in tags) for repo, tags in found.items()
+    ):
+        raise Refused("le ricevute non hanno la forma {repo: [tag]}")
+    return {repo: sorted(set(tags)) for repo, tags in found.items()}
+
+
 # --- L'API di GitHub ----------------------------------------------------------------------------------------------------
 
 
@@ -280,6 +321,10 @@ class Api:
 
     def releases(self, repo, per_page):
         return self._retry(repo, f"repos/{repo}/releases?per_page={per_page}")
+
+    def by_tag(self, repo, tag):
+        """La release di un tag (`releases/tags/<tag>`); `NotFound` se il tag non c'è più."""
+        return self._retry(repo, f"repos/{repo}/releases/tags/{urllib.parse.quote(tag, safe='')}")
 
     def latest(self, repo):
         """La release che GitHub marca «latest» (`releases/latest`), o `None` se il repo non ne ha (404)."""
@@ -488,22 +533,45 @@ def select_releases(releases, latest_tag=None, max_releases=DEFAULT_MAX_RELEASES
     return [releases[i] for i in sorted(kept)]
 
 
-def collect(plan, api, workers=6, max_releases=DEFAULT_MAX_RELEASES):
-    """({repo: [release]}, {repo: tag latest}, errori, statistiche) interrogando l'API per ogni repo del piano."""
-    stats = {"drafts": 0, "unreadable_releases": 0, "dropped_assets": 0}
+def by_date(releases):
+    """Le release dalla più nuova alla più vecchia per `published_at`; senza data in fondo; a parità resta l'ordine di prima."""
+    return sorted(releases, key=lambda release: release["published_at"] or "", reverse=True)
+
+
+def collect(plan, api, workers=6, max_releases=DEFAULT_MAX_RELEASES, receipts=None):
+    """({repo: [release]}, {repo: tag latest}, errori, statistiche) interrogando l'API per ogni repo del piano.
+
+    `receipts` è {repo: [tag]}: ogni tag di un repo del piano va nella lista, preso dalla pagina se c'è, sennò da `releases/tags/<tag>`.
+    """
+    stats = {"drafts": 0, "unreadable_releases": 0, "dropped_assets": 0, "receipt_tags": 0, "receipt_added": 0, "receipt_404": [], "receipt_unusable": [], "receipt_other_repos": 0}
     problems = {}
+    receipts = receipts or {}
+    stats["receipt_other_repos"] = sum(1 for repo in receipts if repo not in plan)
 
     def one(repo):
         try:
-            return repo, api.releases(repo, plan[repo]), api.latest(repo)
+            listed, latest_answer = api.releases(repo, plan[repo]), api.latest(repo)
+            wanted = [tag for tag in receipts.get(repo, []) if valid_tag(tag)]
+            if isinstance(listed, list):
+                present = {item.get("tag_name") for item in listed if isinstance(item, dict)}
+                fetched = {}
+                for tag in wanted:
+                    if tag in present:
+                        continue
+                    try:
+                        fetched[tag] = api.by_tag(repo, tag)
+                    except NotFound:
+                        fetched[tag] = None
+                return repo, listed, latest_answer, fetched
+            return repo, listed, latest_answer, {}
         except NotFound:
-            return repo, "404: il repo non c'è o non è visibile", None
+            return repo, "404: il repo non c'è o non è visibile", None, {}
         except OSError as error:
-            return repo, str(error), None
+            return repo, str(error), None, {}
 
     releases, latest = {}, {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for repo, answer, latest_answer in pool.map(one, sorted(plan)):
+        for repo, answer, latest_answer, fetched in pool.map(one, sorted(plan)):
             if isinstance(answer, str):
                 problems[repo] = answer
             elif not isinstance(answer, list):
@@ -517,7 +585,25 @@ def collect(plan, api, workers=6, max_releases=DEFAULT_MAX_RELEASES):
                         tag = latest_release["tag_name"]
                         if all(release["tag_name"] != tag for release in kept):
                             kept.append(latest_release)  # fuori dalla pagina chiesta: la release `latest` sta comunque nella lista
-                releases[repo] = select_releases(kept, tag, max_releases)
+                chosen = select_releases(kept, tag, max_releases)
+                have = {release["tag_name"] for release in chosen}
+                stats["receipt_tags"] += len([t for t in receipts.get(repo, []) if valid_tag(t)])
+                extra = []
+                for wanted_tag in sorted(set(receipts.get(repo, []))):
+                    if wanted_tag in have:
+                        continue
+                    release = next((r for r in kept if r["tag_name"] == wanted_tag), None)
+                    if release is None and wanted_tag in fetched:
+                        release = trim_release(fetched[wanted_tag], repo, stats) if fetched[wanted_tag] else None
+                        if fetched[wanted_tag] is None:
+                            stats["receipt_404"].append(f"{repo}@{wanted_tag}")
+                        elif release is None:
+                            stats["receipt_unusable"].append(f"{repo}@{wanted_tag}")  # bozza o forma che il core non legge
+                    if release is not None:
+                        extra.append(release)
+                        have.add(wanted_tag)
+                        stats["receipt_added"] += 1
+                releases[repo] = by_date(chosen + extra) if extra else chosen
                 if tag:
                     latest[repo] = tag
     return releases, latest, problems, stats
@@ -710,12 +796,12 @@ def _check_collected(releases, problems, requested):
         )
 
 
-def _generate(out, api, previous, public_pem, first, now, plan, say, max_releases):
+def _generate(out, api, previous, public_pem, first, now, plan, say, max_releases, receipts=None):
     now = (now or datetime.now(timezone.utc)).replace(microsecond=0)
     plan = plan if plan is not None else repo_plan()
     # Il precedente prima delle richieste all'API: senza una sequenza verificata non serve chiedere niente.
     base = previous_sequence(previous, public_pem, first)
-    releases, latest, problems, stats = collect(plan, api, max_releases=max_releases)
+    releases, latest, problems, stats = collect(plan, api, max_releases=max_releases, receipts=receipts)
     for repo, why in sorted(problems.items()):
         say(f"ATTENZIONE {repo}: {why} (resta fuori dal file, il launcher lo chiede all'API)", file=sys.stderr)
     _check_collected(releases, problems, len(plan))
@@ -729,22 +815,46 @@ def _generate(out, api, previous, public_pem, first, now, plan, say, max_release
     report = numbers(releases, len(data))
     report["latest"] = len(latest)
     report.update(repo_senza_risposta=len(problems), bozze_scartate=stats["drafts"], asset_scartati=stats["dropped_assets"], sequenza=sequence)
+    report.update(
+        tag_ricevute=stats["receipt_tags"], tag_ricevute_aggiunti=stats["receipt_added"], tag_404=len(stats["receipt_404"]),
+        tag_inutilizzabili=len(stats["receipt_unusable"]), ricevute_fuori_piano=stats["receipt_other_repos"],
+    )
     say(
         "repo {repo}, con latest {latest}, release {release}, asset {asset}, asset senza digest {asset_senza_digest}, byte {byte} "
         "(sequenza {sequenza}; repo senza risposta {repo_senza_risposta}, bozze scartate {bozze_scartate}, asset scartati {asset_scartati})".format(**report)
     )
+    say(
+        "ricevute: tag nei repo del piano {tag_ricevute}, aggiunti oltre la finestra {tag_ricevute_aggiunti}, 404 {tag_404}, "
+        "non utilizzabili {tag_inutilizzabili}, repo delle ricevute fuori dal piano {ricevute_fuori_piano}".format(**report)
+    )
+    for item in stats["receipt_404"]:
+        say(f"RICEVUTA 404 {item}: il tag non esiste più, resta fuori dal file", file=sys.stderr)
+    for item in stats["receipt_unusable"]:
+        say(f"RICEVUTA non utilizzabile {item}: bozza o tag che il core non legge", file=sys.stderr)
     return report, base
 
 
-def build(out, api, previous=None, now=None, plan=None, say=print, max_releases=DEFAULT_MAX_RELEASES, first=False, public_pem=None, lock=None):
+def build(out, api, previous=None, now=None, plan=None, say=print, max_releases=DEFAULT_MAX_RELEASES, first=False, public_pem=None, lock=None, receipts=None):
     """Scrive il feed (non firmato) sotto il lock. Rifiuta, senza toccare `out`, se il precedente non torna o il risultato è vuoto."""
     public_pem = public_pem if public_pem is not None else public_key_bytes()
     with locked(lock):
-        report, _ = _generate(out, api, previous, public_pem, first, now, plan, say, max_releases)
+        report, _ = _generate(out, api, previous, public_pem, first, now, plan, say, max_releases, receipts)
     return report
 
 
-def publish(out_dir, api, key, publisher, previous=None, now=None, plan=None, say=print, max_releases=DEFAULT_MAX_RELEASES, first=False, public_pem=None, lock=None):
+def write_light_files(signed_path, sequence):
+    """Accanto al `.signed`: il suo gzip (byte esatti, senza data, così lo stesso file dà lo stesso gzip) e l'indice piccolo che il lettore
+    scarica ogni 6 ore. L'indice non è firmato: è un suggerimento, la fiducia resta la firma del `.signed`."""
+    signed_path = Path(signed_path)
+    data = signed_path.read_bytes()
+    gz_path, index_path = signed_path.with_name(signed_path.name + ".gz"), signed_path.with_name(f"{FEED_NAME}.indice.json")
+    gz_path.write_bytes(gzip.compress(data, compresslevel=9, mtime=0))
+    index = {"schema": INDEX_SCHEMA, "sequence": sequence, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
+    index_path.write_text(json.dumps(index, separators=(",", ":")) + "\n", encoding="utf-8")
+    return gz_path, index_path
+
+
+def publish(out_dir, api, key, publisher, previous=None, now=None, plan=None, say=print, max_releases=DEFAULT_MAX_RELEASES, first=False, public_pem=None, lock=None, receipts=None):
     """Genera, firma e pubblica sotto lo stesso lock; prima di caricare rilegge la sequenza online e deve essere ancora quella letta."""
     import catalogo_remoto
 
@@ -753,8 +863,9 @@ def publish(out_dir, api, key, publisher, previous=None, now=None, plan=None, sa
     with locked(lock):
         out_dir.mkdir(parents=True, exist_ok=True)
         source, signed_path = out_dir / f"{FEED_NAME}.json", out_dir / f"{FEED_NAME}.signed"
-        report, base = _generate(source, api, previous, public_pem, first, now, plan, say, max_releases)
+        report, base = _generate(source, api, previous, public_pem, first, now, plan, say, max_releases, receipts)
         signed_path.write_bytes(catalogo_remoto.sign(source.read_bytes(), key, public_pem))
+        write_light_files(signed_path, report["sequenza"])
         online = previous_sequence(previous, public_pem, first)
         if online != base:
             raise Refused(f"la sequenza online è passata da {base} a {online} mentre generavo: non pubblico, riparti da capo")
@@ -772,7 +883,9 @@ def child_env(hidden=()):
 def publish_with_script(signed_path, hidden=()):
     env = child_env(hidden)
     env.setdefault("GH_REPO", "pampa-stack/shiftanything")
-    done = subprocess.run([str(ROOT / "packaging" / "pubblica-release.sh"), "catalogo", str(signed_path)], env=env)
+    signed_path = Path(signed_path)
+    files = [signed_path, signed_path.with_name(signed_path.name + ".gz"), signed_path.with_name(f"{FEED_NAME}.indice.json")]
+    done = subprocess.run([str(ROOT / "packaging" / "pubblica-release.sh"), "catalogo", *map(str, files)], env=env)
     if done.returncode != 0:
         raise Refused(f"pubblica-release.sh ha risposto {done.returncode}")
 
@@ -781,6 +894,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("repos", help="stampa i repo e il per_page")
+    commands.add_parser("ricevute", help="stampa i tag delle ricevute del core (JSON)")
     build_cmd = commands.add_parser("build")
     build_cmd.add_argument("--out", required=True)
     publish_cmd = commands.add_parser("pubblica", help="build, firma, ricontrollo della sequenza e pubblicazione sotto un solo lock")
@@ -791,6 +905,7 @@ def main(argv=None):
         command.add_argument("--prima", action="store_true", help="la prima pubblicazione: senza un precedente la sequenza parte da 1 (altrimenti un 404 è un errore)")
         command.add_argument("--lock", help="il file del flock (predefinito feed.lock nella cartella dei dati del generatore, $XDG_DATA_HOME/shift-feed-rilasci/)")
         command.add_argument("--max-releases", type=int, default=DEFAULT_MAX_RELEASES, help="il tetto di release per repo, `latest` compresa (predefinito %(default)s)")
+        command.add_argument("--ricevute", help="il JSON {repo: [tag]} dei tag delle ricevute; predefinito: l'example `ricevute_tag` del core (cargo, senza rete)")
         command.add_argument("--token-env", help=f"legge il token da questa variabile d'ambiente (predefinito {DEFAULT_TOKEN_ENV}); senza, usa `gh api`")
     check_cmd = commands.add_parser("check")
     check_cmd.add_argument("--in", dest="source", required=True)
@@ -801,10 +916,12 @@ def main(argv=None):
         if args.command == "repos":
             for repo, per_page in repo_plan().items():
                 print(f"{repo} {per_page}")
+        elif args.command == "ricevute":
+            print(json.dumps(receipt_tags(), indent=2, sort_keys=True))
         elif args.command in ("build", "pubblica"):
             env_name = args.token_env or DEFAULT_TOKEN_ENV
             api = Api(token=os.environ.get(env_name) or None)
-            common = dict(previous=args.previous, max_releases=args.max_releases, first=args.prima, lock=args.lock)
+            common = dict(previous=args.previous, max_releases=args.max_releases, first=args.prima, lock=args.lock, receipts=receipt_tags(args.ricevute))
             if args.command == "build":
                 build(args.out, api, **common)
             else:

@@ -432,10 +432,13 @@
     // ones, minus those whose button shows a reason or a manual download (#477). It does not wait for a release read (#473).
     const installableIds = [...new Set([...offered, ...snapshot.inventory.apps.filter(app => app.installed).map(app => app.id)])]
       .filter(id => installsHere(snapshot, id, inventory.get(id), offered));
-    // `base`: what the App section lists (#642): the apps the list offers «Install» on this system and the installed ones, whatever today's
-    // release says (an offered app whose release cannot be installed now keeps a disabled «Install» with its reason, see `primaryAction`).
+    // `base`: what the App section lists (#642): the apps the list offers «Install» on this system and the installed ones. No package, no card:
+    // an offered app whose state turns off «Install» for a reason that does not pass by itself (no package, the checked file gone, the release not
+    // checked, no release, a source that cannot install) leaves the section on this system. It stays, with «Install» turned off and the reason,
+    // only for GitHub's request limit, which turns the button on again when it ends. An installed app stays, with its state («Le mie app»).
     const baseIds = [...new Set([...offered, ...snapshot.inventory.apps.filter(app => app.installed).map(app => app.id)])]
-      .filter(id => inventory.get(id)?.installed || !unsupportedHere(catalogById.get(id), snapshot.platform?.os?.toLowerCase()));
+      .filter(id => inventory.get(id)?.installed
+        || (!unsupportedHere(catalogById.get(id), snapshot.platform?.os?.toLowerCase()) && [undefined, 'github_limit'].includes(reasonCode(snapshot, id))));
     window.dispatchEvent(new CustomEvent('native-installable', {detail:{available:snapshot.lifecycle_enabled, ids:installableIds, base:baseIds, system:snapshot.platform?.os?.toLowerCase()}}));
     const detail = document.querySelector('.catalog-detail:not([hidden]) [data-app-content]');
     const primary = detail?.querySelector('[data-native-app]');
@@ -840,8 +843,18 @@
     catalogInfo.dataset.catalogInfo = '';
     catalogInfo.setAttribute('role', 'status');
     status.after(catalogInfo);
+    // «N apps for <system>» is the number of cards the App section shows on this system (#642), not the size of the list the catalog carries:
+    // a card that leaves the section at run time (no package, no card) lowers it together with the counter at the top.
+    let appCount;
+    let lastSnapshot;
+    window.addEventListener('native-installable', ({detail}) => {
+      appCount = detail.available && Array.isArray(detail.base) ? detail.base.filter(id => ids.has(id)).length : undefined;
+      if (lastSnapshot) paintCatalogInfo(lastSnapshot);
+    });
     function paintCatalogInfo(snapshot) {
-      setText(catalogInfo, window.shiftFormat?.catalogLine(snapshot.catalog, snapshot.platform?.os || '', undefined, undrawn.size) || '');
+      lastSnapshot = snapshot;
+      const info = snapshot.catalog && appCount !== undefined ? {...snapshot.catalog, platform_count: appCount} : snapshot.catalog;
+      setText(catalogInfo, window.shiftFormat?.catalogLine(info, snapshot.platform?.os || '', undefined, undrawn.size) || '');
       // Narrow windows cut this line with an ellipsis (see proof.css): the whole text stays in the tooltip.
       if (catalogInfo.title !== catalogInfo.textContent) catalogInfo.title = catalogInfo.textContent;
     }

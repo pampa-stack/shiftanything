@@ -7,7 +7,7 @@ restano nei rispettivi sistemi o vanno nel feed Repo; niente «Rilasci GitHub» 
 
 | Pezzo | Chi lo fa già | Qui |
 |---|---|---|
-| Quali app hanno «Installa» su un sistema | `Active::offered_ids` (`crates/core/src/shift_catalog.rs`) e il suo gemello Python `controllo_automatico.offered_sets` | riuso: `tools/installabili_sistema.py` lo chiama e scrive `frontend/installabili.json`; la parità con l'app la prova il test già esistente `test_i_conti_di_python_sono_quelli_dell_app` |
+| Quali app hanno «Installa» su un sistema | `Active::offered_ids` (`crates/core/src/shift_catalog.rs`), poi `has_package_for` sulla release di oggi (#662) | un solo comando Rust, `cargo run -p artcraft-launcher-native --example installabili -- --feed shift-releases-v1.json` (`crates/native/src/installabili.rs`): stesse funzioni del launcher, nessuna copia della regola. `tools/installabili_sistema.py` lo chiama e scrive `frontend/installabili.json`. La regola in Python (`controllo_automatico.offered_sets`) resta solo per i rapporti di quello script; `test_il_comando_rust_offre_a_ogni_sistema_le_stesse_app_della_regola_in_python` confronta gli insiemi |
 | Filtro «Si installano qui» | `catalog.js`, `native.js` (#473, #477) | riuso: resta il filtro in più (toglie anche chi oggi ha un motivo o un download manuale); sotto c'è ora il filtro fisso della sezione |
 | Feed Repo firmato | `tools/catalogo_repo.py`, `tools/catalogo_remoto.py`, `docs/catalogo-repo.md` (#582) | riuso: stesso formato; `tools/sposta_schede_repo.py` scrive le righe in `data/repo/spostate-da-app.jsonl` |
 | Pannello Explain, filtri, `index.html` | `tools/sezioni_tauri.py` | riuso: lo script lo richiama dopo lo spostamento |
@@ -38,15 +38,24 @@ python3 tools/catalogo_repo.py data/repo/repo-verificati.jsonl data/repo/spostat
 ## Riprodurre
 
 ```sh
-python3 tools/installabili_sistema.py --numeri     # app con «Installa» per sistema
-python3 tools/installabili_sistema.py --check      # installabili.json coincide con l'elenco di oggi (fallisce se gli esiti sono scaduti)
+python3 tools/installabili_sistema.py --feed shift-releases-v1.json            # riscrive installabili.json (elenco del launcher + release di oggi)
+python3 tools/installabili_sistema.py --feed FILE --report numeri.json         # e scrive per sistema le app tolte, con la release e perché
+python3 tools/installabili_sistema.py --numeri --feed FILE                     # app con «Installa» per sistema
+python3 tools/installabili_sistema.py --check --feed FILE                      # installabili.json coincide con il calcolo di oggi (fallisce se gli esiti sono scaduti)
+python3 tools/installabili_sistema.py --check                                  # senza feed: il file è contenuto nell'elenco del launcher di oggi
 python3 tools/sposta_schede_repo.py --check        # nessuna scheda da togliere, tutte nel feed
 python3 -m unittest tools.tests.test_solo_installa
 node --test tools/tests/test_solo_installa.mjs     # Chrome: 0 app senza Installa in App per Mac, Linux e Windows, IT ed EN
 ```
 
-`installabili.json` va rifatto quando cambiano i controlli automatici (ogni esito scade dopo 30 giorni): senza, la pagina web
-mostra l'elenco della data scritta nel file.
+`installabili.json` va rifatto quando cambiano i controlli automatici (ogni esito scade dopo 30 giorni) o il feed delle release:
+senza, la pagina web mostra l'elenco della data scritta nel file. `FILE` è il `shift-releases-v1.json` del generatore
+(`tools/feed_rilasci.py build`) o il `.signed` pubblicato.
+
+La release di oggi viene dal feed, e il verdetto è quello che il launcher darebbe con quel feed: il feed tiene poche release per
+repo (finestra del generatore), e la ricerca di una release più vecchia con un pacchetto (#105) si ferma a quella finestra, come nel
+launcher. Un'app che il feed non ha, o che ha una via propria (Flathub, indice dell'editore), resta com'è e si legge in `--report`
+alla voce `unjudged`.
 
 ## Numeri prima e dopo (13 dicembre 2026, `installabili_sistema.py --numeri`)
 
@@ -87,3 +96,40 @@ riattiva da solo quando il limite scade». Alla scadenza (`rate_limited_until` d
 dei guest non è provato da un log: è la lettura del codice e l'indizio del MAIN.
 
 Un'unica fonte per l'elenco (comando Rust al posto della copia Python): #662, per la 0.30.
+
+## Con il feed vero firmato (13 dicembre 2026, sequenza 1, sha256 `04313e49…`)
+
+`installabili.json` rifatto dal `shift-releases-v1.signed` pubblicato (con `latest` e la regola della terza release ordinaria).
+
+| | Mac arm64 | Linux x64 | Windows x64 |
+|---|---|---|---|
+| Elenco del launcher (prima della release di oggi) | 556 | 768 | 564 |
+| `installabili.json` prima (feed di prova) | 519 | 734 | 526 |
+| **`installabili.json` dopo (feed vero)** | **520** | **737** | **532** |
+| Tolte perché né la release di oggi né una più vecchia del feed ha un pacchetto | 36 | 31 | 32 |
+
+Il feed tiene fino alla terza release ordinaria di ogni repo: una app il cui unico pacchetto provato è più indietro viene tolta, mentre il
+launcher con GitHub vivo (30 release per pagina) lo troverebbe. Caso noto: `wordcraft` su Windows (v0.21.0 ha l'MSI x64 ma la ricevuta rivista
+è v0.19.1, la quarta ordinaria). Si risolve con una ricevuta della v0.21.0 o con una finestra di quattro ordinarie, non qui.
+
+Le schede senza «Installa» su nessun sistema passano al feed Repo (`tools/sposta_schede_repo.py`): 35 escono dal catalogo, 158 restano nel
+catalogo nascoste in App perché SH*FTER, Explain, `ee/sorgenti.json` o `verified-platforms.json` le citano (un'app provata resta provata anche
+se oggi il feed non le dà un pacchetto). Le righe di un repository che `repo-verificati.jsonl` ha già non si riscrivono (due righe diverse per
+lo stesso repository fanno rifiutare il feed). Schede nel catalogo: 1.333 → 1.298.
+
+## Con il feed sequenza 2 (14 dicembre 2026, `shift-releases-v1.json` sha256 `066077e7…`, ricevute e indice leggero)
+
+`installabili.json`: Mac arm64 **533**, Linux x64 **750**, Windows x64 **547** (sequenza 1: 520, 737, 532). Nessuna app tolta rispetto alla
+sequenza 1; tornate 13 su Mac, 13 su Linux, 15 su Windows, tra cui `wordcraft` su Windows (la ricevuta v0.19.1 ora è nel feed). Nessuna scheda
+in più da spostare nel feed Repo: restano 153 nascoste in App e nel feed, 1.298 schede nel catalogo.
+
+## Nessun pacchetto, nessuna scheda (regola cambiata dopo la prova dal vivo su Windows, 14 dicembre)
+
+La prova del candidato 5dd49771 su Windows ha mostrato 558 schede in App contro le 547 di `installabili.json`: nel launcher l'elenco di App era
+«offerte + installate» e non guardava il motivo di blocco, quindi 11 schede stavano in App con «Installa» spento (nessun pacchetto: localsend,
+godot-engine, appflowy; file approvato sparito: openshot-video-editor, natron, sioyek; release non ancora controllata: doop, voice-studio,
+deeptutor, openhands-canvas, karing; con magpie, che è nel file, sono 12 spente). Ora `native.js` toglie da App, su quel sistema, la scheda offerta il
+cui stato è spento per un motivo che non passa da solo (`install_blocked` o `install_reasons` con qualunque codice). Resta, con «Installa» spento e il
+motivo, solo con `github_limit`, che si riattiva da solo. Un'app già installata resta con il suo stato («Apri»/«Aggiorna»). La pagina web usa
+`installabili.json` e non cambia. Prove: `test_solo_installa.mjs` (scheda senza pacchetto fuori, `github_limit` dentro e poi riattivata, fuori elenco
+mai), `test_filtro_installa.mjs`, `test_motivo_installa.mjs` (riscritti: la regola è cambiata, non sono indeboliti).

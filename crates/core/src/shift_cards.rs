@@ -50,7 +50,7 @@ const MAX_CREDIT: usize = 100;
 const MAX_COUNT: u64 = 10_000_000_000;
 const MAX_SIZE: u64 = 1 << 40;
 const PLATFORMS: &[&str] = &["macos", "windows", "linux", "freebsd"];
-const NEW_DELIVERIES: &[&str] = &["desktop", "self-hosted"];
+const NEW_DELIVERIES: &[&str] = &["desktop", "self-hosted", "repo"];
 const PROTOTYPE_NAMES: &[&str] = &["__proto__", "constructor", "prototype", "tostring", "valueof", "hasownproperty"];
 
 /// Why a card of the file was not used: a short code, and the field it is about.
@@ -521,7 +521,9 @@ fn fresh_links(object: &Map<String, Value>, repo: &Link) -> Verdict<()> {
     if !website.is_some_and(|found| !found.host.split('.').any(|label| label.starts_with("xn--"))) {
         return Err(why("bad_link", "website"));
     }
-    link_in(object, "logo", repo, REPO | RAW)?;
+    if object.get("logo").and_then(Value::as_str) != Some("") {
+        link_in(object, "logo", repo, REPO | RAW)?;
+    }
     link_in(object, "license_url", repo, REPO | FLATHUB)?;
     if let Some(found) = object.get("media_source").filter(|found| !found.is_null()) {
         let ok = found.as_str().is_some_and(|url| allowed(url, repo, Allow(REPO | RAW)));

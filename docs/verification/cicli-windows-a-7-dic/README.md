@@ -8,6 +8,18 @@ Le sonde [1.2.1](https://github.com/BespokeSynth/BespokeSynth/releases/tag/v1.2.
 
 Il [tentativo di ciclo](bespoke-synth/tentativo.log) ha verificato l'hash e installato 1.2.1, ma dopo l'avvio non erano presenti finestra o processo. Un avvio diretto ha scritto `Could not load SiAppDll dll files` e `SiOpen error` prima di terminare. La causa non è determinata ([#295](https://github.com/pampa-stack/shiftanything/issues/295)); non è stato letto il sorgente GPL. L'app è stata rimossa dal motore, senza eseguibile o voce MSI residui, e il marker sintetico è stato preservato. Nessun aggiornamento o ciclo completo viene conteggiato.
 
+### Diagnosi di avvio Windows ([#295](https://github.com/pampa-stack/shiftanything/issues/295))
+
+| Prova già registrata | Esito |
+|---|---|
+| 29 novembre, 1.2.1 avviata direttamente | Il processo è terminato con `0xC0000005` e Windows ha registrato l'evento Application Error 1000 con modulo sconosciuto. [Log](../cicli-windows-103/bespoke-synth/diagnosi.log) |
+| 7 dicembre, 1.2.1 aperta dal launcher | La richiesta è stata accettata in 0,2 s. Dopo 25 s non rimanevano finestra o processo. [Log](bespoke-synth/tentativo.log), [#295](https://github.com/pampa-stack/shiftanything/issues/295) |
+| 7 dicembre, 1.2.1 avviata direttamente | Il processo è terminato dopo i messaggi relativi a `SiAppDll` e `SiOpen`. Il codice di uscita manca nel log di quella prova. [Log](bespoke-synth/tentativo.log) |
+
+La chiusura si riproduce senza passare dal launcher. I messaggi di avvio del 7 dicembre e l'eccezione del 29 novembre provengono da prove diverse. Il modulo coinvolto e la causa restano da accertare. La sonda MSI della 1.3.0 del 7 dicembre ha verificato installazione e rimozione. Il referto del 29 novembre contiene già un log di crash della 1.3.0, quindi il cambio di versione resta da collaudare.
+
+Per il prossimo collaudo, provare gli MSI ufficiali 1.2.1 e 1.3.0 in Windows 11 x64, partendo per ciascuna versione dallo stesso snapshot pulito e dallo stesso profilo di prova senza preferenze pregresse. Ripetere il confronto su una macchina Windows fisica con un dispositivo di uscita audio funzionante. Per ciascun avvio diretto annotare versione, dispositivo audio, comparsa della finestra, processo a 25 s e codice di uscita in caso di chiusura. Se l'avvio diretto riesce, ripetere da uno stato equivalente tramite il launcher quando è disponibile la relativa ricetta di prova. Registrare la verifica completa dopo aver osservato una finestra utilizzabile e completato il ciclo.
+
 ## GitHub Desktop: sonda preliminare
 
 La [sonda](github-desktop/sonda.log) della [release 3.7.2](https://github.com/desktop/desktop/releases/tag/release-3.7.2) ha installato e rimosso l'MSI x64. Il pacchetto registra **GitHub Desktop Deployment Tool** e installa `GitHubDesktopDeploymentTool.exe`, non l'eseguibile dell'app desktop: non costituisce un ciclo dell'app e non viene aggiunto al conteggio. Dopo la rimozione non rimangono voci MSI.

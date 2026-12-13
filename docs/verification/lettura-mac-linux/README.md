@@ -33,3 +33,15 @@ Il [confronto Air](confronto-air.json) elenca i campi discordanti o assenti per 
 Per **73 su 74** coincidono i campi strutturali disponibili sull'Air. Per NetBird, Linux elenca anche il contenitore ZIP `__MACOSX` e due file AppleDouble. Per **11 su 74** coincidono tutti i campi di esito confrontati, con messaggi di errore di `lipo` normalizzati. Gli altri referti Air includono risultati assenti su Linux, fra cui esito Gatekeeper, firma, permessi, framework Qt e import delle preferenze. La verifica della parità completa su 50 pacchetti resta aperta.
 
 Il [confronto con il referto dello standard](confronto-standard.json) identifica 24 asset per nome e SHA-256 nel campione già verificato. Sei ricevute coincidono nei campi di esito. Le differenze riga per riga si rigenerano con `lettura_statica_mac_confronta.py --standard --esiti` e lo stesso file di esiti Linux usato sopra.
+
+## Coda della #581
+
+Tutti i **397** SHA-256 sono stati riconfermati su AX42, per **40.999.412.289 byte** complessivi.
+
+| Provenienza | Asset verificati | Struttura conforme |
+| --- | ---: | ---: |
+| Schede esistenti | 52 | 51 |
+| Candidati fuori catalogo | 345 | 290 |
+| Totale | **397** | **341** |
+
+Nessuna nuova offerta «Installa» è stata attivata. Il [riepilogo della coda](coda-581.json) riporta i motivi degli altri 56 esiti. Sono stati riletti con il lettore finale i 28 DMG rifiutati da 7-Zip, ancora non estraibili. Il diagnostico di 7-Zip 23.01 indicava 20 compressioni non supportate, cinque problemi con collegamenti e tre altri errori. Un ulteriore DMG aveva un plist UDIF indisponibile. I pacchetti e le estrazioni temporanee sono stati rimossi al termine di ogni lettura.

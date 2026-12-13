@@ -291,7 +291,8 @@ pub fn supported(id: &str, platform: Platform) -> bool {
     platform.os == Os::Linux
         && platform.arch == Arch::X64
         && (IDS.contains(&id)
-            || (CATALOG.catalogo.contains_key(id) && crate::curated::apps().iter().find(|app| app.id == id).and_then(catalog_flatpak_id).is_some()))
+            || (CATALOG.catalogo.contains_key(id)
+                && crate::curated::bundled().iter().find(|app| app.id == id).and_then(catalog_flatpak_id).is_some()))
 }
 
 pub fn approved_catalog_identity(app: &App) -> bool {

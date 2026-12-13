@@ -12,6 +12,14 @@ Il metodo A storico salvava e rimuoveva nuove voci esterne: non è la modalità 
 
 ## LabPlot esclusa:residuo UserFeedback fuori profilo
 
+**Riprova mirata #427, 13 dicembre 2026.** Sul MacBook Pro M3 Pro con macOS 26.4 (25E246) abbiamo usato il DMG arm64 di LabPlot 2.12.0 registrato in [labplot.tsv](labplot.tsv). SHA-256 corrispondente, firma valida, Gatekeeper accetta il Developer ID KDE e il controllo statico dei permessi passa.
+
+La prova avvia direttamente l’eseguibile dalla copia nel profilo temporaneo. Il sandbox vieta a LabPlot di scrivere nel dominio UserFeedback tramite il servizio preferenze e di scrivere file nella cartella Preferences del login. Se il plist personale esiste già, la prova si ferma prima di aprire l’app.
+
+Nel primo tentativo la finestra di verifica di macOS è sparita prima che l’osservatore potesse identificarla. La guardia ha fermato la prova. Nella ripetizione finale da profilo nuovo, entrambe le aperture hanno mostrato la finestra AX «Project» con 414 nodi. Dopo ogni chiusura, zero processi della copia privata e zero nomi LabPlot in Preferences e ByHost per 10 secondi. Portachiavi personale invariato. Dopo lo smontaggio del DMG e la rimozione dei profili, il controllo dei nomi è rimasto a zero per altri 10 secondi.
+
+La verifica riguarda l’apertura isolata della versione 2.12.0. Installazione, aggiornamento e avvio tramite Launch Services restano fuori da questa riprova. Per i due casi sintetici su macOS, dalla cartella di questo referto eseguire `python3 -B test_labplot_preferences.py -v`.
+
 [STOP reale AX e percorso](labplot-recursive-userfeedback-stop.txt),[#427](https://github.com/pampa-stack/shiftanything/issues/427):install2.12.0PASS41,500s,AXProject414nodi/0prompt/chiusa,poi STOP duranteupdate su `~/Library/Preferences/org.kde.UserFeedback.org.kde.labplot.plist`. Python condiviso correttamente scartato dal collector. Nessuna apertura corrente né ciclo completo. Il MAIN (`msg_3dfe4d9a64da`) ritira il primo PASS perché il vecchio script aveva tolto proprio quel file:la rimozione non era pulita. LabPlot tolta dalla qualifica e dall’offerta Mac; quella Linux resta. Il test esistente ha rilevato che il solo JSON non bastava: [ROSSO reale #429](labplot-offer-red.txt), poi filtro delle piattaforme parziali limitato a Linux, senza toccare o indebolire i test. Fonte KDE implementata ma non offerta su Mac.
 
 Su autorizzazione esatta MAIN3dfe,il residuo85B è copiato nel backup privato della prova e confrontato byte;`plutil -p` conferma soltanto `UserFeedback.ApplicationStartCount = 1`,nessun dato personale. Poi rimosso il solo percorso pianificato e verificato assente dopo10s,preferenzeKeychain invariate,nessunprocesso/profiloprivato e gateCGAXfinalePASS. Backup e dueDMG conservati fuoriGit. Nessuna ulteriore app aperta.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Own Air proof: old install/open, normal update, new open, native remove."""
 import datetime
+from contextlib import contextmanager
 import hashlib
 import importlib.util
 import json
@@ -27,6 +28,45 @@ def reject_known_startup_failure(app_id, state):
     if (app_id == 'jellyfin' and 'not running from' in text
             and 'applications' in text and 'exiting' in text):
         raise RuntimeError('STOP Jellyfin cannot run from private Applications; startup failed')
+
+
+@contextmanager
+def isolated_labplot(home, bundle, env):
+    """Contain UserFeedback in the proof process, including writes via cfprefsd."""
+    import pwd
+    login_home = Path(pwd.getpwuid(os.getuid()).pw_dir).resolve()
+    executable = bundle / 'Contents/MacOS/labplot'
+    if (home.resolve() == login_home or env.get('HOME') != str(home)
+            or env.get('CFFIXED_USER_HOME') != str(home)
+            or not (home / '.shift280-profile').is_file()
+            or executable.resolve() != home.resolve() / 'Applications/LabPlot.app/Contents/MacOS/labplot'):
+        raise RuntimeError('STOP LabPlot requires a private profile and installed copy')
+    preferences = login_home / 'Library/Preferences'
+    domain = 'org.kde.UserFeedback.org.kde.labplot'
+    feedback = preferences / (domain + '.plist')
+    if os.path.lexists(feedback):
+        raise RuntimeError('STOP LabPlot feedback preference already exists')
+    # Launch Services would start a new process outside the proof's sandbox.
+    policy = '''(version 1)
+        (allow default)
+        (deny user-preference-write (preference-domain (param "DOMAIN")))
+        (deny file-write* (subpath (param "PREFERENCES")))'''
+    process = subprocess.Popen(
+        ['/usr/bin/sandbox-exec', '-D', 'DOMAIN=' + domain,
+         '-D', 'PREFERENCES=' + str(preferences.resolve()), '-p', policy, str(executable)],
+        env=env, cwd=home, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        yield process
+    finally:
+        if process.poll() is None:
+            process.terminate()
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+        if os.path.lexists(feedback):
+            raise RuntimeError('STOP LabPlot feedback preference appeared outside the profile')
 
 
 def native_phase(root, app_id, name, env):
@@ -150,7 +190,15 @@ def main():
     def open_check(phase_name, bundle, identity):
         common.system_windows(root)
         opened = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-        phase(phase_name)
+        if app_id == 'labplot':
+            print('LABPLOT PROOF: direct launch with personal preferences protected', flush=True)
+            with isolated_labplot(home, bundle, env):
+                observe_and_close(phase_name, bundle, identity, opened)
+        else:
+            phase(phase_name)
+            observe_and_close(phase_name, bundle, identity, opened)
+
+    def observe_and_close(phase_name, bundle, identity, opened):
         pattern = '^' + re.escape(str(home / 'Applications')) + '/'
         main_pattern = '^' + re.escape(str(bundle / 'Contents/MacOS')) + '/'
         ids = []
@@ -192,7 +240,8 @@ def main():
     open_check('open', bundle, identity)
     phase('remove')
     assert (home / 'synthetic-user-data.txt').read_bytes() == b'synthetic user data\n'
-    print('PASS NATIVE LIFECYCLE', app_id, 'await outside cleanup and personal Keychain final checks', flush=True)
+    result = 'PASS WITH SANDBOXED TEST LAUNCH' if app_id == 'labplot' else 'PASS NATIVE LIFECYCLE'
+    print(result, app_id, 'await outside cleanup and personal Keychain final checks', flush=True)
 
 
 if __name__ == '__main__':

@@ -192,15 +192,13 @@ class PageTests(unittest.TestCase):
             self.assertEqual(len(dom.find("div", data_app="prova-scheda-nuova")), 2)
 
     def test_without_cards_the_page_is_what_it_was(self):
-        cards = json.loads((ROOT / "crates/core/curated.json").read_text(encoding="utf-8"))
-        expected = [card["id"] for card in cards]
+        catalog = json.loads((ROOT / "crates/core/curated.json").read_text(encoding="utf-8"))
+        ids = [card["id"] for card in catalog]
         for language, dom in self.baseline.items():
-            apps = [cell["attrs"]["data-app"] for cell in dom.find("div", class_="cell")
-                    if cell["attrs"].get("data-section") != "ai"]
-            details = [entry["attrs"].get("id", "") for entry in dom.find("template")
-                       if not entry["attrs"].get("id", "").startswith("app-detail-ai-")]
-            self.assertCountEqual(apps, expected, language)
-            self.assertCountEqual(details, [f"app-detail-{app_id}" for app_id in expected], language)
+            apps = [cell["attrs"]["data-app"] for cell in dom.find("div", class_="cell") if cell["attrs"].get("data-section") != "ai"]
+            templates = [tpl["attrs"]["id"] for tpl in dom.find("template") if not tpl["attrs"].get("id", "").startswith("app-detail-ai-")]
+            self.assertCountEqual(apps, ids, language)
+            self.assertCountEqual(templates, [f"app-detail-{app_id}" for app_id in ids], language)
 
 
 class SourceTests(unittest.TestCase):

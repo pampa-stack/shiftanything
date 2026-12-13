@@ -7,13 +7,6 @@
     "bytes": 85370903
   },
   {
-    "id": "crisp",
-    "url": "https://github.com/didriksg/Crisp/releases/download/v1.8.1/Crisp.dmg",
-    "asset": "Crisp.dmg",
-    "sha256": "36776fb864f224c095c1e3b0fa28126bc81585ca204f2f08cc3913379c6a52e9",
-    "bytes": 6122047
-  },
-  {
     "id": "esp32sim",
     "url": "https://github.com/mikroverk/esp32sim/releases/download/v0.4.0/esp32sim-0.4.0-macos-arm64.tar.gz",
     "asset": "esp32sim-0.4.0-macos-arm64.tar.gz",
@@ -33,13 +26,6 @@
     "asset": "HatchZip-aarch64.dmg",
     "sha256": "c0c77a963a63805cae6b3d1934214d47e0f4d014e5ef3a70db18424ade9ed2c3",
     "bytes": 13109547
-  },
-  {
-    "id": "highball",
-    "url": "https://github.com/gauthierpiarrette/highball/releases/download/v0.10.31/Highball.dmg",
-    "asset": "Highball.dmg",
-    "sha256": "2d3e1689d54f73743039df7afdfc7110983db9e23556e05709f409db84303247",
-    "bytes": 11602344
   },
   {
     "id": "kcc",

@@ -2,8 +2,8 @@
 
 Show HN e prima pagina corrente via Algolia, prime pagine storiche dall’archivio ufficiale. [Algolia](https://hn.algolia.com/api) · [Archivio Hacker News](https://news.ycombinator.com/front)
 
-**8.017 repository trovati, 135 schede entrate, 106 solo repo.**
-Installa disponibile su macOS per 0 app, su Linux per 15 e su Windows per 15. Restano **24 letture statiche** di pacchetti per Mac Apple silicon. [Elenco per il MAIN](2026-12-13-hacker-news-mac-list.json)
+**8.017 repository trovati, 131 schede entrate, 105 solo repo.**
+Installa disponibile su macOS per 0 app, su Linux per 15 e su Windows per 15. Restano **22 letture statiche** di pacchetti per Mac Apple silicon. [Elenco per il MAIN](2026-12-13-hacker-news-mac-list.json)
 
 ## Esiti del censimento
 
@@ -13,7 +13,7 @@ Installa disponibile su macOS per 0 app, su Linux per 15 e su Windows per 15. Re
 - Nessuna release — 66
 - Licenza open source non riconosciuta — 62
 - Repository archiviato — 47
-- Già nel catalogo — 36
+- Già nel catalogo — 40
 - Già scartati — 8
 - Release non stabile — 6
 - Alias dello stesso repository — 3
@@ -90,7 +90,6 @@ Installa disponibile su macOS per 0 app, su Linux per 15 e su Windows per 15. Re
 | [Anki-Android](https://github.com/ankidroid/Anki-Android) | 12.451 | [GPL-3.0](https://github.com/ankidroid/Anki-Android/blob/a3ca3f642fbff72dd3cc8689dee86a7819e206b4/COPYING) | — | — | [Hacker News](https://news.ycombinator.com/front?day=2026-09-01) |
 | [web-llm](https://github.com/mlc-ai/web-llm) | 19.461 | [Apache-2.0](https://github.com/mlc-ai/web-llm/blob/1cb0d599d09b13b9af53cb2c5b30b26f83405773/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/front?day=2026-09-02) |
 | [dreeve](https://github.com/dreeveapp/dreeve) | 2.244 | [AGPL-3.0](https://github.com/dreeveapp/dreeve/blob/5ccb600417c41562e2bf0eb1625d7cf7cfdabd0a/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49101030) |
-| [OpenBot](https://github.com/CopilotKit/OpenBot) | 15.515 | [MIT](https://github.com/CopilotKit/OpenBot/blob/4897b79cf412c44569daf4e22c94a212dec056c2/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49365575) |
 | [Wiretap](https://github.com/aixisstudio/Wiretap) | 1.145 | [AGPL-3.0](https://github.com/aixisstudio/Wiretap/blob/9111736efb940e4a62ee1e2ac409094d19137116/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=50165146) |
 | [Agensh](https://github.com/microsoft/Agensh) | 1.018 | [MIT](https://github.com/microsoft/Agensh/blob/f7b6569cc889101a51574f88737577a36b24d059/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=50223759) |
 | [open-edit](https://github.com/veedstudio/open-edit) | 1.883 | [Apache-2.0](https://github.com/veedstudio/open-edit/blob/9dc3ca0f6584121f1a089c0488d925c1358cb8a7/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49169818) |
@@ -103,7 +102,6 @@ Installa disponibile su macOS per 0 app, su Linux per 15 e su Windows per 15. Re
 | [manimgx](https://github.com/academa-labs/manimgx) | 3.077 | [MIT](https://github.com/academa-labs/manimgx/blob/1fb4dd7327bf5ed7d0c40d022c05cb816455ae1d/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=50037852) |
 | [explainroo](https://github.com/vincentsch/explainroo) | 1.647 | [MIT](https://github.com/vincentsch/explainroo/blob/5dbd3af80c278d3646afd0da0a4e524032cf52d8/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49908484) |
 | [rawmakase](https://github.com/pch/rawmakase) | 1.804 | [MIT](https://github.com/pch/rawmakase/blob/b75605e7f0dce0af1993a5ae15648255a90dfcf0/LICENSE) | linux/x64, windows/x64 | rawmakase-v0.13.0-macos-arm64.dmg | [Hacker News](https://news.ycombinator.com/item?id=49906493) |
-| [rowel](https://github.com/fwdai/rowel) | 1.095 | [GPL-3.0](https://github.com/fwdai/rowel/blob/ea712c26e8f740cc844861d0466f38b9a8a59fd7/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=50735725) |
 | [macro](https://github.com/macro-inc/macro) | 6.980 | [AGPL-3.0](https://github.com/macro-inc/macro/blob/8d27174a725df4d697d1ea607f7533f270637d39/LICENSE.txt) | linux/x64 | — | [Hacker News](https://news.ycombinator.com/item?id=48546561) |
 | [datalevin](https://github.com/datalevin/datalevin) | 1.504 | [EPL-2.0](https://github.com/datalevin/datalevin/blob/2cb50b45b1b60268a8820957c94bff70314cefd5/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=48997465) |
 | [MacPacker](https://github.com/MacPacker/MacPacker) | 1.724 | [GPL-3.0](https://github.com/MacPacker/MacPacker/blob/1c50edd1702f23c8750f888a11dbe4f6b0f2fea4/LICENSE) | — | MacPacker_v1.4.0.dmg | [Hacker News](https://news.ycombinator.com/item?id=49265124) |
@@ -120,13 +118,11 @@ Installa disponibile su macOS per 0 app, su Linux per 15 e su Windows per 15. Re
 | [skill-up](https://github.com/alibaba/skill-up) | 1.562 | [Apache-2.0](https://github.com/alibaba/skill-up/blob/2c2b103cd979f0f364e105a953182a554a0d72b9/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49110209) |
 | [engram](https://github.com/nagisanzenin/engram) | 1.500 | [MIT](https://github.com/nagisanzenin/engram/blob/0590eb8f008680acbfb5aaa4dbc73bf63ca643dd/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49107403) |
 | [sofka](https://github.com/nklmilojevic/sofka) | 1.981 | [Apache-2.0](https://github.com/nklmilojevic/sofka/blob/f9b639edd4dfcf4b00412d9ef9da7c0118977093/LICENSE-APACHE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49359674) |
-| [highball](https://github.com/gauthierpiarrette/highball) | 2.466 | [GPL-3.0](https://github.com/gauthierpiarrette/highball/blob/ed0b0a0d21efb53666861749161e22e09cd916dc/LICENSE) | — | Highball.dmg | [Hacker News](https://news.ycombinator.com/item?id=49450662) |
 | [Concat](https://github.com/jub0t/Concat) | 26.871 | [AGPL-3.0](https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/LICENSE) | linux/x64 | Concat-0.2.14-macos-arm64.dmg | [Hacker News](https://news.ycombinator.com/item?id=49749773) |
 | [omnivore](https://github.com/omnivore-app/omnivore) | 16.459 | [AGPL-3.0](https://github.com/omnivore-app/omnivore/blob/bc8edc97a36008f1c77a3f278fcb75a6ae4a9373/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=50178853) |
 | [OpenTag](https://github.com/CopilotKit/OpenTag) | 1.315 | [MIT](https://github.com/CopilotKit/OpenTag/blob/07f25a72c5f40bcad95d5f6077a119d667ee7586/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=48697420) |
 | [helicalinsight](https://github.com/helicalinsight/helicalinsight) | 1.115 | [AGPL-3.0](https://github.com/helicalinsight/helicalinsight/blob/7a6ce6b30b4a0594bb4c2375d745aeeb4fbc3f6b/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49006632) |
 | [opentakeoff](https://github.com/Kentucky-ai/opentakeoff) | 1.133 | [AGPL-3.0](https://github.com/Kentucky-ai/opentakeoff/blob/77d4d0686adcae1ebb2884a982562e8b4c5e95e5/LICENSE) | linux/x64, windows/x64 | OpenTakeoff_1.0.53_aarch64.dmg | [Hacker News](https://news.ycombinator.com/item?id=49113911) |
-| [Crisp](https://github.com/didriksg/Crisp) | 2.667 | [MIT](https://github.com/didriksg/Crisp/blob/6ee198eaa02862f2485c97d94160ff9c87ae0991/LICENSE) | — | Crisp.dmg | [Hacker News](https://news.ycombinator.com/item?id=49037644) |
 | [agentconnect](https://github.com/agentconnect-md/agentconnect) | 1.583 | [Apache-2.0](https://github.com/agentconnect-md/agentconnect/blob/623c9bcae4218739e718292db3b4dca82987a9a7/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49449307) |
 | [libredb-studio](https://github.com/libredb/libredb-studio) | 1.407 | [MIT](https://github.com/libredb/libredb-studio/blob/9d971943d9437c7c4feb4652dfbaf72b04c0c936/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49549111) |
 | [ToolJet](https://github.com/ToolJet/ToolJet) | 41.384 | [AGPL-3.0](https://github.com/ToolJet/ToolJet/blob/62ca4eb4df2335f8cfd2db4bb8237c30edc8941e/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49535001) |

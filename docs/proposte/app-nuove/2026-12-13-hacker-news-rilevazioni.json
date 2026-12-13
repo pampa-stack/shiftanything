@@ -4,7 +4,7 @@
   "esiti": {
     "alias dello stesso repository": 3,
     "data della release assente o fuori dal periodo": 3,
-    "già nel catalogo": 36,
+    "già nel catalogo": 40,
     "già scartati": 8,
     "licenza open source non riconosciuta": 62,
     "nessuna release": 66,
@@ -559,7 +559,6 @@
     "anki-android": {},
     "web-llm": {},
     "dreeve": {},
-    "openbot": {},
     "wiretap": {},
     "agensh": {},
     "open-edit": {},
@@ -699,59 +698,6 @@
         "rawmakase-v0.13.0-macos-arm64.dmg": "8361f4a4171a9d3c25a1650ec2aa28f959df13b7680d0c3f95f32bfb83ba9372",
         "rawmakase-v0.13.0-x86_64-pc-windows-msvc-setup.exe": "d704c2af63acaaa23c663b84cb10d125134a39a8ade7a982083e126a4f2f437b"
       }
-    },
-    "rowel": {
-      "release": {
-        "tagName": "v1.2.3",
-        "name": "v1.2.3",
-        "isDraft": false,
-        "isPrerelease": false,
-        "publishedAt": "2026-12-06T22:54:21Z",
-        "url": "https://github.com/fwdai/rowel/releases/tag/v1.2.3",
-        "releaseAssets": {
-          "nodes": [
-            {
-              "name": "Rowel_universal.dmg",
-              "size": 49727612,
-              "digest": "sha256:73aa7c7d0146d20a67e5f8dee0fb671e491b4bb9bc862424e432fe26efb316ce",
-              "downloadUrl": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_universal.dmg"
-            },
-            {
-              "name": "Rowel_amd64.AppImage",
-              "size": 108022264,
-              "digest": "sha256:ddcb8b8f595a9d179208e8c9afbb7cd560adbae0946003c309b02cccaeab9f4a",
-              "downloadUrl": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_amd64.AppImage"
-            },
-            {
-              "name": "Rowel_x64-setup.exe",
-              "size": 16004365,
-              "digest": "sha256:25cc0ddb7e38f5562ee189dbac89707723afb00beb98459f6a06430a78141604",
-              "downloadUrl": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_x64-setup.exe"
-            },
-            {
-              "name": "SHA256SUMS",
-              "size": 612,
-              "digest": "sha256:44beb5d56446a4b76edfc871e25a1e17f2a918b42383ab446065657bf5fda5bb",
-              "downloadUrl": "https://github.com/fwdai/rowel/releases/download/v1.2.3/SHA256SUMS"
-            }
-          ],
-          "pageInfo": {
-            "hasNextPage": false
-          }
-        }
-      },
-      "letture": {
-        "macos/arm64": {
-          "asset": "Rowel_universal.dmg"
-        },
-        "linux/x64": {
-          "asset": "Rowel_amd64.AppImage"
-        },
-        "windows/x64": {
-          "asset": "Rowel_x64-setup.exe"
-        }
-      },
-      "hash_manifesto": {}
     },
     "macro": {
       "release": {
@@ -951,34 +897,6 @@
     "skill-up": {},
     "engram": {},
     "sofka": {},
-    "highball": {
-      "release": {
-        "tagName": "v0.10.31",
-        "name": "v0.10.31",
-        "isDraft": false,
-        "isPrerelease": false,
-        "publishedAt": "2026-12-11T15:06:20Z",
-        "url": "https://github.com/gauthierpiarrette/highball/releases/tag/v0.10.31",
-        "releaseAssets": {
-          "nodes": [
-            {
-              "name": "Highball.dmg",
-              "size": 11602344,
-              "digest": "sha256:2d3e1689d54f73743039df7afdfc7110983db9e23556e05709f409db84303247",
-              "downloadUrl": "https://github.com/gauthierpiarrette/highball/releases/download/v0.10.31/Highball.dmg"
-            }
-          ],
-          "pageInfo": {
-            "hasNextPage": false
-          }
-        }
-      },
-      "letture": {
-        "macos/arm64": {
-          "asset": "Highball.dmg"
-        }
-      }
-    },
     "concat": {
       "release": {
         "tagName": "v0.2.14",
@@ -1082,34 +1000,6 @@
         },
         "windows/x64": {
           "asset": "OpenTakeoff_1.0.53_x64-setup.exe"
-        }
-      }
-    },
-    "crisp": {
-      "release": {
-        "tagName": "v1.8.1",
-        "name": "v1.8.1",
-        "isDraft": false,
-        "isPrerelease": false,
-        "publishedAt": "2026-12-02T00:45:08Z",
-        "url": "https://github.com/didriksg/Crisp/releases/tag/v1.8.1",
-        "releaseAssets": {
-          "nodes": [
-            {
-              "name": "Crisp.dmg",
-              "size": 6122047,
-              "digest": "sha256:36776fb864f224c095c1e3b0fa28126bc81585ca204f2f08cc3913379c6a52e9",
-              "downloadUrl": "https://github.com/didriksg/Crisp/releases/download/v1.8.1/Crisp.dmg"
-            }
-          ],
-          "pageInfo": {
-            "hasNextPage": false
-          }
-        }
-      },
-      "letture": {
-        "macos/arm64": {
-          "asset": "Crisp.dmg"
         }
       }
     },

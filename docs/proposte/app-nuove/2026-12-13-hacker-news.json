@@ -2,18 +2,18 @@
  "giorno": "2026-12-13",
  "rapporto": {
   "trovate": 8017,
-  "entrate": 135,
+  "entrate": 131,
   "installa": {
    "macos": 0,
    "linux": 15,
    "windows": 15
   },
-  "solo_repo": 106,
-  "letture_mac": 24,
+  "solo_repo": 105,
+  "letture_mac": 22,
   "esiti": {
    "alias dello stesso repository": 3,
    "data della release assente o fuori dal periodo": 3,
-   "già nel catalogo": 36,
+   "già nel catalogo": 40,
    "già scartati": 8,
    "licenza open source non riconosciuta": 62,
    "nessuna release": 66,
@@ -1830,25 +1830,6 @@
    }
   },
   {
-   "id": "openbot",
-   "name": "OpenBot",
-   "repo": "https://github.com/CopilotKit/OpenBot",
-   "stars": 15515,
-   "license": "MIT",
-   "license_url": "https://github.com/CopilotKit/OpenBot/blob/4897b79cf412c44569daf4e22c94a212dec056c2/LICENSE",
-   "release": {
-    "version": "v1.2.19",
-    "date": "2026-12-12",
-    "source": "https://github.com/CopilotKit/OpenBot/releases/tag/v1.2.19",
-    "packages": []
-   },
-   "delivery": "repo",
-   "fonte": "https://news.ycombinator.com/item?id=49365575",
-   "proposta": {
-    "sistemi": {}
-   }
-  },
-  {
    "id": "wiretap",
    "name": "Wiretap",
    "repo": "https://github.com/aixisstudio/Wiretap",
@@ -2199,78 +2180,6 @@
       "url": "https://github.com/pch/rawmakase/releases/download/v0.13.0/rawmakase-v0.13.0-x86_64-pc-windows-msvc-setup.exe",
       "release_date": "2026-12-12",
       "offered": true
-     }
-    }
-   }
-  },
-  {
-   "id": "rowel",
-   "name": "rowel",
-   "repo": "https://github.com/fwdai/rowel",
-   "stars": 1095,
-   "license": "GPL-3.0",
-   "license_url": "https://github.com/fwdai/rowel/blob/ea712c26e8f740cc844861d0466f38b9a8a59fd7/LICENSE",
-   "release": {
-    "version": "v1.2.3",
-    "date": "2026-12-06",
-    "source": "https://github.com/fwdai/rowel/releases/tag/v1.2.3",
-    "packages": [
-     {
-      "platform": "macos",
-      "size_min": 49727612,
-      "size_max": 49727612
-     },
-     {
-      "platform": "linux",
-      "size_min": 108022264,
-      "size_max": 108022264
-     },
-     {
-      "platform": "windows",
-      "size_min": 16004365,
-      "size_max": 16004365
-     }
-    ]
-   },
-   "delivery": "desktop",
-   "fonte": "https://news.ycombinator.com/item?id=50735725",
-   "proposta": {
-    "sistemi": {
-     "macos/arm64": {
-      "passes": false,
-      "why": "il digest di GitHub e SHA256SUMS non coincidono",
-      "tag": "v1.2.3",
-      "asset": "Rowel_universal.dmg",
-      "suffix": ".dmg",
-      "sha256": "73aa7c7d0146d20a67e5f8dee0fb671e491b4bb9bc862424e432fe26efb316ce",
-      "bytes": 49727612,
-      "url": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_universal.dmg",
-      "release_date": "2026-12-06",
-      "offered": false
-     },
-     "linux/x64": {
-      "passes": false,
-      "why": "il digest di GitHub e SHA256SUMS non coincidono",
-      "tag": "v1.2.3",
-      "asset": "Rowel_amd64.AppImage",
-      "suffix": ".appimage",
-      "sha256": "ddcb8b8f595a9d179208e8c9afbb7cd560adbae0946003c309b02cccaeab9f4a",
-      "bytes": 108022264,
-      "url": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_amd64.AppImage",
-      "release_date": "2026-12-06",
-      "offered": false
-     },
-     "windows/x64": {
-      "passes": false,
-      "why": "il digest di GitHub e SHA256SUMS non coincidono",
-      "tag": "v1.2.3",
-      "asset": "Rowel_x64-setup.exe",
-      "suffix": ".exe",
-      "sha256": "25cc0ddb7e38f5562ee189dbac89707723afb00beb98459f6a06430a78141604",
-      "bytes": 16004365,
-      "url": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_x64-setup.exe",
-      "release_date": "2026-12-06",
-      "offered": false
      }
     }
    }
@@ -2746,45 +2655,6 @@
    }
   },
   {
-   "id": "highball",
-   "name": "highball",
-   "repo": "https://github.com/gauthierpiarrette/highball",
-   "stars": 2466,
-   "license": "GPL-3.0",
-   "license_url": "https://github.com/gauthierpiarrette/highball/blob/ed0b0a0d21efb53666861749161e22e09cd916dc/LICENSE",
-   "release": {
-    "version": "v0.10.31",
-    "date": "2026-12-11",
-    "source": "https://github.com/gauthierpiarrette/highball/releases/tag/v0.10.31",
-    "packages": [
-     {
-      "platform": "macos",
-      "size_min": 11602344,
-      "size_max": 11602344
-     }
-    ]
-   },
-   "delivery": "desktop",
-   "fonte": "https://news.ycombinator.com/item?id=49450662",
-   "proposta": {
-    "sistemi": {
-     "macos/arm64": {
-      "passes": true,
-      "why": "",
-      "tag": "v0.10.31",
-      "asset": "Highball.dmg",
-      "suffix": ".dmg",
-      "sha256": "2d3e1689d54f73743039df7afdfc7110983db9e23556e05709f409db84303247",
-      "bytes": 11602344,
-      "url": "https://github.com/gauthierpiarrette/highball/releases/download/v0.10.31/Highball.dmg",
-      "release_date": "2026-12-11",
-      "offered": false,
-      "note": "pacchetto Mac non ancora letto"
-     }
-    }
-   }
-  },
-  {
    "id": "concat",
    "name": "Concat",
    "repo": "https://github.com/jub0t/Concat",
@@ -2984,45 +2854,6 @@
       "url": "https://github.com/Kentucky-ai/opentakeoff/releases/download/v1.0.53/OpenTakeoff_1.0.53_x64-setup.exe",
       "release_date": "2026-12-11",
       "offered": true
-     }
-    }
-   }
-  },
-  {
-   "id": "crisp",
-   "name": "Crisp",
-   "repo": "https://github.com/didriksg/Crisp",
-   "stars": 2667,
-   "license": "MIT",
-   "license_url": "https://github.com/didriksg/Crisp/blob/6ee198eaa02862f2485c97d94160ff9c87ae0991/LICENSE",
-   "release": {
-    "version": "v1.8.1",
-    "date": "2026-12-02",
-    "source": "https://github.com/didriksg/Crisp/releases/tag/v1.8.1",
-    "packages": [
-     {
-      "platform": "macos",
-      "size_min": 6122047,
-      "size_max": 6122047
-     }
-    ]
-   },
-   "delivery": "desktop",
-   "fonte": "https://news.ycombinator.com/item?id=49037644",
-   "proposta": {
-    "sistemi": {
-     "macos/arm64": {
-      "passes": true,
-      "why": "",
-      "tag": "v1.8.1",
-      "asset": "Crisp.dmg",
-      "suffix": ".dmg",
-      "sha256": "36776fb864f224c095c1e3b0fa28126bc81585ca204f2f08cc3913379c6a52e9",
-      "bytes": 6122047,
-      "url": "https://github.com/didriksg/Crisp/releases/download/v1.8.1/Crisp.dmg",
-      "release_date": "2026-12-02",
-      "offered": false,
-      "note": "pacchetto Mac non ancora letto"
      }
     }
    }

@@ -1008,6 +1008,27 @@ class Lettura(unittest.TestCase):
         self.assertEqual(asked, ["/usr/bin/codesign"])
 
 
+class MacLinux(unittest.TestCase):
+    def test_copy_recipe_binds_the_exact_linux_receipt(self):
+        row = {"asset": "Own.dmg", "url": "https://github.com/x/own/releases/download/v1.2.3/Own.dmg",
+               "bytes": 200, "sha256": SHA, "suffix": ".dmg", "tag": "v1.2.3", "source": "homebrew"}
+        reading = {**row, "reader": tool.MAC_CMS_READER, "rule": "fuori", "why": "trust pending",
+                   "hash_verified": True, "structural_pass": True, "checks": {"scope": "user"}, "apps": 1,
+                   "app": {"depth": 1, "archs": ["arm64"], "bundle_id": "org.example.own",
+                           "bundle_name": "Own", "team": "OWNTEAM123", "version": "1.2.3", "signature": None}}
+        entry, reason = tool.entry_of("own", "macos/arm64", row, {"own": reading}, DAY)
+        self.assertIsNotNone(entry, reason)
+        self.assertEqual(entry["mac"]["team"], reading["app"]["team"])
+        self.assertEqual(entry["rule"], tool.MAC_CMS_RULE)
+        self.assertTrue(tool.offers(entry))
+        for changes in ({"reader": "linux-cms-v1", "rule": "nessuna"}, {"sha256": OTHER}, {"bytes": 201}, {"url": row["url"] + "?other"},
+                        {"hash_verified": False}, {"checks": {"scope": "machine"}},
+                        {"app": {**reading["app"], "team": None}}):
+            with self.subTest(changes=changes):
+                entry, _ = tool.entry_of("own", "macos/arm64", row, {"own": {**reading, **changes}}, DAY)
+                self.assertIsNone(entry)
+
+
 class Campione(unittest.TestCase):
     def test_il_campione_non_cambia_quando_l_elenco_cresce(self):
         ids = [f"app-{n}" for n in range(40)]

@@ -124,6 +124,18 @@ def load_plist(data):
 def read_bundle(bundle, run=command, stage=None):
     """`stage`: una cartella dove fare la copia privata su cui si verifica la firma, come fa il launcher (il pacchetto aperto è in sola lettura e può
     portare attributi del Finder che `codesign --strict` rifiuta). Senza, si verifica il bundle così com'è."""
+    def archs(executable):
+        code, output, _ = run(["/usr/bin/lipo", "-archs", str(executable)])
+        return output.split() if not code else ["script"]
+
+    found = read_bundle_metadata(bundle, archs)
+    if "error" in found:
+        return found
+    found["signature"], found["team"] = signature_of(staged_copy(bundle, stage, run) if stage else bundle, run)
+    return found
+
+
+def read_bundle_metadata(bundle, read_archs):
     info_path = bundle / "Contents/Info.plist"
     if not info_path.is_file() or not info_path.resolve().is_relative_to(bundle.resolve()):
         return {"error": "Info.plist assente o fuori dal bundle"}
@@ -131,18 +143,18 @@ def read_bundle(bundle, run=command, stage=None):
         info = load_plist(info_path.read_bytes())
     except (ValueError, OSError):
         return {"error": "Info.plist illeggibile"}
+    if not isinstance(info, dict):
+        return {"error": "Info.plist illeggibile"}
     executable = bundle / "Contents/MacOS" / str(info.get("CFBundleExecutable") or "")
     found = {"bundle_name": bundle.name.removesuffix(".app"), "bundle_id": info.get("CFBundleIdentifier"),
              "version": info.get("CFBundleShortVersionString"), "minimum_macos": info.get("LSMinimumSystemVersion")}
     if not executable.is_file() or not executable.resolve().is_relative_to(bundle.resolve()):
         return {**found, "error": "eseguibile principale assente"}
-    code, archs, _ = run(["/usr/bin/lipo", "-archs", str(executable)])
-    found["archs"] = archs.split() if not code else ["script"]
-    found["signature"], found["team"] = signature_of(staged_copy(bundle, stage, run) if stage else bundle, run)
+    found["archs"] = read_archs(executable)
     return found
 
 
-def walk(directory):
+def walk(directory, archives=ARCHIVES):
     """Bundles, nested archives and Mach-O files of an opened package; links are never followed."""
     bundles, nested, binaries = [], [], []
     for parent, dirs, files in os.walk(directory, followlinks=False):
@@ -157,7 +169,7 @@ def walk(directory):
             path = Path(parent) / name
             if path.is_symlink() or not path.is_file():
                 continue
-            if name.lower().endswith(ARCHIVES):
+            if name.lower().endswith(archives):
                 nested.append(path)
                 continue
             try:
@@ -255,6 +267,16 @@ def expand_and_read_pkg(package, folder, found, run=command):
     code, _, err = run(["/usr/sbin/pkgutil", "--expand-full", str(package), str(expanded)], 600)
     if code:
         return "pacchetto non espandibile: " + err.strip()[-200:]
+    def read_app(app):
+        stage = folder / "copie" / "pkg-0"
+        reading = read_bundle(app, run, stage=stage)
+        shutil.rmtree(stage, ignore_errors=True)
+        return reading
+
+    return read_expanded_pkg(expanded, found, read_app)
+
+
+def read_expanded_pkg(expanded, found, read_app):
     if expanded.is_symlink() or not expanded.is_dir():
         return "contenuto espanso illeggibile"
     wrappers = sorted(path for path in expanded.iterdir() if path.is_dir() and not path.is_symlink() and path.name.endswith(".pkg"))
@@ -347,12 +369,7 @@ def expand_and_read_pkg(package, folder, found, run=command):
                      programs=sorted(str(path.relative_to(home)) for home, path in binaries
                                      if os.access(path, os.X_OK) and path.suffix not in (".dylib", ".so"))[:20])
         return None
-    app = bundles[0]
-    # La firma si verifica sulla copia privata, come per gli archivi: il contenuto espanso può portare
-    # gli attributi del Finder che `codesign --strict` rifiuta (#506).
-    stage = folder / "copie" / "pkg-0"
-    reading = read_bundle(app, run, stage=stage)
-    shutil.rmtree(stage, ignore_errors=True)
+    reading = read_app(bundles[0])
     found.update(bundles=[{**reading, "depth": 1}], nested=False, binaries=0)
     return None
 

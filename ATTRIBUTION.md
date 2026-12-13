@@ -6,6 +6,16 @@ Launcher's own code and original assets are MIT OR Apache-2.0 (see [`LICENSE-MIT
 in the same change; third-party assets must be permissively licensed and keep their license file
 next to them.
 
+## Apple PKI for offline Developer ID verification
+
+The public DER certificates below are unchanged X.509 trust material issued by Apple Inc. and downloaded from the [Apple PKI repository](https://www.apple.com/certificateauthority/). They are used by the Linux reader only. The reader pins each DER SHA-256 in [macho_team.py](tools/macho_team.py).
+
+| File under `tools/apple-pki/` | Apple download |
+| --- | --- |
+| `AppleIncRootCertificate.cer` | [Apple Inc. Root](https://www.apple.com/appleca/AppleIncRootCertificate.cer) |
+| `DeveloperIDCA.cer` | [Developer ID G1](https://www.apple.com/certificateauthority/DeveloperIDCA.cer) |
+| `DeveloperIDG2CA.cer` | [Developer ID G2](https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer) |
+
 ## Windows portable cleanup
 
 | Component | Author | Source | License |

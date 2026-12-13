@@ -566,7 +566,15 @@ mod tests {
             assert!(!supported(id, arm), "{id} Linux arm64");
             assert!(!supported(id, mac), "{id} macOS");
         }
-        assert!(!supported("sioyek", linux));
+        for id in catalog_ids() {
+            let app = crate::curated::bundled().iter().find(|app| app.id == id).unwrap();
+            assert!(catalog_flatpak_id(app).is_some(), "{id} catalog identity");
+            assert!(supported(id, linux), "{id} Linux x64");
+            assert!(!supported(id, arm), "{id} Linux arm64");
+            assert!(!supported(id, mac), "{id} macOS");
+        }
+        assert!(supported("sioyek", linux));
+        assert!(!supported("not-a-catalog-app", linux));
     }
 
     #[test]

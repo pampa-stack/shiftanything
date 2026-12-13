@@ -1,0 +1,26 @@
+# Prova delle schede generate (#579)
+
+Il lotto contiene 100 cask reali esclusi dal catalogo incorporato, distribuiti fra i sei gruppi delle pagine App. La selezione ha privilegiato la copertura dei gruppi e la possibilità di confrontare ogni scheda con il README e la descrizione del suo repository. Le percentuali del lotto descrivono la prova tecnica.
+
+## Generazione
+
+```sh
+python3 tools/schede_importate.py data/importatore/candidati/*.jsonl \
+  --esiti /percorso/esiti.json --confronti /percorso/confronti.json --out /percorso/staging
+```
+
+Il comando usa solo la libreria standard e lavora offline. Le opzioni `--esiti`, `--confronti` e `--redazione` sono indipendenti. `schede.jsonl` è l'uscita di redazione e `rapporto.json` contiene conteggi e motivi per i candidati scartati. `campione.jsonl` contiene fino a 50 schede ordinate per hash di `fonte:id_fonte`. L'hash del file nel rapporto lega la revisione ai testi e ai dati del giro. Il codice di uscita è 1 se la generazione fallisce o se il lotto è privo di schede.
+
+- `--esiti` legge l'output di `controllo_automatico.py candidati` (#583). Un esito positivo mantiene la scheda in catalogo. «Installa» richiede il flag `offered`. Solo Repo richiede la presenza in `repo_ids` e un link GitHub valido. Gli altri candidati restano in verifica.
+- `--confronti` legge un oggetto JSON con chiavi URL GitHub in minuscolo e valori con `readme` e `github_description`. Il generatore misura la copertura dei due riferimenti e rifiuta coincidenze nei testi o nelle frasi dopo aver normalizzato Unicode, maiuscole e punteggiatura. Prima della revisione verificare la copertura delle schede GitHub nel rapporto.
+- `--redazione` legge un oggetto JSON con chiavi `fonte:id_fonte` e valori con `category`, `description` e `audience` (questi ultimi entrambi con `it` e `en`). Si può aggiungere un prezzo (`free`, `freemium`, `paid`, `unknown`) con il relativo `price_source` HTTPS. I sommari ammessi vengono classificati per espressioni e usati per scegliere testi originali dalla tabella bilingue. I sommari privi di categoria univoca passano alla redazione originale. Per scrivere testi nuovi si usa un agente Orca col piano a quota.
+- Il prezzo rimane «da verificare» in assenza di evidenza. La licenza `freeware` indica gratuità. Una licenza open source da sola non stabilisce il prezzo del pacchetto distribuito.
+- Per la pubblicazione Repo si passano a `tools/catalogo_repo.py` (#582) le righe Solo Repo selezionate dopo revisione. `category` è la sottocategoria già usata dai filtri, e `category_group` è il gruppo a cui appartiene. Il campo `language` usa un trattino quando manca il dato. `updated` indica l'ultimo aggiornamento del repository se fornito.
+
+## Provenienza
+
+`candidati.jsonl` deriva dall'API Homebrew Cask del 13 dicembre 2026, adattata con il codice di #584 a `8bef78ec`. Il registro principale si trova a https://formulae.brew.sh/api/cask.json. I sommari di cask sono distribuiti sotto BSD-2-Clause con l'avviso in [LICENSE.homebrew-cask](LICENSE.homebrew-cask). Ogni scheda generata riporta il permalink del cask e la sua licenza dei metadati. Il lotto conserva i fatti utilizzati dalla redazione. I riferimenti ai pacchetti sono nel giro dell'importatore e nell'eventuale esito di verifica.
+
+`fonti-github.jsonl` identifica l'HEAD del README e le impronte dei riferimenti usati per il confronto del 13 dicembre. GitHub fornisce inoltre licenza SPDX, stelle, linguaggio e data di push. I riferimenti testuali sono stati letti per il confronto e rimangono nelle fonti. Basta ripetere il comando con `candidati.jsonl` e `--esiti esiti.json` per rigenerare testi e campione. Il referto conservato contiene i soli esiti positivi usati dal generatore, estratti dal giro #583 su tutti e 100 i candidati con i pacchetti di #584. Il giro ha usato 3 query/punti GraphQL e ha ottenuto 51 candidati che superano lo standard, 49 in verifica e 0 Solo Repo. Nessun tasto Installa è attestato dal referto sui candidati. Ripetere anche il confronto e la verifica d'installazione richiede i rispettivi file forniti come input.
+
+`schede.jsonl` e `campione.jsonl` sono dati di staging per la verifica, con lo stesso schema che produce il comando. L'esito della rilettura indipendente è registrato nella PR.

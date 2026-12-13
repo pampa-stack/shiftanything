@@ -1,0 +1,19 @@
+{
+  "cards": 100,
+  "candidates": 100,
+  "sample": 50,
+  "sample_sha256": "d46a45559ee317ff4e56b5a63da60024377c4a2531d7b20797f39ca8d6818190",
+  "github_comparisons": 100,
+  "categories": {
+    "ai-sviluppo": 24,
+    "creativita": 24,
+    "sistema-infrastruttura": 24,
+    "tecnica-apprendimento": 8,
+    "lavoro-documenti": 17,
+    "impresa": 3
+  },
+  "availability": {
+    "pending": 100
+  },
+  "skipped": []
+}

@@ -3,7 +3,7 @@
 | Giro | Quando | Dati |
 |---|---|---|
 | App nuove, `tools/app_nuove_trending.py` | ogni giorno alle 06:41 | Proposte in `docs/proposte/app-nuove/` |
-| Controllo, `tools/controllo_notturno.py` | ogni giorno alle 04:17 UTC | Esiti, impronte, conteggi e note del catalogo |
+| Controllo, `tools/controllo_notturno.py` | ogni giorno alle 00:17 UTC | Esiti, impronte, conteggi e note del catalogo |
 
 ## Controllo notturno
 
@@ -15,9 +15,12 @@ Il primo giro costruisce le impronte con una lettura completa. Il giro della dom
 tutto il catalogo e rinnova le date degli esiti. Se la domenica salta, lo fa il primo giro utile.
 Una notte senza cambiamenti e con gli stessi conteggi termina prima della creazione della PR.
 
-Il Mac Apple Silicon del bot riceve dal bot Linux solo la lista dei pacchetti Mac da leggere e
-restituisce il JSON delle letture. Non esegue le app. Il timer sta sul bot Linux: sul Mac il comando
-parte su richiesta via SSH, così la lista coincide con i picks e con gli hash dello stesso giro.
+VPS1 esegue il giro e invia all’Air Apple Silicon solo la lista dei pacchetti Mac da leggere.
+L’Air accetta letture statiche su richiesta via SSH dalle 00:00 alle 07:00 in `Europe/Rome`.
+Legge un pacchetto alla volta, senza aprire app o finestre, e smonta le immagini ed elimina
+i file temporanei. La finestra limita anche i comandi di lettura già in corso, lasciando
+terminare lo smontaggio e la pulizia. Il timer di VPS1 parte alle 01:17 italiane in inverno
+e alle 02:17 in estate, senza recupero fuori orario dopo uno spegnimento.
 Un errore nella raccolta dei metadati o una lettura Mac mancante ferma il giro prima del commit.
 Il giro modifica solo gli esiti e i riepiloghi del catalogo. Le PR di dati non aggiornano
 l'edizione firmata o le note storiche di una release.
@@ -28,38 +31,53 @@ ricalcolata dal commit di build tramite `packaging/release-notes.py`.
 
 ### Installazione sui bot
 
-Sul Mac del bot, da un account dedicato, predisporre una copia del candidato e usare
-`deploy/lettura-mac-ssh.sh` come comando forzato per la chiave pubblica del bot Linux.
-La voce di `authorized_keys` usa `restrict,command="PERCORSO_ASSOLUTO/shiftanything-automatico/deploy/lettura-mac-ssh.sh"`.
-L'account non ha privilegi amministrativi. Sul bot Linux configurare l'alias SSH con la chiave host
-già verificata. Prima di attivare il timer, controllare il collegamento con
-`printf '[]' | ssh -T -oBatchMode=yes -oStrictHostKeyChecking=yes ALIAS shiftanything-mac-read`
-(risultato atteso `{}`). Il Mac di Pampa serve solo per le letture Mac se la Regia lo indica come lettore.
+Il MAIN predispone l’Air dal Pro dopo l’unione. Nell’account delle letture, installa una copia
+di `main` in `/Users/Shared/shiftanything-automatico`, con permessi di scrittura riservati
+all’account. Alla chiave pubblica dedicata in `~/.ssh/authorized_keys` antepone
+`restrict,command="/Users/Shared/shiftanything-automatico/deploy/lettura-mac-ssh.sh",from="IP_VPS1",no-pty,no-port-forwarding,no-agent-forwarding`,
+usando l’indirizzo con cui VPS1 raggiunge l’Air.
 
-Sul bot Linux con cargo, Python 3.10+, git, gh e Orca, usare una copia dedicata
+Su VPS1 l’alias `shiftanything-pr596-air` usa la chiave host già verificata e la chiave
+dedicata `~/.ssh/shiftanything-pr596-air`. Prima di attivare il timer, nella finestra
+italiana, provare soltanto la versione del comando:
+
+```bash
+ssh -T -oBatchMode=yes -oStrictHostKeyChecking=yes shiftanything-pr596-air 'shiftanything-mac-read --version'
+```
+
+La risposta attesa è `shiftanything-mac-read 1`. Per revocare l’accesso, togliere
+la riga del comando forzato per la chiave dedicata da `~/.ssh/authorized_keys` dell’Air.
+La Regia del Mac ritira la voce «Sh*ftAnything PR 596 — chiave letture Mac Air da VPS1»
+dalla cassaforte «Infrastruttura - agenti»; rimuovere la copia locale da VPS1.
+
+Su VPS1 con cargo, Python 3.10+, git, gh e Orca, usare una copia dedicata
 `$HOME/shiftanything-automatico` e creare `$HOME/.config/shiftanything/controllo-notturno.env`
-con `SHIFT_NOTTURNO_MAC=ALIAS` e `SHIFT_NOTTURNO_REGIA=SERVER_ORCA`. Sono nomi di configurazione,
-senza credenziali. Installare i file dopo la prova del candidato e l'integrazione su main.
+con `SHIFT_NOTTURNO_MAC=shiftanything-pr596-air` e `SHIFT_NOTTURNO_REGIA=VPS-BOT`. Il servizio
+usa `nice`, `ionice` e acquisisce `~/prove/riprova.lock` senza attendere. Se la suite
+del MAIN detiene il lucchetto, il giro della notte salta. VPS1 ha `linger` attivo.
+Dal checkout di lavoro, installare le unità disabilitate. Dopo l’unione e la prova della versione, il MAIN aggiorna
+la copia dedicata e attiva il timer.
 
 ```bash
 mkdir -p ~/.config/systemd/user
-cp "$HOME/shiftanything-automatico/deploy/shiftanything-controllo-notturno."{service,timer} ~/.config/systemd/user/
+install -m 644 deploy/shiftanything-controllo-notturno.{service,timer} ~/.config/systemd/user/
 systemctl --user daemon-reload
+```
+
+```bash
+git -C "$HOME/shiftanything-automatico" fetch origin main
+git -C "$HOME/shiftanything-automatico" switch --detach origin/main
 systemctl --user enable --now shiftanything-controllo-notturno.timer
 systemctl --user list-timers shiftanything-controllo-notturno.timer
 journalctl --user -u shiftanything-controllo-notturno.service
 ```
 
-Nel passaggio al nuovo giro disabilitare l'eventuale timer mensile Linux
-(`systemctl --user disable --now shiftanything-controllo-mensile.timer`) o l'agent
-`it.promptica.shiftanything-controllo-mensile` sul Mac
-(`launchctl bootout gui/$(id -u)/it.promptica.shiftanything-controllo-mensile`).
-Con systemd usare un account con linger già attivo quando il timer deve partire senza login.
+Nel passaggio al nuovo giro disabilitare l’eventuale timer mensile Linux
+(`systemctl --user disable --now shiftanything-controllo-mensile.timer`).
 
-Prima dell'integrazione, sul bot Linux avviare lo stesso script dalla copia pulita del commit
-candidato con `python3 -B tools/controllo_notturno.py --cache CARTELLA_ESTERNA --mac-host ALIAS`.
-Il wrapper di produzione parte da `origin/main`. Il collaudo salva referto e risultati nella cache.
-Registrare nella PR data UTC, SHA, schede rilette, numeri per i tre sistemi e stato del timer.
+Il wrapper di produzione parte da `origin/main`. Il primo giro salva referto e risultati nella
+cache. Registrare nella PR dei dati data UTC, SHA, schede rilette, numeri per i tre sistemi e
+stato del timer.
 
 ### PR dei dati e ritorno indietro
 

@@ -2,8 +2,8 @@
 Description=Controllo ShiftAnything ogni notte (completo la domenica UTC)
 
 [Timer]
-OnCalendar=*-*-* 04:17:00 UTC
-Persistent=true
+OnCalendar=*-*-* 00:17:00 UTC
+Persistent=false
 
 [Install]
 WantedBy=timers.target

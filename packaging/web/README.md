@@ -8,10 +8,10 @@ holds a static site in `artcraft-launcher-web-<version>/`:
 | `index.html` | The page. It loads everything through relative URLs. |
 | `artcraft-launcher-web-<hash>.js` | wasm-bindgen glue (generated, ES module) |
 | `artcraft-launcher-web-<hash>_bg.wasm` | The app (egui, built with the `wasm-release` Cargo profile) |
+| `repo-en.html`, `repo-it.html`, `repo.js` | Repository browser and its shared client module |
 | `_headers`, `.htaccess` | Sample header rules for Netlify/Cloudflare Pages and Apache |
 
-There is no server-side code and no hand-written JavaScript. Upload the folder's contents anywhere
-that serves static files.
+The web package runs on any static host. Upload the folder’s contents together.
 
 ## What the web version does
 
@@ -21,12 +21,17 @@ files on GitHub. Release data comes straight from the GitHub REST API (`api.gith
 cross-origin requests), so the page needs no backend. Unauthenticated visitors share GitHub's
 limit of 60 API requests per hour per IP address.
 
+The Repo section loads the same signed `shift-repo-v1.signed` asset as the
+desktop app. Serve an exact copy of the `catalogo` release asset next to
+`repo-en.html` and `repo-it.html`. Set `Cache-Control: no-cache` for the feed.
+Use HTTPS so the browser can verify its signature with Web Crypto.
+
 ## Any path works
 
 All URLs in `index.html` are relative (`public_url = "./"` in `apps/artcraft-launcher-web/Trunk.toml`),
 so the site works at a domain root (`https://example.com/`), under a prefix
 (`https://example.com/apps/launcher/`) and from a CDN bucket. The asset names carry a content
-hash, so they can be cached forever. Only `index.html` needs revalidation.
+hash, so they can be cached forever. Revalidate `index.html`, the Repo pages, and the shared `repo.js` module.
 
 `packaging/web/package.sh` fails if the wasm grows past 24 MiB (Cloudflare Pages and Workers
 reject any single file over 25 MiB).
@@ -52,7 +57,7 @@ location /launcher/ {
     gzip on;
     gzip_types application/wasm text/javascript text/html;
     location ~* \.(wasm|js)$ { add_header Cache-Control "public, max-age=31536000, immutable"; }
-    location ~* index\.html$ { add_header Cache-Control "no-cache"; }
+    location ~* (index\.html|repo-(en|it)\.html|repo\.js)$ { add_header Cache-Control "no-cache"; }
 }
 ```
 

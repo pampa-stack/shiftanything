@@ -1,0 +1,156 @@
+[
+  {
+    "id": "concat",
+    "url": "https://github.com/jub0t/Concat/releases/download/v0.2.14/Concat-0.2.14-macos-arm64.dmg",
+    "asset": "Concat-0.2.14-macos-arm64.dmg",
+    "sha256": "528de446a27c7933ab1109072c708a9cbcb66bcc93cc6f6a518e2e049ae84948",
+    "bytes": 85370903
+  },
+  {
+    "id": "esp32sim",
+    "url": "https://github.com/mikroverk/esp32sim/releases/download/v0.4.0/esp32sim-0.4.0-macos-arm64.tar.gz",
+    "asset": "esp32sim-0.4.0-macos-arm64.tar.gz",
+    "sha256": "d9755dd8ab5ae29dba05df77162428ea9d67512d05db77330c1ad87ddac3a6ef",
+    "bytes": 10093331
+  },
+  {
+    "id": "fluxdown",
+    "url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.14/FluxDown-0.6.14-macos-arm64.dmg",
+    "asset": "FluxDown-0.6.14-macos-arm64.dmg",
+    "sha256": "8e53aa8a9aa58d21c14cf1bdc033702251784a604e3bc14168af4ffc4b35d8b4",
+    "bytes": 83490029
+  },
+  {
+    "id": "hatchzip",
+    "url": "https://github.com/xevrion/hatchzip/releases/download/v0.1.14/HatchZip-aarch64.dmg",
+    "asset": "HatchZip-aarch64.dmg",
+    "sha256": "c0c77a963a63805cae6b3d1934214d47e0f4d014e5ef3a70db18424ade9ed2c3",
+    "bytes": 13109547
+  },
+  {
+    "id": "kcc",
+    "url": "https://github.com/ciromattia/kcc/releases/download/v13.0.4/kcc_macos_arm_13.0.4.dmg",
+    "asset": "kcc_macos_arm_13.0.4.dmg",
+    "sha256": "f1cbfe95b0e12b2386593d6b137a341b80673229f94c2973900a12335e19262f",
+    "bytes": 76243081
+  },
+  {
+    "id": "macpacker",
+    "url": "https://github.com/MacPacker/MacPacker/releases/download/v1.4.0/MacPacker_v1.4.0.dmg",
+    "asset": "MacPacker_v1.4.0.dmg",
+    "sha256": "74cc9c1d56d78c007a0e6dd44601954bed85d0e153d75ae6e2c6968758492bfa",
+    "bytes": 16362814
+  },
+  {
+    "id": "omnyssh",
+    "url": "https://github.com/timhartmann7/omnyssh/releases/download/v1.1.5/OmnySSH-aarch64-apple-darwin.dmg",
+    "asset": "OmnySSH-aarch64-apple-darwin.dmg",
+    "sha256": "d654b1769655974a1fc00aecf305b06f4d51185b8ad4bdd24de268a70b22552b",
+    "bytes": 6036936
+  },
+  {
+    "id": "open-knowledge",
+    "url": "https://github.com/inkeep/open-knowledge/releases/download/v0.89.22/OpenKnowledge-arm64.dmg",
+    "asset": "OpenKnowledge-arm64.dmg",
+    "sha256": "f5ead65c7fe8b1ffc7abd0c1cc87130ce431044c2675f623534a6ccb930677f5",
+    "bytes": 183714659
+  },
+  {
+    "id": "opentakeoff",
+    "url": "https://github.com/Kentucky-ai/opentakeoff/releases/download/v1.0.53/OpenTakeoff_1.0.53_aarch64.dmg",
+    "asset": "OpenTakeoff_1.0.53_aarch64.dmg",
+    "sha256": "d0b77535406c4e4231ec63650f30c4c20c6078068fc3bb35ca21cec681cfd63b",
+    "bytes": 685551273
+  },
+  {
+    "id": "palmier-pro",
+    "url": "https://github.com/palmier-io/palmier-pro/releases/download/v1.0.5/PalmierPro.dmg",
+    "asset": "PalmierPro.dmg",
+    "sha256": "877fafc4518d48fbd0cc4fa6e00225eaa877e40f2e825121910bfbe370341462",
+    "bytes": 116618890
+  },
+  {
+    "id": "rawmakase",
+    "url": "https://github.com/pch/rawmakase/releases/download/v0.13.0/rawmakase-v0.13.0-macos-arm64.dmg",
+    "asset": "rawmakase-v0.13.0-macos-arm64.dmg",
+    "sha256": "8361f4a4171a9d3c25a1650ec2aa28f959df13b7680d0c3f95f32bfb83ba9372",
+    "bytes": 57479858
+  },
+  {
+    "id": "rowboat",
+    "url": "https://github.com/rowboatlabs/rowboat/releases/download/v1.1.4/Rowboat-darwin-arm64-1.1.4.dmg",
+    "asset": "Rowboat-darwin-arm64-1.1.4.dmg",
+    "sha256": "ba2ac1c9fc78bf26a7cccd399c5231c40978d7481f743505daa5a6e5ef101039",
+    "bytes": 148882796
+  },
+  {
+    "id": "skills-hub",
+    "url": "https://github.com/qufei1993/skills-hub/releases/download/v1.2.0/Skills-Hub-v1.2.0-macOS-aarch64.dmg",
+    "asset": "Skills-Hub-v1.2.0-macOS-aarch64.dmg",
+    "sha256": "6ea26095964820da81835f25129ebc525776e4d9babac914be834381f55a655b",
+    "bytes": 11350360
+  },
+  {
+    "id": "spotatui",
+    "url": "https://github.com/LargeModGames/spotatui/releases/download/v0.49.0/spotatui_0.49.0_aarch64.dmg",
+    "asset": "spotatui_0.49.0_aarch64.dmg",
+    "sha256": "1c157d22c2de1eaf667ad8f93d5304cec1ce79fcd23ec8eef5042624e1ded561",
+    "bytes": 11138985
+  },
+  {
+    "id": "stemdeck",
+    "url": "https://github.com/stemdeckapp/stemdeck/releases/download/v0.22.3/StemDeck-macOS-arm64.dmg",
+    "asset": "StemDeck-macOS-arm64.dmg",
+    "sha256": "f1c46c648069308bd744c34a193e8ddf5480ccef1895488e05cd74f40c955a2b",
+    "bytes": 9287150
+  },
+  {
+    "id": "tablepro",
+    "url": "https://github.com/TableProApp/TablePro/releases/download/v0.90.0/TablePro-0.90.0-arm64.dmg",
+    "asset": "TablePro-0.90.0-arm64.dmg",
+    "sha256": "b8d6079922e3ece6f57b1e8b78f8444101665be36635f6a3e5b137a8ad5ba29f",
+    "bytes": 69017922
+  },
+  {
+    "id": "tubehaus",
+    "url": "https://github.com/biolend83/tubehaus/releases/download/app-v2.9.0/TubeHaus-2.9.0-mac-arm64.dmg",
+    "asset": "TubeHaus-2.9.0-mac-arm64.dmg",
+    "sha256": "5215ed74f4509dc6b43c1bfed9f752ef9816e991bf13fb0d3716d55da5911c53",
+    "bytes": 116682000
+  },
+  {
+    "id": "vicinae",
+    "url": "https://github.com/vicinaehq/vicinae/releases/download/v0.31.0/Vicinae.dmg",
+    "asset": "Vicinae.dmg",
+    "sha256": "0e0cec6e93deee98a55739d01fd3cdbf4cf8ea140277da404adfc7303e0e3268",
+    "bytes": 36803818
+  },
+  {
+    "id": "whiteboard",
+    "url": "https://github.com/devdotfast/whiteboard/releases/download/v0.5.2/Whiteboard-darwin-arm64-0.5.2.dmg",
+    "asset": "Whiteboard-darwin-arm64-0.5.2.dmg",
+    "sha256": "121f6cab03aa767c2497f9467a963d34e18cd742136478dd06a882282ef1f5eb",
+    "bytes": 254436066
+  },
+  {
+    "id": "yogurt",
+    "url": "https://github.com/FrigadeHQ/yogurt/releases/download/v0.3.117/Yogurt-mac-arm64.dmg",
+    "asset": "Yogurt-mac-arm64.dmg",
+    "sha256": "88e187e5cfd96caad5223349a8bd533d13db403088c734a14638b5a9e48ad181",
+    "bytes": 196404201
+  },
+  {
+    "id": "zephium",
+    "url": "https://github.com/zephium-browser/Zephium/releases/download/v1.0.5/Zephium-macOS-arm64.dmg",
+    "asset": "Zephium-macOS-arm64.dmg",
+    "sha256": "11c35eace71e21af87ccdbc3049f96d028850faf1c2013bcfc36d4b9b7d4bcdc",
+    "bytes": 25732209
+  },
+  {
+    "id": "zigzag",
+    "url": "https://github.com/simpsoka/zigzag/releases/download/v0.1.22/ZigZag.dmg",
+    "asset": "ZigZag.dmg",
+    "sha256": "9b7a91ec2dff3c5217121f7843eb2e886a40e866fbc0ffe086350641326ea449",
+    "bytes": 79508897
+  }
+]

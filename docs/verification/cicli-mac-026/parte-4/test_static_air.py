@@ -124,6 +124,29 @@ class StaticFilterTests(unittest.TestCase):
                 self.assertIn('esterno', module.inspect_bundle(root, root, bundle, {}))
                 command.assert_not_called()
 
+    def test_doctype_first_info_reaches_native_gates(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            bundle = self.bundle(root)
+            info = bundle / 'Contents/Info.plist'
+            info.write_bytes(info.read_bytes().split(b'\n', 1)[1])
+            checks = {}
+            with patch.object(module, 'command', side_effect=self.verdict):
+                self.assertEqual('', module.inspect_bundle(root, root, bundle, checks))
+            self.assertEqual('synthetic', checks['identity']['CFBundleExecutable'])
+            self.assertIn('arm64', checks['archs'].split())
+
+    def test_malformed_info_stops_before_native_gates(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            bundle = self.bundle(root)
+            info = bundle / 'Contents/Info.plist'
+            for data in [b'<!DOCTYPE plist><plist><dict>', plistlib.dumps(['not a bundle dictionary'])]:
+                with self.subTest(data=data), patch.object(module, 'command') as command:
+                    info.write_bytes(data)
+                    self.assertEqual('Info.plist illeggibile', module.inspect_bundle(root, root, bundle, {}))
+                    command.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

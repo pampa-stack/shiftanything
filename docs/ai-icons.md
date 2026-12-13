@@ -29,9 +29,37 @@ registered in `SOURCES.json`. When they differ, the run reports the id, keeps
 the registered icon and its manifest entry, and stores nothing in the cache, so
 the next run checks that avatar again. Pass `--accept-avatar-change` to replace
 the registered icon with the newly downloaded avatar instead. When no download
-succeeds, the registered icon is kept rather than degrading to generated
-initials. `SOURCES.json` is rewritten once at the end, so an interrupted run
-leaves the full baseline for the resume to compare against.
+succeeds, the registered logo or eligible avatar is kept. The final replacement
+of `SOURCES.json` is atomic, so an interrupted write leaves the baseline and
+exclusions readable.
+
+## Owner portraits (#338)
+
+The visual review covered all 428 owner avatars in the 459-icon catalog at
+`d1ff805f`. The [`owner_avatar_exclusions` inventory](../assets/ai-icons/SOURCES.json)
+lists the affected card IDs and how each image appeared at 64 × 64 pixels.
+It records 82 photographs, 27 illustrated human portraits, and 11 uncertain
+images. The last group includes photo-like artwork and scenes in which the
+person is hard to make out. The classification is based on the images alone.
+
+Cards with these 120 avatars now use generated initials. The author credit
+remains in the card text. The other 308 avatars (including marks, animals and
+non-human mascots) are still eligible for display. The 30 project logos and one
+previously generated icon are part of the same 459-icon catalog.
+
+Acquisition still tries a pinned repository logo first. For an excluded card,
+it skips the owner avatar and disregards cached or previously registered owner
+avatars, including with `--accept-avatar-change`. If no project logo is
+available, it generates initials. `verify` rejects a manifest that pairs an
+excluded ID with an owner avatar. Review new or changed owner avatars before
+committing them and add any new portrait to the same inventory.
+
+The replacement uses the repository's original letter forms and the catalog
+title; generated PNGs and their frontend copies are MIT OR Apache-2.0. The
+icon payload went from 2,399,679 to 1,384,445 bytes, or 2,768,890 bytes with
+the frontend copies.
+
+## Browser checks
 
 `node --test tools/tests/test_sezioni_ai.mjs` checks that every card image can be
 decoded offline at 1440 and 900 pixels. To capture the app viewport on Linux,
@@ -45,6 +73,8 @@ CDP before the browser makes a connection. This does not change application
 code or sandbox permissions. `TMPDIR=.cache-272/tmp` keeps Chrome's Unix socket
 paths short; `XDG_CONFIG_HOME` and `XDG_CACHE_HOME` should point inside the
 worktree as well. The screenshot run uses headed Chrome on Xvfb.
+
+## Initial catalog (#272)
 
 The initial #272 set contains 460 images: 30 pinned repository logos and 430
 GitHub owner avatars, with no generated fallback required. The PNG payload is

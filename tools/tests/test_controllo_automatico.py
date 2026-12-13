@@ -62,6 +62,15 @@ class Standard(unittest.TestCase):
         self.assertTrue(row["passes"], row["why"])
         self.assertEqual((row["asset"], row["sha256"]), (self.APPIMAGE["name"], SHA))
 
+    def test_una_scheda_repo_non_offre_installa_anche_con_un_asset_omonimo(self):
+        project = {**card("gimlet"), "delivery": "repo"}
+        data = release("x/gimlet", "v1.2.3", self.APPIMAGE)
+        auto, results = tool.build([project], {}, {"gimlet": data}, today=DAY,
+                                   head=lambda url: self.fail("una scheda repo non legge il pacchetto"))
+        self.assertFalse(auto)
+        self.assertFalse(results["linux/x64"]["gimlet"]["passes"])
+        self.assertIn("gimlet", tool.repo_list([project], {}, results, {}))
+
     def test_le_stelle_devono_essere_oltre_la_soglia(self):
         data = release("x/gimlet", "v1.2.3", self.APPIMAGE)
         self.assertFalse(self.row(data, stars=standard.MIN_STARS)["passes"])
@@ -179,6 +188,18 @@ class Flusso(unittest.TestCase):
         self.assertEqual(auto, {})
         self.assertIn("non coincidono", results["linux/x64"]["gimlet"]["why"])
 
+    def test_manifesto_pubblicato_deve_includere_il_pacchetto_in_modo_stretto(self):
+        nome = "gimlet-1.2.3-linux-x86_64.AppImage"
+        manifest = asset("x/gimlet", "v1.2.3", "SHA256SUMS.txt")
+        releases = self.linux(nome, manifest)
+        for file in ("altro.AppImage", nome):
+            with self.subTest(file=file):
+                auto, esiti = tool.build([card("gimlet")], {}, releases, today=DAY,
+                                         fetcher=lambda _: f"{SHA}  {file}",
+                                         head=lambda _: True, require_listed=True)
+                self.assertEqual(esiti["linux/x64"]["gimlet"]["passes"], file == nome)
+                self.assertEqual("gimlet" in auto.get("linux", {}).get("x64", {}), file == nome)
+
     def mac(self, rule="nessuna", name="Gimlet-1.2.3-arm64.dmg", **app):
         return self.build([card("gimlet")], {"gimlet": release("x/gimlet", "v1.2.3", asset("x/gimlet", "v1.2.3", name))},
                           mac={"gimlet": reading(rule, **app)})
@@ -190,6 +211,23 @@ class Flusso(unittest.TestCase):
                                         "minimum_macos": "13.0"})
         self.assertNotIn("rule", entry)
         tool.validate(auto, {"gimlet"}, {})
+
+    def test_clipy_resta_senza_offerta_dopo_la_lettura_mac(self):
+        repo = "Clipy/Clipy"
+        name = "Clipy_1.4.2.dmg"
+        cards = [card("clipy", repo=f"https://github.com/{repo}")]
+        found = {"clipy": release(repo, "1.4.2", asset(repo, "1.4.2", name))}
+        mac = {"clipy": reading(version="1.4.2", bundle_id="com.clipy-app.Clipy", bundle_name="Clipy")}
+        auto, results = self.build(cards, found, mac=mac)
+        self.assertFalse(results["macos/arm64"]["clipy"]["offered"])
+        self.assertIn("Accessibilità", results["macos/arm64"]["clipy"]["note"])
+        self.assertNotIn("clipy", auto.get("macos", {}).get("arm64", {}))
+
+        previous = {"macos": {"arm64": {"clipy": {"date": DAY.isoformat(), "asset": name}}}}
+        auto, _ = self.build(cards, found, mac=mac, previous=previous)
+        kept = auto["macos"]["arm64"]["clipy"]
+        self.assertEqual(kept["asset"], name)
+        self.assertFalse(tool.is_fresh(kept, DAY))
 
     def test_mac_con_una_regola_mancante_la_scrive_e_non_offre(self):
         auto, results = self.mac("installatore_pkg")

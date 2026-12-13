@@ -280,11 +280,57 @@ fn remove_one_folder(root: &Path, folder: &Path, step: &mut dyn FnMut(&Path)) ->
     unlinkat(&dir, *last, AtFlags::REMOVEDIR).is_ok()
 }
 
-/// Windows: every level from `root` down is looked at again, for a link or a junction (a reparse
-/// point), right before the removal. `std` has no way to remove a folder relative to an open
-/// one without a new dependency, so a swap between that look and the `remove_dir` stays possible
-/// (a window of microseconds, by someone who can already write in the app's folder).
-#[cfg(not(unix))]
+/// Walk one name at a time from the open root without following reparse points. Inspect the
+/// object each handle refers to and ask Windows to delete the final directory through that
+/// same handle. The filesystem checks that it is empty as part of deletion.
+#[cfg(windows)]
+fn remove_one_folder(root: &Path, folder: &Path, step: &mut dyn FnMut(&Path)) -> bool {
+    use fs_at::os::windows::{FileExt, OpenOptionsExt as _};
+    use std::os::windows::fs::OpenOptionsExt as _;
+    use windows::Win32::Storage::FileSystem::{
+        DELETE, FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT, FILE_READ_ATTRIBUTES, FILE_TRAVERSE,
+    };
+
+    // Match Win32's ordinary case-insensitive lookup for recorded folder names.
+    const OBJ_CASE_INSENSITIVE: u32 = 0x40;
+    let traverse = FILE_READ_ATTRIBUTES.0 | FILE_TRAVERSE.0;
+    let mut parts = folder.components().peekable();
+    if parts.peek().is_none() {
+        return false;
+    }
+    let Ok(mut dir) =
+        std::fs::File::options().access_mode(traverse).custom_flags(FILE_FLAG_BACKUP_SEMANTICS.0 | FILE_FLAG_OPEN_REPARSE_POINT.0).open(root)
+    else {
+        return false;
+    };
+    let real_directory = |dir: &std::fs::File| dir.metadata().is_ok_and(|meta| meta.is_dir() && !linked(&meta));
+    if !real_directory(&dir) {
+        return false;
+    }
+    let mut here = root.to_path_buf();
+    while let Some(part) = parts.next() {
+        let Component::Normal(name) = part else { return false };
+        if name.as_encoded_bytes().contains(&0) {
+            return false;
+        }
+        here.push(name);
+        step(&here);
+
+        let access = if parts.peek().is_some() { traverse } else { FILE_READ_ATTRIBUTES.0 | DELETE.0 };
+        // open_path_at opens the reparse point itself. Check attributes through the handle,
+        // including tags other than those used by symlinks and junctions.
+        let Ok(next) = fs_at::OpenOptions::default().object_attributes(OBJ_CASE_INSENSITIVE).desired_access(access).open_path_at(&dir, name) else {
+            return false;
+        };
+        if !real_directory(&next) {
+            return false;
+        }
+        dir = next;
+    }
+    dir.delete_by_handle().is_ok()
+}
+
+#[cfg(not(any(unix, windows)))]
 fn remove_one_folder(root: &Path, folder: &Path, step: &mut dyn FnMut(&Path)) -> bool {
     let mut here = root.to_path_buf();
     if !is_real_folder(&here) {
@@ -1176,15 +1222,14 @@ pub(crate) mod tests {
     }
 
     #[cfg(windows)]
+    fn junction(link: &Path, target: &Path) {
+        let status = std::process::Command::new("cmd.exe").args(["/D", "/C", "mklink", "/J"]).arg(link).arg(target).status().unwrap();
+        assert!(status.success());
+    }
+
+    #[cfg(windows)]
     #[test]
     fn stale_junction_record_cannot_remove_files_after_retargeting() {
-        use std::process::Command;
-
-        fn junction(link: &Path, target: &Path) {
-            let status = Command::new("cmd.exe").args(["/C", "mklink", "/J"]).arg(link).arg(target).status().unwrap();
-            assert!(status.success());
-        }
-
         let dir = tempfile::tempdir().unwrap();
         let first = dir.path().join("first");
         let second = dir.path().join("second");
@@ -1470,7 +1515,7 @@ pub(crate) mod tests {
     }
 
     /// A folder swapped for a link after the record was checked is not followed (Codex 3).
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     #[test]
     fn a_link_in_the_place_of_a_folder_is_never_followed_by_the_removal() {
         let dir = tempfile::tempdir().unwrap();
@@ -1478,10 +1523,14 @@ pub(crate) mod tests {
         let outside = dir.path().join("outside");
         std::fs::create_dir_all(root.join("real")).unwrap();
         std::fs::create_dir_all(outside.join("inner")).unwrap();
-        std::os::unix::fs::symlink(&outside, root.join("lib")).unwrap();
+        let link = root.join("lib");
+        #[cfg(unix)]
+        std::os::unix::fs::symlink(&outside, &link).unwrap();
+        #[cfg(windows)]
+        junction(&link, &outside);
         let left = remove_empty_folders(&root, [PathBuf::from("lib/inner"), PathBuf::from("lib"), PathBuf::from("real")]);
         assert!(outside.join("inner").is_dir(), "the removal went through a link");
-        assert!(std::fs::symlink_metadata(root.join("lib")).is_ok(), "the link itself is not the launcher's folder");
+        assert!(linked(&std::fs::symlink_metadata(link).unwrap()), "the link itself is not the launcher's folder");
         assert!(!root.join("real").exists(), "a real empty folder still goes");
         assert!(left.contains(&PathBuf::from("lib/inner")));
     }

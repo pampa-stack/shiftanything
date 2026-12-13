@@ -1,4 +1,5 @@
-LabPlot: codice isolato e cinque app qualificate, Mac184/Linux341/Windows108.
+Riesame della parte 4 — quattro app qualificate, Mac183. Qualifica LabPlot ritirata.
+Ricevuta storica dei controlli dell’8 dicembre. Il totale Mac184/Linux341/Windows108 di quel giorno includeva LabPlot su Mac.
 Data UTC: 2026-12-08T16:27:35.732843+00:00
 Solo Air; CARGO_TARGET_DIR=<air-worktree>/.prova/target, CARGO_BUILD_JOBS=4. Nessuna app aperta dai test.
 Base0348a1fc include mainb71ef263 (#413); i9file sorgente/qualifiche Pro/Air e la sonda pubblica coincidono byte per byte con quelli compilati/testati.

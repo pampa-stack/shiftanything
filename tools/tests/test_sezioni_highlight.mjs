@@ -48,7 +48,7 @@ async function openPage(port, debugPort, language, width) {
   };
   // La pagina pesa 11 MB: la barra è in testa ma il pannello è in fondo, e catalog.js
   // accende la sezione solo dopo il parse. Si aspetta tutto prima di toccare la pagina.
-  for (let i = 0; i < 200 && !(await run("document.querySelectorAll('.sections .section-tab').length === 5 && !!document.querySelector('[data-explain-panel]') && !!document.querySelector('.app').dataset.section")); i++) await sleep(250);
+  for (let i = 0; i < 200 && !(await run("document.querySelectorAll('.sections .section-tab').length === 6 && !!document.querySelector('[data-explain-panel]') && !!document.querySelector('.app').dataset.section")); i++) await sleep(250);
   await sleep(800);
   return {run, send, close: async () => { await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); ws.close(); }};
 }

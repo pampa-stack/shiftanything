@@ -11,3 +11,12 @@
 
 /index.html
   Cache-Control: no-cache
+
+/repo.js
+  Cache-Control: no-cache
+
+/repo-*.html
+  Cache-Control: no-cache
+
+/shift-repo-v1.signed
+  Cache-Control: no-cache

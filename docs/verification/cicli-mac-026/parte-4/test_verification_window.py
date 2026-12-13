@@ -24,26 +24,34 @@ def progress():
 
 
 class VerificationTests(unittest.TestCase):
-    def run_gate(self, observation, timeout=False, observer_code=0, app_name='JASP'):
+    def run_gate(self, observation, timeout=False, observer_code=0, app_name='JASP',
+                 cg_count=1, owners=('42',), cleared_ax_status=0):
         clock = [0.0]
         visible = [True]
         def result(code, text):
             return subprocess.CompletedProcess([], code, text, '')
         def run(args, **kwargs):
+            self.assertIn(args[1], owners)
             if args[0].endswith('/window-info'):
-                return (result(0, 'CGWINDOW pid=42 width=400 height=70 onscreen=true') if visible[0]
-                        else result(1, 'NO ONSCREEN WINDOW FOR PRIVATE PID 42'))
+                self.assertEqual(len(args), 2)
+                line = f'CGWINDOW pid={args[1]} width=400 height=70 onscreen=true\n'
+                return (result(0, line * cg_count) if visible[0]
+                        else result(1, 'NO ONSCREEN WINDOW FOR PRIVATE PID ' + args[1]))
             if args[0].endswith('/verification-window'):
+                self.assertEqual(len(args), 2)
                 return result(observer_code, json.dumps(observation))
-            return result(0, '0 AXWindow') if visible[0] else result(1, 'NO WINDOWS trusted=true')
+            self.assertEqual(args, ['/own/ax', args[1], 'tree'])
+            return (result(0, '0 AXWindow') if visible[0]
+                    else result(1, f'NO WINDOWS AXStatus={cleared_ax_status} trusted=true'))
         def sleep(_):
             clock[0] = 300.0 if timeout else 1.0
             visible[0] = timeout
-        with patch.object(common, 'pids', side_effect=lambda args: ['42'] if args[-1] == 'CoreServicesUIAgent' else []), \
+        with patch.object(common, 'pids', side_effect=lambda args, **kw: owners if args[-1] == 'CoreServicesUIAgent' else []), \
              patch.object(common.subprocess, 'run', side_effect=run), \
              patch.object(common.time, 'monotonic', side_effect=lambda: clock[0]), \
              patch.object(common.time, 'sleep', side_effect=sleep):
             common.system_windows(Path('/own'), verifying_app=app_name)
+        self.assertFalse(visible[0], 'the caller resumed while verification was still visible')
 
     def test_unavailable_or_wrong_owner_observer_stops_even_with_valid_text(self):
         for code in (1, 77):
@@ -60,6 +68,15 @@ class VerificationTests(unittest.TestCase):
     def test_only_progress_is_a_notice_then_disappearance_allows_continuing(self):
         self.run_gate(progress())
 
+    def test_unreadable_ax_cannot_confirm_that_verification_finished(self):
+        with self.assertRaisesRegex(RuntimeError, 'STOP.*AX'):
+            self.run_gate(progress(), cleared_ax_status=-25204)
+
+    def test_second_visible_window_stops_even_if_ax_only_reports_progress(self):
+        for kwargs in ({'cg_count': 2}, {'owners': ('42', '43')}):
+            with self.subTest(kwargs=kwargs), self.assertRaisesRegex(RuntimeError, 'STOP.*multiple'):
+                self.run_gate(progress(), **kwargs)
+
     def test_any_other_button_stops_without_waiting(self):
         for label in ['Apri', 'Open', 'Sposta nel Cestino', 'Consenti', '']:
             with self.subTest(label=label):
@@ -71,6 +88,22 @@ class VerificationTests(unittest.TestCase):
     def test_progress_at_the_deadline_still_stops(self):
         with self.assertRaisesRegex(RuntimeError, 'timeout after 300s'):
             self.run_gate(progress(), timeout=True)
+
+    def test_last_process_scan_uses_only_remaining_wait_time(self):
+        clock = [0.0]
+        def scan(args, **kwargs):
+            self.assertEqual(args[0], '/usr/bin/pgrep')
+            if clock[0]:
+                self.assertLessEqual(kwargs['timeout'], 0.125)
+            found = not clock[0] and args[-1] == 'CoreServicesUIAgent'
+            return subprocess.CompletedProcess(args, 0 if found else 1, '42' if found else '', '')
+        def sleep(_):
+            clock[0] = 299.875
+        with patch.object(common.subprocess, 'run', side_effect=scan), \
+             patch.object(common, 'system_window', return_value=True), \
+             patch.object(common.time, 'monotonic', side_effect=lambda: clock[0]), \
+             patch.object(common.time, 'sleep', side_effect=sleep):
+            common.system_windows(Path('/own'), verifying_app='JASP')
 
     def transient_gate(self, mode):
         clock = [0.0]

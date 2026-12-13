@@ -167,7 +167,8 @@ def proven(verified, system, app_id):
 def to_ask(cards, verified):
     """Le schede su GitHub non provate su almeno un sistema, con le stelle oltre la soglia."""
     return [card for card in cards
-            if repository(card) and ((card.get("stars") or {}).get("count") or 0) > standard.MIN_STARS
+            if card.get("delivery") != "repo" and repository(card)
+            and ((card.get("stars") or {}).get("count") or 0) > standard.MIN_STARS
             and any(not proven(verified, system, card["id"]) for system in standard.SYSTEMS)]
 
 
@@ -202,7 +203,7 @@ def launcher_picks(found, selector=None):
     return {**picks, "_bundles": selector("bundles")}
 
 
-def sums_agree(release, name, digest, fetcher):
+def sums_agree(release, name, digest, fetcher, *, require_listed=False):
     """Se la release pubblica anche un `SHA256SUMS`, deve dire lo stesso del digest."""
     manifest = next((a for a in release.get("assets") or [] if str(a.get("name", "")).upper() in ("SHA256SUMS.TXT", "SHA256SUMS")), None)
     if manifest is None:
@@ -211,7 +212,7 @@ def sums_agree(release, name, digest, fetcher):
         listed = listed_hash(fetcher(manifest["browser_download_url"]) or "", name)
     except (OSError, ValueError):
         return False
-    return listed is None or listed == digest
+    return listed == digest or (listed is None and not require_listed)
 
 
 def downloadable(url):
@@ -223,7 +224,7 @@ def downloadable(url):
         return False
 
 
-def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, third_party=None, resolve=None):
+def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, third_party=None, resolve=None, *, require_listed=False):
     """Lo standard per ogni scheda non provata, per sistema: `{sistema: {id: esito}}`.
 
     `third_party` è `{id: {sistema: file_record}}` dai manifest winget o dai
@@ -241,9 +242,12 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
         for system in standard.SYSTEMS:
             if proven(verified, system, card["id"]):
                 continue
+            if card.get("delivery") == "repo":
+                result[system][card["id"]] = {"passes": False, "why": "scheda del repository"}
+                continue
             row = standard.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
                                     preferred=picks.get(card["id"], {}).get(system))
-            if row["passes"] and not sums_agree(release, row["asset"], row["sha256"], fetcher):
+            if row["passes"] and not sums_agree(release, row["asset"], row["sha256"], fetcher, require_listed=require_listed):
                 row = {"passes": False, "why": "il digest di GitHub e SHA256SUMS non coincidono"}
             if not row["passes"]:
                 candidate = (third_party or {}).get(card["id"], {}).get(system)
@@ -551,6 +555,9 @@ def entry_of(app_id, system, row, mac, today, linux=None, windows=None):
         return {**base, "kind": windows_kind, "sample": in_sample(app_id)}, ""
     if system != "macos/arm64":
         return None, "sistema senza installazione senza ricetta"
+    if app_id == "clipy":
+        # #352: la lettura statica non vede il dialogo all'apertura. Solo una nuova prova dal vivo può riaprire l'offerta.
+        return None, "Clipy 1.4.1 chiede Accessibilità al primo avvio (prova Mac #352)"
     if kind not in RULE_KINDS[system]:
         return None, f"il launcher non installa un pacchetto {row['suffix']} su Mac"
     reading = mac.get(app_id)
@@ -615,7 +622,7 @@ def evaluate_flathub(cards, verified, found, today, commits=None):
     allowed = standard.flathub_verificati()
     fetch = commits.__getitem__ if isinstance(commits, dict) else None
     for card in cards:
-        if not repository(card) or proven(verified, "linux/x64", card["id"]):
+        if card.get("delivery") == "repo" or not repository(card) or proven(verified, "linux/x64", card["id"]):
             continue
         flatpak_id = standard.flathub_id_of(card)
         if not flatpak_id or flatpak_id not in allowed:
@@ -636,10 +643,11 @@ def evaluate_flathub(cards, verified, found, today, commits=None):
 
 
 def build(cards, verified, found, picks=None, mac=None, previous=None, today=None, fetcher=None, head=None, linux=None,
-          third_party=None, resolve=None, flathub=None):
+          third_party=None, resolve=None, flathub=None, *, require_listed=False):
     """Il dato `{os: {arch: {id: voce}}}` e gli esiti dello standard con, per chi passa, perché il tasto non c'è."""
     today = today or datetime.now(timezone.utc).date()
-    results = evaluate(cards, verified, found, picks or {}, today, fetcher, head, third_party, resolve)
+    results = evaluate(cards, verified, found, picks or {}, today, fetcher, head, third_party, resolve,
+                       require_listed=require_listed)
     for app_id, row in evaluate_flathub(cards, verified, found, today, flathub).items():
         if not results["linux/x64"].get(app_id, {}).get("passes"):
             results["linux/x64"][app_id] = row
@@ -708,7 +716,9 @@ def repo_list(cards, verified, results, mac):
         if any(proven(verified, system, app_id) for system in standard.SYSTEMS):
             continue
         rows = [results[system].get(app_id) for system in standard.SYSTEMS]
-        if all(row and not row["passes"] and row["why"] in empty for row in rows):
+        if card.get("delivery") == "repo":
+            listed[app_id] = "scheda del repository"
+        elif all(row and not row["passes"] and row["why"] in empty for row in rows):
             listed[app_id] = "nessun pacchetto per Mac, Linux o Windows nell'ultima release"
         elif (mac.get(app_id) or {}).get("rule") == "eseguibile_senza_app" and card.get("delivery") != "desktop":
             listed[app_id] = "solo un programma da terminale o un server: nessuna app"

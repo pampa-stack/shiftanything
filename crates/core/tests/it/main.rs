@@ -2,7 +2,7 @@
 //! Its own binary: the set is process-wide, so this runs apart from the unit tests that read the built-in one.
 use artcraft_launcher_core::automation::{Operation, Request};
 use artcraft_launcher_core::curated;
-use artcraft_launcher_core::shift_cards::{Context, merge};
+use artcraft_launcher_core::shift_cards::{Context, is_github_repository, merge};
 use serde_json::{Value, json};
 
 fn new_card() -> Value {
@@ -54,4 +54,18 @@ fn without_the_test_feature_the_example_app_is_nowhere() {
     assert!(artcraft_launcher_core::CraftApp::by_id("examplecraft").is_none());
     assert!(artcraft_launcher_core::catalog::SUITE.iter().all(|app| app.id != "examplecraft"));
     assert!(artcraft_launcher_core::hosted_catalog::apps().iter().all(|app| app.id != "examplecraft"));
+}
+
+#[test]
+fn repository_links_are_only_https_github_roots() {
+    assert!(is_github_repository("https://github.com/prova-org/prova-nuova"));
+    for other in [
+        "http://github.com/prova-org/prova-nuova",
+        "https://example.org/prova-org/prova-nuova",
+        "https://github.com/prova-org/prova-nuova/releases",
+        "https://github.com/prova-org/..",
+        "https://github.com/prova-org/prova-nuova#readme",
+    ] {
+        assert!(!is_github_repository(other), "{other}");
+    }
 }

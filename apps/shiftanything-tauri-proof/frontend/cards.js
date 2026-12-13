@@ -21,7 +21,7 @@
     notStated: 'Non indicata', version: 'Versione', license: 'Licenza', platforms: 'Piattaforme documentate', site: 'Sito ufficiale',
     images: 'Fonte delle immagini', review: 'Verifica da fonti pubbliche', save: 'Salva nei preferiti', view: 'Vedi scheda', install: 'Installa',
     readOnly: 'Prova di sola lettura', noPreview: 'Anteprima non disponibile', stars: 'Stelle GitHub', flathub: 'Installazioni Flathub',
-    code: 'Codice', github: 'GitHub', agent: 'Controllo con un agente', screenshot: 'Screenshot', added: 'Aggiunta online',
+    code: 'Codice', repo: 'Codice sorgente', github: 'GitHub', agent: 'Controllo con un agente', screenshot: 'Screenshot', added: 'Aggiunta online',
     addedTip: 'Questa scheda è arrivata dall’elenco online e non è nella versione dell’app: si può vedere e aprire, non installare.',
     mcp: 'MCP disponibile', community: 'MCP della community', communityShort: 'MCP community', cli: 'Controllo CLI', api: 'Controllo API',
     none: 'Nessuna API, CLI o MCP trovata', licenseMissing: 'licenza non indicata',
@@ -30,7 +30,7 @@
     notStated: 'Not stated', version: 'Version', license: 'License', platforms: 'Documented platforms', site: 'Official site',
     images: 'Image source', review: 'Checked against public sources', save: 'Save to favorites', view: 'View app', install: 'Install',
     readOnly: 'Read-only proof', noPreview: 'Preview unavailable', stars: 'GitHub stars', flathub: 'Flathub installs',
-    code: 'Code', github: 'GitHub', agent: 'Agent control', screenshot: 'Screenshot', added: 'Added online',
+    code: 'Code', repo: 'Source code', github: 'GitHub', agent: 'Agent control', screenshot: 'Screenshot', added: 'Added online',
     addedTip: 'This card came from the online list and is not in this version of the app: it can be viewed and opened, not installed.',
     mcp: 'MCP available', community: 'Community MCP', communityShort: 'Community MCP', cli: 'CLI control', api: 'API control',
     none: 'No API, CLI or MCP found', licenseMissing: 'License not stated',
@@ -121,13 +121,16 @@
   }
   const image = (className, alt, loading) => el('img', {class: className, src: MISSING, alt, loading});
   const alternatives = card => card.alternatives.join(', ');
+  const primaryAction = card => card.delivery === 'repo'
+    ? anchor('btn', card.repo, T.repo, {'data-catalog-link': card.id})
+    : el('button', {class: 'btn', type: 'button', 'data-native-app': card.id, disabled: true, title: T.readOnly}, T.install);
 
   // ---- the three views ------------------------------------------------------------------------------------------
   function drawCell(card) {
     const label = agentLabel(card.agent);
     const platforms = platformsOf(card);
     const badges = el('div', {class: 'badges'},
-      el('span', {class: 'bdg'}, card.delivery === 'self-hosted' ? T.selfHosted : T.desktop),
+      el('span', {class: 'bdg'}, ({'self-hosted': T.selfHosted, repo: T.repo})[card.delivery] || T.desktop),
       el('span', {class: 'bdg acc remote-badge', title: T.addedTip}, T.added),
       agentBadge(label, false),
       platforms.length ? el('span', {class: 'platform-badges', role: 'group', 'aria-label': T.platforms}, ...platforms.map(([key, name, icon]) =>
@@ -149,7 +152,7 @@
         el('div', null, el('div', {class: ''}, T.updated), el('div', null, card.release?.date ? timeTag(card.release.date) : T.notStated)),
         el('div', null, el('div', {class: ''}, T.size), el('div', null, T.notStated))),
       el('div', {class: 'c-acts'},
-        el('button', {class: 'btn', type: 'button', 'data-native-app': card.id, disabled: true, title: T.readOnly}, T.install),
+        primaryAction(card),
         el('button', {type: 'button', class: 'btn', 'data-app-detail': card.id}, T.view)));
   }
 
@@ -163,7 +166,7 @@
       el('span', {class: 'byline-meta'}, starLink(card), sourceLink(card)),
       el('div', {class: 'c-acts'},
         heart(card.id, card.name),
-        el('button', {class: 'btn', type: 'button', 'data-native-app': card.id, disabled: true, title: T.readOnly}, T.install),
+        primaryAction(card),
         el('button', {class: 'btn', type: 'button', 'data-app-detail': card.id}, T.view)));
   }
 
@@ -192,8 +195,7 @@
           el('h1', null, card.name),
           el('div', {class: 'byline-meta'}, el('span', null, `${card.author} · ${categories.get(card.category) || card.category}`), starLink(card), sourceLink(card)),
           el('div', {class: 'detail-description'}, card.description[language])),
-        el('div', {class: 'detail-actions'}, heart(card.id, card.name),
-          el('button', {class: 'btn', type: 'button', 'data-native-app': card.id, disabled: true, title: T.readOnly}, T.install))),
+        el('div', {class: 'detail-actions'}, heart(card.id, card.name), primaryAction(card))),
       el('div', {class: 'detail-facts'},
         el('div', null, el('div', {class: 'h'}, T.version), el('div', null, card.release?.version || T.notStated)),
         el('div', null, el('div', {class: 'h'}, T.updated), el('div', null, card.release?.date ? timeTag(card.release.date) : T.notStated)),

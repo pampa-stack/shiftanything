@@ -118,10 +118,10 @@ prove cambiano directory o confrontano percorsi risolti.
 
 ## Catture Linux e accessibilità
 
-`ai-icons-linux-1440.png` e `ai-icons-linux-900.png` mostrano solo l’area
-applicativa a 1440×1000 e 900×1000, su Linux VPS2 con Xvfb e Chrome 156.0.8078.73
-con finestra. Le immagini e gli alberi completi `*-accessibility.json.gz` sono
-stati letti prima del commit. `media-provenance.json` registra metodo, data e hash.
+Le due catture storiche, a 1440×1000 e 900×1000, sono state rimosse nella #338
+perché mostravano gli avatar con ritratti. Gli alberi completi
+`*-accessibility.json.gz` restano come evidenza della #272. Sono stati letti
+assieme alle catture su Linux VPS2 con Xvfb e Chrome 156.0.8078.73 con finestra.
 
 Tre colonne a 1440 px, due a900; loghi allineati e spiegazioni conservate. Gli
 alberi hanno 30.608/30.312 nodi, il focus resta su AI e cinque regioni espongono
@@ -134,8 +134,8 @@ DISPLAY=:284 TMPDIR=target/ai272/tmp \
   XDG_CONFIG_HOME="$PWD/target/ai272/config" \
   XDG_CACHE_HOME="$PWD/target/ai272/cache" \
   AI_ICONS_PIPE=1 AI_ICONS_XVFB=1 REQUIRE_CHROME=1 \
-  AI_ICON_CAPTURE_DIR="$PWD/docs/verification/icone-repo-272" \
-  node --test tools/tests/test_sezioni_ai.mjs
+  AI_ICON_CAPTURE_DIR="$PWD/target/ai272/capture" \
+  node --test --test-name-pattern='tutte le icone AI sono locali' tools/tests/test_sezioni_ai.mjs
 ```
 
 CDP pipe serve perché il sandbox impedisce il listener TCP DevTools; le risposte
@@ -143,7 +143,7 @@ arrivano dallo stesso server locale tramite `Fetch.fulfillRequest`, senza cambia
 permessi o codice applicativo. TMPDIR relativo è limitato a Node, che mantiene la
 directory corrente, per rispettare il limite delle Unix socket di Chrome.
 
-Peso delle due PNG: **329.082 byte**. Totale PNG aggiunte, comprese le due copie
+Peso storico delle due PNG: **329.082 byte**. Totale PNG aggiunte nella #272, comprese le due copie
 delle icone: **5.142.828 byte (4,90 MiB)**. Gli alberi gzip aggiungono **1.213.844 byte**.
 
 ## Generatori e controlli

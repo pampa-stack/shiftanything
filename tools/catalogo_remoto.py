@@ -43,6 +43,8 @@ AUTO_CHECKED = ROOT / "apps" / "shiftanything-tauri-proof" / "auto-checked-platf
 EDITION = ROOT / "apps" / "shiftanything-tauri-proof" / "catalog-edition.json"
 FORMAT = 1
 FORMAT_V2 = 2
+FORMAT_REPO = "shift-repo-v1"
+MAX_REPO_BYTES = 16 << 20
 MAX_CARDS = 2000
 # Le chiavi di una scheda che viaggiano nel file (le stesse che `crates/core/src/shift_cards.rs` legge); `functions` resta incorporato.
 CARD_KEYS = (
@@ -348,11 +350,28 @@ def edition_committed():
     return tracked.returncode == 0 and not changed.stdout.strip()
 
 
-def check_document(data):
-    """Controlli prima di firmare: il file è davvero quello che l'app accetterà."""
-    if len(data) > MAX_BYTES:
+def read_signed_document(data):
+    if len(data) > MAX_REPO_BYTES:
         raise Refused("il file supera il tetto")
     document = json.loads(data.decode("utf-8"), object_pairs_hook=no_duplicate_keys)
+    if not isinstance(document, dict):
+        raise Refused("il documento non è un oggetto JSON")
+    return document
+
+
+def check_document(data):
+    """Controlli prima di firmare: il file è davvero quello che l'app accetterà."""
+    document = read_signed_document(data)
+    if document.get("format") == FORMAT_REPO:
+        from catalogo_repo import validate_entries
+
+        try:
+            validate_entries(document.get("entries"))
+        except (KeyError, TypeError, ValueError) as error:
+            raise Refused(f"catalogo Repo non valido: {error}") from error
+        return
+    if len(data) > MAX_BYTES:
+        raise Refused("il file supera il tetto")
     if document.get("format") == FORMAT_V2:
         return check_document_v2(data, document)
     if document.get("format") != FORMAT or not isinstance(document.get("sequence"), int) or document["sequence"] < 1:
@@ -477,20 +496,22 @@ def main(argv=None):
             if edition_committed() is False:
                 print("catalog-edition.json è cambiato: committalo (e fallo entrare in main) PRIMA di firmare", file=sys.stderr)
         elif args.command == "sign":
-            # Firmare è il rilascio: l'edizione deve essere fresca rispetto ai dati e alle schede, committata e già su main.
-            check_edition(release=True)
-            if edition_committed() is False:
-                raise Refused("catalog-edition.json ha modifiche non committate: committa l'edizione prima di firmare")
-            if edition_on_main() is not None and not fetch_main(hidden=(args.key_env,)):
-                raise Refused("`git fetch origin main` non è riuscito: senza la main aggiornata non si può sapere se l'edizione è già su main")
-            if edition_on_main() is False:
-                raise Refused("catalog-edition.json non è quello di origin/main (fai `git fetch`): unisci prima l'edizione in main con una PR, poi firma")
             data = Path(args.source).read_bytes()
+            # Repo has its own document and publishing cycle. The v1/v2 app edition
+            # must still match the committed edition on main before signing.
+            if read_signed_document(data).get("format") != FORMAT_REPO:
+                check_edition(release=True)
+                if edition_committed() is False:
+                    raise Refused("catalog-edition.json ha modifiche non committate: committa l'edizione prima di firmare")
+                if edition_on_main() is not None and not fetch_main(hidden=(args.key_env,)):
+                    raise Refused("`git fetch origin main` non è riuscito: senza la main aggiornata non si può sapere se l'edizione è già su main")
+                if edition_on_main() is False:
+                    raise Refused("catalog-edition.json non è quello di origin/main (fai `git fetch`): unisci prima l'edizione in main, poi firma")
             Path(args.out).write_bytes(sign(data, private_key(args.key_env), PUBLIC_KEY.read_bytes()))
             print(f"firmato: {args.out}")
         else:
             verify(Path(args.source).read_bytes(), Path(args.public_key).read_bytes())
-            print("firma e conteggi validi")
+            print("firma e documento validi")
     except Refused as why:
         print(f"RIFIUTATO: {why}", file=sys.stderr)
         return 1

@@ -247,7 +247,7 @@ class Wiring(unittest.TestCase):
         self.assertIn("latest-9BEADA6A1F5971CC.json", text)
         self.assertIn("SHIFT_KEY_BRIDGE_FILES", text)
         self.assertIn("SHIFT_LEGACY_LATEST_JSON", text)
-        self.assertIn("23 dicembre 2026", text)
+        self.assertIn("è chiuso dal 13 dicembre 2026", text, "the bridge of #497 is closed and RELEASE.md says when")
         self.assertIn("SHIFT_LEGACY_LATEST_SHA256=c5be994997b54ed95e4ea9762c7cc22547192beab6a486bed20888538ae09ae4", text)
 
 

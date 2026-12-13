@@ -732,3 +732,46 @@ class TestRevisione494Quinta(unittest.TestCase):
         per_url = {c["url"]: c for c in doc["entries"][0]["channels"]}
         self.assertEqual(per_url["https://www.youtube.com/@Nasc2"]["followers"], 50_000)
         self.assertEqual(per_url["https://www.youtube.com/@Ok"]["followers"], 90_000)
+
+
+class TestFonti587(unittest.TestCase):
+    def test_scoperta_unisce_le_fonti_senza_visitare_i_link(self):
+        from unittest import mock
+
+        def readme(url):
+            if url == "https://raw.githubusercontent.com/prova/awesome/HEAD/README.md":
+                return b"[Video](https://www.youtube.com/@Voce/videos) https://x.com/Voce"
+            if url == "https://raw.githubusercontent.com/prova/catalogo/HEAD/README.md":
+                return (b"https://youtube.com/@voce https://twitter.com/voce "
+                        b"https://youtube.com.example/@falso https://youtube.com/watch?v=falso")
+            self.fail(f"Richiesta inattesa: {url}")
+
+        with mock.patch.object(cy, "FONTI_AWESOME", ("prova/awesome",)):
+            candidati, fonti = cy.scopri_fonti(OGGI, [], readme, ["prova/catalogo"])
+        self.assertEqual(set(candidati), {("handle", "voce"), ("x", "voce")})
+        self.assertEqual(set(candidati[("handle", "voce")]), set(fonti))
+        self.assertEqual(set(candidati[("x", "voce")]), set(fonti))
+        self.assertEqual({f["gruppo"] for f in fonti.values()}, {"awesome", "catalogo"})
+
+    def test_importa_una_sola_scheda_per_id_con_immagine_e_criteri(self):
+        id_valido = "UC" + "A" * 22
+        validi = canale(id_valido, "Voce", "voce", iscritti=50_000, attivo_giorni_fa=1,
+                        descrizione="Learn Linux and programming with us.", lingua_audio="en")
+        senza_foto = canale("UC" + "B" * 22, "Senza foto", "senza-foto", iscritti=50_000, attivo_giorni_fa=1,
+                            descrizione="Linux", lingua_audio="en")
+        senza_foto["snippet"].pop("thumbnails")
+        sotto_soglia = canale("UC" + "C" * 22, "Soglia", "soglia", iscritti=10_000, attivo_giorni_fa=1,
+                             descrizione="Linux", lingua_audio="en")
+        fonti = {"lista": {"errore": None}, "readme": {"errore": None}}
+        candidati = {("handle", "voce"): ["lista"], ("id", id_valido): ["readme"],
+                     ("handle", "senza-foto"): ["lista"], ("handle", "soglia"): ["lista"],
+                     ("tiktok", "@voce"): ["lista"]}
+        doc, report, chiamate, _ = giro_isolato(
+            [], [validi, senza_foto, sotto_soglia], {}, scoperta=(candidati, fonti))
+        self.assertEqual([v["name"] for v in doc["entries"]], ["Voce"])
+        voce, = doc["entries"]
+        self.assertEqual(voce["channels"][0]["followers_source"], cy.fonte_api(id_valido))
+        self.assertEqual(voce["channels"][0]["followers_checked_on"], OGGI.isoformat())
+        self.assertTrue(voce["image"]["url"])
+        self.assertEqual(report["nuovi_per_fonte"], {"lista": 1, "readme": 1})
+        self.assertTrue(all(not c.startswith("search:") for c in chiamate))

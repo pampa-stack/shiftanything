@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import lettura_statica_mac_confronta as comparison
 import lettura_statica_mac_linux as linux
+import macho_team
 
 
 class Reading(unittest.TestCase):
@@ -70,6 +71,42 @@ class Reading(unittest.TestCase):
         self.assertIsNone(reading["bundle_id"])
         self.assertEqual(["arm64"], reading["archs"])
 
+
+    def test_cms_team_requires_the_signed_code_directory_and_the_signer_ou(self):
+        # Original synthetic Mach-O and CodeDirectory. Model the two OpenSSL
+        # calls to exercise the parser on hosts without the Linux sandbox.
+        directory = bytearray(63)
+        struct.pack_into(">III", directory, 0, 0xFADE0C02, len(directory), 0x20200)
+        struct.pack_into(">I", directory, 48, 52)
+        directory[52:] = b"OWNTEAM123\0"
+        cms = b"own detached signature"
+        wrapper = struct.pack(">II", 0xFADE0B01, len(cms) + 8) + cms
+        table = struct.pack(">IIII", 0, 28, 0x10000, 28 + len(directory))
+
+        def executable(code_directory):
+            signature = struct.pack(">III", 0xFADE0CC0, 28 + len(code_directory) + len(wrapper), 2)
+            signature += table + code_directory + wrapper
+            header = struct.pack("<IIIIIIII", 0xFEEDFACF, 0x100000C, 0, 2, 1, 16, 0, 0)
+            main = self.root / "main"
+            main.write_bytes(header + struct.pack("<IIII", 0x1D, 16, 48, len(signature)) + signature)
+            return main
+
+        def sandbox(command, source, output=None):
+            if command[1] == "cms":
+                self.assertIn("-verify", command)
+                self.assertNotIn("-no_content_verify", command)
+                self.assertEqual(cms, (source / "signature").read_bytes())
+                if (source / "directory").read_bytes() != directory:
+                    return 1, "content verification failure"
+                (output / "signer.pem").write_text("-----BEGIN CERTIFICATE-----\nOWN\n-----END CERTIFICATE-----\n")
+                return 0, ""
+            return 0, f"subject=\n    OU={ou}\nCertificate:\n  1.2.840.113635.100.6.1.13:\n"
+
+        ou = "OWNTEAM123"
+        self.assertEqual(ou, macho_team.read_team(executable(directory), sandbox))
+        self.assertIsNone(macho_team.read_team(executable(directory.replace(b"OWNTEAM123", b"OTHERTEAM1")), sandbox))
+        ou = "OTHERTEAM1"
+        self.assertIsNone(macho_team.read_team(executable(directory), sandbox))
 
     def test_unverified_bytes_never_reach_the_archive_reader(self):
         item = {"id": "own", "url": "https://own.invalid/a.zip", "asset": "a.zip", "bytes": 200, "sha256": "a" * 64}

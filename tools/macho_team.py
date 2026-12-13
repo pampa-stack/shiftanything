@@ -1,4 +1,9 @@
-"""Read the Developer ID team declared by an embedded Mach-O CMS signature."""
+"""Read the Developer ID team declared by an embedded Mach-O CMS signature.
+
+Mach-O File Format Reference: mach_header, fat_header and fat_arch.
+Apple TN3126: LC_CODE_SIGNATURE, CodeDirectory and CMS.
+OpenSSL cms(1): detached content verification and signer extraction.
+"""
 
 import re
 import struct

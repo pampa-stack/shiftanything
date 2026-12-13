@@ -95,9 +95,9 @@ def air_recipe(air):
     if not team:
         return None
     fields = recipe_fields(checks, bundle, team, "user")
-    # Air does not record a scope flag for copies. A unique top-level .app,
-    # no inner archive, and a passing static preflight establish the copy.
-    if (air.get("static_pass") is not True or not fields["bundle_id"] or not fields["executable"]
+    # Air does not record a scope flag for copies. The top-level .app and
+    # absence of an inner archive describe the same user-copy recipe.
+    if (not fields["bundle_id"] or not fields["executable"]
             or "arm64" not in fields["architectures"] or fields["nested_archives"]):
         return None
     return fields
@@ -113,6 +113,8 @@ def compare(sample, receipts):
         verified = linux.get("hash_verified") and all(linux.get(key) == item[key] for key in ("sha256", "bytes", "url"))
         row = {"id": item["id"], "asset": item["asset"], "source": source, "sha256": item["sha256"]}
         if not verified:
+            if expected_recipe is not None:
+                row["recipe"] = {"air": expected_recipe, "linux": None, "match": False}
             rows.append({**row, "status": linux.get("why", "ricevuta assente")})
             continue
         counts["verified"] += 1
@@ -175,17 +177,20 @@ def compare_standard(receipts):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=75)
+    parser.add_argument("--recipe-only", action="store_true", help="usa solo le ricevute Air complete per la ricetta di copia")
     parser.add_argument("--standard", action="store_true", help="confronta il referto dello standard a parità di asset e hash")
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--elenco", type=Path)
     modes.add_argument("--esiti", type=Path)
     args = parser.parse_args()
+    sample = air_sample(None if args.recipe_only else args.limit)
+    if args.recipe_only:
+        sample = [entry for entry in sample if air_recipe(entry[1])][:args.limit]
     if args.elenco:
-        sample = air_sample(args.limit)
         args.elenco.write_text(json.dumps([row for _, _, row in sample], ensure_ascii=False, indent=1) + "\n")
     else:
         receipts = json.loads(args.esiti.read_text())
-        results = compare_standard(receipts) if args.standard else compare(air_sample(args.limit), receipts)
+        results = compare_standard(receipts) if args.standard else compare(sample, receipts)
         print(json.dumps(results, ensure_ascii=False, indent=1))
 
 

@@ -706,6 +706,10 @@ def entry_of(app_id, system, row, mac, today, linux=None, windows=None, flathub_
     if not reading or reading.get("sha256") != row["sha256"]:
         return None, "pacchetto Mac non ancora letto"
     rule = reading["rule"]
+    if reading.get("reader") == MAC_CMS_READER:
+        if not linux_mac_copy(reading, row):
+            return None, "lettura Linux senza ricetta di copia Mac e Team ID per gli stessi byte"
+        rule = "nessuna"
     if rule == "fuori":
         return None, reading["why"]
     app = reading.get("app") or {}
@@ -726,16 +730,38 @@ def entry_of(app_id, system, row, mac, today, linux=None, windows=None, flathub_
     if identity:
         entry["mac"] = identity
     if rule == "nessuna":
+        if reading.get("reader") == MAC_CMS_READER:
+            try:
+                check_identity(identity, app_id, complete=True)
+            except Refused as error:
+                return None, str(error)
         return entry, ""
     return {**entry, "rule": rule}, reading["why"]
 
 
+MAC_CMS_READER = "linux-cms-v1"
+
+
+def linux_mac_copy(reading, row):
+    """Match the exact measured asset and require a Team ID for the user-copy recipe."""
+    app = reading.get("app") or {}
+    return (reading.get("reader") == MAC_CMS_READER
+            and reading.get("hash_verified") is True
+            and all(reading.get(field) == row.get(field) and row.get(field) is not None
+                    for field in ("sha256", "bytes", "url", "asset"))
+            and reading.get("structural_pass") is True and reading.get("checks", {}).get("scope") == "user"
+            and reading.get("apps") == 1 and not reading.get("license") and not reading.get("inner")
+            and app.get("depth") == 1 and "arm64" in app.get("archs", [])
+            and isinstance(app.get("team"), str) and re.fullmatch(r"[A-Z0-9]{10}", app["team"]) is not None)
+
+
 def mac_identity(reading, app_id):
     """Ciò che la lettura ha trovato nel pacchetto, nelle sole forme che il launcher accetta. Il team
-    c'è solo se i controlli di Apple sono passati: senza, il launcher chiede il consenso."""
+    viene dalla verifica Air o dal firmatario CMS di una ricetta di copia Linux."""
     app = reading.get("app") or {}
     found = {"bundle_id": app.get("bundle_id"), "bundle_name": app.get("bundle_name"),
-             "team": app.get("team") if app.get("signature", "developer_id_notarizzata") == "developer_id_notarizzata" else None,
+             "team": app.get("team") if (app.get("signature", "developer_id_notarizzata") == "developer_id_notarizzata"
+                                         or reading.get("reader") == MAC_CMS_READER) else None,
              "minimum_macos": str(app["minimum_macos"]) if app.get("minimum_macos") else None, "inner": reading.get("inner")}
     programs = reading.get("programs") or []
     own = [p for p in programs if standard.squash(app_id) in standard.squash(p.rsplit("/", 1)[-1])]

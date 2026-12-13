@@ -3,7 +3,7 @@
 use artcraft_launcher_core::Installed;
 use serde::{Deserialize, Serialize};
 
-pub use artcraft_launcher_core::flathub::{IDS, supported};
+pub use artcraft_launcher_core::flathub::{IDS, catalog_ids, supported};
 
 /// What the launcher says when `flatpak` is not on the machine. It never fakes an
 /// installed app: it names the command that installs Flatpak itself.
@@ -54,7 +54,7 @@ pub(crate) use linux::{Action, InventoryScan, UserFlatpak};
 #[cfg(target_os = "linux")]
 mod linux {
     use super::{Owned, Status};
-    use artcraft_launcher_core::flathub::RECIPES;
+    use artcraft_launcher_core::flathub::{RECIPES, catalog_commit, catalog_flatpak_id};
     use artcraft_launcher_core::{InstallSource, Installed, version};
     use sha2::{Digest, Sha256};
     use std::os::unix::fs::MetadataExt;
@@ -336,20 +336,26 @@ mod linux {
             scan: Option<&InventoryScan>,
         ) -> Result<Status, String> {
             let (id, reference) = recipe(catalog_id)?;
+            let checked = if RECIPES.iter().any(|(app, _)| *app == catalog_id) { None } else { Some(catalog_commit(catalog_id, id)) };
             let deployments = match scan {
                 Some(scan) => self.deployments_from_rows(scan.rows.as_ref().map_err(Clone::clone)?, &reference),
                 None => self.deployments(&reference),
             }?;
             let trusted = scan.map_or_else(|| self.verify_remote().is_ok(), |scan| scan.trusted);
             if deployments.is_empty() {
-                let installable = trusted || scan.map_or_else(|| self.remote_missing().unwrap_or(false), |scan| scan.remote_missing);
+                let installable = checked.as_ref().is_none_or(Option::is_some)
+                    && (trusted || scan.map_or_else(|| self.remote_missing().unwrap_or(false), |scan| scan.remote_missing));
                 return Ok(Status { installable, ..Status::default() });
             }
             let deployed = selected(&deployments);
             let location = self.location(&reference, deployed)?;
             let can_open = exported_gui(&location, id);
             let managed = trusted && record.is_some_and(|r| self.reviewed_deployment(id, &reference, deployed).is_ok_and(|found| &found == r));
-            let update_available = managed && remote_latest && self.remote_commit(&reference).is_ok_and(|commit| commit != deployed.commit);
+            let update_available = managed
+                && remote_latest
+                && self
+                    .remote_commit(&reference)
+                    .is_ok_and(|commit| commit != deployed.commit && checked.as_ref().is_none_or(|value| value.as_ref() == Some(&commit)));
             let version_label = deployed.version_label();
             Ok(Status {
                 installable: managed,
@@ -425,6 +431,12 @@ mod linux {
                 Action::Install | Action::Update => Some(self.remote_commit(&reference)?),
                 Action::Remove => None,
             };
+            if let Some(target) = &target
+                && !RECIPES.iter().any(|(app, _)| *app == catalog_id)
+                && catalog_commit(catalog_id, id).as_ref() != Some(target)
+            {
+                return Err("The current Flathub commit has not been checked by the catalog".into());
+            }
             // Revalidate after querying the network. Never add --reinstall or --delete-data.
             self.verify_remote()?;
             let before = self.deployments(&reference)?;
@@ -466,16 +478,11 @@ mod linux {
     }
 
     fn recipe(catalog_id: &str) -> Result<(&'static str, String), String> {
-        let (_, id) = RECIPES.iter().find(|(known, _)| *known == catalog_id).ok_or("Unknown Flatpak app")?;
-        // Only a reviewed Flathub id that is verified or published by the app's author is
-        // installable: anything else is refused before Flatpak is even asked.
-        let verified = artcraft_launcher_core::curated::apps()
-            .iter()
-            .find(|app| app.id == catalog_id)
-            .is_some_and(artcraft_launcher_core::flathub::approved_catalog_identity);
-        if !verified {
-            return Err("This Flathub id is not verified nor published by the app author".into());
-        }
+        let app = artcraft_launcher_core::curated::apps().iter().find(|app| app.id == catalog_id).ok_or("Unknown Flatpak app")?;
+        let id = match RECIPES.iter().find(|(known, _)| *known == catalog_id) {
+            Some((_, id)) if artcraft_launcher_core::flathub::approved_catalog_identity(app) => *id,
+            _ => catalog_flatpak_id(app).ok_or("This Flathub id has no approved catalog identity")?,
+        };
         Ok((id, format!("app/{id}/x86_64/stable")))
     }
 

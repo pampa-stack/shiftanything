@@ -16,11 +16,47 @@ class CanaliCatalogoTests(unittest.TestCase):
     def setUp(self):
         self.today = date(2026, 12, 12)
         self.card = {"id": "cerulean", "name": "Cerulean", "repo": "https://github.com/upstream/Cerulean",
-                     "website": "https://cerulean.org", "stars": {"count": 2500}}
+                     "website": "https://cerulean.org", "stars": {"count": 3}}
         self.release = {"tag_name": "v1.2.0", "published_at": "2026-11-01T00:00:00Z", "assets": [], "draft": False, "prerelease": False}
 
-    def test_stesso_nome_winget_non_basta_per_un_file_sul_sito(self):
-        index = [("Project.Cerulean", "Cerulean", "1.2.0", "manifests/p/Project/Cerulean/1.2.0")]
+    def check(self, package, release=None, read_hash=lambda *args: "a" * 64):
+        return tool.checked_file(self.card, tool.WINDOWS, package, release or self.release, self.today,
+                                 lambda url, card: (url, 50, None), {}, lambda *args: (True, ""), read_hash)
+
+    def windows_asset(self, digest="a" * 64, version="1.2.0"):
+        name = f"Cerulean-{version}-win-x64.exe"
+        return {"name": name, "size": 50, "digest": f"sha256:{digest}" if digest else None,
+                "browser_download_url": f'{self.card["repo"]}/releases/download/v{version}/{name}'}
+
+    def test_manifest_comunita_accetta_solo_il_file_github_con_lo_stesso_hash(self):
+        self.release["assets"] = [self.windows_asset()]
+        mirror = "https://community.invalid/download/Cerulean-1.2.0-win-x64.exe"
+        package = third.file_record("winget", mirror, "a" * 64, kind="inno", version="1.2.0", arch="x64", scope="user")
+        state, _, entry = self.check(package)
+        self.assertEqual(state, "sbloccata")
+        self.assertEqual(entry["url"], self.windows_asset()["browser_download_url"])
+        self.assertEqual(entry["url"].split("/")[2], "github.com")
+        self.assertEqual(self.check(dict(package, sha256="b" * 64))[0], "senza_canale")
+        wrong_repo = dict(self.windows_asset(), browser_download_url=mirror)
+        self.assertEqual(self.check(package, dict(self.release, assets=[wrong_repo]))[0], "senza_canale")
+
+    def test_versione_indietro_architettura_o_scope_macchina_restano_fuori(self):
+        self.release["assets"] = [self.windows_asset()]
+        url = self.windows_asset()["browser_download_url"]
+        package = third.file_record("winget", url, "a" * 64, kind="inno", version="1.2.0", arch="x64", scope="user")
+        for changed in ({"version": "1.1.0"}, {"arch": "arm64"}, {"scope": "machine"}, {"scope": None}):
+            with self.subTest(changed=changed):
+                self.assertNotEqual(self.check(dict(package, **changed))[0], "sbloccata")
+
+    def test_senza_digest_github_si_misurano_i_byte_del_file_esatto(self):
+        asset = self.windows_asset(digest=None)
+        self.release["assets"] = [asset]
+        package = third.file_record("winget", asset["browser_download_url"], "a" * 64,
+                                    kind="inno", version="1.2.0", arch="x64", scope="user")
+        self.assertEqual(self.check(package)[0], "sbloccata")
+        self.assertEqual(self.check(package, read_hash=lambda *args: "b" * 64)[0], "senza_canale")
+
+    def test_winget_eredita_scope_utente_dal_manifest(self):
         installer = b"""
 PackageIdentifier: Project.Cerulean
 PackageVersion: 1.2.0
@@ -29,41 +65,21 @@ InstallerType: inno
 Scope: user
 Installers:
 - Architecture: x64
-  InstallerUrl: https://cerulean.org/Cerulean-1.2.0-win-x64.exe
+  InstallerUrl: https://github.com/upstream/Cerulean/releases/download/v1.2.0/Cerulean-1.2.0-win-x64.exe
   InstallerSha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-- Architecture: arm64
-  InstallerUrl: https://cerulean.org/Cerulean-1.2.0-win-arm64.exe
-  InstallerSha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 """
-        def discover(package_url):
-            locale = f"PackageIdentifier: Project.Cerulean\nPackageVersion: 1.2.0\nPackageUrl: {package_url}\n".encode()
-            return list(tool.winget_matches([self.card], index, lambda url: installer if url.endswith(".installer.yaml") else locale))
+        [entry] = tool.winget_rows(installer, "Project.Cerulean", "1.2.0")
+        self.assertEqual(entry["scope"], "user")
+        self.assertEqual(entry["arch"], "x64")
 
-        self.assertFalse(discover("https://github.com/upstream/Cerulean-fork"))
-        [(_, _, row)] = discover(self.card["repo"])
-        self.assertEqual(row["arch"], "x64")
-        self.assertEqual(row["scope"], "user")
-
-    def test_versione_indietro_o_scope_macchina_resta_fuori_dalle_aggiunte(self):
-        for version, scope, expected in (("1.2.0", "user", "sbloccata"), ("1.1.0", "user", "solo_537"),
-                                         ("1.2.0", "machine", "solo_537")):
-            with self.subTest(version=version, scope=scope):
-                url = f'{self.card["repo"]}/releases/download/v{version}/Cerulean-{version}-win-x64.exe'
-                file = third.file_record("winget", url, "a" * 64, kind="inno", version=version, arch="x64", scope=scope)
-                state, _, entry = tool.checked_file(self.card, tool.WINDOWS, file, self.release, self.today,
-                                                     lambda url, card: (url, 50, None), {})
-                self.assertEqual(state, expected)
-                if state == "sbloccata":
-                    self.assertEqual(set(entry) & {"scope", "file_version"}, set())
-
-    def test_appstream_abbina_repo_esatto_con_verifica_senza_usare_il_nome(self):
+    def test_appstream_abbina_repo_esatto_anche_per_un_pacchetto_community(self):
         xml = b"""<components>
         <component type="desktop-application"><id>org.upstream.OtherName</id>
           <url type="vcs-browser">https://github.com/upstream/Cerulean</url>
           <custom><value key="flathub::verification::verified">true</value></custom>
         </component>
         <component type="desktop-application"><id>org.upstream.Cerulean</id>
-          <url type="homepage">https://github.com/upstream/Cerulean</url>
+          <url type="homepage">https://github.com/unrelated/Cerulean</url>
         </component>
         <component type="desktop-application"><id>org.upstream.Fork</id>
           <url type="homepage">https://github.com/upstream/Cerulean-fork</url>
@@ -82,14 +98,14 @@ Installers:
         ref_url = f"https://dl.flathub.org/repo/refs/heads/app/{app_id}/x86_64/stable"
         data = {
             f"{tool.studio.URL_FLATHUB}/{app_id}": json.dumps({
-                "metadata": {"flathub::verification::verified": "true"},
-                "urls": {"vcs-browser": self.card["repo"]},
+                "type": "desktop-application", "releases": [{"type": "stable", "version": "1.2.0"}],
+                "urls": {"vcs_browser": self.card["repo"]},
             }).encode(),
             f"https://flathub.org/api/v2/summary/{app_id}": b'{"branch":"stable","arches":["x86_64"],"download_size":2500}',
             ref_url: b"a" * 64,
         }
         row, updated, _ = tool.flathub_match(card, app_id, data.get, {}, self.today, self.release)
-        self.assertTrue(row["passes"])
+        self.assertEqual(row["sha256"], "a" * 64)
         self.assertEqual(updated["distribution"][0]["note"], "dato già presente")
         del data[ref_url]
         row, updated, _ = tool.flathub_match(card, app_id, data.get, {}, self.today, self.release)

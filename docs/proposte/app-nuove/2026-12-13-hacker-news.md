@@ -3,7 +3,7 @@
 Show HN e prima pagina corrente via Algolia, prime pagine storiche dall’archivio ufficiale. [Algolia](https://hn.algolia.com/api) · [Archivio Hacker News](https://news.ycombinator.com/front)
 
 **8.017 repository trovati, 135 schede entrate, 106 solo repo.**
-Installa disponibile su macOS per 0 app, su Linux per 16 e su Windows per 17. Restano **25 letture statiche** di pacchetti per Mac Apple silicon. [Elenco per il MAIN](2026-12-13-hacker-news-mac-list.json)
+Installa disponibile su macOS per 0 app, su Linux per 15 e su Windows per 15. Restano **24 letture statiche** di pacchetti per Mac Apple silicon. [Elenco per il MAIN](2026-12-13-hacker-news-mac-list.json)
 
 ## Esiti del censimento
 
@@ -27,7 +27,7 @@ Installa disponibile su macOS per 0 app, su Linux per 16 e su Windows per 17. Re
 | [fugleramme](https://github.com/arnegiacomo/fugleramme) | 4.190 | [MIT](https://github.com/arnegiacomo/fugleramme/blob/69cefd5b457136771545f75d56337d3e0a589591/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49711544) |
 | [colibri](https://github.com/JustVugg/colibri) | 56.101 | [Apache-2.0](https://github.com/JustVugg/colibri/blob/3f367b9bd0b426db1856948c0df94219e1b1a0b7/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=48842459) |
 | [turbo-fieldfare](https://github.com/drumih/turbo-fieldfare) | 7.499 | [Apache-2.0](https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49098510) |
-| [zigzag](https://github.com/simpsoka/zigzag) | 1.434 | [Apache-2.0](https://github.com/simpsoka/zigzag/blob/87de71daaa12138c4b4bbc1cb51e185ce1d3c731/LICENSE) | windows/x64 | ZigZag.dmg | [Hacker News](https://news.ycombinator.com/item?id=50470488) |
+| [zigzag](https://github.com/simpsoka/zigzag) | 1.434 | [Apache-2.0](https://github.com/simpsoka/zigzag/blob/87de71daaa12138c4b4bbc1cb51e185ce1d3c731/LICENSE) | — | ZigZag.dmg | [Hacker News](https://news.ycombinator.com/item?id=50470488) |
 | [kage](https://github.com/tamnd/kage) | 3.576 | [MIT](https://github.com/tamnd/kage/blob/5b9e8207406b9044f7dc1564c78196ba139e3a68/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=48529990) |
 | [whiteboard](https://github.com/devdotfast/whiteboard) | 3.608 | [MIT](https://github.com/devdotfast/whiteboard/blob/d64c715aec7f82c32c7b98aeb079edc1dcf3a1fa/LICENSE) | windows/x64 | Whiteboard-darwin-arm64-0.5.2.dmg | [Hacker News](https://news.ycombinator.com/item?id=49833867) |
 | [reladraw](https://github.com/reladraw/reladraw) | 1.216 | [Apache-2.0](https://github.com/reladraw/reladraw/blob/f1c7b5f9effe8afe8a5c34dea6a368b7630a3aa5/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49858513) |
@@ -103,7 +103,7 @@ Installa disponibile su macOS per 0 app, su Linux per 16 e su Windows per 17. Re
 | [manimgx](https://github.com/academa-labs/manimgx) | 3.077 | [MIT](https://github.com/academa-labs/manimgx/blob/1fb4dd7327bf5ed7d0c40d022c05cb816455ae1d/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=50037852) |
 | [explainroo](https://github.com/vincentsch/explainroo) | 1.647 | [MIT](https://github.com/vincentsch/explainroo/blob/5dbd3af80c278d3646afd0da0a4e524032cf52d8/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=49908484) |
 | [rawmakase](https://github.com/pch/rawmakase) | 1.804 | [MIT](https://github.com/pch/rawmakase/blob/b75605e7f0dce0af1993a5ae15648255a90dfcf0/LICENSE) | linux/x64, windows/x64 | rawmakase-v0.13.0-macos-arm64.dmg | [Hacker News](https://news.ycombinator.com/item?id=49906493) |
-| [rowel](https://github.com/fwdai/rowel) | 1.095 | [GPL-3.0](https://github.com/fwdai/rowel/blob/ea712c26e8f740cc844861d0466f38b9a8a59fd7/LICENSE) | linux/x64, windows/x64 | Rowel_universal.dmg | [Hacker News](https://news.ycombinator.com/item?id=50735725) |
+| [rowel](https://github.com/fwdai/rowel) | 1.095 | [GPL-3.0](https://github.com/fwdai/rowel/blob/ea712c26e8f740cc844861d0466f38b9a8a59fd7/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=50735725) |
 | [macro](https://github.com/macro-inc/macro) | 6.980 | [AGPL-3.0](https://github.com/macro-inc/macro/blob/8d27174a725df4d697d1ea607f7533f270637d39/LICENSE.txt) | linux/x64 | — | [Hacker News](https://news.ycombinator.com/item?id=48546561) |
 | [datalevin](https://github.com/datalevin/datalevin) | 1.504 | [EPL-2.0](https://github.com/datalevin/datalevin/blob/2cb50b45b1b60268a8820957c94bff70314cefd5/LICENSE) | — | — | [Hacker News](https://news.ycombinator.com/item?id=48997465) |
 | [MacPacker](https://github.com/MacPacker/MacPacker) | 1.724 | [GPL-3.0](https://github.com/MacPacker/MacPacker/blob/1c50edd1702f23c8750f888a11dbe4f6b0f2fea4/LICENSE) | — | MacPacker_v1.4.0.dmg | [Hacker News](https://news.ycombinator.com/item?id=49265124) |

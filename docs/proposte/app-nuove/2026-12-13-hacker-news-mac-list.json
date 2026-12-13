@@ -98,13 +98,6 @@
     "bytes": 148882796
   },
   {
-    "id": "rowel",
-    "url": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_universal.dmg",
-    "asset": "Rowel_universal.dmg",
-    "sha256": "73aa7c7d0146d20a67e5f8dee0fb671e491b4bb9bc862424e432fe26efb316ce",
-    "bytes": 49727612
-  },
-  {
     "id": "skills-hub",
     "url": "https://github.com/qufei1993/skills-hub/releases/download/v1.2.0/Skills-Hub-v1.2.0-macOS-aarch64.dmg",
     "asset": "Skills-Hub-v1.2.0-macOS-aarch64.dmg",

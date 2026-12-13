@@ -598,6 +598,10 @@ def ricostruisci_hacker_news(rilevazioni, uscita):
 
     snapshot = controllo.read_json(rilevazioni)
     giorno = date.fromisoformat(snapshot["giorno"])
+    esiti_path = rilevazioni.with_name(f"{giorno}-hacker-news-esiti.json")
+    esiti_auto = controllo.read_json(esiti_path)
+    data_esiti = date.fromisoformat(esiti_auto["date"])
+    esiti_freschi = 0 <= (giorno - data_esiti).days <= controllo.STALE_DAYS
     cards = {card["id"]: card for card in controllo.read_json(CARDS)}
     auto = controllo.read_json(controllo.AUTO)
     schede, mac = [], []
@@ -617,19 +621,21 @@ def ricostruisci_hacker_news(rilevazioni, uscita):
                 esito = standard.evaluate(card, stelle, release, sistema, giorno, preferred=nome)
                 if not esito["passes"] or esito["asset"] != nome:
                     raise ValueError(f"{app_id}: pacchetto {nome} senza riscontro nello standard")
+                esito_auto = esiti_auto["systems"].get(sistema, {}).get(app_id, {})
+                esito = verifica_esito_hn(controllo, release, esito, esito_auto, rilevata.get("hash_manifesto", {}))
                 os_name, arch = sistema.split("/")
                 voce = auto.get(os_name, {}).get(arch, {}).get(app_id)
-                offerta = bool(voce and controllo.is_fresh(voce, giorno) and controllo.offers(voce))
+                offerta = bool(esito["passes"] and esiti_freschi and esito_auto.get("offered") is True
+                               and voce and controllo.is_fresh(voce, giorno) and controllo.offers(voce)
+                               and all(voce.get(k) == esito.get(v) for k, v in
+                                       (("tag", "tag"), ("asset", "asset"), ("sha256", "sha256"), ("size", "bytes"))))
                 if offerta:
-                    for campo_auto, campo_esito in (("tag", "tag"), ("asset", "asset"), ("sha256", "sha256"), ("size", "bytes")):
-                        if voce[campo_auto] != esito[campo_esito]:
-                            raise ValueError(f"{app_id}: offerta {sistema} diversa dalla rilevazione")
                     offerte[os_name].add(app_id)
                 esito["offered"] = offerta
-                if lettura.get("note"):
-                    esito["note"] = lettura["note"]
+                if esito_auto.get("note"):
+                    esito["note"] = esito_auto["note"]
                 sistemi[sistema] = esito
-                if sistema == "macos/arm64" and not offerta:
+                if sistema == "macos/arm64" and esito["passes"] and not offerta:
                     mac.append({"id": app_id, **{k: esito[k] for k in ("url", "asset", "sha256", "bytes")}})
         schede.append({
             **{k: card[k] for k in ("id", "name", "repo")}, "stars": stelle,
@@ -654,6 +660,22 @@ def ricostruisci_hacker_news(rilevazioni, uscita):
     (uscita / f"{base}.md").write_text(rapporto_hacker_news(risultato, nome_mac), encoding="utf-8")
 
 
+def verifica_esito_hn(controllo, release, candidato, esito_auto, hash_manifesto):
+    """Una rilevazione di release non sostituisce un esito del controllo automatico."""
+    esito = dict(candidato)
+    campi = ("tag", "asset", "sha256", "bytes", "url", "release_date")
+    if esito_auto.get("passes") is not True:
+        esito.update(passes=False, why=esito_auto.get("why", "esito del controllo automatico assente"))
+    elif any(esito_auto.get(k) != candidato[k] for k in campi):
+        esito.update(passes=False, why="il pacchetto del controllo automatico è diverso")
+    else:
+        testo = "\n".join(f"{digest}  {nome}" for nome, digest in hash_manifesto.items())
+        if not controllo.sums_agree(release, candidato["asset"], candidato["sha256"], lambda _: testo,
+                                    require_listed=True):
+            esito.update(passes=False, why="hash assente o diverso nel manifesto SHA256SUMS")
+    return esito
+
+
 def rapporto_hacker_news(risultato, nome_mac):
     rapporto = risultato["rapporto"]
     installa = rapporto["installa"]
@@ -673,7 +695,8 @@ def rapporto_hacker_news(risultato, nome_mac):
     for scheda in risultato["schede"]:
         sistemi = scheda["proposta"]["sistemi"]
         offerti = ", ".join(s for s, esito in sistemi.items() if esito["offered"]) or "—"
-        mac = sistemi.get("macos/arm64", {}).get("asset", "—")
+        esito_mac = sistemi.get("macos/arm64", {})
+        mac = esito_mac["asset"] if esito_mac.get("passes") and not esito_mac["offered"] else "—"
         righe.append(
             f"| [{scheda['name']}]({scheda['repo']}) | {numero_it(scheda['stars'])} | "
             f"[{scheda['license']}]({scheda['license_url']}) | {offerti} | {mac} | [Hacker News]({scheda['fonte']}) |"

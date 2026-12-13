@@ -201,7 +201,7 @@ def launcher_picks(found, selector=None):
     return {**picks, "_bundles": selector("bundles")}
 
 
-def sums_agree(release, name, digest, fetcher):
+def sums_agree(release, name, digest, fetcher, *, require_listed=False):
     """Se la release pubblica anche un `SHA256SUMS`, deve dire lo stesso del digest."""
     manifest = next((a for a in release.get("assets") or [] if str(a.get("name", "")).upper() in ("SHA256SUMS.TXT", "SHA256SUMS")), None)
     if manifest is None:
@@ -210,7 +210,7 @@ def sums_agree(release, name, digest, fetcher):
         listed = listed_hash(fetcher(manifest["browser_download_url"]) or "", name)
     except (OSError, ValueError):
         return False
-    return listed is None or listed == digest
+    return listed == digest or (listed is None and not require_listed)
 
 
 def downloadable(url):
@@ -222,7 +222,7 @@ def downloadable(url):
         return False
 
 
-def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, third_party=None, resolve=None):
+def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, third_party=None, resolve=None, *, require_listed=False):
     """Lo standard per ogni scheda non provata, per sistema: `{sistema: {id: esito}}`.
 
     `third_party` è `{id: {sistema: file_record}}` dai manifest winget o dai
@@ -242,7 +242,7 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
                 continue
             row = standard.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
                                     preferred=picks.get(card["id"], {}).get(system))
-            if row["passes"] and not sums_agree(release, row["asset"], row["sha256"], fetcher):
+            if row["passes"] and not sums_agree(release, row["asset"], row["sha256"], fetcher, require_listed=require_listed):
                 row = {"passes": False, "why": "il digest di GitHub e SHA256SUMS non coincidono"}
             if not row["passes"]:
                 candidate = (third_party or {}).get(card["id"], {}).get(system)
@@ -629,10 +629,11 @@ def evaluate_flathub(cards, verified, found, today, commits=None):
 
 
 def build(cards, verified, found, picks=None, mac=None, previous=None, today=None, fetcher=None, head=None, linux=None,
-          third_party=None, resolve=None, flathub=None):
+          third_party=None, resolve=None, flathub=None, *, require_listed=False):
     """Il dato `{os: {arch: {id: voce}}}` e gli esiti dello standard con, per chi passa, perché il tasto non c'è."""
     today = today or datetime.now(timezone.utc).date()
-    results = evaluate(cards, verified, found, picks or {}, today, fetcher, head, third_party, resolve)
+    results = evaluate(cards, verified, found, picks or {}, today, fetcher, head, third_party, resolve,
+                       require_listed=require_listed)
     for app_id, row in evaluate_flathub(cards, verified, found, today, flathub).items():
         if not results["linux/x64"].get(app_id, {}).get("passes"):
             results["linux/x64"][app_id] = row

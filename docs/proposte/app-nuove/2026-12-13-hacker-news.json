@@ -5,11 +5,11 @@
   "entrate": 135,
   "installa": {
    "macos": 0,
-   "linux": 16,
-   "windows": 17
+   "linux": 15,
+   "windows": 15
   },
   "solo_repo": 106,
-  "letture_mac": 25,
+  "letture_mac": 24,
   "esiti": {
    "alias dello stesso repository": 3,
    "data della release assente o fuori dal periodo": 3,
@@ -130,8 +130,8 @@
       "note": "pacchetto Mac non ancora letto"
      },
      "linux/x64": {
-      "passes": true,
-      "why": "",
+      "passes": false,
+      "why": "il digest di GitHub e SHA256SUMS non coincidono",
       "tag": "v0.1.22",
       "asset": "ZigZag-0.1.22-x86_64-linux.tar.gz",
       "suffix": ".tar.gz",
@@ -139,12 +139,11 @@
       "bytes": 32880342,
       "url": "https://github.com/simpsoka/zigzag/releases/download/v0.1.22/ZigZag-0.1.22-x86_64-linux.tar.gz",
       "release_date": "2026-12-12",
-      "offered": false,
-      "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
+      "offered": false
      },
      "windows/x64": {
-      "passes": true,
-      "why": "",
+      "passes": false,
+      "why": "il digest di GitHub e SHA256SUMS non coincidono",
       "tag": "v0.1.22",
       "asset": "ZigZag-0.1.22-x86_64-windows-setup.exe",
       "suffix": ".exe",
@@ -152,7 +151,7 @@
       "bytes": 23574048,
       "url": "https://github.com/simpsoka/zigzag/releases/download/v0.1.22/ZigZag-0.1.22-x86_64-windows-setup.exe",
       "release_date": "2026-12-12",
-      "offered": true
+      "offered": false
      }
     }
    }
@@ -2238,8 +2237,8 @@
    "proposta": {
     "sistemi": {
      "macos/arm64": {
-      "passes": true,
-      "why": "",
+      "passes": false,
+      "why": "il digest di GitHub e SHA256SUMS non coincidono",
       "tag": "v1.2.3",
       "asset": "Rowel_universal.dmg",
       "suffix": ".dmg",
@@ -2247,12 +2246,11 @@
       "bytes": 49727612,
       "url": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_universal.dmg",
       "release_date": "2026-12-06",
-      "offered": false,
-      "note": "pacchetto Mac non ancora letto"
+      "offered": false
      },
      "linux/x64": {
-      "passes": true,
-      "why": "",
+      "passes": false,
+      "why": "il digest di GitHub e SHA256SUMS non coincidono",
       "tag": "v1.2.3",
       "asset": "Rowel_amd64.AppImage",
       "suffix": ".appimage",
@@ -2260,11 +2258,11 @@
       "bytes": 108022264,
       "url": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_amd64.AppImage",
       "release_date": "2026-12-06",
-      "offered": true
+      "offered": false
      },
      "windows/x64": {
-      "passes": true,
-      "why": "",
+      "passes": false,
+      "why": "il digest di GitHub e SHA256SUMS non coincidono",
       "tag": "v1.2.3",
       "asset": "Rowel_x64-setup.exe",
       "suffix": ".exe",
@@ -2272,7 +2270,7 @@
       "bytes": 16004365,
       "url": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_x64-setup.exe",
       "release_date": "2026-12-06",
-      "offered": true
+      "offered": false
      }
     }
    }

@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
@@ -147,6 +148,44 @@ class TestHackerNews(unittest.TestCase):
                     self.assertEqual((uscita / nome).read_bytes(), (nuove.USCITA / nome).read_bytes())
             rapporto = (uscita / f"{base}.md").read_text(encoding="utf-8")
             self.assertIn(f"[Elenco per il MAIN]({base}-mac-list.json)", rapporto)
+
+    def test_installa_richiede_esito_fresco_auto_e_manifesto_concorde(self):
+        import controllo_automatico as controllo
+
+        base = "2026-12-13-hacker-news"
+        id_app, sistema = "rawmakase", "linux/x64"
+        for caso in ("concorde", "hash assente", "hash diverso", "esito assente",
+                     "esito non offerto", "esiti scaduti", "auto assente", "auto scaduto"):
+            with self.subTest(caso=caso), tempfile.TemporaryDirectory() as directory:
+                uscita = Path(directory)
+                rilevazioni = json.loads((nuove.USCITA / f"{base}-rilevazioni.json").read_text())
+                esiti = json.loads((nuove.USCITA / f"{base}-esiti.json").read_text())
+                auto = json.loads(controllo.AUTO.read_text())
+                voto = esiti["systems"][sistema][id_app]
+                hashes = rilevazioni["schede"][id_app]["hash_manifesto"]
+                if caso == "hash assente":
+                    del hashes[voto["asset"]]
+                elif caso == "hash diverso":
+                    hashes[voto["asset"]] = SHA
+                elif caso == "esito assente":
+                    del esiti["systems"][sistema][id_app]
+                elif caso == "esito non offerto":
+                    voto["offered"] = False
+                elif caso == "esiti scaduti":
+                    esiti["date"] = "2026-10-01"
+                elif caso == "auto assente":
+                    del auto["linux"]["x64"][id_app]
+                elif caso == "auto scaduto":
+                    auto["linux"]["x64"][id_app]["date"] = "2026-10-01"
+                input_path = uscita / f"{base}-rilevazioni.json"
+                auto_path = uscita / "auto.json"
+                for path, dati in ((input_path, rilevazioni), (uscita / f"{base}-esiti.json", esiti), (auto_path, auto)):
+                    path.write_text(json.dumps(dati), encoding="utf-8")
+                with patch.object(controllo, "AUTO", auto_path):
+                    nuove.ricostruisci_hacker_news(input_path, uscita)
+                rapporto = json.loads((uscita / f"{base}.json").read_text())
+                scheda = next(c for c in rapporto["schede"] if c["id"] == id_app)
+                self.assertEqual(scheda["proposta"]["sistemi"][sistema]["offered"], caso == "concorde")
 
     def test_fonti_paginazione_deduplica_e_cache(self):
         from urllib.parse import parse_qs, urlsplit

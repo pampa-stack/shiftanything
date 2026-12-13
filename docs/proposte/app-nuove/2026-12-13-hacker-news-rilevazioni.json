@@ -46,6 +46,12 @@
               "size": 23574048,
               "digest": "sha256:98f69d237b88d0da5d4e1c5b3d876715d531e685fa35e61e7ae8477b842ee17b",
               "downloadUrl": "https://github.com/simpsoka/zigzag/releases/download/v0.1.22/ZigZag-0.1.22-x86_64-windows-setup.exe"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "size": 161,
+              "digest": "sha256:f07f45a4a04aca2a4f303e301c908d918dfceab4259b4b24da1b4bebc1eb7f1b",
+              "downloadUrl": "https://github.com/simpsoka/zigzag/releases/download/v0.1.22/SHA256SUMS.txt"
             }
           ],
           "pageInfo": {
@@ -55,16 +61,17 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "ZigZag.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "ZigZag.dmg"
         },
         "linux/x64": {
-          "asset": "ZigZag-0.1.22-x86_64-linux.tar.gz",
-          "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
+          "asset": "ZigZag-0.1.22-x86_64-linux.tar.gz"
         },
         "windows/x64": {
           "asset": "ZigZag-0.1.22-x86_64-windows-setup.exe"
         }
+      },
+      "hash_manifesto": {
+        "ZigZag.dmg": "9b7a91ec2dff3c5217121f7843eb2e886a40e866fbc0ffe086350641326ea449"
       }
     },
     "kage": {},
@@ -104,12 +111,10 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "Whiteboard-darwin-arm64-0.5.2.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "Whiteboard-darwin-arm64-0.5.2.dmg"
         },
         "linux/x64": {
-          "asset": "whiteboard_0.5.2-1_amd64.deb",
-          "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
+          "asset": "whiteboard_0.5.2-1_amd64.deb"
         },
         "windows/x64": {
           "asset": "Whiteboard-0.5.2-Setup.exe"
@@ -153,12 +158,10 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "OpenKnowledge-arm64.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "OpenKnowledge-arm64.dmg"
         },
         "linux/x64": {
-          "asset": "OpenKnowledge-amd64.deb",
-          "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
+          "asset": "OpenKnowledge-amd64.deb"
         },
         "windows/x64": {
           "asset": "OpenKnowledge-Setup-x64.exe"
@@ -201,8 +204,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "Yogurt-mac-arm64.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "Yogurt-mac-arm64.dmg"
         },
         "linux/x64": {
           "asset": "Yogurt-linux-x86_64.AppImage"
@@ -250,12 +252,10 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "Rowboat-darwin-arm64-1.1.4.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "Rowboat-darwin-arm64-1.1.4.dmg"
         },
         "linux/x64": {
-          "asset": "rowboat-linux_1.1.4_amd64.deb",
-          "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
+          "asset": "rowboat-linux_1.1.4_amd64.deb"
         },
         "windows/x64": {
           "asset": "Rowboat-win32-x64-1.1.4-setup.exe"
@@ -292,12 +292,10 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "esp32sim-0.4.0-macos-arm64.tar.gz",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "esp32sim-0.4.0-macos-arm64.tar.gz"
         },
         "linux/x64": {
-          "asset": "esp32sim-0.4.0-linux-x86_64.tar.gz",
-          "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
+          "asset": "esp32sim-0.4.0-linux-x86_64.tar.gz"
         }
       }
     },
@@ -326,8 +324,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "PalmierPro.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "PalmierPro.dmg"
         }
       }
     },
@@ -379,8 +376,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "spotatui_0.49.0_aarch64.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "spotatui_0.49.0_aarch64.dmg"
         },
         "linux/x64": {
           "asset": "spotatui-desktop_0.49.0_amd64.AppImage"
@@ -426,8 +422,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "kcc_macos_arm_13.0.4.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "kcc_macos_arm_13.0.4.dmg"
         },
         "linux/x64": {
           "asset": "kcc_linux-13.0.4-x86_64.AppImage"
@@ -484,15 +479,13 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "TubeHaus-2.9.0-mac-arm64.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "TubeHaus-2.9.0-mac-arm64.dmg"
         },
         "linux/x64": {
           "asset": "TubeHaus-2.9.0-linux-x86_64.AppImage"
         },
         "windows/x64": {
-          "asset": "TubeHaus-2.9.0.msi",
-          "note": "proprietà MSI illeggibili"
+          "asset": "TubeHaus-2.9.0.msi"
         }
       }
     },
@@ -553,12 +546,10 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "StemDeck-macOS-arm64.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "StemDeck-macOS-arm64.dmg"
         },
         "linux/x64": {
-          "asset": "StemDeck-Linux-x64.tar.gz",
-          "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
+          "asset": "StemDeck-Linux-x64.tar.gz"
         },
         "windows/x64": {
           "asset": "StemDeck-Windows-x64.zip"
@@ -640,8 +631,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "Skills-Hub-v1.2.0-macOS-aarch64.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "Skills-Hub-v1.2.0-macOS-aarch64.dmg"
         },
         "linux/x64": {
           "asset": "Skills-Hub-v1.2.0-Linux-x64.AppImage"
@@ -680,6 +670,12 @@
               "size": 39223517,
               "digest": "sha256:d704c2af63acaaa23c663b84cb10d125134a39a8ade7a982083e126a4f2f437b",
               "downloadUrl": "https://github.com/pch/rawmakase/releases/download/v0.13.0/rawmakase-v0.13.0-x86_64-pc-windows-msvc-setup.exe"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 4217,
+              "digest": "sha256:0aa92ad7cc6f18cd24d81c07384c17065e3218ae5e919b63e3c389779c866f60",
+              "downloadUrl": "https://github.com/pch/rawmakase/releases/download/v0.13.0/SHA256SUMS"
             }
           ],
           "pageInfo": {
@@ -689,8 +685,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "rawmakase-v0.13.0-macos-arm64.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "rawmakase-v0.13.0-macos-arm64.dmg"
         },
         "linux/x64": {
           "asset": "rawmakase-0.13.0-x86_64.AppImage"
@@ -698,6 +693,11 @@
         "windows/x64": {
           "asset": "rawmakase-v0.13.0-x86_64-pc-windows-msvc-setup.exe"
         }
+      },
+      "hash_manifesto": {
+        "rawmakase-0.13.0-x86_64.AppImage": "c718235d1d8627f790a691dd2b19e622e727cb24046d218b0350f317a60e6adf",
+        "rawmakase-v0.13.0-macos-arm64.dmg": "8361f4a4171a9d3c25a1650ec2aa28f959df13b7680d0c3f95f32bfb83ba9372",
+        "rawmakase-v0.13.0-x86_64-pc-windows-msvc-setup.exe": "d704c2af63acaaa23c663b84cb10d125134a39a8ade7a982083e126a4f2f437b"
       }
     },
     "rowel": {
@@ -727,6 +727,12 @@
               "size": 16004365,
               "digest": "sha256:25cc0ddb7e38f5562ee189dbac89707723afb00beb98459f6a06430a78141604",
               "downloadUrl": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_x64-setup.exe"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 612,
+              "digest": "sha256:44beb5d56446a4b76edfc871e25a1e17f2a918b42383ab446065657bf5fda5bb",
+              "downloadUrl": "https://github.com/fwdai/rowel/releases/download/v1.2.3/SHA256SUMS"
             }
           ],
           "pageInfo": {
@@ -736,8 +742,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "Rowel_universal.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "Rowel_universal.dmg"
         },
         "linux/x64": {
           "asset": "Rowel_amd64.AppImage"
@@ -745,7 +750,8 @@
         "windows/x64": {
           "asset": "Rowel_x64-setup.exe"
         }
-      }
+      },
+      "hash_manifesto": {}
     },
     "macro": {
       "release": {
@@ -800,8 +806,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "MacPacker_v1.4.0.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "MacPacker_v1.4.0.dmg"
         }
       }
     },
@@ -861,6 +866,12 @@
               "size": 5029396,
               "digest": "sha256:3f7db02824a1a0836af899793dcd51d8aec5873ff2bfe731a685df69353345e0",
               "downloadUrl": "https://github.com/timhartmann7/omnyssh/releases/download/v1.1.5/OmnySSH-x86_64-setup.exe"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 1051,
+              "digest": "sha256:7083328c05a294f0781c50b349c47cbe64d6db219186eb34cc29ccb7ffb75f4f",
+              "downloadUrl": "https://github.com/timhartmann7/omnyssh/releases/download/v1.1.5/SHA256SUMS"
             }
           ],
           "pageInfo": {
@@ -870,8 +881,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "OmnySSH-aarch64-apple-darwin.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "OmnySSH-aarch64-apple-darwin.dmg"
         },
         "linux/x64": {
           "asset": "OmnySSH-x86_64.AppImage"
@@ -879,6 +889,11 @@
         "windows/x64": {
           "asset": "OmnySSH-x86_64-setup.exe"
         }
+      },
+      "hash_manifesto": {
+        "OmnySSH-x86_64.AppImage": "d391229e74225582df7222b22602bd0a8aaae90585f1b039d05b1cf1d2bc0ecb",
+        "OmnySSH-x86_64-setup.exe": "3f7db02824a1a0836af899793dcd51d8aec5873ff2bfe731a685df69353345e0",
+        "OmnySSH-aarch64-apple-darwin.dmg": "d654b1769655974a1fc00aecf305b06f4d51185b8ad4bdd24de268a70b22552b"
       }
     },
     "vicinae": {
@@ -917,8 +932,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "Vicinae.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "Vicinae.dmg"
         },
         "linux/x64": {
           "asset": "Vicinae-x86_64.AppImage"
@@ -961,8 +975,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "Highball.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "Highball.dmg"
         }
       }
     },
@@ -993,6 +1006,12 @@
               "size": 126353408,
               "digest": "sha256:796dc379ea7baba401d49c49ed2916c11162cad467463b7f9ec044d93f0a5e37",
               "downloadUrl": "https://github.com/jub0t/Concat/releases/download/v0.2.14/Concat-0.2.14-windows-x86_64.msi"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 1369,
+              "digest": "sha256:e504b70765f12a2b592a645a07069ee60b63f292de7028e4da8e2d07fb66a401",
+              "downloadUrl": "https://github.com/jub0t/Concat/releases/download/v0.2.14/SHA256SUMS"
             }
           ],
           "pageInfo": {
@@ -1002,16 +1021,19 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "Concat-0.2.14-macos-arm64.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "Concat-0.2.14-macos-arm64.dmg"
         },
         "linux/x64": {
           "asset": "Concat-0.2.14-x86_64.AppImage"
         },
         "windows/x64": {
-          "asset": "Concat-0.2.14-windows-x86_64.msi",
-          "note": "ALLUSERS=1: installazione per macchina"
+          "asset": "Concat-0.2.14-windows-x86_64.msi"
         }
+      },
+      "hash_manifesto": {
+        "Concat-0.2.14-macos-arm64.dmg": "528de446a27c7933ab1109072c708a9cbcb66bcc93cc6f6a518e2e049ae84948",
+        "Concat-0.2.14-x86_64.AppImage": "962a36402351b4d8c2d87f280094ec28628c184ccf36810fefb08138f34e26e8",
+        "Concat-0.2.14-windows-x86_64.msi": "796dc379ea7baba401d49c49ed2916c11162cad467463b7f9ec044d93f0a5e37"
       }
     },
     "omnivore": {},
@@ -1053,8 +1075,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "OpenTakeoff_1.0.53_aarch64.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "OpenTakeoff_1.0.53_aarch64.dmg"
         },
         "linux/x64": {
           "asset": "OpenTakeoff_1.0.53_amd64.AppImage"
@@ -1088,8 +1109,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "Crisp.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "Crisp.dmg"
         }
       }
     },
@@ -1144,15 +1164,13 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "HatchZip-aarch64.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "HatchZip-aarch64.dmg"
         },
         "linux/x64": {
           "asset": "HatchZip-x86_64.AppImage"
         },
         "windows/x64": {
-          "asset": "HatchZip-x64.msi",
-          "note": "proprietà MSI illeggibili"
+          "asset": "HatchZip-x64.msi"
         }
       }
     },
@@ -1180,8 +1198,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "TablePro-0.90.0-arm64.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "TablePro-0.90.0-arm64.dmg"
         }
       }
     },
@@ -1207,6 +1224,12 @@
               "size": 16934974,
               "digest": "sha256:21f51a4b90a23317a7b07a86a8c63ecfa2dad5fd0996d12ba50bbadd3df0bbfe",
               "downloadUrl": "https://github.com/zephium-browser/Zephium/releases/download/v1.0.5/Zephium-Windows-x64-setup.exe"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 562,
+              "digest": "sha256:e9219a2893427b4c43abd975e6cd15fbcf2096c96b17c90404bf47a38efb3c1f",
+              "downloadUrl": "https://github.com/zephium-browser/Zephium/releases/download/v1.0.5/SHA256SUMS"
             }
           ],
           "pageInfo": {
@@ -1216,12 +1239,15 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "Zephium-macOS-arm64.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "Zephium-macOS-arm64.dmg"
         },
         "windows/x64": {
           "asset": "Zephium-Windows-x64-setup.exe"
         }
+      },
+      "hash_manifesto": {
+        "Zephium-macOS-arm64.dmg": "11c35eace71e21af87ccdbc3049f96d028850faf1c2013bcfc36d4b9b7d4bcdc",
+        "Zephium-Windows-x64-setup.exe": "21f51a4b90a23317a7b07a86a8c63ecfa2dad5fd0996d12ba50bbadd3df0bbfe"
       }
     },
     "openshelf": {},
@@ -1258,8 +1284,7 @@
           "asset": "Skykeep-linux-x86_64.AppImage"
         },
         "windows/x64": {
-          "asset": "Skykeep-windows-x64.msi",
-          "note": "ALLUSERS=1: installazione per macchina"
+          "asset": "Skykeep-windows-x64.msi"
         }
       }
     },
@@ -1297,6 +1322,12 @@
               "size": 56416154,
               "digest": "sha256:8fdcb71bd14092060a7cb84debbf5f42b449b2d2fd8be4948371fe4e6708c913",
               "downloadUrl": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.14/FluxDown-0.6.14-windows-x64-setup.exe"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "size": 5342,
+              "digest": "sha256:ae36abbc32ad4a3b05406cb0f1b3cff00daab402a44e108652196c1435826cd9",
+              "downloadUrl": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.14/SHA256SUMS.txt"
             }
           ],
           "pageInfo": {
@@ -1306,8 +1337,7 @@
       },
       "letture": {
         "macos/arm64": {
-          "asset": "FluxDown-0.6.14-macos-arm64.dmg",
-          "note": "pacchetto Mac non ancora letto"
+          "asset": "FluxDown-0.6.14-macos-arm64.dmg"
         },
         "linux/x64": {
           "asset": "FluxDown-0.6.14-linux-x64.AppImage"
@@ -1315,6 +1345,11 @@
         "windows/x64": {
           "asset": "FluxDown-0.6.14-windows-x64-setup.exe"
         }
+      },
+      "hash_manifesto": {
+        "FluxDown-0.6.14-linux-x64.AppImage": "e331f45fc9927db0126f1ac3f286918e35f077d3fb4c1e1b30a23d7eab48b3f3",
+        "FluxDown-0.6.14-windows-x64-setup.exe": "8fdcb71bd14092060a7cb84debbf5f42b449b2d2fd8be4948371fe4e6708c913",
+        "FluxDown-0.6.14-macos-arm64.dmg": "8e53aa8a9aa58d21c14cf1bdc033702251784a604e3bc14168af4ffc4b35d8b4"
       }
     },
     "greenlight": {},

@@ -128,4 +128,4 @@ Il giro mensile scrive [counts.json](counts.json) con l’unione dei pulsanti at
 e le voci uniche di `data/repo.json`. Le classificazioni preliminari sono riportate come
 `repo_classificati`. Il giro con PR accoda un messaggio alla Regia per ciascun traguardo
 attraversato (Installa 1.000, 2.000, 3.000; Repo 5.000, 10.000). Il comando
-`packaging/release-notes.py --counts-out counts.json` esporta i conteggi dal commit della release.
+`python3 packaging/release-notes.py COMMIT --counts-out counts.json` esporta i conteggi dal commit della release.

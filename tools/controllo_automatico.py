@@ -31,6 +31,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -42,6 +43,7 @@ from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import controllo_github
+from lettura_archivio_linux import download as download_for_reading
 import canali_terzi as third  # riuso: fonte winget/Homebrew con hash, solo dentro l'autore
 import standard_installabile as standard
 
@@ -593,18 +595,11 @@ def fetch_msi_reading(app_id, repo, row):
     if not repo:
         raise ValueError("repository sconosciuto")
     url = f"https://github.com/{repo}/releases/download/{row['tag']}/{row['asset']}"
-    digest, size = hashlib.sha256(), 0
     with tempfile.TemporaryDirectory() as work:
+        if shutil.disk_usage(work).free < MSI_MAX_BYTES:
+            raise OSError("spazio insufficiente per leggere il pacchetto MSI")
         target = Path(work) / "package.msi"
-        with urlopen(Request(url, headers={"User-Agent": "ShiftAnything-Catalog/1.0"}), timeout=120) as response, open(target, "wb") as out:
-            while chunk := response.read(1 << 20):
-                size += len(chunk)
-                if size > min(MSI_MAX_BYTES, row["bytes"] + 1):
-                    raise ValueError("il file è più lungo di quello del dato")
-                digest.update(chunk)
-                out.write(chunk)
-        if size != row["bytes"] or digest.hexdigest() != row["sha256"]:
-            raise ValueError("lunghezza o hash diversi da quelli del dato")
+        download_for_reading(url, target, row["sha256"], row["bytes"], max_bytes=MSI_MAX_BYTES)
         return msi_scope(target.read_bytes())
 
 

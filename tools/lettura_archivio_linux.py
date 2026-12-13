@@ -54,10 +54,10 @@ def choose(app_id, names):
     return None
 
 
-def download(url, to, digest, size):
+def download(url, to, digest, size, *, max_bytes=MAX_BYTES):
     """Scarica `url` in `to`; rifiuta se la lunghezza o l'hash non sono quelli del dato."""
     sha = hashlib.sha256()
-    if not 0 < size <= MAX_BYTES:
+    if not 0 < size <= max_bytes:
         raise ValueError("dimensione oltre il limite di lettura")
     total = 0
     start = time.monotonic()

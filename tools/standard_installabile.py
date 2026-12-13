@@ -244,6 +244,10 @@ def same_component(name, names):
     `setup`) or a version: `veans-1.0-darwin…` is not Vikunja, `vikunja-cli` neither, while
     `vikunja-desktop-1.0…` and a nameless `windows-x86_64-installer.zip` are.
     """
+    # CodexBar Desktop is the separate Qt frontend published beside the Mac menu bar app.
+    if "codexbar" in names and "codexbardesktop" not in names and re.match(r"codexbar[-_. ]*desktop(?:[-_. ]|$)", name, re.I):
+        return False
+
     stem = name.lower()
     for suffix in sorted({s for group in SUFFIXES.values() for s in group}, key=len, reverse=True):
         if stem.endswith(suffix):

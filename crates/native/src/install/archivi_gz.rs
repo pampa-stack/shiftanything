@@ -56,6 +56,7 @@ pub fn install(app: &CraftApp, file: &Path, recipe: &ArchiveRecipe, paths: &Path
         busy: Some(if recipe.programs.is_empty() { exe_in_use } else { folder_in_use }),
         entry_from: recipe.entry_from,
         deb_root: recipe.deb_root,
+        in_place_update: recipe.allows_in_place_update(),
     };
     archive_tree::install_with(app, file, &recipe.layout, paths, options)
 }

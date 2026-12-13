@@ -34,6 +34,15 @@ python3 tools/catalogo_winget.py --cache "$cache" --report "$report" \
 Per aggiornare i dati del checkout si aggiunge `--apply`. La misura e il
 confronto sotto sono verifiche statiche. I setup Windows non sono stati eseguiti.
 
+## Dopo la #627
+
+Partendo dal commit `4bcbb1c0` di main, `install_key_counts` passa da 545 a
+564 offerte Windows. Ho ricalcolato le 19 offerte già revisionate contro
+la nuova base. Clippy conserva la scheda della #627, con l'ID
+`io-github-0-don-clippy`. OpenChatCut resta l'unica nuova scheda rispetto
+a questa base. Le esclusioni e il campione sotto si riferiscono alla
+misura iniziale.
+
 ## Campione di 20
 
 Ordine deterministico per hash dell'identificativo, fra i pacchetti verificati.

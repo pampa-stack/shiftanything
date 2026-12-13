@@ -7,6 +7,7 @@ una chiamata API per repository. Lo standard valuta il pacchetto per ogni sistem
 I repository con release recente e senza pacchetti candidati sono proposti con il solo link.
 
     python3 tools/app_nuove_trending.py --cache CARTELLA [--out CARTELLA] [--apri-pr]
+    python3 tools/app_nuove_trending.py importa --cache CARTELLA
 
 Con `--hacker-news` il giro separato legge Show HN e la prima pagina corrente via Algolia,
 più le prime pagine storiche dall'archivio ufficiale. Legge GitHub con GraphQL e cache su disco.
@@ -669,6 +670,49 @@ def numero_it(n):
     return f"{n:,}".replace(",", ".")
 
 
+def importa(argv):
+    """Importa candidati per il controllo automatico e per il generatore di schede."""
+    import importatore_fonti as fonti
+
+    parser = argparse.ArgumentParser(description=importa.__doc__)
+    parser.add_argument("--cache", required=True, type=Path)
+    parser.add_argument("--out", type=Path, default=ROOT / "data/importatore/candidati")
+    parser.add_argument("--data", type=date.fromisoformat, default=datetime.now(timezone.utc).date())
+    parser.add_argument("--campione", type=int, default=0, help="limita le fonti paginate per un giro di prova")
+    parser.add_argument("--fonte", choices=fonti.PRIORITA, action="append", help="limita il giro alle fonti indicate")
+    args = parser.parse_args(argv)
+    if args.campione < 0:
+        parser.error("--campione deve essere positivo o zero")
+    if (args.campione or args.fonte) and args.out.resolve() == (ROOT / "data/importatore/candidati").resolve():
+        parser.error("specificare --out per un giro parziale")
+
+    lettori = {
+        "ecosyste-repos": fonti.ecos_repos,
+        "ecosyste-awesome": fonti.ecos_repos,
+        "homebrew": fonti.homebrew,
+        "winget": fonti.winget,
+        "flathub": fonti.flathub,
+        "snap": fonti.snap,
+        **{"ecosyste-" + nome: fonti.ecos_packages for nome in fonti.REGISTRI},
+        "github-search": fonti.github_search,
+        "github-trending": lambda *a: fonti.github_trending(*a, interpreta=da_trending),
+        "openalternative": fonti.openalternative,
+        **{"telegram-" + nome.lower(): lambda *a: fonti.telegram(*a, interpreta=da_lista) for nome in fonti.TELEGRAM},
+    }
+    sorgenti = {nome: lettori[nome] for nome in fonti.PRIORITA if not args.fonte or nome in args.fonte}
+    try:
+        # Un giro con un'altra data apre una cache nuova. La data resta stabile alla ripresa.
+        cache = fonti.Cache(args.cache / args.data.isoformat(), USER_AGENT)
+        catalogo = json.loads(CARDS.read_text(encoding="utf-8"))
+        esito = fonti.giro(cache, args.out, catalogo, args.data, args.campione, sorgenti,
+                           salva_parziale=bool(args.campione or args.fonte))
+    except (OSError, ValueError) as errore:
+        print(f"Importazione interrotta: {errore}", file=sys.stderr)
+        return 1
+    print(json.dumps({"fonti": esito, "richieste": cache.richieste, "risposte_in_cache": cache.riusi}, ensure_ascii=False))
+    return int(any("errore" in risultato for risultato in esito.values()))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cache", type=Path, help="cartella che ricorda cosa è già stato valutato (e dove vanno il testo della PR e, senza --apri-pr, le proposte)")
@@ -758,4 +802,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(importa(sys.argv[2:]) if sys.argv[1:2] == ["importa"] else main())

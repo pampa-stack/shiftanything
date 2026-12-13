@@ -2073,6 +2073,15 @@ pub fn uninstall(
             &crate::setup_exe::run_program,
         ),
         #[cfg(windows)]
+        InstallSource::Msi if record.is_some() && crate::windows_generic::owns_machine_product(app, paths, installed.package.as_deref()) => {
+            crate::windows_generic::remove(
+                app,
+                record.ok_or("the launcher has no record of these files")?,
+                paths,
+                &crate::windows_generic::RealSystem,
+            )
+        }
+        #[cfg(windows)]
         InstallSource::Msi => windows::uninstall_msi(app, stop, phase),
         #[cfg(target_os = "macos")]
         InstallSource::MacApp | InstallSource::Launcher => {

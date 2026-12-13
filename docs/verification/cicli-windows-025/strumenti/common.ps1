@@ -17,6 +17,41 @@ public static class WAX {
 }
 "@
 }
+if (-not ([System.Management.Automation.PSTypeName]'CycleOwnedDialog').Type) {
+  Add-Type @"
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class CycleOwnedDialog {
+  delegate bool EnumProc(IntPtr h, IntPtr arg);
+  [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc callback, IntPtr arg);
+  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+  [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr h, uint command);
+  [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder text, int length);
+  [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr h, uint attribute, out int value, int size);
+  public static string Title(IntPtr h) {
+    var title = new StringBuilder(512);
+    GetWindowText(h, title, title.Capacity);
+    return title.ToString();
+  }
+  public static IntPtr Find(uint[] processIds) {
+    const uint GW_OWNER = 4, DWMWA_CLOAKED = 14;
+    IntPtr result = IntPtr.Zero;
+    EnumWindows(delegate(IntPtr h, IntPtr arg) {
+      uint pid;
+      GetWindowThreadProcessId(h, out pid);
+      if (Array.IndexOf(processIds, pid) < 0 || !IsWindowVisible(h) || GetWindow(h, GW_OWNER) == IntPtr.Zero) return true;
+      int cloaked;
+      if (DwmGetWindowAttribute(h, DWMWA_CLOAKED, out cloaked, sizeof(int)) != 0 || cloaked != 0 || Title(h).Length == 0) return true;
+      result = h;
+      return false;
+    }, IntPtr.Zero);
+    return result;
+  }
+}
+"@
+}
 # Output goes to files, not a pipe: an app the launcher opens must not hold this job's pipe open.
 function V {
   param([string[]]$a)
@@ -35,13 +70,17 @@ function Procs { Get-Process -Name $Proc -ErrorAction SilentlyContinue | Select-
 # The app's main window, brought to the front; its bounds are what the host crops the capture to.
 function Win {
   "### window"
-  $w = @(Get-Process -Name $Proc -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 -and [WAX]::IsWindowVisible($_.MainWindowHandle) })
-  if (-not $w.Count) { 'NO_WINDOW'; return }
-  $h = $w[0].MainWindowHandle
+  $processes = @(Get-Process -Name $Proc -ErrorAction SilentlyContinue)
+  $w = @($processes | Where-Object { $_.MainWindowHandle -ne 0 -and [WAX]::IsWindowVisible($_.MainWindowHandle) })
+  if ($w.Count) { $h = $w[0].MainWindowHandle } else {
+    # First-run dialogs can be visible while their owner has no visible main window.
+    $h = [CycleOwnedDialog]::Find([uint32[]]@($processes | ForEach-Object Id))
+    if ($h -eq [IntPtr]::Zero) { 'NO_WINDOW'; return }
+  }
   [WAX]::ShowWindow($h, 9) | Out-Null; [WAX]::SetForegroundWindow($h) | Out-Null; Start-Sleep 3
   $r = New-Object WAX+RECT
   [WAX]::DwmGetWindowAttribute($h, 9, [ref]$r, 16) | Out-Null
-  "WINDOW $($r.L) $($r.T) $($r.R) $($r.B) $($w[0].MainWindowTitle)"
+  "WINDOW $($r.L) $($r.T) $($r.R) $($r.B) $([CycleOwnedDialog]::Title($h))"
 }
 function Close-App {
   "### close"; Procs

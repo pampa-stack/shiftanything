@@ -1,0 +1,2631 @@
+{
+  "reasons": {
+    "già in catalogo": 250,
+    "pacchetto senza ricetta o verifica valida": 185,
+    "licenza al tag senza riscontro": 117,
+    "riservato a winget o Flathub": 74,
+    "documentazione al tag senza riscontro": 5,
+    "server da configurare": 4,
+    "contenuti per adulti": 3,
+    "repository archiviato": 3,
+    "richiede materiali di un gioco separato": 3,
+    "strumento di intercettazione, revisione dedicata": 1,
+    "controllo agente da verificare": 1,
+    "stesso progetto già presente come wger": 1,
+    "servizio in background da configurare": 1,
+    "condizioni di licenza da verificare": 1,
+    "condizioni di accesso ai contenuti da verificare": 1,
+    "contenuti per adulti da verificare": 1,
+    "strumento di test di sicurezza, revisione dedicata": 1
+  },
+  "candidates": [
+    {
+      "identity": "ecosyste-repos:0000068/muxmail",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "ecosyste-repos:00000kkkkk/brewsquirt",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:app.cantara.Cantara",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:app.chunker.chunker",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:app.crankboy.crankboy-manager",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:app.fluxer.Fluxer",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:app.katvan.Katvan",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:app.rednotebook.RedNotebook",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:app.rewamp.Rewamp",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:app.risuko.Risuko",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:app.rufin.rufin",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:app.sharefi.Sharefi",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:app.vger.voyager",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:at.ssh_mitm.server",
+      "reason": "strumento di intercettazione, revisione dedicata"
+    },
+    {
+      "identity": "flathub:au.stevetech.yafi",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:bd.com.zihad.BengalDownloadManager",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:ca._0ldsk00l.Nestopia",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:ca.wiilink.Patcher",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:cat.xtec.clic.JClic",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:cn.xfangfang.wiliwili",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:co.logonoff.awakeonlan",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:codes.merritt.Nyrna",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.a_chacon.chaski",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.adilhanney.ricochlime",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.adilhanney.super_nonogram",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.agateau.nanonote",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.andr2i.scrolex",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.aresvalley.artemis",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.authormore.penpotdesktop",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.bandpassrecords.dpm",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.binarynonsense.acbr",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.bishwasaha.Koncentro",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.cloudchewie.cloudotp",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.clustta.clustta",
+      "reason": "documentazione al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.codedead.deadhash",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.connorcode.mslicer",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:com.corsixth.corsixth",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.cuperino.qprompt",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.dekomote.vermouth",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.digitalgex.RustDiff",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:com.flow_browser.flow",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.georgefb.mangareader",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.github.AlizaMedicalImaging.AlizaMS",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.github.Darazaki.Spedread",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.github.IsmaelMartinez.teams_for_linux",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.github.bvschaik.julius",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:com.github.fontmatrix.Fontmatrix",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.github.gmg137.netease-cloud-music-gtk",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.github.hopsan.Hopsan",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.github.ilai_deutel.kibi",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.github.iwalton3.jellyfin-mpv-shim",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.github.juzzlin.DustRacing2D",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.github.mgropp.PdfJumbler",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.github.mtkennerly.ludusavi",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.github.nrittsti.NTag",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.github.opentyrian.OpenTyrian",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.github.powertab.powertabeditor",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.github.rafostar.Clapper",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:com.github.sakya.corechess",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.github.skylot.jadx",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:com.github.unrud.RemoteTouchpad",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:com.gooseberrydevelopment.pinepods",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.hperrin.StreamOverlay",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.iche2.fileshows",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.infinipaint.infinipaint",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.infochunk.OpenMadoola",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:com.jovial.jrpn15",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.js8call.JS8Call",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.kaniansky.Tunneler",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.kavilgroup.gestimator",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.kjxbyz.PicGuard",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.kristianduske.TrenchBroom",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.ktechpit.colorsmith",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.ktechpit.omnidict",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:com.ktechpit.red",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.ktechpit.whatsie",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.leinardi.gx52",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:com.luigi311.fitness-tracker",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.mastermindzh.tidal-hifi",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.moulberry.PandoraLauncher",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.mtkennerly.madamiru",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.nedrichards.octopusagile",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.nitrokey.nitrokey-app",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:com.notepadqq.Notepadqq",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.onekeepass.OneKeePass",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.oppzippy.OpenSCQ30",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.outerwildsmods.owmods_gui",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.poppingmoon.aria",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.q3rally.Q3Rally",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.rabbit_company.passky",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.revolutionarygamesstudio.ThriveLauncher",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.rtosta.zapzap",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.saivert.pwvucontrol",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.scanoss.sbom-workbench",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.sidevesh.Luminance",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.sireliah.Dragit",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.soulfiremc.soulfire",
+      "reason": "controllo agente da verificare"
+    },
+    {
+      "identity": "flathub:com.steamgriddb.SGDBoop",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.swarmtunes.Swarmtunes",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.tercad.fingrom",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.tercad.tlum",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:com.tomjwatson.Emote",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.toolstack.Folio",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.vysp3r.ProtonPlus",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:com.vzhd1701.gridplayer",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.yanklog.YankLog",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.yutovo.yutovo",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:com.zquestclassic.ZQuest",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:cool.ldr.lfy",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:cz.cvut.edu.comparch.qtrvsim",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:de.berny23.virtual_surround_manager",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:de.gonicus.gonnect",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:de.gruetze_software.BingWallE",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:de.halaszovich.PMbrowser",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:de.linuxguides.RechnungsAssistent",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:de.rwth_aachen.ient.YUView",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:de.wger.flutter",
+      "reason": "stesso progetto già presente come wger"
+    },
+    {
+      "identity": "flathub:dev.creeperkatze.full-steam-ahead",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:dev.fredol.open-tv",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:dev.j7126.combat_tracker",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:dev.khcrysalis.PlumeImpactor",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:dev.linwood.butterfly",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:dev.mariinkys.Clockode",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:dev.mrquantumoff.mcmodpackmanager",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:dev.nicx.mimick",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:dev.oswald.vkCommander",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:dev.pantheum.janus",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:dev.project516.titledgames.microwave-man",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:dev.rotstein.SmashedPumpkin",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:dev.schlaubi.Tonbrett",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:dev.slimevr.SlimeVR",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:engineer.atlas.Nyxt",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:es.danirod.Cartero",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:eu.alyshmahell.ServeMedia",
+      "reason": "server da configurare"
+    },
+    {
+      "identity": "flathub:eu.binjr.binjr",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:eu.codepoems.xl-converter",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:eu.skribisto.skribisto",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:fr.dwightstudio.JArmEmu",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:fr.inria.corese.CoreseGui",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:fr.morfredus.AntRenamerQt",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:fr.nytuo.cosmiccomics",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:fr.quentium.acters",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:fun.dragonfly.switchfin",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:im.fluffychat.Fluffychat",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:im.srain.Srain",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:in.suyogtandel.picoforge",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:info.compassapp.COMPASS",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:ink.whis.Whis",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.edcd.EDMarketConnector",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.emeric.watchflower",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.ADG_Foundation.Java-Geometry-Expert",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.AllanChain.sane-break",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.Archeb.opentrace",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.AshBuk.FingerGo",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.BlazingHotCode.CircuitSim",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.Bollos00.LibreMines",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.BrisklyDev.Brisk",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.C_Yassin.FlameGet",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.Duecki1.CalibRaw",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.Faugus.faugus-launcher",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.Geocld.PeaSyo4Desk",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.Geocld.XStreamingDesktop",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.KangLin.RabbitRemoteControl",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.KangLin.SerialPortAssistant",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.MakovWait.Godots",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.Omniaevo.mqtt5-explorer",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.PinedaMB.VarLens",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.Predidit.Kazumi",
+      "reason": "contenuti per adulti"
+    },
+    {
+      "identity": "flathub:io.github.Querz.mcaselector",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.TheWisker.Cavasik",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.Youda008.DoomRunner",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github._0_don.clippy",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github._0xzer0x.qurancompanion",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github._66HEX.Frame",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.accessory.minus_games_gui",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.aerocyber.sitemarker",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.aginies.watermark",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.alamahant.Asteria",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.alescdb.mailviewer",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.alper_han.crossmacro",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.alsofelix.crabdrop",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.amarz45.Comicpress",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.antimicrox.antimicrox",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.archisman_panigrahi.QuickBib",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.archisman_panigrahi.typhoon",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.ashbuk.dabri",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.b1ngggg.CloudMusicPlayer",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.bacmanni.jellytune",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.bardiakz.Qrypt",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.basshift.Recall",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.bendik.Zodia",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.benjamimgois.goverlay",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.bitpainter75.ferrumpix",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.bommbomm34.latindefense",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.bothlab.omerewriter",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.bothlab.pomidaq",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.brunoanc.eternalmodmanager",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.bujjuisabee.shimelinux",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.bytezz.IPLookup",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.cdrummond.melodeon",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.chnapy.pkvault",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.ctlcltd.e2se",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.db_mobile.resonance",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.ddanilov.soundscape",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.deterous.redumper-gui",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.dimtpap.coppwr",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.divverent.aaaaxy",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.dman95.SASM",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.doukutsu_rs.doukutsu-rs",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.dzheremi2.lrcmake-gtk",
+      "reason": "repository archiviato"
+    },
+    {
+      "identity": "flathub:io.github.ec_.Quake3e.OpenArena",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.elasota.aerofoil",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.electronstudio.WeylusCommunityEdition",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.eminfedar.vaktisalah-gtk-rs",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.essentialist_app.essentialist",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.ezQuake",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.faridjaff.StickyNotesCanvas",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.ferraridamiano.ConverterNOW",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.fezlight.mine4ease",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.fjrevoredo.mini-diarium",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.foldynl.QLog",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.fragglet.sdl_sopwith",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.friesi23.mhabit",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.gaheldev.Millisecond",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.gamingdoom.Datcord",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.garrett_webb.terminalpolyominos",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.gen2brain.cbconvert",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.giantpinkrobots.varia",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.gimletlove.imagecompare",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.gnacho.Scribe",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.gnoooo.typst-ide",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.gnostiko.ready2rip",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.greykaizen.tur",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.hakandundar34coding.system-monitoring-center",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.heathcliff26.go-minesweeper",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.heathcliff26.turbo-clicker",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.hepfnepf.blutfest",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.hernantz.timezones",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.hkdb.Aerion",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.horsicq.detect-it-easy",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.huderlem.porymap",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.idescriptor.iDescriptor",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.ilius.pyglossary",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.ilya_zlobintsev.LACT",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.intoolswetrust.JSignPdf",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.jacalz.rymdport",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.jmberesford.Retrom",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.jonmagon.kdiskmark",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.kaii_lb.hgui",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.kalaksi.Lightkeeper",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.klassenserver7b.danceinterpreter-rs",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.ksharindam.chemcanvas",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.ktgw0316.LightZone",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.kukuruzka165.materialgram",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.laserlicht.TowerOops",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.lincity_ng.lincity-ng",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.linx_systems.ClamUI",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.loot.loot",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.ltiber.Pwall",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.luandevcodes.Crimson",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.lullabyX.sone",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.lxndr.gswatcher",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.mak448a.QTCord",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.maniacx.BudsLink",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.manisandro.gImageReader",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.marco_calautti.DeltaPatcher",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.martchus.syncthingtray",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.mcthesw.easy-nats",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.meehow.Receiver",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.meypod.al-quran",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.mfat.jottr",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.mfat.sshpilot",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.mfat.tvhplayer",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.mhogomchungu.sirikali",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.mihnea_radulescu.imagefanreloaded",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.mihnea_radulescu.passwordsecure",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.mihnea_radulescu.quickpdfjoin",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.milkshiift.GoofCord",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.mlm_games.asteroids_revenge",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.mlm_games.cavern-cravers",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.mlm_games.free-the-bugs",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.mlm_games.imagot",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.mlm_games.mages",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.mlm_games.plutonic",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.mlm_games.pomodorot",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.mlm_games.yadaw",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.mmp.Vice",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.moonlight_mod.moonlight-installer",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.mpc_qt.mpc-qt",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.mrgilfy.leggio",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.mrmyhuang.cbetar2",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.mukonqi.nottodbox",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.myst6re.makoureactor",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.neil_morrison44.pocket-sync",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.noobping.keycord",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.noobping.listenmoe",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.nostar.DroidStar",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.openglad.openglad",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.openlf2.OpenLF2",
+      "reason": "richiede materiali di un gioco separato"
+    },
+    {
+      "identity": "flathub:io.github.opennumismat.open-numismat",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.ostapkonst.HashVerifier",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.petitlapin.Li-ri",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.philipk.boilr",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.philippkosarev.bmi",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.picocrypt.Picocrypt",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.picocrypt_ng.Picocrypt-NG",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.plrigaux.sysd-manager",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.prateekmedia.pstube",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.q962.ClipboardServer",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.qcanvas.QCanvasApp",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.ra3xdh.qucs_s",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.radiolamp.mangojuice",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.rafaelfassi.QLogExplorer",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.randovania.Randovania",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.realgarit.PKHeX-Avalonia",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.redddfoxxyy.pomolin",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.rsevero.mapiah",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.seinedkoda.kisel",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.seja_arctic_fox.vidcom",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.sharkwouter.Minigalaxy",
+      "reason": "contenuti per adulti"
+    },
+    {
+      "identity": "flathub:io.github.slgobinath.SafeEyes",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.smallbasic.SmallBASIC",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.smolblackcat.Progress",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.sniper1720.khushu",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.spacingbat3.webcord",
+      "reason": "documentazione al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.strikerx3.ymir",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.tangsangsimida.easykiconverter",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.teacond.Morse",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.thetumultuousunicornofdarkness.cpu-x",
+      "reason": "repository archiviato"
+    },
+    {
+      "identity": "flathub:io.github.timcharper.EmojiClu",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.tobagin.digger",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.totoshko88.RustConn",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.trufae.Parla",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.tyleruploads.mdez",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.v81d.Wattage",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.victoralvesf.aonsoku",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.vmkspv.lenspect",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.vmkspv.netsleuth",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.wanglin2.mind-map",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.wdaniau.fstl",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.weiteck.Lyricade",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.whelanh.scidCommunity",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.woelper.Oculante",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.word_sys.word-sys-pdf-editor",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.xfuentes.smart-video-processor",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.xiaoyifang.goldendict_ng",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.github.xyproto.zsnes",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.yairm210.unciv",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.yesser_studios.Yesser-Calculator",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.yshurik.ynotbit",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.github.yucling.open-orpheus",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.yuxshao.ptcollab",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:io.github.zaps166.QMPlay2",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.github.zarestia_dev.rclone-manager",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.itch.amcsquad.amcsquad",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:io.m51.Gelly",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:io.pslab.PSLab",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.sourceforge.wsjt.wsjtx",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.speedofsound.SpeedOfSound",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:io.trezor.suite",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:it.belloworld.mercurygram",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:it.mijorus.collector",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:it.mijorus.gearlever",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:it.mijorus.smile",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:it.mijorus.whisper",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:it.mq1.TinyWiiBackupManager",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:jp.nonbili.meron",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:la.ogri.strongbox",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:me.anirudhsevugan.SimpliPlay",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:me.broken_by.PdfMetadataEditor",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:me.dumke.Reinschrift",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:me.spaceinbox.actioneer",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:me.spaceinbox.swiftynotes",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:me.timschneeberger.GalaxyBudsClient",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:moe.emmaexe.ntfyDesktop",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:moe.tsuna.tsukimi",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:net.blumia.pineapple-pictures",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:net.blumia.pineapple-steam-recording-exporter",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:net.carrotindustries.usbkvm",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:net.charlesschaefer.addictiontracker",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:net.davidotek.pupgui2",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:net.fasterland.converseen",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:net.gpro.gproapp",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:net.jenyay.Outwiker",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:net.lockbook.Lockbook",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:net.longturn.freeciv21",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:net.lutris.Lutris",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:net.nogasgofast.adventure_wrench",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:net.odamex.Odamex",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:net.openbve_project.OpenBVE",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:net.oz9aec.Gpredict",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:net.pioneerspacesim.Pioneer",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:net.pistegamez.PekkaKana2",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:net.retrodeck.retrodeck",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:net.sourceforge.GrandOrgue",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:net.sourceforge.OpenLieroX",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:net.sourceforge.uqm_mods.UQM-MegaMod",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:net.tabletopclub.TabletopClub",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:net.vistava.vistava",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:nl.emphisia.icon",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:nl.euro_office.desktopeditors",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:nl.jknaapen.fladder",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:one.jwr.interstellar",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:online.hatsune_miku.tachidesk-vaadinui",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:org.altaqwaa.Altaqwaa",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.archivekeep.ArchiveKeep",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.astermail.Mail",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.azahar_emu.Azahar",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.beagleboard.imagingutility",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.bionus.Grabber",
+      "reason": "contenuti per adulti"
+    },
+    {
+      "identity": "flathub:org.communitybig.ashyterm",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:org.cutwire.Drift",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.cutwire.Prism",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.desktop_plus.desktop-plus",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.dhewm3.Dhewm3",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:org.dpsoftware.FireflyLuciferin",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:org.duckstation.DuckStation",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:org.dune3d.dune3d",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.endlessaccess.threadbare",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.equeim.Tremotesf",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:org.eu.getcatalyst.Catalyst",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.expresslrs.ExpressLRSConfigurator",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:org.feichtmeier.Musicpod",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.filmulator.Filmulator",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:org.fooyin.fooyin",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.geeqie.Geeqie",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.gitfourchette.gitfourchette",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.gnome.gitlab.msduman.MeshMC",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:org.horizon_eda.HorizonEDA",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.jacktrip.JackTrip",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:org.jreleaser.cli",
+      "reason": "documentazione al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:org.learningequality.Kolibri",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:org.libsdl.Maelstrom",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:org.lightning_matrix.Lightning",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.lvnauth.LVNAuth",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:org.mediaharbor.MediaHarbor",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:org.megamek.MegaMek",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:org.meshtastic.MeshtasticDesktop",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.mpz_player.mpz",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.musacad.MusaCAD",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.notepadng.Notepadng",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:org.nuicpp.nui_sftp",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.openomf.OpenOMF",
+      "reason": "richiede materiali di un gioco separato"
+    },
+    {
+      "identity": "flathub:org.openscopeproject.TrguiNG",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.pwsafe.pwsafe",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:org.pydpainter.PyDPainter",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:org.qelectrotech.QElectroTech",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.quelea.Quelea",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.quetoo.Quetoo",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:org.rayforge.rayforge",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.roojs.roobuilder",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:org.sasview.sasview",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:org.scratchmark.Scratchmark",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:org.speedynote.SpeedyNote",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.subtitld.Subtitld",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.supertuxproject.SuperTux",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.turbowarp.TurboWarp",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:org.unofficialrevport.REVHubInterface",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:org.upbge.UPBGE",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:org.wfview.wfview",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:org.xiphos.Xiphos",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:org.zdoom.UZDoom",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:pl.fuzjajadrowa.pulsar",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:pm.mirko.Atoms",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:pw.mmk.OpenFreebuds",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:radio.k0swe.Kel_Agent",
+      "reason": "servizio in background da configurare"
+    },
+    {
+      "identity": "flathub:re.fossplant.songrec",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:ro.go.hmlendea.DL-Desktop",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:ro.go.hmlendea.SokoGrump",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:rocks.shy.VacuumTube",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:rocks.syng.Syng",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:ru.sview.sView",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:se.trixon.Mapollage",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:sh.tat.bpmdetect",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:so.libdb.dissent",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:software.haven.HavenDesktop",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:space.bigrat.mocktail",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:space.f1nn.chorus",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:space.oolite.Oolite",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:tech.digiroad.Convertidor",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:tech.digiroad.ImageFlow",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:tech.emendir.QR-ScanGen",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:tf.harmony.UnCSO2",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:to.bnt.sendworm",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "flathub:tr.org.pardus.pen",
+      "reason": "documentazione al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:uk.co.easysmartapps.WeatherWidget",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:uk.co.parallelrealities.games.edgar",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:us.materialio.Materialious",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:us.pixls.art.ART",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "flathub:vn.suika3.engine",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "flathub:xyz.nokarin.FrameExtractor",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:xyz.riothedev.emojify",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "flathub:xyz.safeworlds.midiconn",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:aegisub",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:aks-desktop",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:amical",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:anomaly-hex",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:ares-emulator",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:ariang",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:artcraft",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:artcraft-launcher",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:astrofox",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "homebrew:atlauncher",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:atuin-desktop",
+      "reason": "repository archiviato"
+    },
+    {
+      "identity": "homebrew:atv-remote",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:ausweisapp",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:autogram",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:beat-link-trigger",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:betterdiscord-installer",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:bifrost",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:bitbox",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:blave",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:brickstore",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:btcpayserver-vault",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:chia",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:chipmunk",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:clementine",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:coin-wallet",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:copytranslator",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:cpu-info",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "homebrew:dangerzone",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:deepstream",
+      "reason": "server da configurare"
+    },
+    {
+      "identity": "homebrew:deltachat",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "homebrew:devilutionx",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:djv",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:double-commander",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:drawpen",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:droidcam-obs",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:dusklight",
+      "reason": "richiede materiali di un gioco separato"
+    },
+    {
+      "identity": "homebrew:eez-studio",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:emdash",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "homebrew:endless-sky",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "homebrew:etcher",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:eufymake-studio",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:eurkey-next",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:exfalso",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:expo-orbit",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:fedora-media-writer",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:franz",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:freellmapi",
+      "reason": "server da configurare"
+    },
+    {
+      "identity": "homebrew:freepdf",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:gaphor",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:gargoyle",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:gdevelop",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:gitcomet",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:gitfiend",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:glide-browser",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:goldencheetah",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:gonhanh",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:gopher64",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:hdfview",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:iaito",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "homebrew:image-optimizer",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:inkstitch",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:inky",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:inso",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:ipe",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "homebrew:irbis-zen",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:itch",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:jamulus",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:jazz2-resurrection",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:jupyterlab-app",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:k6-studio",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:kiri",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:legcord",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:lemonade-server",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:luanti",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "homebrew:luxury-yacht",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:materialcraft",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:min",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:modrinth",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "homebrew:motrix",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:mozilla-vpn",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:mudlet",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:mujoco",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:nagstamon",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:nano-node",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:netron",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:nheko",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "homebrew:openaudible",
+      "reason": "condizioni di licenza da verificare"
+    },
+    {
+      "identity": "homebrew:opencpn",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:openhv",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "homebrew:openmsx-emulator",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:openmw",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:openrct2",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:opensesame",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:ossia-score",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:osu",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "homebrew:oxideterm",
+      "reason": "già in catalogo"
+    },
+    {
+      "identity": "homebrew:passenger-ide",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:pcsx2",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:pdf-over",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:plugdata",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:ppsspp-emulator",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:processing",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:proton-mail-bridge",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:proxybridge",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:psiphon-conduit",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:psst",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:pulsar",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:pyzo",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:qgroundcontrol",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:qmk-toolbox",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:qtpass",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:redot",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:restfox",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:sabnzbd",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:sapmachine-jdk",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:scenebuilder",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:scihubeva",
+      "reason": "condizioni di accesso ai contenuti da verificare"
+    },
+    {
+      "identity": "homebrew:servo",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:simplenote",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:smplayer",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:solidtime",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:sparrow",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:specter",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:speedcrunch",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:stremioservice",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:structuredlogviewer",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:supercollider",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:supertuxkart",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "homebrew:syncplay",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:tauritavern",
+      "reason": "contenuti per adulti da verificare"
+    },
+    {
+      "identity": "homebrew:tev",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "homebrew:thedesk",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:thinkrail",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:threat-dragon",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:tidgi",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:tiled",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:time-to-leave",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:timescribe",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:toolhive-studio",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:torrent-file-editor",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "homebrew:treesheets",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:tropy",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "homebrew:tunarr",
+      "reason": "server da configurare"
+    },
+    {
+      "identity": "homebrew:tutti",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:twine-app",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:uniclipboard",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:unipro-ugene",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:unison-app",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:vassal",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:vcmi",
+      "reason": "documentazione al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:veusz",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:visualboyadvance-m",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:warzone-2100",
+      "reason": "riservato a winget o Flathub"
+    },
+    {
+      "identity": "homebrew:weasis",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:wheelwizard",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:whodb",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:witsy",
+      "reason": "pacchetto senza ricetta o verifica valida"
+    },
+    {
+      "identity": "homebrew:xemu",
+      "reason": "licenza al tag senza riscontro"
+    },
+    {
+      "identity": "homebrew:yakit",
+      "reason": "strumento di test di sicurezza, revisione dedicata"
+    }
+  ]
+}

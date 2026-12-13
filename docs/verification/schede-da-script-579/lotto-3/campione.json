@@ -1,0 +1,222 @@
+[
+  {
+    "id": "io-github-arisotura-coinkiller",
+    "app": "CoinKiller",
+    "documentation": "https://github.com/ExplosBlue/CoinKiller/blob/Automated-2026-10-23/README.md",
+    "release": "https://github.com/ExplosBlue/CoinKiller/releases/tag/Automated-2026-10-23",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/ExplosBlue/CoinKiller/blob/Automated-2026-10-23/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "nodebox",
+    "app": "NodeBox",
+    "documentation": "https://github.com/nodebox/nodebox/blob/v3.2.0/README.md",
+    "release": "https://github.com/nodebox/nodebox/releases/tag/v3.2.0",
+    "license": "GPL-2.0",
+    "license_source": "https://github.com/nodebox/nodebox/blob/v3.2.0/LICENSE.txt",
+    "formats": [
+      "Msi"
+    ]
+  },
+  {
+    "id": "widelands-app",
+    "app": "Widelands",
+    "documentation": "https://github.com/widelands/widelands/blob/v1.3.1/README.md",
+    "release": "https://github.com/widelands/widelands/releases/tag/v1.3.1",
+    "license": "GPL-2.0",
+    "license_source": "https://github.com/widelands/widelands/blob/v1.3.1/COPYING",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "r-rig-app",
+    "app": "r-rig-app",
+    "documentation": "https://github.com/r-lib/rig/blob/v0.12.0/README.md",
+    "release": "https://github.com/r-lib/rig/releases/tag/v0.12.0",
+    "license": "MIT",
+    "license_source": "https://github.com/r-lib/rig/blob/v0.12.0/LICENSE",
+    "formats": [
+      "SetupExe"
+    ]
+  },
+  {
+    "id": "owocr",
+    "app": "OwOCR",
+    "documentation": "https://github.com/AuroraWright/owocr/blob/1.26.8/README.md",
+    "release": "https://github.com/AuroraWright/owocr/releases/tag/1.26.8",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/AuroraWright/owocr/blob/1.26.8/LICENSE",
+    "formats": [
+      "PortableZip"
+    ]
+  },
+  {
+    "id": "ob-xf",
+    "app": "OB-Xf",
+    "documentation": "https://github.com/surge-synthesizer/OB-Xf/blob/v1.0.3/README.md",
+    "release": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/v1.0.3",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/surge-synthesizer/OB-Xf/blob/v1.0.3/LICENSE",
+    "formats": [
+      "SetupExe"
+    ]
+  },
+  {
+    "id": "skuza-oss-vodka",
+    "app": "vodka",
+    "documentation": "https://github.com/skuza-oss/vodka/blob/v0.7.0/README.md",
+    "release": "https://github.com/skuza-oss/vodka/releases/tag/v0.7.0",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/skuza-oss/vodka/blob/v0.7.0/LICENSE",
+    "formats": [
+      "SetupExe"
+    ]
+  },
+  {
+    "id": "io-github-aandrew-me-ytdn",
+    "app": "ytDownloader",
+    "documentation": "https://github.com/aandrew-me/ytDownloader/blob/v4.2.0/README.md",
+    "release": "https://github.com/aandrew-me/ytDownloader/releases/tag/v4.2.0",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/aandrew-me/ytDownloader/blob/v4.2.0/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "go-shiori",
+    "app": "Shiori",
+    "documentation": "https://github.com/go-shiori/shiori/blob/v1.8.0/README.md",
+    "release": "https://github.com/go-shiori/shiori/releases/tag/v1.8.0",
+    "license": "MIT",
+    "license_source": "https://github.com/go-shiori/shiori/blob/v1.8.0/LICENSE",
+    "formats": [
+      "PortableZip"
+    ]
+  },
+  {
+    "id": "rotki",
+    "app": "Rotki",
+    "documentation": "https://github.com/rotki/rotki/blob/v1.44.3/README.md",
+    "release": "https://github.com/rotki/rotki/releases/tag/v1.44.3",
+    "license": "AGPL-3.0",
+    "license_source": "https://github.com/rotki/rotki/blob/v1.44.3/LICENSE.md",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "runelite",
+    "app": "RuneLite",
+    "documentation": "https://github.com/runelite/launcher/blob/2.8.1/README.md",
+    "release": "https://github.com/runelite/launcher/releases/tag/2.8.1",
+    "license": "BSD-2-Clause",
+    "license_source": "https://github.com/runelite/launcher/blob/2.8.1/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "tone3000",
+    "app": "TONE3000",
+    "documentation": "https://github.com/tone-3000/tone3000-plugin/blob/v0.0.12/README.md",
+    "release": "https://github.com/tone-3000/tone3000-plugin/releases/tag/v0.0.12",
+    "license": "MIT",
+    "license_source": "https://github.com/tone-3000/tone3000-plugin/blob/v0.0.12/LICENSE",
+    "formats": [
+      "SetupExe"
+    ]
+  },
+  {
+    "id": "psychopy",
+    "app": "PsychoPy",
+    "documentation": "https://github.com/psychopy/psychopy/blob/2026.2.5/README.md",
+    "release": "https://github.com/psychopy/psychopy/releases/tag/2026.2.5",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/psychopy/psychopy/blob/2026.2.5/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "io-github-tntwise-real-video-enhancer",
+    "app": "REAL Video Enhancer",
+    "documentation": "https://github.com/TNTwise/REAL-Video-Enhancer/blob/RVE-2.4.1/README.md",
+    "release": "https://github.com/TNTwise/REAL-Video-Enhancer/releases/tag/RVE-2.4.1",
+    "license": "AGPL-3.0",
+    "license_source": "https://github.com/TNTwise/REAL-Video-Enhancer/blob/RVE-2.4.1/LICENSE",
+    "formats": [
+      "TarGzFolder"
+    ]
+  },
+  {
+    "id": "polkadot-js",
+    "app": "polkadot{.js}",
+    "documentation": "https://github.com/polkadot-js/apps/blob/v0.171.1/README.md",
+    "release": "https://github.com/polkadot-js/apps/releases/tag/v0.171.1",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/polkadot-js/apps/blob/v0.171.1/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "headroom",
+    "app": "Headroom",
+    "documentation": "https://github.com/gglucass/headroom-desktop/blob/v0.9.71/README.md",
+    "release": "https://github.com/gglucass/headroom-desktop/releases/tag/v0.9.71",
+    "license": "MIT",
+    "license_source": "https://github.com/gglucass/headroom-desktop/blob/v0.9.71/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "io-github-sugarycandybar-hosty",
+    "app": "Hosty",
+    "documentation": "https://github.com/sugarycandybar/Hosty/blob/V1.9.1/README.md",
+    "release": "https://github.com/sugarycandybar/Hosty/releases/tag/V1.9.1",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/sugarycandybar/Hosty/blob/V1.9.1/LICENSE",
+    "formats": [
+      "SetupExe"
+    ]
+  },
+  {
+    "id": "pyfa",
+    "app": "pyfa",
+    "documentation": "https://github.com/pyfa-org/Pyfa/blob/v2.71.0/README.md",
+    "release": "https://github.com/pyfa-org/Pyfa/releases/tag/v2.71.0",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/pyfa-org/Pyfa/blob/v2.71.0/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "contour",
+    "app": "Contour",
+    "documentation": "https://github.com/contour-terminal/contour/blob/v0.8.0.9335/README.md",
+    "release": "https://github.com/contour-terminal/contour/releases/tag/v0.8.0.9335",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/contour-terminal/contour/blob/v0.8.0.9335/LICENSE.txt",
+    "formats": [
+      "Msi"
+    ]
+  },
+  {
+    "id": "petdex",
+    "app": "Petdex",
+    "documentation": "https://github.com/crafter-station/petdex/blob/desktop-v0.10.0/README.md",
+    "release": "https://github.com/crafter-station/petdex/releases/tag/desktop-v0.10.0",
+    "license": "MIT",
+    "license_source": "https://github.com/crafter-station/petdex/blob/desktop-v0.10.0/LICENSE",
+    "formats": [
+      "SetupExe"
+    ]
+  }
+]

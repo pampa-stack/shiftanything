@@ -113711,5 +113711,4913 @@
         }
       ]
     }
+  },
+  {
+    "id": "app-lepse-lepse",
+    "name": "Lepse",
+    "repo": "https://github.com/lepsehq/lepse",
+    "author": "lepsehq",
+    "level": "base",
+    "category": "progetti",
+    "description": {
+      "it": "Collega le attività agli obiettivi e misura le sessioni di lavoro con un timer.",
+      "en": "Connect tasks to goals and time work sessions with a timer."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0-only",
+    "license_url": "https://flathub.org/api/v2/appstream/app.lepse.Lepse",
+    "website": "https://lepse.app",
+    "releases": "https://github.com/lepsehq/lepse/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lepsehq/lepse/blob/v0.4.3/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 2,
+      "date": "2026-12-13",
+      "source": "https://github.com/lepsehq/lepse/stargazers"
+    },
+    "release": {
+      "version": "0.4.3",
+      "date": "2026-11-17",
+      "source": "https://github.com/lepsehq/lepse/releases/tag/v0.4.3",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 185874740,
+          "size_max": 185874740
+        }
+      ]
+    }
+  },
+  {
+    "id": "app-twintaillauncher-ttl",
+    "name": "Twintail Launcher",
+    "repo": "https://github.com/TwintailTeam/TwintailLauncher",
+    "author": "TwintailTeam",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Avvia e organizza giochi anime da una libreria comune.",
+      "en": "Organise anime games in one library and start them from the launcher."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/TwintailTeam/TwintailLauncher/blob/ttl-v2.5.5/LICENSE",
+    "website": "https://twintaillauncher.app",
+    "releases": "https://github.com/TwintailTeam/TwintailLauncher/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/TwintailTeam/TwintailLauncher/blob/ttl-v2.5.5/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 648,
+      "date": "2026-12-13",
+      "source": "https://github.com/TwintailTeam/TwintailLauncher/stargazers"
+    },
+    "release": {
+      "version": "ttl-v2.5.5",
+      "date": "2026-12-06",
+      "source": "https://github.com/TwintailTeam/TwintailLauncher/releases/tag/ttl-v2.5.5",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 4901072,
+          "size_max": 4901072
+        }
+      ]
+    }
+  },
+  {
+    "id": "art-darkly-darkly",
+    "name": "Darkly",
+    "repo": "https://github.com/darkly-art/darkly",
+    "author": "darkly-art",
+    "level": "avanz",
+    "category": "foto",
+    "description": {
+      "it": "Dipinge e ritocca immagini con pennelli digitali ed effetti configurabili.",
+      "en": "Paint and edit images with digital brushes and configurable effects."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0-or-later",
+    "license_url": "https://flathub.org/api/v2/appstream/art.darkly.Darkly",
+    "website": "https://darkly.art",
+    "releases": "https://github.com/darkly-art/darkly/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/darkly-art/darkly/blob/v0.11.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 427,
+      "date": "2026-12-13",
+      "source": "https://github.com/darkly-art/darkly/stargazers"
+    },
+    "release": {
+      "version": "0.11.1",
+      "date": "2026-10-20",
+      "source": "https://github.com/darkly-art/darkly/releases/tag/v0.11.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 147794424,
+          "size_max": 147794424
+        }
+      ]
+    }
+  },
+  {
+    "id": "cc-nift-nsm",
+    "name": "Nift",
+    "repo": "https://github.com/nift-dev/nift",
+    "author": "nift-dev",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Compila pagine statiche a partire da modelli e file di contenuto.",
+      "en": "Build static pages from templates and content files."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/nift-dev/nift/blob/v4.13.0/LICENSE",
+    "website": "https://nift.dev",
+    "releases": "https://github.com/nift-dev/nift/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/nift-dev/nift/blob/v4.13.0/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 2,
+      "date": "2026-12-13",
+      "source": "https://github.com/nift-dev/nift/stargazers"
+    },
+    "release": {
+      "version": "4.13.0",
+      "date": "2026-11-30",
+      "source": "https://github.com/nift-dev/nift/releases/tag/v4.13.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 4726565,
+          "size_max": 4726565
+        }
+      ]
+    }
+  },
+  {
+    "id": "com-adilhanney-no-more-background",
+    "name": "No More Background",
+    "repo": "https://github.com/adil192/no_more_background",
+    "author": "adil192",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Gestisce la chiusura delle app Android che restano attive in secondo piano.",
+      "en": "Manage the closure of Android apps that keep running in the background."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/adil192/no_more_background/blob/v2.8.2/LICENSE.md",
+    "website": "https://github.com/adil192/no_more_background",
+    "releases": "https://github.com/adil192/no_more_background/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/adil192/no_more_background/blob/v2.8.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 409,
+      "date": "2026-12-13",
+      "source": "https://github.com/adil192/no_more_background/stargazers"
+    },
+    "release": {
+      "version": "2.8.2",
+      "date": "2026-08-01",
+      "source": "https://github.com/adil192/no_more_background/releases/tag/v2.8.2",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 95993811,
+          "size_max": 95993811
+        }
+      ]
+    }
+  },
+  {
+    "id": "com-adilhanney-timing",
+    "name": "Timing Trainer",
+    "repo": "https://github.com/adil192/timing_flutter",
+    "author": "adil192",
+    "level": "avanz",
+    "category": "didattica",
+    "description": {
+      "it": "Allena il senso del ritmo con esercizi temporizzati.",
+      "en": "Practise rhythm with timed exercises."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/adil192/timing_flutter/blob/v1.1.1/LICENSE.md",
+    "website": "https://github.com/adil192/timing_flutter",
+    "releases": "https://github.com/adil192/timing_flutter/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/adil192/timing_flutter/blob/v1.1.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 2,
+      "date": "2026-12-13",
+      "source": "https://github.com/adil192/timing_flutter/stargazers"
+    },
+    "release": {
+      "version": "1.1.1",
+      "date": "2026-07-04",
+      "source": "https://github.com/adil192/timing_flutter/releases/tag/v1.1.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 9457044,
+          "size_max": 9457044
+        }
+      ]
+    }
+  },
+  {
+    "id": "com-axantum-xecrets-ez",
+    "name": "Xecrets Ez",
+    "repo": "https://github.com/xecrets/xecrets-cli",
+    "author": "xecrets",
+    "level": "avanz",
+    "category": "sic",
+    "description": {
+      "it": "Cifra e decifra file compatibili con il formato AxCrypt.",
+      "en": "Encrypt and decrypt files that use the AxCrypt format."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/xecrets/xecrets-cli/blob/v2.3.1923/LICENSE",
+    "website": "https://www.axantum.com/file-encryption",
+    "releases": "https://github.com/xecrets/xecrets-cli/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/xecrets/xecrets-cli/blob/v2.3.1923/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 43,
+      "date": "2026-12-13",
+      "source": "https://github.com/xecrets/xecrets-cli/stargazers"
+    },
+    "release": {
+      "version": "2.3.1923",
+      "date": "2026-12-11",
+      "source": "https://github.com/xecrets/xecrets-cli/releases/tag/v2.3.1923",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 4512150,
+          "size_max": 4512150
+        }
+      ]
+    }
+  },
+  {
+    "id": "com-fafarunner-fafarunner",
+    "name": "FaFa Runner",
+    "repo": "https://github.com/fafarunner/fafarunner",
+    "author": "fafarunner",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Gioca a un percorso a scorrimento in cui bisogna superare ostacoli.",
+      "en": "Play a scrolling obstacle course."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/fafarunner/fafarunner/blob/v3.2.2.397/LICENSE",
+    "website": "https://fafarunner.com",
+    "releases": "https://github.com/fafarunner/fafarunner/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/fafarunner/fafarunner/blob/v3.2.2.397/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 95,
+      "date": "2026-12-13",
+      "source": "https://github.com/fafarunner/fafarunner/stargazers"
+    },
+    "release": {
+      "version": "3.2.2.397",
+      "date": "2026-08-08",
+      "source": "https://github.com/fafarunner/fafarunner/releases/tag/v3.2.2.397",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 14302796,
+          "size_max": 14302796
+        },
+        {
+          "platform": "windows",
+          "size_min": 16805760,
+          "size_max": 16805760
+        }
+      ]
+    }
+  },
+  {
+    "id": "com-github-nihui-waifu2x-ncnn-vulkan",
+    "name": "waifu2x-ncnn-vulkan",
+    "repo": "https://github.com/nihui/waifu2x-ncnn-vulkan",
+    "author": "nihui",
+    "level": "avanz",
+    "category": "foto",
+    "description": {
+      "it": "Ingrandisce immagini e attenua il rumore con una GPU compatibile con Vulkan.",
+      "en": "Upscale images and reduce noise on a Vulkan-capable GPU."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/nihui/waifu2x-ncnn-vulkan/blob/20250915/LICENSE",
+    "website": "https://github.com/nihui/waifu2x-ncnn-vulkan",
+    "releases": "https://github.com/nihui/waifu2x-ncnn-vulkan/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/nihui/waifu2x-ncnn-vulkan/blob/20250915/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 3528,
+      "date": "2026-12-13",
+      "source": "https://github.com/nihui/waifu2x-ncnn-vulkan/stargazers"
+    },
+    "release": {
+      "version": "20250915",
+      "date": "2025-09-15",
+      "source": "https://github.com/nihui/waifu2x-ncnn-vulkan/releases/tag/20250915",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 35497352,
+          "size_max": 35497352
+        }
+      ]
+    }
+  },
+  {
+    "id": "com-matthiasn-lotti",
+    "name": "Lotti",
+    "repo": "https://github.com/matthiasn/lotti",
+    "author": "matthiasn",
+    "level": "base",
+    "category": "note",
+    "description": {
+      "it": "Tiene un diario personale e propone azioni da approvare sui contenuti registrati.",
+      "en": "Keep a personal journal and review suggested actions based on your entries."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/matthiasn/lotti/blob/1.1.112%2B4502/LICENSE",
+    "website": "https://github.com/matthiasn/lotti",
+    "releases": "https://github.com/matthiasn/lotti/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/matthiasn/lotti/blob/1.1.112%2B4502/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 1215,
+      "date": "2026-12-13",
+      "source": "https://github.com/matthiasn/lotti/stargazers"
+    },
+    "release": {
+      "version": "1.1.112+4502",
+      "date": "2026-11-29",
+      "source": "https://github.com/matthiasn/lotti/releases/tag/1.1.112%2B4502",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 144751096,
+          "size_max": 144751096
+        }
+      ]
+    }
+  },
+  {
+    "id": "com-neosubhamoy-neodlp",
+    "name": "NeoDLP",
+    "repo": "https://github.com/neosubhamoy/neodlp",
+    "author": "neosubhamoy",
+    "level": "avanz",
+    "category": "video",
+    "description": {
+      "it": "Salva audio e video da sorgenti web supportate e accetta richieste dal browser.",
+      "en": "Save audio and video from supported web sources and receive downloads from the browser."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/neosubhamoy/neodlp/blob/v0.4.5/LICENSE",
+    "website": "https://neodlp.neosubhamoy.com",
+    "releases": "https://github.com/neosubhamoy/neodlp/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/neosubhamoy/neodlp/blob/v0.4.5/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 597,
+      "date": "2026-12-13",
+      "source": "https://github.com/neosubhamoy/neodlp/stargazers"
+    },
+    "release": {
+      "version": "0.4.5",
+      "date": "2026-05-27",
+      "source": "https://github.com/neosubhamoy/neodlp/releases/tag/v0.4.5",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 162425298,
+          "size_max": 162425298
+        }
+      ]
+    }
+  },
+  {
+    "id": "com-one-ware-oneware",
+    "name": "OneWare",
+    "repo": "https://github.com/one-ware/OneWare",
+    "author": "one-ware",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Organizza progetti di elettronica e scrive codice per i dispositivi supportati.",
+      "en": "Organise electronics projects and write code for supported devices."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/one-ware/OneWare/blob/1.0.48/LICENSE",
+    "website": "https://one-ware.com/studio",
+    "releases": "https://github.com/one-ware/OneWare/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/one-ware/OneWare/blob/1.0.48/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 151,
+      "date": "2026-12-13",
+      "source": "https://github.com/one-ware/OneWare/stargazers"
+    },
+    "release": {
+      "version": "1.0.48",
+      "date": "2026-11-19",
+      "source": "https://github.com/one-ware/OneWare/releases/tag/1.0.48",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 107974656,
+          "size_max": 107974656
+        }
+      ]
+    }
+  },
+  {
+    "id": "com-openterface-openterfaceqt",
+    "name": "openterfaceQT",
+    "repo": "https://github.com/TechxArtisanStudio/Openterface_QT",
+    "author": "TechxArtisanStudio",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Controlla schermo, tastiera e mouse di un secondo computer tramite il dispositivo Openterface.",
+      "en": "View and control a second computer through an Openterface device."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/TechxArtisanStudio/Openterface_QT/blob/v0.5.34/LICENSE",
+    "website": "https://openterface.com",
+    "releases": "https://github.com/TechxArtisanStudio/Openterface_QT/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/TechxArtisanStudio/Openterface_QT/blob/v0.5.34/docs/MCP_SERVER.md#running-modes",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 173,
+      "date": "2026-12-13",
+      "source": "https://github.com/TechxArtisanStudio/Openterface_QT/stargazers"
+    },
+    "release": {
+      "version": "0.5.34",
+      "date": "2026-12-01",
+      "source": "https://github.com/TechxArtisanStudio/Openterface_QT/releases/tag/v0.5.34",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 55998968,
+          "size_max": 55998968
+        }
+      ]
+    }
+  },
+  {
+    "id": "ee-ria-qdigidoc4",
+    "name": "DigiDoc4 Client",
+    "repo": "https://github.com/open-eid/DigiDoc4-Client",
+    "author": "open-eid",
+    "level": "base",
+    "category": "ufficio",
+    "description": {
+      "it": "Firma e cifra documenti digitali con le credenziali supportate.",
+      "en": "Sign and encrypt digital documents using supported credentials."
+    },
+    "alternatives": [],
+    "license": "LGPL-2.1",
+    "license_url": "https://github.com/open-eid/DigiDoc4-Client/blob/v4.11.2/COPYING",
+    "website": "https://www.id.ee",
+    "releases": "https://github.com/open-eid/DigiDoc4-Client/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/open-eid/DigiDoc4-Client/blob/v4.11.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 148,
+      "date": "2026-12-13",
+      "source": "https://github.com/open-eid/DigiDoc4-Client/stargazers"
+    },
+    "release": {
+      "version": "4.11.2",
+      "date": "2026-11-17",
+      "source": "https://github.com/open-eid/DigiDoc4-Client/releases/tag/v4.11.2",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 25669632,
+          "size_max": 25669632
+        }
+      ]
+    }
+  },
+  {
+    "id": "id-my-ttl-truckerstoollinux",
+    "name": "Truckers Tool Linux",
+    "repo": "https://github.com/efzynx/truckers-tool-linux",
+    "author": "efzynx",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Modifica i dati del profilo nei salvataggi dei simulatori di camion supportati.",
+      "en": "Edit profile data in saved games from supported truck simulators."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/efzynx/truckers-tool-linux/blob/v1.2.4/LICENSE",
+    "website": "https://ttl.my.id",
+    "releases": "https://github.com/efzynx/truckers-tool-linux/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/efzynx/truckers-tool-linux/blob/v1.2.4/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 3,
+      "date": "2026-12-13",
+      "source": "https://github.com/efzynx/truckers-tool-linux/stargazers"
+    },
+    "release": {
+      "version": "1.2.4",
+      "date": "2026-04-25",
+      "source": "https://github.com/efzynx/truckers-tool-linux/releases/tag/v1.2.4",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 227853912,
+          "size_max": 227853912
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-arisotura-coinkiller",
+    "name": "CoinKiller",
+    "repo": "https://github.com/ExplosBlue/CoinKiller",
+    "author": "ExplosBlue",
+    "level": "avanz",
+    "category": "design",
+    "description": {
+      "it": "Modifica livelli e oggetti dei progetti compatibili con il formato di New Super Mario Bros. 2.",
+      "en": "Edit levels and objects in projects using the New Super Mario Bros. 2 format."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/ExplosBlue/CoinKiller/blob/Automated-2026-10-23/LICENSE",
+    "website": "https://github.com/ExplosBlue/CoinKiller",
+    "releases": "https://github.com/ExplosBlue/CoinKiller/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ExplosBlue/CoinKiller/blob/Automated-2026-10-23/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 64,
+      "date": "2026-12-13",
+      "source": "https://github.com/ExplosBlue/CoinKiller/stargazers"
+    },
+    "release": {
+      "version": "Automated-2026-10-23",
+      "date": "2026-10-23",
+      "source": "https://github.com/ExplosBlue/CoinKiller/releases/tag/Automated-2026-10-23",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 41794040,
+          "size_max": 41794040
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-icalingua-icalingua",
+    "name": "Icalingua++",
+    "repo": "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus",
+    "author": "Icalingua-plus-plus",
+    "level": "base",
+    "category": "comm",
+    "description": {
+      "it": "Gestisce conversazioni e contatti con servizi di messaggistica compatibili con QQ.",
+      "en": "Manage conversations and contacts on messaging services compatible with QQ."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus/blob/v2.26.10/LICENSE",
+    "website": "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus",
+    "releases": "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus/blob/v2.26.10/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 3378,
+      "date": "2026-12-13",
+      "source": "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus/stargazers"
+    },
+    "release": {
+      "version": "2.26.10",
+      "date": "2026-11-15",
+      "source": "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus/releases/tag/v2.26.10",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 234111806,
+          "size_max": 234111806
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-aandrew-me-ytdn",
+    "name": "ytDownloader",
+    "repo": "https://github.com/aandrew-me/ytDownloader",
+    "author": "aandrew-me",
+    "level": "avanz",
+    "category": "video",
+    "description": {
+      "it": "Scarica audio e filmati da indirizzi web in formati selezionabili.",
+      "en": "Download audio and video from web addresses in a choice of formats."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/aandrew-me/ytDownloader/blob/v4.2.0/LICENSE",
+    "website": "https://github.com/aandrew-me/ytDownloader",
+    "releases": "https://github.com/aandrew-me/ytDownloader/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/aandrew-me/ytDownloader/blob/v4.2.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 10846,
+      "date": "2026-12-13",
+      "source": "https://github.com/aandrew-me/ytDownloader/stargazers"
+    },
+    "release": {
+      "version": "4.2.0",
+      "date": "2026-11-25",
+      "source": "https://github.com/aandrew-me/ytDownloader/releases/tag/v4.2.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 191164987,
+          "size_max": 191164987
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-am2r-community-developers-atomic",
+    "name": "Atomic",
+    "repo": "https://github.com/AM2R-Community-Developers/Atomic",
+    "author": "AM2R-Community-Developers",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Prepara pacchetti di modifiche da distribuire per le versioni compatibili di AM2RLauncher.",
+      "en": "Package mods for distribution to compatible AM2RLauncher versions."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/AM2R-Community-Developers/Atomic/blob/2.2.1/LICENSE",
+    "website": "https://github.com/AM2R-Community-Developers/Atomic",
+    "releases": "https://github.com/AM2R-Community-Developers/Atomic/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/AM2R-Community-Developers/Atomic/blob/2.2.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 20,
+      "date": "2026-12-13",
+      "source": "https://github.com/AM2R-Community-Developers/Atomic/stargazers"
+    },
+    "release": {
+      "version": "2.2.1",
+      "date": "2026-10-07",
+      "source": "https://github.com/AM2R-Community-Developers/Atomic/releases/tag/2.2.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 24203463,
+          "size_max": 24203463
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-appoutlet-gameoutlet",
+    "name": "GameOutlet",
+    "repo": "https://github.com/AppOutlet/GameOutlet",
+    "author": "AppOutlet",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Confronta le offerte per i giochi PC fra i negozi indicizzati.",
+      "en": "Compare prices for PC games across indexed stores."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/AppOutlet/GameOutlet/blob/v1.4.4/LICENSE",
+    "website": "https://appoutlet.github.io/tags/gameoutlet",
+    "releases": "https://github.com/AppOutlet/GameOutlet/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/AppOutlet/GameOutlet/blob/v1.4.4/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 8,
+      "date": "2026-12-13",
+      "source": "https://github.com/AppOutlet/GameOutlet/stargazers"
+    },
+    "release": {
+      "version": "1.4.4",
+      "date": "2025-10-22",
+      "source": "https://github.com/AppOutlet/GameOutlet/releases/tag/v1.4.4",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 85681127,
+          "size_max": 85681127
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-astralvixen-geforce-infinity",
+    "name": "GeForce Infinity",
+    "repo": "https://github.com/AstralVixen/GeForce-Infinity",
+    "author": "AstralVixen",
+    "level": "avanz",
+    "category": "video",
+    "description": {
+      "it": "Accede alle sessioni di gioco in streaming del servizio GeForce NOW.",
+      "en": "Access streamed gaming sessions through GeForce NOW."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/AstralVixen/GeForce-Infinity/blob/1.2.2/LICENSE",
+    "website": "https://geforce-infinity.xyz",
+    "releases": "https://github.com/AstralVixen/GeForce-Infinity/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/AstralVixen/GeForce-Infinity/blob/1.2.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 297,
+      "date": "2026-12-13",
+      "source": "https://github.com/AstralVixen/GeForce-Infinity/stargazers"
+    },
+    "release": {
+      "version": "1.2.2",
+      "date": "2026-03-03",
+      "source": "https://github.com/AstralVixen/GeForce-Infinity/releases/tag/1.2.2",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 181316599,
+          "size_max": 181316599
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-babaissarkar-ssplot",
+    "name": "SSPlot",
+    "repo": "https://github.com/babaissarkar/ssplot",
+    "author": "babaissarkar",
+    "level": "avanz",
+    "category": "dati",
+    "description": {
+      "it": "Traccia grafici da file CSV, equazioni e simulazioni di sistemi dinamici.",
+      "en": "Plot results from CSV files, equations and simulations of dynamical systems."
+    },
+    "alternatives": [],
+    "license": "LGPL-2.1-or-later",
+    "license_url": "https://flathub.org/api/v2/appstream/io.github.babaissarkar.ssplot",
+    "website": "https://babaissarkar.github.io",
+    "releases": "https://github.com/babaissarkar/ssplot/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/babaissarkar/ssplot/blob/v2.3.4/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 6,
+      "date": "2026-12-13",
+      "source": "https://github.com/babaissarkar/ssplot/stargazers"
+    },
+    "release": {
+      "version": "2.3.4",
+      "date": "2026-07-12",
+      "source": "https://github.com/babaissarkar/ssplot/releases/tag/v2.3.4",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 34204152,
+          "size_max": 34204152
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-catpieleaf-stud",
+    "name": "Stud",
+    "repo": "https://github.com/CatPieLeaf/Stud",
+    "author": "CatPieLeaf",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Gestisce l’avvio di Roblox e le impostazioni del client su Linux.",
+      "en": "Manage Roblox startup and client settings on Linux."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/CatPieLeaf/Stud/blob/2.1.1/LICENSE",
+    "website": "https://github.com/CatPieLeaf/Stud",
+    "releases": "https://github.com/CatPieLeaf/Stud/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/CatPieLeaf/Stud/blob/2.1.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 133,
+      "date": "2026-12-13",
+      "source": "https://github.com/CatPieLeaf/Stud/stargazers"
+    },
+    "release": {
+      "version": "2.1.1",
+      "date": "2026-12-12",
+      "source": "https://github.com/CatPieLeaf/Stud/releases/tag/2.1.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 151552320,
+          "size_max": 151552320
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-dummerle-rare",
+    "name": "Rare",
+    "repo": "https://github.com/RareDevs/Rare",
+    "author": "RareDevs",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Sfoglia la libreria di Epic Games e gestisce i download tramite Legendary.",
+      "en": "Browse an Epic Games library and manage downloads through Legendary."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/RareDevs/Rare/blob/1.12.0/LICENSE",
+    "website": "https://github.com/RareDevs/Rare",
+    "releases": "https://github.com/RareDevs/Rare/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/RareDevs/Rare/blob/1.12.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 942,
+      "date": "2026-12-13",
+      "source": "https://github.com/RareDevs/Rare/stargazers"
+    },
+    "release": {
+      "version": "1.12.0",
+      "date": "2025-12-09",
+      "source": "https://github.com/RareDevs/Rare/releases/tag/1.12.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 57072120,
+          "size_max": 57072120
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-go-musicfox-go-musicfox",
+    "name": "Musicfox",
+    "repo": "https://github.com/go-musicfox/go-musicfox",
+    "author": "go-musicfox",
+    "level": "avanz",
+    "category": "voce",
+    "description": {
+      "it": "Ascolta il catalogo NetEase Cloud Music da un’interfaccia nel terminale.",
+      "en": "Play music from NetEase Cloud Music in a terminal interface."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/go-musicfox/go-musicfox/blob/v5.3.2/LICENSE",
+    "website": "https://github.com/go-musicfox/go-musicfox",
+    "releases": "https://github.com/go-musicfox/go-musicfox/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/go-musicfox/go-musicfox/blob/v5.3.2/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 2695,
+      "date": "2026-12-13",
+      "source": "https://github.com/go-musicfox/go-musicfox/stargazers"
+    },
+    "release": {
+      "version": "5.3.2",
+      "date": "2026-12-12",
+      "source": "https://github.com/go-musicfox/go-musicfox/releases/tag/v5.3.2",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 14202881,
+          "size_max": 14202881
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-hedge-dev-hedgemodmanager",
+    "name": "Hedge Mod Manager",
+    "repo": "https://github.com/hedge-dev/HedgeModManager",
+    "author": "hedge-dev",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Organizza e attiva modifiche per i giochi supportati.",
+      "en": "Organise and enable mods for supported games."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/hedge-dev/HedgeModManager/blob/8.0.0-beta7/LICENSE.md",
+    "website": "https://github.com/hedge-dev/HedgeModManager",
+    "releases": "https://github.com/hedge-dev/HedgeModManager/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/hedge-dev/HedgeModManager/blob/8.0.0-beta7/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 204,
+      "date": "2026-12-13",
+      "source": "https://github.com/hedge-dev/HedgeModManager/stargazers"
+    },
+    "release": {
+      "version": "8.0.0-beta7",
+      "date": "2026-06-27",
+      "source": "https://github.com/hedge-dev/HedgeModManager/releases/tag/8.0.0-beta7",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 27128148,
+          "size_max": 27128148
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-hmlendea-geforcenow-electron",
+    "name": "GeForce NOW Electron",
+    "repo": "https://github.com/hmlendea/gfn-electron",
+    "author": "hmlendea",
+    "level": "avanz",
+    "category": "video",
+    "description": {
+      "it": "Avvia sessioni GeForce NOW da una finestra dedicata su Linux.",
+      "en": "Start GeForce NOW sessions from a dedicated Linux window."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/hmlendea/gfn-electron/blob/v3.1.1/LICENSE.md",
+    "website": "https://github.com/hmlendea/gfn-electron",
+    "releases": "https://github.com/hmlendea/gfn-electron/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/hmlendea/gfn-electron/blob/v3.1.1/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 638,
+      "date": "2026-12-13",
+      "source": "https://github.com/hmlendea/gfn-electron/stargazers"
+    },
+    "release": {
+      "version": "3.1.1",
+      "date": "2026-11-15",
+      "source": "https://github.com/hmlendea/gfn-electron/releases/tag/v3.1.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 130072882,
+          "size_max": 130072882
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-hrkfdn-ncspot",
+    "name": "ncspot",
+    "repo": "https://github.com/hrkfdn/ncspot",
+    "author": "hrkfdn",
+    "level": "avanz",
+    "category": "voce",
+    "description": {
+      "it": "Scorre e riproduce contenuti di Spotify dal terminale.",
+      "en": "Browse and play Spotify content from the terminal."
+    },
+    "alternatives": [],
+    "license": "BSD-2-Clause",
+    "license_url": "https://github.com/hrkfdn/ncspot/blob/v1.5.1/LICENSE",
+    "website": "https://github.com/hrkfdn/ncspot",
+    "releases": "https://github.com/hrkfdn/ncspot/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/hrkfdn/ncspot/blob/v1.5.1/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 6828,
+      "date": "2026-12-13",
+      "source": "https://github.com/hrkfdn/ncspot/stargazers"
+    },
+    "release": {
+      "version": "1.5.1",
+      "date": "2026-11-08",
+      "source": "https://github.com/hrkfdn/ncspot/releases/tag/v1.5.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 6092638,
+          "size_max": 6092638
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-jardon-outlet",
+    "name": "Outlet",
+    "repo": "https://github.com/jardon/outlet",
+    "author": "jardon",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Sfoglia e installa applicazioni distribuite per Linux.",
+      "en": "Browse and install software distributed for Linux."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/jardon/outlet/blob/1.1.1/LICENSE",
+    "website": "https://github.com/jardon/outlet",
+    "releases": "https://github.com/jardon/outlet/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/jardon/outlet/blob/1.1.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 19,
+      "date": "2026-12-13",
+      "source": "https://github.com/jardon/outlet/stargazers"
+    },
+    "release": {
+      "version": "1.1.1",
+      "date": "2026-03-16",
+      "source": "https://github.com/jardon/outlet/releases/tag/1.1.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 12217,
+          "size_max": 12217
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-khaled-0-tubesync",
+    "name": "Syncara",
+    "repo": "https://github.com/khaled-0/Syncara",
+    "author": "khaled-0",
+    "level": "avanz",
+    "category": "video",
+    "description": {
+      "it": "Conserva raccolte multimediali da consultare anche offline.",
+      "en": "Keep media collections available offline."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/khaled-0/Syncara/blob/0.1.9/LICENSE",
+    "website": "https://syncara.khaled0.me",
+    "releases": "https://github.com/khaled-0/Syncara/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/khaled-0/Syncara/blob/0.1.9/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 265,
+      "date": "2026-12-13",
+      "source": "https://github.com/khaled-0/Syncara/stargazers"
+    },
+    "release": {
+      "version": "0.1.9",
+      "date": "2025-12-31",
+      "source": "https://github.com/khaled-0/Syncara/releases/tag/0.1.9",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 19159050,
+          "size_max": 19159050
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-mhogomchungu-media-downloader",
+    "name": "Media Downloader",
+    "repo": "https://github.com/mhogomchungu/media-downloader",
+    "author": "mhogomchungu",
+    "level": "avanz",
+    "category": "video",
+    "description": {
+      "it": "Accoda download multimediali e seleziona il programma da usare per ciascuna sorgente.",
+      "en": "Queue media downloads and select a downloader for each source."
+    },
+    "alternatives": [],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/mhogomchungu/media-downloader/blob/5.6.9/LICENSE",
+    "website": "https://mhogomchungu.github.io/media-downloader",
+    "releases": "https://github.com/mhogomchungu/media-downloader/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/mhogomchungu/media-downloader/blob/5.6.9/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 5183,
+      "date": "2026-12-13",
+      "source": "https://github.com/mhogomchungu/media-downloader/stargazers"
+    },
+    "release": {
+      "version": "5.6.9",
+      "date": "2026-12-11",
+      "source": "https://github.com/mhogomchungu/media-downloader/releases/tag/5.6.9",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 40063752,
+          "size_max": 40063752
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-mimoguz-tripeaks-neue",
+    "name": "TriPeaks NEUE",
+    "repo": "https://github.com/mimoguz/tripeaks_neue",
+    "author": "mimoguz",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Scopre e rimuove carte per risolvere partite di solitario Tri Peaks.",
+      "en": "Reveal and remove cards to solve games of Tri Peaks solitaire."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/mimoguz/tripeaks_neue/blob/v0.9.66/LICENSE",
+    "website": "https://github.com/mimoguz/tripeaks_neue",
+    "releases": "https://github.com/mimoguz/tripeaks_neue/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/mimoguz/tripeaks_neue/blob/v0.9.66/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 38,
+      "date": "2026-12-13",
+      "source": "https://github.com/mimoguz/tripeaks_neue/stargazers"
+    },
+    "release": {
+      "version": "0.9.66",
+      "date": "2026-11-15",
+      "source": "https://github.com/mimoguz/tripeaks_neue/releases/tag/v0.9.66",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 10583170,
+          "size_max": 10583170
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-olaproeis-ferrite",
+    "name": "Ferrite",
+    "repo": "https://github.com/OlaProeis/Ferrite",
+    "author": "OlaProeis",
+    "level": "base",
+    "category": "ufficio",
+    "description": {
+      "it": "Modifica documenti Markdown e file di configurazione strutturati.",
+      "en": "Edit Markdown documents and structured configuration files."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/OlaProeis/Ferrite/blob/v0.3.1/LICENSE",
+    "website": "https://github.com/OlaProeis/Ferrite",
+    "releases": "https://github.com/OlaProeis/Ferrite/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/OlaProeis/Ferrite/blob/v0.3.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 1951,
+      "date": "2026-12-13",
+      "source": "https://github.com/OlaProeis/Ferrite/stargazers"
+    },
+    "release": {
+      "version": "0.3.1",
+      "date": "2026-11-11",
+      "source": "https://github.com/OlaProeis/Ferrite/releases/tag/v0.3.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 19920933,
+          "size_max": 19920933
+        },
+        {
+          "platform": "windows",
+          "size_min": 15601664,
+          "size_max": 15601664
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-rizukirr-apic",
+    "name": "apic",
+    "repo": "https://github.com/rizukirr/apic",
+    "author": "rizukirr",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Progetta contratti di API e li gestisce insieme al codice in Git.",
+      "en": "Design API contracts and manage them alongside code in Git."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/rizukirr/apic/blob/v1.2.1/LICENSE",
+    "website": "https://github.com/rizukirr/apic",
+    "releases": "https://github.com/rizukirr/apic/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/rizukirr/apic/blob/v1.2.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 11,
+      "date": "2026-12-13",
+      "source": "https://github.com/rizukirr/apic/stargazers"
+    },
+    "release": {
+      "version": "1.2.1",
+      "date": "2026-11-30",
+      "source": "https://github.com/rizukirr/apic/releases/tag/v1.2.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 8814592,
+          "size_max": 8814592
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-sugarycandybar-hosty",
+    "name": "Hosty",
+    "repo": "https://github.com/sugarycandybar/Hosty",
+    "author": "sugarycandybar",
+    "level": "avanz",
+    "category": "infra",
+    "description": {
+      "it": "Configura e gestisce istanze di server Minecraft.",
+      "en": "Set up and manage Minecraft server instances."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/sugarycandybar/Hosty/blob/V1.9.1/LICENSE",
+    "website": "https://github.com/sugarycandybar/Hosty",
+    "releases": "https://github.com/sugarycandybar/Hosty/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/sugarycandybar/Hosty/blob/V1.9.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 70,
+      "date": "2026-12-13",
+      "source": "https://github.com/sugarycandybar/Hosty/stargazers"
+    },
+    "release": {
+      "version": "V1.9.1",
+      "date": "2026-11-04",
+      "source": "https://github.com/sugarycandybar/Hosty/releases/tag/V1.9.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 45633468,
+          "size_max": 45633468
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-tntwise-real-video-enhancer",
+    "name": "REAL Video Enhancer",
+    "repo": "https://github.com/TNTwise/REAL-Video-Enhancer",
+    "author": "TNTwise",
+    "level": "avanz",
+    "category": "video",
+    "description": {
+      "it": "Aumenta risoluzione e frequenza dei fotogrammi e riduce il rumore nei video.",
+      "en": "Increase video resolution and frame rate and reduce noise."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/TNTwise/REAL-Video-Enhancer/blob/RVE-2.4.1/LICENSE",
+    "website": "https://github.com/TNTwise/REAL-Video-Enhancer",
+    "releases": "https://github.com/TNTwise/REAL-Video-Enhancer/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/TNTwise/REAL-Video-Enhancer/blob/RVE-2.4.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 2502,
+      "date": "2026-12-13",
+      "source": "https://github.com/TNTwise/REAL-Video-Enhancer/stargazers"
+    },
+    "release": {
+      "version": "RVE-2.4.1",
+      "date": "2026-01-02",
+      "source": "https://github.com/TNTwise/REAL-Video-Enhancer/releases/tag/RVE-2.4.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 394214447,
+          "size_max": 394214447
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-unknownskl-greenlight",
+    "name": "Greenlight",
+    "repo": "https://github.com/unknownskl/greenlight",
+    "author": "unknownskl",
+    "level": "avanz",
+    "category": "video",
+    "description": {
+      "it": "Riproduce in streaming una sessione Xbox dalla console di casa o dal servizio cloud.",
+      "en": "Stream an Xbox session from a home console or the cloud service."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/unknownskl/greenlight/blob/v2.4.2/LICENSE",
+    "website": "https://github.com/unknownskl/greenlight",
+    "releases": "https://github.com/unknownskl/greenlight/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/unknownskl/greenlight/blob/v2.4.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 3035,
+      "date": "2026-12-13",
+      "source": "https://github.com/unknownskl/greenlight/stargazers"
+    },
+    "release": {
+      "version": "2.4.2",
+      "date": "2026-06-05",
+      "source": "https://github.com/unknownskl/greenlight/releases/tag/v2.4.2",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 130720574,
+          "size_max": 130720574
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-wiiznokes-fan-control",
+    "name": "Fan Control",
+    "repo": "https://github.com/wiiznokes/fan-control",
+    "author": "wiiznokes",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Imposta profili di velocità per le ventole rilevate dal computer.",
+      "en": "Set speed profiles for fans detected on the computer."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/wiiznokes/fan-control/blob/26.01/LICENSE",
+    "website": "https://github.com/wiiznokes/fan-control",
+    "releases": "https://github.com/wiiznokes/fan-control/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/wiiznokes/fan-control/blob/26.01/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 360,
+      "date": "2026-12-13",
+      "source": "https://github.com/wiiznokes/fan-control/stargazers"
+    },
+    "release": {
+      "version": "26.01",
+      "date": "2026-01-24",
+      "source": "https://github.com/wiiznokes/fan-control/releases/tag/26.01",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 10798683,
+          "size_max": 10798683
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-yesser-studios-pong",
+    "name": "Pong",
+    "repo": "https://github.com/yesser-studios/Pong",
+    "author": "yesser-studios",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Controlla una racchetta e rimanda la palla all’avversario.",
+      "en": "Move a paddle and return the ball to the opponent."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/yesser-studios/Pong/blob/v1.2.5/LICENSE.txt",
+    "website": "https://github.com/yesser-studios/Pong",
+    "releases": "https://github.com/yesser-studios/Pong/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/yesser-studios/Pong/blob/v1.2.5/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 2,
+      "date": "2026-12-13",
+      "source": "https://github.com/yesser-studios/Pong/stargazers"
+    },
+    "release": {
+      "version": "1.2.5",
+      "date": "2026-08-22",
+      "source": "https://github.com/yesser-studios/Pong/releases/tag/v1.2.5",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 36692987,
+          "size_max": 36692987
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-thenexusavenger-nexus-lu-launcher",
+    "name": "Nexus LU Launcher",
+    "repo": "https://github.com/TheNexusAvenger/Nexus-LU-Launcher",
+    "author": "TheNexusAvenger",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Avvia il client di LEGO Universe per collegarlo a server compatibili.",
+      "en": "Start the LEGO Universe client and connect it to a compatible server."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/TheNexusAvenger/Nexus-LU-Launcher/blob/V.2.4.1/LICENSE",
+    "website": "https://github.com/TheNexusAvenger/Nexus-LU-Launcher",
+    "releases": "https://github.com/TheNexusAvenger/Nexus-LU-Launcher/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/TheNexusAvenger/Nexus-LU-Launcher/blob/V.2.4.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 31,
+      "date": "2026-12-13",
+      "source": "https://github.com/TheNexusAvenger/Nexus-LU-Launcher/stargazers"
+    },
+    "release": {
+      "version": "V.2.4.1",
+      "date": "2026-08-31",
+      "source": "https://github.com/TheNexusAvenger/Nexus-LU-Launcher/releases/tag/V.2.4.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 18558188,
+          "size_max": 18558188
+        }
+      ]
+    }
+  },
+  {
+    "id": "me-acristoffers-lachesis",
+    "name": "Lachesis",
+    "repo": "https://github.com/acristoffers/Lachesis",
+    "author": "acristoffers",
+    "level": "avanz",
+    "category": "dati",
+    "description": {
+      "it": "Configura l’hardware di laboratorio e misura la risposta dei sistemi di controllo.",
+      "en": "Set up lab hardware and measure the response of control systems."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/acristoffers/Lachesis/blob/v1.3.14/LICENSE",
+    "website": "https://github.com/acristoffers/Lachesis",
+    "releases": "https://github.com/acristoffers/Lachesis/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/acristoffers/Lachesis/blob/v1.3.14/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 5,
+      "date": "2026-12-13",
+      "source": "https://github.com/acristoffers/Lachesis/stargazers"
+    },
+    "release": {
+      "version": "1.3.14",
+      "date": "2026-04-04",
+      "source": "https://github.com/acristoffers/Lachesis/releases/tag/v1.3.14",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 124501984,
+          "size_max": 124501984
+        }
+      ]
+    }
+  },
+  {
+    "id": "net-mccompanion-mccompanion",
+    "name": "MCCompanion",
+    "repo": "https://github.com/MCCORG/MCCompanion",
+    "author": "MCCORG",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Consulta server, profili e skin di Minecraft e collega le console ai server compatibili.",
+      "en": "Look up Minecraft servers, profiles and skins and connect consoles to compatible servers."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/MCCORG/MCCompanion/blob/v5.2.1/LICENSE",
+    "website": "https://mccompanion.net",
+    "releases": "https://github.com/MCCORG/MCCompanion/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/MCCORG/MCCompanion/blob/v5.2.1/readme.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 10,
+      "date": "2026-12-13",
+      "source": "https://github.com/MCCORG/MCCompanion/stargazers"
+    },
+    "release": {
+      "version": "5.2.1",
+      "date": "2026-12-08",
+      "source": "https://github.com/MCCORG/MCCompanion/releases/tag/v5.2.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 34722190,
+          "size_max": 34722190
+        }
+      ]
+    }
+  },
+  {
+    "id": "org-audiveris-audiveris",
+    "name": "Audiveris",
+    "repo": "https://github.com/Audiveris/audiveris",
+    "author": "Audiveris",
+    "level": "avanz",
+    "category": "voce",
+    "description": {
+      "it": "Riconosce la notazione negli spartiti scansionati e la converte in dati musicali.",
+      "en": "Recognise notation in scanned sheet music and convert it into musical data."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/Audiveris/audiveris/blob/5.11.0/LICENSE",
+    "website": "https://audiveris.github.io/audiveris",
+    "releases": "https://github.com/Audiveris/audiveris/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Audiveris/audiveris/blob/5.11.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 3060,
+      "date": "2026-12-13",
+      "source": "https://github.com/Audiveris/audiveris/stargazers"
+    },
+    "release": {
+      "version": "5.11.0",
+      "date": "2026-07-11",
+      "source": "https://github.com/Audiveris/audiveris/releases/tag/5.11.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 85062430,
+          "size_max": 85062430
+        }
+      ]
+    }
+  },
+  {
+    "id": "org-eu-wabarc-wayback",
+    "name": "wayback",
+    "repo": "https://github.com/wabarc/wayback",
+    "author": "wabarc",
+    "level": "avanz",
+    "category": "backup",
+    "description": {
+      "it": "Invia indirizzi web a servizi di archiviazione e consulta le copie ottenute.",
+      "en": "Send web addresses to archiving services and look up saved copies."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/wabarc/wayback/blob/v0.21.1/LICENSE",
+    "website": "https://github.com/wabarc/wayback",
+    "releases": "https://github.com/wabarc/wayback/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/wabarc/wayback/blob/v0.21.1/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 2265,
+      "date": "2026-12-13",
+      "source": "https://github.com/wabarc/wayback/stargazers"
+    },
+    "release": {
+      "version": "0.21.1",
+      "date": "2026-07-05",
+      "source": "https://github.com/wabarc/wayback/releases/tag/v0.21.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 12307953,
+          "size_max": 12307953
+        }
+      ]
+    }
+  },
+  {
+    "id": "rocks-poopjournal-librelinkupdesktop",
+    "name": "LibreLinkUpDesktop",
+    "repo": "https://github.com/Crazy-Marvin/LibreLinkUpDesktop",
+    "author": "Crazy-Marvin",
+    "level": "avanz",
+    "category": "dati",
+    "description": {
+      "it": "Visualizza le misurazioni del glucosio condivise attraverso LibreLinkUp.",
+      "en": "View glucose readings shared through LibreLinkUp."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/Crazy-Marvin/LibreLinkUpDesktop/blob/v0.1.17/LICENSE",
+    "website": "https://github.com/Crazy-Marvin/LibreLinkUpDesktop",
+    "releases": "https://github.com/Crazy-Marvin/LibreLinkUpDesktop/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Crazy-Marvin/LibreLinkUpDesktop/blob/v0.1.17/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 67,
+      "date": "2026-12-13",
+      "source": "https://github.com/Crazy-Marvin/LibreLinkUpDesktop/stargazers"
+    },
+    "release": {
+      "version": "0.1.17",
+      "date": "2026-12-08",
+      "source": "https://github.com/Crazy-Marvin/LibreLinkUpDesktop/releases/tag/v0.1.17",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 138735281,
+          "size_max": 138735281
+        }
+      ]
+    }
+  },
+  {
+    "id": "run-chameleon-chameleonultragui",
+    "name": "Chameleon Ultra GUI",
+    "repo": "https://github.com/GameTec-live/ChameleonUltraGUI",
+    "author": "GameTec-live",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Gestisce la configurazione e gli slot del dispositivo Chameleon Ultra.",
+      "en": "Manage settings and slots on a Chameleon Ultra device."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/GameTec-live/ChameleonUltraGUI/blob/1.4/LICENSE",
+    "website": "https://github.com/GameTec-live/ChameleonUltraGUI",
+    "releases": "https://github.com/GameTec-live/ChameleonUltraGUI/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/GameTec-live/ChameleonUltraGUI/blob/1.4/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 1289,
+      "date": "2026-12-13",
+      "source": "https://github.com/GameTec-live/ChameleonUltraGUI/stargazers"
+    },
+    "release": {
+      "version": "1.4",
+      "date": "2026-11-06",
+      "source": "https://github.com/GameTec-live/ChameleonUltraGUI/releases/tag/1.4",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 17864412,
+          "size_max": 17864412
+        }
+      ]
+    }
+  },
+  {
+    "id": "space-fips-fips",
+    "name": "FIPS",
+    "repo": "https://github.com/matwey/fips3",
+    "author": "matwey",
+    "level": "avanz",
+    "category": "dati",
+    "description": {
+      "it": "Esamina le immagini astronomiche salvate in formato FITS.",
+      "en": "Inspect astronomical images stored as FITS files."
+    },
+    "alternatives": [],
+    "license": "LGPL-3.0",
+    "license_url": "https://github.com/matwey/fips3/blob/3.5.0/LICENSE.txt",
+    "website": "https://fips.space",
+    "releases": "https://github.com/matwey/fips3/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/matwey/fips3/blob/3.5.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 32,
+      "date": "2026-12-13",
+      "source": "https://github.com/matwey/fips3/stargazers"
+    },
+    "release": {
+      "version": "3.5.0",
+      "date": "2026-06-05",
+      "source": "https://github.com/matwey/fips3/releases/tag/3.5.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 51205174,
+          "size_max": 51205174
+        }
+      ]
+    }
+  },
+  {
+    "id": "xyz-nokarin-aqloss",
+    "name": "Aqloss",
+    "repo": "https://github.com/nokarin-dev/aqloss",
+    "author": "nokarin-dev",
+    "level": "avanz",
+    "category": "voce",
+    "description": {
+      "it": "Riproduce musica e permette di selezionare la modalità di uscita audio su Windows.",
+      "en": "Play music and choose an audio output mode on Windows."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/nokarin-dev/aqloss/blob/v1.1.0/LICENSE",
+    "website": "https://www.nokarin.xyz/projects/aqloss",
+    "releases": "https://github.com/nokarin-dev/aqloss/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/nokarin-dev/aqloss/blob/v1.1.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 43,
+      "date": "2026-12-13",
+      "source": "https://github.com/nokarin-dev/aqloss/stargazers"
+    },
+    "release": {
+      "version": "1.1.0",
+      "date": "2026-10-24",
+      "source": "https://github.com/nokarin-dev/aqloss/releases/tag/v1.1.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 16820728,
+          "size_max": 16820728
+        }
+      ]
+    }
+  },
+  {
+    "id": "skuza-oss-vodka",
+    "name": "vodka",
+    "repo": "https://github.com/skuza-oss/vodka",
+    "author": "skuza-oss",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Avvia software compatibile attraverso uno strato di compatibilità Xbox Series con dati forniti dall’utente.",
+      "en": "Run compatible software through an Xbox Series compatibility layer using user-supplied data."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/skuza-oss/vodka/blob/v0.7.0/LICENSE",
+    "website": "https://github.com/skuza-oss/vodka",
+    "releases": "https://github.com/skuza-oss/vodka/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/skuza-oss/vodka/blob/v0.7.0/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 6264,
+      "date": "2026-12-13",
+      "source": "https://github.com/skuza-oss/vodka/stargazers"
+    },
+    "release": {
+      "version": "0.7.0",
+      "date": "2026-12-12",
+      "source": "https://github.com/skuza-oss/vodka/releases/tag/v0.7.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 13542992,
+          "size_max": 13542992
+        }
+      ]
+    }
+  },
+  {
+    "id": "aleph-one",
+    "name": "Aleph One",
+    "repo": "https://github.com/Aleph-One-Marathon/alephone",
+    "author": "Aleph-One-Marathon",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Esegue le campagne compatibili con il motore della serie Marathon.",
+      "en": "Run campaigns compatible with the Marathon game engine."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/Aleph-One-Marathon/alephone/blob/release-20260930/COPYING",
+    "website": "https://alephone.lhowon.org",
+    "releases": "https://github.com/Aleph-One-Marathon/alephone/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Aleph-One-Marathon/alephone/blob/release-20260930/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 833,
+      "date": "2026-12-13",
+      "source": "https://github.com/Aleph-One-Marathon/alephone/stargazers"
+    },
+    "release": {
+      "version": "release-20260930",
+      "date": "2026-10-01",
+      "source": "https://github.com/Aleph-One-Marathon/alephone/releases/tag/release-20260930",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 7039964,
+          "size_max": 7039964
+        }
+      ]
+    }
+  },
+  {
+    "id": "azure-cli",
+    "name": "Azure CLI",
+    "repo": "https://github.com/Azure/azure-cli",
+    "author": "Azure",
+    "level": "avanz",
+    "category": "infra",
+    "description": {
+      "it": "Gestisce risorse e configurazioni di Azure dal terminale.",
+      "en": "Manage Azure resources and settings from the terminal."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/Azure/azure-cli/blob/azure-cli-2.94.1/LICENSE",
+    "website": "https://docs.microsoft.com/cli/azure/overview",
+    "releases": "https://github.com/Azure/azure-cli/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/Azure/azure-cli/blob/azure-cli-2.94.1/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 4676,
+      "date": "2026-12-13",
+      "source": "https://github.com/Azure/azure-cli/stargazers"
+    },
+    "release": {
+      "version": "azure-cli-2.94.1",
+      "date": "2026-12-07",
+      "source": "https://github.com/Azure/azure-cli/releases/tag/azure-cli-2.94.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 71163904,
+          "size_max": 71163904
+        }
+      ]
+    }
+  },
+  {
+    "id": "bambu-studio",
+    "name": "Bambu Studio",
+    "repo": "https://github.com/bambulab/BambuStudio",
+    "author": "bambulab",
+    "level": "avanz",
+    "category": "design",
+    "description": {
+      "it": "Prepara i modelli 3D e genera i percorsi per le stampanti supportate.",
+      "en": "Prepare 3D models and generate toolpaths for supported printers."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/bambulab/BambuStudio/blob/v02.09.02.65/LICENSE",
+    "website": "https://bambulab.com/en/download/studio",
+    "releases": "https://github.com/bambulab/BambuStudio/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/bambulab/BambuStudio/blob/v02.09.02.65/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 5457,
+      "date": "2026-12-13",
+      "source": "https://github.com/bambulab/BambuStudio/stargazers"
+    },
+    "release": {
+      "version": "02.09.02.65",
+      "date": "2026-12-08",
+      "source": "https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.65",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 187222520,
+          "size_max": 187222520
+        }
+      ]
+    }
+  },
+  {
+    "id": "chromium-gost",
+    "name": "Chromium-Gost",
+    "repo": "https://github.com/deemru/Chromium-Gost",
+    "author": "deemru",
+    "level": "avanz",
+    "category": "rete",
+    "description": {
+      "it": "Visita pagine web con supporto per gli algoritmi crittografici GOST.",
+      "en": "Browse the web with support for GOST cryptographic algorithms."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/deemru/Chromium-Gost/blob/156.0.8078.149/LICENSE",
+    "website": "https://github.com/deemru/Chromium-Gost",
+    "releases": "https://github.com/deemru/Chromium-Gost/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/deemru/Chromium-Gost/blob/156.0.8078.149/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 664,
+      "date": "2026-12-13",
+      "source": "https://github.com/deemru/Chromium-Gost/stargazers"
+    },
+    "release": {
+      "version": "156.0.8078.149",
+      "date": "2026-12-10",
+      "source": "https://github.com/deemru/Chromium-Gost/releases/tag/156.0.8078.149",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 131166208,
+          "size_max": 131166208
+        }
+      ]
+    }
+  },
+  {
+    "id": "contour",
+    "name": "Contour",
+    "repo": "https://github.com/contour-terminal/contour",
+    "author": "contour-terminal",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Organizza sessioni di terminale con rendering accelerato.",
+      "en": "Work in terminal sessions with accelerated rendering."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/contour-terminal/contour/blob/v0.8.0.9335/LICENSE.txt",
+    "website": "https://github.com/contour-terminal/contour",
+    "releases": "https://github.com/contour-terminal/contour/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/contour-terminal/contour/blob/v0.8.0.9335/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 3117,
+      "date": "2026-12-13",
+      "source": "https://github.com/contour-terminal/contour/stargazers"
+    },
+    "release": {
+      "version": "0.8.0.9335",
+      "date": "2026-10-23",
+      "source": "https://github.com/contour-terminal/contour/releases/tag/v0.8.0.9335",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 114072404,
+          "size_max": 114072404
+        }
+      ]
+    }
+  },
+  {
+    "id": "copilot-language-server",
+    "name": "GitHub Copilot Language Server",
+    "repo": "https://github.com/github/copilot-language-server-release",
+    "author": "github",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Collega gli editor compatibili con LSP ai suggerimenti di programmazione di GitHub Copilot.",
+      "en": "Connect LSP-capable editors to GitHub Copilot coding suggestions."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/github/copilot-language-server-release/blob/1.580.1/LICENSE",
+    "website": "https://github.com/github/copilot-language-server-release",
+    "releases": "https://github.com/github/copilot-language-server-release/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/github/copilot-language-server-release/blob/1.580.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 297,
+      "date": "2026-12-13",
+      "source": "https://github.com/github/copilot-language-server-release/stargazers"
+    },
+    "release": {
+      "version": "1.580.1",
+      "date": "2026-12-11",
+      "source": "https://github.com/github/copilot-language-server-release/releases/tag/1.580.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 131006039,
+          "size_max": 131006039
+        }
+      ]
+    }
+  },
+  {
+    "id": "dda",
+    "name": "dda",
+    "repo": "https://github.com/DataDog/datadog-agent-dev",
+    "author": "DataDog",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Prepara e gestisce attività di sviluppo per Datadog Agent.",
+      "en": "Prepare and manage Datadog Agent development tasks."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/DataDog/datadog-agent-dev/blob/v0.41.0/LICENSE.txt",
+    "website": "https://github.com/DataDog/datadog-agent",
+    "releases": "https://github.com/DataDog/datadog-agent-dev/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/DataDog/datadog-agent-dev/blob/v0.41.0/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 8,
+      "date": "2026-12-13",
+      "source": "https://github.com/DataDog/datadog-agent-dev/stargazers"
+    },
+    "release": {
+      "version": "0.41.0",
+      "date": "2026-12-08",
+      "source": "https://github.com/DataDog/datadog-agent-dev/releases/tag/v0.41.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 2027520,
+          "size_max": 2027520
+        }
+      ]
+    }
+  },
+  {
+    "id": "drata-agent",
+    "name": "Drata Agent",
+    "repo": "https://github.com/drata/agent-releases",
+    "author": "drata",
+    "level": "avanz",
+    "category": "sic",
+    "description": {
+      "it": "Raccoglie dati del dispositivo richiesti dalle verifiche di conformità di Drata.",
+      "en": "Collect device information used in Drata compliance checks."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/drata/agent-releases/blob/3.9.0/LICENSE",
+    "website": "https://drata.com",
+    "releases": "https://github.com/drata/agent-releases/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/drata/agent-releases/blob/3.9.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 1,
+      "date": "2026-12-13",
+      "source": "https://github.com/drata/agent-releases/stargazers"
+    },
+    "release": {
+      "version": "3.9.0",
+      "date": "2025-10-28",
+      "source": "https://github.com/drata/agent-releases/releases/tag/3.9.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 154872909,
+          "size_max": 154872909
+        }
+      ]
+    }
+  },
+  {
+    "id": "exelearning",
+    "name": "eXeLearning",
+    "repo": "https://github.com/exelearning/exelearning",
+    "author": "exelearning",
+    "level": "avanz",
+    "category": "didattica",
+    "description": {
+      "it": "Crea materiali per corsi e li esporta per distribuirli agli studenti.",
+      "en": "Create course materials and export them for distribution to students."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/exelearning/exelearning/blob/v4.0.6/LICENSE",
+    "website": "https://exelearning.net",
+    "releases": "https://github.com/exelearning/exelearning/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/exelearning/exelearning/blob/v4.0.6/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 163,
+      "date": "2026-12-13",
+      "source": "https://github.com/exelearning/exelearning/stargazers"
+    },
+    "release": {
+      "version": "4.0.6",
+      "date": "2026-10-29",
+      "source": "https://github.com/exelearning/exelearning/releases/tag/v4.0.6",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 152010752,
+          "size_max": 152010752
+        }
+      ]
+    }
+  },
+  {
+    "id": "finch",
+    "name": "Finch",
+    "repo": "https://github.com/runfinch/finch",
+    "author": "runfinch",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Costruisce ed esegue container da una riga di comando locale.",
+      "en": "Build and run containers from a local command line."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/runfinch/finch/blob/v1.19.0/LICENSE",
+    "website": "https://github.com/runfinch/finch",
+    "releases": "https://github.com/runfinch/finch/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/runfinch/finch/blob/v1.19.0/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 4084,
+      "date": "2026-12-13",
+      "source": "https://github.com/runfinch/finch/stargazers"
+    },
+    "release": {
+      "version": "1.19.0",
+      "date": "2026-09-16",
+      "source": "https://github.com/runfinch/finch/releases/tag/v1.19.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 245235712,
+          "size_max": 245235712
+        }
+      ]
+    }
+  },
+  {
+    "id": "fly",
+    "name": "fly",
+    "repo": "https://github.com/concourse/concourse",
+    "author": "concourse",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Consulta ed esegue operazioni sulle pipeline Concourse dal terminale.",
+      "en": "Inspect and operate Concourse pipelines from the terminal."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/concourse/concourse/blob/v8.3.4/LICENSE.md",
+    "website": "https://github.com/concourse/concourse",
+    "releases": "https://github.com/concourse/concourse/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/concourse/concourse/blob/v8.3.4/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 7947,
+      "date": "2026-12-13",
+      "source": "https://github.com/concourse/concourse/stargazers"
+    },
+    "release": {
+      "version": "8.3.4",
+      "date": "2026-11-24",
+      "source": "https://github.com/concourse/concourse/releases/tag/v8.3.4",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 43057535,
+          "size_max": 43057535
+        }
+      ]
+    }
+  },
+  {
+    "id": "fontra-pak",
+    "name": "Fontra Pak",
+    "repo": "https://github.com/fontra/fontra-pak",
+    "author": "fontra",
+    "level": "avanz",
+    "category": "design",
+    "description": {
+      "it": "Disegna caratteri tipografici con un editor che si apre nel browser.",
+      "en": "Design typefaces in an editor that opens in the browser."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/fontra/fontra-pak/blob/2026.10.2/LICENSE",
+    "website": "https://fontra.xyz",
+    "releases": "https://github.com/fontra/fontra-pak/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/fontra/fontra-pak/blob/2026.10.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 93,
+      "date": "2026-12-13",
+      "source": "https://github.com/fontra/fontra-pak/stargazers"
+    },
+    "release": {
+      "version": "2026.10.2",
+      "date": "2026-10-30",
+      "source": "https://github.com/fontra/fontra-pak/releases/tag/2026.10.2",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 66027520,
+          "size_max": 66027520
+        }
+      ]
+    }
+  },
+  {
+    "id": "furtherance",
+    "name": "Furtherance",
+    "repo": "https://github.com/unobserved-io/Furtherance",
+    "author": "unobserved-io",
+    "level": "base",
+    "category": "progetti",
+    "description": {
+      "it": "Registra il tempo dedicato alle attività e consulta le sessioni precedenti.",
+      "en": "Track time spent on tasks and review previous sessions."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/unobserved-io/Furtherance/blob/26.7.0/LICENSE",
+    "website": "https://furtherance.app",
+    "releases": "https://github.com/unobserved-io/Furtherance/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/unobserved-io/Furtherance/blob/26.7.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 396,
+      "date": "2026-12-13",
+      "source": "https://github.com/unobserved-io/Furtherance/stargazers"
+    },
+    "release": {
+      "version": "26.7.0",
+      "date": "2026-02-15",
+      "source": "https://github.com/unobserved-io/Furtherance/releases/tag/26.7.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 8171520,
+          "size_max": 8171520
+        }
+      ]
+    }
+  },
+  {
+    "id": "gauntlet",
+    "name": "Gauntlet",
+    "repo": "https://github.com/project-gauntlet/gauntlet",
+    "author": "project-gauntlet",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Cerca e avvia applicazioni desktop con scorciatoie da tastiera.",
+      "en": "Find and launch desktop apps with keyboard shortcuts."
+    },
+    "alternatives": [],
+    "license": "MPL-2.0",
+    "license_url": "https://github.com/project-gauntlet/gauntlet/blob/v21/LICENSE",
+    "website": "https://github.com/project-gauntlet/gauntlet",
+    "releases": "https://github.com/project-gauntlet/gauntlet/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/project-gauntlet/gauntlet/blob/v21/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 824,
+      "date": "2026-12-13",
+      "source": "https://github.com/project-gauntlet/gauntlet/stargazers"
+    },
+    "release": {
+      "version": "21",
+      "date": "2025-08-16",
+      "source": "https://github.com/project-gauntlet/gauntlet/releases/tag/v21",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 34476032,
+          "size_max": 34476032
+        }
+      ]
+    }
+  },
+  {
+    "id": "go-shiori",
+    "name": "Shiori",
+    "repo": "https://github.com/go-shiori/shiori",
+    "author": "go-shiori",
+    "level": "base",
+    "category": "note",
+    "description": {
+      "it": "Salva segnalibri e conserva una copia delle pagine consultate.",
+      "en": "Save bookmarks and retain copies of the pages you visit."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/go-shiori/shiori/blob/v1.8.0/LICENSE",
+    "website": "https://github.com/go-shiori/shiori",
+    "releases": "https://github.com/go-shiori/shiori/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/go-shiori/shiori/blob/v1.8.0/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 11891,
+      "date": "2026-12-13",
+      "source": "https://github.com/go-shiori/shiori/stargazers"
+    },
+    "release": {
+      "version": "1.8.0",
+      "date": "2025-09-26",
+      "source": "https://github.com/go-shiori/shiori/releases/tag/v1.8.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 13398573,
+          "size_max": 13398573
+        }
+      ]
+    }
+  },
+  {
+    "id": "headroom",
+    "name": "Headroom",
+    "repo": "https://github.com/gglucass/headroom-desktop",
+    "author": "gglucass",
+    "level": "avanz",
+    "category": "agenti",
+    "description": {
+      "it": "Riduce il contesto inviato ai modelli quando si usano assistenti di programmazione compatibili.",
+      "en": "Reduce the context sent to language models by compatible coding assistants."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/gglucass/headroom-desktop/blob/v0.9.71/LICENSE",
+    "website": "https://extraheadroom.com",
+    "releases": "https://github.com/gglucass/headroom-desktop/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/gglucass/headroom-desktop/blob/v0.9.71/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 660,
+      "date": "2026-12-13",
+      "source": "https://github.com/gglucass/headroom-desktop/stargazers"
+    },
+    "release": {
+      "version": "0.9.71",
+      "date": "2026-12-08",
+      "source": "https://github.com/gglucass/headroom-desktop/releases/tag/v0.9.71",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 88078840,
+          "size_max": 88078840
+        }
+      ]
+    }
+  },
+  {
+    "id": "http-toolkit",
+    "name": "HTTP Toolkit",
+    "repo": "https://github.com/httptoolkit/httptoolkit-desktop",
+    "author": "httptoolkit",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Ispeziona richieste e risposte HTTP per diagnosticare il comportamento di client e servizi web.",
+      "en": "Inspect HTTP requests and responses when debugging web clients and services."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/httptoolkit/httptoolkit-desktop/blob/v1.27.4/LICENSE",
+    "website": "https://httptoolkit.tech",
+    "releases": "https://github.com/httptoolkit/httptoolkit-desktop/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/httptoolkit/httptoolkit-desktop/blob/v1.27.4/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 746,
+      "date": "2026-12-13",
+      "source": "https://github.com/httptoolkit/httptoolkit-desktop/stargazers"
+    },
+    "release": {
+      "version": "1.27.4",
+      "date": "2026-10-28",
+      "source": "https://github.com/httptoolkit/httptoolkit-desktop/releases/tag/v1.27.4",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 196067166,
+          "size_max": 196067166
+        }
+      ]
+    }
+  },
+  {
+    "id": "inav-configurator",
+    "name": "INAV Configurator",
+    "repo": "https://github.com/iNavFlight/inav-configurator",
+    "author": "iNavFlight",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Configura i parametri delle schede di controllo di volo compatibili con INAV.",
+      "en": "Configure parameters on INAV-compatible flight controller boards."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/iNavFlight/inav-configurator/blob/9.1.1/LICENSE",
+    "website": "https://github.com/iNavFlight/inav-configurator",
+    "releases": "https://github.com/iNavFlight/inav-configurator/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/iNavFlight/inav-configurator/blob/9.1.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 796,
+      "date": "2026-12-13",
+      "source": "https://github.com/iNavFlight/inav-configurator/stargazers"
+    },
+    "release": {
+      "version": "9.1.1",
+      "date": "2026-07-13",
+      "source": "https://github.com/iNavFlight/inav-configurator/releases/tag/9.1.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 165006738,
+          "size_max": 165006738
+        }
+      ]
+    }
+  },
+  {
+    "id": "ltx-desktop",
+    "name": "LTX Desktop",
+    "repo": "https://github.com/Lightricks/LTX-Desktop",
+    "author": "Lightricks",
+    "level": "avanz",
+    "category": "video",
+    "description": {
+      "it": "Crea filmati in un ambiente desktop con i modelli di generazione LTX.",
+      "en": "Create video clips in a desktop workspace using LTX generation models."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/Lightricks/LTX-Desktop/blob/v1.3.3/LICENSE.txt",
+    "website": "https://ltx.io/ltx-desktop",
+    "releases": "https://github.com/Lightricks/LTX-Desktop/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Lightricks/LTX-Desktop/blob/v1.3.3/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 2474,
+      "date": "2026-12-13",
+      "source": "https://github.com/Lightricks/LTX-Desktop/stargazers"
+    },
+    "release": {
+      "version": "1.3.3",
+      "date": "2026-11-23",
+      "source": "https://github.com/Lightricks/LTX-Desktop/releases/tag/v1.3.3",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 476343262,
+          "size_max": 476343262
+        }
+      ]
+    }
+  },
+  {
+    "id": "maa",
+    "name": "MAA",
+    "repo": "https://github.com/MaaAssistantArknights/MaaAssistantArknights",
+    "author": "MaaAssistantArknights",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Programma l’esecuzione di attività ripetitive nel gioco Arknights.",
+      "en": "Schedule repetitive tasks in Arknights."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/blob/v6.23.3/LICENSE",
+    "website": "https://github.com/MaaAssistantArknights/MaaAssistantArknights",
+    "releases": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/blob/v6.23.3/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 25080,
+      "date": "2026-12-13",
+      "source": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/stargazers"
+    },
+    "release": {
+      "version": "6.23.3",
+      "date": "2026-12-02",
+      "source": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/tag/v6.23.3",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 225993120,
+          "size_max": 225993120
+        }
+      ]
+    }
+  },
+  {
+    "id": "meru",
+    "name": "Meru",
+    "repo": "https://github.com/zoidsh/meru",
+    "author": "zoidsh",
+    "level": "base",
+    "category": "comm",
+    "description": {
+      "it": "Consulta gli account Gmail e gestisce la posta da una finestra desktop.",
+      "en": "Read Gmail accounts and manage mail from a desktop window."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/zoidsh/meru/blob/v3.65.1/LICENSE",
+    "website": "https://meru.so",
+    "releases": "https://github.com/zoidsh/meru/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/zoidsh/meru/blob/v3.65.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 1052,
+      "date": "2026-12-13",
+      "source": "https://github.com/zoidsh/meru/stargazers"
+    },
+    "release": {
+      "version": "3.65.1",
+      "date": "2026-12-07",
+      "source": "https://github.com/zoidsh/meru/releases/tag/v3.65.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 120376208,
+          "size_max": 120376208
+        }
+      ]
+    }
+  },
+  {
+    "id": "nodebox",
+    "name": "NodeBox",
+    "repo": "https://github.com/nodebox/nodebox",
+    "author": "nodebox",
+    "level": "avanz",
+    "category": "design",
+    "description": {
+      "it": "Collega nodi per trasformare dati e disegnare visualizzazioni.",
+      "en": "Connect nodes to transform data and draw visualisations."
+    },
+    "alternatives": [],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/nodebox/nodebox/blob/v3.2.0/LICENSE.txt",
+    "website": "https://www.nodebox.net/node",
+    "releases": "https://github.com/nodebox/nodebox/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/nodebox/nodebox/blob/v3.2.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 795,
+      "date": "2026-12-13",
+      "source": "https://github.com/nodebox/nodebox/stargazers"
+    },
+    "release": {
+      "version": "3.2.0",
+      "date": "2026-11-04",
+      "source": "https://github.com/nodebox/nodebox/releases/tag/v3.2.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 141481831,
+          "size_max": 141481831
+        }
+      ]
+    }
+  },
+  {
+    "id": "nugget",
+    "name": "Nugget",
+    "repo": "https://github.com/leminlimez/Nugget",
+    "author": "leminlimez",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Personalizza impostazioni e sfondi sui dispositivi iOS compatibili.",
+      "en": "Customise settings and wallpapers on compatible iOS devices."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/leminlimez/Nugget/blob/v7.4.1/LICENSE",
+    "website": "https://github.com/leminlimez/Nugget",
+    "releases": "https://github.com/leminlimez/Nugget/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/leminlimez/Nugget/blob/v7.4.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 7545,
+      "date": "2026-12-13",
+      "source": "https://github.com/leminlimez/Nugget/stargazers"
+    },
+    "release": {
+      "version": "7.4.1",
+      "date": "2026-09-24",
+      "source": "https://github.com/leminlimez/Nugget/releases/tag/v7.4.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 193045199,
+          "size_max": 193045199
+        }
+      ]
+    }
+  },
+  {
+    "id": "ob-xf",
+    "name": "OB-Xf",
+    "repo": "https://github.com/surge-synthesizer/OB-Xf",
+    "author": "surge-synthesizer",
+    "level": "avanz",
+    "category": "voce",
+    "description": {
+      "it": "Crea timbri con un sintetizzatore virtuale che riproduce il flusso di lavoro di uno strumento analogico.",
+      "en": "Design sounds with a virtual synthesiser modelled on an analogue instrument workflow."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/surge-synthesizer/OB-Xf/blob/v1.0.3/LICENSE",
+    "website": "https://surge-synth-team.org/ob-xf",
+    "releases": "https://github.com/surge-synthesizer/OB-Xf/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/surge-synthesizer/OB-Xf/blob/v1.0.3/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 551,
+      "date": "2026-12-13",
+      "source": "https://github.com/surge-synthesizer/OB-Xf/stargazers"
+    },
+    "release": {
+      "version": "1.0.3",
+      "date": "2026-03-27",
+      "source": "https://github.com/surge-synthesizer/OB-Xf/releases/tag/v1.0.3",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 29354268,
+          "size_max": 29354268
+        }
+      ]
+    }
+  },
+  {
+    "id": "opensc-app",
+    "name": "OpenSC",
+    "repo": "https://github.com/OpenSC/OpenSC",
+    "author": "OpenSC",
+    "level": "avanz",
+    "category": "sic",
+    "description": {
+      "it": "Accede alle funzioni delle smart card tramite strumenti e librerie dedicate.",
+      "en": "Access smart card functions through dedicated tools and libraries."
+    },
+    "alternatives": [],
+    "license": "LGPL-2.1",
+    "license_url": "https://github.com/OpenSC/OpenSC/blob/0.27.1/COPYING",
+    "website": "https://github.com/OpenSC/OpenSC/wiki",
+    "releases": "https://github.com/OpenSC/OpenSC/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/OpenSC/OpenSC/blob/0.27.1/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 3139,
+      "date": "2026-12-13",
+      "source": "https://github.com/OpenSC/OpenSC/stargazers"
+    },
+    "release": {
+      "version": "0.27.1",
+      "date": "2026-03-31",
+      "source": "https://github.com/OpenSC/OpenSC/releases/tag/0.27.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 30961664,
+          "size_max": 30961664
+        }
+      ]
+    }
+  },
+  {
+    "id": "owocr",
+    "name": "OwOCR",
+    "repo": "https://github.com/AuroraWright/owocr",
+    "author": "AuroraWright",
+    "level": "base",
+    "category": "ufficio",
+    "description": {
+      "it": "Riconosce il testo giapponese nelle immagini e lo rende selezionabile.",
+      "en": "Recognise Japanese text in images and turn it into selectable text."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/AuroraWright/owocr/blob/1.26.8/LICENSE",
+    "website": "https://github.com/AuroraWright/owocr",
+    "releases": "https://github.com/AuroraWright/owocr/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/AuroraWright/owocr/blob/1.26.8/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 325,
+      "date": "2026-12-13",
+      "source": "https://github.com/AuroraWright/owocr/stargazers"
+    },
+    "release": {
+      "version": "1.26.8",
+      "date": "2026-03-28",
+      "source": "https://github.com/AuroraWright/owocr/releases/tag/1.26.8",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 378171946,
+          "size_max": 378171946
+        }
+      ]
+    }
+  },
+  {
+    "id": "paradev",
+    "name": "Paradev",
+    "repo": "https://github.com/ParadevAI/Paradev",
+    "author": "ParadevAI",
+    "level": "avanz",
+    "category": "agenti",
+    "description": {
+      "it": "Organizza sessioni parallele con assistenti di programmazione.",
+      "en": "Organise parallel coding assistant sessions."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/ParadevAI/Paradev/blob/desktop-v2.0.16/LICENSE.md",
+    "website": "https://paradev.com",
+    "releases": "https://github.com/ParadevAI/Paradev/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://docs.paradev.com/mcp-server",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 17388,
+      "date": "2026-12-13",
+      "source": "https://github.com/ParadevAI/Paradev/stargazers"
+    },
+    "release": {
+      "version": "desktop-v2.0.16",
+      "date": "2026-12-08",
+      "source": "https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.0.16",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 288403659,
+          "size_max": 288403659
+        }
+      ]
+    }
+  },
+  {
+    "id": "pdl",
+    "name": "PDL",
+    "repo": "https://github.com/IBM/prompt-declaration-language",
+    "author": "IBM",
+    "level": "avanz",
+    "category": "agenti",
+    "description": {
+      "it": "Compone prompt riutilizzabili attraverso definizioni dichiarative.",
+      "en": "Compose reusable prompts from declarative definitions."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/IBM/prompt-declaration-language/blob/v0.9.3/LICENSE",
+    "website": "https://ibm.github.io/prompt-declaration-language",
+    "releases": "https://github.com/IBM/prompt-declaration-language/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/IBM/prompt-declaration-language/blob/v0.9.3/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 320,
+      "date": "2026-12-13",
+      "source": "https://github.com/IBM/prompt-declaration-language/stargazers"
+    },
+    "release": {
+      "version": "0.9.3",
+      "date": "2026-02-26",
+      "source": "https://github.com/IBM/prompt-declaration-language/releases/tag/v0.9.3",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 83798520,
+          "size_max": 83798520
+        }
+      ]
+    }
+  },
+  {
+    "id": "petdex",
+    "name": "Petdex",
+    "repo": "https://github.com/crafter-station/petdex",
+    "author": "crafter-station",
+    "level": "avanz",
+    "category": "agenti",
+    "description": {
+      "it": "Mostra un personaggio animato che reagisce all’attività degli assistenti di programmazione supportati.",
+      "en": "Display an animated character that reacts to supported coding assistants."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/crafter-station/petdex/blob/desktop-v0.10.0/LICENSE",
+    "website": "https://petdex.dev",
+    "releases": "https://github.com/crafter-station/petdex/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/crafter-station/petdex/blob/desktop-v0.10.0/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 4416,
+      "date": "2026-12-13",
+      "source": "https://github.com/crafter-station/petdex/stargazers"
+    },
+    "release": {
+      "version": "desktop-v0.10.0",
+      "date": "2026-11-22",
+      "source": "https://github.com/crafter-station/petdex/releases/tag/desktop-v0.10.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 858160,
+          "size_max": 858160
+        }
+      ]
+    }
+  },
+  {
+    "id": "poi",
+    "name": "poi",
+    "repo": "https://github.com/poooi/poi",
+    "author": "poooi",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Segue le sessioni di KanColle e ne mostra le informazioni in un browser dedicato.",
+      "en": "Follow KanColle sessions and view game information in a dedicated browser."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/poooi/poi/blob/v12.0.1/LICENSE",
+    "website": "https://poi.moe",
+    "releases": "https://github.com/poooi/poi/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/poooi/poi/blob/v12.0.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 1809,
+      "date": "2026-12-13",
+      "source": "https://github.com/poooi/poi/stargazers"
+    },
+    "release": {
+      "version": "12.0.1",
+      "date": "2026-10-24",
+      "source": "https://github.com/poooi/poi/releases/tag/v12.0.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 152736644,
+          "size_max": 152736644
+        }
+      ]
+    }
+  },
+  {
+    "id": "polkadot-js",
+    "name": "polkadot{.js}",
+    "repo": "https://github.com/polkadot-js/apps",
+    "author": "polkadot-js",
+    "level": "avanz",
+    "category": "dati",
+    "description": {
+      "it": "Consulta reti Substrate e invia operazioni tramite l’interfaccia Polkadot.",
+      "en": "Inspect Substrate networks and submit operations through the Polkadot interface."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/polkadot-js/apps/blob/v0.171.1/LICENSE",
+    "website": "https://polkadot.js.org",
+    "releases": "https://github.com/polkadot-js/apps/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/polkadot-js/apps/blob/v0.171.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 1823,
+      "date": "2026-12-13",
+      "source": "https://github.com/polkadot-js/apps/stargazers"
+    },
+    "release": {
+      "version": "0.171.1",
+      "date": "2026-04-02",
+      "source": "https://github.com/polkadot-js/apps/releases/tag/v0.171.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 127228152,
+          "size_max": 127228152
+        }
+      ]
+    }
+  },
+  {
+    "id": "psychopy",
+    "name": "PsychoPy",
+    "repo": "https://github.com/psychopy/psychopy",
+    "author": "psychopy",
+    "level": "avanz",
+    "category": "didattica",
+    "description": {
+      "it": "Prepara stimoli e registra le risposte durante esperimenti comportamentali.",
+      "en": "Prepare stimuli and record responses in behavioural experiments."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/psychopy/psychopy/blob/2026.2.5/LICENSE",
+    "website": "https://www.psychopy.org",
+    "releases": "https://github.com/psychopy/psychopy/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/psychopy/psychopy/blob/2026.2.5/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 2140,
+      "date": "2026-12-13",
+      "source": "https://github.com/psychopy/psychopy/stargazers"
+    },
+    "release": {
+      "version": "2026.2.5",
+      "date": "2026-10-26",
+      "source": "https://github.com/psychopy/psychopy/releases/tag/2026.2.5",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 188979329,
+          "size_max": 188979329
+        }
+      ]
+    }
+  },
+  {
+    "id": "pyfa",
+    "name": "pyfa",
+    "repo": "https://github.com/pyfa-org/Pyfa",
+    "author": "pyfa-org",
+    "level": "avanz",
+    "category": "dati",
+    "description": {
+      "it": "Confronta le configurazioni delle navi di EVE Online prima di usarle nel gioco.",
+      "en": "Compare EVE Online ship fittings before using them in the game."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/pyfa-org/Pyfa/blob/v2.71.0/LICENSE",
+    "website": "https://github.com/pyfa-org/Pyfa",
+    "releases": "https://github.com/pyfa-org/Pyfa/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/pyfa-org/Pyfa/blob/v2.71.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 1827,
+      "date": "2026-12-13",
+      "source": "https://github.com/pyfa-org/Pyfa/stargazers"
+    },
+    "release": {
+      "version": "2.71.0",
+      "date": "2026-12-08",
+      "source": "https://github.com/pyfa-org/Pyfa/releases/tag/v2.71.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 276247744,
+          "size_max": 276247744
+        }
+      ]
+    }
+  },
+  {
+    "id": "quba",
+    "name": "Quba-Viewer",
+    "repo": "https://github.com/ZUGFeRD/quba-viewer",
+    "author": "ZUGFeRD",
+    "level": "avanz",
+    "category": "contabilita",
+    "description": {
+      "it": "Apre e legge fatture elettroniche nei formati compatibili.",
+      "en": "Open and read electronic invoices in supported formats."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/ZUGFeRD/quba-viewer/blob/v2.1.0/LICENSE.txt",
+    "website": "https://quba-viewer.org",
+    "releases": "https://github.com/ZUGFeRD/quba-viewer/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ZUGFeRD/quba-viewer/blob/v2.1.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 228,
+      "date": "2026-12-13",
+      "source": "https://github.com/ZUGFeRD/quba-viewer/stargazers"
+    },
+    "release": {
+      "version": "2.1.0",
+      "date": "2026-12-12",
+      "source": "https://github.com/ZUGFeRD/quba-viewer/releases/tag/v2.1.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 305541690,
+          "size_max": 305541690
+        }
+      ]
+    }
+  },
+  {
+    "id": "r-rig-app",
+    "name": "r-rig-app",
+    "repo": "https://github.com/r-lib/rig",
+    "author": "r-lib",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Installa più versioni di R e sceglie quale usare per ciascun progetto.",
+      "en": "Install multiple R versions and select which one a project uses."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/r-lib/rig/blob/v0.12.0/LICENSE",
+    "website": "https://github.com/r-lib/rig",
+    "releases": "https://github.com/r-lib/rig/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/r-lib/rig/blob/v0.12.0/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 1038,
+      "date": "2026-12-13",
+      "source": "https://github.com/r-lib/rig/stargazers"
+    },
+    "release": {
+      "version": "0.12.0",
+      "date": "2026-12-11",
+      "source": "https://github.com/r-lib/rig/releases/tag/v0.12.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 12129048,
+          "size_max": 12129048
+        }
+      ]
+    }
+  },
+  {
+    "id": "rio",
+    "name": "Rio",
+    "repo": "https://github.com/raphamorim/rio",
+    "author": "raphamorim",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Esegue shell e programmi a riga di comando in un terminale accelerato dalla GPU.",
+      "en": "Run shells and command-line programs in a GPU-accelerated terminal."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/raphamorim/rio/blob/v0.5.32/LICENSE",
+    "website": "https://github.com/raphamorim/rio",
+    "releases": "https://github.com/raphamorim/rio/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/raphamorim/rio/blob/v0.5.32/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 7824,
+      "date": "2026-12-13",
+      "source": "https://github.com/raphamorim/rio/stargazers"
+    },
+    "release": {
+      "version": "0.5.32",
+      "date": "2026-11-15",
+      "source": "https://github.com/raphamorim/rio/releases/tag/v0.5.32",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 10686464,
+          "size_max": 10686464
+        }
+      ]
+    }
+  },
+  {
+    "id": "rotki",
+    "name": "Rotki",
+    "repo": "https://github.com/rotki/rotki",
+    "author": "rotki",
+    "level": "avanz",
+    "category": "contabilita",
+    "description": {
+      "it": "Riunisce saldi e movimenti in criptovalute per consultare lo storico del portafoglio.",
+      "en": "Collect cryptocurrency balances and transactions to review portfolio history."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/rotki/rotki/blob/v1.44.3/LICENSE.md",
+    "website": "https://rotki.com",
+    "releases": "https://github.com/rotki/rotki/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/rotki/rotki/blob/v1.44.3/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 4110,
+      "date": "2026-12-13",
+      "source": "https://github.com/rotki/rotki/stargazers"
+    },
+    "release": {
+      "version": "1.44.3",
+      "date": "2026-11-11",
+      "source": "https://github.com/rotki/rotki/releases/tag/v1.44.3",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 239498816,
+          "size_max": 239498816
+        }
+      ]
+    }
+  },
+  {
+    "id": "runelite",
+    "name": "RuneLite",
+    "repo": "https://github.com/runelite/launcher",
+    "author": "runelite",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Avvia Old School RuneScape con pannelli e componenti aggiuntivi.",
+      "en": "Play Old School RuneScape with extra panels and plugins."
+    },
+    "alternatives": [],
+    "license": "BSD-2-Clause",
+    "license_url": "https://github.com/runelite/launcher/blob/2.8.1/LICENSE",
+    "website": "https://runelite.net",
+    "releases": "https://github.com/runelite/launcher/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/runelite/launcher/blob/2.8.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 88,
+      "date": "2026-12-13",
+      "source": "https://github.com/runelite/launcher/stargazers"
+    },
+    "release": {
+      "version": "2.8.1",
+      "date": "2026-11-20",
+      "source": "https://github.com/runelite/launcher/releases/tag/2.8.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 44784120,
+          "size_max": 44784120
+        }
+      ]
+    }
+  },
+  {
+    "id": "sidequest",
+    "name": "SideQuest",
+    "repo": "https://github.com/SideQuestVR/SideQuest",
+    "author": "SideQuestVR",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Sfoglia contenuti per visori VR compatibili e li trasferisce al dispositivo.",
+      "en": "Browse content for compatible VR headsets and transfer it to the device."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/SideQuestVR/SideQuest/blob/v1.4.2/LICENSE",
+    "website": "https://sidequestvr.com",
+    "releases": "https://github.com/SideQuestVR/SideQuest/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/SideQuestVR/SideQuest/blob/v1.4.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 425,
+      "date": "2026-12-13",
+      "source": "https://github.com/SideQuestVR/SideQuest/stargazers"
+    },
+    "release": {
+      "version": "1.4.2",
+      "date": "2026-10-26",
+      "source": "https://github.com/SideQuestVR/SideQuest/releases/tag/v1.4.2",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 125275858,
+          "size_max": 125275858
+        }
+      ]
+    }
+  },
+  {
+    "id": "solar2d",
+    "name": "Solar2D",
+    "repo": "https://github.com/coronalabs/corona",
+    "author": "coronalabs",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Crea e prova giochi bidimensionali programmati in Lua.",
+      "en": "Build and preview two-dimensional games written in Lua."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/coronalabs/corona/blob/3739/LICENSE.md",
+    "website": "https://solar2d.com",
+    "releases": "https://github.com/coronalabs/corona/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/coronalabs/corona/blob/3739/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 2907,
+      "date": "2026-12-13",
+      "source": "https://github.com/coronalabs/corona/stargazers"
+    },
+    "release": {
+      "version": "3739",
+      "date": "2026-11-26",
+      "source": "https://github.com/coronalabs/corona/releases/tag/3739",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 213995520,
+          "size_max": 213995520
+        }
+      ]
+    }
+  },
+  {
+    "id": "swiftformat-for-xcode",
+    "name": "SwiftFormat for Xcode",
+    "repo": "https://github.com/nicklockwood/SwiftFormat",
+    "author": "nicklockwood",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Uniforma la formattazione dei sorgenti Swift con regole configurabili.",
+      "en": "Apply configurable formatting rules to Swift source files."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/nicklockwood/SwiftFormat/blob/0.64.8/LICENSE.md",
+    "website": "https://github.com/nicklockwood/SwiftFormat",
+    "releases": "https://github.com/nicklockwood/SwiftFormat/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/nicklockwood/SwiftFormat/blob/0.64.8/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 8971,
+      "date": "2026-12-13",
+      "source": "https://github.com/nicklockwood/SwiftFormat/stargazers"
+    },
+    "release": {
+      "version": "0.64.8",
+      "date": "2026-12-06",
+      "source": "https://github.com/nicklockwood/SwiftFormat/releases/tag/0.64.8",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 17776640,
+          "size_max": 17776640
+        }
+      ]
+    }
+  },
+  {
+    "id": "tic80",
+    "name": "TIC-80",
+    "repo": "https://github.com/nesbox/TIC-80",
+    "author": "nesbox",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Progetta piccoli giochi con editor per codice, mappe, grafica e suono.",
+      "en": "Build small games with editors for code, maps, graphics and sound."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/nesbox/TIC-80/blob/v1.4.1/LICENSE",
+    "website": "https://tic80.com",
+    "releases": "https://github.com/nesbox/TIC-80/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/nesbox/TIC-80/blob/v1.4.1/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 6243,
+      "date": "2026-12-13",
+      "source": "https://github.com/nesbox/TIC-80/stargazers"
+    },
+    "release": {
+      "version": "1.4.1",
+      "date": "2026-10-27",
+      "source": "https://github.com/nesbox/TIC-80/releases/tag/v1.4.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 4363607,
+          "size_max": 4363607
+        }
+      ]
+    }
+  },
+  {
+    "id": "tone3000",
+    "name": "TONE3000",
+    "repo": "https://github.com/tone-3000/tone3000-plugin",
+    "author": "tone-3000",
+    "level": "avanz",
+    "category": "voce",
+    "description": {
+      "it": "Modella il suono della chitarra con catture di amplificatori e risposte all’impulso.",
+      "en": "Shape guitar tones with amplifier captures and impulse responses."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/tone-3000/tone3000-plugin/blob/v0.0.12/LICENSE",
+    "website": "https://www.tone3000.com",
+    "releases": "https://github.com/tone-3000/tone3000-plugin/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/tone-3000/tone3000-plugin/blob/v0.0.12/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 372,
+      "date": "2026-12-13",
+      "source": "https://github.com/tone-3000/tone3000-plugin/stargazers"
+    },
+    "release": {
+      "version": "0.0.12",
+      "date": "2026-10-06",
+      "source": "https://github.com/tone-3000/tone3000-plugin/releases/tag/v0.0.12",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 20839744,
+          "size_max": 20839744
+        }
+      ]
+    }
+  },
+  {
+    "id": "turbovnc-viewer",
+    "name": "TurboVNC",
+    "repo": "https://github.com/TurboVNC/turbovnc",
+    "author": "TurboVNC",
+    "level": "avanz",
+    "category": "rete",
+    "description": {
+      "it": "Visualizza e controlla da remoto un desktop servito via VNC.",
+      "en": "View and control a remote desktop served over VNC."
+    },
+    "alternatives": [],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/TurboVNC/turbovnc/blob/3.3.2/LICENSE.txt",
+    "website": "https://www.turbovnc.org",
+    "releases": "https://github.com/TurboVNC/turbovnc/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/TurboVNC/turbovnc/blob/3.3.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 1056,
+      "date": "2026-12-13",
+      "source": "https://github.com/TurboVNC/turbovnc/stargazers"
+    },
+    "release": {
+      "version": "3.3.2",
+      "date": "2026-11-22",
+      "source": "https://github.com/TurboVNC/turbovnc/releases/tag/3.3.2",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 43123824,
+          "size_max": 43123824
+        }
+      ]
+    }
+  },
+  {
+    "id": "weakauras-companion",
+    "name": "WeakAuras Companion",
+    "repo": "https://github.com/WeakAuras/WeakAuras-Companion",
+    "author": "WeakAuras",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Aggiorna le configurazioni WeakAuras e ne conserva copie di sicurezza.",
+      "en": "Update WeakAuras configurations and retain backup copies."
+    },
+    "alternatives": [],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/WeakAuras/WeakAuras-Companion/blob/v5.3.1/LICENSE",
+    "website": "https://github.com/WeakAuras/WeakAuras-Companion",
+    "releases": "https://github.com/WeakAuras/WeakAuras-Companion/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/WeakAuras/WeakAuras-Companion/blob/v5.3.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 171,
+      "date": "2026-12-13",
+      "source": "https://github.com/WeakAuras/WeakAuras-Companion/stargazers"
+    },
+    "release": {
+      "version": "5.3.1",
+      "date": "2026-02-08",
+      "source": "https://github.com/WeakAuras/WeakAuras-Companion/releases/tag/v5.3.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 167212892,
+          "size_max": 167212892
+        }
+      ]
+    }
+  },
+  {
+    "id": "widelands-app",
+    "name": "Widelands",
+    "repo": "https://github.com/widelands/widelands",
+    "author": "widelands",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Costruisce insediamenti, organizza risorse e fa crescere un’economia in partite di strategia in tempo reale.",
+      "en": "Build settlements, allocate resources and grow an economy in real-time strategy matches."
+    },
+    "alternatives": [],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/widelands/widelands/blob/v1.3.1/COPYING",
+    "website": "https://www.widelands.org",
+    "releases": "https://github.com/widelands/widelands/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/widelands/widelands/blob/v1.3.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 3150,
+      "date": "2026-12-13",
+      "source": "https://github.com/widelands/widelands/stargazers"
+    },
+    "release": {
+      "version": "1.3.1",
+      "date": "2026-02-22",
+      "source": "https://github.com/widelands/widelands/releases/tag/v1.3.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 475978232,
+          "size_max": 475978232
+        }
+      ]
+    }
+  },
+  {
+    "id": "wowup",
+    "name": "WowUp",
+    "repo": "https://github.com/WowUp/WowUp",
+    "author": "WowUp",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Trova e aggiorna le estensioni installate per World of Warcraft.",
+      "en": "Find and update installed World of Warcraft add-ons."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/WowUp/WowUp/blob/v2.26.0/LICENSE",
+    "website": "https://wowup.io",
+    "releases": "https://github.com/WowUp/WowUp/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/WowUp/WowUp/blob/v2.26.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 1051,
+      "date": "2026-12-13",
+      "source": "https://github.com/WowUp/WowUp/stargazers"
+    },
+    "release": {
+      "version": "2.26.0",
+      "date": "2026-12-11",
+      "source": "https://github.com/WowUp/WowUp/releases/tag/v2.26.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 137102384,
+          "size_max": 137102384
+        }
+      ]
+    }
+  },
+  {
+    "id": "zedis",
+    "name": "Zedis",
+    "repo": "https://github.com/vicanso/zedis",
+    "author": "vicanso",
+    "level": "avanz",
+    "category": "dati",
+    "description": {
+      "it": "Sfoglia e modifica i dati di Redis da un’interfaccia grafica.",
+      "en": "Browse and edit Redis data through a graphical interface."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/vicanso/zedis/blob/v0.19.0/LICENSE",
+    "website": "https://github.com/vicanso/zedis",
+    "releases": "https://github.com/vicanso/zedis/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/vicanso/zedis/blob/v0.19.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 2272,
+      "date": "2026-12-13",
+      "source": "https://github.com/vicanso/zedis/stargazers"
+    },
+    "release": {
+      "version": "0.19.0",
+      "date": "2026-12-12",
+      "source": "https://github.com/vicanso/zedis/releases/tag/v0.19.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 21602304,
+          "size_max": 21602304
+        }
+      ]
+    }
   }
 ]

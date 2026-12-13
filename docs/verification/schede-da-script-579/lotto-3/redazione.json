@@ -1,0 +1,1069 @@
+{
+  "flathub:app.lepse.Lepse": {
+    "category": "progetti",
+    "description": {
+      "it": "Collega le attività agli obiettivi e misura le sessioni di lavoro con un timer.",
+      "en": "Connect tasks to goals and time work sessions with a timer."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:app.twintaillauncher.ttl": {
+    "category": "sistema",
+    "description": {
+      "it": "Avvia e organizza giochi anime da una libreria comune.",
+      "en": "Organise anime games in one library and start them from the launcher."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:art.darkly.Darkly": {
+    "category": "foto",
+    "description": {
+      "it": "Dipinge e ritocca immagini con pennelli digitali ed effetti configurabili.",
+      "en": "Paint and edit images with digital brushes and configurable effects."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:cc.nift.nsm": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Compila pagine statiche a partire da modelli e file di contenuto.",
+      "en": "Build static pages from templates and content files."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:com.adilhanney.no_more_background": {
+    "category": "sistema",
+    "description": {
+      "it": "Gestisce la chiusura delle app Android che restano attive in secondo piano.",
+      "en": "Manage the closure of Android apps that keep running in the background."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:com.adilhanney.timing": {
+    "category": "didattica",
+    "description": {
+      "it": "Allena il senso del ritmo con esercizi temporizzati.",
+      "en": "Practise rhythm with timed exercises."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:com.axantum.xecrets.ez": {
+    "category": "sic",
+    "description": {
+      "it": "Cifra e decifra file compatibili con il formato AxCrypt.",
+      "en": "Encrypt and decrypt files that use the AxCrypt format."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:com.fafarunner.FaFaRunner": {
+    "category": "sistema",
+    "description": {
+      "it": "Gioca a un percorso a scorrimento in cui bisogna superare ostacoli.",
+      "en": "Play a scrolling obstacle course."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:com.github.nihui.waifu2x-ncnn-vulkan": {
+    "category": "foto",
+    "description": {
+      "it": "Ingrandisce immagini e attenua il rumore con una GPU compatibile con Vulkan.",
+      "en": "Upscale images and reduce noise on a Vulkan-capable GPU."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:com.matthiasn.lotti": {
+    "category": "note",
+    "description": {
+      "it": "Tiene un diario personale e propone azioni da approvare sui contenuti registrati.",
+      "en": "Keep a personal journal and review suggested actions based on your entries."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:com.neosubhamoy.neodlp": {
+    "category": "video",
+    "description": {
+      "it": "Salva audio e video da sorgenti web supportate e accetta richieste dal browser.",
+      "en": "Save audio and video from supported web sources and receive downloads from the browser."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:com.one_ware.OneWare": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Organizza progetti di elettronica e scrive codice per i dispositivi supportati.",
+      "en": "Organise electronics projects and write code for supported devices."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:com.openterface.openterfaceQT": {
+    "category": "sistema",
+    "description": {
+      "it": "Controlla schermo, tastiera e mouse di un secondo computer tramite il dispositivo Openterface.",
+      "en": "View and control a second computer through an Openterface device."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:ee.ria.qdigidoc4": {
+    "category": "ufficio",
+    "description": {
+      "it": "Firma e cifra documenti digitali con le credenziali supportate.",
+      "en": "Sign and encrypt digital documents using supported credentials."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:id.my.ttl.TruckersToolLinux": {
+    "category": "sistema",
+    "description": {
+      "it": "Modifica i dati del profilo nei salvataggi dei simulatori di camion supportati.",
+      "en": "Edit profile data in saved games from supported truck simulators."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.Arisotura.CoinKiller": {
+    "category": "design",
+    "description": {
+      "it": "Modifica livelli e oggetti dei progetti compatibili con il formato di New Super Mario Bros. 2.",
+      "en": "Edit levels and objects in projects using the New Super Mario Bros. 2 format."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.Icalingua.Icalingua": {
+    "category": "comm",
+    "description": {
+      "it": "Gestisce conversazioni e contatti con servizi di messaggistica compatibili con QQ.",
+      "en": "Manage conversations and contacts on messaging services compatible with QQ."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.aandrew_me.ytdn": {
+    "category": "video",
+    "description": {
+      "it": "Scarica audio e filmati da indirizzi web in formati selezionabili.",
+      "en": "Download audio and video from web addresses in a choice of formats."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.am2r_community_developers.Atomic": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Prepara pacchetti di modifiche da distribuire per le versioni compatibili di AM2RLauncher.",
+      "en": "Package mods for distribution to compatible AM2RLauncher versions."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.appoutlet.GameOutlet": {
+    "category": "sistema",
+    "description": {
+      "it": "Confronta le offerte per i giochi PC fra i negozi indicizzati.",
+      "en": "Compare prices for PC games across indexed stores."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.astralvixen.geforce-infinity": {
+    "category": "video",
+    "description": {
+      "it": "Accede alle sessioni di gioco in streaming del servizio GeForce NOW.",
+      "en": "Access streamed gaming sessions through GeForce NOW."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.babaissarkar.ssplot": {
+    "category": "dati",
+    "description": {
+      "it": "Traccia grafici da file CSV, equazioni e simulazioni di sistemi dinamici.",
+      "en": "Plot results from CSV files, equations and simulations of dynamical systems."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.catpieleaf.Stud": {
+    "category": "sistema",
+    "description": {
+      "it": "Gestisce l’avvio di Roblox e le impostazioni del client su Linux.",
+      "en": "Manage Roblox startup and client settings on Linux."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.dummerle.rare": {
+    "category": "sistema",
+    "description": {
+      "it": "Sfoglia la libreria di Epic Games e gestisce i download tramite Legendary.",
+      "en": "Browse an Epic Games library and manage downloads through Legendary."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.go_musicfox.go-musicfox": {
+    "category": "voce",
+    "description": {
+      "it": "Ascolta il catalogo NetEase Cloud Music da un’interfaccia nel terminale.",
+      "en": "Play music from NetEase Cloud Music in a terminal interface."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.hedge_dev.hedgemodmanager": {
+    "category": "sistema",
+    "description": {
+      "it": "Organizza e attiva modifiche per i giochi supportati.",
+      "en": "Organise and enable mods for supported games."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.hmlendea.geforcenow-electron": {
+    "category": "video",
+    "description": {
+      "it": "Avvia sessioni GeForce NOW da una finestra dedicata su Linux.",
+      "en": "Start GeForce NOW sessions from a dedicated Linux window."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.hrkfdn.ncspot": {
+    "category": "voce",
+    "description": {
+      "it": "Scorre e riproduce contenuti di Spotify dal terminale.",
+      "en": "Browse and play Spotify content from the terminal."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.jardon.Outlet": {
+    "category": "sistema",
+    "description": {
+      "it": "Sfoglia e installa applicazioni distribuite per Linux.",
+      "en": "Browse and install software distributed for Linux."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.khaled_0.TubeSync": {
+    "category": "video",
+    "description": {
+      "it": "Conserva raccolte multimediali da consultare anche offline.",
+      "en": "Keep media collections available offline."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.mhogomchungu.media-downloader": {
+    "category": "video",
+    "description": {
+      "it": "Accoda download multimediali e seleziona il programma da usare per ciascuna sorgente.",
+      "en": "Queue media downloads and select a downloader for each source."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.mimoguz.tripeaks_neue": {
+    "category": "sistema",
+    "description": {
+      "it": "Scopre e rimuove carte per risolvere partite di solitario Tri Peaks.",
+      "en": "Reveal and remove cards to solve games of Tri Peaks solitaire."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.olaproeis.Ferrite": {
+    "category": "ufficio",
+    "description": {
+      "it": "Modifica documenti Markdown e file di configurazione strutturati.",
+      "en": "Edit Markdown documents and structured configuration files."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.rizukirr.apic": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Progetta contratti di API e li gestisce insieme al codice in Git.",
+      "en": "Design API contracts and manage them alongside code in Git."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.sugarycandybar.Hosty": {
+    "category": "infra",
+    "description": {
+      "it": "Configura e gestisce istanze di server Minecraft.",
+      "en": "Set up and manage Minecraft server instances."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.tntwise.REAL-Video-Enhancer": {
+    "category": "video",
+    "description": {
+      "it": "Aumenta risoluzione e frequenza dei fotogrammi e riduce il rumore nei video.",
+      "en": "Increase video resolution and frame rate and reduce noise."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.unknownskl.greenlight": {
+    "category": "video",
+    "description": {
+      "it": "Riproduce in streaming una sessione Xbox dalla console di casa o dal servizio cloud.",
+      "en": "Stream an Xbox session from a home console or the cloud service."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.wiiznokes.fan-control": {
+    "category": "sistema",
+    "description": {
+      "it": "Imposta profili di velocità per le ventole rilevate dal computer.",
+      "en": "Set speed profiles for fans detected on the computer."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.yesser_studios.Pong": {
+    "category": "sistema",
+    "description": {
+      "it": "Controlla una racchetta e rimanda la palla all’avversario.",
+      "en": "Move a paddle and return the ball to the opponent."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.thenexusavenger.Nexus-LU-Launcher": {
+    "category": "sistema",
+    "description": {
+      "it": "Avvia il client di LEGO Universe per collegarlo a server compatibili.",
+      "en": "Start the LEGO Universe client and connect it to a compatible server."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:me.acristoffers.Lachesis": {
+    "category": "dati",
+    "description": {
+      "it": "Configura l’hardware di laboratorio e misura la risposta dei sistemi di controllo.",
+      "en": "Set up lab hardware and measure the response of control systems."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:net.mccompanion.MCCompanion": {
+    "category": "sistema",
+    "description": {
+      "it": "Consulta server, profili e skin di Minecraft e collega le console ai server compatibili.",
+      "en": "Look up Minecraft servers, profiles and skins and connect consoles to compatible servers."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:org.audiveris.audiveris": {
+    "category": "voce",
+    "description": {
+      "it": "Riconosce la notazione negli spartiti scansionati e la converte in dati musicali.",
+      "en": "Recognise notation in scanned sheet music and convert it into musical data."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:org.eu.wabarc.wayback": {
+    "category": "backup",
+    "description": {
+      "it": "Invia indirizzi web a servizi di archiviazione e consulta le copie ottenute.",
+      "en": "Send web addresses to archiving services and look up saved copies."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:rocks.poopjournal.librelinkupdesktop": {
+    "category": "dati",
+    "description": {
+      "it": "Visualizza le misurazioni del glucosio condivise attraverso LibreLinkUp.",
+      "en": "View glucose readings shared through LibreLinkUp."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:run.chameleon.chameleonultragui": {
+    "category": "sistema",
+    "description": {
+      "it": "Gestisce la configurazione e gli slot del dispositivo Chameleon Ultra.",
+      "en": "Manage settings and slots on a Chameleon Ultra device."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:space.fips.Fips": {
+    "category": "dati",
+    "description": {
+      "it": "Esamina le immagini astronomiche salvate in formato FITS.",
+      "en": "Inspect astronomical images stored as FITS files."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:xyz.nokarin.aqloss": {
+    "category": "voce",
+    "description": {
+      "it": "Riproduce musica e permette di selezionare la modalità di uscita audio su Windows.",
+      "en": "Play music and choose an audio output mode on Windows."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "gittrend:skuza-oss/vodka": {
+    "category": "sistema",
+    "description": {
+      "it": "Avvia software compatibile attraverso uno strato di compatibilità Xbox Series con dati forniti dall’utente.",
+      "en": "Run compatible software through an Xbox Series compatibility layer using user-supplied data."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:aleph-one": {
+    "category": "sistema",
+    "description": {
+      "it": "Esegue le campagne compatibili con il motore della serie Marathon.",
+      "en": "Run campaigns compatible with the Marathon game engine."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:azure-cli": {
+    "category": "infra",
+    "description": {
+      "it": "Gestisce risorse e configurazioni di Azure dal terminale.",
+      "en": "Manage Azure resources and settings from the terminal."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:bambu-studio": {
+    "category": "design",
+    "description": {
+      "it": "Prepara i modelli 3D e genera i percorsi per le stampanti supportate.",
+      "en": "Prepare 3D models and generate toolpaths for supported printers."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:chromium-gost": {
+    "category": "rete",
+    "description": {
+      "it": "Visita pagine web con supporto per gli algoritmi crittografici GOST.",
+      "en": "Browse the web with support for GOST cryptographic algorithms."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:contour": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Organizza sessioni di terminale con rendering accelerato.",
+      "en": "Work in terminal sessions with accelerated rendering."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:copilot-language-server": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Collega gli editor compatibili con LSP ai suggerimenti di programmazione di GitHub Copilot.",
+      "en": "Connect LSP-capable editors to GitHub Copilot coding suggestions."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:dda": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Prepara e gestisce attività di sviluppo per Datadog Agent.",
+      "en": "Prepare and manage Datadog Agent development tasks."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:drata-agent": {
+    "category": "sic",
+    "description": {
+      "it": "Raccoglie dati del dispositivo richiesti dalle verifiche di conformità di Drata.",
+      "en": "Collect device information used in Drata compliance checks."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:exelearning": {
+    "category": "didattica",
+    "description": {
+      "it": "Crea materiali per corsi e li esporta per distribuirli agli studenti.",
+      "en": "Create course materials and export them for distribution to students."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:finch": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Costruisce ed esegue container da una riga di comando locale.",
+      "en": "Build and run containers from a local command line."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:fly": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Consulta ed esegue operazioni sulle pipeline Concourse dal terminale.",
+      "en": "Inspect and operate Concourse pipelines from the terminal."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:fontra-pak": {
+    "category": "design",
+    "description": {
+      "it": "Disegna caratteri tipografici con un editor che si apre nel browser.",
+      "en": "Design typefaces in an editor that opens in the browser."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:furtherance": {
+    "category": "progetti",
+    "description": {
+      "it": "Registra il tempo dedicato alle attività e consulta le sessioni precedenti.",
+      "en": "Track time spent on tasks and review previous sessions."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:gauntlet": {
+    "category": "sistema",
+    "description": {
+      "it": "Cerca e avvia applicazioni desktop con scorciatoie da tastiera.",
+      "en": "Find and launch desktop apps with keyboard shortcuts."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:go-shiori": {
+    "category": "note",
+    "description": {
+      "it": "Salva segnalibri e conserva una copia delle pagine consultate.",
+      "en": "Save bookmarks and retain copies of the pages you visit."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:headroom": {
+    "category": "agenti",
+    "description": {
+      "it": "Riduce il contesto inviato ai modelli quando si usano assistenti di programmazione compatibili.",
+      "en": "Reduce the context sent to language models by compatible coding assistants."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:http-toolkit": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Ispeziona richieste e risposte HTTP per diagnosticare il comportamento di client e servizi web.",
+      "en": "Inspect HTTP requests and responses when debugging web clients and services."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:inav-configurator": {
+    "category": "sistema",
+    "description": {
+      "it": "Configura i parametri delle schede di controllo di volo compatibili con INAV.",
+      "en": "Configure parameters on INAV-compatible flight controller boards."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:ltx-desktop": {
+    "category": "video",
+    "description": {
+      "it": "Crea filmati in un ambiente desktop con i modelli di generazione LTX.",
+      "en": "Create video clips in a desktop workspace using LTX generation models."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:maa": {
+    "category": "sistema",
+    "description": {
+      "it": "Programma l’esecuzione di attività ripetitive nel gioco Arknights.",
+      "en": "Schedule repetitive tasks in Arknights."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:meru": {
+    "category": "comm",
+    "description": {
+      "it": "Consulta gli account Gmail e gestisce la posta da una finestra desktop.",
+      "en": "Read Gmail accounts and manage mail from a desktop window."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:nodebox": {
+    "category": "design",
+    "description": {
+      "it": "Collega nodi per trasformare dati e disegnare visualizzazioni.",
+      "en": "Connect nodes to transform data and draw visualisations."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:nugget": {
+    "category": "sistema",
+    "description": {
+      "it": "Personalizza impostazioni e sfondi sui dispositivi iOS compatibili.",
+      "en": "Customise settings and wallpapers on compatible iOS devices."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:ob-xf": {
+    "category": "voce",
+    "description": {
+      "it": "Crea timbri con un sintetizzatore virtuale che riproduce il flusso di lavoro di uno strumento analogico.",
+      "en": "Design sounds with a virtual synthesiser modelled on an analogue instrument workflow."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:opensc-app": {
+    "category": "sic",
+    "description": {
+      "it": "Accede alle funzioni delle smart card tramite strumenti e librerie dedicate.",
+      "en": "Access smart card functions through dedicated tools and libraries."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:owocr": {
+    "category": "ufficio",
+    "description": {
+      "it": "Riconosce il testo giapponese nelle immagini e lo rende selezionabile.",
+      "en": "Recognise Japanese text in images and turn it into selectable text."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:paradev": {
+    "category": "agenti",
+    "description": {
+      "it": "Organizza sessioni parallele con assistenti di programmazione.",
+      "en": "Organise parallel coding assistant sessions."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:pdl": {
+    "category": "agenti",
+    "description": {
+      "it": "Compone prompt riutilizzabili attraverso definizioni dichiarative.",
+      "en": "Compose reusable prompts from declarative definitions."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:petdex": {
+    "category": "agenti",
+    "description": {
+      "it": "Mostra un personaggio animato che reagisce all’attività degli assistenti di programmazione supportati.",
+      "en": "Display an animated character that reacts to supported coding assistants."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:poi": {
+    "category": "sistema",
+    "description": {
+      "it": "Segue le sessioni di KanColle e ne mostra le informazioni in un browser dedicato.",
+      "en": "Follow KanColle sessions and view game information in a dedicated browser."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:polkadot-js": {
+    "category": "dati",
+    "description": {
+      "it": "Consulta reti Substrate e invia operazioni tramite l’interfaccia Polkadot.",
+      "en": "Inspect Substrate networks and submit operations through the Polkadot interface."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:psychopy": {
+    "category": "didattica",
+    "description": {
+      "it": "Prepara stimoli e registra le risposte durante esperimenti comportamentali.",
+      "en": "Prepare stimuli and record responses in behavioural experiments."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:pyfa": {
+    "category": "dati",
+    "description": {
+      "it": "Confronta le configurazioni delle navi di EVE Online prima di usarle nel gioco.",
+      "en": "Compare EVE Online ship fittings before using them in the game."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:quba": {
+    "category": "contabilita",
+    "description": {
+      "it": "Apre e legge fatture elettroniche nei formati compatibili.",
+      "en": "Open and read electronic invoices in supported formats."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:r-rig-app": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Installa più versioni di R e sceglie quale usare per ciascun progetto.",
+      "en": "Install multiple R versions and select which one a project uses."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:rio": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Esegue shell e programmi a riga di comando in un terminale accelerato dalla GPU.",
+      "en": "Run shells and command-line programs in a GPU-accelerated terminal."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:rotki": {
+    "category": "contabilita",
+    "description": {
+      "it": "Riunisce saldi e movimenti in criptovalute per consultare lo storico del portafoglio.",
+      "en": "Collect cryptocurrency balances and transactions to review portfolio history."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:runelite": {
+    "category": "sistema",
+    "description": {
+      "it": "Avvia Old School RuneScape con pannelli e componenti aggiuntivi.",
+      "en": "Play Old School RuneScape with extra panels and plugins."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:sidequest": {
+    "category": "sistema",
+    "description": {
+      "it": "Sfoglia contenuti per visori VR compatibili e li trasferisce al dispositivo.",
+      "en": "Browse content for compatible VR headsets and transfer it to the device."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:solar2d": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Crea e prova giochi bidimensionali programmati in Lua.",
+      "en": "Build and preview two-dimensional games written in Lua."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:swiftformat-for-xcode": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Uniforma la formattazione dei sorgenti Swift con regole configurabili.",
+      "en": "Apply configurable formatting rules to Swift source files."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:tic80": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Progetta piccoli giochi con editor per codice, mappe, grafica e suono.",
+      "en": "Build small games with editors for code, maps, graphics and sound."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:tone3000": {
+    "category": "voce",
+    "description": {
+      "it": "Modella il suono della chitarra con catture di amplificatori e risposte all’impulso.",
+      "en": "Shape guitar tones with amplifier captures and impulse responses."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:turbovnc-viewer": {
+    "category": "rete",
+    "description": {
+      "it": "Visualizza e controlla da remoto un desktop servito via VNC.",
+      "en": "View and control a remote desktop served over VNC."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:weakauras-companion": {
+    "category": "sistema",
+    "description": {
+      "it": "Aggiorna le configurazioni WeakAuras e ne conserva copie di sicurezza.",
+      "en": "Update WeakAuras configurations and retain backup copies."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:widelands-app": {
+    "category": "sistema",
+    "description": {
+      "it": "Costruisce insediamenti, organizza risorse e fa crescere un’economia in partite di strategia in tempo reale.",
+      "en": "Build settlements, allocate resources and grow an economy in real-time strategy matches."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:wowup": {
+    "category": "sistema",
+    "description": {
+      "it": "Trova e aggiorna le estensioni installate per World of Warcraft.",
+      "en": "Find and update installed World of Warcraft add-ons."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "homebrew:zedis": {
+    "category": "dati",
+    "description": {
+      "it": "Sfoglia e modifica i dati di Redis da un’interfaccia grafica.",
+      "en": "Browse and edit Redis data through a graphical interface."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  }
+}

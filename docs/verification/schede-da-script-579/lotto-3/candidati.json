@@ -1,0 +1,4432 @@
+{
+  "date": "2026-12-13",
+  "inventory_sha256": "413aabf3019efebdb77193aec8af82aa844f2a7ee19d743b666871502bb17402",
+  "candidates": [
+    {
+      "identity": "flathub:app.lepse.Lepse",
+      "name": "Lepse",
+      "repo": "https://github.com/lepsehq/lepse",
+      "website": "https://lepse.app",
+      "summary": null,
+      "summary_license": null,
+      "stars": 2,
+      "tag": "v0.4.3",
+      "published_at": "2026-11-17",
+      "repository_spdx": "NOASSERTION",
+      "tagged_license": {},
+      "appstream": [
+        {
+          "source": "https://flathub.org/api/v2/appstream/app.lepse.Lepse",
+          "urls": {
+            "bugtracker": "https://github.com/lepsehq/lepse/issues",
+            "homepage": "https://lepse.app",
+            "vcs_browser": "https://github.com/lepsehq/lepse"
+          },
+          "project_license": "AGPL-3.0-only",
+          "is_free_license": true,
+          "releases": [
+            {
+              "url": "https://github.com/lepsehq/lepse/releases/tag/v0.4.3"
+            },
+            {
+              "url": "https://github.com/lepsehq/lepse/releases/tag/v0.4.2"
+            },
+            {
+              "url": "https://github.com/lepsehq/lepse/releases/tag/v0.4.1"
+            },
+            {
+              "url": "https://github.com/lepsehq/lepse/releases/tag/v0.4.0"
+            }
+          ]
+        }
+      ],
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "lepse_0.4.3_amd64.AppImage",
+            "bytes": 185874740,
+            "passes": true,
+            "release_date": "2026-11-17",
+            "sha256": "2d9fbb6970073a859a91dce12f7d6eff6a29324e3d92e4bab72b792721fc4e95",
+            "suffix": ".appimage",
+            "tag": "v0.4.3",
+            "url": "https://github.com/lepsehq/lepse/releases/download/v0.4.3/lepse_0.4.3_amd64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/lepsehq/lepse/releases/download/v0.4.3/lepse_0.4.3_amd64.AppImage",
+            "sha256": "2d9fbb6970073a859a91dce12f7d6eff6a29324e3d92e4bab72b792721fc4e95",
+            "bytes": 185874740
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/lepsehq/lepse/blob/v0.4.3/README.md",
+        "sha256": "80c4703666719231d2f9b42cda1fcfbc2c492183f2fc58a518e17da1512e3191",
+        "github_description_sha256": "088850e8fab3f5afce2e90fd3d79494499fab8d7e73472a1c65953df212a968b"
+      }
+    },
+    {
+      "identity": "flathub:app.twintaillauncher.ttl",
+      "name": "Twintail Launcher",
+      "repo": "https://github.com/TwintailTeam/TwintailLauncher",
+      "website": "https://twintaillauncher.app",
+      "summary": null,
+      "summary_license": null,
+      "stars": 648,
+      "tag": "ttl-v2.5.5",
+      "published_at": "2026-12-06",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "ttl-v2.5.5",
+        "license": "GPL-3.0",
+        "source": "https://github.com/TwintailTeam/TwintailLauncher/blob/ttl-v2.5.5/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "twintaillauncher_2.5.5_x64-setup.exe",
+            "bytes": 4901072,
+            "passes": true,
+            "release_date": "2026-12-06",
+            "sha256": "d36bd7d97f06fc1c6334e508da619b0f818a62f711037b734c32b2fd00d4a327",
+            "suffix": ".exe",
+            "tag": "ttl-v2.5.5",
+            "url": "https://github.com/TwintailTeam/TwintailLauncher/releases/download/ttl-v2.5.5/twintaillauncher_2.5.5_x64-setup.exe",
+            "why": ""
+          },
+          "scan": {
+            "kind": "SetupExe",
+            "installer": "Nsis",
+            "url": "https://github.com/TwintailTeam/TwintailLauncher/releases/download/ttl-v2.5.5/twintaillauncher_2.5.5_x64-setup.exe",
+            "sha256": "d36bd7d97f06fc1c6334e508da619b0f818a62f711037b734c32b2fd00d4a327",
+            "bytes": 4901072
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/TwintailTeam/TwintailLauncher/blob/ttl-v2.5.5/README.md",
+        "sha256": "6527195c92d3a7cfc38e6bf268645391622be5702c6c4b8af4c5a6859b339e78",
+        "github_description_sha256": "1775abdd4890479ba740d07f7e6a6dd0858b1a3cdeba98080b06dee29a152c6c"
+      }
+    },
+    {
+      "identity": "flathub:art.darkly.Darkly",
+      "name": "Darkly",
+      "repo": "https://github.com/darkly-art/darkly",
+      "website": "https://darkly.art",
+      "summary": null,
+      "summary_license": null,
+      "stars": 427,
+      "tag": "v0.11.1",
+      "published_at": "2026-10-20",
+      "repository_spdx": "NOASSERTION",
+      "tagged_license": {},
+      "appstream": [
+        {
+          "source": "https://flathub.org/api/v2/appstream/art.darkly.Darkly",
+          "urls": {
+            "bugtracker": "https://github.com/flathub/art.darkly.Darkly/issues",
+            "homepage": "https://darkly.art",
+            "contact": "https://discord.gg/kFz2FGhbpu",
+            "vcs_browser": "https://github.com/darkly-art/darkly"
+          },
+          "project_license": "AGPL-3.0-or-later",
+          "is_free_license": true,
+          "releases": [
+            {
+              "url": "https://github.com/darkly-art/darkly/releases/tag/v0.11.1"
+            },
+            {
+              "url": "https://github.com/darkly-art/darkly/releases/tag/v0.11.0"
+            },
+            {
+              "url": "https://github.com/darkly-art/darkly/releases/tag/v0.10.0"
+            },
+            {
+              "url": "https://github.com/darkly-art/darkly/releases/tag/v0.9.0"
+            }
+          ]
+        }
+      ],
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "Darkly-0.11.1-linux-x64.AppImage",
+            "bytes": 147794424,
+            "passes": true,
+            "release_date": "2026-10-20",
+            "sha256": "de3f62db379af349f978035cee27a775c882c554ea18421ee159e8b1377df714",
+            "suffix": ".appimage",
+            "tag": "v0.11.1",
+            "url": "https://github.com/darkly-art/darkly/releases/download/v0.11.1/Darkly-0.11.1-linux-x64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/darkly-art/darkly/releases/download/v0.11.1/Darkly-0.11.1-linux-x64.AppImage",
+            "sha256": "de3f62db379af349f978035cee27a775c882c554ea18421ee159e8b1377df714",
+            "bytes": 147794424
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/darkly-art/darkly/blob/v0.11.1/README.md",
+        "sha256": "49487f798f44fe3897c228fb477cc7b27f9ffa112301816433589ecde869bc02",
+        "github_description_sha256": "7245f541160328a3e31e78ba4d5627b85b61c23fddf984e58fa8f4d88aa966c8"
+      }
+    },
+    {
+      "identity": "flathub:cc.nift.nsm",
+      "name": "Nift",
+      "repo": "https://github.com/nift-dev/nift",
+      "website": "https://nift.dev",
+      "summary": null,
+      "summary_license": null,
+      "stars": 2,
+      "tag": "v4.13.0",
+      "published_at": "2026-11-30",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v4.13.0",
+        "license": "MIT",
+        "source": "https://github.com/nift-dev/nift/blob/v4.13.0/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "nift-4.13.0-windows-x86_64.zip",
+            "bytes": 4726565,
+            "passes": true,
+            "release_date": "2026-11-30",
+            "sha256": "a59c2f9bca90b106e868b6f905f716e466c2da746b093ab0cb1a7b45caf6fe68",
+            "suffix": ".zip",
+            "tag": "v4.13.0",
+            "url": "https://github.com/nift-dev/nift/releases/download/v4.13.0/nift-4.13.0-windows-x86_64.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "nift-4.13.0-windows-x86_64\\nift.exe"
+            ],
+            "url": "https://github.com/nift-dev/nift/releases/download/v4.13.0/nift-4.13.0-windows-x86_64.zip",
+            "sha256": "a59c2f9bca90b106e868b6f905f716e466c2da746b093ab0cb1a7b45caf6fe68",
+            "bytes": 4726565
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/nift-dev/nift/blob/v4.13.0/README.md",
+        "sha256": "bc405588fd539789f350b50b9b591ce8714af36330416aff111dd38f76fdc2da",
+        "github_description_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "identity": "flathub:com.adilhanney.no_more_background",
+      "name": "No More Background",
+      "repo": "https://github.com/adil192/no_more_background",
+      "website": "https://github.com/adil192/no_more_background",
+      "summary": null,
+      "summary_license": null,
+      "stars": 409,
+      "tag": "v2.8.2",
+      "published_at": "2026-08-01",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v2.8.2",
+        "license": "GPL-3.0",
+        "source": "https://github.com/adil192/no_more_background/blob/v2.8.2/LICENSE.md"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "NoMoreBackground-Windows-x64.zip",
+            "bytes": 95993811,
+            "passes": true,
+            "release_date": "2026-08-01",
+            "sha256": "4c85cafafbd09792fcd1c43585c36d5752e05ce48c3d9eefd276c6683b6c6287",
+            "suffix": ".zip",
+            "tag": "v2.8.2",
+            "url": "https://github.com/adil192/no_more_background/releases/download/v2.8.2/NoMoreBackground-Windows-x64.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "no_more_background.exe"
+            ],
+            "url": "https://github.com/adil192/no_more_background/releases/download/v2.8.2/NoMoreBackground-Windows-x64.zip",
+            "sha256": "4c85cafafbd09792fcd1c43585c36d5752e05ce48c3d9eefd276c6683b6c6287",
+            "bytes": 95993811
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/adil192/no_more_background/blob/v2.8.2/README.md",
+        "sha256": "a1a2103ce8c6de21b33b6dcdd66ce9090435cac3aed538836cf7f8b9a6e53ccd",
+        "github_description_sha256": "2badddc6eb36e9a0dd2d39d39eb410e7c60dfc81dd22279eb75d25aa13f0aa21"
+      }
+    },
+    {
+      "identity": "flathub:com.adilhanney.timing",
+      "name": "Timing Trainer",
+      "repo": "https://github.com/adil192/timing_flutter",
+      "website": "https://github.com/adil192/timing_flutter",
+      "summary": null,
+      "summary_license": null,
+      "stars": 2,
+      "tag": "v1.1.1",
+      "published_at": "2026-07-04",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v1.1.1",
+        "license": "GPL-3.0",
+        "source": "https://github.com/adil192/timing_flutter/blob/v1.1.1/LICENSE.md"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "TimingTrainer_v1.1.1_Linux_x86_64.tar.gz",
+            "bytes": 9457044,
+            "passes": true,
+            "release_date": "2026-07-04",
+            "sha256": "cb12e5dc421893f58ac06327ce306f46d05e9f561b5c567b9d176bc794b33bd1",
+            "suffix": ".tar.gz",
+            "tag": "v1.1.1",
+            "url": "https://github.com/adil192/timing_flutter/releases/download/v1.1.1/TimingTrainer_v1.1.1_Linux_x86_64.tar.gz",
+            "why": ""
+          },
+          "scan": {
+            "kind": "TarGzFolder",
+            "archive": {
+              "program": "timing_flutter",
+              "flat": true
+            },
+            "url": "https://github.com/adil192/timing_flutter/releases/download/v1.1.1/TimingTrainer_v1.1.1_Linux_x86_64.tar.gz",
+            "sha256": "cb12e5dc421893f58ac06327ce306f46d05e9f561b5c567b9d176bc794b33bd1",
+            "bytes": 9457044
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/adil192/timing_flutter/blob/v1.1.1/README.md",
+        "sha256": "0dbfc8d85b702fa774c3d1a1f087c041b833743b22619ba3a920c2f4391ab5cf",
+        "github_description_sha256": "03c36ab0eb7988a5445b03aae9bf6b2ef20637541ab737c5d867866eacaafd18"
+      }
+    },
+    {
+      "identity": "flathub:com.axantum.xecrets.ez",
+      "name": "Xecrets Ez",
+      "repo": "https://github.com/xecrets/xecrets-cli",
+      "website": "https://www.axantum.com/file-encryption",
+      "summary": null,
+      "summary_license": null,
+      "stars": 43,
+      "tag": "v2.3.1923",
+      "published_at": "2026-12-11",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v2.3.1923",
+        "license": "GPL-3.0",
+        "source": "https://github.com/xecrets/xecrets-cli/blob/v2.3.1923/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "XecretsCli-Win-x64-2.3.1923.zip",
+            "bytes": 4512150,
+            "passes": true,
+            "release_date": "2026-12-11",
+            "sha256": "bf2093780f032ba96b654d5bd4216f7cd5e154ca1bcaec976903d14fa23f515b",
+            "suffix": ".zip",
+            "tag": "v2.3.1923",
+            "url": "https://github.com/xecrets/xecrets-cli/releases/download/v2.3.1923/XecretsCli-Win-x64-2.3.1923.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "XecretsCli.exe"
+            ],
+            "url": "https://github.com/xecrets/xecrets-cli/releases/download/v2.3.1923/XecretsCli-Win-x64-2.3.1923.zip",
+            "sha256": "bf2093780f032ba96b654d5bd4216f7cd5e154ca1bcaec976903d14fa23f515b",
+            "bytes": 4512150
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/xecrets/xecrets-cli/blob/v2.3.1923/README.md",
+        "sha256": "67bf708176a7190ee834f721e1412aa6fe4c00486bb93bf0c7cf63d00a89717c",
+        "github_description_sha256": "603640b6a182ba96d838df3f5dd9c481e3d4d5384fd7557746948964e649869e"
+      }
+    },
+    {
+      "identity": "flathub:com.fafarunner.FaFaRunner",
+      "name": "FaFa Runner",
+      "repo": "https://github.com/fafarunner/fafarunner",
+      "website": "https://fafarunner.com",
+      "summary": null,
+      "summary_license": null,
+      "stars": 95,
+      "tag": "v3.2.2.397",
+      "published_at": "2026-08-08",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v3.2.2.397",
+        "license": "MIT",
+        "source": "https://github.com/fafarunner/fafarunner/blob/v3.2.2.397/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "fafarunner-3.2.2.397-linux-amd64.deb",
+            "bytes": 14302796,
+            "passes": true,
+            "release_date": "2026-08-08",
+            "sha256": "ea2bc0ebd0c170f9499887487f65814699a9754d649c2f77bb40a529e68d78ca",
+            "suffix": ".deb",
+            "tag": "v3.2.2.397",
+            "url": "https://github.com/fafarunner/fafarunner/releases/download/v3.2.2.397/fafarunner-3.2.2.397-linux-amd64.deb",
+            "why": ""
+          },
+          "scan": {
+            "kind": "TarGzFolder",
+            "archive": {
+              "program": "fafarunner",
+              "flat": true,
+              "deb_root": "opt/fafarunner"
+            },
+            "url": "https://github.com/fafarunner/fafarunner/releases/download/v3.2.2.397/fafarunner-3.2.2.397-linux-amd64.deb",
+            "sha256": "ea2bc0ebd0c170f9499887487f65814699a9754d649c2f77bb40a529e68d78ca",
+            "bytes": 14302796
+          }
+        },
+        "windows/x64": {
+          "release": {
+            "asset": "fafarunner-3.2.2.397-windows-setup-x64.exe",
+            "bytes": 16805760,
+            "passes": true,
+            "release_date": "2026-08-08",
+            "sha256": "8ad666bdf58aecf38bc75362ad088ceffdd7aeae92167446a304980a844c8107",
+            "suffix": ".exe",
+            "tag": "v3.2.2.397",
+            "url": "https://github.com/fafarunner/fafarunner/releases/download/v3.2.2.397/fafarunner-3.2.2.397-windows-setup-x64.exe",
+            "why": ""
+          },
+          "scan": {
+            "kind": "SetupExe",
+            "installer": "Inno",
+            "url": "https://github.com/fafarunner/fafarunner/releases/download/v3.2.2.397/fafarunner-3.2.2.397-windows-setup-x64.exe",
+            "sha256": "8ad666bdf58aecf38bc75362ad088ceffdd7aeae92167446a304980a844c8107",
+            "bytes": 16805760
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/fafarunner/fafarunner/blob/v3.2.2.397/README.md",
+        "sha256": "087478b469da2baff04bfccfa778908f5f4a334c297717eda47813c8dc203382",
+        "github_description_sha256": "400ff942579b7b15e2d263ffc31ccf9dc8c6c17a6c6c2a33558dba6d6a95ea1f"
+      }
+    },
+    {
+      "identity": "flathub:com.github.nihui.waifu2x-ncnn-vulkan",
+      "name": "waifu2x-ncnn-vulkan",
+      "repo": "https://github.com/nihui/waifu2x-ncnn-vulkan",
+      "website": "https://github.com/nihui/waifu2x-ncnn-vulkan",
+      "summary": null,
+      "summary_license": null,
+      "stars": 3528,
+      "tag": "20250915",
+      "published_at": "2025-09-15",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "20250915",
+        "license": "MIT",
+        "source": "https://github.com/nihui/waifu2x-ncnn-vulkan/blob/20250915/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "waifu2x-ncnn-vulkan-20250915-windows.zip",
+            "bytes": 35497352,
+            "passes": true,
+            "release_date": "2025-09-15",
+            "sha256": "7425be94b94e4c8f37a1e433ac0e0100c43790e2c37418f4b65d8235adfbdc87",
+            "suffix": ".zip",
+            "tag": "20250915",
+            "url": "https://github.com/nihui/waifu2x-ncnn-vulkan/releases/download/20250915/waifu2x-ncnn-vulkan-20250915-windows.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "waifu2x-ncnn-vulkan.exe"
+            ],
+            "url": "https://github.com/nihui/waifu2x-ncnn-vulkan/releases/download/20250915/waifu2x-ncnn-vulkan-20250915-windows.zip",
+            "sha256": "7425be94b94e4c8f37a1e433ac0e0100c43790e2c37418f4b65d8235adfbdc87",
+            "bytes": 35497352
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/nihui/waifu2x-ncnn-vulkan/blob/20250915/README.md",
+        "sha256": "757d077f12241fadb9d93ad4f877c62da818c0833426ec1be58be34552b184eb",
+        "github_description_sha256": "398c216d6f34fd463f3a572cea13e67ecfa9f9ec697fee92a058a76798ff65c1"
+      }
+    },
+    {
+      "identity": "flathub:com.matthiasn.lotti",
+      "name": "Lotti",
+      "repo": "https://github.com/matthiasn/lotti",
+      "website": "https://github.com/matthiasn/lotti",
+      "summary": null,
+      "summary_license": null,
+      "stars": 1215,
+      "tag": "1.1.112+4502",
+      "published_at": "2026-11-29",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "1.1.112+4502",
+        "license": "GPL-3.0",
+        "source": "https://github.com/matthiasn/lotti/blob/1.1.112%2B4502/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "Lotti-1.1.112-x86_64.AppImage",
+            "bytes": 144751096,
+            "passes": true,
+            "release_date": "2026-11-29",
+            "sha256": "879a81d1bad1a3c1c697f4fbde810df6b927a0764bbb73cd7ed2e439714c76ab",
+            "suffix": ".appimage",
+            "tag": "1.1.112+4502",
+            "url": "https://github.com/matthiasn/lotti/releases/download/1.1.112%2B4502/Lotti-1.1.112-x86_64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/matthiasn/lotti/releases/download/1.1.112%2B4502/Lotti-1.1.112-x86_64.AppImage",
+            "sha256": "879a81d1bad1a3c1c697f4fbde810df6b927a0764bbb73cd7ed2e439714c76ab",
+            "bytes": 144751096
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/matthiasn/lotti/blob/1.1.112%2B4502/README.md",
+        "sha256": "9d3524dbb225d1313c066053d809e37d8520850ca88726bf409752f9615cf742",
+        "github_description_sha256": "654b3f28dff2fc97d242acae53fc9dff994ed882a25947e3cc6de55536731bbd"
+      }
+    },
+    {
+      "identity": "flathub:com.neosubhamoy.neodlp",
+      "name": "NeoDLP",
+      "repo": "https://github.com/neosubhamoy/neodlp",
+      "website": "https://neodlp.neosubhamoy.com",
+      "summary": null,
+      "summary_license": null,
+      "stars": 597,
+      "tag": "v0.4.5",
+      "published_at": "2026-05-27",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v0.4.5",
+        "license": "MIT",
+        "source": "https://github.com/neosubhamoy/neodlp/blob/v0.4.5/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "NeoDLP_0.4.5_x64-setup.exe",
+            "bytes": 162425298,
+            "passes": true,
+            "release_date": "2026-05-27",
+            "sha256": "1ee385c163528eb69eada953b6b860a2995ea3a8b937126750b049a5c7112ee9",
+            "suffix": ".exe",
+            "tag": "v0.4.5",
+            "url": "https://github.com/neosubhamoy/neodlp/releases/download/v0.4.5/NeoDLP_0.4.5_x64-setup.exe",
+            "why": ""
+          },
+          "scan": {
+            "kind": "SetupExe",
+            "installer": "Nsis",
+            "url": "https://github.com/neosubhamoy/neodlp/releases/download/v0.4.5/NeoDLP_0.4.5_x64-setup.exe",
+            "sha256": "1ee385c163528eb69eada953b6b860a2995ea3a8b937126750b049a5c7112ee9",
+            "bytes": 162425298
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/neosubhamoy/neodlp/blob/v0.4.5/README.md",
+        "sha256": "9a3ff326307ce1d263a11c5b420da7ac530a50ebd1875c7da156ad8ca32616fe",
+        "github_description_sha256": "c3409eebabb76a2ff22c19d39f1c4a5291206227351d519bc09fde5cc93b72ab"
+      }
+    },
+    {
+      "identity": "flathub:com.one_ware.OneWare",
+      "name": "OneWare",
+      "repo": "https://github.com/one-ware/OneWare",
+      "website": "https://one-ware.com/studio",
+      "summary": null,
+      "summary_license": null,
+      "stars": 151,
+      "tag": "1.0.48",
+      "published_at": "2026-11-19",
+      "repository_spdx": "Apache-2.0",
+      "tagged_license": {
+        "tag": "1.0.48",
+        "license": "Apache-2.0",
+        "source": "https://github.com/one-ware/OneWare/blob/1.0.48/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "OneWareStudio-1.0.48-win-x64.msi",
+            "bytes": 107974656,
+            "passes": true,
+            "release_date": "2026-11-19",
+            "sha256": "0ca099eff8da969c4bcd582f55333a9a9ffa0cddb383a9edb71a39d2c2a4cc66",
+            "suffix": ".msi",
+            "tag": "1.0.48",
+            "url": "https://github.com/one-ware/OneWare/releases/download/1.0.48/OneWareStudio-1.0.48-win-x64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/one-ware/OneWare/releases/download/1.0.48/OneWareStudio-1.0.48-win-x64.msi",
+            "sha256": "0ca099eff8da969c4bcd582f55333a9a9ffa0cddb383a9edb71a39d2c2a4cc66",
+            "bytes": 107974656
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/one-ware/OneWare/blob/1.0.48/README.md",
+        "sha256": "d8fcaf210b6341e66378651de7586ed14daf87840f4f57cb2c2071a289db880f",
+        "github_description_sha256": "9878b789d0b0b534b69c7460d951c38e883dab5efd59473c59eda77dbd508ed7"
+      }
+    },
+    {
+      "identity": "flathub:com.openterface.openterfaceQT",
+      "name": "openterfaceQT",
+      "repo": "https://github.com/TechxArtisanStudio/Openterface_QT",
+      "website": "https://openterface.com",
+      "summary": null,
+      "summary_license": null,
+      "stars": 173,
+      "tag": "v0.5.34",
+      "published_at": "2026-12-01",
+      "repository_spdx": "AGPL-3.0",
+      "tagged_license": {
+        "tag": "v0.5.34",
+        "license": "AGPL-3.0",
+        "source": "https://github.com/TechxArtisanStudio/Openterface_QT/blob/v0.5.34/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "openterfaceQT_Linux_amd64.AppImage",
+            "bytes": 55998968,
+            "passes": true,
+            "release_date": "2026-12-01",
+            "sha256": "7214c7b9a45a0862c9def8d32b0e5e7673b405e23a9090f57ee70b052edf0e16",
+            "suffix": ".appimage",
+            "tag": "v0.5.34",
+            "url": "https://github.com/TechxArtisanStudio/Openterface_QT/releases/download/v0.5.34/openterfaceQT_Linux_amd64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/TechxArtisanStudio/Openterface_QT/releases/download/v0.5.34/openterfaceQT_Linux_amd64.AppImage",
+            "sha256": "7214c7b9a45a0862c9def8d32b0e5e7673b405e23a9090f57ee70b052edf0e16",
+            "bytes": 55998968
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/TechxArtisanStudio/Openterface_QT/blob/v0.5.34/README.md",
+        "sha256": "4e60c51e9b8a85023e29632faff75345063bbb5a74e35e80b74251f746a8feaa",
+        "github_description_sha256": "868e48c7d42316915acc84812d77998b1da4777c58b8600645593be223ce61e9"
+      }
+    },
+    {
+      "identity": "flathub:ee.ria.qdigidoc4",
+      "name": "DigiDoc4 Client",
+      "repo": "https://github.com/open-eid/DigiDoc4-Client",
+      "website": "https://www.id.ee",
+      "summary": null,
+      "summary_license": null,
+      "stars": 148,
+      "tag": "v4.11.2",
+      "published_at": "2026-11-17",
+      "repository_spdx": "LGPL-2.1",
+      "tagged_license": {
+        "tag": "v4.11.2",
+        "license": "LGPL-2.1",
+        "source": "https://github.com/open-eid/DigiDoc4-Client/blob/v4.11.2/COPYING"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "Digidoc4-4.11.2.5443.x64.qt.msi",
+            "bytes": 25669632,
+            "passes": true,
+            "release_date": "2026-11-17",
+            "sha256": "7cf520f5322ca716bb91d39f157ccebbc72f511e3fc42cb557ac658625f3a37f",
+            "suffix": ".msi",
+            "tag": "v4.11.2",
+            "url": "https://github.com/open-eid/DigiDoc4-Client/releases/download/v4.11.2/Digidoc4-4.11.2.5443.x64.qt.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/open-eid/DigiDoc4-Client/releases/download/v4.11.2/Digidoc4-4.11.2.5443.x64.qt.msi",
+            "sha256": "7cf520f5322ca716bb91d39f157ccebbc72f511e3fc42cb557ac658625f3a37f",
+            "bytes": 25669632
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/open-eid/DigiDoc4-Client/blob/v4.11.2/README.md",
+        "sha256": "b1d55258e4978bfd963ba55896795a61fbfa9e3a86a843c270dd1765bd719288",
+        "github_description_sha256": "4e9223bdcd921fa49b2c57bacd7f283154854605b72187103ddda75bad0875e3"
+      }
+    },
+    {
+      "identity": "flathub:id.my.ttl.TruckersToolLinux",
+      "name": "Truckers Tool Linux",
+      "repo": "https://github.com/efzynx/truckers-tool-linux",
+      "website": "https://ttl.my.id",
+      "summary": null,
+      "summary_license": null,
+      "stars": 3,
+      "tag": "v1.2.4",
+      "published_at": "2026-04-25",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v1.2.4",
+        "license": "GPL-3.0",
+        "source": "https://github.com/efzynx/truckers-tool-linux/blob/v1.2.4/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "truckers-tool-linux-1.2.4.AppImage",
+            "bytes": 227853912,
+            "passes": true,
+            "release_date": "2026-04-25",
+            "sha256": "f0abd60e6ccfa2c2cdd797132a09964922a259a8ce65c0eb12f89963fad0620a",
+            "suffix": ".appimage",
+            "tag": "v1.2.4",
+            "url": "https://github.com/efzynx/truckers-tool-linux/releases/download/v1.2.4/truckers-tool-linux-1.2.4.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/efzynx/truckers-tool-linux/releases/download/v1.2.4/truckers-tool-linux-1.2.4.AppImage",
+            "sha256": "f0abd60e6ccfa2c2cdd797132a09964922a259a8ce65c0eb12f89963fad0620a",
+            "bytes": 227853912
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/efzynx/truckers-tool-linux/blob/v1.2.4/README.md",
+        "sha256": "87f84aecaeacfcef8fda7df7d8514cef46691f5e9563a084a11c11c8405922d6",
+        "github_description_sha256": "7fdf9d46ae7868250a6a81d324ad20b8cab3257be0303bb75adca000b3100eee"
+      }
+    },
+    {
+      "identity": "flathub:io.github.Arisotura.CoinKiller",
+      "name": "CoinKiller",
+      "repo": "https://github.com/ExplosBlue/CoinKiller",
+      "website": "https://github.com/ExplosBlue/CoinKiller",
+      "summary": null,
+      "summary_license": null,
+      "stars": 64,
+      "tag": "Automated-2026-10-23",
+      "published_at": "2026-10-23",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "Automated-2026-10-23",
+        "license": "GPL-3.0",
+        "source": "https://github.com/ExplosBlue/CoinKiller/blob/Automated-2026-10-23/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "CoinKiller-Linux-x86_64-2026-10-23.AppImage",
+            "bytes": 41794040,
+            "passes": true,
+            "release_date": "2026-10-23",
+            "sha256": "156a689dc2e8f71010fc4bedf14b0df7266487bbf8e0c4a64b2f2a6408168695",
+            "suffix": ".appimage",
+            "tag": "Automated-2026-10-23",
+            "url": "https://github.com/ExplosBlue/CoinKiller/releases/download/Automated-2026-10-23/CoinKiller-Linux-x86_64-2026-10-23.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/ExplosBlue/CoinKiller/releases/download/Automated-2026-10-23/CoinKiller-Linux-x86_64-2026-10-23.AppImage",
+            "sha256": "156a689dc2e8f71010fc4bedf14b0df7266487bbf8e0c4a64b2f2a6408168695",
+            "bytes": 41794040
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/ExplosBlue/CoinKiller/blob/Automated-2026-10-23/README.md",
+        "sha256": "8a8798e1f8a9633a6d854847bc506becf7364523340dc127b5b337fd1a63f83c",
+        "github_description_sha256": "22e43916245654a5887aa0b67028700f7c165c81b72e92dcf8e240cf1bd6bd25"
+      }
+    },
+    {
+      "identity": "flathub:io.github.Icalingua.Icalingua",
+      "name": "Icalingua++",
+      "repo": "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus",
+      "website": "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus",
+      "summary": null,
+      "summary_license": null,
+      "stars": 3378,
+      "tag": "v2.26.10",
+      "published_at": "2026-11-15",
+      "repository_spdx": "AGPL-3.0",
+      "tagged_license": {
+        "tag": "v2.26.10",
+        "license": "AGPL-3.0",
+        "source": "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus/blob/v2.26.10/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "Icalingua++-2.26.10.AppImage",
+            "bytes": 234111806,
+            "passes": true,
+            "release_date": "2026-11-15",
+            "sha256": "679335cf5cf3ee45b9d2271b1e6100dfe5692692ba296c8deb348129e72edac1",
+            "suffix": ".appimage",
+            "tag": "v2.26.10",
+            "url": "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus/releases/download/v2.26.10/Icalingua%2B%2B-2.26.10.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus/releases/download/v2.26.10/Icalingua%2B%2B-2.26.10.AppImage",
+            "sha256": "679335cf5cf3ee45b9d2271b1e6100dfe5692692ba296c8deb348129e72edac1",
+            "bytes": 234111806
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus/blob/v2.26.10/README.md",
+        "sha256": "34fff3ee5be5904d6f308ada57533dcd4444652a057b146e2e67422636ed8c6b",
+        "github_description_sha256": "9d41138b8ec8ba2e66ea931b9aa7763dd505f6ac9095b7e6edf8c5efc4575b72"
+      }
+    },
+    {
+      "identity": "flathub:io.github.aandrew_me.ytdn",
+      "name": "ytDownloader",
+      "repo": "https://github.com/aandrew-me/ytDownloader",
+      "website": "https://github.com/aandrew-me/ytDownloader",
+      "summary": null,
+      "summary_license": null,
+      "stars": 10846,
+      "tag": "v4.2.0",
+      "published_at": "2026-11-25",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v4.2.0",
+        "license": "GPL-3.0",
+        "source": "https://github.com/aandrew-me/ytDownloader/blob/v4.2.0/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "YTDownloader_Linux.AppImage",
+            "bytes": 191164987,
+            "passes": true,
+            "release_date": "2026-11-25",
+            "sha256": "8c50390aae0adac92d73badda1bf6d9ba364d2a87cb305ae687bdf8724112ced",
+            "suffix": ".appimage",
+            "tag": "v4.2.0",
+            "url": "https://github.com/aandrew-me/ytDownloader/releases/download/v4.2.0/YTDownloader_Linux.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/aandrew-me/ytDownloader/releases/download/v4.2.0/YTDownloader_Linux.AppImage",
+            "sha256": "8c50390aae0adac92d73badda1bf6d9ba364d2a87cb305ae687bdf8724112ced",
+            "bytes": 191164987
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/aandrew-me/ytDownloader/blob/v4.2.0/README.md",
+        "sha256": "c529db0edd352a0c6ee11399f84f075ffffde823e801ff114ad5228c07bf52fe",
+        "github_description_sha256": "c975adcdc2c05ca895407107588b05b0124bd8caa0e693dc6ad6ca8e3dfd4524"
+      }
+    },
+    {
+      "identity": "flathub:io.github.am2r_community_developers.Atomic",
+      "name": "Atomic",
+      "repo": "https://github.com/AM2R-Community-Developers/Atomic",
+      "website": "https://github.com/AM2R-Community-Developers/Atomic",
+      "summary": null,
+      "summary_license": null,
+      "stars": 20,
+      "tag": "2.2.1",
+      "published_at": "2026-10-07",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "2.2.1",
+        "license": "GPL-3.0",
+        "source": "https://github.com/AM2R-Community-Developers/Atomic/blob/2.2.1/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "Atomic_2.2.1_win.zip",
+            "bytes": 24203463,
+            "passes": true,
+            "release_date": "2026-10-07",
+            "sha256": "ae198fb30bd48a8a459f3f7aceac4cfddcd774f11893085bcca6cb258a4ab7a3",
+            "suffix": ".zip",
+            "tag": "2.2.1",
+            "url": "https://github.com/AM2R-Community-Developers/Atomic/releases/download/2.2.1/Atomic_2.2.1_win.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "Atomic.Wpf.exe"
+            ],
+            "url": "https://github.com/AM2R-Community-Developers/Atomic/releases/download/2.2.1/Atomic_2.2.1_win.zip",
+            "sha256": "ae198fb30bd48a8a459f3f7aceac4cfddcd774f11893085bcca6cb258a4ab7a3",
+            "bytes": 24203463
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/AM2R-Community-Developers/Atomic/blob/2.2.1/README.md",
+        "sha256": "2363466da4aa589b92f84d37dc43dbdbac84a66c9dba98d0671c5fb5eb0b5e5c",
+        "github_description_sha256": "906a12bd73514b6c82c5fb56a077186b9a34de815da2b8d570d422ec49c294e0"
+      }
+    },
+    {
+      "identity": "flathub:io.github.appoutlet.GameOutlet",
+      "name": "GameOutlet",
+      "repo": "https://github.com/AppOutlet/GameOutlet",
+      "website": "https://appoutlet.github.io/tags/gameoutlet",
+      "summary": null,
+      "summary_license": null,
+      "stars": 8,
+      "tag": "v1.4.4",
+      "published_at": "2025-10-22",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v1.4.4",
+        "license": "GPL-3.0",
+        "source": "https://github.com/AppOutlet/GameOutlet/blob/v1.4.4/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "GameOutlet-1.4.4.msi",
+            "bytes": 85681127,
+            "passes": true,
+            "release_date": "2025-10-22",
+            "sha256": "81e1bd018b9a28210b61714c548d4d9a26a895be18b8e2665fe001a72fdabf44",
+            "suffix": ".msi",
+            "tag": "v1.4.4",
+            "url": "https://github.com/AppOutlet/GameOutlet/releases/download/v1.4.4/GameOutlet-1.4.4.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/AppOutlet/GameOutlet/releases/download/v1.4.4/GameOutlet-1.4.4.msi",
+            "sha256": "81e1bd018b9a28210b61714c548d4d9a26a895be18b8e2665fe001a72fdabf44",
+            "bytes": 85681127
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/AppOutlet/GameOutlet/blob/v1.4.4/README.md",
+        "sha256": "0dd7e969bd05b5665f2569a6c0c2eac444cc11c9f7e333cac0ed853decd49365",
+        "github_description_sha256": "e8617d2b560bc844d405183b386308bd41df1c088ea611627814796a9a1f28e3"
+      }
+    },
+    {
+      "identity": "flathub:io.github.astralvixen.geforce-infinity",
+      "name": "GeForce Infinity",
+      "repo": "https://github.com/AstralVixen/GeForce-Infinity",
+      "website": "https://geforce-infinity.xyz",
+      "summary": null,
+      "summary_license": null,
+      "stars": 297,
+      "tag": "1.2.2",
+      "published_at": "2026-03-03",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "1.2.2",
+        "license": "MIT",
+        "source": "https://github.com/AstralVixen/GeForce-Infinity/blob/1.2.2/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "GeForceInfinity-linux-1.2.2-x86_64.AppImage",
+            "bytes": 181316599,
+            "passes": true,
+            "release_date": "2026-03-03",
+            "sha256": "d01ff9c5e8773f4bde2c07870269093e083aefe7240e5009e78b1e5a0d55d828",
+            "suffix": ".appimage",
+            "tag": "1.2.2",
+            "url": "https://github.com/AstralVixen/GeForce-Infinity/releases/download/1.2.2/GeForceInfinity-linux-1.2.2-x86_64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/AstralVixen/GeForce-Infinity/releases/download/1.2.2/GeForceInfinity-linux-1.2.2-x86_64.AppImage",
+            "sha256": "d01ff9c5e8773f4bde2c07870269093e083aefe7240e5009e78b1e5a0d55d828",
+            "bytes": 181316599
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/AstralVixen/GeForce-Infinity/blob/1.2.2/README.md",
+        "sha256": "9d962dc9c6778c4a3538c870aefc3d985cfa45b63b36116623072f28956fb126",
+        "github_description_sha256": "19ce500c840025165f6c6cda292d327da477bfd13b3c10496b478d3f8de2694a"
+      }
+    },
+    {
+      "identity": "flathub:io.github.babaissarkar.ssplot",
+      "name": "SSPlot",
+      "repo": "https://github.com/babaissarkar/ssplot",
+      "website": "https://babaissarkar.github.io",
+      "summary": null,
+      "summary_license": null,
+      "stars": 6,
+      "tag": "v2.3.4",
+      "published_at": "2026-07-12",
+      "repository_spdx": "LGPL-2.1",
+      "tagged_license": {},
+      "appstream": [
+        {
+          "source": "https://flathub.org/api/v2/appstream/io.github.babaissarkar.ssplot",
+          "urls": {
+            "bugtracker": "https://github.com/babaissarkar/ssplot/issues",
+            "homepage": "https://babaissarkar.github.io/",
+            "vcs_browser": "https://github.com/babaissarkar/ssplot",
+            "contribute": "https://github.com/babaissarkar/ssplot/pulls"
+          },
+          "project_license": "LGPL-2.1-or-later",
+          "is_free_license": true,
+          "releases": [
+            {
+              "url": "https://github.com/babaissarkar/ssplot/releases/tag/v2.3.4"
+            },
+            {
+              "url": "https://github.com/babaissarkar/ssplot/releases/tag/v2.3.3"
+            },
+            {
+              "url": "https://github.com/babaissarkar/ssplot/releases/tag/v2.3.2"
+            },
+            {
+              "url": "https://github.com/babaissarkar/ssplot/releases/tag/v2.3.1"
+            }
+          ]
+        }
+      ],
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "SSPlot-x86_64.AppImage",
+            "bytes": 34204152,
+            "passes": true,
+            "release_date": "2026-07-12",
+            "sha256": "5eafe916ea877505ce431ca6e71924dbe31923cc1d343147a0acaee28c030112",
+            "suffix": ".appimage",
+            "tag": "v2.3.4",
+            "url": "https://github.com/babaissarkar/ssplot/releases/download/v2.3.4/SSPlot-x86_64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/babaissarkar/ssplot/releases/download/v2.3.4/SSPlot-x86_64.AppImage",
+            "sha256": "5eafe916ea877505ce431ca6e71924dbe31923cc1d343147a0acaee28c030112",
+            "bytes": 34204152
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/babaissarkar/ssplot/blob/v2.3.4/README.md",
+        "sha256": "9f2bcf3d53a82914ba23534039e963018194da4105589d5a417c0c8d65731388",
+        "github_description_sha256": "d977d8a61ec6307035e837704c2d75a0058669e42d4af4bbb0942f82b08986da"
+      }
+    },
+    {
+      "identity": "flathub:io.github.catpieleaf.Stud",
+      "name": "Stud",
+      "repo": "https://github.com/CatPieLeaf/Stud",
+      "website": "https://github.com/CatPieLeaf/Stud",
+      "summary": null,
+      "summary_license": null,
+      "stars": 133,
+      "tag": "2.1.1",
+      "published_at": "2026-12-12",
+      "repository_spdx": "AGPL-3.0",
+      "tagged_license": {
+        "tag": "2.1.1",
+        "license": "AGPL-3.0",
+        "source": "https://github.com/CatPieLeaf/Stud/blob/2.1.1/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "Stud-x86_64.AppImage",
+            "bytes": 151552320,
+            "passes": true,
+            "release_date": "2026-12-12",
+            "sha256": "eaa2423d40fba9a1f90e94e2bbfc0ff1df1e0c5a03a65494fbc06d901d610917",
+            "suffix": ".appimage",
+            "tag": "2.1.1",
+            "url": "https://github.com/CatPieLeaf/Stud/releases/download/2.1.1/Stud-x86_64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/CatPieLeaf/Stud/releases/download/2.1.1/Stud-x86_64.AppImage",
+            "sha256": "eaa2423d40fba9a1f90e94e2bbfc0ff1df1e0c5a03a65494fbc06d901d610917",
+            "bytes": 151552320
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/CatPieLeaf/Stud/blob/2.1.1/README.md",
+        "sha256": "044ecbb7434465f30915744e715262d830767e6460e8a7d17d49a9fbf45ef6ee",
+        "github_description_sha256": "2a82dab37b4be880383cecf6741e44bffd7c1192f74086e0961677ed87c4a463"
+      }
+    },
+    {
+      "identity": "flathub:io.github.dummerle.rare",
+      "name": "Rare",
+      "repo": "https://github.com/RareDevs/Rare",
+      "website": "https://github.com/RareDevs/Rare",
+      "summary": null,
+      "summary_license": null,
+      "stars": 942,
+      "tag": "1.12.0",
+      "published_at": "2025-12-09",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "1.12.0",
+        "license": "GPL-3.0",
+        "source": "https://github.com/RareDevs/Rare/blob/1.12.0/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "Rare-1.12.0.0-x86_64.AppImage",
+            "bytes": 57072120,
+            "passes": true,
+            "release_date": "2025-12-09",
+            "sha256": "2cd8334e59549e7b3e1ce50829a17a57a16102a35c600692f550433b3cc69040",
+            "suffix": ".appimage",
+            "tag": "1.12.0",
+            "url": "https://github.com/RareDevs/Rare/releases/download/1.12.0/Rare-1.12.0.0-x86_64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/RareDevs/Rare/releases/download/1.12.0/Rare-1.12.0.0-x86_64.AppImage",
+            "sha256": "2cd8334e59549e7b3e1ce50829a17a57a16102a35c600692f550433b3cc69040",
+            "bytes": 57072120
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/RareDevs/Rare/blob/1.12.0/README.md",
+        "sha256": "39bd9478e58a70b35a1e126a2cda8a1c11ab7a0f5cd58d414c470660735412b7",
+        "github_description_sha256": "337e23a40cf7321d7804f0c2d0ced8f22a9d52487e66ac0a2f655477372a256e"
+      }
+    },
+    {
+      "identity": "flathub:io.github.go_musicfox.go-musicfox",
+      "name": "Musicfox",
+      "repo": "https://github.com/go-musicfox/go-musicfox",
+      "website": "https://github.com/go-musicfox/go-musicfox",
+      "summary": null,
+      "summary_license": null,
+      "stars": 2695,
+      "tag": "v5.3.2",
+      "published_at": "2026-12-12",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v5.3.2",
+        "license": "GPL-3.0",
+        "source": "https://github.com/go-musicfox/go-musicfox/blob/v5.3.2/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "go-musicfox_5.3.2_windows_amd64.zip",
+            "bytes": 14202881,
+            "passes": true,
+            "release_date": "2026-12-12",
+            "sha256": "6897fa090609e1a8c3b6eefcf7597b8b0acb37debb631d0dae9d8f83475566d6",
+            "suffix": ".zip",
+            "tag": "v5.3.2",
+            "url": "https://github.com/go-musicfox/go-musicfox/releases/download/v5.3.2/go-musicfox_5.3.2_windows_amd64.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "musicfox.exe"
+            ],
+            "url": "https://github.com/go-musicfox/go-musicfox/releases/download/v5.3.2/go-musicfox_5.3.2_windows_amd64.zip",
+            "sha256": "6897fa090609e1a8c3b6eefcf7597b8b0acb37debb631d0dae9d8f83475566d6",
+            "bytes": 14202881
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/go-musicfox/go-musicfox/blob/v5.3.2/README.md",
+        "sha256": "74032bd80d2448a6ebfef683dc21f1a30fa814408a36d894101a5e08e0a54c72",
+        "github_description_sha256": "049e619cf2ab74e14c6aa44b2d69bef29481c14c4aed303e5e8e68c17bd57c33"
+      }
+    },
+    {
+      "identity": "flathub:io.github.hedge_dev.hedgemodmanager",
+      "name": "Hedge Mod Manager",
+      "repo": "https://github.com/hedge-dev/HedgeModManager",
+      "website": "https://github.com/hedge-dev/HedgeModManager",
+      "summary": null,
+      "summary_license": null,
+      "stars": 204,
+      "tag": "8.0.0-beta7",
+      "published_at": "2026-06-27",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "8.0.0-beta7",
+        "license": "MIT",
+        "source": "https://github.com/hedge-dev/HedgeModManager/blob/8.0.0-beta7/LICENSE.md"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "HedgeModManager-linux-x64.tar.gz",
+            "bytes": 27128148,
+            "passes": true,
+            "release_date": "2026-06-27",
+            "sha256": "9d66b1074693ba11198f8a707d5880e63e43a4bddf1d31552d12e0e74447204a",
+            "suffix": ".tar.gz",
+            "tag": "8.0.0-beta7",
+            "url": "https://github.com/hedge-dev/HedgeModManager/releases/download/8.0.0-beta7/HedgeModManager-linux-x64.tar.gz",
+            "why": ""
+          },
+          "scan": {
+            "kind": "TarGzFolder",
+            "archive": {
+              "program": "linux-x64/HedgeModManager.UI",
+              "flat": false
+            },
+            "url": "https://github.com/hedge-dev/HedgeModManager/releases/download/8.0.0-beta7/HedgeModManager-linux-x64.tar.gz",
+            "sha256": "9d66b1074693ba11198f8a707d5880e63e43a4bddf1d31552d12e0e74447204a",
+            "bytes": 27128148
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/hedge-dev/HedgeModManager/blob/8.0.0-beta7/README.md",
+        "sha256": "af04c18224f14ea5e246776c2ed7e2f800e87120a43d91989bd72adfacbf2efa",
+        "github_description_sha256": "414e371d5bf712008cf31788b3ba4963fb6ea0ac3a208c047efedeb5bb644636"
+      }
+    },
+    {
+      "identity": "flathub:io.github.hmlendea.geforcenow-electron",
+      "name": "GeForce NOW Electron",
+      "repo": "https://github.com/hmlendea/gfn-electron",
+      "website": "https://github.com/hmlendea/gfn-electron",
+      "summary": null,
+      "summary_license": null,
+      "stars": 638,
+      "tag": "v3.1.1",
+      "published_at": "2026-11-15",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v3.1.1",
+        "license": "GPL-3.0",
+        "source": "https://github.com/hmlendea/gfn-electron/blob/v3.1.1/LICENSE.md"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "geforcenow-electron_3.1.1_linux_x86_64.AppImage",
+            "bytes": 130072882,
+            "passes": true,
+            "release_date": "2026-11-15",
+            "sha256": "8fd7829a642c1a7ece1addc11795e63e3d79c290932d6ace5ab3c77f7a73bd4f",
+            "suffix": ".appimage",
+            "tag": "v3.1.1",
+            "url": "https://github.com/hmlendea/gfn-electron/releases/download/v3.1.1/geforcenow-electron_3.1.1_linux_x86_64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/hmlendea/gfn-electron/releases/download/v3.1.1/geforcenow-electron_3.1.1_linux_x86_64.AppImage",
+            "sha256": "8fd7829a642c1a7ece1addc11795e63e3d79c290932d6ace5ab3c77f7a73bd4f",
+            "bytes": 130072882
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/hmlendea/gfn-electron/blob/v3.1.1/README.md",
+        "sha256": "b3391cc7a63b0e8236368676b3d12b8d2f7db3971d7c7effb8682346860bffbc",
+        "github_description_sha256": "3dede6966d97bb375ed4d7571eb861f4b4bf6a7e99a5d376e4ed41c818ec75da"
+      }
+    },
+    {
+      "identity": "flathub:io.github.hrkfdn.ncspot",
+      "name": "ncspot",
+      "repo": "https://github.com/hrkfdn/ncspot",
+      "website": "https://github.com/hrkfdn/ncspot",
+      "summary": null,
+      "summary_license": null,
+      "stars": 6828,
+      "tag": "v1.5.1",
+      "published_at": "2026-11-08",
+      "repository_spdx": "BSD-2-Clause",
+      "tagged_license": {
+        "tag": "v1.5.1",
+        "license": "BSD-2-Clause",
+        "source": "https://github.com/hrkfdn/ncspot/blob/v1.5.1/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "ncspot-v1.5.1-windows-x86_64.zip",
+            "bytes": 6092638,
+            "passes": true,
+            "release_date": "2026-11-08",
+            "sha256": "3af768346b3b7725da22614e09479dc8889e255439b03698f62827389be2989c",
+            "suffix": ".zip",
+            "tag": "v1.5.1",
+            "url": "https://github.com/hrkfdn/ncspot/releases/download/v1.5.1/ncspot-v1.5.1-windows-x86_64.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "ncspot.exe"
+            ],
+            "url": "https://github.com/hrkfdn/ncspot/releases/download/v1.5.1/ncspot-v1.5.1-windows-x86_64.zip",
+            "sha256": "3af768346b3b7725da22614e09479dc8889e255439b03698f62827389be2989c",
+            "bytes": 6092638
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/hrkfdn/ncspot/blob/v1.5.1/README.md",
+        "sha256": "01936d96c95d82b27ddf5692dca2cdb2218b8570d471e5c27688fd9b10a187f0",
+        "github_description_sha256": "3df9169e2d1d769972329efd8fbc59edc95066b846b05dfb4f04fd18e4aa14c4"
+      }
+    },
+    {
+      "identity": "flathub:io.github.jardon.Outlet",
+      "name": "Outlet",
+      "repo": "https://github.com/jardon/outlet",
+      "website": "https://github.com/jardon/outlet",
+      "summary": null,
+      "summary_license": null,
+      "stars": 19,
+      "tag": "1.1.1",
+      "published_at": "2026-03-16",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "1.1.1",
+        "license": "GPL-3.0",
+        "source": "https://github.com/jardon/outlet/blob/1.1.1/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "outlet-linux-amd64-1.1.1.tar.gz",
+            "bytes": 12217,
+            "passes": true,
+            "release_date": "2026-03-16",
+            "sha256": "19b17f28791b3b2609a5d5460c5c08fc2c98245ebc84dd4b312b2cf74a176da7",
+            "suffix": ".tar.gz",
+            "tag": "1.1.1",
+            "url": "https://github.com/jardon/outlet/releases/download/1.1.1/outlet-linux-amd64-1.1.1.tar.gz",
+            "why": ""
+          },
+          "scan": {
+            "kind": "TarGzFolder",
+            "archive": {
+              "program": "outlet",
+              "flat": false
+            },
+            "url": "https://github.com/jardon/outlet/releases/download/1.1.1/outlet-linux-amd64-1.1.1.tar.gz",
+            "sha256": "19b17f28791b3b2609a5d5460c5c08fc2c98245ebc84dd4b312b2cf74a176da7",
+            "bytes": 12217
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/jardon/outlet/blob/1.1.1/README.md",
+        "sha256": "655ec58097bb54312294642f3b8a6ee1e768c2157431af61cef1486966ad9be5",
+        "github_description_sha256": "0b5e181db6fb064bfed292acb3380919bb919caafc99aa8c4e1fddaa631cd8a4"
+      }
+    },
+    {
+      "identity": "flathub:io.github.khaled_0.TubeSync",
+      "name": "Syncara",
+      "repo": "https://github.com/khaled-0/Syncara",
+      "website": "https://syncara.khaled0.me",
+      "summary": null,
+      "summary_license": null,
+      "stars": 265,
+      "tag": "0.1.9",
+      "published_at": "2025-12-31",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "0.1.9",
+        "license": "GPL-3.0",
+        "source": "https://github.com/khaled-0/Syncara/blob/0.1.9/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "syncara_linux.zip",
+            "bytes": 19159050,
+            "passes": true,
+            "release_date": "2025-12-31",
+            "sha256": "13d6a20e78e791438ddc4c38a4a331df2b1dc7fc2f7b2c0521e279c9f3ada245",
+            "suffix": ".zip",
+            "tag": "0.1.9",
+            "url": "https://github.com/khaled-0/Syncara/releases/download/0.1.9/syncara_linux.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "TarGzFolder",
+            "archive": {
+              "program": "syncara",
+              "flat": true
+            },
+            "url": "https://github.com/khaled-0/Syncara/releases/download/0.1.9/syncara_linux.zip",
+            "sha256": "13d6a20e78e791438ddc4c38a4a331df2b1dc7fc2f7b2c0521e279c9f3ada245",
+            "bytes": 19159050
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/khaled-0/Syncara/blob/0.1.9/README.md",
+        "sha256": "805089aad0ec7014e18964d6f2a00426854ec52ccf65e82d23c9a080a07aba38",
+        "github_description_sha256": "c432463dfb9a245d8c8b5271f0834d531010fa63de121724cac671b970418555"
+      }
+    },
+    {
+      "identity": "flathub:io.github.mhogomchungu.media-downloader",
+      "name": "Media Downloader",
+      "repo": "https://github.com/mhogomchungu/media-downloader",
+      "website": "https://mhogomchungu.github.io/media-downloader",
+      "summary": null,
+      "summary_license": null,
+      "stars": 5183,
+      "tag": "5.6.9",
+      "published_at": "2026-12-11",
+      "repository_spdx": "GPL-2.0",
+      "tagged_license": {
+        "tag": "5.6.9",
+        "license": "GPL-2.0",
+        "source": "https://github.com/mhogomchungu/media-downloader/blob/5.6.9/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "MediaDownloaderQt5-5.6.9.setup.exe",
+            "bytes": 40063752,
+            "passes": true,
+            "release_date": "2026-12-11",
+            "sha256": "c52b8f05de7c2b4b5f9d881f02c70e60c4a8a140590ca3a241d7eb2a1f161f77",
+            "suffix": ".exe",
+            "tag": "5.6.9",
+            "url": "https://github.com/mhogomchungu/media-downloader/releases/download/5.6.9/MediaDownloaderQt5-5.6.9.setup.exe",
+            "why": ""
+          },
+          "scan": {
+            "kind": "SetupExe",
+            "installer": "Inno",
+            "url": "https://github.com/mhogomchungu/media-downloader/releases/download/5.6.9/MediaDownloaderQt5-5.6.9.setup.exe",
+            "sha256": "c52b8f05de7c2b4b5f9d881f02c70e60c4a8a140590ca3a241d7eb2a1f161f77",
+            "bytes": 40063752
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/mhogomchungu/media-downloader/blob/5.6.9/README.md",
+        "sha256": "c2bd10320b17768428d3db5b4476116dd82d4718d6aa40f393b02e2567fd7507",
+        "github_description_sha256": "5280d5668064bf56c4e9f4c10c8460386d2e7424444badbb54de5d2619706345"
+      }
+    },
+    {
+      "identity": "flathub:io.github.mimoguz.tripeaks_neue",
+      "name": "TriPeaks NEUE",
+      "repo": "https://github.com/mimoguz/tripeaks_neue",
+      "website": "https://github.com/mimoguz/tripeaks_neue",
+      "summary": null,
+      "summary_license": null,
+      "stars": 38,
+      "tag": "v0.9.66",
+      "published_at": "2026-11-15",
+      "repository_spdx": "AGPL-3.0",
+      "tagged_license": {
+        "tag": "v0.9.66",
+        "license": "AGPL-3.0",
+        "source": "https://github.com/mimoguz/tripeaks_neue/blob/v0.9.66/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "tripeaksneue-linux-x86_64.tar.gz",
+            "bytes": 10583170,
+            "passes": true,
+            "release_date": "2026-11-15",
+            "sha256": "2f51a0149d1944bff6de9317edce105426c5be3b739827f3590dba4890db1b76",
+            "suffix": ".tar.gz",
+            "tag": "v0.9.66",
+            "url": "https://github.com/mimoguz/tripeaks_neue/releases/download/v0.9.66/tripeaksneue-linux-x86_64.tar.gz",
+            "why": ""
+          },
+          "scan": {
+            "kind": "TarGzFolder",
+            "archive": {
+              "program": "tripeaks_neue",
+              "flat": true
+            },
+            "url": "https://github.com/mimoguz/tripeaks_neue/releases/download/v0.9.66/tripeaksneue-linux-x86_64.tar.gz",
+            "sha256": "2f51a0149d1944bff6de9317edce105426c5be3b739827f3590dba4890db1b76",
+            "bytes": 10583170
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/mimoguz/tripeaks_neue/blob/v0.9.66/README.md",
+        "sha256": "5dfd9cfb89d1f9d30f5eae71302b19eb7fa339f4803b04ba9e2041ef13c80929",
+        "github_description_sha256": "4fb3daf0d7a74022a98d32fd3c8856b241914816813977d0f064e6a355fb62a0"
+      }
+    },
+    {
+      "identity": "flathub:io.github.olaproeis.Ferrite",
+      "name": "Ferrite",
+      "repo": "https://github.com/OlaProeis/Ferrite",
+      "website": "https://github.com/OlaProeis/Ferrite",
+      "summary": null,
+      "summary_license": null,
+      "stars": 1951,
+      "tag": "v0.3.1",
+      "published_at": "2026-11-11",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v0.3.1",
+        "license": "MIT",
+        "source": "https://github.com/OlaProeis/Ferrite/blob/v0.3.1/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "ferrite-linux-x64.tar.gz",
+            "bytes": 19920933,
+            "passes": true,
+            "release_date": "2026-11-11",
+            "sha256": "c88ad57ca4f53b415ada9b124792f47219f463821a440cb0dc5dc2fe31897a50",
+            "suffix": ".tar.gz",
+            "tag": "v0.3.1",
+            "url": "https://github.com/OlaProeis/Ferrite/releases/download/v0.3.1/ferrite-linux-x64.tar.gz",
+            "why": ""
+          },
+          "scan": {
+            "kind": "TarGzFolder",
+            "archive": {
+              "program": "ferrite",
+              "flat": true
+            },
+            "url": "https://github.com/OlaProeis/Ferrite/releases/download/v0.3.1/ferrite-linux-x64.tar.gz",
+            "sha256": "c88ad57ca4f53b415ada9b124792f47219f463821a440cb0dc5dc2fe31897a50",
+            "bytes": 19920933
+          }
+        },
+        "windows/x64": {
+          "release": {
+            "asset": "ferrite-windows-x64.msi",
+            "bytes": 15601664,
+            "passes": true,
+            "release_date": "2026-11-11",
+            "sha256": "a53f8fb0955a06e437d3dc1b3063e4df6b5f7b85d57443c18d345dc38284d459",
+            "suffix": ".msi",
+            "tag": "v0.3.1",
+            "url": "https://github.com/OlaProeis/Ferrite/releases/download/v0.3.1/ferrite-windows-x64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/OlaProeis/Ferrite/releases/download/v0.3.1/ferrite-windows-x64.msi",
+            "sha256": "a53f8fb0955a06e437d3dc1b3063e4df6b5f7b85d57443c18d345dc38284d459",
+            "bytes": 15601664
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/OlaProeis/Ferrite/blob/v0.3.1/README.md",
+        "sha256": "7e662fad0e1a6ce3580411a99d425d6a629c0428863113edf0da4668511edecc",
+        "github_description_sha256": "78adc72ff12c2c4f5c365b646940a2c3bd35709cb97be0f2c23e0edac2317ca0"
+      }
+    },
+    {
+      "identity": "flathub:io.github.rizukirr.apic",
+      "name": "apic",
+      "repo": "https://github.com/rizukirr/apic",
+      "website": "https://github.com/rizukirr/apic",
+      "summary": null,
+      "summary_license": null,
+      "stars": 11,
+      "tag": "v1.2.1",
+      "published_at": "2026-11-30",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v1.2.1",
+        "license": "GPL-3.0",
+        "source": "https://github.com/rizukirr/apic/blob/v1.2.1/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "apic-gui-v1.2.1-x86_64.msi",
+            "bytes": 8814592,
+            "passes": true,
+            "release_date": "2026-11-30",
+            "sha256": "90361ac04785a0ed7e55d3af2ca814aeaa25a181cacc55ee73e32ffed42ed345",
+            "suffix": ".msi",
+            "tag": "v1.2.1",
+            "url": "https://github.com/rizukirr/apic/releases/download/v1.2.1/apic-gui-v1.2.1-x86_64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/rizukirr/apic/releases/download/v1.2.1/apic-gui-v1.2.1-x86_64.msi",
+            "sha256": "90361ac04785a0ed7e55d3af2ca814aeaa25a181cacc55ee73e32ffed42ed345",
+            "bytes": 8814592
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/rizukirr/apic/blob/v1.2.1/README.md",
+        "sha256": "e0fd0b3c82a2c35a1461bf771582598d1dc8c25ce68d25b8bd6f80de90e0b423",
+        "github_description_sha256": "e945274e3ec378c770c4984b7fa7dbe753651f31e86303bad08df2c4687facd9"
+      }
+    },
+    {
+      "identity": "flathub:io.github.sugarycandybar.Hosty",
+      "name": "Hosty",
+      "repo": "https://github.com/sugarycandybar/Hosty",
+      "website": "https://github.com/sugarycandybar/Hosty",
+      "summary": null,
+      "summary_license": null,
+      "stars": 70,
+      "tag": "V1.9.1",
+      "published_at": "2026-11-04",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "V1.9.1",
+        "license": "GPL-3.0",
+        "source": "https://github.com/sugarycandybar/Hosty/blob/V1.9.1/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "Hosty-1.9.1-Setup.exe",
+            "bytes": 45633468,
+            "passes": true,
+            "release_date": "2026-11-04",
+            "sha256": "be92a67c63e42537bd8f47eb2997e94db8df72c672cf16246491136268833802",
+            "suffix": ".exe",
+            "tag": "V1.9.1",
+            "url": "https://github.com/sugarycandybar/Hosty/releases/download/V1.9.1/Hosty-1.9.1-Setup.exe",
+            "why": ""
+          },
+          "scan": {
+            "kind": "SetupExe",
+            "installer": "Inno",
+            "url": "https://github.com/sugarycandybar/Hosty/releases/download/V1.9.1/Hosty-1.9.1-Setup.exe",
+            "sha256": "be92a67c63e42537bd8f47eb2997e94db8df72c672cf16246491136268833802",
+            "bytes": 45633468
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/sugarycandybar/Hosty/blob/V1.9.1/README.md",
+        "sha256": "f8c250d6e5973a961021975779b6d336248f5f191d7b81ce92032a27baa4199e",
+        "github_description_sha256": "40cfa39bbd956987961c2f3d5a5ce7e9ecfd76f3cec21c8a6098be95e6f83274"
+      }
+    },
+    {
+      "identity": "flathub:io.github.tntwise.REAL-Video-Enhancer",
+      "name": "REAL Video Enhancer",
+      "repo": "https://github.com/TNTwise/REAL-Video-Enhancer",
+      "website": "https://github.com/TNTwise/REAL-Video-Enhancer",
+      "summary": null,
+      "summary_license": null,
+      "stars": 2502,
+      "tag": "RVE-2.4.1",
+      "published_at": "2026-01-02",
+      "repository_spdx": "AGPL-3.0",
+      "tagged_license": {
+        "tag": "RVE-2.4.1",
+        "license": "AGPL-3.0",
+        "source": "https://github.com/TNTwise/REAL-Video-Enhancer/blob/RVE-2.4.1/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "REAL-Video-Enhancer-2.4.1-Linux-portable_x86_64.zip",
+            "bytes": 394214447,
+            "passes": true,
+            "release_date": "2026-01-02",
+            "sha256": "61416fd08af2701ba32363bd3873cfa5cd56a6e4161292e7d82c844560e9ed61",
+            "suffix": ".zip",
+            "tag": "RVE-2.4.1",
+            "url": "https://github.com/TNTwise/REAL-Video-Enhancer/releases/download/RVE-2.4.1/REAL-Video-Enhancer-2.4.1-Linux-portable_x86_64.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "TarGzFolder",
+            "archive": {
+              "program": "REAL-Video-Enhancer",
+              "flat": false
+            },
+            "url": "https://github.com/TNTwise/REAL-Video-Enhancer/releases/download/RVE-2.4.1/REAL-Video-Enhancer-2.4.1-Linux-portable_x86_64.zip",
+            "sha256": "61416fd08af2701ba32363bd3873cfa5cd56a6e4161292e7d82c844560e9ed61",
+            "bytes": 394214447
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/TNTwise/REAL-Video-Enhancer/blob/RVE-2.4.1/README.md",
+        "sha256": "dce3096b9c542e9dd6212e38487dfc583a910a8be403d80881f5c861610f00ed",
+        "github_description_sha256": "9a92580029929df33aa2331e8b64f55e517a37c92bfb84008b84b879073397b1"
+      }
+    },
+    {
+      "identity": "flathub:io.github.unknownskl.greenlight",
+      "name": "Greenlight",
+      "repo": "https://github.com/unknownskl/greenlight",
+      "website": "https://github.com/unknownskl/greenlight",
+      "summary": null,
+      "summary_license": null,
+      "stars": 3035,
+      "tag": "v2.4.2",
+      "published_at": "2026-06-05",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v2.4.2",
+        "license": "MIT",
+        "source": "https://github.com/unknownskl/greenlight/blob/v2.4.2/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "Greenlight-2.4.2.AppImage",
+            "bytes": 130720574,
+            "passes": true,
+            "release_date": "2026-06-05",
+            "sha256": "1ceb56c4b3b348480565f784083e3a4222ad782dd9cb9a0aa8934df070331777",
+            "suffix": ".appimage",
+            "tag": "v2.4.2",
+            "url": "https://github.com/unknownskl/greenlight/releases/download/v2.4.2/Greenlight-2.4.2.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/unknownskl/greenlight/releases/download/v2.4.2/Greenlight-2.4.2.AppImage",
+            "sha256": "1ceb56c4b3b348480565f784083e3a4222ad782dd9cb9a0aa8934df070331777",
+            "bytes": 130720574
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/unknownskl/greenlight/blob/v2.4.2/README.md",
+        "sha256": "eb7ce65fc24b3f944cba6f31d86940d78b846dca4ca6a95fa7c2c21cdb1e3910",
+        "github_description_sha256": "8877f175ae8775fc5030552eb429c6e2dcd89ea340a42e728978d6a042e96f02"
+      }
+    },
+    {
+      "identity": "flathub:io.github.wiiznokes.fan-control",
+      "name": "Fan Control",
+      "repo": "https://github.com/wiiznokes/fan-control",
+      "website": "https://github.com/wiiznokes/fan-control",
+      "summary": null,
+      "summary_license": null,
+      "stars": 360,
+      "tag": "26.01",
+      "published_at": "2026-01-24",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "26.01",
+        "license": "GPL-3.0",
+        "source": "https://github.com/wiiznokes/fan-control/blob/26.01/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "fan-control_26.1.0_x64-setup.exe",
+            "bytes": 10798683,
+            "passes": true,
+            "release_date": "2026-01-24",
+            "sha256": "fe7cd28d74182bf570c21f36f55238a7c2b863036114d5e752f52ee99f80f1bb",
+            "suffix": ".exe",
+            "tag": "26.01",
+            "url": "https://github.com/wiiznokes/fan-control/releases/download/26.01/fan-control_26.1.0_x64-setup.exe",
+            "why": ""
+          },
+          "scan": {
+            "kind": "SetupExe",
+            "installer": "Nsis",
+            "url": "https://github.com/wiiznokes/fan-control/releases/download/26.01/fan-control_26.1.0_x64-setup.exe",
+            "sha256": "fe7cd28d74182bf570c21f36f55238a7c2b863036114d5e752f52ee99f80f1bb",
+            "bytes": 10798683
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/wiiznokes/fan-control/blob/26.01/README.md",
+        "sha256": "41c738895f4e5b51889244998dd54f8deed60b376e51a0daa6a4004e8b897f99",
+        "github_description_sha256": "11b88202ad76cef0bac035cbc858d735c2b4e6686c4d6eb490048b03803b041b"
+      }
+    },
+    {
+      "identity": "flathub:io.github.yesser_studios.Pong",
+      "name": "Pong",
+      "repo": "https://github.com/yesser-studios/Pong",
+      "website": "https://github.com/yesser-studios/Pong",
+      "summary": null,
+      "summary_license": null,
+      "stars": 2,
+      "tag": "v1.2.5",
+      "published_at": "2026-08-22",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v1.2.5",
+        "license": "MIT",
+        "source": "https://github.com/yesser-studios/Pong/blob/v1.2.5/LICENSE.txt"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "linux-universal.tar.gz",
+            "bytes": 36692987,
+            "passes": true,
+            "release_date": "2026-08-22",
+            "sha256": "bcdd67c1ebf43ca4654f620751c0ee4cb453e60f50687dd219da75ca92d62fd3",
+            "suffix": ".tar.gz",
+            "tag": "v1.2.5",
+            "url": "https://github.com/yesser-studios/Pong/releases/download/v1.2.5/linux-universal.tar.gz",
+            "why": ""
+          },
+          "scan": {
+            "kind": "TarGzFolder",
+            "archive": {
+              "program": "Pong.Desktop",
+              "flat": false
+            },
+            "url": "https://github.com/yesser-studios/Pong/releases/download/v1.2.5/linux-universal.tar.gz",
+            "sha256": "bcdd67c1ebf43ca4654f620751c0ee4cb453e60f50687dd219da75ca92d62fd3",
+            "bytes": 36692987
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/yesser-studios/Pong/blob/v1.2.5/README.md",
+        "sha256": "d7034f2554c9747b9533245217dea51ea8a1044f72467a6bb2b23fd9493ee8e2",
+        "github_description_sha256": "18ec532ee6e230340a9c4eb160aee07daa539d6f281d0a80e8446b6da6a2c4d5"
+      }
+    },
+    {
+      "identity": "flathub:io.thenexusavenger.Nexus-LU-Launcher",
+      "name": "Nexus LU Launcher",
+      "repo": "https://github.com/TheNexusAvenger/Nexus-LU-Launcher",
+      "website": "https://github.com/TheNexusAvenger/Nexus-LU-Launcher",
+      "summary": null,
+      "summary_license": null,
+      "stars": 31,
+      "tag": "V.2.4.1",
+      "published_at": "2026-08-31",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "V.2.4.1",
+        "license": "MIT",
+        "source": "https://github.com/TheNexusAvenger/Nexus-LU-Launcher/blob/V.2.4.1/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "Nexus-LU-Launcher-Windows-x64.zip",
+            "bytes": 18558188,
+            "passes": true,
+            "release_date": "2026-08-31",
+            "sha256": "1b4b502b7cd5a5242bcbe3d764ff536edb77f7e0e24269b9da9470951d9fb95e",
+            "suffix": ".zip",
+            "tag": "V.2.4.1",
+            "url": "https://github.com/TheNexusAvenger/Nexus-LU-Launcher/releases/download/V.2.4.1/Nexus-LU-Launcher-Windows-x64.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "Nexus-LU-Launcher.exe"
+            ],
+            "url": "https://github.com/TheNexusAvenger/Nexus-LU-Launcher/releases/download/V.2.4.1/Nexus-LU-Launcher-Windows-x64.zip",
+            "sha256": "1b4b502b7cd5a5242bcbe3d764ff536edb77f7e0e24269b9da9470951d9fb95e",
+            "bytes": 18558188
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/TheNexusAvenger/Nexus-LU-Launcher/blob/V.2.4.1/README.md",
+        "sha256": "1247637f3e01ddaeb047ce9e33439ce9bf64c30319085789d77524de75eced9f",
+        "github_description_sha256": "096f5795232f7ae1a666193e380e67a996a937b7c18367bbb13faad0c29fe78c"
+      }
+    },
+    {
+      "identity": "flathub:me.acristoffers.Lachesis",
+      "name": "Lachesis",
+      "repo": "https://github.com/acristoffers/Lachesis",
+      "website": "https://github.com/acristoffers/Lachesis",
+      "summary": null,
+      "summary_license": null,
+      "stars": 5,
+      "tag": "v1.3.14",
+      "published_at": "2026-04-04",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v1.3.14",
+        "license": "MIT",
+        "source": "https://github.com/acristoffers/Lachesis/blob/v1.3.14/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "Lachesis-1.3.14.AppImage",
+            "bytes": 124501984,
+            "passes": true,
+            "release_date": "2026-04-04",
+            "sha256": "ee36e1d79eea473968fe46b01ce00cff6690d6a04a1ecbf304016ca256e6bfcb",
+            "suffix": ".appimage",
+            "tag": "v1.3.14",
+            "url": "https://github.com/acristoffers/Lachesis/releases/download/v1.3.14/Lachesis-1.3.14.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/acristoffers/Lachesis/releases/download/v1.3.14/Lachesis-1.3.14.AppImage",
+            "sha256": "ee36e1d79eea473968fe46b01ce00cff6690d6a04a1ecbf304016ca256e6bfcb",
+            "bytes": 124501984
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/acristoffers/Lachesis/blob/v1.3.14/README.md",
+        "sha256": "10d7f7298b641781c7d188cee269cf2b465b1253f201a524af474f9e913a7af1",
+        "github_description_sha256": "3a850b7dff38c99180b0b11b2abb2bb7ac0d87c546dc41594bd7ee9de7544d8e"
+      }
+    },
+    {
+      "identity": "flathub:net.mccompanion.MCCompanion",
+      "name": "MCCompanion",
+      "repo": "https://github.com/MCCORG/MCCompanion",
+      "website": "https://mccompanion.net",
+      "summary": null,
+      "summary_license": null,
+      "stars": 10,
+      "tag": "v5.2.1",
+      "published_at": "2026-12-08",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v5.2.1",
+        "license": "GPL-3.0",
+        "source": "https://github.com/MCCORG/MCCompanion/blob/v5.2.1/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "MCCompanion-windows-setup.exe",
+            "bytes": 34722190,
+            "passes": true,
+            "release_date": "2026-12-08",
+            "sha256": "f61e9f8b37f26cde98369b31c6ea147b019cdca576d1a3786cd647cb62172bfa",
+            "suffix": ".exe",
+            "tag": "v5.2.1",
+            "url": "https://github.com/MCCORG/MCCompanion/releases/download/v5.2.1/MCCompanion-windows-setup.exe",
+            "why": ""
+          },
+          "scan": {
+            "kind": "SetupExe",
+            "installer": "Inno",
+            "url": "https://github.com/MCCORG/MCCompanion/releases/download/v5.2.1/MCCompanion-windows-setup.exe",
+            "sha256": "f61e9f8b37f26cde98369b31c6ea147b019cdca576d1a3786cd647cb62172bfa",
+            "bytes": 34722190
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/MCCORG/MCCompanion/blob/v5.2.1/readme.md",
+        "sha256": "1edfebe4c3489c7b5f1e6b83a391f3b42416f84c0fb99ad9f519ea135a9f262f",
+        "github_description_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "identity": "flathub:org.audiveris.audiveris",
+      "name": "Audiveris",
+      "repo": "https://github.com/Audiveris/audiveris",
+      "website": "https://audiveris.github.io/audiveris",
+      "summary": null,
+      "summary_license": null,
+      "stars": 3060,
+      "tag": "5.11.0",
+      "published_at": "2026-07-11",
+      "repository_spdx": "AGPL-3.0",
+      "tagged_license": {
+        "tag": "5.11.0",
+        "license": "AGPL-3.0",
+        "source": "https://github.com/Audiveris/audiveris/blob/5.11.0/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "Audiveris-5.11.0-windows-x86_64.msi",
+            "bytes": 85062430,
+            "passes": true,
+            "release_date": "2026-07-11",
+            "sha256": "ac221b0d39a90e32b7f43dbf9f5d5a45ff8b5424076af21b65278955688dac71",
+            "suffix": ".msi",
+            "tag": "5.11.0",
+            "url": "https://github.com/Audiveris/audiveris/releases/download/5.11.0/Audiveris-5.11.0-windows-x86_64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/Audiveris/audiveris/releases/download/5.11.0/Audiveris-5.11.0-windows-x86_64.msi",
+            "sha256": "ac221b0d39a90e32b7f43dbf9f5d5a45ff8b5424076af21b65278955688dac71",
+            "bytes": 85062430
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/Audiveris/audiveris/blob/5.11.0/README.md",
+        "sha256": "72d1ca2301410c398958ae5bd3657b2606b40a0b6e29bce0c989f2459be3e55b",
+        "github_description_sha256": "c1b1a7e35548621a39828509d633e76b308a1288939fba37291d825f4d75189a"
+      }
+    },
+    {
+      "identity": "flathub:org.eu.wabarc.wayback",
+      "name": "wayback",
+      "repo": "https://github.com/wabarc/wayback",
+      "website": "https://github.com/wabarc/wayback",
+      "summary": null,
+      "summary_license": null,
+      "stars": 2265,
+      "tag": "v0.21.1",
+      "published_at": "2026-07-05",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v0.21.1",
+        "license": "GPL-3.0",
+        "source": "https://github.com/wabarc/wayback/blob/v0.21.1/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "wayback-windows-amd64-0.21.1.zip",
+            "bytes": 12307953,
+            "passes": true,
+            "release_date": "2026-07-05",
+            "sha256": "80c5b353d8fc180d725d76a44758ad6c3fa6dc381c2bd56b0e21ce785b9f15e2",
+            "suffix": ".zip",
+            "tag": "v0.21.1",
+            "url": "https://github.com/wabarc/wayback/releases/download/v0.21.1/wayback-windows-amd64-0.21.1.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "wayback-windows-amd64.exe"
+            ],
+            "url": "https://github.com/wabarc/wayback/releases/download/v0.21.1/wayback-windows-amd64-0.21.1.zip",
+            "sha256": "80c5b353d8fc180d725d76a44758ad6c3fa6dc381c2bd56b0e21ce785b9f15e2",
+            "bytes": 12307953
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/wabarc/wayback/blob/v0.21.1/README.md",
+        "sha256": "c8ca9716633b916e1ec6d6c30a3f47f339c560fd0b734a29e23a5d21d31de5d9",
+        "github_description_sha256": "4e63d5a419475b1d56c4952e232cbba39bb0084ca6684b484fb7b89092679c76"
+      }
+    },
+    {
+      "identity": "flathub:rocks.poopjournal.librelinkupdesktop",
+      "name": "LibreLinkUpDesktop",
+      "repo": "https://github.com/Crazy-Marvin/LibreLinkUpDesktop",
+      "website": "https://github.com/Crazy-Marvin/LibreLinkUpDesktop",
+      "summary": null,
+      "summary_license": null,
+      "stars": 67,
+      "tag": "v0.1.17",
+      "published_at": "2026-12-08",
+      "repository_spdx": "Apache-2.0",
+      "tagged_license": {
+        "tag": "v0.1.17",
+        "license": "Apache-2.0",
+        "source": "https://github.com/Crazy-Marvin/LibreLinkUpDesktop/blob/v0.1.17/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "LibreLinkUpDesktop-0.1.17-x86_64.AppImage",
+            "bytes": 138735281,
+            "passes": true,
+            "release_date": "2026-12-08",
+            "sha256": "ee3b00cd603bd3c9769565dca040cb765b6b37971bb0de7f931fec9d9e73f24b",
+            "suffix": ".appimage",
+            "tag": "v0.1.17",
+            "url": "https://github.com/Crazy-Marvin/LibreLinkUpDesktop/releases/download/v0.1.17/LibreLinkUpDesktop-0.1.17-x86_64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/Crazy-Marvin/LibreLinkUpDesktop/releases/download/v0.1.17/LibreLinkUpDesktop-0.1.17-x86_64.AppImage",
+            "sha256": "ee3b00cd603bd3c9769565dca040cb765b6b37971bb0de7f931fec9d9e73f24b",
+            "bytes": 138735281
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/Crazy-Marvin/LibreLinkUpDesktop/blob/v0.1.17/README.md",
+        "sha256": "e112a44abd035905c5129d7a403f83345f454bcd5b6313ab159f87e635418f57",
+        "github_description_sha256": "da84b8fb33c502cdd7a68c5bc9673c180ac38473a21059026e1b9b4fcf69ce8c"
+      }
+    },
+    {
+      "identity": "flathub:run.chameleon.chameleonultragui",
+      "name": "Chameleon Ultra GUI",
+      "repo": "https://github.com/GameTec-live/ChameleonUltraGUI",
+      "website": "https://github.com/GameTec-live/ChameleonUltraGUI",
+      "summary": null,
+      "summary_license": null,
+      "stars": 1289,
+      "tag": "1.4",
+      "published_at": "2026-11-06",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "1.4",
+        "license": "GPL-3.0",
+        "source": "https://github.com/GameTec-live/ChameleonUltraGUI/blob/1.4/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "windows.zip",
+            "bytes": 17864412,
+            "passes": true,
+            "release_date": "2026-11-06",
+            "sha256": "fadd4726aaae1bb197d004f5d493ff37228d049795ffe119f729bcba802016d4",
+            "suffix": ".zip",
+            "tag": "1.4",
+            "url": "https://github.com/GameTec-live/ChameleonUltraGUI/releases/download/1.4/windows.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "chameleonultragui.exe"
+            ],
+            "url": "https://github.com/GameTec-live/ChameleonUltraGUI/releases/download/1.4/windows.zip",
+            "sha256": "fadd4726aaae1bb197d004f5d493ff37228d049795ffe119f729bcba802016d4",
+            "bytes": 17864412
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/GameTec-live/ChameleonUltraGUI/blob/1.4/README.md",
+        "sha256": "9e828df89e745797f87dadda852f480bf88f3b7149799da80cf060aada3a5b8b",
+        "github_description_sha256": "7898d1aaf564ec9a13073efa6b08a8a0dfbdf17adfb384b178114378b0ffecd2"
+      }
+    },
+    {
+      "identity": "flathub:space.fips.Fips",
+      "name": "FIPS",
+      "repo": "https://github.com/matwey/fips3",
+      "website": "https://fips.space",
+      "summary": null,
+      "summary_license": null,
+      "stars": 32,
+      "tag": "3.5.0",
+      "published_at": "2026-06-05",
+      "repository_spdx": "LGPL-3.0",
+      "tagged_license": {
+        "tag": "3.5.0",
+        "license": "LGPL-3.0",
+        "source": "https://github.com/matwey/fips3/blob/3.5.0/LICENSE.txt"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "Fips-3.5.0-win64.msi",
+            "bytes": 51205174,
+            "passes": true,
+            "release_date": "2026-06-05",
+            "sha256": "7857557329aa6d25cbd2cc58d498c0549474d043c52d63e80528d435cf252920",
+            "suffix": ".msi",
+            "tag": "3.5.0",
+            "url": "https://github.com/matwey/fips3/releases/download/3.5.0/Fips-3.5.0-win64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/matwey/fips3/releases/download/3.5.0/Fips-3.5.0-win64.msi",
+            "sha256": "7857557329aa6d25cbd2cc58d498c0549474d043c52d63e80528d435cf252920",
+            "bytes": 51205174
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/matwey/fips3/blob/3.5.0/README.md",
+        "sha256": "2e678e5748706012e107b9190baac43d4bc2c6d213b550d65b1b23c529f9983a",
+        "github_description_sha256": "f8ff9d25b00494f417b6b2b8c036b01bbf451c8e6698b2d5c7cc0487e53969da"
+      }
+    },
+    {
+      "identity": "flathub:xyz.nokarin.aqloss",
+      "name": "Aqloss",
+      "repo": "https://github.com/nokarin-dev/aqloss",
+      "website": "https://www.nokarin.xyz/projects/aqloss",
+      "summary": null,
+      "summary_license": null,
+      "stars": 43,
+      "tag": "v1.1.0",
+      "published_at": "2026-10-24",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v1.1.0",
+        "license": "GPL-3.0",
+        "source": "https://github.com/nokarin-dev/aqloss/blob/v1.1.0/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "Aqloss-x86_64.AppImage",
+            "bytes": 16820728,
+            "passes": true,
+            "release_date": "2026-10-24",
+            "sha256": "b2b1e587aa91b571fd1649f0039c139a9ada1e9c12de2a7160e47d1033fe384a",
+            "suffix": ".appimage",
+            "tag": "v1.1.0",
+            "url": "https://github.com/nokarin-dev/Aqloss/releases/download/v1.1.0/Aqloss-x86_64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/nokarin-dev/Aqloss/releases/download/v1.1.0/Aqloss-x86_64.AppImage",
+            "sha256": "b2b1e587aa91b571fd1649f0039c139a9ada1e9c12de2a7160e47d1033fe384a",
+            "bytes": 16820728
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/nokarin-dev/aqloss/blob/v1.1.0/README.md",
+        "sha256": "258047b78702e559b196a9cfd60366ff0bffc2eba0f74a12a08ddd059e84b818",
+        "github_description_sha256": "611cecb5154208c9be6a46230fd0d0754ad86bc9791a680d535a5de753373e42"
+      }
+    },
+    {
+      "identity": "gittrend:skuza-oss/vodka",
+      "name": "vodka",
+      "repo": "https://github.com/skuza-oss/vodka",
+      "website": "",
+      "summary": null,
+      "summary_license": null,
+      "stars": 6264,
+      "tag": "v0.7.0",
+      "published_at": "2026-12-12",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v0.7.0",
+        "license": "GPL-3.0",
+        "source": "https://github.com/skuza-oss/vodka/blob/v0.7.0/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "VODKA-Setup.exe",
+            "bytes": 13542992,
+            "passes": true,
+            "release_date": "2026-12-12",
+            "sha256": "ce0abf26e39e8f995debce429fe40a3aebd2c2413cf762b18199d9a428b743d4",
+            "suffix": ".exe",
+            "tag": "v0.7.0",
+            "url": "https://github.com/skuza-oss/vodka/releases/download/v0.7.0/VODKA-Setup.exe",
+            "why": ""
+          },
+          "scan": {
+            "kind": "SetupExe",
+            "installer": "Nsis",
+            "url": "https://github.com/skuza-oss/vodka/releases/download/v0.7.0/VODKA-Setup.exe",
+            "sha256": "ce0abf26e39e8f995debce429fe40a3aebd2c2413cf762b18199d9a428b743d4",
+            "bytes": 13542992
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/skuza-oss/vodka/blob/v0.7.0/README.md",
+        "sha256": "7a72b9d0f4bdda599dc768458313c65dc4da37cb5302f7f402df6498822b326b",
+        "github_description_sha256": "33029b40f701644f537025e12446c936766915d595dde4e814ddda42fc5c343b"
+      }
+    },
+    {
+      "identity": "homebrew:aleph-one",
+      "name": "Aleph One",
+      "repo": "https://github.com/Aleph-One-Marathon/alephone",
+      "website": "https://alephone.lhowon.org",
+      "summary": "Open-source continuation of Bungie's Marathon 2 game engine",
+      "summary_license": "BSD-2-Clause",
+      "stars": 833,
+      "tag": "release-20260930",
+      "published_at": "2026-10-01",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "release-20260930",
+        "license": "GPL-3.0",
+        "source": "https://github.com/Aleph-One-Marathon/alephone/blob/release-20260930/COPYING"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "AlephOne-20260930-Win.zip",
+            "bytes": 7039964,
+            "passes": true,
+            "release_date": "2026-10-01",
+            "sha256": "42ff30b229a34188a73010685ad81ddbf5dc15b9f855a3920ab993f33db4fb25",
+            "suffix": ".zip",
+            "tag": "release-20260930",
+            "url": "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-20260930/AlephOne-20260930-Win.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "Aleph One.exe"
+            ],
+            "url": "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-20260930/AlephOne-20260930-Win.zip",
+            "sha256": "42ff30b229a34188a73010685ad81ddbf5dc15b9f855a3920ab993f33db4fb25",
+            "bytes": 7039964
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/Aleph-One-Marathon/alephone/blob/release-20260930/README.md",
+        "sha256": "505dcb092e166c0c43dcde78f5c929752d21e651685ec80a268bf6b6a55700ec",
+        "github_description_sha256": "53c6f9a36ede9fa09f25e9c70a8bba2d725b12c717c3b1a0f600d04037450263"
+      }
+    },
+    {
+      "identity": "homebrew:azure-cli",
+      "name": "Azure CLI",
+      "repo": "https://github.com/Azure/azure-cli",
+      "website": "https://docs.microsoft.com/cli/azure/overview",
+      "summary": "Microsoft Azure CLI 2.0",
+      "summary_license": "BSD-2-Clause",
+      "stars": 4676,
+      "tag": "azure-cli-2.94.1",
+      "published_at": "2026-12-07",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "azure-cli-2.94.1",
+        "license": "MIT",
+        "source": "https://github.com/Azure/azure-cli/blob/azure-cli-2.94.1/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "azure-cli-2.94.1-x64.msi",
+            "bytes": 71163904,
+            "passes": true,
+            "release_date": "2026-12-07",
+            "sha256": "ec52ea7f2b1ffdb0a5b176ef5ac4ec0a3274e84e0285b2df0fedfcbbd56d53a6",
+            "suffix": ".msi",
+            "tag": "azure-cli-2.94.1",
+            "url": "https://github.com/Azure/azure-cli/releases/download/azure-cli-2.94.1/azure-cli-2.94.1-x64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/Azure/azure-cli/releases/download/azure-cli-2.94.1/azure-cli-2.94.1-x64.msi",
+            "sha256": "ec52ea7f2b1ffdb0a5b176ef5ac4ec0a3274e84e0285b2df0fedfcbbd56d53a6",
+            "bytes": 71163904
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/Azure/azure-cli/blob/azure-cli-2.94.1/README.md",
+        "sha256": "7d862eaa7d6aa71d339a7193fe47f38f16615deb852bd6aa51aa57d347414381",
+        "github_description_sha256": "61dfaacc22995e3f374743d392176058b193aecb1d990e4925d36430e8840621"
+      }
+    },
+    {
+      "identity": "homebrew:bambu-studio",
+      "name": "Bambu Studio",
+      "repo": "https://github.com/bambulab/BambuStudio",
+      "website": "https://bambulab.com/en/download/studio",
+      "summary": "3D model slicing software for 3D printers, maintained by Bambu Lab",
+      "summary_license": "BSD-2-Clause",
+      "stars": 5457,
+      "tag": "v02.09.02.65",
+      "published_at": "2026-12-08",
+      "repository_spdx": "AGPL-3.0",
+      "tagged_license": {
+        "tag": "v02.09.02.65",
+        "license": "AGPL-3.0",
+        "source": "https://github.com/bambulab/BambuStudio/blob/v02.09.02.65/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "BambuStudio_ubuntu22.04-v02.09.02.65-20261208150728.AppImage",
+            "bytes": 187222520,
+            "passes": true,
+            "release_date": "2026-12-08",
+            "sha256": "324c25c83256177ef917cc7aeaccab564e9b669aa74d232973affdc7ee8ef099",
+            "suffix": ".appimage",
+            "tag": "v02.09.02.65",
+            "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/BambuStudio_ubuntu22.04-v02.09.02.65-20261208150728.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/BambuStudio_ubuntu22.04-v02.09.02.65-20261208150728.AppImage",
+            "sha256": "324c25c83256177ef917cc7aeaccab564e9b669aa74d232973affdc7ee8ef099",
+            "bytes": 187222520
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/bambulab/BambuStudio/blob/v02.09.02.65/README.md",
+        "sha256": "fb80b4eecdd5778ecfed7aa2c4e37ac79bdf7523364bea57973500084d628456",
+        "github_description_sha256": "3e8503a589ed295e5c6320bb19d5c898689dcdcf1a2e0db058e53bd777edd9aa"
+      }
+    },
+    {
+      "identity": "homebrew:chromium-gost",
+      "name": "Chromium-Gost",
+      "repo": "https://github.com/deemru/Chromium-Gost",
+      "website": "https://github.com/deemru/Chromium-Gost",
+      "summary": "Browser based on Chromium with support for GOST cryptographic algorithms",
+      "summary_license": "BSD-2-Clause",
+      "stars": 664,
+      "tag": "156.0.8078.149",
+      "published_at": "2026-12-10",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "156.0.8078.149",
+        "license": "MIT",
+        "source": "https://github.com/deemru/Chromium-Gost/blob/156.0.8078.149/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "chromium-gost-156.0.8078.149-windows-amd64.msi",
+            "bytes": 131166208,
+            "passes": true,
+            "release_date": "2026-12-10",
+            "sha256": "f652ab15128a68def52a95df39eea530aad72d84b9403d38e04b1ba5eed92f21",
+            "suffix": ".msi",
+            "tag": "156.0.8078.149",
+            "url": "https://github.com/deemru/Chromium-Gost/releases/download/156.0.8078.149/chromium-gost-156.0.8078.149-windows-amd64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/deemru/Chromium-Gost/releases/download/156.0.8078.149/chromium-gost-156.0.8078.149-windows-amd64.msi",
+            "sha256": "f652ab15128a68def52a95df39eea530aad72d84b9403d38e04b1ba5eed92f21",
+            "bytes": 131166208
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/deemru/Chromium-Gost/blob/156.0.8078.149/README.md",
+        "sha256": "18898e487d6988626b4343f0138c37ac83e9d9792b14cbd4617ab7fdc79407a6",
+        "github_description_sha256": "232b359fae9a6061be1469b06a56c287f0bc28564c3458cf5c6c60442921b61d"
+      }
+    },
+    {
+      "identity": "homebrew:contour",
+      "name": "Contour",
+      "repo": "https://github.com/contour-terminal/contour",
+      "website": "https://github.com/contour-terminal/contour",
+      "summary": "Terminal emulator",
+      "summary_license": "BSD-2-Clause",
+      "stars": 3117,
+      "tag": "v0.8.0.9335",
+      "published_at": "2026-10-23",
+      "repository_spdx": "Apache-2.0",
+      "tagged_license": {
+        "tag": "v0.8.0.9335",
+        "license": "Apache-2.0",
+        "source": "https://github.com/contour-terminal/contour/blob/v0.8.0.9335/LICENSE.txt"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "contour-0.8.0.9335-win64.msi",
+            "bytes": 114072404,
+            "passes": true,
+            "release_date": "2026-10-23",
+            "sha256": "7f426f0ccbf0ea12204945c4c5dd01428107c7541d48e3498d297b033326c7d8",
+            "suffix": ".msi",
+            "tag": "v0.8.0.9335",
+            "url": "https://github.com/contour-terminal/contour/releases/download/v0.8.0.9335/contour-0.8.0.9335-win64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/contour-terminal/contour/releases/download/v0.8.0.9335/contour-0.8.0.9335-win64.msi",
+            "sha256": "7f426f0ccbf0ea12204945c4c5dd01428107c7541d48e3498d297b033326c7d8",
+            "bytes": 114072404
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/contour-terminal/contour/blob/v0.8.0.9335/README.md",
+        "sha256": "7ed1e9f121dd1b0de5d14588affb3cbc8e25427cd72d7f1b1688be25640b1774",
+        "github_description_sha256": "7f58ad31005e1660c4f22343faa6c1b1140a9a95f162fa3835d3bb1911fa23b1"
+      }
+    },
+    {
+      "identity": "homebrew:copilot-language-server",
+      "name": "GitHub Copilot Language Server",
+      "repo": "https://github.com/github/copilot-language-server-release",
+      "website": "https://github.com/github/copilot-language-server-release",
+      "summary": "Language Server Protocol server for GitHub Copilot",
+      "summary_license": "BSD-2-Clause",
+      "stars": 297,
+      "tag": "1.580.1",
+      "published_at": "2026-12-11",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "1.580.1",
+        "license": "MIT",
+        "source": "https://github.com/github/copilot-language-server-release/blob/1.580.1/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "copilot-language-server-win32-x64-1.580.1.zip",
+            "bytes": 131006039,
+            "passes": true,
+            "release_date": "2026-12-11",
+            "sha256": "a815560baf5c56c282218018c0134a68937640613a2bf52730ea6d6d1f763a8a",
+            "suffix": ".zip",
+            "tag": "1.580.1",
+            "url": "https://github.com/github/copilot-language-server-release/releases/download/1.580.1/copilot-language-server-win32-x64-1.580.1.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "copilot-language-server.exe"
+            ],
+            "url": "https://github.com/github/copilot-language-server-release/releases/download/1.580.1/copilot-language-server-win32-x64-1.580.1.zip",
+            "sha256": "a815560baf5c56c282218018c0134a68937640613a2bf52730ea6d6d1f763a8a",
+            "bytes": 131006039
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/github/copilot-language-server-release/blob/1.580.1/README.md",
+        "sha256": "b91f6182cb4b2f102b93e5e35f596e8c42459dbd5f712348fed1ce29a6bf3c0b",
+        "github_description_sha256": "7b36b316132aaf259a5d64cf3ea634cb2a23e8fe09a447be6a09fe2c20fdb3c7"
+      }
+    },
+    {
+      "identity": "homebrew:dda",
+      "name": "dda",
+      "repo": "https://github.com/DataDog/datadog-agent-dev",
+      "website": "https://github.com/DataDog/datadog-agent",
+      "summary": "Tool for developing on the Datadog Agent platform",
+      "summary_license": "BSD-2-Clause",
+      "stars": 8,
+      "tag": "v0.41.0",
+      "published_at": "2026-12-08",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v0.41.0",
+        "license": "MIT",
+        "source": "https://github.com/DataDog/datadog-agent-dev/blob/v0.41.0/LICENSE.txt"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "dda-x64.msi",
+            "bytes": 2027520,
+            "passes": true,
+            "release_date": "2026-12-08",
+            "sha256": "b7a2e16abf47b81aea392ed73e3b4cb93437b9e33fa053362cba1dac85928e0b",
+            "suffix": ".msi",
+            "tag": "v0.41.0",
+            "url": "https://github.com/DataDog/datadog-agent-dev/releases/download/v0.41.0/dda-x64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/DataDog/datadog-agent-dev/releases/download/v0.41.0/dda-x64.msi",
+            "sha256": "b7a2e16abf47b81aea392ed73e3b4cb93437b9e33fa053362cba1dac85928e0b",
+            "bytes": 2027520
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/DataDog/datadog-agent-dev/blob/v0.41.0/README.md",
+        "sha256": "2eae593e34b32d3d9fb6c47b5cef6ead0583d263a6ad156e2bbebe9b874107e1",
+        "github_description_sha256": "81868272909b0ce64b89a3839b2c42a585078d4c3dd9cbb29053dbde776bec83"
+      }
+    },
+    {
+      "identity": "homebrew:drata-agent",
+      "name": "Drata Agent",
+      "repo": "https://github.com/drata/agent-releases",
+      "website": "https://drata.com",
+      "summary": "Security audit software",
+      "summary_license": "BSD-2-Clause",
+      "stars": 1,
+      "tag": "3.9.0",
+      "published_at": "2025-10-28",
+      "repository_spdx": "Apache-2.0",
+      "tagged_license": {
+        "tag": "3.9.0",
+        "license": "Apache-2.0",
+        "source": "https://github.com/drata/agent-releases/blob/3.9.0/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "Drata-Agent-linux.AppImage",
+            "bytes": 154872909,
+            "passes": true,
+            "release_date": "2025-10-28",
+            "sha256": "4988d5bfd96bdd43da8b471b196cc4cd45b49185fa52b2ce26a410147dcee484",
+            "suffix": ".appimage",
+            "tag": "3.9.0",
+            "url": "https://github.com/drata/agent-releases/releases/download/3.9.0/Drata-Agent-linux.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/drata/agent-releases/releases/download/3.9.0/Drata-Agent-linux.AppImage",
+            "sha256": "4988d5bfd96bdd43da8b471b196cc4cd45b49185fa52b2ce26a410147dcee484",
+            "bytes": 154872909
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/drata/agent-releases/blob/3.9.0/README.md",
+        "sha256": "00b0ae0684f3974fded70341857a5a428b3e899e840472a9678d8d05bad36637",
+        "github_description_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "identity": "homebrew:exelearning",
+      "name": "eXeLearning",
+      "repo": "https://github.com/exelearning/exelearning",
+      "website": "https://exelearning.net",
+      "summary": "Authoring tool to create educational resources",
+      "summary_license": "BSD-2-Clause",
+      "stars": 163,
+      "tag": "v4.0.6",
+      "published_at": "2026-10-29",
+      "repository_spdx": "AGPL-3.0",
+      "tagged_license": {
+        "tag": "v4.0.6",
+        "license": "AGPL-3.0",
+        "source": "https://github.com/exelearning/exelearning/blob/v4.0.6/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "eXeLearning-4.0.6.msi",
+            "bytes": 152010752,
+            "passes": true,
+            "release_date": "2026-10-29",
+            "sha256": "dec0520c6e9a50932d33c1414a23d0f2fa4caf8bded7eadce18cf37f8e769206",
+            "suffix": ".msi",
+            "tag": "v4.0.6",
+            "url": "https://github.com/exelearning/exelearning/releases/download/v4.0.6/eXeLearning-4.0.6.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/exelearning/exelearning/releases/download/v4.0.6/eXeLearning-4.0.6.msi",
+            "sha256": "dec0520c6e9a50932d33c1414a23d0f2fa4caf8bded7eadce18cf37f8e769206",
+            "bytes": 152010752
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/exelearning/exelearning/blob/v4.0.6/README.md",
+        "sha256": "c90f1a1be0942ddda864eb88491ef61f1e42c3a49b169c4bef41e6897bd23194",
+        "github_description_sha256": "d7bae805bbd1fbbd460c7447cc95efea1ec72d40077928a781c6f792cb088075"
+      }
+    },
+    {
+      "identity": "homebrew:finch",
+      "name": "Finch",
+      "repo": "https://github.com/runfinch/finch",
+      "website": "https://github.com/runfinch/finch",
+      "summary": "Open source container development tool",
+      "summary_license": "BSD-2-Clause",
+      "stars": 4084,
+      "tag": "v1.19.0",
+      "published_at": "2026-09-16",
+      "repository_spdx": "Apache-2.0",
+      "tagged_license": {
+        "tag": "v1.19.0",
+        "license": "Apache-2.0",
+        "source": "https://github.com/runfinch/finch/blob/v1.19.0/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "Finch-v1.19.0.msi",
+            "bytes": 245235712,
+            "passes": true,
+            "release_date": "2026-09-16",
+            "sha256": "8a7987fbad5015a56c7d20a837af869f76bc2aa2f57d7f6fc621a043948b473e",
+            "suffix": ".msi",
+            "tag": "v1.19.0",
+            "url": "https://github.com/runfinch/finch/releases/download/v1.19.0/Finch-v1.19.0.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/runfinch/finch/releases/download/v1.19.0/Finch-v1.19.0.msi",
+            "sha256": "8a7987fbad5015a56c7d20a837af869f76bc2aa2f57d7f6fc621a043948b473e",
+            "bytes": 245235712
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/runfinch/finch/blob/v1.19.0/README.md",
+        "sha256": "6f8ab6d3cd9ee2631fdc836a1822cf8ea3741fb32dd9ca6151418745da4be625",
+        "github_description_sha256": "351b15280fd71c55f0728434bee3b4a9d8f2b7fbb06ff141467c40edaf24b86b"
+      }
+    },
+    {
+      "identity": "homebrew:fly",
+      "name": "fly",
+      "repo": "https://github.com/concourse/concourse",
+      "website": "https://github.com/concourse/concourse",
+      "summary": "Official CLI tool for Concourse CI",
+      "summary_license": "BSD-2-Clause",
+      "stars": 7947,
+      "tag": "v8.3.4",
+      "published_at": "2026-11-24",
+      "repository_spdx": "Apache-2.0",
+      "tagged_license": {
+        "tag": "v8.3.4",
+        "license": "Apache-2.0",
+        "source": "https://github.com/concourse/concourse/blob/v8.3.4/LICENSE.md"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "fly-8.3.4-windows-amd64.zip",
+            "bytes": 43057535,
+            "passes": true,
+            "release_date": "2026-11-24",
+            "sha256": "c8b4b48f8db0a6d2362b217b3a3d86b7000336ae69a6cf3425b2f9f0fc56b30b",
+            "suffix": ".zip",
+            "tag": "v8.3.4",
+            "url": "https://github.com/concourse/concourse/releases/download/v8.3.4/fly-8.3.4-windows-amd64.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "fly.exe"
+            ],
+            "url": "https://github.com/concourse/concourse/releases/download/v8.3.4/fly-8.3.4-windows-amd64.zip",
+            "sha256": "c8b4b48f8db0a6d2362b217b3a3d86b7000336ae69a6cf3425b2f9f0fc56b30b",
+            "bytes": 43057535
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/concourse/concourse/blob/v8.3.4/README.md",
+        "sha256": "9c201e7903676021007253f17ba441139d8513f116931c433744b5aabb6a14c7",
+        "github_description_sha256": "47fb81974127b1a29b6167867c1ae69303a91bbe7107c6ab327d498574e77cc4"
+      }
+    },
+    {
+      "identity": "homebrew:fontra-pak",
+      "name": "Fontra Pak",
+      "repo": "https://github.com/fontra/fontra-pak",
+      "website": "https://fontra.xyz",
+      "summary": "Browser-based font editor",
+      "summary_license": "BSD-2-Clause",
+      "stars": 93,
+      "tag": "2026.10.2",
+      "published_at": "2026-10-30",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "2026.10.2",
+        "license": "GPL-3.0",
+        "source": "https://github.com/fontra/fontra-pak/blob/2026.10.2/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "FontraPak-Windows-Installer.msi",
+            "bytes": 66027520,
+            "passes": true,
+            "release_date": "2026-10-30",
+            "sha256": "8a255468cf55b452c02722889ec9f1fd1995b022c8d4634812bacb054cc0adf9",
+            "suffix": ".msi",
+            "tag": "2026.10.2",
+            "url": "https://github.com/fontra/fontra-pak/releases/download/2026.10.2/FontraPak-Windows-Installer.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/fontra/fontra-pak/releases/download/2026.10.2/FontraPak-Windows-Installer.msi",
+            "sha256": "8a255468cf55b452c02722889ec9f1fd1995b022c8d4634812bacb054cc0adf9",
+            "bytes": 66027520
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/fontra/fontra-pak/blob/2026.10.2/README.md",
+        "sha256": "19cf3236eecedf3d67bf5caf03dded7909da05b50567bd8e0e572026f37ec240",
+        "github_description_sha256": "44e0ec1bb019a5021bd5a2990fbd706905a11cbbd6892a473fbaa11796bd8ee2"
+      }
+    },
+    {
+      "identity": "homebrew:furtherance",
+      "name": "Furtherance",
+      "repo": "https://github.com/unobserved-io/Furtherance",
+      "website": "https://furtherance.app",
+      "summary": "Time tracker",
+      "summary_license": "BSD-2-Clause",
+      "stars": 396,
+      "tag": "26.7.0",
+      "published_at": "2026-02-15",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "26.7.0",
+        "license": "GPL-3.0",
+        "source": "https://github.com/unobserved-io/Furtherance/blob/26.7.0/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "furtherance-installer-x64.msi",
+            "bytes": 8171520,
+            "passes": true,
+            "release_date": "2026-02-15",
+            "sha256": "586e3245fa873324ecbe1f8464991b2ba1f3b1d40838af3490a52d0cd454a695",
+            "suffix": ".msi",
+            "tag": "26.7.0",
+            "url": "https://github.com/unobserved-io/Furtherance/releases/download/26.7.0/furtherance-installer-x64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/unobserved-io/Furtherance/releases/download/26.7.0/furtherance-installer-x64.msi",
+            "sha256": "586e3245fa873324ecbe1f8464991b2ba1f3b1d40838af3490a52d0cd454a695",
+            "bytes": 8171520
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/unobserved-io/Furtherance/blob/26.7.0/README.md",
+        "sha256": "b3b959d5f5bf2d80b0dca976c44ece36acc1ded0575a7d00159c4b3011c8c1de",
+        "github_description_sha256": "c9e23de304328910fbd274069c22ec2f825bd532316cb0d221ca6273532dabae"
+      }
+    },
+    {
+      "identity": "homebrew:gauntlet",
+      "name": "Gauntlet",
+      "repo": "https://github.com/project-gauntlet/gauntlet",
+      "website": "https://github.com/project-gauntlet/gauntlet",
+      "summary": "Open-source cross-platform application launcher",
+      "summary_license": "BSD-2-Clause",
+      "stars": 824,
+      "tag": "v21",
+      "published_at": "2025-08-16",
+      "repository_spdx": "MPL-2.0",
+      "tagged_license": {
+        "tag": "v21",
+        "license": "MPL-2.0",
+        "source": "https://github.com/project-gauntlet/gauntlet/blob/v21/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "gauntlet-x86_64-windows.msi",
+            "bytes": 34476032,
+            "passes": true,
+            "release_date": "2025-08-16",
+            "sha256": "5bc3ebd850d61dfbbe0c4ccf8cff9b03cf23d2f9a00bdcf0f65b454400b8cced",
+            "suffix": ".msi",
+            "tag": "v21",
+            "url": "https://github.com/project-gauntlet/gauntlet/releases/download/v21/gauntlet-x86_64-windows.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/project-gauntlet/gauntlet/releases/download/v21/gauntlet-x86_64-windows.msi",
+            "sha256": "5bc3ebd850d61dfbbe0c4ccf8cff9b03cf23d2f9a00bdcf0f65b454400b8cced",
+            "bytes": 34476032
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/project-gauntlet/gauntlet/blob/v21/README.md",
+        "sha256": "53a5902fd5af17c602f3d50bd40dd966dee3904f2f9c1cea465cf6afa2544fd4",
+        "github_description_sha256": "2f5a83801f77845bb11ca883a8030c903eaa3bc25ea21a2d881d668e3d9fb851"
+      }
+    },
+    {
+      "identity": "homebrew:go-shiori",
+      "name": "Shiori",
+      "repo": "https://github.com/go-shiori/shiori",
+      "website": "https://github.com/go-shiori/shiori",
+      "summary": "Shiori is a simple bookmarks manager written in the Go language",
+      "summary_license": "BSD-2-Clause",
+      "stars": 11891,
+      "tag": "v1.8.0",
+      "published_at": "2025-09-26",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v1.8.0",
+        "license": "MIT",
+        "source": "https://github.com/go-shiori/shiori/blob/v1.8.0/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "shiori_Windows_x86_64_1.8.0.zip",
+            "bytes": 13398573,
+            "passes": true,
+            "release_date": "2025-09-26",
+            "sha256": "f980aad5fde0571476babbca6563eed7d057b4f34b4b86d1adc3b756fa3572ef",
+            "suffix": ".zip",
+            "tag": "v1.8.0",
+            "url": "https://github.com/go-shiori/shiori/releases/download/v1.8.0/shiori_Windows_x86_64_1.8.0.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "shiori.exe"
+            ],
+            "url": "https://github.com/go-shiori/shiori/releases/download/v1.8.0/shiori_Windows_x86_64_1.8.0.zip",
+            "sha256": "f980aad5fde0571476babbca6563eed7d057b4f34b4b86d1adc3b756fa3572ef",
+            "bytes": 13398573
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/go-shiori/shiori/blob/v1.8.0/README.md",
+        "sha256": "f7e1e6524b1e4aba3cbe440fd16dc327ce0e48cf80268e6c671b304f53c835bc",
+        "github_description_sha256": "ed40199aa803d22f75af168b3481cc5381798e49cd53e9e3d6f886499a898511"
+      }
+    },
+    {
+      "identity": "homebrew:headroom",
+      "name": "Headroom",
+      "repo": "https://github.com/gglucass/headroom-desktop",
+      "website": "https://extraheadroom.com",
+      "summary": "Reduce token usage for Claude Code and Codex",
+      "summary_license": "BSD-2-Clause",
+      "stars": 660,
+      "tag": "v0.9.71",
+      "published_at": "2026-12-08",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v0.9.71",
+        "license": "MIT",
+        "source": "https://github.com/gglucass/headroom-desktop/blob/v0.9.71/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "Headroom_0.9.71_amd64.AppImage",
+            "bytes": 88078840,
+            "passes": true,
+            "release_date": "2026-12-08",
+            "sha256": "dac12b08994e1427c79d0a44ebecf7337c1aeaa46b4253b21442412ffd303674",
+            "suffix": ".appimage",
+            "tag": "v0.9.71",
+            "url": "https://github.com/gglucass/headroom-desktop/releases/download/v0.9.71/Headroom_0.9.71_amd64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/gglucass/headroom-desktop/releases/download/v0.9.71/Headroom_0.9.71_amd64.AppImage",
+            "sha256": "dac12b08994e1427c79d0a44ebecf7337c1aeaa46b4253b21442412ffd303674",
+            "bytes": 88078840
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/gglucass/headroom-desktop/blob/v0.9.71/README.md",
+        "sha256": "812a6c4381aa2689c6f3b72e945676ad724718e8b5d320ac0d7d8ef3283b66d5",
+        "github_description_sha256": "82a6862f0001bde78d3dd269fba5698f514e350e20da1bbded91c080b318e29a"
+      }
+    },
+    {
+      "identity": "homebrew:http-toolkit",
+      "name": "HTTP Toolkit",
+      "repo": "https://github.com/httptoolkit/httptoolkit-desktop",
+      "website": "https://httptoolkit.tech",
+      "summary": "HTTP(S) debugging proxy, analyzer, and client",
+      "summary_license": "BSD-2-Clause",
+      "stars": 746,
+      "tag": "v1.27.4",
+      "published_at": "2026-10-28",
+      "repository_spdx": "AGPL-3.0",
+      "tagged_license": {
+        "tag": "v1.27.4",
+        "license": "AGPL-3.0",
+        "source": "https://github.com/httptoolkit/httptoolkit-desktop/blob/v1.27.4/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "HttpToolkit-1.27.4-x64.AppImage",
+            "bytes": 196067166,
+            "passes": true,
+            "release_date": "2026-10-28",
+            "sha256": "f3cccb975ca617341d50c2988fcedfa2522d009792376ca9e71d22727d852dc8",
+            "suffix": ".appimage",
+            "tag": "v1.27.4",
+            "url": "https://github.com/httptoolkit/httptoolkit-desktop/releases/download/v1.27.4/HttpToolkit-1.27.4-x64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/httptoolkit/httptoolkit-desktop/releases/download/v1.27.4/HttpToolkit-1.27.4-x64.AppImage",
+            "sha256": "f3cccb975ca617341d50c2988fcedfa2522d009792376ca9e71d22727d852dc8",
+            "bytes": 196067166
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/httptoolkit/httptoolkit-desktop/blob/v1.27.4/README.md",
+        "sha256": "49496da9ab20b41a9cb3d5ccb813f139181c6d7898291095192b6a499c348afd",
+        "github_description_sha256": "56420b3c43d81e1368d2b0b3fe9952de1f098fb1528ea2049b4b6f74fa5b220f"
+      }
+    },
+    {
+      "identity": "homebrew:inav-configurator",
+      "name": "INAV Configurator",
+      "repo": "https://github.com/iNavFlight/inav-configurator",
+      "website": "https://github.com/iNavFlight/inav-configurator",
+      "summary": "Configuration tool for the INAV flight control system",
+      "summary_license": "BSD-2-Clause",
+      "stars": 796,
+      "tag": "9.1.1",
+      "published_at": "2026-07-13",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "9.1.1",
+        "license": "GPL-3.0",
+        "source": "https://github.com/iNavFlight/inav-configurator/blob/9.1.1/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "INAV-Configurator_Win64_9.1.1.msi",
+            "bytes": 165006738,
+            "passes": true,
+            "release_date": "2026-07-13",
+            "sha256": "73881e6f3e11dec0129861a556af58c8f20651b02c8dee0ae137b8d8aef46f5a",
+            "suffix": ".msi",
+            "tag": "9.1.1",
+            "url": "https://github.com/iNavFlight/inav-configurator/releases/download/9.1.1/INAV-Configurator_Win64_9.1.1.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/iNavFlight/inav-configurator/releases/download/9.1.1/INAV-Configurator_Win64_9.1.1.msi",
+            "sha256": "73881e6f3e11dec0129861a556af58c8f20651b02c8dee0ae137b8d8aef46f5a",
+            "bytes": 165006738
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/iNavFlight/inav-configurator/blob/9.1.1/README.md",
+        "sha256": "9d4e907e4b56c6740d9c35faa0a203b94fb901082dfb2de9f28fa25dc52db1a2",
+        "github_description_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "identity": "homebrew:ltx-desktop",
+      "name": "LTX Desktop",
+      "repo": "https://github.com/Lightricks/LTX-Desktop",
+      "website": "https://ltx.io/ltx-desktop",
+      "summary": "Desktop app for generating videos with LTX models",
+      "summary_license": "BSD-2-Clause",
+      "stars": 2474,
+      "tag": "v1.3.3",
+      "published_at": "2026-11-23",
+      "repository_spdx": "Apache-2.0",
+      "tagged_license": {
+        "tag": "v1.3.3",
+        "license": "Apache-2.0",
+        "source": "https://github.com/Lightricks/LTX-Desktop/blob/v1.3.3/LICENSE.txt"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "LTX-Desktop-x86_64.AppImage",
+            "bytes": 476343262,
+            "passes": true,
+            "release_date": "2026-11-23",
+            "sha256": "57813b6e4d7332a4583fd95db2347a7abba59751a78df3811cc5408d2841243f",
+            "suffix": ".appimage",
+            "tag": "v1.3.3",
+            "url": "https://github.com/Lightricks/LTX-Desktop/releases/download/v1.3.3/LTX-Desktop-x86_64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/Lightricks/LTX-Desktop/releases/download/v1.3.3/LTX-Desktop-x86_64.AppImage",
+            "sha256": "57813b6e4d7332a4583fd95db2347a7abba59751a78df3811cc5408d2841243f",
+            "bytes": 476343262
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/Lightricks/LTX-Desktop/blob/v1.3.3/README.md",
+        "sha256": "1ac50cf15b76eae65d3eebdefdabc49e82291d0771f35d2a2ac066e52dee5720",
+        "github_description_sha256": "cb9cf756f015c00b45b36ad7f9e30cf5e38d5ad0e1f58e07233dac556cf972f1"
+      }
+    },
+    {
+      "identity": "homebrew:maa",
+      "name": "MAA",
+      "repo": "https://github.com/MaaAssistantArknights/MaaAssistantArknights",
+      "website": "https://github.com/MaaAssistantArknights/MaaAssistantArknights",
+      "summary": "One-click tool for the daily tasks of Arknights",
+      "summary_license": "BSD-2-Clause",
+      "stars": 25080,
+      "tag": "v6.23.3",
+      "published_at": "2026-12-02",
+      "repository_spdx": "AGPL-3.0",
+      "tagged_license": {
+        "tag": "v6.23.3",
+        "license": "AGPL-3.0",
+        "source": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/blob/v6.23.3/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "MAA-v6.23.3-linux-x86_64.AppImage",
+            "bytes": 225993120,
+            "passes": true,
+            "release_date": "2026-12-02",
+            "sha256": "c33012ac39a3ec3b2c9bb294f5c1d89bd11b8581a5ce4bc0556aa597716866d2",
+            "suffix": ".appimage",
+            "tag": "v6.23.3",
+            "url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/download/v6.23.3/MAA-v6.23.3-linux-x86_64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/download/v6.23.3/MAA-v6.23.3-linux-x86_64.AppImage",
+            "sha256": "c33012ac39a3ec3b2c9bb294f5c1d89bd11b8581a5ce4bc0556aa597716866d2",
+            "bytes": 225993120
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/blob/v6.23.3/README.md",
+        "sha256": "dd3dc770ff286c7e5b633aff62d221b8e992f8e6a9242481b67553134777013f",
+        "github_description_sha256": "7bf3bdb5cf69d4bfca25bb5b1d060ea00d5896de66af8d29af6d15368621d4c9"
+      }
+    },
+    {
+      "identity": "homebrew:meru",
+      "name": "Meru",
+      "repo": "https://github.com/zoidsh/meru",
+      "website": "https://meru.so",
+      "summary": "Gmail desktop app",
+      "summary_license": "BSD-2-Clause",
+      "stars": 1052,
+      "tag": "v3.65.1",
+      "published_at": "2026-12-07",
+      "repository_spdx": "AGPL-3.0",
+      "tagged_license": {
+        "tag": "v3.65.1",
+        "license": "AGPL-3.0",
+        "source": "https://github.com/zoidsh/meru/blob/v3.65.1/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "Meru-3.65.1-x86_64.AppImage",
+            "bytes": 120376208,
+            "passes": true,
+            "release_date": "2026-12-07",
+            "sha256": "06e19db63f75fb49aebeb751d08ee4e80752ea60004b2ccea254630d7570de87",
+            "suffix": ".appimage",
+            "tag": "v3.65.1",
+            "url": "https://github.com/zoidsh/meru/releases/download/v3.65.1/Meru-3.65.1-x86_64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/zoidsh/meru/releases/download/v3.65.1/Meru-3.65.1-x86_64.AppImage",
+            "sha256": "06e19db63f75fb49aebeb751d08ee4e80752ea60004b2ccea254630d7570de87",
+            "bytes": 120376208
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/zoidsh/meru/blob/v3.65.1/README.md",
+        "sha256": "0552430be56905b6e0f207886f923cb127721a419c42c0165242b3811726b2e9",
+        "github_description_sha256": "0bbc097709ade607c03ffc4775567c9ad0c3080fa72613b4ccc4521e66dce624"
+      }
+    },
+    {
+      "identity": "homebrew:nodebox",
+      "name": "NodeBox",
+      "repo": "https://github.com/nodebox/nodebox",
+      "website": "https://www.nodebox.net/node",
+      "summary": "Node-based data application for visualisation and generative design",
+      "summary_license": "BSD-2-Clause",
+      "stars": 795,
+      "tag": "v3.2.0",
+      "published_at": "2026-11-04",
+      "repository_spdx": "GPL-2.0",
+      "tagged_license": {
+        "tag": "v3.2.0",
+        "license": "GPL-2.0",
+        "source": "https://github.com/nodebox/nodebox/blob/v3.2.0/LICENSE.txt"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "NodeBox-3.2.0.msi",
+            "bytes": 141481831,
+            "passes": true,
+            "release_date": "2026-11-04",
+            "sha256": "2501008b04ed91412f73af76fa40f8e18f1f9f32a3ab34708ac041e00e659965",
+            "suffix": ".msi",
+            "tag": "v3.2.0",
+            "url": "https://github.com/nodebox/nodebox/releases/download/v3.2.0/NodeBox-3.2.0.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/nodebox/nodebox/releases/download/v3.2.0/NodeBox-3.2.0.msi",
+            "sha256": "2501008b04ed91412f73af76fa40f8e18f1f9f32a3ab34708ac041e00e659965",
+            "bytes": 141481831
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/nodebox/nodebox/blob/v3.2.0/README.md",
+        "sha256": "92cde468016d253f69eb0804c57f7b62d97804d874349afb19b3b381340b2cba",
+        "github_description_sha256": "e1bfdec15e3e5c2e12981c886f94e52d489a83726f15368de187fe650d1390a4"
+      }
+    },
+    {
+      "identity": "homebrew:nugget",
+      "name": "Nugget",
+      "repo": "https://github.com/leminlimez/Nugget",
+      "website": "https://github.com/leminlimez/Nugget",
+      "summary": "Customise your iOS device with animated wallpapers, disable daemons and more",
+      "summary_license": "BSD-2-Clause",
+      "stars": 7545,
+      "tag": "v7.4.1",
+      "published_at": "2026-09-24",
+      "repository_spdx": "AGPL-3.0",
+      "tagged_license": {
+        "tag": "v7.4.1",
+        "license": "AGPL-3.0",
+        "source": "https://github.com/leminlimez/Nugget/blob/v7.4.1/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "Nugget_Windows.zip",
+            "bytes": 193045199,
+            "passes": true,
+            "release_date": "2026-09-24",
+            "sha256": "a60bfcc2114ff0927846107849e6dffecc8372a31bedf523fe1a8e9690848acb",
+            "suffix": ".zip",
+            "tag": "v7.4.1",
+            "url": "https://github.com/leminlimez/Nugget/releases/download/v7.4.1/Nugget_Windows.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "Nugget.exe"
+            ],
+            "url": "https://github.com/leminlimez/Nugget/releases/download/v7.4.1/Nugget_Windows.zip",
+            "sha256": "a60bfcc2114ff0927846107849e6dffecc8372a31bedf523fe1a8e9690848acb",
+            "bytes": 193045199
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/leminlimez/Nugget/blob/v7.4.1/README.md",
+        "sha256": "330ed365720e09b089f5df90007d089733619b8f16e17a64abf242b12a89f111",
+        "github_description_sha256": "35bb1fa12be106ce844771994a16705f7339e81649f55b858182885b0419e2d5"
+      }
+    },
+    {
+      "identity": "homebrew:ob-xf",
+      "name": "OB-Xf",
+      "repo": "https://github.com/surge-synthesizer/OB-Xf",
+      "website": "https://surge-synth-team.org/ob-xf",
+      "summary": "Virtual analog synthesizer",
+      "summary_license": "BSD-2-Clause",
+      "stars": 551,
+      "tag": "v1.0.3",
+      "published_at": "2026-03-27",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v1.0.3",
+        "license": "GPL-3.0",
+        "source": "https://github.com/surge-synthesizer/OB-Xf/blob/v1.0.3/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "ob-xf-Windows-v1.0.3.exe",
+            "bytes": 29354268,
+            "passes": true,
+            "release_date": "2026-03-27",
+            "sha256": "55418702355156b34ac1561fc00af5ca6ee744a3ac8a2187f4b7f11396afb624",
+            "suffix": ".exe",
+            "tag": "v1.0.3",
+            "url": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.0.3/ob-xf-Windows-v1.0.3.exe",
+            "why": ""
+          },
+          "scan": {
+            "kind": "SetupExe",
+            "installer": "Inno",
+            "url": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.0.3/ob-xf-Windows-v1.0.3.exe",
+            "sha256": "55418702355156b34ac1561fc00af5ca6ee744a3ac8a2187f4b7f11396afb624",
+            "bytes": 29354268
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/surge-synthesizer/OB-Xf/blob/v1.0.3/README.md",
+        "sha256": "55ef0167b404e06b41763b001a126acee62ad80b5bf4b9fd8f96ebacd40b1a24",
+        "github_description_sha256": "c96e74b40b78cce061a60de5b0b20fec87dcab9d775e5b1c2288eac199a918cf"
+      }
+    },
+    {
+      "identity": "homebrew:opensc-app",
+      "name": "OpenSC",
+      "repo": "https://github.com/OpenSC/OpenSC",
+      "website": "https://github.com/OpenSC/OpenSC/wiki",
+      "summary": "Smart card libraries and utilities",
+      "summary_license": "BSD-2-Clause",
+      "stars": 3139,
+      "tag": "0.27.1",
+      "published_at": "2026-03-31",
+      "repository_spdx": "LGPL-2.1",
+      "tagged_license": {
+        "tag": "0.27.1",
+        "license": "LGPL-2.1",
+        "source": "https://github.com/OpenSC/OpenSC/blob/0.27.1/COPYING"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "OpenSC-0.27.1_x64.msi",
+            "bytes": 30961664,
+            "passes": true,
+            "release_date": "2026-03-31",
+            "sha256": "88ea45e848063ff5f3594a457b7f023223472eae9c9c543f8035f7689bb7b319",
+            "suffix": ".msi",
+            "tag": "0.27.1",
+            "url": "https://github.com/OpenSC/OpenSC/releases/download/0.27.1/OpenSC-0.27.1_x64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/OpenSC/OpenSC/releases/download/0.27.1/OpenSC-0.27.1_x64.msi",
+            "sha256": "88ea45e848063ff5f3594a457b7f023223472eae9c9c543f8035f7689bb7b319",
+            "bytes": 30961664
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/OpenSC/OpenSC/blob/0.27.1/README.md",
+        "sha256": "bfb18a3fc87a23b1cc94a10ee35e6e60875bb47861a44c2c3f8b03d1bf524070",
+        "github_description_sha256": "3e6bb746f63d8ea916d3c78355bc422ca4b61dae9c62a8977f5656f69aab1d5d"
+      }
+    },
+    {
+      "identity": "homebrew:owocr",
+      "name": "OwOCR",
+      "repo": "https://github.com/AuroraWright/owocr",
+      "website": "https://github.com/AuroraWright/owocr",
+      "summary": "Optical character recognition for Japanese text",
+      "summary_license": "BSD-2-Clause",
+      "stars": 325,
+      "tag": "1.26.8",
+      "published_at": "2026-03-28",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "1.26.8",
+        "license": "GPL-3.0",
+        "source": "https://github.com/AuroraWright/owocr/blob/1.26.8/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "owocr-windows.zip",
+            "bytes": 378171946,
+            "passes": true,
+            "release_date": "2026-03-28",
+            "sha256": "b095ae2ffbda9392300407decfbfb7d47ed0fa6502c91902ec419978b55df628",
+            "suffix": ".zip",
+            "tag": "1.26.8",
+            "url": "https://github.com/AuroraWright/owocr/releases/download/1.26.8/owocr-windows.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "owocr.exe"
+            ],
+            "url": "https://github.com/AuroraWright/owocr/releases/download/1.26.8/owocr-windows.zip",
+            "sha256": "b095ae2ffbda9392300407decfbfb7d47ed0fa6502c91902ec419978b55df628",
+            "bytes": 378171946
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/AuroraWright/owocr/blob/1.26.8/README.md",
+        "sha256": "f6d500f8a1f161351dc1f5f7582b458efe47795d117e650c934b106203025c19",
+        "github_description_sha256": "7ffd3e820bf8d4c471a2a7db37b4237d95420bc9dfc4586ed87fcf0c3cf1c424"
+      }
+    },
+    {
+      "identity": "homebrew:paradev",
+      "name": "Paradev",
+      "repo": "https://github.com/ParadevAI/Paradev",
+      "website": "https://paradev.com",
+      "summary": "Workspace for running coding agents in parallel",
+      "summary_license": "BSD-2-Clause",
+      "stars": 17388,
+      "tag": "desktop-v2.0.16",
+      "published_at": "2026-12-08",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "desktop-v2.0.16",
+        "license": "MIT",
+        "source": "https://github.com/ParadevAI/Paradev/blob/desktop-v2.0.16/LICENSE.md"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "Paradev-x86_64.AppImage",
+            "bytes": 288403659,
+            "passes": true,
+            "release_date": "2026-12-08",
+            "sha256": "d8ab2d1c9ba83cb44f91cbee28860011c525259e79b13a001c9ece21eb5fff76",
+            "suffix": ".appimage",
+            "tag": "desktop-v2.0.16",
+            "url": "https://github.com/ParadevAI/Paradev/releases/download/desktop-v2.0.16/Paradev-x86_64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/ParadevAI/Paradev/releases/download/desktop-v2.0.16/Paradev-x86_64.AppImage",
+            "sha256": "d8ab2d1c9ba83cb44f91cbee28860011c525259e79b13a001c9ece21eb5fff76",
+            "bytes": 288403659
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/ParadevAI/Paradev/blob/desktop-v2.0.16/README.md",
+        "sha256": "89fbfa2cd9116b082b800354f7ab3487a0213122880ded745e47cca5debc8e93",
+        "github_description_sha256": "191f98bb36897af83eddc1906e2d85af29504d83be21b949ccffd73742ed0539"
+      }
+    },
+    {
+      "identity": "homebrew:pdl",
+      "name": "PDL",
+      "repo": "https://github.com/IBM/prompt-declaration-language",
+      "website": "https://ibm.github.io/prompt-declaration-language",
+      "summary": "Declarative language for creating reliable, composable LLM prompts",
+      "summary_license": "BSD-2-Clause",
+      "stars": 320,
+      "tag": "v0.9.3",
+      "published_at": "2026-02-26",
+      "repository_spdx": "Apache-2.0",
+      "tagged_license": {
+        "tag": "v0.9.3",
+        "license": "Apache-2.0",
+        "source": "https://github.com/IBM/prompt-declaration-language/blob/v0.9.3/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "PDL_0.9.3_amd64.AppImage",
+            "bytes": 83798520,
+            "passes": true,
+            "release_date": "2026-02-26",
+            "sha256": "cae2f0970002d68f10ea0cc82c788fa66551614acd3b312af7c3916b397a19c3",
+            "suffix": ".appimage",
+            "tag": "v0.9.3",
+            "url": "https://github.com/IBM/prompt-declaration-language/releases/download/v0.9.3/PDL_0.9.3_amd64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/IBM/prompt-declaration-language/releases/download/v0.9.3/PDL_0.9.3_amd64.AppImage",
+            "sha256": "cae2f0970002d68f10ea0cc82c788fa66551614acd3b312af7c3916b397a19c3",
+            "bytes": 83798520
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/IBM/prompt-declaration-language/blob/v0.9.3/README.md",
+        "sha256": "e627290daa8ce268872c08d5ad81085efcdd44460a9963738b02bb4dbc7d7941",
+        "github_description_sha256": "5f9533c0b302b45edb691e6d55d03fd0e43adb14e492053af10f25e9dd654471"
+      }
+    },
+    {
+      "identity": "homebrew:petdex",
+      "name": "Petdex",
+      "repo": "https://github.com/crafter-station/petdex",
+      "website": "https://petdex.dev",
+      "summary": "Desktop pet that reflects coding agent activity",
+      "summary_license": "BSD-2-Clause",
+      "stars": 4416,
+      "tag": "desktop-v0.10.0",
+      "published_at": "2026-11-22",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "desktop-v0.10.0",
+        "license": "MIT",
+        "source": "https://github.com/crafter-station/petdex/blob/desktop-v0.10.0/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "petdex-desktop-win32-x64.exe",
+            "bytes": 858160,
+            "passes": true,
+            "release_date": "2026-11-22",
+            "sha256": "5d30b1d3b3fcf435a06ca2e8e15e46de38b47dd2e19c9e2404b0ca7bbe9adf95",
+            "suffix": ".exe",
+            "tag": "desktop-v0.10.0",
+            "url": "https://github.com/crafter-station/petdex/releases/download/desktop-v0.10.0/petdex-desktop-win32-x64.exe",
+            "why": ""
+          },
+          "scan": {
+            "kind": "SetupExe",
+            "installer": "Nsis",
+            "url": "https://github.com/crafter-station/petdex/releases/download/desktop-v0.10.0/petdex-desktop-win32-x64.exe",
+            "sha256": "5d30b1d3b3fcf435a06ca2e8e15e46de38b47dd2e19c9e2404b0ca7bbe9adf95",
+            "bytes": 858160
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/crafter-station/petdex/blob/desktop-v0.10.0/README.md",
+        "sha256": "f05d6ad7468717353c75769d992b65574f70d1b9c6caef04f684b2cb41cb44b3",
+        "github_description_sha256": "1af5096943d89f3c29a80095aef6847feb58d4b9ed49db388b3dff79aff8a582"
+      }
+    },
+    {
+      "identity": "homebrew:poi",
+      "name": "poi",
+      "repo": "https://github.com/poooi/poi",
+      "website": "https://poi.moe",
+      "summary": "Scalable KanColle browser and tool",
+      "summary_license": "BSD-2-Clause",
+      "stars": 1809,
+      "tag": "v12.0.1",
+      "published_at": "2026-10-24",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v12.0.1",
+        "license": "MIT",
+        "source": "https://github.com/poooi/poi/blob/v12.0.1/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "poi-12.0.1.AppImage",
+            "bytes": 152736644,
+            "passes": true,
+            "release_date": "2026-10-24",
+            "sha256": "762b2880ceefb1145dcd11de64654719fdc0eb2381fbec6cef320e05a3f60f53",
+            "suffix": ".appimage",
+            "tag": "v12.0.1",
+            "url": "https://github.com/poooi/poi/releases/download/v12.0.1/poi-12.0.1.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/poooi/poi/releases/download/v12.0.1/poi-12.0.1.AppImage",
+            "sha256": "762b2880ceefb1145dcd11de64654719fdc0eb2381fbec6cef320e05a3f60f53",
+            "bytes": 152736644
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/poooi/poi/blob/v12.0.1/README.md",
+        "sha256": "9dd91e04da261bcf592be93a207a4e2419501563c9ac3d956278646c76296467",
+        "github_description_sha256": "b728c237b20a5895290f80959ddb0800a677ce8035b88d55a20d2b4a2cf74ee3"
+      }
+    },
+    {
+      "identity": "homebrew:polkadot-js",
+      "name": "polkadot{.js}",
+      "repo": "https://github.com/polkadot-js/apps",
+      "website": "https://polkadot.js.org",
+      "summary": "Portal into the Polkadot and Substrate networks",
+      "summary_license": "BSD-2-Clause",
+      "stars": 1823,
+      "tag": "v0.171.1",
+      "published_at": "2026-04-02",
+      "repository_spdx": "Apache-2.0",
+      "tagged_license": {
+        "tag": "v0.171.1",
+        "license": "Apache-2.0",
+        "source": "https://github.com/polkadot-js/apps/blob/v0.171.1/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "Polkadot-JS-Apps-0.171.1.AppImage",
+            "bytes": 127228152,
+            "passes": true,
+            "release_date": "2026-04-02",
+            "sha256": "7f40a74390fbe673097575e2aa966f077ba84c507548da4155c1b8ea77056a85",
+            "suffix": ".appimage",
+            "tag": "v0.171.1",
+            "url": "https://github.com/polkadot-js/apps/releases/download/v0.171.1/Polkadot-JS-Apps-0.171.1.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/polkadot-js/apps/releases/download/v0.171.1/Polkadot-JS-Apps-0.171.1.AppImage",
+            "sha256": "7f40a74390fbe673097575e2aa966f077ba84c507548da4155c1b8ea77056a85",
+            "bytes": 127228152
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/polkadot-js/apps/blob/v0.171.1/README.md",
+        "sha256": "aceab0ec196b3c4fa4d385cbb06966f7aaad95e27f18e1f60e8dc20c051d3989",
+        "github_description_sha256": "3009c14e98a3d50e3f95a328a346dc970cbd5594f42eeeb27be52621073d6afe"
+      }
+    },
+    {
+      "identity": "homebrew:psychopy",
+      "name": "PsychoPy",
+      "repo": "https://github.com/psychopy/psychopy",
+      "website": "https://www.psychopy.org",
+      "summary": "Create experiments in behavioral science",
+      "summary_license": "BSD-2-Clause",
+      "stars": 2140,
+      "tag": "2026.2.5",
+      "published_at": "2026-10-26",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "2026.2.5",
+        "license": "GPL-3.0",
+        "source": "https://github.com/psychopy/psychopy/blob/2026.2.5/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "PsychoPy_Studio_2026.2.5.AppImage",
+            "bytes": 188979329,
+            "passes": true,
+            "release_date": "2026-10-26",
+            "sha256": "449f99e5ada91f2f54666649c64ad3ba21ff86e8e8ff7117bd59b4c16ac98877",
+            "suffix": ".appimage",
+            "tag": "2026.2.5",
+            "url": "https://github.com/psychopy/psychopy/releases/download/2026.2.5/PsychoPy_Studio_2026.2.5.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/psychopy/psychopy/releases/download/2026.2.5/PsychoPy_Studio_2026.2.5.AppImage",
+            "sha256": "449f99e5ada91f2f54666649c64ad3ba21ff86e8e8ff7117bd59b4c16ac98877",
+            "bytes": 188979329
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/psychopy/psychopy/blob/2026.2.5/README.md",
+        "sha256": "96744a189689d5d816b55b28bdd66c3a57b614cf71671a3d2e456cbe06d66218",
+        "github_description_sha256": "ad09a6a51ca0c3a66707904074768f9ce33686076c69b6e94da1ce4c4526577a"
+      }
+    },
+    {
+      "identity": "homebrew:pyfa",
+      "name": "pyfa",
+      "repo": "https://github.com/pyfa-org/Pyfa",
+      "website": "https://github.com/pyfa-org/Pyfa",
+      "summary": "Fitting tool for EVE Online",
+      "summary_license": "BSD-2-Clause",
+      "stars": 1827,
+      "tag": "v2.71.0",
+      "published_at": "2026-12-08",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v2.71.0",
+        "license": "GPL-3.0",
+        "source": "https://github.com/pyfa-org/Pyfa/blob/v2.71.0/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "pyfa-v2.71.0-linux.AppImage",
+            "bytes": 276247744,
+            "passes": true,
+            "release_date": "2026-12-08",
+            "sha256": "bd5743e821e5a1b237187d279324baa01bd89fe14b1b33eebc0eb636786a69a7",
+            "suffix": ".appimage",
+            "tag": "v2.71.0",
+            "url": "https://github.com/pyfa-org/Pyfa/releases/download/v2.71.0/pyfa-v2.71.0-linux.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/pyfa-org/Pyfa/releases/download/v2.71.0/pyfa-v2.71.0-linux.AppImage",
+            "sha256": "bd5743e821e5a1b237187d279324baa01bd89fe14b1b33eebc0eb636786a69a7",
+            "bytes": 276247744
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/pyfa-org/Pyfa/blob/v2.71.0/README.md",
+        "sha256": "dd0340eda760daef2e3641ed5eba3cb58c8e7d2a2626822d399eea76d8ddf513",
+        "github_description_sha256": "9c85de912c80c039675efdf9c9062763747ef40f24e7a2a84ff02d9ad3b00a4a"
+      }
+    },
+    {
+      "identity": "homebrew:quba",
+      "name": "Quba-Viewer",
+      "repo": "https://github.com/ZUGFeRD/quba-viewer",
+      "website": "https://quba-viewer.org",
+      "summary": "Viewer for electronic invoices",
+      "summary_license": "BSD-2-Clause",
+      "stars": 228,
+      "tag": "v2.1.0",
+      "published_at": "2026-12-12",
+      "repository_spdx": "Apache-2.0",
+      "tagged_license": {
+        "tag": "v2.1.0",
+        "license": "Apache-2.0",
+        "source": "https://github.com/ZUGFeRD/quba-viewer/blob/v2.1.0/LICENSE.txt"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "Quba-2.1.0-windows-x64.msi",
+            "bytes": 305541690,
+            "passes": true,
+            "release_date": "2026-12-12",
+            "sha256": "f58d2ba7956f53ba57033b915261487ae071548c8f2ad046a26bbb0e68899600",
+            "suffix": ".msi",
+            "tag": "v2.1.0",
+            "url": "https://github.com/ZUGFeRD/quba-viewer/releases/download/v2.1.0/Quba-2.1.0-windows-x64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/ZUGFeRD/quba-viewer/releases/download/v2.1.0/Quba-2.1.0-windows-x64.msi",
+            "sha256": "f58d2ba7956f53ba57033b915261487ae071548c8f2ad046a26bbb0e68899600",
+            "bytes": 305541690
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/ZUGFeRD/quba-viewer/blob/v2.1.0/README.md",
+        "sha256": "59b55b67661a07ac732c215cabc25f50a17d88be7f9250226077443de42311ec",
+        "github_description_sha256": "0ca7117c8ed37927db1bcfae8ca34a412489d1d71925dd6586d1b046fbd992e0"
+      }
+    },
+    {
+      "identity": "homebrew:r-rig-app",
+      "name": "r-rig-app",
+      "repo": "https://github.com/r-lib/rig",
+      "website": "https://github.com/r-lib/rig",
+      "summary": "R Installation Manager",
+      "summary_license": "BSD-2-Clause",
+      "stars": 1038,
+      "tag": "v0.12.0",
+      "published_at": "2026-12-11",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v0.12.0",
+        "license": "MIT",
+        "source": "https://github.com/r-lib/rig/blob/v0.12.0/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "rig-windows-0.12.0.exe",
+            "bytes": 12129048,
+            "passes": true,
+            "release_date": "2026-12-11",
+            "sha256": "bbeeb8d69b23a7861ef8f2905bde840f31da134497715f35af44053c63438428",
+            "suffix": ".exe",
+            "tag": "v0.12.0",
+            "url": "https://github.com/r-lib/rig/releases/download/v0.12.0/rig-windows-0.12.0.exe",
+            "why": ""
+          },
+          "scan": {
+            "kind": "SetupExe",
+            "installer": "Inno",
+            "url": "https://github.com/r-lib/rig/releases/download/v0.12.0/rig-windows-0.12.0.exe",
+            "sha256": "bbeeb8d69b23a7861ef8f2905bde840f31da134497715f35af44053c63438428",
+            "bytes": 12129048
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/r-lib/rig/blob/v0.12.0/README.md",
+        "sha256": "064a71f195c398488f183c387f6332cd15a69f0a2feaab1ed562ba1020cbd05e",
+        "github_description_sha256": "75a70cc6a1069c04969d2445afb1955484c8ab96bcbe0edc3b0ed3ac8838b1c6"
+      }
+    },
+    {
+      "identity": "homebrew:rio",
+      "name": "Rio",
+      "repo": "https://github.com/raphamorim/rio",
+      "website": "https://github.com/raphamorim/rio",
+      "summary": "Hardware-accelerated GPU terminal emulator",
+      "summary_license": "BSD-2-Clause",
+      "stars": 7824,
+      "tag": "v0.5.32",
+      "published_at": "2026-11-15",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v0.5.32",
+        "license": "MIT",
+        "source": "https://github.com/raphamorim/rio/blob/v0.5.32/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "rio-installer-x86_64.msi",
+            "bytes": 10686464,
+            "passes": true,
+            "release_date": "2026-11-15",
+            "sha256": "b136974ce3788578527932e2daf6b6773bc3fb5af2d992d8f5c2819451cef5ad",
+            "suffix": ".msi",
+            "tag": "v0.5.32",
+            "url": "https://github.com/raphamorim/rio/releases/download/v0.5.32/rio-installer-x86_64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/raphamorim/rio/releases/download/v0.5.32/rio-installer-x86_64.msi",
+            "sha256": "b136974ce3788578527932e2daf6b6773bc3fb5af2d992d8f5c2819451cef5ad",
+            "bytes": 10686464
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/raphamorim/rio/blob/v0.5.32/README.md",
+        "sha256": "890d4a09ab0ee55474958a90691704c8c162ed392899acaeb31c3ca9227b0e34",
+        "github_description_sha256": "10ffaa111be846addf856bddc6d33a5e7ed6c531783bc18963582eb941e0b564"
+      }
+    },
+    {
+      "identity": "homebrew:rotki",
+      "name": "Rotki",
+      "repo": "https://github.com/rotki/rotki",
+      "website": "https://rotki.com",
+      "summary": "Portfolio tracking and accounting tool",
+      "summary_license": "BSD-2-Clause",
+      "stars": 4110,
+      "tag": "v1.44.3",
+      "published_at": "2026-11-11",
+      "repository_spdx": "AGPL-3.0",
+      "tagged_license": {
+        "tag": "v1.44.3",
+        "license": "AGPL-3.0",
+        "source": "https://github.com/rotki/rotki/blob/v1.44.3/LICENSE.md"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "rotki-linux_x86_64-v1.44.3.AppImage",
+            "bytes": 239498816,
+            "passes": true,
+            "release_date": "2026-11-11",
+            "sha256": "92c115eb621f5b79a68d0d6cfbdceed41539ab6f67b301d2316f38f10b2c9b23",
+            "suffix": ".appimage",
+            "tag": "v1.44.3",
+            "url": "https://github.com/rotki/rotki/releases/download/v1.44.3/rotki-linux_x86_64-v1.44.3.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/rotki/rotki/releases/download/v1.44.3/rotki-linux_x86_64-v1.44.3.AppImage",
+            "sha256": "92c115eb621f5b79a68d0d6cfbdceed41539ab6f67b301d2316f38f10b2c9b23",
+            "bytes": 239498816
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/rotki/rotki/blob/v1.44.3/README.md",
+        "sha256": "4073cf1e85c044d328f8e659d491df61c328a35b2519e2cb4731fd2b62c6f8a7",
+        "github_description_sha256": "96cfe42ffd24daf3729c354437387985d51ba163016fe0d4baf5ef5aa2ee01e2"
+      }
+    },
+    {
+      "identity": "homebrew:runelite",
+      "name": "RuneLite",
+      "repo": "https://github.com/runelite/launcher",
+      "website": "https://runelite.net",
+      "summary": "Client for Old School RuneScape",
+      "summary_license": "BSD-2-Clause",
+      "stars": 88,
+      "tag": "2.8.1",
+      "published_at": "2026-11-20",
+      "repository_spdx": "BSD-2-Clause",
+      "tagged_license": {
+        "tag": "2.8.1",
+        "license": "BSD-2-Clause",
+        "source": "https://github.com/runelite/launcher/blob/2.8.1/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "RuneLite.AppImage",
+            "bytes": 44784120,
+            "passes": true,
+            "release_date": "2026-11-20",
+            "sha256": "1c76895806c0c9cce9b114bc40098347989a4aeaca6bd5668d68c2501f8fd8b7",
+            "suffix": ".appimage",
+            "tag": "2.8.1",
+            "url": "https://github.com/runelite/launcher/releases/download/2.8.1/RuneLite.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/runelite/launcher/releases/download/2.8.1/RuneLite.AppImage",
+            "sha256": "1c76895806c0c9cce9b114bc40098347989a4aeaca6bd5668d68c2501f8fd8b7",
+            "bytes": 44784120
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/runelite/launcher/blob/2.8.1/README.md",
+        "sha256": "dbeabc90ba368de392aaa2715169dcfb46c7a01a04008bac0eba01e494fb575c",
+        "github_description_sha256": "2bbbb5c2d40fa55d79855e227ebe4c09ceb1f11590130db171442b702261418e"
+      }
+    },
+    {
+      "identity": "homebrew:sidequest",
+      "name": "SideQuest",
+      "repo": "https://github.com/SideQuestVR/SideQuest",
+      "website": "https://sidequestvr.com",
+      "summary": "Virtual reality content platform",
+      "summary_license": "BSD-2-Clause",
+      "stars": 425,
+      "tag": "v1.4.2",
+      "published_at": "2026-10-26",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v1.4.2",
+        "license": "MIT",
+        "source": "https://github.com/SideQuestVR/SideQuest/blob/v1.4.2/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "SideQuest-1.4.2.AppImage",
+            "bytes": 125275858,
+            "passes": true,
+            "release_date": "2026-10-26",
+            "sha256": "a5a66bd8af1ff2778a5a4137174ab3b93d615d7e1c180377c6690365fd7d3c11",
+            "suffix": ".appimage",
+            "tag": "v1.4.2",
+            "url": "https://github.com/SideQuestVR/SideQuest/releases/download/v1.4.2/SideQuest-1.4.2.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/SideQuestVR/SideQuest/releases/download/v1.4.2/SideQuest-1.4.2.AppImage",
+            "sha256": "a5a66bd8af1ff2778a5a4137174ab3b93d615d7e1c180377c6690365fd7d3c11",
+            "bytes": 125275858
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/SideQuestVR/SideQuest/blob/v1.4.2/README.md",
+        "sha256": "e88848163d01d14d1bc4df6ccd81add2790b7ae88d0d0817abe162d0040d8470",
+        "github_description_sha256": "f3e1f1fe1ad1ab3a0d5b7997352162c59f7168f50bd8f7094aef99d48295a63a"
+      }
+    },
+    {
+      "identity": "homebrew:solar2d",
+      "name": "Solar2D",
+      "repo": "https://github.com/coronalabs/corona",
+      "website": "https://solar2d.com",
+      "summary": "Lua-based game engine",
+      "summary_license": "BSD-2-Clause",
+      "stars": 2907,
+      "tag": "3739",
+      "published_at": "2026-11-26",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "3739",
+        "license": "MIT",
+        "source": "https://github.com/coronalabs/corona/blob/3739/LICENSE.md"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "Solar2D-Windows-2026.3739.msi",
+            "bytes": 213995520,
+            "passes": true,
+            "release_date": "2026-11-26",
+            "sha256": "ba4a54b1424d0b1ba3723b3a4e236e2634633f6202e1f1495dccdb2a2ca74aa7",
+            "suffix": ".msi",
+            "tag": "3739",
+            "url": "https://github.com/coronalabs/corona/releases/download/3739/Solar2D-Windows-2026.3739.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/coronalabs/corona/releases/download/3739/Solar2D-Windows-2026.3739.msi",
+            "sha256": "ba4a54b1424d0b1ba3723b3a4e236e2634633f6202e1f1495dccdb2a2ca74aa7",
+            "bytes": 213995520
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/coronalabs/corona/blob/3739/README.md",
+        "sha256": "dd629594f5db6ed0c17199df58f92c2b99d6a5715ce49b86ffd02cde67772ea4",
+        "github_description_sha256": "edcf5251f91a8a87ea5b5ba0ab344669524c409c658e2393f10deab71cd48221"
+      }
+    },
+    {
+      "identity": "homebrew:swiftformat-for-xcode",
+      "name": "SwiftFormat for Xcode",
+      "repo": "https://github.com/nicklockwood/SwiftFormat",
+      "website": "https://github.com/nicklockwood/SwiftFormat",
+      "summary": "Xcode Extension for reformatting Swift code",
+      "summary_license": "BSD-2-Clause",
+      "stars": 8971,
+      "tag": "0.64.8",
+      "published_at": "2026-12-06",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "0.64.8",
+        "license": "MIT",
+        "source": "https://github.com/nicklockwood/SwiftFormat/blob/0.64.8/LICENSE.md"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "SwiftFormat.amd64.msi",
+            "bytes": 17776640,
+            "passes": true,
+            "release_date": "2026-12-06",
+            "sha256": "4f868064207dcabe966d864a6152dfa8feb7cba4a031b3659fdd335abcdcb075",
+            "suffix": ".msi",
+            "tag": "0.64.8",
+            "url": "https://github.com/nicklockwood/SwiftFormat/releases/download/0.64.8/SwiftFormat.amd64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/nicklockwood/SwiftFormat/releases/download/0.64.8/SwiftFormat.amd64.msi",
+            "sha256": "4f868064207dcabe966d864a6152dfa8feb7cba4a031b3659fdd335abcdcb075",
+            "bytes": 17776640
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/nicklockwood/SwiftFormat/blob/0.64.8/README.md",
+        "sha256": "96b78690854fd9c5f23bb7f460dee1ec0423ecf1def19d9c0a8476a934734f16",
+        "github_description_sha256": "d0f2e5a2516dc5dafd3724da86c83f4cdc9483d5cb3e71adc67199a8973fdef6"
+      }
+    },
+    {
+      "identity": "homebrew:tic80",
+      "name": "TIC-80",
+      "repo": "https://github.com/nesbox/TIC-80",
+      "website": "https://tic80.com",
+      "summary": "Fantasy computer for making, playing and sharing tiny games",
+      "summary_license": "BSD-2-Clause",
+      "stars": 6243,
+      "tag": "v1.4.1",
+      "published_at": "2026-10-27",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v1.4.1",
+        "license": "MIT",
+        "source": "https://github.com/nesbox/TIC-80/blob/v1.4.1/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "tic80-v1.4-win.zip",
+            "bytes": 4363607,
+            "passes": true,
+            "release_date": "2026-10-27",
+            "sha256": "7324229f8f3526f95ca00dd18452b5e3242c68472e507ce6ab182c185f13ac13",
+            "suffix": ".zip",
+            "tag": "v1.4.1",
+            "url": "https://github.com/nesbox/TIC-80/releases/download/v1.4.1/tic80-v1.4-win.zip",
+            "why": ""
+          },
+          "scan": {
+            "kind": "PortableZip",
+            "programs": [
+              "tic80.exe"
+            ],
+            "url": "https://github.com/nesbox/TIC-80/releases/download/v1.4.1/tic80-v1.4-win.zip",
+            "sha256": "7324229f8f3526f95ca00dd18452b5e3242c68472e507ce6ab182c185f13ac13",
+            "bytes": 4363607
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/nesbox/TIC-80/blob/v1.4.1/README.md",
+        "sha256": "cb9d8b75a10207543974a8607b9f98852f109cf1bd1671f2f37a7b4bbf9d8b59",
+        "github_description_sha256": "65189bc5a488dd7daf67223ae76ec0a203bd96f50f50ab7a4014e32462efeb51"
+      }
+    },
+    {
+      "identity": "homebrew:tone3000",
+      "name": "TONE3000",
+      "repo": "https://github.com/tone-3000/tone3000-plugin",
+      "website": "https://www.tone3000.com",
+      "summary": "Amp modeling plug-in for Neural Amp Modeler captures and impulse responses",
+      "summary_license": "BSD-2-Clause",
+      "stars": 372,
+      "tag": "v0.0.12",
+      "published_at": "2026-10-06",
+      "repository_spdx": "MIT",
+      "tagged_license": {
+        "tag": "v0.0.12",
+        "license": "MIT",
+        "source": "https://github.com/tone-3000/tone3000-plugin/blob/v0.0.12/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "TONE3000-v0.0.12-windows-x64.exe",
+            "bytes": 20839744,
+            "passes": true,
+            "release_date": "2026-10-06",
+            "sha256": "fc120f36bd4c6326ce33c17c7370250bd77bd4f787abded8bd9477bc6a24a860",
+            "suffix": ".exe",
+            "tag": "v0.0.12",
+            "url": "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.12/TONE3000-v0.0.12-windows-x64.exe",
+            "why": ""
+          },
+          "scan": {
+            "kind": "SetupExe",
+            "installer": "Inno",
+            "url": "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.12/TONE3000-v0.0.12-windows-x64.exe",
+            "sha256": "fc120f36bd4c6326ce33c17c7370250bd77bd4f787abded8bd9477bc6a24a860",
+            "bytes": 20839744
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/tone-3000/tone3000-plugin/blob/v0.0.12/README.md",
+        "sha256": "bd8d43c073e55ea8d85e25972863268abb834a8f3e3f13555352daff449a335b",
+        "github_description_sha256": "9d70d395943576952f731ab469771c6455482282c89a3d645d9dcb229f5428f8"
+      }
+    },
+    {
+      "identity": "homebrew:turbovnc-viewer",
+      "name": "TurboVNC",
+      "repo": "https://github.com/TurboVNC/turbovnc",
+      "website": "https://www.turbovnc.org",
+      "summary": "Remote display system",
+      "summary_license": "BSD-2-Clause",
+      "stars": 1056,
+      "tag": "3.3.2",
+      "published_at": "2026-11-22",
+      "repository_spdx": "GPL-2.0",
+      "tagged_license": {
+        "tag": "3.3.2",
+        "license": "GPL-2.0",
+        "source": "https://github.com/TurboVNC/turbovnc/blob/3.3.2/LICENSE.txt"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "TurboVNC-3.3.2-x64.exe",
+            "bytes": 43123824,
+            "passes": true,
+            "release_date": "2026-11-22",
+            "sha256": "cd7a88a7e45cd5491626041717d0cc6326082061326b87ad3b76f9d3568b41e1",
+            "suffix": ".exe",
+            "tag": "3.3.2",
+            "url": "https://github.com/TurboVNC/turbovnc/releases/download/3.3.2/TurboVNC-3.3.2-x64.exe",
+            "why": ""
+          },
+          "scan": {
+            "kind": "SetupExe",
+            "installer": "Inno",
+            "url": "https://github.com/TurboVNC/turbovnc/releases/download/3.3.2/TurboVNC-3.3.2-x64.exe",
+            "sha256": "cd7a88a7e45cd5491626041717d0cc6326082061326b87ad3b76f9d3568b41e1",
+            "bytes": 43123824
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/TurboVNC/turbovnc/blob/3.3.2/README.md",
+        "sha256": "a12eaa1749868a57ee44e1aae877d9cffb04ac7b932854e8c49df629180ac72c",
+        "github_description_sha256": "e6516d60cdb013a140e6d710604fa14ea052f605c8be9c1d0a61b0370d16c214"
+      }
+    },
+    {
+      "identity": "homebrew:weakauras-companion",
+      "name": "WeakAuras Companion",
+      "repo": "https://github.com/WeakAuras/WeakAuras-Companion",
+      "website": "https://github.com/WeakAuras/WeakAuras-Companion",
+      "summary": "Update your auras from Wago.io and creates regular backups of them",
+      "summary_license": "BSD-2-Clause",
+      "stars": 171,
+      "tag": "v5.3.1",
+      "published_at": "2026-02-08",
+      "repository_spdx": "GPL-2.0",
+      "tagged_license": {
+        "tag": "v5.3.1",
+        "license": "GPL-2.0",
+        "source": "https://github.com/WeakAuras/WeakAuras-Companion/blob/v5.3.1/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "WeakAuras-Companion-5.3.1.AppImage",
+            "bytes": 167212892,
+            "passes": true,
+            "release_date": "2026-02-08",
+            "sha256": "77e3b1068f5c17d4eaceb03ee58ac06f78de4c2b2641a56d26ba39fc35de9b91",
+            "suffix": ".appimage",
+            "tag": "v5.3.1",
+            "url": "https://github.com/WeakAuras/WeakAuras-Companion/releases/download/v5.3.1/WeakAuras-Companion-5.3.1.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/WeakAuras/WeakAuras-Companion/releases/download/v5.3.1/WeakAuras-Companion-5.3.1.AppImage",
+            "sha256": "77e3b1068f5c17d4eaceb03ee58ac06f78de4c2b2641a56d26ba39fc35de9b91",
+            "bytes": 167212892
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/WeakAuras/WeakAuras-Companion/blob/v5.3.1/README.md",
+        "sha256": "e2eedd9e8712761ab6be86a39f400382cd1d0ae5ed238ca4c17f3b2780e811a7",
+        "github_description_sha256": "bb16eb70c3e12a2c8e9e248581d4407d8e5ccef247a69c2b193be7088951f136"
+      }
+    },
+    {
+      "identity": "homebrew:widelands-app",
+      "name": "Widelands",
+      "repo": "https://github.com/widelands/widelands",
+      "website": "https://www.widelands.org",
+      "summary": "Free real-time strategy game like Settlers II",
+      "summary_license": "BSD-2-Clause",
+      "stars": 3150,
+      "tag": "v1.3.1",
+      "published_at": "2026-02-22",
+      "repository_spdx": "GPL-2.0",
+      "tagged_license": {
+        "tag": "v1.3.1",
+        "license": "GPL-2.0",
+        "source": "https://github.com/widelands/widelands/blob/v1.3.1/COPYING"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "Widelands-1.3.1-x86_64.AppImage",
+            "bytes": 475978232,
+            "passes": true,
+            "release_date": "2026-02-22",
+            "sha256": "11efcfb05ea4ddfe4e9473324be44208a798c0421746adff119874d79545c7ee",
+            "suffix": ".appimage",
+            "tag": "v1.3.1",
+            "url": "https://github.com/widelands/widelands/releases/download/v1.3.1/Widelands-1.3.1-x86_64.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/widelands/widelands/releases/download/v1.3.1/Widelands-1.3.1-x86_64.AppImage",
+            "sha256": "11efcfb05ea4ddfe4e9473324be44208a798c0421746adff119874d79545c7ee",
+            "bytes": 475978232
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/widelands/widelands/blob/v1.3.1/README.md",
+        "sha256": "5d7f2f14cbf4fd1e80710534d3a8fd0d7b853b032e61a303ac94d73eda78df33",
+        "github_description_sha256": "848f44075934d2e780fb4c9a23051e7e85ba4602051e3f136d449da2d841b6ad"
+      }
+    },
+    {
+      "identity": "homebrew:wowup",
+      "name": "WowUp",
+      "repo": "https://github.com/WowUp/WowUp",
+      "website": "https://wowup.io",
+      "summary": "World of Warcraft addon manager",
+      "summary_license": "BSD-2-Clause",
+      "stars": 1051,
+      "tag": "v2.26.0",
+      "published_at": "2026-12-11",
+      "repository_spdx": "GPL-3.0",
+      "tagged_license": {
+        "tag": "v2.26.0",
+        "license": "GPL-3.0",
+        "source": "https://github.com/WowUp/WowUp/blob/v2.26.0/LICENSE"
+      },
+      "packages": {
+        "linux/x64": {
+          "release": {
+            "asset": "WowUp-2.26.0.AppImage",
+            "bytes": 137102384,
+            "passes": true,
+            "release_date": "2026-12-11",
+            "sha256": "fc74800d21e48cd4051361fceccbabe7bcbf5bca9f7e976fc2c805461ef12fd4",
+            "suffix": ".appimage",
+            "tag": "v2.26.0",
+            "url": "https://github.com/WowUp/WowUp/releases/download/v2.26.0/WowUp-2.26.0.AppImage",
+            "why": ""
+          },
+          "scan": {
+            "kind": "AppImage",
+            "url": "https://github.com/WowUp/WowUp/releases/download/v2.26.0/WowUp-2.26.0.AppImage",
+            "sha256": "fc74800d21e48cd4051361fceccbabe7bcbf5bca9f7e976fc2c805461ef12fd4",
+            "bytes": 137102384
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/WowUp/WowUp/blob/v2.26.0/README.md",
+        "sha256": "98bc6995da64f0d78f2815b9d271850bb7fefe97c0f5fcecf4ac0e7f542b1603",
+        "github_description_sha256": "d23ac1bdec717ec28e52d5b8c1b55241625d39f7be5ecfe7bf1cead5d8af4139"
+      }
+    },
+    {
+      "identity": "homebrew:zedis",
+      "name": "Zedis",
+      "repo": "https://github.com/vicanso/zedis",
+      "website": "https://github.com/vicanso/zedis",
+      "summary": "Redis GUI built with Rust and GPUI",
+      "summary_license": "BSD-2-Clause",
+      "stars": 2272,
+      "tag": "v0.19.0",
+      "published_at": "2026-12-12",
+      "repository_spdx": "Apache-2.0",
+      "tagged_license": {
+        "tag": "v0.19.0",
+        "license": "Apache-2.0",
+        "source": "https://github.com/vicanso/zedis/blob/v0.19.0/LICENSE"
+      },
+      "packages": {
+        "windows/x64": {
+          "release": {
+            "asset": "zedis-windows-x86_64.msi",
+            "bytes": 21602304,
+            "passes": true,
+            "release_date": "2026-12-12",
+            "sha256": "d61fb9f54babf187d73a03c9c38f198cb8902dca93ec86046ad1b281acdb2f07",
+            "suffix": ".msi",
+            "tag": "v0.19.0",
+            "url": "https://github.com/vicanso/zedis/releases/download/v0.19.0/zedis-windows-x86_64.msi",
+            "why": ""
+          },
+          "scan": {
+            "kind": "Msi",
+            "per_user": false,
+            "why": "ALLUSERS=1: installazione per macchina",
+            "url": "https://github.com/vicanso/zedis/releases/download/v0.19.0/zedis-windows-x86_64.msi",
+            "sha256": "d61fb9f54babf187d73a03c9c38f198cb8902dca93ec86046ad1b281acdb2f07",
+            "bytes": 21602304
+          }
+        }
+      },
+      "documentation": {
+        "source": "https://github.com/vicanso/zedis/blob/v0.19.0/README.md",
+        "sha256": "2da62d88627044935035a2f2ab7484c75a94b923ab081c92c97461a2a0541691",
+        "github_description_sha256": "5655d3dbd2630947f1c7fbcc964e82a7d5a0d5ecd5e3bfe853f7dc8ec2b04bf0"
+      }
+    }
+  ]
+}

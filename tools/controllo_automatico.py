@@ -102,7 +102,12 @@ ARCHIVE_SUFFIXES = (".tar.gz", ".tgz", ".zip", ".deb")  # un archivio di un'app 
 # Gli archivi Linux che il tasto offre: app con una finestra, che parte dalla sua cartella da sola. Le altre 19 che
 # passano lo standard chiedono root, un database, porte oltre il loopback o sono da terminale: restano senza tasto
 # (docs/verification/standard-installabile/README.md). Un'app entra qui solo dopo che qualcuno ha letto cosa fa.
-LINUX_ARCHIVE_WINDOWED = frozenset({"gui-for-singbox", "open-brush", "everywhere"})
+LINUX_ARCHIVE_WINDOWED = frozenset({
+    "gui-for-singbox", "open-brush", "everywhere",
+    "com-adilhanney-timing", "com-fafarunner-fafarunner", "io-github-hedge-dev-hedgemodmanager",
+    "io-github-jardon-outlet", "io-github-khaled-0-tubesync", "io-github-mimoguz-tripeaks-neue",
+    "io-github-olaproeis-ferrite", "io-github-tntwise-real-video-enhancer", "io-github-yesser-studios-pong",
+})
 PROGRAM_PART = re.compile(r"[A-Za-z0-9._+@ -]{1,150}")
 MAC_KEYS = frozenset({"bundle_id", "bundle_name", "team", "minimum_macos", "inner", "program"})
 USER_AGENT = "ShiftAnything-Catalog/1.0"

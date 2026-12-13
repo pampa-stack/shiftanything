@@ -983,10 +983,8 @@
       "hash_verified": true,
       "structural_pass": true,
       "team": "RXKCUSCKL7",
-      "license_source": "https://github.com/astrofox-io/astrofox/blob/v2.0.0/LICENSE",
-      "cask_source": "https://formulae.brew.sh/cask/astrofox",
-      "offered": "cask-astrofox-ec3736cc8520e74d",
-      "new_card": true
+      "offered": "astrofox",
+      "new_card": false
     },
     {
       "id": "cask-asyar-509f854613f85c69",
@@ -1722,10 +1720,8 @@
       "hash_verified": true,
       "structural_pass": true,
       "team": "2AZ6648627",
-      "license_source": "https://github.com/generalaction/emdash/blob/v1.2.19/LICENSE.md",
-      "cask_source": "https://formulae.brew.sh/cask/emdash",
-      "offered": "cask-emdash-adbd3f65d9c59e88",
-      "new_card": true
+      "offered": "emdash",
+      "new_card": false
     },
     {
       "id": "cask-eqmac-58b7e21c49ee528b",

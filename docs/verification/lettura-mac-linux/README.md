@@ -58,7 +58,7 @@ Sono stati riletti **341 asset** della coda #581, per **36.596.501.021 byte**. R
 | Candidati della #581 | 290 | 280 | 266 |
 | Totale | **341** | **331** | **316** |
 
-`install_key_counts` su macOS Apple Silicon passa da **240 a 556** nella PR corretta (il giro precedente riportava 566). Sono 316 nuove offerte, di cui 156 su schede già presenti e 160 su nuove schede.
+`install_key_counts` su macOS Apple Silicon passa da **240 a 556** sulla base `f87f2c1a`. Le 316 nuove offerte si dividono tra 158 schede già presenti e 158 nuove schede. Dopo la #627, Astrofox ed Emdash riusano le rispettive schede di main.
 
 Il [referto del catalogo](catalogo-cms.json) conserva i motivi dei 25 esiti esclusi. Può essere usato come `CODA_581_CONFORME` per rigenerare il dato sulla stessa base.
 

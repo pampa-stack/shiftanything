@@ -172,7 +172,7 @@ fn build(entries: &AutoChecked, platform: Platform, compiled: &[CraftApp], cards
             if crate::archivi_linux::RECIPES.iter().any(|recipe| recipe.id == app.id) {
                 continue;
             }
-            let Some(recipe) = archive_recipe(&app, entry) else { continue };
+            let Some(recipe) = archive_recipe(&app, entry, &card.category) else { continue };
             standard.archives.push(recipe);
         }
         match found.and_then(|at| standard.apps.get_mut(at)) {
@@ -192,7 +192,7 @@ const ARCHIVE_BYTES_FLOOR: u64 = 200_000_000;
 
 /// The recipe of a `.tar.gz` or `.zip` app folder the list names: the checked file is its only receipt, the program
 /// and the folder shape are the list's, and nothing else is promised (no service, no key, no system library).
-fn archive_recipe(app: &CraftApp, entry: &AutoCheck) -> Option<&'static ArchiveRecipe> {
+fn archive_recipe(app: &CraftApp, entry: &AutoCheck, category: &str) -> Option<&'static ArchiveRecipe> {
     let shape = entry.archive.as_ref().filter(|shape| shape.well_formed())?;
     // A `.deb` is taken only with the folder of its own files to unpack; the other formats have none.
     let suffix_fits = if shape.deb_root.is_some() {
@@ -209,9 +209,20 @@ fn archive_recipe(app: &CraftApp, entry: &AutoCheck) -> Option<&'static ArchiveR
     Some(Box::leak(Box::new(ArchiveRecipe {
         id: app.id,
         repo: app.repo,
-        layout: ArchiveLayout { entry: keep(&shape.program), keep: &[], user_folders: &[], libraries: &[], plain_path_only: false },
+        layout: ArchiveLayout { entry: keep(&shape.program), keep: &[], user_folders: &[], libraries: &[], plain_path_only: true },
         icon: None,
-        categories: "Utility;",
+        categories: match category {
+            "agenti" | "sviluppo" | "re" => "Development;",
+            "infra" | "sistema" | "backup" | "sic" => "System;",
+            "rete" | "vpn" | "comm" => "Network;",
+            "ufficio" | "note" | "progetti" | "contabilita" | "crm" | "marketing" | "ecommerce" => "Office;",
+            "foto" | "design" => "Graphics;",
+            "video" => "AudioVideo;Video;",
+            "voce" => "AudioVideo;Audio;",
+            "didattica" => "Education;",
+            "dati" | "architettura" | "gis" => "Science;",
+            _ => "Utility;",
+        },
         wm_class: None,
         programs: &[],
         limits: Limits { entries: ARCHIVE_ENTRIES, bytes },

@@ -28,7 +28,7 @@ case $name in
  *.dmg)
   # Refuse licence dialogs before attaching the image.
   hdiutil imageinfo -plist "$file" > "$work/imageinfo.plist"
-  python3 -I - "$work/imageinfo.plist" <<'PY'
+  python3 -I -B - "$work/imageinfo.plist" <<'PY'
 import plistlib,sys
 p=plistlib.load(open(sys.argv[1],'rb'))
 if p.get('Properties',{}).get('Software License Agreement',False):

@@ -32,3 +32,19 @@ Il comando usa solo la libreria standard e lavora offline. Le opzioni `--esiti`,
 - I metadati di SourceGit provengono dal repository dell'app. L'audit aggiornato usa gli asset di quel repository. [Repository di SourceGit](https://github.com/sourcegit-org/sourcegit)
 - La regola editoriale per i client di chat Twitch descrive le conversazioni nei canali. [Documentazione di Chatty](https://chatty.github.io/)
 - macSVG v1.2 indica MIT nella scheda. Il controllo d'installazione rimane in verifica. [Licenza dichiarata dal progetto](https://github.com/dsward2/macSVG#macsvg-13)
+
+## Primo lotto Linux e Windows
+
+`linux-windows.json` raccoglie la preselezione di AX42 e le evidenze del 13 dicembre 2026. Per ripetere la generazione, passa a `--baseline` un checkout del commit `e1af0b95` (il merge con main prima del lotto).
+
+```sh
+python3 tools/schede_installabili.py \
+  docs/verification/schede-da-script-579/linux-windows.json \
+  --baseline /percorso/al/checkout-di-base --out /tmp/shift585-rigenerato
+```
+
+Il comando scrive le due liste del launcher e `evidence.json` con licenza, fonte, formato, hash, conteggi e campione. Il referto a monte `final-warm.json` ha SHA-256 `f7c564180a617f6faec10466e09aea35a1eb43d132ce76c12845f2dd05dcb5c8`. Ogni testo deriva da una frase originale della tassonomia, scelta tramite il sommario Homebrew Cask. Il riepilogo delle fonti è nel rapporto.
+
+La licenza GitHub viene riscontrata nel file di licenza al tag. AppStream vale quando indica lo stesso progetto, la stessa release ufficiale e una licenza libera compatibile. Le release sono pubbliche e gli URL sono stati verificati senza account. La gratuità si riferisce al download dell'edizione indicata. I servizi facoltativi possono prevedere costi.
+
+Per AppImage il controllo ha confrontato dimensione e URL con il digest pubblicato da GitHub. I file Windows sono stati letti senza eseguirli e il loro SHA-256 è stato ricalcolato in streaming. Gli eseguibili sono stati classificati con il rilevatore del launcher. Gli ZIP vengono letti per individuare il programma alla radice o nell'unica cartella esterna. Per gli MSI sono state lette le proprietà del pacchetto con lo stesso controllo già in uso per Windows. Il launcher presenta tutti questi esiti come controlli automatici. La prova d'installazione dal vivo è un passaggio distinto.

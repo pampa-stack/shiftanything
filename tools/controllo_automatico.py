@@ -554,6 +554,9 @@ def entry_of(app_id, system, row, mac, today, linux=None, windows=None):
         return {**base, "kind": windows_kind, "sample": in_sample(app_id)}, ""
     if system != "macos/arm64":
         return None, "sistema senza installazione senza ricetta"
+    if app_id == "clipy":
+        # #352: la lettura statica non vede il dialogo all'apertura. Solo una nuova prova dal vivo può riaprire l'offerta.
+        return None, "Clipy 1.4.1 chiede Accessibilità al primo avvio (prova Mac #352)"
     reading = mac.get(app_id)
     if not reading or reading.get("sha256") != row["sha256"]:
         return None, "pacchetto Mac non ancora letto"

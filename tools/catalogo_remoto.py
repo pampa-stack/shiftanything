@@ -45,7 +45,7 @@ FORMAT = 1
 FORMAT_V2 = 2
 FORMAT_REPO = "shift-repo-v1"
 MAX_REPO_BYTES = 16 << 20
-MAX_CARDS = 2000
+MAX_CARDS = 2500
 # Le chiavi di una scheda che viaggiano nel file (le stesse che `crates/core/src/shift_cards.rs` legge); `functions` resta incorporato.
 CARD_KEYS = (
     "id name author level delivery category description alternatives license repo website logo screenshots license_url media_source "

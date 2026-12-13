@@ -180,8 +180,10 @@ con il controllo automatico, scegliere il file (AppImage su Linux; su Mac solo u
 può servire a lungo un file vecchio (l'app avvisa oltre 30 giorni; per il v2 il giorno nella `sequence` limita i file
 dal futuro). Non c'è scadenza firmata né chiave di ricambio nel file: cambiare chiave richiede una nuova uscita dell'app.
 
-Tetti (`crates/core/src/shift_catalog.rs`, `shift_cards.rs`): file 4 MiB, 2.000 id per piattaforma, 2.000 schede,
-8 sistemi, 8 architetture, id di 80 caratteri, firma 128 byte. Con le 591 schede il v2 pesa circa 1,07 MB.
+Tetti (`crates/core/src/shift_catalog.rs`, `shift_cards.rs`): file 4 MiB, 2.000 id per piattaforma, 2.500 schede,
+8 sistemi, 8 architetture, id di 80 caratteri, firma 128 byte. Con le 2.070 schede il v2 pesa circa 3,1 MB: il tetto dei 4 MiB
+finisce a circa 2.700 schede, oltre servono un altro formato (`-v3`) o un altro modo di spezzare il file.
+Le app con il tetto vecchio (2.000) rifiutano un file con più schede e restano sull'elenco salvato o incorporato: il tetto nuovo vale dalla prima uscita che lo contiene, e l'edizione con più di 2.000 schede si pubblica solo dopo.
 
 ## Chiave
 

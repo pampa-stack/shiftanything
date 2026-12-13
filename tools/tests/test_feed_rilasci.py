@@ -203,20 +203,20 @@ class Shape(unittest.TestCase):
                    public_pem=PUBLIC, lock=Path(self.dir.name) / "lock", **options)
         return json.loads(out.read_text())
 
-    def test_the_cut_keeps_everything_newer_than_the_third_ordinary_release_and_that_release(self):
+    def test_the_cut_keeps_everything_newer_than_the_fourth_ordinary_release_and_that_release(self):
         items = [release("o/r", "v9", prerelease=True), release("o/r", "v8", prerelease=True), release("o/r", "v7"),
                  release("o/r", "v6-rc", prerelease=True), release("o/r", "v6"), release("o/r", "v5"), release("o/r", "v4"), release("o/r", "v3")]
-        self.assertEqual(self.tags(self.build_list(items)), ["v9", "v8", "v7", "v6-rc", "v6", "v5"])
+        self.assertEqual(self.tags(self.build_list(items)), ["v9", "v8", "v7", "v6-rc", "v6", "v5", "v4"])
 
     def test_a_nightly_without_the_prerelease_flag_is_not_ordinary(self):
-        items = [release("o/r", "v3.0.0-nightly.5"), release("o/r", "v3.0.0-Nightly"), release("o/r", "v2"), release("o/r", "v1"), release("o/r", "v0.9"), release("o/r", "v0.8")]
-        self.assertEqual(self.tags(self.build_list(items)), ["v3.0.0-nightly.5", "v3.0.0-Nightly", "v2", "v1", "v0.9"])
+        items = [release("o/r", "v3.0.0-nightly.5"), release("o/r", "v3.0.0-Nightly"), release("o/r", "v2"), release("o/r", "v1"), release("o/r", "v0.9"), release("o/r", "v0.8"), release("o/r", "v0.7")]
+        self.assertEqual(self.tags(self.build_list(items)), ["v3.0.0-nightly.5", "v3.0.0-Nightly", "v2", "v1", "v0.9", "v0.8"])
 
-    def test_the_ordinary_rule_is_read_from_the_core_and_a_change_falls_back_to_the_first_15(self):
+    def test_the_ordinary_rule_is_read_from_the_core_and_a_change_falls_back_to_the_first_20(self):
         self.assertTrue(feed.ordinary_rule_is_unchanged())
         items = [release("o/r", f"v{n}") for n in range(40, 0, -1)]
         with mock.patch.object(feed, "ordinary_rule_is_unchanged", return_value=False):
-            self.assertEqual(self.tags(self.build_list(items)), [f"v{n}" for n in range(40, 25, -1)])
+            self.assertEqual(self.tags(self.build_list(items)), [f"v{n}" for n in range(40, 20, -1)])
 
     def test_the_stable_behind_many_prereleases_is_not_lost(self):
         items = [release("o/r", f"v2-rc{n}", prerelease=True) for n in range(6)] + [release("o/r", "v1")]
@@ -273,6 +273,82 @@ class Shape(unittest.TestCase):
         api = FakeApi({"o/a": [release("o/a", "v1")], "o/b": []})
         build_to(self.dir.name, api, self.previous(1), {"o/a": 30, "o/b": 100})
         self.assertEqual(sorted(api.asked), [("o/a", 30), ("o/b", 100)])
+
+
+class Receipts(unittest.TestCase):
+    """Le release che le ricevute citano stanno sempre nel file (#661), oltre la finestra, in ordine di data."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+
+    def dated(self, repo, tag, day, **options):
+        item = release(repo, tag, **options)
+        item["published_at"] = f"2026-11-{day:02d}T10:00:00Z"
+        return item
+
+    def build(self, api, receipts, plan=None):
+        out = Path(self.dir.name) / "feed.json"
+        log = io.StringIO()
+        with contextlib.redirect_stderr(log):
+            feed.build(out, api, previous=previous_file(self.dir.name, 1), now=NOW, plan=plan or {"o/r": 30}, say=lambda *a, **k: print(*a, file=log),
+                       public_pem=PUBLIC, lock=Path(self.dir.name) / "lock", receipts=receipts)
+        return json.loads(out.read_text()), log.getvalue()
+
+    def listed(self, count=8):
+        return [self.dated("o/r", f"v{n}", n) for n in range(count, 0, -1)]
+
+    def test_a_receipt_tag_outside_the_window_but_in_the_page_is_added_without_a_request(self):
+        api = FakeApi({"o/r": self.listed()})
+        api.by_tag = mock.Mock(side_effect=AssertionError("the page already had it"))
+        document, _ = self.build(api, {"o/r": ["v1"]})
+        self.assertEqual([r["tag_name"] for r in document["releases"]["o/r"]], ["v8", "v7", "v6", "v5", "v1"])
+
+    def test_a_receipt_tag_beyond_the_page_is_fetched_and_the_list_stays_in_date_order(self):
+        api = FakeApi({"o/r": self.listed()})
+        old = self.dated("o/r", "v0.5", 3)
+        api.by_tag = mock.Mock(return_value=old)
+        document, _ = self.build(api, {"o/r": ["v0.5"]})
+        api.by_tag.assert_called_once_with("o/r", "v0.5")
+        tags = [r["tag_name"] for r in document["releases"]["o/r"]]
+        self.assertEqual(tags, ["v8", "v7", "v6", "v5", "v0.5"])
+        self.assertEqual(tags, [r["tag_name"] for r in feed.by_date(document["releases"]["o/r"])])
+
+    def test_a_receipt_tag_that_is_gone_is_counted_reported_and_left_out(self):
+        api = FakeApi({"o/r": self.listed()})
+        api.by_tag = mock.Mock(side_effect=feed.NotFound("x"))
+        document, log = self.build(api, {"o/r": ["v0.1"]})
+        self.assertNotIn("v0.1", [r["tag_name"] for r in document["releases"]["o/r"]])
+        self.assertIn("o/r@v0.1", log)
+        self.assertIn("404 1", log)
+
+    def test_receipts_do_not_count_against_the_cap_and_other_repos_are_ignored(self):
+        many = [self.dated("o/r", f"v{n}", 1 + n % 28) for n in range(40, 0, -1)]
+        api = FakeApi({"o/r": many})
+        api.by_tag = mock.Mock(side_effect=AssertionError("not asked"))
+        document, log = self.build(api, {"o/r": ["v1", "v2"], "x/outside": ["v9"]})
+        tags = [r["tag_name"] for r in document["releases"]["o/r"]]
+        self.assertTrue({"v1", "v2"} <= set(tags))
+        self.assertNotIn("x/outside", document["releases"])
+        self.assertIn("fuori dal piano 1", log)
+
+    def test_the_receipt_file_is_read_and_a_bad_shape_is_refused(self):
+        path = Path(self.dir.name) / "ricevute.json"
+        path.write_text(json.dumps({"o/r": ["v1", "v1", "v0"]}))
+        self.assertEqual(feed.receipt_tags(path), {"o/r": ["v0", "v1"]})
+        for bad in ("[]", "{}", '{"o/r": "v1"}', "no"):
+            path.write_text(bad)
+            with self.assertRaises(feed.Refused):
+                feed.receipt_tags(path)
+
+    def test_the_real_receipt_tables_give_the_tags_the_launcher_needs(self):
+        """Fa girare l'example vero del core (se c'è `cargo`): le ricevute di Wordcraft sono la causa del #661."""
+        import shutil
+
+        if not shutil.which("cargo"):
+            self.skipTest("senza cargo")
+        found = feed.receipt_tags()
+        self.assertIn("v0.19.1", found["storytold/wordcraft"])
 
 
 class Sequence(unittest.TestCase):

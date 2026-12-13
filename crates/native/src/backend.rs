@@ -3017,7 +3017,7 @@ fn with_package_here(
         .as_ref()
         .filter(|copy| copy.source != artcraft_launcher_core::status::InstallSource::Launcher || record.is_some())
         .map(|_| shared.system_kinds());
-    let has_package = |release| match (&installed, &system) {
+    let has_package = |release: &Release| match (&installed, &system) {
         (Some(copy), Some(system)) => planned_asset_on(app, release, platform, &options, (Some(copy), record.as_ref()), Some(system)).is_some(),
         (Some(copy), None) => artcraft_launcher_core::platform::has_package_for_update_from(app, release, platform, copy.version.as_ref()),
         (None, _) => artcraft_launcher_core::platform::has_package_for(app, release, platform),

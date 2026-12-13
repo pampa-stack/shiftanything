@@ -1,50 +1,40 @@
 #!/usr/bin/env python3
 """Ogni giorno cerca app desktop open source nuove e prepara le schede proposte (#208, decisione del 9 dic 2026).
 
-È uno script, non un agente: percorso fisso, nessuna valutazione a giudizio. Legge:
-- GitHub Trending (pagina web, `since=daily` e `since=weekly`): nessuna chiamata all'API;
-- 3 liste curate di app open source, scelte per più di 1.000 stelle e un commit negli ultimi 6 mesi (tabella nella PR):
-  jaywcjlove/awesome-mac, tauri-apps/awesome-tauri, Axorax/awesome-free-apps (il README grezzo, nessuna API).
-Per ogni repository nuovo (non già in crates/core/curated.json, non già valutato) legge la pagina del repository e la
-pagina della release, e applica lo STESSO standard di `standard_installabile.py` (oltre 1.000 stelle, release stabile entro
-1.095 giorni, pacchetto del programma per sistema e chip, hash SHA-256 pubblicato): `standard_installabile.evaluate`, non una
-copia. Chi passa per almeno un sistema entra nel file delle proposte.
+Legge GitHub Trending (giornaliero, settimanale e mensile) e le tre liste awesome già in uso.
+Le pagine pubbliche offrono i candidati e i metadati del repository. La cache delle release usa
+una chiamata API per repository. Lo standard valuta il pacchetto per ogni sistema e chip.
+I repository con release recente e senza pacchetti candidati sono proposti con il solo link.
 
-    python3 tools/app_nuove_trending.py --cache CARTELLA [--max-repo 80] [--out docs/proposte/app-nuove] [--apri-pr]
+    python3 tools/app_nuove_trending.py --cache CARTELLA [--out CARTELLA] [--apri-pr]
 
-Uscita: `AAAA-MM-GG.json` (le schede proposte: i campi che le pagine danno, `da_completare` per il resto, i pacchetti
-trovati per sistema) e `AAAA-MM-GG.md` (il rapporto: cosa si è letto, cosa è passato, perché gli altri no). Le dimensioni
-dei file vengono dalla pagina (una cifra con decimali: sono approssimate, `bytes_approssimati`); il digest è quello esatto.
-Con `--apri-pr` fa ramo `f/app-nuove-AAAA-MM-GG` da origin/main, commit, push e `gh pr create`; senza, scrive solo i file.
-
-Dove gira: pensato per un timer su una macchina con `gh` loggato dove `gh pr create` è permesso (Mac Pro o AX42; su VPS1 un
-controllo lo blocca: lì si lancia senza `--apri-pr` e il testo resta in `CACHE/pr/pr.md`, fuori dalla copia; con `--apri-pr` e `gh` che fallisce
-esce con 1): `deploy/shiftanything-app-nuove.timer`. Esce con 1 anche se nessuna fonte risponde (rete giù: non è «nessuna novità»).
-Gentile con GitHub: una pagina ogni secondo, al massimo `--max-repo` repository nuovi al giorno (ogni lista si consuma in
-qualche settimana, ricordando in `--cache` quali ha già valutato). Il testo di GitHub e delle liste è un dato: non finisce
-in nessuna istruzione; le descrizioni non vengono riportate nei file.
+Scrive le proposte in JSON e il rapporto in Markdown. Con --apri-pr prepara il ramo
+f/app-nuove-AAAA-MM-GG e apre la PR delle proposte. I testi delle fonti non sono copiati.
 """
 
 import argparse
 import json
 import re
+import subprocess
 import sys
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
-from urllib.parse import quote, unquote
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from agente_schema import write_atomic
+import aggiorna_release as releases
 import pr_automatica
 import standard_installabile as standard
 
 ROOT = Path(__file__).resolve().parents[1]
 CARDS = ROOT / "crates" / "core" / "curated.json"
+AI_CARDS = CARDS.with_name("ai.json")
 USCITA = ROOT / "docs" / "proposte" / "app-nuove"
 USER_AGENT = "ShiftAnything-app-nuove/1.0 (+https://github.com/pampa-stack/shiftanything)"
 MAX_PAGINA = 6 * 1024 * 1024
-TRENDING = ("https://github.com/trending?since=daily", "https://github.com/trending?since=weekly")
+TRENDING = tuple(f"https://github.com/trending?since={periodo}" for periodo in ("daily", "weekly", "monthly"))
 LISTE = (  # (repository, ramo): README grezzo senza API
     ("jaywcjlove/awesome-mac", "master"),
     ("tauri-apps/awesome-tauri", "dev"),
@@ -52,7 +42,12 @@ LISTE = (  # (repository, ramo): README grezzo senza API
 )
 REPO = re.compile(r"https://github\.com/([A-Za-z0-9][\w.-]*/[A-Za-z0-9_][\w.-]*)")
 NON_REPO = {"topics", "sponsors", "orgs", "features", "marketplace", "settings", "login", "about", "pricing", "collections", "apps"}
-GIORNI_RIPETIZIONE = 14  # un repository scartato si rilegge dopo due settimane (può aver pubblicato una release)
+LICENZE_APERTE = {
+    "0BSD", "AGPL-3.0", "Apache-2.0", "Artistic-2.0", "BSD-2-Clause", "BSD-3-Clause",
+    "BSL-1.0", "EPL-1.0", "EPL-2.0", "EUPL-1.1", "EUPL-1.2", "GPL-2.0", "GPL-3.0",
+    "ISC", "LGPL-2.1", "LGPL-3.0", "MIT", "MPL-2.0", "MS-PL", "PostgreSQL", "Unlicense", "Zlib",
+}
+SENZA_PACCHETTO = {"nessun pacchetto per questo sistema e chip", "solo pacchetti di un altro componente"}
 
 
 def scarica(url):
@@ -98,46 +93,10 @@ def pagina_repo(html):
             "license": licenza.group(1) if licenza else None}
 
 
-GRANDEZZE = {"bytes": 1, "kb": 1024, "kib": 1024, "mb": 1024**2, "mib": 1024**2, "gb": 1024**3, "gib": 1024**3}
-
-
-def release_da_pagine(repo, pagina_ultima, url_finale, pagina_file):
-    """La release come la vede `standard_installabile.evaluate`, letta dalle pagine web.
-
-    `pagina_ultima` è /releases/latest (GitHub non porta lì una bozza né una pre-release), `url_finale` dove è finita,
-    `pagina_file` la pagina `expanded_assets/<tag>`. Senza release: `{"missing": True}`."""
-    tag = re.search(rf"/{re.escape(repo)}/releases/tag/([^/?#]+)", url_finale, re.I)
-    if not tag:
-        return {"missing": True}
-    data = re.search(r'<relative-time[^>]*datetime="([^"]+)"', pagina_ultima)
-    posizioni = list(re.finditer(rf'href="(/{re.escape(repo)}/releases/download/[^"/]+/([^"?#]+))"', pagina_file, re.I))
-    file = []
-    for indice, trovato in enumerate(posizioni):
-        fine = posizioni[indice + 1].start() if indice + 1 < len(posizioni) else len(pagina_file)
-        tratto = pagina_file[trovato.start():fine]
-        digest = re.search(r"sha256:([0-9a-f]{64})", tratto)
-        misura = re.search(r">\s*([\d.]+)\s*(Bytes|KB|MB|GB|KiB|MiB|GiB)\s*<", tratto, re.I)
-        grandezza = int(float(misura.group(1)) * GRANDEZZE[misura.group(2).lower()]) if misura else 0
-        file.append({"name": unquote(trovato.group(2)), "size": grandezza,
-                     "digest": f"sha256:{digest.group(1)}" if digest else None,
-                     "browser_download_url": "https://github.com" + trovato.group(1)})
-    return {"tag_name": unquote(tag.group(1)), "name": unquote(tag.group(1)), "draft": False, "prerelease": False,
-            "html_url": f"https://github.com/{repo}/releases/tag/{tag.group(1)}",
-            "published_at": data.group(1) if data else None, "assets": file}
-
-
-def leggi_release(repo, scarica_pagina):
-    pagina, finale = scarica_pagina(f"https://github.com/{repo}/releases/latest")
-    tag = re.search(rf"/{re.escape(repo)}/releases/tag/([^/?#]+)", finale, re.I)
-    if not tag:
-        return {"missing": True}
-    elenco, _ = scarica_pagina(f"https://github.com/{repo}/releases/expanded_assets/{tag.group(1)}")
-    return release_da_pagine(repo, pagina, finale, elenco)
-
-
 def chiave_repo(url_o_repo):
-    trovato = standard.GITHUB_REPO.match(url_o_repo.rstrip("/") if url_o_repo.startswith("http") else f"https://github.com/{url_o_repo}")
-    return trovato.group(1).lower() if trovato else url_o_repo.lower()
+    url = url_o_repo if url_o_repo.startswith("http") else f"https://github.com/{url_o_repo}"
+    trovato = re.match(r"https://github\.com/([\w.-]+/[\w.-]+)(?:/|$)", url, re.I)
+    return trovato.group(1).removesuffix(".git").lower() if trovato else url_o_repo.lower()
 
 
 def repo_del_catalogo(schede):
@@ -158,12 +117,12 @@ def id_libero(nome, usati):
 
 
 def valuta(repo, pagina, release, oggi, usati_id):
-    """La scheda proposta, o (None, motivo). `pagina` da pagina_repo, `release` da release_da_pagine."""
+    """La scheda proposta, o (None, motivo). `pagina` da pagina_repo, `release` dalla cache dello standard."""
     if pagina["stars"] is None:
         return None, "stelle non lette"
     if pagina["archived"]:
         return None, "repository archiviato"
-    if not pagina["license"] or pagina["license"] in ("NOASSERTION", "NONE"):
+    if pagina["license"] not in LICENZE_APERTE:
         return None, "nessuna licenza open source dichiarata"
     nome = repo.split("/")[1]
     scheda = {"id": id_libero(nome, usati_id), "name": nome, "repo": f"https://github.com/{repo}"}
@@ -172,81 +131,84 @@ def valuta(repo, pagina, release, oggi, usati_id):
         esito = standard.evaluate(scheda, pagina["stars"], release, sistema, oggi)
         if esito["passes"]:
             sistemi[sistema] = {"asset": esito["asset"], "tag": esito["tag"], "sha256": esito["sha256"], "url": esito["url"],
-                                "release_date": esito["release_date"], "bytes_approssimati": esito["bytes"]}
+                                "release_date": esito["release_date"], "bytes": esito["bytes"]}
         else:
             motivi[sistema] = esito["why"]
-    if not sistemi:
+    if not sistemi and not set(motivi.values()) <= SENZA_PACCHETTO:
         return None, "; ".join(sorted(set(motivi.values())))[:160]
     return {
         **scheda, "author": repo.split("/")[0], "license": pagina["license"],
         "releases": f"https://github.com/{repo}/releases", "stars": pagina["stars"],
         "da_completare": ["description.it", "description.en", "level", "category", "alternatives", "license_url", "website",
-                          "functions", "agent", "delivery", "prova su un sistema vero"],
-        "proposta": {"sistemi": sistemi, "non_passa": motivi},
+                          "functions", "agent", "delivery"],
+        "proposta": {"sistemi": sistemi, "non_passa": motivi, "solo_repo": not sistemi},
     }, ""
 
 
-def esegui(cards, cache, max_repo, oggi, scarica_pagina=scarica, trending=TRENDING, liste=LISTE):
+def esegui(cards, cache, max_repo, oggi, scarica_pagina=scarica, trending=TRENDING, liste=LISTE, leggi_release=releases.github):
     """Il giro intero. Torna (proposte, rapporto)."""
     cache.mkdir(parents=True, exist_ok=True)
     percorso_stato = cache / "stato.json"
     stato = json.loads(percorso_stato.read_text(encoding="utf-8")) if percorso_stato.is_file() else {}
     gia_in_catalogo = repo_del_catalogo(cards)
     usati_id = {c["id"] for c in cards}
-    fonti: dict[str, dict] = {}
+    fonti = {}
     errori: list[str] = []
     for url in trending:
         try:
             for repo, stelle in da_trending(scarica_pagina(url)[0]):
-                fonti.setdefault(repo, {"fonte": "trending", "stelle": stelle})
+                fonti.setdefault(repo.lower(), (repo, url, stelle))
         except (OSError, ValueError) as errore:
             errori.append(f"{url}: {errore.__class__.__name__}")
     for repo_lista, ramo in liste:
         try:
-            testo, _ = scarica_pagina(f"https://raw.githubusercontent.com/{repo_lista}/{ramo}/README.md")
+            url = f"https://raw.githubusercontent.com/{repo_lista}/{ramo}/README.md"
+            testo, _ = scarica_pagina(url)
             for repo in da_lista(testo):
-                fonti.setdefault(repo, {"fonte": f"lista {repo_lista}", "stelle": None})
+                fonti.setdefault(repo.lower(), (repo, url, None))
         except (OSError, ValueError) as errore:
             errori.append(f"{repo_lista}: {errore.__class__.__name__}")
     fonti_totali, fonti_fallite = len(trending) + len(liste), len(errori)
     da_valutare, saltati_catalogo, saltati_stato = [], 0, 0
-    for repo, info in fonti.items():
+    for repo, fonte, stelle in fonti.values():
         if chiave_repo(repo) in gia_in_catalogo:
             saltati_catalogo += 1
             continue
         visto = stato.get(repo.lower())
-        if visto and (visto["proposta"] or (oggi - date.fromisoformat(visto["data"])).days < GIORNI_RIPETIZIONE):
+        if visto:
             saltati_stato += 1
             continue
-        da_valutare.append((repo, info))
-    # Trending prima (è la novità del giorno), poi le liste nell'ordine del README.
-    da_valutare.sort(key=lambda riga: riga[1]["fonte"] != "trending")
+        da_valutare.append((repo, fonte, stelle))
+    release_cache = standard.Cache(cache / "release", leggi_release)
+    selezionati = da_valutare[:max_repo]
     proposte, scartati = [], {}
-    for repo, info in da_valutare[:max_repo]:
+    for repo, fonte, stelle in selezionati:
         try:
             pagina_html, _ = scarica_pagina(f"https://github.com/{repo}")
             pagina = pagina_repo(pagina_html)
-            if info["stelle"] and pagina["stars"] is None:
-                pagina["stars"] = info["stelle"]
+            if stelle and pagina["stars"] is None:
+                pagina["stars"] = stelle
             if pagina["stars"] is None or pagina["stars"] <= standard.MIN_STARS or pagina["archived"]:
                 scheda, motivo = None, "stelle non oltre 1000" if pagina["stars"] is not None and not pagina["archived"] else "archiviato o senza stelle"
+            elif pagina["license"] not in LICENZE_APERTE:
+                scheda, motivo = None, "nessuna licenza open source dichiarata"
             else:
-                release = leggi_release(repo, scarica_pagina)
+                release = release_cache.release(repo)
                 scheda, motivo = valuta(repo, pagina, release, oggi, usati_id)
-        except (OSError, ValueError) as errore:
+        except (OSError, ValueError, subprocess.TimeoutExpired) as errore:
             errori.append(f"{repo}: {errore.__class__.__name__}")
             continue  # non si ricorda: riprova domani
         stato[repo.lower()] = {"data": oggi.isoformat(), "proposta": scheda is not None}
         if scheda:
-            scheda["fonte"] = info["fonte"]
+            scheda["fonte"] = fonte
             usati_id.add(scheda["id"])
             proposte.append(scheda)
         else:
             scartati[motivo] = scartati.get(motivo, 0) + 1
-    percorso_stato.write_text(json.dumps(stato, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    write_atomic(percorso_stato, json.dumps(stato, ensure_ascii=False, sort_keys=True) + "\n")
     rapporto = {"giorno": oggi.isoformat(), "fonti_totali": fonti_totali, "fonti_fallite": fonti_fallite, "letti_dalle_fonti": len(fonti), "gia_in_catalogo": saltati_catalogo,
-                "gia_valutati": saltati_stato, "valutati_oggi": min(len(da_valutare), max_repo),
-                "ancora_da_valutare": max(0, len(da_valutare) - max_repo), "proposte": len(proposte),
+                "gia_valutati": saltati_stato, "valutati_oggi": len(selezionati),
+                "ancora_da_valutare": len(da_valutare) - len(selezionati), "proposte": len(proposte),
                 "scartati_perche": dict(sorted(scartati.items(), key=lambda riga: -riga[1])), "errori": errori}
     return proposte, rapporto
 
@@ -260,6 +222,7 @@ def testo_rapporto(proposte, rapporto):
         righe += ["| App | Stelle | Licenza | Sistemi che passano | Fonte |", "|---|---:|---|---|---|"]
         for p in proposte:
             sistemi = ", ".join(f"{s} ({v['asset']})" for s, v in p["proposta"]["sistemi"].items())
+            sistemi = sistemi or "Solo repo"
             righe.append(f"| [{p['name']}]({p['repo']}) | {p['stars']} | {p['license']} | {sistemi} | {p['fonte']} |")
         righe.append("")
     if rapporto["scartati_perche"]:
@@ -267,17 +230,19 @@ def testo_rapporto(proposte, rapporto):
     if rapporto["errori"]:
         righe += ["Pagine non lette (si ritenta domani):", ""] + [f"- {e}" for e in rapporto["errori"]] + [""]
     righe += ["Le schede proposte hanno solo i campi che le pagine danno; `da_completare` elenca il resto. Nessuna app è nel catalogo "
-              "finché una persona non l'ha provata e completata."]
+              "finché le schede non sono state completate e integrate."]
     return "\n".join(righe) + "\n"
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cache", required=True, type=Path, help="cartella che ricorda cosa è già stato valutato (e dove vanno il testo della PR e, senza --apri-pr, le proposte)")
-    parser.add_argument("--max-repo", type=int, default=80, help="repository nuovi da valutare in un giro")
+    parser.add_argument("--max-repo", type=int, help="limite facoltativo di repository per una prova")
     parser.add_argument("--out", type=Path, help="dove scrivere le proposte (con --apri-pr: docs/proposte/app-nuove del repo; senza: CACHE/proposte, fuori dalla copia)")
     parser.add_argument("--apri-pr", action="store_true", help="ramo, commit, push e gh pr create")
     argomenti = parser.parse_args(argv)
+    if argomenti.max_repo is not None and argomenti.max_repo < 1:
+        parser.error("--max-repo deve essere positivo")
     oggi = datetime.now(timezone.utc).date()
     ramo = f"f/app-nuove-{oggi.isoformat()}"
     titolo_generico = f"App nuove: proposte del {oggi.isoformat()}"
@@ -295,6 +260,7 @@ def main(argv=None):
                     return 1 if esito["errore"] else 0
                 guardia.attiva(lambda: scritti)  # da qui, se il giro non finisce (errore, SIGTERM) i file del giorno si tolgono, anche dall'indice
             cards = json.loads(CARDS.read_text(encoding="utf-8"))
+            cards.extend(json.loads(AI_CARDS.read_text(encoding="utf-8"))["entries"])
             proposte, rapporto = esegui(cards, argomenti.cache, argomenti.max_repo, oggi, scarica_pagina=scarica)
             if rapporto["fonti_fallite"] and rapporto["fonti_fallite"] >= rapporto["fonti_totali"]:
                 # Nessuna fonte ha risposto (rete giù, GitHub irraggiungibile): non è «nessuna novità», è un giro non fatto. Systemd lo ritenta.

@@ -17,6 +17,7 @@ import ai_pagine
 import ai_scheda
 import etichette_tauri
 import sezioni_tauri
+from pagine_in_arrivo import pagina as pagina_in_arrivo
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONT = ROOT / "apps" / "shiftanything-tauri-proof" / "frontend"
@@ -68,9 +69,23 @@ class Pagine(unittest.TestCase):
                 self.assertNotIn(f'data-native-app="{identificativo}"', pagina)
             self.assertEqual(len(re.findall(r'data-ai-kind="', pagina)), 3 * len(INSTALLABILI), nome)
 
-    def test_la_barra_ha_le_cinque_sezioni_nell_ordine_di_design_e_due_sono_spente(self):
+    def test_la_barra_ha_le_cinque_sezioni_vere_e_nessuna_voce_in_arrivo(self):
         for nome in ("it", "en"):
             pagina = PAGES[nome]
+            barra = re.search(r'<nav class="sections" aria-label="([^"]+)">(.*?)</nav>', pagina, re.S)
+            self.assertIsNotNone(barra, nome)
+            voci = re.findall(r'<button type="button" class="section-tab"([^>]*)>(.*?)</button>', barra[2])
+            self.assertEqual([re.sub(r"<[^>]+>", "", testo) for _, testo in voci], ["App", "Repo", "AI", "Explain", "Creator"], nome)
+            self.assertEqual(len(re.findall(r"data-section-tab=", pagina)), 5, nome)
+            self.assertEqual(len(re.findall(r"data-section-soon=", pagina)), 0, nome)
+            self.assertNotIn('role="separator"', barra[2], nome)
+            self.assertNotRegex(barra[0], "In arrivo|Coming soon", nome)
+            self.assertNotIn("prompticraft", barra[0].lower(), nome)
+        self.assertEqual([s[0] for s in sezioni_tauri.sezioni_del_menu()], ["app", "repo", "ai", "explain", "creator"])
+
+    def test_con_l_interruttore_acceso_la_barra_ha_anche_prompticraft_con_il_suo_in_arrivo(self):
+        for nome in ("it", "en"):
+            pagina = pagina_in_arrivo(nome)
             barra = re.search(r'<nav class="sections" aria-label="([^"]+)">(.*?)</nav>', pagina, re.S)
             self.assertIsNotNone(barra, nome)
             self.assertEqual(barra[1], "Sezioni" if nome == "it" else "Sections")
@@ -117,9 +132,15 @@ class Pagine(unittest.TestCase):
     def test_ai_install_js_ha_una_sintassi_valida(self):
         self.assertEqual(subprocess.run(["node", "--check", str(FRONT / "ai-install.js")], capture_output=True).returncode, 0)
 
-    def test_le_schede_della_sezione_ai_che_non_ci_sono_ancora_sono_spente_e_lo_dicono(self):
+    def test_la_sezione_ai_non_ha_schede_spente_nelle_pagine_vere(self):
         for nome in ("it", "en"):
             pagina = PAGES[nome]
+            self.assertNotIn("data-ai-soon", pagina, nome)
+            self.assertNotIn('class="soon-tab"', pagina, nome)
+
+    def test_con_l_interruttore_acceso_le_schede_ai_che_non_ci_sono_ancora_sono_spente_e_lo_dicono(self):
+        for nome in ("it", "en"):
+            pagina = pagina_in_arrivo(nome)
             spente = re.findall(r'<button type="button" class="soon-tab"[^>]*data-ai-soon="(\w+)"[^>]*aria-disabled="true"[^>]*>(.*?)</button>', pagina)
             self.assertEqual([i for i, _ in spente], ["installed", "starter", "ranking"], nome)
             for _, testo in spente:

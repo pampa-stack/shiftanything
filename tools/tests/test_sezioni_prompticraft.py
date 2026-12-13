@@ -7,6 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import sezioni_tauri
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pagine_in_arrivo import pagina as pagina_in_arrivo  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONT = ROOT / "apps" / "shiftanything-tauri-proof" / "frontend"
@@ -22,7 +24,8 @@ NOTE_DI_DESIGN = (
 
 
 def pannello(lingua):
-    pagina = (FRONT / f"{lingua}.html").read_text(encoding="utf-8")
+    """Le pagine vere non hanno la sezione (interruttore spento, 13 dic 2026): il codice si prova sulla pagina con l'interruttore acceso."""
+    pagina = pagina_in_arrivo(lingua)
     blocco = re.search(r"<!--s:pcpanel-->(.*?)<!--/s:pcpanel-->", pagina, re.S)
     assert blocco, lingua
     return pagina, blocco[1]
@@ -149,6 +152,12 @@ class Prompticraft(unittest.TestCase):
             ids = re.findall(r'\bid="([^"]+)"', pc)
             self.assertEqual(len(ids), len(set(ids)), f"{lingua}: id duplicati nel pannello: {ids}")
         self.assertEqual(sezioni_tauri.main(["--check"]), 0)
+
+    def test_le_pagine_vere_non_hanno_prompticraft_ne_il_suo_script(self):
+        for lingua in ("it", "en"):
+            pagina = (FRONT / f"{lingua}.html").read_text(encoding="utf-8")
+            for assente in ('data-section-tab="prompticraft"', "data-prompticraft-panel", "prompticraft.js", "pc-panel", "ExplainCraft", "prompticraft-bar-note"):
+                self.assertNotIn(assente, pagina, f"{lingua}: {assente}")
 
 
 if __name__ == "__main__":

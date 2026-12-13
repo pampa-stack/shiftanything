@@ -14,9 +14,11 @@ import {join, extname} from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {closeChromeProfile} from './chrome_profile.mjs';
+import {frontendInArrivo} from './aiuti/frontend_in_arrivo.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
-const front = join(root, 'apps/shiftanything-tauri-proof/frontend');
+// Usa le pagine con i prodotti «In arrivo» accesi: nelle pagine vere sono spenti (13 dic 2026), il codice resta provato.
+const front = frontendInArrivo(root);
 const chrome = [process.env.CHROME_BIN, 'google-chrome', 'chromium', 'chromium-browser'].filter(Boolean)
   .find(name => spawnSync(name, ['--version'], {stdio: 'ignore'}).status === 0);
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.ttf': 'font/ttf'};

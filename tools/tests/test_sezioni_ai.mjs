@@ -16,9 +16,11 @@ import assert from 'node:assert/strict';
 import {closeChromeProfile} from './chrome_profile.mjs';
 import {chromePipe} from './chrome_pipe.mjs';
 import {observeFor, waitFor} from './wait_for.mjs';
+import {frontendInArrivo} from './aiuti/frontend_in_arrivo.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
-const front = join(root, 'apps/shiftanything-tauri-proof/frontend');
+// Usa le pagine con i prodotti «In arrivo» accesi: nelle pagine vere sono spenti (13 dic 2026), il codice resta provato.
+const front = frontendInArrivo(root);
 const read = path => JSON.parse(readFileSync(join(root, path), 'utf8'));
 const apps = read('crates/core/curated.json');
 const ai = read('crates/core/ai.json');
@@ -146,6 +148,7 @@ test.before(async () => {
 import copy, pathlib, re, sys
 sys.path.insert(0, 'tools')
 import sezioni_tauri
+sezioni_tauri.PRODOTTI_IN_ARRIVO = True
 sezioni_tauri.SEZIONI = tuple((i, n, True) if i == 'ai' else (i, n, a) for i, n, a in sezioni_tauri.SEZIONI)
 app, ai, programmi = sezioni_tauri.carica()
 out = pathlib.Path(sys.argv[1])

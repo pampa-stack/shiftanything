@@ -12,10 +12,13 @@ Le schede della sezione App e il loro ordine restano quelli di Doop e di `curate
 
     python3 tools/sezioni_tauri.py            # riscrive it.html, en.html, index.html e catalog.js
     python3 tools/sezioni_tauri.py --check    # fallisce se una pagina non è aggiornata
+    python3 tools/sezioni_tauri.py --prodotti-in-arrivo-in DIR   # le pagine con tutto acceso in DIR, per le prove del codice spento
 """
 
+import contextlib
 import hashlib
 import json
+import os
 import re
 import sys
 from html import escape
@@ -49,6 +52,44 @@ SEZIONI = (
 )
 ANTEPRIMA = frozenset({"prompticraft"})
 SEPARATORE_PRIMA_DI = "prompticraft"
+# Interruttore di build (13 dic 2026, richiesta di Pampa): i nostri prodotti non ancora fatti restano fuori dal launcher.
+# Con l'interruttore spento (il predefinito) non entrano nelle pagine: la sezione Prompticraft con il suo pannello e il suo
+# script, il blocco ExplainCraft dentro Explain, le schede «In arrivo» di Explain (Preferiti, Cronologia) e di AI
+# (Installati, Starter kit, Classifica). Il codice che le disegna resta qui, per quando saranno vere:
+#     SHIFT_PRODOTTI_IN_ARRIVO=1 python3 tools/sezioni_tauri.py
+# rigenera le pagine con tutto acceso (e `--check` va dato con lo stesso valore). Nessuna pagina spenta tiene «In arrivo» nel menu.
+PRODOTTI_IN_ARRIVO = os.environ.get("SHIFT_PRODOTTI_IN_ARRIVO") == "1"
+
+
+@contextlib.contextmanager
+def prodotti_in_arrivo(acceso=True):
+    """Per i test del codice spento: dentro il blocco l'interruttore ha il valore dato, poi torna quello di prima."""
+    global PRODOTTI_IN_ARRIVO
+    prima = PRODOTTI_IN_ARRIVO
+    PRODOTTI_IN_ARRIVO = acceso
+    try:
+        yield
+    finally:
+        PRODOTTI_IN_ARRIVO = prima
+
+
+def scrivi_pagine_con_prodotti_in_arrivo(cartella):
+    """Scrive it.html, en.html e index.html con l'interruttore acceso in `cartella` (fuori dal repo): la base per provare in un browser
+    il codice che resta spento nelle pagine vere. Parte dalle pagine del repo, che sono la stessa pagina di Doop con le sezioni."""
+    cartella = Path(cartella)
+    app, ai, programmi = carica()
+    with prodotti_in_arrivo():
+        for lingua in ("it", "en"):
+            pagina = (FRONTEND / f"{lingua}.html").read_text(encoding="utf-8")
+            (cartella / f"{lingua}.html").write_text(apply(pagina, lingua, app, ai, programmi), encoding="utf-8")
+    (cartella / "index.html").write_text((cartella / "it.html").read_text(encoding="utf-8"), encoding="utf-8")
+
+
+def sezioni_del_menu():
+    """Le sezioni che entrano nella barra: con l'interruttore spento, solo quelle vere (né spente né in anteprima)."""
+    return tuple(
+        voce for voce in SEZIONI if PRODOTTI_IN_ARRIVO or (voce[2] and voce[0] not in ANTEPRIMA)
+    )
 # Schede della sezione AI che non funzionano ancora (passi 3 e 4 della #114; la Classifica aspetta la misura di Pampa).
 SCHEDE_IN_ARRIVO = (
     ("installed", {"it": "Installati", "en": "Installed"}),
@@ -281,6 +322,30 @@ def payload_explain(lingua, app, nomi_categorie=None):
     }
 
 
+def schede_explain_in_arrivo(lingua):
+    """Preferiti e Cronologia di Explain: due schede spente, fuori dalla pagina finché PRODOTTI_IN_ARRIVO è spento."""
+    if not PRODOTTI_IN_ARRIVO:
+        return ""
+    return (
+        f'<button type="button" class="soon-tab" data-explain-soon="favorites" aria-disabled="true" aria-describedby="explain-tab-soon-note">'
+        f'{escape(et("preferiti", lingua))}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
+        f'<button type="button" class="soon-tab" data-explain-soon="history" aria-disabled="true" aria-describedby="explain-tab-soon-note">'
+        f'{escape(et("cronologia", lingua))}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
+        f'<span id="explain-tab-soon-note" class="sr-only">{escape(t("in_arrivo_nota_scheda", lingua))}</span>'
+    )
+
+
+def blocco_explaincraft(lingua):
+    """Il riquadro ExplainCraft in fondo a Explain, con il tasto verso Prompticraft: c'è solo con la sezione Prompticraft accesa."""
+    if not PRODOTTI_IN_ARRIVO:
+        return ""
+    return (
+        '<div class="explain-craft"><img class="explain-icon" src="brand/explain-e.svg" alt="" width="38" height="38">'
+        f'<div class="explain-craft-copy"><h2>{escape(et("craft_titolo", lingua))}</h2><p>{escape(et("craft_testo", lingua))}</p></div>'
+        f'<button type="button" class="btn accent" data-explain-go-prompticraft>{escape(et("vai", lingua))}</button></div>'
+    )
+
+
 def pannello_explain(lingua, app, gruppi_cat=None, nomi_categorie=None):
     """Pannello Explain (#213, #271, DESIGN 07): stessa barra, colonna categorie, filtri, griglia a schede e dettaglio di App e AI."""
     gruppi_cat = gruppi_cat or []
@@ -324,12 +389,8 @@ def pannello_explain(lingua, app, gruppi_cat=None, nomi_categorie=None):
         '<div class="explain-bar">'
         f'<div class="explain-tabs" role="group" aria-label="{escape(et("schede", lingua))}">'
         f'<button type="button" class="on" data-explain-tab="explain" aria-pressed="true">{escape(et("spiega", lingua))}</button>'
-        f'<button type="button" class="soon-tab" data-explain-soon="favorites" aria-disabled="true" aria-describedby="explain-tab-soon-note">'
-        f'{escape(et("preferiti", lingua))}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
-        f'<button type="button" class="soon-tab" data-explain-soon="history" aria-disabled="true" aria-describedby="explain-tab-soon-note">'
-        f'{escape(et("cronologia", lingua))}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
+        f'{schede_explain_in_arrivo(lingua)}'
         "</div>"
-        f'<span id="explain-tab-soon-note" class="sr-only">{escape(t("in_arrivo_nota_scheda", lingua))}</span>'
         '<div class="spacer"></div>'
         f'<input class="inp" type="search" data-explain-search placeholder="{escape(et("cerca", lingua))}" aria-label="{escape(et("cerca", lingua))}">'
         "</div>"
@@ -366,9 +427,7 @@ def pannello_explain(lingua, app, gruppi_cat=None, nomi_categorie=None):
         '<div class="grid explain-grid" data-explain-grid></div>'
         f'<p class="catalog-empty" data-explain-empty hidden>{escape(et("nessuna", lingua))}</p></div>'
         '<article class="explain-detail" data-explain-detail hidden></article>'
-        '<div class="explain-craft"><img class="explain-icon" src="brand/explain-e.svg" alt="" width="38" height="38">'
-        f'<div class="explain-craft-copy"><h2>{escape(et("craft_titolo", lingua))}</h2><p>{escape(et("craft_testo", lingua))}</p></div>'
-        f'<button type="button" class="btn accent" data-explain-go-prompticraft>{escape(et("vai", lingua))}</button></div>'
+        f'{blocco_explaincraft(lingua)}'
         '<div class="explain-pending" data-explain-pending-wrap>'
         f'<div class="explain-section-bar"><h2>{escape(et("non_spiegate", lingua))}</h2>'
         f'<span class="bdg" data-explain-pending-badge>{totale_attesa}</span></div>'
@@ -968,7 +1027,7 @@ def pezzo(nome, html):
 
 def barra_sezioni(lingua):
     voci = []
-    for identificativo, nomi, attiva in SEZIONI:
+    for identificativo, nomi, attiva in sezioni_del_menu():
         if identificativo == SEPARATORE_PRIMA_DI:
             voci.append('<span class="section-sep" role="separator" aria-orientation="vertical"></span>')
         nome = escape(nomi[lingua])
@@ -988,14 +1047,18 @@ def barra_sezioni(lingua):
                 f'<button type="button" class="section-tab" data-section-soon="{identificativo}" aria-disabled="true" '
                 f'aria-describedby="section-soon-note">{nome}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
             )
-    nota = (
-        f'<span id="section-soon-note" class="sr-only">{escape(t("in_arrivo_nota_sezione", lingua))}</span>'
-        f'<span id="prompticraft-bar-note" class="sr-only">{escape(t("prompticraft_barra", lingua))}</span>'
-    )
+    nota = ""
+    if PRODOTTI_IN_ARRIVO:
+        nota = (
+            f'<span id="section-soon-note" class="sr-only">{escape(t("in_arrivo_nota_sezione", lingua))}</span>'
+            f'<span id="prompticraft-bar-note" class="sr-only">{escape(t("prompticraft_barra", lingua))}</span>'
+        )
     return pezzo("nav", f'<nav class="sections" aria-label="{escape(t("sezioni", lingua))}">{"".join(voci)}{nota}</nav>')
 
 
 def schede_ai_in_arrivo(lingua):
+    if not PRODOTTI_IN_ARRIVO:
+        return pezzo("schede", "")
     bottoni = "".join(
         f'<button type="button" class="soon-tab" data-only-section="ai" hidden data-ai-soon="{identificativo}" aria-disabled="true" '
         f'aria-describedby="tab-soon-note">{escape(nomi[lingua])}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
@@ -1173,13 +1236,14 @@ def apply(pagina, lingua, app, ai, programmi, creator=None):
     annunci = " ".join(
         f'data-text-{chiave}="{escape(t("annuncio_" + chiave, lingua))}"'
         for chiave in ("app", "ai", "explain", "creator", "prompticraft", "repo", "principiante", "intermedio", "esperto")
+        if PRODOTTI_IN_ARRIVO or chiave != "prompticraft"
     )
     pagina = pagina.replace(
         '<div class="body">',
         pezzo(
             "annuncio",
             f'<div class="sr-only" role="status" aria-live="polite" data-section-status {annunci}></div>'
-            f'<span id="tab-soon-note" class="sr-only">{escape(t("in_arrivo_nota_scheda", lingua))}</span>',
+            + (f'<span id="tab-soon-note" class="sr-only">{escape(t("in_arrivo_nota_scheda", lingua))}</span>' if PRODOTTI_IN_ARRIVO else ""),
         )
         + '<div class="body">',
         1,
@@ -1197,7 +1261,7 @@ def apply(pagina, lingua, app, ai, programmi, creator=None):
     assert pagina.count(marcatore) == 1, "il dettaglio del catalogo di Doop è cambiato"
     pagina = pagina.replace(
         marcatore,
-        pannello_explain(lingua, app, gruppi_cat, nomi_cat) + pannello_creator(lingua, creator) + pannello_prompticraft(lingua) + pezzo("repopanel", pannello_repo(lingua, nomi_cat)) + marcatore,
+        pannello_explain(lingua, app, gruppi_cat, nomi_cat) + pannello_creator(lingua, creator) + (pannello_prompticraft(lingua) if PRODOTTI_IN_ARRIVO else "") + pezzo("repopanel", pannello_repo(lingua, nomi_cat)) + marcatore,
         1,
     )
     assert pagina.count("</body>") == 1, "la pagina di Doop è cambiata"
@@ -1205,7 +1269,7 @@ def apply(pagina, lingua, app, ai, programmi, creator=None):
         "</body>",
         pezzo("explainscript", '<script src="explain.js"></script>')
         + pezzo("creatorscript", '<script src="creator.js"></script>')
-        + pezzo("pcscript", '<script src="prompticraft.js"></script>')
+        + (pezzo("pcscript", '<script src="prompticraft.js"></script>') if PRODOTTI_IN_ARRIVO else "")
         + pezzo("reposcript", '<script type="module" src="repo.js"></script>')
         + "</body>",
         1,
@@ -1465,6 +1529,9 @@ SEZIONE_JS = f"""  {MARCA_JS}
 
 
 def main(argv):
+    if argv[:1] == ["--prodotti-in-arrivo-in"]:
+        scrivi_pagine_con_prodotti_in_arrivo(argv[1])
+        return 0
     app, ai, programmi = carica()
     vecchi = []
     for lingua in ("it", "en"):

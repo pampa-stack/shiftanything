@@ -12,9 +12,11 @@ import {join, extname} from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {closeChromeProfile} from './chrome_profile.mjs';
+import {frontendInArrivo} from './aiuti/frontend_in_arrivo.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
-const front = join(root, 'apps/shiftanything-tauri-proof/frontend');
+// Usa le pagine con i prodotti «In arrivo» accesi: nelle pagine vere sono spenti (13 dic 2026), il codice resta provato.
+const front = frontendInArrivo(root);
 const chrome = [process.env.CHROME_BIN, 'google-chrome', 'chromium', 'chromium-browser'].filter(Boolean)
   .find(name => spawnSync(name, ['--version'], {stdio: 'ignore'}).status === 0);
 // Conteggi rappresentativi dello stato a regime (dopo il giro di project_stats di native.js):
@@ -170,7 +172,7 @@ for (const language of ['it', 'en']) {
           }
           document.querySelector('[data-section-tab="app"]').focus();
           const order = [document.activeElement.dataset.sectionTab];
-          for (let i = 0; i < 5; i++) {
+          for (let i = 0; i < 6; i++) {
             document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true}));
             order.push(document.activeElement.dataset?.sectionTab || '?');
           }
@@ -180,7 +182,7 @@ for (const language of ['it', 'en']) {
           assert.equal(active, true, `a ${width} px «${name}» prende il fuoco`);
           assert.equal(sized, true, `a ${width} px «${name}» ha un rettangolo visibile`);
         }
-        assert.deepEqual(keyboard.order, ['app', 'ai', 'explain', 'creator', 'prompticraft', 'app'], `a ${width} px le frecce girano fra le cinque voci`);
+        assert.deepEqual(keyboard.order, ['app', 'repo', 'ai', 'explain', 'creator', 'prompticraft', 'app'], `a ${width} px le frecce girano fra le sei voci (la sezione Repo, #578, mancava nell'attesa)`);
       } finally {
         await page.close();
       }

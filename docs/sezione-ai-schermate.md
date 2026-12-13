@@ -3,6 +3,14 @@
 Seguono `specs/sezioni-nuove/DESIGN.md` (schermate 01 e 03). I dati sono nella PR 1 (`docs/sezione-ai.md`); qui c'è quello che si vede.
 Spec, piano e critica: `specs/sezione-ai-schermate-115/`.
 
+> **13 dicembre 2026, richiesta di Pampa.** Finché non sono veri, i nostri prodotti non ancora fatti non entrano nelle pagine: la sezione
+> Prompticraft (con il suo pannello e `prompticraft.js`), il riquadro ExplainCraft in Explain, Preferiti e Cronologia di Explain,
+> Installati · Starter kit · Classifica di AI. Il menu ha App · Repo · AI · Explain · Creator e nessuna voce «In arrivo».
+> Il codice che li disegna resta in `tools/sezioni_tauri.py` dietro l'interruttore `PRODOTTI_IN_ARRIVO` (spento; si accende con
+> `SHIFT_PRODOTTI_IN_ARRIVO=1 python3 tools/sezioni_tauri.py`), e i test `test_sezioni_*` lo provano su pagine generate con l'interruttore
+> acceso (`tools/tests/pagine_in_arrivo.py`, `tools/tests/aiuti/frontend_in_arrivo.mjs`). `test_menu_senza_in_arrivo` guarda le pagine vere.
+> Le righe qui sotto descrivono il disegno completo, con l'interruttore acceso.
+
 ## Cosa c'è
 
 - **Barra delle sezioni** (`nav`, nome «Sezioni»): App · AI · Explain · Creator | Prompticraft. App, AI, Explain (#226) e Creator (#212) sono

@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import sezioni_tauri
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONT = ROOT / "apps" / "shiftanything-tauri-proof" / "frontend"
@@ -16,8 +17,12 @@ EE_FILES = sorted((ROOT / "ee" / "spiegazioni").glob("*.json"))
 EE = [json.loads(p.read_text(encoding="utf-8")) for p in EE_FILES]
 
 
-def payload(lingua):
-    pagina = (FRONT / f"{lingua}.html").read_text(encoding="utf-8")
+from pagine_in_arrivo import pagina as pagina_in_arrivo  # noqa: E402
+
+
+def payload(lingua, in_arrivo=False):
+    """La pagina vera (prodotti «In arrivo» spenti) o, con `in_arrivo`, quella con l'interruttore acceso."""
+    pagina = pagina_in_arrivo(lingua) if in_arrivo else (FRONT / f"{lingua}.html").read_text(encoding="utf-8")
     blocco = re.search(r'<script type="application/json" data-explain-data>(.*?)</script>', pagina, re.S)
     assert blocco, lingua
     return pagina, json.loads(blocco[1])
@@ -63,8 +68,8 @@ class Explain(unittest.TestCase):
                             self.assertTrue(affermazione["c"], voce["id"])
 
     def test_titoli_riga_quando_arriva_e_rimando_in_entrambe_le_lingue(self):
-        it, _ = payload("it")
-        en, _ = payload("en")
+        it, _ = payload("it", in_arrivo=True)
+        en, _ = payload("en", in_arrivo=True)
         for testo in ("Non ancora spiegate · le prepariamo noi", "prossima edizione del catalogo", "Vai a ExplainCraft", "Base · non tecnico", "Avanzato · tecnico"):
             self.assertIn(testo, it)
         for testo in ("Not yet explained · we prepare them for you", "next catalog edition", "Go to ExplainCraft", "Basic · non-technical", "Advanced · technical"):
@@ -76,7 +81,8 @@ class Explain(unittest.TestCase):
             self.assertIn('data-section-tab="explain"', pagina)
             self.assertNotIn('data-section-soon="explain"', pagina)
             self.assertRegex(pagina, r'data-section-tab="explain"[^>]*>Explain</button>')
-            self.assertIn('src="brand/explain-e.svg"', pagina)
+            self.assertNotIn('src="brand/explain-e.svg"', pagina, "l'icona viene dal riquadro ExplainCraft, spento")
+            self.assertIn('src="brand/explain-e.svg"', pagina_in_arrivo(lingua))
             self.assertIn('<script src="explain.js"></script>', pagina)
             self.assertIn('data-explain-panel hidden', pagina)
         icona = (FRONT / "brand" / "explain-e.svg").read_text(encoding="utf-8")
@@ -152,7 +158,7 @@ class Explain(unittest.TestCase):
 
     def test_struttura_design_system_loghi_locali_e_nessun_id_duplicato(self):
         for lingua in ("it", "en"):
-            pagina, dati = payload(lingua)
+            pagina, dati = payload(lingua, in_arrivo=True)
             pannello = re.search(r'<section class="explain-panel".*?</section>', pagina, re.S)[0]
             self.assertIn('class="explain-bar"', pannello, lingua)
             self.assertIn('class="explain-tabs" role="group"', pannello, lingua)
@@ -171,6 +177,13 @@ class Explain(unittest.TestCase):
             for voce in dati["explained"]:
                 if voce["logo"] is not None:
                     self.assertTrue(voce["logo"].startswith("media/"), f"{voce['id']}: logo non locale: {voce['logo']}")
+
+    def test_nelle_pagine_vere_explain_non_ha_schede_spente_ne_il_riquadro_explaincraft(self):
+        for lingua in ("it", "en"):
+            pagina, _ = payload(lingua)
+            pannello = re.search(r'<section class="explain-panel".*?</section>', pagina, re.S)[0]
+            for spento in ("data-explain-soon", "soon-tab", "soon-tag", "data-explain-go-prompticraft", "explain-craft", "ExplainCraft"):
+                self.assertNotIn(spento, pannello, f"{lingua}: {spento}")
 
     def test_pagine_aggiornate(self):
         self.assertEqual(sezioni_tauri.main(["--check"]), 0)

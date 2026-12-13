@@ -14,8 +14,7 @@ releaseAssets(first: 25, after: %s) {
 
 
 ADULT_TERMS = re.compile(
-    r"(?<![^\W_])(?:nsfw|hentai|porn(?:ography|ographic)?|xxx|adult[\s_-]+content|"
-    r"uncensored[\s_-]+ai)(?![^\W_])", re.IGNORECASE,
+    r"(?<![^\W_])(?:nsfw|hentai|porn(?:ography|ographic)?|xxx|adult[\s_-]+content)(?![^\W_])", re.IGNORECASE,
 )
 
 

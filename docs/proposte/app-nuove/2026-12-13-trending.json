@@ -4051,12 +4051,7 @@
         "installa": [],
         "sistemi": {
           "linux/x64": {
-            "asset": "CodexBarDesktop-v0.86.0-linux-x86_64.tar.gz",
-            "bytes": 267902,
-            "nota": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
-            "sha256": "41dd0ec2d98769c0c975d820c95f5654823dff82b02b6807fefcd98bb45a849e",
-            "tag": "v0.86.0",
-            "url": "https://github.com/steipete/CodexBar/releases/download/v0.86.0/CodexBarDesktop-v0.86.0-linux-x86_64.tar.gz"
+            "motivo": "solo pacchetti di un altro componente"
           },
           "macos/arm64": {
             "asset": "CodexBar-macos-universal-0.86.0.zip",
@@ -4075,11 +4070,6 @@
       "release": {
         "date": "2026-12-09",
         "packages": [
-          {
-            "platform": "linux",
-            "size_max": 267902,
-            "size_min": 267902
-          },
           {
             "platform": "macos",
             "size_max": 89857368,

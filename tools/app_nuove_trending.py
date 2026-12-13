@@ -23,6 +23,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from agente_schema import write_atomic
 import aggiorna_release as releases
 import pr_automatica
 import standard_installabile as standard
@@ -204,7 +205,7 @@ def esegui(cards, cache, max_repo, oggi, scarica_pagina=scarica, trending=TRENDI
             proposte.append(scheda)
         else:
             scartati[motivo] = scartati.get(motivo, 0) + 1
-    percorso_stato.write_text(json.dumps(stato, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    write_atomic(percorso_stato, json.dumps(stato, ensure_ascii=False, sort_keys=True) + "\n")
     rapporto = {"giorno": oggi.isoformat(), "fonti_totali": fonti_totali, "fonti_fallite": fonti_fallite, "letti_dalle_fonti": len(fonti), "gia_in_catalogo": saltati_catalogo,
                 "gia_valutati": saltati_stato, "valutati_oggi": len(selezionati),
                 "ancora_da_valutare": len(da_valutare) - len(selezionati), "proposte": len(proposte),

@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import app_nuove_trending as nuove
@@ -127,6 +128,18 @@ class TestAppNuove(unittest.TestCase):
         self.assertIn(nuove.chiave_repo("O/Alpha"), chiavi)
         self.assertNotIn(nuove.chiave_repo("o/alphabet"), chiavi)
         self.assertNotIn(nuove.chiave_repo("o/android"), chiavi)
+
+    def test_se_la_sostituzione_fallisce_lo_stato_precedente_resta_intatto(self):
+        with tempfile.TemporaryDirectory() as cartella:
+            cache = Path(cartella)
+            stato = cache / "stato.json"
+            prima = '{"o/gia": {"data": "2026-12-08", "proposta": false}}\n'
+            stato.write_text(prima, encoding="utf-8")
+            with patch("agente_schema.os.replace", side_effect=OSError("sostituzione fallita")):
+                with self.assertRaises(OSError):
+                    nuove.esegui([], cache, None, OGGI, Rete({}), trending=(), liste=())
+            self.assertEqual(stato.read_text(encoding="utf-8"), prima)
+            self.assertEqual(list(cache.glob("stato.json*.tmp")), [])
 
     def test_il_tetto_e_gli_errori(self):
         pagine = {"https://github.com/trending?since=daily": "".join(riga_trending(f"o/app{i}", "5,000", "x") for i in range(5))}

@@ -68178,11 +68178,6 @@
       "source": "https://github.com/steipete/CodexBar/releases/tag/v0.86.0",
       "packages": [
         {
-          "platform": "linux",
-          "size_min": 267902,
-          "size_max": 267902
-        },
-        {
           "platform": "macos",
           "size_min": 89857368,
           "size_max": 89857368

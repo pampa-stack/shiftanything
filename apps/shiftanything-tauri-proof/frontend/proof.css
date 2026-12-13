@@ -152,12 +152,12 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
   .app[data-section="ai"] .bar .inp { min-width:0; flex:1 1 180px; }
   .app[data-section="ai"] .main, .app[data-section="ai"] .mhead { min-width:0; }
 }
-/* Narrow window: the five sections, the name and the actions fit in 46 px without squeezing the settings icon (it keeps its 27 px). */
+/* Narrow window: the sections, the name and the actions fit in 46 px without squeezing the settings icon (it keeps its 27 px). */
 .top .header-actions, .header-actions .settings-link, .top .brand { flex:none; }
 .top .brand { min-width:max-content; }
 .top .brand .word { white-space:nowrap; flex:none; }
 .soon-tag { white-space:nowrap; }
-/* Narrow window (#225): the five section voices stay on one row inside the 46 px bar.
+/* Narrow window (#225): the section voices stay on one row inside the 46 px bar.
    No stacked label/tag column (it overflows the bar); only tighter padding and smaller tags. */
 @media (max-width:960px) {
   .top .brand { gap:8px; }
@@ -167,8 +167,10 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
   .sections .section-sep { margin:13px 4px; }
 }
 @media (max-width:860px) {
-  .top .sections { margin-left:12px; }
-  .sections .section-tab { padding:0 5px; gap:5px; }
+  .app > .top { padding-inline:var(--space-2); }
+  .top .sections { margin-left:var(--space-1); }
+  .top .header-actions .agent-link { padding-inline:var(--space-2); }
+  .sections .section-tab { padding-inline:var(--space-1); gap:var(--space-1); }
   .sections .section-sep { margin:13px 2px; }
 }
 /* Narrow window (#225): the toolbar below the bar wraps in order onto two rows, like DESIGN 900

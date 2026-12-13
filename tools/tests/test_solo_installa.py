@@ -2,7 +2,7 @@
 import json
 import sys
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -19,7 +19,7 @@ def card(app_id, repo=None):
 
 class ElencoPerSistemaTest(unittest.TestCase):
     def test_il_file_della_pagina_e_aggiornato_e_ha_i_tre_sistemi(self):
-        self.assertEqual(installabili.main(["--check"]), 0, "python3 tools/installabili_sistema.py")
+        self.assertEqual(installabili.main(["--check"]), 0, "il file non coincide con l'elenco di oggi: python3 tools/installabili_sistema.py")
         doc = json.loads(installabili.OUTPUT.read_text(encoding="utf-8"))
         self.assertEqual(set(doc["systems"]), {"macos", "linux", "windows"})
         self.assertTrue(all(doc["systems"][name] == sorted(doc["systems"][name]) for name in doc["systems"]))
@@ -35,12 +35,18 @@ class ElencoPerSistemaTest(unittest.TestCase):
         # Le schede senza «Installa» ovunque e senza repository GitHub non si vedono in App (il filtro le nasconde) e il feed non le può descrivere.
         self.assertEqual({entry["id"] for entry in stay}, {"yakuake"})
 
-    def test_la_data_e_oggi_salvo_richiesta_esplicita_e_il_controllo_usa_quella_del_file(self):
-        now, old = date(2027, 1, 20), {"date": "2026-12-13"}
-        self.assertEqual(installabili.day(None, False, old, now), now, "rigenerare usa la data di oggi, non quella del file")
-        self.assertEqual(installabili.day(date(2026, 12, 1), False, old, now), date(2026, 12, 1), "una data storica solo se esplicita")
-        self.assertEqual(installabili.day(None, True, old, now), date(2026, 12, 13), "il controllo non cambia da un giorno all'altro")
-        self.assertEqual(installabili.day(None, True, {}, now), now)
+    def test_la_data_e_oggi_salvo_richiesta_esplicita_anche_per_il_controllo(self):
+        now = date(2027, 1, 20)
+        self.assertEqual(installabili.day(None, now), now, "rigenerare e controllare usano la data di oggi, non quella del file")
+        self.assertEqual(installabili.day(date(2026, 12, 1), now), date(2026, 12, 1), "una data storica solo se esplicita")
+
+    def test_un_file_scaduto_non_passa_il_controllo(self):
+        # Gli esiti del controllo automatico scadono dopo 30 giorni: il file del 13 dicembre, controllato il 20 gennaio, non coincide più.
+        doc = json.loads(installabili.OUTPUT.read_text(encoding="utf-8"))
+        later = installabili.document(date.fromisoformat(doc["date"]) + timedelta(days=38))
+        self.assertNotEqual(installabili.render(later), installabili.OUTPUT.read_text(encoding="utf-8"))
+        self.assertLess(sum(len(ids) for ids in later["systems"].values()), sum(len(ids) for ids in doc["systems"].values()),
+                        "con gli esiti scaduti l'elenco si restringe")
 
     def test_il_conteggio_per_sistema_e_quello_del_file_e_ogni_sistema_ne_ha_di_piu_dei_provati(self):
         doc = json.loads(installabili.OUTPUT.read_text(encoding="utf-8"))

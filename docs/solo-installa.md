@@ -39,7 +39,7 @@ python3 tools/catalogo_repo.py data/repo/repo-verificati.jsonl data/repo/spostat
 
 ```sh
 python3 tools/installabili_sistema.py --numeri     # app con «Installa» per sistema
-python3 tools/installabili_sistema.py --check      # installabili.json è aggiornato
+python3 tools/installabili_sistema.py --check      # installabili.json coincide con l'elenco di oggi (fallisce se gli esiti sono scaduti)
 python3 tools/sposta_schede_repo.py --check        # nessuna scheda da togliere, tutte nel feed
 python3 -m unittest tools.tests.test_solo_installa
 node --test tools/tests/test_solo_installa.mjs     # Chrome: 0 app senza Installa in App per Mac, Linux e Windows, IT ed EN

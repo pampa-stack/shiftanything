@@ -75,7 +75,7 @@ def build(files, installed_repos):
                 try:
                     candidate = json.loads(line, object_pairs_hook=no_duplicate_keys)
                     entry = card(candidate)
-                    key = entry["repo"].lower()
+                    key = entry["repo"].lower().rstrip("/")
                     if key in installed_repos:
                         continue
                     if key in entries and entries[key] != entry:

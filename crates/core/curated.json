@@ -1170,9 +1170,8 @@
         "kind": "api",
         "official": true,
         "source": "https://joplinapp.org/help/api/references/rest_api/",
-        "verified_at": "2026-11-26",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-12-13",
+        "auth": "key"
       }
     ],
     "functions": {
@@ -1715,24 +1714,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v1.4.306",
-      "date": "2026-12-11",
-      "source": "https://github.com/stablyai/orca/releases/tag/v1.4.306",
+      "version": "v1.4.308",
+      "date": "2026-12-12",
+      "source": "https://github.com/stablyai/orca/releases/tag/v1.4.308",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 169921801,
-          "size_max": 285330967
+          "size_min": 170346137,
+          "size_max": 285198907
         },
         {
           "platform": "macos",
-          "size_min": 194675458,
-          "size_max": 278121934
+          "size_min": 198078594,
+          "size_max": 277557902
         },
         {
           "platform": "windows",
-          "size_min": 212341544,
-          "size_max": 218335528
+          "size_min": 211970432,
+          "size_max": 217520736
         }
       ]
     }
@@ -1902,24 +1901,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v0.1.15",
-      "date": "2026-12-08",
-      "source": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.15",
+      "version": "v0.1.16",
+      "date": "2026-12-12",
+      "source": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.16",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 172216960,
-          "size_max": 250805446
+          "size_min": 183440080,
+          "size_max": 268346291
         },
         {
           "platform": "macos",
-          "size_min": 150025726,
-          "size_max": 243645296
+          "size_min": 176197461,
+          "size_max": 261412566
         },
         {
           "platform": "windows",
-          "size_min": 138917546,
-          "size_max": 394290616
+          "size_min": 169957913,
+          "size_max": 435767768
         }
       ]
     }
@@ -2207,7 +2206,7 @@
         "kind": "mcp",
         "official": true,
         "source": "https://github.com/storytold/soundcraft/blob/main/docs/mcp.md",
-        "verified_at": "2026-12-10",
+        "verified_at": "2026-12-13",
         "auth": "key"
       }
     ],
@@ -2519,7 +2518,7 @@
         "kind": "mcp",
         "official": true,
         "source": "https://github.com/tangency-labs/solidcraft/blob/main/docs/mcp.md",
-        "verified_at": "2026-12-10",
+        "verified_at": "2026-12-13",
         "auth": "none"
       }
     ],
@@ -2544,24 +2543,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v0.62.0",
-      "date": "2026-12-12",
-      "source": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.62.0",
+      "version": "v0.63.0",
+      "date": "2026-12-13",
+      "source": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.63.0",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 112217520,
-          "size_max": 205390459
+          "size_min": 112640008,
+          "size_max": 206091959
         },
         {
           "platform": "macos",
-          "size_min": 137367988,
-          "size_max": 294783223
+          "size_min": 137940725,
+          "size_max": 295825651
         },
         {
           "platform": "windows",
-          "size_min": 155193344,
-          "size_max": 155193344
+          "size_min": 138481664,
+          "size_max": 155607040
         }
       ]
     }
@@ -2590,7 +2589,7 @@
         "kind": "mcp",
         "official": true,
         "source": "https://github.com/milind-soni/OpenMausBot/blob/main/README.md#orchestrate-openmausbot-over-mcp",
-        "verified_at": "2026-12-07",
+        "verified_at": "2026-12-13",
         "auth": "unknown",
         "migrated": true
       }
@@ -2617,24 +2616,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v0.1.204",
+      "version": "v0.1.205",
       "date": "2026-12-12",
-      "source": "https://github.com/milind-soni/OpenMausBot/releases/tag/v0.1.204",
+      "source": "https://github.com/milind-soni/OpenMausBot/releases/tag/v0.1.205",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 252867021,
-          "size_max": 341462209
+          "size_min": 253028861,
+          "size_max": 341606248
         },
         {
           "platform": "macos",
-          "size_min": 335569847,
-          "size_max": 354484036
+          "size_min": 336138325,
+          "size_max": 354974218
         },
         {
           "platform": "windows",
-          "size_min": 279961685,
-          "size_max": 279961685
+          "size_min": 280080350,
+          "size_max": 280080350
         }
       ]
     }
@@ -2905,7 +2904,7 @@
         "kind": "mcp",
         "official": true,
         "source": "https://github.com/storytold/vectorcraft/blob/main/docs/mcp.md",
-        "verified_at": "2026-12-10",
+        "verified_at": "2026-12-13",
         "auth": "key"
       }
     ],
@@ -3197,7 +3196,7 @@
         "kind": "mcp",
         "official": true,
         "source": "https://github.com/storytold/lightcraft/blob/main/docs/mcp.md",
-        "verified_at": "2026-12-07",
+        "verified_at": "2026-12-13",
         "auth": "key"
       }
     ],
@@ -3763,7 +3762,7 @@
         "kind": "mcp",
         "official": true,
         "source": "https://github.com/storytold/figcraft/blob/main/docs/mcp.md",
-        "verified_at": "2026-12-10",
+        "verified_at": "2026-12-13",
         "auth": "key"
       }
     ],
@@ -4029,7 +4028,7 @@
         "kind": "mcp",
         "official": true,
         "source": "https://github.com/storytold/deckcraft/blob/main/README.md",
-        "verified_at": "2026-12-07",
+        "verified_at": "2026-12-13",
         "auth": "none"
       }
     ],
@@ -4402,7 +4401,7 @@
         "kind": "mcp",
         "official": true,
         "source": "https://github.com/storytold/texturecraft/blob/main/docs/control-protocol.md",
-        "verified_at": "2026-12-10",
+        "verified_at": "2026-12-13",
         "auth": "key"
       }
     ],
@@ -4617,24 +4616,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v0.21.1",
-      "date": "2026-12-11",
-      "source": "https://github.com/getpaseo/paseo/releases/tag/v0.21.1",
+      "version": "v0.21.2",
+      "date": "2026-12-13",
+      "source": "https://github.com/getpaseo/paseo/releases/tag/v0.21.2",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 128535485,
-          "size_max": 185243756
+          "size_min": 129103601,
+          "size_max": 186378870
         },
         {
           "platform": "macos",
-          "size_min": 204650318,
-          "size_max": 216186080
+          "size_min": 205298832,
+          "size_max": 217269707
         },
         {
           "platform": "windows",
-          "size_min": 160028325,
-          "size_max": 325118252
+          "size_min": 160719180,
+          "size_max": 326589918
         }
       ]
     }
@@ -7343,24 +7342,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v2026.10.0",
-      "date": "2026-10-21",
-      "source": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.10.0",
+      "version": "v2026.12.0",
+      "date": "2026-12-12",
+      "source": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.12.0",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 97197116,
-          "size_max": 122381016
+          "size_min": 97613476,
+          "size_max": 119316998
         },
         {
           "platform": "macos",
-          "size_min": 227227387,
-          "size_max": 227227387
+          "size_min": 225923539,
+          "size_max": 225923539
         },
         {
           "platform": "windows",
-          "size_min": 323096616,
-          "size_max": 323096616
+          "size_min": 239008710,
+          "size_max": 239008710
         }
       ]
     }
@@ -9625,24 +9624,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v1.19.0",
-      "date": "2026-11-24",
-      "source": "https://github.com/localsend/localsend/releases/tag/v1.19.0",
+      "version": "v1.19.1",
+      "date": "2026-12-12",
+      "source": "https://github.com/localsend/localsend/releases/tag/v1.19.1",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 18170328,
-          "size_max": 61752512
+          "size_min": 18208976,
+          "size_max": 61809856
         },
         {
           "platform": "macos",
-          "size_min": 52878051,
-          "size_max": 52878051
+          "size_min": 52946666,
+          "size_max": 52946666
         },
         {
           "platform": "windows",
-          "size_min": 19907936,
-          "size_max": 26092132
+          "size_min": 19942288,
+          "size_max": 26125828
         }
       ]
     }
@@ -18100,19 +18099,19 @@
       "source": "https://flathub.org/apps/org.frescobaldi.Frescobaldi"
     },
     "release": {
-      "version": "4.0.7",
-      "date": "2026-05-29",
-      "source": "https://github.com/frescobaldi/frescobaldi/releases/tag/v4.0.7",
+      "version": "v4.0.8",
+      "date": "2026-12-12",
+      "source": "https://github.com/frescobaldi/frescobaldi/releases/tag/v4.0.8",
       "packages": [
         {
           "platform": "macos",
-          "size_min": 367117641,
-          "size_max": 367120963
+          "size_min": 373457254,
+          "size_max": 373464423
         },
         {
           "platform": "windows",
-          "size_min": 208878135,
-          "size_max": 208878135
+          "size_min": 208831764,
+          "size_max": 208831764
         }
       ]
     },
@@ -20321,14 +20320,14 @@
       "source": "https://flathub.org/apps/org.famistudio.FamiStudio"
     },
     "release": {
-      "version": "4.5.4",
-      "date": "2026-11-12",
-      "source": "https://github.com/BleuBleu/FamiStudio/releases/tag/4.5.4",
+      "version": "4.5.5",
+      "date": "2026-12-12",
+      "source": "https://github.com/BleuBleu/FamiStudio/releases/tag/4.5.5",
       "packages": [
         {
           "platform": "macos",
-          "size_min": 32879568,
-          "size_max": 32879568
+          "size_min": 32905596,
+          "size_max": 32905596
         }
       ]
     },
@@ -22126,24 +22125,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "0.15.2",
-      "date": "2026-12-07",
-      "source": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.2",
+      "version": "0.15.3",
+      "date": "2026-12-11",
+      "source": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.3",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 151189004,
-          "size_max": 207634312
+          "size_min": 152047476,
+          "size_max": 208231432
         },
         {
           "platform": "macos",
-          "size_min": 120378570,
-          "size_max": 235716382
+          "size_min": 120954511,
+          "size_max": 236979909
         },
         {
           "platform": "windows",
-          "size_min": 97818664,
-          "size_max": 138611932
+          "size_min": 98118096,
+          "size_max": 139272932
         }
       ]
     },
@@ -23876,24 +23875,24 @@
       "source": "https://github.com/TriliumNext/Trilium"
     },
     "release": {
-      "version": "v0.108.0",
-      "date": "2026-11-29",
-      "source": "https://github.com/TriliumNext/Trilium/releases/tag/v0.108.0",
+      "version": "v0.108.1",
+      "date": "2026-12-11",
+      "source": "https://github.com/TriliumNext/Trilium/releases/tag/v0.108.1",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 86716776,
-          "size_max": 206683878
+          "size_min": 151386336,
+          "size_max": 206689374
         },
         {
           "platform": "macos",
-          "size_min": 197659241,
-          "size_max": 207879424
+          "size_min": 197660290,
+          "size_max": 207858552
         },
         {
           "platform": "windows",
-          "size_min": 221656736,
-          "size_max": 228838752
+          "size_min": 221660320,
+          "size_max": 228835018
         }
       ]
     },
@@ -24061,24 +24060,24 @@
       "source": "https://github.com/Zettlr/Zettlr"
     },
     "release": {
-      "version": "v4.11.0",
-      "date": "2026-11-26",
-      "source": "https://github.com/Zettlr/Zettlr/releases/tag/v4.11.0",
+      "version": "v4.11.1",
+      "date": "2026-12-11",
+      "source": "https://github.com/Zettlr/Zettlr/releases/tag/v4.11.1",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 123130648,
-          "size_max": 175028062
+          "size_min": 123326728,
+          "size_max": 175462021
         },
         {
           "platform": "macos",
-          "size_min": 193581496,
-          "size_max": 202782993
+          "size_min": 193866237,
+          "size_max": 202828673
         },
         {
           "platform": "windows",
-          "size_min": 166195344,
-          "size_max": 166195344
+          "size_min": 166614336,
+          "size_max": 166614336
         }
       ]
     },
@@ -27771,24 +27770,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v0.40.21",
-      "date": "2026-12-04",
-      "source": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+      "version": "v0.40.22",
+      "date": "2026-12-05",
+      "source": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
       "packages": [
         {
-          "platform": "macos",
-          "size_min": 191122583,
-          "size_max": 234932411
+          "platform": "linux",
+          "size_min": 291365895,
+          "size_max": 1739627593
         },
         {
-          "platform": "linux",
-          "size_min": 291088776,
-          "size_max": 1736527046
+          "platform": "macos",
+          "size_min": 193525367,
+          "size_max": 237473923
         },
         {
           "platform": "windows",
-          "size_min": 281913360,
-          "size_max": 2027628024
+          "size_min": 282148504,
+          "size_max": 2044830112
         }
       ]
     },
@@ -29767,9 +29766,9 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v3.17.0",
-      "date": "2026-11-23",
-      "source": "https://github.com/Leantime/leantime/releases/tag/v3.17.0",
+      "version": "v3.18.0",
+      "date": "2026-12-13",
+      "source": "https://github.com/Leantime/leantime/releases/tag/v3.18.0",
       "packages": []
     },
     "edition": "Open Source"
@@ -30823,24 +30822,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v1.9.4",
-      "date": "2026-08-31",
-      "source": "https://github.com/moneymanagerex/moneymanagerex/releases/tag/v1.9.4",
+      "version": "v1.9.5",
+      "date": "2026-12-12",
+      "source": "https://github.com/moneymanagerex/moneymanagerex/releases/tag/v1.9.5",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 29055256,
-          "size_max": 29371624
+          "size_min": 28189206,
+          "size_max": 29484636
         },
         {
           "platform": "macos",
-          "size_min": 31872260,
-          "size_max": 31872260
+          "size_min": 32849419,
+          "size_max": 32849419
         },
         {
           "platform": "windows",
-          "size_min": 24405588,
-          "size_max": 29354422
+          "size_min": 24687011,
+          "size_max": 25835949
         }
       ]
     }
@@ -31050,9 +31049,9 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "10.1.5",
-      "date": "2026-11-30",
-      "source": "https://github.com/espocrm/espocrm/releases/tag/10.1.5",
+      "version": "10.1.6",
+      "date": "2026-12-11",
+      "source": "https://github.com/espocrm/espocrm/releases/tag/10.1.6",
       "packages": []
     }
   },
@@ -31898,24 +31897,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v13.52",
-      "date": "2026-12-11",
-      "source": "https://github.com/wekan/wekan/releases/tag/v13.52",
+      "version": "v13.54",
+      "date": "2026-12-12",
+      "source": "https://github.com/wekan/wekan/releases/tag/v13.54",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 224922120,
-          "size_max": 399356381
+          "size_min": 178212632,
+          "size_max": 399826553
         },
         {
           "platform": "macos",
-          "size_min": 271331884,
-          "size_max": 391823737
+          "size_min": 271487406,
+          "size_max": 392293909
         },
         {
           "platform": "windows",
-          "size_min": 281732502,
-          "size_max": 404339578
+          "size_min": 264638967,
+          "size_max": 520186880
         }
       ]
     }
@@ -33223,26 +33222,10 @@
       }
     ],
     "release": {
-      "version": "2.12.1",
-      "date": "2025-08-18",
+      "version": "3.0.0",
+      "date": "2026-12-10",
       "source": "https://download.kde.org/stable/labplot/",
-      "packages": [
-        {
-          "platform": "linux",
-          "size_min": 398416376,
-          "size_max": 398416376
-        },
-        {
-          "platform": "macos",
-          "size_min": 145649152,
-          "size_max": 211231456
-        },
-        {
-          "platform": "windows",
-          "size_min": 96690670,
-          "size_max": 96690670
-        }
-      ]
+      "packages": []
     }
   },
   {
@@ -33456,9 +33439,9 @@
       "windows": "https://hermes-agent.nousresearch.com/docs/user-guide/desktop"
     },
     "release": {
-      "version": "v1.0.2",
-      "date": "2026-12-11",
-      "source": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.2",
+      "version": "v1.0.3",
+      "date": "2026-12-12",
+      "source": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3",
       "packages": []
     },
     "distribution": [
@@ -33557,7 +33540,7 @@
         "kind": "mcp",
         "official": true,
         "source": "https://github.com/debpalash/VoiceStudio/blob/main/docs/mcp.md",
-        "verified_at": "2026-11-28",
+        "verified_at": "2026-12-13",
         "auth": "none"
       },
       {
@@ -33603,24 +33586,24 @@
       "windows": "https://github.com/debpalash/VoiceStudio/releases/tag/v0.5.8"
     },
     "release": {
-      "version": "v0.6.0",
-      "date": "2026-12-08",
-      "source": "https://github.com/debpalash/VoiceStudio/releases/tag/v0.6.0",
+      "version": "v0.6.1",
+      "date": "2026-12-12",
+      "source": "https://github.com/debpalash/VoiceStudio/releases/tag/v0.6.1",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 157669104,
-          "size_max": 192494037
+          "size_min": 162625384,
+          "size_max": 198463975
         },
         {
           "platform": "macos",
-          "size_min": 184257727,
-          "size_max": 191592331
+          "size_min": 190527443,
+          "size_max": 197813027
         },
         {
           "platform": "windows",
-          "size_min": 152778547,
-          "size_max": 159602139
+          "size_min": 169158816,
+          "size_max": 174583702
         }
       ]
     }
@@ -33732,24 +33715,24 @@
       "windows": "https://github.com/webadderallorg/Recordly/releases/tag/v1.4.0"
     },
     "release": {
-      "version": "1.4.0",
-      "date": "2026-09-08",
-      "source": "https://github.com/webadderallorg/Recordly/releases/tag/v1.4.0",
+      "version": "v2.0.0",
+      "date": "2026-12-12",
+      "source": "https://github.com/webadderallorg/Recordly/releases/tag/v2.0.0",
       "packages": [
         {
-          "platform": "macos",
-          "size_min": 187987169,
-          "size_max": 199551284
+          "platform": "linux",
+          "size_min": 256452082,
+          "size_max": 256452082
         },
         {
-          "platform": "linux",
-          "size_min": 204317716,
-          "size_max": null
+          "platform": "macos",
+          "size_min": 236226237,
+          "size_max": 246752890
         },
         {
           "platform": "windows",
-          "size_min": 185307721,
-          "size_max": null
+          "size_min": 232804501,
+          "size_max": 278612822
         }
       ]
     }
@@ -33862,24 +33845,24 @@
       "windows": "https://github.com/getopenscreen/openscreen/releases/tag/v2.4.0"
     },
     "release": {
-      "version": "2.4.0",
-      "date": "2026-11-23",
-      "source": "https://github.com/getopenscreen/openscreen/releases/tag/v2.4.0",
+      "version": "v2.5.0",
+      "date": "2026-12-11",
+      "source": "https://github.com/getopenscreen/openscreen/releases/tag/v2.5.0",
       "packages": [
         {
-          "platform": "macos",
-          "size_min": 141308945,
-          "size_max": 154545174
+          "platform": "linux",
+          "size_min": 207120329,
+          "size_max": 272709001
         },
         {
-          "platform": "linux",
-          "size_min": 206691845,
-          "size_max": 272114534
+          "platform": "macos",
+          "size_min": 141739931,
+          "size_max": 155154127
         },
         {
           "platform": "windows",
-          "size_min": 157802309,
-          "size_max": 179442222
+          "size_min": 158267903,
+          "size_max": 179916571
         }
       ]
     }
@@ -34194,24 +34177,24 @@
       "windows": "https://github.com/OpenWhispr/openwhispr/releases/tag/v1.12.2"
     },
     "release": {
-      "version": "v1.12.5",
-      "date": "2026-12-08",
-      "source": "https://github.com/OpenWhispr/openwhispr/releases/tag/v1.12.5",
+      "version": "v1.12.6",
+      "date": "2026-12-11",
+      "source": "https://github.com/OpenWhispr/openwhispr/releases/tag/v1.12.6",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 443531165,
-          "size_max": 562969726
+          "size_min": 442934389,
+          "size_max": 562653423
         },
         {
           "platform": "macos",
-          "size_min": 359573658,
-          "size_max": 374093646
+          "size_min": 359444440,
+          "size_max": 373989505
         },
         {
           "platform": "windows",
-          "size_min": 281872280,
-          "size_max": 281872280
+          "size_min": 280753848,
+          "size_max": 280753848
         }
       ]
     }
@@ -35554,7 +35537,7 @@
         "kind": "cli",
         "official": true,
         "source": "https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/reference/command-line.md",
-        "verified_at": "2026-12-07",
+        "verified_at": "2026-12-13",
         "auth": "none"
       }
     ],
@@ -36245,7 +36228,7 @@
         "kind": "cli",
         "official": true,
         "source": "https://github.com/DrewThomasson/ebook2audiobook#readme",
-        "verified_at": "2026-12-07",
+        "verified_at": "2026-12-13",
         "auth": "none"
       }
     ],
@@ -36272,9 +36255,9 @@
     },
     "platform_support": {},
     "release": {
-      "version": "v26.12.6",
-      "date": "2026-12-05",
-      "source": "https://github.com/DrewThomasson/ebook2audiobook/releases/tag/v26.12.6",
+      "version": "v26.12.12",
+      "date": "2026-12-13",
+      "source": "https://github.com/DrewThomasson/ebook2audiobook/releases/tag/v26.12.12",
       "packages": []
     }
   },
@@ -36575,24 +36558,24 @@
       "windows": "https://github.com/HKUDS/DeepTutor/releases/tag/v1.7.4"
     },
     "release": {
-      "version": "v1.7.6",
-      "date": "2026-12-10",
-      "source": "https://github.com/HKUDS/DeepTutor/releases/tag/v1.7.6",
+      "version": "v1.7.7",
+      "date": "2026-12-13",
+      "source": "https://github.com/HKUDS/DeepTutor/releases/tag/v1.7.7",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 563868770,
-          "size_max": 595776704
+          "size_min": 565374236,
+          "size_max": 597464256
         },
         {
           "platform": "macos",
-          "size_min": 474343750,
-          "size_max": 524326037
+          "size_min": 476004209,
+          "size_max": 526097565
         },
         {
           "platform": "windows",
-          "size_min": 514508651,
-          "size_max": 514508651
+          "size_min": 516146213,
+          "size_max": 516146213
         }
       ]
     }
@@ -36830,24 +36813,24 @@
       "windows": "https://github.com/yetone/magpie/releases/tag/v0.1.4915"
     },
     "release": {
-      "version": "v0.1.6281",
+      "version": "v0.1.6343",
       "date": "2026-12-12",
-      "source": "https://github.com/yetone/magpie/releases/tag/v0.1.6281",
+      "source": "https://github.com/yetone/magpie/releases/tag/v0.1.6343",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 106383680,
-          "size_max": 115406232
+          "size_min": 107108384,
+          "size_max": 116184184
         },
         {
           "platform": "macos",
-          "size_min": 45304272,
-          "size_max": 55093787
+          "size_min": 45650377,
+          "size_max": 55487182
         },
         {
           "platform": "windows",
-          "size_min": 101894656,
-          "size_max": 111461888
+          "size_min": 102628352,
+          "size_max": 112265216
         }
       ]
     }
@@ -36874,9 +36857,8 @@
         "kind": "mcp",
         "official": true,
         "source": "https://github.com/Comfy-Org/comfy-mcp",
-        "verified_at": "2026-12-07",
-        "auth": "unknown",
-        "migrated": true
+        "verified_at": "2026-12-13",
+        "auth": "oauth"
       }
     ],
     "functions": {
@@ -37050,9 +37032,9 @@
     },
     "platform_support": {},
     "release": {
-      "version": "v0.10.36",
-      "date": "2026-12-11",
-      "source": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.36",
+      "version": "v0.10.40",
+      "date": "2026-12-12",
+      "source": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.40",
       "packages": []
     }
   },
@@ -37279,7 +37261,7 @@
         "kind": "api",
         "official": true,
         "source": "https://aiderdesk.dev/docs/integrations/rest-api",
-        "verified_at": "2026-11-28",
+        "verified_at": "2026-12-13",
         "auth": "none"
       },
       {
@@ -37710,24 +37692,24 @@
       "linux": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/tag/v2.5.2"
     },
     "release": {
-      "version": "v2.6.6",
-      "date": "2026-12-07",
-      "source": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/tag/v2.6.6",
+      "version": "v2.6.11",
+      "date": "2026-12-11",
+      "source": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/tag/v2.6.11",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 290124350,
-          "size_max": 414996984
+          "size_min": 293418860,
+          "size_max": 418056696
         },
         {
           "platform": "macos",
-          "size_min": 463680439,
-          "size_max": 463713972
+          "size_min": 469426837,
+          "size_max": 469492468
         },
         {
           "platform": "windows",
-          "size_min": 196180864,
-          "size_max": 539770856
+          "size_min": 199460256,
+          "size_max": 543382176
         }
       ]
     }
@@ -37801,9 +37783,9 @@
       "date": "2026-11-27"
     },
     "release": {
-      "version": "v2.38.0",
-      "date": "2026-11-17",
-      "source": "https://github.com/advplyr/audiobookshelf/releases/tag/v2.38.0",
+      "version": "v2.39.0",
+      "date": "2026-12-13",
+      "source": "https://github.com/advplyr/audiobookshelf/releases/tag/v2.39.0",
       "packages": []
     }
   },
@@ -40705,19 +40687,19 @@
       "date": "2026-11-27"
     },
     "release": {
-      "version": "release-3.7.2",
-      "date": "2026-12-04",
-      "source": "https://github.com/desktop/desktop/releases/tag/release-3.7.2",
+      "version": "release-4.0.0",
+      "date": "2026-12-11",
+      "source": "https://github.com/desktop/desktop/releases/tag/release-4.0.0",
       "packages": [
         {
-          "platform": "windows",
-          "size_min": 288923648,
-          "size_max": 288981792
+          "platform": "macos",
+          "size_min": 556360718,
+          "size_max": 605228485
         },
         {
-          "platform": "macos",
-          "size_min": 556135146,
-          "size_max": 605000838
+          "platform": "windows",
+          "size_min": 289144832,
+          "size_max": 289201952
         }
       ]
     },
@@ -43027,24 +43009,24 @@
       "linux": "https://github.com/openchamber/openchamber/releases/tag/v2.8.1"
     },
     "release": {
-      "version": "v2.9.1",
-      "date": "2026-12-09",
-      "source": "https://github.com/openchamber/openchamber/releases/tag/v2.9.1",
+      "version": "v2.10.0",
+      "date": "2026-12-11",
+      "source": "https://github.com/openchamber/openchamber/releases/tag/v2.10.0",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 133460893,
-          "size_max": 202433288
+          "size_min": 135434693,
+          "size_max": 205865136
         },
         {
           "platform": "macos",
-          "size_min": 184100520,
-          "size_max": 202908004
+          "size_min": 187268460,
+          "size_max": 206230395
         },
         {
           "platform": "windows",
-          "size_min": 171197857,
-          "size_max": 172169144
+          "size_min": 173870710,
+          "size_max": 174813352
         }
       ]
     }
@@ -43191,24 +43173,24 @@
       "linux": "https://github.com/OpenHands/OpenHands/releases/tag/v1.46.0"
     },
     "release": {
-      "version": "v1.53.0",
-      "date": "2026-12-11",
-      "source": "https://github.com/OpenHands/OpenHands/releases/tag/v1.53.0",
+      "version": "v1.54.0",
+      "date": "2026-12-12",
+      "source": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 158489464,
-          "size_max": 201788203
+          "size_min": 158576716,
+          "size_max": 201850386
         },
         {
           "platform": "macos",
-          "size_min": 351085886,
-          "size_max": 351085886
+          "size_min": 351370169,
+          "size_max": 351370169
         },
         {
           "platform": "windows",
-          "size_min": 169380425,
-          "size_max": 169380425
+          "size_min": 169691029,
+          "size_max": 169691029
         }
       ]
     }
@@ -44528,24 +44510,24 @@
       "date": "2026-11-27"
     },
     "release": {
-      "version": "v7.1.5",
-      "date": "2026-11-25",
-      "source": "https://github.com/simplex-chat/simplex-chat/releases/tag/v7.1.5",
+      "version": "v7.1.7",
+      "date": "2026-12-07",
+      "source": "https://github.com/simplex-chat/simplex-chat/releases/tag/v7.1.7",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 14682718,
-          "size_max": 294910456
+          "size_min": 14686746,
+          "size_max": 294898168
         },
         {
           "platform": "macos",
-          "size_min": 259033146,
-          "size_max": 269398134
+          "size_min": 93383040,
+          "size_max": 269353048
         },
         {
           "platform": "windows",
-          "size_min": 224718848,
-          "size_max": 224718848
+          "size_min": 155480064,
+          "size_max": 224722944
         }
       ]
     },
@@ -46943,9 +46925,9 @@
       "date": "2026-11-27"
     },
     "release": {
-      "version": "v2.8.8",
-      "date": "2026-12-08",
-      "source": "https://github.com/OpnForm/OpnForm/releases/tag/v2.8.8",
+      "version": "v2.8.9",
+      "date": "2026-12-12",
+      "source": "https://github.com/OpnForm/OpnForm/releases/tag/v2.8.9",
       "packages": []
     }
   },
@@ -47824,9 +47806,9 @@
     "screenshots": [],
     "media_source": "https://docs.saleor.io/setup/docker-compose",
     "release": {
-      "version": "3.23.53",
-      "date": "2026-12-07",
-      "source": "https://github.com/saleor/saleor/releases/tag/3.23.53",
+      "version": "3.23.54",
+      "date": "2026-12-11",
+      "source": "https://github.com/saleor/saleor/releases/tag/3.23.54",
       "packages": []
     },
     "stars": {
@@ -48422,24 +48404,24 @@
       "date": "2026-11-27"
     },
     "release": {
-      "version": "v0.85.0",
-      "date": "2026-12-07",
-      "source": "https://github.com/netbirdio/netbird/releases/tag/v0.85.0",
+      "version": "v0.85.1",
+      "date": "2026-12-11",
+      "source": "https://github.com/netbirdio/netbird/releases/tag/v0.85.1",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 11296924,
-          "size_max": 16626306
+          "size_min": 11298025,
+          "size_max": 16627089
         },
         {
           "platform": "macos",
-          "size_min": 10206102,
-          "size_max": 49404230
+          "size_min": 10207387,
+          "size_max": 49406490
         },
         {
           "platform": "windows",
-          "size_min": 10567257,
-          "size_max": 26222590
+          "size_min": 10568277,
+          "size_max": 26224752
         }
       ]
     }
@@ -50945,9 +50927,9 @@
       "source": "https://api.github.com/repos/DefectDojo/django-DefectDojo"
     },
     "release": {
-      "version": "3.6.0",
-      "date": "2026-12-07",
-      "source": "https://github.com/DefectDojo/django-DefectDojo/releases/tag/3.6.0",
+      "version": "3.6.1",
+      "date": "2026-12-11",
+      "source": "https://github.com/DefectDojo/django-DefectDojo/releases/tag/3.6.1",
       "packages": []
     },
     "screenshot_credits": [
@@ -53158,9 +53140,9 @@
       "source": "https://api.github.com/repos/tale/headplane"
     },
     "release": {
-      "version": "v0.8.2",
-      "date": "2026-10-22",
-      "source": "https://github.com/tale/headplane/releases/tag/v0.8.2",
+      "version": "v0.8.3",
+      "date": "2026-12-13",
+      "source": "https://github.com/tale/headplane/releases/tag/v0.8.3",
       "packages": []
     },
     "platform_support": {
@@ -53257,24 +53239,24 @@
       "source": "https://api.github.com/repos/casdoor/casdoor"
     },
     "release": {
-      "version": "v4.36.0",
-      "date": "2026-12-11",
-      "source": "https://github.com/casdoor/casdoor/releases/tag/v4.36.0",
+      "version": "v4.37.0",
+      "date": "2026-12-12",
+      "source": "https://github.com/casdoor/casdoor/releases/tag/v4.37.0",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 39912702,
-          "size_max": 43915012
+          "size_min": 39904766,
+          "size_max": 43909710
         },
         {
           "platform": "macos",
-          "size_min": 41989031,
-          "size_max": 44966042
+          "size_min": 41978494,
+          "size_max": 44949536
         },
         {
           "platform": "windows",
-          "size_min": 40257207,
-          "size_max": 45150820
+          "size_min": 40253959,
+          "size_max": 45152134
         }
       ]
     },
@@ -53986,9 +53968,9 @@
       "source": "https://api.github.com/repos/Infisical/infisical"
     },
     "release": {
-      "version": "v0.167.23",
-      "date": "2026-12-04",
-      "source": "https://github.com/Infisical/infisical/releases/tag/v0.167.23",
+      "version": "v0.167.26",
+      "date": "2026-12-11",
+      "source": "https://github.com/Infisical/infisical/releases/tag/v0.167.26",
       "packages": []
     },
     "platform_support": {
@@ -55008,9 +54990,9 @@
       "source": "https://api.github.com/repos/tailscale/tailscale"
     },
     "release": {
-      "version": "v1.106.4",
-      "date": "2026-12-04",
-      "source": "https://github.com/tailscale/tailscale/releases/tag/v1.106.4",
+      "version": "v1.106.5",
+      "date": "2026-12-11",
+      "source": "https://github.com/tailscale/tailscale/releases/tag/v1.106.5",
       "packages": []
     },
     "platform_support": {
@@ -55312,24 +55294,24 @@
       "source": "https://api.github.com/repos/Termix-SSH/Termix"
     },
     "release": {
-      "version": "v26.12.0",
-      "date": "2026-12-02",
-      "source": "https://github.com/Termix-SSH/Termix/releases/tag/v26.12.0",
+      "version": "v26.12.1",
+      "date": "2026-12-11",
+      "source": "https://github.com/Termix-SSH/Termix/releases/tag/v26.12.1",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 185706352,
-          "size_max": 294943715
+          "size_min": 184388152,
+          "size_max": 295867544
         },
         {
           "platform": "macos",
-          "size_min": 260259831,
-          "size_max": 574991850
+          "size_min": 260748896,
+          "size_max": 576646403
         },
         {
           "platform": "windows",
-          "size_min": 228188160,
-          "size_max": 266633304
+          "size_min": 228487168,
+          "size_max": 267339160
         }
       ]
     },
@@ -55451,24 +55433,24 @@
       "source": "https://api.github.com/repos/KaringX/karing"
     },
     "release": {
-      "version": "v1.2.26.2934",
-      "date": "2026-11-19",
-      "source": "https://github.com/KaringX/karing/releases/tag/v1.2.26.2934",
+      "version": "v1.2.27.3013",
+      "date": "2026-12-12",
+      "source": "https://github.com/KaringX/karing/releases/tag/v1.2.27.3013",
       "packages": [
         {
-          "platform": "macos",
-          "size_min": 116908954,
-          "size_max": 117672627
+          "platform": "linux",
+          "size_min": 50926314,
+          "size_max": 73685496
         },
         {
-          "platform": "linux",
-          "size_min": 50941916,
-          "size_max": 73660920
+          "platform": "macos",
+          "size_min": 121490968,
+          "size_max": 124636148
         },
         {
           "platform": "windows",
-          "size_min": 52032562,
-          "size_max": 52032562
+          "size_min": 52406669,
+          "size_max": 75626190
         }
       ]
     },
@@ -55725,7 +55707,7 @@
         "kind": "mcp",
         "official": true,
         "source": "https://openpencil.dev/programmable/mcp-server",
-        "verified_at": "2026-12-09",
+        "verified_at": "2026-12-13",
         "auth": "key"
       }
     ],
@@ -62440,7 +62422,7 @@
       {
         "kind": "none",
         "source": "https://github.com/ifer47/markeron#readme",
-        "verified_at": "2026-12-09"
+        "verified_at": "2026-12-13"
       }
     ],
     "functions": {
@@ -62462,18 +62444,18 @@
       "date": "2026-11-29"
     },
     "release": {
-      "version": "v2.49.0",
-      "date": "2026-12-11",
-      "source": "https://github.com/ifer47/markeron/releases/tag/v2.49.0",
+      "version": "v2.51.0",
+      "date": "2026-12-12",
+      "source": "https://github.com/ifer47/markeron/releases/tag/v2.51.0",
       "packages": [
         {
           "platform": "macos",
-          "size_min": 4319990,
-          "size_max": 4756257
+          "size_min": 4325203,
+          "size_max": 4760904
         },
         {
           "platform": "windows",
-          "size_min": 5013504,
+          "size_min": 3373480,
           "size_max": 5013504
         }
       ]
@@ -62524,24 +62506,24 @@
       "date": "2026-11-29"
     },
     "release": {
-      "version": "v1.7.16",
-      "date": "2026-12-07",
-      "source": "https://github.com/yuxino/Mimi/releases/tag/v1.7.16",
+      "version": "v1.7.18",
+      "date": "2026-12-13",
+      "source": "https://github.com/yuxino/Mimi/releases/tag/v1.7.18",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 85883384,
+          "size_min": 6651550,
           "size_max": 85883384
         },
         {
           "platform": "macos",
-          "size_min": 8843954,
-          "size_max": 9328704
+          "size_min": 8851098,
+          "size_max": 9334847
         },
         {
           "platform": "windows",
-          "size_min": 5150067,
-          "size_max": 5853184
+          "size_min": 5153338,
+          "size_max": 5857280
         }
       ]
     }
@@ -62729,24 +62711,24 @@
       "date": "2026-11-29"
     },
     "release": {
-      "version": "0.119.1",
-      "date": "2026-12-11",
-      "source": "https://github.com/koharu-rs/koharu/releases/tag/0.119.1",
+      "version": "0.121.3",
+      "date": "2026-12-12",
+      "source": "https://github.com/koharu-rs/koharu/releases/tag/0.121.3",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 168971473,
-          "size_max": 221871312
+          "size_min": 169315682,
+          "size_max": 222354062
         },
         {
           "platform": "macos",
-          "size_min": 208985078,
-          "size_max": 208985078
+          "size_min": 209427945,
+          "size_max": 209427945
         },
         {
           "platform": "windows",
-          "size_min": 242593792,
-          "size_max": 242593792
+          "size_min": 182695775,
+          "size_max": 242884608
         }
       ]
     }
@@ -64084,10 +64066,16 @@
       "date": "2026-12-13"
     },
     "release": {
-      "version": "v1.2.19",
-      "date": "2026-12-12",
-      "source": "https://github.com/CopilotKit/OpenBot/releases/tag/v1.2.19",
-      "packages": []
+      "version": "v1.2.20",
+      "date": "2026-12-13",
+      "source": "https://github.com/CopilotKit/OpenBot/releases/tag/v1.2.20",
+      "packages": [
+        {
+          "platform": "macos",
+          "size_min": 99573681,
+          "size_max": 102432833
+        }
+      ]
     },
     "logo": "",
     "screenshots": [],
@@ -68204,14 +68192,19 @@
       "date": "2026-12-13"
     },
     "release": {
-      "version": "v0.86.0",
-      "date": "2026-12-09",
-      "source": "https://github.com/steipete/CodexBar/releases/tag/v0.86.0",
+      "version": "v0.87.0",
+      "date": "2026-12-13",
+      "source": "https://github.com/steipete/CodexBar/releases/tag/v0.87.0",
       "packages": [
         {
+          "platform": "linux",
+          "size_min": 264057,
+          "size_max": 96599366
+        },
+        {
           "platform": "macos",
-          "size_min": 89857368,
-          "size_max": 89857368
+          "size_min": 11132348,
+          "size_max": 88307017
         }
       ]
     },
@@ -69537,10 +69530,26 @@
       "date": "2026-12-13"
     },
     "release": {
-      "version": "2026.12.06",
-      "date": "2026-12-06",
-      "source": "https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.06",
-      "packages": []
+      "version": "2026.12.12",
+      "date": "2026-12-13",
+      "source": "https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 39917324,
+          "size_max": 41508826
+        },
+        {
+          "platform": "macos",
+          "size_min": 55660414,
+          "size_max": 55660414
+        },
+        {
+          "platform": "windows",
+          "size_min": 18644668,
+          "size_max": 23971608
+        }
+      ]
     },
     "logo": "",
     "screenshots": [],
@@ -71247,24 +71256,24 @@
       "date": "2026-12-13"
     },
     "release": {
-      "version": "v0.49.0",
-      "date": "2026-11-25",
-      "source": "https://github.com/LargeModGames/spotatui/releases/tag/v0.49.0",
+      "version": "v0.50.0",
+      "date": "2026-12-13",
+      "source": "https://github.com/LargeModGames/spotatui/releases/tag/v0.50.0",
       "packages": [
         {
-          "platform": "macos",
-          "size_min": 11138985,
-          "size_max": 11138985
+          "platform": "linux",
+          "size_min": 7520652,
+          "size_max": 91044344
         },
         {
-          "platform": "linux",
-          "size_min": 90843640,
-          "size_max": 90843640
+          "platform": "macos",
+          "size_min": 10233830,
+          "size_max": 12154665
         },
         {
           "platform": "windows",
-          "size_min": 9217318,
-          "size_max": 9217318
+          "size_min": 9393693,
+          "size_max": 11274880
         }
       ]
     }
@@ -72509,9 +72518,9 @@
       "date": "2026-12-13"
     },
     "release": {
-      "version": "v2.0.0",
-      "date": "2026-12-12",
-      "source": "https://github.com/HUANGCHIHHUNGLeo/claude-real-video/releases/tag/v2.0.0",
+      "version": "v2.1.0",
+      "date": "2026-12-13",
+      "source": "https://github.com/HUANGCHIHHUNGLeo/claude-real-video/releases/tag/v2.1.0",
       "packages": []
     }
   },
@@ -74157,14 +74166,24 @@
       "date": "2026-12-13"
     },
     "release": {
-      "version": "v2026.12.10.2",
-      "date": "2026-12-11",
-      "source": "https://github.com/macro-inc/macro/releases/tag/v2026.12.10.2",
+      "version": "v2026.12.12.0",
+      "date": "2026-12-13",
+      "source": "https://github.com/macro-inc/macro/releases/tag/v2026.12.12.0",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 259140088,
-          "size_max": 259140088
+          "size_min": 10060567,
+          "size_max": 260778488
+        },
+        {
+          "platform": "macos",
+          "size_min": 10448410,
+          "size_max": 290370905
+        },
+        {
+          "platform": "windows",
+          "size_min": 9142810,
+          "size_max": 9142810
         }
       ]
     }
@@ -75563,10 +75582,26 @@
       "date": "2026-12-13"
     },
     "release": {
-      "version": "v9.11.1",
-      "date": "2026-12-12",
-      "source": "https://github.com/getopenpost/openpost/releases/tag/v9.11.1",
-      "packages": []
+      "version": "v9.12.2",
+      "date": "2026-12-13",
+      "source": "https://github.com/getopenpost/openpost/releases/tag/v9.12.2",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 538765448,
+          "size_max": 538765448
+        },
+        {
+          "platform": "macos",
+          "size_min": 537502338,
+          "size_max": 537502338
+        },
+        {
+          "platform": "windows",
+          "size_min": 540546560,
+          "size_max": 540546560
+        }
+      ]
     }
   },
   {
@@ -75893,10 +75928,26 @@
       "date": "2026-12-13"
     },
     "release": {
-      "version": "v0.55.4",
-      "date": "2026-12-12",
-      "source": "https://github.com/fastcrw/crw/releases/tag/v0.55.4",
-      "packages": []
+      "version": "v0.56.0",
+      "date": "2026-12-13",
+      "source": "https://github.com/fastcrw/crw/releases/tag/v0.56.0",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 16459381,
+          "size_max": 18018203
+        },
+        {
+          "platform": "macos",
+          "size_min": 16130299,
+          "size_max": 17439873
+        },
+        {
+          "platform": "windows",
+          "size_min": 17630848,
+          "size_max": 18878721
+        }
+      ]
     }
   },
   {

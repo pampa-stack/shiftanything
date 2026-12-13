@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "total_bytes": 1384445,
+  "total_bytes": 1381860,
   "owner_avatar_exclusions": {
     "ai-0xmassi--webclaw": "photographic",
     "ai-1jehuang--jcode": "photographic",
@@ -5588,45 +5588,6 @@
       "file": "assets/ai-icons/ai-onyx-dot-app--onyx.png",
       "sha256": "627c620ee505746af1b07da177abf76bba245ecd8888d2747edf09975775e72c",
       "bytes": 1572,
-      "size": [
-        64,
-        64
-      ],
-      "transform": "Contained, centered on transparent 64x64 canvas, optimized PNG; generated initials use opaque dark background."
-    },
-    {
-      "id": "ai-pythagora-io--gpt-pilot",
-      "title": "gpt-pilot",
-      "author": "Pythagora-io",
-      "repo": "https://github.com/Pythagora-io/gpt-pilot",
-      "retrieved_at": "2026-12-07T18:09:35.784410+00:00",
-      "attempts": [
-        {
-          "url": "https://github.com/Pythagora-io/gpt-pilot",
-          "purpose": "README image metadata",
-          "error": null
-        },
-        {
-          "url": "https://github.com/Pythagora-io.png",
-          "purpose": "owner-avatar",
-          "error": null
-        }
-      ],
-      "license": null,
-      "license_note": "Image licence not declared; project code licence is not assumed.",
-      "use": "Project identification only, explicitly authorized in #272.",
-      "commit": "9b763fdaf0020c7d8abacc7b58b2b09e57494623",
-      "project_license": {
-        "spdx": null,
-        "declared": false
-      },
-      "logo_discovery": "No repository-hosted README/root logo found in the available page.",
-      "kind": "owner-avatar",
-      "source": "https://github.com/Pythagora-io.png",
-      "source_sha256": "de9819631c4eb8c43b0dfb952425d0493dade695dc85df3550a27cdef37df765",
-      "file": "assets/ai-icons/ai-pythagora-io--gpt-pilot.png",
-      "sha256": "3e5af7941341fc6f3daf983f6609b04eb153715341814df58325b234441e9f34",
-      "bytes": 2585,
       "size": [
         64,
         64

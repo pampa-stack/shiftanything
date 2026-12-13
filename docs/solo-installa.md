@@ -96,3 +96,23 @@ riattiva da solo quando il limite scade». Alla scadenza (`rate_limited_until` d
 dei guest non è provato da un log: è la lettura del codice e l'indizio del MAIN.
 
 Un'unica fonte per l'elenco (comando Rust al posto della copia Python): #662, per la 0.30.
+
+## Con il feed vero firmato (13 dicembre 2026, sequenza 1, sha256 `04313e49…`)
+
+`installabili.json` rifatto dal `shift-releases-v1.signed` pubblicato (con `latest` e la regola della terza release ordinaria).
+
+| | Mac arm64 | Linux x64 | Windows x64 |
+|---|---|---|---|
+| Elenco del launcher (prima della release di oggi) | 556 | 768 | 564 |
+| `installabili.json` prima (feed di prova) | 519 | 734 | 526 |
+| **`installabili.json` dopo (feed vero)** | **520** | **737** | **532** |
+| Tolte perché né la release di oggi né una più vecchia del feed ha un pacchetto | 36 | 31 | 32 |
+
+Il feed tiene fino alla terza release ordinaria di ogni repo: una app il cui unico pacchetto provato è più indietro viene tolta, mentre il
+launcher con GitHub vivo (30 release per pagina) lo troverebbe. Caso noto: `wordcraft` su Windows (v0.21.0 ha l'MSI x64 ma la ricevuta rivista
+è v0.19.1, la quarta ordinaria). Si risolve con una ricevuta della v0.21.0 o con una finestra di quattro ordinarie, non qui.
+
+Le schede senza «Installa» su nessun sistema passano al feed Repo (`tools/sposta_schede_repo.py`): 35 escono dal catalogo, 158 restano nel
+catalogo nascoste in App perché SH*FTER, Explain, `ee/sorgenti.json` o `verified-platforms.json` le citano (un'app provata resta provata anche
+se oggi il feed non le dà un pacchetto). Le righe di un repository che `repo-verificati.jsonl` ha già non si riscrivono (due righe diverse per
+lo stesso repository fanno rifiutare il feed). Schede nel catalogo: 1.333 → 1.298.

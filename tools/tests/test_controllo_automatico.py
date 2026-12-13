@@ -497,10 +497,13 @@ class Flusso(unittest.TestCase):
                  "repo": f"https://github.com/{repo}"} for repo, _, _ in cases]
         rows.append({"fonte": "gittrend", "id_fonte": "example/benign", "nome": "Benign",
                      "repo": "https://github.com/example/benign"})
+        rows.append({"fonte": "gittrend", "id_fonte": "example/imported", "nome": "Imported",
+                     "repo": "https://github.com/example/imported", "is_nsfw": True})
 
         def query(text):
             self.assertIn("description", text)
             self.assertIn("repositoryTopics", text)
+            self.assertNotIn('"imported"', text)
             metadata = {"isPrivate": False, "stargazerCount": 2000, "licenseInfo": {"spdxId": "MIT"}}
             return {"data": {f"r{i}": {**metadata, **fields} for i, fields in enumerate(
                 [fields for _, fields, _ in cases] + [{"description": "Adult education and XxxTools"}]
@@ -513,7 +516,8 @@ class Flusso(unittest.TestCase):
             cache = standard.Cache(path / "cache", DAY)
             first = tool.audit_candidates([source], cache, Releases(query=query), DAY)
             cached = tool.audit_candidates([source], cache, Releases(query=self.fail), DAY)
-        self.assertEqual(len(first["excluded"]), len(cases))
+        self.assertEqual(len(first["excluded"]), len(cases) + 1)
+        self.assertIn("flag", first["excluded"]["gittrend:example/imported"])
         for repo, _, signal in cases:
             app_id = f"gittrend:{repo}"
             self.assertIn(signal, first["excluded"][app_id])

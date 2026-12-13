@@ -214,7 +214,7 @@ def read_candidates(paths):
                             "website": row.get("homepage"), "license": row.get("licenza"),
                             "stars": {"count": row.get("stelle")},
                             "packages": packages or [], "latest": latest or {}}
-                    if row["fonte"].startswith("github") and (reason := controllo_github.adult_reason(row)):
+                    if repository(card) and (reason := controllo_github.adult_reason(row)):
                         card["excluded"] = reason
                 except (KeyError, TypeError, ValueError):
                     errors.append({"file": path.name, "line": number, "why": "candidato JSONL non valido"})

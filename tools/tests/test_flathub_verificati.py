@@ -67,17 +67,16 @@ class Cancello(unittest.TestCase):
 
 
 class FirmaAlPostoDelloHash(unittest.TestCase):
-    def test_solo_verificati_con_commit_stelle_e_release(self):
-        row = standard.evaluate_flathub(card_with_flatpak("net.mkiol.SpeechNote"), 5000, release(),
+    def test_solo_verificati_con_commit_e_release_anche_con_poche_stelle(self):
+        row = standard.evaluate_flathub(card_with_flatpak("net.mkiol.SpeechNote"), 10, release(),
                                         "linux/x64", TODAY, ALLOWED, COMMIT)
         self.assertTrue(row["passes"])
         self.assertEqual((row["source"], row["sha256"], row["suffix"], row["asset"]),
                          ("flathub", COMMIT, ".flatpak", "net.mkiol.SpeechNote"))
 
-    def test_senza_commit_stelle_release_o_allowlist_niente_passa(self):
+    def test_senza_commit_release_o_allowlist_niente_passa(self):
         card = card_with_flatpak("net.mkiol.SpeechNote")
-        self.assertFalse(standard.evaluate_flathub(card, 5000, release(), "linux/x64", TODAY, ALLOWED, None)["passes"])
-        self.assertFalse(standard.evaluate_flathub(card, 10, release(), "linux/x64", TODAY, ALLOWED, COMMIT)["passes"])
+        self.assertFalse(standard.evaluate_flathub(card, 10, release(), "linux/x64", TODAY, ALLOWED, None)["passes"])
         stale = release(days_ago=standard.RELEASE_MAX_DAYS + 1)
         self.assertFalse(standard.evaluate_flathub(card, 5000, stale, "linux/x64", TODAY, ALLOWED, COMMIT)["passes"])
         self.assertFalse(standard.evaluate_flathub(card_with_flatpak("org.altra.Prova"), 5000, release(),

@@ -51,7 +51,7 @@ class LabPlotPreferencesTests(unittest.TestCase):
         self.addCleanup(account.stop)
 
     def test_private_write_succeeds_and_login_preference_write_is_denied(self):
-        with cycle.isolated_labplot(self.home, self.bundle, self.env) as app:
+        with cycle.isolated_preference_launch('labplot', self.home, self.bundle, self.env) as app:
             self.assertNotEqual(app.wait(timeout=10), 0)
         self.assertTrue((self.home / 'started').is_file())
         self.assertFalse(self.feedback.exists())
@@ -59,7 +59,7 @@ class LabPlotPreferencesTests(unittest.TestCase):
     def test_existing_preference_stops_before_launch(self):
         self.feedback.write_bytes(b'original')
         with self.assertRaisesRegex(RuntimeError, 'already exists'):
-            with cycle.isolated_labplot(self.home, self.bundle, self.env):
+            with cycle.isolated_preference_launch('labplot', self.home, self.bundle, self.env):
                 self.fail('unexpected launch')
         self.assertEqual(self.feedback.read_bytes(), b'original')
         self.assertFalse((self.home / 'started').exists())
@@ -71,7 +71,7 @@ class LabPlotPreferencesTests(unittest.TestCase):
                 path.parent.mkdir(exist_ok=True)
                 path.touch()
                 with self.assertRaisesRegex(RuntimeError, 'already exists'):
-                    with cycle.isolated_labplot(self.home, self.bundle, self.env):
+                    with cycle.isolated_preference_launch('labplot', self.home, self.bundle, self.env):
                         self.fail('unexpected launch')
                 self.assertTrue(path.is_file())
                 path.unlink()
@@ -84,7 +84,7 @@ check = ctypes.CDLL('/usr/lib/libsandbox.1.dylib').sandbox_check
 check.argtypes = (ctypes.c_int, ctypes.c_char_p, ctypes.c_int)
 print(check(os.getpid(), b'user-preference-write', 0))
 """
-        command = cycle.labplot_sandbox_command(self.feedback.parent, '/usr/bin/python3')
+        command = cycle.preference_sandbox_command(self.feedback.parent, '/usr/bin/python3')
         result = subprocess.run([*command, '-I', '-B', '-S', '-c', query], env=self.env,
                                 cwd=self.home, capture_output=True, timeout=10, check=True)
         self.assertEqual(result.stdout.strip(), b'1')
@@ -97,24 +97,24 @@ print(check(os.getpid(), b'user-preference-write', 0))
         link = byhost / ('org.shiftanything.proof.' + uuid.uuid4().hex + '.plist')
         empty.touch()
         with self.assertRaisesRegex(RuntimeError, 'probe residue'):
-            cycle.check_labplot_preferences(prefs, 'during check')
+            cycle.check_preferences('LabPlot', prefs, 'during check')
         self.assertTrue(empty.is_file())
         empty.rename(prefs / 'unrelated.plist')
         link.symlink_to(self.home / 'absent')
         with self.assertRaisesRegex(RuntimeError, 'probe residue'):
-            cycle.check_labplot_preferences(prefs, 'during check')
+            cycle.check_preferences('LabPlot', prefs, 'during check')
         self.assertTrue(link.is_symlink())
 
     def test_startup_error_and_external_residue_are_both_reported(self):
         with self.assertRaisesRegex(RuntimeError, 'outside the profile.*startup failed'):
-            with cycle.isolated_labplot(self.home, self.bundle, self.env):
+            with cycle.isolated_preference_launch('labplot', self.home, self.bundle, self.env):
                 self.feedback.touch()
                 raise RuntimeError('startup failed')
         self.assertTrue(self.feedback.exists())
 
     def test_orphan_worker_stops_with_its_process_group(self):
         self.executable.write_text('#!/bin/sh\n/bin/sleep 30 &\necho $! > "$HOME/worker"\n')
-        with cycle.isolated_labplot(self.home, self.bundle, self.env) as app:
+        with cycle.isolated_preference_launch('labplot', self.home, self.bundle, self.env) as app:
             self.assertEqual(app.wait(timeout=5), 0)
             worker = int((self.home / 'worker').read_text())
             os.kill(worker, 0)
@@ -124,7 +124,7 @@ print(check(os.getpid(), b'user-preference-write', 0))
     def test_late_main_domain_write_stops_the_proof(self):
         late = self.feedback.with_name('org.kde.labplot.plist')
         with self.assertRaisesRegex(RuntimeError, 'outside the profile'):
-            with cycle.isolated_labplot(self.home, self.bundle, self.env) as app:
+            with cycle.isolated_preference_launch('labplot', self.home, self.bundle, self.env) as app:
                 app.wait(timeout=5)
                 flush = threading.Timer(1, late.touch)
                 flush.start()

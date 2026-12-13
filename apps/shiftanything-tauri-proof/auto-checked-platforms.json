@@ -1,6 +1,26 @@
 {
   "linux": {
     "x64": {
+      "86box": {
+        "asset": "86Box-Linux-x86_64-b9001.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "535d3c329f8c32b601103970c86d80aa80298f345452c3524ea2f433624727a4",
+        "size": 93985272,
+        "source": "digest",
+        "tag": "v6.0"
+      },
+      "agent-orchestrator": {
+        "asset": "agent-orchestrator-linux-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "e84ae7177af2071f1358358d3e7a276d356d51bd4374190382b04403ed672bd1",
+        "size": 247905163,
+        "source": "digest",
+        "tag": "v0.16.0"
+      },
       "agent-teams-ai": {
         "asset": "Agent.Teams.AI.AppImage",
         "date": "2026-12-13",
@@ -10,6 +30,66 @@
         "size": 467906548,
         "source": "digest",
         "tag": "v2.19.0"
+      },
+      "agentsview": {
+        "asset": "AgentsView_0.51.0_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "4b38d2e54b6d1b327f0f795eb1953a74d33369494ac02e3b188237ccc4f4f710",
+        "size": 166468088,
+        "source": "digest",
+        "tag": "v0.51.0"
+      },
+      "altersend": {
+        "asset": "AlterSend-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": true,
+        "sha256": "697863b20b41c270519a59bb09947b5ce6ae0a0b9d583681206cc9a755956d8a",
+        "size": 198522133,
+        "source": "digest",
+        "tag": "v2.1.0"
+      },
+      "amethyst-nostr": {
+        "asset": "amethyst-desktop-1.22.2-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": true,
+        "sha256": "35830205646140d8ab71cb959235bf59604f2210b95b84a597682c5504cbd1f2",
+        "size": 373803512,
+        "source": "digest",
+        "tag": "v1.22.2"
+      },
+      "amiberry": {
+        "asset": "Amiberry-8.5.0-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "0677a18c570f837eabc1be28249f25f9ba97352598d6d50242ce9024d18dfb4f",
+        "size": 34802168,
+        "source": "digest",
+        "tag": "v8.5.0"
+      },
+      "anarlog": {
+        "asset": "anarlog-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "7b7ee92512a70e2953a7a7bd44c3d97df550ee39dc9cc2dc41c9b7b9750e1bb8",
+        "size": 300014072,
+        "source": "digest",
+        "tag": "desktop_v2.0.14"
+      },
+      "anchor-wallet": {
+        "asset": "linux-anchor-wallet-1.4.0-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "62b396cfcf96184861778dd5f8423c4ebca712fa8c2d5e97e649ef838b596c52",
+        "size": 156831610,
+        "source": "digest",
+        "tag": "v1.4.0"
       },
       "anotherredisdesktopmanager": {
         "asset": "Another-Redis-Desktop-Manager-linux-1.7.6-x86_64.AppImage",
@@ -21,6 +101,126 @@
         "source": "digest",
         "tag": "v1.7.6"
       },
+      "appium-inspector": {
+        "asset": "Appium-Inspector-2026.12.1-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "ab07e590883516b9ae5dc843b5b5bf3ce53c41fcd5ba50e3e7a0ffa1faaac75d",
+        "size": 151993666,
+        "source": "digest",
+        "tag": "v2026.12.1"
+      },
+      "archivewebpage": {
+        "asset": "ArchiveWeb.page-0.17.3.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "e553470518af48d98aa2473d0df61ee3acd7d4c9f90fea1268803f80852ef36f",
+        "size": 131552180,
+        "source": "digest",
+        "tag": "v0.17.3"
+      },
+      "ardia": {
+        "asset": "Ardia-0.2.50-linux-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "6a8e202375c0539cd5f475b63183b1db379714e3349c89ad03cc609e9e611745",
+        "size": 210147832,
+        "source": "digest",
+        "tag": "v0.2.50"
+      },
+      "artisan": {
+        "asset": "artisan-linux-5.0.0.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "9a09ef896a491b47f719e4531a71cd8cfa1d7582fb55a29b62e1f1cef30f1227",
+        "size": 206652608,
+        "source": "digest",
+        "tag": "v5.0.0"
+      },
+      "astro-editor": {
+        "asset": "Astro.Editor_1.2.2_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "165b4cfc90771401fe2fbcfc6ccd494fe95714fe3f7dea5e2e976fdb1cf70d52",
+        "size": 93059576,
+        "source": "digest",
+        "tag": "v1.2.2"
+      },
+      "asyar": {
+        "asset": "asyar_0.1.2_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "99aa6133655f437ba4cd46d043e1333609bcf34457e5a4aa5636bf2516820c48",
+        "size": 116361720,
+        "source": "digest",
+        "tag": "v0.1.2"
+      },
+      "athas": {
+        "asset": "Athas_0.21.1_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "fd10f8a5f3791ef608975caf342ab33931cc17df65631cff18a091f291cd76fe",
+        "size": 125815288,
+        "source": "digest",
+        "tag": "v0.21.1"
+      },
+      "auto-claude": {
+        "asset": "Auto-Claude-2.7.6-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "21832b15cb6420d56dc57ad2738a76a8ceee15342aac618bc1dc060cffb346e0",
+        "size": 267972997,
+        "source": "digest",
+        "tag": "v2.7.6"
+      },
+      "avogadro": {
+        "asset": "Avogadro2-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "712d6f8e4f4481b6d1305a7ce93c9d1ec90109f5507740efccb2d5ce6e9b2823",
+        "size": 112665792,
+        "source": "digest",
+        "tag": "2.1.0"
+      },
+      "aya": {
+        "asset": "AYA-1.14.2-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "27ac157324191973c121250c1f2bbaeee8fbff626cffd309605a1b7c1c2f6967",
+        "size": 117370143,
+        "source": "digest",
+        "tag": "v1.14.2"
+      },
+      "bazecor": {
+        "asset": "Bazecor-1.13.0-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "22e6abe94bfa81f421e26ff0b5826cccfee598fdd92572e6f8b8022498ece62f",
+        "size": 144423416,
+        "source": "digest",
+        "tag": "v1.13.0"
+      },
+      "bb": {
+        "asset": "bb-0.52.0-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "0af5d80067a4ff667a585893dde7cf04a02b620edd732e186ec497d79a06cc87",
+        "size": 200978593,
+        "source": "digest",
+        "tag": "desktop-v0.52.0"
+      },
       "bdash": {
         "asset": "Bdash-1.36.0.AppImage",
         "date": "2026-12-13",
@@ -30,6 +230,66 @@
         "size": 161710918,
         "source": "digest",
         "tag": "v1.36.0"
+      },
+      "beaver-notes": {
+        "asset": "Beaver-Notes-5.0.1-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "375a991663fc77f4d0acc07774f033d95d0e71e098eaa00697bef8577383df7e",
+        "size": 85846520,
+        "source": "digest",
+        "tag": "v5.0.1"
+      },
+      "blink1control": {
+        "asset": "Blink1Control2-2.5.0-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "125e4da84e0b2708993771ac3ab3d55f09712e9d97adbb1eede76b55ba684a55",
+        "size": 124608052,
+        "source": "digest",
+        "tag": "v2.5.0"
+      },
+      "blockstream": {
+        "asset": "Blockstream-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "2cdad420ff71f32b826a043c3a9577a91756caafa0a5ec52b306ef4a3a2797a3",
+        "size": 213563896,
+        "source": "digest",
+        "tag": "release_3.7.0"
+      },
+      "breaktimer": {
+        "asset": "BreakTimer.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "e3cae710a2ce9b54ff4a2a8a8e6a611f4bb6a04cac2053827acacf07b5aa7809",
+        "size": 121780269,
+        "source": "digest",
+        "tag": "v2.0.3"
+      },
+      "brewtarget": {
+        "asset": "brewtarget-5.4.0.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": true,
+        "sha256": "d69e68ca4bb0cadb33d50ffe19e9a71b72983ffc42b19d5e4f46d25d3c4fa722",
+        "size": 215140856,
+        "source": "digest",
+        "tag": "v5.4.0"
+      },
+      "cables": {
+        "asset": "cables-0.12.1-linux-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "8a41c21c08e17fd39b06b781f6cebbd783c6c6af4ca0b2ea7aef716956a7c4d8",
+        "size": 300976632,
+        "source": "digest",
+        "tag": "v0.12.1"
       },
       "caprine": {
         "asset": "Caprine-2.61.0.AppImage",
@@ -41,6 +301,86 @@
         "source": "digest",
         "tag": "v2.61.0"
       },
+      "chiri": {
+        "asset": "Chiri_1.0.0_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "36758affb6382df0f904d56b1d9f44d7da88b8a17a9b6d10bf3fd88d86741141",
+        "size": 94014222,
+        "source": "digest",
+        "tag": "app-v1.0.0"
+      },
+      "clash-mi": {
+        "asset": "clashmi_1.0.34.2003_linux_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "34ef0168972e96e04cfc1085bb32926df211707f086696c009184903aa1fa62c",
+        "size": 62556664,
+        "source": "digest",
+        "tag": "v1.0.34.2003"
+      },
+      "claude-devtools": {
+        "asset": "claude-devtools-0.5.0-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "9f91a8aa42a836b88c2cdab58f040154bb1af9eb1f1be04080ba511a23ac0efc",
+        "size": 162060393,
+        "source": "digest",
+        "tag": "v0.5.0"
+      },
+      "cloudroom": {
+        "asset": "Cloudroom-v201-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "ce889bb446025b30f47c9e208bd79839154575c1dd7f7f2ff032c4c91b962d11",
+        "size": 174331804,
+        "source": "digest",
+        "tag": "gui-v201"
+      },
+      "cmtrace-open": {
+        "asset": "CMTrace.Open_1.6.3_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": true,
+        "sha256": "b0aedac1321f46dfa14bae9ca74f68b9cee4b22806988d06c60fb4e41dc38ab3",
+        "size": 92191224,
+        "source": "digest",
+        "tag": "v1.6.3"
+      },
+      "cncjs": {
+        "asset": "cncjs-app-1.14.2-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "2069fd645e837bd3e803205fdfc7f435388ce9d100939559df5350b454458c05",
+        "size": 104308530,
+        "source": "digest",
+        "tag": "v1.14.2"
+      },
+      "codexmonitor": {
+        "asset": "Codex.Monitor_0.7.67_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": true,
+        "sha256": "683d2d7393e6e93890e6486ca4ecd8145906c2fa6d780952ead854f51a55d81a",
+        "size": 89192952,
+        "source": "digest",
+        "tag": "v0.7.67"
+      },
+      "colamd": {
+        "asset": "ColaMD-2.8.3.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "7842c343e99137e51700ccc5cf21bdbaafbf0644338a0da69491d0803b396770",
+        "size": 125367787,
+        "source": "digest",
+        "tag": "v2.8.3"
+      },
       "colorpicker": {
         "asset": "Colorpicker-2.3.0.AppImage",
         "date": "2026-12-13",
@@ -50,6 +390,16 @@
         "size": 90548085,
         "source": "digest",
         "tag": "2.3.0"
+      },
+      "colour-contrast-analyser": {
+        "asset": "Colour-Contrast-Analyser-Setup-3.5.5.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "88264e94c770515469ca2a669645643b898fd1d43fa293a200efd5309ea0ff63",
+        "size": 88237762,
+        "source": "digest",
+        "tag": "v3.5.5"
       },
       "compresso": {
         "asset": "CompressO_4.3.0_amd64.AppImage",
@@ -81,6 +431,36 @@
         "source": "digest",
         "tag": "v1.27.2"
       },
+      "craft-agents": {
+        "asset": "Craft-Agents-0.16.3-linux-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "627e83e96ee30107df5eb14e360fd7b43ac658077fd5ece30550dd4e142e69a2",
+        "size": 375881211,
+        "source": "digest",
+        "tag": "v0.16.3"
+      },
+      "creality-print": {
+        "asset": "CrealityPrint-V7.3.3.6461-x86_64-Release.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "a17cb313434eda3edffafd0e4c0a8cd4b73853a44b64495d4a1b3bd08ebd75b0",
+        "size": 194951672,
+        "source": "digest",
+        "tag": "v7.3.3"
+      },
+      "crosspaste": {
+        "asset": "crosspaste-2.3.2-2845-amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "dec2f331f87a384eb7edaebb0cac00a2c147d02bbdd52983b0a3b2c226115546",
+        "size": 161810936,
+        "source": "digest",
+        "tag": "2.3.2.2845"
+      },
       "dbgate": {
         "asset": "dbgate-7.3.7-linux_x86_64.AppImage",
         "date": "2026-12-12",
@@ -101,6 +481,16 @@
         "source": "digest",
         "tag": "v0.6.79"
       },
+      "deadbolt": {
+        "asset": "Deadbolt-2.1.1.x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "ccd8b744ca20f2a02dd53cc502ff2a3ff9eb300513951b010764a58dcd0665aa",
+        "size": 111364798,
+        "source": "digest",
+        "tag": "v2.1.1"
+      },
       "deeptutor": {
         "asset": "Open-DeepTutor-Linux.AppImage",
         "date": "2026-12-12",
@@ -110,6 +500,16 @@
         "size": 595776704,
         "source": "digest",
         "tag": "v1.7.6"
+      },
+      "diri": {
+        "asset": "diri_0.12.0_x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "87709d9d35f097b4b0a600fa6189fbfd381dfb62342a36e0932d434aa490ed8d",
+        "size": 51046904,
+        "source": "digest",
+        "tag": "v0.12.0"
       },
       "easytier": {
         "asset": "easytier-gui_2.6.4_amd64.AppImage",
@@ -121,6 +521,26 @@
         "source": "digest",
         "tag": "v2.6.4"
       },
+      "eigent": {
+        "asset": "Eigent-1.0.10.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "22d435409218ba01312c238f630977afad983d5cd459fc7bbbead4553af250b3",
+        "size": 749085998,
+        "source": "digest",
+        "tag": "v1.0.10"
+      },
+      "elasticvue": {
+        "asset": "elasticvue_2.0.1_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "e7c31dbda7c3a077b1cd46c945daa03c94e99386e8bcca04d0959b9ee9e8443e",
+        "size": 81365496,
+        "source": "digest",
+        "tag": "v2.0.1"
+      },
       "electerm": {
         "asset": "electerm-6.5.8-linux-x86_64.AppImage",
         "date": "2026-12-13",
@@ -130,6 +550,16 @@
         "size": 131873106,
         "source": "digest",
         "tag": "v6.5.8"
+      },
+      "electorrent": {
+        "asset": "Electorrent-2.17.3.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "208ef4de4d49115d6128b554059ae0035fe2dc313793ca8c538a8c90a7a4fed8",
+        "size": 124973957,
+        "source": "digest",
+        "tag": "v2.17.3"
       },
       "electronmail": {
         "asset": "electron-mail-5.3.10-linux-x86_64.AppImage",
@@ -141,6 +571,26 @@
         "source": "digest",
         "tag": "v5.3.10"
       },
+      "electrum-grs": {
+        "asset": "electrum-grs-4.8.4-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "cc84366f3f6812a4ea53789c1879a18f5f47c4423187276dff0bb6980b03b3c1",
+        "size": 82413760,
+        "source": "digest",
+        "tag": "v4.8.4"
+      },
+      "elephicon": {
+        "asset": "Elephicon_5.0.1_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "2d022a0788eba7fa042eed088dcf5ffce045e0b4fd99d61d492085857bb54535",
+        "size": 89426424,
+        "source": "digest",
+        "tag": "v5.0.1"
+      },
       "eleven": {
         "asset": "Eleven-0.1.16-x86_64.AppImage",
         "date": "2026-12-13",
@@ -150,6 +600,16 @@
         "size": 199047672,
         "source": "digest",
         "tag": "v0.1.16"
+      },
+      "equibop": {
+        "asset": "Equibop-3.3.6.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "6fb064589116093dfaba8b2c941fa4093dbbca9cc29fa68be2105f87d824373f",
+        "size": 120265534,
+        "source": "digest",
+        "tag": "v3.3.6"
       },
       "escrcpy": {
         "asset": "Escrcpy-3.3.1-linux-x86_64.AppImage",
@@ -170,6 +630,26 @@
         "size": 20317376,
         "source": "digest",
         "tag": "v2.4.1"
+      },
+      "esphome-device-builder": {
+        "asset": "ESPHome.Device.Builder_1.4.0_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "2493c81adb1eeae70cdf0be97ad76df4e1a4448351a359da91daa59cd33861be",
+        "size": 194624031,
+        "source": "digest",
+        "tag": "v1.4.0"
+      },
+      "ethui": {
+        "asset": "ethui_1.27.0_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "ef54899508849ec93f718a6ef8bb167ac2e28c9bb858c3c0bece28ea6dfc5a0e",
+        "size": 96430584,
+        "source": "digest",
+        "tag": "v1.27.0"
       },
       "everywhere": {
         "archive": {
@@ -195,6 +675,46 @@
         "size": 146261234,
         "source": "digest",
         "tag": "v4.8.0"
+      },
+      "extraterm": {
+        "asset": "ExtratermQt-0.82.0.glibc2.38-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "c41c6a8abbe2db78df327f26d06339cdb9ceba3c9304460b32f1bc3d7ddfb974",
+        "size": 65885376,
+        "source": "digest",
+        "tag": "v0.82.0"
+      },
+      "feather": {
+        "asset": "feather-2.9.1.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "b6dfa6d3c3c545cc1bed9db621b1c04c2546bb610ee9b23c756938259c029eab",
+        "size": 31987144,
+        "source": "digest",
+        "tag": "2.9.1"
+      },
+      "fedistar": {
+        "asset": "fedistar_1.13.4_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "6a8831af8430c709f54c50f6801f540d04731479f1a643a0d1de49f65b057c12",
+        "size": 87513592,
+        "source": "digest",
+        "tag": "v1.13.4"
+      },
+      "feedflow": {
+        "asset": "FeedFlow-1.22.0-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "b4ca3ff6f6b45660ef7564e98aa9623c6870135387d2b1112514d230aa2f54d0",
+        "size": 167807480,
+        "source": "digest",
+        "tag": "1.22.0-all"
       },
       "feishin": {
         "asset": "Feishin-linux-x86_64.AppImage",
@@ -226,6 +746,36 @@
         "source": "digest",
         "tag": "v0.39.0"
       },
+      "firmware": {
+        "asset": "org.gnome.Firmware",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "2abddff163d32c44edabbed27d3042439ee7a16887886dbf2c04ae0e23536523",
+        "size": 1501242,
+        "source": "flathub",
+        "tag": "49.0"
+      },
+      "fishing-funds": {
+        "asset": "Fishing-Funds-8.8.0.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "293112eda3770d2add0f2f968bbf4d7eb75933b7de1602fe16b9cfcef7b84f0f",
+        "size": 121667942,
+        "source": "digest",
+        "tag": "v8.8.0"
+      },
+      "flacon": {
+        "asset": "Flacon-13.0.2-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "586376690c611aed76d6e06cd792a6e0233f37e089d3bf856dd417bc2aeb06cb",
+        "size": 33974776,
+        "source": "digest",
+        "tag": "v13.0.2"
+      },
       "fluent-reader": {
         "asset": "Fluent.Reader.1.3.2.AppImage",
         "date": "2026-12-12",
@@ -256,6 +806,56 @@
         "source": "digest",
         "tag": "v0.6.14"
       },
+      "flycast": {
+        "asset": "flycast-x86_64-2.7.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "5b9f8a636a6acb8446bc78fe96650d8cb8233ac9f8ce69665dab3f39a1cbaae1",
+        "size": 20396536,
+        "source": "digest",
+        "tag": "v2.7"
+      },
+      "flying-carpet": {
+        "asset": "linux_FlyingCarpet_10.0.5_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "e2b225713646cf2adb8aadb3140deae1ff46d92c431ada7a26c0a14e8ac49227",
+        "size": 81082872,
+        "source": "digest",
+        "tag": "v10.0.0"
+      },
+      "frappe-books": {
+        "asset": "Frappe-Books-v0.36.0-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "c079d60b9811b6a2f6f329efe5ba14796c4f4ec6f693efdca39b6376fee79602",
+        "size": 103984584,
+        "source": "digest",
+        "tag": "v0.36.0"
+      },
+      "freelens": {
+        "asset": "Freelens-2.1.0-linux-amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "0f7c5a240edee664d25f1c18283a7a67ad98dcf33f4d03cc319bf581bfed1bd2",
+        "size": 206880321,
+        "source": "digest",
+        "tag": "v2.1.0"
+      },
+      "freeshow": {
+        "asset": "FreeShow-1.6.8-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "7f828069cb1b563af79b796a74fe4a69ce56bf43f700becc2bc1b7ae4ae9cade",
+        "size": 149182982,
+        "source": "digest",
+        "tag": "v1.6.8"
+      },
       "game-save-manager": {
         "asset": "RGSM_1.8.0_amd64.AppImage",
         "date": "2026-12-12",
@@ -265,6 +865,26 @@
         "size": 89278968,
         "source": "digest",
         "tag": "v1.8.0"
+      },
+      "gb-studio": {
+        "asset": "gb-studio-linux.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "a379581143bd5e669e519bc22b0b11261acefdb37ccfbc08703a838c1fe2a07f",
+        "size": 126310904,
+        "source": "digest",
+        "tag": "v4.3.3"
+      },
+      "geoda": {
+        "asset": "GeoDa-1.22.1-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "51a60fe3deb5b9ef486ed4b0ee51aa4e252d8977df6c560e6d9dd32710a0bf9f",
+        "size": 159128056,
+        "source": "digest",
+        "tag": "v1.22.1"
       },
       "geolibre": {
         "asset": "GeoLibre.Desktop_3.13.0_amd64.AppImage",
@@ -276,6 +896,66 @@
         "source": "digest",
         "tag": "v3.13.0"
       },
+      "gg": {
+        "asset": "gg_0.46.0_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "f7cdc8a3701c673193bdf9d889ef710fb590bd8c8f5a1862f559d6230aafdf5b",
+        "size": 89729528,
+        "source": "digest",
+        "tag": "v0.46.0"
+      },
+      "ghostex": {
+        "asset": "ghostex-13.3.0-linux-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": true,
+        "sha256": "62f6c59e45a8f15fc1438697a1005dfc7522874170bee08ebaf8e502c6728d2d",
+        "size": 115292664,
+        "source": "digest",
+        "tag": "v13.3.0"
+      },
+      "gisto": {
+        "asset": "Gisto_2.20.7_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "6960be14856dafe66172de5455f9873e7166305813793a55964dc82a88fa2bff",
+        "size": 80968184,
+        "source": "digest",
+        "tag": "v2.20.7"
+      },
+      "gitify": {
+        "asset": "Gitify-8.3.0.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": true,
+        "sha256": "2429a74beca7f836b54efe080696e9f941a4d594ea0f4463ac41dd7a4e83a390",
+        "size": 126373083,
+        "source": "digest",
+        "tag": "v8.3.0"
+      },
+      "gittyup": {
+        "asset": "Gittyup-2.0.0-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "fe2ba8db465c809c35ab7d369058556b98b07b0c9a80900617b3e0b5fc6e6281",
+        "size": 45744440,
+        "source": "digest",
+        "tag": "gittyup_v2.0.0"
+      },
+      "go2tv": {
+        "asset": "go2tv_v2.10.1_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "f7bda0e1725794705f7946aa9a2a2ab6f4f588ff023d46fdef122955e1968bbe",
+        "size": 125286904,
+        "source": "digest",
+        "tag": "v2.10.1"
+      },
       "gopeed": {
         "asset": "Gopeed-v2.0.0-linux-amd64.AppImage",
         "date": "2026-12-12",
@@ -285,6 +965,26 @@
         "size": 122665464,
         "source": "digest",
         "tag": "v2.0.0"
+      },
+      "gpgfrontend": {
+        "asset": "GpgFrontend-2.2.6-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "26f17915bbd5296b596591793af3095adb7e25aed453ba9ed30c4b90d2c5fc46",
+        "size": 69417464,
+        "source": "digest",
+        "tag": "v2.2.6"
+      },
+      "greycard": {
+        "asset": "greycard-0.14.1-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "4eb924ff2da61e5695d15b50b5c77c41ecf4327839086b86651d65aaed961a7a",
+        "size": 67135992,
+        "source": "digest",
+        "tag": "v0.14.1"
       },
       "gui-for-singbox": {
         "archive": {
@@ -320,6 +1020,36 @@
         "source": "digest",
         "tag": "v2.22.4"
       },
+      "hive-app": {
+        "asset": "Hive-1.3.11.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "690896221acbeb297a27c89b4da599d91781c0e649bdae4bcbd7908228fbd740",
+        "size": 197966058,
+        "source": "digest",
+        "tag": "v1.3.11"
+      },
+      "hop": {
+        "asset": "HOP-linux-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "fb13360711bbdcc7a17ae7c096941e52faab8a87e24e1af52aedb3db95164067",
+        "size": 116525560,
+        "source": "digest",
+        "tag": "v0.5.6"
+      },
+      "iloader": {
+        "asset": "iloader-linux-amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "7dabe62de9095e899767d2a4331887c17e6914757644de8696c863d7f527459c",
+        "size": 88566264,
+        "source": "digest",
+        "tag": "v2.4.3"
+      },
       "imhex": {
         "asset": "imhex-1.38.1-x86_64.AppImage",
         "date": "2026-12-13",
@@ -330,6 +1060,16 @@
         "source": "digest",
         "tag": "v1.38.1"
       },
+      "ipfs-desktop": {
+        "asset": "ipfs-desktop-0.50.1-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "e2813f066fae0bced5aa09ea09e6eda98fa3f328415c34a5cca6b14af3334c51",
+        "size": 197744591,
+        "source": "digest",
+        "tag": "v0.50.1"
+      },
       "iptvnator": {
         "asset": "iptvnator-0.26.0-linux-x86_64.AppImage",
         "date": "2026-12-12",
@@ -339,6 +1079,46 @@
         "size": 202807552,
         "source": "digest",
         "tag": "v0.26.0"
+      },
+      "jbrowse": {
+        "asset": "jbrowse-desktop-v4.3.0-linux.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "f1dfe71767bdd812d8ce5c3b31f2e89fe756667c27a081422f2fa04c6035135e",
+        "size": 119568888,
+        "source": "digest",
+        "tag": "v4.3.0"
+      },
+      "jellybox": {
+        "asset": "JellyBox-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "2c807fb1fc534322928f8cdf037185c1aa1bde887dfa42859fd2b9351e38a286",
+        "size": 114919928,
+        "source": "digest",
+        "tag": "v2.13.0"
+      },
+      "jet-pilot": {
+        "asset": "JET.Pilot_2.4.0_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "83c182d6ea99b27e2ec98b7d6c7f4e1e749661bc5a6117573558f309bc8ff59c",
+        "size": 107051512,
+        "source": "digest",
+        "tag": "v2.4.0"
+      },
+      "jubler": {
+        "asset": "Jubler-10.0.0-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "513d9cde8346f2592455eb14b257df98bcf406fefbecb87157acc995f7d54289",
+        "size": 43749720,
+        "source": "digest",
+        "tag": "v10.0.0"
       },
       "kcc": {
         "asset": "kcc_linux-13.0.4-x86_64.AppImage",
@@ -360,6 +1140,26 @@
         "source": "digest",
         "tag": "v2.4.9"
       },
+      "koreader": {
+        "asset": "koreader-v2026.07.1-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "e60ed106cf4e824d50394a259b3aa6c46fb1daee189df73a1734e5732b5dc245",
+        "size": 40370488,
+        "source": "digest",
+        "tag": "v2026.07.1"
+      },
+      "lattice": {
+        "asset": "Lattice_0.20.14_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "a36fc7ef33d7c66e6a731f4c6a320a7d1e7dd63a65940744b6ae929936758969",
+        "size": 207600120,
+        "source": "digest",
+        "tag": "v0.20.14"
+      },
       "lepton": {
         "asset": "Lepton-2.0.0-linux-x86_64.AppImage",
         "date": "2026-12-12",
@@ -369,6 +1169,66 @@
         "size": 121795380,
         "source": "digest",
         "tag": "v2.0.0"
+      },
+      "listen1": {
+        "asset": "listen1_2.33.0_linux_x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "44ca6eb33f5b36b1e9376dc7ae7723b5e8881a42c982c3fb152dadef30f551dd",
+        "size": 110716190,
+        "source": "digest",
+        "tag": "v2.33.0"
+      },
+      "livebook": {
+        "asset": "Livebook-linux-amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "b45080fd5c7e51593123cf7500796991f19dedf7131d71d7de1b00ba6588f638",
+        "size": 172685816,
+        "source": "digest",
+        "tag": "v0.19.12"
+      },
+      "local-studio": {
+        "asset": "Local-Studio-linux-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "5ed0a727506b907b352d4342cfd8b65da48b8de6f2fd960cf2d65aac4aeca6e4",
+        "size": 230078773,
+        "source": "digest",
+        "tag": "v3.0.3"
+      },
+      "logseq-og": {
+        "asset": "Logseq-OG-linux-x64-1.0.0.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "a6bf51a79c523a4572d5c21cbfa133bb764ec99081cb56db82616daa30ff94d1",
+        "size": 196095672,
+        "source": "digest",
+        "tag": "1.0.0"
+      },
+      "look": {
+        "asset": "Look_0.7.6_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "b808b3c1b57ca69a099b85f472174a037ff456d2167dd4c77da66436c307604f",
+        "size": 13879800,
+        "source": "digest",
+        "tag": "v0.7.6"
+      },
+      "lx-music": {
+        "asset": "lx-music-desktop_2.12.7_x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "f69e3d9a6bb9df54049598fce6f1eb897cff3e15715dc385b8091beaaecd932b",
+        "size": 133979453,
+        "source": "digest",
+        "tag": "v2.12.7"
       },
       "macro": {
         "asset": "Macro-2026.1210.2-x86_64-linux.AppImage",
@@ -380,6 +1240,26 @@
         "source": "digest",
         "tag": "v2026.12.10.2"
       },
+      "mailx": {
+        "asset": "MailX_0.9.1_linux-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "84290631b2345c4659ddf78fdd90335940e93a1459dc0c612108d52947440229",
+        "size": 106617336,
+        "source": "digest",
+        "tag": "v0.9.1"
+      },
+      "mangodisk": {
+        "asset": "MangoDisk-3.0.0-linux-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "648c7a9e6d3a8b014afcf9e2b50cf8c72243947b3049ecd5ec40c7536ea903a2",
+        "size": 97647096,
+        "source": "digest",
+        "tag": "v3.0.0"
+      },
       "markflowy": {
         "asset": "MarkFlowy_v1.4.2_amd64.AppImage",
         "date": "2026-12-12",
@@ -389,6 +1269,26 @@
         "size": 112609784,
         "source": "digest",
         "tag": "v1.4.2"
+      },
+      "markpad": {
+        "asset": "Markpad_2.9.4_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "2c13f2c88683c2c65438a7ad2619bb571f57f755a900a5490eea19b503513db3",
+        "size": 89078264,
+        "source": "digest",
+        "tag": "v2.9.4"
+      },
+      "markright": {
+        "asset": "MarkRight_1.0.0_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "5ef66465abd9acdef308a5ac106cbb397c9cdcad1e976b7b5d4a4375785c7809",
+        "size": 84285944,
+        "source": "digest",
+        "tag": "1.0.0"
       },
       "marktext": {
         "asset": "marktext-linux-0.24.0.AppImage",
@@ -410,6 +1310,26 @@
         "source": "digest",
         "tag": "v6.4.0"
       },
+      "mdhero": {
+        "asset": "MDHero_0.2.12_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "b4140c145bbf11818f20f4dc3702e510409701890ca85e794d3b9a2e4cee78ff",
+        "size": 86415864,
+        "source": "digest",
+        "tag": "v0.2.12"
+      },
+      "mechvibes": {
+        "asset": "mechvibes-3.5.12-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "bfa254a1156166416b800f9b57ce0e0d49aa7bab356fc7f24a252c54122d3961",
+        "size": 55032312,
+        "source": "digest",
+        "tag": "v3.5.12"
+      },
       "meetily": {
         "asset": "meetily_0.5.0_amd64.AppImage",
         "date": "2026-12-12",
@@ -419,6 +1339,36 @@
         "size": 145361400,
         "source": "digest",
         "tag": "v0.5.0"
+      },
+      "mindwtr": {
+        "asset": "Mindwtr-1.3.9-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "db32fd0a51e72820140f1192f5ec2902a917d1fcf552498e998d4e88025805a9",
+        "size": 98019832,
+        "source": "digest",
+        "tag": "v1.3.9"
+      },
+      "minizincide": {
+        "asset": "MiniZincIDE-2.11.0-x86_64-linux-gnu.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "b982c0becf0939a9c91f3333e9833bc6d84423dfc26913eb9d1e34625c849974",
+        "size": 77355512,
+        "source": "digest",
+        "tag": "2.11.0"
+      },
+      "mixin": {
+        "asset": "mixin_desktop_linux_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "35892fcae34dd63604bdb02a17d312d4e6ad56d894fbb7e7595a306bdc28c4fc",
+        "size": 124409024,
+        "source": "digest",
+        "tag": "v7.1.5"
       },
       "mockoon": {
         "asset": "mockoon-9.11.0.x86_64.AppImage",
@@ -430,6 +1380,16 @@
         "source": "digest",
         "tag": "v9.11.0"
       },
+      "moonfin": {
+        "asset": "Moonfin_Linux_v3.1.1.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "07ccabd1e0e626e8b3ce32aeab067dd9c1346855b0401e07ca732cea9334f2d7",
+        "size": 182921720,
+        "source": "digest",
+        "tag": "3.1.1"
+      },
       "mouzi": {
         "asset": "Mouzi_0.2.1_amd64.AppImage",
         "date": "2026-12-12",
@@ -439,6 +1399,16 @@
         "size": 86604280,
         "source": "digest",
         "tag": "v0.2.1"
+      },
+      "mqttx": {
+        "asset": "MQTTX-1.13.3.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "72562eae4423e845b30a284b147652146f1bb3b0607ecfddbb9cce2d3fabf209",
+        "size": 134133902,
+        "source": "digest",
+        "tag": "v1.13.3"
       },
       "museeks": {
         "asset": "Museeks_0.23.4_amd64.AppImage",
@@ -460,6 +1430,26 @@
         "source": "digest",
         "tag": "v2.6.0"
       },
+      "neodisk": {
+        "asset": "Neodisk-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "c12fd3b5cc482c09b6f3711f62c006eb66edf2f61b3f359b3abd10dae6b45822",
+        "size": 58300920,
+        "source": "digest",
+        "tag": "v2.91.0"
+      },
+      "neohtop": {
+        "asset": "NeoHtop_1.3.0_x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "70be10994587c8e85235703ee4b0e134d4d865c32b0b8bb02b6153135bcfb56a",
+        "size": 82733560,
+        "source": "digest",
+        "tag": "v1.3.0"
+      },
       "nimbalyst": {
         "asset": "Nimbalyst-Linux.AppImage",
         "date": "2026-12-12",
@@ -479,6 +1469,26 @@
         "size": 113996054,
         "source": "digest",
         "tag": "v3.4.15"
+      },
+      "numara": {
+        "asset": "Numara-8.2.1-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "914b150c96ce39a49fdfee11b5347b62a516978c470595294cc4ee3fd6592952",
+        "size": 128142622,
+        "source": "digest",
+        "tag": "v8.2.1"
+      },
+      "oleafly": {
+        "asset": "Oleafly_0.4.14_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "1e4f32fceaab641e9ba69f49054e9d86db0c7322e9392c3d18408711f1d9ecb5",
+        "size": 290986488,
+        "source": "digest",
+        "tag": "v0.4.14"
       },
       "omnyssh": {
         "asset": "OmnySSH-x86_64.AppImage",
@@ -514,6 +1524,56 @@
         "source": "digest",
         "tag": "4.0.0"
       },
+      "open-video-downloader": {
+        "asset": "Open.Video.Downloader_3.2.1_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "6c4147806427f852a2df4d9cbcf9535ab9b44d56225f8c824d0440a2eca1db97",
+        "size": 117205210,
+        "source": "digest",
+        "tag": "app-v3.2.1"
+      },
+      "open-webui": {
+        "asset": "open-webui_x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "ae865e251579183b1bf6385a3a07855ed06d9a2445e58453788143da5d61f9a8",
+        "size": 147057438,
+        "source": "digest",
+        "tag": "v0.1.4"
+      },
+      "opencomic": {
+        "asset": "OpenComic-2.0.1.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "22167a53443337a32f69632ac71e7488c1f6b31089ed927ca7b299ba89adeff6",
+        "size": 163658232,
+        "source": "digest",
+        "tag": "v2.0.1"
+      },
+      "openplc-editor": {
+        "asset": "OpenPLC.Editor-4.4.1.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "7f1ea9a59bbba67e3eb317cb5d2bcaca117d1a32f79067a53b228fa9e80dc81d",
+        "size": 266977259,
+        "source": "digest",
+        "tag": "v4.4.1"
+      },
+      "opensoundmeter": {
+        "asset": "Open_Sound_Meter-v1.5.2-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": true,
+        "sha256": "8f2b18318fed2110c46c99c6710067ed361c114dcfb06db954692dd49b4e92c7",
+        "size": 110788296,
+        "source": "digest",
+        "tag": "v1.5.2"
+      },
       "opentakeoff": {
         "asset": "OpenTakeoff_1.0.53_amd64.AppImage",
         "date": "2026-12-13",
@@ -544,6 +1604,66 @@
         "source": "digest",
         "tag": "v7.2.0"
       },
+      "p2p-kiwi": {
+        "asset": "p2p-kiwi_x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "4071982b1815cd09600a9c6b1bafaaf5b22fa0a69b6c394b9094cc65cd61ad11",
+        "size": 133520862,
+        "source": "digest",
+        "tag": "v4.0.3"
+      },
+      "packetsender": {
+        "asset": "Packet_Sender-v8.11.3-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "0d72bdb7cb08d933a904e910687577daf46fd607fd84bf0a707969f603f6a44d",
+        "size": 28830200,
+        "source": "digest",
+        "tag": "v8.11.3"
+      },
+      "panwriter": {
+        "asset": "PanWriter-0.8.10.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "993a889f169423dfceca71c719d87486baeb070494bc55295c9fa8d5420ae941",
+        "size": 150014924,
+        "source": "digest",
+        "tag": "v0.8.10"
+      },
+      "paperback": {
+        "asset": "paperback-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "2d688486d67a97ef20b164819f5772377777f925509221511dbce04562fa7aca",
+        "size": 18844152,
+        "source": "digest",
+        "tag": "1.1.0"
+      },
+      "phoenix-code": {
+        "asset": "phoenix-code_5.5.11.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "ec8abbbb16fd4bc02c2f101d55a27896bfb752a3b02fda84c87e03033f3547ee",
+        "size": 451713834,
+        "source": "digest",
+        "tag": "prod-app-v5.5.11"
+      },
+      "pia": {
+        "asset": "pia-4.2.0.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "6643be3edbcd8d6bc0b5f4c43d5f869f9f73fa362e93169fdbf0c8f5a194889a",
+        "size": 141215718,
+        "source": "digest",
+        "tag": "v4.2.0"
+      },
       "picgo": {
         "asset": "PicGo-3.0.5-x86_64.AppImage",
         "date": "2026-12-13",
@@ -553,6 +1673,26 @@
         "size": 163102224,
         "source": "digest",
         "tag": "v3.0.5"
+      },
+      "piclist": {
+        "asset": "PicList-3.7.0-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "18643691f0beffee88e550216684e09d16a4bac11d1c98d08f492c930c469957",
+        "size": 176264479,
+        "source": "digest",
+        "tag": "v3.7.0"
+      },
+      "plezy": {
+        "asset": "plezy-linux-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "52b95fc19f5df63c355778c8190eebab8a06ce4e07027dd971124d0e323487de",
+        "size": 68987384,
+        "source": "digest",
+        "tag": "2.26.0"
       },
       "pomatez": {
         "asset": "Pomatez-v1.11.0-linux-x86_64.AppImage",
@@ -584,6 +1724,16 @@
         "source": "digest",
         "tag": "v3.4.0"
       },
+      "postbird": {
+        "asset": "Postbird-linux-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "11f7560bc6170b9bca3aee984c104897ac7c041c2ef4ddf0dc5dd06f1f818f48",
+        "size": 70539768,
+        "source": "digest",
+        "tag": "v0.9.3"
+      },
       "prismlauncher": {
         "asset": "PrismLauncher-Linux-x86_64.AppImage",
         "date": "2026-12-12",
@@ -593,6 +1743,16 @@
         "size": 98427192,
         "source": "digest",
         "tag": "12.0.0"
+      },
+      "qidistudio": {
+        "asset": "QIDIStudio_v02.07.02.73_Ubuntu22.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "85e50a2501c6cc65ed57535c3dd68f84f23a38a38318716840720d786427e398",
+        "size": 125139448,
+        "source": "digest",
+        "tag": "v2.07.02.73"
       },
       "qtscrcpy": {
         "asset": "QtScrcpy-ubuntu-x64-v4.2.1.AppImage",
@@ -604,6 +1764,16 @@
         "source": "digest",
         "tag": "v4.2.1"
       },
+      "quiet-md": {
+        "asset": "quiet-md-0.2.11-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "8247b8a631793143e0e4d5d9de04b775adf40ef62bb3ffc57ab14eda436afc05",
+        "size": 67185144,
+        "source": "digest",
+        "tag": "v0.2.11"
+      },
       "rawmakase": {
         "asset": "rawmakase-0.13.0-x86_64.AppImage",
         "date": "2026-12-13",
@@ -613,6 +1783,16 @@
         "size": 51444216,
         "source": "digest",
         "tag": "v0.13.0"
+      },
+      "rclone-ui": {
+        "asset": "Rclone-UI-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "61424fb4821a77b3a57ea0357c25e8a4c58d2e8b96a533a6a39c48e825688f4c",
+        "size": 220813816,
+        "source": "digest",
+        "tag": "v4.0.0"
       },
       "readest": {
         "asset": "Readest_0.12.26_amd64.AppImage",
@@ -634,6 +1814,26 @@
         "source": "digest",
         "tag": "v0.16.11"
       },
+      "rencal": {
+        "asset": "renCal_0.10.1_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "18a0e93bec6cf11ec728d41a7cbab6e3bcd2b08454f00b06e28b5ad587360cde",
+        "size": 96864760,
+        "source": "digest",
+        "tag": "v0.10.1"
+      },
+      "replaywebpage": {
+        "asset": "ReplayWeb.page-2.5.7.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "a6f66462ed1c4f63533f57ae31752ed7849c23ad42a13486c2357ea249db0c78",
+        "size": 128794212,
+        "source": "digest",
+        "tag": "v2.5.7"
+      },
       "ripes": {
         "asset": "Ripes-v2.3.1-linux-x86_64.AppImage",
         "date": "2026-12-12",
@@ -643,6 +1843,16 @@
         "size": 34396664,
         "source": "digest",
         "tag": "v2.3.1"
+      },
+      "rivet": {
+        "asset": "rivet_1.11.3_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "a3e1bf611bb10769a3ffcb09b80473d3ecd10f9d22001f15b59851cb556a276f",
+        "size": 141706432,
+        "source": "digest",
+        "tag": "app-v1.11.3"
       },
       "rowel": {
         "asset": "Rowel_amd64.AppImage",
@@ -654,6 +1864,106 @@
         "source": "digest",
         "tag": "v1.2.3"
       },
+      "rustgis": {
+        "asset": "RustGIS-0.10.0-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "a20a54e7f769ff906c60d41b45f0393c1805256659b466df4eda4a020f34ea4a",
+        "size": 101276152,
+        "source": "digest",
+        "tag": "v0.10.0"
+      },
+      "sabaki": {
+        "asset": "sabaki-v0.60.3-linux-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "73d4371ee31a7f98a311e69f859b9c926d3f5d993451a143f4b535030b86e7c2",
+        "size": 124550786,
+        "source": "digest",
+        "tag": "v0.60.3"
+      },
+      "sacnview": {
+        "asset": "sACNView-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "fb53120e163424f80c093d3160010b24dc21cb8b196482b30829b8775411223d",
+        "size": 48982520,
+        "source": "digest",
+        "tag": "v3.1.0"
+      },
+      "sdrmm-app": {
+        "asset": "sdrmm-app_2.5.3_x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": true,
+        "sha256": "11bfa9131db642cdc968599fca87c57e0c462ecfd0d2620ec24c34add0158038",
+        "size": 227170808,
+        "source": "digest",
+        "tag": "v2.5.3"
+      },
+      "session": {
+        "asset": "session-desktop-linux-x86_64-1.18.5.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "da808e2ccd122e5051831d2c73b0a7dce0ad312f2119b3612a1347c1d74eaeb8",
+        "size": 175281898,
+        "source": "digest",
+        "tag": "v1.18.5"
+      },
+      "shell360": {
+        "asset": "Shell360_0.2.10_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "55533f05dae4022c1ddc337f3b9077509c4447dad1d334237c4fc56b62b7762a",
+        "size": 91134456,
+        "source": "digest",
+        "tag": "v0.2.10"
+      },
+      "shellrs": {
+        "asset": "ShellRS-0.1.23-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "2efc6710a3fd628fb10eba40ebd1f3a5b0193c2de88cf3f1c24c2989dda522ae",
+        "size": 30120440,
+        "source": "digest",
+        "tag": "v0.1.23"
+      },
+      "sidex": {
+        "asset": "SideX_0.1.2_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "dc03c731751c3cfd86f4f82ff68df759d1b56cfd33fa8130799a5c0c66c25aa8",
+        "size": 91376120,
+        "source": "digest",
+        "tag": "v0.1.2"
+      },
+      "signal-desktop": {
+        "asset": "org.signal.Signal",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "9051625fcc21fd186536ad03978917f29a5e04d73c3ef70f0d3dcea60b405d56",
+        "size": 157607288,
+        "source": "flathub",
+        "tag": "v8.38.0"
+      },
+      "sioyek": {
+        "asset": "com.github.ahrm.sioyek",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "5a23fc0b35f521a791e4fffd50e5559b23741e228d5b938ea711ec58fdb1380d",
+        "size": 56005467,
+        "source": "flathub",
+        "tag": "v2.0.0"
+      },
       "skills-hub": {
         "asset": "Skills-Hub-v1.2.0-Linux-x64.AppImage",
         "date": "2026-12-13",
@@ -664,6 +1974,16 @@
         "source": "digest",
         "tag": "v1.2.0"
       },
+      "skills-manager": {
+        "asset": "skills-manager_1.44.0_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "4a2dddb4d67c674c0c4743d36e47837889826d7707498f0674f18b4ef00e68b2",
+        "size": 101255672,
+        "source": "digest",
+        "tag": "v1.44.0"
+      },
       "skykeep": {
         "asset": "Skykeep-linux-x86_64.AppImage",
         "date": "2026-12-13",
@@ -673,6 +1993,36 @@
         "size": 151583224,
         "source": "digest",
         "tag": "v0.1.61"
+      },
+      "sleek-app": {
+        "asset": "sleek-2.3.0-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "0299528a5ed20911e50b00e1a0b78b48691950e73ccc85020f70195f96bc2e57",
+        "size": 130715934,
+        "source": "digest",
+        "tag": "v2.3.0"
+      },
+      "snapmaker-orca": {
+        "asset": "Snapmaker_Orca_Linux_ubuntu_2404_V2.4.2.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "aa0a0fd603f8070911edd6346dafc388daf75e1d3fe08cff8f8c910e36f07b58",
+        "size": 137746936,
+        "source": "digest",
+        "tag": "v2.4.2"
+      },
+      "sonic-lineup": {
+        "asset": "SonicLineup-1.1-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "b30ae5063770e427b8fb14bf1f6207ed3edb8dd333603622edc71e47b7de466c",
+        "size": 34027448,
+        "source": "digest",
+        "tag": "v1.1"
       },
       "speech-note": {
         "asset": "net.mkiol.SpeechNote",
@@ -724,6 +2074,16 @@
         "source": "digest",
         "tag": "v2026.914.233613"
       },
+      "supaterm": {
+        "asset": "supaterm-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "7878450e6ccb329072d21c0387eaa6a2049fe77ecad59eb0a6115e5262e1f1ae",
+        "size": 230165022,
+        "source": "digest",
+        "tag": "v26.10.17"
+      },
       "switchhosts": {
         "asset": "SwitchHosts-5.0.3-linux-amd64.AppImage",
         "date": "2026-12-13",
@@ -744,6 +2104,26 @@
         "source": "digest",
         "tag": "v1.0.238"
       },
+      "tabletist": {
+        "asset": "tabletist-0.10.0-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "9b283134b719ff66e2ee783721392bab0aaa7802a2f779a46f6f9391f2aaa56e",
+        "size": 41204216,
+        "source": "digest",
+        "tag": "v0.10.0"
+      },
+      "tabularis": {
+        "asset": "tabularis_0.36.0_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "5431d1bb621137f7fa5a8a97c04de78d143e58a7c6a64c60f00aa281cef89a22",
+        "size": 107223544,
+        "source": "digest",
+        "tag": "v0.36.0"
+      },
       "tagspaces": {
         "asset": "tagspaces-linux-x86_64-6.15.1.AppImage",
         "date": "2026-12-12",
@@ -754,6 +2134,16 @@
         "source": "digest",
         "tag": "v6.15.1"
       },
+      "terax": {
+        "asset": "Terax_0.9.0_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "3b1ec084e24ee3b41d00a55a552455d53887094acd37858f7dae4aac7052cf5b",
+        "size": 96279032,
+        "source": "digest",
+        "tag": "v0.9.0"
+      },
       "tether": {
         "asset": "tether-0.3.9-x86_64.AppImage",
         "date": "2026-12-13",
@@ -763,6 +2153,106 @@
         "size": 42260984,
         "source": "digest",
         "tag": "v0.3.9"
+      },
+      "texstudio": {
+        "asset": "texstudio-4.9.10-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "68895bc16a19876b2c6fd7c0d9bfe6518dbcdf5cbf6f68401cc38e0f33b47ded",
+        "size": 124105016,
+        "source": "digest",
+        "tag": "4.9.10"
+      },
+      "textus": {
+        "asset": "Textus_1.4.11_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "9fa4441d8ef9e35f3c62c0fe896802913819445aeb62ce8eae07d5d35239601d",
+        "size": 92764664,
+        "source": "digest",
+        "tag": "v1.4.11"
+      },
+      "thorium": {
+        "asset": "Thorium-3.5.1-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": true,
+        "sha256": "906675d518197a4e88eff1d349818db21e49c7979806c325b52e30e31dd22312",
+        "size": 141407999,
+        "source": "digest",
+        "tag": "v3.5.1"
+      },
+      "thoughtdag": {
+        "asset": "ThoughtDAG-0.5.30.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "c1a6402b6452fdf62b6aaa279bcbf4fa0c32d6f9b6c41b2bb4605465c3337407",
+        "size": 162859801,
+        "source": "digest",
+        "tag": "v0.5.30"
+      },
+      "tigervnc": {
+        "asset": "org.tigervnc.vncviewer",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "1dcd97952b5b725aa4106da3e20c4bde009174364cd4f6d2bee4fc997e9ae33c",
+        "size": 5313297,
+        "source": "flathub",
+        "tag": "v1.16.2"
+      },
+      "tikz-editor": {
+        "asset": "TikZ.Editor_1.4.0_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "b15a38e4f684adde0f3d7e027fbebc41dedb12bdabcd353331d1bb581e19767e",
+        "size": 94853624,
+        "source": "digest",
+        "tag": "app-v1.4.0"
+      },
+      "tine": {
+        "asset": "Tine_0.9.3_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "edb25eee28a4e53d8b1e678a4f4103e2a5e972478a1b7384c6548b24c578c918",
+        "size": 105867768,
+        "source": "digest",
+        "tag": "v0.9.3"
+      },
+      "todometer": {
+        "asset": "todometer-3.0.3.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "6f6a051bb750d65f9959d8eb1ce50ea79028741b63d23fa222f11e49b5338ac7",
+        "size": 146323909,
+        "source": "digest",
+        "tag": "v3.0.3"
+      },
+      "token-monitor": {
+        "asset": "Token-Monitor-0.108.0.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "0c4e173ee4aef3c93de983911611c29ff6989b10c17549c12eec4df5a865584c",
+        "size": 147484310,
+        "source": "digest",
+        "tag": "v0.108.0"
+      },
+      "tolaria": {
+        "asset": "Tolaria_2026.12.4_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "fccd62efd8bffaa7fa8223d2a4f06af3d90b72c53dd61b4e769f8d77622c62cc",
+        "size": 100219384,
+        "source": "digest",
+        "tag": "v2026-12-04"
       },
       "traycer": {
         "asset": "traycer-desktop-linux-x86_64.AppImage",
@@ -804,6 +2294,86 @@
         "source": "digest",
         "tag": "tutanota-desktop-release-376.261210.1"
       },
+      "twake": {
+        "asset": "Twake-Desktop-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": true,
+        "sha256": "885a9ebaa056bb632b1c87902a6c37995c58f082d32b68f366fad6e1702becc2",
+        "size": 128692240,
+        "source": "digest",
+        "tag": "v5.6.0"
+      },
+      "ubports-installer": {
+        "asset": "ubports-installer_0.11.2_linux_x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "376d8bf8a9e38ed180f6cca8e5a2e575b3fa2bc21757c099dedae9601c414986",
+        "size": 135072944,
+        "source": "digest",
+        "tag": "0.11.2"
+      },
+      "ultrastardeluxe": {
+        "asset": "UltraStarDeluxe-linux-2026.12.0.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "6f2384dc4eb7d7b43929b9f107c427c44fd5dc5bf067095110847d8210d0a2dc",
+        "size": 60973568,
+        "source": "digest",
+        "tag": "v2026.12.0"
+      },
+      "unraid-usb-creator": {
+        "asset": "Unraid_USB_Creator-v2.0.11.1-unraid.1-desktop-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "f63886dddb854371feaa30ef92c7ff998dfaaac82cd57693bddb7048e3fef9c5",
+        "size": 42400248,
+        "source": "digest",
+        "tag": "v2.0.11.1-unraid.1"
+      },
+      "uvtools": {
+        "asset": "UVtools_linux-x64_v7.2.1.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "4824a607676a869f740237129b10f89bcd7a31439dce3d76a477ee156655b370",
+        "size": 87255544,
+        "source": "digest",
+        "tag": "v7.2.1"
+      },
+      "valkey-admin": {
+        "asset": "Valkey.Admin-1.4.0.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "b67942cf00948b8f6a9d510edcf33c38bfffaaa178f35884d1037e46d69e5792",
+        "size": 132079045,
+        "source": "digest",
+        "tag": "v1.4.0"
+      },
+      "vesktop": {
+        "asset": "Vesktop-1.7.2.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "7a5bbe126e858c325f4f24356714db1a98cb79240505665ab3ea454bd8f9ff42",
+        "size": 119450044,
+        "source": "digest",
+        "tag": "v1.7.2"
+      },
+      "vial": {
+        "asset": "Vial-v0.7.5-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "b0df22fcc38f85a2d9e2224d2b3fcc76944819365557f1b9a83ee8f880fc7403",
+        "size": 40045048,
+        "source": "digest",
+        "tag": "v0.7.5"
+      },
       "vicinae": {
         "asset": "Vicinae-x86_64.AppImage",
         "date": "2026-12-13",
@@ -813,6 +2383,16 @@
         "size": 129636856,
         "source": "digest",
         "tag": "v0.31.0"
+      },
+      "vieb": {
+        "asset": "Vieb-12.12.1.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "b47070be008949f5a96a50670faf04e704b4f7ef7458c0b28cdff765ccca8b24",
+        "size": 121084825,
+        "source": "digest",
+        "tag": "12.12.1"
       },
       "vnote": {
         "asset": "VNote-4.17.1-linux-x64.AppImage",
@@ -844,6 +2424,26 @@
         "source": "digest",
         "tag": "v3.13.1"
       },
+      "webspace": {
+        "asset": "WebSpace-0.5.1-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "2979c7f516f4cee15e069a621a80c672cd968705a1488c05dc7feaf0717c3b18",
+        "size": 122919416,
+        "source": "digest",
+        "tag": "v0.5.1"
+      },
+      "weftcut": {
+        "asset": "WeftCut-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "99423eb3cbc75dc7207592bf08b57799df0a8ad37ae141960c79dc08a1e11311",
+        "size": 399008996,
+        "source": "digest",
+        "tag": "v0.9.1"
+      },
       "wekan": {
         "asset": "WeKan-13.53-x86_64.AppImage",
         "date": "2026-12-12",
@@ -854,6 +2454,16 @@
         "source": "digest",
         "tag": "v13.53"
       },
+      "whalebird": {
+        "asset": "Whalebird-6.3.1-linux-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "91fb367064b16fb46f8a25cfc896565052832081621fd0d3efbd6d02ce29f237",
+        "size": 160895605,
+        "source": "digest",
+        "tag": "v6.3.1"
+      },
       "winboat": {
         "asset": "winboat-0.9.2-x86_64.AppImage",
         "date": "2026-12-12",
@@ -863,6 +2473,16 @@
         "size": 161247052,
         "source": "digest",
         "tag": "v0.9.2"
+      },
+      "winc": {
+        "asset": "Winc-0.2.991-linux-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "b3be6bb972da137cc78be02cc1dcac8c5b1bd7d5c7b99005c9cce519db448410",
+        "size": 12429816,
+        "source": "digest",
+        "tag": "v0.2.991"
       },
       "worldmonitor": {
         "asset": "World.Monitor_2.11.11_amd64.AppImage",
@@ -990,6 +2610,22 @@
         "source": "digest",
         "tag": "v6.3.5"
       },
+      "bespoke-synth": {
+        "asset": "BespokeSynth-Mac-1_3_0.dmg",
+        "date": "2026-12-13",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.ryanchallinor.bespokesynth",
+          "bundle_name": "BespokeSynth",
+          "team": "J5RJ562GN5"
+        },
+        "sample": false,
+        "sha256": "f31f37593fb4e1981701775be8bc1b700608d1ce3ddbdc4da336615d5eff79b6",
+        "size": 74662940,
+        "source": "homebrew",
+        "tag": "v1.3.0",
+        "url": "https://github.com/BespokeSynth/BespokeSynth/releases/download/v1.3.0/BespokeSynth-Mac-1_3_0.dmg"
+      },
       "beszel": {
         "asset": "beszel_darwin_arm64.tar.gz",
         "date": "2026-12-12",
@@ -1076,6 +2712,22 @@
         "size": 41978494,
         "source": "digest",
         "tag": "v4.37.0"
+      },
+      "celestia": {
+        "asset": "celestia-1.6.4-macOS.zip",
+        "date": "2026-12-13",
+        "kind": "MacZip",
+        "mac": {
+          "bundle_id": "space.celestia.Celestia",
+          "bundle_name": "Celestia",
+          "team": "22NR5428TD"
+        },
+        "sample": false,
+        "sha256": "bfb0d0070be9a240a9e3df39495a43223a18dc7757f523ba71dbe8f0bdcaf9e3",
+        "size": 43447609,
+        "source": "homebrew",
+        "tag": "1.6.4",
+        "url": "https://github.com/CelestiaProject/Celestia/releases/download/1.6.4/celestia-1.6.4-macOS.zip"
       },
       "certimate": {
         "asset": "certimate_v0.4.39_darwin_arm64.zip",
@@ -1307,6 +2959,22 @@
         "source": "digest",
         "tag": "v3.13.0"
       },
+      "goxel": {
+        "asset": "goxel-0.15.1-mac.zip",
+        "date": "2026-12-13",
+        "kind": "MacZip",
+        "mac": {
+          "bundle_id": "com.noctuasoftware.goxel",
+          "bundle_name": "goxel",
+          "team": "VH4XTANA7R"
+        },
+        "sample": false,
+        "sha256": "5a9213166e77bbb80f839499943af37524f5866f37d1948bcaddf9a3fec8f27a",
+        "size": 3667648,
+        "source": "homebrew",
+        "tag": "v0.15.1",
+        "url": "https://github.com/guillaumechereau/goxel/releases/download/v0.15.1/goxel-0.15.1-mac.zip"
+      },
       "hula": {
         "asset": "HuLa_3.0.9_aarch64.dmg",
         "date": "2026-12-12",
@@ -1491,6 +3159,24 @@
         "size": 8843954,
         "source": "digest",
         "tag": "v1.7.16"
+      },
+      "money-manager-ex": {
+        "asset": "mmex-1.9.5-Darwin.dmg",
+        "date": "2026-12-13",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "org.moneymanagerex.mmex",
+          "bundle_name": "mmex",
+          "minimum_macos": "10.7.0",
+          "team": "86W4FUALX9"
+        },
+        "rule": "licenza_dmg_con_consenso",
+        "sample": false,
+        "sha256": "cd4d2debc6341cd4daa3eda8bc54c63db03d51f0c2ce7112dacd3c3a898300f7",
+        "size": 32849419,
+        "source": "homebrew",
+        "tag": "v1.9.5",
+        "url": "https://github.com/moneymanagerex/moneymanagerex/releases/download/v1.9.5/mmex-1.9.5-Darwin.dmg"
       },
       "mpv": {
         "asset": "mpv-v0.42.0-macos-15-arm.zip",
@@ -2005,6 +3691,16 @@
   },
   "windows": {
     "x64": {
+      "86box": {
+        "asset": "86Box-Windows-64-b9001.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "b86722ed547089f095e8875805411f83c76aafd7d318f67286a5a69aecdd7644",
+        "size": 60046519,
+        "source": "digest",
+        "tag": "v6.0"
+      },
       "ab-download-manager": {
         "asset": "ABDownloadManager_1.12.0_windows_x64.exe",
         "date": "2026-12-12",
@@ -2045,6 +3741,26 @@
         "source": "digest",
         "tag": "v2.19.0"
       },
+      "agentkube": {
+        "asset": "Agentkube_0.0.12_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "63308b7d40f371b96b4dcdeee95d6e2da940a872ae94435a0e77e2be6db95281",
+        "size": 115274393,
+        "source": "digest",
+        "tag": "v0.0.12"
+      },
+      "amiberry": {
+        "asset": "amiberry-8.5.0-win64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "a5c5f082159fce3a88aa7c05e1078c5fee19897e9f9d734c5a18764c3b2936e6",
+        "size": 28936432,
+        "source": "digest",
+        "tag": "v8.5.0"
+      },
       "amnezia-vpn": {
         "asset": "AmneziaVPN_5.1.1.10_windows_x64.exe",
         "date": "2026-12-12",
@@ -2054,6 +3770,16 @@
         "size": 116049160,
         "source": "digest",
         "tag": "5.1.1.10"
+      },
+      "anarlog": {
+        "asset": "anarlog-windows-x86_64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "e0a04904c65df9eb6a89922781129522623c0b48290802e02b01416aa4eb4d61",
+        "size": 112518128,
+        "source": "digest",
+        "tag": "desktop_v2.0.14"
       },
       "angryip": {
         "asset": "ipscan-3.12.2-win.exe",
@@ -2095,6 +3821,36 @@
         "source": "digest",
         "tag": "v3.5.0"
       },
+      "asyar": {
+        "asset": "asyar_windows_x64_portable.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "b77d4a1a35e86bd33e809d00b64da87ea62accf5529cba5811ebe3c0fa74b2ca",
+        "size": 33012796,
+        "source": "digest",
+        "tag": "v0.1.2"
+      },
+      "athas": {
+        "asset": "Athas_0.21.1_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "88c3347fa907f63b2f5200dda1694a7daf05f8ae588c396f4e344e7b7a75e1c5",
+        "size": 28792035,
+        "source": "digest",
+        "tag": "v0.21.1"
+      },
+      "auto-subs": {
+        "asset": "AutoSubs-windows-x86_64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "225bdeabf41f26d90ea474e4d898d35538b68e22f049a86e7fe6ea79a843dacb",
+        "size": 69650744,
+        "source": "digest",
+        "tag": "v3.11.0"
+      },
       "autohotkey": {
         "asset": "AutoHotkey_2.0.34_setup.exe",
         "date": "2026-12-13",
@@ -2124,6 +3880,16 @@
         "size": 138680670,
         "source": "digest",
         "tag": "v1.36.0"
+      },
+      "beaver-notes": {
+        "asset": "Beaver.Notes_5.0.1_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "2116267290c1fa0ceae4e992070618a46a53dd5188ed3345c36c1277825d6147",
+        "size": 11407880,
+        "source": "digest",
+        "tag": "v5.0.1"
       },
       "beszel": {
         "asset": "beszel_windows_amd64.zip",
@@ -2155,6 +3921,16 @@
         "source": "digest",
         "tag": "v5.2.4"
       },
+      "blockstream": {
+        "asset": "BlockstreamSetup-x86_64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "22b24e6ad95246501055af471d13ebabe1f29bd103961af0a9c9495172c5e5d4",
+        "size": 243343880,
+        "source": "digest",
+        "tag": "release_3.7.0"
+      },
       "bolt-diy": {
         "asset": "bolt-1.0.3-win-x64-setup.exe",
         "date": "2026-12-12",
@@ -2174,6 +3950,36 @@
         "size": 11018656,
         "source": "digest",
         "tag": "v2.4.1"
+      },
+      "brewtarget": {
+        "asset": "Brewtarget.5.4.0.Windows.Installer.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": true,
+        "sha256": "6cf151695c807cd51a307524c5f327906f44a2df24735ee6dcaf19047fd34388",
+        "size": 206792888,
+        "source": "digest",
+        "tag": "v5.4.0"
+      },
+      "buzz-2": {
+        "asset": "Buzz-1.4.5-windows.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "523f5b04e80bc45d44559fc689d8678a181e8837791aaca5722c3ec3dd1db2e1",
+        "size": 4392262,
+        "source": "digest",
+        "tag": "v1.4.5"
+      },
+      "cables": {
+        "asset": "cables-0.12.1-win-x64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "85b361d0857c38f4327f7618bf2f3e036288dcdf7cb1faed3707934aa20943c0",
+        "size": 330592912,
+        "source": "digest",
+        "tag": "v0.12.1"
       },
       "calibre": {
         "asset": "calibre-portable-installer-9.20.0.exe",
@@ -2245,6 +4051,26 @@
         "source": "digest",
         "tag": "v0.26.1"
       },
+      "chapar": {
+        "asset": "chapar-windows-v0.14.1-amd64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "e77af6041c36d510b6817bf5318ccd1c08700f6b91a1c575ce43e5807f03f730",
+        "size": 21091339,
+        "source": "digest",
+        "tag": "v0.14.1"
+      },
+      "chatty": {
+        "asset": "Chatty_0.28_win_setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "e010b1204895da34545a2c0e73e45403178130a0a220d9a459a3302873a85a5b",
+        "size": 20902904,
+        "source": "digest",
+        "tag": "v0.28"
+      },
       "cherrytree": {
         "asset": "cherrytree_1.7.4.0_win64_setup.exe",
         "date": "2026-12-12",
@@ -2254,6 +4080,26 @@
         "size": 97635048,
         "source": "digest",
         "tag": "v1.7.4"
+      },
+      "chiri": {
+        "asset": "Chiri_1.0.0_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "ed767a37a86d1299a24cd6869336138507f2a84393e7b6495b4d7678e744c9d7",
+        "size": 3892360,
+        "source": "digest",
+        "tag": "app-v1.0.0"
+      },
+      "clash-mi": {
+        "asset": "clashmi_1.0.34.2003_windows_x64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "0cddaf0e2bcddb10ba7de37cad4ad57a3deb3c9b4fc10667e60e376376be4338",
+        "size": 46337774,
+        "source": "digest",
+        "tag": "v1.0.34.2003"
       },
       "clash-party": {
         "asset": "clash-party-win7-2.0.5-x64-setup.exe",
@@ -2284,6 +4130,16 @@
         "size": 85202327,
         "source": "digest",
         "tag": "v1.3.0"
+      },
+      "codexmonitor": {
+        "asset": "Codex.Monitor_0.7.67_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": true,
+        "sha256": "97e757da70b8504c02989941af5054628888941102433b5aadc9af259b05c6a4",
+        "size": 11772290,
+        "source": "digest",
+        "tag": "v0.7.67"
       },
       "colorpicker": {
         "asset": "Colorpicker.Setup.2.3.0.exe",
@@ -2375,6 +4231,26 @@
         "size": 15953799,
         "source": "digest",
         "tag": "v1.27.0"
+      },
+      "dexed": {
+        "asset": "Dexed-1.1.1-win.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "e045a4fe415b6b60d096550025e06792ee932b34b9e08c8021625afb25a70a1f",
+        "size": 13902173,
+        "source": "digest",
+        "tag": "v1.1.1"
+      },
+      "distroav": {
+        "asset": "distroav-6.2.2-windows-x64-Installer.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "86087f8ac1f51886794e2a903e64e36341aca0a463a5278b88b2c760a06a6f7e",
+        "size": 3329790,
+        "source": "digest",
+        "tag": "6.2.2"
       },
       "doop": {
         "asset": "doop_0.16.0_x64-setup.exe",
@@ -2496,6 +4372,16 @@
         "source": "digest",
         "tag": "v2.4.1"
       },
+      "esphome-device-builder": {
+        "asset": "ESPHome.Device.Builder_1.4.0_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "8f0283b2bde21acbff3570a16d254d65e4686207fbb7b3b77f88064d10c4e74e",
+        "size": 91592936,
+        "source": "digest",
+        "tag": "v1.4.0"
+      },
       "exifcleaner": {
         "asset": "ExifCleaner.Setup.4.8.0.exe",
         "date": "2026-12-13",
@@ -2515,6 +4401,26 @@
         "size": 23870857,
         "source": "digest",
         "tag": "v2.2.0"
+      },
+      "feather": {
+        "asset": "feather-2.9.1-win.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "5e16faf790f93599e95970ff7019b09db03ece5246882706909633d4d4102701",
+        "size": 30076089,
+        "source": "digest",
+        "tag": "2.9.1"
+      },
+      "fedistar": {
+        "asset": "fedistar_1.13.4_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "9049f1fa83cedd2d5fc50302aa5f3fbf5626e6476d473cd37b7cdde7b3b253ac",
+        "size": 9046654,
+        "source": "digest",
+        "tag": "v1.13.4"
       },
       "feishin": {
         "asset": "Feishin-1.17.0-win-x64.exe",
@@ -2576,6 +4482,16 @@
         "source": "digest",
         "tag": "v2.1.4"
       },
+      "flow5": {
+        "asset": "flow5_v7.58_win64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": true,
+        "sha256": "368dabbb2347a5c3bbfa0232d97962f90c2a14cb50af69259baa49e8be17f439",
+        "size": 177826673,
+        "source": "digest",
+        "tag": "v7.58"
+      },
       "fluent-reader": {
         "asset": "Fluent.Reader.Setup.1.3.2.x64.exe",
         "date": "2026-12-12",
@@ -2605,6 +4521,16 @@
         "size": 56416154,
         "source": "digest",
         "tag": "v0.6.14"
+      },
+      "flycast": {
+        "asset": "flycast-win64-2.7.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "7edf489ba6b3053703a18ce8233767eb71a2d89e4bda0421b312c2167a739161",
+        "size": 9885102,
+        "source": "digest",
+        "tag": "v2.7"
       },
       "flyenv": {
         "asset": "FlyEnv-Setup-4.21.2.exe",
@@ -2636,6 +4562,16 @@
         "source": "digest",
         "tag": "26.3"
       },
+      "freelens": {
+        "asset": "Freelens-2.1.0-windows-amd64.msi",
+        "date": "2026-12-13",
+        "kind": "Msi",
+        "sample": false,
+        "sha256": "f054f361a6b125eedc1780140af3b4456536b1ceef4d3f8888e1ffa23d0cefdd",
+        "size": 185667584,
+        "source": "digest",
+        "tag": "v2.1.0"
+      },
       "freeplane": {
         "asset": "Freeplane-Setup-1.13.5.exe",
         "date": "2026-12-12",
@@ -2646,6 +4582,16 @@
         "source": "digest",
         "tag": "release-1.13.5"
       },
+      "freetex": {
+        "asset": "FreeTex_setup_v1.0.0.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "fa81110021933868f4f9089430cf5561d90f6570c475eef1ee1351caa70d4df5",
+        "size": 645906272,
+        "source": "digest",
+        "tag": "v1.0.0"
+      },
       "friction": {
         "asset": "friction-1.0.0-setup-win64.exe",
         "date": "2026-12-12",
@@ -2655,6 +4601,26 @@
         "size": 28407388,
         "source": "digest",
         "tag": "v1.0.0"
+      },
+      "fs-uae-emulator": {
+        "asset": "FS-UAE_3.2.35_Windows_x86-64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "9ae24a665cdca3f685998fcede997911aab4754a461a793240e057e3edac7ff3",
+        "size": 81009856,
+        "source": "digest",
+        "tag": "v3.2.35"
+      },
+      "gama-jdk": {
+        "asset": "GAMA_2025.06.4_Windows.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": true,
+        "sha256": "61b64d48ebe82e91912b8d7e8412eec4cacaa6e6430f441917af309d7a1091e5",
+        "size": 179871442,
+        "source": "digest",
+        "tag": "2025.06.4"
       },
       "ganttproject": {
         "asset": "ganttproject-3.4.3400.msi",
@@ -2667,6 +4633,16 @@
         "source": "digest",
         "tag": "ganttproject-3.4.3400"
       },
+      "gcs": {
+        "asset": "gcs-5.63.0-windows-amd64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "4ee03801673f7ecb741356fdd98b2ada63bedec16cf83cca71b793733c529ed7",
+        "size": 34354405,
+        "source": "digest",
+        "tag": "v5.63.0"
+      },
       "geany": {
         "asset": "geany-2.1_setup.exe",
         "date": "2026-12-12",
@@ -2677,6 +4653,56 @@
         "source": "digest",
         "tag": "2.1.0"
       },
+      "gearboy": {
+        "asset": "Gearboy-3.8.23-desktop-windows-x64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": true,
+        "sha256": "dd12ab6193625d90ac04a1be543a87722e9e3ab178f254eb2140e278f16810c3",
+        "size": 2951758,
+        "source": "digest",
+        "tag": "3.8.23"
+      },
+      "gearsystem": {
+        "asset": "Gearsystem-3.9.27-desktop-windows-x64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "e4a1704d29d0adc9f3651909b784fee2727ef1cf8c8800f685e83a4ee5a30c5c",
+        "size": 3060917,
+        "source": "digest",
+        "tag": "3.9.27"
+      },
+      "geoda": {
+        "asset": "GeoDa_1.22.1_x64_Setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "660f7291266c9003af37cad743ce34dc74e73106776eefc6f1c2351c85d6309e",
+        "size": 50308842,
+        "source": "digest",
+        "tag": "v1.22.1"
+      },
+      "gephi": {
+        "asset": "gephi-0.11.4-windows-x64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "b9390960d137ece08bbe62ab7d85abaf7aa43d1e2a2b92f7c18987577b952162",
+        "size": 134032096,
+        "source": "digest",
+        "tag": "v0.11.4"
+      },
+      "gg": {
+        "asset": "gg_0.46.0_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "0ffba423edea71bfed81d4cf87203398b2d378eb523415ad1f784bab0e39defa",
+        "size": 8623432,
+        "source": "digest",
+        "tag": "v0.46.0"
+      },
       "ghost-downloader-3": {
         "asset": "Ghost-Downloader-v4.6.6-Windows-x86_64-Setup.exe",
         "date": "2026-12-12",
@@ -2686,6 +4712,16 @@
         "size": 38434584,
         "source": "digest",
         "tag": "v4.6.6"
+      },
+      "gisto": {
+        "asset": "Gisto_2.20.7_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "f93ed4ef5f13d851f6cf3807da10ecf8afaae2adca5fe1cea2aa3d649bf53685",
+        "size": 7553407,
+        "source": "digest",
+        "tag": "v2.20.7"
       },
       "github-desktop": {
         "asset": "GitHubDesktopSetup-x64.msi",
@@ -2708,6 +4744,16 @@
         "source": "digest",
         "tag": "v3.10.1"
       },
+      "gloom": {
+        "asset": "stable-win-x64-GloomSetup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "14de7b7e2844edc2ee18e85932997816bcebaf18f0ad4f793ade7c3b5457717b",
+        "size": 339050712,
+        "source": "digest",
+        "tag": "v0.20.36"
+      },
       "gnucash": {
         "asset": "gnucash-5.17.setup.exe",
         "date": "2026-12-12",
@@ -2717,6 +4763,26 @@
         "size": 184629453,
         "source": "digest",
         "tag": "5.17"
+      },
+      "go2tv": {
+        "asset": "go2tv_v2.10.1_windows_amd64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "1570024d7d905f058149be2b79f255ff955cf57f63da01e780cbaab6efa4d9d3",
+        "size": 22550236,
+        "source": "digest",
+        "tag": "v2.10.1"
+      },
+      "goneovim": {
+        "asset": "goneovim-v0.6.17-windows-x86_64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "d7401c2e33c4dffc7dccf65cfb5fc7d8537dffc4ddc35a75feb6566f2fdcfe38",
+        "size": 62772459,
+        "source": "digest",
+        "tag": "v0.6.17"
       },
       "gopeed": {
         "asset": "Gopeed-v2.0.0-windows-amd64.exe",
@@ -2728,6 +4794,26 @@
         "source": "digest",
         "tag": "v2.0.0"
       },
+      "greycard": {
+        "asset": "greycard-0.14.1-x86_64-windows-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "d1036a8f6109df83aebc54468eabd8140c6295c8ae3d7344a3b9b2808bd2a4a0",
+        "size": 52356424,
+        "source": "digest",
+        "tag": "v0.14.1"
+      },
+      "groestlcoin-core": {
+        "asset": "groestlcoin-32.1-win64-setup-unsigned.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "90cc36b3adbda8b7e82ed58c5a65c058422f709d4c2d1bfe52bec0afaed52e52",
+        "size": 30376927,
+        "source": "digest",
+        "tag": "v32.1"
+      },
       "gui-for-singbox": {
         "asset": "GUI.for.SingBox-windows-amd64.zip",
         "date": "2026-12-12",
@@ -2737,6 +4823,16 @@
         "size": 6499416,
         "source": "digest",
         "tag": "v1.29.0"
+      },
+      "halloy": {
+        "asset": "halloy-installer.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "d0061a1e4253d2cc6e0fa62cf43bf5c9b9303f84426aaa7d3ea4099c6bb48c98",
+        "size": 18237200,
+        "source": "digest",
+        "tag": "2026.10.1"
       },
       "handbrake": {
         "asset": "HandBrake-1.11.2-x86_64-Win_GUI.exe",
@@ -2798,6 +4894,36 @@
         "source": "digest",
         "tag": "v0.26.0"
       },
+      "jellybox": {
+        "asset": "windows-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "137d52bc6d25326c5ac3d4a37cb8656b7e4dbd8ece3eae218542a8462fe24b66",
+        "size": 32352393,
+        "source": "digest",
+        "tag": "v2.13.0"
+      },
+      "jet-pilot": {
+        "asset": "JET.Pilot_2.4.0_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "fcd467760826b3b39cfc858f06b5d49a19e04623ce09acade9f9e7108fbda4cf",
+        "size": 18007570,
+        "source": "digest",
+        "tag": "v2.4.0"
+      },
+      "jubler": {
+        "asset": "Jubler-10.0.0-x64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "cf8729148e2ce4a184cf5e0d953a43e20ca514cb7e3e2bde17a8a0a6bcbaa1b2",
+        "size": 39022032,
+        "source": "digest",
+        "tag": "v10.0.0"
+      },
       "karing": {
         "asset": "karing_1.2.27.3013_windows_x64.exe",
         "date": "2026-12-12",
@@ -2817,6 +4943,26 @@
         "size": 91912816,
         "source": "digest",
         "tag": "v13.0.4"
+      },
+      "kero": {
+        "asset": "kero-setup-2.1.36-amd64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "7d5d90638a060c149df9dcc05f159e60a288069a2e0267a4d769f7f5acdef591",
+        "size": 11908127,
+        "source": "digest",
+        "tag": "v2.1.36"
+      },
+      "keyecho": {
+        "asset": "KeyEcho_1.2.0_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "da6361f44fba92b4b4f3bfd2a6017b3c9317bbf7f4e5fa189a54e1493bbc05f9",
+        "size": 2389784,
+        "source": "digest",
+        "tag": "v1.2.0"
       },
       "koboldcpp": {
         "asset": "koboldcpp.exe",
@@ -2878,6 +5024,26 @@
         "source": "digest",
         "tag": "v1.3"
       },
+      "little-navmap": {
+        "asset": "LittleNavmap-win64-3.0.18-Install.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "190020683084088a58954bc043566ddd98e00d9383100c610b753e9a8a14ec1e",
+        "size": 124540298,
+        "source": "digest",
+        "tag": "v3.0.18"
+      },
+      "livebook": {
+        "asset": "Livebook-windows-x64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "aa22cba1aa9a0a2e1254fcd8c9afb7930958c2b0843c81065797c18328e8d688",
+        "size": 90237696,
+        "source": "digest",
+        "tag": "v0.19.12"
+      },
       "localai": {
         "asset": "local-ai-v5.2.0-windows-amd64.exe",
         "date": "2026-12-12",
@@ -2887,6 +5053,16 @@
         "size": 224007680,
         "source": "digest",
         "tag": "v5.2.0"
+      },
+      "look": {
+        "asset": "Look_0.7.6_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "e141fb3231ccee12f8d77713fc646f3e0a932f68fdf9cc542a6b7a4d3667fb5c",
+        "size": 7023137,
+        "source": "digest",
+        "tag": "v0.7.6"
       },
       "magpie": {
         "asset": "magpie-windows-amd64.exe",
@@ -2908,6 +5084,16 @@
         "source": "digest",
         "tag": "1.26.2"
       },
+      "mailx": {
+        "asset": "MailX_0.9.1_windows-x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "a1fd8eb15b37247b2183e49bfb6a7877e1889ed1d00f01de7912b7f5dac8d1a6",
+        "size": 17718305,
+        "source": "digest",
+        "tag": "v0.9.1"
+      },
       "mandelbulber": {
         "asset": "Mandelbulber2-v2.35-Setup.exe",
         "date": "2026-12-12",
@@ -2917,6 +5103,36 @@
         "size": 246426611,
         "source": "digest",
         "tag": "2.35"
+      },
+      "mangodisk": {
+        "asset": "MangoDisk-3.0.0-windows.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "eee113ac508bd3d05c23f9cdde623e0158c56037afb3a2e113633b5477096978",
+        "size": 17178392,
+        "source": "digest",
+        "tag": "v3.0.0"
+      },
+      "manuskript": {
+        "asset": "manuskript-0.17.0-windows.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": true,
+        "sha256": "cf0ef72007a5be18a38995e12cd5f02f0a89e2a64406a46934efeb94336c1aa4",
+        "size": 93806461,
+        "source": "digest",
+        "tag": "0.17.0"
+      },
+      "markright": {
+        "asset": "MarkRight_1.0.0_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "bfa00bd1f2580fdc8020879b7df8967bf45da033108e995453e6ecc147cb49a0",
+        "size": 4726529,
+        "source": "digest",
+        "tag": "1.0.0"
       },
       "marktext": {
         "asset": "marktext-win-x64-0.24.0-setup.exe",
@@ -2938,6 +5154,36 @@
         "source": "digest",
         "tag": "v6.4.0"
       },
+      "mdhero": {
+        "asset": "MDHero_0.2.12_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "3f0dfcbb8b4050e531daabefff071923f6fb7c5055adb9ebd1f19d1d63a34356",
+        "size": 5472716,
+        "source": "digest",
+        "tag": "v0.2.12"
+      },
+      "mechvibes": {
+        "asset": "Mechvibes-3.5.12-Setup-x64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "6ec2b29d1c9369dabbfb3ea949f955733cc82f182459c21e3f8462eb95c0a51e",
+        "size": 47255224,
+        "source": "digest",
+        "tag": "v3.5.12"
+      },
+      "melonds": {
+        "asset": "melonDS-1.1-windows-x86_64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "9f3f8a244103be20b5b657af5b0ed1b2a66bb20a7181476a6d294c9a53d4f8c8",
+        "size": 19484283,
+        "source": "digest",
+        "tag": "1.1"
+      },
       "memos": {
         "asset": "memos_26.11.3_windows_amd64.zip",
         "date": "2026-12-12",
@@ -2958,6 +5204,46 @@
         "source": "digest",
         "tag": "MeshLab-2025.07"
       },
+      "mindforger": {
+        "asset": "windows-installer-mindforger-2.6.0.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "6f63e1d57f5bb946417c1a65191cbabfa1f77a95420ce258b768fc17dd9ed96b",
+        "size": 95588503,
+        "source": "digest",
+        "tag": "2.6.0"
+      },
+      "mindwtr": {
+        "asset": "mindwtr_1.3.9_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "0a7b9818d03991ea92baa7422bfc5d406783fe6afbb133397e71f28e769e8c76",
+        "size": 10810860,
+        "source": "digest",
+        "tag": "v1.3.9"
+      },
+      "minizincide": {
+        "asset": "MiniZincIDE-2.11.0-x86_64-windows-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "9d8bdafd100aafa1b557e695f42c4fc2b3401310b8231d70073c9772c441f5c6",
+        "size": 45364472,
+        "source": "digest",
+        "tag": "2.11.0"
+      },
+      "mixin": {
+        "asset": "mixin_desktop_windows_setup_amd64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "e9d771c4f873d8fc046a0dc1600bbb6546745ccd0cbbe7c0dfcf7c17187c2af9",
+        "size": 27850044,
+        "source": "digest",
+        "tag": "v7.1.5"
+      },
       "mockoon": {
         "asset": "mockoon.setup.9.11.0.exe",
         "date": "2026-12-13",
@@ -2968,6 +5254,16 @@
         "source": "digest",
         "tag": "v9.11.0"
       },
+      "monet": {
+        "asset": "Monet_2.3.0_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "2563738f0672c2ef0dc11e9f252fd70ba2fb5fa3730ad74378342b7c9298666e",
+        "size": 12254066,
+        "source": "digest",
+        "tag": "v2.3.0"
+      },
       "money-manager-ex": {
         "asset": "mmex-1.9.4-win64.exe",
         "date": "2026-12-12",
@@ -2977,6 +5273,36 @@
         "size": 25532049,
         "source": "digest",
         "tag": "v1.9.4"
+      },
+      "moonfin": {
+        "asset": "Moonfin_Windows_v3.1.1.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "8f7ba5f324e3a726da134bafa23cf580ac3c0df0aacdf804a0aff503e1b4f3d2",
+        "size": 83769304,
+        "source": "digest",
+        "tag": "3.1.1"
+      },
+      "motty": {
+        "asset": "motty-0.4.76-windows-amd64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "402a29838c1f48e310c98d7f5d83c0b10aa4e6c26376230d409b0253344ba8aa",
+        "size": 18718328,
+        "source": "digest",
+        "tag": "v0.4.76"
+      },
+      "mozregression-gui": {
+        "asset": "mozregression-gui-signed.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "4d725cd2a6f0d7764120cdff4ffc9ab657dc2ffaebbdb3d88466ad787612fc51",
+        "size": 39684752,
+        "source": "digest",
+        "tag": "7.8.0"
       },
       "mpv": {
         "asset": "mpv-v0.42.0-x86_64-pc-windows-msvc.zip",
@@ -3028,6 +5354,27 @@
         "source": "digest",
         "tag": "v2.6.0"
       },
+      "napari": {
+        "asset": "napari-0.10.0-Windows-x86_64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "14ea761a52e2b7eaf8631a582cc0281b72ee614f72790025fe87e7b80c3fd46b",
+        "size": 620155832,
+        "source": "digest",
+        "tag": "v0.10.0"
+      },
+      "natron": {
+        "asset": "Natron-2.5.0-Windows-x86_64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "caed0b649ff2515b963f0b4fc009eb451a41d8ba3d6e5d4260253dd9e104c517",
+        "size": 196352227,
+        "source": "winget",
+        "tag": "v2.5.0",
+        "url": "https://github.com/NatronGitHub/Natron/releases/download/v2.5.0/Natron-2.5.0-Windows-x86_64.zip"
+      },
       "navidrome": {
         "asset": "navidrome_0.65.0_windows_amd64_installer.msi",
         "date": "2026-12-12",
@@ -3038,6 +5385,16 @@
         "size": 133390848,
         "source": "digest",
         "tag": "v0.65.0"
+      },
+      "neohtop": {
+        "asset": "NeoHtop_1.3.0_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "1fea282f1bdf0c0397781608ade0c46f823b4d2c5f7176c89f87f44b6bd38638",
+        "size": 3064165,
+        "source": "digest",
+        "tag": "v1.3.0"
       },
       "netbird": {
         "asset": "netbird_installer_0.85.1_windows_amd64.msi",
@@ -3069,6 +5426,16 @@
         "size": 475510728,
         "source": "digest",
         "tag": "v0.85.2"
+      },
+      "nod": {
+        "asset": "nod-Setup-x64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "2b157ed2d9e3f00205b936e84b71f74f9a78f8d5faacf03b97d9016dc4538059",
+        "size": 326515096,
+        "source": "digest",
+        "tag": "nod-v0.10.15"
       },
       "notepadnext": {
         "asset": "NotepadNext-v0.15-Installer.exe",
@@ -3120,6 +5487,26 @@
         "source": "digest",
         "tag": "33.0.3"
       },
+      "october": {
+        "asset": "october_1.12.2_windows_amd64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "42027dc9860d0ad2bbd6f9a03774ef2ac85ce9bb49c17146e25e4ffa6dba50a6",
+        "size": 8814724,
+        "source": "digest",
+        "tag": "v1.12.2"
+      },
+      "oleafly": {
+        "asset": "Oleafly_0.4.14_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "39f77165833d1f2b2f56c8c799339e0802607e33730c775d7316fb24d56f3227",
+        "size": 194501518,
+        "source": "digest",
+        "tag": "v0.4.14"
+      },
       "ollama": {
         "asset": "OllamaSetup.exe",
         "date": "2026-12-12",
@@ -3140,6 +5527,16 @@
         "source": "digest",
         "tag": "v1.1.5"
       },
+      "onexrayse": {
+        "asset": "OneXray-windows-amd64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "27b195dfcfd408e3070e2712ea30028dfeb950d1359bba3d15c5b53400ef6ff0",
+        "size": 57261610,
+        "source": "digest",
+        "tag": "v26.12.1"
+      },
       "open-design": {
         "asset": "open-design-0.27.4-win-x64-setup.exe",
         "date": "2026-12-12",
@@ -3159,6 +5556,16 @@
         "size": 223959728,
         "source": "digest",
         "tag": "v0.89.22"
+      },
+      "open-video-downloader": {
+        "asset": "Open.Video.Downloader_3.2.1_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "9174411d64dda61aaeb951aaa98fcdcfd9701bdcead184b8e129e07d9aa2e5de",
+        "size": 4480753,
+        "source": "digest",
+        "tag": "app-v3.2.1"
       },
       "openboard": {
         "asset": "OpenBoard_Installer_1.7.7.exe",
@@ -3189,6 +5596,16 @@
         "size": 169380425,
         "source": "digest",
         "tag": "v1.53.0"
+      },
+      "openlist-app": {
+        "asset": "OpenList-Desktop_0.9.1_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "7c2aa3ec5561bc581c2ec718ba1cc9d922930add71dc22193fdb4bbf00c9a390",
+        "size": 58939960,
+        "source": "digest",
+        "tag": "v0.9.1"
       },
       "openrefine": {
         "asset": "openrefine-win-with-java-installer-3.10.1.exe",
@@ -3290,6 +5707,26 @@
         "source": "digest",
         "tag": "v2.5.3"
       },
+      "packetsender": {
+        "asset": "PacketSender_x64_v8.11.3.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "760c6df705a150518d2e51343b6c96855baa0d0a709de3ea2e5f668b7297b2aa",
+        "size": 27085024,
+        "source": "digest",
+        "tag": "v8.11.3"
+      },
+      "paperback": {
+        "asset": "paperback_setup-x64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "dfc305aa7aeaa19731c0b7dbb6683adba9b35a5b2ae344cda36fe3f89780ddf3",
+        "size": 15822438,
+        "source": "digest",
+        "tag": "1.1.0"
+      },
       "parabolic": {
         "asset": "NickvisionParabolicSetup.exe",
         "date": "2026-12-12",
@@ -3299,6 +5736,16 @@
         "size": 234814697,
         "source": "digest",
         "tag": "2026.5.0"
+      },
+      "phoenix-code": {
+        "asset": "Phoenix.Code_5.5.11_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "ef7f0542e682c808c748074df38331b0ed9c7105e42164b29961ad92b7a0fd88",
+        "size": 154571944,
+        "source": "digest",
+        "tag": "prod-app-v5.5.11"
       },
       "picgo": {
         "asset": "PicGo-3.0.5-x64.exe",
@@ -3319,6 +5766,26 @@
         "size": 60723896,
         "source": "digest",
         "tag": "3.1.2"
+      },
+      "pixieditor": {
+        "asset": "PixiEditor-2.1.2.5-setup-x64-win.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "0f784ec88b05aab199a5e0571b663ee6c7461ce6fac790931a6245b5900da3a5",
+        "size": 57808639,
+        "source": "digest",
+        "tag": "2.1.2.5"
+      },
+      "plezy": {
+        "asset": "plezy-windows-installer.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "179fc4288d088f7134bbbf6604df130857fe4e510d69bc333a316d938b7ab3f7",
+        "size": 106967946,
+        "source": "digest",
+        "tag": "2.26.0"
       },
       "pocket-id": {
         "asset": "pocket-id_windows_amd64.exe",
@@ -3360,6 +5827,16 @@
         "source": "digest",
         "tag": "v3.4.0"
       },
+      "postbird": {
+        "asset": "Postbird-windows-x64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "6c1951d6d848813d92eaac99ea3270956ab14b9baa1889c6afe4924f9dc48fd9",
+        "size": 58975004,
+        "source": "digest",
+        "tag": "v0.9.3"
+      },
       "powertoys": {
         "asset": "PowerToysSetup-0.102.3290.0-x64.exe",
         "date": "2026-12-12",
@@ -3379,6 +5856,16 @@
         "size": 24189520,
         "source": "digest",
         "tag": "12.0.0"
+      },
+      "protege": {
+        "asset": "Protege-5.6.9-win.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "656db16bbaa93ea8ac25f553e86c4ab0f2e58edd3470301d9c79452facc7a01c",
+        "size": 114656966,
+        "source": "digest",
+        "tag": "protege-5.6.9"
       },
       "prusaslicer": {
         "asset": "PrusaSlicer-2.9.8-setup.exe",
@@ -3409,6 +5896,16 @@
         "size": 32450642,
         "source": "digest",
         "tag": "v4.2.1"
+      },
+      "quiet-md": {
+        "asset": "quiet-md-0.2.11-windows-x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "a2201d09fba3b5590e259181cf5bba3556b79e312555df99e77716148b8efaad",
+        "size": 35743194,
+        "source": "digest",
+        "tag": "v0.2.11"
       },
       "qutebrowser": {
         "asset": "qutebrowser-3.7.0-amd64.exe",
@@ -3460,6 +5957,16 @@
         "source": "digest",
         "tag": "5.13"
       },
+      "rclone-ui": {
+        "asset": "Rclone-UI-windows-x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "ded95defd222a8fd03670ffbe1f02a8614252460d439b916fed50c9c45d7a96e",
+        "size": 53706216,
+        "source": "digest",
+        "tag": "v4.0.0"
+      },
       "readest": {
         "asset": "Readest_0.12.26_x64-setup.exe",
         "date": "2026-12-13",
@@ -3490,6 +5997,16 @@
         "source": "digest",
         "tag": "v0.16.11"
       },
+      "remanager": {
+        "asset": "reManager-windows-amd64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "1a756e4bf9d4233da3a96e10d0f502c92d197d7abe75f8e9d7ea784343e77244",
+        "size": 9418875,
+        "source": "digest",
+        "tag": "v2.0.1"
+      },
       "restic-browser": {
         "asset": "Restic-Browser-v0.3.3-windows.zip",
         "date": "2026-12-12",
@@ -3510,6 +6027,16 @@
         "source": "digest",
         "tag": "v2.3.1"
       },
+      "rivet": {
+        "asset": "Rivet_1.11.3_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "2d2e4043e617be3c31260318812cf8bb427628f03c7d1e012f44dc5717c703f2",
+        "size": 36653498,
+        "source": "digest",
+        "tag": "app-v1.11.3"
+      },
       "rizzo-pii": {
         "asset": "Rizzo-PII-2.2.0-Windows-Setup.exe",
         "date": "2026-12-12",
@@ -3529,6 +6056,16 @@
         "size": 75917508,
         "source": "digest",
         "tag": "v0.14.2"
+      },
+      "roslynpad": {
+        "asset": "RoslynPad-windows-x64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": true,
+        "sha256": "40acf22dc8ca71c1c2d85a7f98f0e1bedf26d0152c89cd8493c0a5189901aa55",
+        "size": 55768028,
+        "source": "digest",
+        "tag": "22.1"
       },
       "rowboat": {
         "asset": "Rowboat-win32-x64-1.1.4-setup.exe",
@@ -3610,6 +6147,26 @@
         "source": "digest",
         "tag": "v1.38.0"
       },
+      "schism-tracker": {
+        "asset": "schismtracker-20261102-windows-x86_64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": true,
+        "sha256": "9ed481c2cc144b4cbf429d10bb9010d56910b31cb719b620c195382b99142661",
+        "size": 1804580,
+        "source": "digest",
+        "tag": "20261102"
+      },
+      "sdrmm-app": {
+        "asset": "SDRmm_2.5.3_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": true,
+        "sha256": "8ffd782daf4da2571fa7cde19653b815728881dacf39e1255ee84aea89f376b8",
+        "size": 195866557,
+        "source": "digest",
+        "tag": "v2.5.3"
+      },
       "seamly": {
         "asset": "Seamly2D-windows.zip",
         "date": "2026-12-12",
@@ -3650,6 +6207,36 @@
         "source": "digest",
         "tag": "v22.5.0"
       },
+      "shell360": {
+        "asset": "Shell360_0.2.10_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "0df551715bbfda77a16a76d4c01daecd1fc0686613795c607bc9ef7feab59a73",
+        "size": 7296165,
+        "source": "digest",
+        "tag": "v0.2.10"
+      },
+      "shellrs": {
+        "asset": "ShellRS-0.1.23-windows-x86_64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "c676859afde5fc5aabb965dcaa4f2b914ba6ddb33789c5fc228fc29dbe2f2bd1",
+        "size": 21416552,
+        "source": "digest",
+        "tag": "v0.1.23"
+      },
+      "sidex": {
+        "asset": "SideX_0.1.2_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "1a97d028f53343f8212721f0b876249afcd6fda312d58ab4cff7cb197a33f87a",
+        "size": 9206296,
+        "source": "digest",
+        "tag": "v0.1.2"
+      },
       "silverbullet": {
         "asset": "silverbullet-server-windows-x86_64.zip",
         "date": "2026-12-12",
@@ -3670,6 +6257,17 @@
         "source": "digest",
         "tag": "v.3.8.7"
       },
+      "sioyek": {
+        "asset": "sioyek-release-windows.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "30ee5f02f9c4547905164e4648948e28d00a5c89799266eeffc50e156a01dfd4",
+        "size": 77225761,
+        "source": "winget",
+        "tag": "v2.0.0",
+        "url": "https://github.com/ahrm/sioyek/releases/download/v2.0.0/sioyek-release-windows.zip"
+      },
       "siyuan": {
         "asset": "siyuan-3.9.0-win.exe",
         "date": "2026-12-12",
@@ -3680,6 +6278,16 @@
         "source": "digest",
         "tag": "v3.9.0"
       },
+      "sjmcl": {
+        "asset": "SJMCL_1.5.0_windows_x86_64_setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "24b9a5ab645c3fe3b61d0f27e60b060770753fca70024fc5070509537f4bfd3d",
+        "size": 24740442,
+        "source": "digest",
+        "tag": "v1.5.0"
+      },
       "skills-hub": {
         "asset": "Skills-Hub-v1.2.0-Windows-x64.exe",
         "date": "2026-12-13",
@@ -3689,6 +6297,16 @@
         "size": 7022965,
         "source": "digest",
         "tag": "v1.2.0"
+      },
+      "skills-manager": {
+        "asset": "skills-manager_1.44.0_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "b631d11a34d104163fb4801bef83b1d8d39104f67c2721528c8117dd16462bd2",
+        "size": 12056611,
+        "source": "digest",
+        "tag": "v1.44.0"
       },
       "sniffnet": {
         "asset": "Sniffnet_Windows_x64.msi",
@@ -3740,6 +6358,16 @@
         "size": 642749157,
         "source": "digest",
         "tag": "v6.1.9"
+      },
+      "stability-matrix": {
+        "asset": "StabilityMatrix-win-x64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "65091c477cb6a64891ab775ee484918eb32e8368559cd2d4b8c3e83222a35b2e",
+        "size": 142291096,
+        "source": "digest",
+        "tag": "v2.17.0"
       },
       "stellarium": {
         "asset": "stellarium-26.3-qt5-win64.exe",
@@ -3852,6 +6480,26 @@
         "source": "digest",
         "tag": "v1.0.238"
       },
+      "tabletist": {
+        "asset": "tabletist-v0.10.0-x86_64-pc-windows-msvc-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "25f9a0b9d1c75a3286ab03a4e19553b5218b76684a28782b1feeac93ee270c42",
+        "size": 24344197,
+        "source": "digest",
+        "tag": "v0.10.0"
+      },
+      "tabularis": {
+        "asset": "tabularis_0.36.0_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "fc118809e580df3920168f49a8b4bf610d458c15d705b5c38954a6bbc10121c4",
+        "size": 22305304,
+        "source": "digest",
+        "tag": "v0.36.0"
+      },
       "tad": {
         "asset": "Tad-Setup-1.0.0.exe",
         "date": "2026-12-13",
@@ -3872,6 +6520,16 @@
         "source": "digest",
         "tag": "v6.15.1"
       },
+      "tapmap": {
+        "asset": "TapMap-1.16.0-windows-x64-Setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "7ab97b12cab26b7b91b4c98cc58b1d42b0d2bcd68fbb12691510672f50eff1bb",
+        "size": 39643904,
+        "source": "digest",
+        "tag": "v1.16.0"
+      },
       "taskexplorer": {
         "asset": "TaskExplorer-v2.1.1.exe",
         "date": "2026-12-12",
@@ -3881,6 +6539,16 @@
         "size": 18707960,
         "source": "digest",
         "tag": "v2.1.1"
+      },
+      "terax": {
+        "asset": "Terax_0.9.0_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "dfe2768169f309d4d9ee566c74550db2d58842e01ac2a8d48f8ccf5b217d57a5",
+        "size": 5058184,
+        "source": "digest",
+        "tag": "v0.9.0"
       },
       "text-grab": {
         "asset": "Text-Grab.exe",
@@ -3892,6 +6560,16 @@
         "source": "digest",
         "tag": "v4.17.1"
       },
+      "textadept": {
+        "asset": "textadept_13.1.win.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "e0d516ad21499650cc967cbfa253c01560a709571983d42ca7c8f07d3be99a08",
+        "size": 22257319,
+        "source": "digest",
+        "tag": "textadept_13.1"
+      },
       "textgen": {
         "asset": "textgen-portable-4.9-windows-cpu.zip",
         "date": "2026-12-12",
@@ -3901,6 +6579,56 @@
         "size": 334937733,
         "source": "digest",
         "tag": "v4.9"
+      },
+      "textus": {
+        "asset": "Textus_1.4.11_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "7cb1b8bc74607dc4295822a738786b7e05b92fb880db18902322945c737c90ec",
+        "size": 12008763,
+        "source": "digest",
+        "tag": "v1.4.11"
+      },
+      "thonny": {
+        "asset": "thonny-5.0.1-x64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "a2b04784cd2ee7d4c22ed46865de5e8ba6eaf55950543ef9546374f53cf778a5",
+        "size": 31109656,
+        "source": "digest",
+        "tag": "v5.0.1"
+      },
+      "tikz-editor": {
+        "asset": "TikZ.Editor_1.4.0_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "0772d26e487b151086e8e4b14320da1bfb669d79401270b686c652eecade26ad",
+        "size": 12783736,
+        "source": "digest",
+        "tag": "app-v1.4.0"
+      },
+      "tine": {
+        "asset": "Tine_0.9.3_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "ab4d262dd16681c40b74d6aea9ca3bd55054778ee053b97f5b7c7cbfa5c0e9da",
+        "size": 21698354,
+        "source": "digest",
+        "tag": "v0.9.3"
+      },
+      "tolaria": {
+        "asset": "Tolaria_2026.12.4_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "9bfaa4fecdbd54945d3bb04211403c1c5cfa85817fe462e8caf690e6ddf6720d",
+        "size": 16308321,
+        "source": "digest",
+        "tag": "v2026-12-04"
       },
       "traycer": {
         "asset": "traycer-desktop-windows-x64.msi",
@@ -3973,6 +6701,16 @@
         "source": "digest",
         "tag": "5.14.1"
       },
+      "ultrastardeluxe": {
+        "asset": "UltraStarDeluxe-windows-installer-2026.12.0.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "5d77d830072379f5fd26c9c7201c7539cd74e651759f5fbff3935e8abed68cbc",
+        "size": 58233137,
+        "source": "digest",
+        "tag": "v2026.12.0"
+      },
       "unigetui": {
         "asset": "UniGetUI.Installer.x64.exe",
         "date": "2026-12-12",
@@ -3982,6 +6720,16 @@
         "size": 42314384,
         "source": "digest",
         "tag": "v2027.1.0"
+      },
+      "unraid-usb-creator": {
+        "asset": "unraid-usb-creator-v2.0.11.1-unraid.1.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "cb0995a343088aaa4e766901aa7fcb834e80802d73fde1934b21d80b774b7ad2",
+        "size": 22084832,
+        "source": "digest",
+        "tag": "v2.0.11.1-unraid.1"
       },
       "v2raya": {
         "asset": "v2raya_windows_x64_2.5.17.exe",
@@ -4014,6 +6762,16 @@
         "source": "digest",
         "tag": "v1.1.19"
       },
+      "vial": {
+        "asset": "Vial-v0.7.5-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "f885f4eee8d0553def5670465cf105d7399a1c5d71b115a7a5700d11c3225273",
+        "size": 24107366,
+        "source": "digest",
+        "tag": "v0.7.5"
+      },
       "vibe-kanban": {
         "asset": "windows-x64-vibe-kanban.zip",
         "date": "2026-12-12",
@@ -4033,6 +6791,16 @@
         "size": 42233896,
         "source": "digest",
         "tag": "v0.31.0"
+      },
+      "visit": {
+        "asset": "visit3_5_0.win11.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "9033729138d256b55a58aa6a1631ef798953fd30f3ae03fd3b7db1164840de57",
+        "size": 290951104,
+        "source": "digest",
+        "tag": "v3.5.0"
       },
       "vnote": {
         "asset": "VNote-4.17.1-win64.zip",
@@ -4054,6 +6822,16 @@
         "source": "digest",
         "tag": "v0.6.0"
       },
+      "waku": {
+        "asset": "Waku-0.1.20-x86_64-Setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "71931591c67e56714429e19a38b6c30be2afa76aa38a485add8c75407aeff2b6",
+        "size": 25255921,
+        "source": "digest",
+        "tag": "v0.1.20"
+      },
       "waveterm": {
         "asset": "Wave-win32-x64-0.14.5.msi",
         "date": "2026-12-13",
@@ -4073,6 +6851,16 @@
         "size": 481939408,
         "source": "digest",
         "tag": "v4.1.1"
+      },
+      "webots": {
+        "asset": "webots-R2027a_setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "439aa7d95462597835356a1204dfed34885a9adfdce478f52fd24a507c59c72f",
+        "size": 278837652,
+        "source": "digest",
+        "tag": "R2027a"
       },
       "wekan": {
         "asset": "WeKan-13.53-win64.exe",
@@ -4143,6 +6931,16 @@
         "size": 11857758,
         "source": "digest",
         "tag": "v0.14.0"
+      },
+      "xaos": {
+        "asset": "xaos-setup-4.3.8.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "sha256": "d7bdb0580dc904b40ae4743354cf896816d50ab0d6fae926d7daec8db6731a8d",
+        "size": 47996300,
+        "source": "digest",
+        "tag": "release-4.3.8"
       },
       "xournal": {
         "asset": "xournalpp-1.3.8-windows-setup-AMD64.exe",

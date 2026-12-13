@@ -54,6 +54,7 @@
 	Open {installed} without updating. {latest} stays available.	{installed} megnyitása frissítés nélkül. A(z) {latest} továbbra is elérhető.
 	{latest} is out, but Sh*ftAnything can't install it over this copy.	Megjelent a(z) {latest}, de az Sh*ftAnything nem tudja ennek a példánynak a helyére telepíteni.
 	{latest} has no package for this system yet.	A(z) {latest} verzióhoz még nincs csomag erre a rendszerre.
+	Update without a checksum: {latest} does not publish a SHA-256 for this package.	Update without a checksum: {latest} does not publish a SHA-256 for this package.
 	Sh*ftAnything can't install version {version} over this copy.	Az Sh*ftAnything nem tudja a(z) {version} verziót ennek a példánynak a helyére telepíteni.
 	Download for {os}	Letöltés {os} rendszerre
 	Download	Letöltés

@@ -54,7 +54,7 @@ cleanup() {
         fi
     fi
     if [[ "$profile" == "$root/profile-$id."* && -f "$profile/.shift89-cycle" ]]; then
-        python3 -I - "$root" "$profile" "$out" <<'CLEANPY'
+        python3 -I -B - "$root" "$profile" "$out" <<'CLEANPY'
 from pathlib import Path
 import os,shutil,sys
 root,profile,out=map(Path,sys.argv[1:]); planned=set((root/'cleanup-paths.txt').read_text().splitlines())
@@ -77,8 +77,8 @@ assert not profile.exists()
 print("PASS PROFILE REMOVED")
 CLEANPY
     fi
-    if (( status == 0 )) && [[ "$id" == labplot ]]; then
-        printf 'PASS LabPlot preference isolation with direct test launch\n'
+    if (( status == 0 )) && [[ "$id" == labplot || "$id" == wireshark ]]; then
+        printf 'PASS preference isolation with direct test launch %s\n' "$id"
     elif (( status == 0 )); then
         printf 'PASS NATIVE CYCLE %s, private Trash and synthetic data preserved\n' "$id"
     fi

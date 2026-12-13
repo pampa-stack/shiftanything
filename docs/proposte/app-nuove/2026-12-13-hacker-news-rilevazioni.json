@@ -1245,5 +1245,3744 @@
     "greenlight": {},
     "personal-management-system": {},
     "microfeed": {}
+  },
+  "catalogo_del_giro": {
+    "schede": {
+      "fugleramme": {
+        "id": "fugleramme",
+        "name": "fugleramme",
+        "repo": "https://github.com/arnegiacomo/fugleramme",
+        "stars": {
+          "count": 4190,
+          "source": "https://github.com/arnegiacomo/fugleramme/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/arnegiacomo/fugleramme/blob/69cefd5b457136771545f75d56337d3e0a589591/LICENSE",
+        "release": {
+          "version": "v1.0.0",
+          "date": "2026-12-02",
+          "source": "https://github.com/arnegiacomo/fugleramme/releases/tag/v1.0.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49711544"
+          ]
+        }
+      },
+      "colibri": {
+        "id": "colibri",
+        "name": "colibri",
+        "repo": "https://github.com/JustVugg/colibri",
+        "stars": {
+          "count": 56101,
+          "source": "https://github.com/JustVugg/colibri/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/JustVugg/colibri/blob/3f367b9bd0b426db1856948c0df94219e1b1a0b7/LICENSE",
+        "release": {
+          "version": "v2.4.0",
+          "date": "2026-12-06",
+          "source": "https://github.com/JustVugg/colibri/releases/tag/v2.4.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48842459"
+          ]
+        }
+      },
+      "turbo-fieldfare": {
+        "id": "turbo-fieldfare",
+        "name": "turbo-fieldfare",
+        "repo": "https://github.com/drumih/turbo-fieldfare",
+        "stars": {
+          "count": 7499,
+          "source": "https://github.com/drumih/turbo-fieldfare/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/LICENSE",
+        "release": {
+          "version": "0.10.1",
+          "date": "2026-11-24",
+          "source": "https://github.com/drumih/turbo-fieldfare/releases/tag/0.10.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49098510"
+          ]
+        }
+      },
+      "zigzag": {
+        "id": "zigzag",
+        "name": "zigzag",
+        "repo": "https://github.com/simpsoka/zigzag",
+        "stars": {
+          "count": 1434,
+          "source": "https://github.com/simpsoka/zigzag/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/simpsoka/zigzag/blob/87de71daaa12138c4b4bbc1cb51e185ce1d3c731/LICENSE",
+        "release": {
+          "version": "v0.1.22",
+          "date": "2026-12-12",
+          "source": "https://github.com/simpsoka/zigzag/releases/tag/v0.1.22",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 79508897,
+              "size_max": 79508897
+            },
+            {
+              "platform": "linux",
+              "size_min": 32880342,
+              "size_max": 32880342
+            },
+            {
+              "platform": "windows",
+              "size_min": 23574048,
+              "size_max": 23574048
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50470488"
+          ]
+        }
+      },
+      "kage": {
+        "id": "kage",
+        "name": "kage",
+        "repo": "https://github.com/tamnd/kage",
+        "stars": {
+          "count": 3576,
+          "source": "https://github.com/tamnd/kage/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/tamnd/kage/blob/5b9e8207406b9044f7dc1564c78196ba139e3a68/LICENSE",
+        "release": {
+          "version": "v0.3.12",
+          "date": "2026-08-10",
+          "source": "https://github.com/tamnd/kage/releases/tag/v0.3.12",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48529990"
+          ]
+        }
+      },
+      "whiteboard": {
+        "id": "whiteboard",
+        "name": "whiteboard",
+        "repo": "https://github.com/devdotfast/whiteboard",
+        "stars": {
+          "count": 3608,
+          "source": "https://github.com/devdotfast/whiteboard/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/devdotfast/whiteboard/blob/d64c715aec7f82c32c7b98aeb079edc1dcf3a1fa/LICENSE",
+        "release": {
+          "version": "v0.5.2",
+          "date": "2026-11-09",
+          "source": "https://github.com/devdotfast/whiteboard/releases/tag/v0.5.2",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 254436066,
+              "size_max": 254436066
+            },
+            {
+              "platform": "linux",
+              "size_min": 149173028,
+              "size_max": 149173028
+            },
+            {
+              "platform": "windows",
+              "size_min": 161986984,
+              "size_max": 161986984
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49833867"
+          ]
+        }
+      },
+      "reladraw": {
+        "id": "reladraw",
+        "name": "reladraw",
+        "repo": "https://github.com/reladraw/reladraw",
+        "stars": {
+          "count": 1216,
+          "source": "https://github.com/reladraw/reladraw/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/reladraw/reladraw/blob/f1c7b5f9effe8afe8a5c34dea6a368b7630a3aa5/LICENSE",
+        "release": {
+          "version": "v0.36.0",
+          "date": "2026-12-01",
+          "source": "https://github.com/reladraw/reladraw/releases/tag/v0.36.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49858513"
+          ]
+        }
+      },
+      "open-knowledge": {
+        "id": "open-knowledge",
+        "name": "open-knowledge",
+        "repo": "https://github.com/inkeep/open-knowledge",
+        "stars": {
+          "count": 4993,
+          "source": "https://github.com/inkeep/open-knowledge/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/inkeep/open-knowledge/blob/02a6b1ac541449ccb35234d057751d453d31b5bc/LICENSE",
+        "release": {
+          "version": "v0.89.22",
+          "date": "2026-12-09",
+          "source": "https://github.com/inkeep/open-knowledge/releases/tag/v0.89.22",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 183714659,
+              "size_max": 183714659
+            },
+            {
+              "platform": "linux",
+              "size_min": 156431224,
+              "size_max": 156431224
+            },
+            {
+              "platform": "windows",
+              "size_min": 223959728,
+              "size_max": 223959728
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48675435"
+          ]
+        }
+      },
+      "yogurt": {
+        "id": "yogurt",
+        "name": "yogurt",
+        "repo": "https://github.com/FrigadeHQ/yogurt",
+        "stars": {
+          "count": 4715,
+          "source": "https://github.com/FrigadeHQ/yogurt/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/FrigadeHQ/yogurt/blob/3196483d19d72f9155db36def8c8adda76124736/LICENSE",
+        "release": {
+          "version": "v0.3.117",
+          "date": "2026-12-11",
+          "source": "https://github.com/FrigadeHQ/yogurt/releases/tag/v0.3.117",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 196404201,
+              "size_max": 196404201
+            },
+            {
+              "platform": "linux",
+              "size_min": 548860962,
+              "size_max": 548860962
+            },
+            {
+              "platform": "windows",
+              "size_min": 431373064,
+              "size_max": 431373064
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50454625"
+          ]
+        }
+      },
+      "nub": {
+        "id": "nub",
+        "name": "nub",
+        "repo": "https://github.com/nubjs/nub",
+        "stars": {
+          "count": 4481,
+          "source": "https://github.com/nubjs/nub/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/nubjs/nub/blob/2a1f07619e8f517371011fec3304936803ca6345/LICENSE",
+        "release": {
+          "version": "v0.11.4",
+          "date": "2026-12-05",
+          "source": "https://github.com/nubjs/nub/releases/tag/v0.11.4",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48660267"
+          ]
+        }
+      },
+      "experiential": {
+        "id": "experiential",
+        "name": "experiential",
+        "repo": "https://github.com/experientiallabs/experiential",
+        "stars": {
+          "count": 22594,
+          "source": "https://github.com/experientiallabs/experiential/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/experientiallabs/experiential/blob/4b0558e9a5125cb450a6a3e915e6fed458c259ca/LICENSE",
+        "release": {
+          "version": "exp-code-v0.1.16",
+          "date": "2026-12-12",
+          "source": "https://github.com/experientiallabs/experiential/releases/tag/exp-code-v0.1.16",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49471407"
+          ]
+        }
+      },
+      "rowboat": {
+        "id": "rowboat",
+        "name": "rowboat",
+        "repo": "https://github.com/rowboatlabs/rowboat",
+        "stars": {
+          "count": 18368,
+          "source": "https://github.com/rowboatlabs/rowboat/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/rowboatlabs/rowboat/blob/dccad96de4460f2d5ae98e74350624339fbd1fe2/LICENSE",
+        "release": {
+          "version": "v1.1.4",
+          "date": "2026-12-08",
+          "source": "https://github.com/rowboatlabs/rowboat/releases/tag/v1.1.4",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 148882796,
+              "size_max": 148882796
+            },
+            {
+              "platform": "linux",
+              "size_min": 118136534,
+              "size_max": 118136534
+            },
+            {
+              "platform": "windows",
+              "size_min": 184863032,
+              "size_max": 184863032
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48819808"
+          ]
+        }
+      },
+      "esp32sim": {
+        "id": "esp32sim",
+        "name": "esp32sim",
+        "repo": "https://github.com/mikroverk/esp32sim",
+        "stars": {
+          "count": 1380,
+          "source": "https://github.com/mikroverk/esp32sim/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/mikroverk/esp32sim/blob/120c5ddae26da018b624fe1e2dc8afe2c1512974/LICENSE",
+        "release": {
+          "version": "v0.4.0",
+          "date": "2026-11-15",
+          "source": "https://github.com/mikroverk/esp32sim/releases/tag/v0.4.0",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 10093331,
+              "size_max": 10093331
+            },
+            {
+              "platform": "linux",
+              "size_min": 38203359,
+              "size_max": 38203359
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50131189"
+          ]
+        }
+      },
+      "gander": {
+        "id": "gander",
+        "name": "gander",
+        "repo": "https://github.com/mokshablr/gander",
+        "stars": {
+          "count": 1495,
+          "source": "https://github.com/mokshablr/gander/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/mokshablr/gander/blob/62f4e026d20673ab3c2bee23fc313a076a4dc88d/LICENSE",
+        "release": {
+          "version": "v2.13",
+          "date": "2026-12-06",
+          "source": "https://github.com/mokshablr/gander/releases/tag/v2.13",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49119425"
+          ]
+        }
+      },
+      "palmier-pro": {
+        "id": "palmier-pro",
+        "name": "palmier-pro",
+        "repo": "https://github.com/palmier-io/palmier-pro",
+        "stars": {
+          "count": 14853,
+          "source": "https://github.com/palmier-io/palmier-pro/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/palmier-io/palmier-pro/blob/67ccd2cf03731d0f40c9210aa39c86119ba8a662/LICENSE",
+        "release": {
+          "version": "v1.0.5",
+          "date": "2026-12-12",
+          "source": "https://github.com/palmier-io/palmier-pro/releases/tag/v1.0.5",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 116618890,
+              "size_max": 116618890
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49022911"
+          ]
+        }
+      },
+      "paca": {
+        "id": "paca",
+        "name": "paca",
+        "repo": "https://github.com/Paca-AI/paca",
+        "stars": {
+          "count": 2183,
+          "source": "https://github.com/Paca-AI/paca/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/Paca-AI/paca/blob/0e54345f710b2235a6ece130c8e2191e6618490e/LICENSE",
+        "release": {
+          "version": "v0.22.3",
+          "date": "2026-12-07",
+          "source": "https://github.com/Paca-AI/paca/releases/tag/v0.22.3",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48515385"
+          ]
+        }
+      },
+      "holyarrs": {
+        "id": "holyarrs",
+        "name": "HolyArrs",
+        "repo": "https://github.com/HolyArrs/HolyArrs",
+        "stars": {
+          "count": 3618,
+          "source": "https://github.com/HolyArrs/HolyArrs/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/HolyArrs/HolyArrs/blob/be5ef8767d8827c04b99b602cf725ec5288128cc/LICENSE",
+        "release": {
+          "version": "1.3.32",
+          "date": "2026-12-08",
+          "source": "https://github.com/HolyArrs/HolyArrs/releases/tag/1.3.32",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50439000"
+          ]
+        }
+      },
+      "ante": {
+        "id": "ante",
+        "name": "ante",
+        "repo": "https://github.com/AntigmaLabs/ante",
+        "stars": {
+          "count": 2239,
+          "source": "https://github.com/AntigmaLabs/ante/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/AntigmaLabs/ante/blob/4821e4b47085325c578c1d18f3484369846facc1/LICENSE",
+        "release": {
+          "version": "v0.4.6",
+          "date": "2026-12-12",
+          "source": "https://github.com/AntigmaLabs/ante/releases/tag/v0.4.6",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49245437"
+          ]
+        }
+      },
+      "mindwalk": {
+        "id": "mindwalk",
+        "name": "mindwalk",
+        "repo": "https://github.com/cosmtrek/mindwalk",
+        "stars": {
+          "count": 1408,
+          "source": "https://github.com/cosmtrek/mindwalk/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/cosmtrek/mindwalk/blob/77cd79596a1b7f9f62256ea06485e15182a09566/LICENSE",
+        "release": {
+          "version": "v0.5.0",
+          "date": "2026-08-07",
+          "source": "https://github.com/cosmtrek/mindwalk/releases/tag/v0.5.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48878682"
+          ]
+        }
+      },
+      "make-look-scanned": {
+        "id": "make-look-scanned",
+        "name": "make-look-scanned",
+        "repo": "https://github.com/overflowy/make-look-scanned",
+        "stars": {
+          "count": 1034,
+          "source": "https://github.com/overflowy/make-look-scanned/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/overflowy/make-look-scanned/blob/bd9d24fb727c323e88f3f8897d3ef6a2c6889852/LICENSE",
+        "release": {
+          "version": "v1.1.0",
+          "date": "2026-06-21",
+          "source": "https://github.com/overflowy/make-look-scanned/releases/tag/v1.1.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48611513"
+          ]
+        }
+      },
+      "soup": {
+        "id": "soup",
+        "name": "Soup",
+        "repo": "https://github.com/MakazhanAlpamys/Soup",
+        "stars": {
+          "count": 11187,
+          "source": "https://github.com/MakazhanAlpamys/Soup/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/MakazhanAlpamys/Soup/blob/2705fe9fe936f18e70c959cd613a2a86da012556/LICENSE",
+        "release": {
+          "version": "v0.78.1",
+          "date": "2026-11-25",
+          "source": "https://github.com/MakazhanAlpamys/Soup/releases/tag/v0.78.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49166984"
+          ]
+        }
+      },
+      "agentrun": {
+        "id": "agentrun",
+        "name": "agentrun",
+        "repo": "https://github.com/Parcha-ai/agentrun",
+        "stars": {
+          "count": 1397,
+          "source": "https://github.com/Parcha-ai/agentrun/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/Parcha-ai/agentrun/blob/90df3eafbc69603aebd2db14c6fbafa213d0eec6/LICENSE",
+        "release": {
+          "version": "cli-v0.1.10",
+          "date": "2026-11-06",
+          "source": "https://github.com/Parcha-ai/agentrun/releases/tag/cli-v0.1.10",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49821438"
+          ]
+        }
+      },
+      "xy": {
+        "id": "xy",
+        "name": "xy",
+        "repo": "https://github.com/reflex-dev/xy",
+        "stars": {
+          "count": 1923,
+          "source": "https://github.com/reflex-dev/xy/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/reflex-dev/xy/blob/505bdc576240b4964d6d76e87ed89943dfa2416d/LICENSE",
+        "release": {
+          "version": "v0.0.11",
+          "date": "2026-12-10",
+          "source": "https://github.com/reflex-dev/xy/releases/tag/v0.0.11",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49085798"
+          ]
+        }
+      },
+      "opencomputer": {
+        "id": "opencomputer",
+        "name": "opencomputer",
+        "repo": "https://github.com/diggerhq/opencomputer",
+        "stars": {
+          "count": 2067,
+          "source": "https://github.com/diggerhq/opencomputer/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/diggerhq/opencomputer/blob/1b7939a2f79f012a4a5c17ac0f8dea46e3df72a1/LICENSE",
+        "release": {
+          "version": "v0.6.0.50",
+          "date": "2026-11-09",
+          "source": "https://github.com/diggerhq/opencomputer/releases/tag/v0.6.0.50",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50581403"
+          ]
+        }
+      },
+      "omnara": {
+        "id": "omnara",
+        "name": "omnara",
+        "repo": "https://github.com/omnara-ai/omnara",
+        "stars": {
+          "count": 3492,
+          "source": "https://github.com/omnara-ai/omnara/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/omnara-ai/omnara/blob/ccb0b87501e94841e7f692f3672d1e1fde75647e/LICENSE",
+        "release": {
+          "version": "omnarad-v0.2.37",
+          "date": "2026-12-12",
+          "source": "https://github.com/omnara-ai/omnara/releases/tag/omnarad-v0.2.37",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50183892"
+          ]
+        }
+      },
+      "onecli": {
+        "id": "onecli",
+        "name": "onecli",
+        "repo": "https://github.com/onecli/onecli",
+        "stars": {
+          "count": 3687,
+          "source": "https://github.com/onecli/onecli/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/onecli/onecli/blob/8ffa922fac247fbb184531698b79a6a573e2a300/LICENSE",
+        "release": {
+          "version": "v3.3.1",
+          "date": "2026-12-12",
+          "source": "https://github.com/onecli/onecli/releases/tag/v3.3.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49023427"
+          ]
+        }
+      },
+      "weavon": {
+        "id": "weavon",
+        "name": "weavon",
+        "repo": "https://github.com/weavon/weavon",
+        "stars": {
+          "count": 1192,
+          "source": "https://github.com/weavon/weavon/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/weavon/weavon/blob/7dbef6b0dd70b4aef3fb12878f549ca4a3e25fc0/LICENSE-APACHE",
+        "release": {
+          "version": "v0.3.0",
+          "date": "2026-12-07",
+          "source": "https://github.com/weavon/weavon/releases/tag/v0.3.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50762625"
+          ]
+        }
+      },
+      "spotatui": {
+        "id": "spotatui",
+        "name": "spotatui",
+        "repo": "https://github.com/LargeModGames/spotatui",
+        "stars": {
+          "count": 1919,
+          "source": "https://github.com/LargeModGames/spotatui/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/LargeModGames/spotatui/blob/bad01e74b2de8d425ec821d1b84c05b12a3afa34/LICENSE",
+        "release": {
+          "version": "v0.49.0",
+          "date": "2026-11-25",
+          "source": "https://github.com/LargeModGames/spotatui/releases/tag/v0.49.0",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 11138985,
+              "size_max": 11138985
+            },
+            {
+              "platform": "linux",
+              "size_min": 90843640,
+              "size_max": 90843640
+            },
+            {
+              "platform": "windows",
+              "size_min": 9217318,
+              "size_max": 9217318
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50070010"
+          ]
+        }
+      },
+      "kcc": {
+        "id": "kcc",
+        "name": "kcc",
+        "repo": "https://github.com/ciromattia/kcc",
+        "stars": {
+          "count": 6180,
+          "source": "https://github.com/ciromattia/kcc/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "ISC",
+        "license_url": "https://github.com/ciromattia/kcc/blob/25413b69143655c41784682909fc85163f6a54e5/LICENSE.txt",
+        "release": {
+          "version": "v13.0.4",
+          "date": "2026-11-22",
+          "source": "https://github.com/ciromattia/kcc/releases/tag/v13.0.4",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 76243081,
+              "size_max": 76243081
+            },
+            {
+              "platform": "linux",
+              "size_min": 115783240,
+              "size_max": 115783240
+            },
+            {
+              "platform": "windows",
+              "size_min": 91912816,
+              "size_max": 91912816
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49390363"
+          ]
+        }
+      },
+      "kividb": {
+        "id": "kividb",
+        "name": "kividb",
+        "repo": "https://github.com/kividbio/kividb",
+        "stars": {
+          "count": 1746,
+          "source": "https://github.com/kividbio/kividb/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/kividbio/kividb/blob/957b0f1196ccd5a680b7548a94d838b7375454ed/LICENSE",
+        "release": {
+          "version": "v1.2.2",
+          "date": "2026-11-12",
+          "source": "https://github.com/kividbio/kividb/releases/tag/v1.2.2",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50152541"
+          ]
+        }
+      },
+      "nanomuse": {
+        "id": "nanomuse",
+        "name": "nanoMuse",
+        "repo": "https://github.com/nano-muse/nanoMuse",
+        "stars": {
+          "count": 4474,
+          "source": "https://github.com/nano-muse/nanoMuse/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/nano-muse/nanoMuse/blob/85b5b789224bc308ec37446fdecffdcc2afab07e/LICENSE",
+        "release": {
+          "version": "v1.0.11",
+          "date": "2026-12-10",
+          "source": "https://github.com/nano-muse/nanoMuse/releases/tag/v1.0.11",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49987765"
+          ]
+        }
+      },
+      "ctx": {
+        "id": "ctx",
+        "name": "ctx",
+        "repo": "https://github.com/ctxrs/ctx",
+        "stars": {
+          "count": 1220,
+          "source": "https://github.com/ctxrs/ctx/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/ctxrs/ctx/blob/57760b27eee77bbe362b3f7fd70f57fe4b547cb5/LICENSE",
+        "release": {
+          "version": "v2.7.0",
+          "date": "2026-12-08",
+          "source": "https://github.com/ctxrs/ctx/releases/tag/v2.7.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48570577"
+          ]
+        }
+      },
+      "raven": {
+        "id": "raven",
+        "name": "Raven",
+        "repo": "https://github.com/EverMind-AI/Raven",
+        "stars": {
+          "count": 6482,
+          "source": "https://github.com/EverMind-AI/Raven/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/EverMind-AI/Raven/blob/84816807e95d9d473c83f0ab9ff48a3e1bd75265/LICENSE",
+        "release": {
+          "version": "v0.2.9",
+          "date": "2026-12-01",
+          "source": "https://github.com/EverMind-AI/Raven/releases/tag/v0.2.9",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49890647"
+          ]
+        }
+      },
+      "trnrt": {
+        "id": "trnrt",
+        "name": "trnrt",
+        "repo": "https://github.com/RunanywhereAI/trnrt",
+        "stars": {
+          "count": 1662,
+          "source": "https://github.com/RunanywhereAI/trnrt/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/RunanywhereAI/trnrt/blob/0633bf39118ee669156f46c400cd1dbb9d35cb0d/LICENSE",
+        "release": {
+          "version": "v0.4.0",
+          "date": "2026-12-01",
+          "source": "https://github.com/RunanywhereAI/trnrt/releases/tag/v0.4.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50533270"
+          ]
+        }
+      },
+      "coral": {
+        "id": "coral",
+        "name": "coral",
+        "repo": "https://github.com/withcoral/coral",
+        "stars": {
+          "count": 5051,
+          "source": "https://github.com/withcoral/coral/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/withcoral/coral/blob/7e377c7da3a430921f588f0dd10b34571e4e3f17/LICENSE",
+        "release": {
+          "version": "v1.17.0",
+          "date": "2026-12-11",
+          "source": "https://github.com/withcoral/coral/releases/tag/v1.17.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50517803"
+          ]
+        }
+      },
+      "meta": {
+        "id": "meta",
+        "name": "meta",
+        "repo": "https://github.com/gitkb/meta",
+        "stars": {
+          "count": 2486,
+          "source": "https://github.com/gitkb/meta/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/gitkb/meta/blob/5a3022e3a4e10fd8801dd81d9eb2a52a51628393/LICENSE",
+        "release": {
+          "version": "v0.4.1",
+          "date": "2026-12-03",
+          "source": "https://github.com/gitkb/meta/releases/tag/v0.4.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50746858"
+          ]
+        }
+      },
+      "try-omarchy": {
+        "id": "try-omarchy",
+        "name": "try-omarchy",
+        "repo": "https://github.com/omacom/try-omarchy",
+        "stars": {
+          "count": 3078,
+          "source": "https://github.com/omacom/try-omarchy/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/omacom/try-omarchy/blob/68742e9f41805a469033b520d387454af0dde71d/LICENSE",
+        "release": {
+          "version": "v1.5.0",
+          "date": "2026-11-30",
+          "source": "https://github.com/omacom/try-omarchy/releases/tag/v1.5.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49539913"
+          ]
+        }
+      },
+      "buzz": {
+        "id": "buzz",
+        "name": "buzz",
+        "repo": "https://github.com/block/buzz",
+        "stars": {
+          "count": 38070,
+          "source": "https://github.com/block/buzz/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/block/buzz/blob/5414efb66c52207190a30f359cfc2a3b98f5c9f6/LICENSE",
+        "release": {
+          "version": "desktop-v0.5.30",
+          "date": "2026-11-14",
+          "source": "https://github.com/block/buzz/releases/tag/desktop-v0.5.30",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48632977"
+          ]
+        }
+      },
+      "agenticresourceregistry": {
+        "id": "agenticresourceregistry",
+        "name": "AgenticResourceRegistry",
+        "repo": "https://github.com/AgenticResourceRegistry/AgenticResourceRegistry",
+        "stars": {
+          "count": 4163,
+          "source": "https://github.com/AgenticResourceRegistry/AgenticResourceRegistry/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/AgenticResourceRegistry/AgenticResourceRegistry/blob/7143ff49b0843a45a5a9b0a3486300bd380808d1/LICENSE",
+        "release": {
+          "version": "v1.17.1",
+          "date": "2026-11-11",
+          "source": "https://github.com/AgenticResourceRegistry/AgenticResourceRegistry/releases/tag/v1.17.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48994984"
+          ]
+        }
+      },
+      "openlake": {
+        "id": "openlake",
+        "name": "openlake",
+        "repo": "https://github.com/openlake-project/openlake",
+        "stars": {
+          "count": 3075,
+          "source": "https://github.com/openlake-project/openlake/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/openlake-project/openlake/blob/27bb284403534984ca152bf72994ae0bce12c541/LICENSE",
+        "release": {
+          "version": "v0.11.0",
+          "date": "2026-11-04",
+          "source": "https://github.com/openlake-project/openlake/releases/tag/v0.11.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49057767"
+          ]
+        }
+      },
+      "tubehaus": {
+        "id": "tubehaus",
+        "name": "tubehaus",
+        "repo": "https://github.com/biolend83/tubehaus",
+        "stars": {
+          "count": 3061,
+          "source": "https://github.com/biolend83/tubehaus/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/biolend83/tubehaus/blob/ec3b26657635e4a24af924b8e67e96d42532058f/LICENSE",
+        "release": {
+          "version": "app-v2.9.0",
+          "date": "2026-12-12",
+          "source": "https://github.com/biolend83/tubehaus/releases/tag/app-v2.9.0",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 116682000,
+              "size_max": 116682000
+            },
+            {
+              "platform": "linux",
+              "size_min": 78993912,
+              "size_max": 78993912
+            },
+            {
+              "platform": "windows",
+              "size_min": 125038824,
+              "size_max": 125038824
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50379073"
+          ]
+        }
+      },
+      "opentodo": {
+        "id": "opentodo",
+        "name": "OpenTodo",
+        "repo": "https://github.com/OpenTodoApp/OpenTodo",
+        "stars": {
+          "count": 1463,
+          "source": "https://github.com/OpenTodoApp/OpenTodo/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/OpenTodoApp/OpenTodo/blob/e3f85ff9f936359c57043ae6e7170f1f3b858500/LICENSE",
+        "release": {
+          "version": "v1.20.0",
+          "date": "2026-12-12",
+          "source": "https://github.com/OpenTodoApp/OpenTodo/releases/tag/v1.20.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50517352"
+          ]
+        }
+      },
+      "otari": {
+        "id": "otari",
+        "name": "otari",
+        "repo": "https://github.com/mozilla-ai/otari",
+        "stars": {
+          "count": 1108,
+          "source": "https://github.com/mozilla-ai/otari/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/mozilla-ai/otari/blob/ea380f54fc88dd57f0147a0ce055ee405e33a4a8/LICENSE",
+        "release": {
+          "version": "v0.73.0",
+          "date": "2026-12-11",
+          "source": "https://github.com/mozilla-ai/otari/releases/tag/v0.73.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48810528"
+          ]
+        }
+      },
+      "warp": {
+        "id": "warp",
+        "name": "warp",
+        "repo": "https://github.com/sqliteai/warp",
+        "stars": {
+          "count": 2626,
+          "source": "https://github.com/sqliteai/warp/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/sqliteai/warp/blob/99a07e00eb084be9e0112bd5c904dcce5432ae60/LICENSE",
+        "release": {
+          "version": "v0.8.2",
+          "date": "2026-11-12",
+          "source": "https://github.com/sqliteai/warp/releases/tag/v0.8.2",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49714036"
+          ]
+        }
+      },
+      "cadam": {
+        "id": "cadam",
+        "name": "CADAM",
+        "repo": "https://github.com/Adam-CAD/CADAM",
+        "stars": {
+          "count": 5501,
+          "source": "https://github.com/Adam-CAD/CADAM/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/Adam-CAD/CADAM/blob/03323af4a2b7bad6cd460fd4193a4ce5a8654ffd/LICENSE",
+        "release": {
+          "version": "v0.3.0",
+          "date": "2026-06-17",
+          "source": "https://github.com/Adam-CAD/CADAM/releases/tag/v0.3.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-06-17"
+          ]
+        }
+      },
+      "codex": {
+        "id": "codex",
+        "name": "codex",
+        "repo": "https://github.com/openai/codex",
+        "stars": {
+          "count": 138093,
+          "source": "https://github.com/openai/codex/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/openai/codex/blob/55a27cd7bb29b03128eb143a9a3c9c59e1555ce7/LICENSE",
+        "release": {
+          "version": "rust-v0.177.4",
+          "date": "2026-12-12",
+          "source": "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-06-22"
+          ]
+        }
+      },
+      "youre-the-os": {
+        "id": "youre-the-os",
+        "name": "youre-the-os",
+        "repo": "https://github.com/plbrault/youre-the-os",
+        "stars": {
+          "count": 2702,
+          "source": "https://github.com/plbrault/youre-the-os/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/plbrault/youre-the-os/blob/efa6ead06103d7cebd89a22cb0d3ce04083c147d/LICENSE.txt",
+        "release": {
+          "version": "v1.12.0",
+          "date": "2026-11-09",
+          "source": "https://github.com/plbrault/youre-the-os/releases/tag/v1.12.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-06-26"
+          ]
+        }
+      },
+      "copybara": {
+        "id": "copybara",
+        "name": "copybara",
+        "repo": "https://github.com/google/copybara",
+        "stars": {
+          "count": 3975,
+          "source": "https://github.com/google/copybara/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/google/copybara/blob/ac2063837c746a4063d31b4dee3592243a2c2769/LICENSE",
+        "release": {
+          "version": "v20261207",
+          "date": "2026-12-07",
+          "source": "https://github.com/google/copybara/releases/tag/v20261207",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-07-01"
+          ]
+        }
+      },
+      "peertube": {
+        "id": "peertube",
+        "name": "PeerTube",
+        "repo": "https://github.com/Chocobozzz/PeerTube",
+        "stars": {
+          "count": 15472,
+          "source": "https://github.com/Chocobozzz/PeerTube/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/Chocobozzz/PeerTube/blob/a31c89f8068fbe465aeac0985ac5010e0ee59a07/LICENSE",
+        "release": {
+          "version": "v9.0.0",
+          "date": "2026-12-03",
+          "source": "https://github.com/Chocobozzz/PeerTube/releases/tag/v9.0.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-07-02"
+          ]
+        }
+      },
+      "claude-real-video": {
+        "id": "claude-real-video",
+        "name": "claude-real-video",
+        "repo": "https://github.com/HUANGCHIHHUNGLeo/claude-real-video",
+        "stars": {
+          "count": 2429,
+          "source": "https://github.com/HUANGCHIHHUNGLeo/claude-real-video/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/HUANGCHIHHUNGLeo/claude-real-video/blob/afb11b71e86f87e1af3bd88933da4128c26ec803/LICENSE",
+        "release": {
+          "version": "v2.0.0",
+          "date": "2026-12-12",
+          "source": "https://github.com/HUANGCHIHHUNGLeo/claude-real-video/releases/tag/v2.0.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-07-02"
+          ]
+        }
+      },
+      "librepods": {
+        "id": "librepods",
+        "name": "librepods",
+        "repo": "https://github.com/librepods-org/librepods",
+        "stars": {
+          "count": 31245,
+          "source": "https://github.com/librepods-org/librepods/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/librepods-org/librepods/blob/89356c08cea3db0b6b54792d9329d09a87cc85fa/LICENSE",
+        "release": {
+          "version": "v1.0.4",
+          "date": "2026-10-16",
+          "source": "https://github.com/librepods-org/librepods/releases/tag/v1.0.4",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-06-28"
+          ]
+        }
+      },
+      "pxpipe": {
+        "id": "pxpipe",
+        "name": "pxpipe",
+        "repo": "https://github.com/teamchong/pxpipe",
+        "stars": {
+          "count": 8072,
+          "source": "https://github.com/teamchong/pxpipe/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/teamchong/pxpipe/blob/7b84f4732a64dd40a27f54b61739ee55451bd4f6/LICENSE",
+        "release": {
+          "version": "v0.18.4",
+          "date": "2026-12-02",
+          "source": "https://github.com/teamchong/pxpipe/releases/tag/v0.18.4",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-07-03"
+          ]
+        }
+      },
+      "dnsglobe": {
+        "id": "dnsglobe",
+        "name": "dnsglobe",
+        "repo": "https://github.com/514-labs/dnsglobe",
+        "stars": {
+          "count": 1717,
+          "source": "https://github.com/514-labs/dnsglobe/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/514-labs/dnsglobe/blob/56aed7dde6f02476698684b76daf5c2220cfbbaf/LICENSE",
+        "release": {
+          "version": "v0.5.1",
+          "date": "2026-11-29",
+          "source": "https://github.com/514-labs/dnsglobe/releases/tag/v0.5.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-07-06"
+          ]
+        }
+      },
+      "riddle": {
+        "id": "riddle",
+        "name": "riddle",
+        "repo": "https://github.com/MaximeRivest/riddle",
+        "stars": {
+          "count": 1975,
+          "source": "https://github.com/MaximeRivest/riddle/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/MaximeRivest/riddle/blob/0d1a9feea75027543e2ed49c721656cd261f03a1/LICENSE",
+        "release": {
+          "version": "v0.3.0",
+          "date": "2026-07-07",
+          "source": "https://github.com/MaximeRivest/riddle/releases/tag/v0.3.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-07-07"
+          ]
+        }
+      },
+      "moonshine": {
+        "id": "moonshine",
+        "name": "moonshine",
+        "repo": "https://github.com/hgaiser/moonshine",
+        "stars": {
+          "count": 1376,
+          "source": "https://github.com/hgaiser/moonshine/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "BSD-2-Clause",
+        "license_url": "https://github.com/hgaiser/moonshine/blob/f803a216eb7625bc10f6a72c656b826be37d0a85/LICENSE",
+        "release": {
+          "version": "v0.22.0",
+          "date": "2026-12-07",
+          "source": "https://github.com/hgaiser/moonshine/releases/tag/v0.22.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-07-20"
+          ]
+        }
+      },
+      "castor": {
+        "id": "castor",
+        "name": "castor",
+        "repo": "https://github.com/stupside/castor",
+        "stars": {
+          "count": 2565,
+          "source": "https://github.com/stupside/castor/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/stupside/castor/blob/47fcf56eb28ebeda16ccaaf69eed63d9ee61d4ad/LICENSE",
+        "release": {
+          "version": "v2.5.0",
+          "date": "2026-10-27",
+          "source": "https://github.com/stupside/castor/releases/tag/v2.5.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-07-19"
+          ]
+        }
+      },
+      "julia": {
+        "id": "julia",
+        "name": "julia",
+        "repo": "https://github.com/JuliaLang/julia",
+        "stars": {
+          "count": 49336,
+          "source": "https://github.com/JuliaLang/julia/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/JuliaLang/julia/blob/d1be4fee1021f5e7810d42df475908c70c66d438/LICENSE.md",
+        "release": {
+          "version": "v1.13.5",
+          "date": "2026-12-10",
+          "source": "https://github.com/JuliaLang/julia/releases/tag/v1.13.5",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-07-19"
+          ]
+        }
+      },
+      "scriptc": {
+        "id": "scriptc",
+        "name": "scriptc",
+        "repo": "https://github.com/vercel-labs/scriptc",
+        "stars": {
+          "count": 6858,
+          "source": "https://github.com/vercel-labs/scriptc/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/vercel-labs/scriptc/blob/835cf155521789f21bb62ece7165b07feaea7bef/LICENSE",
+        "release": {
+          "version": "v0.5.2",
+          "date": "2026-12-08",
+          "source": "https://github.com/vercel-labs/scriptc/releases/tag/v0.5.2",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-07-27"
+          ]
+        }
+      },
+      "qm": {
+        "id": "qm",
+        "name": "qm",
+        "repo": "https://github.com/yc-software/qm",
+        "stars": {
+          "count": 16606,
+          "source": "https://github.com/yc-software/qm/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/yc-software/qm/blob/09842ecf271d4f6ab6dd9b9b8195164b63e07bdf/LICENSE",
+        "release": {
+          "version": "desktop-v0.1.14",
+          "date": "2026-12-10",
+          "source": "https://github.com/yc-software/qm/releases/tag/desktop-v0.1.14",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-07-31"
+          ]
+        }
+      },
+      "systemd": {
+        "id": "systemd",
+        "name": "systemd",
+        "repo": "https://github.com/systemd/systemd",
+        "stars": {
+          "count": 17117,
+          "source": "https://github.com/systemd/systemd/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-2.0",
+        "license_url": "https://github.com/systemd/systemd/blob/88e84c9f9de9516d669184dc9bc958c02304657c/LICENSE.GPL2",
+        "release": {
+          "version": "v262.2",
+          "date": "2026-11-05",
+          "source": "https://github.com/systemd/systemd/releases/tag/v262.2",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-08-13"
+          ]
+        }
+      },
+      "openexecutive": {
+        "id": "openexecutive",
+        "name": "OpenExecutive",
+        "repo": "https://github.com/ForeactLabs/OpenExecutive",
+        "stars": {
+          "count": 5893,
+          "source": "https://github.com/ForeactLabs/OpenExecutive/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/ForeactLabs/OpenExecutive/blob/0beb29392c46d221fa451aa50afb65b19c5f35f8/LICENSE",
+        "release": {
+          "version": "v0.8.5",
+          "date": "2026-12-10",
+          "source": "https://github.com/ForeactLabs/OpenExecutive/releases/tag/v0.8.5",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-08-27"
+          ]
+        }
+      },
+      "vphone-cli": {
+        "id": "vphone-cli",
+        "name": "vphone-cli",
+        "repo": "https://github.com/Lakr233/vphone-cli",
+        "stars": {
+          "count": 17401,
+          "source": "https://github.com/Lakr233/vphone-cli/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/Lakr233/vphone-cli/blob/41d8e2fa349f065ecc97d65c556f543e682eccae/LICENSE",
+        "release": {
+          "version": "2.19.0",
+          "date": "2026-11-26",
+          "source": "https://github.com/Lakr233/vphone-cli/releases/tag/2.19.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-08-29"
+          ]
+        }
+      },
+      "stemdeck": {
+        "id": "stemdeck",
+        "name": "stemdeck",
+        "repo": "https://github.com/stemdeckapp/stemdeck",
+        "stars": {
+          "count": 4798,
+          "source": "https://github.com/stemdeckapp/stemdeck/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/stemdeckapp/stemdeck/blob/2d3649d3ebf9ba2018c4041da02a1b572c4ba0d1/LICENSE",
+        "release": {
+          "version": "v0.22.3",
+          "date": "2026-12-12",
+          "source": "https://github.com/stemdeckapp/stemdeck/releases/tag/v0.22.3",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 9287150,
+              "size_max": 9287150
+            },
+            {
+              "platform": "linux",
+              "size_min": 419865588,
+              "size_max": 419865588
+            },
+            {
+              "platform": "windows",
+              "size_min": 310201170,
+              "size_max": 310201170
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-08-29"
+          ]
+        }
+      },
+      "anki-android": {
+        "id": "anki-android",
+        "name": "Anki-Android",
+        "repo": "https://github.com/ankidroid/Anki-Android",
+        "stars": {
+          "count": 12451,
+          "source": "https://github.com/ankidroid/Anki-Android/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/ankidroid/Anki-Android/blob/a3ca3f642fbff72dd3cc8689dee86a7819e206b4/COPYING",
+        "release": {
+          "version": "v2.25.3",
+          "date": "2026-10-17",
+          "source": "https://github.com/ankidroid/Anki-Android/releases/tag/v2.25.3",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-09-01"
+          ]
+        }
+      },
+      "web-llm": {
+        "id": "web-llm",
+        "name": "web-llm",
+        "repo": "https://github.com/mlc-ai/web-llm",
+        "stars": {
+          "count": 19461,
+          "source": "https://github.com/mlc-ai/web-llm/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/mlc-ai/web-llm/blob/1cb0d599d09b13b9af53cb2c5b30b26f83405773/LICENSE",
+        "release": {
+          "version": "v0.2.89",
+          "date": "2026-11-17",
+          "source": "https://github.com/mlc-ai/web-llm/releases/tag/v0.2.89",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/front?day=2026-09-02"
+          ]
+        }
+      },
+      "dreeve": {
+        "id": "dreeve",
+        "name": "dreeve",
+        "repo": "https://github.com/dreeveapp/dreeve",
+        "stars": {
+          "count": 2244,
+          "source": "https://github.com/dreeveapp/dreeve/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/dreeveapp/dreeve/blob/5ccb600417c41562e2bf0eb1625d7cf7cfdabd0a/LICENSE",
+        "release": {
+          "version": "v5.9.4",
+          "date": "2026-12-06",
+          "source": "https://github.com/dreeveapp/dreeve/releases/tag/v5.9.4",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49101030"
+          ]
+        }
+      },
+      "wiretap": {
+        "id": "wiretap",
+        "name": "Wiretap",
+        "repo": "https://github.com/aixisstudio/Wiretap",
+        "stars": {
+          "count": 1145,
+          "source": "https://github.com/aixisstudio/Wiretap/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/aixisstudio/Wiretap/blob/9111736efb940e4a62ee1e2ac409094d19137116/LICENSE",
+        "release": {
+          "version": "v1.10.1",
+          "date": "2026-12-08",
+          "source": "https://github.com/aixisstudio/Wiretap/releases/tag/v1.10.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50165146"
+          ]
+        }
+      },
+      "agensh": {
+        "id": "agensh",
+        "name": "Agensh",
+        "repo": "https://github.com/microsoft/Agensh",
+        "stars": {
+          "count": 1018,
+          "source": "https://github.com/microsoft/Agensh/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/microsoft/Agensh/blob/f7b6569cc889101a51574f88737577a36b24d059/LICENSE",
+        "release": {
+          "version": "v1.1.1",
+          "date": "2026-12-07",
+          "source": "https://github.com/microsoft/Agensh/releases/tag/v1.1.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50223759"
+          ]
+        }
+      },
+      "open-edit": {
+        "id": "open-edit",
+        "name": "open-edit",
+        "repo": "https://github.com/veedstudio/open-edit",
+        "stars": {
+          "count": 1883,
+          "source": "https://github.com/veedstudio/open-edit/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/veedstudio/open-edit/blob/9dc3ca0f6584121f1a089c0488d925c1358cb8a7/LICENSE",
+        "release": {
+          "version": "launch-examples",
+          "date": "2026-08-03",
+          "source": "https://github.com/veedstudio/open-edit/releases/tag/launch-examples",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49169818"
+          ]
+        }
+      },
+      "monid": {
+        "id": "monid",
+        "name": "monid",
+        "repo": "https://github.com/monid-ai/monid",
+        "stars": {
+          "count": 6764,
+          "source": "https://github.com/monid-ai/monid/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/monid-ai/monid/blob/210ad135e6cad93174aa8c0f1a0ba847f72a3dbc/LICENSE",
+        "release": {
+          "version": "catalog-v0.0.5",
+          "date": "2026-11-03",
+          "source": "https://github.com/monid-ai/monid/releases/tag/catalog-v0.0.5",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49730644"
+          ]
+        }
+      },
+      "reticle": {
+        "id": "reticle",
+        "name": "reticle",
+        "repo": "https://github.com/reticlehq/reticle",
+        "stars": {
+          "count": 1364,
+          "source": "https://github.com/reticlehq/reticle/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/reticlehq/reticle/blob/78e78091f63903edcb546fd48ec20971f1f0cc6d/LICENSE",
+        "release": {
+          "version": "v4.2.0",
+          "date": "2026-12-07",
+          "source": "https://github.com/reticlehq/reticle/releases/tag/v4.2.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50163896"
+          ]
+        }
+      },
+      "portaljs": {
+        "id": "portaljs",
+        "name": "portaljs",
+        "repo": "https://github.com/datopian/portaljs",
+        "stars": {
+          "count": 2375,
+          "source": "https://github.com/datopian/portaljs/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/datopian/portaljs/blob/fc7ccd651459549a962c8b7aa08f60f8849fd9a5/license",
+        "release": {
+          "version": "create-portaljs@0.7.1",
+          "date": "2026-10-21",
+          "source": "https://github.com/datopian/portaljs/releases/tag/create-portaljs%400.7.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48919882"
+          ]
+        }
+      },
+      "harnessrouter": {
+        "id": "harnessrouter",
+        "name": "harnessrouter",
+        "repo": "https://github.com/HarnessRouter/harnessrouter",
+        "stars": {
+          "count": 4675,
+          "source": "https://github.com/HarnessRouter/harnessrouter/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/HarnessRouter/harnessrouter/blob/2d8d17e3077e8fc225f8eeee26a66f70760b44e6/LICENSE",
+        "release": {
+          "version": "v0.44.7",
+          "date": "2026-12-12",
+          "source": "https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.44.7",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49335595"
+          ]
+        }
+      },
+      "tether": {
+        "id": "tether",
+        "name": "tether",
+        "repo": "https://github.com/zackb/tether",
+        "stars": {
+          "count": 1597,
+          "source": "https://github.com/zackb/tether/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/zackb/tether/blob/303c37a4cd5077466c57942fe9e6922e5a895faf/LICENSE",
+        "release": {
+          "version": "v0.3.9",
+          "date": "2026-12-05",
+          "source": "https://github.com/zackb/tether/releases/tag/v0.3.9",
+          "packages": [
+            {
+              "platform": "linux",
+              "size_min": 42260984,
+              "size_max": 42260984
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49370499"
+          ]
+        }
+      },
+      "skills-hub": {
+        "id": "skills-hub",
+        "name": "skills-hub",
+        "repo": "https://github.com/qufei1993/skills-hub",
+        "stars": {
+          "count": 1921,
+          "source": "https://github.com/qufei1993/skills-hub/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/qufei1993/skills-hub/blob/2d7947e6ad805a6f2e0f0ca43765dcebaa40be9b/LICENSE",
+        "release": {
+          "version": "v1.2.0",
+          "date": "2026-11-29",
+          "source": "https://github.com/qufei1993/skills-hub/releases/tag/v1.2.0",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 11350360,
+              "size_max": 11350360
+            },
+            {
+              "platform": "linux",
+              "size_min": 91343352,
+              "size_max": 91343352
+            },
+            {
+              "platform": "windows",
+              "size_min": 7022965,
+              "size_max": 7022965
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50050732"
+          ]
+        }
+      },
+      "manimgx": {
+        "id": "manimgx",
+        "name": "manimgx",
+        "repo": "https://github.com/academa-labs/manimgx",
+        "stars": {
+          "count": 3077,
+          "source": "https://github.com/academa-labs/manimgx/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/academa-labs/manimgx/blob/1fb4dd7327bf5ed7d0c40d022c05cb816455ae1d/LICENSE",
+        "release": {
+          "version": "v0.1.1",
+          "date": "2026-10-07",
+          "source": "https://github.com/academa-labs/manimgx/releases/tag/v0.1.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50037852"
+          ]
+        }
+      },
+      "explainroo": {
+        "id": "explainroo",
+        "name": "explainroo",
+        "repo": "https://github.com/vincentsch/explainroo",
+        "stars": {
+          "count": 1647,
+          "source": "https://github.com/vincentsch/explainroo/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/vincentsch/explainroo/blob/5dbd3af80c278d3646afd0da0a4e524032cf52d8/LICENSE",
+        "release": {
+          "version": "v0.6.2",
+          "date": "2026-11-21",
+          "source": "https://github.com/vincentsch/explainroo/releases/tag/v0.6.2",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49908484"
+          ]
+        }
+      },
+      "rawmakase": {
+        "id": "rawmakase",
+        "name": "rawmakase",
+        "repo": "https://github.com/pch/rawmakase",
+        "stars": {
+          "count": 1804,
+          "source": "https://github.com/pch/rawmakase/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/pch/rawmakase/blob/b75605e7f0dce0af1993a5ae15648255a90dfcf0/LICENSE",
+        "release": {
+          "version": "v0.13.0",
+          "date": "2026-12-12",
+          "source": "https://github.com/pch/rawmakase/releases/tag/v0.13.0",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 57479858,
+              "size_max": 57479858
+            },
+            {
+              "platform": "linux",
+              "size_min": 51444216,
+              "size_max": 51444216
+            },
+            {
+              "platform": "windows",
+              "size_min": 39223517,
+              "size_max": 39223517
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49906493"
+          ]
+        }
+      },
+      "macro": {
+        "id": "macro",
+        "name": "macro",
+        "repo": "https://github.com/macro-inc/macro",
+        "stars": {
+          "count": 6980,
+          "source": "https://github.com/macro-inc/macro/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/macro-inc/macro/blob/8d27174a725df4d697d1ea607f7533f270637d39/LICENSE.txt",
+        "release": {
+          "version": "v2026.12.10.2",
+          "date": "2026-12-11",
+          "source": "https://github.com/macro-inc/macro/releases/tag/v2026.12.10.2",
+          "packages": [
+            {
+              "platform": "linux",
+              "size_min": 259140088,
+              "size_max": 259140088
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48546561"
+          ]
+        }
+      },
+      "datalevin": {
+        "id": "datalevin",
+        "name": "datalevin",
+        "repo": "https://github.com/datalevin/datalevin",
+        "stars": {
+          "count": 1504,
+          "source": "https://github.com/datalevin/datalevin/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "EPL-2.0",
+        "license_url": "https://github.com/datalevin/datalevin/blob/2cb50b45b1b60268a8820957c94bff70314cefd5/LICENSE",
+        "release": {
+          "version": "1.2.12",
+          "date": "2026-12-10",
+          "source": "https://github.com/datalevin/datalevin/releases/tag/1.2.12",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48997465"
+          ]
+        }
+      },
+      "macpacker": {
+        "id": "macpacker",
+        "name": "MacPacker",
+        "repo": "https://github.com/MacPacker/MacPacker",
+        "stars": {
+          "count": 1724,
+          "source": "https://github.com/MacPacker/MacPacker/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/MacPacker/MacPacker/blob/1c50edd1702f23c8750f888a11dbe4f6b0f2fea4/LICENSE",
+        "release": {
+          "version": "v1.4.0",
+          "date": "2026-12-10",
+          "source": "https://github.com/MacPacker/MacPacker/releases/tag/v1.4.0",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 16362814,
+              "size_max": 16362814
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49265124"
+          ]
+        }
+      },
+      "wsl-dashboard": {
+        "id": "wsl-dashboard",
+        "name": "wsl-dashboard",
+        "repo": "https://github.com/owu/wsl-dashboard",
+        "stars": {
+          "count": 4263,
+          "source": "https://github.com/owu/wsl-dashboard/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/owu/wsl-dashboard/blob/bbf583026bc96425277c7c600d1462d4fc092b79/LICENSE",
+        "release": {
+          "version": "v0.14.0",
+          "date": "2026-12-01",
+          "source": "https://github.com/owu/wsl-dashboard/releases/tag/v0.14.0",
+          "packages": [
+            {
+              "platform": "windows",
+              "size_min": 11857758,
+              "size_max": 11857758
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48640477"
+          ]
+        }
+      },
+      "gat": {
+        "id": "gat",
+        "name": "gat",
+        "repo": "https://github.com/getgat-dev/gat",
+        "stars": {
+          "count": 1030,
+          "source": "https://github.com/getgat-dev/gat/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/getgat-dev/gat/blob/f161a54e9edf69e850825e87f118626a11fb4366/LICENSE",
+        "release": {
+          "version": "v0.0.15",
+          "date": "2026-12-12",
+          "source": "https://github.com/getgat-dev/gat/releases/tag/v0.0.15",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49868710"
+          ]
+        }
+      },
+      "omnyssh": {
+        "id": "omnyssh",
+        "name": "omnyssh",
+        "repo": "https://github.com/timhartmann7/omnyssh",
+        "stars": {
+          "count": 1357,
+          "source": "https://github.com/timhartmann7/omnyssh/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/timhartmann7/omnyssh/blob/06caf7e2391a9477c8fdfee3c61c5271b0c08e9c/LICENSE",
+        "release": {
+          "version": "v1.1.5",
+          "date": "2026-10-09",
+          "source": "https://github.com/timhartmann7/omnyssh/releases/tag/v1.1.5",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 6036936,
+              "size_max": 6036936
+            },
+            {
+              "platform": "linux",
+              "size_min": 85309944,
+              "size_max": 85309944
+            },
+            {
+              "platform": "windows",
+              "size_min": 5029396,
+              "size_max": 5029396
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48518238"
+          ]
+        }
+      },
+      "vicinae": {
+        "id": "vicinae",
+        "name": "vicinae",
+        "repo": "https://github.com/vicinaehq/vicinae",
+        "stars": {
+          "count": 10896,
+          "source": "https://github.com/vicinaehq/vicinae/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/vicinaehq/vicinae/blob/886a31a8ef2bca0b96dcd02b625e7704dd83403b/LICENSE",
+        "release": {
+          "version": "v0.31.0",
+          "date": "2026-11-30",
+          "source": "https://github.com/vicinaehq/vicinae/releases/tag/v0.31.0",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 36803818,
+              "size_max": 36803818
+            },
+            {
+              "platform": "linux",
+              "size_min": 129636856,
+              "size_max": 129636856
+            },
+            {
+              "platform": "windows",
+              "size_min": 42233896,
+              "size_max": 42233896
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48832259"
+          ]
+        }
+      },
+      "csvtotable": {
+        "id": "csvtotable",
+        "name": "csvtotable",
+        "repo": "https://github.com/vividvilla/csvtotable",
+        "stars": {
+          "count": 1192,
+          "source": "https://github.com/vividvilla/csvtotable/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/vividvilla/csvtotable/blob/b523461605af7b8a844c1537371b5d2732945892/LICENSE",
+        "release": {
+          "version": "v3.2.0",
+          "date": "2026-08-21",
+          "source": "https://github.com/vividvilla/csvtotable/releases/tag/v3.2.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49392389"
+          ]
+        }
+      },
+      "boop": {
+        "id": "boop",
+        "name": "boop",
+        "repo": "https://github.com/chrisgreg/boop",
+        "stars": {
+          "count": 1296,
+          "source": "https://github.com/chrisgreg/boop/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/chrisgreg/boop/blob/881004d8ed6fb9be1a3812ff779119ba04b0d542/LICENSE",
+        "release": {
+          "version": "v1.3.0",
+          "date": "2026-08-30",
+          "source": "https://github.com/chrisgreg/boop/releases/tag/v1.3.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49482939"
+          ]
+        }
+      },
+      "pr-lens": {
+        "id": "pr-lens",
+        "name": "pr-lens",
+        "repo": "https://github.com/coldteadotai/pr-lens",
+        "stars": {
+          "count": 2478,
+          "source": "https://github.com/coldteadotai/pr-lens/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/coldteadotai/pr-lens/blob/a4ca37731ed80a3fbb2a57144c6417eef7239e79/LICENSE",
+        "release": {
+          "version": "v0.15.0",
+          "date": "2026-11-07",
+          "source": "https://github.com/coldteadotai/pr-lens/releases/tag/v0.15.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49466095"
+          ]
+        }
+      },
+      "donutbrowser": {
+        "id": "donutbrowser",
+        "name": "donutbrowser",
+        "repo": "https://github.com/donutbrowser/donutbrowser",
+        "stars": {
+          "count": 4984,
+          "source": "https://github.com/donutbrowser/donutbrowser/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/donutbrowser/donutbrowser/blob/c9f2ca25e0d80c2d311f9bca76cf57ee00b1f503/LICENSE",
+        "release": {
+          "version": "v0.38.0",
+          "date": "2026-12-12",
+          "source": "https://github.com/donutbrowser/donutbrowser/releases/tag/v0.38.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50123223"
+          ]
+        }
+      },
+      "duckle": {
+        "id": "duckle",
+        "name": "duckle",
+        "repo": "https://github.com/slothflowlabs/duckle",
+        "stars": {
+          "count": 1584,
+          "source": "https://github.com/slothflowlabs/duckle/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/slothflowlabs/duckle/blob/02a6214cc0e28c6b37891eda595717325a578482/LICENSE-APACHE",
+        "release": {
+          "version": "v0.9.2",
+          "date": "2026-12-02",
+          "source": "https://github.com/slothflowlabs/duckle/releases/tag/v0.9.2",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48628614"
+          ]
+        }
+      },
+      "ttyd": {
+        "id": "ttyd",
+        "name": "ttyd",
+        "repo": "https://github.com/tsl0922/ttyd",
+        "stars": {
+          "count": 12730,
+          "source": "https://github.com/tsl0922/ttyd/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/tsl0922/ttyd/blob/2922cb89f518bae4d0fcf4d757a7419638fc71fc/LICENSE",
+        "release": {
+          "version": "1.7.7",
+          "date": "2024-03-30",
+          "source": "https://github.com/tsl0922/ttyd/releases/tag/1.7.7",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48819864"
+          ]
+        }
+      },
+      "skill-up": {
+        "id": "skill-up",
+        "name": "skill-up",
+        "repo": "https://github.com/alibaba/skill-up",
+        "stars": {
+          "count": 1562,
+          "source": "https://github.com/alibaba/skill-up/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/alibaba/skill-up/blob/2c2b103cd979f0f364e105a953182a554a0d72b9/LICENSE",
+        "release": {
+          "version": "v0.17.0",
+          "date": "2026-12-08",
+          "source": "https://github.com/alibaba/skill-up/releases/tag/v0.17.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49110209"
+          ]
+        }
+      },
+      "engram": {
+        "id": "engram",
+        "name": "engram",
+        "repo": "https://github.com/nagisanzenin/engram",
+        "stars": {
+          "count": 1500,
+          "source": "https://github.com/nagisanzenin/engram/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/nagisanzenin/engram/blob/0590eb8f008680acbfb5aaa4dbc73bf63ca643dd/LICENSE",
+        "release": {
+          "version": "v1.15.1",
+          "date": "2026-08-27",
+          "source": "https://github.com/nagisanzenin/engram/releases/tag/v1.15.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49107403"
+          ]
+        }
+      },
+      "sofka": {
+        "id": "sofka",
+        "name": "sofka",
+        "repo": "https://github.com/nklmilojevic/sofka",
+        "stars": {
+          "count": 1981,
+          "source": "https://github.com/nklmilojevic/sofka/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/nklmilojevic/sofka/blob/f9b639edd4dfcf4b00412d9ef9da7c0118977093/LICENSE-APACHE",
+        "release": {
+          "version": "v0.44.1",
+          "date": "2026-12-09",
+          "source": "https://github.com/nklmilojevic/sofka/releases/tag/v0.44.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49359674"
+          ]
+        }
+      },
+      "concat": {
+        "id": "concat",
+        "name": "Concat",
+        "repo": "https://github.com/jub0t/Concat",
+        "stars": {
+          "count": 26871,
+          "source": "https://github.com/jub0t/Concat/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/LICENSE",
+        "release": {
+          "version": "v0.2.14",
+          "date": "2026-12-09",
+          "source": "https://github.com/jub0t/Concat/releases/tag/v0.2.14",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 85370903,
+              "size_max": 85370903
+            },
+            {
+              "platform": "linux",
+              "size_min": 143313400,
+              "size_max": 143313400
+            },
+            {
+              "platform": "windows",
+              "size_min": 126353408,
+              "size_max": 126353408
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49749773"
+          ]
+        }
+      },
+      "omnivore": {
+        "id": "omnivore",
+        "name": "omnivore",
+        "repo": "https://github.com/omnivore-app/omnivore",
+        "stars": {
+          "count": 16459,
+          "source": "https://github.com/omnivore-app/omnivore/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/omnivore-app/omnivore/blob/bc8edc97a36008f1c77a3f278fcb75a6ae4a9373/LICENSE",
+        "release": {
+          "version": "android-0.230.0",
+          "date": "2026-10-14",
+          "source": "https://github.com/omnivore-app/omnivore/releases/tag/android-0.230.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50178853"
+          ]
+        }
+      },
+      "opentag": {
+        "id": "opentag",
+        "name": "OpenTag",
+        "repo": "https://github.com/CopilotKit/OpenTag",
+        "stars": {
+          "count": 1315,
+          "source": "https://github.com/CopilotKit/OpenTag/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/CopilotKit/OpenTag/blob/07f25a72c5f40bcad95d5f6077a119d667ee7586/LICENSE",
+        "release": {
+          "version": "v0.4.1",
+          "date": "2026-08-18",
+          "source": "https://github.com/CopilotKit/OpenTag/releases/tag/v0.4.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48697420"
+          ]
+        }
+      },
+      "helicalinsight": {
+        "id": "helicalinsight",
+        "name": "helicalinsight",
+        "repo": "https://github.com/helicalinsight/helicalinsight",
+        "stars": {
+          "count": 1115,
+          "source": "https://github.com/helicalinsight/helicalinsight/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/helicalinsight/helicalinsight/blob/7a6ce6b30b4a0594bb4c2375d745aeeb4fbc3f6b/LICENSE",
+        "release": {
+          "version": "v7.2.0",
+          "date": "2026-11-26",
+          "source": "https://github.com/helicalinsight/helicalinsight/releases/tag/v7.2.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49006632"
+          ]
+        }
+      },
+      "opentakeoff": {
+        "id": "opentakeoff",
+        "name": "opentakeoff",
+        "repo": "https://github.com/Kentucky-ai/opentakeoff",
+        "stars": {
+          "count": 1133,
+          "source": "https://github.com/Kentucky-ai/opentakeoff/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/Kentucky-ai/opentakeoff/blob/77d4d0686adcae1ebb2884a982562e8b4c5e95e5/LICENSE",
+        "release": {
+          "version": "v1.0.53",
+          "date": "2026-12-11",
+          "source": "https://github.com/Kentucky-ai/opentakeoff/releases/tag/v1.0.53",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 685551273,
+              "size_max": 685551273
+            },
+            {
+              "platform": "linux",
+              "size_min": 783964664,
+              "size_max": 783964664
+            },
+            {
+              "platform": "windows",
+              "size_min": 625410624,
+              "size_max": 625410624
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49113911"
+          ]
+        }
+      },
+      "agentconnect": {
+        "id": "agentconnect",
+        "name": "agentconnect",
+        "repo": "https://github.com/agentconnect-md/agentconnect",
+        "stars": {
+          "count": 1583,
+          "source": "https://github.com/agentconnect-md/agentconnect/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/agentconnect-md/agentconnect/blob/623c9bcae4218739e718292db3b4dca82987a9a7/LICENSE",
+        "release": {
+          "version": "v2.20.2",
+          "date": "2026-12-10",
+          "source": "https://github.com/agentconnect-md/agentconnect/releases/tag/v2.20.2",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49449307"
+          ]
+        }
+      },
+      "libredb-studio": {
+        "id": "libredb-studio",
+        "name": "libredb-studio",
+        "repo": "https://github.com/libredb/libredb-studio",
+        "stars": {
+          "count": 1407,
+          "source": "https://github.com/libredb/libredb-studio/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/libredb/libredb-studio/blob/9d971943d9437c7c4feb4652dfbaf72b04c0c936/LICENSE",
+        "release": {
+          "version": "2.0.0",
+          "date": "2026-12-11",
+          "source": "https://github.com/libredb/libredb-studio/releases/tag/2.0.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49549111"
+          ]
+        }
+      },
+      "tooljet": {
+        "id": "tooljet",
+        "name": "ToolJet",
+        "repo": "https://github.com/ToolJet/ToolJet",
+        "stars": {
+          "count": 41384,
+          "source": "https://github.com/ToolJet/ToolJet/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/ToolJet/ToolJet/blob/62ca4eb4df2335f8cfd2db4bb8237c30edc8941e/LICENSE",
+        "release": {
+          "version": "v4.0.13-lts",
+          "date": "2026-12-12",
+          "source": "https://github.com/ToolJet/ToolJet/releases/tag/v4.0.13-lts",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49535001"
+          ]
+        }
+      },
+      "openpost": {
+        "id": "openpost",
+        "name": "openpost",
+        "repo": "https://github.com/getopenpost/openpost",
+        "stars": {
+          "count": 1057,
+          "source": "https://github.com/getopenpost/openpost/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/getopenpost/openpost/blob/a7d3559307db5c6672e328a4ad912d1228e2f745/LICENSE",
+        "release": {
+          "version": "v9.11.1",
+          "date": "2026-12-12",
+          "source": "https://github.com/getopenpost/openpost/releases/tag/v9.11.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49626154"
+          ]
+        }
+      },
+      "mainplane": {
+        "id": "mainplane",
+        "name": "mainplane",
+        "repo": "https://github.com/mainplane-ai/mainplane",
+        "stars": {
+          "count": 1042,
+          "source": "https://github.com/mainplane-ai/mainplane/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/mainplane-ai/mainplane/blob/ca48129be94ee62f63eaa06385ce48eaf2780ab6/LICENSE",
+        "release": {
+          "version": "v0.6.9",
+          "date": "2026-12-11",
+          "source": "https://github.com/mainplane-ai/mainplane/releases/tag/v0.6.9",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50246690"
+          ]
+        }
+      },
+      "autocua": {
+        "id": "autocua",
+        "name": "AutoCua",
+        "repo": "https://github.com/ComputerUseAgent/AutoCua",
+        "stars": {
+          "count": 1671,
+          "source": "https://github.com/ComputerUseAgent/AutoCua/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/ComputerUseAgent/AutoCua/blob/c6ec4ba4bcaa3a9e12f660b195b32b66e6c1046d/LICENSE",
+        "release": {
+          "version": "v3.2.0",
+          "date": "2026-12-02",
+          "source": "https://github.com/ComputerUseAgent/AutoCua/releases/tag/v3.2.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50365294"
+          ]
+        }
+      },
+      "aurral": {
+        "id": "aurral",
+        "name": "aurral",
+        "repo": "https://github.com/lklynet/aurral",
+        "stars": {
+          "count": 2810,
+          "source": "https://github.com/lklynet/aurral/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/lklynet/aurral/blob/a85896876fb3ef6ad99e051018b1c72bb5c8ff35/LICENSE",
+        "release": {
+          "version": "v3.4.0",
+          "date": "2026-12-12",
+          "source": "https://github.com/lklynet/aurral/releases/tag/v3.4.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50844873"
+          ]
+        }
+      },
+      "omnigraph": {
+        "id": "omnigraph",
+        "name": "omnigraph",
+        "repo": "https://github.com/ModernRelay/omnigraph",
+        "stars": {
+          "count": 3486,
+          "source": "https://github.com/ModernRelay/omnigraph/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/ModernRelay/omnigraph/blob/a544031e5f48db5c592f480a07c68c64a82d3088/LICENSE",
+        "release": {
+          "version": "v0.18.1",
+          "date": "2026-12-10",
+          "source": "https://github.com/ModernRelay/omnigraph/releases/tag/v0.18.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48678479"
+          ]
+        }
+      },
+      "mycli": {
+        "id": "mycli",
+        "name": "mycli",
+        "repo": "https://github.com/dbcli/mycli",
+        "stars": {
+          "count": 12012,
+          "source": "https://github.com/dbcli/mycli/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "BSD-3-Clause",
+        "license_url": "https://github.com/dbcli/mycli/blob/d949c92e4656ae0ae4d2e54c46253f6ae119458a/LICENSE.txt",
+        "release": {
+          "version": "v2.33.2",
+          "date": "2026-12-12",
+          "source": "https://github.com/dbcli/mycli/releases/tag/v2.33.2",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48778360"
+          ]
+        }
+      },
+      "crw": {
+        "id": "crw",
+        "name": "crw",
+        "repo": "https://github.com/fastcrw/crw",
+        "stars": {
+          "count": 1375,
+          "source": "https://github.com/fastcrw/crw/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/fastcrw/crw/blob/79216c6323581475965b3ec5fbb4bbf5d1a180df/LICENSE",
+        "release": {
+          "version": "v0.55.4",
+          "date": "2026-12-12",
+          "source": "https://github.com/fastcrw/crw/releases/tag/v0.55.4",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48819736"
+          ]
+        }
+      },
+      "sandboxd": {
+        "id": "sandboxd",
+        "name": "sandboxd",
+        "repo": "https://github.com/tastyeffectco/sandboxd",
+        "stars": {
+          "count": 1012,
+          "source": "https://github.com/tastyeffectco/sandboxd/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/tastyeffectco/sandboxd/blob/d9df55bd0c92e16a4ac459cfc907ad01c0f5377d/LICENSE",
+        "release": {
+          "version": "v0.3.28",
+          "date": "2026-11-22",
+          "source": "https://github.com/tastyeffectco/sandboxd/releases/tag/v0.3.28",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48945784"
+          ]
+        }
+      },
+      "itsaplan": {
+        "id": "itsaplan",
+        "name": "itsaplan",
+        "repo": "https://github.com/croffasia/itsaplan",
+        "stars": {
+          "count": 3346,
+          "source": "https://github.com/croffasia/itsaplan/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/croffasia/itsaplan/blob/7198620efef6f98e52dfc96de76bb52631c73095/LICENSE",
+        "release": {
+          "version": "v1.15.0",
+          "date": "2026-12-07",
+          "source": "https://github.com/croffasia/itsaplan/releases/tag/v1.15.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49174295"
+          ]
+        }
+      },
+      "serverkit": {
+        "id": "serverkit",
+        "name": "ServerKit",
+        "repo": "https://github.com/jhd3197/ServerKit",
+        "stars": {
+          "count": 1888,
+          "source": "https://github.com/jhd3197/ServerKit/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/jhd3197/ServerKit/blob/537d4ea9271d71220058f0515b5313718c8a0c86/LICENSE",
+        "release": {
+          "version": "v1.11.47",
+          "date": "2026-12-08",
+          "source": "https://github.com/jhd3197/ServerKit/releases/tag/v1.11.47",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49395914"
+          ]
+        }
+      },
+      "stop-that-shit": {
+        "id": "stop-that-shit",
+        "name": "stop-that-shit",
+        "repo": "https://github.com/lennney/stop-that-shit",
+        "stars": {
+          "count": 4242,
+          "source": "https://github.com/lennney/stop-that-shit/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/lennney/stop-that-shit/blob/acbb267723452d3b0c94eb60784f3fa508403aed/LICENSE",
+        "release": {
+          "version": "0.3.0",
+          "date": "2026-12-12",
+          "source": "https://github.com/lennney/stop-that-shit/releases/tag/0.3.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49492705"
+          ]
+        }
+      },
+      "agenticos": {
+        "id": "agenticos",
+        "name": "agenticos",
+        "repo": "https://github.com/vstorm-co/agenticos",
+        "stars": {
+          "count": 1022,
+          "source": "https://github.com/vstorm-co/agenticos/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/vstorm-co/agenticos/blob/b55b1b5015a921e5e672ce457f0b7b733b9671d5/LICENSE",
+        "release": {
+          "version": "v1.120.0",
+          "date": "2026-12-10",
+          "source": "https://github.com/vstorm-co/agenticos/releases/tag/v1.120.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49705577"
+          ]
+        }
+      },
+      "hatchzip": {
+        "id": "hatchzip",
+        "name": "hatchzip",
+        "repo": "https://github.com/xevrion/hatchzip",
+        "stars": {
+          "count": 3666,
+          "source": "https://github.com/xevrion/hatchzip/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/xevrion/hatchzip/blob/7f33856c6526b9a9b983c60c3399c7a8cebcc185/LICENSE-APACHE",
+        "release": {
+          "version": "v0.1.14",
+          "date": "2026-12-05",
+          "source": "https://github.com/xevrion/hatchzip/releases/tag/v0.1.14",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 13109547,
+              "size_max": 13109547
+            },
+            {
+              "platform": "linux",
+              "size_min": 13154808,
+              "size_max": 13154808
+            },
+            {
+              "platform": "windows",
+              "size_min": 11505664,
+              "size_max": 11505664
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50207695"
+          ]
+        }
+      },
+      "tablepro": {
+        "id": "tablepro",
+        "name": "TablePro",
+        "repo": "https://github.com/TableProApp/TablePro",
+        "stars": {
+          "count": 6634,
+          "source": "https://github.com/TableProApp/TablePro/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/TableProApp/TablePro/blob/c6585bfc16185359bca11d66c91732df17bd7215/LICENSE",
+        "release": {
+          "version": "v0.90.0",
+          "date": "2026-12-11",
+          "source": "https://github.com/TableProApp/TablePro/releases/tag/v0.90.0",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 69017922,
+              "size_max": 69017922
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50243653"
+          ]
+        }
+      },
+      "olake-go": {
+        "id": "olake-go",
+        "name": "olake-go",
+        "repo": "https://github.com/datazip-inc/olake-go",
+        "stars": {
+          "count": 2621,
+          "source": "https://github.com/datazip-inc/olake-go/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/datazip-inc/olake-go/blob/22b3d4593dc5bc3fbdd52851b4aa9ff0e00699a8/LICENCE",
+        "release": {
+          "version": "v1.2.7",
+          "date": "2026-12-08",
+          "source": "https://github.com/datazip-inc/olake-go/releases/tag/v1.2.7",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50289287"
+          ]
+        }
+      },
+      "zephium": {
+        "id": "zephium",
+        "name": "Zephium",
+        "repo": "https://github.com/zephium-browser/Zephium",
+        "stars": {
+          "count": 1388,
+          "source": "https://github.com/zephium-browser/Zephium/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MPL-2.0",
+        "license_url": "https://github.com/zephium-browser/Zephium/blob/ffedc7625ea16284faf5b4031bdf7cf65642c644/LICENSE",
+        "release": {
+          "version": "v1.0.5",
+          "date": "2026-11-11",
+          "source": "https://github.com/zephium-browser/Zephium/releases/tag/v1.0.5",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 25732209,
+              "size_max": 25732209
+            },
+            {
+              "platform": "windows",
+              "size_min": 16934974,
+              "size_max": 16934974
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50227943"
+          ]
+        }
+      },
+      "openshelf": {
+        "id": "openshelf",
+        "name": "openshelf",
+        "repo": "https://github.com/wingedpanther/openshelf",
+        "stars": {
+          "count": 1388,
+          "source": "https://github.com/wingedpanther/openshelf/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/wingedpanther/openshelf/blob/67d80dd86c64db51978c8e4b765bb0384d29399b/LICENSE",
+        "release": {
+          "version": "v0.14.1",
+          "date": "2026-12-10",
+          "source": "https://github.com/wingedpanther/openshelf/releases/tag/v0.14.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50395066"
+          ]
+        }
+      },
+      "skykeep": {
+        "id": "skykeep",
+        "name": "Skykeep",
+        "repo": "https://github.com/YashwanthKamireddi/Skykeep",
+        "stars": {
+          "count": 1060,
+          "source": "https://github.com/YashwanthKamireddi/Skykeep/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/YashwanthKamireddi/Skykeep/blob/f923691b7ccbe3a43c536172d17ad3ad24202373/LICENSE",
+        "release": {
+          "version": "v0.1.61",
+          "date": "2026-12-12",
+          "source": "https://github.com/YashwanthKamireddi/Skykeep/releases/tag/v0.1.61",
+          "packages": [
+            {
+              "platform": "linux",
+              "size_min": 151583224,
+              "size_max": 151583224
+            },
+            {
+              "platform": "windows",
+              "size_min": 19226624,
+              "size_max": 19226624
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50367485"
+          ]
+        }
+      },
+      "relaticle": {
+        "id": "relaticle",
+        "name": "relaticle",
+        "repo": "https://github.com/relaticle/relaticle",
+        "stars": {
+          "count": 1972,
+          "source": "https://github.com/relaticle/relaticle/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/relaticle/relaticle/blob/3a861234f889e8ea599497baf282cd7dcd1c2164/LICENSE",
+        "release": {
+          "version": "v3.17.1",
+          "date": "2026-12-12",
+          "source": "https://github.com/relaticle/relaticle/releases/tag/v3.17.1",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50600315"
+          ]
+        }
+      },
+      "chili3d": {
+        "id": "chili3d",
+        "name": "chili3d",
+        "repo": "https://github.com/xiangechen/chili3d",
+        "stars": {
+          "count": 5085,
+          "source": "https://github.com/xiangechen/chili3d/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/xiangechen/chili3d/blob/a7a176bab5706cb2376635ba7c070e37efbbd69e/LICENSE",
+        "release": {
+          "version": "0.8.0",
+          "date": "2026-10-30",
+          "source": "https://github.com/xiangechen/chili3d/releases/tag/0.8.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=50629040"
+          ]
+        }
+      },
+      "databasus": {
+        "id": "databasus",
+        "name": "databasus",
+        "repo": "https://github.com/databasus/databasus",
+        "stars": {
+          "count": 9428,
+          "source": "https://github.com/databasus/databasus/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "Apache-2.0",
+        "license_url": "https://github.com/databasus/databasus/blob/742f1bd86f43fa0d95687c4df13fa61232091396/LICENSE",
+        "release": {
+          "version": "v3.80.0",
+          "date": "2026-12-12",
+          "source": "https://github.com/databasus/databasus/releases/tag/v3.80.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48672314"
+          ]
+        }
+      },
+      "latitude-llm": {
+        "id": "latitude-llm",
+        "name": "latitude-llm",
+        "repo": "https://github.com/latitude-dev/latitude-llm",
+        "stars": {
+          "count": 4772,
+          "source": "https://github.com/latitude-dev/latitude-llm/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/latitude-dev/latitude-llm/blob/d4715be273324d2e484d999263db3eeef980778f/LICENSE",
+        "release": {
+          "version": "cli-7.18.0",
+          "date": "2026-10-27",
+          "source": "https://github.com/latitude-dev/latitude-llm/releases/tag/cli-7.18.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48645555"
+          ]
+        }
+      },
+      "flyline": {
+        "id": "flyline",
+        "name": "flyline",
+        "repo": "https://github.com/HalFrgrd/flyline",
+        "stars": {
+          "count": 1451,
+          "source": "https://github.com/HalFrgrd/flyline/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-3.0",
+        "license_url": "https://github.com/HalFrgrd/flyline/blob/c6e1cb29e56068c9c6aef744f00dbcb801943615/LICENSE-GPLv3",
+        "release": {
+          "version": "v1.11.0",
+          "date": "2026-11-16",
+          "source": "https://github.com/HalFrgrd/flyline/releases/tag/v1.11.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48753167"
+          ]
+        }
+      },
+      "kew": {
+        "id": "kew",
+        "name": "kew",
+        "repo": "https://github.com/ravachol/kew",
+        "stars": {
+          "count": 3245,
+          "source": "https://github.com/ravachol/kew/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "GPL-2.0",
+        "license_url": "https://github.com/ravachol/kew/blob/c539ef768da5f8a8d7cbe3dcdefefefa6d30889c/LICENSE",
+        "release": {
+          "version": "v4.4.3",
+          "date": "2026-11-09",
+          "source": "https://github.com/ravachol/kew/releases/tag/v4.4.3",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48725477"
+          ]
+        }
+      },
+      "reactive-resume": {
+        "id": "reactive-resume",
+        "name": "reactive-resume",
+        "repo": "https://github.com/reactive-resume/reactive-resume",
+        "stars": {
+          "count": 46578,
+          "source": "https://github.com/reactive-resume/reactive-resume/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/reactive-resume/reactive-resume/blob/649d04bc5e832822f12f6603e1c0ca8187254ea3/LICENSE",
+        "release": {
+          "version": "v6.1.2",
+          "date": "2026-11-30",
+          "source": "https://github.com/reactive-resume/reactive-resume/releases/tag/v6.1.2",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48792299"
+          ]
+        }
+      },
+      "fluxdown": {
+        "id": "fluxdown",
+        "name": "FluxDown",
+        "repo": "https://github.com/zerx-lab/FluxDown",
+        "stars": {
+          "count": 6552,
+          "source": "https://github.com/zerx-lab/FluxDown/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/zerx-lab/FluxDown/blob/2c6bb755d877dd8c915ed574ce4f6e766877df28/LICENSE",
+        "release": {
+          "version": "v0.6.14",
+          "date": "2026-12-11",
+          "source": "https://github.com/zerx-lab/FluxDown/releases/tag/v0.6.14",
+          "packages": [
+            {
+              "platform": "macos",
+              "size_min": 83490029,
+              "size_max": 83490029
+            },
+            {
+              "platform": "linux",
+              "size_min": 83524088,
+              "size_max": 83524088
+            },
+            {
+              "platform": "windows",
+              "size_min": 56416154,
+              "size_max": 56416154
+            }
+          ]
+        },
+        "delivery": "desktop",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=48784543"
+          ]
+        }
+      },
+      "greenlight": {
+        "id": "greenlight",
+        "name": "greenlight",
+        "repo": "https://github.com/RevylAI/greenlight",
+        "stars": {
+          "count": 2511,
+          "source": "https://github.com/RevylAI/greenlight/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/RevylAI/greenlight/blob/fcb36e395bd4ae20448f2535382baecba9396fd9/LICENSE",
+        "release": {
+          "version": "v0.2.0",
+          "date": "2026-07-28",
+          "source": "https://github.com/RevylAI/greenlight/releases/tag/v0.2.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49187437"
+          ]
+        }
+      },
+      "personal-management-system": {
+        "id": "personal-management-system",
+        "name": "personal-management-system",
+        "repo": "https://github.com/Volmarg/personal-management-system",
+        "stars": {
+          "count": 4204,
+          "source": "https://github.com/Volmarg/personal-management-system/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "MIT",
+        "license_url": "https://github.com/Volmarg/personal-management-system/blob/2ac1f496f46dcaf673df9d0d8e20152bdbf7fa85/LICENSE",
+        "release": {
+          "version": "v3.0.0",
+          "date": "2026-11-30",
+          "source": "https://github.com/Volmarg/personal-management-system/releases/tag/v3.0.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49170632"
+          ]
+        }
+      },
+      "microfeed": {
+        "id": "microfeed",
+        "name": "microfeed",
+        "repo": "https://github.com/microfeed/microfeed",
+        "stars": {
+          "count": 4154,
+          "source": "https://github.com/microfeed/microfeed/stargazers",
+          "date": "2026-12-13"
+        },
+        "license": "AGPL-3.0",
+        "license_url": "https://github.com/microfeed/microfeed/blob/72e4053bbb1334282c4af32c8a1d0644e3e43e93/LICENSE",
+        "release": {
+          "version": "v1.1.0",
+          "date": "2026-11-24",
+          "source": "https://github.com/microfeed/microfeed/releases/tag/v1.1.0",
+          "packages": []
+        },
+        "delivery": "repo",
+        "review": {
+          "sources": [
+            "https://news.ycombinator.com/item?id=49264728"
+          ]
+        }
+      }
+    },
+    "controllo_automatico": {
+      "windows": {
+        "x64": {
+          "whiteboard": {
+            "date": "2026-12-13",
+            "tag": "v0.5.2",
+            "asset": "Whiteboard-0.5.2-Setup.exe",
+            "sha256": "b6347e4c0c5870a352a0c3e6e66ce9287ba2095b83c78072f9d99db6ad256347",
+            "size": 161986984,
+            "kind": "SetupExe"
+          },
+          "open-knowledge": {
+            "date": "2026-12-13",
+            "tag": "v0.89.22",
+            "asset": "OpenKnowledge-Setup-x64.exe",
+            "sha256": "0f630f4234e5d866a124f2299b72d7c7b68dd38d285a9910b3c62fcbaa2592e0",
+            "size": 223959728,
+            "kind": "SetupExe"
+          },
+          "yogurt": {
+            "date": "2026-12-13",
+            "tag": "v0.3.117",
+            "asset": "Yogurt-windows-x64.exe",
+            "sha256": "5e8fbb3ded7c3d2057e661198628b260a70cff24faee006c514a5eae5a80f110",
+            "size": 431373064,
+            "kind": "SetupExe"
+          },
+          "rowboat": {
+            "date": "2026-12-13",
+            "tag": "v1.1.4",
+            "asset": "Rowboat-win32-x64-1.1.4-setup.exe",
+            "sha256": "9943b3e33dd77c3996941763ccf0de515a3de435ea20b80c568a2fdc473d236a",
+            "size": 184863032,
+            "kind": "SetupExe"
+          },
+          "spotatui": {
+            "date": "2026-12-13",
+            "tag": "v0.49.0",
+            "asset": "spotatui-desktop_0.49.0_x64-setup.exe",
+            "sha256": "14b4daa23dc92fb02c157e578306058f11973fdf509bd5c60e20e5544bc6e8cc",
+            "size": 9217318,
+            "kind": "SetupExe"
+          },
+          "kcc": {
+            "date": "2026-12-13",
+            "tag": "v13.0.4",
+            "asset": "KCC_13.0.4.exe",
+            "sha256": "49bfbf122a53da0532251cbc9d7bffcfcc17d2081f503445006fd864f51b8699",
+            "size": 91912816,
+            "kind": "SetupExe"
+          },
+          "stemdeck": {
+            "date": "2026-12-13",
+            "tag": "v0.22.3",
+            "asset": "StemDeck-Windows-x64.zip",
+            "sha256": "f749a675d441ce65c3456d166a26115396550bebd0f6ec8a0ebf4e4c09bcc4f3",
+            "size": 310201170,
+            "kind": "PortableZip"
+          },
+          "skills-hub": {
+            "date": "2026-12-13",
+            "tag": "v1.2.0",
+            "asset": "Skills-Hub-v1.2.0-Windows-x64.exe",
+            "sha256": "7d353fcffc20b31712a11ff9e1033bee7f1c2d5b838aae266212efb1717be07d",
+            "size": 7022965,
+            "kind": "SetupExe"
+          },
+          "rawmakase": {
+            "date": "2026-12-13",
+            "tag": "v0.13.0",
+            "asset": "rawmakase-v0.13.0-x86_64-pc-windows-msvc-setup.exe",
+            "sha256": "d704c2af63acaaa23c663b84cb10d125134a39a8ade7a982083e126a4f2f437b",
+            "size": 39223517,
+            "kind": "SetupExe"
+          },
+          "wsl-dashboard": {
+            "date": "2026-12-13",
+            "tag": "v0.14.0",
+            "asset": "WSLDashboard.0.14.0.Setup.x64.exe",
+            "sha256": "a3282e01c025ef1564f8ce8c81ae8b92d794f0c22d1b1eb6deb90d25e9cf4d3a",
+            "size": 11857758,
+            "kind": "SetupExe"
+          },
+          "omnyssh": {
+            "date": "2026-12-13",
+            "tag": "v1.1.5",
+            "asset": "OmnySSH-x86_64-setup.exe",
+            "sha256": "3f7db02824a1a0836af899793dcd51d8aec5873ff2bfe731a685df69353345e0",
+            "size": 5029396,
+            "kind": "SetupExe"
+          },
+          "vicinae": {
+            "date": "2026-12-13",
+            "tag": "v0.31.0",
+            "asset": "vicinae-x64-setup.exe",
+            "sha256": "e6512d4917afef49d8b5173163d3f43b6d1ead7470383e9cd82f5d926ddc8f68",
+            "size": 42233896,
+            "kind": "SetupExe"
+          },
+          "opentakeoff": {
+            "date": "2026-12-13",
+            "tag": "v1.0.53",
+            "asset": "OpenTakeoff_1.0.53_x64-setup.exe",
+            "sha256": "be4d2b7feed6a76f8fb3e588786268c1fd47d00f69d3cfc0fe2db8696446b8eb",
+            "size": 625410624,
+            "kind": "SetupExe"
+          },
+          "zephium": {
+            "date": "2026-12-13",
+            "tag": "v1.0.5",
+            "asset": "Zephium-Windows-x64-setup.exe",
+            "sha256": "21f51a4b90a23317a7b07a86a8c63ecfa2dad5fd0996d12ba50bbadd3df0bbfe",
+            "size": 16934974,
+            "kind": "SetupExe"
+          },
+          "fluxdown": {
+            "date": "2026-12-13",
+            "tag": "v0.6.14",
+            "asset": "FluxDown-0.6.14-windows-x64-setup.exe",
+            "sha256": "8fdcb71bd14092060a7cb84debbf5f42b449b2d2fd8be4948371fe4e6708c913",
+            "size": 56416154,
+            "kind": "SetupExe"
+          }
+        }
+      },
+      "linux": {
+        "x64": {
+          "yogurt": {
+            "date": "2026-12-13",
+            "tag": "v0.3.117",
+            "asset": "Yogurt-linux-x86_64.AppImage",
+            "sha256": "9b723bdca231af3a4d935b34930d63b38954637daf2a450762d17c92edd59219",
+            "size": 548860962,
+            "kind": "AppImage"
+          },
+          "spotatui": {
+            "date": "2026-12-13",
+            "tag": "v0.49.0",
+            "asset": "spotatui-desktop_0.49.0_amd64.AppImage",
+            "sha256": "ff7d4b86242a61715dd2b336cadbb9b00e1886e8408abf16ec0d23a6cd92df9e",
+            "size": 90843640,
+            "kind": "AppImage"
+          },
+          "kcc": {
+            "date": "2026-12-13",
+            "tag": "v13.0.4",
+            "asset": "kcc_linux-13.0.4-x86_64.AppImage",
+            "sha256": "f5725e6b2f965569777aa980aaf428911f0cfbfa6ccafb19d0cc875c5678fb41",
+            "size": 115783240,
+            "kind": "AppImage"
+          },
+          "tubehaus": {
+            "date": "2026-12-13",
+            "tag": "app-v2.9.0",
+            "asset": "TubeHaus-2.9.0-linux-x86_64.AppImage",
+            "sha256": "5523fbe488c6436d15e0907019f4347abbbf88fec364c1238966fd3531188092",
+            "size": 78993912,
+            "kind": "AppImage"
+          },
+          "tether": {
+            "date": "2026-12-13",
+            "tag": "v0.3.9",
+            "asset": "tether-0.3.9-x86_64.AppImage",
+            "sha256": "ee09ea1df2b8d15a2d0c07c43f5bf6033e6731c6f3c5531f6da81933019f6fe3",
+            "size": 42260984,
+            "kind": "AppImage"
+          },
+          "skills-hub": {
+            "date": "2026-12-13",
+            "tag": "v1.2.0",
+            "asset": "Skills-Hub-v1.2.0-Linux-x64.AppImage",
+            "sha256": "d0333ecc8e978cb682236815224807f140d12529cfb9791381c6593f46a2efd0",
+            "size": 91343352,
+            "kind": "AppImage"
+          },
+          "rawmakase": {
+            "date": "2026-12-13",
+            "tag": "v0.13.0",
+            "asset": "rawmakase-0.13.0-x86_64.AppImage",
+            "sha256": "c718235d1d8627f790a691dd2b19e622e727cb24046d218b0350f317a60e6adf",
+            "size": 51444216,
+            "kind": "AppImage"
+          },
+          "macro": {
+            "date": "2026-12-13",
+            "tag": "v2026.12.10.2",
+            "asset": "Macro-2026.1210.2-x86_64-linux.AppImage",
+            "sha256": "92724686423f9f3a45eafabb12f92cc38b3d7062f814bc4d468fcf6fbfdae6cd",
+            "size": 259140088,
+            "kind": "AppImage"
+          },
+          "omnyssh": {
+            "date": "2026-12-13",
+            "tag": "v1.1.5",
+            "asset": "OmnySSH-x86_64.AppImage",
+            "sha256": "d391229e74225582df7222b22602bd0a8aaae90585f1b039d05b1cf1d2bc0ecb",
+            "size": 85309944,
+            "kind": "AppImage"
+          },
+          "vicinae": {
+            "date": "2026-12-13",
+            "tag": "v0.31.0",
+            "asset": "Vicinae-x86_64.AppImage",
+            "sha256": "7d389d5ec95efcd280a59bb7bb93b2edf568ce08345f78c7862901f42ddb307b",
+            "size": 129636856,
+            "kind": "AppImage"
+          },
+          "concat": {
+            "date": "2026-12-13",
+            "tag": "v0.2.14",
+            "asset": "Concat-0.2.14-x86_64.AppImage",
+            "sha256": "962a36402351b4d8c2d87f280094ec28628c184ccf36810fefb08138f34e26e8",
+            "size": 143313400,
+            "kind": "AppImage"
+          },
+          "opentakeoff": {
+            "date": "2026-12-13",
+            "tag": "v1.0.53",
+            "asset": "OpenTakeoff_1.0.53_amd64.AppImage",
+            "sha256": "364409114b373e0dc85ce5d857cbf047d9203b0d1e8cc179dff123f5f76c885f",
+            "size": 783964664,
+            "kind": "AppImage"
+          },
+          "hatchzip": {
+            "date": "2026-12-13",
+            "tag": "v0.1.14",
+            "asset": "HatchZip-x86_64.AppImage",
+            "sha256": "e2cb928bc87776d8e71a39e135781aa27686e234145524b111b2d83d102f6f62",
+            "size": 13154808,
+            "kind": "AppImage"
+          },
+          "skykeep": {
+            "date": "2026-12-13",
+            "tag": "v0.1.61",
+            "asset": "Skykeep-linux-x86_64.AppImage",
+            "sha256": "582913ef3817a264a54ad36543f32cdab9bafc7b201e4bdabfe7553686433e51",
+            "size": 151583224,
+            "kind": "AppImage"
+          },
+          "fluxdown": {
+            "date": "2026-12-13",
+            "tag": "v0.6.14",
+            "asset": "FluxDown-0.6.14-linux-x64.AppImage",
+            "sha256": "e331f45fc9927db0126f1ac3f286918e35f077d3fb4c1e1b30a23d7eab48b3f3",
+            "size": 83524088,
+            "kind": "AppImage"
+          }
+        }
+      }
+    }
   }
 }

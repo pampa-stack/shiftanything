@@ -1,5 +1,52 @@
 //! Reviewed Flathub identity and target scope for the launcher.
 use crate::{Arch, Os, Platform, curated::App};
+use serde::Deserialize;
+use std::{collections::BTreeMap, sync::LazyLock};
+
+#[derive(Default, Deserialize)]
+struct CatalogRoutes {
+    #[serde(default)]
+    catalogo: BTreeMap<String, CatalogRoute>,
+}
+
+#[derive(Deserialize)]
+struct CatalogRoute {
+    flatpak: String,
+    repo: String,
+}
+
+static CATALOG: LazyLock<CatalogRoutes> =
+    LazyLock::new(|| serde_json::from_str(include_str!("../../../tools/flathub_verificati.json")).unwrap_or_default());
+
+/// Routes reviewed by the catalog tool and shipped with this version of the launcher.
+pub fn catalog_ids() -> impl Iterator<Item = &'static str> {
+    CATALOG.catalogo.keys().map(String::as_str)
+}
+
+pub fn catalog_flatpak_id(app: &App) -> Option<&'static str> {
+    catalog_identity(&CATALOG, app)
+}
+
+fn catalog_identity<'a>(routes: &'a CatalogRoutes, app: &App) -> Option<&'a str> {
+    let route = routes.catalogo.get(&app.id)?;
+    let id = &route.flatpak;
+    if app.remote || app.delivery != "desktop" || app.repo.trim_end_matches('/') != route.repo.trim_end_matches('/') {
+        return None;
+    }
+    app.distribution
+        .iter()
+        .any(|channel| {
+            channel.platform == "linux"
+                && channel.manager == "flatpak"
+                && channel.id == *id
+                && channel.source == format!("https://flathub.org/apps/{id}")
+        })
+        .then_some(id.as_str())
+}
+
+pub fn catalog_commit(app: &str, flatpak_id: &str) -> Option<String> {
+    crate::auto_check::catalog_flathub_commit(app, flatpak_id)
+}
 
 pub const RECIPES: [(&str, &str); 226] = [
     ("kopia", "io.kopia.KopiaUI"),
@@ -241,7 +288,11 @@ pub const IDS: [&str; RECIPES.len()] = {
 };
 
 pub fn supported(id: &str, platform: Platform) -> bool {
-    platform.os == Os::Linux && platform.arch == Arch::X64 && IDS.contains(&id)
+    platform.os == Os::Linux
+        && platform.arch == Arch::X64
+        && (IDS.contains(&id)
+            || (CATALOG.catalogo.contains_key(id)
+                && crate::curated::bundled().iter().find(|app| app.id == id).and_then(catalog_flatpak_id).is_some()))
 }
 
 pub fn approved_catalog_identity(app: &App) -> bool {
@@ -494,6 +545,16 @@ mod tests {
     use super::*;
 
     #[test]
+    fn catalog_route_requires_the_recorded_project_and_exact_flathub_channel() {
+        let app = crate::curated::bundled().iter().find(|app| app.id == "papers").unwrap();
+        let id = "org.gnome.Papers".to_owned();
+        let mut routes = CatalogRoutes { catalogo: BTreeMap::from([(app.id.clone(), CatalogRoute { flatpak: id.clone(), repo: app.repo.clone() })]) };
+        assert_eq!(catalog_identity(&routes, app), Some(id.as_str()));
+        routes.catalogo.get_mut(&app.id).unwrap().repo = "https://github.com/unrelated/papers".into();
+        assert_eq!(catalog_identity(&routes, app), None);
+    }
+
+    #[test]
     fn reviewed_flatpak_ids_match_canonical_curated_channels_only_on_linux_x64() {
         let linux = Platform { os: Os::Linux, arch: Arch::X64 };
         let arm = Platform { arch: Arch::Arm64, ..linux };
@@ -505,7 +566,15 @@ mod tests {
             assert!(!supported(id, arm), "{id} Linux arm64");
             assert!(!supported(id, mac), "{id} macOS");
         }
-        assert!(!supported("sioyek", linux));
+        for id in catalog_ids() {
+            let app = crate::curated::bundled().iter().find(|app| app.id == id).unwrap();
+            assert!(catalog_flatpak_id(app).is_some(), "{id} catalog identity");
+            assert!(supported(id, linux), "{id} Linux x64");
+            assert!(!supported(id, arm), "{id} Linux arm64");
+            assert!(!supported(id, mac), "{id} macOS");
+        }
+        assert!(supported("sioyek", linux));
+        assert!(!supported("not-a-catalog-app", linux));
     }
 
     #[test]

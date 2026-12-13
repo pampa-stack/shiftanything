@@ -56,6 +56,24 @@ def mondo(repo, stelle, *, release=True, licenza="MIT", file=None):
 
 
 class TestAppNuove(unittest.TestCase):
+    def test_scarto_adulti_in_trending_e_hacker_news(self):
+        repo = "o/programma"
+        fonte = "https://github.com/trending"
+        pagine = mondo(repo, 2000)
+        pagine[fonte] = riga_trending(repo, "2,000", "Un programma")
+        pagine[f"https://github.com/{repo}"] = pagina_repo(2000, descrizione="An adult content client")
+        with tempfile.TemporaryDirectory() as directory:
+            proposte, rapporto = nuove.esegui(
+                [], Path(directory), None, OGGI, Rete(pagine), (fonte,), (), pagine.get
+            )
+        self.assertEqual(proposte, [])
+        self.assertEqual(rapporto["scartati_perche"], {"contenuti per adulti: descrizione GitHub": 1})
+        dato = {
+            "isArchived": False, "stargazerCount": 2000, "licenseInfo": {"spdxId": "MIT"},
+            "repositoryTopics": {"nodes": [{"topic": {"name": "adult-content"}}]},
+        }
+        self.assertEqual(nuove.filtro_hn(dato, OGGI), "contenuti per adulti: topic GitHub")
+
     def test_topic_desktop_deduplica_e_riusa_le_release_anche_per_solo_repo(self):
         # Ricerca, licenze e release fittizie scritte per il test.
         def item(repo, stars=2000, license="MIT", **fields):
@@ -303,13 +321,29 @@ class TestAppNuove(unittest.TestCase):
 
 
 class TestHackerNews(unittest.TestCase):
-    def test_riproduce_i_file_pubblicati_e_il_link_mac(self):
+    def test_lista_mac_esclude_release_con_digest_discordante(self):
         base = "2026-12-13-hacker-news"
         rilevazioni = nuove.USCITA / f"{base}-rilevazioni.json"
         with tempfile.TemporaryDirectory() as directory:
-            esito = nuove.main(["--riproduci-hacker-news", str(rilevazioni), "--out", directory])
-            self.assertEqual(esito, 0)
             uscita = Path(directory)
+            nuove.ricostruisci_hacker_news(rilevazioni, uscita)
+            mac = json.loads((uscita / f"{base}-mac-list.json").read_text())
+            self.assertTrue(mac)
+            self.assertNotIn("zigzag", {voce["id"] for voce in mac})
+
+    def test_riproduce_i_file_pubblicati_e_il_link_mac(self):
+        import controllo_automatico as controllo
+
+        base = "2026-12-13-hacker-news"
+        rilevazioni = nuove.USCITA / f"{base}-rilevazioni.json"
+        with tempfile.TemporaryDirectory() as directory:
+            uscita = Path(directory)
+            with (
+                patch.object(nuove, "CARDS", uscita / "catalogo-corrente.json"),
+                patch.object(controllo, "AUTO", uscita / "controllo-corrente.json"),
+            ):
+                esito = nuove.main(["--riproduci-hacker-news", str(rilevazioni), "--out", directory])
+            self.assertEqual(esito, 0)
             for nome in (f"{base}.json", f"{base}.md", f"{base}-mac-list.json"):
                 with self.subTest(file=nome):
                     self.assertEqual((uscita / nome).read_bytes(), (nuove.USCITA / nome).read_bytes())

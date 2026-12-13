@@ -26,6 +26,9 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path, PurePosixPath
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from standard_installabile import write_json
+
 MIN_FREE = 6 * 1024**3
 MACHO = (b"\xcf\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"\xca\xfe\xba\xbe", b"\xbe\xba\xfe\xca", b"\xca\xfe\xba\xbf", b"\xce\xfa\xed\xfe")
 ARCHIVES = (".dmg", ".zip", ".tar.gz", ".tgz", ".tar.xz", ".tar.bz2", ".pkg")
@@ -422,15 +425,18 @@ def inspect(item, work, plan):
     result = {"id": item["id"], "asset": package_name, "sha256": item["sha256"], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     try:
         package = folder / package_name
+        limit = min(2_200_000_000, item["bytes"])
+        if limit <= 0 or limit != item["bytes"]:
+            return {**result, "rule": OUT, "why": "dimensione oltre il limite di lettura"}
         code, _, err = command(["/usr/bin/curl", "--proto", "=https", "--proto-redir", "=https", "-fLsS", "--max-time", "900",
-                                "--max-filesize", "2200000000", "-o", str(package), item["url"]], 920)
+                                "--max-filesize", str(limit), "--limit-rate", "8M", "-o", str(package), item["url"]], 920)
         if code:
             return {**result, "rule": OUT, "why": "download non riuscito: " + err.strip()[-200:], "retry": True}
         digest = hashlib.sha256()
         with package.open("rb") as stream:
             for block in iter(lambda: stream.read(1 << 20), b""):
                 digest.update(block)
-        if digest.hexdigest() != item["sha256"]:
+        if package.stat().st_size != item["bytes"] or digest.hexdigest() != item["sha256"]:
             return {**result, "rule": OUT, "why": "il file scaricato non ha l'hash pubblicato"}
         if package_name.lower().endswith(".pkg"):
             code, out, _ = command(["/usr/sbin/pkgutil", "--check-signature", str(package)])
@@ -499,7 +505,7 @@ def main(argv=None):
             print(item["id"], "saltata: spazio insufficiente", flush=True)
             continue
         done[item["id"]] = inspect(item, work, work / "da-cancellare.txt")
-        args.esiti.write_text(json.dumps(done, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+        write_json(args.esiti, done)
         print(len(done), item["id"], done[item["id"]]["rule"], done[item["id"]]["why"], flush=True)
     print("FINE", flush=True)
     return 0

@@ -159,7 +159,22 @@ async function withPage(language, width, height, fn) {
       }
       return result.result?.result?.value;
     };
-    const shim = "window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{}})}).then(r=>r.json()).then(j=>{if('error' in j)throw j.error;return j.ok})},event:{listen:async()=>()=>{}}};";
+    const shim = `window.avatarRequests = {};
+    window.__TAURI__ = {core: {invoke: async (cmd, args = {}) => {
+      if (cmd === 'fetch_creator_image') {
+        const id = args.creatorId;
+        window.avatarRequests[id] = (window.avatarRequests[id] ?? 0) + 1;
+        if (id !== ${JSON.stringify(retriedCreator.id)} || window.avatarRequests[id] === 1) {
+          throw new Error('Image unavailable');
+        }
+        // Generate our own PNG in Chromium to exercise decoding without network access.
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 2;
+        return Uint8Array.from(atob(canvas.toDataURL().split(',')[1]), ch => ch.charCodeAt(0)).buffer;
+      }
+      return fetch('/invoke', {method: 'POST', body: JSON.stringify({cmd, args})})
+        .then(r => r.json()).then(j => {if ('error' in j) throw j.error; return j.ok;});
+    }}, event: {listen: async () => () => {}}};`;
     await send('Page.enable');
     await send('Network.enable');
     await send('Network.setCacheDisabled', {cacheDisabled: true});
@@ -190,6 +205,9 @@ const same = (actual, expected, msg) => assert.deepEqual([...actual].sort(), [..
 const maxFollowers = entry => Math.max(...entry.channels.map(c => c.followers));
 const latestContent = entry => entry.channels.reduce((best, c) => (c.last_content_on > best ? c.last_content_on : best), '');
 const collator = lang => new Intl.Collator(lang, {sensitivity: 'base', numeric: true});
+const retriedCreator = [...creators.entries]
+  .filter(entry => entry.image)
+  .sort((a, b) => maxFollowers(b) - maxFollowers(a))[0];
 
 for (const language of ['it', 'en']) {
   test(`${language}: Creator si apre, filtri, ricerca, Preferiti, link ufficiali, accessibilità e 1440/900`, {skip: !chrome && 'no Chromium', timeout: 300000}, async () => {
@@ -202,11 +220,27 @@ for (const language of ['it', 'en']) {
         assert.equal(await run("document.querySelector('footer.status > span:not([class])')?.textContent"), expectedReady);
       });
       const initialStatus = expectedReady;
+      assert.equal(await run('Object.keys(window.avatarRequests).length'), 0, 'gli avatar della sezione chiusa non vengono richiesti');
       await run("document.querySelector('.sections [data-section-tab=\"creator\"]').click()");
       await waitFor(async () => {
         assert.equal(await run("document.querySelector('.app')?.dataset.section"), 'creator');
         assert.equal(await run("document.querySelector('[data-creator-panel]')?.hidden"), false);
       });
+
+      const card = `[data-creator-id="${retriedCreator.id}"]`;
+      const requests = `window.avatarRequests[${JSON.stringify(retriedCreator.id)}]`;
+      await waitFor(async () => assert.equal(await run(requests), 1, 'l’avatar visibile viene richiesto'), {timeout: 5000});
+      assert.ok(await run(`document.querySelector('${card} span.creator-avatar')?.textContent`), 'le iniziali restano visibili al primo errore');
+      await run("document.querySelector('[data-section-tab=app]').click()");
+      // Give IntersectionObserver a rendering pass with the avatar hidden.
+      await run('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))');
+      assert.equal(await run(requests), 1, 'la sezione nascosta non provoca nuovi tentativi');
+      await run("document.querySelector('[data-section-tab=creator]').click()");
+      await waitFor(async () => {
+        const width = await run(`document.querySelector('${card} img.creator-avatar[alt=""]')?.naturalWidth`);
+        assert.ok(width > 0, 'l’avatar decodificato appare tornando alla sezione');
+      }, {timeout: 5000});
+      assert.equal(await run(requests), 2);
 
       // 1. Apertura sezione, barra, stato, annuncio, tabpanel, schede nominate e link solo ufficiali
       const opened = await run(`(() => {

@@ -22,14 +22,19 @@ use crate::auto_check::{ArchiveShape, AutoCheck, AutoChecked, MacIdentity, Sourc
 use crate::platform::{Arch, Os, PackageKind, Platform};
 use crate::release::{Asset, Release, download_prefix, is_hex64, valid_file_name};
 
-/// The formats an update follows, per system: Linux, an AppImage (and on x64 a folder package or a system `.deb`); macOS,
-/// a disk image or a zip; Windows x64, a portable ZIP or a setup program.
+/// The publisher package formats the native updater can apply on this platform.
 fn supported(platform: Platform, kind: PackageKind) -> bool {
     match (platform.os, platform.arch) {
-        (Os::Linux, Arch::X64) => matches!(kind, PackageKind::AppImage | PackageKind::TarGzFolder | PackageKind::Deb),
-        (Os::Linux, _) => kind == PackageKind::AppImage,
-        (Os::MacOs, _) => matches!(kind, PackageKind::Dmg | PackageKind::MacZip),
-        (Os::Windows, Arch::X64) => matches!(kind, PackageKind::PortableZip | PackageKind::SetupExe),
+        (Os::Linux, arch) => {
+            matches!(kind, PackageKind::AppImage | PackageKind::TarGz | PackageKind::Rpm | PackageKind::ArchPkg)
+                || (arch == Arch::X64
+                    && matches!(kind, PackageKind::TarGzFolder | PackageKind::Deb | PackageKind::TarXz | PackageKind::LinuxExecutable))
+        }
+        (Os::FreeBsd, _) => kind == PackageKind::TarGz,
+        (Os::MacOs, _) => {
+            matches!(kind, PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacPkg | PackageKind::MacTarGz | PackageKind::MacTarXz)
+        }
+        (Os::Windows, Arch::X64) => matches!(kind, PackageKind::Msi | PackageKind::PortableZip | PackageKind::SetupExe),
         _ => false,
     }
 }
@@ -66,19 +71,28 @@ struct Earlier {
     kind: PackageKind,
     mac: Option<MacIdentity>,
     archive: Option<ArchiveShape>,
+    scope: Option<String>,
 }
 
 /// The format a file name says on `platform`, when it is one an update follows.
 fn kind_of(name: &str, platform: Platform) -> Option<PackageKind> {
     let lower = name.to_ascii_lowercase();
     let kind = match platform.os {
+        Os::Windows if lower.ends_with(".msi") => PackageKind::Msi,
         Os::Windows if lower.ends_with(".zip") => PackageKind::PortableZip,
         Os::Windows if lower.ends_with(".exe") => PackageKind::SetupExe,
         Os::MacOs if lower.ends_with(".dmg") => PackageKind::Dmg,
         Os::MacOs if lower.ends_with(".zip") => PackageKind::MacZip,
+        Os::MacOs if lower.ends_with(".pkg") => PackageKind::MacPkg,
+        Os::MacOs if lower.ends_with(".tar.gz") => PackageKind::MacTarGz,
+        Os::MacOs if lower.ends_with(".tar.xz") || lower.ends_with(".txz") => PackageKind::MacTarXz,
         Os::Linux if lower.ends_with(".appimage") => PackageKind::AppImage,
         Os::Linux if lower.ends_with(".tar.gz") || lower.ends_with(".tgz") || lower.ends_with(".zip") => PackageKind::TarGzFolder,
         Os::Linux if lower.ends_with(".deb") => PackageKind::Deb,
+        Os::Linux if lower.ends_with(".rpm") => PackageKind::Rpm,
+        Os::Linux if lower.ends_with(".pkg.tar.zst") => PackageKind::ArchPkg,
+        Os::Linux if lower.ends_with(".tar.xz") => PackageKind::TarXz,
+        Os::FreeBsd if lower.ends_with(".tar.gz") => PackageKind::TarGz,
         _ => return None,
     };
     supported(platform, kind).then_some(kind)
@@ -125,12 +139,18 @@ fn names_this_architecture(name: &str, platform: Platform) -> bool {
 /// The file an install would take among `assets`: the one whose architecture token comes first in the system's own order of
 /// preference (native before emulated), of a format in `allowed`. A name the launcher cannot read is taken only when it is the
 /// only candidate there is (a setup program has no token to read).
-fn preferred<'a>(assets: &'a [Asset], stems: &[&str], platform: Platform, allowed: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
+fn preferred<'a>(
+    assets: impl IntoIterator<Item = &'a Asset>,
+    stems: &[&str],
+    platform: Platform,
+    allowed: &[PackageKind],
+) -> Option<(&'a Asset, PackageKind)> {
     let mut read = Vec::new();
     let mut unread = Vec::new();
     for asset in assets {
-        let Some(kind) = kind_of(&asset.name, platform).filter(|kind| allowed.contains(kind)) else { continue };
-        match crate::platform::parse_asset_name(&asset.name, stems) {
+        let parsed = crate::platform::parse_asset_name(&asset.name, stems);
+        let Some(kind) = package_format(&asset.name, stems, platform, parsed.as_ref()).filter(|kind| allowed.contains(kind)) else { continue };
+        match parsed {
             Some(name) => read.push((asset, kind, name)),
             None => unread.push((asset, kind)),
         }
@@ -143,20 +163,22 @@ fn preferred<'a>(assets: &'a [Asset], stems: &[&str], platform: Platform, allowe
     (read.is_empty() && unread.len() == 1).then(|| unread[0]).filter(|(asset, _)| names_this_architecture(&asset.name, platform))
 }
 
-/// The reviewed package of the installed version, when the tables of receipts have one: the release it came from is the new
-/// tag with the installed version in place of the new one, and that tag must read as the installed version.
+/// The package the installed version or its platform's historical verification has a receipt for.
 fn earlier_receipt(copy: &Copy<'_>, release: &Release, version: &str, allowed: &[PackageKind]) -> Option<Earlier> {
     let installed = copy.installed?;
     let old = installed.to_string();
-    let mut tags = vec![release.tag.replace(version, &old), format!("v{old}"), old.clone()];
-    tags.dedup();
+    let tags = [release.tag.replace(version, &old), format!("v{old}"), old];
+    let historical = crate::auto_check::names(copy.platform)
+        .and_then(|(os, arch)| crate::verified_versions::bundled().get(os)?.get(arch))
+        .and_then(|rows| copy.stems.iter().find_map(|id| rows.get(*id)));
+    let tags = tags
+        .into_iter()
+        .filter(|tag| crate::release::release_tag_version(copy.repo, tag).as_ref() == Some(installed))
+        .chain(historical.filter(|tag| crate::release::release_tag_version(copy.repo, tag).is_some()).cloned());
     for tag in tags {
-        if crate::release::release_tag_version(copy.repo, &tag).as_ref() != Some(installed) {
-            continue;
-        }
         let assets = crate::release::reviewed_assets_of(copy.repo, &tag);
         if let Some((asset, kind)) = preferred(&assets, copy.stems, copy.platform, allowed) {
-            return Some(Earlier { tag, asset: asset.name.clone(), kind, mac: None, archive: None });
+            return Some(Earlier { tag, asset: asset.name.clone(), kind, mac: None, archive: None, scope: None });
         }
     }
     None
@@ -176,24 +198,25 @@ fn earlier(auto: &AutoChecked, copy: &Copy<'_>, release: &Release, version: &str
     let (repo, stems, platform) = (copy.repo, copy.stems, copy.platform);
     let entry = crate::auto_check::entry_of(auto, stems, platform);
     // An entry with a rule this version lacks says nothing of its own: the app's recipe, if it has one, is used.
-    if let Some(entry) = entry.filter(|entry| entry.rule.is_none()) {
+    if let Some(entry) = entry.filter(|entry| entry.rule.is_none() && allowed.contains(&entry.kind)) {
         return Some(Some(Earlier {
             tag: entry.tag.clone(),
             asset: entry.asset.clone(),
             kind: entry.kind,
             mac: entry.mac.clone(),
             archive: entry.archive.clone(),
+            scope: entry.scope.clone(),
         }));
     }
     if platform == (Platform { os: Os::Linux, arch: Arch::X64 }) {
         if let Some(recipe) = crate::archivi_linux::recipe(stems) {
             let receipts = recipe.receipts.iter().map(|r| (r.tag.to_string(), r.name.to_string())).collect();
             let (tag, asset) = newest_receipt(repo, receipts)?;
-            return Some(Some(Earlier { tag, asset, kind: PackageKind::TarGzFolder, mac: None, archive: None }));
+            return Some(Some(Earlier { tag, asset, kind: PackageKind::TarGzFolder, mac: None, archive: None, scope: None }));
         }
         if let Some(recipe) = crate::linux_lot::recipe(stems) {
             let (tag, asset) = newest_receipt(repo, crate::linux_lot::receipts_of(recipe.id).map(|r| (r.tag, r.name)).collect())?;
-            return Some(Some(Earlier { tag, asset, kind: recipe.kind, mac: None, archive: None }));
+            return Some(Some(Earlier { tag, asset, kind: recipe.kind, mac: None, archive: None, scope: None }));
         }
     }
     if let Some(found) = earlier_receipt(copy, release, version, allowed) {
@@ -228,19 +251,125 @@ fn renamed(repo: &str, earlier: &Earlier, version: &str) -> Vec<String> {
     names
 }
 
-/// The checks 1 and 2: the file is the release's own, canonical, with a published hash and a size.
-fn official(repo: &str, release: &Release, asset: &Asset) -> bool {
-    valid_file_name(&asset.name)
-        && asset.size > 0
-        && asset.url == format!("{}{}/{}", download_prefix(repo), release.tag, asset.name)
-        && asset.sha256.as_deref().is_some_and(is_hex64)
+fn package_format(name: &str, stems: &[&str], platform: Platform, parsed: Option<&crate::platform::AssetName>) -> Option<PackageKind> {
+    let kind = kind_of(name, platform);
+    if platform.os == Os::Linux {
+        let folder_recipe = crate::archivi_linux::recipe(stems);
+        if folder_recipe.is_some_and(|recipe| {
+            kind == Some(PackageKind::TarXz)
+                || (kind.is_none() && (name.to_ascii_lowercase().ends_with(".gz") || recipe.receipts.iter().any(|receipt| receipt.name == name)))
+        }) {
+            return Some(PackageKind::TarGzFolder);
+        }
+        if kind == Some(PackageKind::TarGzFolder) && parsed.is_some_and(|name| name.kind == PackageKind::TarGz) && folder_recipe.is_none() {
+            return Some(PackageKind::TarGz);
+        }
+        if kind.is_none()
+            && crate::linux_lot::recipe(stems).is_some_and(|recipe| recipe.kind == PackageKind::LinuxExecutable)
+            && supported(platform, PackageKind::LinuxExecutable)
+        {
+            return Some(PackageKind::LinuxExecutable);
+        }
+    }
+    kind
 }
 
-/// Whether the recipe an install of `kind` needs is there: the install refuses a folder or a `.deb` without one.
+/// Whether a publisher asset can be considered for checksum resolution on this system,
+/// including packages whose names use a publisher-specific convention.
+pub fn has_supported_format(app: &crate::CraftApp, platform: Platform, asset: &Asset) -> bool {
+    let stems: Vec<_> = app.stems().collect();
+    let parsed = crate::platform::parse_asset_name(&asset.name, &stems);
+    package_format(&asset.name, &stems, platform, parsed.as_ref()).is_some_and(|kind| app.installs(kind))
+}
+
+/// The checks 1 and 2: the file is the release's own, canonical, with a published hash and a size.
+fn official(repo: &str, release: &Release, asset: &Asset) -> bool {
+    canonical_asset(repo, release, asset) && asset.sha256.as_deref().is_some_and(is_hex64)
+}
+
+fn canonical_asset(repo: &str, release: &Release, asset: &Asset) -> bool {
+    valid_file_name(&asset.name) && asset.size > 0 && asset.url == format!("{}{}/{}", download_prefix(repo), release.tag, asset.name)
+}
+
+/// Receipted Craft apps with a versioned package name can install a stable publisher release
+/// after the automatic checks. The platform offer rule still applies to new installs.
+pub fn verified_recipe_package<'a>(
+    stems: &[&str],
+    platform: Platform,
+    release: &'a Release,
+    kinds: &[PackageKind],
+) -> Option<(&'a Asset, PackageKind)> {
+    verified_recipe_candidate(stems, platform, release, kinds, |asset| asset.sha256.as_deref().is_some_and(is_hex64))
+}
+
+/// Whether the otherwise compatible stable package has no published hash.
+pub fn verified_recipe_missing_checksum(stems: &[&str], platform: Platform, release: &Release, kinds: &[PackageKind]) -> bool {
+    verified_recipe_candidate(stems, platform, release, kinds, |asset| asset.sha256.is_none()).is_some()
+}
+
+fn verified_recipe_candidate<'a>(
+    stems: &[&str],
+    platform: Platform,
+    release: &'a Release,
+    kinds: &[PackageKind],
+    checksum: impl Fn(&Asset) -> bool,
+) -> Option<(&'a Asset, PackageKind)> {
+    let app = stems.iter().find_map(|id| crate::CraftApp::by_id(id))?;
+    let repo = app.release_repository();
+    if !crate::platform::official_craft_suite(stems) {
+        return None;
+    }
+    let kind = match platform.os {
+        Os::MacOs if app.mac_team.is_some() && crate::release::mac_receipt_repo(app.id) == Some(repo) => PackageKind::Dmg,
+        Os::Linux if crate::release::linux_receipt_repo(app.id) == Some(repo) => PackageKind::AppImage,
+        _ => return None,
+    };
+    if !kinds.contains(&kind) {
+        return None;
+    }
+    let version = stable(release)?;
+    // Historical releases retain their exact receipt requirements.
+    let mac = crate::mac_receipts::RECEIPTS.iter().filter(|row| row.repo == repo && kind == PackageKind::Dmg).map(|row| row.tag);
+    let linux = crate::linux_receipts::RECEIPTS.iter().filter(|row| row.repo == repo && kind == PackageKind::AppImage).map(|row| row.tag);
+    let newest_reviewed = mac.chain(linux).filter_map(|tag| crate::release::release_tag_version(repo, tag)).max_by(crate::version::compare)?;
+    if !release.version.as_ref().is_some_and(|candidate| crate::version::is_update(candidate, &newest_reviewed)) {
+        return None;
+    }
+    if crate::release::release_tag_version(repo, &release.tag).as_ref() != release.version.as_ref() {
+        return None;
+    }
+    let candidates: Vec<_> = release
+        .assets
+        .iter()
+        .filter(|asset| canonical_asset(repo, release, asset) && checksum(asset))
+        .filter_map(|asset| crate::platform::parse_asset_name(&asset.name, stems).map(|name| (asset, name)))
+        .filter(|(_, name)| name.kind == kind && name.version == version)
+        .collect();
+    crate::platform::first_compatible_asset(&candidates, platform, &[kind])
+}
+
+// A publisher-specific name can change its suffix while retaining the same product prefix.
+fn same_package_prefix(repo: &str, earlier: &Earlier, next: &str, version: &str) -> bool {
+    let Some(old) = crate::release::release_tag_version(repo, &earlier.tag) else { return false };
+    let prefix = |name: &str, version: &str| {
+        let before = name.split_once(version)?.0;
+        Some(before.trim_end_matches(['-', '_', '.', ' ']).to_ascii_lowercase())
+    };
+    prefix(&earlier.asset, &old.to_string()).zip(prefix(next, version)).is_some_and(|(previous, next)| !previous.is_empty() && previous == next)
+}
+
+fn same_archive_format(previous: &str, next: &str) -> bool {
+    let previous = previous.to_ascii_lowercase();
+    let next = next.to_ascii_lowercase();
+    let extensions: &[&[&str]] = &[&[".zip"], &[".tar.xz"], &[".tar.gz", ".tgz"]];
+    extensions.iter().all(|group| group.iter().any(|suffix| previous.ends_with(suffix)) == group.iter().any(|suffix| next.ends_with(suffix)))
+}
+
+/// Whether the recipe an install of `kind` needs is there.
 fn recipe_present(copy: &Copy<'_>, kind: PackageKind) -> bool {
     match kind {
         PackageKind::TarGzFolder => copy.stems.iter().any(|id| crate::archivi_linux::recipe_of(id, copy.repo).is_some()),
-        PackageKind::Deb => crate::linux_lot::recipe(copy.stems).is_some_and(|recipe| recipe.kind == PackageKind::Deb),
+        PackageKind::TarXz => copy.stems.iter().any(|id| crate::pending::archive_layout(id).is_some()),
         _ => true,
     }
 }
@@ -250,8 +379,14 @@ fn recipe_present(copy: &Copy<'_>, kind: PackageKind) -> bool {
 /// newest receipt of that recipe.
 pub fn package<'a>(auto: &AutoChecked, copy: Copy<'_>, release: &'a Release, kinds: &[PackageKind]) -> Option<Live<'a>> {
     let version = stable(release)?;
+    if crate::release::release_tag_version(copy.repo, &release.tag) != release.version {
+        return None;
+    }
     // Never an older release, nor the same one: only a version the installed copy can move up to.
     if !release.version.as_ref().zip(copy.installed).is_some_and(|(new, installed)| crate::version::is_update(new, installed)) {
+        return None;
+    }
+    if copy.platform.os == Os::MacOs && copy.stems.iter().any(|id| crate::mac_consent::recipe_of(id, copy.repo).is_some()) {
         return None;
     }
     let allowed: Vec<PackageKind> = kinds.iter().copied().filter(|kind| supported(copy.platform, *kind)).collect();
@@ -261,10 +396,26 @@ pub fn package<'a>(auto: &AutoChecked, copy: Copy<'_>, release: &'a Release, kin
     let live = match earlier(auto, &copy, release, &version, &allowed) {
         Some(earlier) => {
             let earlier = earlier.filter(|earlier| allowed.contains(&earlier.kind))?;
+            let eligible = |asset: &&Asset| {
+                let parsed = crate::platform::parse_asset_name(&asset.name, copy.stems);
+                official(copy.repo, release, asset)
+                    && package_format(&asset.name, copy.stems, copy.platform, parsed.as_ref()) == Some(earlier.kind)
+                    && (earlier.kind != PackageKind::TarGzFolder || same_archive_format(&earlier.asset, &asset.name))
+                    && parsed.is_none_or(|name| crate::version::parse(&name.version) == release.version)
+            };
             let asset = renamed(copy.repo, &earlier, &version)
                 .into_iter()
-                .find_map(|name| release.assets.iter().find(|asset| asset.name == name && official(copy.repo, release, asset)))?;
-            derived(release, asset, earlier.kind, earlier.mac, earlier.archive)
+                .find_map(|name| release.assets.iter().filter(eligible).find(|asset| asset.name == name))
+                .or_else(|| {
+                    let candidates = release.assets.iter().filter(eligible).filter(|asset| {
+                        crate::platform::parse_asset_name(&asset.name, copy.stems).is_some()
+                            || earlier.kind != PackageKind::LinuxExecutable && same_package_prefix(copy.repo, &earlier, &asset.name, &version)
+                    });
+                    preferred(candidates, copy.stems, copy.platform, &[earlier.kind]).map(|(asset, _)| asset)
+                })?;
+            let mut live = derived(release, asset, earlier.kind, earlier.mac, earlier.archive);
+            live.entry.scope = earlier.scope;
+            live
         }
         None => {
             // No earlier package: only what needs nothing pinned beyond the app's recipe, read from the platform's own name.
@@ -531,6 +682,44 @@ mod tests {
 
     fn new_release(tag: &str, names: &[&str]) -> Release {
         release(tag, names.iter().map(|name| asset(tag, name, Some(&"b".repeat(64)))).collect())
+    }
+
+    #[test]
+    fn a_verified_copy_follows_a_renamed_package_of_the_same_format() {
+        let auto = list(PackageKind::AppImage, "v1.0.0", "Alpha_1.0.0_amd64.AppImage");
+        let copy = at("", REPO, LINUX, &OLD);
+        let matching = "alpha-1.1.0-linux-x86_64.AppImage";
+        let other_arch = "alpha-1.1.0-linux-aarch64.AppImage";
+        let other_format = "alpha-1.1.0-linux-x86_64.deb";
+        let wrong_version = "alpha-1.0.0-linux-x86_64.AppImage";
+        let kinds = [PackageKind::AppImage, PackageKind::Deb];
+        let mut release = new_release("v1.1.0", &[other_arch, other_format, wrong_version, matching]);
+        assert_eq!(package(&auto, copy, &release, &kinds).map(|live| live.asset.name.as_str()), Some(matching));
+        release.assets.last_mut().unwrap().sha256 = None;
+        assert!(package(&auto, copy, &release, &kinds).is_none());
+    }
+
+    #[test]
+    fn a_verified_windows_msi_follows_the_publisher_after_one_update() {
+        let repo = "onionshare/onionshare";
+        let platform = Platform { os: Os::Windows, arch: Arch::X64 };
+        let installed = crate::version::parse("2.7.4").unwrap();
+        let copy = Copy { repo, stems: &["onionshare"], platform, installed: Some(&installed) };
+        let tag = "v3.0.0";
+        let files = ["onionshare-3.0.0-windows-arm64.msi", "onionshare-3.0.0-windows-x64.msi"];
+        let release = release(
+            tag,
+            files
+                .iter()
+                .map(|name| Asset {
+                    name: (*name).into(),
+                    url: format!("{}{tag}/{name}", download_prefix(repo)),
+                    size: 10,
+                    sha256: Some("a".repeat(64)),
+                })
+                .collect(),
+        );
+        assert_eq!(package(&AutoChecked::new(), copy, &release, &[PackageKind::Msi]).map(|live| live.asset.name.as_str()), Some(files[1]));
     }
 
     fn at(version: &str, repo: &'static str, platform: Platform, installed: &'static crate::version::Version) -> Copy<'static> {

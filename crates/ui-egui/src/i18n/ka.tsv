@@ -57,6 +57,7 @@
 	Open {installed} without updating. {latest} stays available.	{installed} ვერსიის გახსნა განახლების გარეშე. {latest} ვერსია ხელმისაწვდომი რჩება.
 	{latest} is out, but Sh*ftAnything can't install it over this copy.	{latest} უკვე გამოვიდა, მაგრამ Sh*ftAnything ვერ დააინსტალირებს მას ამ ასლის ნაცვლად.
 	{latest} has no package for this system yet.	{latest}-ს ამ სისტემისთვის პაკეტი ჯერ არ აქვს.
+	Update without a checksum: {latest} does not publish a SHA-256 for this package.	Update without a checksum: {latest} does not publish a SHA-256 for this package.
 	Sh*ftAnything can't install version {version} over this copy.	Sh*ftAnything ვერ დააინსტალირებს {version} ვერსიას ამ ასლის ნაცვლად.
 	Download for {os}	ჩამოტვირთვა {os}-ისთვის
 	Download	ჩამოტვირთვა

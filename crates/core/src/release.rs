@@ -38,6 +38,9 @@ pub struct Release {
     /// Set only by the launcher's check, never by a source.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub newer_without_package: Option<Box<str>>,
+    /// Version whose otherwise compatible package has no published SHA-256.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub update_without_checksum: Option<Box<str>>,
 }
 
 impl Release {
@@ -88,7 +91,8 @@ pub fn checksum_manifest_name(repo: &str) -> &'static str {
 
 const MAX_NOTES: usize = 64 * 1024;
 
-pub(crate) fn is_hex64(s: &str) -> bool {
+/// Whether `s` is a hexadecimal SHA-256 digest.
+pub fn is_hex64(s: &str) -> bool {
     s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit())
 }
 
@@ -772,7 +776,11 @@ pub fn stand_in_with_package(latest: &Release, releases: &[Release], prereleases
             (Some(candidate), Some(kept)) if version::is_newer(candidate, kept) => release,
             _ => best,
         })
-        .map(|release| Release { newer_without_package: Some(latest.version_label().into()), ..release.clone() })
+        .map(|release| Release {
+            newer_without_package: Some(latest.version_label().into()),
+            update_without_checksum: latest.update_without_checksum.clone(),
+            ..release.clone()
+        })
 }
 
 /// Ordinary source callers keep main's Nightly selection for apps without their own channel.
@@ -895,6 +903,7 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
         prerelease: v["prerelease"].as_bool().unwrap_or(false),
         assets,
         newer_without_package: None,
+        update_without_checksum: None,
     })
 }
 
@@ -4184,6 +4193,7 @@ pub fn release_from_sums(repo: &str, tag: &str, sums: &[(String, String)]) -> Re
         prerelease: false,
         assets,
         newer_without_package: None,
+        update_without_checksum: None,
     }
 }
 

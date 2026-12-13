@@ -9369,7 +9369,7 @@
         "source": "https://flathub.org/apps/org.gnome.Firmware",
         "download_size": 1501242,
         "download_size_source": "https://flathub.org/api/v2/summary/org.gnome.Firmware",
-        "download_size_checked": "2026-11-26"
+        "download_size_checked": "2026-12-13"
       }
     ],
     "review": {
@@ -29318,7 +29318,18 @@
           "size_max": 77225761
         }
       ]
-    }
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "flatpak",
+        "id": "com.github.ahrm.sioyek",
+        "source": "https://flathub.org/apps/com.github.ahrm.sioyek",
+        "download_size": 56005467,
+        "download_size_source": "https://flathub.org/api/v2/summary/com.github.ahrm.sioyek",
+        "download_size_checked": "2026-12-13"
+      }
+    ]
   },
   {
     "id": "gpt4all",
@@ -44394,6 +44405,15 @@
         "manager": "direct",
         "id": "signal-desktop-mac-universal-8.36.0.dmg",
         "source": "https://signal.org/download/macos/"
+      },
+      {
+        "platform": "linux",
+        "manager": "flatpak",
+        "id": "org.signal.Signal",
+        "source": "https://flathub.org/apps/org.signal.Signal",
+        "download_size": 157607288,
+        "download_size_source": "https://flathub.org/api/v2/summary/org.signal.Signal",
+        "download_size_checked": "2026-12-13"
       }
     ]
   },
@@ -45312,7 +45332,18 @@
       "macos": "https://tigervnc.org/#downloads",
       "linux": "https://tigervnc.org/#downloads",
       "windows": "https://tigervnc.org/#downloads"
-    }
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "flatpak",
+        "id": "org.tigervnc.vncviewer",
+        "source": "https://flathub.org/apps/org.tigervnc.vncviewer",
+        "download_size": 5313297,
+        "download_size_source": "https://flathub.org/api/v2/summary/org.tigervnc.vncviewer",
+        "download_size_checked": "2026-12-13"
+      }
+    ]
   },
   {
     "id": "vaultwarden",

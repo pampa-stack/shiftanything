@@ -113784,7 +113784,22 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/kageroumado/adrafinil/blob/v1.15.0/REFERENCE.md",
+        "verified_at": "2026-12-13"
+      },
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/kageroumado/adrafinil/blob/v1.15.0/REFERENCE.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -113844,7 +113859,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://help.drata.com/en/articles/4742932-how-does-the-drata-agent-work",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -113904,7 +113925,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/simonbengtsson/airdash/blob/v2.0.158/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -113964,7 +113991,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/moeru-ai/airi/blob/v0.16.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114024,7 +114057,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Azure/aks-desktop/blob/v0.11.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114084,7 +114123,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/amicalhq/amical/blob/v1.14.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114144,7 +114189,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/epilande/Annotate/blob/v1.9.0/README.md#url-scheme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114204,7 +114257,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/XueshiQiao/AnyDrag/blob/v26.12.131/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114264,7 +114323,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Acreom/app/blob/v1.20.4/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114324,7 +114389,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/luxury-yacht/app/blob/v2.14.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114384,7 +114455,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/vcamapp/app/blob/0.15.9/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114444,7 +114521,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://asciidocfx.com/#_features",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114504,7 +114587,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/Ebullioscopic/AtollRPC#usage",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114564,7 +114655,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/bsharper/atv-desktop-remote/blob/v2.2.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114624,7 +114721,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/actuallymentor/battery/blob/v1.4.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114684,7 +114789,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Deep-Symmetry/beat-link-trigger/blob/v8.0.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114744,7 +114855,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/rokartur/BetterCmdTab/blob/26.8/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114804,7 +114921,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/zacharee/Bifrost/blob/2.1.4/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114864,7 +114987,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/IntelliScape/caffeine/blob/1.1.4/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114924,7 +115053,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/RickWong/Captain/blob/v10.5.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -114984,7 +115119,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/cardisoft/cardinal/blob/v0.1.23/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115044,7 +115185,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/Chia-Network/chia-blockchain/blob/2.7.6/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115104,7 +115253,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/m1ckc3s/claude-status-bar/blob/v0.4.5/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115164,7 +115319,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/tddworks/ClaudeBar/blob/v0.5.38/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115224,7 +115385,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/cordwainersmith/Claudoscope/blob/v1.5.0/README.md#settings",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115284,7 +115453,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/prime-radiant-inc/clearance/blob/v1.3.5/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115344,7 +115519,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/clementine-player/Clementine/blob/1.4.9/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115404,7 +115585,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/getcmd-dev/cmd/blob/v0.2.3/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115464,7 +115651,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/robbietilton/Compositor/blob/v1.9.3/docs/mcp.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115524,7 +115719,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/indragiek/Context/blob/v1.0.10/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115584,7 +115785,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/storytold/craft-launcher/blob/v0.20.9/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115644,7 +115851,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/crest-browser/Crest/blob/v0.12.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115704,7 +115917,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/TuringSoftware/CrystalFetch/blob/v2.2.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115764,7 +115983,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/freedomofpress/dangerzone/blob/v0.11.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115824,7 +116049,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/fif7y/dimble/blob/v1.0.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115884,7 +116115,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/oNaiPs/dmenu-mac/blob/0.9.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -115944,7 +116183,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/tldev/dorso/blob/v1.17.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116004,7 +116249,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/DmytroVasin/DrawPen/blob/v0.0.65/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116064,7 +116315,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/notatestuser/ds4-control/blob/v1.9.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116124,7 +116381,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/TwilitRealm/dusklight/blob/v2.0.3/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116184,7 +116447,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/bitgapp/eqMac/blob/v1.9.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116244,7 +116515,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/rlxone/Equinox/blob/v7.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116304,7 +116581,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/balena-io/etcher/blob/v2.1.12/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116364,7 +116647,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/exelearning/exelearning/blob/v4.0.6/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116424,7 +116713,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lab421/forel/blob/v1.2.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116484,7 +116779,22 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "key",
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/tashfeenahmed/freellmapi/blob/v0.16.72/README.md",
+        "verified_at": "2026-12-13"
+      },
+      {
+        "auth": "key",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/tashfeenahmed/freellmapi/blob/v0.16.72/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116544,7 +116854,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/zstar1003/FreePDF/blob/v6.0.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116604,7 +116920,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/unobserved-io/Furtherance/blob/26.7.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116664,7 +116986,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/Auto-Explore/GitComet/blob/v0.3.6/README.md#cli-modes",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116724,7 +117054,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/khaphanspace/gonhanh.org/blob/v1.0.165/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116784,7 +117120,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/gopher64/gopher64/blob/v1.2.4/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116844,7 +117186,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/gyroflow/gyroflow/blob/v1.7.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116904,7 +117252,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Acerola-1/hagimi-monitor/blob/v1.8.5/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -116964,7 +117318,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/gglucass/headroom-desktop/blob/v0.9.71/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117024,7 +117384,22 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/anomalyco/hex/blob/v3.8.1/README.md",
+        "verified_at": "2026-12-13"
+      },
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/anomalyco/hex/blob/v3.8.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117084,7 +117459,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Wunderlandmedia/HotkeyClash/blob/v0.9.6/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117144,7 +117525,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/httptoolkit/httptoolkit-desktop/blob/v1.27.4/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117204,7 +117591,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/zacharytgray/HyprMac/blob/v0.30.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117264,7 +117657,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/antonreshetov/image-optimizer/blob/v2.1.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117324,7 +117725,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/nickustinov/itsypad-macos/blob/v1.20.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117384,7 +117791,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/nickustinov/itsytv-macos/blob/v1.11.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117444,7 +117859,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/JabRef/jabref/blob/v5.15/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117504,7 +117925,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/techinpark/Jandi/blob/v1.15/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117564,7 +117991,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/jasperapp/jasper/blob/v2.0.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117624,7 +118057,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/grafana/k6-studio/blob/v2.1.3/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117684,7 +118123,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/keytyapp/Keyty/blob/v1.9.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117744,7 +118189,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/nake13/khuaplayer/blob/v0.9.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117804,7 +118255,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/missuo/koe/blob/v1.0.33/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117864,7 +118323,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/runelite/launcher/blob/2.8.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117924,7 +118389,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Lightricks/LTX-Desktop/blob/v1.3.3/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -117984,7 +118455,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/LunarBar-app/LunarBar/blob/v1.10.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118044,7 +118521,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/aviwadhwa2003/LyricFever/blob/v3.3/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118104,7 +118587,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.maa.plus/zh-cn/manual/cli/",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118164,7 +118655,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/MACE-App/MACE/blob/v1.2.4/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118224,7 +118721,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/acidanthera/MaciASL/blob/1.6.5/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118284,7 +118787,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/quentinlesceller/macmediakeyforwarder/blob/v4.7.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118344,7 +118853,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/wakatime/macos-wakatime/blob/v5.28.5/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118404,7 +118919,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/iliyami/MacSai/blob/v1.33.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118464,7 +118985,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/cashcon57/mactoy/blob/v0.8.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118524,7 +119051,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/jasonlong/mater/blob/v3.0.3/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118584,7 +119117,22 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md#use-it-from-ai-agents-mcp",
+        "verified_at": "2026-12-13"
+      },
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118644,7 +119192,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/zoidsh/meru/blob/v3.65.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118704,7 +119258,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/mgba-emu/mgba/blob/0.10.5/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118764,7 +119326,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/homielab/mountmate/blob/v6.11/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118824,7 +119392,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/KirillOsenkov/MSBuildStructuredLog/blob/v2.3.269/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118884,7 +119458,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Toxblh/MTMR/blob/v0.29.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -118944,7 +119524,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/Muesli-HQ/muesli/blob/v0.8.7/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119004,7 +119592,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/hjuutilainen/munkiadmin/blob/v1.10.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119064,7 +119658,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/Neywa-Labs/nativ/blob/v1.0.2/README.md#use-nativ-as-a-local-api-server",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119124,7 +119726,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/CityOfZion/neon-wallet/blob/v2.25.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119184,7 +119792,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lutzroeder/netron/blob/v9.4.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119244,7 +119858,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/nodebox/nodebox/blob/v3.2.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119304,7 +119924,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/nook-browser/Nook/blob/v1.7.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119364,7 +119990,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/sk-ruban/notchi/blob/v1.3.3/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119424,7 +120056,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Zagrios/Obelisk/blob/v0.6.5/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119484,7 +120122,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Octane0411/open-vibe-island/blob/v1.4.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119544,7 +120188,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/openaudible/openaudible/blob/v5.4/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119604,7 +120254,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/peetzweg/opendisplay/blob/v1.33.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119664,7 +120320,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/robinebers/openusage/blob/v0.8.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119724,7 +120388,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/andrew-waters/orchard/blob/v2.7.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119784,7 +120454,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/ParetoSecurity/pareto-mac/blob/1.52.0/README.md#helper-commands-120",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119844,7 +120522,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/partout-io/passepartout/blob/v3.12.10/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119904,7 +120588,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/kageroumado/phosphene/blob/v1.12.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -119964,7 +120654,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/PhamHungTien/PHTV/blob/v3.7.11/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120024,7 +120720,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/erha19/ping-island/blob/v0.33.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120084,7 +120786,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/tanin47/programmable-tooltip/blob/v5.1.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120144,7 +120852,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ealeksandrov/ProvisionQL/blob/2.0.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120204,7 +120918,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/quicksilver/Quicksilver/blob/v2.6.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120264,7 +120984,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/flawiddsouza/Restfox/blob/v0.42.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120324,7 +121050,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "api",
+        "official": true,
+        "source": "https://rotki.readthedocs.io/en/latest/api.html",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120384,7 +121118,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/rsyncOSX/RsyncUI/blob/v3.6.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120444,7 +121184,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/rashn/RuSwitcher/blob/v3.5.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120504,7 +121250,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/thealpa/SaneSideButtons/blob/1.4.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120564,7 +121316,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/SatDump/SatDump/blob/1.2.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120624,7 +121384,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/boberito/sc_menu/blob/2.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120684,7 +121450,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/fayazara/Screendrop/blob/v0.44.0/README.md#ai-agents-mcp",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120744,7 +121518,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/driceroland/Search/blob/v1.0.28/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120804,7 +121584,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/archagon/sensible-side-buttons/blob/1.0.7/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120864,7 +121650,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/pqrs-org/ShowyEdge/blob/v6.4.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120924,7 +121716,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ivg-design/SidebarFavorites/blob/v1.3.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -120984,7 +121782,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/SideQuestVR/SideQuest/blob/v1.4.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121044,7 +121848,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Automattic/simplenote-electron/blob/v2.27.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121104,7 +121914,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/solidtime-io/solidtime-desktop/blob/v0.3.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121164,7 +121980,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Tahul/space-rabbit/blob/v2.7.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121224,7 +122046,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/spacedriveapp/spacedrive/blob/0.4.3/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121284,7 +122112,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/sparrowwallet/sparrow/blob/2.5.7/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121344,7 +122178,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/heldercorreia/speedcrunch/blob/v1.2.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121404,7 +122244,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/stablebox/StableBar/blob/v0.22.0/docs/command-line.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121464,7 +122312,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lingyired/status-trio/blob/v1.12.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121524,7 +122378,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/eez-open/studio/blob/v0.29.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121584,7 +122444,22 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/Trans-N-ai/swama/blob/v2.5.1/README.md",
+        "verified_at": "2026-12-13"
+      },
+      {
+        "auth": "none",
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/Trans-N-ai/swama/blob/v2.5.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121644,7 +122519,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Darkatse/TauriTavern/blob/v2.5.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121704,7 +122585,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/Tom94/tev/blob/v2.14.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121764,7 +122653,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/TextGrabber2-app/TextGrabber2/blob/v1.12.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121824,7 +122719,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/cutls/thedesk-next/blob/v25.6.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121884,7 +122785,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/nilbuild/tinyhand/blob/v1.1.0/README.md#automation",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -121944,7 +122853,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/stacklok/toolhive-studio/blob/v0.44.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122004,7 +122919,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/tutti-os/tutti/blob/v0.2.33/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122064,7 +122985,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/klembot/twinejs/blob/2.12.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122124,7 +123051,22 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "key",
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/TypeWhisper/typewhisper-mac/blob/v1.8.3/README.md",
+        "verified_at": "2026-12-13"
+      },
+      {
+        "auth": "key",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/TypeWhisper/typewhisper-mac/blob/v1.8.3/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122184,7 +123126,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ther0n/UnnaturalScrollWheels/blob/1.4.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122244,7 +123192,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/trymirai/uzu/blob/0.7.14/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122304,7 +123260,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://forum.vcmi.eu/t/vcmi-0-97-released/895",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122364,7 +123328,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/farouqaldori/vibe-notch/blob/v1.3.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122424,7 +123394,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/automazeio/vibeproxy/blob/v1.8.358/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122484,7 +123460,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/dannystewart/volumeHUD/blob/v4.0.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122544,7 +123526,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/vv-vim/vv/blob/v2.6.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122604,7 +123592,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/MMFoundation/WallpaperMachine/blob/v1.20.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122664,7 +123658,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/0xCUB3/wBlock/blob/4.0.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122724,7 +123724,22 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/clidey/whodb/blob/0.142.0/README.md#cli-and-mcp-server",
+        "verified_at": "2026-12-13"
+      },
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/clidey/whodb/blob/0.142.0/README.md#cli-and-mcp-server",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122784,7 +123799,22 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/Kochava-Studios/witsy/blob/v3.5.2/README.md",
+        "verified_at": "2026-12-13"
+      },
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/Kochava-Studios/witsy/blob/v3.5.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122844,7 +123874,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/WowUp/WowUp/blob/v2.26.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122904,7 +123940,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/joelbqz/writer-computer/blob/v0.8.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -122964,7 +124006,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/FrigadeHQ/yap/blob/v0.1.17/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -123024,7 +124072,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/yattee/yattee/blob/v1.5.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -123084,7 +124138,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/FuzzyIdeas/YellowDot/blob/v2.6/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -123144,7 +124204,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/vicanso/zedis/blob/v0.19.0/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -123204,7 +124270,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/dedene/zentty/blob/v0.6.2/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],

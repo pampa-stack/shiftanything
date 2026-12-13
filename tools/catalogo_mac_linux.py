@@ -9,7 +9,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 import controllo_automatico as auto
 import standard_installabile as standard
-from agente_schema import write_atomic
+from agente_schema import validate_agent, write_atomic
 from canali_terzi import clean_sha, homebrew_files, matches_release_version
 from schede_importate import CATEGORY_GROUP, REPO, clean_text, https, normalized, prevent_copy, rules, source_copy
 from schede_installabili import DEFERRED_IDS, read_tagged_license, release_license
@@ -73,7 +73,7 @@ def editorial_copy():
     return editorial
 
 
-def candidate_card(cask, app_id, repo, item, tag, release, today, taxonomy, editorial, tagged_license):
+def candidate_card(cask, app_id, repo, item, tag, release, today, taxonomy, editorial, tagged_license, agent):
     source_id = cask["token"]
     summary = cask.get("desc") or ""
     digest = hashlib.sha256(summary.encode()).hexdigest()
@@ -89,6 +89,10 @@ def candidate_card(cask, app_id, repo, item, tag, release, today, taxonomy, edit
     license_evidence = release_license(repo, tag, spdx, tagged_license(repo, tag, spdx), [])
     if not license_evidence:
         raise ValueError("licenza libera della release senza fonte")
+    if not agent:
+        raise ValueError("controllo agente senza evidenza")
+    if problems := validate_agent(agent, today=today):
+        raise ValueError(f"controllo agente non valido ({', '.join(problems)})")
     source = f"https://formulae.brew.sh/cask/{quote(source_id, safe='')}"
     return {
         "id": app_id, "name": name, "repo": repo, "author": repo.split("/")[-2],
@@ -96,7 +100,7 @@ def candidate_card(cask, app_id, repo, item, tag, release, today, taxonomy, edit
         "category": copy["category"], "description": description, "alternatives": [],
         "license": license_evidence["license"], "license_url": license_evidence["source"], "website": https(cask.get("homepage")) or repo,
         "releases": f"{repo}/releases", "delivery": "desktop", "logo": "", "screenshots": [],
-        "media_source": None, "agent": [], "functions": {"compare": [], "kit": [], "find": []},
+        "media_source": None, "agent": agent, "functions": {"compare": [], "kit": [], "find": []},
         "review": {"method": "fonti_ufficiali", "date": today.isoformat(), "source": source},
         "release": {
             "version": tag.removeprefix("v"), "date": release["published_at"][:10],
@@ -113,7 +117,7 @@ def candidate_card(cask, app_id, repo, item, tag, release, today, taxonomy, edit
     }
 
 
-def regenerate(measured, receipts, casks, releases, cards, entries, verified, bundles, ai, today, tagged_license):
+def regenerate(measured, receipts, casks, releases, cards, entries, verified, bundles, ai, today, tagged_license, controls):
     mac = entries.setdefault("macos", {}).setdefault("arm64", {})
     by_repo = {repo.casefold(): row for row in cards if (repo := auto.repository(row))}
     ids = {card["id"] for card in cards}
@@ -179,7 +183,8 @@ def regenerate(measured, receipts, casks, releases, cards, entries, verified, bu
                 age = standard.age_days(release, today)
                 if age is None or not 0 <= age <= standard.RELEASE_MAX_DAYS:
                     raise ValueError("release fuori dalla finestra del catalogo")
-                candidate = candidate_card(matched, app_id, repo, item, tag, release, today, taxonomy, editorial, tagged_license)
+                candidate = candidate_card(matched, app_id, repo, item, tag, release, today, taxonomy, editorial, tagged_license,
+                                           controls.get(app_id))
                 site = candidate["website"].casefold().rstrip("/")
                 if site in sites or normalized(candidate["name"]) in catalog_names:
                     raise ValueError("nome o sito già attribuiti a un'altra scheda")
@@ -212,6 +217,7 @@ def main():
     parser.add_argument("--licenses", type=Path, required=True, help="cache dei file di licenza ai tag")
     parser.add_argument("--bundles", type=Path, required=True)
     parser.add_argument("--baseline", type=Path, default=auto.ROOT, help="checkout con il dato prima della promozione")
+    parser.add_argument("--controls", type=Path, default=auto.ROOT / "docs/verification/lettura-mac-linux/controlli-agente.json")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     measured = auto.read_json(args.measured)
@@ -236,7 +242,7 @@ def main():
         return (auto.read_json(path)["release"] or {}) if path.is_file() else {}
 
     report = regenerate(measured["packages"], auto.read_json(args.receipts), casks, release, cards, entries, verified,
-                        auto.read_json(args.bundles), ai, today, tagged_license)
+                        auto.read_json(args.bundles), ai, today, tagged_license, auto.read_json(args.controls))
     missing = sum("hash_verified" not in row for row in report)
     if missing:
         parser.error(f"coda incompleta: mancano {missing} referti CMS")

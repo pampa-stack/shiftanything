@@ -43,10 +43,13 @@ python3 tools/catalogo_mac_linux.py \
   --measured "$CODA_581_CONFORME" --receipts "$ESITI_LINUX" \
   --casks "$DATI_583/homebrew-raw.json" --release-snapshot "$DATI_583/final-cache" \
   --bundles "$BUNDLE_COMPILATI" --licenses target/lettura-mac-linux/licenze.json \
+  --controls docs/verification/lettura-mac-linux/controlli-agente.json \
   --baseline "$BASE_CATALOGO" --out target/lettura-mac-linux/generato
 ```
 
 `CODA_581_CONFORME` contiene la data della misura e le righe della coda #581 con struttura conforme e provenienza `schede` o `candidati`. `BUNDLE_COMPILATI` è il risultato di `cargo run -p artcraft-launcher-core --example auto_check -- bundles` sulla base del catalogo. Il generatore riusa la misura #581 e i metadati #583, abbina la lettura a URL, nome, digest e lunghezza e controlla i conflitti di identità. Per le nuove schede verifica la licenza al tag e sceglie le descrizioni bilingui dalla tassonomia #579 o dalla [redazione per questo lotto](../../../tools/catalogo_mac_linux.tsv), legata al digest del sommario Homebrew. I sommari hanno [attribuzione BSD-2-Clause](../schede-da-script-579/LICENSE.homebrew-cask). Scrive i due dati incorporati e un referto con l'esito di ciascun asset.
+
+Ogni nuova scheda richiede almeno una voce valida nel [registro dei controlli agente](controlli-agente.json), con fonte e data secondo lo [schema del catalogo](../../agent-control/README.md). La voce `none` registra che la fonte consultata non documenta un'API, una CLI o un server MCP per l'app.
 
 ## Esito indicato dalla catena Apple
 

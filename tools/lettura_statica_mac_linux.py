@@ -137,12 +137,20 @@ def archs(executable):
     return details.split() if not code else ["script"]
 
 
+def plist_string(info, key):
+    value = info.get(key)
+    return value if isinstance(value, str) else None
+
+
 def bundle_reading(bundle):
     info_path = bundle / "Contents/Info.plist"
     if info_path.resolve().is_relative_to(bundle.resolve()) and info_path.is_file():
         if info_path.stat().st_size > MAX_PLIST:
             return {"error": "Info.plist illeggibile"}
     reading = read_bundle_metadata(bundle, archs)
+    for key in ("bundle_id", "version", "minimum_macos"):
+        if key in reading:
+            reading[key] = plist_string(reading, key)
     if "error" not in reading:
         reading.update(signature=None, team=None)
     return reading
@@ -208,7 +216,7 @@ def read_archive(package, folder, found, checks):
         if "error" not in reading:
             info = load_plist(info_path.read_bytes())
             details = {"bundle": str(bundle.relative_to(root)), "archs": " ".join(reading["archs"])}
-            details["identity"] = {key: info.get(key) for key in (
+            details["identity"] = {key: plist_string(info, key) for key in (
                 "CFBundleIdentifier", "CFBundleShortVersionString", "CFBundleVersion", "CFBundleExecutable")}
             details["privileged_helper"] = bool(info.get("SMPrivilegedExecutables"))
             checks.setdefault("bundle_checks", []).append(details)

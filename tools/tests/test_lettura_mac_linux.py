@@ -45,6 +45,21 @@ class Reading(unittest.TestCase):
                 linux.classify({**found, **extra}, checks)
                 self.assertNotIn("scope", checks)
 
+    def test_metadata_with_non_string_identity_cannot_break_the_receipt(self):
+        bundle = self.root / "Own.app"
+        executable = bundle / "Contents/MacOS/Own"
+        executable.parent.mkdir(parents=True)
+        executable.touch()
+        (bundle / "Contents/Info.plist").write_bytes(plistlib.dumps({
+            "CFBundleExecutable": "Own",
+            "CFBundleIdentifier": b"not a bundle identifier",
+        }))
+        with patch.object(linux, "archs", return_value=["arm64"]):
+            reading = linux.bundle_reading(bundle)
+        self.assertIsNone(reading["bundle_id"])
+        self.assertEqual(["arm64"], reading["archs"])
+
+
     def test_unverified_bytes_never_reach_the_archive_reader(self):
         item = {"id": "own", "url": "https://own.invalid/a.zip", "asset": "a.zip", "bytes": 200, "sha256": "a" * 64}
         with patch.object(linux, "download", return_value=False), patch.object(linux, "read_archive") as read:

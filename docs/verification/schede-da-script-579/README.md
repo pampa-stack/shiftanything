@@ -35,15 +35,20 @@ Il comando usa solo la libreria standard e lavora offline. Le opzioni `--esiti`,
 
 ## Primo lotto Linux e Windows
 
-`linux-windows.json` raccoglie la preselezione di AX42 e le evidenze del 13 dicembre 2026. Per ripetere la generazione, passa a `--baseline` un checkout del commit `e1af0b95` (il merge con main prima del lotto).
+`linux-windows.json` raccoglie la preselezione di AX42 e le evidenze del 13 dicembre 2026. Per ripetere la generazione, passa a `--baseline` un checkout di main precedente al lotto (per questa prova, `c8013e8e`). Servono Python e `jsonschema`, già usato dalla verifica dei controlli agente.
 
 ```sh
 python3 tools/schede_installabili.py \
   docs/verification/schede-da-script-579/linux-windows.json \
+  --controls docs/verification/schede-da-script-579/controlli-agente-linux-windows.json \
   --baseline /percorso/al/checkout-di-base --out /tmp/shift585-rigenerato
 ```
 
 Il comando scrive le due liste del launcher e `evidence.json` con licenza, fonte, formato, hash, conteggi e campione. Il referto a monte `final-warm.json` ha SHA-256 `f7c564180a617f6faec10466e09aea35a1eb43d132ce76c12845f2dd05dcb5c8`. Ogni testo deriva da una frase originale della tassonomia, scelta tramite il sommario Homebrew Cask. Il riepilogo delle fonti è nel rapporto.
+
+Il generatore legge dalla stessa base anche `crates/core/ai.json`. Scarta i repository già presenti nella sezione AI senza distinzione di maiuscole, riserva gli ID della sezione e verifica il tetto prima della promozione. CC Switch rimane nella sezione AI. AIRI rimane tra le app differite.
+
+`controlli-agente-linux-windows.json` associa le identità dell'importatore alle fonti dei controlli agente del 13 dicembre. Le voci indicano gli accessi documentati oppure `none` quando la consultazione delle fonti riportate non ha individuato API, CLI o MCP per pilotare l'app. Il giro parte dai README ufficiali e approfondisce i riferimenti tecnici individuati. Le schede con un accesso o un metodo di autenticazione ancora da accertare restano nel file dei candidati. Il generatore convalida i controlli con lo schema del catalogo prima di aggiungere una scheda e il suo esito d'installazione.
 
 La licenza GitHub viene riscontrata nel file di licenza al tag. AppStream vale quando indica lo stesso progetto, la stessa release ufficiale e una licenza libera compatibile. Le release sono pubbliche e gli URL sono stati verificati senza account. La gratuità si riferisce al download dell'edizione indicata. I servizi facoltativi possono prevedere costi.
 

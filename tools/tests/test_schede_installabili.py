@@ -5,7 +5,8 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from schede_installabili import package_entry, read_tagged_license, release_license
+from ai_catalogo import TETTO
+from schede_installabili import package_entry, promote, read_tagged_license, release_license
 
 REPO = "https://github.com/example/app"
 TAG = "v1.0"
@@ -13,6 +14,19 @@ RELEASE = f"{REPO}/releases/tag/{TAG}"
 
 
 class SchedeInstallabili(unittest.TestCase):
+    def test_un_repo_ai_non_si_promuove_anche_con_maiuscole_diverse(self):
+        ai = {"entries": [{"id": "ai-example--app", "repo": REPO + "/"}]}
+        catalog, auto = [], {}
+        row = {"identity": "cask:app", "repo": "https://github.com/Example/APP.git", "website": ""}
+        result = promote([row], catalog, auto, {}, ai, {}, date.today())
+        self.assertIn("repository già nel catalogo AI", result["refused"])
+        self.assertEqual((catalog, auto), ([], {}))
+
+    def test_un_catalogo_ai_oltre_il_tetto_blocca_la_generazione(self):
+        ai = {"entries": [{}] * (TETTO + 1)}
+        with self.assertRaisesRegex(ValueError, "oltre il tetto"):
+            promote([], [], {}, {}, ai, {}, date.today())
+
     def test_il_file_licenza_si_legge_al_tag(self):
         def read(url):
             self.assertIn(f"/{TAG}/", url)

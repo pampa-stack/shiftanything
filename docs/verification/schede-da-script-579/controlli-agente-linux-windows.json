@@ -1,0 +1,1610 @@
+{
+  "homebrew:86box": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://86box.readthedocs.io/en/latest/settings/ports.html",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:agent-orchestrator": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://docs.orchestrator.inc/agent-setup",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:agentkube": [
+    {
+      "kind": "none",
+      "source": "https://github.com/agentkube/agentkube#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:agentsview": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://agentsview.io/docs/mcp/",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:altersend": [
+    {
+      "kind": "none",
+      "source": "https://github.com/denislupookov/altersend#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:amethyst-nostr": [
+    {
+      "auth": "key",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/vitorpamplona/amethyst/blob/HEAD/cli/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:amiberry": [
+    {
+      "kind": "none",
+      "source": "https://github.com/BlitterStudio/amiberry#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:anarlog": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://docs.anarlog.so/agents/mcp",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:anchor-wallet": [
+    {
+      "kind": "none",
+      "source": "https://github.com/greymass/anchor#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:appium-inspector": [
+    {
+      "kind": "none",
+      "source": "https://github.com/appium/appium-inspector#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:archivewebpage": [
+    {
+      "kind": "none",
+      "source": "https://github.com/webrecorder/archiveweb.page#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:ardia": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://ardia.dev/cli/",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:artisan": [
+    {
+      "kind": "none",
+      "source": "https://github.com/artisan-roaster-scope/artisan#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:astro-editor": [
+    {
+      "kind": "none",
+      "source": "https://github.com/dannysmith/astro-editor#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:asyar": [
+    {
+      "auth": "none",
+      "kind": "api",
+      "official": true,
+      "source": "https://asyar.org/docs/reference/sdk/shell-service",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:athas": [
+    {
+      "kind": "none",
+      "source": "https://github.com/athasdev/athas#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:auto-claude": [
+    {
+      "kind": "none",
+      "source": "https://github.com/AndyMik90/Aperant#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:auto-subs": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/tmoroney/auto-subs#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:avogadro": [
+    {
+      "kind": "none",
+      "source": "https://github.com/OpenChemistry/avogadrolibs#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:aya": [
+    {
+      "kind": "none",
+      "source": "https://github.com/liriliri/aya#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:bazecor": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Dygmalab/Bazecor#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:bb": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/get-bb/bb#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:beaver-notes": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Beaver-Notes/Beaver-Notes#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:blink1control": [
+    {
+      "auth": "none",
+      "kind": "api",
+      "official": true,
+      "source": "https://github.com/todbot/Blink1Control2#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:blockstream": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Blockstream/green_qt#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:breaktimer": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/tom-james-watson/breaktimer-app#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:brewtarget": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Brewtarget/brewtarget#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:buzz": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/chidiwilliams/buzz#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:cables": [
+    {
+      "kind": "none",
+      "source": "https://github.com/cables-gl/cables_electron#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:cate": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/0-AI-UG/cate#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:chapar": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/chapar-rest/chapar#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:chatty": [
+    {
+      "kind": "none",
+      "source": "https://github.com/chatty/chatty#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:cherry-studio": [
+    {
+      "kind": "none",
+      "source": "https://github.com/CherryHQ/cherry-studio#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:chiri": [
+    {
+      "kind": "none",
+      "source": "https://github.com/chiriapp/chiri#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:clash-mi": [
+    {
+      "kind": "none",
+      "source": "https://github.com/KaringX/clashmi#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:claude-devtools": [
+    {
+      "kind": "none",
+      "source": "https://github.com/matt1398/claude-devtools#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:clawd-on-desk": [
+    {
+      "kind": "none",
+      "source": "https://github.com/rullerzhou-afk/clawd-on-desk#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:cloudroom": [
+    {
+      "auth": "key",
+      "kind": "api",
+      "official": true,
+      "source": "https://github.com/davidondrej/cloudroom/blob/HEAD/core/docs/api.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:cmtrace-open": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/adamgell/cmtraceopen#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:cncjs": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/cncjs/cncjs#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:codeburn-app": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/getagentseal/codeburn#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:codexmonitor": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/Dimillian/CodexMonitor#headless-daemon-management-no-desktop-ui",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:colamd": [
+    {
+      "kind": "none",
+      "source": "https://github.com/marswaveai/ColaMD#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:colour-contrast-analyser": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ThePacielloGroup/CCAe#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:craft-agents": [
+    {
+      "kind": "none",
+      "source": "https://github.com/craft-ai-agents/craft-agents-oss#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:creality-print": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/CrealityOfficial/CrealityPrint#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:crosspaste": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/CrossPaste/crosspaste-desktop#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:deadbolt": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/alichtman/deadbolt#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:dexed": [
+    {
+      "kind": "none",
+      "source": "https://github.com/asb2m10/dexed#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:diri": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://diri.sh/docs/mcp/",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:distroav": [
+    {
+      "kind": "none",
+      "source": "https://github.com/DistroAV/DistroAV#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:eigent": [
+    {
+      "kind": "none",
+      "source": "https://github.com/eigent-ai/eigent#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:elasticvue": [
+    {
+      "kind": "none",
+      "source": "https://github.com/cars10/elasticvue#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:electorrent": [
+    {
+      "kind": "none",
+      "source": "https://github.com/tympanix/Electorrent#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:electrum-grs": [
+    {
+      "kind": "none",
+      "source": "https://github.com/groestlcoin/electrum-grs#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:elephicon": [
+    {
+      "kind": "none",
+      "source": "https://github.com/sprout2000/elephicon#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:equibop": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/Equicord/Equibop#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:esphome-device-builder": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/esphome/esphome-desktop#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:ethui": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ethui/ethui#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:extraterm": [
+    {
+      "kind": "none",
+      "source": "https://github.com/sedwards2009/extraterm#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:feather": [
+    {
+      "kind": "none",
+      "source": "https://github.com/feather-wallet/feather#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:fedistar": [
+    {
+      "kind": "none",
+      "source": "https://github.com/h3poteto/fedistar#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:feedflow": [
+    {
+      "kind": "none",
+      "source": "https://github.com/prof18/feed-flow#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:fishing-funds": [
+    {
+      "kind": "none",
+      "source": "https://github.com/1zilc/fishing-funds#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:flacon": [
+    {
+      "kind": "none",
+      "source": "https://github.com/flacon/flacon#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:flow5": [
+    {
+      "kind": "none",
+      "source": "https://github.com/techwinder/flow5#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:flycast": [
+    {
+      "kind": "none",
+      "source": "https://github.com/flyinghead/flycast#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:flying-carpet": [
+    {
+      "kind": "none",
+      "source": "https://github.com/spieglt/FlyingCarpet#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:frappe-books": [
+    {
+      "kind": "none",
+      "source": "https://github.com/frappe/books#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:freelens": [
+    {
+      "kind": "none",
+      "source": "https://github.com/freelensapp/freelens#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:freeshow": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ChurchApps/FreeShow#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:freetex": [
+    {
+      "kind": "none",
+      "source": "https://github.com/zstar1003/FreeTex#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:fs-uae-emulator": [
+    {
+      "kind": "none",
+      "source": "https://github.com/FrodeSolheim/fs-uae#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:gama-jdk": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/gama-platform/gama/wiki/RunningHeadless",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:gb-studio": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/chrismaltby/gb-studio#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:gcs": [
+    {
+      "kind": "none",
+      "source": "https://github.com/richardwilkes/gcs#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:gearboy": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/drhelius/Gearboy#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:gearsystem": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/drhelius/Gearsystem#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:genoffice": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/genspark-ai/genoffice#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:geoda": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/GeoDaCenter/geoda#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:gephi": [
+    {
+      "kind": "none",
+      "source": "https://github.com/gephi/gephi#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:gg": [
+    {
+      "kind": "none",
+      "source": "https://github.com/gulbanana/gg#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:ghostex": [
+    {
+      "kind": "none",
+      "source": "https://github.com/maddada/Ghostex#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:gisto": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Gisto/Gisto#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:gitify": [
+    {
+      "kind": "none",
+      "source": "https://github.com/gitify-app/gitify#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:gittyup": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Murmele/Gittyup#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:gloom": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/gloom-sh/gloomberb#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:go2tv": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/alexballas/go2tv#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:goneovim": [
+    {
+      "kind": "none",
+      "source": "https://github.com/akiyosi/goneovim#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:gpgfrontend": [
+    {
+      "kind": "none",
+      "source": "https://github.com/saturneric/GpgFrontend#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:greycard": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/jessolmstead/greycard#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:groestlcoin-core": [
+    {
+      "kind": "none",
+      "source": "https://github.com/groestlcoin/groestlcoin#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:halloy": [
+    {
+      "kind": "none",
+      "source": "https://github.com/squidowl/halloy#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:hive-app": [
+    {
+      "kind": "none",
+      "source": "https://github.com/morapelker/hive#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:hop": [
+    {
+      "kind": "none",
+      "source": "https://github.com/golbin/hop#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:iloader": [
+    {
+      "kind": "none",
+      "source": "https://github.com/nab138/iloader#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:ipfs-desktop": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://docs.ipfs.tech/install/ipfs-desktop/",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:jbrowse": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://jbrowse.org/jb2/docs/jbrowse-img/",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:jellybox": [
+    {
+      "kind": "none",
+      "source": "https://github.com/avdept/JellyBoxPlayer#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:jet-pilot": [
+    {
+      "kind": "none",
+      "source": "https://github.com/unxsist/jet-pilot#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:jubler": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/teras/Jubler#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:kero": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/egoist/kero#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:keyecho": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ZacharyL2/KeyEcho#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:koreader": [
+    {
+      "kind": "none",
+      "source": "https://github.com/koreader/koreader#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:lattice": [
+    {
+      "kind": "none",
+      "source": "https://github.com/lattice-writer/lattice#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:listen1": [
+    {
+      "kind": "none",
+      "source": "https://github.com/listen1/listen1_desktop#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:little-navmap": [
+    {
+      "kind": "none",
+      "source": "https://github.com/albar965/littlenavmap#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:livebook": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/livebook-dev/livebook#escript",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:local-studio": [
+    {
+      "kind": "none",
+      "source": "https://github.com/sybil-solutions/local-studio#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:logseq-og": [
+    {
+      "kind": "none",
+      "source": "https://github.com/logseq/og#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:look": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/kunkka19xx/look#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:lx-music": [
+    {
+      "kind": "none",
+      "source": "https://github.com/lyswhut/lx-music-desktop#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:mailx": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/GuqierMcl/MailX/blob/HEAD/docs/guides/README.md#connecting-external-ai-clients-mcp",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:mangodisk": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/harry0703/MangoDisk#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:manuskript": [
+    {
+      "kind": "none",
+      "source": "https://github.com/olivierkes/manuskript#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:markpad": [
+    {
+      "kind": "none",
+      "source": "https://github.com/sftwrdotdev/Markpad#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:markright": [
+    {
+      "kind": "none",
+      "source": "https://github.com/dvcrn/markright#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:mdhero": [
+    {
+      "kind": "none",
+      "source": "https://github.com/vaibhav-kakde-in/mdhero#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:mechvibes": [
+    {
+      "kind": "none",
+      "source": "https://github.com/hainguyents13/mechvibes#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:melonds": [
+    {
+      "kind": "none",
+      "source": "https://github.com/melonDS-emu/melonDS#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:mindforger": [
+    {
+      "kind": "none",
+      "source": "https://github.com/dvorka/mindforger#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:mindwtr": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/dongdongbh/Mindwtr#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:minizincide": [
+    {
+      "kind": "none",
+      "source": "https://github.com/MiniZinc/MiniZincIDE#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:mixin": [
+    {
+      "kind": "none",
+      "source": "https://github.com/MixinNetwork/flutter-app#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:monet": [
+    {
+      "kind": "none",
+      "source": "https://github.com/zenolab124/monet#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:moonfin": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Moonfin-Client/Moonfin-Core#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:motty": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/t8y2/motty#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:mozregression-gui": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mozilla/mozregression#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:mqttx": [
+    {
+      "kind": "none",
+      "source": "https://github.com/emqx/MQTTX#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:napari": [
+    {
+      "kind": "none",
+      "source": "https://github.com/napari/napari#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:neodisk": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/tkslucas/Neodisk#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:neohtop": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Abdenasser/neohtop#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:nod": [
+    {
+      "kind": "none",
+      "source": "https://github.com/n8n-io/nod#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:numara": [
+    {
+      "kind": "none",
+      "source": "https://github.com/bornova/numara-calculator#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:october": [
+    {
+      "kind": "none",
+      "source": "https://github.com/marcus-crane/october#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:oleafly": [
+    {
+      "auth": "key",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://oleafly.com/docs/mcp/",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:onexrayse": [
+    {
+      "kind": "none",
+      "source": "https://github.com/YuanDevTeam/OneXray#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:open-video-downloader": [
+    {
+      "kind": "none",
+      "source": "https://github.com/jely2002/youtube-dl-gui#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:open-webui": [
+    {
+      "kind": "none",
+      "source": "https://github.com/open-webui/desktop#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:opencomic": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ollm/OpenComic#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:openlist-app": [
+    {
+      "kind": "none",
+      "source": "https://github.com/OpenListTeam/OpenList-Desktop#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:openplc-editor": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Autonomy-Logic/openplc-editor#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:opensoundmeter": [
+    {
+      "kind": "none",
+      "source": "https://github.com/psmokotnin/osm#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:p2p-kiwi": [
+    {
+      "kind": "none",
+      "source": "https://github.com/dont-be-evil-company/p2p.kiwi#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:packetsender": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/dannagle/PacketSender#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:panwriter": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mb21/panwriter#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:paperback": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/trypsynth/paperback#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:phoenix-code": [
+    {
+      "kind": "none",
+      "source": "https://github.com/phcode-dev/phoenix-desktop#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:pia": [
+    {
+      "kind": "none",
+      "source": "https://github.com/LINCnil/pia#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:piclist": [
+    {
+      "auth": "key",
+      "kind": "api",
+      "official": true,
+      "source": "https://www.piclist.cn/en/api",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:pixieditor": [
+    {
+      "kind": "none",
+      "source": "https://github.com/PixiEditor/PixiEditor#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:plezy": [
+    {
+      "kind": "none",
+      "source": "https://github.com/edde746/plezy#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:postbird": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Paxa/postbird#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:protege": [
+    {
+      "kind": "none",
+      "source": "https://github.com/protegeproject/protege-distribution#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:qidistudio": [
+    {
+      "kind": "none",
+      "source": "https://github.com/QIDITECH/QIDIStudio#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:quiet-md": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/s1dashu/quiet-md#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:rclone-ui": [
+    {
+      "kind": "none",
+      "source": "https://github.com/rclone/rclone-ui#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:remanager": [
+    {
+      "kind": "none",
+      "source": "https://github.com/rmitchellscott/reManager#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:rencal": [
+    {
+      "kind": "none",
+      "source": "https://github.com/t4t5/rencal#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:replaywebpage": [
+    {
+      "kind": "none",
+      "source": "https://github.com/webrecorder/replayweb.page#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:rivet": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Ironclad/rivet#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:roslynpad": [
+    {
+      "kind": "none",
+      "source": "https://github.com/roslynpad/roslynpad#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:rustgis": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/opengeos/RustGIS#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:sabaki": [
+    {
+      "kind": "none",
+      "source": "https://github.com/SabakiHQ/Sabaki#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:sacnview": [
+    {
+      "kind": "none",
+      "source": "https://github.com/docsteer/sacnview#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:schism-tracker": [
+    {
+      "kind": "none",
+      "source": "https://github.com/schismtracker/schismtracker#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:sdrmm-app": [
+    {
+      "auth": "key",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://sdrmm.com/docs/server/api",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:session": [
+    {
+      "kind": "none",
+      "source": "https://github.com/session-foundation/session-desktop#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:shell360": [
+    {
+      "kind": "none",
+      "source": "https://github.com/nashaofu/shell360#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:shellrs": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/since2006/shell-rs#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:sidex": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Sidenai/sidex#security-this-server-runs-commands-on-your-machine",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:sjmcl": [
+    {
+      "kind": "none",
+      "source": "https://github.com/UNIkeEN/SJMCL#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:skills-manager": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/xingkongliang/skills-manager#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:sleek-app": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ransome1/sleek#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:snapmaker-orca": [
+    {
+      "kind": "none",
+      "source": "https://github.com/snapmaker/orcaslicer#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:sonic-lineup": [
+    {
+      "kind": "none",
+      "source": "https://github.com/sonic-visualiser/sonic-lineup#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:stability-matrix": [
+    {
+      "kind": "none",
+      "source": "https://github.com/LykosAI/StabilityMatrix#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:supaterm": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/supabitapp/supaterm#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:tabletist": [
+    {
+      "kind": "none",
+      "source": "https://github.com/igor-alexandrov/tabletist#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:tabularis": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://tabularis.dev/wiki/mcp-server",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:tapmap": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/olalie/tapmap#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:terax": [
+    {
+      "kind": "none",
+      "source": "https://github.com/crynta/terax-ai#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:texstudio": [
+    {
+      "kind": "none",
+      "source": "https://github.com/texstudio-org/texstudio#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:textadept": [
+    {
+      "kind": "none",
+      "source": "https://github.com/orbitalquark/textadept/tree/HEAD/docs#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:textus": [
+    {
+      "kind": "none",
+      "source": "https://github.com/CatVinci-Studio/Textus#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:thonny": [
+    {
+      "kind": "none",
+      "source": "https://github.com/thonny/thonny#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:thorium": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/edrlab/thorium-reader#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:thoughtdag": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/chenxiachan/thoughtdag#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:tikz-editor": [
+    {
+      "kind": "none",
+      "source": "https://github.com/DominikPeters/tikz-editor#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:tine": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/martinkoutecky/tine#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:todometer": [
+    {
+      "auth": "key",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/cassidoo/todometer/blob/HEAD/docs/api-and-mcp-setup.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:token-monitor": [
+    {
+      "auth": "key",
+      "kind": "api",
+      "official": true,
+      "source": "https://github.com/Javis603/token-monitor/blob/HEAD/docs/API.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:tolaria": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/refactoringhq/tolaria#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:twake": [
+    {
+      "kind": "none",
+      "source": "https://github.com/cozy-labs/cozy-desktop#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:ubports-installer": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ubports/ubports-installer#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:ultrastardeluxe": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://usdx.eu/docs/command-line-parameters/",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:unraid-usb-creator": [
+    {
+      "kind": "none",
+      "source": "https://github.com/unraid/usb-creator-next#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:uvtools": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/sn4k3/UVtools#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:valkey-admin": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://valkey-admin.valkey.io/features/mcp/",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:vesktop": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/Vencord/Vesktop#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:vial": [
+    {
+      "kind": "none",
+      "source": "https://github.com/vial-kb/vial-gui#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:vieb": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Jelmerro/Vieb#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:visit": [
+    {
+      "kind": "none",
+      "source": "https://github.com/visit-dav/visit#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:waku": [
+    {
+      "kind": "none",
+      "source": "https://github.com/egoist/waku#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:webots": [
+    {
+      "kind": "none",
+      "source": "https://github.com/cyberbotics/webots#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:webspace": [
+    {
+      "kind": "none",
+      "source": "https://github.com/theoden8/webspace_app#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:weftcut": [
+    {
+      "auth": "key",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/WeftCut/WeftCut#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:whalebird": [
+    {
+      "kind": "none",
+      "source": "https://github.com/h3poteto/whalebird-desktop#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:winc": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/DEEIX-AI/Winc#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:xaos": [
+    {
+      "kind": "none",
+      "source": "https://github.com/xaos-project/XaoS#readme",
+      "verified_at": "2026-12-13"
+    }
+  ]
+}

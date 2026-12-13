@@ -90350,7 +90350,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://86box.readthedocs.io/en/latest/settings/ports.html",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -90399,7 +90407,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.orchestrator.inc/agent-setup",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -90443,7 +90459,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/agentkube/agentkube#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -90487,7 +90509,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://agentsview.io/docs/mcp/",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -90512,50 +90542,6 @@
     }
   },
   {
-    "id": "airi",
-    "name": "AIRI",
-    "repo": "https://github.com/moeru-ai/airi",
-    "author": "moeru-ai",
-    "level": "avanz",
-    "category": "agenti",
-    "description": {
-      "it": "Usa o configura un'applicazione basata su modelli generativi.",
-      "en": "Use or configure an application built around generative models."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/moeru-ai/airi/blob/v0.16.1/LICENSE",
-    "website": "https://airi.moeru.ai/",
-    "releases": "https://github.com/moeru-ai/airi/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "stars": {
-      "count": 52311,
-      "date": "2026-12-13",
-      "source": "https://github.com/moeru-ai/airi/stargazers"
-    },
-    "release": {
-      "version": "0.16.1",
-      "date": "2026-12-12",
-      "source": "https://github.com/moeru-ai/airi/releases/tag/v0.16.1",
-      "packages": [
-        {
-          "platform": "linux",
-          "size_min": 576626725,
-          "size_max": 576626725
-        }
-      ]
-    }
-  },
-  {
     "id": "altersend",
     "name": "AlterSend",
     "repo": "https://github.com/denislupookov/altersend",
@@ -90575,7 +90561,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/denislupookov/altersend#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -90619,7 +90611,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "key",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/vitorpamplona/amethyst/blob/HEAD/cli/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -90663,7 +90663,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/BlitterStudio/amiberry#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -90712,7 +90718,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://docs.anarlog.so/agents/mcp",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -90761,7 +90775,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/greymass/anchor#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -90805,7 +90825,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/appium/appium-inspector#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -90849,7 +90875,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/webrecorder/archiveweb.page#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -90893,7 +90925,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://ardia.dev/cli/",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -90937,7 +90977,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/artisan-roaster-scope/artisan#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -90981,7 +91027,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/dannysmith/astro-editor#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91025,7 +91077,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "api",
+        "official": true,
+        "source": "https://asyar.org/docs/reference/sdk/shell-service",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91074,7 +91134,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/athasdev/athas#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91123,7 +91189,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/AndyMik90/Aperant#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91167,7 +91239,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/tmoroney/auto-subs#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91211,7 +91291,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/OpenChemistry/avogadrolibs#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91255,7 +91341,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/liriliri/aya#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91299,7 +91391,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Dygmalab/Bazecor#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91343,7 +91441,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/get-bb/bb#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91387,7 +91493,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Beaver-Notes/Beaver-Notes#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91436,7 +91548,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/todbot/Blink1Control2#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91480,7 +91600,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Blockstream/green_qt#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91529,7 +91655,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/tom-james-watson/breaktimer-app#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91573,7 +91707,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Brewtarget/brewtarget#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91622,7 +91762,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/chidiwilliams/buzz#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91666,7 +91814,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/cables-gl/cables_electron#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91696,94 +91850,6 @@
     }
   },
   {
-    "id": "cate",
-    "name": "Cate",
-    "repo": "https://github.com/0-AI-UG/cate",
-    "author": "0-AI-UG",
-    "level": "avanz",
-    "category": "design",
-    "description": {
-      "it": "Crea e organizza elementi grafici su una superficie di lavoro.",
-      "en": "Create and arrange visual elements on a canvas."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/0-AI-UG/cate/blob/v2.1.3/LICENSE",
-    "website": "https://cate.cero-ai.com/",
-    "releases": "https://github.com/0-AI-UG/cate/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "stars": {
-      "count": 2279,
-      "date": "2026-12-13",
-      "source": "https://github.com/0-AI-UG/cate/stargazers"
-    },
-    "release": {
-      "version": "2.1.3",
-      "date": "2026-11-28",
-      "source": "https://github.com/0-AI-UG/cate/releases/tag/v2.1.3",
-      "packages": [
-        {
-          "platform": "linux",
-          "size_min": 406297642,
-          "size_max": 406297642
-        }
-      ]
-    }
-  },
-  {
-    "id": "cc-switch",
-    "name": "CC Switch",
-    "repo": "https://github.com/farion1231/cc-switch",
-    "author": "farion1231",
-    "level": "avanz",
-    "category": "agenti",
-    "description": {
-      "it": "Organizza il lavoro svolto con assistenti di programmazione.",
-      "en": "Organize work done with coding assistants."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/farion1231/cc-switch/blob/v4.0.53/LICENSE",
-    "website": "https://github.com/farion1231/cc-switch",
-    "releases": "https://github.com/farion1231/cc-switch/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "stars": {
-      "count": 160744,
-      "date": "2026-12-13",
-      "source": "https://github.com/farion1231/cc-switch/stargazers"
-    },
-    "release": {
-      "version": "4.0.53",
-      "date": "2026-12-12",
-      "source": "https://github.com/farion1231/cc-switch/releases/tag/v4.0.53",
-      "packages": [
-        {
-          "platform": "linux",
-          "size_min": 101341688,
-          "size_max": 101341688
-        }
-      ]
-    }
-  },
-  {
     "id": "chapar",
     "name": "Chapar",
     "repo": "https://github.com/chapar-rest/chapar",
@@ -91803,7 +91869,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/chapar-rest/chapar#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91828,50 +91902,6 @@
     }
   },
   {
-    "id": "cherry-studio",
-    "name": "Cherry Studio",
-    "repo": "https://github.com/CherryHQ/cherry-studio",
-    "author": "CherryHQ",
-    "level": "avanz",
-    "category": "agenti",
-    "description": {
-      "it": "Accedi a modelli generativi da un'interfaccia dedicata.",
-      "en": "Access generative models through a dedicated interface."
-    },
-    "alternatives": [],
-    "license": "AGPL-3.0",
-    "license_url": "https://github.com/CherryHQ/cherry-studio/blob/v2.2.8/LICENSE",
-    "website": "https://www.cherry-ai.com/",
-    "releases": "https://github.com/CherryHQ/cherry-studio/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "stars": {
-      "count": 54370,
-      "date": "2026-12-13",
-      "source": "https://github.com/CherryHQ/cherry-studio/stargazers"
-    },
-    "release": {
-      "version": "2.2.8",
-      "date": "2026-12-10",
-      "source": "https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.8",
-      "packages": [
-        {
-          "platform": "linux",
-          "size_min": 354930143,
-          "size_max": 354930143
-        }
-      ]
-    }
-  },
-  {
     "id": "chiri",
     "name": "Chiri",
     "repo": "https://github.com/chiriapp/chiri",
@@ -91891,7 +91921,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/chiriapp/chiri#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91940,7 +91976,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/KaringX/clashmi#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -91989,7 +92031,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/matt1398/claude-devtools#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92014,50 +92062,6 @@
     }
   },
   {
-    "id": "clawd-on-desk",
-    "name": "Clawd on Desk",
-    "repo": "https://github.com/rullerzhou-afk/clawd-on-desk",
-    "author": "rullerzhou-afk",
-    "level": "avanz",
-    "category": "agenti",
-    "description": {
-      "it": "Organizza il lavoro svolto con assistenti di programmazione.",
-      "en": "Organize work done with coding assistants."
-    },
-    "alternatives": [],
-    "license": "AGPL-3.0",
-    "license_url": "https://github.com/rullerzhou-afk/clawd-on-desk/blob/v1.7.0/LICENSE",
-    "website": "https://github.com/rullerzhou-afk/clawd-on-desk",
-    "releases": "https://github.com/rullerzhou-afk/clawd-on-desk/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "stars": {
-      "count": 6912,
-      "date": "2026-12-13",
-      "source": "https://github.com/rullerzhou-afk/clawd-on-desk/stargazers"
-    },
-    "release": {
-      "version": "1.7.0",
-      "date": "2026-11-21",
-      "source": "https://github.com/rullerzhou-afk/clawd-on-desk/releases/tag/v1.7.0",
-      "packages": [
-        {
-          "platform": "linux",
-          "size_min": 141390104,
-          "size_max": 141390104
-        }
-      ]
-    }
-  },
-  {
     "id": "cloudroom",
     "name": "Cloudroom",
     "repo": "https://github.com/davidondrej/cloudroom",
@@ -92077,7 +92081,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "key",
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/davidondrej/cloudroom/blob/HEAD/core/docs/api.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92121,7 +92133,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/adamgell/cmtraceopen#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92165,7 +92185,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/cncjs/cncjs#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92190,50 +92218,6 @@
     }
   },
   {
-    "id": "codeburn-app",
-    "name": "CodeBurn",
-    "repo": "https://github.com/getagentseal/codeburn",
-    "author": "getagentseal",
-    "level": "avanz",
-    "category": "agenti",
-    "description": {
-      "it": "Organizza il lavoro svolto con assistenti di programmazione.",
-      "en": "Organize work done with coding assistants."
-    },
-    "alternatives": [],
-    "license": "MIT",
-    "license_url": "https://github.com/getagentseal/codeburn/blob/desktop-v0.9.28/LICENSE",
-    "website": "https://codeburn.app/",
-    "releases": "https://github.com/getagentseal/codeburn/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "stars": {
-      "count": 12087,
-      "date": "2026-12-13",
-      "source": "https://github.com/getagentseal/codeburn/stargazers"
-    },
-    "release": {
-      "version": "desktop-v0.9.28",
-      "date": "2026-11-08",
-      "source": "https://github.com/getagentseal/codeburn/releases/tag/desktop-v0.9.28",
-      "packages": [
-        {
-          "platform": "linux",
-          "size_min": 148898353,
-          "size_max": 148898353
-        }
-      ]
-    }
-  },
-  {
     "id": "codexmonitor",
     "name": "CodexMonitor",
     "repo": "https://github.com/Dimillian/CodexMonitor",
@@ -92253,7 +92237,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/Dimillian/CodexMonitor#headless-daemon-management-no-desktop-ui",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92302,7 +92294,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/marswaveai/ColaMD#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92346,7 +92344,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/craft-ai-agents/craft-agents-oss#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92390,7 +92394,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/CrossPaste/crosspaste-desktop#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92434,7 +92446,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/alichtman/deadbolt#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92478,7 +92498,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/asb2m10/dexed#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92522,7 +92548,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://diri.sh/docs/mcp/",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92566,7 +92600,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/DistroAV/DistroAV#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92610,7 +92650,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/eigent-ai/eigent#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92654,7 +92700,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/cars10/elasticvue#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92698,7 +92750,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/tympanix/Electorrent#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92742,7 +92800,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/groestlcoin/electrum-grs#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92786,7 +92850,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/Equicord/Equibop#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92830,7 +92902,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/esphome/esphome-desktop#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92879,7 +92959,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ethui/ethui#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92923,7 +93009,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/feather-wallet/feather#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -92972,7 +93064,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/h3poteto/fedistar#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93021,7 +93119,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/prof18/feed-flow#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93065,7 +93169,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/1zilc/fishing-funds#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93109,7 +93219,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/techwinder/flow5#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93153,7 +93269,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/flyinghead/flycast#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93202,7 +93324,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/spieglt/FlyingCarpet#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93246,7 +93374,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/frappe/books#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93290,7 +93424,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/freelensapp/freelens#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93339,7 +93479,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ChurchApps/FreeShow#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93383,7 +93529,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/zstar1003/FreeTex#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93427,7 +93579,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/FrodeSolheim/fs-uae#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93471,7 +93629,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/gama-platform/gama/wiki/RunningHeadless",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93515,7 +93681,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/chrismaltby/gb-studio#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93559,7 +93733,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/richardwilkes/gcs#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93603,7 +93783,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/drhelius/Gearboy#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93647,7 +93835,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/drhelius/Gearsystem#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93672,50 +93868,6 @@
     }
   },
   {
-    "id": "genoffice",
-    "name": "GenOffice",
-    "repo": "https://github.com/genspark-ai/genoffice",
-    "author": "genspark-ai",
-    "level": "base",
-    "category": "ufficio",
-    "description": {
-      "it": "Scrivi, consulta o organizza testi per un documento.",
-      "en": "Write, read or organize text for a document."
-    },
-    "alternatives": [],
-    "license": "Apache-2.0",
-    "license_url": "https://github.com/genspark-ai/genoffice/blob/v0.14.625/LICENSE",
-    "website": "https://genoffice.ai/",
-    "releases": "https://github.com/genspark-ai/genoffice/releases",
-    "delivery": "desktop",
-    "logo": "",
-    "screenshots": [],
-    "media_source": null,
-    "agent": [],
-    "functions": {
-      "compare": [],
-      "kit": [],
-      "find": []
-    },
-    "stars": {
-      "count": 14620,
-      "date": "2026-12-13",
-      "source": "https://github.com/genspark-ai/genoffice/stargazers"
-    },
-    "release": {
-      "version": "0.14.625",
-      "date": "2026-12-09",
-      "source": "https://github.com/genspark-ai/genoffice/releases/tag/v0.14.625",
-      "packages": [
-        {
-          "platform": "linux",
-          "size_min": 202973535,
-          "size_max": 202973535
-        }
-      ]
-    }
-  },
-  {
     "id": "geoda",
     "name": "GeoDa",
     "repo": "https://github.com/GeoDaCenter/geoda",
@@ -93735,7 +93887,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/GeoDaCenter/geoda#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93784,7 +93944,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/gephi/gephi#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93828,7 +93994,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/gulbanana/gg#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93877,7 +94049,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/maddada/Ghostex#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93921,7 +94099,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Gisto/Gisto#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -93970,7 +94154,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/gitify-app/gitify#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94014,7 +94204,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/gloom-sh/gloomberb#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94058,7 +94256,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/alexballas/go2tv#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94107,7 +94313,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/akiyosi/goneovim#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94151,7 +94363,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/saturneric/GpgFrontend#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94195,7 +94413,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/jessolmstead/greycard#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94244,7 +94470,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/groestlcoin/groestlcoin#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94288,7 +94520,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/squidowl/halloy#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94332,7 +94570,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/morapelker/hive#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94376,7 +94620,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/golbin/hop#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94420,7 +94670,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/nab138/iloader#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94464,7 +94720,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.ipfs.tech/install/ipfs-desktop/",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94508,7 +94772,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://jbrowse.org/jb2/docs/jbrowse-img/",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94552,7 +94824,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/avdept/JellyBoxPlayer#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94601,7 +94879,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/unxsist/jet-pilot#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94650,7 +94934,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/teras/Jubler#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94699,7 +94991,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/egoist/kero#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94743,7 +95043,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ZacharyL2/KeyEcho#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94787,7 +95093,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lattice-writer/lattice#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94831,7 +95143,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/listen1/listen1_desktop#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94875,7 +95193,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/albar965/littlenavmap#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94919,7 +95243,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/livebook-dev/livebook#escript",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -94968,7 +95300,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/sybil-solutions/local-studio#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95012,7 +95350,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/logseq/og#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95056,7 +95400,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/kunkka19xx/look#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95105,7 +95457,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lyswhut/lx-music-desktop#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95149,7 +95507,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/GuqierMcl/MailX/blob/HEAD/docs/guides/README.md#connecting-external-ai-clients-mcp",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95198,7 +95564,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/harry0703/MangoDisk#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95247,7 +95621,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/sftwrdotdev/Markpad#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95291,7 +95671,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/dvcrn/markright#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95340,7 +95726,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/vaibhav-kakde-in/mdhero#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95389,7 +95781,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/hainguyents13/mechvibes#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95438,7 +95836,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/melonDS-emu/melonDS#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95482,7 +95886,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/dongdongbh/Mindwtr#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95531,7 +95943,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/MiniZinc/MiniZincIDE#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95580,7 +95998,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/MixinNetwork/flutter-app#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95629,7 +96053,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/zenolab124/monet#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95673,7 +96103,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Moonfin-Client/Moonfin-Core#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95722,7 +96158,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/t8y2/motty#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95766,7 +96210,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/mozilla/mozregression#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95810,7 +96260,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/emqx/MQTTX#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95854,7 +96310,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/napari/napari#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95898,7 +96360,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/tkslucas/Neodisk#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95942,7 +96412,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Abdenasser/neohtop#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -95991,7 +96467,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/n8n-io/nod#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96035,7 +96517,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/bornova/numara-calculator#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96079,7 +96567,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/marcus-crane/october#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96123,7 +96617,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "key",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://oleafly.com/docs/mcp/",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96172,7 +96674,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/YuanDevTeam/OneXray#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96216,7 +96724,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/jely2002/youtube-dl-gui#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96265,7 +96779,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/open-webui/desktop#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96309,7 +96829,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ollm/OpenComic#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96353,7 +96879,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/OpenListTeam/OpenList-Desktop#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96397,7 +96929,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Autonomy-Logic/openplc-editor#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96441,7 +96979,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/psmokotnin/osm#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96485,7 +97029,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/dont-be-evil-company/p2p.kiwi#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96529,7 +97079,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/dannagle/PacketSender#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96578,7 +97136,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/mb21/panwriter#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96622,7 +97186,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/trypsynth/paperback#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96671,7 +97243,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/phcode-dev/phoenix-desktop#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96720,7 +97298,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/LINCnil/pia#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96764,7 +97348,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "key",
+        "kind": "api",
+        "official": true,
+        "source": "https://www.piclist.cn/en/api",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96808,7 +97400,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/PixiEditor/PixiEditor#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96852,7 +97450,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/edde746/plezy#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96901,7 +97505,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Paxa/postbird#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96950,7 +97560,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/protegeproject/protege-distribution#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -96994,7 +97610,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/QIDITECH/QIDIStudio#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97038,7 +97660,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/s1dashu/quiet-md#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97087,7 +97717,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/rclone/rclone-ui#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97136,7 +97772,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/rmitchellscott/reManager#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97180,7 +97822,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/t4t5/rencal#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97224,7 +97872,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/webrecorder/replayweb.page#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97268,7 +97922,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Ironclad/rivet#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97317,7 +97977,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/roslynpad/roslynpad#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97361,7 +98027,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/opengeos/RustGIS#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97405,7 +98079,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/SabakiHQ/Sabaki#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97449,7 +98129,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/docsteer/sacnview#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97493,7 +98179,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/schismtracker/schismtracker#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97537,7 +98229,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "key",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://sdrmm.com/docs/server/api",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97586,7 +98286,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/session-foundation/session-desktop#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97630,7 +98336,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/nashaofu/shell360#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97679,7 +98391,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/since2006/shell-rs#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97728,7 +98448,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Sidenai/sidex#security-this-server-runs-commands-on-your-machine",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97777,7 +98503,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/UNIkeEN/SJMCL#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97821,7 +98553,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/xingkongliang/skills-manager#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97870,7 +98610,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ransome1/sleek#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97914,7 +98660,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/snapmaker/orcaslicer#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -97958,7 +98710,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/sonic-visualiser/sonic-lineup#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98002,7 +98760,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/LykosAI/StabilityMatrix#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98046,7 +98810,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/supabitapp/supaterm#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98090,7 +98862,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/igor-alexandrov/tabletist#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98139,7 +98917,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://tabularis.dev/wiki/mcp-server",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98188,7 +98974,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/olalie/tapmap#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98232,7 +99026,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/crynta/terax-ai#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98281,7 +99081,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/texstudio-org/texstudio#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98325,7 +99131,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/orbitalquark/textadept/tree/HEAD/docs#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98369,7 +99181,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/CatVinci-Studio/Textus#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98418,7 +99236,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/thonny/thonny#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98462,7 +99286,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/edrlab/thorium-reader#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98506,7 +99338,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/chenxiachan/thoughtdag#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98550,7 +99390,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/DominikPeters/tikz-editor#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98599,7 +99445,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/martinkoutecky/tine#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98648,7 +99502,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "key",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/cassidoo/todometer/blob/HEAD/docs/api-and-mcp-setup.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98692,7 +99554,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "key",
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/Javis603/token-monitor/blob/HEAD/docs/API.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98736,7 +99606,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/refactoringhq/tolaria#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98785,7 +99663,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/cozy-labs/cozy-desktop#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98829,7 +99713,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://usdx.eu/docs/command-line-parameters/",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98878,7 +99770,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/unraid/usb-creator-next#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98927,7 +99825,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/sn4k3/UVtools#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -98971,7 +99877,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://valkey-admin.valkey.io/features/mcp/",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99015,7 +99929,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/Vencord/Vesktop#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99059,7 +99981,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/vial-kb/vial-gui#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99108,7 +100036,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Jelmerro/Vieb#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99152,7 +100086,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/egoist/waku#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99196,7 +100136,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/cyberbotics/webots#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99240,7 +100186,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/theoden8/webspace_app#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99284,7 +100236,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "key",
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/WeftCut/WeftCut#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99328,7 +100288,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/h3poteto/whalebird-desktop#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99372,7 +100338,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/DEEIX-AI/Winc#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99416,7 +100390,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/chatty/chatty#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99460,7 +100440,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ThePacielloGroup/CCAe#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99504,7 +100490,15 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "auth": "none",
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/CrealityOfficial/CrealityPrint#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99548,7 +100542,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/sprout2000/elephicon#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99592,7 +100592,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/sedwards2009/extraterm#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99636,7 +100642,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/flacon/flacon#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99680,7 +100692,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Murmele/Gittyup#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99724,7 +100742,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/koreader/koreader#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99768,7 +100792,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/olivierkes/manuskript#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99812,7 +100842,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/dvorka/mindforger#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99856,7 +100892,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ubports/ubports-installer#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99900,7 +100942,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/visit-dav/visit#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],
@@ -99944,7 +100992,13 @@
     "logo": "",
     "screenshots": [],
     "media_source": null,
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/xaos-project/XaoS#readme",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "functions": {
       "compare": [],
       "kit": [],

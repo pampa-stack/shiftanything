@@ -10,9 +10,13 @@ from urllib.error import HTTPError
 from urllib.parse import quote, unquote
 
 import controllo_automatico as controllo
-from agente_schema import write_atomic
-from app_nuove_trending import FILE_LICENZA, LICENZE_TOPIC, id_libero, scarica_licenza
+from agente_schema import validate_agent, write_atomic
+from ai_catalogo import AI, TETTO
+from app_nuove_trending import FILE_LICENZA, LICENZE_TOPIC, chiave_repo, id_libero, scarica_licenza
 from schede_importate import REPO, card, rules
+
+# Keep the desktop exclusions in sync with the curated catalog contract.
+DEFERRED_IDS = frozenset({"prompticraft", "eyecraft", "oneshotanything", "airi"})
 
 SYSTEMS = ("linux/x64", "windows/x64")
 LICENSE_MARKERS = {
@@ -102,18 +106,29 @@ def package_entry(app_id, system, repo, row, scan, today):
     return entry if entry and controllo.offers(entry) else None
 
 
-def promote(rows, catalog, auto, verified, today):
+def promote(rows, catalog, auto, verified, ai, controls, today):
+    if len(ai["entries"]) > TETTO:
+        raise ValueError(f"Catalogo AI oltre il tetto di {TETTO} schede")
     taxonomy = list(rules())
     ids = {app["id"] for app in catalog}
-    repos = {app["repo"].casefold() for app in catalog if app.get("repo")}
+    reserved_ids = ids | {app["id"] for app in ai["entries"]} | DEFERRED_IDS
+    repos = {chiave_repo(app["repo"]) for app in catalog if app.get("repo")}
+    ai_repos = {chiave_repo(app["repo"]) for app in ai["entries"]}
     sites = {app["website"].casefold().rstrip("/") for app in catalog if app.get("website")}
     evidence, refused = [], Counter()
     coverage = Counter()
     for row in rows:
         identity, repo, site = row["identity"], row["repo"], row["website"]
         source, token = identity.split(":", 1)
-        if not REPO.fullmatch(repo) or repo.casefold() in repos or site.casefold().rstrip("/") in sites:
+        repo_key = chiave_repo(repo)
+        if not REPO.fullmatch(repo) or repo_key in repos or site.casefold().rstrip("/") in sites:
             refused["già presente o identità non valida"] += 1
+            continue
+        if repo_key in ai_repos:
+            refused["repository già nel catalogo AI"] += 1
+            continue
+        if id_libero(token, set()) in DEFERRED_IDS:
+            refused["app differita"] += 1
             continue
         if row.get("exclusion"):
             refused[row["exclusion"]] += 1
@@ -135,7 +150,7 @@ def promote(rows, catalog, auto, verified, today):
             refused["licenza della versione senza fonte"] += 1
             continue
         coverage["taxonomy_and_license"] += 1
-        app_id = id_libero(token, ids)
+        app_id = id_libero(token, reserved_ids)
         entries = {}
         for system in SYSTEMS:
             package = row["packages"].get(system)
@@ -147,6 +162,13 @@ def promote(rows, catalog, auto, verified, today):
             refused["nessun pacchetto nel formato supportato verificato"] += 1
             continue
 
+        agent = controls.get(identity)
+        if not agent:
+            refused["controllo agente senza evidenza"] += 1
+            continue
+        if problems := validate_agent(agent, today=today):
+            raise ValueError(f"{identity}: {'; '.join(problems)}")
+
         release_url = f"{repo}/releases/tag/{quote(row['tag'], safe='')}"
         catalog.append({
             "id": app_id, "name": draft["nome"], "repo": repo, "author": repo.split("/")[-2],
@@ -154,7 +176,7 @@ def promote(rows, catalog, auto, verified, today):
             "category": draft["category"], "description": draft["description"], "alternatives": [],
             "license": license_evidence["license"], "license_url": license_evidence["source"],
             "website": draft["homepage"] or repo, "releases": f"{repo}/releases", "delivery": "desktop",
-            "logo": "", "screenshots": [], "media_source": None, "agent": [],
+            "logo": "", "screenshots": [], "media_source": None, "agent": agent,
             "functions": {"compare": [], "kit": [], "find": []},
             "stars": {"count": row["stars"], "date": today.isoformat(), "source": f"{repo}/stargazers"},
             "release": {"version": row["tag"].removeprefix("v"), "date": row["published_at"],
@@ -164,7 +186,8 @@ def promote(rows, catalog, auto, verified, today):
                         ]},
         })
         ids.add(app_id)
-        repos.add(repo.casefold())
+        reserved_ids.add(app_id)
+        repos.add(repo_key)
         if site:
             sites.add(site.casefold().rstrip("/"))
         for system, entry in entries.items():
@@ -187,6 +210,7 @@ def promote(rows, catalog, auto, verified, today):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
+    parser.add_argument("--controls", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--baseline", type=Path, default=controllo.ROOT)
     parser.add_argument("--read-licenses", action="store_true", help="ricontrolla i file ai tag su GitHub")
@@ -198,7 +222,9 @@ def main():
     root = args.baseline
     catalog, auto, verified = (controllo.read_json(root / path.relative_to(controllo.ROOT))
                                for path in (controllo.CARDS, controllo.AUTO, controllo.VERIFIED))
-    result = promote(inputs["candidates"], catalog, auto, verified, date.fromisoformat(inputs["date"]))
+    ai = controllo.read_json(root / AI.relative_to(controllo.ROOT))
+    controls = controllo.read_json(args.controls)
+    result = promote(inputs["candidates"], catalog, auto, verified, ai, controls, date.fromisoformat(inputs["date"]))
     args.out.mkdir(parents=True, exist_ok=True)
     for name, value in (("curated.json", catalog), ("auto-checked-platforms.json", auto), ("evidence.json", result)):
         write_atomic(args.out / name, json.dumps(value, ensure_ascii=name != "curated.json",

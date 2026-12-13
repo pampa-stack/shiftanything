@@ -31,6 +31,23 @@ La #442 corregge il raggruppamento: “Developer ID notarizzato; App Sandbox, co
 
 Dopo il conteggio, MAIN ha autorizzato il filtro Air su entrambe le versioni delle 64 coppie. [Avanzamento e ricevute](preflight.md), dichiarato parziale finché non termina. Runner `static-pairs.py`: prima le firme già escluse, poi altro e TCC; una versione alla volta, nessuna apertura, gate CG/AX tra pacchetti e stop su finestra di sistema. Riuso del filtro parte4 con Qt ammesso soltanto alla strada A; permessi e sandbox restano bloccanti. Confronto delle ricevute pubblicate prima di accettare un PASS, cancellazione del solo workdir iscritto nel piano dopo smontaggio. I cicli potranno cominciare solo dopo tutto il filtro e soltanto per coppie con due PASS.
 
+### Ripetizione mirata per GUI.for.SingBox (#451)
+
+Su VPS1 sono state rilette le due `Info.plist` direttamente dagli ZIP ufficiali. I digest SHA-256 e le dimensioni coincidono con quelli pubblicati e con le ricevute originali. Entrambe le plist sono lunghe 1.085 byte ed entrambi i campi di versione del bundle riportano `1.0.0`. La versione provata (`tested_version`) deriva dal tag ufficiale (`tested_version_source`) del pacchetto con digest verificato.
+
+| Ricevuta originale | Byte dello ZIP | Tag ufficiale | Versione provata |
+|---|---:|---|---|
+| [Precedente](static-receipts/gui-for-singbox-previous.json) | 5.491.696 | `v1.28.1` | `1.28.1` |
+| [Attuale](static-receipts/gui-for-singbox-current.json) | 5.568.133 | `v1.29.0` | `1.29.0` |
+
+Dalla radice del checkout `shift-025` sull’Air autorizzato, ripetere il filtro nativo per i soli due pacchetti.
+
+```sh
+python3 docs/verification/cicli-mac-026/parte-6/static-pairs.py --app gui-for-singbox
+```
+
+Le nuove ricevute e il riepilogo vengono scritti in `.prova/parte-6/static-gui-for-singbox/`. L’esito nativo di architettura, firma, Gatekeeper e dei successivi controlli applicabili è ancora da misurare.
+
 ## Filtro completo
 
 Il filtro è terminato: **128 pacchetti, una coppia con due PASS: Frpc-Desktop 2.1.0→2.1.1**. Le altre 63 coppie restano escluse per gli asset selezionati; nessuna delle 17 coppie “altro” o delle 9 TCC ha due PASS. [Tutte le ricevute](preflight.md). Nessuna app aperta e nessuna qualifica aggiunta in questa PR. Gate finale CG/AX passato, preferenze portachiavi invariate dallo snapshot statico, workdir vuoti. MAIN dispone il solo ciclo Frpc in PR separata, poi stop; la #441 verrà segnata pronta dopo quel ciclo. Main674c3801 unita: Mac183/Linux351/Windows124, crescita Windows proveniente da main.

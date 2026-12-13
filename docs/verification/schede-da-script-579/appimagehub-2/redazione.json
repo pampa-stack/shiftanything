@@ -1,0 +1,3027 @@
+{
+ "appimagehub:abbon": {
+  "audience": {
+   "en": "People preparing for exams who want practice.",
+   "it": "Chi si prepara a esami e vuole esercitarsi."
+  },
+  "category": "didattica",
+  "description": {
+   "en": "Offline quizzes for practising certifications, languages and general knowledge.",
+   "it": "Quiz offline per esercitarsi su certificazioni, lingue e cultura generale."
+  }
+ },
+ "appimagehub:ak820": {
+  "audience": {
+   "en": "Owners of an AJAZZ keyboard, model AK820, Pro version.",
+   "it": "Chi possiede una tastiera AJAZZ AK820, versione Pro."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Drives the Pro version of the AJAZZ keyboard model AK820: RGB light effects, colours for single keys, GIF upload to its display and clock synchronisation.",
+   "it": "Controlla la tastiera AJAZZ modello AK820, versione Pro: effetti di luce RGB, colori per singolo tasto, caricamento di GIF sullo schermo e sincronizzazione dell'orologio."
+  }
+ },
+ "appimagehub:amplifyp": {
+  "audience": {
+   "en": "Molecular biology lab workers.",
+   "it": "Chi lavora in laboratorio di biologia molecolare."
+  },
+  "category": "dati",
+  "description": {
+   "en": "Simulates PCR runs and predicts which DNA fragments get amplified; also helps design primers and detect primer dimers.",
+   "it": "Simula la reazione a catena della polimerasi e prevede i prodotti di amplificazione del DNA; progetta primer e analizza dimeri."
+  }
+ },
+ "appimagehub:anime-cursor": {
+  "audience": {
+   "en": "People who want to customise their mouse pointer.",
+   "it": "Chi vuole personalizzare il puntatore del mouse."
+  },
+  "category": "design",
+  "description": {
+   "en": "Lets you look through, bring in and activate bundles of animated .ani pointers, to change how the mouse cursor looks on screen.",
+   "it": "Permette di sfogliare, importare e applicare raccolte di cursori animati in formato .ani, per cambiare l'aspetto del puntatore del mouse."
+  }
+ },
+ "appimagehub:animo": {
+  "audience": {
+   "en": "Individual workers who want to measure the hours they put into jobs.",
+   "it": "Chi lavora in autonomia e vuole misurare le ore dedicate ai lavori."
+  },
+  "category": "progetti",
+  "description": {
+   "en": "Records the time spent on tasks for a single user, with data stored locally and no cloud services or telemetry.",
+   "it": "Registra il tempo dedicato alle attività per un solo utente, con dati salvati in locale e senza servizi cloud né telemetria."
+  }
+ },
+ "appimagehub:aobana": {
+  "audience": {
+   "en": "People learning Japanese from their own materials.",
+   "it": "Chi studia il giapponese con materiali propri."
+  },
+  "category": "didattica",
+  "description": {
+   "en": "Searches example sentences in Japanese material you already own, such as episode captions, novels, comics and recordings, and lets you read it offline.",
+   "it": "Cerca frasi giapponesi dentro sottotitoli, libri, manga, audiolibri e testi che hai già, e li legge senza bisogno di rete."
+  }
+ },
+ "appimagehub:aqw-lodestar": {
+  "audience": {
+   "en": "AQW players who want help organizing item farming.",
+   "it": "Chi gioca ad AQW e vuole organizzare la raccolta di oggetti."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "A companion window for the game AQW showing server boosts, a bag check and a list of items to farm, optionally kept above other windows.",
+   "it": "Finestra di supporto per il gioco AQW che mostra i potenziamenti del server, il controllo dello zaino e l'elenco degli oggetti da raccogliere, anche sempre in primo piano."
+  }
+ },
+ "appimagehub:arkanedaw": {
+  "audience": {
+   "en": "People who produce music on Linux.",
+   "it": "Chi produce musica su Linux."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Pattern-driven music production program with piano roll, playlist and mixer, bundled synths and effects, and plugin hosting.",
+   "it": "Stazione di lavoro audio a pattern con piano roll, playlist e mixer, strumenti ed effetti interni, supporto ai plugin VST3 e CLAP."
+  }
+ },
+ "appimagehub:arkeyan-launcher": {
+  "audience": {
+   "en": "People who own Skylanders discs and want to play them on a PC.",
+   "it": "Chi possiede i dischi di Skylanders e vuole giocarli sul PC."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Starts and manages the native PC versions of the Skylanders games, which are built from the original disc that the user owns.",
+   "it": "Avvia e gestisce le versioni native per PC dei giochi Skylanders, costruite a partire dal disco originale che l'utente possiede."
+  }
+ },
+ "appimagehub:arkmd": {
+  "audience": {
+   "en": "People who write or read texts in Markdown.",
+   "it": "Chi scrive o legge testi in Markdown."
+  },
+  "category": "note",
+  "description": {
+   "en": "Light program for reading and editing Markdown files, available on Android as well.",
+   "it": "Programma leggero per leggere e modificare file Markdown, anche su Android."
+  }
+ },
+ "appimagehub:arokiyam-app": {
+  "audience": {
+   "en": "People who want to monitor their wellbeing and daily medication.",
+   "it": "Chi vuole monitorare benessere e terapie quotidiane."
+  },
+  "category": "accessibilita",
+  "description": {
+   "en": "Helps you follow your health with medication reminders, a symptom log and charts of your data.",
+   "it": "Aiuta a seguire la propria salute con promemoria per i farmaci, registro dei sintomi e grafici dei dati."
+  }
+ },
+ "appimagehub:arqpsx": {
+  "audience": {
+   "en": "People who want to play PlayStation titles on their own device.",
+   "it": "Chi vuole giocare ai titoli PlayStation sul proprio dispositivo."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Emulator of the PlayStation console for handhelds and computers, whose accuracy derives from Mednafen, also offered as a libretro core.",
+   "it": "Emulatore della console PlayStation per dispositivi portatili e computer, con precisione derivata da Mednafen e disponibile anche come core libretro."
+  }
+ },
+ "appimagehub:arqsnes": {
+  "audience": {
+   "en": "People who play SNES titles on handheld devices.",
+   "it": "Chi gioca ai titoli SNES su console portatili."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Super Nintendo emulator that covers the satellite add-on, the Sufami cartridges and the Game Boy adapter, for handhelds with ARM or x86 chips; still incomplete.",
+   "it": "Emulatore del Super Nintendo che copre anche le cartucce Satellaview e Sufami e l'adattatore Game Boy, per console portatili ARM e x86; ancora incompleto."
+  }
+ },
+ "appimagehub:assayplot": {
+  "audience": {
+   "en": "Lab researchers who need to analyse data and prepare figures.",
+   "it": "Ricercatori di laboratorio che devono analizzare dati e preparare figure."
+  },
+  "category": "dati",
+  "description": {
+   "en": "Runs statistics and produces figures fit for publication on your own machine; 43 of its analyses were verified against R.",
+   "it": "Analisi statistiche e grafici per pubblicazioni scientifiche, eseguiti in locale, con 43 analisi confrontate con R."
+  }
+ },
+ "appimagehub:astro-dwarf": {
+  "audience": {
+   "en": "People who do astrophotography with Dwarf telescopes.",
+   "it": "Chi fa astrofotografia con telescopi Dwarf."
+  },
+  "category": "dati",
+  "description": {
+   "en": "Plans and controls Dwarf Mini, Dwarf 3 or Dwarf II telescopes, including several devices together.",
+   "it": "Programma e comanda i telescopi Dwarf Mini, Dwarf 3 o Dwarf II, anche più apparecchi insieme."
+  }
+ },
+ "appimagehub:audioabcomparator": {
+  "audience": {
+   "en": "People who mix or master audio and need to compare versions.",
+   "it": "Chi fa mixaggio o mastering e vuole confrontare versioni."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Compares two audio tracks by switching between them, with meters side by side, suited to mixdowns, mastering work and listening tests where you cannot tell which is which; files stay on the computer.",
+   "it": "Confronta due tracce audio ascoltandole alternate, con misuratori affiancati, per mix, mastering e test di ascolto alla cieca; i file restano sul computer."
+  }
+ },
+ "appimagehub:aurora-music": {
+  "audience": {
+   "en": "People who listen to music from several sources.",
+   "it": "Chi ascolta musica da fonti diverse."
+  },
+  "category": "voce",
+  "description": {
+   "en": "A music player that reads local and WebDAV collections and user-configured online sources, with synced lyrics and playlists.",
+   "it": "Lettore musicale che legge raccolte locali e WebDAV e fonti online configurate dall'utente, con testi sincronizzati e playlist."
+  }
+ },
+ "appimagehub:aurora-waves": {
+  "audience": {
+   "en": "People who listen to radio and music from several sources in one place.",
+   "it": "Chi ascolta radio e musica da più fonti nello stesso posto."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Desktop player mixing radio stations worldwide, music from YouTube and local files, with a moving aurora tinted by what is currently playing.",
+   "it": "Lettore con radio del mondo, YouTube Music e musica personale, e un'aurora animata che prende i colori dal brano."
+  }
+ },
+ "appimagehub:bawkterm": {
+  "audience": {
+   "en": "People who administer servers and remote connections.",
+   "it": "Chi amministra server e connessioni remote."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Client covering SFTP, SSH, remote desktops and Docker containers reached via SSH, with a cipher-protected store for credentials.",
+   "it": "Client per connessioni SFTP, SSH, desktop remoto e container Docker raggiunti via SSH, con un archivio cifrato per le credenziali."
+  }
+ },
+ "appimagehub:beat-data-generator": {
+  "audience": {
+   "en": "People who build levels or animations synchronised to music.",
+   "it": "Chi crea livelli o animazioni sincronizzati con la musica."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Editor of rhythm markers for music: you mark the beats of a song and produce data for several programs out of a single project.",
+   "it": "Editor di marcatori ritmici per la musica: permette di segnare i battiti di un brano e produrre dati per più programmi da un solo progetto."
+  }
+ },
+ "appimagehub:bidsheet": {
+  "audience": {
+   "en": "Subcontractors who bid on buried-pipe and public works.",
+   "it": "Chi fa offerte per lavori di sottosuolo e opere civili."
+  },
+  "category": "contabilita",
+  "description": {
+   "en": "Helps subcontractors price jobs on buried pipes and public works, then assemble the resulting offers for clients.",
+   "it": "Preparazione di preventivi per lavori su acquedotti, fognature e sottoservizi, a uso dei subappaltatori che presentano offerte."
+  }
+ },
+ "appimagehub:bk-study-desk": {
+  "audience": {
+   "en": "Students of Bach Khoa University in Ho Chi Minh City.",
+   "it": "Studenti dell'università Bách Khoa di Ho Chi Minh City."
+  },
+  "category": "didattica",
+  "description": {
+   "en": "App for students of Bach Khoa University in Ho Chi Minh City that brings the BK-LMS and MyBK services onto one screen.",
+   "it": "App per gli studenti dell'università Bách Khoa di Ho Chi Minh City che unisce in un'unica schermata i servizi BK-LMS e MyBK."
+  }
+ },
+ "appimagehub:blizzard-4": {
+  "audience": {
+   "en": "Hobbyists experimenting with retro and homebrew computer designs.",
+   "it": "Chi sperimenta con computer retro e architetture fatte in casa."
+  },
+  "category": "re",
+  "description": {
+   "en": "Toolchain with a compiler, an assembler and an emulator for writing and trying out programs meant for Blizzard 4, a sixteen-bit computer.",
+   "it": "Compilatore, assemblatore ed emulatore per scrivere e provare programmi destinati a Blizzard 4, un computer a sedici bit."
+  }
+ },
+ "appimagehub:blueprint": {
+  "audience": {
+   "en": "People who plan software with the help of AI agents.",
+   "it": "Chi pianifica software con l'aiuto di agenti AI."
+  },
+  "category": "progetti",
+  "description": {
+   "en": "A local studio for mapping out fresh products or scanning existing repositories, with hand-offs between agents and code quality reports.",
+   "it": "Studio locale per pianificare nuovi prodotti o analizzare repository esistenti, con passaggi di consegne tra agenti e rapporti sulla qualità del codice."
+  }
+ },
+ "appimagehub:charnik": {
+  "audience": {
+   "en": "Role-players using fifth edition who want a character sheet at hand.",
+   "it": "Chi gioca di ruolo con la quinta edizione e vuole la scheda sempre a portata."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Character manager for fifth edition Dungeons and Dragons, including the 2024 rules: building, actions, inventory and spells, with editable CSV data.",
+   "it": "Gestione dei personaggi per la quinta edizione di Dungeons and Dragons, anche con le regole 2024: creazione, azioni, inventario e incantesimi, con dati in CSV modificabili."
+  }
+ },
+ "appimagehub:ck3-dna-manager-qt": {
+  "audience": {
+   "en": "Crusader Kings III players who customize character appearance.",
+   "it": "Chi gioca a Crusader Kings III e personalizza l'aspetto dei personaggi."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Keeps, edits and converts the DNA codes that CK3 uses to describe how its characters look.",
+   "it": "Salva, modifica e converte i codici DNA con cui il gioco CK3 descrive l'aspetto dei personaggi."
+  }
+ },
+ "appimagehub:clarity": {
+  "audience": {
+   "en": "Gamers whose library is scattered across stores and want it in one place.",
+   "it": "Chi ha una libreria di giochi sparsa e la vuole ordinare."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "One application for your game collection across several stores and emulators, with a fullscreen mode driven by a gamepad, suited to a television.",
+   "it": "Riunisce in un'unica applicazione i giochi di più negozi e gli emulatori, con una modalità a schermo intero da usare col controller."
+  }
+ },
+ "appimagehub:comfer-wallpaper": {
+  "audience": {
+   "en": "People who want a wallpaper that changes on its own.",
+   "it": "Chi vuole uno sfondo che varia da solo."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Swaps the desktop background automatically, rotating through images so you never have to do it by hand.",
+   "it": "Cambia in automatico lo sfondo del desktop, alternando le immagini senza bisogno di farlo a mano."
+  }
+ },
+ "appimagehub:commonwealth-ga-launcher": {
+  "audience": {
+   "en": "People who play Global Agenda on the Commonwealth server.",
+   "it": "Chi gioca a Global Agenda sul server Commonwealth."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Starts the game Global Agenda and connects it to the private Commonwealth server, handling its updates along the way.",
+   "it": "Avvia il gioco Global Agenda collegandolo al server privato Commonwealth e ne gestisce l'aggiornamento."
+  }
+ },
+ "appimagehub:concrete": {
+  "audience": {
+   "en": "People who keep Markdown notes and want them on their own disk.",
+   "it": "Chi tiene appunti in Markdown e li vuole sul proprio disco."
+  },
+  "category": "note",
+  "description": {
+   "en": "Local archive of Markdown notes, meant as a base for building up personal knowledge.",
+   "it": "Archivio locale di note in Markdown, su cui costruire una raccolta di conoscenze personali."
+  }
+ },
+ "appimagehub:converta": {
+  "audience": {
+   "en": "People who often convert files between formats.",
+   "it": "Chi converte spesso file di formati diversi."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Converts PDFs, Office documents, CAD and 3D files, pictures, sound and video from the context menu.",
+   "it": "Converte PDF, documenti Office, file CAD e 3D, immagini, audio e video direttamente dal menu del tasto destro."
+  }
+ },
+ "appimagehub:conxol": {
+  "audience": {
+   "en": "Network equipment administrators.",
+   "it": "Chi amministra apparati di rete."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Terminal and connection manager: SSH, file transfer, serial consoles, tunnels, network checks and config templates for Huawei, Cisco and Juniper routers.",
+   "it": "Terminale con client SSH, SFTP, SCP, console seriali, tunnel, diagnostica di rete e modelli di configurazione per router Huawei, Cisco e Juniper."
+  }
+ },
+ "appimagehub:coresound": {
+  "audience": {
+   "en": "People who own Soundcore audio devices and use them with a computer.",
+   "it": "Chi possiede dispositivi audio Soundcore e li usa dal computer."
+  },
+  "category": "voce",
+  "description": {
+   "en": "A desktop panel for managing Anker Soundcore headphones and speakers over Bluetooth.",
+   "it": "Pannello desktop per gestire via Bluetooth le cuffie e gli altoparlanti Soundcore di Anker."
+  }
+ },
+ "appimagehub:cp2130-commander": {
+  "audience": {
+   "en": "Electronics tinkerers using the CP2130 chip.",
+   "it": "Chi lavora con elettronica basata sul chip CP2130."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "Graphical interface for talking to CP2130 devices: SPI reads and writes, plus monitoring and driving of the GPIO pins.",
+   "it": "Interfaccia grafica per dialogare con i dispositivi CP2130: letture e scritture SPI, più controllo e monitoraggio dei pin GPIO."
+  }
+ },
+ "appimagehub:cp2130-configurator": {
+  "audience": {
+   "en": "Engineers building hardware around the CP2130 chip.",
+   "it": "Chi sviluppa hardware con il chip CP2130."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "Configures CP2130 devices, changing VID, PID and other USB descriptors.",
+   "it": "Configura i dispositivi CP2130, modificando VID, PID e altri descrittori USB."
+  }
+ },
+ "appimagehub:criprox": {
+  "audience": {
+   "en": "People who make cards or stickers with a Cricut machine.",
+   "it": "Chi crea biglietti o adesivi con una macchina Cricut."
+  },
+  "category": "design",
+  "description": {
+   "en": "Prepares sheets of cards to be printed and then cut by Cricut machines using their print-and-cut function, working entirely on the local computer.",
+   "it": "Prepara fogli di biglietti e carte da stampare e poi ritagliare con la funzione di stampa e taglio delle macchine Cricut, lavorando in locale."
+  }
+ },
+ "appimagehub:cultiva": {
+  "audience": {
+   "en": "People who want to build good habits.",
+   "it": "Chi vuole costruire buone abitudini."
+  },
+  "category": "progetti",
+  "description": {
+   "en": "Habit tracker in which each habit grows from a seed into a tree, with a calendar, plugins, themes and no account needed.",
+   "it": "Tiene traccia delle abitudini come in un giardino: ognuna cresce da seme ad albero; con calendario, plugin, temi e nessun account."
+  }
+ },
+ "appimagehub:daphne": {
+  "audience": {
+   "en": "People who experiment with sound, including in workshops.",
+   "it": "Chi sperimenta con il suono, anche in laboratori didattici."
+  },
+  "category": "voce",
+  "description": {
+   "en": "A sound instrument you draw, inspired by the Oramics machine of Daphne Oram, with sheets to print for workshops.",
+   "it": "Strumento musicale a suono disegnato, ispirato alla macchina Oramics di Daphne Oram, con fogli stampabili per laboratori."
+  }
+ },
+ "appimagehub:dbi-backend": {
+  "audience": {
+   "en": "People who already use the DBI program and need it.",
+   "it": "Chi usa già il programma DBI e ne ha bisogno."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Support component tied to a program called DBI; the source gives no further details about what it does, so none are claimed.",
+   "it": "Componente di supporto legato a un programma chiamato DBI; la fonte non descrive altre funzioni, quindi non se ne indicano."
+  }
+ },
+ "appimagehub:dbptk-desktop": {
+  "audience": {
+   "en": "People who archive databases and must preserve them long term.",
+   "it": "Chi archivia database e deve preservarli a lungo termine."
+  },
+  "category": "dati",
+  "description": {
+   "en": "Desktop edition of a tool for preserving databases, used to keep the contents of data stores usable over the long term.",
+   "it": "Versione da scrivania di uno strumento per la preservazione di database, che serve a conservare nel tempo il contenuto delle basi di dati."
+  }
+ },
+ "appimagehub:dealers-choice": {
+  "audience": {
+   "en": "People looking for online poker games with friends.",
+   "it": "Chi cerca partite di poker online tra amici."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Online multiplayer poker offering stud, draw and shared-card variants, among them Omaha, with wild cards that can be switched on.",
+   "it": "Poker in rete per più giocatori con varianti draw, stud e a carte comuni, tra cui Omaha, e con jolly attivabili."
+  }
+ },
+ "appimagehub:defile": {
+  "audience": {
+   "en": "People who prefer a plain file browser.",
+   "it": "Chi preferisce un esploratore di file sobrio."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "File manager with a pared-down look for moving around folders and documents.",
+   "it": "Gestore di file dall'aspetto essenziale per navigare tra cartelle e documenti."
+  }
+ },
+ "appimagehub:desktop-pet-launcher": {
+  "audience": {
+   "en": "People who want an animated companion on their screen.",
+   "it": "Chi vuole un compagno animato sullo schermo."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Brings a high-definition pet to the desktop, with customizable character sets, AI chat, online encyclopedia lookups and a tray icon.",
+   "it": "Fa vivere sul desktop un animaletto in alta definizione, con pacchetti personalizzabili, dialogo con l'IA, enciclopedie online e icona nell'area di notifica."
+  }
+ },
+ "appimagehub:diddy": {
+  "audience": {
+   "en": "People who use Matrix and prefer a dedicated app.",
+   "it": "Chi usa Matrix e preferisce un'app dedicata."
+  },
+  "category": "comm",
+  "description": {
+   "en": "Client for the Matrix network, derived from Cinny, for messaging and joining rooms from the desktop.",
+   "it": "Client di chat per la rete Matrix, basato su Cinny, per scrivere e partecipare alle stanze dal desktop."
+  }
+ },
+ "appimagehub:dj-manager": {
+  "audience": {
+   "en": "DJs who prepare their sets for Pioneer players.",
+   "it": "DJ che preparano le serate con lettori Pioneer."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Organises a DJ music library with track analysis, key-compatible searching, downloads and an export to USB that Pioneer CDJ players can read.",
+   "it": "Organizza la libreria musicale dei DJ con analisi dei brani, ricerca armonica, download ed esportazione su USB per i lettori CDJ Pioneer."
+  }
+ },
+ "appimagehub:docsie-screen-recorder": {
+  "audience": {
+   "en": "People who make tutorials or video documentation.",
+   "it": "Chi crea tutorial o documentazione video."
+  },
+  "category": "video",
+  "description": {
+   "en": "Screen recorder derived from OpenScreen and extended with business features for the Docsie ecosystem.",
+   "it": "Registra lo schermo, basandosi su OpenScreen e aggiungendo estensioni per l'ambiente Docsie."
+  }
+ },
+ "appimagehub:donutcleaner": {
+  "audience": {
+   "en": "People who want to reclaim disk space.",
+   "it": "Chi vuole liberare spazio su disco."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Reports the room taken by cached data and installed programs, draws package relations as a diagram and helps you delete whatever is no longer needed.",
+   "it": "Mostra quanto spazio occupano cache e programmi installati, disegna le dipendenze dei pacchetti e permette di eliminare ciò che non serve più."
+  }
+ },
+ "appimagehub:donuttaskmanager": {
+  "audience": {
+   "en": "People who check what is using their computer's resources.",
+   "it": "Chi controlla cosa consuma risorse sul computer."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Lists running processes and measures how the system is performing.",
+   "it": "Elenca i processi in esecuzione e misura le prestazioni del sistema."
+  }
+ },
+ "appimagehub:drawish": {
+  "audience": {
+   "en": "People who want to sketch on a computer without fuss.",
+   "it": "Chi vuole disegnare al computer senza complicazioni."
+  },
+  "category": "design",
+  "description": {
+   "en": "Drawing program in the spirit of classic paint tools, easy to pick up yet well equipped.",
+   "it": "Programma di disegno semplice e completo, nello spirito dei classici programmi tipo Paint."
+  }
+ },
+ "appimagehub:drawx": {
+  "audience": {
+   "en": "People who brainstorm and sketch freehand.",
+   "it": "Chi fa brainstorming e schemi a mano libera."
+  },
+  "category": "design",
+  "description": {
+   "en": "Whiteboard for developing ideas and sketches, designed to work offline first.",
+   "it": "Lavagna per sviluppare idee e schizzi, che funziona prima di tutto senza connessione."
+  }
+ },
+ "appimagehub:dream-voicetraining": {
+  "audience": {
+   "en": "People who want to train their speaking voice.",
+   "it": "Chi vuole allenare la propria voce parlata."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Analyses how you talk for voice training, measuring resonance, formants and pitch, and compares sessions over time; relies on Praat.",
+   "it": "Analizza la voce per allenare il modo di parlare: altezza, formanti, risonanza e qualità vocale, seguiti nel tempo da una sessione all'altra; si basa su Praat."
+  }
+ },
+ "appimagehub:dript": {
+  "audience": {
+   "en": "Music collectors who want to save tracks.",
+   "it": "Collezionisti di musica che vogliono salvare brani."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Takes a web address, extracts the sound and stores a single track on disk in a format you choose, with the needed downloader and encoder included.",
+   "it": "Scarica l'audio da un link e lo salva come file locale nel formato scelto; include già yt-dlp e FFmpeg."
+  }
+ },
+ "appimagehub:ducksdrive": {
+  "audience": {
+   "en": "People who use cloud storage and want it in their file manager.",
+   "it": "Chi usa archivi cloud e li vuole nel file manager."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Makes cloud storage such as Google Drive show up as regular folders via Rclone, with a tray icon and a panel showing transfers.",
+   "it": "Rende visibili come normali cartelle i servizi cloud, Google Drive compreso, tramite Rclone, con icona nell'area di notifica e pannello dei trasferimenti."
+  }
+ },
+ "appimagehub:dzlinux": {
+  "audience": {
+   "en": "DayZ players on Linux who use many mods.",
+   "it": "Chi gioca a DayZ su Linux e usa molte mod."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Browses DayZ servers, manages mods from the Steam workshop and starts the game through Proton, with crash diagnostics.",
+   "it": "Esplora i server di DayZ, gestisce le mod del Workshop di Steam e avvia il gioco con Proton, con diagnosi degli arresti anomali."
+  }
+ },
+ "appimagehub:ebalistyka": {
+  "audience": {
+   "en": "People who practice precision shooting.",
+   "it": "Chi pratica il tiro di precisione."
+  },
+  "category": "dati",
+  "description": {
+   "en": "Ballistics calculator that estimates how a projectile flies, running on several operating systems.",
+   "it": "Calcolatore di balistica per stimare la traiettoria di un proiettile, per vari sistemi."
+  }
+ },
+ "appimagehub:ebloid-desktop": {
+  "audience": {
+   "en": "Users of eblo.id who prefer a dedicated window.",
+   "it": "Chi usa eblo.id e preferisce una finestra dedicata."
+  },
+  "category": "comm",
+  "description": {
+   "en": "An unofficial client for the eblo.id site, with system notifications and handling of downloaded files.",
+   "it": "Client non ufficiale per il sito eblo.id, con notifiche del sistema e gestione dei file scaricati."
+  }
+ },
+ "appimagehub:edgestation": {
+  "audience": {
+   "en": "People with a second monitor, such as the Xeneon from Corsair.",
+   "it": "Chi ha un secondo monitor, come lo Xeneon di Corsair."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Dashboard of widgets spread over swipeable pages for a second display, built mainly with the Xeneon monitor from Corsair in mind.",
+   "it": "Cruscotto di widget su pagine scorrevoli per un secondo schermo, pensato per il monitor Xeneon di Corsair."
+  }
+ },
+ "appimagehub:envelopes": {
+  "audience": {
+   "en": "People who run a household budget with the envelope method.",
+   "it": "Chi gestisce il bilancio familiare con il metodo delle buste."
+  },
+  "category": "contabilita",
+  "description": {
+   "en": "Desktop front end for a budgeting server built on the envelope method: it tracks expenses and helps clear debts with the Snowball and the Avalanche plans.",
+   "it": "Client da scrivania per un server di budget con il metodo delle buste: tiene traccia delle spese e aiuta a estinguere i debiti con piani Snowball e Avalanche."
+  }
+ },
+ "appimagehub:evermist": {
+  "audience": {
+   "en": "People who run D&D games at the table.",
+   "it": "Chi fa il master di D&D al tavolo."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Puts tabletop role-playing maps up on a television behind a shifting veil of fog, while the game is prepared and run from a laptop.",
+   "it": "Mostra su una TV le mappe di D&D sotto una nebbia mobile, mentre la sessione si prepara e si conduce dal portatile."
+  }
+ },
+ "appimagehub:farrey": {
+  "audience": {
+   "en": "People who take quick notes and keep small to-do lists.",
+   "it": "Chi prende appunti veloci e gestisce piccole liste."
+  },
+  "category": "note",
+  "description": {
+   "en": "Notes that stick on your desktop for quick jottings, and that can turn into Markdown documents with tickable checkboxes.",
+   "it": "Post-it da scrivania per appunti rapidi, che si possono trasformare in documenti Markdown con caselle da spuntare."
+  }
+ },
+ "appimagehub:fheroes2-save-editor": {
+  "audience": {
+   "en": "Heroes II players who want to alter saved games.",
+   "it": "Chi gioca a Heroes II e vuole cambiare le partite salvate."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Edits the save files of fheroes2, the engine used to play Heroes II.",
+   "it": "Modifica i file di salvataggio di fheroes2, il motore con cui si gioca a Heroes II."
+  }
+ },
+ "appimagehub:filegram": {
+  "audience": {
+   "en": "People who need to free up disk space.",
+   "it": "Chi deve liberare spazio sul disco."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Analyses disk usage and shows it as an interactive area map, to see what takes up the most room.",
+   "it": "Analizza lo spazio sul disco e lo mostra in una mappa interattiva ad aree, per capire cosa occupa più posto."
+  }
+ },
+ "appimagehub:flac-cast": {
+  "audience": {
+   "en": "Listeners who enjoy high-quality music from their own files.",
+   "it": "Chi ascolta musica in alta qualità dai propri file."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Plays high-resolution FLAC music files from your own collection and can stream them to Google Cast devices.",
+   "it": "Riproduce file musicali FLAC ad alta risoluzione dalla propria raccolta e può trasmetterli ai dispositivi Google Cast."
+  }
+ },
+ "appimagehub:flashback": {
+  "audience": {
+   "en": "Students who need to remember a lot of information.",
+   "it": "Chi studia e deve ricordare molte informazioni."
+  },
+  "category": "didattica",
+  "description": {
+   "en": "Workspace dedicated to memorising, for getting facts to stick.",
+   "it": "Spazio di lavoro dedicato alla memorizzazione, per fissare nozioni nella memoria."
+  }
+ },
+ "appimagehub:fm-1-emulator": {
+  "audience": {
+   "en": "People who develop or test firmware for that M-VAVE device.",
+   "it": "Chi sviluppa o prova firmware per quel dispositivo M-VAVE."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Emulates an M-VAVE device, model FM-1, on the computer so firmware images can be loaded and tried without owning the hardware.",
+   "it": "Emula sul computer un dispositivo M-VAVE modello FM-1 per caricare e provare i firmware senza avere l'apparecchio."
+  }
+ },
+ "appimagehub:fnordlauncher": {
+  "audience": {
+   "en": "Minecraft players with several installations.",
+   "it": "Chi gioca a Minecraft con più installazioni."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Lets you browse, organize and start Minecraft instances from a single application.",
+   "it": "Permette di trovare, gestire e avviare le istanze di Minecraft da una sola applicazione."
+  }
+ },
+ "appimagehub:focuspath": {
+  "audience": {
+   "en": "People who want to concentrate better and measure their time.",
+   "it": "Chi vuole concentrarsi meglio e misurare il proprio tempo."
+  },
+  "category": "progetti",
+  "description": {
+   "en": "Starts timed focus sessions, lets you pick which apps are allowed and reports how your hours were really spent; all data stays on the machine.",
+   "it": "Avvia sessioni di concentrazione con un timer, consente di scegliere le app permesse e mostra dove è finito davvero il tempo; i dati restano locali."
+  }
+ },
+ "appimagehub:formatusb": {
+  "audience": {
+   "en": "People who need to format a USB stick.",
+   "it": "Chi deve formattare una chiavetta USB."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Graphical front end for formatting USB sticks and drives, sitting on top of an antiX utility for making bootable USB media.",
+   "it": "Interfaccia grafica per formattare chiavette e dischi USB, appoggiata a uno strumento di antiX per creare USB avviabili."
+  }
+ },
+ "appimagehub:freedpi": {
+  "audience": {
+   "en": "People whose provider filtering blocks some sites.",
+   "it": "Chi trova siti bloccati dal filtro del proprio provider."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Automatically finds the setting that gets around the DPI filtering on your network and adjusts it whenever the provider alters its rules, with no VPN or remote server.",
+   "it": "Trova da solo l'impostazione che aggira il filtro DPI della propria rete e la aggiorna quando il provider cambia le regole, senza VPN né server remoto."
+  }
+ },
+ "appimagehub:freessh": {
+  "audience": {
+   "en": "People who connect to servers over SSH every day.",
+   "it": "Chi si collega ogni giorno a server via SSH."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Desktop SSH client that keeps its data on your machine and needs no account with an outside service.",
+   "it": "Client SSH da scrivania che tiene i dati sul computer e non richiede un account presso un servizio esterno."
+  }
+ },
+ "appimagehub:frond": {
+  "audience": {
+   "en": "Retrocomputing fans and fans of old handheld organizers.",
+   "it": "Chi ama il retrocomputing e i vecchi palmari."
+  },
+  "category": "re",
+  "description": {
+   "en": "An emulator of Palm OS devices that runs software from old handhelds on the computer.",
+   "it": "Emulatore di dispositivi Palm OS che fa girare sul computer i programmi di vecchi palmari."
+  }
+ },
+ "appimagehub:gameflex": {
+  "audience": {
+   "en": "People who want to play retro games from various devices.",
+   "it": "Chi vuole giocare ai titoli retro da vari dispositivi."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Turns a computer into a game server offering retro consoles and Sony's Remote Play, usable on whatever display you have.",
+   "it": "Trasforma il computer in un server di gioco con console retro e Remote Play di PlayStation, da usare su qualsiasi schermo."
+  }
+ },
+ "appimagehub:glass-music": {
+  "audience": {
+   "en": "People who play music on the computer and care about how apps look.",
+   "it": "Chi ascolta musica dal computer e cura l'aspetto delle app."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Music player whose interface imitates translucent liquid glass, meant for listening to a personal collection of songs.",
+   "it": "Riproduttore musicale con un aspetto grafico trasparente, ispirato al vetro liquido, per ascoltare la propria raccolta."
+  }
+ },
+ "appimagehub:gmodcontentinstaller": {
+  "audience": {
+   "en": "People who play or host Garry's Mod.",
+   "it": "Chi gioca o gestisce server di Garry's Mod."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Installs maps, player models and addons for Garrys Mod from a variety of origins, locating the addon directory by itself.",
+   "it": "Installa mappe, modelli e altri addon per Garry's Mod da fonti diverse, trovando da sé la cartella degli addon."
+  }
+ },
+ "appimagehub:graveyard-keeper-2-save-editor": {
+  "audience": {
+   "en": "People who play that game and want to alter their saves.",
+   "it": "Chi gioca a quel gestionale e vuole modificare i salvataggi."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "An unofficial editor for the saved games of a graveyard management title, allowing changes to stats, inventories and technologies.",
+   "it": "Editor non ufficiale dei salvataggi di un gioco gestionale di cimiteri: permette di cambiare statistiche, inventari e tecnologie."
+  }
+ },
+ "appimagehub:gt-dayn": {
+  "audience": {
+   "en": "People who want to track their everyday debts and spending.",
+   "it": "Chi vuole tenere traccia di debiti e spese di ogni giorno."
+  },
+  "category": "contabilita",
+  "description": {
+   "en": "Lets you record personal debts and expenses and keep an eye on your own financial situation.",
+   "it": "Permette di registrare i debiti e le spese personali e di tenere sotto controllo la propria situazione finanziaria."
+  }
+ },
+ "appimagehub:halvora": {
+  "audience": {
+   "en": "People who follow bitcoin and its halvings.",
+   "it": "Chi segue il bitcoin e i suoi halving."
+  },
+  "category": "contabilita",
+  "description": {
+   "en": "Bitcoin dashboard with a price chart compared across years, the periods around each halving, mining difficulty, number of blocks and the time left until the following halving.",
+   "it": "Cruscotto sul bitcoin con grafico dei prezzi anno su anno, periodi di ogni halving, difficoltà di mining, altezza dei blocchi e tempo stimato al prossimo halving."
+  }
+ },
+ "appimagehub:hash-gui": {
+  "audience": {
+   "en": "Security testers who prefer a visual interface for Hashcat.",
+   "it": "Chi svolge test di sicurezza e preferisce un'interfaccia visuale a Hashcat."
+  },
+  "category": "sic",
+  "description": {
+   "en": "Graphical way to drive Hashcat, letting you configure and run password recovery from hashes without typing terminal commands.",
+   "it": "Interfaccia grafica per Hashcat che consente di impostare ed eseguire il recupero di password da hash senza usare la riga di comando."
+  }
+ },
+ "appimagehub:heins-true-diyae-pro": {
+  "audience": {
+   "en": "People who need to convert and polish many audio files.",
+   "it": "Chi deve convertire e rifinire molti file audio."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Batch-processes audio files offline, converting and mastering them, with a filter against stray noise, live A/B listening and exports without metadata.",
+   "it": "Converte e rifinisce in blocco file audio senza connessione, con filtro anti-parassiti, ascolto A/B in tempo reale ed esportazioni senza metadati."
+  }
+ },
+ "appimagehub:hellocontest": {
+  "audience": {
+   "en": "Radio amateurs who enter HF contests.",
+   "it": "Radioamatori che partecipano ai contest HF."
+  },
+  "category": "comm",
+  "description": {
+   "en": "A logbook for amateur radio operators during shortwave contests, programmed in Go.",
+   "it": "Registro di gara per radioamatori nei contest in onde corte, scritto in Go."
+  }
+ },
+ "appimagehub:hibiki": {
+  "audience": {
+   "en": "People who keep music on Plex and want a dedicated app.",
+   "it": "Chi tiene la musica su Plex e vuole un'app dedicata."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Player for the music held on a Plex server, with an interface that resembles the one of Spotify.",
+   "it": "Riproduttore per la musica di un server Plex, con un'interfaccia che ricorda quella di Spotify."
+  }
+ },
+ "appimagehub:hideout": {
+  "audience": {
+   "en": "Deadlock players who use mods.",
+   "it": "Chi gioca a Deadlock e usa mod."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Mod manager for Deadlock: installs GameBanana mods, previews skins as 3D models and hosts custom matches that friends join using a code.",
+   "it": "Gestione di mod per Deadlock: installa quelle di GameBanana, mostra le skin in 3D e crea partite personalizzate a cui entrare con un codice."
+  }
+ },
+ "appimagehub:hsinstall": {
+  "audience": {
+   "en": "Haskell developers who need to distribute their program.",
+   "it": "Chi sviluppa in Haskell e deve distribuire il programma."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "Gathers the output of Haskell programming work into a folder tree ready for distribution.",
+   "it": "Raccoglie il lavoro di programmazione Haskell in un albero di cartelle pronto per la distribuzione."
+  }
+ },
+ "appimagehub:idleterino": {
+  "audience": {
+   "en": "PokeIdle players who follow streamers.",
+   "it": "Chi gioca a PokeIdle e segue gli streamer."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Puts PokeIdle, Twitch and Kick in one application, keeping bonuses, points, live streams and game accounts organised.",
+   "it": "Riunisce in una sola applicazione PokeIdle, le dirette Twitch e quelle Kick, tenendo in ordine bonus, punti e profili di gioco."
+  }
+ },
+ "appimagehub:ikoch": {
+  "audience": {
+   "en": "Gamers who want to save clips of their matches.",
+   "it": "Chi gioca e vuole salvare clip delle proprie partite."
+  },
+  "category": "video",
+  "description": {
+   "en": "Records gameplay using the graphics card and keeps highlight clips, as a stand-in for tools like Medal and ShadowPlay.",
+   "it": "Registra le partite sfruttando la scheda grafica e conserva i momenti salienti, come alternativa a Medal e ShadowPlay."
+  }
+ },
+ "appimagehub:imgconvert": {
+  "audience": {
+   "en": "People who must change the format of many images at once.",
+   "it": "Chi deve cambiare formato a molte immagini insieme."
+  },
+  "category": "foto",
+  "description": {
+   "en": "Converts many images from one format to another in a batch, working on the local machine.",
+   "it": "Converte in gruppo molte immagini da un formato a un altro, lavorando in locale."
+  }
+ },
+ "appimagehub:inferenceport-ai": {
+  "audience": {
+   "en": "People who want to try AI models with some privacy.",
+   "it": "Chi vuole provare modelli di IA con riservatezza."
+  },
+  "category": "agenti",
+  "description": {
+   "en": "Lets you talk with language models running on your machine or hosted elsewhere, as well as HuggingFace Spaces.",
+   "it": "Permette di conversare con modelli linguistici eseguiti in locale o in remoto e con gli Spaces di HuggingFace."
+  }
+ },
+ "appimagehub:inflowave": {
+  "audience": {
+   "en": "People who administer time-series databases.",
+   "it": "Chi amministra database di serie temporali."
+  },
+  "category": "dati",
+  "description": {
+   "en": "A connection tool for time-series databases such as InfluxDB and IoTDB, which also includes a view for MinIO.",
+   "it": "Strumento di connessione per database di serie temporali come InfluxDB e IoTDB, che include anche una vista per MinIO."
+  }
+ },
+ "appimagehub:ironwail": {
+  "audience": {
+   "en": "Quake players, including those with demanding maps.",
+   "it": "Chi gioca a Quake e a mappe complesse."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Quake engine derived from QuakeSpasm that offloads work onto the graphics card to cope with very heavy maps; original game data is required.",
+   "it": "Versione di Quake derivata da QuakeSpasm che sposta parte del lavoro sulla GPU per reggere mappe molto pesanti; servono i dati originali."
+  }
+ },
+ "appimagehub:isdt-charge-utility": {
+  "audience": {
+   "en": "Owners of ISDT chargers for battery packs.",
+   "it": "Chi usa caricabatterie ISDT per pacchi batteria."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Graphical interface for several ISDT Air-series battery chargers (C4, A4, A8), displaying their state and commanding them over Bluetooth LE.",
+   "it": "Interfaccia grafica per alcuni caricabatterie ISDT della serie Air (C4, A4, A8), che ne mostra lo stato e li comanda via Bluetooth LE."
+  }
+ },
+ "appimagehub:ixd": {
+  "audience": {
+   "en": "People who often fetch large files or web videos.",
+   "it": "Chi scarica spesso file grandi o video dal web."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Splits each transfer into several parallel streams, resumes interrupted downloads, hooks into the browser and can also save videos from YouTube or from adaptive streaming feeds.",
+   "it": "Scarica file dividendo il trasferimento in più flussi paralleli, riprende i download interrotti e si collega al browser, anche per salvare video da YouTube, HLS e DASH."
+  }
+ },
+ "appimagehub:janlauncher": {
+  "audience": {
+   "en": "People who play Hytale.",
+   "it": "Chi gioca a Hytale."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Program for starting and managing the game Hytale from one window.",
+   "it": "Avviatore per il gioco Hytale, per lanciarlo e gestirlo da un'unica finestra."
+  }
+ },
+ "appimagehub:jellykit-desktop": {
+  "audience": {
+   "en": "People who use the jellykit.site tools, even without a network.",
+   "it": "Chi usa gli strumenti di jellykit.site anche senza rete."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Shows the utilities from a website named jellykit in their own window and stores them locally, so they remain usable with no connection.",
+   "it": "Apre in una finestra gli strumenti del sito jellykit.site e ne conserva una copia, così funzionano anche offline."
+  }
+ },
+ "appimagehub:jorvik": {
+  "audience": {
+   "en": "People running their own Matrix server who want a familiar interface.",
+   "it": "Chi usa un server Matrix proprio e vuole un'interfaccia familiare."
+  },
+  "category": "comm",
+  "description": {
+   "en": "Chat client for Matrix servers you host yourself, arranged as Discord is: spaces stand in for servers, with calls carrying video and shared screens, and encryption throughout.",
+   "it": "Client per server Matrix in cui gli spazi fanno da server e ci sono canali, chiamate vocali e video con condivisione dello schermo, emoji personalizzate e cifratura end-to-end."
+  }
+ },
+ "appimagehub:kaeri": {
+  "audience": {
+   "en": "People who watch anime and keep a list of what they see.",
+   "it": "Chi guarda anime e ne tiene un elenco."
+  },
+  "category": "video",
+  "description": {
+   "en": "Lets you browse and keep track of anime via AniList, watch them with mpv and keep your lists in sync.",
+   "it": "Permette di sfogliare e seguire gli anime tramite AniList, di guardarli con mpv e di sincronizzare le proprie liste."
+  }
+ },
+ "appimagehub:kater": {
+  "audience": {
+   "en": "People who want to manage contacts in a simple program.",
+   "it": "Chi vuole gestire i contatti in un programma semplice."
+  },
+  "category": "ufficio",
+  "description": {
+   "en": "Desktop address book able to handle contacts stored in the vCard format, version four.",
+   "it": "Rubrica di indirizzi per il desktop con supporto ai contatti nel formato vCard, versione quattro."
+  }
+ },
+ "appimagehub:keibo-moneytracker-x86-64": {
+  "audience": {
+   "en": "People who want to note down daily spending.",
+   "it": "Chi vuole annotare le spese quotidiane."
+  },
+  "category": "contabilita",
+  "description": {
+   "en": "Logs what comes in and what goes out so you can keep a close eye on your money day by day.",
+   "it": "Registra entrate e uscite per tenere sotto controllo i propri soldi giorno per giorno."
+  }
+ },
+ "appimagehub:kement": {
+  "audience": {
+   "en": "People who administer remote servers over SSH.",
+   "it": "Chi amministra server remoti via SSH."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Terminal for SSH connections with an assistant driven by artificial intelligence for administering remote servers, built using React inside Electron.",
+   "it": "Terminale SSH con assistente basato su intelligenza artificiale per amministrare server remoti, costruito con Electron e React."
+  }
+ },
+ "appimagehub:keyboard-lock": {
+  "audience": {
+   "en": "People who want to wipe down a notebook computer's keys without stray input.",
+   "it": "Chi vuole pulire la tastiera di un portatile senza disturbi."
+  },
+  "category": "accessibilita",
+  "description": {
+   "en": "Darkens every screen and ignores all keypresses for a time you set, handy for wiping down the keys without disturbing your documents.",
+   "it": "Copre gli schermi con una schermata scura e ignora ogni tasto per un tempo scelto, così si può pulire la tastiera senza scrivere nulla."
+  }
+ },
+ "appimagehub:kibo": {
+  "audience": {
+   "en": "People who spend long hours at a computer and forget to rest.",
+   "it": "Chi passa molte ore al computer e dimentica le pause."
+  },
+  "category": "accessibilita",
+  "description": {
+   "en": "Desktop helper that nudges you to hydrate, stretch your body and rest during working hours, in support of healthier routines.",
+   "it": "Compagno da scrivania che ricorda di bere acqua, fare stretching e prendere pause durante il lavoro, per abitudini più sane."
+  }
+ },
+ "appimagehub:kimivibe": {
+  "audience": {
+   "en": "Programmers who work with an AI assistant.",
+   "it": "Chi programma con un assistente IA."
+  },
+  "category": "agenti",
+  "description": {
+   "en": "A development environment pairing you with a Kimi-based AI assistant, with one model and one workspace.",
+   "it": "Ambiente di sviluppo che affianca un assistente IA basato su Kimi, con un solo modello e un solo spazio di lavoro."
+  }
+ },
+ "appimagehub:kitty": {
+  "audience": {
+   "en": "Students and workers who want to stay focused.",
+   "it": "Studenti e lavoratori che vogliono restare concentrati."
+  },
+  "category": "accessibilita",
+  "description": {
+   "en": "Small cat living on your screen as a study or office buddy, offering a concentration clock, Pomodoro, statistics about study time and a task list.",
+   "it": "Gattino sul desktop che fa compagnia mentre studi o lavori, con timer di concentrazione, Pomodoro, statistiche di studio e lista di cose da fare."
+  }
+ },
+ "appimagehub:klausvibe": {
+  "audience": {
+   "en": "People who code with the help of an AI assistant.",
+   "it": "Chi programma con l'aiuto di un assistente AI."
+  },
+  "category": "agenti",
+  "description": {
+   "en": "Development environment that pairs the programmer with a Claude-based assistant inside one single workspace.",
+   "it": "Ambiente di sviluppo che affianca il programmatore con un assistente basato su Claude, in un unico spazio di lavoro."
+  }
+ },
+ "appimagehub:knitcalc": {
+  "audience": {
+   "en": "People who knit and want to plan a project.",
+   "it": "Chi lavora a maglia e vuole calcolare un progetto."
+  },
+  "category": "dati",
+  "description": {
+   "en": "Calculator for knitters that converts gauge, counts stitches and estimates how much yarn a project needs.",
+   "it": "Calcolatrice per la maglia: converte il campione, conta le maglie e stima la quantità di filato."
+  }
+ },
+ "appimagehub:kosmos": {
+  "audience": {
+   "en": "Programmers who want to arrange their workspace their own way.",
+   "it": "Chi scrive codice e vuole organizzare l'ambiente a modo proprio."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "Programming editor whose panels are all tabs that can be dropped anywhere in the workspace, giving a very adaptable layout.",
+   "it": "Editor per programmare in cui ogni pannello è una scheda collocabile ovunque nell'area di lavoro, con layout molto adattabile."
+  }
+ },
+ "appimagehub:kurumi": {
+  "audience": {
+   "en": "People who want a store of ideas that stays under their control.",
+   "it": "Chi vuole un archivio di idee che resti sotto il suo controllo."
+  },
+  "category": "note",
+  "description": {
+   "en": "Personal notebook: Markdown notes joined by links, recorded memos, meeting capture, AI-based recall, a graph of connections and syncing to storage you control.",
+   "it": "Taccuino personale con note Markdown collegate, memo vocali e riunioni, richiamo tramite IA, grafo delle conoscenze e sincronizzazione sul proprio spazio."
+  }
+ },
+ "appimagehub:kute": {
+  "audience": {
+   "en": "People who play Krunker.",
+   "it": "Chi gioca a Krunker."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "An alternative client for the game Krunker that adds extra features beyond the standard one.",
+   "it": "Client alternativo per il gioco Krunker con funzioni aggiuntive rispetto a quello standard."
+  }
+ },
+ "appimagehub:labokit-electron": {
+  "audience": {
+   "en": "People who need to touch up or convert images without an online service.",
+   "it": "Chi deve ritoccare o convertire molte immagini senza un servizio online."
+  },
+  "category": "foto",
+  "description": {
+   "en": "Processes images offline: removes backgrounds, enlarges them with AI and converts between formats, in a science-fiction styled interface.",
+   "it": "Elabora le immagini offline: toglie lo sfondo, ingrandisce con l'IA e converte tra formati, con un'interfaccia a tema fantascientifico."
+  }
+ },
+ "appimagehub:lampaua-desktop": {
+  "audience": {
+   "en": "People who already use the LampaUa service and want it in its own window.",
+   "it": "Chi usa già il servizio LampaUa e lo preferisce in una finestra a sé."
+  },
+  "category": "video",
+  "description": {
+   "en": "Desktop application acting as a client for the LampaUa service, listed under audio and video.",
+   "it": "Applicazione da scrivania che fa da client per il servizio LampaUa, nella categoria audio e video."
+  }
+ },
+ "appimagehub:leathercad": {
+  "audience": {
+   "en": "Leatherworkers who draft their own patterns.",
+   "it": "Chi lavora il cuoio e progetta da sé i cartamodelli."
+  },
+  "category": "design",
+  "description": {
+   "en": "Drawing of leatherwork patterns with pieces, stitch lines and holes, which can be printed at true one-to-one size.",
+   "it": "Disegno di modelli per la lavorazione del cuoio con pezzi, linee di cucitura e fori, stampabili in scala reale uno a uno."
+  }
+ },
+ "appimagehub:lienetwork": {
+  "audience": {
+   "en": "Users who are interested in this network tool.",
+   "it": "Utenti interessati a questo strumento di rete."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Network application whose workings the source does not explain, so no further features can be stated with certainty.",
+   "it": "Applicazione di rete di cui la fonte non spiega il funzionamento; non si possono indicare altre funzioni con certezza."
+  }
+ },
+ "appimagehub:livingdeck": {
+  "audience": {
+   "en": "People who use a computer from the sofa with a gamepad.",
+   "it": "Chi usa il computer in salotto con un controller."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Fullscreen launcher for applications, comfortable to use with a gamepad.",
+   "it": "Menu di avvio per applicazioni a schermo intero, comodo da usare con un controller."
+  }
+ },
+ "appimagehub:lnxngfmsdm": {
+  "audience": {
+   "en": "Flight simulation fans who need to update navigation data.",
+   "it": "Chi fa simulazione di volo e deve aggiornare i dati di navigazione."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Handles the Navigraph navigation database for each AIRAC revision, so flight management software has current data.",
+   "it": "Gestisce i dati di navigazione del ciclo AIRAC di Navigraph per i sistemi di gestione del volo."
+  }
+ },
+ "appimagehub:localwrap-electron": {
+  "audience": {
+   "en": "Developers working on web apps with several local servers.",
+   "it": "Chi sviluppa applicazioni web con vari server locali."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "From one window it starts, stops and opens several local development servers.",
+   "it": "Da una sola finestra avvia, ferma e apre più server di sviluppo locali."
+  }
+ },
+ "appimagehub:lockroot": {
+  "audience": {
+   "en": "People who prefer to keep passwords stored only locally.",
+   "it": "Chi preferisce tenere le password solo in locale."
+  },
+  "category": "sic",
+  "description": {
+   "en": "A password manager that keeps credentials encrypted on the computer, built with privacy in mind.",
+   "it": "Gestore di password che conserva le credenziali cifrate sul computer, pensato per la riservatezza."
+  }
+ },
+ "appimagehub:loot-table": {
+  "audience": {
+   "en": "Users who are interested in this program.",
+   "it": "Utenti interessati a questo programma."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Program for which the source offers no description at all; its features cannot be safely inferred from the name alone.",
+   "it": "Programma di cui la fonte non riporta alcuna descrizione; dal solo nome non si possono dedurre con sicurezza le sue funzioni."
+  }
+ },
+ "appimagehub:lugforth": {
+  "audience": {
+   "en": "People who program or experiment in the Forth language.",
+   "it": "Chi programma o sperimenta in linguaggio Forth."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "Compact Forth environment meant for daily use on many kinds of devices, with drawing and audio capabilities built in.",
+   "it": "Piccolo sistema Forth per l'uso quotidiano, con grafica e suoni integrati, utilizzabile su vari dispositivi."
+  }
+ },
+ "appimagehub:lynko": {
+  "audience": {
+   "en": "People who want to use an Android handset from their computer.",
+   "it": "Chi vuole usare il telefono Android dal computer."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Shows an Android phone screen on the computer and lets you operate it from the desktop across the local Wi-Fi network, with no cable involved.",
+   "it": "Mostra lo schermo di un telefono Android sul computer e permette di controllarlo dal desktop attraverso la rete Wi-Fi, senza cavi."
+  }
+ },
+ "appimagehub:lyra-music": {
+  "audience": {
+   "en": "People who listen to music stored on their computer.",
+   "it": "Chi ascolta la musica salvata sul proprio computer."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Local music player with gapless playback, compact mode, remembered position, LRC lyrics and no telemetry.",
+   "it": "Lettore musicale locale con riproduzione senza pause, mini lettore, ripresa dal punto lasciato, testi LRC e nessuna telemetria."
+  }
+ },
+ "appimagehub:magnolie-organizer": {
+  "audience": {
+   "en": "People who want a personal organizer that stays private.",
+   "it": "Chi vuole un'agenda personale che resta privata."
+  },
+  "category": "ufficio",
+  "description": {
+   "en": "Keeps your calendar entries, address book, to-dos, memos, yearly occasions and planners you can print together, storing everything on your own machine and not at an online provider.",
+   "it": "Raccoglie appuntamenti, contatti, attività, note, anniversari e agende stampabili, tenendo tutti i dati sul proprio computer e non in un servizio cloud."
+  }
+ },
+ "appimagehub:maisim": {
+  "audience": {
+   "en": "Engineers and students of power electronics.",
+   "it": "Ingegneri e studenti di elettronica di potenza."
+  },
+  "category": "dati",
+  "description": {
+   "en": "Platform for simulating power electronics circuits and regulation systems that work digitally, with artificial intelligence features built in.",
+   "it": "Piattaforma per simulare circuiti di elettronica di potenza e sistemi di controllo digitale, con funzioni di intelligenza artificiale integrate."
+  }
+ },
+ "appimagehub:manga-reader": {
+  "audience": {
+   "en": "People who keep manga as files and read them on a computer.",
+   "it": "Chi conserva i propri manga in file e li legge al computer."
+  },
+  "category": "foto",
+  "description": {
+   "en": "Organises and reads manga kept locally as .cbz files, showing covers in a grid, remembering where you stopped, offering dark and light looks and a PIN lock if you want.",
+   "it": "Organizza e legge la raccolta locale di manga in formato .cbz, con griglia delle copertine, cronologia di lettura, tema scuro e blocco con PIN."
+  }
+ },
+ "appimagehub:marea": {
+  "audience": {
+   "en": "Git users who prefer to see history visually.",
+   "it": "Chi usa Git e preferisce vedere la storia in forma grafica."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "Git client with an interactive commit graph for browsing a repository's history.",
+   "it": "Client Git con grafo interattivo dei commit per scorrere la cronologia di un repository."
+  }
+ },
+ "appimagehub:markview": {
+  "audience": {
+   "en": "People who read documents produced by AI assistants.",
+   "it": "Chi legge documenti generati da assistenti IA."
+  },
+  "category": "note",
+  "description": {
+   "en": "Markdown reader that draws Mermaid diagrams, KaTeX maths and Vega charts the way chat assistants write them.",
+   "it": "Lettore di Markdown che mostra diagrammi Mermaid, formule KaTeX e grafici Vega-Lite come li producono i modelli linguistici."
+  }
+ },
+ "appimagehub:materialize": {
+  "audience": {
+   "en": "3D artists who work with Unity.",
+   "it": "Artisti 3D che lavorano con Unity."
+  },
+  "category": "design",
+  "description": {
+   "en": "A Unity 6 version of Materialize for creating material maps from textures, with support for many image formats.",
+   "it": "Versione di Materialize per Unity 6 per creare mappe dei materiali da texture, con supporto a molti formati di immagine."
+  }
+ },
+ "appimagehub:matjari": {
+  "audience": {
+   "en": "Owners of small shops.",
+   "it": "Commercianti di piccoli negozi."
+  },
+  "category": "contabilita",
+  "description": {
+   "en": "A point-of-sale system for small and medium shops, for recording sales and running the business, aimed at the Arabic-speaking world.",
+   "it": "Sistema di cassa per piccoli e medi negozi, per registrare le vendite e gestire l'attività, pensato per il mondo arabo."
+  }
+ },
+ "appimagehub:mcp2210-commander": {
+  "audience": {
+   "en": "Engineers building hardware around the MCP2210 chip.",
+   "it": "Chi sviluppa hardware con il chip MCP2210."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "Drives MCP2210 chips from a window, with SPI exchanges, and lets you reassign what each pin does.",
+   "it": "Controlla i dispositivi MCP2210, compresi i trasferimenti SPI, e permette di cambiare le funzioni dei pin."
+  }
+ },
+ "appimagehub:mcp2210-configurator": {
+  "audience": {
+   "en": "People who build electronics around MCP2210 chips.",
+   "it": "Chi sviluppa elettronica con chip MCP2210."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "Lets you set up MCP2210 devices: the VID and PID identifiers, other descriptors, and what each pin does and in which state it starts.",
+   "it": "Permette di impostare i dispositivi MCP2210: identificatori VID e PID, altri descrittori, funzioni e stati dei pin."
+  }
+ },
+ "appimagehub:memez": {
+  "audience": {
+   "en": "People who often share memes in conversations.",
+   "it": "Chi condivide spesso meme nelle conversazioni."
+  },
+  "category": "foto",
+  "description": {
+   "en": "Personal collection of memes, searchable by a keyboard shortcut and tagged by AI on the device, ready to paste into a chat.",
+   "it": "Archivio locale di meme con ricerca rapida da scorciatoia e tag generati sul dispositivo, per incollarli nelle chat in pochi secondi."
+  }
+ },
+ "appimagehub:mesh-sync": {
+  "audience": {
+   "en": "People with several devices who want to move text between them.",
+   "it": "Chi usa più dispositivi e vuole spostare testo tra loro."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Shared clipboard across your personal devices: copy text on one and paste it elsewhere through Bluetooth, needing no network, cloud, server or account.",
+   "it": "Appunti condivisi tra i propri dispositivi: si copia su uno e si incolla su un altro via Bluetooth, senza rete, cloud, server o account."
+  }
+ },
+ "appimagehub:microbot-launcher": {
+  "audience": {
+   "en": "Users of the Microbot client.",
+   "it": "Chi usa il client Microbot."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Starter program that opens the client of Microbot and keeps it current.",
+   "it": "Programma di avvio per il client Microbot, per aprirlo e tenerlo aggiornato."
+  }
+ },
+ "appimagehub:miniclip": {
+  "audience": {
+   "en": "People who copy and paste often and want to retrieve earlier items.",
+   "it": "Chi copia e incolla spesso e vuole ritrovare elementi precedenti."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Remembers what you copy, both text and pictures, with search, a global hotkey and a tray icon for getting earlier items back.",
+   "it": "Salva la cronologia di ciò che copi, testo e immagini, con ricerca, scorciatoia globale e icona nell'area di notifica."
+  }
+ },
+ "appimagehub:minivibe": {
+  "audience": {
+   "en": "People who code with the help of an AI assistant.",
+   "it": "Chi programma con l'aiuto di un assistente AI."
+  },
+  "category": "agenti",
+  "description": {
+   "en": "Development environment that pairs the programmer with a Minimax-based assistant inside one single workspace.",
+   "it": "Ambiente di sviluppo che affianca il programmatore con un assistente basato su Minimax, in un unico spazio di lavoro."
+  }
+ },
+ "appimagehub:miqaat": {
+  "audience": {
+   "en": "Muslims who keep daily prayers and want accurate reminders.",
+   "it": "Chi osserva le preghiere quotidiane e vuole promemoria precisi."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Shows prayer times for any place on Earth, the direction of the Qibla and the Hijri calendar, and plays the call to prayer.",
+   "it": "Mostra gli orari della preghiera in tutto il mondo, la direzione della Qibla e il calendario islamico, con riproduzione dell'Adhan."
+  }
+ },
+ "appimagehub:mongobench": {
+  "audience": {
+   "en": "People who work with MongoDB databases day to day.",
+   "it": "Chi lavora ogni giorno con database MongoDB."
+  },
+  "category": "dati",
+  "description": {
+   "en": "Graphical front end with a dark theme for exploring and managing MongoDB databases, designed to stand in for MongoDB Compass.",
+   "it": "Interfaccia grafica con tema scuro per esplorare e gestire database MongoDB, pensata come alternativa a MongoDB Compass."
+  }
+ },
+ "appimagehub:montally": {
+  "audience": {
+   "en": "Trainers who hunt shiny Pokémon.",
+   "it": "Allenatori che cacciano Pokémon shiny."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Logs Pokémon encounters, estimates the chance of finding a shiny and helps choose a hunting strategy.",
+   "it": "Registra gli incontri con i Pokémon, stima la probabilità di ottenere uno shiny e aiuta a scegliere la strategia di caccia."
+  }
+ },
+ "appimagehub:mooerloopermanager": {
+  "audience": {
+   "en": "Guitarists who use Mooer looper pedals.",
+   "it": "Chitarristi che usano i looper Mooer."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Handles the recordings stored in Mooer looper pedals of the GL series, saving them as WAV and sending in new backing tracks.",
+   "it": "Gestisce le tracce dei pedali looper Mooer GL100 e GL200: esporta in WAV e carica nuove basi sul dispositivo."
+  }
+ },
+ "appimagehub:mousely-hub": {
+  "audience": {
+   "en": "People who want to configure mice and webcams in one place.",
+   "it": "Chi vuole configurare mouse e webcam da un punto solo."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "One control center for configuring the mice, macros and webcams connected to the computer.",
+   "it": "Centro di controllo unico per configurare mouse, macro e webcam collegati al computer."
+  }
+ },
+ "appimagehub:movscript": {
+  "audience": {
+   "en": "People who produce video with generative models.",
+   "it": "Chi produce video con modelli generativi."
+  },
+  "category": "video",
+  "description": {
+   "en": "Film project format and runtime designed around AI, where generative models cooperate on one structured project to produce video.",
+   "it": "Formato di progetto cinematografico e ambiente di esecuzione pensati per l'AI: modelli generativi lavorano su un progetto strutturato comune per produrre video."
+  }
+ },
+ "appimagehub:muxics": {
+  "audience": {
+   "en": "People who like the Winamp look and also listen via YouTube.",
+   "it": "Chi ama l'aspetto di Winamp e ascolta anche da YouTube."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Music player inspired by Winamp that plays local files and also streams tracks from YouTube.",
+   "it": "Lettore musicale ispirato a Winamp che riproduce file locali e anche brani in streaming da YouTube."
+  }
+ },
+ "appimagehub:myanmar-glyph-studio": {
+  "audience": {
+   "en": "People who want to make a typeface for Burmese script.",
+   "it": "Chi vuole creare un font per la scrittura birmana."
+  },
+  "category": "design",
+  "description": {
+   "en": "Lets you create a personal Myanmar typeface one glyph at a time, with guided tracing and automatic OpenType layout rules.",
+   "it": "Permette di disegnare un carattere tipografico birmano glifo per glifo, con tracciamento guidato e regole OpenType automatiche."
+  }
+ },
+ "appimagehub:nanodesk-releases": {
+  "audience": {
+   "en": "Guitarists who own a Nano Cortex.",
+   "it": "Chitarristi che possiedono un Nano Cortex."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Desktop panel for operating the Nano Cortex from Neural, the guitar device.",
+   "it": "Pannello da scrivania per comandare il Nano Cortex di Neural, il dispositivo per chitarra."
+  }
+ },
+ "appimagehub:nanoprint": {
+  "audience": {
+   "en": "Developers and shopkeepers who print receipts from web applications.",
+   "it": "Sviluppatori e negozianti che stampano scontrini da applicazioni web."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Background service that operates receipt printers of the thermal type and answers web pages built for the qz-tray library.",
+   "it": "Servizio locale che gestisce le stampanti termiche per scontrini e risponde ai client web scritti per qz-tray."
+  }
+ },
+ "appimagehub:nest-desktop": {
+  "audience": {
+   "en": "Students and researchers in computational neuroscience.",
+   "it": "Studenti e ricercatori di neuroscienze computazionali."
+  },
+  "category": "didattica",
+  "description": {
+   "en": "Browser-based graphical front end for assembling and trying neural network simulations with the NEST simulator.",
+   "it": "Interfaccia grafica, fornita come applicazione web, per costruire e provare simulazioni di reti neurali con il simulatore NEST."
+  }
+ },
+ "appimagehub:nexira": {
+  "audience": {
+   "en": "People who play on SMARTYcraft.",
+   "it": "Chi gioca su SMARTYcraft."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Unofficial launcher for the SMARTYcraft game handling sign-in, the game library, updates that install themselves and starting servers.",
+   "it": "Programma di avvio non ufficiale per SMARTYcraft che gestisce accesso, libreria dei giochi, aggiornamenti automatici e avvio dei server."
+  }
+ },
+ "appimagehub:nextdj": {
+  "audience": {
+   "en": "People who practise mixing or play DJ sets.",
+   "it": "Chi si esercita a mixare o fa serate da DJ."
+  },
+  "category": "voce",
+  "description": {
+   "en": "DJ console offering a pair of decks, waveform views, equalizer, filter controls and the option to record your set.",
+   "it": "Console da DJ con due piatti, forme d'onda, equalizzatore, filtri e registrazione della sessione."
+  }
+ },
+ "appimagehub:nicevault": {
+  "audience": {
+   "en": "People who want to protect portable files.",
+   "it": "Chi vuole proteggere file portatili."
+  },
+  "category": "sic",
+  "description": {
+   "en": "Creates encrypted containers stored as one file, which you can carry on a flash drive and unlock on several operating systems.",
+   "it": "Crea volumi cifrati contenuti in un singolo file, da portare su chiavetta USB e aprire su Linux, Windows o macOS."
+  }
+ },
+ "appimagehub:nine": {
+  "audience": {
+   "en": "Landlords who want to keep rental records in order.",
+   "it": "Chi affitta appartamenti e vuole tenerne i dati in ordine."
+  },
+  "category": "ufficio",
+  "description": {
+   "en": "Desktop tool for keeping track of properties you let to tenants, with the details always at hand.",
+   "it": "Gestione di immobili dati in affitto direttamente dal computer, con le informazioni sempre a portata."
+  }
+ },
+ "appimagehub:nohal": {
+  "audience": {
+   "en": "People who configure CNC machines with LinuxCNC.",
+   "it": "Chi configura macchine CNC con LinuxCNC."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "A visual environment for writing and editing HAL files, the configuration language used by LinuxCNC.",
+   "it": "Ambiente visuale per scrivere e modificare i file HAL, il linguaggio di configurazione di LinuxCNC."
+  }
+ },
+ "appimagehub:numa": {
+  "audience": {
+   "en": "Photographers who shoot RAW and refine their pictures.",
+   "it": "Chi fotografa in RAW e rifinisce gli scatti."
+  },
+  "category": "foto",
+  "description": {
+   "en": "Develops RAW photographs with masks, and helps pick the best shots using measurements.",
+   "it": "Sviluppo di fotografie RAW con maschere, e selezione degli scatti con misurazione della qualità."
+  }
+ },
+ "appimagehub:nutflix-pear": {
+  "audience": {
+   "en": "People curious about decentralized video and micropayments.",
+   "it": "Chi è curioso di video decentralizzati e pagamenti a micro-importi."
+  },
+  "category": "video",
+  "description": {
+   "en": "Decentralized video network on Nostr in which viewers pay for each chunk with Cashu electronic cash; it serves as a demo.",
+   "it": "Rete di video decentralizzata basata su Nostr, in cui si paga la visione a blocchi con moneta elettronica Cashu; è una dimostrazione."
+  }
+ },
+ "appimagehub:okilum": {
+  "audience": {
+   "en": "People who keep notes in Markdown and want quick access.",
+   "it": "Chi tiene le note in Markdown e le vuole consultare in fretta."
+  },
+  "category": "note",
+  "description": {
+   "en": "Reads and searches a directory containing Markdown notes arranged like an Obsidian vault, with everything staying local.",
+   "it": "Legge e cerca in una cartella di note Markdown organizzata come un vault di Obsidian, restando tutto in locale."
+  }
+ },
+ "appimagehub:olduvai": {
+  "audience": {
+   "en": "People who want to replay Prehistorik on current systems.",
+   "it": "Chi vuole rigiocare a Prehistorik su sistemi attuali."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "A from-scratch rebuild of the engine behind the 1991 platformer Prehistorik, written in C++ with SDL2; the original game data is required.",
+   "it": "Riscrittura da zero del motore del platform Prehistorik del 1991, in C++ con SDL2; servono i file originali del gioco."
+  }
+ },
+ "appimagehub:onefinance": {
+  "audience": {
+   "en": "People who track their finances without online services.",
+   "it": "Chi vuole controllare le proprie finanze senza servizi online."
+  },
+  "category": "contabilita",
+  "description": {
+   "en": "Application for following your personal financial situation, with data kept on your computer.",
+   "it": "Applicazione per seguire la propria situazione finanziaria, con dati conservati sul computer."
+  }
+ },
+ "appimagehub:openairstrike": {
+  "audience": {
+   "en": "People who own these helicopter games and want to replay them.",
+   "it": "Chi possiede questi giochi di elicotteri e vuole rigiocarli."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Game engine that runs the DivoGames shooters, meaning the third and second AirStrike chapters plus Gulf Thunder, relying on the original files supplied by the player.",
+   "it": "Motore di gioco che fa girare i titoli di DivoGames con elicotteri e jet, cioè il terzo e il secondo capitolo di AirStrike più Gulf Thunder, con i file originali dell'utente."
+  }
+ },
+ "appimagehub:openmap-studio": {
+  "audience": {
+   "en": "People who build interactive maps for the web.",
+   "it": "Chi realizza mappe interattive per il web."
+  },
+  "category": "gis",
+  "description": {
+   "en": "Application for building interactive maps on the desktop, built on top of the MapLibre mapping library for JavaScript.",
+   "it": "Applicazione da scrivania per creare mappe interattive, basata sulla libreria di mappe MapLibre per JavaScript."
+  }
+ },
+ "appimagehub:openquest-hub": {
+  "audience": {
+   "en": "People who manage a Quest headset or Android phone from a computer.",
+   "it": "Chi gestisce un visore Quest o un telefono Android dal computer."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Front end that makes ADB easier to use with VR headsets and Android devices.",
+   "it": "Interfaccia che semplifica l'uso di ADB per visori VR e dispositivi Android."
+  }
+ },
+ "appimagehub:openscreenplus": {
+  "audience": {
+   "en": "People who want to record what happens on their screen.",
+   "it": "Chi vuole registrare ciò che accade sullo schermo."
+  },
+  "category": "video",
+  "description": {
+   "en": "Screen recording tool; the available description is very sparse and lists no other features.",
+   "it": "Strumento per registrare lo schermo; la descrizione disponibile è molto scarna e non elenca altre funzioni."
+  }
+ },
+ "appimagehub:orbital-x": {
+  "audience": {
+   "en": "Programmers who work with AI and want models kept on their own machine.",
+   "it": "Chi programma con l'IA e vuole tenere i modelli sul proprio computer."
+  },
+  "category": "agenti",
+  "description": {
+   "en": "A development environment with an AI assistant that can use local models through Ollama, remembers the project and applies a three-level safety policy.",
+   "it": "Ambiente di sviluppo con assistente IA che può usare modelli locali tramite Ollama, tiene memoria del progetto e applica regole di sicurezza a tre livelli."
+  }
+ },
+ "appimagehub:orivon-browser": {
+  "audience": {
+   "en": "People who build or try web apps that need system access.",
+   "it": "Chi sviluppa o prova applicazioni web che hanno bisogno di accesso al sistema."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Early-stage web browser running web applications under permissions the user grants to each one, reaching network and files without any native install.",
+   "it": "Browser in fase iniziale che esegue applicazioni web con permessi concessi dall'utente a ciascuna, per accedere a rete e file senza installazioni native."
+  }
+ },
+ "appimagehub:outlo": {
+  "audience": {
+   "en": "People who read Microsoft or Gmail mail on the desktop.",
+   "it": "Chi usa la posta Microsoft o Gmail dal desktop."
+  },
+  "category": "comm",
+  "description": {
+   "en": "Mail program that connects to IMAP and Gmail accounts as well as ones from Outlook.com or Microsoft 365, with a layout resembling that of Outlook.",
+   "it": "Programma di posta che si collega ad account Gmail, IMAP, Outlook.com e Microsoft 365, con un aspetto simile a quello di Outlook."
+  }
+ },
+ "appimagehub:panepilot": {
+  "audience": {
+   "en": "People who handle many files and like dual-pane managers.",
+   "it": "Chi gestisce molti file e apprezza i gestori a doppio pannello."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "File manager with two panels, searching for names or inside files, batch renaming, a tag editor for songs and checksum verification.",
+   "it": "Gestore di file a due pannelli con ricerca per nome e contenuto, rinomina multipla, editor di tag musicali e controllo di checksum."
+  }
+ },
+ "appimagehub:pdf-bunny": {
+  "audience": {
+   "en": "People who want a lean PDF reader.",
+   "it": "Chi cerca un lettore PDF snello."
+  },
+  "category": "ufficio",
+  "description": {
+   "en": "Simple, quick reader for PDF documents, built on the Poppler library, for viewing files without extras.",
+   "it": "Lettore di PDF semplice e rapido, basato su Poppler, per consultare documenti senza fronzoli."
+  }
+ },
+ "appimagehub:pdf-equilibrist": {
+  "audience": {
+   "en": "People who often work with PDFs and care about privacy.",
+   "it": "Chi lavora spesso con i PDF e tiene alla riservatezza."
+  },
+  "category": "ufficio",
+  "description": {
+   "en": "Edits, annotates, converts and protects PDF documents directly on your computer, without sending data over the network.",
+   "it": "Modifica, annota, converte e protegge i documenti PDF direttamente sul computer, senza inviare dati in rete."
+  }
+ },
+ "appimagehub:pdfoxjs": {
+  "audience": {
+   "en": "People who like Vim and read a lot of PDFs.",
+   "it": "Chi ama Vim e legge molti PDF."
+  },
+  "category": "ufficio",
+  "description": {
+   "en": "Views and edits PDF documents using keyboard shortcuts in the style of Vim, which can be customised.",
+   "it": "Visualizza e modifica documenti PDF con scorciatoie da tastiera in stile Vim che si possono personalizzare."
+  }
+ },
+ "appimagehub:pearguard": {
+  "audience": {
+   "en": "Families who use parental controls.",
+   "it": "Famiglie che usano un controllo parentale."
+  },
+  "category": "sic",
+  "description": {
+   "en": "An app for the child's device that links to the parent's phone through Hyperswarm, then sends back a report of what is being done.",
+   "it": "App per il dispositivo del figlio che si collega a quello del genitore tramite Hyperswarm e comunica le attività svolte."
+  }
+ },
+ "appimagehub:pier-dock": {
+  "audience": {
+   "en": "People who want one customizable dock across several operating systems.",
+   "it": "Chi vuole personalizzare il desktop con un dock unico su più sistemi."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Glass-styled icon bar for the desktop that collects applications, widgets and shortcuts, standing in for the dock, taskbar or panel.",
+   "it": "Barra di icone dal look in vetro per il desktop, che raccoglie applicazioni, widget e scorciatoie e prende il posto di dock, barra delle applicazioni o pannello."
+  }
+ },
+ "appimagehub:plateshift": {
+  "audience": {
+   "en": "3D printing users whose printers are not made by Bambu.",
+   "it": "Chi stampa in 3D con macchine non Bambu."
+  },
+  "category": "design",
+  "description": {
+   "en": "Rewrites 3MF projects made in Bambu Studio or MakerWorld so they suit Creality and Flashforge printers, with no network needed.",
+   "it": "Converte i progetti 3MF di Bambu Studio e MakerWorld per stampanti Flashforge e Creality, senza rete."
+  }
+ },
+ "appimagehub:plazmic-legends": {
+  "audience": {
+   "en": "EverQuest Legends players on Linux.",
+   "it": "Chi gioca a EverQuest Legends su Linux."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Separate window showing the map and read-only player data of an EverQuest Legends installation that runs through Wine.",
+   "it": "Finestra separata che mostra la mappa e lo stato di sola lettura di un client EverQuest Legends in esecuzione con Wine."
+  }
+ },
+ "appimagehub:plural-star-desktop": {
+  "audience": {
+   "en": "People in plural systems who want a private record.",
+   "it": "Persone con un sistema plurale che vogliono un registro privato."
+  },
+  "category": "note",
+  "description": {
+   "en": "Offline journal for people with plural systems, recording who is fronting along with a system diary and history.",
+   "it": "Diario per sistemi plurali: tiene traccia di chi è al comando, del diario di sistema e dello storico, funzionando senza connessione."
+  }
+ },
+ "appimagehub:pomodoro-logger-enhanced": {
+  "audience": {
+   "en": "People who work in timed intervals and want to see how they spend time.",
+   "it": "Chi organizza il lavoro a intervalli e vuole vedere come usa il tempo."
+  },
+  "category": "progetti",
+  "description": {
+   "en": "Combines a Pomodoro timer, a kanban board of tasks, desktop activity tracking and charts, as an extended version of an archived project.",
+   "it": "Unisce timer Pomodoro, bacheca kanban di attività, tracciamento dell'uso del desktop e grafici, in una versione potenziata di un progetto archiviato."
+  }
+ },
+ "appimagehub:portablr": {
+  "audience": {
+   "en": "People who want to install and tidy up portable apps.",
+   "it": "Chi vuole installare e tenere in ordine app portatili."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Lets you browse, fetch and manage portable application bundles from a catalogue.",
+   "it": "Permette di sfogliare, scaricare e gestire pacchetti AppImage da un catalogo."
+  }
+ },
+ "appimagehub:prazycron": {
+  "audience": {
+   "en": "People who administer scheduled tasks on a system.",
+   "it": "Chi amministra attività pianificate sul sistema."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Manager for scheduled tasks, covering cron entries and timer units of systemd, usable graphically or in a terminal.",
+   "it": "Gestisce le attività pianificate di cron e i timer di systemd da un'interfaccia grafica o da terminale."
+  }
+ },
+ "appimagehub:pretty-printable-calendar": {
+  "audience": {
+   "en": "People who want a paper calendar for the household.",
+   "it": "Chi vuole un calendario cartaceo per la famiglia."
+  },
+  "category": "ufficio",
+  "description": {
+   "en": "Makes a calendar to print and hang on the fridge, with holidays through 2034 and personal events you can add or remove.",
+   "it": "Crea un calendario da stampare e appendere al frigorifero, con festività fino al 2034 ed eventi personali da aggiungere o togliere."
+  }
+ },
+ "appimagehub:prixumlauncher": {
+  "audience": {
+   "en": "Minecraft players with several profiles or mods.",
+   "it": "Chi gioca a Minecraft con più profili o mod."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Starts and manages Minecraft instances, with an editable theme and adjustable render scaling.",
+   "it": "Avvio e gestione di istanze di Minecraft, con temi modificabili e regolazione della scala di rendering."
+  }
+ },
+ "appimagehub:procdepmonitor": {
+  "audience": {
+   "en": "People who analyse how running programs behave.",
+   "it": "Chi analizza il comportamento dei programmi in esecuzione."
+  },
+  "category": "re",
+  "description": {
+   "en": "Shows which dependencies running processes have loaded, in a graphical window.",
+   "it": "Mostra quali librerie e dipendenze vengono caricate dai processi in esecuzione, con interfaccia grafica."
+  }
+ },
+ "appimagehub:proview": {
+  "audience": {
+   "en": "People who need to quickly read or sign documents and pictures.",
+   "it": "Chi deve consultare o firmare rapidamente documenti e immagini."
+  },
+  "category": "design",
+  "description": {
+   "en": "Opens documents written in Markdown and 3D STL models for reading, and lets you look at, change and sign pictures and PDF files.",
+   "it": "Apre documenti Markdown e modelli STL per consultarli, e permette di vedere, modificare e firmare immagini e file PDF."
+  }
+ },
+ "appimagehub:qriff": {
+  "audience": {
+   "en": "People who want to read a QR code without using a phone.",
+   "it": "Chi vuole leggere un codice QR senza usare il telefono."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Decodes QR codes right on the computer, without sending anything to outside services.",
+   "it": "Legge i codici QR direttamente sul computer, senza inviare nulla a servizi esterni."
+  }
+ },
+ "appimagehub:rasgo-modular": {
+  "audience": {
+   "en": "Musicians who explore electronic sound and modular synthesis.",
+   "it": "Chi fa musica elettronica e sperimenta con la sintesi modulare."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Modular synth that generates sound by itself: its patch cables are stateful objects, it plays as soon as it opens, and each seed yields a patch.",
+   "it": "Sintetizzatore modulare generativo in cui il cavo di collegamento è un oggetto con un proprio stato; suona subito all'apertura e crea patch da un seed."
+  }
+ },
+ "appimagehub:rebase-git": {
+  "audience": {
+   "en": "People who use Git and prefer a graphical interface.",
+   "it": "Chi usa Git e preferisce un'interfaccia grafica."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "Git client that runs on your own machine, reachable from a web page or a desktop window, for working with repositories.",
+   "it": "Client Git locale, usabile nel browser o come applicazione desktop, per gestire i repository."
+  }
+ },
+ "appimagehub:recodex": {
+  "audience": {
+   "en": "People who need to record or photograph what appears on the monitor.",
+   "it": "Chi deve registrare o fotografare ciò che appare sul monitor."
+  },
+  "category": "video",
+  "description": {
+   "en": "Captures the computer screen as video and takes screenshots, using a lightweight program.",
+   "it": "Registra lo schermo del computer e scatta schermate, con un'applicazione leggera."
+  }
+ },
+ "appimagehub:refconnect": {
+  "audience": {
+   "en": "Amateur radio operators using D-STAR.",
+   "it": "Radioamatori che usano D-STAR."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Reflector client for the DStar digital radio mode, connecting your radio to reflectors on the internet.",
+   "it": "Client DStar che collega una radio D-STAR ai reflector su internet."
+  }
+ },
+ "appimagehub:remotedesktop": {
+  "audience": {
+   "en": "People who often connect to many machines or routers.",
+   "it": "Chi si collega spesso a molti computer o router."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Collects and manages connections to remote machines over RDP, SSH, websites and MikroTik devices from a single window.",
+   "it": "Raccoglie e gestisce le connessioni a computer remoti via RDP, SSH, siti web e MikroTik da un'unica finestra."
+  }
+ },
+ "appimagehub:remwol-moonlight": {
+  "audience": {
+   "en": "People who want to play on one computer using another one's power.",
+   "it": "Chi vuole giocare da un computer usando la potenza di un altro."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Streams games and programs over the network from a second PC running Sunshine or Nvidia software, with hardware video decoding and gamepad support.",
+   "it": "Riceve in streaming giochi e programmi da un altro PC con Sunshine o GeForce Experience, con decodifica hardware e supporto a controller."
+  }
+ },
+ "appimagehub:retro-burner": {
+  "audience": {
+   "en": "Collectors of classic consoles and games.",
+   "it": "Collezionisti di console e giochi d'epoca."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Burning front end for older game systems, with profile-based steps for Sega, Sony and Microsoft disc images.",
+   "it": "Interfaccia per masterizzare dischi ottici di console storiche, con procedure guidate per Dreamcast, PS1, PS2, Saturn e Xbox 360."
+  }
+ },
+ "appimagehub:revya-desktop": {
+  "audience": {
+   "en": "People who want to use a Samsung phone as a TV player.",
+   "it": "Chi vuole usare il telefono Samsung come lettore per la TV."
+  },
+  "category": "video",
+  "description": {
+   "en": "Turns Samsung phones into media sources for a TV through ADB, guiding you from setup to launch.",
+   "it": "Trasforma i telefoni Samsung in sorgenti multimediali per la TV usando ADB, guidando dalla preparazione all'avvio."
+  }
+ },
+ "appimagehub:ritmo-music-tracker": {
+  "audience": {
+   "en": "People who compose music for 8-bit Atari computers.",
+   "it": "Chi compone musica per Atari a 8 bit."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Sequencer in tracker style for writing songs played by the sound chip inside Atari XL and XE computers.",
+   "it": "Tracker musicale per comporre brani per il chip sonoro POKEY dei computer Atari XL e XE."
+  }
+ },
+ "appimagehub:rockchip-flash-tool": {
+  "audience": {
+   "en": "People who update or restore Rockchip boards and devices.",
+   "it": "Chi aggiorna o ripristina schede e dispositivi Rockchip."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Writes firmware onto devices with Rockchip processors, using a graphical interface across several operating systems.",
+   "it": "Scrive il firmware sui dispositivi con processori Rockchip, con un'interfaccia grafica per vari sistemi operativi."
+  }
+ },
+ "appimagehub:rongyou": {
+  "audience": {
+   "en": "Students enrolled in courses on the RongYou platform.",
+   "it": "Studenti iscritti ai corsi della piattaforma RongYou."
+  },
+  "category": "didattica",
+  "description": {
+   "en": "Electron-based program that automates the course work on the Chinese RongYou learning platform.",
+   "it": "Programma basato su Electron che automatizza lo svolgimento dei corsi della piattaforma cinese RongYou."
+  }
+ },
+ "appimagehub:sailor": {
+  "audience": {
+   "en": "Researchers carrying out literature reviews.",
+   "it": "Chi conduce revisioni della letteratura scientifica."
+  },
+  "category": "didattica",
+  "description": {
+   "en": "Supports systematic literature reviews by tagging a group of papers according to an annotation scheme you define.",
+   "it": "Aiuta le revisioni sistematiche della letteratura annotando un insieme di articoli secondo uno schema di annotazione definito."
+  }
+ },
+ "appimagehub:scope-launcher": {
+  "audience": {
+   "en": "People who play Minecraft with mods.",
+   "it": "Chi gioca a Minecraft con mod."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Starts separate Minecraft setups and mod bundles, with Modrinth and CurseForge catalogues.",
+   "it": "Avvia istanze isolate di Minecraft e modpack, con cataloghi Modrinth e CurseForge."
+  }
+ },
+ "appimagehub:securevault": {
+  "audience": {
+   "en": "People who want to keep their credentials on their own computer.",
+   "it": "Chi vuole custodire le credenziali sul proprio computer."
+  },
+  "category": "sic",
+  "description": {
+   "en": "Local password manager using AES-256 encryption, able to import and export KeePass files, produce TOTP codes and sync through WebDAV.",
+   "it": "Gestore di password locale con cifratura AES-256, importazione ed esportazione KeePass, codici TOTP e sincronizzazione cifrata via WebDAV."
+  }
+ },
+ "appimagehub:serialarm-core": {
+  "audience": {
+   "en": "Engineers who develop control software for robot arms.",
+   "it": "Chi sviluppa software di controllo per bracci robotici."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "A C++17 core for the dynamics of serial robot arms, with gravity compensation and calibration, plus a workbench and ROS 2 adapters.",
+   "it": "Nucleo in C++17 per la dinamica di bracci robotici seriali, con compensazione della gravità e calibrazione, più un banco di lavoro e adattatori ROS 2."
+  }
+ },
+ "appimagehub:shiny-egg": {
+  "audience": {
+   "en": "People who create or alter stages for that Yoshi game.",
+   "it": "Chi crea o modifica livelli per quel gioco con Yoshi."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "Level editor for the SNES game starring Yoshi, used to change the stages of the game.",
+   "it": "Editor dei livelli per il gioco SNES con Yoshi come protagonista, con cui si modificano le mappe del gioco."
+  }
+ },
+ "appimagehub:shmoney": {
+  "audience": {
+   "en": "People who want to manage spending without a cloud or an account.",
+   "it": "Chi vuole gestire le proprie spese senza cloud né account."
+  },
+  "category": "contabilita",
+  "description": {
+   "en": "App for personal finance covering accounts, budgets, savings targets, statements and syncing with banks, stored in a single SQLite database, with categorisation done by AI on the device.",
+   "it": "App di finanza personale con conti, budget, obiettivi, resoconti e collegamento bancario in un solo file SQLite, con categorizzazione fatta da un'IA sul dispositivo."
+  }
+ },
+ "appimagehub:shuttlescp": {
+  "audience": {
+   "en": "People who move files to and from remote servers.",
+   "it": "Chi trasferisce file da e verso server remoti."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Graphical client for moving files over SFTP, SCP, FTP and FTPS with a pair of panes, dragging and resumable transfers, modelled after WinSCP.",
+   "it": "Client grafico per trasferire file via SFTP, SCP e FTP/FTPS con due pannelli, trascinamento e ripresa dei trasferimenti, ispirato a WinSCP."
+  }
+ },
+ "appimagehub:sicth": {
+  "audience": {
+   "en": "People who spend most of their time in the command line.",
+   "it": "Chi lavora molto nella riga di comando."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Terminal-based browser for files, with a text interface and fuzzy matching of names.",
+   "it": "Navigatore di file da terminale con interfaccia testuale e ricerca approssimata dei nomi."
+  }
+ },
+ "appimagehub:siderkit-break": {
+  "audience": {
+   "en": "People who work long hours at a computer and forget breaks.",
+   "it": "Chi lavora a lungo al computer e dimentica le pause."
+  },
+  "category": "accessibilita",
+  "description": {
+   "en": "Reminds you to rest during concentrated work, using Pomodoro sessions, a separate timer, a draggable overlay and a stored history.",
+   "it": "Promemoria delle pause per il lavoro intenso, con sessioni Pomodoro, conto alla rovescia, sovrapposizione mobile e storico locale."
+  }
+ },
+ "appimagehub:sigmastudio": {
+  "audience": {
+   "en": "People who analyse data and need statistical tools on their own computer.",
+   "it": "Chi analizza dati e ha bisogno di strumenti statistici sul proprio computer."
+  },
+  "category": "dati",
+  "description": {
+   "en": "A statistical workbench that works offline, inspired by SPSS and Minitab, for analysing data and checking results.",
+   "it": "Banco di lavoro statistico che funziona offline, ispirato a SPSS e Minitab, per analizzare dati e verificare i risultati."
+  }
+ },
+ "appimagehub:silo": {
+  "audience": {
+   "en": "People who want backups of their folders using rsync.",
+   "it": "Chi vuole copie di sicurezza delle proprie cartelle con rsync."
+  },
+  "category": "backup",
+  "description": {
+   "en": "Defines a set of data by including or excluding folders and copies it to a target location with rsync, showing a breakdown of what it holds.",
+   "it": "Definisce un insieme di dati scegliendo cartelle da includere o escludere e lo copia in una destinazione con rsync, mostrando un riepilogo del contenuto."
+  }
+ },
+ "appimagehub:simpledoomlauncher": {
+  "audience": {
+   "en": "People who play Doom with different mods.",
+   "it": "Chi gioca a Doom con diverse modifiche."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Basic program for choosing and starting versions and mods of the game Doom.",
+   "it": "Semplice programma per scegliere ed avviare le versioni e le modifiche del gioco Doom."
+  }
+ },
+ "appimagehub:simplenotes": {
+  "audience": {
+   "en": "People who want an Apple-style notes app with data under their control.",
+   "it": "Chi vuole un'app di note stile Apple con dati sotto il proprio controllo."
+  },
+  "category": "note",
+  "description": {
+   "en": "Notes app with rich text, folders, tags, tables and export; it works offline and syncs via a server you run yourself, merging edits instead of asking which version to keep.",
+   "it": "Blocco note con testo formattato, cartelle, tag, tabelle ed esportazione; funziona offline e sincronizza con un server proprio senza chiedere quale versione tenere."
+  }
+ },
+ "appimagehub:skinstrackr": {
+  "audience": {
+   "en": "CS2 players who own many items.",
+   "it": "Chi gioca a CS2 e ha molti oggetti."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Desktop helper for sorting out the items and caskets you hold in CS2.",
+   "it": "Aiuta a gestire inventario e unità di stoccaggio di CS2 dal desktop."
+  }
+ },
+ "appimagehub:skyport": {
+  "audience": {
+   "en": "People developing or testing devices with a serial interface.",
+   "it": "Chi sviluppa o collauda dispositivi con interfaccia seriale."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "Helper for debugging serial ports, written with Flutter and Rust to run across several systems.",
+   "it": "Assistente per il debug di porte seriali, sviluppato con Flutter e Rust per funzionare su vari sistemi."
+  }
+ },
+ "appimagehub:slatecompanion": {
+  "audience": {
+   "en": "Players of the open-world Zelda adventure on Wii U and Switch.",
+   "it": "Chi gioca all'avventura Zelda a mondo aperto per Wii U e Switch."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "A companion for the Zelda open-world adventure that syncs saves and offers a map, missions, cooking and a creature compendium.",
+   "it": "Compagno per l'avventura Zelda a mondo aperto: sincronizza i salvataggi e offre mappa, missioni, cucina e un compendio delle creature."
+  }
+ },
+ "appimagehub:slopamp": {
+  "audience": {
+   "en": "People who want one player for music, video and YouTube.",
+   "it": "Chi vuole un lettore unico per musica, video e YouTube."
+  },
+  "category": "video",
+  "description": {
+   "en": "Plays music and video files stored locally plus YouTube links, with playlists, a graphic equalizer, a visualizer, skins, yt-dlp downloads and a tool to cut and join clips.",
+   "it": "Riproduce file musicali e video locali e link di YouTube, con playlist, equalizzatore, visualizzatore, skin, download con yt-dlp e strumento per tagliare e unire clip."
+  }
+ },
+ "appimagehub:slpm": {
+  "audience": {
+   "en": "People who prefer managing programs through a simple browser interface.",
+   "it": "Chi preferisce gestire i programmi da un'interfaccia semplice nel browser."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Package manager driven from your browser on the same machine, used to add, run and uninstall applications.",
+   "it": "Gestore di pacchetti con interfaccia web locale per installare, avviare e rimuovere le applicazioni del sistema."
+  }
+ },
+ "appimagehub:snag": {
+  "audience": {
+   "en": "People who want to keep web videos or tracks for offline use.",
+   "it": "Chi vuole salvare video o brani dal web per usarli offline."
+  },
+  "category": "rete",
+  "description": {
+   "en": "You paste the address of a video and receive the file, as video or audio only, from YouTube plus well over one thousand further sites.",
+   "it": "Si incolla l'indirizzo di un video e si ottiene il file, in versione video o solo audio, da YouTube e da oltre mille altri siti."
+  }
+ },
+ "appimagehub:snap-prompt": {
+  "audience": {
+   "en": "AI image makers with prompts scattered around.",
+   "it": "Chi crea immagini con IA e ha molti prompt sparsi."
+  },
+  "category": "design",
+  "description": {
+   "en": "Stores, edits and previews your image-generation prompts and keeps them in step on several machines using Google Drive.",
+   "it": "Conserva, modifica e visualizza i prompt per Stable Diffusion e li sincronizza tra dispositivi tramite Google Drive."
+  }
+ },
+ "appimagehub:snapsort": {
+  "audience": {
+   "en": "People who want to sort many photos by person.",
+   "it": "Chi vuole ordinare molte foto per persona."
+  },
+  "category": "foto",
+  "description": {
+   "en": "Sorts and displays photos on the computer itself, grouping them by the faces it recognises.",
+   "it": "Ordina e consente di sfogliare le foto in locale, raggruppandole in base ai volti riconosciuti."
+  }
+ },
+ "appimagehub:soundcloud-mod": {
+  "audience": {
+   "en": "People who listen to SoundCloud on a computer.",
+   "it": "Chi ascolta SoundCloud dal computer."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Unofficial SoundCloud application for PCs without ads, with offline listening, song lyrics and an equalizer.",
+   "it": "Client non ufficiale per SoundCloud su computer, senza pubblicità, con ascolto offline, testi delle canzoni ed equalizzatore."
+  }
+ },
+ "appimagehub:sshfire": {
+  "audience": {
+   "en": "People who often work with remote servers.",
+   "it": "Chi lavora spesso con server remoti."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Desktop application whose name points to remote connections over SSH; the source gives no further details about its functions.",
+   "it": "Applicazione desktop per collegarsi a macchine remote tramite SSH, a quanto indica il nome; la scheda di origine non fornisce altri dettagli."
+  }
+ },
+ "appimagehub:still": {
+  "audience": {
+   "en": "People who develop and retouch photographs.",
+   "it": "Chi sviluppa e ritocca fotografie."
+  },
+  "category": "foto",
+  "description": {
+   "en": "Editor for tonality, colour and analogue grain in pictures, with some subtle glitch effects, which also reads RAW camera files.",
+   "it": "Corregge tono, colore e grana pellicola delle fotografie e aggiunge qualche disturbo controllato, aprendo anche file RAW."
+  }
+ },
+ "appimagehub:stratas": {
+  "audience": {
+   "en": "MCSR Ranked players who want to improve their run times.",
+   "it": "Chi gioca a MCSR Ranked e vuole migliorare i propri tempi."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Merges two MCSR Ranked match recordings, yours and a rival's of a rating you choose, into a single file for parallel viewing with per-segment details.",
+   "it": "Unisce in un solo file la tua registrazione di partita MCSR Ranked e quella di un altro giocatore, per guardarle affiancate e confrontare ogni tratto."
+  }
+ },
+ "appimagehub:streamhub": {
+  "audience": {
+   "en": "People who use several streaming services and want a single window.",
+   "it": "Chi usa più servizi di streaming e vuole una finestra sola."
+  },
+  "category": "video",
+  "description": {
+   "en": "Puts the websites of the major video services under one interface, with each service still playing its own content.",
+   "it": "Raccoglie in un'unica interfaccia i siti di streaming ufficiali, come Netflix o Disney+, lasciando la riproduzione ai servizi stessi."
+  }
+ },
+ "appimagehub:streaming": {
+  "audience": {
+   "en": "People who follow live video from several platforms.",
+   "it": "Chi segue dirette video di più piattaforme."
+  },
+  "category": "video",
+  "description": {
+   "en": "Client that gathers live streams and video from several Chinese platforms, among them Huya, Bilibili and Douyu, inside one application.",
+   "it": "Client per guardare dirette e contenuti video da diverse piattaforme cinesi, tra cui Huya, Bilibili e Douyu, in un'unica applicazione."
+  }
+ },
+ "appimagehub:stremio-offline": {
+  "audience": {
+   "en": "People who run their own Stremio server.",
+   "it": "Chi gestisce un proprio server Stremio."
+  },
+  "category": "video",
+  "description": {
+   "en": "A front end for Stremio catalogs and addons with playback, queued downloads and a library kept on disk, used with your own server.",
+   "it": "Client per cataloghi e addon di Stremio con riproduzione, coda di scaricamento e libreria locale, usato con un server proprio."
+  }
+ },
+ "appimagehub:studiomio": {
+  "audience": {
+   "en": "People who produce music on a computer.",
+   "it": "Chi produce musica al computer."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Digital audio workstation for composing and recording music, with time warping of clips along the lines of Ableton's software.",
+   "it": "Stazione di lavoro audio digitale per comporre e registrare musica, con allungamento e compressione del tempo delle tracce come nei software di Ableton."
+  }
+ },
+ "appimagehub:syntaxtutor": {
+  "audience": {
+   "en": "Students of compilers and formal languages.",
+   "it": "Studenti di compilatori e linguaggi formali."
+  },
+  "category": "didattica",
+  "description": {
+   "en": "Interactive tool for studying LL(1) as well as SLR(1) parsing: it builds arbitrary grammars and walks through computing FIRST, FOLLOW, closures and tables with feedback at each stage.",
+   "it": "Strumento interattivo per imparare i parser LL(1) e SLR(1): genera grammatiche casuali e guida passo dopo passo nel calcolo di FIRST, FOLLOW, chiusure e tabelle."
+  }
+ },
+ "appimagehub:tartan": {
+  "audience": {
+   "en": "University students who want to organise their semester.",
+   "it": "Chi studia all'università e vuole organizzare il semestre."
+  },
+  "category": "ufficio",
+  "description": {
+   "en": "Brings courses, due dates, LaTeX-capable notes, marks and course websites into a single program, relying on ordinary local files and requiring no account.",
+   "it": "Riunisce in un solo programma corsi, scadenze, appunti con formule LaTeX, voti e siti dei corsi, usando semplici file locali e nessun account."
+  }
+ },
+ "appimagehub:taskai": {
+  "audience": {
+   "en": "People who take notes and want automatic tidying without the cloud.",
+   "it": "Chi prende appunti e vuole un riordino automatico senza cloud."
+  },
+  "category": "note",
+  "description": {
+   "en": "Collects notes and has a local AI, via Ollama, tidy them up as you write.",
+   "it": "Raccoglie appunti e li fa riordinare in tempo reale da un'IA locale tramite Ollama."
+  }
+ },
+ "appimagehub:tennoworth": {
+  "audience": {
+   "en": "Warframe players who trade items.",
+   "it": "Chi gioca a Warframe e commercia oggetti."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Dashboard for Warframe that compares your inventory with market prices and points out what is best to sell now.",
+   "it": "Pannello per Warframe che confronta l'inventario con i prezzi del mercato e indica cosa convenga vendere ora."
+  }
+ },
+ "appimagehub:tensela": {
+  "audience": {
+   "en": "Architects who want to model parametrically.",
+   "it": "Architetti che vogliono modellare in modo parametrico."
+  },
+  "category": "architettura",
+  "description": {
+   "en": "Parametric design shaped for how architects think, where models change as their parameters change.",
+   "it": "Progettazione parametrica pensata per chi ragiona da architetto, con modelli che cambiano al variare dei parametri."
+  }
+ },
+ "appimagehub:termalith": {
+  "audience": {
+   "en": "Admins who manage many servers and machines from one program.",
+   "it": "Chi gestisce molti server e macchine da un solo programma."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Remote administration gathered in a single window: secure shell terminals, file transfers, remote desktops, tunnels, serial ports, Telnet plus network utilities.",
+   "it": "Amministrazione remota raccolta in una finestra: terminali SSH e Mosh, trasferimenti di file, desktop remoti, tunnel, porte seriali, Telnet e utilità di rete."
+  }
+ },
+ "appimagehub:text-diff-view": {
+  "audience": {
+   "en": "People who need to compare versions of a text.",
+   "it": "Chi deve confrontare versioni di un testo."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "Puts two texts next to each other, highlights their differences using the editor engine behind VS Code, and can produce unified patches offline.",
+   "it": "Confronta due testi affiancati con il motore di differenze di VS Code e genera patch unified, tutto offline."
+  }
+ },
+ "appimagehub:tiddlui": {
+  "audience": {
+   "en": "People looking for an application based on Tiddlui.",
+   "it": "Chi cerca un'applicazione basata su Tiddlui."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "A desktop application built with Tauri; the source gives no further details.",
+   "it": "Applicazione desktop costruita con Tauri; la fonte non indica altre funzioni."
+  }
+ },
+ "appimagehub:tilesmith": {
+  "audience": {
+   "en": "Video technicians and event crews who plan LED walls.",
+   "it": "Tecnici video e allestitori di eventi che progettano muri LED."
+  },
+  "category": "design",
+  "description": {
+   "en": "Planning tool for LED video walls: generates pixel maps, engineering drawings, cable labels and calibration patterns, and can output live video over NDI, Spout or Syphon.",
+   "it": "Prepara i muri LED prima dell'allestimento: mappe dei pixel, schemi tecnici, etichette dei cavi e pattern di prova, con uscita video NDI, Spout e Syphon."
+  }
+ },
+ "appimagehub:time-series-explorer": {
+  "audience": {
+   "en": "People who analyse large measurement logs or historical series.",
+   "it": "Chi analizza misure o serie storiche di grandi dimensioni."
+  },
+  "category": "dati",
+  "description": {
+   "en": "Lets you inspect big sets of time-based data stored as CSV, Parquet or MAT files, querying them with DuckDB, even without a network connection.",
+   "it": "Permette di esaminare grandi insiemi di dati temporali in file CSV, Parquet o MAT, interrogandoli con DuckDB, anche senza connessione."
+  }
+ },
+ "appimagehub:timeline": {
+  "audience": {
+   "en": "Readers and students who want to link what they read across time.",
+   "it": "Chi studia testi e vuole collegare le letture nel tempo."
+  },
+  "category": "note",
+  "description": {
+   "en": "Arranges your reading material along a chronology, showing how works reply to, draw on and oppose one another over the centuries.",
+   "it": "Dispone su una linea del tempo i libri e gli scritti che leggi, per vedere come si rispondono e si contraddicono nei secoli, come un grafo di note ordinato per data."
+  }
+ },
+ "appimagehub:token-dashboard": {
+  "audience": {
+   "en": "People who use Claude Code and want to see where the cost goes.",
+   "it": "Chi usa Claude Code e vuole capire quanto spende."
+  },
+  "category": "agenti",
+  "description": {
+   "en": "Reads the session logs that Claude Code stores on the computer and charts cost per request, tool usage, subagents, cache behaviour and hints, all without a connection.",
+   "it": "Legge i registri delle sessioni di Claude Code salvati sul computer e mostra costi per richiesta, uso degli strumenti, subagenti, cache e suggerimenti, senza connessione."
+  }
+ },
+ "appimagehub:tomotexture-steamos": {
+  "audience": {
+   "en": "Tomodachi Life players who want to edit textures.",
+   "it": "Chi gioca a Tomodachi Life e vuole modificare le texture."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Editor for the canvases inside Tomodachi Life saves, ported to Linux and the Deck handheld running SteamOS.",
+   "it": "Editor delle tele presenti nei salvataggi di Tomodachi Life, portato su Linux, SteamOS e console Deck."
+  }
+ },
+ "appimagehub:toph": {
+  "audience": {
+   "en": "People who prefer dictating to typing.",
+   "it": "Chi preferisce dettare invece di scrivere."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Converts speech into written text, so you can dictate documents and messages to the computer.",
+   "it": "Trasforma la voce in testo scritto, per dettare documenti e messaggi al computer."
+  }
+ },
+ "appimagehub:torchat": {
+  "audience": {
+   "en": "People who want to chat while staying anonymous.",
+   "it": "Chi vuole chiacchierare mantenendo l'anonimato."
+  },
+  "category": "comm",
+  "description": {
+   "en": "Messenger linking users directly, with no central server; messages travel across Tor so that your identity stays hidden.",
+   "it": "Messaggistica diretta tra utenti senza server centrale, con il traffico instradato sulla rete Tor per mantenere privata l'identità."
+  }
+ },
+ "appimagehub:torosu": {
+  "audience": {
+   "en": "People who play osu! and use companion tools.",
+   "it": "Chi gioca a osu! e usa strumenti di contorno."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "A collection of tools for the stable version of osu! brought together in one application.",
+   "it": "Raccolta di strumenti per la versione stable di osu! riuniti in una sola applicazione."
+  }
+ },
+ "appimagehub:torreaderpdf": {
+  "audience": {
+   "en": "People who deal with big sets of drawings and PDF documents.",
+   "it": "Chi lavora con grandi serie di disegni e documenti PDF."
+  },
+  "category": "ufficio",
+  "description": {
+   "en": "PDF reader and editor working offline that compares revisions, runs OCR, signs, compresses, repairs, converts and permanently blacks out text.",
+   "it": "Lettore e editor PDF che lavora offline: confronta revisioni, esegue OCR, firma, comprime, ripara, converte e oscura il testo in modo definitivo."
+  }
+ },
+ "appimagehub:tracescope": {
+  "audience": {
+   "en": "Developers and testers who analyse logs and traces.",
+   "it": "Chi analizza log e tracce durante lo sviluppo o il collaudo."
+  },
+  "category": "sviluppo",
+  "description": {
+   "en": "Imports telemetry logs from several formats, lets you filter them, charts and summarizes the data, and exports what you find.",
+   "it": "Apre registri di telemetria strutturati da più formati, li filtra, ne mostra grafici e statistiche e permette di esportare i risultati."
+  }
+ },
+ "appimagehub:triforce": {
+  "audience": {
+   "en": "People who own that Zelda game and want to play it on a PC.",
+   "it": "Chi possiede quel gioco di Zelda e vuole giocarlo sul PC."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Builds a PC edition of the Nintendo 64 Zelda adventure from the game copy that the user owns; it is an unofficial variant of the project.",
+   "it": "Costruisce una versione per PC dell'avventura Zelda per Nintendo 64 a partire dalla copia del gioco posseduta dall'utente; è una variante non ufficiale."
+  }
+ },
+ "appimagehub:tunelle": {
+  "audience": {
+   "en": "People who listen to high-quality audio files and want to see their format.",
+   "it": "Chi ascolta file audio di qualità e vuole vederne il formato."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Plays local music and web radio stations, shows the audio format of each track, and has playlists, a queue and an equalizer with ten sliders.",
+   "it": "Riproduce la tua libreria musicale e le radio su internet, mostrando il formato di ogni brano, con equalizzatore a dieci bande e playlist."
+  }
+ },
+ "appimagehub:tuvora": {
+  "audience": {
+   "en": "People who watch IPTV channels from a subscription or their own lists.",
+   "it": "Chi guarda canali IPTV da abbonamento o da liste proprie."
+  },
+  "category": "video",
+  "description": {
+   "en": "Plays IPTV lists in M3U, Xtream or Stalker form with a programme guide, and doubles as a general media player.",
+   "it": "Riproduce liste IPTV nei formati M3U, Xtream o Stalker con guida ai programmi, e serve anche come lettore multimediale."
+  }
+ },
+ "appimagehub:tuxenc": {
+  "audience": {
+   "en": "People who maintain a library of films and series.",
+   "it": "Chi gestisce una libreria di film e serie."
+  },
+  "category": "video",
+  "description": {
+   "en": "Transcodes a batch of videos in parallel on CPU or graphics card, and renames films and series into a library; HandBrake presets can be imported.",
+   "it": "Converte più video insieme usando CPU e scheda grafica, e rinomina film e serie TV nella libreria, importando i preset di HandBrake."
+  }
+ },
+ "appimagehub:udcap-control": {
+  "audience": {
+   "en": "People who use UDCAP gloves with their computer.",
+   "it": "Chi usa i guanti UDCAP con il proprio computer."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "A control application for UDCAP gloves, meant for setting them up and using them from the computer.",
+   "it": "Applicazione di controllo per i guanti UDCAP, pensata per configurarli e usarli dal computer."
+  }
+ },
+ "appimagehub:ugurugu": {
+  "audience": {
+   "en": "People who draw and make stylized animations.",
+   "it": "Chi disegna e anima in stile grafico."
+  },
+  "category": "design",
+  "description": {
+   "en": "Drawing program for making animations of shaky, boiling outlines with crisp, blocky edges.",
+   "it": "Programma di disegno per creare animazioni a linee tremolanti, con tratti a pixel vivaci."
+  }
+ },
+ "appimagehub:urbudget": {
+  "audience": {
+   "en": "People who plan spending and prefer not to rely on the cloud.",
+   "it": "Chi vuole pianificare le spese senza affidarsi al cloud."
+  },
+  "category": "contabilita",
+  "description": {
+   "en": "Personal budgeting with envelopes where each unit of money gets a job; data stays on the device, with optional encrypted syncing.",
+   "it": "Gestione del bilancio personale a buste, assegnando ogni euro a una voce; i dati restano in locale, con sincronizzazione cifrata opzionale."
+  }
+ },
+ "appimagehub:usbsid-configtool": {
+  "audience": {
+   "en": "Owners of a USBSID-Pico board for SID chips.",
+   "it": "Chi possiede una scheda USBSID-Pico per chip SID."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Graphical tool for setting up the USBSID-Pico board: sockets, SID chip detection, clock, LEDs, and saving settings to INI files.",
+   "it": "Strumento grafico per impostare la scheda USBSID-Pico: socket, rilevamento dei chip SID, clock, LED, e salvataggio in file INI."
+  }
+ },
+ "appimagehub:utilpaisagem": {
+  "audience": {
+   "en": "People who use the FlightGear flight simulator.",
+   "it": "Chi usa il simulatore di volo FlightGear."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "A tool for preparing photographic scenery of landscapes in FlightGear.",
+   "it": "Strumento per preparare lo scenario fotografico dei paesaggi in FlightGear."
+  }
+ },
+ "appimagehub:vease": {
+  "audience": {
+   "en": "People who analyse data and want to plot it.",
+   "it": "Chi analizza dati e li vuole rappresentare graficamente."
+  },
+  "category": "dati",
+  "description": {
+   "en": "Program for turning data into charts and plots, available both on the desktop and as a cloud service.",
+   "it": "Programma per visualizzare dati in grafici, disponibile sia sul desktop sia in versione nel cloud."
+  }
+ },
+ "appimagehub:velkrys": {
+  "audience": {
+   "en": "People looking for an alternative file explorer.",
+   "it": "Chi cerca un esploratore di file alternativo."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "File manager for moving around folders and documents on your computer.",
+   "it": "Gestore di file per navigare tra cartelle e documenti sul computer."
+  }
+ },
+ "appimagehub:velo": {
+  "audience": {
+   "en": "People who edit footage and want an approachable tool.",
+   "it": "Chi monta filmati e cerca uno strumento accessibile."
+  },
+  "category": "video",
+  "description": {
+   "en": "Timeline-based video editor that works with clips non-destructively, meant to be easy to pick up.",
+   "it": "Programma di montaggio video non lineare con linea temporale, pensato per risultare semplice da usare."
+  }
+ },
+ "appimagehub:veritypdf": {
+  "audience": {
+   "en": "People who handle confidential PDFs and want to work on them locally.",
+   "it": "Chi tratta PDF riservati e vuole lavorarli in locale."
+  },
+  "category": "ufficio",
+  "description": {
+   "en": "Edits, arranges, annotates, merges, splits, redacts and optimizes PDFs on the device itself, with no online uploads.",
+   "it": "Modifica, ordina, annota, unisce, divide, oscura e ottimizza PDF direttamente sul dispositivo, senza caricamenti online."
+  }
+ },
+ "appimagehub:video-cut": {
+  "audience": {
+   "en": "People who do simple video editing.",
+   "it": "Chi fa montaggi video semplici."
+  },
+  "category": "video",
+  "description": {
+   "en": "Trims and joins footage on a timeline, inserts still pictures with audio tracks, and crops or rotates clips.",
+   "it": "Taglia e unisce filmati su una linea del tempo, inserisce immagini con una colonna sonora, ritaglia e ruota i clip."
+  }
+ },
+ "appimagehub:vidmask": {
+  "audience": {
+   "en": "People who make video calls and want to hide their background.",
+   "it": "Chi fa videochiamate e vuole nascondere lo sfondo."
+  },
+  "category": "video",
+  "description": {
+   "en": "Virtual camera focused on privacy that swaps out whatever sits behind the person filmed by the webcam.",
+   "it": "Telecamera virtuale attenta alla privacy che sostituisce lo sfondo dietro la persona ripresa dalla webcam."
+  }
+ },
+ "appimagehub:vinylflowplus": {
+  "audience": {
+   "en": "People who are interested in this audio program.",
+   "it": "Chi è interessato a questo programma audio."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Audio app for which the source gives no description; the category alone only tells us that it deals with sound.",
+   "it": "App audio di cui la fonte non fornisce descrizione; dalla categoria si può dedurre soltanto che riguarda l'audio."
+  }
+ },
+ "appimagehub:vitathemecreator": {
+  "audience": {
+   "en": "People who customise the look of their PS Vita.",
+   "it": "Chi personalizza l'aspetto della propria PS Vita."
+  },
+  "category": "design",
+  "description": {
+   "en": "Builds custom themes for the PS Vita; a rewrite of the older ThemeBUILDER tool.",
+   "it": "Crea temi personalizzati per PS Vita, come reimplementazione di ThemeBUILDER."
+  }
+ },
+ "appimagehub:vosk-dictation": {
+  "audience": {
+   "en": "People who prefer dictating text by voice in Russian.",
+   "it": "Chi preferisce dettare il testo a voce, in russo."
+  },
+  "category": "accessibilita",
+  "description": {
+   "en": "Transcribes spoken Russian offline and enters the words into the active text box, living quietly in the tray.",
+   "it": "Riconosce il parlato in russo senza rete e scrive il testo nel campo selezionato, restando nell'area di notifica."
+  }
+ },
+ "appimagehub:vpnrouter": {
+  "audience": {
+   "en": "People who want a VPN for only certain programs.",
+   "it": "Chi vuole usare la VPN solo per certi programmi."
+  },
+  "category": "vpn",
+  "description": {
+   "en": "Sends only the traffic of selected applications through the VPN, leaving the rest on the regular connection.",
+   "it": "Instrada nella VPN solo il traffico di alcune applicazioni scelte, lasciando le altre sulla connessione normale."
+  }
+ },
+ "appimagehub:vr-wakerhd": {
+  "audience": {
+   "en": "People who have a VR headset and own the game.",
+   "it": "Chi ha un visore VR e possiede il gioco."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Virtual reality adaptation of a Zelda series game, played from a first-person view with motion controllers and a physical sword.",
+   "it": "Adattamento in realtà virtuale di un capitolo della serie Zelda, con visuale in prima persona, controller di movimento e spada fisica."
+  }
+ },
+ "appimagehub:waftty": {
+  "audience": {
+   "en": "People who often use the command line.",
+   "it": "Chi usa spesso la riga di comando."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Lean terminal program that organizes sessions into separate tabs for the shell.",
+   "it": "Emulatore di terminale leggero che organizza le sessioni in schede."
+  }
+ },
+ "appimagehub:wage-slave-motivator": {
+  "audience": {
+   "en": "Salaried workers who want to stay focused.",
+   "it": "Chi lavora a stipendio e vuole restare concentrato."
+  },
+  "category": "progetti",
+  "description": {
+   "en": "Floating widget that counts up your pay as the seconds pass, plus a focus timer and a countdown to the next payday.",
+   "it": "Mostra il guadagno che cresce in tempo reale in un piccolo riquadro mobile, con timer Pomodoro e conto alla rovescia verso il giorno di paga."
+  }
+ },
+ "appimagehub:wallie": {
+  "audience": {
+   "en": "People who use WhatsApp on the computer with several numbers.",
+   "it": "Chi usa WhatsApp dal computer con più numeri."
+  },
+  "category": "comm",
+  "description": {
+   "en": "An unofficial WhatsApp client built on Electron, with several accounts and extension support.",
+   "it": "Client WhatsApp non ufficiale basato su Electron, con più account e supporto a estensioni."
+  }
+ },
+ "appimagehub:wavebit": {
+  "audience": {
+   "en": "People who listen to music from several sources and want one place.",
+   "it": "Chi ascolta musica da fonti diverse e vuole un solo posto."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Player for the music files you already own that matches them to your Spotify collection and embeds YouTube Music in the same window.",
+   "it": "Riproduttore per i propri file musicali che li abbina alla libreria Spotify e include YouTube Music nella stessa finestra."
+  }
+ },
+ "appimagehub:wazzup": {
+  "audience": {
+   "en": "People on a GNOME desktop who want WhatsApp on the computer.",
+   "it": "Chi usa GNOME e vuole WhatsApp sul computer."
+  },
+  "category": "comm",
+  "description": {
+   "en": "Allows you to chat through WhatsApp inside a GNOME desktop session, without reaching for the phone.",
+   "it": "Permette di scrivere su WhatsApp dal desktop GNOME, senza usare il telefono."
+  }
+ },
+ "appimagehub:wfinfo": {
+  "audience": {
+   "en": "People who play Warframe on Linux.",
+   "it": "Chi gioca a Warframe su Linux."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Reads Warframe relic rewards with OCR and shows their prices on the market.",
+   "it": "Riconosce con l'OCR le ricompense delle reliquie di Warframe e ne mostra i prezzi di mercato."
+  }
+ },
+ "appimagehub:whatslnx": {
+  "audience": {
+   "en": "People who want WhatsApp in a computer window.",
+   "it": "Chi vuole WhatsApp in una finestra del computer."
+  },
+  "category": "comm",
+  "description": {
+   "en": "Unofficial client for using WhatsApp from the desktop, with a minimal interface.",
+   "it": "Client non ufficiale per usare WhatsApp dal desktop, con interfaccia minimale."
+  }
+ },
+ "appimagehub:wicaby": {
+  "audience": {
+   "en": "People who keep a media library on a home server.",
+   "it": "Chi tiene una libreria multimediale su un server di casa."
+  },
+  "category": "video",
+  "description": {
+   "en": "Client for watching your own content from Emby, Jellyfin or Plex servers, and also from WebDAV and SMB shares.",
+   "it": "Client per guardare i propri contenuti da server Emby, Jellyfin e Plex, oltre che da fonti WebDAV e SMB."
+  }
+ },
+ "appimagehub:wiim-control": {
+  "audience": {
+   "en": "People with WiiM devices who prefer managing them on the desktop.",
+   "it": "Chi ha dispositivi WiiM e li vuole gestire dal desktop."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Allows you to operate WiiM audio devices, such as the amplifiers of that range, directly from the computer.",
+   "it": "Permette di comandare dal computer i dispositivi audio WiiM, come gli amplificatori della serie."
+  }
+ },
+ "appimagehub:worktime": {
+  "audience": {
+   "en": "People who want to know where their time goes.",
+   "it": "Chi vuole sapere dove va il proprio tempo."
+  },
+  "category": "progetti",
+  "description": {
+   "en": "Records how your working hours are spread across the day, useful for seeing where time goes.",
+   "it": "Registra come si distribuiscono le ore di lavoro nella giornata, utile per capire dove va il tempo."
+  }
+ },
+ "appimagehub:writereallyfree": {
+  "audience": {
+   "en": "People who write on a FreeWrite device.",
+   "it": "Chi scrive su un dispositivo FreeWrite."
+  },
+  "category": "backup",
+  "description": {
+   "en": "Pulls documents off FreeWrite typewriters through USB, sorts them into folders and converts them to formats like TXT or DOCX.",
+   "it": "Salva via USB i documenti delle macchine da scrivere FreeWrite, li ordina in cartelle e li converte in formati come TXT e DOCX."
+  }
+ },
+ "appimagehub:xjaus": {
+  "audience": {
+   "en": "People who stream Xbox games.",
+   "it": "Chi gioca Xbox in streaming."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Independent desktop program for cloud streaming from Xbox or for remote streaming from a home console.",
+   "it": "Programma indipendente per giocare in streaming dal servizio cloud di Xbox o dalla propria console di casa."
+  }
+ },
+ "appimagehub:xtomarkdown": {
+  "audience": {
+   "en": "People who need to turn documents into Markdown text.",
+   "it": "Chi deve trasformare documenti in testo Markdown."
+  },
+  "category": "ufficio",
+  "description": {
+   "en": "Turns Word files, PDFs, slide decks, web pages and more into Markdown; you just drag the files onto the window.",
+   "it": "Converte documenti Word, PDF, presentazioni, pagine HTML e altri in Markdown trascinando i file nella finestra."
+  }
+ },
+ "appimagehub:yaya": {
+  "audience": {
+   "en": "People who want a dice game to play together.",
+   "it": "Chi cerca un gioco di dadi da fare in compagnia."
+  },
+  "category": "didattica",
+  "description": {
+   "en": "Collection of dice games for the whole household in the style of Yahtzee and its relatives, such as Yatzy, Crag and Yacht, for up to eight players.",
+   "it": "Raccolta di giochi di dadi per la famiglia nello stile di Yahtzee e simili, tra cui Yatzy, Crag e Yacht, fino a otto giocatori."
+  }
+ },
+ "appimagehub:yoinks-gui-fork": {
+  "audience": {
+   "en": "People who want to keep online videos and music on their disk.",
+   "it": "Chi vuole conservare sul disco video e musica trovati online."
+  },
+  "category": "video",
+  "description": {
+   "en": "Saves clips and songs from a long list of sites, YouTube among them, using yt-dlp and a companion browser extension.",
+   "it": "Scarica video e brani da YouTube, SoundCloud, Bandcamp e molti altri siti, con un'estensione per il browser e yt-dlp alla base."
+  }
+ },
+ "appimagehub:youputdesk": {
+  "audience": {
+   "en": "People who play that service from a computer.",
+   "it": "Chi ascolta YouTube Music dal computer."
+  },
+  "category": "voce",
+  "description": {
+   "en": "Player of YouTube Music offering an equalizer, lyrics that follow the song, themes, a compact window, global shortcuts and Discord presence.",
+   "it": "Applicazione per YouTube Music con equalizzatore, testi sincronizzati, temi, mini player, scorciatoie globali e stato su Discord."
+  }
+ },
+ "appimagehub:yumeshelf": {
+  "audience": {
+   "en": "People who play visual novels and have many installed.",
+   "it": "Chi gioca a visual novel e ne ha molte installate."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Shelf of games, mostly visual novels, with quick launching and save editing, so you need not dig through folders.",
+   "it": "Raccolta di giochi, soprattutto visual novel, con avvio rapido e modifica dei salvataggi, per non cercarli nelle cartelle."
+  }
+ },
+ "appimagehub:zeroed": {
+  "audience": {
+   "en": "Players of shooter games who want an always visible crosshair.",
+   "it": "Chi gioca a sparatutto e vuole un mirino sempre visibile."
+  },
+  "category": "sistema",
+  "description": {
+   "en": "Draws an aiming reticle over whatever game is running and remembers separate settings for each title.",
+   "it": "Sovrappone un mirino allo schermo per qualsiasi gioco e conserva un profilo diverso per ogni titolo."
+  }
+ },
+ "appimagehub:zeronet": {
+  "audience": {
+   "en": "People who look for a decentralised network that is hard to block.",
+   "it": "Chi cerca una rete decentralizzata e difficile da bloccare."
+  },
+  "category": "rete",
+  "description": {
+   "en": "Censorship-resistant network with a Rust core, a command-line client and an Android app, for publishing and visiting sites without central servers.",
+   "it": "Rete resistente alla censura con nucleo in Rust, client da terminale e app Android per pubblicare e visitare siti senza server centrali."
+  }
+ }
+}

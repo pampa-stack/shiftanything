@@ -1,13 +1,13 @@
 {
-  "added": 94,
+  "added": 97,
   "coverage": {
-    "license": 94,
-    "taxonomy": 94,
-    "taxonomy_and_license": 94
+    "license": 97,
+    "taxonomy": 97,
+    "taxonomy_and_license": 97
   },
   "refused": {},
   "systems": {
-    "linux/x64": 42,
+    "linux/x64": 45,
     "windows/x64": 54
   },
   "sample": [
@@ -33,6 +33,35 @@
     "petdex"
   ],
   "cards": [
+    {
+      "id": "app-lepse-lepse",
+      "name": "Lepse",
+      "website": "https://lepse.app",
+      "attribution": null,
+      "license": {
+        "tag": "v0.4.3",
+        "license": "AGPL-3.0-only",
+        "source": "https://flathub.org/api/v2/appstream/app.lepse.Lepse"
+      },
+      "price": {
+        "status": "free",
+        "scope": "public download of this release",
+        "source": "https://github.com/lepsehq/lepse/releases/tag/v0.4.3"
+      },
+      "category": "progetti",
+      "description": {
+        "it": "Collega le attivit\u00e0 agli obiettivi e misura le sessioni di lavoro con un timer.",
+        "en": "Connect tasks to goals and time work sessions with a timer."
+      },
+      "systems": {
+        "linux/x64": {
+          "kind": "AppImage",
+          "url": "https://github.com/lepsehq/lepse/releases/download/v0.4.3/lepse_0.4.3_amd64.AppImage",
+          "sha256": "2d9fbb6970073a859a91dce12f7d6eff6a29324e3d92e4bab72b792721fc4e95",
+          "bytes": 185874740
+        }
+      }
+    },
     {
       "id": "app-twintaillauncher-ttl",
       "name": "Twintail Launcher",
@@ -60,6 +89,35 @@
           "url": "https://github.com/TwintailTeam/TwintailLauncher/releases/download/ttl-v2.5.5/twintaillauncher_2.5.5_x64-setup.exe",
           "sha256": "d36bd7d97f06fc1c6334e508da619b0f818a62f711037b734c32b2fd00d4a327",
           "bytes": 4901072
+        }
+      }
+    },
+    {
+      "id": "art-darkly-darkly",
+      "name": "Darkly",
+      "website": "https://darkly.art",
+      "attribution": null,
+      "license": {
+        "tag": "v0.11.1",
+        "license": "AGPL-3.0-or-later",
+        "source": "https://flathub.org/api/v2/appstream/art.darkly.Darkly"
+      },
+      "price": {
+        "status": "free",
+        "scope": "public download of this release",
+        "source": "https://github.com/darkly-art/darkly/releases/tag/v0.11.1"
+      },
+      "category": "foto",
+      "description": {
+        "it": "Dipinge e ritocca immagini con pennelli digitali ed effetti configurabili.",
+        "en": "Paint and edit images with digital brushes and configurable effects."
+      },
+      "systems": {
+        "linux/x64": {
+          "kind": "AppImage",
+          "url": "https://github.com/darkly-art/darkly/releases/download/v0.11.1/Darkly-0.11.1-linux-x64.AppImage",
+          "sha256": "de3f62db379af349f978035cee27a775c882c554ea18421ee159e8b1377df714",
+          "bytes": 147794424
         }
       }
     },
@@ -620,6 +678,35 @@
           "url": "https://github.com/AstralVixen/GeForce-Infinity/releases/download/1.2.2/GeForceInfinity-linux-1.2.2-x86_64.AppImage",
           "sha256": "d01ff9c5e8773f4bde2c07870269093e083aefe7240e5009e78b1e5a0d55d828",
           "bytes": 181316599
+        }
+      }
+    },
+    {
+      "id": "io-github-babaissarkar-ssplot",
+      "name": "SSPlot",
+      "website": "https://babaissarkar.github.io",
+      "attribution": null,
+      "license": {
+        "tag": "v2.3.4",
+        "license": "LGPL-2.1-or-later",
+        "source": "https://flathub.org/api/v2/appstream/io.github.babaissarkar.ssplot"
+      },
+      "price": {
+        "status": "free",
+        "scope": "public download of this release",
+        "source": "https://github.com/babaissarkar/ssplot/releases/tag/v2.3.4"
+      },
+      "category": "dati",
+      "description": {
+        "it": "Traccia grafici da file CSV, equazioni e simulazioni di sistemi dinamici.",
+        "en": "Plot results from CSV files, equations and simulations of dynamical systems."
+      },
+      "systems": {
+        "linux/x64": {
+          "kind": "AppImage",
+          "url": "https://github.com/babaissarkar/ssplot/releases/download/v2.3.4/SSPlot-x86_64.AppImage",
+          "sha256": "5eafe916ea877505ce431ca6e71924dbe31923cc1d343147a0acaee28c030112",
+          "bytes": 34204152
         }
       }
     },

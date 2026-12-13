@@ -58,6 +58,8 @@ def read_tagged_license(repo, tag, repository_spdx, fetch=scarica_licenza):
 def release_license(repo, tag, repository_spdx, tagged, appstream):
     """Use a file at the release tag or same-release AppStream evidence tied to the upstream repo."""
     family = license_family(repository_spdx or "")
+    if family in {"NOASSERTION", "NONE"}:
+        family = ""
     prefix = f"{repo}/blob/{quote(tag, safe='')}/"
     if family in LICENSES and tagged.get("source", "").startswith(prefix) and (
         tagged.get("tag") == tag and license_family(tagged.get("license", "")) == family

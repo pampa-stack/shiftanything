@@ -1,9 +1,31 @@
 {
+  "flathub:app.lepse.Lepse": {
+    "category": "progetti",
+    "description": {
+      "it": "Collega le attività agli obiettivi e misura le sessioni di lavoro con un timer.",
+      "en": "Connect tasks to goals and time work sessions with a timer."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
   "flathub:app.twintaillauncher.ttl": {
     "category": "sistema",
     "description": {
       "it": "Avvia e organizza giochi anime da una libreria comune.",
       "en": "Organise anime games in one library and start them from the launcher."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:art.darkly.Darkly": {
+    "category": "foto",
+    "description": {
+      "it": "Dipinge e ritocca immagini con pennelli digitali ed effetti configurabili.",
+      "en": "Paint and edit images with digital brushes and configurable effects."
     },
     "audience": {
       "it": "Utenti desktop che cercano questo tipo di strumento.",
@@ -202,6 +224,17 @@
     "description": {
       "it": "Accede alle sessioni di gioco in streaming del servizio GeForce NOW.",
       "en": "Access streamed gaming sessions through GeForce NOW."
+    },
+    "audience": {
+      "it": "Utenti desktop che cercano questo tipo di strumento.",
+      "en": "Desktop users looking for this kind of tool."
+    }
+  },
+  "flathub:io.github.babaissarkar.ssplot": {
+    "category": "dati",
+    "description": {
+      "it": "Traccia grafici da file CSV, equazioni e simulazioni di sistemi dinamici.",
+      "en": "Plot results from CSV files, equations and simulations of dynamical systems."
     },
     "audience": {
       "it": "Utenti desktop che cercano questo tipo di strumento.",

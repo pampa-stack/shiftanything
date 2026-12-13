@@ -45,6 +45,7 @@ class SchedeInstallabili(unittest.TestCase):
         self.assertEqual(evidence["license"], "GPL-2.0-or-later")
         self.assertIsNone(release_license(REPO, "v2.0", "GPL-2.0", {}, [stream]))
         self.assertIsNone(release_license(REPO, TAG, "MIT", {}, [stream]))
+        self.assertEqual(release_license(REPO, TAG, "NOASSERTION", {}, [stream]), evidence)
         stream["urls"]["vcs_browser"] += "-unrelated"
         self.assertIsNone(release_license(REPO, TAG, "GPL-2.0", {}, [stream]))
 
@@ -63,6 +64,7 @@ class SchedeInstallabili(unittest.TestCase):
         self.assertIsNone(package_entry("app", "windows/x64", REPO, row, scan, date.today()))
         entry = package_entry("app", "windows/x64", REPO, row,
                               {**scan, "why": MSI_ALLUSERS_MACHINE}, date.today())
+        self.assertIsNotNone(entry)
         self.assertEqual(entry["scope"], "machine")
 
     def test_archivio_linux_richiede_una_app_ammessa_e_la_lettura(self):
@@ -70,6 +72,7 @@ class SchedeInstallabili(unittest.TestCase):
                "url": f"{REPO}/releases/download/{TAG}/App-x64.tar.gz", "sha256": "a" * 64, "bytes": 104}
         scan = {**row, "kind": "TarGzFolder", "archive": {"program": "app", "flat": False}}
         entry = package_entry("open-brush", "linux/x64", REPO, row, scan, date.today())
+        self.assertIsNotNone(entry)
         self.assertEqual(entry["archive"], scan["archive"])
         self.assertIsNone(package_entry("server", "linux/x64", REPO, row, scan, date.today()))
         self.assertIsNone(package_entry("open-brush", "linux/x64", REPO, row,

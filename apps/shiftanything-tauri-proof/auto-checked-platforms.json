@@ -131,6 +131,16 @@
         "source": "digest",
         "tag": "v0.14.0"
       },
+      "app-lepse-lepse": {
+        "asset": "lepse_0.4.3_amd64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "2d9fbb6970073a859a91dce12f7d6eff6a29324e3d92e4bab72b792721fc4e95",
+        "size": 185874740,
+        "source": "digest",
+        "tag": "v0.4.3"
+      },
       "app-rewamp-rewamp": {
         "asset": "Rewamp-1.3.0-x86_64.AppImage",
         "date": "2026-12-13",
@@ -190,6 +200,16 @@
         "size": 210147832,
         "source": "digest",
         "tag": "v0.2.50"
+      },
+      "art-darkly-darkly": {
+        "asset": "Darkly-0.11.1-linux-x64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "de3f62db379af349f978035cee27a775c882c554ea18421ee159e8b1377df714",
+        "size": 147794424,
+        "source": "digest",
+        "tag": "v0.11.1"
       },
       "artisan": {
         "asset": "artisan-linux-5.0.0.AppImage",
@@ -1758,6 +1778,16 @@
         "size": 181316599,
         "source": "digest",
         "tag": "1.2.2"
+      },
+      "io-github-babaissarkar-ssplot": {
+        "asset": "SSPlot-x86_64.AppImage",
+        "date": "2026-12-13",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "5eafe916ea877505ce431ca6e71924dbe31923cc1d343147a0acaee28c030112",
+        "size": 34204152,
+        "source": "digest",
+        "tag": "v2.3.4"
       },
       "io-github-bacmanni-jellytune": {
         "asset": "JellyTune-v1.2.5.x86_64.AppImage",

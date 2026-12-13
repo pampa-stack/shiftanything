@@ -113713,6 +113713,56 @@
     }
   },
   {
+    "id": "app-lepse-lepse",
+    "name": "Lepse",
+    "repo": "https://github.com/lepsehq/lepse",
+    "author": "lepsehq",
+    "level": "base",
+    "category": "progetti",
+    "description": {
+      "it": "Collega le attività agli obiettivi e misura le sessioni di lavoro con un timer.",
+      "en": "Connect tasks to goals and time work sessions with a timer."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0-only",
+    "license_url": "https://flathub.org/api/v2/appstream/app.lepse.Lepse",
+    "website": "https://lepse.app",
+    "releases": "https://github.com/lepsehq/lepse/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lepsehq/lepse/blob/v0.4.3/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 2,
+      "date": "2026-12-13",
+      "source": "https://github.com/lepsehq/lepse/stargazers"
+    },
+    "release": {
+      "version": "0.4.3",
+      "date": "2026-11-17",
+      "source": "https://github.com/lepsehq/lepse/releases/tag/v0.4.3",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 185874740,
+          "size_max": 185874740
+        }
+      ]
+    }
+  },
+  {
     "id": "app-twintaillauncher-ttl",
     "name": "Twintail Launcher",
     "repo": "https://github.com/TwintailTeam/TwintailLauncher",
@@ -113758,6 +113808,56 @@
           "platform": "windows",
           "size_min": 4901072,
           "size_max": 4901072
+        }
+      ]
+    }
+  },
+  {
+    "id": "art-darkly-darkly",
+    "name": "Darkly",
+    "repo": "https://github.com/darkly-art/darkly",
+    "author": "darkly-art",
+    "level": "avanz",
+    "category": "foto",
+    "description": {
+      "it": "Dipinge e ritocca immagini con pennelli digitali ed effetti configurabili.",
+      "en": "Paint and edit images with digital brushes and configurable effects."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0-or-later",
+    "license_url": "https://flathub.org/api/v2/appstream/art.darkly.Darkly",
+    "website": "https://darkly.art",
+    "releases": "https://github.com/darkly-art/darkly/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/darkly-art/darkly/blob/v0.11.1/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 427,
+      "date": "2026-12-13",
+      "source": "https://github.com/darkly-art/darkly/stargazers"
+    },
+    "release": {
+      "version": "0.11.1",
+      "date": "2026-10-20",
+      "source": "https://github.com/darkly-art/darkly/releases/tag/v0.11.1",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 147794424,
+          "size_max": 147794424
         }
       ]
     }
@@ -114671,6 +114771,56 @@
           "platform": "linux",
           "size_min": 181316599,
           "size_max": 181316599
+        }
+      ]
+    }
+  },
+  {
+    "id": "io-github-babaissarkar-ssplot",
+    "name": "SSPlot",
+    "repo": "https://github.com/babaissarkar/ssplot",
+    "author": "babaissarkar",
+    "level": "avanz",
+    "category": "dati",
+    "description": {
+      "it": "Traccia grafici da file CSV, equazioni e simulazioni di sistemi dinamici.",
+      "en": "Plot results from CSV files, equations and simulations of dynamical systems."
+    },
+    "alternatives": [],
+    "license": "LGPL-2.1-or-later",
+    "license_url": "https://flathub.org/api/v2/appstream/io.github.babaissarkar.ssplot",
+    "website": "https://babaissarkar.github.io",
+    "releases": "https://github.com/babaissarkar/ssplot/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/babaissarkar/ssplot/blob/v2.3.4/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "stars": {
+      "count": 6,
+      "date": "2026-12-13",
+      "source": "https://github.com/babaissarkar/ssplot/stargazers"
+    },
+    "release": {
+      "version": "2.3.4",
+      "date": "2026-07-12",
+      "source": "https://github.com/babaissarkar/ssplot/releases/tag/v2.3.4",
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 34204152,
+          "size_max": 34204152
         }
       ]
     }

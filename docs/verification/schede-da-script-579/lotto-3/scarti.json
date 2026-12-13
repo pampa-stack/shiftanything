@@ -2,7 +2,7 @@
   "reasons": {
     "già in catalogo": 250,
     "pacchetto senza ricetta o verifica valida": 185,
-    "licenza al tag senza riscontro": 120,
+    "licenza al tag senza riscontro": 117,
     "riservato a winget o Flathub": 74,
     "documentazione al tag senza riscontro": 5,
     "server da configurare": 4,
@@ -48,10 +48,6 @@
       "reason": "già in catalogo"
     },
     {
-      "identity": "flathub:app.lepse.Lepse",
-      "reason": "licenza al tag senza riscontro"
-    },
-    {
       "identity": "flathub:app.rednotebook.RedNotebook",
       "reason": "già in catalogo"
     },
@@ -74,10 +70,6 @@
     {
       "identity": "flathub:app.vger.voyager",
       "reason": "già in catalogo"
-    },
-    {
-      "identity": "flathub:art.darkly.Darkly",
-      "reason": "licenza al tag senza riscontro"
     },
     {
       "identity": "flathub:at.ssh_mitm.server",
@@ -774,10 +766,6 @@
     {
       "identity": "flathub:io.github.b1ngggg.CloudMusicPlayer",
       "reason": "pacchetto senza ricetta o verifica valida"
-    },
-    {
-      "identity": "flathub:io.github.babaissarkar.ssplot",
-      "reason": "licenza al tag senza riscontro"
     },
     {
       "identity": "flathub:io.github.bacmanni.jellytune",

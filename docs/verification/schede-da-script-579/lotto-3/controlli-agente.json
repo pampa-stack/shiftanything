@@ -1,8 +1,22 @@
 {
+  "flathub:app.lepse.Lepse": [
+    {
+      "kind": "none",
+      "source": "https://github.com/lepsehq/lepse/blob/v0.4.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
   "flathub:app.twintaillauncher.ttl": [
     {
       "kind": "none",
       "source": "https://github.com/TwintailTeam/TwintailLauncher/blob/ttl-v2.5.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:art.darkly.Darkly": [
+    {
+      "kind": "none",
+      "source": "https://github.com/darkly-art/darkly/blob/v0.11.1/README.md",
       "verified_at": "2026-12-13"
     }
   ],
@@ -137,6 +151,13 @@
     {
       "kind": "none",
       "source": "https://github.com/AstralVixen/GeForce-Infinity/blob/1.2.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.babaissarkar.ssplot": [
+    {
+      "kind": "none",
+      "source": "https://github.com/babaissarkar/ssplot/blob/v2.3.4/README.md",
       "verified_at": "2026-12-13"
     }
   ],

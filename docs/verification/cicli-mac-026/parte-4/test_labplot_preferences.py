@@ -1,5 +1,10 @@
-"""macOS proof regression. Both homes and the executable are synthetic."""
+"""Synthetic app and test domains. The defaults probe exercises the macOS user service."""
 import importlib.util
+import os
+import re
+import subprocess
+import threading
+import uuid
 from pathlib import Path
 import sys
 import tempfile
@@ -28,9 +33,12 @@ class LabPlotPreferencesTests(unittest.TestCase):
         executable.parent.mkdir(parents=True)
         executable.write_text('#!/bin/sh\necho started > "$HOME/started"\necho feedback > "$TEST_FEEDBACK"\n')
         executable.chmod(0o700)
+        self.executable = executable
         (self.home / '.shift280-profile').touch()
         self.env = {'HOME': str(self.home), 'CFFIXED_USER_HOME': str(self.home),
                     'TEST_FEEDBACK': str(self.feedback)}
+        import pwd
+        self.login_prefs = Path(pwd.getpwuid(os.getuid()).pw_dir) / 'Library/Preferences'
         account = patch('pwd.getpwuid', return_value=SimpleNamespace(pw_dir=str(login)))
         account.start()
         self.addCleanup(account.stop)
@@ -48,6 +56,61 @@ class LabPlotPreferencesTests(unittest.TestCase):
                 self.fail('unexpected launch')
         self.assertEqual(self.feedback.read_bytes(), b'original')
         self.assertFalse((self.home / 'started').exists())
+
+    def test_existing_main_domain_and_byhost_stop_before_launch(self):
+        for name in ('org.kde.labplot.plist', 'ByHost/org.kde.labplot.test-host.plist'):
+            with self.subTest(name=name):
+                path = self.feedback.parent / name
+                path.parent.mkdir(exist_ok=True)
+                path.touch()
+                with self.assertRaisesRegex(RuntimeError, 'already exists'):
+                    with cycle.isolated_labplot(self.home, self.bundle, self.env):
+                        self.fail('unexpected launch')
+                self.assertTrue(path.is_file())
+                path.unlink()
+
+    def test_cfprefsd_denies_a_domain_write(self):
+        # A unique test domain exercises the user service without touching a KDE domain.
+        domain = 'org.shiftanything.proof.' + uuid.uuid4().hex
+        defaults = '/usr/bin/defaults'
+        seed = [defaults, 'write', domain, 'proof', '-string', 'before']
+        subprocess.run(seed, env=self.env, check=True, capture_output=True)
+        self.addCleanup(subprocess.run, [defaults, 'delete', domain], env=self.env,
+                        check=True, capture_output=True)
+        # cfprefsd runs as the login user, regardless of the proof's HOME.
+        sandbox = cycle.labplot_sandbox_command(self.login_prefs, defaults)
+        attempted = subprocess.run([*sandbox, 'write', domain, 'proof', '-string', 'after'],
+                                   env=self.env, capture_output=True, timeout=10)
+        self.assertNotEqual(attempted.returncode, 0)
+        value = subprocess.check_output([defaults, 'read', domain, 'proof'], env=self.env)
+        self.assertEqual(value.strip(), b'before')
+
+    def test_orphan_worker_stops_with_its_process_group(self):
+        self.executable.write_text('#!/bin/sh\n/bin/sleep 30 &\necho $! > "$HOME/worker"\n')
+        with cycle.isolated_labplot(self.home, self.bundle, self.env) as app:
+            self.assertEqual(app.wait(timeout=5), 0)
+            worker = int((self.home / 'worker').read_text())
+            os.kill(worker, 0)
+        with self.assertRaises(ProcessLookupError):
+            os.kill(worker, 0)
+
+    def test_late_main_domain_write_stops_the_proof(self):
+        late = self.feedback.with_name('org.kde.labplot.plist')
+        with self.assertRaisesRegex(RuntimeError, 'outside the profile'):
+            with cycle.isolated_labplot(self.home, self.bundle, self.env) as app:
+                app.wait(timeout=5)
+                flush = threading.Timer(1, late.touch)
+                flush.start()
+                self.addCleanup(flush.join)
+        self.assertTrue(late.exists())
+
+
+class ReceiptTests(unittest.TestCase):
+    def test_receipt_uses_the_reviewed_mac_count(self):
+        folder = Path(__file__).parent
+        reviewed = re.search(r'Mac(\d+)/Linux', (folder / 'README.md').read_text())
+        headline = (folder / 'labplot-checks.txt').read_text().splitlines()[0]
+        self.assertEqual(re.search(r'Mac(\d+)', headline)[1], reviewed[1])
 
 
 if __name__ == '__main__':

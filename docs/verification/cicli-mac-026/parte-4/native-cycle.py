@@ -30,9 +30,50 @@ def reject_known_startup_failure(app_id, state):
         raise RuntimeError('STOP Jellyfin cannot run from private Applications; startup failed')
 
 
+def check_labplot_preferences(preferences, reason):
+    # Inspect entry names only. ByHost may be absent in a new account.
+    for folder in (preferences, preferences / 'ByHost'):
+        if folder.is_symlink():
+            raise RuntimeError('STOP cannot inspect linked Preferences directory')
+        try:
+            with os.scandir(folder) as entries:
+                if any('labplot' in entry.name.casefold() for entry in entries):
+                    raise RuntimeError('STOP LabPlot preference ' + reason)
+        except FileNotFoundError:
+            if folder == preferences:
+                raise
+
+
+def stop_labplot_group(process):
+    # A worker can outlive the app. Address its group even if the leader exited.
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        try:
+            os.killpg(process.pid, sig)
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                process.poll()  # Reap our own child before checking for group members.
+                os.killpg(process.pid, 0)
+                time.sleep(0.1)
+        except ProcessLookupError:
+            process.wait(timeout=5)
+            return
+    raise RuntimeError('STOP LabPlot proof processes survived shutdown')
+
+
+def labplot_sandbox_command(preferences, executable):
+    # cfprefsd can write on behalf of the app; CFPreferences can also fall back
+    # to writing the plist directly. The two restrictions cover both routes.
+    policy = '''(version 1)
+        (allow default)
+        (deny user-preference-write)
+        (deny file-write* (subpath (param "PREFERENCES")))'''
+    return ['/usr/bin/sandbox-exec', '-D', 'PREFERENCES=' + str(preferences.resolve()),
+            '-p', policy, str(executable)]
+
+
 @contextmanager
 def isolated_labplot(home, bundle, env):
-    """Contain UserFeedback in the proof process, including writes via cfprefsd."""
+    """Block preference-service writes by the app and its children during this proof."""
     import pwd
     login_home = Path(pwd.getpwuid(os.getuid()).pw_dir).resolve()
     executable = bundle / 'Contents/MacOS/labplot'
@@ -42,31 +83,28 @@ def isolated_labplot(home, bundle, env):
             or executable.resolve() != home.resolve() / 'Applications/LabPlot.app/Contents/MacOS/labplot'):
         raise RuntimeError('STOP LabPlot requires a private profile and installed copy')
     preferences = login_home / 'Library/Preferences'
-    domain = 'org.kde.UserFeedback.org.kde.labplot'
-    feedback = preferences / (domain + '.plist')
-    if os.path.lexists(feedback):
-        raise RuntimeError('STOP LabPlot feedback preference already exists')
+    check_labplot_preferences(preferences, 'already exists')
     # Launch Services would start a new process outside the proof's sandbox.
-    policy = '''(version 1)
-        (allow default)
-        (deny user-preference-write (preference-domain (param "DOMAIN")))
-        (deny file-write* (subpath (param "PREFERENCES")))'''
     process = subprocess.Popen(
-        ['/usr/bin/sandbox-exec', '-D', 'DOMAIN=' + domain,
-         '-D', 'PREFERENCES=' + str(preferences.resolve()), '-p', policy, str(executable)],
+        labplot_sandbox_command(preferences, executable), start_new_session=True,
         env=env, cwd=home, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         yield process
     finally:
-        if process.poll() is None:
-            process.terminate()
-            try:
-                process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                process.wait()
-        if os.path.lexists(feedback):
-            raise RuntimeError('STOP LabPlot feedback preference appeared outside the profile')
+        opening_error = sys.exc_info()[1]
+        try:
+            stop_labplot_group(process)
+            deadline = time.monotonic() + 10
+            while True:
+                check_labplot_preferences(preferences, 'appeared outside the profile')
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    break
+                time.sleep(min(0.25, remaining))
+        except Exception as cleanup_error:
+            if opening_error is not None:
+                raise opening_error from cleanup_error
+            raise
 
 
 def native_phase(root, app_id, name, env):
@@ -192,17 +230,19 @@ def main():
         opened = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         if app_id == 'labplot':
             print('LABPLOT PROOF: direct launch with personal preferences protected', flush=True)
-            with isolated_labplot(home, bundle, env):
-                observe_and_close(phase_name, bundle, identity, opened)
+            with isolated_labplot(home, bundle, env) as app:
+                observe_and_close(phase_name, bundle, identity, opened, app)
         else:
             phase(phase_name)
             observe_and_close(phase_name, bundle, identity, opened)
 
-    def observe_and_close(phase_name, bundle, identity, opened):
+    def observe_and_close(phase_name, bundle, identity, opened, app=None):
         pattern = '^' + re.escape(str(home / 'Applications')) + '/'
         main_pattern = '^' + re.escape(str(bundle / 'Contents/MacOS')) + '/'
         ids = []
         for _ in range(40):
+            if app is not None and app.poll() is not None:
+                raise RuntimeError(f'STOP sandboxed LabPlot exited during startup (status {app.returncode})')
             common.system_windows(root, verifying_app=recipe['name'])
             ids = common.pids(['-f', main_pattern])
             if ids:

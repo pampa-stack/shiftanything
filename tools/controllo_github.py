@@ -1,6 +1,7 @@
 """Lettura raggruppata delle release pubbliche per il controllo automatico."""
 
 import json
+import re
 import subprocess
 import time
 from datetime import datetime, timezone
@@ -10,6 +11,24 @@ releaseAssets(first: 25, after: %s) {
   nodes { name size digest downloadUrl }
   pageInfo { hasNextPage endCursor }
 }'''
+
+
+ADULT_TERMS = re.compile(
+    r"(?<![^\W_])(?:nsfw|hentai|porn(?:ography|ographic)?|xxx|adult[\s_-]+content|"
+    r"uncensored[\s_-]+ai)(?![^\W_])", re.IGNORECASE,
+)
+
+
+def adult_reason(metadata):
+    if any(metadata.get(flag) is True for flag in ("isNsfw", "is_nsfw", "nsfw")):
+        return "contenuti per adulti: flag GitHub"
+    topics = metadata.get("topics") or []
+    if isinstance(topics, list) and any(isinstance(topic, str) and ADULT_TERMS.search(topic) for topic in topics):
+        return "contenuti per adulti: topic GitHub"
+    description = metadata.get("description")
+    if isinstance(description, str) and ADULT_TERMS.search(description):
+        return "contenuti per adulti: descrizione GitHub"
+    return ""
 
 
 def request(query):
@@ -86,9 +105,11 @@ class Releases:
                 owner, name = map(json.dumps, repo.split("/"))
                 selector = "latestRelease" if release is None else f"release(tagName: {json.dumps(release['tag_name'])})"
                 alias = f"r{index}"
+                repo_metadata = ("description repositoryTopics(first: 100) { nodes { topic { name } } } "
+                                 if release is None else "")
                 fields.append(f"{alias}: repository(owner: {owner}, name: {name}) {{ "
                               "isPrivate stargazerCount licenseInfo { spdxId } "
-                              f"{selector} {{ {ASSETS % json.dumps(cursor)} }} }}")
+                              f"{repo_metadata}{selector} {{ {ASSETS % json.dumps(cursor)} }} }}")
                 keys[alias] = repo
             data, errors = self._read(fields)
             by_alias = {}
@@ -114,6 +135,11 @@ class Releases:
                     save(repo, {"unavailable": True})
                     continue
                 metadata = {"stars": node["stargazerCount"], "license": (node["licenseInfo"] or {}).get("spdxId")}
+                if previous is None:
+                    topics = (node.get("repositoryTopics") or {}).get("nodes") or []
+                    reason = adult_reason({**node, "topics": [item["topic"]["name"] for item in topics]})
+                    if reason:
+                        metadata["excluded"] = reason
                 release = node.get("latestRelease" if previous is None else "release")
                 if release is None:
                     if previous is None:

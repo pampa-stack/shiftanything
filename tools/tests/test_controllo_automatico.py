@@ -467,6 +467,44 @@ class Flusso(unittest.TestCase):
         self.assertEqual([(row["file"], row["line"]) for row in report["invalid_lines"]],
                          [("candidati.jsonl", 2), ("candidati.jsonl", 3), ("candidati.jsonl", 4)])
 
+    def test_audit_esclude_contenuti_per_adulti_prima_dei_pacchetti(self):
+        # Identificativi pubblici da #576 e segnali sintetici basati sui casi segnalati.
+        cases = [
+            ("twobirdsfly/Hentai-Park", {"description": "Browser for adult content"}, "descrizione"),
+            ("51bodila/all-uncensored-ai", {"repositoryTopics": {"nodes": [
+                {"topic": {"name": "uncensored-ai"}},
+            ]}}, "topic"),
+            ("example/flagged", {"isNsfw": True}, "flag"),
+        ]
+        rows = [{"fonte": "gittrend", "id_fonte": repo, "nome": repo.split("/")[1],
+                 "repo": f"https://github.com/{repo}"} for repo, _, _ in cases]
+        rows.append({"fonte": "gittrend", "id_fonte": "example/benign", "nome": "Benign",
+                     "repo": "https://github.com/example/benign"})
+
+        def query(text):
+            self.assertIn("description", text)
+            self.assertIn("repositoryTopics", text)
+            metadata = {"isPrivate": False, "stargazerCount": 2000, "licenseInfo": {"spdxId": "MIT"}}
+            return {"data": {f"r{i}": {**metadata, **fields} for i, fields in enumerate(
+                [fields for _, fields, _ in cases] + [{"description": "Adult education and XxxTools"}]
+            )}}
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            source = path / "candidati.jsonl"
+            source.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+            cache = standard.Cache(path / "cache", DAY)
+            first = tool.audit_candidates([source], cache, Releases(query=query), DAY)
+            cached = tool.audit_candidates([source], cache, Releases(query=self.fail), DAY)
+        self.assertEqual(len(first["excluded"]), len(cases))
+        for repo, _, signal in cases:
+            app_id = f"gittrend:{repo}"
+            self.assertIn(signal, first["excluded"][app_id])
+            self.assertFalse(first["results"][app_id]["systems"])
+            self.assertNotIn(app_id, first["repo_ids"])
+        self.assertIn("gittrend:example/benign", first["repo_ids"])
+        self.assertEqual(cached["excluded"], first["excluded"])
+
     def test_checkpoint_riprende_anche_il_giorno_dopo_e_poi_scade(self):
         package = asset("x/gimlet", "v1.2.3", "gimlet-1.2.3-linux-x86_64.AppImage")
         github = candidate_github(release("x/gimlet", "v1.2.3", package))

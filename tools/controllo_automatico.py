@@ -24,7 +24,7 @@ offre niente. Il campione delle prove complete è stabile: `sha256(id) % 10 == 0
     python3 tools/controllo_automatico.py counts | campione | check
 
 Le release si leggono via GraphQL in gruppi di massimo 100 repository e si salvano in `--cache`.
-La soglia delle stelle si applica ai progetti solo Repo. `candidati` legge il JSONL di #575.
+La soglia delle stelle si applica ai progetti solo Repo. `candidati` legge il JSONL dell'importatore #584.
 """
 
 import argparse
@@ -185,7 +185,7 @@ def grouped_releases(cards, cache, github):
 
 
 def read_candidates(paths):
-    """Restituisce le schede del JSONL di #575 e le righe rifiutate, senza il loro testo."""
+    """Restituisce le schede del JSONL dell'importatore #584 e le righe rifiutate, senza il loro testo."""
     cards, identities, errors = {}, {}, []
     for path in paths:
         with path.open("rb") as handle:
@@ -214,6 +214,8 @@ def read_candidates(paths):
                             "website": row.get("homepage"), "license": row.get("licenza"),
                             "stars": {"count": row.get("stelle")},
                             "packages": packages or [], "latest": latest or {}}
+                    if row["fonte"].startswith("github") and (reason := controllo_github.adult_reason(row)):
+                        card["excluded"] = reason
                 except (KeyError, TypeError, ValueError):
                     errors.append({"file": path.name, "line": number, "why": "candidato JSONL non valido"})
                     continue
@@ -234,6 +236,8 @@ def read_candidates(paths):
                         current[field] = current[field] or other[field]
                     if current["stars"]["count"] is None:
                         current["stars"] = other["stars"]
+                    if other.get("excluded"):
+                        current.setdefault("excluded", other["excluded"])
                     keys.extend(other.get("_keys", []))
                 current.setdefault("_keys", []).extend(keys)
                 identities.update(dict.fromkeys(keys, owner))
@@ -263,13 +267,16 @@ def candidate_store_packages(card, release):
 
 def audit_candidates(paths, cache, github, today):
     cards, invalid_lines = read_candidates(paths)
-    found, errors = grouped_releases(cards, cache, github)
+    found, errors = grouped_releases((card for card in cards if not card.get("excluded")), cache, github)
     checkpoint = cache.directory / "esiti-candidati"
 
     def check(card):
         app_id = card["id"]
         release = found.get(app_id)
         evidence = {}
+        exclusion = card.get("excluded") or (release or {}).get("excluded")
+        if exclusion:
+            return app_id, {"systems": evidence, "reason": exclusion, "excluded": True}
         if release:
             if release.get("license") not in (None, "NOASSERTION"):
                 card["license"] = card["license"] or release["license"]
@@ -302,12 +309,14 @@ def audit_candidates(paths, cache, github, today):
         evaluated = dict(pool.map(check, cards))
     results = {system: {app_id: row["systems"][system] for app_id, row in evaluated.items()
                        if system in row["systems"]} for system in standard.SYSTEMS}
-    listed = repo_list([card for card in cards if not any(
+    excluded = {app_id: row["reason"] for app_id, row in evaluated.items() if row.get("excluded")}
+    listed = repo_list([card for card in cards if card["id"] not in excluded and not any(
         p.get("canale") in {"homebrew", "winget", "flathub", "snap"} for p in card["packages"]
     )], {}, results)
     return {"date": today.isoformat(), "candidates": len(cards), "github_repos": len({repository(c).lower() for c in cards if repository(c)}),
             "requests": github.calls, "points": github.points, "errors": len(errors) + len(invalid_lines),
-            "invalid_lines": invalid_lines,
+            "invalid_lines": invalid_lines, "excluded": excluded,
+            "passes_by_system": {system: sum(row["passes"] for row in rows.values()) for system, rows in results.items()},
             "passes": sum(any(row["passes"] for row in item["systems"].values()) for item in evaluated.values()),
             "repo": len(listed), "repo_ids": listed, "results": evaluated}
 
@@ -1178,8 +1187,10 @@ def main(argv=None):
             report = audit_candidates(args.files, standard.Cache(args.cache, today),
                                       controllo_github.Releases(), today)
             write(report, args.out)
-            print(json.dumps({key: value for key, value in report.items()
-                              if key not in ("results", "repo_ids", "invalid_lines")}))
+            summary = {key: value for key, value in report.items()
+                       if key not in ("results", "repo_ids", "invalid_lines", "excluded")}
+            summary["excluded"] = len(report["excluded"])
+            print(json.dumps(summary))
             if report["errors"]:
                 return 1
         elif args.command == "linux-merge":

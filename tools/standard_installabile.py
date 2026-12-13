@@ -438,13 +438,13 @@ class Cache:
         try:
             row = json.loads(self.path(repo).read_text(encoding="utf-8"))
             age = (self.today - date.fromisoformat(row["date"])).days
-            if 0 <= age <= 1 and isinstance(row["release"], dict):
+            if 0 <= age <= 1 and row.get("format") == 2 and isinstance(row["release"], dict):
                 return row["release"]
         except (FileNotFoundError, KeyError, TypeError, ValueError):
             return None
 
     def save(self, repo, release):
-        write_json(self.path(repo), {"date": self.today.isoformat(), "release": release})
+        write_json(self.path(repo), {"format": 2, "date": self.today.isoformat(), "release": release})
 
     def batch(self, repos, read):
         found, pending = {}, []

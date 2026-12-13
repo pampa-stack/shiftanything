@@ -115,12 +115,16 @@ acceso è l'issue #448.
 ## Controllo dei candidati e traguardi
 
 `python3 tools/controllo_automatico.py candidati data/importatore/candidati/*.jsonl --cache CARTELLA --out ESITI.json`
-legge il formato di #575. Le release pubbliche GitHub sono raggruppate in richieste da massimo 100
+legge il JSONL scritto da `tools/app_nuove_trending.py importa` (#584). Le release pubbliche GitHub sono raggruppate in richieste da massimo 100
 repository. La cache conserva il giorno UTC e la release completa. Riavviare con la stessa cache
 riprende dalle risposte mancanti o scadute. Il checkpoint riusa gli esiti completi del giorno
 corrente o precedente se i metadati e la validità della release coincidono. Gli errori di rete
 vengono riprovati. Il referto indica file e numero di ogni riga JSONL scartata. Se contiene righe
 scartate il comando termina con codice 1 dopo avere scritto gli esiti delle righe valide. I risultati positivi del controllo sono distinti dai pulsanti «Installa» attivi.
+Il referto contiene i positivi per sistema in `passes_by_system`. Prima di valutare i pacchetti,
+il controllo registra in `excluded` i candidati con segnali di contenuto per adulti nei topic o
+nella descrizione GitHub, oppure con un flag esplicito quando presente nei metadati. Il referto
+conserva il motivo dell'esclusione, senza riportare il testo della descrizione.
 Per i canali senza evidenza verificabile lo script registra il motivo. Per un candidato da store
 con un asset GitHub, l’hash importato si usa solo se coincide con il digest pubblicato per quell’URL. Il referto non pubblica schede.
 

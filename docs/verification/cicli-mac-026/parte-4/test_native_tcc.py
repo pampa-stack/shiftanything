@@ -1,8 +1,13 @@
 """Own TCC log fixture; no macOS API or app operation."""
 import importlib.util
+from contextlib import nullcontext
+import json
 from pathlib import Path
+import tempfile
+from types import SimpleNamespace
 import unittest
 import sys
+from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'mac-ssh-keychain-280'))
 
 spec = importlib.util.spec_from_file_location('native_cycle_tcc', Path(__file__).with_name('native-cycle.py'))
@@ -10,6 +15,83 @@ m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 
 
 class NativeTccTests(unittest.TestCase):
+    first_request = ('AUTHREQ_CTX: msgID=1.1, service=kTCCServiceDeveloperTool,\n'
+                     'AUTHREQ_SUBJECT: msgID=1.1, subject=org.own.application,\n')
+    first_result = 'AUTHREQ_RESULT: msgID=1.1, authValue=0,\n'
+    second_request = (first_request + first_result).replace('msgID=1.1', 'msgID=2.1')
+
+    def run_cycle(self, logs, events):
+        # The files and TCC records are generated here from synthetic inputs.
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch).resolve() / '.prova/proof'
+            home, out = root / 'profile', root / 'out'
+            bundle = home / 'Applications/Own.app'
+            bundle.mkdir(parents=True)
+            out.mkdir()
+            (home / 'Library/Caches/ShiftAnything').mkdir(parents=True)
+            for marker in (root / '.shift-owned', root / '.air-authorized', home / '.shift280-profile'):
+                marker.touch()
+            (home / 'synthetic-user-data.txt').write_text('synthetic user data\n')
+            (root / 'repos.tsv').write_text('labplot\town/application\n')
+            (root / 'labplot.tsv').write_text(''.join(
+                f'{tag}\t{tag}.dmg\t1\tdigest\thttps://example.invalid/{tag}.dmg\n'
+                for tag in ('old', 'new')))
+            identity = {'CFBundleIdentifier': 'org.own.application'}
+            (root / 'prepared-recipes.json').write_text(json.dumps({'recipes': [{
+                'id': 'labplot', 'name': 'Own App', 'packages': [
+                    dict(tag=tag, url='https://example.invalid/own.dmg', normalized_version=tag,
+                         identity=identity, signature_identity='own') for tag in ('old', 'new')],
+            }]}))
+
+            def inspect_bundle(_root, _home, _bundle, checks, **_options):
+                checks.update(identity=identity, signature_identity='own')
+
+            def launch(*_args):
+                events.append('open')
+                return nullcontext(Mock(poll=Mock(return_value=None)))
+
+            snapshots = iter(logs)
+            first_query = None
+
+            def read_log(args, _timeout):
+                nonlocal first_query
+                if first_query is None or events[-1] == 'open':
+                    first_query = args
+                else:
+                    self.assertEqual(args, first_query)
+                events.append('read TCC')
+                return next(snapshots)
+
+            common = SimpleNamespace(
+                system_windows=Mock(), pids=lambda args: ['42'] if 'Contents/MacOS' in args[-1] else [], run=read_log)
+            with (patch.object(sys, 'argv', ['native-cycle.py', 'labplot', str(home), str(out)]),
+                  patch.dict(m.os.environ, HOME=str(home), CFFIXED_USER_HOME=str(home)),
+                  patch.object(m, 'load', side_effect=[common, SimpleNamespace(inspect_bundle=inspect_bundle),
+                                                      SimpleNamespace(evidence=lambda *_: ('AX', 'Project'))]),
+                  patch.object(m, 'seed_downloads'), patch.object(m.time, 'sleep'),
+                  patch.object(m.subprocess, 'run', return_value=SimpleNamespace(stdout='NO WINDOWS trusted=true')),
+                  patch.object(m, 'isolated_preference_launch', side_effect=launch),
+                  patch.object(m, 'native_phase', side_effect=lambda _root, _id, phase, _env: events.append(phase))):
+                m.main()
+
+    def test_delayed_permission_result_allows_second_opening(self):
+        events = []
+        self.run_cycle([self.first_request, self.first_request + self.first_result, self.second_request], events)
+        self.assertEqual(events, ['install', 'open', 'read TCC', 'read TCC', 'update', 'open', 'read TCC', 'remove'])
+
+    def test_missing_result_still_blocks_second_opening_if_request_disappears_from_reread(self):
+        events = []
+        with self.assertRaisesRegex(RuntimeError, 'incomplete TCC evidence'):
+            self.run_cycle([self.first_request, self.second_request, self.second_request], events)
+        self.assertEqual(events, ['install', 'open', 'read TCC', 'read TCC'])
+
+    def test_permission_prompt_visible_only_on_reread_blocks_second_opening(self):
+        events = []
+        prompt = 'PROMPT: msgID=1.1, displayed=yes,\n'
+        with self.assertRaisesRegex(RuntimeError, 'permission prompt'):
+            self.run_cycle([self.first_request, self.first_request + self.first_result + prompt, self.second_request], events)
+        self.assertEqual(events, ['install', 'open', 'read TCC', 'read TCC'])
+
     def test_subject_only_permission_prompt_stops_even_when_another_attributed_request_is_clear(self):
         log = """AUTHREQ_ATTRIBUTION: msgID=1.1, responsible={TCCDProcess: identifier=org.own.application, },
 AUTHREQ_CTX: msgID=1.1, service=kTCCServiceDeveloperTool,
@@ -20,8 +102,11 @@ AUTHREQ_SUBJECT: msgID=2.1, subject=org.own.application,
 AUTHREQ_RESULT: msgID=2.1, authValue=1,
 PROMPT: msgID=2.1, displayed=yes,
 """
+        reread = Mock()
         with self.assertRaises(RuntimeError):
-            m.check_tcc_evidence(log, 'org.own.application', Path('/own/private/Applications'), ['42'], 'own-open')
+            m.check_tcc_evidence(log, 'org.own.application', Path('/own/private/Applications'), ['42'], 'own-open',
+                                 reread=reread)
+        reread.assert_not_called()
 
 
 if __name__ == '__main__': unittest.main()

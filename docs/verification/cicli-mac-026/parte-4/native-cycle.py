@@ -181,13 +181,22 @@ def seed_downloads(root, home, app_id, packages):
         print('PASS predownload copied and SHA-256 checked', name, flush=True)
 
 
-def check_tcc_evidence(log, bid, applications, process_ids, phase_name):
+def check_tcc_evidence(log, bid, applications, process_ids, phase_name, reread=None):
     from tcc_permissions import permission_evidence
-    evidence = permission_evidence(log, {bid}, application_root=applications,
-                                   process_ids={int(pid) for pid in process_ids})
-    services = sorted({service.removeprefix('kTCCService') for row in evidence['requests'] for service in row['services']})
-    print('TCC', phase_name, 'services', services, 'prompted', evidence['prompted'], flush=True)
-    print('TCC OPEN EVIDENCE', json.dumps(evidence, sort_keys=True), flush=True)
+    pids = {int(pid) for pid in process_ids}
+
+    def inspect(lines):
+        evidence = permission_evidence(lines, {bid}, application_root=applications, process_ids=pids)
+        services = sorted({service.removeprefix('kTCCService') for row in evidence['requests'] for service in row['services']})
+        print('TCC', phase_name, 'services', services, 'prompted', evidence['prompted'], flush=True)
+        print('TCC OPEN EVIDENCE', json.dumps(evidence, sort_keys=True), flush=True)
+        return evidence
+
+    evidence = inspect(log)
+    if not evidence['complete'] and not evidence['prompted'] and reread is not None:
+        print('TCC', phase_name, 'retry incomplete evidence', flush=True)
+        # A later snapshot can add missing records but cannot erase an observed request.
+        evidence = inspect(log + '\n' + reread())
     if not evidence['complete'] or evidence['prompted']:
         raise RuntimeError('STOP permission prompt or incomplete TCC evidence')
     return evidence
@@ -282,9 +291,17 @@ def main():
         print('APP OPEN EVIDENCE', kind, '\n' + state, flush=True)
         reject_known_startup_failure(app_id, state)
         bid = identity['CFBundleIdentifier']
-        log = common.run(['/usr/bin/log', 'show', '--start', opened, '--style', 'compact',
-                          '--predicate', 'subsystem == "com.apple.TCC"'], 90)
-        check_tcc_evidence(log, bid, home / 'Applications', ids, phase_name)
+
+        def read_tcc_log():
+            return common.run(['/usr/bin/log', 'show', '--start', opened, '--style', 'compact',
+                               '--predicate', 'subsystem == "com.apple.TCC"'], 90)
+
+        def reread_tcc_log():
+            time.sleep(1)
+            common.system_windows(root, verifying_app=recipe['name'])
+            return read_tcc_log()
+
+        check_tcc_evidence(read_tcc_log(), bid, home / 'Applications', ids, phase_name, reread=reread_tcc_log)
         for sig in (signal.SIGTERM, signal.SIGKILL):
             for pid in common.pids(['-f', pattern]):
                 try:

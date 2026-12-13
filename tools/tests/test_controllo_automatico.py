@@ -15,6 +15,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import controllo_automatico as tool
+from controllo_github import Releases
 import lettura_archivio_linux as archivio
 import lettura_statica_mac as lettura
 import standard_installabile as standard
@@ -62,11 +63,10 @@ class Standard(unittest.TestCase):
         self.assertTrue(row["passes"], row["why"])
         self.assertEqual((row["asset"], row["sha256"]), (self.APPIMAGE["name"], SHA))
 
-    def test_le_stelle_devono_essere_oltre_la_soglia(self):
+    def test_le_stelle_non_escludono_un_pacchetto_installabile(self):
         data = release("x/gimlet", "v1.2.3", self.APPIMAGE)
-        self.assertFalse(self.row(data, stars=standard.MIN_STARS)["passes"])
-        self.assertFalse(self.row(data, stars=None)["passes"])
-        self.assertTrue(self.row(data, stars=standard.MIN_STARS + 1)["passes"])
+        self.assertTrue(self.row(data, stars=1)["passes"])
+        self.assertTrue(self.row(data, stars=None)["passes"])
 
     def test_una_release_vecchia_o_non_stabile_non_passa(self):
         old = release("x/gimlet", "v1.2.3", self.APPIMAGE, published="2023-01-01T00:00:00Z")
@@ -332,6 +332,68 @@ class Flusso(unittest.TestCase):
 
         found, errors = tool.read_releases([card("gimlet"), card("other")], Cache())
         self.assertEqual((list(found), list(errors)), (["other"], ["gimlet"]))
+
+    def test_la_cache_riprende_dopo_il_primo_gruppo(self):
+        repos = [f"example/project-{i}" for i in range(101)]
+        batches = []
+
+        def interrupted(batch, save):
+            batches.append(batch)
+            if len(batches) > 1:
+                raise KeyboardInterrupt
+            for repo in batch:
+                save(repo, {"missing": True})
+            return {}
+
+        def finish(batch, save):
+            self.assertEqual(batch, repos[-1:])
+            save(batch[0], {"missing": True})
+            return {}
+
+        with tempfile.TemporaryDirectory() as folder:
+            cache = standard.Cache(Path(folder), None, DAY)
+            with self.assertRaises(KeyboardInterrupt):
+                cache.batch(repos, interrupted)
+            found, errors = standard.Cache(Path(folder), None, DAY).batch(repos, finish)
+            self.assertEqual(set(found), set(repos))
+            self.assertFalse(errors)
+
+    def test_github_riprende_dopo_il_reset_e_legge_le_pagine_di_asset(self):
+        def page(name, more):
+            return {"tagName": "v1", "isDraft": False, "isPrerelease": False,
+                    "publishedAt": "2026-11-01T10:00:00Z", "url": "https://github.com/x/a/releases/tag/v1",
+                    "releaseAssets": {"nodes": [{"name": name, "size": 1, "digest": f"sha256:{SHA}",
+                                                 "downloadUrl": f"https://github.com/x/a/releases/download/v1/{name}"}],
+                                      "pageInfo": {"hasNextPage": more, "endCursor": "next" if more else None}}}
+
+        def reply(field, name, more):
+            return {"data": {"rateLimit": {"cost": 1, "remaining": 500, "resetAt": "2000-01-01T00:00:00Z"},
+                             "r0": {"isPrivate": False, "stargazerCount": 2000, "licenseInfo": {"spdxId": "MIT"},
+                                    field: page(name, more)}}}
+
+        query = mock.Mock(side_effect=[
+            {"errors": [{"type": "RATE_LIMITED"}]},
+            reply("latestRelease", "first.zip", True), reply("release", "second.zip", False),
+        ])
+        wait = mock.Mock()
+        github = Releases(query=query, wait=wait)
+        github.budget = {"remaining": 500, "resetAt": "2000-01-01T00:00:00Z"}
+        saved = {}
+        self.assertFalse(github.read(["x/a"], saved.__setitem__))
+        wait.assert_called_once()
+        self.assertEqual([a["name"] for a in saved["x/a"]["assets"]], ["first.zip", "second.zip"])
+        self.assertIn('after: "next"', query.call_args.args[0])
+
+    def test_conteggio_unico_e_repo_distinte_dai_pacchetti(self):
+        cards = [card("a"), card("b"), card("repo")]
+        verified = {"macos": {"arm64": ["a"]}, "linux": {"x64": ["a", "b"]}}
+        snapshot = tool.count_document(cards, verified, {}, {"repo", "a", "fuori"}, DAY,
+                                       repo_catalog={"entries": [card("repo"), card("a"), card("repo")]})
+        self.assertEqual(snapshot["installa"], 2)
+        self.assertEqual(snapshot["repo"], 1)
+        released = {s: {"a": {"passes": False, "why": "nessuna release"}} for s in standard.SYSTEMS}
+        released["macos/arm64"]["a"] = {"passes": True, "offered": False}
+        self.assertFalse(tool.repo_list(cards, {}, released))
 
     def test_per_sapere_se_si_scarica_non_si_scarica(self):
         with mock.patch.object(tool, "urlopen", side_effect=OSError("giù")) as opened:

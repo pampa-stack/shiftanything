@@ -17,14 +17,24 @@ import hashlib
 import io
 import json
 import re
+import shutil
 import sys
 import tarfile
+import tempfile
+import time
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from standard_installabile import write_json
+
 ARCHIVE_SUFFIXES = (".tar.gz", ".tgz", ".zip", ".deb")
 MAX_BYTES = 400 << 20  # nessun pacchetto sopra 400 MiB si scarica per essere letto
+WORKERS = 2
+BYTES_PER_SECOND = 8 << 20
+MIN_FREE = 1 << 30
 USER_AGENT = "ShiftAnything-Catalog/1.0"
 PART = re.compile(r"[A-Za-z0-9._+@() -]{1,150}")
 ELF = b"\x7fELF"
@@ -47,14 +57,20 @@ def choose(app_id, names):
 def download(url, to, digest, size):
     """Scarica `url` in `to`; rifiuta se la lunghezza o l'hash non sono quelli del dato."""
     sha = hashlib.sha256()
+    if not 0 < size <= MAX_BYTES:
+        raise ValueError("dimensione oltre il limite di lettura")
     total = 0
+    start = time.monotonic()
     with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=120) as response, open(to, "wb") as out:
         while chunk := response.read(1 << 20):
             total += len(chunk)
-            if total > min(MAX_BYTES, size + 1):
+            if total > size:
                 raise ValueError("il file è più lungo di quello del dato")
             sha.update(chunk)
             out.write(chunk)
+            delay = start + total / BYTES_PER_SECOND - time.monotonic()
+            if delay > 0:
+                time.sleep(delay)
     if total != size or sha.hexdigest() != digest:
         raise ValueError("lunghezza o hash diversi da quelli del dato")
 
@@ -178,26 +194,40 @@ def main(argv=None):
         print("la cartella non è vuota", file=sys.stderr)
         return 1
     esiti = json.loads(args.esiti.read_text(encoding="utf-8"))["systems"]["linux/x64"]
-    readings = {}
+    cards = {c["id"]: c for c in json.loads((Path(__file__).resolve().parents[1] / "crates/core/curated.json").read_text())}
+    existing = json.loads(args.out.read_text(encoding="utf-8")) if args.out.is_file() else {}
+    readings, jobs = {}, []
     for app_id, row in sorted(esiti.items()):
         if not row.get("passes") or not row["asset"].endswith(ARCHIVE_SUFFIXES) or (args.solo and app_id not in args.solo):
             continue
-        # Il file è sempre quello della release GitHub del dato; il repository sta nella scheda, qui si rilegge dalla scheda.
-        cards = {c["id"]: c for c in json.loads((Path(__file__).resolve().parents[1] / "crates/core/curated.json").read_text())}
+        identity = {key: row[key] for key in ("tag", "asset", "sha256")}
+        old = existing.get(app_id, {})
+        if all(old.get(key) == value for key, value in identity.items()) and not old.get("retry"):
+            readings[app_id] = old
+        else:
+            jobs.append((app_id, row, identity))
+
+    def inspect(job):
+        app_id, row, identity = job
         repo = cards[app_id]["repo"].removeprefix("https://github.com/").strip("/")
         url = f"https://github.com/{repo}/releases/download/{row['tag']}/{row['asset']}"
-        target = args.cartella / f"{app_id}-{hashlib.sha256(row['asset'].encode()).hexdigest()[:8]}"
+        if shutil.disk_usage(args.cartella).free < MIN_FREE + WORKERS * MAX_BYTES:
+            return app_id, {**identity, "retry": True, "why": "spazio insufficiente"}
         try:
-            download(url, target, row["sha256"], row["bytes"])
-            reading, why = read_archive(app_id, target, row["asset"])
+            with tempfile.TemporaryDirectory(dir=args.cartella) as folder:
+                target = Path(folder) / "package"
+                download(url, target, row["sha256"], row["bytes"])
+                reading, why = read_archive(app_id, target, row["asset"])
         except (OSError, ValueError, tarfile.TarError, zipfile.BadZipFile) as error:
-            reading, why = None, f"non letto: {str(error)[:120]}"
-        finally:
-            target.unlink(missing_ok=True)
-        readings[app_id] = {"tag": row["tag"], "asset": row["asset"], "sha256": row["sha256"],
-                            **({"archive": reading} if reading else {"why": why})}
-        print(app_id, readings[app_id].get("archive") or why)
-    args.out.write_text(json.dumps(readings, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            return app_id, {**identity, "retry": True, "why": f"non letto: {str(error)[:120]}"}
+        return app_id, {**identity, **({"archive": reading} if reading else {"why": why})}
+
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        for app_id, reading in pool.map(inspect, jobs):
+            readings[app_id] = reading
+            write_json(args.out, readings)
+            print(app_id, reading.get("archive") or reading.get("why", ""))
+    write_json(args.out, readings)
     return 0
 
 

@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
 AUTO = "apps/shiftanything-tauri-proof/auto-checked-platforms.json"
 STANDARD = "docs/verification/standard-installabile"
-FILE_DEL_CONTROLLO = [AUTO, f"{STANDARD}/esiti.json", f"{STANDARD}/lettura-mac.json", f"{STANDARD}/senza-app.json"]
+FILE_DEL_CONTROLLO = [AUTO, f"{STANDARD}/counts.json", f"{STANDARD}/esiti.json", f"{STANDARD}/lettura-mac.json", f"{STANDARD}/senza-app.json"]
 SISTEMI = ("macos/arm64", "linux/x64", "windows/x64")
 
 
@@ -53,8 +53,11 @@ def esegui(comando, radice, run, timeout=7200):
     return risultato.stdout
 
 
-def conteggi(radice, run):
-    return json.loads(esegui([sys.executable, str(radice / "tools" / "controllo_automatico.py"), "counts"], radice, run))
+def conteggi(radice, run, scrivi=False):
+    comando = [sys.executable, str(radice / "tools" / "controllo_automatico.py"), "counts"]
+    if scrivi:
+        comando += ["--out", str(radice / STANDARD / "counts.json")]
+    return json.loads(esegui(comando, radice, run))
 
 
 def giro(cache, radice=ROOT, run=subprocess.run, picks=None, e_mac=None, ha_cargo=None):
@@ -89,15 +92,15 @@ def giro(cache, radice=ROOT, run=subprocess.run, picks=None, e_mac=None, ha_carg
     esegui([*controllo, "linux-merge", "--letture", str(letture_linux)], radice, run)
     esegui([*controllo, "windows-da-esiti"], radice, run)
     esegui([*controllo, "check"], radice, run)
-    esegui([sys.executable, "-m", "unittest", "tools.tests.test_controllo_automatico"], radice, run)
-    return prima, conteggi(radice, run), note
+    esegui([sys.executable, "-m", "unittest", "discover", "-s", "tools/tests", "-p", "test_controllo_automatico.py"], radice, run)
+    return prima, conteggi(radice, run, scrivi=True), note
 
 
 def testo_pr(oggi, prima, dopo, note):
     righe = [f"Il giro mensile del controllo automatico ({oggi}): gli esiti scadono dopo 30 giorni, qui sono rinnovati.", "",
              "| Sistema | App con «Installa» prima | dopo |", "|---|---:|---:|"]
     for sistema in SISTEMI:
-        righe.append(f"| {sistema} | {prima.get(sistema, {}).get('dopo', '?')} | {dopo.get(sistema, {}).get('dopo', '?')} |")
+        righe.append(f"| {sistema} | {prima.get('sistemi', prima).get(sistema, {}).get('dopo', '?')} | {dopo.get('sistemi', dopo).get(sistema, {}).get('dopo', '?')} |")
     righe += ["", "Fatto da `tools/controllo_automatico_mensile.py`, nell'ordine del README di `docs/verification/standard-installabile/`: "
               "`picks`, letture Mac, `build`, archivi Linux, Windows dagli esiti, `check` e il test del controllo automatico (tutti passati: "
               "uno che fallisce ferma lo script prima del commit)."]
@@ -117,6 +120,15 @@ def copia_risultato(cache, radice=None):
             (destinazione / relativo).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(sorgente, destinazione / relativo)
     return destinazione
+
+
+def avvisa_traguardi(prima, dopo, link):
+    for categoria, raggiunti in dopo.get("traguardi", {}).items():
+        precedenti = set(prima.get("traguardi", {}).get(categoria, []))
+        for numero in sorted(set(raggiunti) - precedenti):
+            esegui(["orca", "orchestration", "send", "--to", "bot:Regia", "--type", "status",
+                    "--subject", f"Sh*ftAnything: traguardo {numero} {categoria}",
+                    "--body", f"Conteggio misurato: {dopo[categoria]}. Dati del giro: {link}"], ROOT, subprocess.run)
 
 
 def main(argv=None):
@@ -147,11 +159,13 @@ def main(argv=None):
                                            apri_pr=argomenti.apri_pr)
             if argomenti.apri_pr:
                 guardia.finito()
+                if not esito["errore"] and esito["pr"]:
+                    avvisa_traguardi(prima, dopo, esito["pr"])
             else:
                 esito["nota"] += f" Risultato in {copia_risultato(argomenti.cache)} (la copia è tornata pulita)."
             print(f"{titolo}. {esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)
             for sistema in SISTEMI:
-                print(f"  {sistema}: {prima.get(sistema, {}).get('dopo')} → {dopo.get(sistema, {}).get('dopo')}")
+                print(f"  {sistema}: {prima.get('sistemi', prima).get(sistema, {}).get('dopo')} → {dopo.get('sistemi', dopo).get(sistema, {}).get('dopo')}")
             return 1 if esito["errore"] else 0
     except (Fermo, pr_automatica.Errore, pr_automatica.Interrotto, OSError, ValueError, subprocess.TimeoutExpired) as errore:
         print(f"FERMO: {errore}", file=sys.stderr)

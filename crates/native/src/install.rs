@@ -2196,9 +2196,10 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
             let mut cmd = process::command(path);
             // A program without a window: the recipe's arguments always stay (after the user's, who can't change the address
             // or the data folder), it only starts as the user and on a free port, and it is stopped when the check fails.
-            let service = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).and_then(|recipe| recipe.service.as_ref());
+            let service = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo)
+                .and_then(|recipe| recipe.service.as_ref().map(|service| (recipe, service)));
             match service {
-                Some(service) => {
+                Some((_, service)) => {
                     cmd.args(service.command_line(args)?);
                     cmd.envs(service.env.iter().copied());
                 }
@@ -2222,18 +2223,9 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
             if let Some(dir) = path.parent() {
                 cmd.current_dir(dir);
             }
-            match (service, path.parent()) {
-                (Some(service), Some(folder)) => {
-                    if let Some(recipe) = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
-                        archivi_gz::make_user_folders(folder, &recipe.layout)?;
-                        // A key of this installation goes to the program through its environment, not its arguments.
-                        for (name, value) in archivi_gz::secret_values(folder, recipe)? {
-                            cmd.env(name, value);
-                        }
-                    }
-                    servizio::start(app.id, folder, cmd, service, &log, std::time::Duration::from_secs(90))
-                }
-                _ => process::start_desktop_app(cmd, &log),
+            match service {
+                Some((recipe, service)) => servizio::start_archive(recipe, path, cmd, service, &log),
+                None => process::start_desktop_app(cmd, &log),
             }
         }
         _ if cfg!(target_os = "macos") && path.extension().is_some_and(|e| e == "app") => process::open_app(path, args),

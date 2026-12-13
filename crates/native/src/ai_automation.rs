@@ -13,15 +13,16 @@ use std::path::{Component, Path, PathBuf};
 
 use artcraft_launcher_core::ai_catalog;
 use artcraft_launcher_core::ai_install::{
-    AiInventoryEntry, AiRecord, AiRecordState, AiRequest, AiTool, AiToolState, Detection, InstallScope, MARKER_FILE, install_spec, tools_for,
+    AiInventoryEntry, AiRecord, AiRecordState, AiRequest, AiTool, AiToolState, Detection, InstallScope, MARKER_FILE, RepoPin, install_spec, tools_for,
 };
 use artcraft_launcher_core::automation::{Operation, Snapshot};
 use serde::{Deserialize, Serialize};
 
 use crate::ai_install::{
-    AiRoots, backup_dir, clone_repo, install_mcp, install_skills, installed_skill_names, mcp_state, remove_clone, remove_mcp, remove_skill,
-    repo_folder_name, skill_source, skill_state, undo,
+    AiRoots, backup_dir, install_mcp, install_skills, installed_skill_names, mcp_state, remove_clone, remove_mcp, remove_skill, repo_folder_name,
+    skill_source, skill_state, undo,
 };
+use crate::ai_install_pinned::{Pinned, fetch_archive, install_pinned, update_pinned};
 
 /// Profile and automation roots that bound every AI read and write.
 #[derive(Clone, Debug)]
@@ -254,6 +255,9 @@ impl AiAutomationRoots {
         if request.operation == Operation::Remove && !self.has_matching_record(request, project_text.as_deref(), false)? {
             return Err("nothing the launcher installed here to remove".into());
         }
+        if request.operation == Operation::Update && !self.has_matching_record(request, project_text.as_deref(), false)? {
+            return Err("nothing the launcher installed here to update".into());
+        }
         if request.operation == Operation::Cancel && !self.has_matching_record(request, project_text.as_deref(), true)? {
             return Err("nothing the launcher installed here to undo".into());
         }
@@ -335,6 +339,7 @@ impl AiAutomationRoots {
         self.validate_request(request)?;
         match request.operation {
             Operation::Install => self.execute_install(request),
+            Operation::Update => self.execute_update(request),
             Operation::Remove => self.execute_remove(request),
             Operation::Cancel => self.execute_undo(request),
             Operation::Open => self.execute_open(request, opener),
@@ -352,7 +357,10 @@ impl AiAutomationRoots {
         match entry.kind.as_str() {
             "mcp" => self.install_mcp_entry(&roots, request, spec, &mut records, &mut outcome)?,
             "skill" => self.install_skill_entry(&roots, entry, request, spec, &mut records, &mut outcome)?,
-            "repo" => self.install_repo_entry(&roots, entry, request, &mut records, &mut outcome)?,
+            "repo" => {
+                let pin = spec.pin.as_ref().ok_or("this repository has no fixed tag with a checked hash")?;
+                self.install_repo_entry(&roots, entry, request, &PinnedSource { pin, fetch: &fetch_pinned }, &mut records, &mut outcome)?
+            }
             other => return Err(format!("unknown entry kind {other}")),
         }
         self.save_records(&records)?;
@@ -439,6 +447,7 @@ impl AiAutomationRoots {
         roots: &AiRoots,
         entry: &ai_catalog::Entry,
         request: &AiRequest,
+        source: &PinnedSource<'_>,
         records: &mut Vec<AiRecord>,
         outcome: &mut AiOutcome,
     ) -> Result<(), String> {
@@ -447,8 +456,10 @@ impl AiAutomationRoots {
         let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
         let dest = project.join(name);
         self.check_write(&dest)?;
-        match clone_repo(&entry.repo, &dest, &request.entry) {
-            Ok(()) => {
+        let PinnedSource { pin, fetch } = source;
+        let result = fetch(&entry.repo, pin).and_then(|archive| install_pinned(&archive, pin, &dest, &request.entry, &entry.repo));
+        match result {
+            Ok(_) => {
                 let record = AiRecord {
                     entry: request.entry.clone(),
                     kind: "repo".into(),
@@ -463,6 +474,32 @@ impl AiAutomationRoots {
             Err(error) => outcome.errors.push(error),
         }
         Ok(())
+    }
+
+    /// Aggiorna: bring the folder we installed to the tag and hash the catalog pins now.
+    fn execute_update(&self, request: &AiRequest) -> Result<AiOutcome, String> {
+        let entry = ai_catalog::entry(&request.entry).ok_or("unknown AI entry")?;
+        let pin = install_spec(&request.entry).and_then(|spec| spec.pin.as_ref()).ok_or("this repository has no fixed tag with a checked hash")?;
+        self.update_repo_entry(entry, request, &PinnedSource { pin, fetch: &fetch_pinned })
+    }
+
+    fn update_repo_entry(&self, entry: &ai_catalog::Entry, request: &AiRequest, source: &PinnedSource<'_>) -> Result<AiOutcome, String> {
+        let project = self.validate_project(request.project.as_deref(), true)?.ok_or("choose a folder for the repository first")?;
+        let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
+        let dest = project.join(name);
+        self.check_write(&dest)?;
+        let mut outcome = AiOutcome { id: request.id.clone(), ..Default::default() };
+        let PinnedSource { pin, fetch } = source;
+        let result = fetch(&entry.repo, pin).and_then(|archive| update_pinned(&archive, pin, &dest, &request.entry, &entry.repo));
+        outcome.state = match result {
+            Ok(Pinned::Installed) => format!("completed: updated {} to {}", request.entry, pin.tag),
+            Ok(Pinned::AlreadyCurrent) => format!("completed: {} is already at {}", request.entry, pin.tag),
+            Err(error) => {
+                outcome.errors.push(error);
+                format!("failed: {}", outcome.errors.join("; "))
+            }
+        };
+        Ok(outcome)
     }
 
     fn execute_remove(&self, request: &AiRequest) -> Result<AiOutcome, String> {
@@ -734,6 +771,20 @@ impl AiAutomationSession {
             }
         }
     }
+}
+
+/// A repository source fixed by tag and hash, and how its archive is fetched (a test supplies its own).
+struct PinnedSource<'a> {
+    pin: &'a RepoPin,
+    fetch: &'a FetchArchive,
+}
+
+/// Gives the archive bytes of a repository at a pinned tag.
+type FetchArchive = dyn Fn(&str, &RepoPin) -> Result<Vec<u8>, String>;
+
+/// The archive of a pinned tag, downloaded over HTTPS from github.com.
+fn fetch_pinned(repo: &str, pin: &RepoPin) -> Result<Vec<u8>, String> {
+    fetch_archive(&crate::http::Http::new()?, repo, pin)
 }
 
 fn push_record(records: &mut Vec<AiRecord>, record: AiRecord) {

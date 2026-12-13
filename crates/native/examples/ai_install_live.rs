@@ -45,12 +45,14 @@ fn main() -> Result<(), String> {
     };
     let roots = AiRoots { home: home.clone(), config_dir, project: project.clone() };
     let entry = ai_catalog::entry(entry_id).ok_or("unknown AI entry")?;
-    let spec = ai_install::install_spec(entry_id).ok_or("entry has no installation")?;
+    // A repository can always be taken away; installing it needs its fixed tag and hash.
+    let spec = ai_install::install_spec(entry_id);
+    let need = || spec.ok_or("entry has no installation");
     let tools: Vec<AiTool> = if tools.is_empty() { Vec::new() } else { tools.split(',').map(tool).collect::<Result<_, _>>()? };
     match action.as_str() {
         "install" => match entry.kind.as_str() {
             "mcp" => {
-                let mcp = spec.mcp.as_ref().ok_or("no verified MCP command")?;
+                let mcp = need()?.mcp.as_ref().ok_or("no verified MCP command")?;
                 for tool in &tools {
                     install_mcp(&roots, *tool, scope, mcp, &BTreeMap::new(), false)?;
                     println!("{} {:?} -> {}", tool.program_id(), mcp_state(&roots, *tool, scope, mcp)?, roots.config_path(*tool, scope)?.display());
@@ -61,7 +63,7 @@ fn main() -> Result<(), String> {
                 let source = skill_source(&entry.repo, &cache, entry_id)?;
                 for tool in &tools {
                     let dir = roots.skills_dir(*tool, scope)?;
-                    for folder in install_skills(&source, &spec.skills, &dir, entry_id, &entry.repo)? {
+                    for folder in install_skills(&source, &need()?.skills, &dir, entry_id, &entry.repo)? {
                         println!("{} skill -> {}", tool.program_id(), folder.display());
                     }
                 }
@@ -70,14 +72,17 @@ fn main() -> Result<(), String> {
                 let project = project.as_ref().ok_or("a repo install needs a project directory")?;
                 let name = repo_folder_name(&entry.repo).ok_or("no folder name")?;
                 let dest = project.join(name);
-                artcraft_launcher_native::ai_install::clone_repo(&entry.repo, &dest, entry_id)?;
-                println!("repo -> {}", dest.display());
+                let pin = need()?.pin.as_ref().ok_or("this repository has no fixed tag with a checked hash")?;
+                let http = artcraft_launcher_native::http::Http::new()?;
+                let archive = artcraft_launcher_native::ai_install_pinned::fetch_archive(&http, &entry.repo, pin)?;
+                artcraft_launcher_native::ai_install_pinned::install_pinned(&archive, pin, &dest, entry_id, &entry.repo)?;
+                println!("repo {} ({}) -> {}", pin.tag, pin.sha256, dest.display());
             }
             other => return Err(format!("unknown kind {other}")),
         },
         "remove" => match entry.kind.as_str() {
             "mcp" => {
-                let mcp = spec.mcp.as_ref().ok_or("no verified MCP command")?;
+                let mcp = need()?.mcp.as_ref().ok_or("no verified MCP command")?;
                 for tool in &tools {
                     remove_mcp(&roots, *tool, scope, mcp)?;
                     println!("{} removed", tool.program_id());
@@ -103,7 +108,7 @@ fn main() -> Result<(), String> {
         "undo" => {
             for tool in &tools {
                 let path = roots.config_path(*tool, scope)?;
-                let owner = spec.mcp.as_ref().map(|m| m.name.clone()).unwrap_or_default();
+                let owner = need()?.mcp.as_ref().map(|m| m.name.clone()).unwrap_or_default();
                 undo(&roots, &path, &owner)?;
                 println!("{} undone ({})", tool.program_id(), path.display());
             }

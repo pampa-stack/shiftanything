@@ -138,6 +138,11 @@ impl AiRequest {
     /// The request names one installable catalog entry and an operation that entry can do.
     /// A secret, a shell command or any other field is rejected by the schema before this runs.
     pub fn validate(&self) -> Result<(), String> {
+        self.validate_with(install_spec)
+    }
+
+    /// [`Self::validate`] against a given source of install specs, so a test can offer one.
+    fn validate_with(&self, spec_of: impl Fn(&str) -> Option<&'static InstallSpec>) -> Result<(), String> {
         if !Self::valid_id(&self.id) {
             return Err("invalid request identity".into());
         }
@@ -145,14 +150,23 @@ impl AiRequest {
             self.operation,
             crate::automation::Operation::Install
                 | crate::automation::Operation::Remove
+                | crate::automation::Operation::Update
                 | crate::automation::Operation::Open
                 | crate::automation::Operation::Cancel
         ) {
             return Err("this operation is not available for an AI entry".into());
         }
         let entry = crate::ai_catalog::entry(&self.entry).ok_or("unknown AI entry")?;
-        if install_spec(&self.entry).is_none() {
-            return Err("this entry has no installation yet".into());
+        // Taking away or opening a repository we installed never needs a pin: a folder put there
+        // earlier can always be removed.
+        let repo_housekeeping =
+            entry.kind == "repo" && matches!(self.operation, crate::automation::Operation::Remove | crate::automation::Operation::Open);
+        if spec_of(&self.entry).is_none() && !repo_housekeeping {
+            return Err(if entry.kind == "repo" {
+                "this repository has no fixed tag with a checked hash, so it is not installed".into()
+            } else {
+                "this entry has no installation yet".into()
+            });
         }
         self.check_tools(entry)?;
         self.check_kind(entry.kind.as_str())?;
@@ -176,7 +190,7 @@ impl AiRequest {
     fn check_kind(&self, kind: &str) -> Result<(), String> {
         use crate::automation::Operation;
         match (kind, &self.operation) {
-            ("repo", Operation::Install | Operation::Remove) => {
+            ("repo", Operation::Install | Operation::Update | Operation::Remove) => {
                 if !self.tools.is_empty() || self.scope != InstallScope::Project || self.project.is_none() {
                     return Err("a repository install needs a project folder and no client".into());
                 }
@@ -200,6 +214,7 @@ impl AiRequest {
                 self.check_scope()?;
             }
             ("skill", Operation::Cancel) => return Err("undo restores a configuration file".into()),
+            ("mcp" | "skill", Operation::Update) => return Err("only a repository installed from a fixed tag can be updated here".into()),
             ("mcp" | "skill", Operation::Open) => return Err("open is only for a repository clone the launcher recorded".into()),
             _ => return Err("unknown entry kind".into()),
         }
@@ -259,6 +274,42 @@ pub struct InstallSpec {
     /// Skill folder names (each holding `SKILL.md`) inside the entry's repository.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub skills: Vec<String>,
+    /// The fixed tag and archive hash a repository entry installs from. A repository entry
+    /// without one is not installable: the launcher never clones a moving branch.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pin: Option<RepoPin>,
+}
+
+/// A repository source fixed by its tag and by the SHA-256 of the archive GitHub serves for that
+/// tag (`https://github.com/<owner>/<repo>/archive/refs/tags/<tag>.zip`). The hash says the
+/// bytes are the ones reviewed, not that the code is safe.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RepoPin {
+    pub tag: String,
+    pub sha256: String,
+}
+
+impl RepoPin {
+    /// A tag made of letters, digits and `.-_+`, not starting with `.` or `-`, with no `..`:
+    /// it becomes one path segment of a URL and is never read as an option or a parent folder.
+    pub fn valid_tag(tag: &str) -> bool {
+        !tag.is_empty()
+            && tag.len() <= 100
+            && !tag.starts_with(['.', '-'])
+            && !tag.contains("..")
+            && !tag.ends_with(".lock")
+            && tag.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'-' | b'_' | b'+'))
+    }
+
+    /// Exactly 64 lowercase hexadecimal digits.
+    pub fn valid_sha256(hash: &str) -> bool {
+        hash.len() == 64 && hash.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+    }
+
+    pub fn valid(&self) -> bool {
+        Self::valid_tag(&self.tag) && Self::valid_sha256(&self.sha256)
+    }
 }
 
 /// The parsed `ai-install.json`: install specs by entry id, from a verified source only.
@@ -496,6 +547,9 @@ pub fn install_catalog() -> Result<&'static InstallCatalog, &'static str> {
             {
                 return Err(format!("E_NOME: {}", entry.id));
             }
+            if entry.pin.as_ref().is_some_and(|pin| !pin.valid()) {
+                return Err(format!("E_PIN: {}", entry.id));
+            }
         }
         Ok(catalog)
     })
@@ -503,9 +557,13 @@ pub fn install_catalog() -> Result<&'static InstallCatalog, &'static str> {
     .map_err(String::as_str)
 }
 
-/// The install spec of one AI catalog entry, if it is installable.
+/// The install spec of one AI catalog entry, if it is installable. A repository entry is
+/// installable only with a fixed tag and hash ([`RepoPin`]); without them it has no spec, so no
+/// «Installa» is offered and a request for it is refused.
 pub fn install_spec(id: &str) -> Option<&'static InstallSpec> {
-    install_catalog().ok()?.entries.iter().find(|e| e.id == id)
+    let spec = install_catalog().ok()?.entries.iter().find(|e| e.id == id)?;
+    let is_repo = crate::ai_catalog::entry(id).is_some_and(|entry| entry.kind == "repo");
+    if is_repo && spec.pin.is_none() { None } else { Some(spec) }
 }
 
 /// The clients an entry can be installed into: the ones its `compatible[]` names (the programs
@@ -521,6 +579,12 @@ pub const MARKER_FILE: &str = ".shiftanything-install.json";
 /// The marker's contents for one installed folder.
 pub fn marker(entry_id: &str, repo: &str) -> Value {
     json!({"entry": entry_id, "repo": repo, "by": "shiftanything"})
+}
+
+/// The marker of a folder installed from a fixed tag: it also records the tag and the archive
+/// hash, which is how «Aggiorna» knows whether the installed source is the current one.
+pub fn pinned_marker(entry_id: &str, repo: &str, pin: &RepoPin) -> Value {
+    json!({"entry": entry_id, "repo": repo, "by": "shiftanything", "tag": pin.tag, "sha256": pin.sha256})
 }
 
 #[cfg(test)]
@@ -655,8 +719,16 @@ mod tests {
         let catalog = crate::ai_catalog::catalog().unwrap();
         let mcp = catalog.entries.iter().find(|e| e.kind == "mcp" && install_spec(&e.id).is_some()).unwrap();
         let skill = catalog.entries.iter().find(|e| e.kind == "skill" && install_spec(&e.id).is_some()).unwrap();
-        let repo = catalog.entries.iter().find(|e| e.kind == "repo" && install_spec(&e.id).is_some()).unwrap();
-        let unverified = catalog.entries.iter().find(|e| install_spec(&e.id).is_none()).unwrap();
+        // No bundled repository carries a pin yet (the data comes later), so one is offered here.
+        let repo = catalog.entries.iter().find(|e| e.kind == "repo").unwrap();
+        let pinned: &'static InstallSpec = Box::leak(Box::new(InstallSpec {
+            id: repo.id.clone(),
+            mcp: None,
+            skills: vec![],
+            pin: Some(RepoPin { tag: "v1.0.0".into(), sha256: "a".repeat(64) }),
+        }));
+        let with_pin = |id: &str| if id == repo.id { Some(pinned) } else { install_spec(id) };
+        let unverified = catalog.entries.iter().find(|e| install_spec(&e.id).is_none() && e.kind != "repo").unwrap();
 
         let global_mcp = AiRequest {
             id: "req-1".into(),
@@ -673,7 +745,6 @@ mod tests {
         assert!(AiRequest { entry: "ai-missing--entry".into(), ..global_mcp.clone() }.validate().is_err());
         assert!(AiRequest { entry: unverified.id.clone(), ..global_mcp.clone() }.validate().is_err());
         assert!(AiRequest { id: "bad/id".into(), ..global_mcp.clone() }.validate().is_err());
-        assert!(AiRequest { operation: Operation::Update, ..global_mcp.clone() }.validate().is_err());
         assert!(AiRequest { operation: Operation::Open, ..global_mcp.clone() }.validate().is_err());
         assert!(AiRequest { project: Some("/tmp/proj".into()), ..global_mcp.clone() }.validate().is_err());
 
@@ -705,11 +776,47 @@ mod tests {
             tools: vec![],
             project: Some("/home/u/proj".into()),
         };
-        assert!(repo_install.validate().is_ok());
+        assert!(repo_install.validate_with(with_pin).is_ok());
+        // Without a fixed tag and hash a repository is refused, with the reason written.
+        assert!(repo_install.validate().unwrap_err().contains("fixed tag"));
+        // Aggiorna is for repositories only; it needs the same project folder and no client.
+        let repo_update = AiRequest { operation: Operation::Update, ..repo_install.clone() };
+        assert!(repo_update.validate_with(with_pin).is_ok());
+        assert!(AiRequest { project: None, ..repo_update.clone() }.validate_with(with_pin).is_err());
+        assert!(AiRequest { operation: Operation::Update, ..skill_req.clone() }.validate().is_err());
+        assert!(AiRequest { operation: Operation::Update, ..global_mcp.clone() }.validate().is_err());
+        // Elimina and Apri on a repository need no pin.
+        assert!(AiRequest { operation: Operation::Remove, ..repo_install.clone() }.validate().is_ok());
         let repo_open = AiRequest { operation: Operation::Open, project: None, ..repo_install.clone() };
-        assert!(repo_open.validate().is_ok());
-        assert!(AiRequest { operation: Operation::Open, project: Some("/home/u/proj".into()), ..repo_install.clone() }.validate().is_err());
-        assert!(AiRequest { operation: Operation::Open, scope: InstallScope::Global, project: None, ..repo_install }.validate().is_err());
+        assert!(repo_open.validate_with(with_pin).is_ok());
+        assert!(
+            AiRequest { operation: Operation::Open, project: Some("/home/u/proj".into()), ..repo_install.clone() }.validate_with(with_pin).is_err()
+        );
+        assert!(
+            AiRequest { operation: Operation::Open, scope: InstallScope::Global, project: None, ..repo_install }.validate_with(with_pin).is_err()
+        );
+    }
+
+    #[test]
+    fn a_pin_is_a_safe_path_segment_and_a_full_lowercase_hash() {
+        for tag in ["v1.2.3", "1.0", "release-2026_12", "v1.0.0+build.5"] {
+            assert!(RepoPin::valid_tag(tag), "{tag}");
+        }
+        for tag in ["", "-rf", ".hidden", "a/b", "a..b", "x y", "tag.lock", "v1?x=1", "v1#a", "é", &"t".repeat(101)] {
+            assert!(!RepoPin::valid_tag(tag), "{tag}");
+        }
+        assert!(RepoPin::valid_sha256(&"0123456789abcdef".repeat(4)));
+        for hash in ["", &"a".repeat(63), &"a".repeat(65), &"A".repeat(64), &"g".repeat(64)] {
+            assert!(!RepoPin::valid_sha256(hash), "{hash}");
+        }
+    }
+
+    #[test]
+    fn a_repository_without_a_pin_has_no_install_spec() {
+        let catalog = crate::ai_catalog::catalog().unwrap();
+        let spec_ids: std::collections::BTreeSet<_> = install_catalog().unwrap().entries.iter().map(|e| e.id.as_str()).collect();
+        let unpinned_repo = catalog.entries.iter().find(|e| e.kind == "repo" && spec_ids.contains(e.id.as_str())).unwrap();
+        assert!(install_spec(&unpinned_repo.id).is_none());
     }
 
     #[test]

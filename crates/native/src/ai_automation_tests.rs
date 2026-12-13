@@ -372,3 +372,60 @@ fn bridge_queues_polls_approves_and_publishes_ai_snapshot() {
     let entry = snap.ai.iter().find(|e| e.id == mcp_entry_id()).unwrap();
     assert_eq!(entry.tools.iter().find(|t| t.tool == AiTool::Cursor).unwrap().state, "installed");
 }
+
+fn tag_archive(tag: &str, readme: &str) -> Vec<u8> {
+    use std::io::Write;
+    let mut zip = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    zip.start_file(format!("openinterpreter-{tag}/README.md"), zip::write::SimpleFileOptions::default()).unwrap();
+    zip.write_all(readme.as_bytes()).unwrap();
+    zip.finish().unwrap().into_inner()
+}
+
+/// Installing, updating and removing a repository entry through the confined session path: the
+/// record is written once, Aggiorna swaps in the new tag, Elimina takes away only the marked folder.
+#[test]
+fn a_repository_installs_updates_and_is_removed_from_its_pinned_tag() {
+    let sb = Sandbox::new();
+    let roots = sb.roots();
+    let entry = ai_catalog::entry(repo_entry_id()).unwrap();
+    let (v1, v2) = (tag_archive("v1", "one"), tag_archive("v2", "two"));
+    let pin = |tag: &str, bytes: &[u8]| RepoPin { tag: tag.into(), sha256: crate::ai_install::bytes_hash(bytes) };
+    let (pin1, pin2) = (pin("v1", &v1), pin("v2", &v2));
+    let request = AiRequest {
+        id: "req-pin-1".into(),
+        operation: Operation::Install,
+        entry: repo_entry_id().into(),
+        scope: InstallScope::Project,
+        tools: vec![],
+        project: Some(sb.project.to_string_lossy().into_owned()),
+    };
+    let project_roots = roots.ai_roots(roots.validate_project(request.project.as_deref(), true).unwrap());
+    let mut records = Vec::new();
+    let mut outcome = AiOutcome { id: request.id.clone(), ..Default::default() };
+    let serve = |bytes: Vec<u8>| move |_: &str, _: &RepoPin| Ok(bytes.clone());
+    roots
+        .install_repo_entry(&project_roots, entry, &request, &PinnedSource { pin: &pin1, fetch: &serve(v1.clone()) }, &mut records, &mut outcome)
+        .unwrap();
+    assert!(outcome.errors.is_empty(), "{:?}", outcome.errors);
+    assert_eq!(records.len(), 1);
+    let folder = PathBuf::from(&records[0].path);
+    assert_eq!(std::fs::read_to_string(folder.join("README.md")).unwrap(), "one");
+
+    let update = AiRequest { id: "req-pin-2".into(), operation: Operation::Update, ..request.clone() };
+    let done = roots.update_repo_entry(entry, &update, &PinnedSource { pin: &pin2, fetch: &serve(v2.clone()) }).unwrap();
+    assert!(done.state.starts_with("completed: updated"), "{}", done.state);
+    assert_eq!(std::fs::read_to_string(folder.join("README.md")).unwrap(), "two");
+    let again = roots.update_repo_entry(entry, &update, &PinnedSource { pin: &pin2, fetch: &serve(v2.clone()) }).unwrap();
+    assert!(again.state.contains("already at v2"), "{}", again.state);
+
+    // A download that does not match the pinned hash fails with the reason, and the folder stays.
+    let refused = roots.update_repo_entry(entry, &update, &PinnedSource { pin: &pin("v3", &v1), fetch: &serve(v2.clone()) }).unwrap();
+    assert!(refused.state.starts_with("failed") && refused.state.contains("does not match"), "{}", refused.state);
+    assert_eq!(std::fs::read_to_string(folder.join("README.md")).unwrap(), "two");
+
+    roots.save_records(&records).unwrap();
+    let removed = roots.execute_remove(&AiRequest { id: "req-pin-3".into(), operation: Operation::Remove, ..request }).unwrap();
+    assert!(removed.errors.is_empty(), "{:?}", removed.errors);
+    assert!(!folder.exists());
+    assert!(sb.project.is_dir());
+}

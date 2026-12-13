@@ -62,7 +62,7 @@ fn file_hash(path: &Path) -> Option<String> {
     Some(format!("{:x}", sha2::Sha256::digest(&bytes)))
 }
 
-fn bytes_hash(bytes: &[u8]) -> String {
+pub(crate) fn bytes_hash(bytes: &[u8]) -> String {
     use sha2::Digest;
     format!("{:x}", sha2::Sha256::digest(bytes))
 }
@@ -366,7 +366,7 @@ fn copy_dir(from: &Path, to: &Path) -> Result<(), String> {
     Ok(())
 }
 
-fn marker_entry(dir: &Path) -> Option<String> {
+pub(crate) fn marker_entry(dir: &Path) -> Option<String> {
     let text = std::fs::read_to_string(dir.join(MARKER_FILE)).ok()?;
     serde_json::from_str::<Value>(&text).ok()?.get("entry")?.as_str().map(str::to_owned)
 }
@@ -471,7 +471,7 @@ pub fn remove_skill(skills_dir: &Path, name: &str, entry_id: &str) -> Result<Det
 /// Whether `repo` is exactly `https://github.com/<owner>/<repo>`: two non-empty path
 /// segments, an optional trailing slash and an optional `.git` suffix. Anything longer
 /// (`/tree/…`), shorter (a bare owner), another host or scheme is refused.
-fn valid_github_repo(repo: &str) -> bool {
+pub(crate) fn valid_github_repo(repo: &str) -> bool {
     let Some(path) = repo.strip_prefix("https://github.com/") else { return false };
     if path.contains(['?', '#']) || path.chars().any(char::is_whitespace) {
         return false;

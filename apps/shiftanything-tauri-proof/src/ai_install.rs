@@ -394,8 +394,12 @@ pub fn ai_install(
             let project = project_path.as_ref().ok_or("choose a folder for the repository first")?;
             let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
             let dest = project.join(name);
-            match native::clone_repo(&entry.repo, &dest, &entry_id) {
-                Ok(()) => {
+            let pin = spec.pin.as_ref().ok_or("this repository has no fixed tag with a checked hash")?;
+            let installed = artcraft_launcher_native::http::Http::new()
+                .and_then(|http| artcraft_launcher_native::ai_install_pinned::fetch_archive(&http, &entry.repo, pin))
+                .and_then(|archive| artcraft_launcher_native::ai_install_pinned::install_pinned(&archive, pin, &dest, &entry_id, &entry.repo));
+            match installed {
+                Ok(_) => {
                     let record = Record {
                         entry: entry_id.clone(),
                         kind: "repo".into(),

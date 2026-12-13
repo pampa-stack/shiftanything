@@ -720,13 +720,14 @@ fn install_at_with_profile(
             Err("Sh*ftAnything has no macOS signing team recorded for this app, so it wasn't installed here".into())
         }
         #[cfg(target_os = "macos")]
-        PackageKind::Dmg => macos::install_dmg(
+        PackageKind::Dmg => macos::install_dmg_with_consent(
             app,
             &file,
             existing,
             destination.as_deref(),
             job.replace.then_some(job.approved_path).flatten(),
             &macos::Expect::release(app, release),
+            Some(&macos_consent::Consent { app, release, sha256: &sha256, paths: job.paths }),
         )
         .map(|path| Some(record(&version, kind, path, Vec::new(), false))),
         #[cfg(target_os = "macos")]
@@ -3339,40 +3340,27 @@ pub mod macos {
         approved_replace: Option<&Path>,
         expect: &Expect<'_>,
     ) -> Result<PathBuf, String> {
-        // DiskImages can read a DMG from an external cache, but may reject a mount point on
-        // that volume. The mount folder is the user's own on the system volume, and is noted
-        // there before anything is mounted (see `macos_images`).
-        let mut opened = super::macos_images::Opened::new(&super::macos_images::mounts_folder(), dmg)?;
-        let mount = &opened.mount().to_path_buf();
-        let (Some(dmg_s), Some(mount_s)) = (dmg.to_str(), mount.to_str()) else {
-            return Err("unusual characters in the cache folder's path".into());
-        };
-        // diskimages-helper refuses an attach while it is busy with another image ("Resource
-        // temporarily unavailable"): attach one image at a time (several apps may be updating at
-        // once), and wait a little and try again when something outside the launcher holds it.
-        // The download's SHA-256 is already checked, so hdiutil's own checksum pass (-noverify)
-        // would only add minutes on a large image.
-        let attached = {
-            let _one_at_a_time = DISK_IMAGES.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-            let attach = || {
-                process::run(
-                    HDIUTIL,
-                    &["attach", "-nobrowse", "-readonly", "-noautoopen", "-noverify", "-mountpoint", mount_s, dmg_s],
-                    Duration::from_secs(300),
-                )
-            };
-            attach_with_retry(attach, || close_leftover(mount), |wait| std::thread::sleep(Duration::from_secs(wait)))
-        };
-        attached?;
-        with_open_image(mount, close_image, |close| {
-            opened.mounted()?;
+        install_dmg_with_consent(app, dmg, existing, destination, approved_replace, expect, None)
+    }
+
+    pub(super) fn install_dmg_with_consent(
+        app: &CraftApp,
+        dmg: &Path,
+        existing: Option<&Installed>,
+        destination: Option<&Path>,
+        approved_replace: Option<&Path>,
+        expect: &Expect<'_>,
+        consent: Option<&super::macos_consent::Consent<'_>>,
+    ) -> Result<PathBuf, String> {
+        let work = tempfile::tempdir().map_err(|e| format!("couldn't prepare the disk image ({e})"))?;
+        super::macos_consent::with_disk_image(dmg, work.path(), consent, close_image, |mount, close| {
             copy_app_then(app, mount, existing, destination, approved_replace, expect, close)
         })
     }
 
     /// Tries an attach up to five times. A failed attempt can leave the image half open: it is
     /// closed before the next one, and if it stays open that is reported and nothing is retried.
-    fn attach_with_retry(
+    pub(super) fn attach_with_retry(
         mut attach: impl FnMut() -> Result<String, String>,
         mut close_leftover: impl FnMut() -> Result<(), String>,
         mut pause: impl FnMut(u64),

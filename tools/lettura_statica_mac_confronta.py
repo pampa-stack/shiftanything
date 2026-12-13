@@ -107,18 +107,43 @@ def compare(sample, receipts):
     return {"summary": dict(counts), "packages": rows}
 
 
+def compare_standard(receipts):
+    """Compare the second receipt format wherever the release bytes match."""
+    source = REPO / "docs/verification/standard-installabile/lettura-mac.json"
+    standard = json.loads(source.read_text())
+    by_asset = {(row["asset"], row["sha256"]): row for row in standard.values()}
+    rows = []
+    for linux in receipts.values():
+        if not linux.get("hash_verified"):
+            continue
+        air = by_asset.get((linux["asset"], linux["sha256"]))
+        if air is None:
+            continue
+        # The input may identify the same asset with a different collection ID.
+        fields = {key: value for key, value in air.items() if key not in {"id", "at"}}
+        differences = {}
+        field_diff(fields, linux, "referto", differences)
+        rows.append({"id": air["id"], "asset": air["asset"], "sha256": air["sha256"],
+                     "differences": differences})
+    return {"summary": {"verified": len(rows), "exact": sum(not row["differences"] for row in rows)},
+            "packages": sorted(rows, key=lambda row: row["id"])}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=75)
+    parser.add_argument("--standard", action="store_true", help="confronta il referto dello standard a parità di asset e hash")
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--elenco", type=Path)
     modes.add_argument("--esiti", type=Path)
     args = parser.parse_args()
-    sample = air_sample(args.limit)
     if args.elenco:
+        sample = air_sample(args.limit)
         args.elenco.write_text(json.dumps([row for _, _, row in sample], ensure_ascii=False, indent=1) + "\n")
     else:
-        print(json.dumps(compare(sample, json.loads(args.esiti.read_text())), ensure_ascii=False, indent=1))
+        receipts = json.loads(args.esiti.read_text())
+        results = compare_standard(receipts) if args.standard else compare(air_sample(args.limit), receipts)
+        print(json.dumps(results, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

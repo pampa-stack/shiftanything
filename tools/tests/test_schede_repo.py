@@ -11,6 +11,17 @@ import schede_repo
 
 
 class SchedeRepoTest(unittest.TestCase):
+    def test_le_regole_dei_lotti_ecosystems_si_aggiungono_a_quelle_generali(self):
+        day = date.today()
+        taxonomy = list(schede_repo.taxa())
+        def node(description):
+            return {"name": "x", "nameWithOwner": "example/x", "description": description,
+                    "licenseInfo": {"spdxId": "MIT"}, "pushedAt": day.isoformat(), "isArchived": False,
+                    "isFork": False, "stargazerCount": 1500, "repositoryTopics": {"nodes": []}}
+        self.assertEqual(schede_repo.selected(node("A macOS menu bar app"), day, set(), taxonomy)[2], "sistema")
+        self.assertEqual(schede_repo.selected(node("A unit test framework"), day, set(), taxonomy)[2], "sviluppo")
+        self.assertIsNone(schede_repo.selected(node("Nothing recognisable"), day, set(), taxonomy))
+
     def test_mobile_release_can_enter_but_desktop_package_blocks_the_card(self):
         day = date.today()
         taxonomy = list(schede_repo.taxa())

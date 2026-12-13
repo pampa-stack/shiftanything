@@ -46,7 +46,11 @@ def read(path):
 
 
 def taxa():
-    for line in Path(__file__).with_suffix(".tsv").read_text(encoding="utf-8").splitlines():
+    # Le regole dei lotti di ecosyste.ms stanno in un file a parte, dopo quelle generali.
+    base = Path(__file__)
+    righe = [riga for nome in (base.with_suffix(".tsv"), base.with_name("schede_repo_ecosistemi.tsv"))
+             if nome.is_file() for riga in nome.read_text(encoding="utf-8").splitlines()]
+    for line in righe:
         if line and not line.startswith("#"):
             category, pattern, it, en, who_it, who_en = line.split("\t")
             yield re.compile(rf"\b(?:{pattern})\b", re.I), category, (it, en), (who_it, who_en)

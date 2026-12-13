@@ -178,7 +178,7 @@
   let installOnly = false;
   const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-  // sezioni App · AI · Explain · Creator · Prompticraft (#115) e99b1d8242
+  // sezioni App · AI · Explain · Creator · Prompticraft (#115) b020a0f344
   const sectionRoot = document.querySelector('.app');
   sectionRoot.dataset.section = 'app';
   const starsMin = select('stars_min');
@@ -219,6 +219,7 @@
     },
   };
   // Explain, Creator and Prompticraft reuse the App catalog words: their view hides the catalog (#226, #212, #214).
+  sectionText.repo = sectionText.app;
   sectionText.explain = sectionText.app;
   sectionText.creator = sectionText.app;
   sectionText.prompticraft = sectionText.app;
@@ -273,7 +274,10 @@
     const showingExplain = section === 'explain';
     const showingCreator = section === 'creator';
     const showingPrompticraft = section === 'prompticraft';
-    const showingPanel = showingExplain || showingCreator || showingPrompticraft;
+    const showingRepo = section === 'repo';
+    const showingPanel = showingExplain || showingCreator || showingPrompticraft || showingRepo;
+    const repoPanel = document.querySelector('[data-repo-panel]');
+    if (repoPanel) repoPanel.hidden = !showingRepo;
     if (explainPanel) explainPanel.hidden = !showingExplain;
     if (creatorPanel) creatorPanel.hidden = !showingCreator;
     if (pcPanel) pcPanel.hidden = !showingPrompticraft;
@@ -314,10 +318,10 @@
     }
     installFilter.hidden = section === 'ai';
     for (const group of document.querySelectorAll('.category-group')) group.open = section === 'ai';
-    const announceKey = section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : section === 'creator' ? 'textCreator' : section === 'prompticraft' ? 'textPrompticraft' : 'textApp';
+    const announceKey = showingRepo ? 'textRepo' : section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : section === 'creator' ? 'textCreator' : section === 'prompticraft' ? 'textPrompticraft' : 'textApp';
     announce(announcer?.dataset[announceKey]);
     catalog.scrollTop = 0;
-    render({ reorder: true });
+    if (!showingRepo) render({ reorder: true });
   }
   const categories = new Map([...category.options].map(option => [option.value, option.textContent]));
   const index = new Map(groups[0].elements.map((item, position) => [item.dataset.app, position]));

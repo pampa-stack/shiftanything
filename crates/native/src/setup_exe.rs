@@ -278,14 +278,64 @@ pub(crate) fn prepare_command(command: &mut std::process::Command, args: &[Strin
     }
 }
 
-/// Sets `args` on `command`, each written as given, letting Windows show its own permission prompt when the program asks for
-/// it (a manifest with a machine scope): declining the prompt stops the start with 1223.
-#[cfg(windows)]
-pub(crate) fn prepare_command_promptable(command: &mut std::process::Command, args: &[String]) {
-    use std::os::windows::process::CommandExt;
-    for argument in args {
-        command.raw_arg(argument);
+/// Single-quotes `text` for PowerShell: inside single quotes only `'` is special, doubled.
+#[cfg(any(target_os = "windows", test))]
+fn powershell_quoted(text: &str) -> String {
+    format!("'{}'", text.replace('\'', "''"))
+}
+
+/// Quotes one argument for a Windows command line (`CommandLineToArgvW` rules): a quote
+/// opens quoting unless escaped, and only an odd run of backslashes escapes it, so every
+/// backslash before a quote or the end is doubled.
+#[cfg(any(target_os = "windows", test))]
+fn windows_quoted(argument: &str) -> String {
+    if !argument.is_empty() && !argument.chars().any(|cell| cell.is_whitespace() || cell == '"') {
+        return argument.to_string();
     }
+    let mut quoted = String::from("\"");
+    let mut slashes = 0;
+    for cell in argument.chars() {
+        if cell == '\\' {
+            slashes += 1;
+            continue;
+        }
+        if cell == '"' {
+            quoted.push_str(&"\\".repeat(slashes * 2 + 1));
+        } else {
+            quoted.push_str(&"\\".repeat(slashes));
+        }
+        quoted.push(cell);
+        slashes = 0;
+    }
+    quoted.push_str(&"\\".repeat(slashes * 2));
+    quoted.push('"');
+    quoted
+}
+
+/// Asks Windows to start an installer with `runas`. PowerShell's Start-Process can
+/// discard the original Win32 error on Windows PowerShell 5.1. Calling Process.Start
+/// directly preserves it so a refused start and a started process's exit stay distinct.
+/// The process handle tracks the installer itself. Its arguments go over as one quoted
+/// Windows command line, and its exit code is reported only after WaitForExit.
+#[cfg(any(target_os = "windows", test))]
+pub(crate) fn elevated_command(program: &Path, args: &[String]) -> std::process::Command {
+    let exe = powershell_quoted(&program.to_string_lossy());
+    let line = args.iter().map(|arg| windows_quoted(arg)).collect::<Vec<_>>().join(" ");
+    let given = powershell_quoted(&line);
+    let script = format!(
+        "$ErrorActionPreference = 'Stop'; \
+         $start = New-Object System.Diagnostics.ProcessStartInfo; \
+         $start.FileName = {exe}; $start.Arguments = {given}; $start.UseShellExecute = $true; $start.Verb = 'runas'; \
+         try {{ $process = [System.Diagnostics.Process]::Start($start) }} catch {{ \
+         for ($detail = $_.Exception; $null -ne $detail; $detail = $detail.InnerException) {{ \
+         if ($detail -is [System.ComponentModel.Win32Exception]) {{ \
+         [Console]::WriteLine(('start-error ' + $detail.NativeErrorCode)); exit 0 }} }}; exit 1 }}; \
+         if ($null -eq $process) {{ exit 1 }}; $process.WaitForExit(); \
+         [Console]::WriteLine(('exit ' + $process.ExitCode)); exit 0"
+    );
+    let mut command = std::process::Command::new("powershell.exe");
+    command.args(["-NoProfile", "-NonInteractive", "-Command", &script]).stdout(std::process::Stdio::piped());
+    command
 }
 
 /// The sentence for a program that could not be started. 740 is ERROR_ELEVATION_REQUIRED: the program insists on administrator
@@ -363,6 +413,43 @@ mod tests {
 
     fn paths(dir: &Path) -> Paths {
         Paths::under(&dir.canonicalize().unwrap())
+    }
+
+    #[test]
+    fn an_elevated_start_asks_windows_through_shell_execute() {
+        let command = elevated_command(Path::new(r"C:\Users\O'Brien\setup goo.exe"), &["/SILENT".into(), "a'b".into()]);
+        let argv: Vec<_> = command.get_args().map(|arg| arg.to_string_lossy()).collect();
+        let script = &argv[3];
+        assert!(script.contains("'C:\\Users\\O''Brien\\setup goo.exe'"), "{script}");
+        assert!(script.contains("$start.Arguments = '/SILENT a''b'"), "{script}");
+        for marker in ["UseShellExecute = $true", "Verb = 'runas'", "::Start($start)", "WaitForExit()", ".ExitCode", "NativeErrorCode"] {
+            assert!(script.contains(marker), "{marker} missing in {script}");
+        }
+    }
+
+    /// Paths and arguments with quotes stay one argument each: PowerShell single quotes
+    /// escape only by doubling.
+    #[test]
+    fn powershell_quoting_doubles_single_quotes() {
+        assert_eq!(powershell_quoted("plain"), "'plain'");
+        assert_eq!(powershell_quoted("o'brien's"), "'o''brien''s'");
+        let command = elevated_command(Path::new("setup.exe"), &[]);
+        let argv: Vec<_> = command.get_args().map(|arg| arg.to_string_lossy()).collect();
+        assert!(argv[3].contains("$start.Arguments = ''"), "{}", argv[3]);
+    }
+
+    /// A spaced install folder stays one argument in the shell's Windows command line.
+    #[test]
+    fn an_elevated_start_keeps_a_spaced_folder_one_argument() {
+        assert_eq!(windows_quoted("plain"), "plain");
+        assert_eq!(windows_quoted(""), "\"\"");
+        assert_eq!(windows_quoted(r"C:\Program Files\Demo"), r#""C:\Program Files\Demo""#);
+        assert_eq!(windows_quoted(r#"say "hi""#), r#""say \"hi\"""#);
+        assert_eq!(windows_quoted(r"C:\trail\\"), r"C:\trail\\");
+        assert_eq!(windows_quoted(r"C:\trail \"), r#""C:\trail \\""#);
+        let command = elevated_command(Path::new("setup.exe"), &[r"C:\Program Files\Demo".into(), "/SILENT".into()]);
+        let argv: Vec<_> = command.get_args().map(|arg| arg.to_string_lossy()).collect();
+        assert!(argv[3].contains(r#"$start.Arguments = '"C:\Program Files\Demo" /SILENT'"#), "{}", argv[3]);
     }
 
     #[test]

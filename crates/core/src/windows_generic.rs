@@ -181,7 +181,7 @@ pub struct Package {
     pub size: u64,
     /// The kind the entry declares.
     pub kind: Declared,
-    /// Whether the manifest named a machine scope: Windows is asked for
+    /// Whether the entry requires a machine install: Windows is asked for
     /// permission (declining it ends the install or removal) and the card
     /// says so before the click.
     pub machine_scope: bool,
@@ -380,6 +380,11 @@ fn contains(haystack: &[u8], needle: &[u8]) -> bool {
 /// `ALLUSERS=2` with `MSIINSTALLPERUSER=1` is the documented way to ask a dual-scope package for a per-user install.
 pub fn msi_install_args(msi: &str, log: &str) -> Vec<String> {
     vec!["/i".into(), msi.into(), "/qn".into(), "/norestart".into(), "/l*v".into(), log.into(), "ALLUSERS=2".into(), "MSIINSTALLPERUSER=1".into()]
+}
+
+/// The `msiexec` command line for a silent whole-machine install.
+pub fn msi_machine_install_args(msi: &str) -> Vec<String> {
+    vec!["/i".into(), msi.into(), "/qn".into(), "/norestart".into(), "ALLUSERS=1".into()]
 }
 
 /// The `msiexec` command line of a silent removal of the product `code` (`{GUID}`), or `None` for text that is not one.

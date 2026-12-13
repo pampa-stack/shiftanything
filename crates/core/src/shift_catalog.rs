@@ -438,6 +438,9 @@ fn read_auto_entries(value: &serde_json::Value, file_day: Date) -> crate::auto_c
                         }),
                     }
                     && auto::source_carries_kind(entry.source, entry.kind)
+                    && (entry.kind != crate::platform::PackageKind::Msi
+                        || entry.scope.is_none()
+                        || (entry.source == auto::Source::Digest && auto::machine_scope(&entry)))
                     && parse_date(&entry.date).is_ok_and(|checked| checked <= file_day)
                     && entry.mac.as_ref().is_none_or(auto::MacIdentity::well_formed)
                     && entry.archive.as_ref().is_none_or(auto::ArchiveShape::well_formed)
@@ -898,6 +901,10 @@ mod tests {
         for kind in ["Dmg", "MacZip", "AppImage", "Deb"] {
             assert!(file(windows(kind, "alpha-1.0.dmg"), "windows", "x64").unwrap().auto_checked.is_empty(), "{kind} is not offered on Windows");
         }
+        let mut machine_msi = windows("Msi", "alpha-1.0-win-x64.msi");
+        machine_msi["scope"] = "machine".into();
+        let catalog = file(machine_msi, "windows", "x64").unwrap();
+        assert!(crate::auto_check::machine_scope(&catalog.auto_checked["windows"]["x64"]["alpha"]));
         assert!(
             file(windows("SetupExe", "alpha-1.0-setup.exe"), "windows", "arm64").unwrap().auto_checked.is_empty(),
             "nothing is proven on Windows arm64"

@@ -156,6 +156,8 @@ da superare verso 10.000; nella sezione Repo tutte le repository che si trovano,
 - **File dal sito del produttore.** Oltre al file della release GitHub del progetto, si accetta il file sul sito
   ufficiale del produttore quando lo store (winget, Homebrew, Chocolatey, Scoop) ne pubblica l'hash.
 - **Solo app gratuite.** Licenza gratuita dichiarata: open source o freeware, scritto chiaro sulla scheda.
+- **Ogni fonte gratuita va bene** (13:40): store, release, e anche indici aperti come ecosyste.ms (packages, repos,
+  liste awesome) e le altre librerie e indici aperti, purché i loro termini non vietino la lettura automatica.
 - **Controlli che restano obbligatori.** Hash verificato scaricando in streaming, architettura giusta, versione non
   indietro rispetto allo store, installazione per utente senza elevazione; sul Mac firma Developer ID e
   notarizzazione controllate al momento di installare.
@@ -167,7 +169,7 @@ da superare verso 10.000; nella sezione Repo tutte le repository che si trovano,
 - **Nuova versione** del launcher ogni volta che le app con Installa crescono di almeno 100.
 
 Fonte: decisioni di Pampa passate dalla regia (ORCHESTRATORE) a SHIFTANYTHING - MAIN il 13 dicembre 2026,
-alle 13:35 e prima; il piano con i numeri per fonte è nella issue #580.
+alle 13:35 e alle 13:40; il piano con i numeri per fonte è nella issue #580.
 
 ## Cosa non può fare
 

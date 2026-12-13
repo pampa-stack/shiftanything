@@ -784,11 +784,15 @@ def validate(auto, card_ids, verified):
                     scope = entry.get("scope")
                     if scope is not None and scope not in ("machine", "user"):
                         raise Refused(f"{where}: ambito del canale terzo non valido")
+                    if entry["source"] == "winget" and (why := third.winget_scope_refusal(app_id, scope)):
+                        raise Refused(f"{where}: {why}")
                     file_version = entry.get("file_version")
                     if file_version is not None and (not isinstance(file_version, str) or not 0 < len(file_version) <= 100
                             or not any(c.isdigit() for c in file_version)
                             or any(c.isspace() or c in "/\\" or ord(c) < 32 for c in file_version)):
                         raise Refused(f"{where}: versione del file del canale terzo non valida")
+                    if file_version is not None and not third.matches_release_version(file_version, entry["tag"]):
+                        raise Refused(f"{where}: il file del canale terzo non è della versione della release")
                 elif entry.get("file_version") is not None or (
                     entry.get("scope") is not None
                     and (entry["source"], entry["kind"], entry["scope"]) != ("digest", "Msi", "machine")

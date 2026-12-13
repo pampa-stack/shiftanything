@@ -258,9 +258,11 @@ class Flusso(unittest.TestCase):
                  "url": "https://github.com/x/gimlet/releases/download/v1.2.3/gimlet-1.2.3-win-x64.exe",
                  "scope": "user", "sample": tool.in_sample("gimlet")}
         tool.validate({"windows": {"x64": {"gimlet": entry}}}, {"gimlet"}, {})
-        bad = dict(entry, scope="tutti")
-        with self.assertRaises(tool.Refused):
-            tool.validate({"windows": {"x64": {"gimlet": bad}}}, {"gimlet"}, {})
+        for change, reason in (({"scope": "tutti"}, "ambito"),
+                               ({"scope": "machine"}, "macchina"),
+                               ({"file_version": "1.2.2"}, "versione della release")):
+            with self.subTest(change=change), self.assertRaisesRegex(tool.Refused, reason):
+                tool.validate({"windows": {"x64": {"gimlet": dict(entry, **change)}}}, {"gimlet"}, {})
 
     def test_windows_offre_gli_msi_con_ambito_letto(self):
         row = {"passes": True, "asset": "gimlet-x64.msi", "tag": "v1", "sha256": "a" * 64, "bytes": 10, "suffix": ".msi"}

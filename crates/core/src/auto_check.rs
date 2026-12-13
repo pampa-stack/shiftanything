@@ -530,13 +530,26 @@ fn add_from(auto: &AutoChecked, apps: &[crate::CraftApp], platform: Platform, re
 
 static RUN: std::sync::RwLock<Option<AutoChecked>> = std::sync::RwLock::new(None);
 
-fn run() -> std::sync::RwLockReadGuard<'static, Option<AutoChecked>> {
-    RUN.read().unwrap_or_else(|poisoned| poisoned.into_inner())
+thread_local! {
+    /// What a test chose for itself. Tests run on their own threads, so each one sees only its own state and the
+    /// others cannot change it half-way. Nothing sets it outside tests, so a run reads `RUN`.
+    static TEST_RUN: std::cell::RefCell<Option<AutoChecked>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Reads the checks of this run: the test's own state on a thread that chose one, otherwise the run's.
+fn with_run<R>(read: impl FnOnce(Option<&AutoChecked>) -> R) -> R {
+    TEST_RUN.with(|own| match own.borrow().as_ref() {
+        Some(auto) => read(Some(auto)),
+        None => read(RUN.read().unwrap_or_else(|poisoned| poisoned.into_inner()).as_ref()),
+    })
 }
 
 /// The automatic checks of this run, chosen once at start-up from the signed list. `false` when
 /// they were already chosen: the first choice stands.
 pub fn install(auto: AutoChecked) -> bool {
+    if TEST_RUN.with(|own| own.borrow().is_some()) {
+        return false;
+    }
     let mut run = RUN.write().unwrap_or_else(|poisoned| poisoned.into_inner());
     if run.is_some() {
         return false;
@@ -545,23 +558,24 @@ pub fn install(auto: AutoChecked) -> bool {
     true
 }
 
-/// Replaces the run's checks, whatever they were: for tests, so each one sets
-/// the exact state it needs and none depends on the order they run in.
+/// Replaces the checks this thread sees, whatever they were: for tests, so each one sets the exact state it
+/// needs, on its own thread, and none depends on the order or the company of the others.
 pub fn reset_for_test(auto: AutoChecked) {
-    *RUN.write().unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(auto);
+    TEST_RUN.with(|own| *own.borrow_mut() = Some(auto));
 }
 
 /// The automatic checks of this run; empty when none were installed (tests, the egui shell).
 pub fn active() -> AutoChecked {
-    run().clone().unwrap_or_default()
+    with_run(|auto| auto.cloned().unwrap_or_default())
 }
 
 /// The commit this signed catalog checked for a particular Flathub app.
 pub(crate) fn catalog_flathub_commit(app: &str, flatpak_id: &str) -> Option<String> {
-    let guard = run();
-    let entry = guard.as_ref()?.get("linux")?.get("x64")?.get(app)?;
-    (!entry.expired && entry.source == Source::Flathub && entry.kind == PackageKind::Flatpak && entry.asset == flatpak_id)
-        .then(|| entry.sha256.clone())
+    with_run(|auto| {
+        let entry = auto?.get("linux")?.get("x64")?.get(app)?;
+        (!entry.expired && entry.source == Source::Flathub && entry.kind == PackageKind::Flatpak && entry.asset == flatpak_id)
+            .then(|| entry.sha256.clone())
+    })
 }
 
 /// The ids with a check that has not expired, for one system and architecture.

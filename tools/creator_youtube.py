@@ -322,6 +322,13 @@ FONTI_AWESOME = (
     "Vimal379/awesome-dev-youtube",
     "jonchretien/awesome-videos",
     "topicplay/YouTubeList",
+    "ErikCH/DevYouTubeList",
+    "thisdot/tech-learning-resources",
+    "rcarubbi/awesome-youtubers",
+    "benthecoder/yt-channels-DS-AI-ML-CS",
+    "wpacademy/educational-youtube-channels",
+    "best-of-ai/best-ai-youtube-channels",
+    "dgwyer/ml-resources",
 )
 REPO_GITHUB = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+")
 LINK_PROFILO = re.compile(
@@ -346,6 +353,10 @@ def profili_da(testo: str) -> set[tuple[str, str]]:
         if host == "youtube.com":
             if rif := riferimento_canale(f"https://youtube.com{percorso}"):
                 tipo, nome = rif
+                if percorso.startswith("/user/"):
+                    tipo = "username"
+                elif percorso.startswith("/c/"):
+                    tipo = "custom"
                 if tipo == "id" or re.fullmatch(r"[\w.·-]{1,100}", nome):
                     profili.add((tipo, nome if tipo == "id" else nome.casefold()))
         elif host in PROFILI_SOCIAL:
@@ -568,10 +579,13 @@ class Api:
             return {**risposta["items"][0], "_letto_il": self.letta_il}
         return None
 
-    def canale_per_handle(self, handle: str) -> dict | None:
+    def canale_per_handle(self, handle: str, *, solo_handle: bool = False) -> dict | None:
         risposta = self._get("channels", {"part": "snippet,statistics,contentDetails", "forHandle": handle})
         if risposta.get("items"):
             return {**risposta["items"][0], "_letto_il": self.letta_il}
+        return None if solo_handle else self.canale_per_username(handle)
+
+    def canale_per_username(self, handle: str) -> dict | None:
         risposta = self._get("channels", {"part": "snippet,statistics,contentDetails", "forUsername": handle})
         if risposta.get("items"):
             return {**risposta["items"][0], "_letto_il": self.letta_il}
@@ -797,6 +811,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
     # 1) Riletti: ogni canale YouTube di ogni scheda si rilegge per conto suo (handle, o id per gli URL /channel/UC…).
     lavori: list[tuple[tuple[str, str], dict, dict]] = []
     visti_handle: set[tuple[str, str]] = set()
+    id_in_catalogo: set[str] = set()
     for voce in voci:
         for canale_voce in voce["channels"]:
             if canale_voce["type"] != "youtube":
@@ -805,6 +820,8 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             id_fonte = (urllib.parse.parse_qs(urllib.parse.urlsplit(fonte).query).get("id", [""])[0]
                         if fonte.startswith(FONTI_API + "?") else "")
             rif = ("id", id_fonte) if ID_CANALE.fullmatch(id_fonte) else riferimento_canale(canale_voce["url"])
+            if rif and rif[0] == "id":
+                id_in_catalogo.add(rif[1])
             if rif and (rif[0], rif[1] if rif[0] == "id" else rif[1].casefold()) not in visti_handle:
                 visti_handle.add((rif[0], rif[1] if rif[0] == "id" else rif[1].casefold()))
                 lavori.append((rif, voce, canale_voce))
@@ -961,9 +978,11 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             if tipo == "id":
                 candidati.setdefault(nome, "en")
                 fonti_per_id.setdefault(nome, set()).update(urls)
-            elif tipo == "handle" and not api.quota_finita:
+            elif tipo in {"handle", "username"} and not api.quota_finita:
                 try:
-                    canale = api.canale_per_handle(nome)
+                    # La Data API distingue @handle e /user/. Non offre un filtro per /c/.
+                    canale = (api.canale_per_handle(nome, solo_handle=True) if tipo == "handle"
+                              else api.canale_per_username(nome))
                 except QuotaFinita:
                     api.quota_finita = True
                     parziale = True
@@ -975,7 +994,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
                     scoperti[canale_id] = canale
                     fonti_per_id.setdefault(canale_id, set()).update(urls)
 
-    id_nuovi = [i for i in candidati if i not in per_canale_api and i not in scoperti]
+    id_nuovi = [i for i in candidati if i not in id_in_catalogo and i not in per_canale_api and i not in scoperti]
     per_paese_passati: dict[str | None, int] = {}
     try:
         da_valutare = api.canali(id_nuovi)
@@ -987,11 +1006,14 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
         parziale = True
         motivo_fuori.append({"motivo": "quota del giorno finita leggendo i candidati (blocchi già letti tenuti)"})
     aggiunti_per_fonte = {}
-    da_valutare.extend(c for i, c in scoperti.items() if i not in per_canale_api)
+    fonti_per_scheda = {}
+    da_valutare.extend(c for i, c in scoperti.items() if i not in id_in_catalogo and i not in per_canale_api)
     for canale in da_valutare:
         statistiche = canale.get("statistics", {})
         snippet = canale.get("snippet", {})
-        url = url_canale(snippet.get("customUrl"), canale["id"])
+        custom_url = snippet.get("customUrl") or ""
+        # Per le schede nuove un custom URL legacy non prova che esista il relativo @handle.
+        url = url_canale(custom_url if scoperta is None or custom_url.startswith("@") else None, canale["id"])
         if url.rstrip("/").casefold() in per_url:
             # Canale già in catalogo con un'altra URL: niente scheda doppia, resta quella verificata.
             continue
@@ -1046,7 +1068,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             "name": nome,
             "channels": [{
                 "type": "youtube",
-                "url": url_canale(snippet.get("customUrl"), canale["id"]),
+                "url": url,
                 "followers": iscritti,
                 "followers_source": fonte_api(canale["id"]),
                 "followers_checked_on": canale.get("_letto_il", oggi.isoformat()),
@@ -1064,7 +1086,10 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
         if immagine:
             immagine["checked_on"] = canale.get("_letto_il", oggi.isoformat())
             voce_nuova["image"] = immagine
-        for fonte in fonti_per_id.get(canale["id"], ()):
+        fonti_scheda = sorted(fonti_per_id.get(canale["id"], ()))
+        if fonti_scheda:
+            fonti_per_scheda[identificativo] = fonti_scheda
+        for fonte in fonti_scheda:
             aggiunti_per_fonte[fonte] = aggiunti_per_fonte.get(fonte, 0) + 1
         voci.append(voce_nuova)
         per_id[identificativo] = voce_nuova
@@ -1103,6 +1128,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
     if scoperta is not None:
         rapporto["scoperta"] = rapporto_fonti(*scoperta)
         rapporto["nuovi_per_fonte"] = dict(sorted(aggiunti_per_fonte.items()))
+        rapporto["fonti_per_scheda"] = fonti_per_scheda
     scrivi_atomico(REPORT, json.dumps(rapporto, ensure_ascii=False, indent=2) + "\n")
     print(f"Scritte {len(doc['entries'])} voci ({riletti_ok} rilette, {rapporto['nuovi']} nuove, {rapporto['rimossi']} uscite)"
           f"{' · GIRO PARZIALE (quota o tetto)' if parziale else ''}; "

@@ -351,7 +351,7 @@ if __name__ == "__main__":
 
 # --- Revisione della PR #494: un test per ogni difetto ---------------------------------------
 
-def giro_isolato(carte, canali, ricerche, errori=None, oggi=OGGI, **opzioni):
+def giro_isolato(carte, canali, ricerche, errori=None, oggi=OGGI, username=None, **opzioni):
     """Un giro intero in una cartella nuova. carte: voci già nel file; canali: i canali dell'API finta;
     ricerche: {testo della ricerca: [id canale]}; errori: {metodo: ErroreApi da alzare}."""
     per_id = {c["id"]: c for c in canali}
@@ -375,7 +375,8 @@ def giro_isolato(carte, canali, ricerche, errori=None, oggi=OGGI, **opzioni):
                 trovato = per_handle.get(parametri["forHandle"].lstrip("@"))
                 return json.dumps({"items": [pulito(trovato)] if trovato else []}).encode()
             if "forUsername" in parametri:
-                return json.dumps({"items": []}).encode()
+                trovato = per_id.get((username or {}).get(parametri["forUsername"]))
+                return json.dumps({"items": [pulito(trovato)] if trovato else []}).encode()
             return json.dumps({"items": [pulito(per_id[i]) for i in parametri["id"].split(",") if i in per_id]}).encode()
         if metodo == "playlistItems":
             trovato = per_id.get(parametri["playlistId"][2:])
@@ -753,10 +754,26 @@ class TestFonti587(unittest.TestCase):
         self.assertEqual(set(candidati[("x", "voce")]), set(fonti))
         self.assertEqual({f["gruppo"] for f in fonti.values()}, {"awesome", "catalogo"})
 
+    def test_gli_alias_legacy_non_sono_handle(self):
+        riferimenti = cy.profili_da(
+            "https://youtube.com/@Voce https://youtube.com/user/Voce https://youtube.com/c/Voce")
+        self.assertEqual(riferimenti, {("handle", "voce"), ("username", "voce"), ("custom", "voce")})
+        voce = canale("UC" + "D" * 22, "Voce", "voce", iscritti=50_000, attivo_giorni_fa=1,
+                      descrizione="Learn Linux and programming with us.", lingua_audio="en")
+        fonti = {"lista": {"errore": None}}
+        for tipo in ("custom", "username"):
+            with self.subTest(tipo=tipo):
+                doc, _, chiamate, _ = giro_isolato(
+                    [], [voce], {}, username={"voce": voce["id"]},
+                    scoperta=({(tipo, "voce"): ["lista"]}, fonti))
+                self.assertTrue(all("forHandle" not in c for c in chiamate))
+                self.assertEqual(bool(doc["entries"]), tipo == "username")
+
     def test_importa_una_sola_scheda_per_id_con_immagine_e_criteri(self):
         id_valido = "UC" + "A" * 22
         validi = canale(id_valido, "Voce", "voce", iscritti=50_000, attivo_giorni_fa=1,
                         descrizione="Learn Linux and programming with us.", lingua_audio="en")
+        validi["snippet"]["customUrl"] = "voce"
         senza_foto = canale("UC" + "B" * 22, "Senza foto", "senza-foto", iscritti=50_000, attivo_giorni_fa=1,
                             descrizione="Linux", lingua_audio="en")
         senza_foto["snippet"].pop("thumbnails")
@@ -773,5 +790,7 @@ class TestFonti587(unittest.TestCase):
         self.assertEqual(voce["channels"][0]["followers_source"], cy.fonte_api(id_valido))
         self.assertEqual(voce["channels"][0]["followers_checked_on"], OGGI.isoformat())
         self.assertTrue(voce["image"]["url"])
+        self.assertTrue(voce["channels"][0]["url"].endswith(id_valido))
         self.assertEqual(report["nuovi_per_fonte"], {"lista": 1, "readme": 1})
+        self.assertEqual(report["fonti_per_scheda"], {voce["id"]: ["lista", "readme"]})
         self.assertTrue(all(not c.startswith("search:") for c in chiamate))

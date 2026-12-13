@@ -8,9 +8,9 @@ use std::process::{Child, Command, Stdio};
 use std::sync::{Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
-use artcraft_launcher_core::archivi_linux::Service;
+use artcraft_launcher_core::archivi_linux::{ArchiveRecipe, Service};
 
-use super::archivi_gz::answers_once;
+use super::archivi_gz::{self, answers_once};
 
 /// The services this launcher started and has not stopped: app id → (its folder, the process).
 static RUNNING: Mutex<Vec<(String, PathBuf, Child)>> = Mutex::new(Vec::new());
@@ -50,6 +50,14 @@ pub fn listener_owned_by(port: u16, pid: u32) -> bool {
     }
     let Ok(entries) = std::fs::read_dir(format!("/proc/{pid}/fd")) else { return false };
     entries.flatten().any(|entry| std::fs::read_link(entry.path()).is_ok_and(|target| inodes.iter().any(|inode| Path::new(inode) == target)))
+}
+
+/// Prepares and tracks the service at the archive root even when its executable is in a subdirectory.
+pub(super) fn start_archive(recipe: &ArchiveRecipe, entry: &Path, mut cmd: Command, service: &Service, log: &Path) -> Result<(), String> {
+    let folder = archivi_gz::recipe_folder(recipe, entry).ok_or("couldn't locate the installed service folder")?;
+    archivi_gz::make_user_folders(&folder, &recipe.layout)?;
+    cmd.envs(archivi_gz::secret_values(&folder, recipe)?);
+    start(recipe.id, &folder, cmd, service, log, Duration::from_secs(90))
 }
 
 /// Starts the service of `app_id` with `cmd` (already given its arguments, environment and folder) and waits up to
@@ -291,6 +299,53 @@ mod tests {
         assert_eq!(stop_in(&folder), Ok(true), "a service the launcher started is stopped before an update or a removal");
         assert!(gone(port), "the port is free again");
         assert!(!running_ids().contains(&"demo".to_owned()));
+    }
+
+    #[test]
+    fn a_nested_archive_service_stops_by_its_installation_root() {
+        use artcraft_launcher_core::archivi_linux::Limits;
+        use artcraft_launcher_core::pending::{ArchiveLayout, UserFolder};
+
+        let _serial = lock();
+        let (dir, port) = (tempfile::tempdir().unwrap(), free_port());
+        let recipe = ArchiveRecipe {
+            id: "nested-service",
+            repo: "example/nested-service",
+            layout: ArchiveLayout {
+                entry: "bin/server",
+                keep: &[],
+                user_folders: &[UserFolder { path: "data", shipped: &[] }],
+                libraries: &[],
+                plain_path_only: false,
+            },
+            icon: None,
+            categories: "",
+            wm_class: None,
+            programs: &[],
+            limits: Limits { entries: 10, bytes: 1024 },
+            flat: true,
+            service: Some(service(port)),
+            secrets: &[],
+            entry_from: None,
+            deb_root: Some("usr/share/nested-service"),
+            receipts: &[],
+        };
+        let folder = dir.path().join(recipe.id);
+        let bin = folder.join("bin");
+        std::fs::create_dir_all(&bin).unwrap();
+        let mut cmd = helper(port, None);
+        cmd.current_dir(&bin);
+        start_archive(&recipe, &folder.join(recipe.layout.entry), cmd, recipe.service.as_ref().unwrap(), &dir.path().join("log")).unwrap();
+
+        let stopped = stop_in(&folder);
+        // Clean up the child even if it was mistakenly registered under bin/.
+        if stopped == Ok(false) {
+            stop_under(&folder).unwrap();
+        }
+        assert_eq!(stopped, Ok(true));
+        assert!(gone(port));
+        assert!(folder.join("data").is_dir());
+        assert!(!bin.join("data").exists());
     }
 
     #[test]

@@ -173,7 +173,7 @@ def proven(verified, system, app_id):
 def to_ask(cards, verified):
     """Le schede su GitHub non provate su almeno un sistema."""
     return [card for card in cards
-            if repository(card)
+            if card.get("delivery") != "repo" and repository(card)
             and any(not proven(verified, system, card["id"]) for system in standard.SYSTEMS)]
 
 
@@ -370,6 +370,9 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
         release = found.get(card["id"])
         for system in standard.SYSTEMS:
             if proven(verified, system, card["id"]):
+                continue
+            if card.get("delivery") == "repo":
+                result[system][card["id"]] = {"passes": False, "why": "scheda del repository"}
                 continue
             row = standard.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
                                     preferred=picks.get(card["id"], {}).get(system))
@@ -747,7 +750,7 @@ def evaluate_flathub(cards, verified, found, today, commits=None):
     allowed = standard.flathub_verificati()
     fetch = commits.__getitem__ if isinstance(commits, dict) else None
     for card in cards:
-        if not repository(card) or proven(verified, "linux/x64", card["id"]):
+        if card.get("delivery") == "repo" or not repository(card) or proven(verified, "linux/x64", card["id"]):
             continue
         flatpak_id = standard.flathub_id_of(card)
         if not flatpak_id or flatpak_id not in allowed:
@@ -835,6 +838,9 @@ def repo_list(cards, verified, results):
         if any(proven(verified, f"{system}/{arch}", app_id) for system, arch in SYSTEMS):
             continue
         rows = [results[system].get(app_id) for system in standard.SYSTEMS]
+        if card.get("delivery") == "repo":
+            listed[app_id] = "scheda del repository"
+            continue
         if any(row and row["passes"] for row in rows):
             continue
         stars = (card.get("stars") or {}).get("count")

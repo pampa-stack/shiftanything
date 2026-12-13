@@ -7,6 +7,7 @@ from unittest.mock import patch
 from datetime import date
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import app_nuove_trending as nuove
@@ -55,11 +56,74 @@ def mondo(repo, stelle, *, release=True, licenza="MIT", file=None):
 
 
 class TestAppNuove(unittest.TestCase):
+    def test_topic_desktop_deduplica_e_riusa_le_release_anche_per_solo_repo(self):
+        # Ricerca, licenze e release fittizie scritte per il test.
+        def item(repo, stars=2000, license="MIT", **fields):
+            return {"full_name": repo, "stargazers_count": stars, "license": {"spdx_id": license}, **fields}
+
+        def ricerca(endpoint):
+            query = parse_qs(urlsplit(endpoint).query)
+            self.assertEqual(query["sort"], ["stars"])
+            self.assertEqual(query["order"], ["desc"])
+            if query["q"][0].startswith("topic:gtk "):
+                rows = [item("o/REPO", 4000)]
+            else:
+                rows = [item("o/old", 8000), item("o/gia", 7000), item("o/scartato", 6500),
+                        item("o/prerelease", 6000), item("o/missing", 5500), item("o/repo", 4000),
+                        item("o/desktop", 3500), item("o/closed", 3000, "NOASSERTION"),
+                        item("o/archived", archived=True), item("o/piccolo", 1000)]
+            return {"items": rows, "total_count": len(rows)}
+
+        richieste = []
+
+        def release(repo):
+            richieste.append(repo)
+            if repo == "o/missing":
+                return None
+            base = f"https://github.com/{repo}/releases"
+            assets = [{"name": "desktop-x64.AppImage", "size": 100, "digest": f"sha256:{SHA}",
+                       "browser_download_url": f"{base}/download/v1/desktop-x64.AppImage"}]
+            return {"tag_name": "v1", "published_at": "2020-01-01" if repo == "o/old" else "2026-11-20",
+                    "html_url": f"{base}/tag/v1", "draft": False, "prerelease": repo == "o/prerelease",
+                    "assets": assets if repo == "o/desktop" else [], "body": "Descrizione da ignorare"}
+
+        with tempfile.TemporaryDirectory() as cartella:
+            cache = Path(cartella)
+            (cache / "stato.json").write_text('{"o/scartato":{"proposta":false,"data":"2026-01-01"}}')
+            cards = [{"id": "gia", "repo": "https://github.com/O/Gia"}]
+            args = (cards, cache, OGGI)
+            deps = {"api": ricerca, "leggi": release, "topic": ("desktop-app", "gtk")}
+            proposte, rapporto = nuove.esegui_topic_desktop(*args, **deps)
+            self.assertEqual([p["id"] for p in proposte], ["repo", "desktop"])
+            self.assertEqual(proposte[0]["proposta"]["sistemi"], {})
+            self.assertIn("linux/x64", proposte[1]["proposta"]["sistemi"])
+            self.assertEqual(sorted(richieste), ["o/desktop", "o/missing", "o/old", "o/prerelease", "o/repo"])
+            self.assertEqual((rapporto["gia_in_catalogo"], rapporto["gia_valutati"]), (1, 1))
+            self.assertEqual(sum(rapporto["scartati_perche"].values()), 4)
+            self.assertNotIn("Descrizione da ignorare", json.dumps(proposte))
+            richieste.clear()
+            self.assertEqual(nuove.esegui_topic_desktop(*args, **deps)[0], proposte)
+            self.assertEqual(richieste, [])
+
+    def test_topic_desktop_seguita_la_paginazione(self):
+        numeri = []
+
+        def ricerca(endpoint):
+            page = int(parse_qs(urlsplit(endpoint).query)["page"][0])
+            numeri.append(page)
+            start, count = (0, 100) if page == 1 else (100, 1)
+            return {"total_count": 101, "items": [{"full_name": f"o/app{i}", "stargazers_count": 2000}
+                                                 for i in range(start, start + count)]}
+
+        self.assertEqual(len(list(nuove.topic_repos("desktop-app", 1000, ricerca))), 101)
+        self.assertEqual(numeri, [1, 2])
+
     def test_trending_liste_e_pagine_si_leggono(self):
         self.assertEqual(nuove.da_trending(riga_trending("o/app", "12,345", "Un <b>editor</b>")), [("o/app", 12345)])
         testo = "[a](https://github.com/o/uno) https://github.com/O/Uno.git [b](https://github.com/topics/ai) https://github.com/p/due."
         self.assertEqual(nuove.da_lista(testo), ["o/uno", "p/due"])
         self.assertEqual(nuove.pagina_repo(pagina_repo(1500, "GPL-3.0", True, "Foto")), {"stars": 1500, "archived": True, "license": "GPL-3.0"})
+
     def test_il_giro_propone_chi_passa_lo_standard_e_scarta_gli_altri_col_motivo(self):
         pagine = {"https://github.com/trending?since=daily": riga_trending("o/passa", "5,000", "Va")
                   + riga_trending("o/piccola", "300", "Poche") + riga_trending("o/gia", "9,000", "C'è già")
@@ -164,6 +228,78 @@ class TestAppNuove(unittest.TestCase):
             proposte, _ = nuove.esegui([{"id": "app", "name": "App", "repo": "https://github.com/altro/app"}], Path(cartella), 5, OGGI, Rete(pagine),
                                        trending=("https://github.com/trending?since=daily",), liste=(), leggi_release=pagine.__getitem__)
             self.assertEqual(proposte[0]["id"], "app-2")
+
+    def test_topic_riusa_api_e_licenze_in_cache_ed_esclude_repository_gia_noti(self):
+        def riga(repo, stelle=2000, licenza="MIT"):
+            return {"full_name": repo, "stargazers_count": stelle, "license": {"spdx_id": licenza},
+                    "description": "testo della fonte da non copiare"}
+
+        def api(endpoint):
+            richieste.append(endpoint)
+            self.assertIn("sort=stars&order=desc", endpoint)
+            righe = [riga("Origine/Server"), riga("Origine/Stabile"), riga("Origine/Anteprima"),
+                     riga("Origine/Gia"), riga("Origine/Scartata"), riga("Origine/Chiusa", licenza="NOASSERTION")]
+            if "topic%3Aprivacy" in endpoint:
+                righe = [riga("origine/server")]
+            return {"total_count": len(righe), "items": righe}
+
+        def release(repo):
+            richieste.append(repo)
+            if repo.endswith("/Stabile"):
+                return None
+            return {"tag_name": "v1.0", "draft": False, "prerelease": repo.endswith("/Anteprima"),
+                    "published_at": OGGI.isoformat(), "assets": []}
+
+        def pagina(url):
+            richieste.append(url)
+            self.assertTrue(url.endswith("/Origine/Server/HEAD/LICENSE"))
+            return "MIT License\nPermission is hereby granted, free of charge", url
+
+        cards = [{"id": "gia", "repo": "https://github.com/origine/gia/releases"}]
+        richieste = []
+        with tempfile.TemporaryDirectory() as cartella:
+            for primo in (True, False):
+                proposte, rapporto = nuove.esegui_topic(
+                    cards, Path(cartella), OGGI, {"origine/scartata"}, api, release, pagina,
+                    topics=("self-hosted", "privacy"))
+                self.assertEqual([p["id"] for p in proposte], ["server"])
+                self.assertEqual(proposte[0]["proposta"]["sistemi"], {})
+                self.assertTrue(proposte[0]["license_url"].endswith("/HEAD/LICENSE"))
+                self.assertEqual(rapporto["gia_in_catalogo"], 1)
+                self.assertEqual(rapporto["gia_valutati"], 1)
+                self.assertNotIn("testo della fonte", json.dumps(proposte))
+                self.assertEqual(rapporto["richieste_release"], 3 if primo else 0)
+                self.assertEqual(len(richieste), 6 if primo else 0)
+                richieste.clear()
+
+    def test_topic_conserva_dimensione_esatta_e_licenza_spdx(self):
+        repo = "o/passa"
+        release = mondo(repo, 5000)[repo]
+        dati = {"stars": 5000, "license": "GPL-3.0-only", "fonte": "topic productivity"}
+        with tempfile.TemporaryDirectory() as cartella:
+            cache = Path(cartella)
+            letture = nuove.standard.Cache(cache / "releases", lambda _: release)
+            fonte = Rete({f"https://raw.githubusercontent.com/{repo}/HEAD/LICENSE": "GNU General Public License\nVersion 3, 29 June 2007"})
+            scheda, motivo = nuove.valuta_topic(repo, dati, dati["license"], letture, cache, fonte, OGGI, set())
+
+        self.assertEqual(motivo, "")
+        self.assertEqual(scheda["license"], dati["license"])
+        self.assertEqual(scheda["proposta"]["sistemi"]["windows/x64"]["bytes"], release["assets"][0]["size"])
+
+    def test_la_ricerca_topic_continua_oltre_la_prima_pagina(self):
+        richieste = []
+
+        def api(endpoint):
+            richieste.append(endpoint)
+            first_page = endpoint.endswith("page=1")
+            items = [{"full_name": f"org/app-{i}", "stargazers_count": 3000 - i}
+                     for i in (range(100) if first_page else range(100, 102))]
+            return {"total_count": 102, "items": items}
+
+        with tempfile.TemporaryDirectory() as cartella:
+            result = nuove.cerca_topic("education", Path(cartella), api)
+        self.assertEqual([row["repo"] for row in result[99:]], ["org/app-99", "org/app-100", "org/app-101"])
+        self.assertTrue(richieste[-1].endswith("page=2"))
 
 
 class TestHackerNews(unittest.TestCase):

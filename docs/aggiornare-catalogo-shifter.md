@@ -32,6 +32,25 @@ Il parser riconosce formule comuni di aggiunta, supporto, rimozione e deprecazio
 
 Il 27 novembre 2026 il controllo live ha letto i rilasci di GIMP e Meetily. Ha integrato in SH*FTER la cattura dell’audio di sistema su Linux documentata per Meetily Community 0.5.0. Ripetuto con lo snapshot risultante, ha lasciato invariati il catalogo e il confronto. Il comando prepara uno snapshot locale per la revisione e la prossima build. [Changelog ufficiale](https://github.com/Zackriya-Solutions/meetily/releases/tag/v0.5.0) · [Note di Meetily Community](https://meetily.ai/releases/community/0.5.0)
 
+## Controllo obbligatorio per le PR che aggiungono schede
+
+Quando il giro misura nuovi pacchetti installabili, includi nella stessa PR gli esiti generati in `apps/shiftanything-tauri-proof/auto-checked-platforms.json` insieme alle schede di `crates/core/curated.json`. Segui il flusso del [rinnovo del controllo automatico](giri-automatici.md), che genera il dato con `build` e integra le letture degli archivi Linux e gli esiti Windows. `windows-da-esiti` ricostruisce tutto Windows x64 dagli esiti che riceve, quindi va usato con un rapporto completo, dopo `build`.
+
+Prima di aprire la PR, esegui dalla radice questi comandi. Un test saltato per assenza di Cargo non vale come verifica.
+
+```sh
+(
+  set -e
+  . "$HOME/.cargo/env"
+  command -v cargo
+  python3 tools/controllo_automatico.py check
+  PYTHONPATH=tools/tests python3 -m unittest -v \
+    test_controllo_automatico.Conteggi.test_i_conti_di_python_sono_quelli_dell_app
+)
+```
+
+Il test confronta il numero di «Installa» nelle note e nell'app compilata su tutti i sistemi. L'app legge gli esiti incorporati fino alla data UTC corrente e applica la scadenza di 30 giorni. L'[edizione del catalogo firmato](catalogo-remoto.md) si rigenera al rilascio.
+
 ## Sentinella giornaliera
 
 Con `--docs-baseline tools/doc-hashes.json` il controllo legge anche la pagina indicata in `agent[].source` di ogni scheda (170 su 591) e confronta il suo hash con quello salvato. Per un file, una cartella o la pagina principale di una repo GitHub l'hash è l'identificativo Git che GitHub assegna al contenuto. Per ogni altra pagina è lo SHA-256 del testo visibile dentro `main` o `article`, senza script, stili, menu, piè di pagina e banner. Una pagina vista per la prima volta, o con una fonte diversa nella scheda, viene solo registrata. Pagine senza testo (costruite con JavaScript), file non di testo, redirect verso un altro sito e errori di rete finiscono in `doc_skipped`. Il report aggiunge `doc_checked`, `doc_changes` e `doc_skipped`, e lo snapshot contiene `doc-hashes.json` aggiornato.

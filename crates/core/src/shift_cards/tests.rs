@@ -38,6 +38,17 @@ fn fresh_card() -> Value {
     })
 }
 
+#[test]
+fn a_signed_repository_card_can_omit_artwork() {
+    let mut remote = fresh_card();
+    remote["delivery"] = json!("repo");
+    remote["logo"] = json!("");
+    remote["screenshots"] = json!([]);
+    let result = merged(&[remote]);
+    assert!(result.discarded.is_empty());
+    assert_eq!(result.new[0]["delivery"], "repo");
+}
+
 fn with(mut base: Value, path: &str, value: Value) -> Value {
     let mut at = &mut base;
     let keys: Vec<&str> = path.split('.').collect();
@@ -181,6 +192,16 @@ fn a_new_card_is_read_marked_remote_and_listed_after_the_built_in_ones() {
     let app: crate::curated::App = serde_json::from_value(result.new[0].clone()).expect("a card the app can read");
     assert!(app.remote && app.id == "prova-nuova");
     assert!(!crate::flathub::approved_catalog_identity(&app), "a remote card has no Flathub identity");
+}
+
+#[test]
+fn a_source_only_card_keeps_its_delivery_after_remote_validation() {
+    let card = with(with(fresh_card(), "delivery", json!("repo")), "logo", json!(""));
+    let result = merged(&[card]);
+    assert_eq!(result.discarded, vec![]);
+    assert_eq!(result.new[0]["delivery"], "repo");
+    assert_eq!(result.new[0]["logo"], "");
+    assert_eq!(result.new[0]["remote"], true);
 }
 
 #[test]

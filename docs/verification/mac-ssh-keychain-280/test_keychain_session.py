@@ -16,6 +16,20 @@ spec.loader.exec_module(module)
 
 
 class KeychainSessionTests(unittest.TestCase):
+    def test_direct_cli_does_not_cache_proof_modules(self):
+        helper = Path(__file__).with_name('keychain-session.py').resolve()
+        with tempfile.TemporaryDirectory() as temporary:
+            cache = Path(temporary)
+            env = dict(os.environ)
+            env.pop('PYTHONDONTWRITEBYTECODE', None)
+            result = subprocess.run(
+                [sys.executable, '-X', f'pycache_prefix={cache}', str(helper)],
+                env=env, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn('usage: keychain-session.py', result.stderr)
+            helper_cache = cache.joinpath(*helper.parent.parts[1:])
+            self.assertEqual(list(helper_cache.glob('*.pyc')), [])
+
     def setUp(self):
         labels = patch.object(module, 'loaded_launchd_labels', return_value=frozenset())
         labels.start()

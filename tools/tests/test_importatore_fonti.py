@@ -5,9 +5,11 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from contextlib import redirect_stderr
 from datetime import date
 from pathlib import Path
 from unittest.mock import patch
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -175,3 +177,53 @@ class ImportatoreTest(unittest.TestCase):
         riga, = fonti.telegram(self.cache(), "telegram-githubtrending", 1, OGGI, nuove.da_lista)
         self.assertEqual(riga["repo"], "https://github.com/Example/Editor")
         self.assertEqual(riga["testo_fonte"], "")
+
+    def test_gittrend_importa_solo_i_primi_dieci_repository_della_classifica(self):
+        # Markdown originale di prova, costruito con identificativi e testi fittizi.
+        righe = [
+            "## Altri progetti",
+            "- [example/prima](https://gittrend.io/repo/example/prima)",
+            "## Top trending repositories (as of 2026-12-13)",
+            "- [example/falso](https://altrove.example/repo/example/falso)",
+            "- [example/editor-0](https://gittrend.io/repo/example/editor-0) testo fittizio",
+            "- [EXAMPLE/EDITOR-0](https://gittrend.io/repo/EXAMPLE/EDITOR-0)",
+            *(f"- [editor {i}](https://gittrend.io/repo/example/editor-{i})" for i in range(1, 11)),
+            "## Altro",
+            "- [example/dopo](https://gittrend.io/repo/example/dopo)",
+        ]
+        self.grezzi[fonti.GITTREND_ROBOTS] = b"User-agent: *\nDisallow: /api/"
+        self.grezzi[fonti.GITTREND_ELENCO] = "\n".join(righe).encode()
+        out = self.radice / "out"
+        gia_in_catalogo = [{"repo": "https://github.com/Example/Editor-0"}]
+        sorgenti = {"gittrend": lambda *args: fonti.gittrend(*args, interpreta=nuove.da_trending)}
+        esito = fonti.giro(self.cache(), out, gia_in_catalogo, OGGI, 0, sorgenti)
+        candidati = [json.loads(r) for r in (out / "gittrend.jsonl").read_text().splitlines()]
+        self.assertEqual(esito["gittrend"], {"letti": 10, "scritti": 9})
+        self.assertEqual([r["repo"] for r in candidati],
+                         [f"https://github.com/example/editor-{i}" for i in range(1, 10)])
+        self.assertTrue(all(r["testo_fonte"] == "" and r["pacchetti"] == [] for r in candidati))
+        self.assertNotIn(b"testo fittizio", self.cache().bytes(fonti.GITTREND_ELENCO))
+        self.assertEqual(self.chiamate, [fonti.GITTREND_ROBOTS, fonti.GITTREND_ELENCO])
+
+    def test_gittrend_usa_github_se_robots_vieta_o_l_elenco_e_inaccessibile(self):
+        daily = fonti.GITHUB_TRENDING + "?since=daily"
+        self.grezzi[daily] = b'<article class="Box-row"><a href="/example/editor/stargazers">123</a></article>'
+        for robots, elenco, motivo in (
+            (b"User-agent: *\nDisallow: /llms.txt", None, "robots.txt"),
+            (b"User-agent: *\nAllow: /", HTTPError(fonti.GITTREND_ELENCO, 403, "", {}, None), "HTTP 403"),
+            (b"User-agent: *\nAllow: /", b"<form>Login</form>", "Top GitTrend assente"),
+        ):
+            with self.subTest(motivo=motivo), tempfile.TemporaryDirectory() as radice:
+                self.chiamate.clear()
+                self.grezzi[fonti.GITTREND_ROBOTS] = robots
+                self.grezzi[fonti.GITTREND_ELENCO] = elenco
+                cache = fonti.Cache(Path(radice), "test", self.fetch)
+                with redirect_stderr(io.StringIO()) as rapporto:
+                    riga, = fonti.gittrend(cache, "gittrend", 0, OGGI, nuove.da_trending)
+                self.assertEqual(riga["repo"], "https://github.com/example/editor")
+                self.assertIsNone(riga["stelle"])
+                self.assertIn(motivo, rapporto.getvalue())
+                richieste = [fonti.GITTREND_ROBOTS, daily]
+                if elenco is not None:
+                    richieste.insert(1, fonti.GITTREND_ELENCO)
+                self.assertEqual(self.chiamate, richieste)

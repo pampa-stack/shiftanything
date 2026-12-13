@@ -434,7 +434,8 @@ mod tests {
         // Fresh, and no release yet.
         assert_eq!(feed.answer(app("soundcraft"), NOW), FeedAnswer::Fresh(None));
         // Never fetched, more than an hour old, or not listed: ask GitHub.
-        assert_eq!(feed.answer(app("photocraft"), NOW + MAX_AGE + 1), FeedAnswer::AskGitHub);
+        let fetched_at = feed.apps["photocraft"].fetched_at.unwrap();
+        assert_eq!(feed.answer(app("photocraft"), fetched_at + 60 * 60 + 1), FeedAnswer::AskGitHub);
         assert_eq!(feed.answer(app("filmcraft"), NOW), FeedAnswer::AskGitHub);
         assert_eq!(feed.answer(app("vectorcraft"), NOW), FeedAnswer::AskGitHub);
         assert_eq!(feed.answer(app("wordcraft"), NOW), FeedAnswer::AskGitHub);

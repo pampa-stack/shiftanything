@@ -4928,7 +4928,8 @@ mod tests {
 
         // A feed entry more than an hour old doesn't count.
         let fresh_shared = super::tests::shared();
-        let (_, _, used) = latest_for(photo, Some(&feed), LOADED, &github, &fresh_shared, false, false, NOW + GITHUB_FALLBACK_EVERY + 1);
+        let fetched_at = feed.apps["photocraft"].fetched_at.unwrap();
+        let (_, _, used) = latest_for(photo, Some(&feed), LOADED, &github, &fresh_shared, false, false, fetched_at + GITHUB_FALLBACK_EVERY + 1);
         assert_eq!(used, Some(Source::GitHubApi));
     }
 

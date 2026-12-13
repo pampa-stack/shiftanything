@@ -22,10 +22,11 @@ Passano lo standard, tra le non provate:
 |---|---:|---:|---:|---:|
 | Mac arm64 (su 366) | 94 | 104 | 11 | 93 |
 | Linux x64 (su 265) | 31 | 32 | 10 | 22 |
-| Windows x64 (su 419) | 125 | 132 | 119 | 13 |
+| Windows x64 (su 419) | — | 130 | 126 | 4 |
 
-`esiti.json` dice per ogni scheda perché sì o no. Il tasto c'è solo dove il launcher sa installare quel pacchetto:
-Linux AppImage e, dal 9 dicembre (sezione «Archivi Linux dal dato»), archivi `.tar.gz`, `.zip` e `.deb` descritti dal dato, Windows setup `.exe` e zip portatile (installazione generica per utente, `crates/native/src/windows_generic.rs`). Senza tasto, tra i 132 che passano: 10 MSI (vedi sotto), ComfyUI e LosslessCut (`.7z`) e Nuclear (il tag `player@1.58.0` ha un carattere che il launcher non accetta).
+`esiti.json` riporta il risultato per ogni scheda. Su Windows x64 il tasto offre i setup `.exe`,
+gli ZIP portatili e gli MSI di ambito verificato. Restano senza tasto ComfyUI e LosslessCut
+(`.7z`), Nuclear (tag incompatibile) e Vikunja (vedi sotto).
 
 Le 105 letture Mac (`lettura-mac.json`): nessuna regola 16 (11 col tasto; le altre per versione interna diversa dalla
 release, identità di un'altra scheda o prova fatta nel frattempo), consenso senza Apple 41, programma senza `.app`
@@ -35,15 +36,16 @@ release, identità di un'altra scheda o prova fatta nel frattempo), consenso sen
 
 ## Windows: cosa vuol dire il tasto
 
-Il tasto «Installa» su Windows installa **solo per l'utente**, senza elevazione, il pacchetto esatto dell'esito (tag, file e hash):
-il tipo lo riconosce dal contenuto del file (NSIS, Inno Setup, zip), non dal nome; l'esito dice solo il formato (`SetupExe`,
-`PortableZip`). Un installatore che chiede l'elevazione, scrive per macchina o non è di un tipo noto è **rifiutato con una
-frase**, e quello che ha fatto si toglie. I dati si rigenerano dagli esiti già misurati con
-`python3 tools/controllo_automatico.py windows-da-esiti` (nessuna richiesta di rete). Dal vivo, sulle candidate di prova: zip e
-NSIS si installano e si rimuovono; tre MSI su tre sono stati rifiutati (1603 senza amministratore, o registrazione per macchina).
-**Gli MSI non si offrono** (decisione dell'9 dicembre, AGENTS 15: non si mostra un tasto che dal vivo fallisce): `Msi` non è in `proven_kinds`
-(`crates/core/src/auto_check.rs`) né in `PROVEN_KINDS` (`tools/controllo_automatico.py`), e i 10 esiti Msi restano in `esiti.json` senza tasto,
-col motivo. Per riprenderli basta rimettere `Msi` nei due elenchi e rigenerare.
+Il launcher verifica tag, file e SHA-256 prima di avviare un pacchetto. Per gli MSI, il controllo
+automatico legge anche le proprietà. I nove MSI dell’autore che dichiarano `ALLUSERS=1` ricevono
+`scope: machine` e la scheda avvisa che Windows chiederà il consenso per installare o rimuovere.
+Vikunja 2.8.0 resta esclusa per il risultato della [prova 7](../formati-mancanti/log/prova7-source-msi-2byte.log).
+Si rigenerano i dati con `python3 tools/controllo_automatico.py windows-da-esiti`.
+
+Il launcher verifica la registrazione MSI del codice prodotto in HKLM dopo l’installazione e
+la sua scomparsa dopo la rimozione. Il rifiuto di Windows restituisce `permission declined`.
+Se la richiesta o l’installer superano il tempo limite, il launcher segnala che l’esito e i
+residui sono incerti e lascia all’utente il controllo in Gestione attività e Impostazioni di Windows.
 
 ## Cosa legge il lavoro del consenso
 

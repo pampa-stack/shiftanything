@@ -336,6 +336,10 @@ pub trait Started {
 ///   are **not** stopped: an app the installer leaves open on purpose is a case to refuse, not to kill.
 /// - A look at the job that fails is not an answer: the job is ended (nobody can say what is running in it) and the refusal says the
 ///   programs may be [`STILL_RUNNING`], so no later sentence says that nothing was kept.
+///
+/// `job_holds_installer` tells whether the installer itself runs inside the job: an elevated
+/// installer started through `ShellExecute` runs outside of it, so an empty job after the wait
+/// proves nothing about it, and the answer says it may still be running instead of all-clear.
 pub fn wait_for_job(
     job: &mut dyn Started,
     installer: &str,
@@ -343,6 +347,7 @@ pub fn wait_for_job(
     settle_limit: Duration,
     step: Duration,
     sleep: &dyn Fn(Duration),
+    job_holds_installer: bool,
 ) -> Result<i32, String> {
     let mut waited = Duration::ZERO;
     let mut after_installer: Option<Duration> = None;
@@ -362,9 +367,13 @@ pub fn wait_for_job(
         match looked {
             Ok(Some(code)) => return Ok(code),
             Ok(None) => {}
+            Err(why) if !job_holds_installer => return Err(elevated_unconfirmed(job, installer, &why)),
             Err(why) => return Err(unseen(job, installer, &why)),
         }
         match after_installer {
+            Some(since) if since >= settle_limit && !job_holds_installer => {
+                return Err(elevated_unconfirmed(job, installer, "the waiting process did not finish cleanly"));
+            }
             Some(since) if since >= settle_limit => {
                 // No "taken back" here: waiting removes nothing, and what the install left is taken back (or not) by the caller.
                 return Err(format!(
@@ -374,6 +383,9 @@ pub fn wait_for_job(
                 ));
             }
             Some(since) => after_installer = Some(since + step),
+            None if waited >= longest && !job_holds_installer => {
+                return Err(elevated_unconfirmed(job, installer, "the permission request or installer exceeded the time limit"));
+            }
             None if waited >= longest => return Err(hung(job, installer, step, sleep)),
             None => {}
         }
@@ -450,6 +462,30 @@ fn hung(job: &mut dyn Started, installer: &str, step: Duration, sleep: &dyn Fn(D
         sleep(step);
         waited += step;
     }
+}
+
+fn elevated_unconfirmed(job: &mut dyn Started, installer: &str, why: &str) -> String {
+    let stop = match job.end_job() {
+        Ok(()) => String::new(),
+        Err(error) => format!(" The launcher could not stop its waiting process ({error})."),
+    };
+    format!(
+        "The launcher could not confirm how {installer} ended ({why}). The administrator process may be {STILL_RUNNING} outside the launcher's control. \
+         Check Task Manager and Windows Settings, Apps, before trying again.{stop}"
+    )
+}
+
+#[cfg(any(windows, test))]
+fn elevated_exit(report: &str) -> Option<Result<i32, String>> {
+    if let Some(code) = report.strip_prefix("start-error ") {
+        let code = code.parse::<i32>().ok()?;
+        let reason = match code {
+            1223 => artcraft_launcher_core::protocol::PERMISSION_DECLINED.into(),
+            _ => format!("Windows refused to start the administrator process (Windows error {code})."),
+        };
+        return Some(Err(reason));
+    }
+    Some(Ok(report.strip_prefix("exit ")?.parse().ok()?))
 }
 
 /// The installer, started in a Windows job: `process-wrap` creates the job, starts the program suspended, assigns it and lets it
@@ -731,6 +767,8 @@ pub trait System {
     /// The account's own uninstall entries. A list that cannot be read is an error, never an empty list: an answer that the program is
     /// not listed must mean the list was read.
     fn user_entries(&self) -> Result<Vec<Registered>, String>;
+    /// The registration of this MSI product in either machine registry view.
+    fn machine_product(&self, code: &str) -> Result<Option<Registered>, String>;
     /// The machine's areas, read the same way: an area that cannot be read is an error.
     fn machine(&self) -> Result<MachineState, String>;
     /// Whether the policy `AlwaysInstallElevated` is on in the machine's or the account's policies: Windows Installer then
@@ -771,6 +809,16 @@ pub fn standard_package(
 /// Whether the launcher's own record of generic installs has `app`: such a copy is removed by [`remove`].
 pub fn installed_here(app: &CraftApp, paths: &Paths) -> bool {
     load(paths).contains_key(app.id)
+}
+
+/// Registry detection can find a launcher-owned MSI even when it did not provide an executable path.
+#[cfg(windows)]
+pub(crate) fn owns_machine_product(app: &CraftApp, paths: &Paths, product: Option<&str>) -> bool {
+    product.is_some_and(|code| {
+        load(paths)
+            .get(app.id)
+            .is_some_and(|saved| saved.machine_scope && saved.product_code.as_ref().is_some_and(|saved_code| saved_code.eq_ignore_ascii_case(code)))
+    })
 }
 
 /// What the launcher keeps about one generic install, beside the manifest.
@@ -1376,9 +1424,13 @@ pub fn install(
     {
         return Err(refusal);
     }
-    // A newer MSI is a new product as far as the launcher can tell: the one that was there goes first, by its own code.
+    // Per-user MSI installs replace the old product by its code. Machine-scope updates let
+    // Windows Installer handle the upgrade so declining the prompt leaves the old copy intact.
     let previous = match previous {
-        Some(record) if kind == Kind::Msi && record.kind == PackageKind::Msi => {
+        Some(record) if kind == Kind::Msi && record.kind == PackageKind::Msi && !package.machine_scope => {
+            if load(paths).get(app.id).is_some_and(|saved| saved.machine_scope) {
+                return Err("The existing copy was installed for the whole computer. Remove it before installing a per-user package.".into());
+            }
             remove(app, record, paths, system)?;
             None
         }
@@ -1395,7 +1447,10 @@ pub fn install(
     }
     match kind {
         Kind::Nsis | Kind::Inno => install_setup(app, package, kind, &mut staged, paths, system, previous, accept),
-        Kind::Msi => install_msi(app, package, &mut staged, paths, system, accept),
+        Kind::Msi => {
+            let previous = previous.and_then(|_| stored.get(app.id));
+            install_msi(app, package, &mut staged, paths, system, previous, accept)
+        }
         Kind::Zip => install_zip(app, package, &mut staged, paths, previous, accept),
     }
 }
@@ -1433,6 +1488,11 @@ fn install_setup(
     let before: BTreeSet<String> = readable(system.user_entries())?.into_iter().map(|entry| entry.key).collect();
     let before_machine = readable(system.machine())?;
     let outcome = if package.machine_scope { system.run_elevated(&setup, &args) } else { system.run(&setup, &args) };
+    if package.machine_scope
+        && let Err(why) = outcome
+    {
+        return Err(why);
+    }
     // What the run did to the lists is read again; a list that cannot be read now leaves what the setup did unknown, and nothing
     // may then be said to be gone.
     let mut unknown: Vec<String> = Vec::new();
@@ -1452,8 +1512,7 @@ fn install_setup(
     let failed = match outcome {
         Err(error) => Some(error),
         Ok(0) => None,
-        // Declining Windows' own permission prompt (a manifest with a machine scope) ends the install.
-        Ok(code) if code == 1223 && package.machine_scope => Some(artcraft_launcher_core::protocol::PERMISSION_DECLINED.into()),
+        Ok(code) if package.machine_scope => Some(format!("The {} installer stopped with code {code} after it started.", kind.label())),
         Ok(code) => Some(format!(
             "The {} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.",
             kind.label()
@@ -1474,6 +1533,12 @@ fn install_setup(
             Ok(false) => Ok(()),
             Ok(true) | Err(_) => take_back_setup(kind, &folder, entry, package.machine_scope, system),
         };
+        if package.machine_scope
+            && let Err(problem) = &taken
+            && problem.contains(STILL_RUNNING)
+        {
+            return format!("{why} {problem}");
+        }
         let listed: Vec<String> = match system.user_entries() {
             Ok(now) => now
                 .into_iter()
@@ -1523,19 +1588,15 @@ fn install_setup(
             let _ = std::fs::remove_dir(&folder);
         }
         if taken.is_ok() && !left && listed.is_empty() && unchecked.is_empty() && outside.is_empty() && !may_write_later {
-            told.push_str(" Nothing was kept.");
+            if package.machine_scope {
+                told.push_str(" The checked locations are clear. The launcher cannot check work delegated to other administrator processes.");
+            } else {
+                told.push_str(" Nothing was kept.");
+            }
         }
         told
     };
     if let Some(reason) = failed {
-        if reason == artcraft_launcher_core::protocol::PERMISSION_DECLINED {
-            // The prompt was declined before the setup ran, so nothing it did needs taking back:
-            // only the empty folder goes, so the next install does not read it as occupied.
-            if previous.is_none() && !folder_has_files(&folder).unwrap_or(true) {
-                let _ = std::fs::remove_dir(&folder);
-            }
-            return Err(reason);
-        }
         return Err(back_out(reason));
     }
     if !unknown.is_empty() {
@@ -1607,9 +1668,10 @@ fn uninstall_with(
     let home = real.parent().and_then(Path::to_str).ok_or("The uninstaller's folder cannot be used.")?;
     let args = uninstall_args(kind, home)?;
     let code = if machine_scope { system.run_elevated(&real, &args)? } else { system.run(&real, &args)? };
-    // Declining Windows' own permission prompt removes nothing and is said exactly so.
-    if code == 1223 && machine_scope {
-        return Err(artcraft_launcher_core::protocol::PERMISSION_DECLINED.into());
+    if code != 0 && machine_scope {
+        return Err(format!(
+            "The uninstaller stopped with code {code}. The launcher could not confirm what was removed. Check Windows Settings, Apps."
+        ));
     }
     if code != 0 {
         return Err(format!("The uninstaller stopped with code {code}. The app was not removed."));
@@ -1642,21 +1704,37 @@ fn install_msi(
     staged: &mut Staged,
     paths: &Paths,
     system: &dyn System,
+    previous: Option<&Stored>,
     accept: Accept<'_>,
 ) -> Result<Record, String> {
     let msi = staged.finalize(Kind::Msi.staged_name(), package)?;
     // The product this package installs, from the package itself: the only product the launcher ever takes back.
     let code =
         std::fs::File::open(&msi).map_err(|e| e.to_string()).and_then(generic::msi_package_code).map_err(|why| format!("{why} It was not run."))?;
-    // A package pinned for the whole computer is never run: it would install outside the user's own account
-    // whatever flags the launcher passes.
+    // The verified MSI must agree with the scope the catalog showed before the click.
     let per_machine =
         std::fs::File::open(&msi).map_err(|e| e.to_string()).and_then(generic::msi_is_per_machine).map_err(|why| format!("{why} It was not run."))?;
-    if per_machine {
+    if per_machine && !package.machine_scope {
         return Err(format!(
             "{}'s package installs for the whole computer, even when started from your account. The launcher installs only for your own account, so it did not run it.",
             app.name
         ));
+    }
+    if package.machine_scope {
+        if !per_machine {
+            return Err("The MSI does not declare a machine installation. It was not run.".into());
+        }
+        let msi_text = msi.to_str().ok_or("The package's folder cannot be used.")?;
+        let old_code = previous
+            .map(|record| {
+                record
+                    .product_code
+                    .as_deref()
+                    .filter(|_| record.machine_scope)
+                    .ok_or("The launcher cannot update this copy as a machine installation. Remove it first.")
+            })
+            .transpose()?;
+        return install_machine_msi(app, package, paths, system, accept, MachineMsi { code: &code, old_code, path: msi_text });
     }
     let log = staged.dir.join("package.log");
     let (msi_text, log_text) =
@@ -1768,6 +1846,86 @@ fn install_msi(
         return Err(back_out(format!("The launcher could not save a record of the install ({why}).")));
     }
     Ok(record)
+}
+
+struct MachineMsi<'a> {
+    code: &'a str,
+    old_code: Option<&'a str>,
+    path: &'a str,
+}
+
+/// Windows Installer runs the package through its service. A confirmed client exit
+/// is followed by a read of the exact product registration in the machine registry.
+fn install_machine_msi(
+    app: &CraftApp,
+    package: &Package,
+    paths: &Paths,
+    system: &dyn System,
+    accept: Accept<'_>,
+    msi: MachineMsi<'_>,
+) -> Result<Record, String> {
+    let code = msi.code;
+    let same_product = msi.old_code.is_some_and(|old| old.eq_ignore_ascii_case(code));
+    let registered_before = readable(system.machine_product(code))?;
+    if (!same_product && registered_before.is_some()) || readable(system.user_entries())?.iter().any(|entry| entry.key.eq_ignore_ascii_case(code)) {
+        return Err(format!("{} is already in the list of programs. The launcher did not run its installer.", app.name));
+    }
+    let args = generic::msi_machine_install_args(msi.path);
+    let status = system.run_elevated(&system.msiexec(), &args)?;
+    if !matches!(status, 0 | 3010) {
+        return Err(format!("Windows Installer stopped with code {status}. Check what it left in Windows Settings, Apps."));
+    }
+    let entry = system
+        .machine_product(code)
+        .map_err(|why| format!("Windows Installer finished, but the launcher could not check the product's registration ({why}). Check Windows Settings, Apps."))?
+        .ok_or("Windows Installer finished, but the launcher could not find the product in the computer's list of programs. Check Windows Settings, Apps.")?;
+    if let Some(before) = registered_before
+        && entry.display_version == before.display_version
+    {
+        return Err("Windows Installer finished, but the registered product version did not change. Check Windows Settings, Apps.".into());
+    }
+    if let Some(old) = msi.old_code.filter(|_| !same_product)
+        && system.machine_product(old)?.is_some()
+    {
+        return Err("The new MSI is registered, but the previous product is still installed. Check both versions in Windows Settings, Apps.".into());
+    }
+    let location = PathBuf::from(entry.install_location.trim().trim_matches('"'));
+    let main = icon_path(&entry.display_icon)
+        .filter(|icon| icon.extension().is_some_and(|ext| ext.eq_ignore_ascii_case("exe")) && icon.is_file())
+        .unwrap_or(location);
+    let record = record_of(package, Some(&entry), Kind::Msi, main, Vec::new(), Vec::new());
+    let version = Some(entry.display_version.as_str()).filter(|version| !version.trim().is_empty());
+    accept(&record, version).map_err(|why| format!("{why} The product is registered for the whole computer. Check Windows Settings, Apps."))?;
+    remember(
+        paths,
+        app,
+        Stored {
+            kind: "msi".into(),
+            folder: PathBuf::new(),
+            uninstaller: None,
+            product_code: Some(code.into()),
+            tag: package.tag.clone(),
+            sha256: package.sha256.clone(),
+            machine_scope: true,
+        },
+    )
+    .map_err(|why| format!("The launcher could not save the installation record ({why}). The product is registered in Windows Settings, Apps."))?;
+    Ok(record)
+}
+
+fn remove_machine_msi(code: &str, system: &dyn System) -> Result<(), String> {
+    let args = generic::msi_uninstall_args(code).ok_or("The product code is not one Windows Installer takes.")?;
+    if system.machine_product(code)?.is_none() {
+        return Ok(());
+    }
+    let status = system.run_elevated(&system.msiexec(), &args)?;
+    if !matches!(status, 0 | 3010 | 1605) {
+        return Err(format!("Windows Installer stopped with code {status}. Check Windows Settings, Apps."));
+    }
+    if system.machine_product(code)?.is_some() {
+        return Err("Windows Installer finished, but the product is still in the computer's list of programs.".into());
+    }
+    Ok(())
 }
 
 fn remove_msi(code: &str, system: &dyn System) -> Result<(), String> {
@@ -1973,12 +2131,16 @@ pub fn remove(app: &CraftApp, record: &Record, paths: &Paths, system: &dyn Syste
         }
         Kind::Msi => {
             let code = saved.product_code.clone().ok_or("The launcher has no product code on record for this app.")?;
-            remove_msi(&code, system)?;
-            let listed = system.user_entries().map_err(|why| {
-                format!("Windows Installer finished, but the launcher could not check that the app is gone from your list of programs ({why}).")
-            })?;
-            if listed.iter().any(|entry| entry.key.eq_ignore_ascii_case(&code)) {
-                return Err("Windows Installer finished but the app is still in your list of programs.".into());
+            if saved.machine_scope {
+                remove_machine_msi(&code, system)?;
+            } else {
+                remove_msi(&code, system)?;
+                let listed = system.user_entries().map_err(|why| {
+                    format!("Windows Installer finished, but the launcher could not check that the app is gone from your list of programs ({why}).")
+                })?;
+                if listed.iter().any(|entry| entry.key.eq_ignore_ascii_case(&code)) {
+                    return Err("Windows Installer finished but the app is still in your list of programs.".into());
+                }
             }
         }
         Kind::Zip => {
@@ -2014,16 +2176,25 @@ impl System for RealSystem {
         let mut command = crate::process::command(program);
         crate::setup_exe::prepare_command(&mut command, args);
         let mut job = RealJob::start(command).map_err(crate::setup_exe::start_error)?;
-        wait_for_job(&mut job, &program.to_string_lossy(), crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)
+        wait_for_job(&mut job, &program.to_string_lossy(), crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep, true)
     }
 
     fn run_elevated(&self, program: &Path, args: &[String]) -> Result<i32, String> {
-        // Like [`System::run`], but without `RunAsInvoker`: a setup that asks for administrator rights shows
-        // Windows' own permission prompt. Declining it stops the start with 1223.
-        let mut command = crate::process::command(program);
-        crate::setup_exe::prepare_command_promptable(&mut command, args);
+        use std::io::{BufRead, BufReader};
+        let command = crate::setup_exe::elevated_command(program, args);
         let mut job = RealJob::start(command).map_err(crate::setup_exe::start_error)?;
-        wait_for_job(&mut job, &program.to_string_lossy(), crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)
+        let name = program.to_string_lossy();
+        let code = wait_for_job(&mut job, &name, crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep, false)?;
+        let mut line = String::new();
+        if code == 0
+            && let Some(stdout) = job.0.stdout().take()
+            && BufReader::new(stdout.take(64)).read_line(&mut line).is_ok()
+            && line.ends_with('\n')
+            && let Some(result) = elevated_exit(line.trim_end())
+        {
+            return result;
+        }
+        Err(elevated_unconfirmed(&mut job, &name, "the process waiting for Windows did not report an exit status"))
     }
 
     fn user_entries(&self) -> Result<Vec<Registered>, String> {
@@ -2042,18 +2213,26 @@ impl System for RealSystem {
             let key = root
                 .open_subkey_with_flags(&name, KEY_READ)
                 .map_err(|error| unreadable(&format!("the entry {name} of your list of programs"), error))?;
-            let text = |value: &str| key.get_value::<String, _>(value).unwrap_or_default();
-            entries.push(Registered {
-                display_name: text("DisplayName"),
-                display_version: text("DisplayVersion"),
-                install_location: text("InstallLocation"),
-                display_icon: text("DisplayIcon"),
-                uninstall_string: text("UninstallString"),
-                quiet_uninstall_string: text("QuietUninstallString"),
-                key: name,
-            });
+            entries.push(registered(name, &key));
         }
         Ok(entries)
+    }
+
+    fn machine_product(&self, code: &str) -> Result<Option<Registered>, String> {
+        use winreg::RegKey;
+        use winreg::enums::{HKEY_LOCAL_MACHINE, KEY_READ, KEY_WOW64_32KEY, KEY_WOW64_64KEY};
+        if !generic::is_product_code(code) {
+            return Err("The Windows Installer product code is invalid.".into());
+        }
+        let path = format!(r"{UNINSTALL}\{code}");
+        for view in [KEY_WOW64_64KEY, KEY_WOW64_32KEY] {
+            match RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey_with_flags(&path, KEY_READ | view) {
+                Ok(key) => return Ok(Some(registered(code.into(), &key))),
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                Err(error) => return Err(format!("Couldn't read the Windows Installer registration ({error}).")),
+            }
+        }
+        Ok(None)
     }
 
     fn always_install_elevated(&self) -> bool {
@@ -2105,6 +2284,20 @@ impl System for RealSystem {
             }
         }
         Ok(state)
+    }
+}
+
+#[cfg(windows)]
+fn registered(name: String, key: &winreg::RegKey) -> Registered {
+    let text = |value: &str| key.get_value::<String, _>(value).unwrap_or_default();
+    Registered {
+        display_name: text("DisplayName"),
+        display_version: text("DisplayVersion"),
+        install_location: text("InstallLocation"),
+        display_icon: text("DisplayIcon"),
+        uninstall_string: text("UninstallString"),
+        quiet_uninstall_string: text("QuietUninstallString"),
+        key: name,
     }
 }
 

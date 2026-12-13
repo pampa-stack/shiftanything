@@ -196,7 +196,13 @@ def flathub_match(card, app_id, reader, allowed, today, release):
     newest = next((r.get("version") for r in detail.get("releases") or [] if r.get("type") == "stable"), None)
     selected = third._numeric_core(newest)
     required = third._numeric_core(upstream_version)
-    if not selected or not required or third._is_behind(selected, required):
+    selected_parts = studio.versione_chiave(selected or "")[0]
+    required_parts = studio.versione_chiave(required or "")[0]
+    width = max(len(selected_parts), len(required_parts))
+    if not selected_parts or not required_parts or (
+        selected_parts + (0,) * (width - len(selected_parts))
+        < required_parts + (0,) * (width - len(required_parts))
+    ):
         return None, None, "versione stabile Flathub indietro o non confrontabile"
     size = summary.get("download_size")
     if summary.get("branch") != "stable" or "x86_64" not in (summary.get("arches") or []) \
@@ -253,10 +259,8 @@ def published_asset(card, system, package, release):
     if not sha or not standard.stable_release(release) or not tag \
             or not re.fullmatch(r"[vV]?\d+(?:\.\d+){1,3}", tag):
         return None
-    if third._version_tuple(third._numeric_core(package["version"])) is None \
-            or third.PRE_RELEASE.search(str(package["version"])) \
-            or third._is_behind(third._numeric_core(package["version"]), third._numeric_core(tag)) \
-            or third._is_behind(third._numeric_core(tag), third._numeric_core(package["version"])):
+    if third.PRE_RELEASE.search(str(package["version"])) \
+            or not third.matches_release_version(package["version"], tag):
         return None
     manifest_path = package["url"].split("?", 1)[0].split("#", 1)[0]
     manifest_name = unquote(manifest_path.rsplit("/", 1)[-1])

@@ -63,7 +63,7 @@ pub struct AutoCheck {
     /// digest entry; an install takes exactly this URL when it is set.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
-    /// Third-party channels only: the manifest's scope when it says `machine`.
+    /// The declared scope of a Winget manifest or the checked machine scope of an author's MSI.
     /// The card says so before the click and Windows is asked for permission;
     /// declining it is [`crate::protocol::PERMISSION_DECLINED`].
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -177,10 +177,8 @@ pub type AutoChecked = BTreeMap<String, BTreeMap<String, BTreeMap<String, AutoCh
 /// The package formats an automatic check may install, per system: the ones the launcher can take
 /// without anything written for that app. Linux x64: an AppImage. macOS arm64: a disk image, a zip,
 /// a gzip-compressed tar archive or a package holding one notarized Developer ID app, whose identity
-/// travels in the entry. Windows x64: a setup program, a portable ZIP or a Windows Installer package,
-/// which the generic install runs for the user's own account only ([`crate::windows_generic`]) and
-/// refuses, with a sentence, when it needs more: a per-machine MSI (its properties ask for the whole
-/// computer) is never run. The other systems have no proven cycle, so the check stays off there.
+/// travels in the entry. Windows x64: a setup program, a portable ZIP or a Windows Installer package.
+/// A checked package with machine scope asks for administrator permission.
 pub fn proven_kinds(platform: Platform) -> &'static [PackageKind] {
     match (platform.os, platform.arch) {
         (Os::Linux, Arch::X64) => &[PackageKind::AppImage, PackageKind::TarGzFolder, PackageKind::Flatpak],
@@ -420,12 +418,11 @@ pub fn third_party_url_ok(app: &crate::CraftApp, url: &str) -> bool {
     bare_host(&host) == bare_host(&site)
 }
 
-/// Whether the entry asks Windows for permission: a winget manifest with a
-/// machine scope. Anything else — another source, another scope, no scope —
-/// installs and removes without asking.
+/// Whether the checked package asks Windows for permission for a machine installation.
 #[must_use]
 pub fn machine_scope(entry: &AutoCheck) -> bool {
-    matches!(entry.source, Source::Winget) && entry.scope.as_deref() == Some("machine")
+    entry.scope.as_deref() == Some("machine")
+        && (entry.source == Source::Winget || (entry.source == Source::Digest && entry.kind == PackageKind::Msi))
 }
 
 /// Whether `installed` already has the third-party file's own version: with a
@@ -931,7 +928,7 @@ mod tests {
     }
 
     #[test]
-    fn only_a_winget_manifest_with_a_machine_scope_asks_windows_for_permission() {
+    fn checked_msis_and_winget_manifests_ask_windows_for_permission_at_machine_scope() {
         let winget_machine = AutoCheck { source: Source::Winget, scope: Some("machine".into()), ..entry(PackageKind::SetupExe, DAY) };
         assert!(machine_scope(&winget_machine));
         let winget_user = AutoCheck { source: Source::Winget, scope: None, ..entry(PackageKind::SetupExe, DAY) };
@@ -942,6 +939,9 @@ mod tests {
         assert!(!machine_scope(&digest_machine));
         let homebrew_machine = AutoCheck { source: Source::Homebrew, scope: Some("machine".into()), ..entry(PackageKind::Dmg, DAY) };
         assert!(!machine_scope(&homebrew_machine));
+        let msi = entry(PackageKind::Msi, DAY);
+        assert!(!machine_scope(&msi));
+        assert!(machine_scope(&AutoCheck { scope: Some("machine".into()), ..msi }));
     }
 
     #[test]

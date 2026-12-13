@@ -7,6 +7,14 @@ versione da PackageVersion/cask contro la release; Architecture/InstallerType
 con burn/wix/msi/msix e scope da macchina fuori) e con manifest/cask/release
 di oggi. Strumento: `tools/canali_terzi.py` + `resolve_chain` (solo HEAD).
 
+La regola del dato richiede che il file del canale corrisponda alla versione
+della release. Winget esclude l'ambito macchina e conserva il verdetto dal vivo
+di CloudCompare anche se il manifest omette l'ambito. Gli MSI dell'autore
+ammessi dal controllo automatico seguono la propria verifica e il consenso UAC.
+
+I manifest Winget vengono letti con PyYAML (`python3-yaml` su Ubuntu oppure
+`tools/tests/requirements.txt` nel venv).
+
 ## Windows x64: passa 1 su 14
 
 | App | Esito | Motivo |

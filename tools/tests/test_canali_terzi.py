@@ -233,38 +233,73 @@ class ThirdChannel(unittest.TestCase):
                      f"- Architecture: x64\n  InstallerUrl: https://gimlet.example/a.exe\n  InstallerSha256: {SHA}\n  InstallerType: burn\n")
         self.assertIsNone(third.pick(third.winget_installers(burn_only), "winget", "windows/x64"))
 
-    def test_scope_macchina_accettato_e_registrato(self):
-        # Decisione 10 dic: il manifest con ambito da macchina installa, con la
-        # frase nella scheda e il permesso chiesto a Windows.
-        url = "https://github.com/x/gimlet/releases/download/v1.2.3/gimlet-1.2.3-win-x64.exe"
-        rec = record("winget", url, scope="machine")
-        row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, rec)
-        self.assertTrue(row["passes"], row)
-        self.assertEqual(row.get("scope"), "machine")
-        plain = record("winget", url)
-        self.assertTrue(third.evaluate(card(), 5000, release(), "windows/x64", DAY, plain)["passes"])
-        self.assertNotIn("scope", third.evaluate(card(), 5000, release(), "windows/x64", DAY, plain))
+    def test_openttd_machine_e_cloudcompare_senza_scope_non_sono_offerti(self):
+        for app_id, scope in (("openttd", "machine"), ("cloudcompare", None)):
+            name = f"{app_id}-1.2.3-win-x64.exe"
+            url = f"https://{app_id}.example/{name}"
+            rec = record("winget", url, scope=scope)
+            with self.subTest(app=app_id):
+                row = third.evaluate(card(app_id, website=f"https://{app_id}.example"), 5000,
+                                     release(name=name), "windows/x64", DAY, rec)
+                self.assertFalse(row["passes"], row)
+                self.assertIn("macchina", row["why"])
 
-    def test_manifest_indietro_accettato_con_hash_giusto(self):
-        # Decisione 10 dic: il cask/manifest indietro si installa con la sua
-        # versione, il suo hash e il suo indirizzo dentro l'autore.
-        url = "https://gimlet.example/gimlet-1.13.1-win-x64.exe"
-        rec = record("winget", url, version="1.13.1")
-        row = third.evaluate(card(), 5000, release(tag="v1.14.0"), "windows/x64", DAY, rec)
-        self.assertTrue(row["passes"], row)
-        self.assertEqual(row["tag"], "v1.14.0")
-        self.assertEqual(row.get("file_version"), "1.13.1")
-        self.assertEqual(row["sha256"], SHA)
+    def test_il_cask_indietro_senza_digest_autore_non_rappresenta_l_ultima_release(self):
+        latest = release(tag="v1.14.0")
+        latest["assets"] = []
+        stale = record("homebrew", "https://gimlet.example/Gimlet-1.13.1-arm64.dmg", version="1.13.1")
+        row = third.evaluate(card(), 5000, latest, "macos/arm64", DAY, stale)
+        self.assertFalse(row["passes"], row)
+        self.assertIn("versione", row["why"])
+
+    def test_homebrew_su_arm64_rifiuta_anche_un_solo_file_intel(self):
+        cask = {"url": "https://gimlet.example/Gimlet-intel.dmg", "sha256": SHA, "version": "1.2.3"}
+        self.assertIsNone(third.pick(third.homebrew_files(cask), "homebrew", "macos/arm64"))
+
+    def test_winget_yaml_tiene_url_e_hash_nella_stessa_voce(self):
+        manifest = f"""PackageVersion: 1.2.3
+InstallerType: inno
+Scope: user
+Installers:
+  -
+    Architecture: x86
+    InstallerUrl: >-
+      https://gimlet.example/gimlet-x86.exe
+    InstallerSha256: {OTHER}
+    InstallerSwitches:
+      Custom: "Scope: machine"
+  -
+    Architecture: x64
+    InstallerUrl:
+      https://gimlet.example/gimlet-x64.exe
+    InstallerSha256: {SHA}
+"""
+        rows = third.winget_installers(manifest)
+        self.assertEqual([(row["url"], row["sha256"]) for row in rows],
+                         [("https://gimlet.example/gimlet-x86.exe", OTHER),
+                          ("https://gimlet.example/gimlet-x64.exe", SHA)])
+        self.assertEqual(third.pick(rows, "winget", "windows/x64")["scope"], "user")
+
+    def test_scope_utente_e_scope_implicito_restano_ammessi(self):
+        url = "https://github.com/x/gimlet/releases/download/v1.2.3/gimlet-1.2.3-win-x64.exe"
+        for scope in ("user", None):
+            row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, record("winget", url, scope=scope))
+            self.assertTrue(row["passes"], row)
+            self.assertEqual(row.get("scope"), scope)
+
+    def test_manifest_indietro_rifiutato_anche_con_hash_giusto(self):
+        name = "gimlet-1.13.1-win-x64.exe"
+        rec = record("winget", f"https://gimlet.example/{name}", version="1.13.1")
+        row = third.evaluate(card(), 5000, release(tag="v1.14.0", name=name), "windows/x64", DAY, rec)
+        self.assertFalse(row["passes"], row)
+        self.assertIn("versione", row["why"])
 
     def test_manifest_indietro_rifiutato_con_hash_sbagliato(self):
-        # Con il cask indietro ma un altro hash valido, niente tasto: l'hash
-        # che conta e' quello pubblicato, verificato dal launcher.
-        url = "https://gimlet.example/gimlet-1.13.1-win-x64.exe"
-        rec = record("winget", url, sha=OTHER, version="1.13.1")
-        this = release(tag="v1.14.0", name="gimlet-1.13.1-win-x64.exe")
-        row = third.evaluate(card(), 5000, this, "windows/x64", DAY, rec)
-        self.assertFalse(row["passes"])
-        self.assertIn("hash", row["why"])
+        name = "gimlet-1.13.1-win-x64.exe"
+        rec = record("winget", f"https://gimlet.example/{name}", sha=OTHER, version="1.13.1")
+        row = third.evaluate(card(), 5000, release(tag="v1.14.0", name=name), "windows/x64", DAY, rec)
+        self.assertFalse(row["passes"], row)
+        self.assertIn("versione", row["why"])
 
     def test_hash_valido_ma_diverso_dal_pubblicato_rifiutato(self):
         # #527.2: un altro SHA-256 valido di 64 cifre non basta quando la
@@ -275,17 +310,15 @@ class ThirdChannel(unittest.TestCase):
         self.assertFalse(row["passes"])
         self.assertIn("hash", row["why"])
 
-    def test_manifest_macchina_dentro_l_autore_con_64bits_passa(self):
-        # Decisione 10 dic: ambito da macchina dentro il dominio esatto con il
-        # nome dell'autore (qui "64bits"): Installa con la frase nella scheda.
+    def test_manifest_utente_dentro_l_autore_con_64bits_passa(self):
         shutter = card("shutter-encoder", repo="https://github.com/paulpacifico/shutter-encoder",
                        website="https://www.shutterencoder.com/", name="Shutter Encoder")
         url = "https://www.shutterencoder.com/Shutter%20Encoder%2020.5%20Windows%2064bits.exe"
-        rec = record("winget", url, version="20.5", scope="machine")
+        rec = record("winget", url, version="20.5", scope="user")
         this = release(tag="20.5", name="Shutter Encoder 20.5 Windows 64bits.exe")
         row = third.evaluate(shutter, 5000, this, "windows/x64", DAY, rec)
         self.assertTrue(row["passes"], row)
-        self.assertEqual(row.get("scope"), "machine")
+        self.assertEqual(row.get("scope"), "user")
 
     def test_manifest_avanti_rifiutato(self):
         # Una versione piu' nuova della release non e' ancora uscita
@@ -311,7 +344,7 @@ class ThirdChannel(unittest.TestCase):
         self.assertIsNone(third.pick([{"url": "", "sha256": SHA}], "winget", "windows/x64"))
         self.assertIsNone(third.pick([{"url": "https://gimlet.example/a.exe", "sha256": None}], "winget", "windows/x64"))
 
-    def test_winget_yaml_e_homebrew_json_si_leggono_senza_dipendenze(self):
+    def test_winget_yaml_e_homebrew_json_si_leggono(self):
         manifest = ("PackageVersion: 1.2.3\nInstallers:\n"
                     "- Architecture: x64\n  InstallerUrl: https://gimlet.example/a.exe\n"
                     f"  InstallerSha256: {SHA}\n  InstallerType: exe\n")
@@ -597,10 +630,7 @@ class ThirdChannel(unittest.TestCase):
         self.assertFalse(row["passes"])
         self.assertIn("tag", row["why"])
 
-    def test_cask_indietro_su_mac_con_il_suo_hash(self):
-        # Lo stesso vale per Homebrew: il cask indietro passa con la sua
-        # versione e il suo hash, dentro il dominio dell'autore (la lunghezza
-        # la misura il canale, come nel flusso vero).
+    def test_cask_indietro_su_mac_ferma_la_pipeline(self):
         cask = {"url": "https://gimlet.example/Gimlet-1.13.1-arm64.dmg", "sha256": SHA, "version": "1.13.1"}
         picked = third.pick(third.homebrew_files(cask), "homebrew", "macos/arm64")
         candidate = {"gimlet": {"macos/arm64": picked}}
@@ -608,8 +638,8 @@ class ThirdChannel(unittest.TestCase):
                                 head=lambda url: True, resolve=resolve_ok(size=10),
                                 third_party=candidate)
         row = results["macos/arm64"]["gimlet"]
-        self.assertTrue(row["passes"], row)
-        self.assertEqual(row.get("file_version"), "1.13.1")
+        self.assertFalse(row["passes"], row)
+        self.assertIn("versione", row["why"])
 
 
 class ThirdFlow(unittest.TestCase):

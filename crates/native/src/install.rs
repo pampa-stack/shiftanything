@@ -498,7 +498,7 @@ fn install_at_with_profile(
         let umi = artcraft_launcher_core::curated::UMI_OCR;
         if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
             || (app.id, app.repo) != (umi.id, umi.repo)
-            || !artcraft_launcher_core::pending::umi_ocr_asset(release, asset)
+            || !(artcraft_launcher_core::pending::umi_ocr_asset(release, asset) || live_update_bound(app, release, asset, kind, existing))
         {
             return Err("This archive has not been verified for this system.".into());
         }
@@ -517,6 +517,7 @@ fn install_at_with_profile(
             &artcraft_launcher_core::auto_check::active(),
             cfg!(all(target_os = "macos", target_arch = "aarch64")),
         )
+        && !live_update_bound(app, release, asset, kind, existing)
     {
         return Err("This macOS app archive has not been verified for this system.".into());
     }
@@ -524,7 +525,7 @@ fn install_at_with_profile(
         let sigil = artcraft_launcher_core::curated::SIGIL;
         if !cfg!(all(target_os = "macos", target_arch = "aarch64"))
             || (app.id, app.repo, app.bundle, app.mac_team) != (sigil.id, sigil.repo, sigil.bundle, sigil.mac_team)
-            || !release::sigil_mac_asset(release, asset)
+            || !(release::sigil_mac_asset(release, asset) || live_update_bound(app, release, asset, kind, existing))
         {
             return Err("This macOS app archive has not been verified for this system.".into());
         }
@@ -1173,7 +1174,11 @@ fn bind_or_follow_author(
     bind_coherence(app, release, asset)?;
     confirm_digest_with_github(app, release, asset, http)?;
     match existing {
-        Some(copy) if matches!(kind, PackageKind::Dmg | PackageKind::MacZip) => update_keeps_the_signer(app, release, copy),
+        Some(copy)
+            if matches!(kind, PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacPkg | PackageKind::MacTarGz | PackageKind::MacTarXz) =>
+        {
+            update_keeps_the_signer(app, release, copy)
+        }
         _ => Ok(()),
     }
 }
@@ -1855,8 +1860,8 @@ pub(crate) fn choose_kinds_with(
             InstallSource::AppImage => Some(PackageKind::AppImage),
             InstallSource::Binary => Some(PackageKind::TarGz),
         };
-        if let Some(k) = kind.filter(|k| available.contains(k) || (*k == PackageKind::ArchPkg && can_pacman)) {
-            return vec![k];
+        if let Some(kind) = kind {
+            return (available.contains(&kind) || (kind == PackageKind::ArchPkg && can_pacman)).then_some(kind).into_iter().collect();
         }
     }
     let mut kinds: Vec<PackageKind> = preferred.iter().copied().filter(|k| available.contains(k)).collect();
@@ -7222,7 +7227,10 @@ mod tests {
         assert_eq!(choose_kinds(app, Some(&inst(InstallSource::Msi)), None, &[]), [PackageKind::Msi]);
         #[cfg(target_os = "linux")]
         assert_eq!(choose_kinds(app, Some(&inst(InstallSource::AppImage)), None, &[]), [PackageKind::AppImage]);
-        let _ = inst;
+        assert!(
+            choose_kinds_with(app, Some(&inst(InstallSource::AppImage)), None, &[], &[PackageKind::TarGz], false).is_empty(),
+            "a known but unavailable format never changes the format of the installed copy"
+        );
     }
 
     #[test]

@@ -2738,8 +2738,9 @@ fn resolve_release_checksums(app: &CraftApp, release: &mut Release, platform: Pl
         .filter(|asset| {
             asset.sha256.is_none()
                 && asset.url == format!("{prefix}{}", asset.name)
-                && artcraft_launcher_core::platform::parse_asset_name(&asset.name, &stems)
-                    .is_some_and(|parsed| platform.tokens().contains(&parsed.token.as_str()) && app.installs(parsed.kind))
+                && (artcraft_launcher_core::live_update::has_supported_format(app, platform, asset)
+                    || artcraft_launcher_core::platform::parse_asset_name(&asset.name, &stems)
+                        .is_some_and(|parsed| platform.tokens().contains(&parsed.token.as_str()) && app.installs(parsed.kind)))
         })
         .map(|asset| (asset.name.clone(), install::github_release_checksum(repo, release, asset, &mut fetch)))
         .collect();
@@ -3009,22 +3010,24 @@ fn with_package_here(
 ) -> LatestRelease {
     let (LatestRelease::Found(release), Some(platform)) = (&latest, platform) else { return latest };
     let stems: Vec<&str> = app.stems().collect();
-    let installed_version = shared.installed.lock().unwrap_or_else(PoisonError::into_inner).get(app.id).and_then(|copy| copy.version.clone());
+    let installed = shared.installed.lock().unwrap_or_else(PoisonError::into_inner).get(app.id).cloned();
+    let record = shared.manifest.lock().unwrap_or_else(PoisonError::into_inner).apps.get(app.id).cloned();
+    let options = shared.options.lock().unwrap_or_else(PoisonError::into_inner).clone();
+    let system = installed
+        .as_ref()
+        .filter(|copy| copy.source != artcraft_launcher_core::status::InstallSource::Launcher || record.is_some())
+        .map(|_| shared.system_kinds());
+    let has_package = |release| match (&installed, &system) {
+        (Some(copy), Some(system)) => planned_asset_on(app, release, platform, &options, (Some(copy), record.as_ref()), Some(system)).is_some(),
+        (Some(copy), None) => artcraft_launcher_core::platform::has_package_for_update_from(app, release, platform, copy.version.as_ref()),
+        (None, _) => artcraft_launcher_core::platform::has_package_for(app, release, platform),
+    };
     if app.id == LAUNCHER_ID
         || shared.channel != artcraft_launcher_core::nightly::InstallChannel::Stable
         || routes_to_flathub(app.id, Some(platform), shared.channel)
         || !(shared.has_copy(app) || artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform))
         || !(shared.has_copy(app) || artcraft_launcher_core::platform::reviewed_recipe_on(&stems, platform))
-        || {
-            // An installed copy of the 15 keeps the latest release when it still has a package
-            // for it here (#204); otherwise the stand-in below would swap in an older release.
-            // An installed copy follows its author (#495), so it asks for the update, whatever the app.
-            if shared.has_copy(app) {
-                artcraft_launcher_core::platform::has_package_for_update_from(app, release, platform, installed_version.as_ref())
-            } else {
-                artcraft_launcher_core::platform::has_package_for(app, release, platform)
-            }
-        }
+        || has_package(release)
     {
         return latest;
     }
@@ -3035,7 +3038,6 @@ fn with_package_here(
         return latest;
     }
     let query = release_query(feed, app).with_priority(github_priority(app, &VersionTrack::Stable, shared, force));
-    let has_copy = shared.has_copy(app);
     let stand_in = source.versions(&query).ok().or_else(|| source.saved_versions(&query)).and_then(|releases| {
         artcraft_launcher_core::release::stand_in_with_package(release, &releases, prereleases, |candidate| {
             if release.update_without_checksum.is_some() {
@@ -3046,12 +3048,7 @@ fn with_package_here(
                     _ => false,
                 }) && artcraft_launcher_core::platform::has_package_for(app, candidate, platform);
             }
-            // An installed copy keeps the stand-in search where the app is no longer offered (#204).
-            if has_copy {
-                artcraft_launcher_core::platform::has_package_for_update_from(app, candidate, platform, installed_version.as_ref())
-            } else {
-                artcraft_launcher_core::platform::has_package_for(app, candidate, platform)
-            }
+            has_package(candidate)
         })
     });
     let mut asked = shared.github_asked.lock().unwrap_or_else(PoisonError::into_inner);

@@ -1,0 +1,14 @@
+{
+  "homebrew:napari": {
+    "price": "free",
+    "price_source": "https://napari.org/workshops/intro-gui/block1-welcome/"
+  },
+  "homebrew:notesnook": {
+    "price": "freemium",
+    "price_source": "https://notesnook.com/pricing"
+  },
+  "homebrew:standard-notes": {
+    "price": "freemium",
+    "price_source": "https://standardnotes.com/plans"
+  }
+}

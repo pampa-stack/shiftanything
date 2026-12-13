@@ -234,3 +234,10 @@ work by the project contributors, MIT OR Apache-2.0, generated in those tests
 from repeated ASCII bytes and a cycling byte sequence. Files are created only
 in temporary directories; no external files, app data or third-party assets
 were used (2026-12-10, #541).
+
+## Editorial batch verification (#579)
+
+| Path | Title | Author | Source | License |
+|---|---|---|---|---|
+| `docs/verification/schede-da-script-579/candidati.jsonl` | Homebrew Cask candidate summaries | Homebrew contributors | [Homebrew Cask API](https://formulae.brew.sh/api/cask.json), 13 Dec 2026 snapshot, selected and adapted by the importer `8bef78ec` | BSD-2-Clause, [license notice](docs/verification/schede-da-script-579/LICENSE.homebrew-cask) |
+| `docs/verification/schede-da-script-579/` (other JSON and JSONL files) | Generated cards, review sample and evidence | Sh*ftAnything contributors | Original bilingual text and generated reports from the 13 Dec 2026 run. [Method and upstream sources](docs/verification/schede-da-script-579/README.md) | MIT OR Apache-2.0 |

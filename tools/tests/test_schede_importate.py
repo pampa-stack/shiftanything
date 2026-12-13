@@ -54,7 +54,7 @@ class SchedeImportate(unittest.TestCase):
                            {"github_description": "SHRINK LARGE IMAGES"}):
             with self.subTest(references=references):
                 report, cards = self.giro(candidate, redazione={"github-search:42": editorial},
-                                           confronti={repo: references})
+                                           confronti={repo: {"readme": None, "github_description": None, **references}})
                 self.assertEqual(cards, [])
                 self.assertEqual(report["skipped"][0]["reason"], "testo coincidente con una fonte")
 
@@ -81,10 +81,22 @@ class SchedeImportate(unittest.TestCase):
                      "description": {"it": "Compone tessere per schermate.", "en": "Assembles tiles for screens."},
                      "audience": {"it": "Chi scrive interfacce.", "en": "People building interfaces."}}}
         esiti = {"repo_ids": {"github-search:32": "nessun pacchetto verificato"}, "results": {}}
-        _, (card,) = self.giro(candidate, esiti=esiti, redazione=editorial)
+        refs = {candidate["repo"]: {"github_description": "Screen tiles", "readme": "A tile demo"}}
+        _, (card,) = self.giro(candidate, esiti=esiti, redazione=editorial, confronti=refs)
         self.assertEqual(card["availability"]["status"], "repo")
+        self.assertTrue(card["repo_blockers"])
+        candidate["licenza"] = "freeware"
+        price = {"price": "free", "price_source": "https://tessere.example.org"}
+        editorial["github-search:32"].update(price)
+        _, (eligible,) = self.giro(candidate, esiti=esiti, redazione=editorial, confronti=refs)
+        self.assertFalse(eligible["repo_blockers"])
+        _, (missing_stars,) = self.giro({**candidate, "stelle": None}, esiti=esiti,
+                                       redazione=editorial, confronti=refs)
+        self.assertTrue(missing_stars["repo_blockers"])
+        editorial["github-search:32"].pop("price")
+        candidate["licenza"] = "MIT"
         self.assertEqual(card["price"]["status"], "unknown")
-        _, (unchecked,) = self.giro(candidate, redazione=editorial)
+        _, (unchecked,) = self.giro(candidate, redazione=editorial, confronti=refs)
         self.assertEqual(unchecked["availability"]["status"], "pending")
 
     def test_licenza_del_progetto_non_autorizza_il_riuso_dei_metadati(self):
@@ -94,3 +106,17 @@ class SchedeImportate(unittest.TestCase):
         report, cards = self.giro(candidate)
         self.assertFalse(cards)
         self.assertIn("testo originale", report["skipped"][0]["reason"])
+
+    def test_testo_originale_github_richiede_riferimenti_e_rifiuta_una_frase_breve(self):
+        repo = "https://github.com/esempio/scheda"
+        candidate = {"fonte": "github-search", "id_fonte": "9", "nome": "Scheda", "repo": repo}
+        editorial = {"github-search:9": {"category": "ufficio",
+                     "description": {"it": "Legge documenti sul computer.", "en": "View documents. Runs offline."},
+                     "audience": {"it": "Chi consulta documenti.", "en": "People browsing documents."}}}
+        report, cards = self.giro(candidate, redazione=editorial)
+        self.assertFalse(cards)
+        self.assertIn("riferimenti GitHub", report["skipped"][0]["reason"])
+        refs = {repo: {"readme": "An application for computers. Runs offline.", "github_description": None}}
+        report, cards = self.giro(candidate, redazione=editorial, confronti=refs)
+        self.assertFalse(cards)
+        self.assertEqual(report["skipped"][0]["reason"], "testo coincidente con una fonte")

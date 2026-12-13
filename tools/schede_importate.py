@@ -12,7 +12,6 @@ from urllib.parse import quote, urlsplit
 from agente_schema import write_atomic
 from catalogo_remoto import Refused, no_duplicate_keys
 
-ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
     "lavoro-documenti": ("ufficio", "note", "progetti", "comm"),
     "creativita": ("foto", "design", "video", "voce"),
@@ -27,7 +26,7 @@ SPDX = re.compile(r"[A-Za-z0-9.+() -]{1,160}")
 SYSTEM = re.compile(r"(macos|linux|windows|freebsd)/(arm64|x64)")
 SOURCES = {
     "homebrew": ("BSD-2-Clause", "https://formulae.brew.sh/cask/"),
-    "winget": ("MIT", "https://github.com/microsoft/winget-pkgs"),
+    "winget": ("MIT", "https://github.com/microsoft/winget-pkgs/tree/HEAD/manifests/"),
     "flathub": ("CC0-1.0", "https://flathub.org/apps/"),
 }
 LANGUAGES = ("it", "en")
@@ -83,7 +82,10 @@ def source_copy(candidate, source, source_id, taxonomy):
     matches = [copy for pattern, copy in taxonomy if pattern.search(subject)]
     if not matches or len({copy["category"] for copy in matches}) > 1:
         raise ValueError("sommario senza una categoria univoca")
-    url = allowed[1] if source == "winget" else allowed[1] + quote(source_id, safe="")
+    if source == "winget" and re.fullmatch(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", source_id):
+        url = allowed[1] + source_id[0].lower() + "/" + source_id.replace(".", "/")
+    else:
+        url = allowed[1] if source == "winget" else allowed[1] + quote(source_id, safe="")
     return matches[0], {"source": source, "id": source_id, "license": allowed[0], "url": url}
 
 
@@ -98,17 +100,17 @@ def pieces(text):
 
 
 def prevent_copy(card_text, references):
-    originals = []
+    originals, reference_parts = [], set()
     for reference in references:
         if isinstance(reference, str) and reference.strip():
             original = re.sub(r"!?\[([^\]]+)\]\([^)]*\)", r"\1", reference)
             originals.append(f" {normalized(original)} ")
+            reference_parts.update(pieces(original))
     for text in card_text:
         for part in filter(None, pieces(text)):
-            if any(
-                f" {part} " == original or (len(part.split()) >= 3 and f" {part} " in original)
-                for original in originals
-            ):
+            if part in reference_parts or (len(part.split()) >= 3 and any(
+                f" {part} " in original for original in originals
+            )):
                 raise ValueError("testo coincidente con una fonte")
 
 
@@ -152,31 +154,45 @@ def card(candidate, source, source_id, editorial, esiti, exclusion, taxonomy):
     }:
         licence = None
 
-    authored = editorial.get(identity)
-    copy, credit = (authored, None) if authored is not None else source_copy(candidate, source, source_id, taxonomy)
+    entry = editorial.get(identity, {})
+    authored = "description" in entry
+    copy, credit = (entry, None) if authored else source_copy(candidate, source, source_id, taxonomy)
+    refs = exclusion.get(repo.lower(), {}) if repo else {}
+    reference_keys = ("readme", "github_description")
+    checked = all(key in refs and (refs[key] is None or isinstance(refs[key], str)) for key in reference_keys)
+    if repo and authored and not checked:
+        raise ValueError("mancano i riferimenti GitHub per il testo originale")
     category = copy["category"]
     fields = {field: {lang: clean_text(copy[field][lang], limit) for lang in LANGUAGES}
               for field, limit in (("description", 400), ("audience", 240))}
-    refs = exclusion.get(repo.lower(), {}) if repo else {}
     prevent_copy(
         (text for pair in fields.values() for text in pair.values()),
         (candidate.get("testo_fonte"), refs.get("readme"), refs.get("github_description")),
     )
-    price = copy.get("price", "free" if licence == "freeware" else "unknown")
-    if "price" in copy and not https(copy.get("price_source")):
+    price = entry.get("price", "free" if licence == "freeware" else "unknown")
+    if "price" in entry and not https(entry.get("price_source")):
         raise ValueError("manca la fonte del prezzo")
     updated = copy.get("updated", candidate.get("ultimo_aggiornamento"))
     if updated is not None and date.fromisoformat(updated).isoformat() != updated:
         raise ValueError("data di aggiornamento non valida")
     stars = candidate.get("stelle")
     stars = stars if type(stars) is int and 0 <= stars <= 2**53 - 1 else None
+    stage = availability(identity, repo, esiti)
+    repo_blockers = []
+    if stage["status"] == "repo":
+        if stars is None or licence is None or len(licence) > 80:
+            repo_blockers.append("licenza o stelle mancanti per il feed Repo")
+        if not checked:
+            repo_blockers.append("confronto GitHub mancante")
+        if price != "free":
+            repo_blockers.append("gratuità richiesta dal feed Repo da confermare")
     return {
         "fonte": source, "id_fonte": source_id, "nome": name, "repo": repo, "homepage": homepage,
         "licenza": licence, "stelle": stars, "category": category, "category_group": CATEGORY_GROUP[category],
         "language": clean_text(copy.get("language", candidate.get("linguaggio") or "—"), 80), "updated": updated,
         **fields, "attribution": credit,
-        "price": {"status": price, "text": localized(*PRICE[price]), "source": copy.get("price_source")},
-        "availability": availability(identity, repo, esiti),
+        "price": {"status": price, "text": localized(*PRICE[price]), "source": entry.get("price_source")},
+        "availability": stage, "repo_blockers": repo_blockers,
     }
 
 
@@ -215,6 +231,8 @@ def run(files, editorial, esiti, exclusion):
                                   for entry in cards if entry["repo"]),
         "categories": dict(Counter(entry["category_group"] for entry in cards)),
         "availability": dict(Counter(entry["availability"]["status"] for entry in cards)),
+        "price": dict(Counter(entry["price"]["status"] for entry in cards)),
+        "repo_blocked": sum(bool(entry["repo_blockers"]) for entry in cards),
         "skipped": skipped,
     }
     return cards, sample, report

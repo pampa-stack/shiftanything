@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "installa": 543,
+  "installa": 542,
   "repo": 0,
   "repo_classificati": 153,
   "sistemi": {
@@ -17,7 +17,7 @@
       "prima": 351
     },
     "macos/arm64": {
-      "dopo": 237,
+      "dopo": 236,
       "prima": 184
     },
     "macos/x64": {

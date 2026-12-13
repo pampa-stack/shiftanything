@@ -177,9 +177,9 @@ class Cache:
             self.assenti += 1
             return None
 
-    def json(self, url):
+    def json(self, url, limite=32 * 1024**2, prepara=None):
         try:
-            return json.loads(self.testo(url))
+            return json.loads(self.bytes(url, limite, prepara=prepara).decode("utf-8", "replace"))
         except json.JSONDecodeError:
             self.scarta(url)
             raise
@@ -192,10 +192,10 @@ class FonteAssente(ValueError):
     """Una fonte opzionale non pubblica l'indice richiesto."""
 
 
-def pagine(cache, url, limite):
+def pagine(cache, url, limite, limite_byte=32 * 1024**2, prepara=None):
     for numero in range(1, limite + 1 if limite else 10001):
         try:
-            righe = cache.json(f"{url}{'&' if '?' in url else '?'}per_page=100&page={numero}")
+            righe = cache.json(f"{url}{'&' if '?' in url else '?'}per_page=100&page={numero}", limite_byte, prepara)
         except HTTPError as errore:
             # packages.ecosyste.ms rifiuta le pagine oltre la 100: si legge il resto dall'altro capo.
             if errore.code == 400 and numero == 101:
@@ -265,6 +265,19 @@ def registro_packages(cache, ecosistema):
     return max(registri, key=lambda r: (r["name"].endswith("-unstable"), r.get("packages_count") or 0))["name"]
 
 
+def campi_pacchetti(corpo):
+    """Tiene i campi usati: una pagina di nixpkgs puo superare 60 MB per i metadati delle estensioni."""
+    righe = json.loads(corpo)
+    if not isinstance(righe, list):
+        return corpo
+    tenuti = ("name", "homepage", "repository_url", "license_expression", "latest_release_number",
+              "latest_release_published_at")
+    ridotte = [{**{k: r.get(k) for k in tenuti}, "metadata": {"title": (r.get("metadata") or {}).get("title")},
+                "repo_metadata": {k: (r.get("repo_metadata") or {}).get(k) for k in ("html_url", "stargazers_count")}}
+               for r in righe]
+    return json.dumps(ridotte, ensure_ascii=False).encode()
+
+
 def ecos_packages(cache, fonte, limite, _oggi):
     base = ECOS.format("packages")
     nome = registro_packages(cache, fonte.removeprefix("ecosyste-"))
@@ -273,7 +286,7 @@ def ecos_packages(cache, fonte, limite, _oggi):
     elenco = f"{base}registries/{quote(nome, safe='')}/packages?sort=created_at"
     visti = set()
     # L'API arriva a 10.000 righe per ordinamento: i due versi coprono i registri fino a 20.000 pacchetti.
-    for r in (riga for verso in ("asc", "desc") for riga in pagine(cache, f"{elenco}&order={verso}", limite)):
+    for r in (riga for verso in ("asc", "desc") for riga in pagine(cache, f"{elenco}&order={verso}", limite, 160 * 1024**2, campi_pacchetti)):
         if r["name"] in visti:
             continue
         visti.add(r["name"])

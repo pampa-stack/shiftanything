@@ -1,16 +1,17 @@
 """Rigenera le schede e le offerte Mac dalla coda Homebrew misurata e dalle letture CMS."""
 
 import argparse
+import hashlib
 import json
 from datetime import date
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 import controllo_automatico as auto
 import standard_installabile as standard
 from agente_schema import write_atomic
 from canali_terzi import clean_sha, homebrew_files, matches_release_version
-from schede_importate import REPO, card, normalized, rules
+from schede_importate import CATEGORY_GROUP, REPO, clean_text, https, normalized, prevent_copy, rules, source_copy
 from schede_installabili import DEFERRED_IDS, read_tagged_license, release_license
 
 SYSTEM = "macos/arm64"
@@ -33,28 +34,58 @@ def release_asset(item):
     return repo, parts[5]
 
 
-def candidate_card(cask, app_id, repo, item, tag, release, today, taxonomy, tagged_license):
+def cask_for(matches, item, tag):
+    compatible = [(cask, package) for cask, package in matches if matches_release_version(package["version"], tag)]
+    direct = [cask for cask, package in compatible if package["url"] == item["url"]]
+    choices = {cask["token"]: cask for cask in direct or [cask for cask, _ in compatible]}
+    if len(choices) != 1:
+        raise ValueError("cask Homebrew assente o ambiguo per gli stessi byte")
+    return next(iter(choices.values()))
+
+
+def casks_by_digest(casks):
+    indexed = {}
+    for cask in casks:
+        if cask.get("disabled") or cask.get("deprecated"):
+            continue
+        for package in homebrew_files(cask):
+            if sha := clean_sha(package.get("sha256")):
+                indexed.setdefault(sha, []).append((cask, package))
+    return indexed
+
+
+def editorial_copy():
+    """Original copy tied to the measured Homebrew summaries that need a category decision."""
+    editorial = {}
+    for line in Path(__file__).with_suffix(".tsv").read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            token, digest, category, it, en = line.split("\t")
+            editorial[token, digest] = {"category": category, "description": {"it": it, "en": en}}
+    return editorial
+
+
+def candidate_card(cask, app_id, repo, item, tag, release, today, taxonomy, editorial, tagged_license):
     source_id = cask["token"]
-    candidate = {
-        "nome": (cask.get("name") or [source_id])[0],
-        "repo": repo,
-        "homepage": cask.get("homepage"),
-        "testo_fonte": cask.get("desc"),
-        "licenza_metadati": "BSD-2-Clause",
-        "licenza": release.get("license"),
-        "stelle": release.get("stars"),
-    }
-    draft = card(candidate, "homebrew", source_id, {}, {}, {}, taxonomy)
+    summary = cask.get("desc") or ""
+    digest = hashlib.sha256(summary.encode()).hexdigest()
+    copy = editorial.get((source_id, digest))
+    if copy is None:
+        copy, _ = source_copy({"testo_fonte": summary, "licenza_metadati": "BSD-2-Clause"},
+                              "homebrew", source_id, taxonomy)
+    description = {lang: clean_text(value, 400) for lang, value in copy["description"].items()}
+    prevent_copy(description.values(), (summary,))
+    name = clean_text((cask.get("name") or [source_id])[0], 100)
+    stars = release.get("stars")
     spdx = release.get("license")
     license_evidence = release_license(repo, tag, spdx, tagged_license(repo, tag, spdx), [])
     if not license_evidence:
         raise ValueError("licenza libera della release senza fonte")
-    source = draft["attribution"]["url"]
+    source = f"https://formulae.brew.sh/cask/{quote(source_id, safe='')}"
     return {
-        "id": app_id, "name": draft["nome"], "repo": repo, "author": repo.split("/")[-2],
-        "level": "base" if draft["category_group"] == "lavoro-documenti" else "avanz",
-        "category": draft["category"], "description": draft["description"], "alternatives": [],
-        "license": license_evidence["license"], "license_url": license_evidence["source"], "website": draft["homepage"] or repo,
+        "id": app_id, "name": name, "repo": repo, "author": repo.split("/")[-2],
+        "level": "base" if CATEGORY_GROUP[copy["category"]] == "lavoro-documenti" else "avanz",
+        "category": copy["category"], "description": description, "alternatives": [],
+        "license": license_evidence["license"], "license_url": license_evidence["source"], "website": https(cask.get("homepage")) or repo,
         "releases": f"{repo}/releases", "delivery": "desktop", "logo": "", "screenshots": [],
         "media_source": None, "agent": [], "functions": {"compare": [], "kit": [], "find": []},
         "review": {"method": "fonti_ufficiali", "date": today.isoformat(), "source": source},
@@ -68,8 +99,8 @@ def candidate_card(cask, app_id, repo, item, tag, release, today, taxonomy, tagg
             "download_size": item["bytes"], "download_size_source": item["url"],
             "download_size_checked": today.isoformat(),
         }],
-        **({"stars": {"count": draft["stelle"], "date": today.isoformat(), "source": f"{repo}/stargazers"}}
-           if draft["stelle"] is not None else {}),
+        **({"stars": {"count": stars, "date": today.isoformat(), "source": f"{repo}/stargazers"}}
+           if type(stars) is int and 0 <= stars <= 10**10 else {}),
     }
 
 
@@ -88,79 +119,77 @@ def regenerate(measured, receipts, casks, releases, cards, entries, verified, bu
             owners.setdefault(bundle.casefold(), app_id)
     readings = {asset_key(row): row for row in receipts.values() if row.get("reader") == auto.MAC_CMS_READER}
     taxonomy = list(rules())
+    editorial = editorial_copy()
+    casks = casks_by_digest(casks)
     report = []
-    for group, items in (("schede", measured["lettura_mac"]), ("candidati", measured["candidati"]["lettura_mac"])):
-        for item in sorted(items, key=lambda row: (row["id"], row["url"])):
-            result = {"id": item["id"], "group": group, "asset": item["asset"], "sha256": item["sha256"]}
-            report.append(result)
-            try:
-                repo, tag = release_asset(item)
-                current = by_repo.get(repo.removeprefix("https://github.com/").casefold())
-                app_id = current["id"] if current else item["id"]
-                already_offered = app_id in mac and auto.offers(mac[app_id]) and auto.is_fresh(mac[app_id], today)
-                if app_id in consent or auto.proven(verified, SYSTEM, app_id) or already_offered:
-                    raise ValueError("offerta Mac già presente")
-                reading = readings.get(asset_key(item))
-                if reading is None:
-                    raise ValueError("lettura CMS assente")
-                if not reading.get("structural_pass"):
-                    raise ValueError(reading["why"])
-                if not (reading.get("app") or {}).get("team"):
-                    raise ValueError("Team ID Developer ID Application assente o discordante")
-                suffix = standard.suffix_of(item["asset"], SYSTEM)
-                if suffix not in COPY_FORMATS or not item["asset"].endswith(suffix):
-                    raise ValueError("formato di copia non supportato dal launcher")
-                row = {**item, "tag": tag, "source": "homebrew", "suffix": suffix}
-                entry, why = auto.entry_of(app_id, SYSTEM, row, {app_id: reading}, today)
-                if not entry or not auto.offers(entry):
-                    raise ValueError(why)
-                bundle = entry["mac"]["bundle_id"].casefold()
-                if owners.get(bundle, app_id) != app_id:
-                    raise ValueError("identità Mac già attribuita a un'altra scheda")
-                if current and current.get("delivery") == "repo":
-                    raise ValueError("scheda solo repository")
-                if not current:
-                    if group != "candidati" or app_id in reserved or repo.casefold() in ai_repos:
-                        raise ValueError("identità di catalogo assente o già riservata")
-                    names = {
-                        unquote(urlsplit(evidence["fonte"]).path.rsplit("/", 1)[-1].removesuffix(".json"))
-                        for evidence in measured["candidati"]["schede"][SYSTEM][item["id"]]["candidati"]
-                        if evidence["esito"] == "da_leggere_mac"
-                    }
-                    matched = next((casks[name] for name in sorted(names) if name in casks and any(
-                        clean_sha(package.get("sha256")) == item["sha256"]
-                        and matches_release_version(package["version"], tag)
-                        for package in homebrew_files(casks[name]))), None)
-                    if matched is None:
-                        raise ValueError("metadati Homebrew per gli stessi byte assenti")
-                    release = releases(repo.removeprefix("https://github.com/"))
-                    if (not standard.stable_release(release) or release.get("tag_name") != tag
-                            or not any(asset.get("browser_download_url") == item["url"]
-                                       and asset.get("name") == item["asset"] and asset.get("size") == item["bytes"]
-                                       and standard.digest_of(asset) in (None, item["sha256"])
-                                       for asset in release.get("assets", []))):
-                        raise ValueError("release corrente assente dallo snapshot")
-                    age = standard.age_days(release, today)
-                    if age is None or not 0 <= age <= standard.RELEASE_MAX_DAYS:
-                        raise ValueError("release fuori dalla finestra del catalogo")
-                    candidate = candidate_card(matched, app_id, repo, item, tag, release, today, taxonomy, tagged_license)
-                    site = candidate["website"].casefold().rstrip("/")
-                    if site in sites or normalized(candidate["name"]) in catalog_names:
-                        raise ValueError("nome o sito già attribuiti a un'altra scheda")
-                auto.validate({"macos": {"arm64": {app_id: entry}}}, ids | {app_id}, verified)
-            except (ValueError, OSError, auto.Refused) as error:
-                result["reason"] = str(error)
-                continue
+    for item in sorted(measured, key=lambda row: (row["group"] != "schede", row["id"], row["url"])):
+        group = item["group"]
+        result = {key: item[key] for key in ("id", "group", "asset", "sha256", "url", "bytes")}
+        report.append(result)
+        reading = readings.get(asset_key(item))
+        if reading:
+            result["hash_verified"] = reading["hash_verified"]
+            result["structural_pass"] = reading["structural_pass"]
+            result["team"] = (reading.get("app") or {}).get("team")
+        try:
+            repo, tag = release_asset(item)
+            current = by_repo.get(repo.removeprefix("https://github.com/").casefold())
+            app_id = current["id"] if current else item["id"]
+            already_offered = app_id in mac and auto.offers(mac[app_id]) and auto.is_fresh(mac[app_id], today)
+            if app_id in consent or auto.proven(verified, SYSTEM, app_id) or already_offered:
+                raise ValueError("offerta Mac già presente")
+            if reading is None:
+                raise ValueError("lettura CMS assente")
+            if not reading.get("structural_pass"):
+                raise ValueError(reading["why"])
+            if not result["team"]:
+                raise ValueError("Team ID Developer ID Application assente o discordante")
+            suffix = standard.suffix_of(item["asset"], SYSTEM)
+            if suffix not in COPY_FORMATS or not item["asset"].endswith(suffix):
+                raise ValueError("formato di copia non supportato dal launcher")
+            row = {**item, "tag": tag, "source": "homebrew", "suffix": suffix}
+            entry, why = auto.entry_of(app_id, SYSTEM, row, {app_id: reading}, today)
+            if not entry or not auto.offers(entry):
+                raise ValueError(why)
+            bundle = entry["mac"]["bundle_id"].casefold()
+            if owners.get(bundle, app_id) != app_id:
+                raise ValueError("identità Mac già attribuita a un'altra scheda")
+            if current and current.get("delivery") == "repo":
+                raise ValueError("scheda solo repository")
             if not current:
-                cards.append(candidate)
-                ids.add(app_id)
-                reserved.add(app_id)
-                sites.add(site)
-                catalog_names.add(normalized(candidate["name"]))
-                by_repo[repo.removeprefix("https://github.com/").casefold()] = candidate
-            mac[app_id] = entry
-            owners[bundle] = app_id
-            result.update(offered=app_id, new_card=current is None, team=entry["mac"]["team"], url=item["url"])
+                if group != "candidati" or app_id in reserved or repo.casefold() in ai_repos:
+                    raise ValueError("identità di catalogo assente o già riservata")
+                matched = cask_for(casks.get(item["sha256"], []), item, tag)
+                release = releases(repo.removeprefix("https://github.com/"))
+                if (not standard.stable_release(release) or release.get("tag_name") != tag
+                        or not any(asset.get("browser_download_url") == item["url"]
+                                   and asset.get("name") == item["asset"] and asset.get("size") == item["bytes"]
+                                   and standard.digest_of(asset) in (None, item["sha256"])
+                                   for asset in release.get("assets", []))):
+                    raise ValueError("release corrente assente dallo snapshot")
+                age = standard.age_days(release, today)
+                if age is None or not 0 <= age <= standard.RELEASE_MAX_DAYS:
+                    raise ValueError("release fuori dalla finestra del catalogo")
+                candidate = candidate_card(matched, app_id, repo, item, tag, release, today, taxonomy, editorial, tagged_license)
+                site = candidate["website"].casefold().rstrip("/")
+                if site in sites or normalized(candidate["name"]) in catalog_names:
+                    raise ValueError("nome o sito già attribuiti a un'altra scheda")
+            auto.validate({"macos": {"arm64": {app_id: entry}}}, ids | {app_id}, verified)
+        except (ValueError, OSError, auto.Refused) as error:
+            result["reason"] = str(error)
+            continue
+        if not current:
+            cards.append(candidate)
+            result["license_source"] = candidate["license_url"]
+            result["cask_source"] = candidate["distribution"][0]["source"]
+            ids.add(app_id)
+            reserved.add(app_id)
+            sites.add(site)
+            catalog_names.add(normalized(candidate["name"]))
+            by_repo[repo.removeprefix("https://github.com/").casefold()] = candidate
+        mac[app_id] = entry
+        owners[bundle] = app_id
+        result.update(offered=app_id, new_card=current is None)
     auto.validate(entries, ids, verified)
     return report
 
@@ -177,12 +206,12 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     measured = auto.read_json(args.measured)
-    casks = {row["token"]: row for row in auto.read_json(args.casks) if not row.get("disabled") and not row.get("deprecated")}
+    casks = auto.read_json(args.casks)
     cards, entries, verified, ai = (
         auto.read_json(args.baseline / path.relative_to(auto.ROOT))
         for path in (auto.CARDS, auto.AUTO, auto.VERIFIED, auto.CARDS.with_name("ai.json"))
     )
-    today = date.fromisoformat(measured["data"])
+    today = date.fromisoformat(measured["date"])
     snapshot = standard.BatchReleaseCache(args.release_snapshot, today)
     licenses = auto.read_json(args.licenses) if args.licenses.is_file() else {}
 
@@ -197,12 +226,18 @@ def main():
         path = snapshot.path(repo)
         return (auto.read_json(path)["release"] or {}) if path.is_file() else {}
 
-    report = regenerate(measured, auto.read_json(args.receipts), casks, release, cards, entries, verified,
+    report = regenerate(measured["packages"], auto.read_json(args.receipts), casks, release, cards, entries, verified,
                         auto.read_json(args.bundles), ai, today, tagged_license)
+    missing = sum("hash_verified" not in row for row in report)
+    if missing:
+        parser.error(f"coda incompleta: mancano {missing} referti CMS")
     args.out.mkdir(parents=True, exist_ok=True)
-    for name, value in ((auto.CARDS.name, cards), (auto.AUTO.name, entries), ("catalogo.json", report)):
+    for name, value in ((auto.CARDS.name, cards), (auto.AUTO.name, entries),
+                        ("catalogo.json", {"date": today.isoformat(), "packages": report})):
         write_atomic(args.out / name, json.dumps(value, ensure_ascii=name != auto.CARDS.name, indent=2,
                                                 sort_keys=name == auto.AUTO.name) + "\n")
+    print(json.dumps({group: sum(row["group"] == group and "offered" in row for row in report)
+                      for group in ("schede", "candidati")}))
 
 
 if __name__ == "__main__":

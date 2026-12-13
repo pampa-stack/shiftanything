@@ -1,8 +1,10 @@
 # Lettura statica dei pacchetti Mac su Linux
 
-La lettura controlla i byte della release, individua le app e legge identità, architetture e forma di installazione senza avviare gli eseguibili. Il profilo utente indica la destinazione della ricetta di copia. Il comportamento al primo avvio, gli entitlement, la firma e la notarizzazione richiedono i controlli macOS. Una ricevuta Linux conforme ha `structural_pass: true`, `rule: fuori` e i campi firma e team nulli. Il catalogo attuale richiede un team verificato prima di offrire «Installa».
+La lettura controlla il digest e la dimensione dell'asset, individua le app e legge identità, architetture e forma di installazione senza avviare gli eseguibili. Il profilo utente indica la destinazione della ricetta di copia. Il lettore risale da `LC_CODE_SIGNATURE` al blob CMS e chiede a OpenSSL di verificare il collegamento al CodeDirectory e individuare il certificato che ha firmato. Registra il Team ID quando l'OU del firmatario Developer ID Application coincide con il Team ID del CodeDirectory su tutte le architetture del binario. Il launcher applica su macOS i controlli di firma, catena Apple, Gatekeeper e notarizzazione al momento di installare.
 
-Su Ubuntu 24.04 servono `curl`, `7zip`, `libarchive-tools`, `llvm-18` e `bubblewrap`. La sandbox applica percorsi di sola lettura salvo l'area di estrazione, senza rete. I DMG sono letti senza mount. Il supporto pkg copre XAR con Payload leggibile da libarchive. Il lettore analizza destinazioni e script senza usarli.
+Riferimenti di formato e strumenti: [Mach-O File Format Reference, 2009, mach_header e fat_header](https://leopard-adc.pepas.com/documentation/DeveloperTools/Conceptual/MachORuntime/Reference/reference.html), [Apple TN3126, Code signature storage](https://developer.apple.com/documentation/technotes/tn3126-inside-code-signing-hashes), [OpenSSL 3.0, cms](https://docs.openssl.org/3.0/man1/openssl-cms/).
+
+Su Ubuntu 24.04 servono `curl`, `7zip`, `libarchive-tools`, `llvm-18`, `bubblewrap` e `openssl`. La sandbox applica percorsi di sola lettura salvo l'area di estrazione, senza rete. I DMG sono letti senza mount. Il supporto pkg copre XAR con Payload leggibile da libarchive. Il lettore analizza destinazioni e script senza usarli.
 
 ```bash
 mkdir -p target/lettura-mac-linux
@@ -26,11 +28,31 @@ systemd-run --user --scope -p MemoryMax=4G python3 tools/lettura_statica_mac_lin
   --work target/lettura-mac-linux
 ```
 
-## Misura su AX42
+## Ricette confrontate con l'Air
+
+`lettura_statica_mac_confronta.py --recipe-only` seleziona le ricevute Air con i sette dati richiesti per la ricetta: identificatore del bundle, nome dell'eseguibile, insieme delle architetture, archivi annidati, numero di app, scope e Team ID. La copia di un singolo bundle alla radice dell'archivio documenta lo scope utente. Il Team ID Air viene da `codesign`. Un confronto conta solo se Linux ha riverificato i byte e tutti e sette i dati coincidono.
+
+AX42 ha letto 70 dei 75 asset con ricevuta completa, con 66 digest riconfermati e **52 coincidenze complete**. Cinque letture di immagini grandi sono state interrotte dopo il superamento della soglia. Il [referto CMS](confronto-cms.json) conserva i valori Air e Linux per asset.
+
+Le ricevute Air contengono anche i risultati di `codesign --verify`, di Gatekeeper e della notarizzazione, i permessi ed entitlement TCC/AppleEvents/App Sandbox, la rilevazione di Qt, gli import e le destinazioni delle preferenze e gli strumenti di estrazione utilizzati sull'Air. I risultati di fiducia dipendono da macOS e si ricontrollano all'installazione. Permessi, framework, sonde sulle preferenze e aggiornatori descrivono il comportamento dell'app o controlli ulteriori dell'Air. Gli estrattori descrivono l'ambiente di misura. La ricetta di copia usa i sette dati strutturali.
+
+Per rigenerare il confronto passa `--recipe-only` sia nella preparazione dell'elenco sia nel confronto. Per rigenerare il catalogo dalla coda Homebrew misurata:
+
+```bash
+python3 tools/catalogo_mac_linux.py \
+  --measured "$CODA_581_CONFORME" --receipts "$ESITI_LINUX" \
+  --casks "$DATI_583/homebrew-raw.json" --release-snapshot "$DATI_583/final-cache" \
+  --bundles "$BUNDLE_COMPILATI" --licenses target/lettura-mac-linux/licenze.json \
+  --baseline "$BASE_CATALOGO" --out target/lettura-mac-linux/generato
+```
+
+`CODA_581_CONFORME` contiene la data della misura e le righe della coda #581 con struttura conforme e provenienza `schede` o `candidati`. `BUNDLE_COMPILATI` è il risultato di `cargo run -p artcraft-launcher-core --example auto_check -- bundles` sulla base del catalogo. Il generatore riusa la misura #581 e i metadati #583, abbina la lettura a URL, nome, digest e lunghezza e controlla i conflitti di identità. Per le nuove schede verifica la licenza al tag e sceglie le descrizioni bilingui dalla tassonomia #579 o dalla [redazione per questo lotto](../../../tools/catalogo_mac_linux.tsv), legata al digest del sommario Homebrew. I sommari hanno [attribuzione BSD-2-Clause](../schede-da-script-579/LICENSE.homebrew-cask). Scrive i due dati incorporati e un referto con l'esito di ciascun asset.
+
+## Misura storica su AX42 prima del Team ID
 
 Il [confronto Air](confronto-air.json) elenca i campi discordanti o assenti per pacchetto. Il campione comprende i 75 asset più piccoli con ricevuta Air compatibile nel repository, deduplicati per URL e SHA-256. Sono stati verificati i byte di 74 asset. FileZilla ha restituito byte incompatibili con la ricevuta Air.
 
-Per **73 su 74** coincidono i campi strutturali disponibili sull'Air. Per NetBird, Linux elenca anche il contenitore ZIP `__MACOSX` e due file AppleDouble. Per **11 su 74** coincidono tutti i campi di esito confrontati, con messaggi di errore di `lipo` normalizzati. Gli altri referti Air includono risultati assenti su Linux, fra cui esito Gatekeeper, firma, permessi, framework Qt e import delle preferenze. La verifica della parità completa su 50 pacchetti resta aperta.
+Per **73 su 74** coincidono i campi strutturali disponibili sull'Air. Per NetBird, Linux elenca anche il contenitore ZIP `__MACOSX` e due file AppleDouble. Per **11 su 74** coincidono tutti i campi di esito confrontati, con messaggi di errore di `lipo` normalizzati. Gli altri referti Air includono risultati assenti su Linux, fra cui esito Gatekeeper, firma, permessi, framework Qt e import delle preferenze. La misura storica di 11 esiti completi includeva anche i risultati specifici dell'Air.
 
 Il [confronto con il referto dello standard](confronto-standard.json) identifica 24 asset per nome e SHA-256 nel campione già verificato. Sei ricevute coincidono nei campi di esito. Le differenze riga per riga si rigenerano con `lettura_statica_mac_confronta.py --standard --esiti` e lo stesso file di esiti Linux usato sopra.
 
@@ -44,4 +66,4 @@ Tutti i **397** SHA-256 sono stati riconfermati su AX42, per **40.999.412.289 by
 | Candidati fuori catalogo | 345 | 290 |
 | Totale | **397** | **341** |
 
-Nessuna nuova offerta «Installa» è stata attivata. Il [riepilogo della coda](coda-581.json) riporta i motivi degli altri 56 esiti. Sono stati riletti con il lettore finale i 28 DMG rifiutati da 7-Zip, ancora non estraibili. Il diagnostico di 7-Zip 23.01 indicava 20 compressioni non supportate, cinque problemi con collegamenti e tre altri errori. Un ulteriore DMG aveva un plist UDIF indisponibile. I pacchetti e le estrazioni temporanee sono stati rimossi al termine di ogni lettura.
+La misura storica precede l'attivazione delle offerte «Installa» da referto Linux. Il [riepilogo della coda](coda-581.json) riporta i motivi degli altri 56 esiti. Sono stati riletti con il lettore finale i 28 DMG rifiutati da 7-Zip, ancora non estraibili. Il diagnostico di 7-Zip 23.01 indicava 20 compressioni non supportate, cinque problemi con collegamenti e tre altri errori. Un ulteriore DMG aveva un plist UDIF indisponibile. I pacchetti e le estrazioni temporanee sono stati rimossi al termine di ogni lettura.

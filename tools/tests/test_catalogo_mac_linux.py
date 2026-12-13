@@ -22,10 +22,7 @@ class Regeneration(unittest.TestCase):
                    "hash_verified": True, "structural_pass": True, "checks": {"scope": "user"}, "apps": 1,
                    "app": {"depth": 1, "archs": ["arm64"], "bundle_id": "org.example.own",
                            "bundle_name": "Own", "team": "OWNTEAM123", "version": "1.2.3", "signature": None}}
-        source = "https://formulae.brew.sh/api/cask/own.json"
-        report = {"lettura_mac": [], "candidati": {"lettura_mac": [item], "schede": {
-            catalog.SYSTEM: {item["id"]: {"candidati": [{"esito": "da_leggere_mac", "fonte": source}]}}
-        }}}
+        report = [{**item, "group": "candidati"}]
         cask = {"token": "own", "name": ["Own"], "desc": "Video editor", "url": url, "sha256": sha, "version": "1.2.3"}
         release_url = repo + "/releases/tag/v1.2.3"
         release = {"draft": False, "prerelease": False, "tag_name": "v1.2.3", "license": "MIT",
@@ -35,7 +32,7 @@ class Regeneration(unittest.TestCase):
         def generate(license_evidence, **changes):
             cards, entries = [], {}
             result = catalog.regenerate(
-                report, {"0": {**reading, **changes}}, {"own": cask}, lambda _: release, cards, entries,
+                report, {"0": {**reading, **changes}}, [cask], lambda _: release, cards, entries,
                 {}, {}, {"entries": []}, day, lambda *_: license_evidence,
             )
             return cards, entries["macos"]["arm64"], result

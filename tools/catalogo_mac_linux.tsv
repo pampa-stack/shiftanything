@@ -1,0 +1,107 @@
+# Token Homebrew, SHA-256 del sommario Homebrew, categoria, descrizione IT, descrizione EN
+airdash	8e6bbe9f96a7cbcdcf434fc83999194b19b1cb827fd112841ffeacecad8024f5	rete	Invia foto e documenti agli altri tuoi dispositivi.	Send photos and documents to your other devices.
+anydrag	79d6dc67779ed7472df3ee5fb00a09a61bc58a6d38a23b09c23aa337d5b893e1	sistema	Sposta una finestra trascinandola da un punto qualsiasi mentre tieni premuto un tasto modificatore.	Hold a modifier to drag a window from anywhere inside it.
+asciidocfx	36f63b52d6f6cb936673fbd96a7622e0ee25975887df2dd465f961970b057961	ufficio	Usa AsciiDoc per scrivere documenti, libri e presentazioni.	Write documents, books, and slides with AsciiDoc.
+astrofox	9198d2b1419c7d6625e22795e7ce0ff8ae2983b6471f0038a919210ee66da4cb	video	Crea animazioni visive a partire dalla musica.	Create visual animations from music.
+atoll	fadd83e58e9f6e847cf1a4f5b665aa9eff69d94c468f97a6fdb946b850fcedc3	sistema	Usa lo spazio attorno alla fotocamera del MacBook per mostrare elementi sullo schermo.	Use the area around the MacBook camera cutout to display on-screen items.
+atv-remote	d6c7067289c01e1afeef7f0dda8ef4eaedd4cf3f5ba7052de4c0ed3603238af0	video	Comanda Apple TV da una finestra sul computer.	Control Apple TV from a window on your computer.
+battery	5bdcaa54f95582e79c8209c2c7178f1eff3f3a88df94f69febba655e76375f64	sistema	Configura i limiti di ricarica della batteria del Mac.	Configure how far the Mac battery charges.
+beat-link-trigger	a2eb74c03b9778c60f6fa05cd15d00e07b0a8eeb8de9039148643bad52c8f8aa	video	Collega le azioni dello spettacolo agli eventi delle console per DJ compatibili.	Link show actions to events from supported DJ decks.
+caffeine	1b81fd0a47b0859c0364fa23152ec73e52a7d9b86ed2042ec264922772fbf936	sistema	Mantieni il Mac attivo quando vuoi rimandare lo stop.	Keep your Mac awake when you need to postpone sleep.
+captain	8c5cc8c18c020d765d454d62714ece62a81871b05bc889caddbd125371167d7d	infra	Accedi ai controlli dei container Docker dalla barra dei menu.	Access Docker container controls from the menu bar.
+cardinal-search	d9459da639104dfbdd381feb972b8da144749d6a661bbfa6f367a3f268782bba	sistema	Trova file sul Mac da una finestra di ricerca.	Find files on your Mac from a dedicated search window.
+chia	e326011abcb376f257b09d7fa629dbcd0ca772f7e152d60181f97460b5f575b3	contabilita	Accedi alle funzioni della rete Chia da un'interfaccia grafica.	Access Chia network functions through a graphical interface.
+cityofzion-neon	350488abbf0bf050422ca1ada4208e778fafa3325c26e0aa8f1d1db02191f833	contabilita	Consulta il portafoglio per la rete NEO da un client leggero.	Review your wallet on the NEO network from a lightweight client.
+claude-status-bar	25d347b8eabac9986349fb419cad0ab5d8842249acbb8708cb91a757e88dca8a	agenti	Segui lo stato dell'assistente di programmazione dalla barra dei menu.	Check your coding assistant’s status from the menu bar.
+claudebar	ae2ded149f73f57a0710a3ecd91e3329507fbc7a6528a2560ccfbb99d70cee57	agenti	Consulta le quote degli assistenti di programmazione dalla barra dei menu.	Check coding assistant quotas from the menu bar.
+claudoscope	c253f740efd3a7f42844acba37187572d1ba87e4aa2a001ee3a709ca6249e16c	agenti	Consulta le sessioni dell'assistente di programmazione da un pannello nella barra dei menu.	Review coding assistant sessions from a menu bar dashboard.
+context	7baa9b782fd4df3e6e131309324d1e7cd2ca10b706d129d037c7af9e0a3b7eb5	agenti	Collegati a servizi MCP e consulta ciò che espongono.	Connect to MCP services and inspect what they expose.
+crystalfetch	aaf443d010b08d2fcd471453267019ccd24a9aeb692886b0eb2b59b3f6b61d3e	sistema	Prepara un'immagine ISO per installare Windows usando i dati di UUPDump.	Build a Windows installation ISO from UUPDump data.
+dangerzone	baedccc64776a92c46b4c2a2b2f744882969b8016ce232a1efa353b3d52e1476	sic	Crea una copia PDF dei documenti da consultare in un formato a rischio ridotto.	Create a lower-risk PDF copy of a document for viewing.
+datweatherdoe	3fbb5fb56dd926205a0213577d2b62eb8f242a8b4c70cd424b0fbaba2d53dca6	sistema	Consulta le condizioni meteo nella barra dei menu.	Check weather conditions from the menu bar.
+dmenu-mac	f313dad2a6abfaf4c3c77826be51876c52d36b2e19839020f088d9037aef8824	sistema	Cerca e avvia applicazioni usando solo la tastiera.	Search for and open applications using just the keyboard.
+dorso	977920c9f049a3ab0ea9656cb86c8d21ff074a98eee16625a7feaa6b5cd16440	accessibilita	Osserva come cambia la postura mentre lavori al computer.	Monitor how your posture changes while you work at the computer.
+ds4-control	38f17b235c44f428b6f18f00e5dc06728998615599e95e561e79e3820a0d44cd	agenti	Consulta il servizio DeepSeek V4 da un pannello nella barra dei menu.	Access DeepSeek V4 through a panel in the menu bar.
+dusklight	5b5a87db3fa0664db983dbdea183a6d71e4fec16b610441e3c6c75f0d2947518	sistema	Usa un motore indipendente compatibile con il gioco di avventura supportato.	Use an independent engine compatible with the supported adventure game.
+eez-studio	8d80be513bed47841bffb3dfc8441d581abcab89d3604efc5e7110d64302e1a8	sviluppo	Progetta interfacce visive e automatizza operazioni di prova e misura.	Build graphical interfaces and automate test and measurement tasks.
+emdash	34659ef6ad726865a38ac60a10d434316ec01e2812e20c48ccb01a15e1a32170	agenti	Organizza più assistenti di programmazione che lavorano nello stesso momento.	Organize several coding assistants working at the same time.
+eqmac	04235dd0c0ceb537d5238b7abf2601d0b02cb735024573c06a4c1f77c401dfbe	video	Regola le frequenze dell'audio riprodotto dal Mac.	Adjust the frequencies of audio played by your Mac.
+equinox	e3ce7834f16ebd9980d6af859cf18c2f64a4b74e21eca682f88ccde75103e227	design	Crea uno sfondo che cambia nel corso della giornata.	Create a wallpaper that changes throughout the day.
+exelearning	c7d76cc20540560f419f32f3652c3a76ee7778f060e33ad2b4fd8b4ccd59ec5e	didattica	Prepara risorse e materiali da usare per la didattica.	Prepare resources and materials for teaching.
+forel	26e6af7e7c83d5df082733e5d0484a3c070c768073ea1724c79def8de4f50296	sistema	Imposta regole che eseguono operazioni sui file.	Set rules to automate operations on files.
+gonhanh	a2d6adb66c4c40a3455b5d3a6204e38fd66ea72d282d3543535d1091d22a79c8	accessibilita	Scrivi in vietnamita usando un metodo di immissione dedicato.	Type in Vietnamese with a dedicated input method.
+gramps	156aae483155c9060b666c514e550f2817c0ffd6c4f146d147e583a8b2abf381	dati	Raccogli documenti e legami familiari per costruire un albero genealogico.	Collect records and family relationships to build a family tree.
+gyroflow	e51aff30673f0a6e119f356791758ef16806d5cdaa691cbd7ea0b38f36f7b48e	video	Stabilizza le riprese usando i dati di movimento del giroscopio.	Stabilize footage using motion data from the gyroscope.
+hagimimonitordirect	1bcbe68f012f26fb614d9813be286b430afb3da57722a74f3d6c75d1e15cabd0	infra	Controlla prestazioni e hardware del Mac dalla barra dei menu.	Check Mac performance and hardware from the menu bar.
+hotkeyclash	b5de37c54bea86bbb936e7c76cd00ed3da7a645e9c180aef426c55664bdaca57	sistema	Individua le scorciatoie da tastiera che entrano in conflitto.	Find keyboard shortcuts that conflict with one another.
+image-optimizer	011435854f038f73e850617c556f27b5d2e6605db16ee29f4750a5e2da2080ff	foto	Riduci la dimensione dei file immagine, compresi quelli vettoriali.	Reduce the file size of images, including vector graphics.
+itsytv	0425a1e22fc5d925c3aa2ef4e37a90547fce9f326e41afa2f8b0ec69b23ee430	video	Usa la barra dei menu del Mac per comandare Apple TV.	Control Apple TV from the Mac menu bar.
+jabref	d3c17b85578a8d059ae1876fd93bb8215023b6e047e8661a6ec776de2e5696cc	ufficio	Cerca e modifica i riferimenti bibliografici registrati in file BibTeX.	Search and edit bibliography records stored in BibTeX files.
+jandi-statusbar	abf3aa53020f7c1b88314203d9e513bd7c94de1dc88b227cc3fb423211ec8f94	sviluppo	Consulta la tua attività su GitHub dalla barra dei menu.	Review your GitHub activity from the menu bar.
+jasper-app	715458add631edc4bbc258c2ef9f537e8467f31cb3dd32f52520259b2fcf6547	sviluppo	Leggi le segnalazioni di GitHub da una finestra dedicata.	Read GitHub issues in a dedicated window.
+keyty	fa9b199e75121f84a8a05fd6d434a9b7516eba100aa523f9f49cdfeb46e86cac	sistema	Mostra a schermo le pressioni dei tasti e le azioni del mouse.	Show key presses and mouse actions on screen.
+koe	2044f471b4f0bbaaa02d29119421907be975a2fb6176bbed56dab8e4ee1ad195	voce	Immetti testo con la voce senza aprire una finestra dedicata.	Enter text by voice without opening a separate window.
+lunarbar	e854d2fa54cd5d6ae07b4db6d14255f0bc206ee39adaa34fa0bf6cc9b4bb3249	note	Consulta le date del calendario lunare nella barra dei menu.	Look up lunar calendar dates from the menu bar.
+lyric-fever	15747f4932590926d4b645cea010ad2a1e73b73ca35c2a85a0772341f07cea91	video	Segui le parole della musica in riproduzione dai servizi compatibili.	Follow the lyrics of songs playing from supported services.
+maa	a2cc1efbb8568f20f11339cfb7f47f94bd8b2fce4f49f07c398335db0ab8dd83	sistema	Automatizza alcune attività ricorrenti nel gioco Arknights.	Automate recurring tasks in Arknights.
+mace	f16e36960a64c9f237378fb3c47e933d7619ce09947875945b227cb7b73c441f	sic	Imposta controlli di conformità e confronta le configurazioni con una base di riferimento.	Set up compliance checks and compare configurations with a baseline.
+maciasl	efed8408148f3848977b87ceecfd760453f9612a90114f2928eff76f8a4dfd09	sviluppo	Scrivi e compila codice per le tabelle ACPI in un ambiente dedicato.	Write and compile code for ACPI tables in a dedicated editor.
+macmediakeyforwarder	2a3ae730e354df271ac03ef06319e0ce24b28ca8d7fc6fe717eabe21e1d1a6be	video	Assegna i tasti multimediali al lettore musicale che vuoi controllare.	Route your media keys to the music player you want to control.
+mactoy	e97f6dcce82f3e1eca4cc47d2d1f3048084495d47e8dc3eb644e2e6cbe97368e	sistema	Prepara un supporto Ventoy o scrivi un'immagine disco su un'unità.	Set up a Ventoy drive or write a disk image to a drive.
+mater	a88925db87fe4206ef9c6ba4ee9659ae0e3d37ef4198e7ad8a4fd227cdc0d8f7	progetti	Avvia un timer per alternare sessioni di concentrazione e pause.	Start a timer to alternate focus sessions with breaks.
+mirai	555c80cd1ff0ba4f56e80867384dbf7548172f7e218b12669201662c4322a6ca	agenti	Esegui l'inferenza con modelli di apprendimento automatico.	Run inference with machine learning models.
+monokle	706deb2bea1225adc15e705a87ab66a9c909b5edb170c8c514fa16f74b478489	infra	Esamina e modifica i manifesti YAML di Kubernetes.	Review and edit Kubernetes YAML manifests.
+mountmate	870fae04c12426eb7264ac3c9ed13a9a8f54888f131a8f1380ce610ce89c9e66	sistema	Accedi ai controlli per i dischi esterni dalla barra dei menu.	Access external drive controls from the menu bar.
+mtmr	b237f3b7ea9575fd1ccc4867d23d10eaf3d9a46dc5b9fcb15ea80680cb2b8be6	sistema	Disponi i comandi che vuoi tenere sulla Touch Bar.	Arrange the controls you want to keep on the Touch Bar.
+munkiadmin	5f08a5c34f4f9c075b6965737e5043af09fc1dbafb8f1eb840e3c9068b8e5ad8	infra	Organizza il software distribuito tramite i repository Munki.	Organize the software you distribute through Munki repositories.
+nativ	d6a2b19990d50ea14ad5206eab15bbed2a40f7ccd3f77d1c4add9365535d1170	agenti	Esegui modelli di intelligenza artificiale sul tuo computer.	Run AI models on your own computer.
+nodebox	db28308773ed7f1b3bd9c693a146de915828184e0634281103d0e52c975b1e6b	design	Collega nodi per trasformare i dati in grafica generativa.	Connect nodes to turn data into generative graphics.
+notchi	8f6529092a111b37dbd090ea506f878307b0150165dc3bd3a6974ecd24ecee68	agenti	Tieni a vista lo stato dell'assistente di programmazione vicino alla fotocamera.	Keep your coding assistant’s status visible near the camera cutout.
+nugget	2009e0d8a3e074b6704d6c484bcf3bce8ae61428a106e8ab024169bae0b8c744	sistema	Personalizza il dispositivo iOS, per esempio cambiando lo sfondo animato.	Customize your iOS device, such as by changing its animated wallpaper.
+obelisk	08bbe8a859fdf31b1ddf43f81b53b69cc43620dfd9a29e90b1c8dcfff0277023	sistema	Avvia da una sola applicazione giochi provenienti da più negozi.	Open games from several stores using one launcher.
+opendisplay	f5df5bd6bc30bd8a56bf4b51e4e9d83aecf22a124152d0402c82890da96bf8c2	sistema	Usa un iPhone o un iPad come schermo aggiuntivo, via cavo o rete locale.	Use an iPhone or iPad as an extra screen over a cable or local network.
+openusage	fd515d05c0ab09ef0385c2104330c49d4ce724d41b3abd686f3e3becdd102820	agenti	Tieni sotto controllo l'utilizzo di più assistenti di programmazione.	Track usage across several coding assistants.
+orchard	3f6135cf91f1c537b9d3896c6e598b9ce5cce022cebf09418fc7fb10af590872	infra	Lavora con gli ambienti Apple Containers da un'interfaccia grafica.	Work with Apple Containers environments through a graphical interface.
+pareto-security	a80433c18558233163d332ec78e57ea6efa98b39037d99dd570ddc1ce72a04ec	sic	Esamina le impostazioni del Mac con una lista di controlli di sicurezza.	Review your Mac’s settings against a security checklist.
+passepartout	e3eb7a8f1649f0fc1284b8ec7ecb3a432a5b3854ea5878b599eae6a3dfa177a7	vpn	Collegati a una VPN mediante i profili OpenVPN o WireGuard.	Connect to a VPN with OpenVPN or WireGuard profiles.
+phosphene	9f8510f77659fe0f1567eadf52a96636491cd3c8390606b2b047662ac03a77e9	design	Imposta un video come sfondo della scrivania o della schermata di blocco.	Set a video as the desktop or lock screen background.
+phtv	9161112122633f67afbabca7e0a584821a9b2b8b1d8e034fdd34d98f9b682278	accessibilita	Inserisci testo vietnamita con un metodo di immissione per Mac.	Enter Vietnamese text with a Mac input method.
+pluginval	90756cde312c19a0ece9a9e85e9b432b4c38b8fef6459e004aebf9c9ae85a240	video	Esegui prove e controlli di compatibilità sui plug-in audio.	Run validation and compatibility checks on audio plug-ins.
+programmabletooltip	7286b010ba3bfd40073d032c4d2e77f5e05c43346bd783d8419aae711ccb37ab	sistema	Definisci le azioni da mostrare quando selezioni del testo.	Choose the actions to show when you select text.
+provisionql	fe495681ef3b01fb1dff377b2292531bea7751112e6d50a1751e784a6cb422d7	sviluppo	Ispeziona i pacchetti per dispositivi mobili e i relativi profili in Anteprima rapida.	Inspect mobile app packages and provisioning profiles in Quick Look.
+quicksilver	87d1e7b766fc08c2129c94ba6bbc47855e9c6ea48f1c57122bfac7ab7139aa1a	sistema	Raggiungi le tue azioni di uso frequente con un'utilità per il Mac.	Get to frequently used actions with a Mac productivity utility.
+robbietilton-compositor	62763ca5117676790849b35a2c9df372a3d260db643054f7d99c3883e123cf10	foto	Lavora su composizioni di immagini in un editor grafico.	Build image composites in a graphical editor.
+rsyncui	5060a72ff437ecbbf3dd10073ce9ffb6b12b66522b9e1c87d4f7ecec822472c6	backup	Configura e avvia le sincronizzazioni di rsync da una finestra.	Set up and start rsync jobs from a graphical interface.
+runelite	854ec0c19512566d78a4d60de75d11738cb624f676eadd0ba26425cb87e56d8a	sistema	Accedi a Old School RuneScape con un client dedicato.	Connect to Old School RuneScape with a dedicated client.
+sanesidebuttons	5c7ce960ab08e642693e5c50c3b9477910034b218eb7520d3f6ddbcac9449450	sistema	Usa i pulsanti laterali del mouse per spostarti nelle app.	Navigate apps with the side buttons on your mouse.
+satdump	af7d7e04221abb5df39e028ab814a9dc518eff9136eff215be3ba11d9ed071af	dati	Elabora dati e segnali ricevuti da satelliti.	Process data and signals received from satellites.
+sc-menu	6e339d960122334852724bc64f1c6a55625d52f9814ff02da1be2410492e42a8	sic	Accedi alle funzioni per la smart card direttamente dal menu.	Access smart card controls directly from the menu.
+sensiblesidebuttons	ebedca3bf76528007e4f2cc04e70225086e92668323e5fcd05d26091c46666a1	sistema	Torna indietro e vai avanti con i tasti laterali del mouse.	Go back and forward with your mouse’s side buttons.
+showyedge	1cc2a087df94153ce8d599e63c41420c000b10ae0e14f07e118679bfebf89d34	accessibilita	Tieni visibile il metodo di immissione attualmente selezionato.	Keep the active input method visible.
+sidebarfavorites-manager	015fcfd7237c52af10496c841590e368ec1da0a0b5f5969f0bb5b45e08ffddd9	sistema	Personalizza le icone dei preferiti nella barra laterale del Finder.	Customize the icons of your Finder sidebar favorites.
+sidequest	c9c6f0aa6cc3e14919618c15e62223feb1b925355bfedff8742e2ee5ca8f01cd	sistema	Sfoglia contenuti disponibili per la realtà virtuale.	Browse content available for virtual reality.
+simplenote	70b338ff067f801ee9e6122b255bf923dc9846e3377674ea2bbeaee485fd9159	note	Consulta e aggiorna gli appunti di Simplenote in un client desktop.	Review and update your Simplenote notes in a desktop client.
+space-rabbit	bb3388ca5caba339d8c292318bae20d6d2c0638d9a7db332b0501ffd98d56dd9	sistema	Passa tra gli spazi di lavoro senza l'animazione di transizione.	Switch workspaces without a transition animation.
+spacedrive	d0deb31362dae0101b387f7da56e561fff3e4fcce2893a64f3f8328899170566	sistema	Sfoglia file e cartelle con un esploratore disponibile su più sistemi.	Browse files and folders with a file explorer available on several systems.
+sparrow	4b02589260b7a29702ce548381315fed23d01da77563117d6ed31c5ad5d68ca5	contabilita	Consulta il saldo e gestisci le transazioni del tuo portafoglio Bitcoin.	Review your balance and manage transactions in your Bitcoin wallet.
+stablebar	966a393ede5d3b7f66a107bb5dff941766ca86f5e91683ce39323d3774e6a0ba	sistema	Personalizza la disposizione della barra dei menu.	Customize how items are arranged in the menu bar.
+status-trio	07c81d9d6106b1251fb58804c704b986136b930ad4d5da34b9685bc909f0f6fe	sistema	Controlla rete Wi-Fi, volume e batteria dalla barra dei menu e dal Dock.	Monitor Wi-Fi, sound level, and battery from the menu bar or Dock.
+swama	c55eec9eb29c5b2c80689ae9c623f623e8cb0b6a5b361758a62d6b05276dc750	agenti	Prepara un ambiente di esecuzione per modelli di apprendimento automatico.	Set up a runtime for machine learning models.
+tauritavern	9c941cc68884e03cf8c920159539a29a00e52a87f0565003579409656b76c037	agenti	Accedi a un ambiente compatibile con SillyTavern da un client desktop.	Access a SillyTavern-compatible environment from a desktop client.
+textgrabber2	e64481e71c2e2fcbaf522359521d13c96f8b35a69aa514c4c3e6b74263490c28	voce	Ricava testo dalle immagini che hai copiato negli appunti.	Extract text from images you copied to the clipboard.
+tinyhand	b6426bcb60f1a247c183d228738bfd5d16f2547e00c411cd328d5099e8fabf24	accessibilita	Indica una zona dello schermo con un puntatore visibile.	Point out an area of the screen with a visible pointer.
+unnaturalscrollwheels	275e6c4a85a8468d0f388ca24f73c1b9d97a4679038c92668b886fea157553d0	sistema	Inverti il verso in cui scorrono le rotelle dei mouse fisici.	Reverse the scrolling direction of physical mouse wheels.
+vapor-app	e5a194ed0c122cedbeef86db1fd362dc40e0073b96e4f1501ff02213bb98a671	dati	Esplora e analizza i dati con visualizzazioni.	Explore and analyze data using visualizations.
+vcamapp	50e9c2f305d1ffd818bba6c05715255c95c517a997941543225b7cf8c2a0a5bd	video	Usa i movimenti del volto per animare un avatar virtuale.	Animate a virtual avatar with your facial movements.
+vcmi	5533b63be364a438d12dbfd594bbe8c9c2451de18543026978ac74adcd0e9c0e	sistema	Avvia il gioco strategico compatibile in un motore open source.	Run the compatible strategy game on an open-source engine.
+vibe-notch	2332ac6075f187832904dd41746352cf4a3c3ba6c49cf8ea178cf8c92b73ca91	agenti	Ricevi aggiornamenti sulle sessioni dell'assistente di programmazione accanto alla fotocamera.	Get updates about coding assistant sessions next to the camera cutout.
+vibeproxy	4fb4fd78a20348ecdbce6e7eb78f78d17a0d615f5952f313a1b3a40c7481f8f3	agenti	Collega gli strumenti di programmazione agli abbonamenti AI compatibili.	Connect coding tools to supported AI subscriptions.
+volumehud	55f7fc6407be7c7d93fe6ac9dbf2f6ae6f6fe1eb98e6db76781cec287403e754	sistema	Ripristina la visualizzazione classica delle regolazioni di audio e luminosità.	Restore the classic on-screen controls for sound level and brightness.
+vv	5cffe25e4d26a958abd4a72530f23e5bea24f184bb0dbd0683390e01d82054bd	sviluppo	Usa Neovim da un client grafico dedicato.	Use Neovim from a dedicated graphical client.
+wallpapermachine	cff086269b82a0f6e3428d32ca253811bfd04351be993f1195ac2cd4b3562701	design	Riproduci sulla scrivania gli sfondi animati compatibili.	Play compatible animated wallpapers on the desktop.
+wblock	424dc85fb717881ebc99df5f280d96dc9b877bfbbc1c14911e7dc1cb82d81ede	sic	Filtra la pubblicità nelle pagine che apri con Safari.	Filter ads from pages you open in Safari.
+wowup	f5017b04cf1ebbf16a6d164c6391c88532b03becf368661e3325e624fb7c60c0	sistema	Organizza i componenti aggiuntivi del gioco e i loro aggiornamenti.	Organize the game’s add-ons and their updates.
+yattee	407770fa0086673b20492269a246308711be15aab39238f689aff04f97174aa8	video	Guarda contenuti di YouTube in un lettore alternativo.	Watch YouTube content in an alternative player.
+yellowdot	8eabaeb550e3cd293acdd80307d678f80e49c36ed6281e46594dfd8d5a74588f	sistema	Modifica la visibilità degli indicatori di privacy di macOS.	Change the visibility of macOS privacy indicators.
+zedis	74caf6f9f3e244744658d1ec715f205588e9491d39f63bb24e26efe2c9bb5bfb	dati	Consulta i dati Redis attraverso una finestra dedicata.	Browse Redis data from a desktop interface.
+zentty	ec08d07369102c6d94c613b70008390d8e904b61416a8c0262c20037257a68c6	sviluppo	Apri un terminale per lavorare con assistenti di programmazione.	Open a terminal for working with coding assistants.

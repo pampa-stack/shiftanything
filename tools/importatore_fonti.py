@@ -194,7 +194,13 @@ class FonteAssente(ValueError):
 
 def pagine(cache, url, limite):
     for numero in range(1, limite + 1 if limite else 10001):
-        righe = cache.json(f"{url}{'&' if '?' in url else '?'}per_page=100&page={numero}")
+        try:
+            righe = cache.json(f"{url}{'&' if '?' in url else '?'}per_page=100&page={numero}")
+        except HTTPError as errore:
+            # packages.ecosyste.ms rifiuta le pagine oltre la 100: si legge il resto dall'altro capo.
+            if errore.code == 400 and numero == 101:
+                return
+            raise
         if not isinstance(righe, list):
             raise ValueError("elenco API atteso")
         yield from righe
@@ -264,7 +270,13 @@ def ecos_packages(cache, fonte, limite, _oggi):
     nome = registro_packages(cache, fonte.removeprefix("ecosyste-"))
     if not nome:
         raise FonteAssente("registro non esposto da packages.ecosyste.ms")
-    for r in pagine(cache, f"{base}registries/{quote(nome, safe='')}/packages", limite):
+    elenco = f"{base}registries/{quote(nome, safe='')}/packages?sort=created_at"
+    visti = set()
+    # L'API arriva a 10.000 righe per ordinamento: i due versi coprono i registri fino a 20.000 pacchetti.
+    for r in (riga for verso in ("asc", "desc") for riga in pagine(cache, f"{elenco}&order={verso}", limite)):
+        if r["name"] in visti:
+            continue
+        visti.add(r["name"])
         # Gli attributi annidati di nixpkgs (python3Packages.x, emacsPackages.y) sono librerie.
         if "." in r["name"] and fonte == "ecosyste-nixpkgs":
             continue

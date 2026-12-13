@@ -142,16 +142,29 @@ class ImportatoreTest(unittest.TestCase):
             {"name": "nixpkgs-unstable", "ecosystem": "nixpkgs", "packages_count": 10},
             {"name": "npmjs.org", "ecosystem": "npm", "packages_count": 1},
         ]
-        self.grezzi[base + "registries/nixpkgs-unstable/packages?per_page=100&page=1"] = [
+        self.grezzi[base + "registries/nixpkgs-unstable/packages?sort=created_at&order=asc&per_page=100&page=1"] = [
             {"name": "python3Packages.requests", "repository_url": "https://github.com/psf/requests"},
             {"name": "editor", "repository_url": "https://github.com/Autore/Editor",
              "license_expression": "GPL-3.0-or-later", "latest_release_number": "1.2"},
         ]
+        self.grezzi[base + "registries/nixpkgs-unstable/packages?sort=created_at&order=desc&per_page=100&page=1"] = (
+            self.grezzi[base + "registries/nixpkgs-unstable/packages?sort=created_at&order=asc&per_page=100&page=1"])
         righe = list(fonti.ecos_packages(self.cache(), "ecosyste-nixpkgs", 0, OGGI))
         self.assertEqual([r["id_fonte"] for r in righe], ["editor"])
         self.assertEqual(righe[0]["ultima_release"]["tag"], "1.2")
         with self.assertRaises(fonti.FonteAssente):
             list(fonti.ecos_packages(self.cache(), "ecosyste-scoop", 0, OGGI))
+
+    def test_la_paginazione_si_ferma_al_tetto_dell_api_senza_errore(self):
+        url = "https://x.test/api/v1/lista"
+        self.grezzi[url + "?per_page=100&page=1"] = [{"n": i} for i in range(100)]
+        self.grezzi[url + "?per_page=100&page=2"] = HTTPError("u", 400, "x", None, None)
+        with self.assertRaises(HTTPError):
+            list(fonti.pagine(self.cache(), url, 0))
+        for n in range(2, 101):
+            self.grezzi[f"{url}?per_page=100&page={n}"] = [{"n": i} for i in range(100)]
+        self.grezzi[url + "?per_page=100&page=101"] = HTTPError("u", 400, "x", None, None)
+        self.assertEqual(len(list(fonti.pagine(self.cache(), url, 0))), 10000)
 
     def test_flathub_riusa_solo_testo_con_licenza_esplicita(self):
         base = fonti.studio.URL_FLATHUB

@@ -280,6 +280,40 @@ Il primo dice se l'edizione v1 e v2 coincide con i dati e le schede di adesso; g
 che senza `SHIFT_CATALOG_RELEASE=1` controllano solo la forma. Poi pubblicare il v1 e il v2 come sopra **prima** dell'uscita, così chi
 aggiorna trova subito il v2. L'app che esce porta l'edizione incorporata di questo momento: per questo dev'essere fresca qui.
 
+## Il feed delle release (#661)
+
+`shift-releases-v1.signed`, nella stessa release `catalogo`, porta le ultime release di tutti i repo che il launcher chiede all'API di GitHub,
+così non le chiede uno per uno. Lo scrive `tools/feed_rilasci.py` con lo schema FISSO del commento 7676465600 dell'issue #661
+(`schema`, `sequence`, `generated`, `expires`, `releases`: owner/repo → release con gli stessi campi dell'API). Il v1 e il v2 del catalogo non cambiano.
+
+- **Quali repo** (`python3 tools/feed_rilasci.py repos`): le app di `crates/core/catalog.toml`, le ricette `COMMUNITY_RECIPES` di `curated.rs`
+  e le schede di `curated.json` che `auto-checked-platforms.json` trasforma in ricetta; il repo chiesto è `release_repository()`
+  (godot-builds, nextcloud-releases) e, quando non ha release, il `former_repo`. Fuori: le costanti che `crates/native/src/source.rs`
+  importa da `curated` (Blender, Firefox, VLC...), Termix, Magpie, OpenCode ed Ente Auth (regole proprie sul pacchetto) e ogni repo non GitHub.
+  Se un pezzo non si legge, lo script si ferma (`RIFIUTATO`) invece di indovinare. `per_page` è quello del launcher: 100 per le app con il canale
+  Nightly a parte (`SEPARATE_NIGHTLY_CHANNELS`), 30 per le altre.
+- **Cosa entra**: senza bozze, con tutti gli asset il cui `browser_download_url` comincia con `https://github.com/<repo>/releases/download/`
+  (gli altri si scartano e si contano: succede con i repo rinominati); `digest` è quello di GitHub (`sha256:<64 esadecimali>`), altrimenti `null`.
+  Le release più nuove di ogni repo sono al massimo `--max-releases` (predefinito 5): con `per_page` pieno il file era di 84,9 MB (13 dic 2026,
+  1058 repo), con 5 per repo di 18,9 MB; il tetto è 24 MiB e sopra il generatore non scrive niente.
+- **`sequence`** = quella del file già pubblicato + 1 (letta dall'URL pubblico, o da `--previous FILE|URL`; un 404 vuol dire 1, ogni altro errore ferma).
+  **`expires`** = `generated` + 7 giorni: dopo, il launcher torna all'API.
+- **Login**: `gh api` (predefinito) oppure un token nella variabile d'ambiente `SHIFT_FEED_TOKEN` (`--token-env NOME`), che va solo nell'intestazione
+  HTTP: mai in argv, mai in un messaggio o in un log (un test lo controlla).
+
+```sh
+python3 tools/feed_rilasci.py build --out /tmp/feed/shift-releases-v1.json     # stampa repo, release, asset, asset senza digest, byte
+python3 tools/feed_rilasci.py check --in /tmp/feed/shift-releases-v1.json
+# Firma e pubblicazione (le fa il MAIN con op-regia). `sign` non chiede l'edizione del catalogo: il feed ha il suo ciclo.
+SHIFT_CATALOG_SIGNING_KEY="$(op document get 'Sh*ftAnything firma catalogo' --vault '<cassaforte>')" \
+  python3 tools/catalogo_remoto.py sign --in /tmp/feed/shift-releases-v1.json --out /tmp/feed/shift-releases-v1.signed
+python3 tools/catalogo_remoto.py verify --in /tmp/feed/shift-releases-v1.signed --public-key crates/core/assets/shift-catalog-public-key.pem
+GH_REPO=pampa-stack/shiftanything packaging/pubblica-release.sh catalogo /tmp/feed/shift-releases-v1.signed
+```
+
+`sign` e `verify` ricontrollano lo schema (`feed_rilasci.check_parsed`) e accettano il tetto di 24 MiB solo per questo file (gli altri restano a 16 MiB o 4 MiB).
+Per provare con una chiave di prova: `SHIFT_CATALOG_SIGNING_KEY` con una chiave generata e `PUBLIC_KEY` cambiata nei test (vedi `tools/tests/test_feed_rilasci.py`).
+
 ## Prova in locale (build di prova)
 
 La feature `catalog-test-endpoint` (solo build di debug: in rilascio il codice non compila, e `build.rs` la rifiuta nel profilo release)

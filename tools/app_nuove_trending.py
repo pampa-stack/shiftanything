@@ -261,6 +261,7 @@ def importa(argv):
         **{"ecosyste-" + nome: fonti.ecos_packages for nome in fonti.REGISTRI},
         "github-search": fonti.github_search,
         "github-trending": lambda *a: fonti.github_trending(*a, interpreta=da_trending),
+        "gittrend": lambda *a: fonti.gittrend(*a, interpreta=da_trending),
         "openalternative": fonti.openalternative,
         **{"telegram-" + nome.lower(): lambda *a: fonti.telegram(*a, interpreta=da_lista) for nome in fonti.TELEGRAM},
     }

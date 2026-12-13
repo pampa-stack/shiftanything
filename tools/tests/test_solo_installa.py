@@ -90,10 +90,7 @@ class SpostamentoTest(unittest.TestCase):
         repos = [entry["repo"].lower() for entry in feed["entries"]]
         self.assertEqual(len(repos), len(set(repos)))
         moved = {json.loads(line)["repo"].lower() for line in sposta.OUTPUT.read_text(encoding="utf-8").splitlines() if line.strip()}
-        # Una scheda spostata che una release più nuova ha riportato in App (con «Installa») il feed Repo la lascia a App, come vuole
-        # `catalogo_repo.shown_repos`: la riga resta nel file, ma il feed non la elenca due volte.
-        in_app = catalogo_repo.shown_repos(apps)
-        self.assertEqual(moved - in_app - set(repos), set(), "ogni scheda spostata è nel feed o è tornata in App")
+        self.assertTrue(moved <= set(repos), "ogni scheda spostata è nel feed")
         shown = installabili.shown_ids()
         self.assertFalse(moved & {app["repo"].lower().rstrip("/") for app in apps if app["id"] in shown}, "e nessuna è ancora in App")
 

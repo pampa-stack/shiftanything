@@ -171,11 +171,13 @@ def main(argv=None):
     listed = {json.loads(line)["repo"].lower() for line in OUTPUT.read_text(encoding="utf-8").splitlines() if line.strip()} if OUTPUT.exists() else set()
     already = in_the_feed_already()
     unlisted = [card["id"] for card in go + hidden if card["repo"].lower() not in listed and card["repo"].lower().rstrip("/") not in already]
-    report = {"da_togliere_dal_catalogo": len(go), "nascoste_in_app_e_nel_feed_repo": len(hidden), "senza_riga_nel_feed": unlisted,
+    back = catalogo_repo.shown_repos(cards)
+    stale_rows = sorted(repo for repo in listed if repo.rstrip("/") in back)
+    report = {"righe_di_schede_tornate_in_app": stale_rows, "da_togliere_dal_catalogo": len(go), "nascoste_in_app_e_nel_feed_repo": len(hidden), "senza_riga_nel_feed": unlisted,
               "senza_repository_github": [card["id"] for card in stay]}
     if args.check:
         print(json.dumps(report))
-        return 1 if go or unlisted else 0
+        return 1 if go or unlisted or stale_rows else 0
     if args.dry_run:
         print(json.dumps(report, ensure_ascii=False))
         return 0
@@ -186,6 +188,9 @@ def main(argv=None):
         GITHUB.write_text(json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     rows = [row(card, cache.get(repo_path(card), {})) for card in go + hidden if card["repo"].lower().rstrip("/") not in already]
     previous = [json.loads(line) for line in OUTPUT.read_text(encoding="utf-8").splitlines() if line.strip()] if OUTPUT.exists() else []
+    # Una scheda spostata che una release più nuova ha riportato in App (di nuovo con «Installa») non ha più la riga: la mostra App.
+    back = catalogo_repo.shown_repos(cards)
+    previous = [entry for entry in previous if entry["repo"].lower().rstrip("/") not in back]
     known = {entry["repo"].lower() for entry in rows}
     rows = [entry for entry in previous if entry["repo"].lower() not in known] + rows
     rows.sort(key=lambda entry: (-entry["stelle"], entry["repo"].lower()))

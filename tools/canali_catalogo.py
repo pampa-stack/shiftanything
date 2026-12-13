@@ -262,9 +262,10 @@ def published_asset(card, system, package, release):
         if not github_release_asset(card, tag, asset):
             continue
         digest = standard.digest_of(asset)
-        if digest != sha and (digest or package["url"] != asset["browser_download_url"]):
-            continue
         name = asset["name"]
+        manifest_name = unquote(urlsplit(package["url"]).path.rsplit("/", 1)[-1])
+        if digest != sha and (digest or manifest_name != name):
+            continue
         if standard.platform_fit(name, system) is None or not third._file_version_matches(name, package["version"]):
             continue
         if system == WINDOWS and package.get("kind") not in INSTALLER_TYPES.get(standard.suffix_of(name, system), ()):

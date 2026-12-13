@@ -54,7 +54,9 @@ class CanaliCatalogoTests(unittest.TestCase):
         package = third.file_record("winget", asset["browser_download_url"], "a" * 64,
                                     kind="inno", version="1.2.0", arch="x64", scope="user")
         self.assertEqual(self.check(package)[0], "sbloccata")
-        self.assertEqual(self.check(package, read_hash=lambda *args: "b" * 64)[0], "senza_canale")
+        mirror = dict(package, url=f'https://community.invalid/{asset["name"]}')
+        self.assertEqual(self.check(mirror)[2]["url"], asset["browser_download_url"])
+        self.assertEqual(self.check(mirror, read_hash=lambda *args: "b" * 64)[0], "senza_canale")
 
     def test_winget_eredita_scope_utente_dal_manifest(self):
         installer = b"""

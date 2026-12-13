@@ -16,6 +16,12 @@ from schede_installabili import DEFERRED_IDS, read_tagged_license, release_licen
 
 SYSTEM = "macos/arm64"
 COPY_FORMATS = {".dmg", ".zip", ".tar.gz", ".tgz"}
+# GitHub's repository badge is Apache-2.0 today. The LICENSE at this tag is AGPL-3.0.
+TAGGED_SPDX = {("https://github.com/spacedriveapp/spacedrive", "0.4.3"): "AGPL-3.0"}
+
+
+def release_spdx(repo, tag, release):
+    return TAGGED_SPDX.get((repo.lower(), tag), release.get("license"))
 
 
 def asset_key(row):
@@ -38,6 +44,9 @@ def cask_for(matches, item, tag):
     compatible = [(cask, package) for cask, package in matches if matches_release_version(package["version"], tag)]
     direct = [cask for cask, package in compatible if package["url"] == item["url"]]
     choices = {cask["token"]: cask for cask in direct or [cask for cask, _ in compatible]}
+    # The stable cask and a versioned cask sometimes point to identical bytes.
+    stable = {token: cask for token, cask in choices.items() if "@" not in token}
+    choices = stable or choices
     if len(choices) != 1:
         raise ValueError("cask Homebrew assente o ambiguo per gli stessi byte")
     return next(iter(choices.values()))
@@ -76,7 +85,7 @@ def candidate_card(cask, app_id, repo, item, tag, release, today, taxonomy, edit
     prevent_copy(description.values(), (summary,))
     name = clean_text((cask.get("name") or [source_id])[0], 100)
     stars = release.get("stars")
-    spdx = release.get("license")
+    spdx = release_spdx(repo, tag, release)
     license_evidence = release_license(repo, tag, spdx, tagged_license(repo, tag, spdx), [])
     if not license_evidence:
         raise ValueError("licenza libera della release senza fonte")

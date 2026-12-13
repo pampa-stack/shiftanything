@@ -103,18 +103,45 @@ def air_recipe(air):
     return fields
 
 
-def compare(sample, receipts):
-    counts = Counter(expected=len(sample), verified=0, exact=0, structural=0, recipe_expected=0, recipe_complete=0)
+def same_asset(linux, item):
+    return linux.get("hash_verified") is True and all(
+        linux.get(key) == item[key] for key in ("sha256", "bytes", "url", "asset")
+    )
+
+
+def package_record(source, item):
+    return {"id": item["id"], "asset": item["asset"], "source": source, "sha256": item["sha256"]}
+
+
+def compare_recipes(sample, receipts):
+    counts = Counter(expected=len(sample), verified=0, complete=0)
     rows = []
     for source, air, item in sample:
-        expected_recipe = air_recipe(air)
-        counts["recipe_expected"] += expected_recipe is not None
         linux = receipts.get(item["key"], {})
-        verified = linux.get("hash_verified") and all(linux.get(key) == item[key] for key in ("sha256", "bytes", "url"))
-        row = {"id": item["id"], "asset": item["asset"], "source": source, "sha256": item["sha256"]}
-        if not verified:
-            if expected_recipe is not None:
-                row["recipe"] = {"air": expected_recipe, "linux": None, "match": False}
+        verified = same_asset(linux, item)
+        counts["verified"] += verified
+        expected = air_recipe(air)
+        checks = linux.get("checks", {})
+        bundles = checks.get("bundle_checks", [])
+        actual = None
+        if verified and len(bundles) == 1 and checks.get("bundles"):
+            actual = recipe_fields(checks, bundles[0], bundles[0].get("team"), checks.get("scope"))
+        match = expected is not None and actual == expected
+        counts["complete"] += match
+        status = "hash verificato" if verified else linux.get("why", "ricevuta assente")
+        if verified and actual is None:
+            status = linux.get("why", "struttura non leggibile")
+        rows.append({**package_record(source, item), "status": status, "air": expected, "linux": actual, "match": match})
+    return {"summary": dict(counts), "packages": rows}
+
+
+def compare(sample, receipts):
+    counts = Counter(expected=len(sample), verified=0, exact=0, structural=0)
+    rows = []
+    for source, air, item in sample:
+        linux = receipts.get(item["key"], {})
+        row = package_record(source, item)
+        if not same_asset(linux, item):
             rows.append({**row, "status": linux.get("why", "ricevuta assente")})
             continue
         counts["verified"] += 1
@@ -140,14 +167,6 @@ def compare(sample, receipts):
         structural_diff = {}
         field_diff(structural_air, projected, "checks", structural_diff)
         counts["structural"] += bool(structural_air) and not structural_diff
-        if expected_recipe is not None:
-            actual = None
-            if len(bundle_checks) == 1 and checks.get("bundles"):
-                bundle = bundle_checks[0]
-                actual = recipe_fields(checks, bundle, bundle.get("team"), checks.get("scope"))
-            if actual == expected_recipe:
-                counts["recipe_complete"] += 1
-            row["recipe"] = {"air": expected_recipe, "linux": actual, "match": actual == expected_recipe}
         rows.append({**row, "status": "hash verificato", "differences": differences, "structural_differences": structural_diff})
     return {"summary": dict(counts), "packages": rows}
 
@@ -190,7 +209,10 @@ def main():
         args.elenco.write_text(json.dumps([row for _, _, row in sample], ensure_ascii=False, indent=1) + "\n")
     else:
         receipts = json.loads(args.esiti.read_text())
-        results = compare_standard(receipts) if args.standard else compare(sample, receipts)
+        if args.standard:
+            results = compare_standard(receipts)
+        else:
+            results = (compare_recipes if args.recipe_only else compare)(sample, receipts)
         print(json.dumps(results, ensure_ascii=False, indent=1))
 
 

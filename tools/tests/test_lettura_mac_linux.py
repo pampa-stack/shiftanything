@@ -117,6 +117,25 @@ class Reading(unittest.TestCase):
 
 
 class Comparison(unittest.TestCase):
+    def test_recipe_comparison_requires_the_same_team_and_executable(self):
+        item = {"key": "0", "id": "own", "asset": "Own.zip", "url": "https://own.invalid",
+                "bytes": 42, "sha256": "a" * 64}
+        bundle = {"bundle": "Own.app", "archs": "x86_64 arm64",
+                  "identity": {"CFBundleIdentifier": "org.example.own", "CFBundleExecutable": "Own"}}
+        air = {"checks": {"bundles": ["Own.app"], "bundle_checks": [
+            {**bundle, "signature_identity": ["TeamIdentifier=OWNTEAM123"]}
+        ]}}
+        linux_bundle = {**bundle, "team": "OWNTEAM123", "archs": "arm64 x86_64"}
+        checks = {"bundles": ["Own.app"], "scope": "user", "bundle_checks": [linux_bundle]}
+        receipt = {**item, "hash_verified": True, "checks": checks}
+        sample = [("own-source", air, item)]
+        self.assertEqual(comparison.compare_recipes(sample, {"0": receipt})["summary"]["complete"], 1)
+        linux_bundle["team"] = None
+        self.assertEqual(comparison.compare_recipes(sample, {"0": receipt})["summary"]["complete"], 0)
+        linux_bundle["team"] = "OWNTEAM123"
+        linux_bundle["identity"] = {**bundle["identity"], "CFBundleExecutable": "Wrong"}
+        self.assertEqual(comparison.compare_recipes(sample, {"0": receipt})["summary"]["complete"], 0)
+
     def test_differences_in_identity_and_unobserved_trust_are_reported(self):
         item = {"key": "0", "id": "own", "asset": "Own.zip", "url": "https://own.invalid", "bytes": 42, "sha256": "a" * 64}
         details = {"bundle": "Own.app", "identity": {"CFBundleIdentifier": "org.own.example"}, "codesign": "PASS"}

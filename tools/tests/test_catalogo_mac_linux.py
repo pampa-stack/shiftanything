@@ -32,7 +32,7 @@ class Regeneration(unittest.TestCase):
         def generate(license_evidence, **changes):
             cards, entries = [], {}
             result = catalog.regenerate(
-                report, {"0": {**reading, **changes}}, [cask], lambda _: release, cards, entries,
+                report, {"0": {**reading, **changes}}, [cask, {**cask, "token": "own@beta"}], lambda _: release, cards, entries,
                 {}, {}, {"entries": []}, day, lambda *_: license_evidence,
             )
             return cards, entries["macos"]["arm64"], result
@@ -40,6 +40,7 @@ class Regeneration(unittest.TestCase):
         license_evidence = {"tag": "v1.2.3", "license": "MIT", "source": repo + "/blob/v1.2.3/LICENSE"}
         cards, mac, report_rows = generate(license_evidence)
         self.assertEqual(cards[0]["id"], report_rows[0]["offered"])
+        self.assertEqual(cards[0]["distribution"][0]["id"], cask["token"])
         self.assertEqual(mac[cards[0]["id"]]["mac"]["team"], reading["app"]["team"])
         self.assertEqual(generate({})[0:2], ([], {}))
         self.assertEqual(generate(license_evidence, bytes=201)[0:2], ([], {}))

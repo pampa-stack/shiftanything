@@ -7,6 +7,7 @@ atoll	fadd83e58e9f6e847cf1a4f5b665aa9eff69d94c468f97a6fdb946b850fcedc3	sistema	U
 atv-remote	d6c7067289c01e1afeef7f0dda8ef4eaedd4cf3f5ba7052de4c0ed3603238af0	video	Comanda Apple TV da una finestra sul computer.	Control Apple TV from a window on your computer.
 battery	5bdcaa54f95582e79c8209c2c7178f1eff3f3a88df94f69febba655e76375f64	sistema	Configura i limiti di ricarica della batteria del Mac.	Configure how far the Mac battery charges.
 beat-link-trigger	a2eb74c03b9778c60f6fa05cd15d00e07b0a8eeb8de9039148643bad52c8f8aa	video	Collega le azioni dello spettacolo agli eventi delle console per DJ compatibili.	Link show actions to events from supported DJ decks.
+bettercmdtab	4ef8037af767ddd11f30f2e8e8d66ddb7cd22b2635551637116912d13d3d0bf1	sistema	Passa da un'app all'altra con un selettore alternativo a Cmd-Tab.	Choose among open apps with an alternative keyboard switcher.
 caffeine	1b81fd0a47b0859c0364fa23152ec73e52a7d9b86ed2042ec264922772fbf936	sistema	Mantieni il Mac attivo quando vuoi rimandare lo stop.	Keep your Mac awake when you need to postpone sleep.
 captain	8c5cc8c18c020d765d454d62714ece62a81871b05bc889caddbd125371167d7d	infra	Accedi ai controlli dei container Docker dalla barra dei menu.	Access Docker container controls from the menu bar.
 cardinal-search	d9459da639104dfbdd381feb972b8da144749d6a661bbfa6f367a3f268782bba	sistema	Trova file sul Mac da una finestra di ricerca.	Find files on your Mac from a dedicated search window.

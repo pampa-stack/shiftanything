@@ -34,18 +34,21 @@ def read_tagged_license(repo, tag, repository_spdx, fetch=scarica_licenza):
     """Look for the GitHub SPDX license in the release tree, without reading source code."""
     if not REPO.fullmatch(repo):
         return {}
-    marker = LICENSE_MARKERS.get(license_family(repository_spdx or ""))
+    family = license_family(repository_spdx or "")
+    marker = LICENSE_MARKERS.get(family)
     if not marker:
         return {}
     relative = f"{repo.removeprefix('https://github.com/')}/{quote(tag, safe='')}"
-    for filename in (*FILE_LICENZA, "COPYING.txt", "LICENSE-MIT", "LICENSE.rst"):
+    alternate = "LICENSE-APACHE" if family == "Apache-2.0" else f"LICENSE-{family}"
+    for filename in (*FILE_LICENZA, "COPYING.txt", "Licence.MD", "LICENSE.TXT", "LICENSE.rst", alternate):
         try:
             text, _ = fetch(f"https://raw.githubusercontent.com/{relative}/{filename}")
         except HTTPError as error:
             if error.code == 404:
                 continue
             raise
-        normalized = re.sub(r"\s+", " ", text.lower().replace("*", ""))
+        text = re.sub(r"^[ \t]*[=-]{3,}[ \t]*$", "", text, flags=re.M)
+        normalized = re.sub(r"\s+", " ", text.lower().replace("*", "").replace("_", ""))
         normalized = normalized.replace("version 2,", "version 2.0,").replace("version 3,", "version 3.0,")
         if marker in normalized:
             return {"tag": tag, "license": repository_spdx,

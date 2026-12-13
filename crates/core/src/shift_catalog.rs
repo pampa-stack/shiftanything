@@ -276,8 +276,12 @@ impl Active {
                 entries.retain(|id, _| !proven.is_some_and(|ids| ids.contains(id)) && (known(id) || crate::standard::has_card(id)));
             }
         }
-        let auto = crate::auto_check::usable(&recipes, today, |_| true);
         crate::auto_check::mark_expired(&mut recipes, today);
+        // #352: an older signed catalog can still offer Clipy. Keep the recipe to manage installed copies.
+        if let Some(entry) = recipes.get_mut("macos").and_then(|arches| arches.get_mut("arm64")).and_then(|entries| entries.get_mut("clipy")) {
+            entry.expired = true;
+        }
+        let auto = crate::auto_check::usable(&recipes, today, |_| true);
         let mut active = Self { verified, auto, recipes, info };
         // The number the status bar shows is the number of «Installa» (#468): one source, the same set.
         active.info.platform_count = platform.map(|(system, architecture)| active.offered_ids(system, architecture).len());
@@ -691,6 +695,25 @@ mod tests {
         assert!(later.recipes["linux"]["x64"].values().all(|entry| entry.expired), "but each still binds its app, as expired");
         assert!(crate::auto_check::ids(&later.recipes, "linux", "x64").is_empty(), "and offers nothing");
         assert!(Active::new(&catalog, Source::Cache, None, None, None, |_| true).auto.is_empty(), "no clock, no automatic check");
+    }
+
+    #[test]
+    fn a_fresh_signed_check_cannot_offer_clipy_on_macos() {
+        let entry = serde_json::json!({
+            "date": "2026-12-04", "tag": "1.4.2", "asset": "Clipy_1.4.2.dmg", "kind": "Dmg",
+            "sha256": "a".repeat(64), "size": 10, "source": "digest", "sample": false,
+            "mac": {"bundle_id": "com.clipy-app.Clipy", "bundle_name": "Clipy", "team": "BBCHAJ584H"}
+        });
+        let mut document: serde_json::Value = serde_json::from_str(&body_v2(2026120401, "2026-12-04", "[]", 0)).unwrap();
+        document["auto_checked"] = serde_json::json!({"macos": {"arm64": {"clipy": entry}}});
+        let catalog = v2(&signed(&document.to_string()), &none()).unwrap();
+        let day = jiff::civil::date(2026, 12, 4);
+        let active = Active::new(&catalog, Source::Cache, None, Some(("macos", "arm64")), Some(day), |_| true);
+        assert!(!active.offered_ids("macos", "arm64").contains("clipy"));
+        assert!(!active.auto_ids("macos", "arm64").contains("clipy"));
+        let platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        assert!(crate::auto_check::checked(&active.recipes, &["clipy"], platform));
+        assert!(!crate::auto_check::current(&active.recipes, &["clipy"], platform));
     }
 
     #[test]

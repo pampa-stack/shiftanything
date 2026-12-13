@@ -212,6 +212,57 @@ class IconeAI(unittest.TestCase):
             self.assertEqual(scheda['source_sha256'], ai_icone.digest(grezzi[0]))
 
     @unittest.skipUnless(HAS_PILLOW, NEEDS_PILLOW)
+    def test_ritratto_escluso_anche_con_cache_o_accettazione_esplicita(self):
+        for cache_popolata in (False, True):
+            with self.subTest(cache_popolata=cache_popolata), tempfile.TemporaryDirectory() as lavoro:
+                radice, icone, manifest, voci, file_icone, _, finta, controllo = self._finto_acquire(
+                    lavoro, [('#3279cb', '#3279cb')])
+                if cache_popolata:
+                    self._esegui_acquire(radice, icone, manifest, finta, lavoro)
+                voce = voci[0]
+                documento = json.loads(manifest.read_text())
+                esclusioni = {voce['id']: 'photographic'}
+                documento['owner_avatar_exclusions'] = esclusioni
+                manifest.write_text(json.dumps(documento))
+                controllo['solleva'] = {'.png': AssertionError('Avatar escluso richiesto')}
+
+                for _ in range(2):
+                    cambiati, _ = self._esegui_acquire(radice, icone, manifest, finta, lavoro, accetta=True)
+                    risultato = json.loads(manifest.read_text())
+                    self.assertEqual(cambiati, [])
+                    self.assertEqual(risultato['owner_avatar_exclusions'], esclusioni)
+                    self.assertEqual(risultato['icons'][0]['kind'], 'generated-initials')
+                    self.assertEqual(file_icone[0].read_bytes(), ai_icone.initials(voce['name']))
+
+    @unittest.skipUnless(HAS_PILLOW, NEEDS_PILLOW)
+    def test_ritratto_escluso_puo_usare_il_logo_del_progetto(self):
+        with tempfile.TemporaryDirectory() as lavoro:
+            radice, icone, manifest, voci, file_icone, grezzi, finta, controllo = self._finto_acquire(
+                lavoro, [('#3279cb', '#cb3279')])
+            voce = voci[0]
+            documento = json.loads(manifest.read_text())
+            documento['owner_avatar_exclusions'] = {voce['id']: 'photographic'}
+            manifest.write_text(json.dumps(documento))
+            controllo['solleva'] = {'github.com/testowner-0.png': AssertionError('Avatar escluso richiesto')}
+            commit = 'c' * 40
+            url_logo = f'https://raw.githubusercontent.com/testowner-0/testrepo/{commit}/logo.png'
+            metadati = {'currentOid': commit, 'contentType': 'file', 'path': 'logo.png'}
+            pagina = '<script type="application/json">' + json.dumps(metadati, separators=(',', ':')) + '</script>'
+
+            def finta_con_logo(url, pausa):
+                if url == voce['repo']:
+                    return pagina.encode(), None
+                if url == url_logo:
+                    return grezzi[0], None
+                return finta(url, pausa)
+
+            self._esegui_acquire(radice, icone, manifest, finta_con_logo, lavoro)
+            self.assertEqual(file_icone[0].read_bytes(), ai_icone.normalize(grezzi[0]))
+            self.assertEqual(json.loads(manifest.read_text())['icons'][0]['source'], url_logo)
+            self._esegui_acquire(radice, icone, manifest, finta, Path(lavoro) / 'cache-vuota')
+            self.assertEqual(json.loads(manifest.read_text())['icons'][0]['source'], url_logo)
+
+    @unittest.skipUnless(HAS_PILLOW, NEEDS_PILLOW)
     def test_errore_download_conserva_icona_fissata(self):
         with tempfile.TemporaryDirectory() as lavoro:
             radice, icone, manifest, voci, file_icone, _, finta, _ = self._finto_acquire(

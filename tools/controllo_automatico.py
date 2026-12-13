@@ -1164,7 +1164,7 @@ def main(argv=None):
             cards, verified = read_json(CARDS), read_json(VERIFIED)
             today = datetime.now(timezone.utc).date()
             github = controllo_github.Releases()
-            cache = standard.Cache(args.cache, today)
+            cache = standard.BatchReleaseCache(args.cache, today)
             found, errors = grouped_releases(to_ask(cards, verified), cache, github)
             if errors:
                 raise Refused(f"{len(errors)} schede con risposta incompleta; riprendere dalla stessa cache")
@@ -1187,7 +1187,7 @@ def main(argv=None):
             print(f"{github.calls} richieste GraphQL, {github.points} punti GitHub")
         elif args.command == "candidati":
             today = datetime.now(timezone.utc).date()
-            report = audit_candidates(args.files, standard.Cache(args.cache, today),
+            report = audit_candidates(args.files, standard.BatchReleaseCache(args.cache, today),
                                       controllo_github.Releases(), today)
             write(report, args.out)
             summary = {key: value for key, value in report.items()

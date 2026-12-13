@@ -407,23 +407,25 @@ def reduce_release(data):
             "assets": [{k: a.get(k) for k in ("name", "size", "digest", "browser_download_url")} for a in data.get("assets") or []]}
 
 
-class SingleReleaseCache:
+class Cache:
     """One release per repository for discovery, in the existing on-disk format."""
 
     def __init__(self, directory, reader):
         self.directory = directory
         self.reader = reader
+        self.calls = 0
 
     def release(self, repo):
         path = self.directory / (re.sub(r"[^A-Za-z0-9._-]", "__", repo.lower()) + ".json")
         if path.is_file():
             return json.loads(path.read_text(encoding="utf-8"))
+        self.calls += 1
         value = reduce_release(self.reader(repo))
         write_json(path, value)
         return value
 
 
-class Cache:
+class BatchReleaseCache:
     """Una release datata per repository, con ripresa fra richieste."""
 
     def __init__(self, directory, today=None):

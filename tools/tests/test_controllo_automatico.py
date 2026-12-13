@@ -420,7 +420,7 @@ class Flusso(unittest.TestCase):
                 return {"x/gimlet": "GitHub API non disponibile"}
 
         with tempfile.TemporaryDirectory() as folder:
-            found, errors = tool.grouped_releases([card("gimlet"), card("other")], standard.Cache(Path(folder), DAY), GitHub())
+            found, errors = tool.grouped_releases([card("gimlet"), card("other")], standard.BatchReleaseCache(Path(folder), DAY), GitHub())
         self.assertEqual((list(found), list(errors)), (["other"], ["gimlet"]))
 
     def test_la_cache_riprende_dopo_il_primo_gruppo(self):
@@ -441,10 +441,10 @@ class Flusso(unittest.TestCase):
             return {}
 
         with tempfile.TemporaryDirectory() as folder:
-            cache = standard.Cache(Path(folder), DAY)
+            cache = standard.BatchReleaseCache(Path(folder), DAY)
             with self.assertRaises(KeyboardInterrupt):
                 cache.batch(repos, interrupted)
-            found, errors = standard.Cache(Path(folder), DAY).batch(repos, finish)
+            found, errors = standard.BatchReleaseCache(Path(folder), DAY).batch(repos, finish)
             self.assertEqual(set(found), set(repos))
             self.assertFalse(errors)
 
@@ -513,7 +513,7 @@ class Flusso(unittest.TestCase):
             path = Path(folder)
             source = path / "candidati.jsonl"
             source.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
-            cache = standard.Cache(path / "cache", DAY)
+            cache = standard.BatchReleaseCache(path / "cache", DAY)
             first = tool.audit_candidates([source], cache, Releases(query=query), DAY)
             cached = tool.audit_candidates([source], cache, Releases(query=self.fail), DAY)
         self.assertEqual(len(first["excluded"]), len(cases) + 1)
@@ -533,17 +533,17 @@ class Flusso(unittest.TestCase):
             path = Path(folder)
             source = write_candidate(path)
             with mock.patch.object(tool, "downloadable", return_value=True) as head:
-                first = tool.audit_candidates([source], standard.Cache(path / "cache", DAY), github, DAY)
+                first = tool.audit_candidates([source], standard.BatchReleaseCache(path / "cache", DAY), github, DAY)
                 self.assertEqual((first["passes"], first["requests"]), (1, 1))
             head.assert_called_once()
             tomorrow = DAY + timedelta(days=1)
             with mock.patch.object(tool, "downloadable", side_effect=AssertionError("esito già scritto")):
-                second = tool.audit_candidates([source], standard.Cache(path / "cache", tomorrow), github, tomorrow)
+                second = tool.audit_candidates([source], standard.BatchReleaseCache(path / "cache", tomorrow), github, tomorrow)
             self.assertEqual(github.calls, 1)
             self.assertEqual(second["results"], first["results"])
             later = DAY + timedelta(days=2)
             with mock.patch.object(tool, "downloadable", return_value=True) as head:
-                tool.audit_candidates([source], standard.Cache(path / "cache", later), github, later)
+                tool.audit_candidates([source], standard.BatchReleaseCache(path / "cache", later), github, later)
             head.assert_called_once()
 
     def test_audit_riprova_un_errore_temporaneo_del_canale_terzo(self):
@@ -552,7 +552,7 @@ class Flusso(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)
             source = write_candidate(path, package)
-            cache = standard.Cache(path / "cache", DAY)
+            cache = standard.BatchReleaseCache(path / "cache", DAY)
             url = package["browser_download_url"]
             with mock.patch.object(standard, "evaluate", return_value={"passes": False, "why": "solo cask"}), \
                     mock.patch.object(tool.third, "resolve_chain", side_effect=[
@@ -576,7 +576,7 @@ class Flusso(unittest.TestCase):
                 github = candidate_github(release("x/gimlet", "v1.2.3", released))
                 with mock.patch.object(tool.third, "resolve_chain", return_value=(package["browser_download_url"], 10, None)) as resolver, \
                         mock.patch.object(tool, "downloadable", return_value=True):
-                    report = tool.audit_candidates([source], standard.Cache(path / "cache", DAY), github, DAY)
+                    report = tool.audit_candidates([source], standard.BatchReleaseCache(path / "cache", DAY), github, DAY)
                 resolver.assert_not_called()
                 row = report["results"]["homebrew:gimlet"]["systems"]["macos/arm64"]
                 if published_hash is None:
@@ -637,10 +637,10 @@ class Flusso(unittest.TestCase):
         calls = []
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)
-            standard.Cache(path, DAY).batch(["x/gimlet"], read)
-            standard.Cache(path, DAY + timedelta(days=1)).batch(["x/gimlet"], read)
+            standard.BatchReleaseCache(path, DAY).batch(["x/gimlet"], read)
+            standard.BatchReleaseCache(path, DAY + timedelta(days=1)).batch(["x/gimlet"], read)
             self.assertEqual(calls, ["x/gimlet"])
-            standard.Cache(path, DAY + timedelta(days=2)).batch(["x/gimlet"], read)
+            standard.BatchReleaseCache(path, DAY + timedelta(days=2)).batch(["x/gimlet"], read)
         self.assertEqual(calls, ["x/gimlet", "x/gimlet"])
 
 

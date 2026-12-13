@@ -502,7 +502,7 @@ pub fn pick_asset_with<'a>(
     kinds: &[PackageKind],
     auto: &crate::auto_check::AutoChecked,
 ) -> Option<(&'a Asset, PackageKind)> {
-    pick_asset_inner(release, stems, platform, kinds, false, true, auto)
+    pick_asset_inner(release, stems, platform, kinds, false, true, auto, None)
 }
 
 /// [`pick_asset`] for a copy that is already installed (#204): for one of the 15 official
@@ -541,7 +541,7 @@ pub fn pick_asset_for_update_from<'a>(
             !entry.expired && entry.tag == release.tag && crate::auto_check::file_version_is_current(entry, release.version.as_ref(), installed)
         })
     });
-    pick_asset_inner(release, stems, platform, kinds, official_craft_suite(stems), !channel_current, &auto)
+    pick_asset_inner(release, stems, platform, kinds, official_craft_suite(stems), !channel_current, &auto, installed)
         .or_else(|| live_asset(release, stems, platform, kinds, &auto, installed))
 }
 
@@ -568,6 +568,7 @@ fn pick_asset_inner<'a>(
     for_update: bool,
     allow_channel: bool,
     auto: &crate::auto_check::AutoChecked,
+    installed: Option<&crate::version::Version>,
 ) -> Option<(&'a Asset, PackageKind)> {
     // An app installed with the person's consent takes only its recipe's file, new or installed.
     if let Some(picked) = crate::mac_consent::pick(release, stems, platform, kinds) {
@@ -582,7 +583,12 @@ fn pick_asset_inner<'a>(
     }
     (for_update || recipe_platform_verified(stems, platform))
         .then(|| {
-            select_asset(release, stems, platform, kinds).or_else(|| crate::live_update::verified_recipe_package(stems, platform, release, kinds))
+            select_asset(release, stems, platform, kinds).or_else(|| {
+                if installed.is_some_and(|version| !release.version.as_ref().is_some_and(|candidate| crate::version::is_update(candidate, version))) {
+                    return None;
+                }
+                crate::live_update::verified_recipe_package(stems, platform, release, kinds)
+            })
         })
         .flatten()
 }
@@ -2684,7 +2690,7 @@ mod tests {
         old.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()).for_each(|entry| entry.expired = true);
         for release in [&checked, &newer] {
             assert!(pick_asset_with(release, &["example"], linux, &[PackageKind::AppImage], &old).is_none());
-            assert!(pick_asset_inner(release, &["example"], linux, &[PackageKind::AppImage], true, true, &old).is_none(), "nor as an update");
+            assert!(pick_asset_inner(release, &["example"], linux, &[PackageKind::AppImage], true, true, &old, None).is_none(), "nor as an update");
         }
     }
 

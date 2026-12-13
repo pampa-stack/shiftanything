@@ -273,7 +273,7 @@ mod tests {
     }
 
     #[test]
-    fn a_release_without_a_receipt_is_refused_and_one_with_a_receipt_is_taken() {
+    fn exact_receipts_and_newer_publisher_packages_with_checksums_are_taken() {
         for (id, repo) in APPS {
             let app = CraftApp::by_id(id).expect("receipt app is in the catalog");
             assert_eq!(app.repo, *repo, "{id}");
@@ -283,12 +283,16 @@ mod tests {
                 let release = release_of(repo, receipt.tag, vec![asset_of(receipt)]);
                 assert_eq!(picked(app, &release), Some(&asset_of(receipt)), "{id} {}", receipt.tag);
             }
-            let new = unreviewed(app, "99.0.0");
-            assert!(picked(app, &new).is_none(), "{id} takes a version nobody has cycled");
-            // An Intel Mac takes the same universal image, so a version nobody cycled is refused
-            // there too (the receipted one is taken there without a cycle of its own).
+            let mut new = unreviewed(app, "99.0.0");
+            assert_eq!(picked(app, &new), new.assets.first(), "{id}");
+            new.assets[0].sha256 = None;
+            assert!(picked(app, &new).is_none(), "{id}: missing checksum");
             let intel = Platform { os: Os::MacOs, arch: Arch::X64 };
-            assert!(pick_asset(&new, &app.stems().collect::<Vec<_>>(), intel, &[app.mac_package_kind()]).is_none(), "{id} on Intel");
+            let stems = app.stems().collect::<Vec<_>>();
+            assert!(pick_asset(&new, &stems, intel, &[app.mac_package_kind()]).is_none(), "{id} on Intel: missing checksum");
+            let checksummed = unreviewed(app, "99.0.0");
+            let expected = crate::platform::recipe_platform_verified(&stems, intel).then(|| &checksummed.assets[0]);
+            assert_eq!(pick_asset(&checksummed, &stems, intel, &[app.mac_package_kind()]).map(|(asset, _)| asset), expected, "{id} on Intel");
         }
     }
 
@@ -327,12 +331,20 @@ mod tests {
     }
 
     #[test]
-    fn a_newer_release_without_a_receipt_has_no_package_here_and_the_reviewed_one_has() {
+    fn newest_package_is_offered_with_a_checksum_and_falls_back_to_the_receipt_without_one() {
         for (id, repo) in APPS {
             let app = CraftApp::by_id(id).expect("receipt app is in the catalog");
             let receipt = RECEIPTS.iter().find(|receipt| receipt.repo == *repo).expect("app has a receipt");
-            assert!(crate::platform::has_package_for(app, &release_of(repo, receipt.tag, vec![asset_of(receipt)]), MAC), "{id}");
-            assert!(!crate::platform::has_package_for(app, &unreviewed(app, "99.0.0"), MAC), "{id}");
+            let reviewed = release_of(repo, receipt.tag, vec![asset_of(receipt)]);
+            let has_package = |release: &Release| crate::platform::has_package_for(app, release, MAC);
+            let mut latest = unreviewed(app, "99.0.0");
+            assert!(has_package(&latest), "{id}: newest release has a checksum");
+            latest.assets[0].sha256 = None;
+            assert!(!has_package(&latest), "{id}: newest release has no checksum");
+            assert!(has_package(&reviewed), "{id}: reviewed package remains available");
+            let history = [latest.clone(), reviewed];
+            let fallback = crate::release::stand_in_with_package(&latest, &history, false, has_package);
+            assert_eq!(fallback.as_ref().map(|release| release.tag.as_str()), Some(receipt.tag), "{id}");
             assert!(crate::platform::reviewed_recipe_on(&app.stems().collect::<Vec<_>>(), MAC), "{id}");
         }
     }
@@ -356,9 +368,8 @@ mod tests {
         }
     }
 
-    /// The guard of the rule: an app that on macOS takes, through the generic image name, a
-    /// release it was never cycled on must be in `EXEMPT` with its reason; otherwise it needs
-    /// receipts. GridCraft has its receipts with the other reviewed assets (#104).
+    /// A newer publisher DMG needs a reviewed recipe with a signing team and a checksum,
+    /// or a documented exception.
     #[test]
     fn no_app_verified_on_macos_takes_a_never_cycled_disk_image_without_a_reason() {
         let list: serde_json::Value =
@@ -370,15 +381,23 @@ mod tests {
                 continue;
             }
             // Every Mac file name the generic rule reads, under every name the app went by.
-            let takes = app.stems().any(|stem| {
-                ["universal", "arm64", "aarch64"].iter().any(|token| {
+            let mut takes_without_reviewed_recipe = false;
+            for stem in app.stems() {
+                for token in ["universal", "arm64", "aarch64"] {
                     let name = format!("{stem}-9.8.7-macos-{token}.dmg");
                     let url = format!("{}v9.8.7/{name}", download_prefix(app.repo));
-                    let release = release_of(app.repo, "v9.8.7", vec![Asset { name, size: 40_000_000, url, sha256: Some("ab".repeat(32)) }]);
-                    picked(app, &release).is_some()
-                })
-            });
-            if takes {
+                    let mut release = release_of(app.repo, "v9.8.7", vec![Asset { name, size: 40_000_000, url, sha256: Some("ab".repeat(32)) }]);
+                    if picked(app, &release).is_some() {
+                        if repo_of(app.id) == Some(app.release_repository()) && app.mac_team.is_some() {
+                            release.assets[0].sha256 = None;
+                            assert!(picked(app, &release).is_none(), "{}: reviewed recipe requires a checksum", app.id);
+                        } else {
+                            takes_without_reviewed_recipe = true;
+                        }
+                    }
+                }
+            }
+            if takes_without_reviewed_recipe {
                 taking.push(app.id);
             }
         }

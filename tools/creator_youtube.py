@@ -53,6 +53,7 @@ import argparse
 import datetime as dt
 import concurrent.futures
 import hashlib
+import html
 import json
 import os
 import re
@@ -215,6 +216,60 @@ AZIENDE_PAROLE = [
     "our solutions", "our company", "is a company", "is a corporation", "we are a company",
     "online training provider", "professional training platform", "edtech company",
 ]
+# Canali intestati a prodotti, aziende o istituzioni, rilevati nel lotto #587.
+# L'ID della Data API resta valido quando viene rinominato l'handle.
+CANALI_ISTITUZIONALI = {
+    "UC5qxlwEKM7-5YZudb24l0bg",  # AI at Meta
+    "UCrDwWp7EBBv4NwvScIpBDOA",  # Anthropic
+    "UCvP5cfpfIgkb0Dt8o7Qt21A",  # Automattic
+    "UCtatfZMf-8EkIwASXM4ts0A",  # AssemblyAI
+    "UCHUCowIfMiQd_IeLDaftV_g",  # Audacity
+    "UCJ6q9Ie29ajGqKApbLqfBOg",  # Black Hat
+    "UCo1NHk_bgbAbDBc4JinrXww",  # Bugcrowd
+    "UC8hYZGEkI2dDO8scT8C5UQA",  # Carnegie Mellon University
+    "UCM2UeCsmt65PJ1MHP5pXs0g",  # Caspio
+    "UCvqbFHwN-nwalWPjPUKpvTA",  # Cloud Native Computing Foundation
+    "UCcabW7890RKJzL968QWEykA",  # CS50, Harvard
+    "UCqSNdDNH1Iq25ucNmqaGvig",  # Cycling '74
+    "UC79Gv3mYp6zKiSwYemEik9A",  # DataCamp
+    "UCXXyKAzv7b7u4QfOBjm5uMg",  # Dolibarr
+    "UCvtT19MZW8dq5Wwfu6B0oxw",  # .NET
+    "UCt9kG_EDX8zwGSC1-ycJJVA",  # Elementor
+    "UC8lxnUR_CzruT2KA6cb7p0Q",  # Envato
+    "UCP4bf6IHJJQehibu6ai__cg",  # Firebase
+    "UCwXdFgeE9KYzlDdR7TG9cMw",  # Flutter
+    "UCn3bV5kx77HsVwtnlCeEi_A",  # Frappe
+    "UC0JB7TSe49lg56u6qH8y_MQ",  # GDC
+    "UC7c3Kb6jYCRj4JOHHZTxKsQ",  # GitHub
+    "UCP7jMXSY2xbc3KCAE0MHQ-A",  # Google DeepMind
+    "UC_x5XG1OV2P6uZZ5FSM9Ttw",  # Google for Developers
+    "UCO5cgpkcYjnsdxZdEDR3Jog",  # Google Quantum AI
+    "UCObs0kLIrDjX2LLSybqNaEA",  # Great Learning
+    "UCk6ONJlPzjw3DohAeMSgsng",  # H2O.ai
+    "UCOf7UPMHBjAavgD0Qw5q5ww",  # HackerRank
+    "UCHlNU7kIZhRgSbhHvFoy72w",  # Hugging Face
+    "UCSNeZleDn9c74yQc-EKnVTA",  # Kaggle
+    "UCfX55Sx5hEFjoC3cNs6mCUQ",  # Linux Foundation
+    "UCP_lo1MFyx5IXDeD9s_6nUw",  # Meta Developers
+    "UCBpxspUNl1Th33XbugiHJzw",  # MIT CSAIL
+    "UCiHVTkJtWSdc9N3h0nUGWLg",  # n8n
+    "UC982FhzZx87lIWCimFiry_w",  # NHN Cloud
+    "UCAqS8G72uv9P5HG1IfgnQ9g",  # Penpot
+    "UCJq6AEgtWeZt7ziQ-fLKOeA",  # Prismic
+    "UCYzwGkfOqrevO-4TuTjPLwQ",  # RSAC
+    "UC9JWnvl5ZjZv09F5RqiLptw",  # SCALER
+    "UCzz6ructab1U44QPI3HpZEQ",  # Stanford MLSys
+    "UCCjyq_K1Xwfg8Lndy7lKMpA",  # TechCrunch
+    "UCTVZRyybOCDBL2zLXSeQVsw",  # Thunkable
+    "UCLq8gNoee7oXM7MvTdjyQvA",  # Vercel
+    "UCELSb-IYi_d5rYFOxWeOz5g",  # Webflow
+}
+
+# Canali dichiarati secondari dallo stesso creator nella pagina pubblica.
+CANALI_SECONDARI = {
+    "UC2D_ekI79trchAxgRq5mwpQ": "UCBr_Fu6q9iHYQCh13jmpbrg",  # Errichto Hard Algorithms → Errichto
+    "UCMn28O1sQGochG94HdlthbA": "UCX9NJ471o7Wie1DQe94RVIg",  # https://fazt.dev/contenido/fazt-y-fazt-code
+}
 
 # Convenzione del livello (nostra, scritta, ripetibile): le parole del canale decidono.
 LIVELLI_PAROLE: dict[str, list[str]] = {
@@ -231,6 +286,7 @@ LINGUE_TESTO = {
     "ru": ("russo", "Russian"), "uk": ("ucraino", "Ukrainian"), "pl": ("polacco", "Polish"),
     "cs": ("ceco", "Czech"), "hu": ("ungherese", "Hungarian"), "bs": ("bosniaco", "Bosnian"),
     "ja": ("giapponese", "Japanese"), "ka": ("georgiano", "Georgian"), "zh": ("cinese", "Chinese"),
+    "sk": ("slovacco", "Slovak"),
 }
 ARGOMENTI_TESTO = {
     "programmazione-ai": ("programmazione AI", "AI coding"),
@@ -348,6 +404,14 @@ FONTI_AWESOME = (
     "ArisGuimera/Tutoriales-programacion",
     "MrDonkey08/Recursos-de-computacion-e-informatica",
     "syntaxerror404page/concocimiento_en_programacion",
+    "House-of-Vibes/vibe-coding-community-and-learning-resources",
+)
+FONTI_WEB = (
+    "https://yigitkonur.com/research/ai-youtube-channels-to-follow-2026",
+    "https://keeranai.com/ai-youtubers",
+    "https://www.hyzenpro.com/best-ai-youtube-channels/",
+    "https://www.hyzenpro.com/best-ai-youtube-channels/automation/",
+    "https://aidatahub.io/youtube",
 )
 REPO_GITHUB = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+")
 LINK_PROFILO = re.compile(
@@ -365,7 +429,7 @@ PROFILI_SOCIAL = {
 def profili_da(testo: str) -> set[tuple[str, str]]:
     """Legge riferimenti, senza copiare testo, seguire link o accedere ai social."""
     profili = set()
-    for link in LINK_PROFILO.findall(testo):
+    for link in LINK_PROFILO.findall(html.unescape(testo)):
         url = urllib.parse.urlsplit(link)
         host = url.hostname.removeprefix("www.").removeprefix("m.")
         percorso = urllib.parse.unquote(url.path).rstrip("/")
@@ -400,10 +464,16 @@ def scopri_fonti(oggi: dt.date, extra: list[str], leggi=None, catalogo=None) -> 
             if REPO_GITHUB.fullmatch(nome) and not any(p in {".", ".."} for p in nome.split("/")):
                 repo.setdefault(nome.casefold(), (gruppo, nome))
 
-    def leggi_readme(voce):
-        gruppo, nome = voce
-        for file in ("README.md", "readme.md", "README.rst"):
-            url = f"https://raw.githubusercontent.com/{nome}/HEAD/{file}"
+    sorgenti = [
+        (gruppo, [f"https://raw.githubusercontent.com/{nome}/HEAD/{file}"
+                  for file in ("README.md", "readme.md", "README.rst")])
+        for gruppo, nome in repo.values()
+    ]
+    sorgenti.extend(("lista-web", [url]) for url in FONTI_WEB)
+
+    def leggi_fonte(voce):
+        gruppo, urls = voce
+        for url in urls:
             try:
                 testo = leggi(url).decode("utf-8", "replace")
             except ErroreApi as errore:
@@ -411,12 +481,12 @@ def scopri_fonti(oggi: dt.date, extra: list[str], leggi=None, catalogo=None) -> 
                     return gruppo, url, None, "lettura fallita"
             else:
                 return gruppo, url, profili_da(testo), None
-        return gruppo, url, None, "README non trovato"
+        return gruppo, urls[-1], None, "pagina non trovata" if gruppo == "lista-web" else "README non trovato"
 
     candidati = {}
     fonti = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        for gruppo, url, profili, errore in pool.map(leggi_readme, repo.values()):
+        for gruppo, url, profili, errore in pool.map(leggi_fonte, sorgenti):
             fonti[url] = {"gruppo": gruppo, "letta_il": oggi.isoformat() if errore is None else None,
                           "profili": len(profili or ()), "errore": errore}
             for profilo in sorted(profili or ()):
@@ -658,7 +728,7 @@ def argomenti_del(canale: dict) -> tuple[list[str], bool]:
 def e_azienda(canale: dict) -> bool:
     snippet = canale.get("snippet", {})
     testo = f"{snippet.get('title', '')} {snippet.get('description', '')}"
-    return bool(match_parole(testo, AZIENDE_PAROLE))
+    return canale.get("id") in CANALI_ISTITUZIONALI or bool(match_parole(testo, AZIENDE_PAROLE))
 
 
 def livello_del(canale: dict) -> str:
@@ -683,6 +753,8 @@ PAROLE_LINGUA: dict[str, set[str]] = {
     "de": {"der", "die", "das", "und", "für", "mit", "ein", "eine", "den", "von", "ist", "auf", "im", "zu", "dem", "nicht", "kanal"},
     "pl": {"i", "w", "na", "z", "do", "się", "nie", "jest", "dla", "jak", "to", "oraz", "kanał", "ai", "że", "co"},
     "cs": {"a", "v", "na", "se", "je", "pro", "to", "s", "do", "jak", "že", "kanál", "nebo", "které", "ale", "od"},
+    "sk": {"sú", "pre", "ako", "ktoré", "ktorý", "vám", "vás", "môžete", "slovenčine",
+           "umelá", "technológie", "jednoducho", "čo", "ďalšie", "teraz", "viac"},
     "hu": {"a", "az", "és", "egy", "hogy", "nem", "is", "van", "csatorna", "meg", "vagy", "mint", "ez", "videók", "ha"},
     "bs": {"je", "su", "što", "sam", "koji", "koja", "koje", "kako", "ili", "ovaj", "ovo", "kanal", "naš", "našem",
            "vještačka", "inteligencija", "učenje", "sve", "možete", "dobro", "nije", "biti"},
@@ -692,6 +764,7 @@ PAROLE_LINGUA: dict[str, set[str]] = {
 def lingua_dal_testo(testo: str) -> str | None:
     """Lingua del testo: alfabeto (cirillico, cinese, giapponese) o parole frequenti; None se non
     c'è un vincitore netto (almeno 3 parole e il doppio della seconda)."""
+    testo = re.sub(r"https?://\S+", " ", testo)
     lettere = sum(c.isalpha() for c in testo)
     cinese_giapponese = "ja" if re.search(r"[\u3040-\u30ff]", testo) else "zh"
     cirillico = "uk" if re.search(r"[іїєґ]", testo.lower()) else "ru"
@@ -1043,6 +1116,8 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
     aggiunti_per_fonte = {}
     fonti_per_scheda = {}
     da_valutare.extend(c for i, c in scoperti.items() if i not in id_in_catalogo and i not in per_canale_api)
+    da_valutare.sort(key=lambda c: c["id"] in CANALI_SECONDARI)
+    id_catalogati = id_in_catalogo | per_canale_api.keys()
     for canale in da_valutare:
         statistiche = canale.get("statistics", {})
         snippet = canale.get("snippet", {})
@@ -1051,6 +1126,11 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
         url = url_canale(custom_url if scoperta is None or custom_url.startswith("@") else None, canale["id"])
         if url.rstrip("/").casefold() in per_url:
             # Canale già in catalogo con un'altra URL: niente scheda doppia, resta quella verificata.
+            continue
+        principale = CANALI_SECONDARI.get(canale["id"])
+        if principale in id_catalogati:
+            motivo_fuori.append({"canale": snippet.get("title", canale["id"]), "motivo": "canale secondario",
+                                 "fonte": fonte_api(principale)})
             continue
         iscritti = int(statistiche.get("subscriberCount") or 0)
         se_non_passa = {}
@@ -1127,6 +1207,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
         for fonte in fonti_scheda:
             aggiunti_per_fonte[fonte] = aggiunti_per_fonte.get(fonte, 0) + 1
         voci.append(voce_nuova)
+        id_catalogati.add(canale["id"])
         per_id[identificativo] = voce_nuova
         per_url[voce_nuova["channels"][0]["url"].rstrip("/").casefold()] = voce_nuova
         passati.add(identificativo)

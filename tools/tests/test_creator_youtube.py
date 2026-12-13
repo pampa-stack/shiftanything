@@ -757,6 +757,24 @@ class TestFonti587(unittest.TestCase):
         self.assertEqual(cy.lingua_dal_testo(
             "I teach software engineering on this channel and on my blog. 中文"), "en")
         self.assertEqual(cy.lingua_dal_testo("이 채널에서는 인공지능을 공부합니다."), "ko")
+        self.assertEqual(cy.lingua_dal_testo(
+            "この動画は人工知能の解説です。 https://example.test/very-long-link-to-download-the-resources"), "ja")
+
+    def test_un_canale_istituzionale_e_un_secondario_non_contano_come_creator(self):
+        from unittest import mock
+
+        id_principale, id_secondario, id_istituzione = ("UC" + c * 22 for c in "FGH")
+        canali = [canale(i, titolo, titolo.lower(), iscritti=50_000, attivo_giorni_fa=1,
+                         descrizione="Programming tutorials on this channel", lingua_audio="en")
+                  for i, titolo in ((id_secondario, "Secondo"), (id_principale, "Primo"), (id_istituzione, "Istituto"))]
+        fonti = {("id", c["id"]): ["lista"] for c in canali}
+        with mock.patch.object(cy, "CANALI_SECONDARI", {id_secondario: id_principale}):
+            with mock.patch.object(cy, "CANALI_ISTITUZIONALI", {id_istituzione}):
+                doc, report, _, _ = giro_isolato(
+                    [], canali, {}, scoperta=(fonti, {"lista": {"errore": None}}))
+        self.assertEqual([v["name"] for v in doc["entries"]], ["Primo"])
+        self.assertEqual({r["motivo"] for r in report["fuori"]},
+                         {"canale secondario", "canale aziendale (non un creator)"})
 
     def test_la_ricerca_facoltativa_conserva_le_due_fonti(self):
         id_video = "UC" + "E" * 22
@@ -781,14 +799,17 @@ class TestFonti587(unittest.TestCase):
             if url == "https://raw.githubusercontent.com/prova/catalogo/HEAD/README.md":
                 return (b"https://youtube.com/@voce https://twitter.com/voce "
                         b"https://youtube.com.example/@falso https://youtube.com/watch?v=falso")
+            if url == "https://example.test/lista":
+                return b'<a href="https://www.youtube.com/@voce">Canale</a>'
             self.fail(f"Richiesta inattesa: {url}")
 
         with mock.patch.object(cy, "FONTI_AWESOME", ("prova/awesome",)):
-            candidati, fonti = cy.scopri_fonti(OGGI, [], readme, ["prova/catalogo"])
+            with mock.patch.object(cy, "FONTI_WEB", ("https://example.test/lista",)):
+                candidati, fonti = cy.scopri_fonti(OGGI, [], readme, ["prova/catalogo"])
         self.assertEqual(set(candidati), {("handle", "voce"), ("x", "voce")})
         self.assertEqual(set(candidati[("handle", "voce")]), set(fonti))
-        self.assertEqual(set(candidati[("x", "voce")]), set(fonti))
-        self.assertEqual({f["gruppo"] for f in fonti.values()}, {"awesome", "catalogo"})
+        self.assertEqual(set(candidati[("x", "voce")]), set(fonti) - {"https://example.test/lista"})
+        self.assertEqual({f["gruppo"] for f in fonti.values()}, {"awesome", "catalogo", "lista-web"})
 
     def test_gli_alias_legacy_non_sono_handle(self):
         riferimenti = cy.profili_da(

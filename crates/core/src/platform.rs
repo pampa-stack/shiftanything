@@ -176,7 +176,7 @@ impl Platform {
 
     /// Asset platform tokens to try, best first. Windows can fall back to emulated builds.
     /// macOS prefers universal builds and only accepts packages with code for the current CPU.
-    pub(crate) fn tokens(self) -> &'static [&'static str] {
+    pub fn tokens(self) -> &'static [&'static str] {
         match (self.os, self.arch) {
             (Os::Windows, Arch::X64) => &["windows-x64", "windows-x86"],
             (Os::Windows, Arch::X86) => &["windows-x86"],
@@ -352,6 +352,7 @@ pub fn parse_asset_name(name: &str, stems: &[&str]) -> Option<AssetName> {
             if crate::version::parse(version).is_none() || !version.starts_with(|c: char| c.is_ascii_digit()) {
                 continue;
             }
+            let arch = if os == "macos" && matches!(arch, "universal2" | "x86_64+arm64") { "universal" } else { arch };
             return Some(AssetName { stem: (*stem).to_string(), version: version.to_string(), token: format!("{os}-{arch}"), kind });
         }
         if let Some(rest) = strip_stem_prefix(base, stem, '_') {
@@ -360,9 +361,15 @@ pub fn parse_asset_name(name: &str, stems: &[&str]) -> Option<AssetName> {
             if crate::version::parse(version).is_none() || !version.starts_with(|c: char| c.is_ascii_digit()) {
                 continue;
             }
-            let arch_token = if suffix == "x86_64" || suffix.starts_with("x86_64_") { "x86_64" } else { suffix.split('_').next().unwrap_or("") };
+            let arch_token = if suffix == "x86_64+arm64" || suffix.starts_with("x86_64+arm64_") {
+                "universal"
+            } else if suffix == "x86_64" || suffix.starts_with("x86_64_") {
+                "x86_64"
+            } else {
+                suffix.split('_').next().unwrap_or("")
+            };
             let token = match (kind, arch_token) {
-                (PackageKind::Dmg, "universal") => Some("macos-universal".to_string()),
+                (PackageKind::Dmg, "universal" | "universal2") => Some("macos-universal".to_string()),
                 (PackageKind::Dmg, "x86_64" | "x64") => Some("macos-x86_64".to_string()),
                 (PackageKind::Dmg, "aarch64" | "arm64") => Some("macos-aarch64".to_string()),
                 (PackageKind::Msi | PackageKind::PortableZip, "x86_64" | "x64") => Some("windows-x64".to_string()),
@@ -571,7 +578,11 @@ fn pick_asset_inner<'a>(
     if crate::auto_check::checked(auto, stems, platform) {
         return crate::auto_check::passed_asset(auto, stems, platform, release, kinds);
     }
-    (for_update || recipe_platform_verified(stems, platform)).then(|| select_asset(release, stems, platform, kinds)).flatten()
+    (for_update || recipe_platform_verified(stems, platform))
+        .then(|| {
+            select_asset(release, stems, platform, kinds).or_else(|| crate::live_update::verified_recipe_package(stems, platform, release, kinds))
+        })
+        .flatten()
 }
 
 fn localsend_windows_package<'a>(release: &'a Release, platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
@@ -3132,10 +3143,9 @@ mod tests {
         assert!(!select(&latest, platform));
     }
 
-    /// #104: on macOS GridCraft takes only a disk image with a receipt, even when the release's
-    /// `SHA256SUMS.txt` vouches for a newer one. Since #123 its Linux x64 AppImage goes by receipts too.
+    /// A receipt still binds its exact asset while newer releases can pass automatic checks.
     #[test]
-    fn gridcraft_on_macos_installs_only_a_version_with_a_receipt() {
+    fn gridcraft_keeps_exact_receipts_and_accepts_newer_publisher_packages() {
         use crate::release::{Asset, release_from_sums};
 
         let app = crate::CraftApp::by_id("gridcraft").unwrap();
@@ -3158,9 +3168,8 @@ mod tests {
         };
         let mut untested = release_from_sums(app.repo, "v0.21.0", &[]);
         untested.assets = vec![newer("gridcraft-0.21.0-macos-universal.dmg"), newer("gridcraft-0.21.0-linux-x86_64.AppImage")];
-        assert!(!has_package_for(app, &untested, mac), "no receipt, no Mac package");
-        // The AppImage goes by a receipt on Linux too since #123: the 0.20.0 cycle has one, 0.21.0 has not.
-        assert!(!has_package_for(app, &untested, linux), "no receipt, no Linux AppImage");
+        assert!(!has_package_for(app, &untested, mac), "GridCraft uses a separate Mac recipe");
+        assert!(has_package_for(app, &untested, linux));
         assert!(has_package_for(app, &receipted, linux), "the cycled 0.20.0 AppImage is taken");
     }
 
@@ -3790,9 +3799,38 @@ mod tests {
     ];
 
     #[test]
+    fn photocraft_selects_the_latest_hashed_universal_dmg_on_apple_silicon() {
+        let app = crate::CraftApp::by_id("photocraft").unwrap();
+        let host = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let tag = "v0.24.6";
+        for arch in ["universal", "universal2", "x86_64+arm64"] {
+            // Version and canonical DMG name from storytold/photocraft's v0.24.6 GitHub release.
+            // Other architecture labels and the hash are generated test inputs.
+            let name = format!("photocraft-0.24.6-macos-{arch}.dmg");
+            let mut release = Release {
+                tag: tag.into(),
+                version: crate::version::parse(tag),
+                assets: vec![Asset {
+                    url: format!("{}{tag}/{name}", crate::release::download_prefix(app.repo)),
+                    name: name.clone(),
+                    size: 1,
+                    sha256: Some("a".repeat(64)),
+                }],
+                ..Release::default()
+            };
+            assert_eq!(pick_asset(&release, &[app.id], host, &[PackageKind::Dmg]).map(|(asset, _)| &asset.name), Some(&name));
+            let installed = crate::version::parse("0.23.1");
+            assert!(has_package_for_update_from(app, &release, host, installed.as_ref()));
+            release.assets[0].sha256 = None;
+            assert!(!has_package_for(app, &release, host));
+            assert!(!has_package_for_update_from(app, &release, host, installed.as_ref()));
+        }
+    }
+
+    #[test]
     fn macos_prefers_the_published_universal_build() {
         // PhotoCraft v0.9.0's GitHub metadata, trimmed to its desktop DMG, under the name of the
-        // example app: PhotoCraft itself installs only a reviewed image on macOS (#123).
+        // example app: PhotoCraft's historical releases still require a matching receipt.
         let json = include_str!("../tests/fixtures/photocraft-release.json").replace("photocraft", EXAMPLE);
         let mut r = crate::release::parse_github_release(&json, &format!("storytold/{EXAMPLE}")).unwrap();
         // Split builds must not outrank the published universal DMG, even when listed first.

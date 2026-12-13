@@ -274,6 +274,11 @@
   }
   // The newest release has no package for this system, so an older one is offered (#105).
   function standInNote(snapshot, app) {
+    const withoutChecksum = app?.update_without_checksum;
+    if (withoutChecksum && app.installed_version !== withoutChecksum) {
+      return it ? `Aggiornamento senza hash: la versione ${withoutChecksum} non pubblica un SHA-256 per questo pacchetto.`
+        : `Update without a checksum: version ${withoutChecksum} does not publish a SHA-256 for this package.`;
+    }
     const newer = app?.newer_without_package;
     const offered = app?.latest_version;
     if (!newer || !offered || app.installed_version === newer) return undefined;
@@ -343,7 +348,7 @@
       };
     }
     // The reason comes from the app's own list (`install_reasons`): the page only words it. No code, no reason line.
-    const why = notOfferedReason(reasonCode(snapshot, appId));
+    const why = standIn || notOfferedReason(reasonCode(snapshot, appId));
     if (!why && snapshot.install_checks_pending?.includes(appId)) {
       return {label:it?'Controllo…':'Checking…', enabled:false, busy:true, reason:it?'Controllo del pacchetto…':'Checking package…'};
     }

@@ -1159,7 +1159,15 @@ fn bind_or_follow_author(
     #[cfg(target_os = "macos")]
     mac_publisher::expect_signer(None);
     if !live_update_bound(app, release, asset, kind, existing) {
-        return bind_artifact_version(app, release, asset);
+        let Err(original) = bind_artifact_version(app, release, asset) else { return Ok(()) };
+        let stems: Vec<_> = app.stems().collect();
+        if !artcraft_launcher_core::Platform::current().is_some_and(|platform| {
+            (existing.is_some() || artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform))
+                && artcraft_launcher_core::live_update::verified_recipe_package(&stems, platform, release, &[kind])
+                    .is_some_and(|(candidate, _)| candidate == asset)
+        }) {
+            return Err(original);
+        }
     }
     bind_coherence(app, release, asset)?;
     confirm_digest_with_github(app, release, asset, http)?;
@@ -1192,9 +1200,91 @@ fn confirm_digest_with_github(app: &CraftApp, release: &Release, asset: &Asset, 
         .get_text(&url)
         .map_err(|why| format!("couldn't confirm {}'s checksum with GitHub ({why}), so it wasn't updated.", app.name))?
         .ok_or_else(|| format!("GitHub has no release {} of {}, so it wasn't updated.", release.tag, app.name))?;
-    artcraft_launcher_core::live_update::digest_is_published(&json, repo, asset)
-        .then_some(())
-        .ok_or_else(|| format!("GitHub does not publish the checksum in hand for {}, so it wasn't updated.", asset.name))
+    let published = release::parse_github_release(&json, repo)?;
+    let candidate = published.assets.iter().find(|found| found.name == asset.name && found.url == asset.url && found.size == asset.size);
+    if published.tag == release.tag
+        && !published.prerelease
+        && let Some(candidate) = candidate
+    {
+        let expected = match &candidate.sha256 {
+            Some(digest) => Some(digest.clone()),
+            None => github_release_checksum(repo, &published, candidate, &mut |url| http.get_text(url))?,
+        };
+        if expected.is_some() && expected == asset.sha256 {
+            return Ok(());
+        }
+    }
+    Err(format!("The publisher's release does not confirm the checksum for {}, so it wasn't installed.", asset.name))
+}
+
+/// A manifest or sidecar from the same GitHub release as the selected package.
+pub(crate) fn github_release_checksum(
+    repo: &str,
+    release: &Release,
+    asset: &Asset,
+    fetch: &mut impl FnMut(&str) -> Result<Option<String>, String>,
+) -> Result<Option<String>, String> {
+    let prefix = format!("{}{}/", release::download_prefix(repo), release.tag);
+    let canonical = |file: &Asset| release::valid_file_name(&file.name) && file.url == format!("{prefix}{}", file.name);
+    let sidecar = format!("{}.sha256", asset.name);
+    let files = release.sums_asset().into_iter().chain(release.assets.iter().filter(|file| file.name == sidecar));
+    let mut failed = None;
+    for file in files.filter(|file| canonical(file)) {
+        match fetch(&file.url) {
+            Ok(Some(text)) => {
+                if let Some(hash) = checksum_for_file(&text, &asset.name, file.name == sidecar) {
+                    return Ok(Some(hash));
+                }
+            }
+            Ok(None) => {}
+            Err(error) => failed = Some(error),
+        }
+    }
+    failed.map_or(Ok(None), Err)
+}
+
+fn checksum_for_file(text: &str, name: &str, sidecar: bool) -> Option<String> {
+    if sidecar && release::is_hex64(text.trim()) {
+        return Some(text.trim().to_ascii_lowercase());
+    }
+    let mut matching = release::parse_sha256sums(text).into_iter().filter(|(_, file)| file == name).map(|(hash, _)| hash);
+    let hash = matching.next()?;
+    matching.all(|other| other == hash).then_some(hash)
+}
+
+#[cfg(test)]
+#[test]
+fn publisher_checksum_matches_the_selected_filename() {
+    let hash = "a".repeat(64);
+    let different_hash = "b".repeat(64);
+    let manifest = format!("{different_hash}  other.dmg\n{hash} *app.dmg\n");
+    assert_eq!(checksum_for_file(&manifest, "app.dmg", false).as_deref(), Some(hash.as_str()));
+    assert_eq!(checksum_for_file(&manifest, "missing.dmg", false), None);
+    assert_eq!(checksum_for_file(&hash, "app.dmg", true).as_deref(), Some(hash.as_str()));
+    assert_eq!(checksum_for_file(&hash, "app.dmg", false), None);
+    assert_eq!(checksum_for_file(&format!("{manifest}{different_hash}  app.dmg"), "app.dmg", false), None);
+}
+
+#[cfg(test)]
+#[test]
+fn publisher_sidecar_must_belong_to_the_same_release() {
+    let repo = "alice/alpha";
+    let tag = "v2.0.0";
+    let prefix = format!("{}{tag}/", release::download_prefix(repo));
+    let asset = Asset { name: "app.dmg".into(), url: format!("{prefix}app.dmg"), size: 10, sha256: None };
+    let mut release = Release {
+        tag: tag.into(),
+        assets: vec![Asset { name: "app.dmg.sha256".into(), url: "https://example.invalid/app.dmg.sha256".into(), size: 64, sha256: None }],
+        ..Release::default()
+    };
+    assert_eq!(github_release_checksum(repo, &release, &asset, &mut |_| panic!("unexpected fetch")).unwrap(), None);
+    release.assets[0].url = format!("{prefix}app.dmg.sha256");
+    let hash = "b".repeat(64);
+    let got = github_release_checksum(repo, &release, &asset, &mut |url| {
+        assert_eq!(url, release.assets[0].url);
+        Ok(Some(hash.clone()))
+    });
+    assert_eq!(got.unwrap(), Some(hash));
 }
 
 pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
@@ -1864,6 +1954,9 @@ pub(crate) fn download(app: &CraftApp, release: &Release, asset: &Asset, job: &m
     }
     let sha = match &asset.sha256 {
         Some(s) => Some(s.clone()),
+        None if asset.url == format!("{}{}/{}", release::download_prefix(app.release_repository()), release.tag, asset.name) => {
+            github_release_checksum(app.release_repository(), release, asset, &mut |url| job.http.get_text(url))?
+        }
         None => published_checksum(release, asset, job.http)?,
     };
     let Some(sha) = sha else {

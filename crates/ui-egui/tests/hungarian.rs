@@ -65,6 +65,7 @@ fn release(id: &str, v: &str, at: i64) -> Release {
         notes: String::new(),
         prerelease: false,
         newer_without_package: None,
+        update_without_checksum: None,
         assets: vec![Asset {
             name: name.clone(),
             size: 150 << 20,

@@ -25,7 +25,7 @@ use crate::time::parse_rfc3339;
 pub const FEED_URL: &str = "https://api.storyteller.ai/v1/craft_apps/release_info";
 
 /// An app's entry is trusted for this long after storyteller-web fetched it.
-pub const MAX_AGE: i64 = 24 * 3600;
+pub const MAX_AGE: i64 = 3600;
 
 /// The feed, read leniently.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -199,6 +199,7 @@ impl FeedRelease {
             prerelease: self.prerelease,
             assets,
             newer_without_package: None,
+            update_without_checksum: None,
         })
     }
 }
@@ -432,7 +433,8 @@ mod tests {
         assert_eq!(r.published_at, parse_rfc3339("2026-10-09T10:00:00Z"));
         // Fresh, and no release yet.
         assert_eq!(feed.answer(app("soundcraft"), NOW), FeedAnswer::Fresh(None));
-        // Never fetched, more than a day old, or not listed: ask GitHub.
+        // Never fetched, more than an hour old, or not listed: ask GitHub.
+        assert_eq!(feed.answer(app("photocraft"), NOW + MAX_AGE + 1), FeedAnswer::AskGitHub);
         assert_eq!(feed.answer(app("filmcraft"), NOW), FeedAnswer::AskGitHub);
         assert_eq!(feed.answer(app("vectorcraft"), NOW), FeedAnswer::AskGitHub);
         assert_eq!(feed.answer(app("wordcraft"), NOW), FeedAnswer::AskGitHub);

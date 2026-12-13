@@ -230,10 +230,68 @@ fn renamed(repo: &str, earlier: &Earlier, version: &str) -> Vec<String> {
 
 /// The checks 1 and 2: the file is the release's own, canonical, with a published hash and a size.
 fn official(repo: &str, release: &Release, asset: &Asset) -> bool {
-    valid_file_name(&asset.name)
-        && asset.size > 0
-        && asset.url == format!("{}{}/{}", download_prefix(repo), release.tag, asset.name)
-        && asset.sha256.as_deref().is_some_and(is_hex64)
+    canonical_asset(repo, release, asset) && asset.sha256.as_deref().is_some_and(is_hex64)
+}
+
+fn canonical_asset(repo: &str, release: &Release, asset: &Asset) -> bool {
+    valid_file_name(&asset.name) && asset.size > 0 && asset.url == format!("{}{}/{}", download_prefix(repo), release.tag, asset.name)
+}
+
+/// Receipted Craft apps with a versioned package name can install a stable publisher release
+/// after the automatic checks. The platform offer rule still applies to new installs.
+pub fn verified_recipe_package<'a>(
+    stems: &[&str],
+    platform: Platform,
+    release: &'a Release,
+    kinds: &[PackageKind],
+) -> Option<(&'a Asset, PackageKind)> {
+    verified_recipe_candidate(stems, platform, release, kinds, |asset| asset.sha256.as_deref().is_some_and(is_hex64))
+}
+
+/// Whether the otherwise compatible stable package has no published hash.
+pub fn verified_recipe_missing_checksum(stems: &[&str], platform: Platform, release: &Release, kinds: &[PackageKind]) -> bool {
+    verified_recipe_candidate(stems, platform, release, kinds, |asset| asset.sha256.is_none()).is_some()
+}
+
+fn verified_recipe_candidate<'a>(
+    stems: &[&str],
+    platform: Platform,
+    release: &'a Release,
+    kinds: &[PackageKind],
+    checksum: impl Fn(&Asset) -> bool,
+) -> Option<(&'a Asset, PackageKind)> {
+    let app = stems.iter().find_map(|id| crate::CraftApp::by_id(id))?;
+    let repo = app.release_repository();
+    if !crate::platform::official_craft_suite(stems) {
+        return None;
+    }
+    let kind = match platform.os {
+        Os::MacOs if app.mac_team.is_some() && crate::release::mac_receipt_repo(app.id) == Some(repo) => PackageKind::Dmg,
+        Os::Linux if crate::release::linux_receipt_repo(app.id) == Some(repo) => PackageKind::AppImage,
+        _ => return None,
+    };
+    if !kinds.contains(&kind) {
+        return None;
+    }
+    let version = stable(release)?;
+    // Historical releases retain their exact receipt requirements.
+    let mac = crate::mac_receipts::RECEIPTS.iter().filter(|row| row.repo == repo && kind == PackageKind::Dmg).map(|row| row.tag);
+    let linux = crate::linux_receipts::RECEIPTS.iter().filter(|row| row.repo == repo && kind == PackageKind::AppImage).map(|row| row.tag);
+    let newest_reviewed = mac.chain(linux).filter_map(|tag| crate::release::release_tag_version(repo, tag)).max_by(crate::version::compare)?;
+    if !release.version.as_ref().is_some_and(|candidate| crate::version::is_update(candidate, &newest_reviewed)) {
+        return None;
+    }
+    if crate::release::release_tag_version(repo, &release.tag).as_ref() != release.version.as_ref() {
+        return None;
+    }
+    let candidates: Vec<_> = release
+        .assets
+        .iter()
+        .filter(|asset| canonical_asset(repo, release, asset) && checksum(asset))
+        .filter_map(|asset| crate::platform::parse_asset_name(&asset.name, stems).map(|name| (asset, name)))
+        .filter(|(_, name)| name.kind == kind && name.version == version)
+        .collect();
+    crate::platform::first_compatible_asset(&candidates, platform, &[kind])
 }
 
 /// Whether the recipe an install of `kind` needs is there: the install refuses a folder or a `.deb` without one.

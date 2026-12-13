@@ -2337,7 +2337,11 @@ fn replace_consent<'a>(occupied: Option<&'a std::path::Path>, approved: Option<&
 /// What a finished install tells the user.
 fn installed_text(app: &CraftApp, update: bool, release: &Release) -> String {
     let verb = if update { "updated to" } else { "installed:" };
-    format!("{} {verb} {}", app.name, release.version_label())
+    let result = format!("{} {verb} {}", app.name, release.version_label());
+    if let Some(version) = &release.update_without_checksum {
+        return format!("{result}. Update without a checksum: {version} does not publish a SHA-256 for this package.");
+    }
+    result
 }
 
 /// Whether an install whose job failed with `error` went in all the same. Only a failed call
@@ -2681,8 +2685,15 @@ fn sweep(
                         None if *track != VersionTrack::Stable => track_answer(app, track, feed, source.as_ref(), shared, force, now),
                         None => {
                             let (latest, from, used) = latest_for(app, feed, fallback, source.as_ref(), shared, options.prereleases, force, now);
-                            let latest = latest
-                                .map(|answer| with_package_here(app, answer, platform, feed, source.as_ref(), shared, options.prereleases, force));
+                            let latest = latest.map(|mut answer| {
+                                if let (LatestRelease::Found(release), Some(platform), Some(http)) = (&mut answer, platform, http)
+                                    && (shared.has_copy(app)
+                                        || artcraft_launcher_core::platform::recipe_platform_verified(&app.stems().collect::<Vec<_>>(), platform))
+                                {
+                                    resolve_release_checksums(app, release, platform, http);
+                                }
+                                with_package_here(app, answer, platform, feed, source.as_ref(), shared, options.prereleases, force)
+                            });
                             adopt_known_copy(app, platform, feed, source.as_ref(), shared, paths, force);
                             (latest, from, used)
                         }
@@ -2713,6 +2724,34 @@ fn sweep(
         }
     });
     sources.into_inner().unwrap_or_else(PoisonError::into_inner)
+}
+
+fn resolve_release_checksums(app: &CraftApp, release: &mut Release, platform: Platform, http: &Http) {
+    let repo = app.release_repository();
+    let prefix = format!("{}{}/", artcraft_launcher_core::release::download_prefix(repo), release.tag);
+    let stems: Vec<_> = app.stems().collect();
+    let mut texts = HashMap::new();
+    let mut fetch = |url: &str| texts.entry(url.to_string()).or_insert_with(|| http.get_text(url)).clone();
+    let findings: Vec<_> = release
+        .assets
+        .iter()
+        .filter(|asset| {
+            asset.sha256.is_none()
+                && asset.url == format!("{prefix}{}", asset.name)
+                && artcraft_launcher_core::platform::parse_asset_name(&asset.name, &stems)
+                    .is_some_and(|parsed| platform.tokens().contains(&parsed.token.as_str()) && app.installs(parsed.kind))
+        })
+        .map(|asset| (asset.name.clone(), install::github_release_checksum(repo, release, asset, &mut fetch)))
+        .collect();
+    let unfetched = findings.iter().any(|(_, answer)| answer.is_err());
+    let sums: Vec<_> = findings.into_iter().filter_map(|(name, answer)| answer.ok().flatten().map(|hash| (hash, name))).collect();
+    release.apply_sums(&sums);
+    if !unfetched
+        && artcraft_launcher_core::live_update::verified_recipe_missing_checksum(&stems, platform, release, platform.download_kinds())
+        && !artcraft_launcher_core::platform::has_package_for(app, release, platform)
+    {
+        release.update_without_checksum = Some(release.version_label().into());
+    }
 }
 
 /// Publishes one app's answer to the shared state, or handles the launcher's own update check
@@ -2817,7 +2856,7 @@ struct Fallback {
 /// - Until every app has loaded once: if the feed doesn't answer after its retries, GitHub is
 ///   asked fairly freely (every 5 minutes per app).
 /// - After that: the feed's last answer stands in while it fails, and GitHub is asked only for
-///   apps the feed doesn't list or hasn't refreshed in a day, or once the feed has seriously
+///   apps the feed doesn't list or hasn't refreshed in an hour, or once the feed has seriously
 ///   failed (several checks in a row and an hour without an answer); then hourly per app.
 fn feed_and_fallback(http: &Http, paths: &Paths, shared: &Shared) -> (Option<Feed>, Fallback) {
     let saved = load_feed(paths);
@@ -2999,6 +3038,14 @@ fn with_package_here(
     let has_copy = shared.has_copy(app);
     let stand_in = source.versions(&query).ok().or_else(|| source.saved_versions(&query)).and_then(|releases| {
         artcraft_launcher_core::release::stand_in_with_package(release, &releases, prereleases, |candidate| {
+            if release.update_without_checksum.is_some() {
+                let repo = app.release_repository();
+                return candidate.assets.iter().any(|asset| match platform.os {
+                    Os::MacOs => artcraft_launcher_core::release::reviewed_mac_receipt_asset(repo, candidate, asset),
+                    Os::Linux => artcraft_launcher_core::release::reviewed_linux_receipt_asset(repo, candidate, asset),
+                    _ => false,
+                }) && artcraft_launcher_core::platform::has_package_for(app, candidate, platform);
+            }
             // An installed copy keeps the stand-in search where the app is no longer offered (#204).
             if has_copy {
                 artcraft_launcher_core::platform::has_package_for_update_from(app, candidate, platform, installed_version.as_ref())
@@ -4879,9 +4926,9 @@ mod tests {
         assert_eq!(used, Some(Source::GitHubApi));
         assert_eq!(github.0.load(Ordering::SeqCst), 4);
 
-        // A feed entry more than a day old doesn't count.
+        // A feed entry more than an hour old doesn't count.
         let fresh_shared = super::tests::shared();
-        let (_, _, used) = latest_for(photo, Some(&feed), LOADED, &github, &fresh_shared, false, false, NOW + 2 * 86_400);
+        let (_, _, used) = latest_for(photo, Some(&feed), LOADED, &github, &fresh_shared, false, false, NOW + GITHUB_FALLBACK_EVERY + 1);
         assert_eq!(used, Some(Source::GitHubApi));
     }
 
@@ -4928,7 +4975,10 @@ mod tests {
         assert_eq!(github.0.load(Ordering::SeqCst), 2, "due again after an hour");
         // Nothing saved from GitHub for this track (pre-releases just turned on): the feed's stable.
         *github.1.lock().unwrap() = None;
-        let (latest, _, used) = latest_for(photo, Some(&feed), pre, &github, &shared, true, false, NOW + GITHUB_FALLBACK_EVERY + 10 * 60);
+        let now = NOW + GITHUB_FALLBACK_EVERY + 10 * 60;
+        let mut refreshed = feed.clone();
+        refreshed.apps.values_mut().for_each(|entry| entry.fetched_at = Some(now));
+        let (latest, _, used) = latest_for(photo, Some(&refreshed), pre, &github, &shared, true, false, now);
         assert_eq!((tag(latest), used), ("v0.6.0".to_string(), Some(Source::Feed)));
     }
 

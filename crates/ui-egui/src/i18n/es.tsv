@@ -54,6 +54,7 @@
 	Open {installed} without updating. {latest} stays available.	Abrir {installed} sin actualizar. {latest} sigue disponible.
 	{latest} is out, but Sh*ftAnything can't install it over this copy.	{latest} ya está disponible, pero Sh*ftAnything no puede instalarla sobre esta copia.
 	{latest} has no package for this system yet.	{latest} aún no tiene un paquete para este sistema.
+	Update without a checksum: {latest} does not publish a SHA-256 for this package.	Update without a checksum: {latest} does not publish a SHA-256 for this package.
 	Sh*ftAnything can't install version {version} over this copy.	Sh*ftAnything no puede instalar la versión {version} sobre esta copia.
 	Download for {os}	Descargar para {os}
 	Download	Descargar

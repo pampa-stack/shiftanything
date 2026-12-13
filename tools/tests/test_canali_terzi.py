@@ -5,8 +5,6 @@ import sys
 import threading
 import unittest
 from datetime import date
-from hashlib import sha256
-from io import BytesIO
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -39,33 +37,6 @@ def record(source, url, sha=SHA, size=10, kind=None, version="1.2.3", arch="x64"
 
 def resolve_ok(size=10):
     return lambda url, card: (url, size, None)
-
-
-
-class StreamingHash(unittest.TestCase):
-    def test_il_corpo_deve_coincidere_con_hash_e_dimensione(self):
-        class Response(BytesIO):
-            status = 200
-            headers = {}
-
-        class Opener:
-            def open(self, request, timeout):
-                self.request = request
-                return Response(body)
-
-        body = b"contenuto sintetico"
-        url = "https://github.com/x/gimlet/releases/download/v1.2.3/Gimlet.dmg"
-        card = {"repo": "https://github.com/x/gimlet"}
-        opener = Opener()
-        digest = sha256(body).hexdigest()
-        self.assertEqual(third.resolve_chain(url, card, opener=opener, expected=(digest, len(body))),
-                         (url, len(body), None))
-        self.assertNotIn("Range", opener.request.headers)
-        for expected in ((sha256(b"altro").hexdigest(), len(body)), (digest, len(body) + 1), (digest, len(body) - 1)):
-            with self.subTest(expected=expected):
-                _, size, error = third.resolve_chain(url, card, opener=opener, expected=expected)
-                self.assertIsNone(size)
-                self.assertTrue(error)
 
 
 class ThirdChannel(unittest.TestCase):

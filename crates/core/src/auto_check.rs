@@ -553,6 +553,14 @@ pub fn active() -> AutoChecked {
     run().clone().unwrap_or_default()
 }
 
+/// The commit this signed catalog checked for a particular Flathub app.
+pub(crate) fn catalog_flathub_commit(app: &str, flatpak_id: &str) -> Option<String> {
+    let guard = run();
+    let entry = guard.as_ref()?.get("linux")?.get("x64")?.get(app)?;
+    (!entry.expired && entry.source == Source::Flathub && entry.kind == PackageKind::Flatpak && entry.asset == flatpak_id)
+        .then(|| entry.sha256.clone())
+}
+
 /// The ids with a check that has not expired, for one system and architecture.
 pub fn ids(auto: &AutoChecked, system: &str, architecture: &str) -> BTreeSet<String> {
     let entries = auto.get(system).and_then(|architectures| architectures.get(architecture));

@@ -226,6 +226,16 @@
         "source": "digest",
         "tag": "v0.39.0"
       },
+      "firmware": {
+        "asset": "org.gnome.Firmware",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "2abddff163d32c44edabbed27d3042439ee7a16887886dbf2c04ae0e23536523",
+        "size": 1501242,
+        "source": "flathub",
+        "tag": "49.0"
+      },
       "fluent-reader": {
         "asset": "Fluent.Reader.1.3.2.AppImage",
         "date": "2026-12-12",
@@ -654,6 +664,26 @@
         "source": "digest",
         "tag": "v1.2.3"
       },
+      "signal-desktop": {
+        "asset": "org.signal.Signal",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "9051625fcc21fd186536ad03978917f29a5e04d73c3ef70f0d3dcea60b405d56",
+        "size": 157607288,
+        "source": "flathub",
+        "tag": "v8.38.0"
+      },
+      "sioyek": {
+        "asset": "com.github.ahrm.sioyek",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "5a23fc0b35f521a791e4fffd50e5559b23741e228d5b938ea711ec58fdb1380d",
+        "size": 56005467,
+        "source": "flathub",
+        "tag": "v2.0.0"
+      },
       "skills-hub": {
         "asset": "Skills-Hub-v1.2.0-Linux-x64.AppImage",
         "date": "2026-12-13",
@@ -763,6 +793,16 @@
         "size": 42260984,
         "source": "digest",
         "tag": "v0.3.9"
+      },
+      "tigervnc": {
+        "asset": "org.tigervnc.vncviewer",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "1dcd97952b5b725aa4106da3e20c4bde009174364cd4f6d2bee4fc997e9ae33c",
+        "size": 5313297,
+        "source": "flathub",
+        "tag": "v1.16.2"
       },
       "traycer": {
         "asset": "traycer-desktop-linux-x86_64.AppImage",
@@ -990,6 +1030,22 @@
         "source": "digest",
         "tag": "v6.3.5"
       },
+      "bespoke-synth": {
+        "asset": "BespokeSynth-Mac-1_3_0.dmg",
+        "date": "2026-12-13",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.ryanchallinor.bespokesynth",
+          "bundle_name": "BespokeSynth",
+          "team": "J5RJ562GN5"
+        },
+        "sample": false,
+        "sha256": "f31f37593fb4e1981701775be8bc1b700608d1ce3ddbdc4da336615d5eff79b6",
+        "size": 74662940,
+        "source": "homebrew",
+        "tag": "v1.3.0",
+        "url": "https://github.com/BespokeSynth/BespokeSynth/releases/download/v1.3.0/BespokeSynth-Mac-1_3_0.dmg"
+      },
       "beszel": {
         "asset": "beszel_darwin_arm64.tar.gz",
         "date": "2026-12-12",
@@ -1076,6 +1132,22 @@
         "size": 41978494,
         "source": "digest",
         "tag": "v4.37.0"
+      },
+      "celestia": {
+        "asset": "celestia-1.6.4-macOS.zip",
+        "date": "2026-12-13",
+        "kind": "MacZip",
+        "mac": {
+          "bundle_id": "space.celestia.Celestia",
+          "bundle_name": "Celestia",
+          "team": "22NR5428TD"
+        },
+        "sample": false,
+        "sha256": "bfb0d0070be9a240a9e3df39495a43223a18dc7757f523ba71dbe8f0bdcaf9e3",
+        "size": 43447609,
+        "source": "homebrew",
+        "tag": "1.6.4",
+        "url": "https://github.com/CelestiaProject/Celestia/releases/download/1.6.4/celestia-1.6.4-macOS.zip"
       },
       "certimate": {
         "asset": "certimate_v0.4.39_darwin_arm64.zip",
@@ -1307,6 +1379,22 @@
         "source": "digest",
         "tag": "v3.13.0"
       },
+      "goxel": {
+        "asset": "goxel-0.15.1-mac.zip",
+        "date": "2026-12-13",
+        "kind": "MacZip",
+        "mac": {
+          "bundle_id": "com.noctuasoftware.goxel",
+          "bundle_name": "goxel",
+          "team": "VH4XTANA7R"
+        },
+        "sample": false,
+        "sha256": "5a9213166e77bbb80f839499943af37524f5866f37d1948bcaddf9a3fec8f27a",
+        "size": 3667648,
+        "source": "homebrew",
+        "tag": "v0.15.1",
+        "url": "https://github.com/guillaumechereau/goxel/releases/download/v0.15.1/goxel-0.15.1-mac.zip"
+      },
       "hula": {
         "asset": "HuLa_3.0.9_aarch64.dmg",
         "date": "2026-12-12",
@@ -1491,6 +1579,24 @@
         "size": 8843954,
         "source": "digest",
         "tag": "v1.7.16"
+      },
+      "money-manager-ex": {
+        "asset": "mmex-1.9.5-Darwin.dmg",
+        "date": "2026-12-13",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "org.moneymanagerex.mmex",
+          "bundle_name": "mmex",
+          "minimum_macos": "10.7.0",
+          "team": "86W4FUALX9"
+        },
+        "rule": "licenza_dmg_con_consenso",
+        "sample": false,
+        "sha256": "cd4d2debc6341cd4daa3eda8bc54c63db03d51f0c2ce7112dacd3c3a898300f7",
+        "size": 32849419,
+        "source": "homebrew",
+        "tag": "v1.9.5",
+        "url": "https://github.com/moneymanagerex/moneymanagerex/releases/download/v1.9.5/mmex-1.9.5-Darwin.dmg"
       },
       "mpv": {
         "asset": "mpv-v0.42.0-macos-15-arm.zip",
@@ -3028,6 +3134,17 @@
         "source": "digest",
         "tag": "v2.6.0"
       },
+      "natron": {
+        "asset": "Natron-2.5.0-Windows-x86_64.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "caed0b649ff2515b963f0b4fc009eb451a41d8ba3d6e5d4260253dd9e104c517",
+        "size": 196352227,
+        "source": "winget",
+        "tag": "v2.5.0",
+        "url": "https://github.com/NatronGitHub/Natron/releases/download/v2.5.0/Natron-2.5.0-Windows-x86_64.zip"
+      },
       "navidrome": {
         "asset": "navidrome_0.65.0_windows_amd64_installer.msi",
         "date": "2026-12-12",
@@ -3669,6 +3786,17 @@
         "size": 1198999,
         "source": "digest",
         "tag": "v.3.8.7"
+      },
+      "sioyek": {
+        "asset": "sioyek-release-windows.zip",
+        "date": "2026-12-13",
+        "kind": "PortableZip",
+        "sample": false,
+        "sha256": "30ee5f02f9c4547905164e4648948e28d00a5c89799266eeffc50e156a01dfd4",
+        "size": 77225761,
+        "source": "winget",
+        "tag": "v2.0.0",
+        "url": "https://github.com/ahrm/sioyek/releases/download/v2.0.0/sioyek-release-windows.zip"
       },
       "siyuan": {
         "asset": "siyuan-3.9.0-win.exe",

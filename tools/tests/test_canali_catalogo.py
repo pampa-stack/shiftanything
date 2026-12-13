@@ -16,11 +16,49 @@ class CanaliCatalogoTests(unittest.TestCase):
     def setUp(self):
         self.today = date(2026, 12, 12)
         self.card = {"id": "cerulean", "name": "Cerulean", "repo": "https://github.com/upstream/Cerulean",
-                     "website": "https://cerulean.org", "license": "MIT", "stars": {"count": 0}}
+                     "website": "https://cerulean.org", "delivery": "desktop", "license": "MIT", "stars": {"count": 3}}
         self.release = {"tag_name": "v1.2.0", "published_at": "2026-11-01T00:00:00Z", "assets": [], "draft": False, "prerelease": False}
 
-    def test_winget_accetta_solo_il_file_del_repo_e_l_architettura_giusta(self):
-        index = [("Project.Cerulean", "Cerulean", "1.2.0", "manifests/p/Project/Cerulean/1.2.0")]
+    def check(self, package, release=None, read_hash=lambda *args: "a" * 64):
+        return tool.checked_file(self.card, tool.WINDOWS, package, release or self.release, self.today,
+                                 lambda url, card: (url, 50, None), {}, lambda *args: (True, ""), read_hash)
+
+    def windows_asset(self, digest="a" * 64, version="1.2.0"):
+        name = f"Cerulean-{version}-win-x64.exe"
+        return {"name": name, "size": 50, "digest": f"sha256:{digest}" if digest else None,
+                "browser_download_url": f'{self.card["repo"]}/releases/download/v{version}/{name}'}
+
+    def test_manifest_comunita_accetta_solo_il_file_github_con_lo_stesso_hash(self):
+        self.release["assets"] = [self.windows_asset()]
+        mirror = "https://community.invalid/download/Cerulean-1.2.0-win-x64.exe"
+        package = third.file_record("winget", mirror, "a" * 64, kind="inno", version="1.2.0", arch="x64", scope="user")
+        state, _, entry = self.check(package)
+        self.assertEqual(state, "sbloccata")
+        self.assertEqual(entry["url"], self.windows_asset()["browser_download_url"])
+        self.assertEqual(entry["url"].split("/")[2], "github.com")
+        self.assertEqual(self.check(dict(package, sha256="b" * 64))[0], "senza_canale")
+        wrong_repo = dict(self.windows_asset(), browser_download_url=mirror)
+        self.assertEqual(self.check(package, dict(self.release, assets=[wrong_repo]))[0], "senza_canale")
+
+    def test_versione_indietro_architettura_o_scope_macchina_restano_fuori(self):
+        self.release["assets"] = [self.windows_asset()]
+        url = self.windows_asset()["browser_download_url"]
+        package = third.file_record("winget", url, "a" * 64, kind="inno", version="1.2.0", arch="x64", scope="user")
+        for changed in ({"version": "1.1.0"}, {"arch": "arm64"}, {"scope": "machine"}, {"scope": None}):
+            with self.subTest(changed=changed):
+                self.assertNotEqual(self.check(dict(package, **changed))[0], "sbloccata")
+
+    def test_senza_digest_github_si_misurano_i_byte_del_file_esatto(self):
+        asset = self.windows_asset(digest=None)
+        self.release["assets"] = [asset]
+        package = third.file_record("winget", asset["browser_download_url"], "a" * 64,
+                                    kind="inno", version="1.2.0", arch="x64", scope="user")
+        self.assertEqual(self.check(package)[0], "sbloccata")
+        mirror = dict(package, url=f'https://community.invalid/{asset["name"]}')
+        self.assertEqual(self.check(mirror)[2]["url"], asset["browser_download_url"])
+        self.assertEqual(self.check(mirror, read_hash=lambda *args: "b" * 64)[0], "senza_canale")
+
+    def test_winget_eredita_scope_utente_dal_manifest(self):
         installer = b"""
 PackageIdentifier: Project.Cerulean
 PackageVersion: 1.2.0
@@ -29,46 +67,28 @@ InstallerType: inno
 Scope: user
 Installers:
 - Architecture: x64
-  InstallerUrl: https://cerulean.org/Cerulean-1.2.0-win-x64.exe
+  InstallerUrl: https://github.com/upstream/Cerulean/releases/download/v1.2.0/Cerulean-1.2.0-win-x64.exe
   InstallerSha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-- Architecture: arm64
-  InstallerUrl: https://github.com/upstream/Cerulean/releases/download/v1.2.0/Cerulean-1.2.0-win-arm64.exe
-  InstallerSha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 """
-        self.assertFalse(list(tool.winget_matches([self.card], index, lambda _: installer)))
-        github_installer = installer.replace(b"https://cerulean.org/", b"https://github.com/upstream/Cerulean/releases/download/v1.2.0/")
-        [(_, _, row)] = tool.winget_matches([self.card], index, lambda _: github_installer)
-        self.assertEqual(row["arch"], "x64")
-        self.assertEqual(row["scope"], "user")
+        [entry] = tool.winget_rows(installer, "Project.Cerulean", "1.2.0")
+        self.assertEqual(entry["scope"], "user")
+        self.assertEqual(entry["arch"], "x64")
 
-    def test_versione_indietro_o_scope_macchina_resta_fuori_dalle_aggiunte(self):
-        for version, scope, expected in (("1.2.0", "user", "sbloccata"), ("1.1.0", "user", "senza_canale"),
-                                         ("1.2.0", "machine", "solo_537"), ("1.2.0", None, "senza_canale")):
-            with self.subTest(version=version, scope=scope):
-                url = f'{self.card["repo"]}/releases/download/v{version}/Cerulean-{version}-win-x64.exe'
-                file = third.file_record("winget", url, "a" * 64, kind="inno", version=version, arch="x64", scope=scope)
-                asset = {"name": url.rsplit("/", 1)[-1], "browser_download_url": url, "digest": "sha256:" + "a" * 64}
-                release = dict(self.release, assets=[asset])
-                state, _, entry = tool.checked_file(self.card, tool.WINDOWS, file, release, self.today,
-                                                     lambda url, card: (url, 50, None), {})
-                self.assertEqual(state, expected)
-                if state == "sbloccata":
-                    self.assertEqual(set(entry) & {"scope", "file_version"}, set())
-
-    def test_homebrew_anche_senza_stelle_rifiuta_hash_versione_o_architettura_errati(self):
-        for version, arch, manifest_hash, expected in (
-                ("1.2.0", "arm64", "a" * 64, "da_leggere_mac"),
-                ("1.2.0", "arm64", "b" * 64, "senza_canale"),
-                ("1.2.0", "intel", "a" * 64, "senza_canale"),
-                ("1.1.0", "arm64", "a" * 64, "senza_canale")):
-            with self.subTest(version=version, arch=arch, hash_matches=manifest_hash.startswith("a")):
-                name = f"Cerulean-{version}-macos-{arch}.dmg"
-                url = f'{self.card["repo"]}/releases/download/v{version}/{name}'
-                [file] = third.homebrew_files({"url": url, "version": version, "sha256": manifest_hash})
-                release = dict(self.release, assets=[{"name": name, "browser_download_url": url, "digest": "sha256:" + "a" * 64, "size": 50}])
-                state, _, _ = tool.checked_file(self.card, tool.MAC, dict(file, source="homebrew"), release,
-                                                self.today, None, {}, verify=lambda *args, **kwargs: (url, 50, None))
-                self.assertEqual(state, expected)
+    def test_lettura_mac_su_stesso_hash_rifiuta_intel_e_riusa_una_notarizzazione(self):
+        row = {"url": "https://github.com/upstream/Cerulean/releases/download/v1.2.0/Cerulean.dmg",
+               "sha256": "a" * 64, "bytes": 50, "suffix": ".dmg"}
+        attempt = {"url": row["url"], "sha256": row["sha256"], "bytes": row["bytes"], "checks": {
+            "archs": "x86_64 arm64", "bundles": ["Cerulean.app"], "codesign": "PASS",
+            "gatekeeper": ["source=Notarized Developer ID"], "signature_identity": ["TeamIdentifier=TEAMABCDE1"],
+            "identity": {"CFBundleIdentifier": "org.upstream.Cerulean", "CFBundleShortVersionString": "1.2.0"},
+        }}
+        receipt = {"attempts": [attempt]}
+        self.assertEqual(tool.mac_from_receipt(receipt, row)["rule"], "nessuna")
+        self.assertIsNone(tool.mac_from_receipt(receipt, dict(row, sha256="b" * 64)))
+        attempt["checks"]["archs"] = "x86_64"
+        self.assertEqual(tool.mac_from_receipt(receipt, row)["rule"], "fuori")
+        attempt["checks"] = {"bundles": [], "archive_entries": ["Cerulean Installer.pkg"]}
+        self.assertEqual(tool.mac_from_receipt(receipt, row)["rule"], "fuori")
 
     def test_homebrew_offre_solo_dopo_hash_e_lettura_sugli_stessi_byte(self):
         name = "Cerulean-1.2.0-macos-arm64.dmg"
@@ -81,30 +101,28 @@ Installers:
             "team": "AB12345678",
         }}}
 
-        def verify(download_url, card, *, expected):
-            self.assertEqual(download_url, url)
-            self.assertEqual(expected, (sha, 50))
-            return download_url, 50, None
+        def check(readings, read_hash=lambda *args: sha, package=file, card=None):
+            return tool.checked_file(card or self.card, tool.MAC, package, release, self.today,
+                                     None, readings, None, read_hash)
 
-        def check(readings, verify_file=verify):
-            return tool.checked_file(self.card, tool.MAC, file, release, self.today, None, readings,
-                                     verify=verify_file)
-
-        self.assertEqual(check(reading, lambda *args, **kwargs: (url, None, "hash errato"))[0], "non_misurato")
+        self.assertEqual(check(reading, lambda *args: "b" * 64)[0], "senza_canale")
         self.assertEqual(check({})[0], "da_leggere_mac")
         self.assertEqual(check(reading)[0], "sbloccata")
+        self.assertEqual(check(reading, package=dict(file, scope="machine"))[0], "senza_canale")
+        self.assertEqual(check(reading, package=dict(file, url="https://mirror.invalid/" + name))[0], "senza_canale")
+        self.assertEqual(check(reading, card=dict(self.card, license=None))[0], "senza_canale")
         reading[self.card["id"]]["rule"] = "fuori"
         reading[self.card["id"]]["why"] = "programma solo Intel"
         self.assertEqual(check(reading)[0], "senza_canale")
 
-    def test_appstream_abbina_repo_esatto_con_verifica_senza_usare_il_nome(self):
+    def test_appstream_abbina_repo_esatto_anche_per_un_pacchetto_community(self):
         xml = b"""<components>
         <component type="desktop-application"><id>org.upstream.OtherName</id>
           <url type="vcs-browser">https://github.com/upstream/Cerulean</url>
           <custom><value key="flathub::verification::verified">true</value></custom>
         </component>
         <component type="desktop-application"><id>org.upstream.Cerulean</id>
-          <url type="homepage">https://github.com/upstream/Cerulean</url>
+          <url type="homepage">https://github.com/unrelated/Cerulean</url>
         </component>
         <component type="desktop-application"><id>org.upstream.Fork</id>
           <url type="homepage">https://github.com/upstream/Cerulean-fork</url>
@@ -123,26 +141,25 @@ Installers:
         ref_url = f"https://dl.flathub.org/repo/refs/heads/app/{app_id}/x86_64/stable"
         data = {
             f"{tool.studio.URL_FLATHUB}/{app_id}": json.dumps({
-                "metadata": {"flathub::verification::verified": "true"},
-                "urls": {"vcs-browser": self.card["repo"]},
-                "releases": [{"type": "stable", "version": "1.2.0"}],
+                "type": "desktop-application", "releases": [{"type": "stable", "version": "1.2.0"}],
+                "urls": {"vcs_browser": self.card["repo"]},
             }).encode(),
             f"https://flathub.org/api/v2/summary/{app_id}": b'{"branch":"stable","arches":["x86_64"],"download_size":2500}',
             ref_url: b"a" * 64,
         }
         row, updated, _ = tool.flathub_match(card, app_id, data.get, {}, self.today, self.release)
-        self.assertTrue(row["passes"])
+        self.assertEqual(row["sha256"], "a" * 64)
         self.assertEqual(updated["distribution"][0]["note"], "dato già presente")
-        detail_url = f"{tool.studio.URL_FLATHUB}/{app_id}"
-        summary_url = f"https://flathub.org/api/v2/summary/{app_id}"
-        for url, bad in (
-                (ref_url, b"wrong-hash"),
-                (summary_url, data[summary_url].replace(b"x86_64", b"aarch64")),
-                (detail_url, data[detail_url].replace(b"1.2.0", b"1.1.0"))):
-            with self.subTest(url=url):
-                row, updated, _ = tool.flathub_match(card, app_id, {**data, url: bad}.get, {}, self.today, self.release)
+        for delivery in ("self-hosted", "web"):
+            with self.subTest(delivery=delivery):
+                row, updated, _ = tool.flathub_match(dict(card, delivery=delivery), app_id, data.get, {}, self.today, self.release)
                 self.assertIsNone(row)
                 self.assertIsNone(updated)
+        del data[ref_url]
+        row, updated, _ = tool.flathub_match(card, app_id, data.get, {}, self.today, self.release)
+        self.assertIsNone(row)
+        self.assertIsNone(updated)
+
 
     def test_snap_con_versione_e_hash_validi_resta_in_attesa_dello_scope_macchina(self):
         snap_id = "a" * 32

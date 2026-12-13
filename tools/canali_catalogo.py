@@ -15,32 +15,38 @@ import gzip
 import hashlib
 import json
 import re
+import sqlite3
 import zipfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from http.client import HTTPException
 from pathlib import Path
 from time import time
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
+from urllib.request import Request, build_opener
 from xml.etree import ElementTree
 
 import aggiorna_release as releases
 import canali_terzi as third
 import controllo_automatico as auto
+from agente_schema import write_atomic
 from importatore_fonti import licenza, repo_github
 import standard_installabile as standard
 import studio_installa_su_tutte as studio
 
 MAC, LINUX, WINDOWS = standard.SYSTEMS
 APPSTREAM = "https://dl.flathub.org/repo/appstream/x86_64/appstream.xml.gz"
+MAC_RECEIPTS = auto.ROOT / "docs/verification/cicli-mac-026/parte-4/receipts"
 FLATHUB_ID = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*(?:\.[A-Za-z_][A-Za-z0-9_-]*){2,}")
-INSTALLER_TYPES = {".exe": {"inno", "nullsoft"}, ".zip": {"zip"}}
+INSTALLER_TYPES = {".exe": {"inno", "nullsoft", "exe", "portable"}, ".zip": {"zip"}, ".msi": {"msi", "wix"}}
 # Decisioni sulle versioni già misurate, da docs/verification/canali-terzi.
 WINDOWS_REFUSALS = {
     ("cloudcompare", "2.13.2"): "setup rifiutato nella prova #515: chiede amministratore",
     ("shutter-encoder", "20.5"): "hash del manifest stantio nella prova #537",
 }
 
+SNAP_INFO = "https://api.snapcraft.io/v2/snaps/info/"
 
 def read_cached(network, url, **options):
     key = hashlib.sha256(url.encode()).hexdigest()
@@ -78,13 +84,29 @@ def winget_rows(raw, package_id, version):
         )
 
 
-def winget_matches(cards, index, reader):
+def winget_aliases(path):
+    """Moniker e nomi registrati nell'indice, anche quando il nome visibile è cambiato."""
+    aliases = defaultdict(set)
+    with sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True) as db:
+        for package, alias in db.execute(
+                "SELECT ids.id, monikers.moniker FROM manifest JOIN ids ON ids.rowid=manifest.id "
+                "JOIN monikers ON monikers.rowid=manifest.moniker "
+                "UNION SELECT ids.id, norm_names.norm_name FROM manifest JOIN ids ON ids.rowid=manifest.id "
+                "JOIN norm_names_map ON norm_names_map.manifest=manifest.rowid "
+                "JOIN norm_names ON norm_names.rowid=norm_names_map.norm_name"):
+            if len(key := studio.squash(alias)) >= 3:
+                aliases[package].add(key)
+    return aliases
+
+
+def winget_matches(cards, index, reader, aliases=None):
     import yaml
 
     names = defaultdict(list)
     for entry in index:
         package_id, name, _, _ = entry
-        for key in {studio.squash(name), studio.squash(package_id.rsplit(".", 1)[-1])}:
+        for key in {studio.squash(name), studio.squash(package_id.rsplit(".", 1)[-1]),
+                    *((aliases or {}).get(package_id, ()))}:
             names[key].append(entry)
     for card in cards:
         keys = standard.aliases(card) | studio.nomi_di(card)
@@ -107,8 +129,7 @@ def winget_matches(cards, index, reader):
                 suffix = standard.suffix_of(url.split("?", 1)[0], WINDOWS)
                 if row["kind"] not in INSTALLER_TYPES.get(suffix, ()):
                     continue
-                if same_repo(url, card) and third.url_inside_author(url, card):
-                    yield card, manifest_url, row
+                yield card, manifest_url, row
 
 
 def cask_matches(cards, casks):
@@ -144,8 +165,7 @@ def flathub_index(stream):
         if event != "end" or element.tag != "component":
             continue
         app_id = element.findtext("id", "")
-        verified = element.findtext("custom/value[@key='flathub::verification::verified']")
-        if element.get("type") == "desktop-application" and FLATHUB_ID.fullmatch(app_id) and verified == "true":
+        if element.get("type") == "desktop-application" and FLATHUB_ID.fullmatch(app_id):
             for node in element.findall("url"):
                 if node.get("type") not in {"homepage", "bugtracker", "vcs-browser"}:
                     continue
@@ -154,11 +174,16 @@ def flathub_index(stream):
                     key = f"{found[1].lower()}/{found[2].lower().removesuffix('.git')}"
                     if same_repo(node.text, {"repo": f"https://github.com/{key}"}):
                         index[key].add(app_id)
+                elif (node.text or "").startswith("https://"):
+                    key = node.text.rstrip("/").lower().removesuffix("/-/issues").removesuffix("/issues").removesuffix(".git")
+                    index[key].add(app_id)
         root.remove(element)
     return index
 
 
 def flathub_match(card, app_id, reader, allowed, today, release):
+    if card.get("delivery") != "desktop":
+        return None, None, "la scheda non è un'app desktop"
     source = standard.FLATHUB_APPS + app_id
     detail = reader(f"{studio.URL_FLATHUB}/{app_id}")
     size_url = f"https://flathub.org/api/v2/summary/{app_id}"
@@ -166,16 +191,30 @@ def flathub_match(card, app_id, reader, allowed, today, release):
     if detail is studio.NON_LETTO or summary is studio.NON_LETTO:
         return None, None, "dati Flathub non letti"
     detail, summary = json.loads(detail or "{}"), json.loads(summary or "{}")
-    verified = (detail.get("metadata") or {}).get("flathub::verification::verified")
     urls = detail.get("urls") or {}
-    if str(verified).lower() != "true" or not any(
-            same_repo(urls.get(key), card) for key in ("homepage", "bugtracker", "vcs-browser")):
-        return None, None, "API Flathub senza conferma dello stesso repo verificato"
-    current = third._numeric_core((release or {}).get("tag_name"))
-    stable = next((item.get("version") for item in detail.get("releases", [])
-                   if item.get("type") == "stable"), None)
-    if not current or third._numeric_core(stable) != current or third.PRE_RELEASE.search(str(stable)):
-        return None, None, "versione stabile Flathub diversa dalla release corrente"
+    repo = auto.repository(card)
+    if repo:
+        identity = any(same_repo(urls.get(key), card) for key in ("homepage", "bugtracker", "vcs-browser", "vcs_browser"))
+    else:
+        upstream = card["repo"].lower().rstrip("/").removesuffix(".git")
+        links = [str(urls.get(key) or "").lower().rstrip("/").removesuffix(".git")
+                 for key in ("homepage", "bugtracker", "vcs-browser", "vcs_browser")]
+        identity = any(
+            url.removesuffix("/-/issues").removesuffix("/issues") == upstream for url in links)
+    if not identity or detail.get("type") != "desktop-application" or detail.get("is_eol"):
+        return None, None, "API Flathub senza una scheda attiva dello stesso repository"
+    upstream_version = (release.get("tag_name") or (card.get("release") or {}).get("version") or "")
+    newest = next((r.get("version") for r in detail.get("releases") or [] if r.get("type") == "stable"), None)
+    selected = third._numeric_core(newest)
+    required = third._numeric_core(upstream_version)
+    selected_parts = studio.versione_chiave(selected or "")[0]
+    required_parts = studio.versione_chiave(required or "")[0]
+    width = max(len(selected_parts), len(required_parts))
+    if not selected_parts or not required_parts or (
+        selected_parts + (0,) * (width - len(selected_parts))
+        < required_parts + (0,) * (width - len(required_parts))
+    ):
+        return None, None, "versione stabile Flathub indietro o non confrontabile"
     size = summary.get("download_size")
     if summary.get("branch") != "stable" or "x86_64" not in (summary.get("arches") or []) \
             or type(size) is not int or size <= 0:
@@ -200,15 +239,13 @@ def flathub_match(card, app_id, reader, allowed, today, release):
         return None, None, "ref Flathub non letto"
     commit = standard.flathub_commit(app_id, reader=lambda _: (ref or b"").decode("ascii", "replace"))
     updated = dict(card, distribution=channels)
-    row = standard.evaluate_flathub(updated, (card.get("stars") or {}).get("count"), release, LINUX, today,
-                                    {**allowed, app_id: card["repo"]}, commit, store_policy=True)
-    if not row["passes"]:
-        return None, None, row["why"]
-    return row, updated, ""
-
-
-SNAP_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-SNAP_INFO = "https://api.snapcraft.io/v2/snaps/info/"
+    if not commit:
+        return None, None, "ref stabile Flathub senza commit valido"
+    tag = release.get("tag_name") or selected
+    if not auto.NAME_RULE.fullmatch(tag):
+        tag = selected
+    return {"tag": tag, "asset": app_id, "suffix": ".flatpak", "sha256": commit, "bytes": size,
+            "url": source, "source": "flathub"}, updated, ""
 
 
 def snap_candidates(path):
@@ -270,33 +307,140 @@ def snap_match(card, name, release, today, reader):
     return "senza_canale", "nessuna revisione stabile amd64 con versione e hash richiesti"
 
 
-def checked_file(card, system, row, release, today, resolve, mac, verify=third.resolve_chain):
-    if not release:
-        return "senza_canale", "nessuna release", None
-    known_failure = WINDOWS_REFUSALS.get((card["id"], third._numeric_core(row.get("version")))) if system == WINDOWS else None
+def github_release_asset(card, tag, asset):
+    """Il file esatto della release del repository della scheda, senza URL di terzi."""
+    url = asset.get("browser_download_url") or ""
+    name = asset.get("name") or ""
+    if not auto.asset_name_ok(name) or not same_repo(url, card):
+        return False
+    parts = urlsplit(url)
+    if parts.query or parts.fragment:
+        return False
+    path = unquote(parts.path)
+    repo = auto.repository(card)
+    prefix = f"/{repo}/releases/download/"
+    return path[:len(prefix)].lower() == prefix.lower() and path[len(prefix):] == f"{tag}/{name}"
+
+
+def published_asset(card, system, package, release):
+    """La voce del manifest può puntare a un mirror: nel catalogo entra solo il file GitHub con gli stessi byte."""
+    tag = release.get("tag_name")
+    sha = third.clean_sha(package.get("sha256"))
+    if not sha or not standard.stable_release(release) or not tag \
+            or not re.fullmatch(r"[vV]?\d+(?:\.\d+){1,3}", tag):
+        return None
+    if third.PRE_RELEASE.search(str(package["version"])) \
+            or not third.matches_release_version(package["version"], tag):
+        return None
+    manifest_path = package["url"].split("?", 1)[0].split("#", 1)[0]
+    manifest_name = unquote(manifest_path.rsplit("/", 1)[-1])
+    for asset in release.get("assets") or []:
+        if not github_release_asset(card, tag, asset):
+            continue
+        if system == MAC and (asset["browser_download_url"] != package["url"]
+                              or not standard.same_component(asset["name"], standard.aliases(card))):
+            continue
+        digest = standard.digest_of(asset)
+        name = asset["name"]
+        if digest != sha and (digest or manifest_name != name):
+            continue
+        if standard.platform_fit(name, system) is None or not third._file_version_matches(name, package["version"]):
+            continue
+        if system == WINDOWS and package.get("kind") not in INSTALLER_TYPES.get(standard.suffix_of(name, system), ()):
+            continue
+        return asset
+    return None
+
+
+def mac_from_receipt(receipt, row):
+    """Riusa i fatti verificati da static-air per gli stessi byte, senza eseguire l'app."""
+    for attempt in receipt.get("attempts", []):
+        if any(attempt.get(key) != row[field] for key, field in (
+                ("sha256", "sha256"), ("url", "url"), ("bytes", "bytes"))):
+            continue
+        checks = attempt.get("checks") or {}
+        archs = (checks.get("archs") or "").split()
+        if archs and set(archs) <= {"x86_64", "i386"}:
+            return {"sha256": row["sha256"], "rule": "fuori", "why": "lettura Air: eseguibile principale solo Intel"}
+        bundles = checks.get("bundles") or []
+        if row["suffix"] in {".dmg", ".zip"} and not bundles and any(
+                name.lower().endswith(".pkg") for name in checks.get("archive_entries", [])):
+            return {"sha256": row["sha256"], "rule": "fuori", "why": "lettura Air: installer .pkg dentro un contenitore senza app"}
+        if "arm64" not in archs or len(bundles) != 1 or "/" in bundles[0] or not bundles[0].endswith(".app") \
+                or checks.get("nested_archives") or row["suffix"] not in {".dmg", ".zip"}:
+            continue
+        if checks.get("codesign") != "PASS" or "source=Notarized Developer ID" not in checks.get("gatekeeper", ()):
+            continue
+        team = next((item.removeprefix("TeamIdentifier=") for item in checks.get("signature_identity", [])
+                     if re.fullmatch(r"TeamIdentifier=[A-Z0-9]{10}", item)), None)
+        identity = checks.get("identity") or {}
+        if not team or not identity.get("CFBundleIdentifier") or not identity.get("CFBundleShortVersionString"):
+            continue
+        return {"sha256": row["sha256"], "rule": "nessuna", "app": {
+            "bundle_id": identity["CFBundleIdentifier"], "bundle_name": bundles[0].removesuffix(".app"),
+            "version": identity["CFBundleShortVersionString"], "team": team, "signature": "developer_id_notarizzata",
+        }}
+    return None
+
+
+def checked_file(card, system, row, release, today, resolve, mac, read_msi, read_hash):
+    if system == MAC:
+        if not str(card.get("license") or "").strip():
+            return "senza_canale", "licenza della scheda mancante", None
+        if row.get("scope") not in (None, "user"):
+            return "senza_canale", "installazione Mac fuori dallo scope utente", None
+        age = standard.age_days(release, today)
+        if age is None or age > standard.RELEASE_MAX_DAYS:
+            return "senza_canale", "data della release mancante o troppo vecchia", None
+    if system == WINDOWS:
+        scope = (row.get("scope") or "").lower()
+        if scope != "user" and not (scope == "" and row.get("kind") in {"zip", "portable"}):
+            state = "solo_537" if scope == "machine" and published_asset(card, system, row, release) else "senza_canale"
+            return state, "scope winget diverso da utente", None
+        if row.get("arch") != "x64":
+            return "senza_canale", "installer di un'altra architettura", None
+    asset = published_asset(card, system, row, release)
+    if asset is None:
+        return "senza_canale", "nessun asset della release corrente con lo stesso hash e architettura", None
+    version = third._numeric_core(row["version"])
+    known_failure = WINDOWS_REFUSALS.get((card["id"], version)) if system == WINDOWS else None
     if known_failure:
         return "senza_canale", known_failure, None
-    # Verifica i metadati prima di contattare l'indirizzo.
-    preliminary = third.evaluate(card, None, release, system, today, dict(row, size=1), store_policy=True)
-    if not preliminary["passes"]:
-        if preliminary.get("scope") == "machine":
-            return "solo_537", "scope macchina", None
-        return "senza_canale", preliminary["why"], None
+    size = asset.get("size")
+    if type(size) is not int or size <= 0:
+        return "senza_canale", "dimensione GitHub non valida", None
+    url = asset["browser_download_url"]
+    download_card = dict(card, website=None)
     if system == MAC:
-        asset = next(asset for asset in release["assets"] if asset.get("browser_download_url") == row["url"])
-        expected_size = asset.get("size")
-        if type(expected_size) is not int or not 0 < expected_size <= 2_200_000_000:
-            return "non_misurato", "dimensione della release mancante o oltre il limite della lettura Mac", None
-        _, size, error = verify(row["url"], card, expected=(preliminary["sha256"], expected_size))
-        if not error and size != expected_size:
-            error = "la dimensione del file non coincide con quella della release"
+        if size > 2_200_000_000 or standard.suffix_of(asset["name"], MAC) not in third.THIRD_SUFFIXES[MAC]:
+            return "senza_canale", "formato o dimensione oltre i limiti della lettura Mac", None
     else:
-        _, size, error = resolve(row["url"], card)
-    if error or not size:
-        return "non_misurato", error or "dimensione del file non ottenuta", None
-    verdict = dict(preliminary, bytes=size)
-    entry_row = {k: v for k, v in verdict.items() if k not in {"scope", "file_version"}}
-    entry, why = auto.entry_of(card["id"], system, entry_row, mac, today)
+        _, total, error = resolve(url, download_card)
+        if error or total != size:
+            return "non_misurato", "il file pubblicato non è raggiungibile con la dimensione dichiarata", None
+    digest = standard.digest_of(asset)
+    if system == MAC or not digest:
+        try:
+            digest = read_hash(url, download_card, size)
+        except (OSError, HTTPException, ValueError):
+            return "non_misurato", "hash del file GitHub non misurato", None
+        if digest != third.clean_sha(row["sha256"]):
+            return "senza_canale", "hash del manifest diverso dai byte dell'asset GitHub", None
+    verdict = {"tag": release["tag_name"], "asset": asset["name"], "bytes": size, "sha256": digest,
+               "url": url, "source": row["source"], "suffix": standard.suffix_of(asset["name"], system)}
+    windows = {}
+    if verdict["suffix"] == ".msi":
+        try:
+            per_user, why = read_msi(card["id"], auto.repository(card), verdict)
+        except (OSError, ValueError) as error:
+            return "non_misurato", f"MSI non letto ({type(error).__name__})", None
+        windows[card["id"]] = {"sha256": verdict["sha256"], "per_user": per_user, "why": why}
+    app_id = card["id"]
+    if system == MAC and (mac.get(app_id) or {}).get("sha256") != digest:
+        receipt_path = MAC_RECEIPTS / f"{app_id}.json"
+        if receipt_path.is_file() and (reading := mac_from_receipt(auto.read_json(receipt_path), verdict)):
+            mac = {**mac, app_id: reading}
+    entry, why = auto.entry_of(app_id, system, verdict, mac, today, windows=windows)
     if not entry or (system == MAC and "rule" in entry) or not auto.offers(entry):
         state = "da_leggere_mac" if why == "pacchetto Mac non ancora letto" else "senza_canale"
         return state, why, verdict if state == "da_leggere_mac" else None
@@ -315,6 +459,30 @@ def resolve_cached(network, url, card):
     return url, size, error
 
 
+def sha_of_asset(cache, url, card, size, today):
+    key = hashlib.sha256(json.dumps([url, size, today.isoformat()]).encode()).hexdigest()
+    path = cache / f"sha256-{key}.json"
+    if path.is_file():
+        return auto.read_json(path)
+    final, total, error = third.resolve_chain(url, card)
+    if error or total != size:
+        raise ValueError("dimensione sconosciuta")
+    sha = hashlib.sha256()
+    remaining = size
+    opener = build_opener(third._NoRedirect)
+    with opener.open(Request(final, headers={"User-Agent": auto.USER_AGENT}), timeout=60) as response:
+        while chunk := response.read(min(1 << 20, remaining + 1)):
+            remaining -= len(chunk)
+            if remaining < 0:
+                raise ValueError("dimensione diversa")
+            sha.update(chunk)
+    if remaining:
+        raise ValueError("file incompleto")
+    value = sha.hexdigest()
+    write_atomic(path, json.dumps(value) + "\n")
+    return value
+
+
 def already_offered(card, system, verified, entries, consent, today):
     entry = entries.get(card["id"])
     return auto.proven(verified, system, card["id"]) or (system == MAC and card["id"] in consent) \
@@ -324,6 +492,8 @@ def already_offered(card, system, verified, entries, consent, today):
 def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, compiled_bundles, snaps=None,
             *, homebrew_only=False, casks=None, release_snapshot=None, candidate_run=False):
     systems = (MAC,) if homebrew_only else standard.SYSTEMS
+    recipe_file = auto.ROOT / "crates/core/src/flathub.rs"
+    compiled_flathub = set(re.findall(r'(?m)^    \("([^"]+)", "[^"]+"\),$', recipe_file.read_text())) if not homebrew_only else set()
     consent = auto.consent_ids()
     card_ids = {card["id"] for card in cards}
     report = {system: {} for system in systems}
@@ -352,15 +522,22 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
         system_entries = entries.get(os_name, {}).get(arch, {})
         for card in cards:
             app_id = card["id"]
-            if (system == MAC and card.get("delivery") == "repo") or not auto.repository(card):
-                continue
             if already_offered(card, system, verified, system_entries, consent, today):
+                continue
+            if system == MAC and card.get("delivery") == "repo":
+                continue
+            if system == LINUX and app_id in compiled_flathub:
+                continue
+            if system != LINUX and not auto.repository(card):
+                if system == WINDOWS:
+                    report[system][app_id] = []
                 continue
             candidates[system].append(card)
             report[system][app_id] = []
 
     reader = lambda url: read_cached(network, url)
     resolve = lambda url, card: resolve_cached(network, url, card)
+    read_hash = lambda url, card, size: sha_of_asset(network.cache, url, card, size, today)
     if casks is None:
         casks = json.loads(studio.scarica(studio.URL_CASK, network.cache / "cask.json"))
     matches_by_system = [(MAC, cask_matches(candidates[MAC], casks))]
@@ -369,14 +546,15 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
         studio.scarica(studio.URL_WINGET, msix)
         with zipfile.ZipFile(msix) as archive:
             archive.extract("Public/index.db", network.cache)
-        index = studio.indice_winget(network.cache / "Public/index.db")
+        winget_db = network.cache / "Public/index.db"
+        index = studio.indice_winget(winget_db)
         flat_archive = network.cache / "flathub-appstream.xml.gz"
         studio.scarica(APPSTREAM, flat_archive)
         with gzip.open(flat_archive) as stream:
             flatpak_ids = flathub_index(stream)
-        matches_by_system.append((WINDOWS, winget_matches(candidates[WINDOWS], index, reader)))
+        matches_by_system.append((WINDOWS, winget_matches(candidates[WINDOWS], index, reader, winget_aliases(winget_db))))
 
-    additions = {system: {} for system in systems}
+    additions = {system: {} for system in standard.SYSTEMS}
     flatpak_updates = {}
     mac_list = {}
 
@@ -399,14 +577,11 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
                     continue
                 if candidate_run and not card.get("license"):
                     card = dict(card, license=licenza(release.get("license")))
-                if standard.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today)["passes"]:
-                    record(system, card, source, "pacchetto_autore", "la release corrente offre un pacchetto diretto")
-                    continue
                 yield card, source, row, release
 
         def check(job):
             card, source, row, release = job
-            return card, source, *checked_file(card, system, row, release, today, resolve, mac)
+            return card, source, *checked_file(card, system, row, release, today, resolve, mac, auto.fetch_msi_reading, read_hash)
 
         if system == MAC:
             with ThreadPoolExecutor(max_workers=8) as pool:
@@ -425,10 +600,15 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
                                   or (compiled or {}).get(bundle_id, app_id) != app_id):
                     state, reason = "senza_canale", "identità Mac già attribuita a un'altra scheda"
                 else:
-                    auto.validate({system.split("/")[0]: {system.split("/")[1]: {app_id: entry}}}, card_ids, verified)
-                    additions[system][app_id] = entry
-                    if bundle_id:
-                        claimed_bundles[bundle_id] = app_id
+                    os_name, arch = system.split("/")
+                    try:
+                        auto.validate({os_name: {arch: {app_id: entry}}}, card_ids, verified)
+                    except auto.Refused as error:
+                        state, reason = "senza_canale", str(error)
+                    else:
+                        additions[system][app_id] = entry
+                        if bundle_id:
+                            claimed_bundles[bundle_id] = app_id
             elif system == MAC and entry:
                 if (mac.get(app_id) or {}).get("sha256") != entry["sha256"]:
                     if app_id not in mac_list or (state == "da_leggere_mac" and mac_list[app_id][0] != state):
@@ -438,21 +618,28 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
     if homebrew_only:
         return report_of(report, additions, mac_list, esiti, today), flatpak_updates
 
-    allowed = allowed_data["verificati"]
-    excluded = {entry["flathub"] for entry in allowed_data.get("escluse", [])}
+    catalog_routes = allowed_data.setdefault("catalogo", {})
+    owners = {route["flatpak"]: app_id for app_id, route in catalog_routes.items()}
+    allowed = {**allowed_data["verificati"], **{route["flatpak"]: route["repo"] for route in catalog_routes.values()}}
     for card in candidates[LINUX]:
         app_id = card["id"]
-        for flatpak_id in sorted(flatpak_ids[auto.repository(card).lower()]):
+        repo = auto.repository(card)
+        key = (repo or card.get("repo") or "").lower().rstrip("/").removesuffix(".git")
+        ids = set(flatpak_ids.get(key, []))
+        declared = standard.flathub_id_of(card)
+        if declared and FLATHUB_ID.fullmatch(declared):
+            ids.add(declared)
+        for flatpak_id in sorted(ids):
             source = standard.FLATHUB_APPS + flatpak_id
-            if flatpak_id in excluded or card.get("delivery") != "desktop":
-                record(LINUX, card, source, "senza_canale", "canale escluso o scheda non desktop")
+            if owners.get(flatpak_id, app_id) != app_id:
+                record(LINUX, card, source, "senza_canale", "id Flatpak già attribuito a un'altra scheda")
                 continue
-            release, error = release_for(card)
+            if repo:
+                release, error = release_for(card)
+            else:
+                release, error = {}, None
             if error:
                 record(LINUX, card, source, "non_misurato", "release GitHub non letta")
-                continue
-            if standard.evaluate(card, (card.get("stars") or {}).get("count"), release, LINUX, today)["passes"]:
-                record(LINUX, card, source, "pacchetto_autore", "la release corrente offre un pacchetto diretto")
                 continue
             try:
                 row, updated, why = flathub_match(card, flatpak_id, reader, allowed, today, release)
@@ -467,6 +654,8 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
                 additions[LINUX][app_id] = entry
                 flatpak_updates[app_id] = updated
                 allowed[flatpak_id] = card["repo"]
+                owners[flatpak_id] = app_id
+                catalog_routes[app_id] = {"flatpak": flatpak_id, "repo": card["repo"]}
                 record(LINUX, card, source, "sbloccata", "")
                 break
             record(LINUX, card, source, "senza_canale", why)
@@ -534,9 +723,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cache", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
-    parser.add_argument("--mac", type=Path, default=auto.REPORT / "lettura-mac.json")
     parser.add_argument("--snap", type=Path, default=auto.ROOT / "data/importatore/candidati/snap.jsonl",
                         help="candidati Snap nel formato comune dell'importatore")
+    parser.add_argument("--mac", type=Path, default=auto.REPORT / "lettura-mac.json")
+    parser.add_argument("--bundles", type=Path, help="identità Mac dell'esempio auto_check bundles per lo stesso checkout")
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--homebrew-only", action="store_true")
     parser.add_argument("--casks", type=Path, help="snapshot dell’indice cask")
@@ -545,11 +735,13 @@ def main():
     args = parser.parse_args()
     if (args.candidates or args.release_snapshot) and not args.homebrew_only:
         parser.error("--candidates e --release-snapshot richiedono --homebrew-only")
+
     args.cache.mkdir(parents=True, exist_ok=True)
     cards, verified, entries = map(auto.read_json, (auto.CARDS, auto.VERIFIED, auto.AUTO))
     allowlist = auto.ROOT / standard.FLATHUB_ALLOWLIST
     allowed = auto.read_json(allowlist)
     today = datetime.now(timezone.utc).date()
+    bundles = lambda: auto.read_json(args.bundles) if args.bundles else auto.rust("bundles")
     network = studio.Rete(args.cache, 1500)
     casks = auto.read_json(args.casks) if args.casks else None
     if args.candidates and casks is None:
@@ -557,13 +749,13 @@ def main():
     mac = auto.read_json(args.mac)
     esiti = auto.read_json(studio.ESITI)
     result, updates = measure(cards, verified, entries, esiti, mac, allowed, network, today,
-                              lambda: auto.rust("bundles"), None if args.homebrew_only else snap_candidates(args.snap),
+                              bundles, None if args.homebrew_only else snap_candidates(args.snap),
                               homebrew_only=args.homebrew_only, casks=casks, release_snapshot=args.release_snapshot)
     if args.candidates:
         extra = homebrew_candidates(args.candidates, cards)
         claimed = dict(entries.get("macos", {}).get("arm64", {}), **result["aggiunte"][MAC])
         candidate_result, _ = measure(extra, {}, {"macos": {"arm64": claimed}}, esiti, mac, allowed, network, today,
-                                      lambda: auto.rust("bundles"), homebrew_only=True, casks=casks,
+                                      bundles, homebrew_only=True, casks=casks,
                                       release_snapshot=args.release_snapshot, candidate_run=True)
         result["candidati"] = candidate_result
         print(json.dumps(candidate_result["totali"], ensure_ascii=False, indent=2))
@@ -577,6 +769,7 @@ def main():
     if args.apply and updates:
         updated = [updates.get(card["id"], card) for card in cards]
         auto.CARDS.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        allowed["nota_catalogo"] = "Canali prodotti dalla regola del 13 dicembre: AppStream e ref stabile x86_64 dello stesso progetto, senza soglia di stelle. Le altre sezioni conservano il referto storico della #519."
         allowlist.write_text(json.dumps(allowed, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     if args.apply and any(result["aggiunte"].values()):
         auto.write(entries, auto.AUTO)

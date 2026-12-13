@@ -1,7 +1,7 @@
 """Controllo automatico per offrire «Installa» senza prova completa (#208).
 
 Un'app riceve «Installa» su un sistema se è provata (ricevuta, `verified-platforms.json`) OPPURE se
-passa lo standard di `standard_installabile.py` (stelle, release stabile recente, pacchetto del suo
+passa lo standard di `standard_installabile.py` (release stabile recente, pacchetto del suo
 componente per quel sistema e chip, hash pubblicato, file scaricabile) e il launcher sa installare quel
 pacchetto senza niente scritto apposta: su Linux x64 un AppImage; su macOS arm64 un'immagine disco o
 uno zip con una sola app Developer ID notarizzata, letta senza aprirla da `lettura_statica_mac.py`.
@@ -23,23 +23,27 @@ offre niente. Il campione delle prove complete è stabile: `sha256(id) % 10 == 0
     python3 tools/controllo_automatico.py mac-list --cache CARTELLA --out F
     python3 tools/controllo_automatico.py counts | campione | check
 
-`build` fa al massimo una richiesta all'API per repository (mai un ciclo), tenuta in `--cache`.
+Le release si leggono via GraphQL in gruppi di massimo 100 repository e si salvano in `--cache`.
+La soglia delle stelle si applica ai progetti solo Repo. `candidati` legge il JSONL dell'importatore #584.
 """
 
 import argparse
 import hashlib
 import json
 import re
+import shutil
 import struct
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import aggiorna_release as releases  # riuso: lettura delle release di GitHub (#208)
+import controllo_github
+from lettura_archivio_linux import download as download_for_reading
 import canali_terzi as third  # riuso: fonte winget/Homebrew con hash, solo dentro l'autore
 import standard_installabile as standard
 
@@ -48,6 +52,9 @@ CARDS = ROOT / "crates" / "core" / "curated.json"
 VERIFIED = ROOT / "apps" / "shiftanything-tauri-proof" / "verified-platforms.json"
 AUTO = ROOT / "apps" / "shiftanything-tauri-proof" / "auto-checked-platforms.json"
 REPORT = ROOT / "docs" / "verification" / "standard-installabile"
+COUNTS = REPORT / "counts.json"
+REPO_CATALOG = ROOT / "data" / "repo.json"
+MILESTONES = {"installa": (1000, 2000, 3000), "repo": (5000, 10000)}
 STALE_DAYS = 30  # la stessa soglia di `STALE_AFTER_DAYS` in crates/core/src/auto_check.rs
 SHA256_RULE = re.compile(r"[0-9a-f]{64}")
 DATE_RULE = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -164,22 +171,154 @@ def proven(verified, system, app_id):
 
 
 def to_ask(cards, verified):
-    """Le schede su GitHub non provate su almeno un sistema, con le stelle oltre la soglia."""
+    """Le schede su GitHub non provate su almeno un sistema."""
     return [card for card in cards
             if card.get("delivery") != "repo" and repository(card)
-            and ((card.get("stars") or {}).get("count") or 0) > standard.MIN_STARS
             and any(not proven(verified, system, card["id"]) for system in standard.SYSTEMS)]
 
 
-def read_releases(cards, cache):
-    """Una release per scheda; chi non risponde resta senza, col motivo."""
-    found, errors = {}, {}
-    for card in cards:
-        try:
-            found[card["id"]] = cache.release(repository(card))
-        except (ValueError, OSError, subprocess.TimeoutExpired) as why:
-            errors[card["id"]] = str(why)[:200]
-    return found, errors
+def grouped_releases(cards, cache, github):
+    cards = [(card["id"], repository(card).lower()) for card in cards if repository(card)]
+    found, errors = cache.batch((repo for _, repo in cards), github.read)
+    return ({app_id: found[repo] for app_id, repo in cards if repo in found},
+            {app_id: errors[repo] for app_id, repo in cards if repo in errors})
+
+
+def read_candidates(paths):
+    """Restituisce le schede del JSONL dell'importatore #584 e le righe rifiutate, senza il loro testo."""
+    cards, identities, errors = {}, {}, []
+    for path in paths:
+        with path.open("rb") as handle:
+            for number, line in enumerate(handle, 1):
+                if not line.strip():
+                    continue
+                try:
+                    row = json.loads(line.decode("utf-8"))
+                    if not all(isinstance(row[key], str) and row[key].strip() for key in ("fonte", "id_fonte", "nome")):
+                        raise ValueError
+                    if any(row.get(key) is not None and not isinstance(row[key], str)
+                           for key in ("repo", "homepage", "licenza")):
+                        raise ValueError
+                    if row.get("stelle") is not None and type(row["stelle"]) is not int:
+                        raise ValueError
+                    packages, latest = row.get("pacchetti"), row.get("ultima_release")
+                    if packages is not None and (not isinstance(packages, list) or not all(
+                        isinstance(package, dict) and (package.get("canale") is None or isinstance(package["canale"], str))
+                        for package in packages
+                    )):
+                        raise ValueError
+                    if latest is not None and not isinstance(latest, dict):
+                        raise ValueError
+                    app_id = f"{row['fonte']}:{row['id_fonte']}"
+                    card = {"id": app_id, "name": row["nome"], "repo": row.get("repo") or "",
+                            "website": row.get("homepage"), "license": row.get("licenza"),
+                            "stars": {"count": row.get("stelle")},
+                            "packages": packages or [], "latest": latest or {}}
+                    if repository(card) and (reason := controllo_github.adult_reason(row)):
+                        card["excluded"] = reason
+                except (KeyError, TypeError, ValueError):
+                    errors.append({"file": path.name, "line": number, "why": "candidato JSONL non valido"})
+                    continue
+                repo = repository(card)
+                homepage = (card["website"] or "").rstrip("/")
+                keys = [key for key in (("repo", repo.lower()) if repo else None,
+                                        ("homepage", homepage) if homepage else None,
+                                        ("id", app_id)) if key]
+                owners = list(dict.fromkeys(identities[key] for key in keys if key in identities))
+                owner = owners[0] if owners else app_id
+                current = cards.setdefault(owner, card)
+                duplicates = [cards.pop(duplicate) for duplicate in owners[1:]]
+                if current is not card:
+                    duplicates.append(card)
+                for other in duplicates:
+                    current["packages"].extend(other["packages"])
+                    for field in ("repo", "license"):
+                        current[field] = current[field] or other[field]
+                    if current["stars"]["count"] is None:
+                        current["stars"] = other["stars"]
+                    if other.get("excluded"):
+                        current.setdefault("excluded", other["excluded"])
+                    keys.extend(other.get("_keys", []))
+                current.setdefault("_keys", []).extend(keys)
+                identities.update(dict.fromkeys(keys, owner))
+    return list(cards.values()), errors
+
+
+def candidate_store_packages(card, release):
+    """I cask e manifest passano dai controlli esistenti. I ref degli store
+    richiedono l'evidenza del rispettivo canale e non sono URL di asset GitHub.
+    """
+    for package in card["packages"]:
+        source = package.get("canale")
+        system = third.SOURCES.get(source)
+        if not system or package.get("sistema") not in (system, system.split("/")[0]):
+            continue
+        url = package.get("url")
+        digest = third.clean_sha(package.get("sha256"))
+        if not url or not digest:
+            continue
+        if not any(asset.get("browser_download_url") == url and standard.digest_of(asset) == digest
+                   for asset in release.get("assets", [])):
+            continue
+        yield system, third.file_record(source, url, digest,
+                                       version=package.get("versione") or card["latest"].get("tag"),
+                                       arch=package.get("arch"), scope=package.get("scope"))
+
+
+def audit_candidates(paths, cache, github, today):
+    cards, invalid_lines = read_candidates(paths)
+    found, errors = grouped_releases((card for card in cards if not card.get("excluded")), cache, github)
+    checkpoint = cache.directory / "esiti-candidati"
+
+    def check(card):
+        app_id = card["id"]
+        release = found.get(app_id)
+        evidence = {}
+        exclusion = card.get("excluded") or (release or {}).get("excluded")
+        if exclusion:
+            return app_id, {"systems": evidence, "reason": exclusion, "excluded": True}
+        if release:
+            if release.get("license") not in (None, "NOASSERTION"):
+                card["license"] = card["license"] or release["license"]
+            if card["stars"]["count"] is None:
+                card["stars"]["count"] = release.get("stars")
+        if card["license"] and release and not release.get("unavailable"):
+            age = standard.age_days(release, today)
+            fresh_release = age is not None and age <= standard.RELEASE_MAX_DAYS
+            inputs = json.dumps([2, {key: value for key, value in card.items() if key != "_keys"}, release, fresh_release],
+                                ensure_ascii=False, sort_keys=True).encode()
+            path = checkpoint / (hashlib.sha256(inputs).hexdigest() + ".json")
+            try:
+                cached = read_json(path)
+                age = (today - date.fromisoformat(cached["date"])).days
+                if 0 <= age <= 1:
+                    return app_id, cached["record"]
+            except (FileNotFoundError, KeyError, TypeError, ValueError):
+                pass
+            third_party = {app_id: dict(candidate_store_packages(card, release))}
+            rows = evaluate([card], {}, found, {}, today, third_party=third_party)
+            evidence = {system: row[app_id] for system, row in rows.items() if app_id in row}
+            record = {"systems": evidence, "reason": "" if standard.stable_release(release) else "release assente o non stabile"}
+            if not any(row.get("retry") for row in evidence.values()):
+                write({"date": today.isoformat(), "record": record}, path)
+            return app_id, record
+        return app_id, {"systems": evidence, "reason": errors.get(app_id) or
+                        ("licenza non verificata" if not card["license"] else "release non verificata")}
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        evaluated = dict(pool.map(check, cards))
+    results = {system: {app_id: row["systems"][system] for app_id, row in evaluated.items()
+                       if system in row["systems"]} for system in standard.SYSTEMS}
+    excluded = {app_id: row["reason"] for app_id, row in evaluated.items() if row.get("excluded")}
+    listed = repo_list([card for card in cards if card["id"] not in excluded and not any(
+        p.get("canale") in {"homebrew", "winget", "flathub", "snap"} for p in card["packages"]
+    )], {}, results)
+    return {"date": today.isoformat(), "candidates": len(cards), "github_repos": len({repository(c).lower() for c in cards if repository(c)}),
+            "requests": github.calls, "points": github.points, "errors": len(errors) + len(invalid_lines),
+            "invalid_lines": invalid_lines, "excluded": excluded,
+            "passes_by_system": {system: sum(row["passes"] for row in rows.values()) for system, rows in results.items()},
+            "passes": sum(any(row["passes"] for row in item["systems"].values()) for item in evaluated.values()),
+            "repo": len(listed), "repo_ids": listed, "results": evaluated}
 
 
 def plain_version(text):
@@ -246,17 +385,25 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
                 continue
             row = standard.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
                                     preferred=picks.get(card["id"], {}).get(system))
+            retry = False
             if row["passes"] and not sums_agree(release, row["asset"], row["sha256"], fetcher, require_listed=require_listed):
                 row = {"passes": False, "why": "il digest di GitHub e SHA256SUMS non coincidono"}
-            if not row["passes"]:
+                retry = True
+            if not row["passes"] and not retry:
                 candidate = (third_party or {}).get(card["id"], {}).get(system)
                 if candidate is not None:
                     # I manifest e i cask non dicono la lunghezza: la misura il canale stesso,
                     # una sola volta, e solo per un indirizzo che ha passato i controlli.
+                    if not third.url_inside_author(candidate["url"], card):
+                        result[system][card["id"]] = {"passes": False, "why": "indirizzo fuori dall'autore"}
+                        continue
                     _, total, error = resolve(candidate["url"], card)
                     if error is not None:
                         row = {"passes": False, "why": error}
+                        retry = True
                     else:
+                        if not total:
+                            retry = True
                         if not candidate.get("size") and total:
                             candidate = dict(candidate, size=total)
                         row = third.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
@@ -266,6 +413,9 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
             if row["passes"]:
                 if row.get("source") not in ("winget", "homebrew") and not head(row["url"]):
                     row = {"passes": False, "why": "il file non si scarica"}
+                    retry = True
+            if retry:
+                row["retry"] = True
             result[system][card["id"]] = row
     return result
 
@@ -488,18 +638,11 @@ def fetch_msi_reading(app_id, repo, row):
     if not repo:
         raise ValueError("repository sconosciuto")
     url = f"https://github.com/{repo}/releases/download/{row['tag']}/{row['asset']}"
-    digest, size = hashlib.sha256(), 0
     with tempfile.TemporaryDirectory() as work:
+        if shutil.disk_usage(work).free < MSI_MAX_BYTES:
+            raise OSError("spazio insufficiente per leggere il pacchetto MSI")
         target = Path(work) / "package.msi"
-        with urlopen(Request(url, headers={"User-Agent": "ShiftAnything-Catalog/1.0"}), timeout=120) as response, open(target, "wb") as out:
-            while chunk := response.read(1 << 20):
-                size += len(chunk)
-                if size > min(MSI_MAX_BYTES, row["bytes"] + 1):
-                    raise ValueError("il file è più lungo di quello del dato")
-                digest.update(chunk)
-                out.write(chunk)
-        if size != row["bytes"] or digest.hexdigest() != row["sha256"]:
-            raise ValueError("lunghezza o hash diversi da quelli del dato")
+        download_for_reading(url, target, row["sha256"], row["bytes"], max_bytes=MSI_MAX_BYTES)
         return msi_scope(target.read_bytes())
 
 
@@ -698,21 +841,25 @@ def merge_linux(auto, esiti, readings, today):
     return auto, esiti
 
 
-def repo_list(cards, verified, results, mac):
-    """Le schede senza un'app da installare, per il catalogo (le segna «repo» un altro lavoro)."""
+def repo_list(cards, verified, results):
+    """Progetti GitHub con evidenza di assenza di pacchetti su tutti i sistemi controllati."""
     listed = {}
     empty = {"nessun pacchetto per questo sistema e chip", "nessuna release", "solo pacchetti di un altro componente"}
     for card in cards:
         app_id = card["id"]
-        if any(proven(verified, system, app_id) for system in standard.SYSTEMS):
+        if any(proven(verified, f"{system}/{arch}", app_id) for system, arch in SYSTEMS):
             continue
         rows = [results[system].get(app_id) for system in standard.SYSTEMS]
         if card.get("delivery") == "repo":
             listed[app_id] = "scheda del repository"
-        elif all(row and not row["passes"] and row["why"] in empty for row in rows):
+            continue
+        if any(row and row["passes"] for row in rows):
+            continue
+        stars = (card.get("stars") or {}).get("count")
+        if type(stars) is not int or stars < standard.MIN_STARS:
+            continue
+        if all(row and row["why"] in empty for row in rows):
             listed[app_id] = "nessun pacchetto per Mac, Linux o Windows nell'ultima release"
-        elif (mac.get(app_id) or {}).get("rule") == "eseguibile_senza_app" and card.get("delivery") != "desktop":
-            listed[app_id] = "solo un programma da terminale o un server: nessuna app"
     return dict(sorted(listed.items()))
 
 
@@ -874,7 +1021,7 @@ def consent_ids(path=MAC_CONSENT):
     return set(re.findall(r'\.\.(?:dmg|zip)\(\s*"([^"]+)"', Path(path).read_text(encoding="utf-8")))
 
 
-def counts(verified, auto=None, today=None, consent=()):
+def offered_sets(verified, auto=None, today=None, consent=()):
     """Le app offerte per sistema: prima (solo le provate) e dopo (più il controllo automatico fresco e, su Apple Silicon,
     le ricette di consenso del launcher). Lo stesso numero dell'app (`Active::offered_ids`, #474)."""
     rows = {}
@@ -887,8 +1034,39 @@ def counts(verified, auto=None, today=None, consent=()):
                         if offers(entry) and is_fresh(entry, today or datetime.now(timezone.utc).date())}
         if (system, arch) == ("macos", "arm64"):
             offered |= set(consent)
-        rows[f"{system}/{arch}"] = {"prima": len(proven), "dopo": len(offered)}
+        rows[f"{system}/{arch}"] = (set(proven), offered)
     return rows
+
+
+def counts(verified, auto=None, today=None, consent=()):
+    return {system: {"prima": len(before), "dopo": len(after)}
+            for system, (before, after) in offered_sets(verified, auto, today, consent).items()}
+
+
+def passing_ids(report):
+    """Schede che passano lo standard, anche quando manca il tasto Installa."""
+    return {app_id for rows in report.get("systems", {}).values()
+            for app_id, row in rows.items() if row.get("passes")}
+
+
+def count_document(cards, verified, auto, repo_ids, today, consent=(), previous=None, repo_catalog=None,
+                   eligible=()):
+    """Conta il catalogo pubblicabile e riporta a parte le classificazioni in attesa di #578."""
+
+    ids = {card["id"] for card in cards}
+    systems = offered_sets(verified, auto, today, consent)
+    installed = ids.intersection(set().union(*(after for _, after in systems.values())))
+    blocked = installed | set(eligible)
+    classified = ids.intersection(repo_ids) - blocked
+    blocked_repos = {repo.lower() for card in cards if card["id"] in blocked and (repo := repository(card))}
+    published = {repo.lower() for card in (repo_catalog or {}).get("entries", []) if (repo := repository(card))}
+    totals = {"installa": len(installed), "repo": len(published - blocked_repos)}
+    reached = {key: sorted(set((previous or {}).get("traguardi", {}).get(key, []))
+                           | {target for target in targets if totals[key] >= target})
+               for key, targets in MILESTONES.items()}
+    return {"date": today.isoformat(), **totals, "repo_classificati": len(classified), "traguardi": reached,
+            "sistemi": {system: {"prima": len(before), "dopo": len(after)}
+                        for system, (before, after) in systems.items()}}
 
 
 def windows_da_esiti(esiti, cards, verified, auto, today, fetch=None):
@@ -948,7 +1126,7 @@ def sample_list(auto):
 
 
 def write(auto, path):
-    Path(path).write_text(json.dumps(auto, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    standard.write_json(path, auto)
 
 
 def main(argv=None):
@@ -963,12 +1141,20 @@ def main(argv=None):
     commands.choices["build"].add_argument("--linux", type=Path, help="esiti di lettura_archivio_linux.py")
     commands.choices["build"].add_argument("--picks", type=Path, help="il risultato di `picks`, se qui non c'è cargo")
     commands.choices["build"].add_argument("--report", type=Path, default=REPORT)
+    audit = commands.add_parser("candidati", help="controlla i candidati JSONL senza pubblicarli nel catalogo")
+    audit.add_argument("files", nargs="+", type=Path)
+    audit.add_argument("--cache", required=True, type=Path)
+    audit.add_argument("--out", required=True, type=Path)
     merge = commands.add_parser("linux-merge", help="aggiunge al dato gli archivi Linux già letti, senza rete")
     merge.add_argument("--letture", required=True, type=Path)
     merge.add_argument("--esiti", type=Path, default=REPORT / "esiti.json")
     merge.add_argument("--auto", type=Path, default=AUTO)
     for name in ("counts", "campione", "check"):
         commands.add_parser(name).add_argument("--auto", default=str(AUTO))
+    commands.choices["counts"].add_argument("--repo", type=Path, default=REPORT / "senza-app.json")
+    commands.choices["counts"].add_argument("--repo-catalog", type=Path, default=REPO_CATALOG)
+    commands.choices["counts"].add_argument("--esiti", type=Path, default=REPORT / "esiti.json")
+    commands.choices["counts"].add_argument("--out", type=Path, help="scrive i conteggi unici e conserva i traguardi")
     from_esiti = commands.add_parser("windows-da-esiti", help="le voci Windows x64 dagli esiti già misurati, senza richieste")
     from_esiti.add_argument("--auto", default=str(AUTO))
     from_esiti.add_argument("--esiti", type=Path, default=REPORT / "esiti.json")
@@ -977,10 +1163,11 @@ def main(argv=None):
         if args.command in ("build", "picks", "mac-list"):
             cards, verified = read_json(CARDS), read_json(VERIFIED)
             today = datetime.now(timezone.utc).date()
-            cache = standard.Cache(args.cache, releases.github)
-            found, errors = read_releases(to_ask(cards, verified), cache)
-            for app_id, why in errors.items():
-                print(f"  senza risposta {app_id}: {why}")
+            github = controllo_github.Releases()
+            cache = standard.BatchReleaseCache(args.cache, today)
+            found, errors = grouped_releases(to_ask(cards, verified), cache, github)
+            if errors:
+                raise Refused(f"{len(errors)} schede con risposta incompleta; riprendere dalla stessa cache")
             if args.command == "picks":
                 write(launcher_picks(found), args.out)
             elif args.command == "mac-list":
@@ -995,9 +1182,20 @@ def main(argv=None):
                 auto, results = build(cards, verified, found, picks, mac, previous, today, linux=linux)
                 validate(auto, {card["id"] for card in cards}, verified)
                 write(auto, args.out)
-                summary = write_report(args.report, results, repo_list(cards, verified, results, mac), mac, today)
+                summary = write_report(args.report, results, repo_list(cards, verified, results), mac, today)
                 print(json.dumps(summary, indent=2, ensure_ascii=False))
-            print(f"{cache.calls} richieste all'API di GitHub")
+            print(f"{github.calls} richieste GraphQL, {github.points} punti GitHub")
+        elif args.command == "candidati":
+            today = datetime.now(timezone.utc).date()
+            report = audit_candidates(args.files, standard.BatchReleaseCache(args.cache, today),
+                                      controllo_github.Releases(), today)
+            write(report, args.out)
+            summary = {key: value for key, value in report.items()
+                       if key not in ("results", "repo_ids", "invalid_lines", "excluded")}
+            summary["excluded"] = len(report["excluded"])
+            print(json.dumps(summary))
+            if report["errors"]:
+                return 1
         elif args.command == "linux-merge":
             cards, verified = read_json(CARDS), read_json(VERIFIED)
             auto, esiti = merge_linux(read_json(args.auto), read_json(args.esiti), read_json(args.letture),
@@ -1018,7 +1216,15 @@ def main(argv=None):
             print(json.dumps(esiti["summary"]["windows/x64"], indent=2, ensure_ascii=False))
         elif args.command == "counts":
             auto = read_json(args.auto) if Path(args.auto).exists() else {}
-            print(json.dumps(counts(read_json(VERIFIED), auto, consent=consent_ids()), indent=2))
+            previous_path = args.out or COUNTS
+            previous = read_json(previous_path) if previous_path.exists() else None
+            eligible = passing_ids(read_json(args.esiti))
+            repo_catalog = read_json(args.repo_catalog) if args.repo_catalog.exists() else {}
+            snapshot = count_document(read_json(CARDS), read_json(VERIFIED), auto, read_json(args.repo),
+                                      datetime.now(timezone.utc).date(), consent_ids(), previous, repo_catalog, eligible)
+            if args.out:
+                write(snapshot, args.out)
+            print(json.dumps(snapshot, indent=2))
         elif args.command == "campione":
             print(json.dumps(sample_list(read_json(args.auto)), indent=2, ensure_ascii=False))
         else:

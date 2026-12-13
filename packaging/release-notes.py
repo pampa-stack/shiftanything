@@ -3,6 +3,7 @@
 
 import argparse
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 import re
 import subprocess
@@ -90,7 +91,7 @@ def catalog_counts(commit, with_versions=True):
     return len(ids), listed, proof
 
 
-def install_key_counts(commit, today=None):
+def install_snapshot(commit, today=None):
     """{sistema: app con Installa} al commit: le verificate più gli esiti freschi del controllo automatico che accendono il
     tasto, contati da `controllo_automatico.counts`, la stessa funzione di `controllo_automatico.py counts`."""
     verified = read_json(commit, f"{TAURI}/verified-platforms.json")
@@ -110,9 +111,25 @@ def install_key_counts(commit, today=None):
                 recipes = Path(tmp) / "mac_consent.rs"
                 recipes.write_bytes(subprocess.check_output(["git", "show", f"{commit}:{consent_file}"], cwd=ROOT))
                 consent = controllo_automatico.consent_ids(recipes)
-        rows = controllo_automatico.counts(verified, auto, today, consent=consent)
+        report = "docs/verification/standard-installabile"
+        cards = read_json(commit, "crates/core/curated.json")
+        def optional(path):
+            present = subprocess.run(["git", "cat-file", "-e", f"{commit}:{path}"], cwd=ROOT,
+                                     stderr=subprocess.DEVNULL).returncode == 0
+            return read_json(commit, path) if present else {}
+
+        eligible = controllo_automatico.passing_ids(optional(f"{report}/esiti.json"))
+        return controllo_automatico.count_document(
+            cards, verified, auto, optional(f"{report}/senza-app.json"),
+            today or datetime.now(timezone.utc).date(), consent, optional(f"{report}/counts.json"),
+            optional("data/repo.json"), eligible,
+        )
     finally:
         sys.path.remove(str(ROOT / "tools"))
+
+
+def install_key_counts(commit, today=None):
+    rows = install_snapshot(commit, today)["sistemi"]
     return {label: rows[key]["dopo"] for label, key in INSTALL_TARGETS}
 
 
@@ -121,6 +138,7 @@ def main():
     parser.add_argument("ref", help="Commit or tag used to build the release")
     parser.add_argument("--previous", help="Previous public release commit or tag")
     parser.add_argument("--changes", type=Path, help="Markdown highlights for this release")
+    parser.add_argument("--counts-out", type=Path, help="write the counts.json release asset")
     args = parser.parse_args()
 
     try:
@@ -129,7 +147,8 @@ def main():
         catalog_size, _, _ = catalog_counts(commit)
         if args.previous:
             resolve_commit(args.previous)
-        with_key = install_key_counts(commit)
+        snapshot = install_snapshot(commit)
+        with_key = {label: snapshot["sistemi"][key]["dopo"] for label, key in INSTALL_TARGETS}
         version = read_json(commit, f"{TAURI}/tauri.conf.json")["version"]
     except (ValueError, subprocess.CalledProcessError) as error:
         parser.error(str(error))
@@ -137,6 +156,10 @@ def main():
     if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
         parser.error("expected a three-part version from tauri.conf.json")
 
+    if args.counts_out:
+        snapshot.update(version=version, commit=commit, catalog=catalog_size,
+                        install={label.lower(): count for label, count in with_key.items()})
+        args.counts_out.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
     print(f"## Sh*ftAnything {version} beta\n")
     if args.changes:
         print(args.changes.read_text(encoding="utf-8").strip(), end="\n\n")

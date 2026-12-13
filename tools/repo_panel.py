@@ -1,5 +1,6 @@
 """Markup shared by the Italian and English desktop and browser pages."""
 
+import json
 from html import escape
 
 TEXT = {
@@ -31,7 +32,7 @@ TEXT = {
 }
 
 
-def pannello_repo(language, *, hidden=True):
+def pannello_repo(language, categories, *, hidden=True):
     def tl(english):
         return escape(TEXT[english] if language == "it" else english, quote=True)
 
@@ -55,8 +56,9 @@ def pannello_repo(language, *, hidden=True):
         }.items()
     )
     visibility = ' hidden' if hidden else ''
+    category_labels = escape(json.dumps(categories, ensure_ascii=False), quote=True)
     return (
-        f'<main class="main repo-panel" data-repo-panel{visibility} aria-labelledby="repo-title" {data}>'
+        f'<main class="main repo-panel" data-repo-panel{visibility} aria-labelledby="repo-title" data-category-labels="{category_labels}" {data}>'
         '<div class="mhead"><h1 id="repo-title" class="h">Repo</h1></div>'
         '<form class="catalog-filters">'
         f'<label>{tl("Search repositories")}<input class="inp" type="search" name="query"></label>'
@@ -73,7 +75,7 @@ def pannello_repo(language, *, hidden=True):
     )
 
 
-def pagina_repo(language):
+def pagina_repo(language, categories):
     other = "it" if language == "en" else "en"
     return f'''<!DOCTYPE html>
 <html lang="{language}">
@@ -91,7 +93,7 @@ def pagina_repo(language):
       <a class="btn" href="index.html">App</a>
       <a class="btn" href="repo-{other}.html" hreflang="{other}" lang="{other}">{"Italiano" if other == "it" else "English"}</a>
     </header>
-    {pannello_repo(language, hidden=False)}
+    {pannello_repo(language, categories, hidden=False)}
   </div>
 </body>
 </html>

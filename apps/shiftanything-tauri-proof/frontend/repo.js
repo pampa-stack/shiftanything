@@ -7,7 +7,7 @@ const REPO = /^https:\/\/github\.com\/[a-z\d-]{1,39}\/[a-z\d._-]{1,100}$/i;
 const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 const text = (value, limit) => typeof value === 'string' && value.trim() && value.length <= limit;
 
-export function indexCatalog(catalog, locale) {
+export function indexCatalog(catalog, locale, categories = new Map()) {
   if (catalog?.format !== 1 || !Array.isArray(catalog.entries) || catalog.entries.length > 10_000) {
     throw new Error('Unsupported repository catalog');
   }
@@ -24,7 +24,9 @@ export function indexCatalog(catalog, locale) {
       throw new Error('Invalid repository entry');
     }
     seen.add(repo.toLowerCase());
-    return {...entry, updatedAt, search: normalize([name, repo, category, language, license, description[locale], audience[locale]].join(' '))};
+    const categoryLabel = categories.get(category) ?? category;
+    const search = normalize([name, repo, categoryLabel, language, license, description[locale], audience[locale]].join(' '));
+    return {...entry, updatedAt, categoryLabel, search};
   });
 }
 
@@ -71,6 +73,7 @@ function mount(panel) {
   const next = panel.querySelector('[data-repo-next]');
   const retry = panel.querySelector('[data-repo-retry]');
   const labels = panel.dataset;
+  const categories = new Map(Object.entries(JSON.parse(labels.categoryLabels)));
   const number = new Intl.NumberFormat(locale);
   const collator = new Intl.Collator(locale);
   const day = new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeZone: 'UTC'});
@@ -93,7 +96,7 @@ function mount(panel) {
     const about = element('p', entry.description[locale]);
     const audience = element('p');
     audience.append(element('strong', labels.audience), ' · ', entry.audience[locale]);
-    const metadata = [entry.category, entry.language, entry.license, '★ ' + number.format(entry.stars)];
+    const metadata = [entry.categoryLabel, entry.language, entry.license, '★ ' + number.format(entry.stars)];
     if (Number.isFinite(entry.updatedAt)) metadata.push(day.format(entry.updatedAt));
     const link = element(invoke ? 'button' : 'a', labels.open, 'btn');
     link.setAttribute('aria-label', labels.open + ' · ' + entry.name);
@@ -149,10 +152,11 @@ function mount(panel) {
     status.textContent = labels.loading;
     try {
       // The window remains interactive during the remote download.
-      catalog = indexCatalog(await download(), locale);
+      catalog = indexCatalog(await download(), locale, categories);
       for (const key of FILTERS) {
-        const choices = [...new Set(catalog.map(entry => entry[key]))].sort(collator.compare);
-        form.elements[key].append(...choices.map(value => new Option(value, value)));
+        const choices = new Map(catalog.map(entry => [entry[key], key === 'category' ? entry.categoryLabel : entry[key]]));
+        const sorted = [...choices].sort((a, b) => collator.compare(a[1], b[1]));
+        form.elements[key].append(...sorted.map(([value, name]) => new Option(name, value)));
       }
       applyFilters();
     } catch {

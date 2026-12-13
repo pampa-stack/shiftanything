@@ -1197,7 +1197,7 @@ def apply(pagina, lingua, app, ai, programmi, creator=None):
     assert pagina.count(marcatore) == 1, "il dettaglio del catalogo di Doop è cambiato"
     pagina = pagina.replace(
         marcatore,
-        pannello_explain(lingua, app, gruppi_cat, nomi_cat) + pannello_creator(lingua, creator) + pannello_prompticraft(lingua) + pezzo("repopanel", pannello_repo(lingua)) + marcatore,
+        pannello_explain(lingua, app, gruppi_cat, nomi_cat) + pannello_creator(lingua, creator) + pannello_prompticraft(lingua) + pezzo("repopanel", pannello_repo(lingua, nomi_cat)) + marcatore,
         1,
     )
     assert pagina.count("</body>") == 1, "la pagina di Doop è cambiata"
@@ -1477,7 +1477,9 @@ def main(argv):
                 percorso.write_text(nuova, encoding="utf-8")
     for lingua in ("it", "en"):
         percorso = ROOT / "apps" / "artcraft-launcher-web" / f"repo-{lingua}.html"
-        nuova = pagina_repo(lingua)
+        pagina_tauri = (FRONTEND / f"{lingua}.html").read_text(encoding="utf-8")
+        _, nomi_cat = estrai_categorie_app(pulisci(pagina_tauri), app)
+        nuova = pagina_repo(lingua, nomi_cat)
         if not percorso.exists() or percorso.read_text(encoding="utf-8") != nuova:
             vecchi.append(percorso.name)
             if "--check" not in argv:

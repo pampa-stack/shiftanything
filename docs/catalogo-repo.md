@@ -15,7 +15,7 @@ revisionato. Mantiene i campi comuni di #575 (`fonte`, `id_fonte`, `repo`,
 
 | Campo | Valore |
 |---|---|
-| `category` | Categoria della scheda |
+| `category` | Chiave di una categoria del catalogo, come `sviluppo` |
 | `language` | Linguaggio principale del repository |
 | `updated` | Data UTC `YYYY-MM-DD` dell'ultimo aggiornamento, oppure `null` |
 | `description` | Oggetto `{it, en}` con la descrizione revisionata |

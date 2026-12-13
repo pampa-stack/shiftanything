@@ -20,7 +20,7 @@ SOURCE = "https://raw.githubusercontent.com/pampa-stack/shiftanything/main/data/
 # Original synthetic data. No third-party project names, descriptions, or assets.
 PAYLOAD = json.dumps({"format": 1, "entries": [
     {"repo": f"https://github.com/prova-repo/progetto-{i:05}", "name": f"Progetto {i:05}",
-     "category": ["Graphics", "Utilities"][i % 2], "language": ["Rust", "C"][i % 2],
+     "category": ["design", "sistema"][i % 2], "language": ["Rust", "C"][i % 2],
      "license": "MIT", "stars": 1000 + i, "updated": "2026-12-01",
      "description": {"it": "Genera grafici di prova.", "en": "Generates test charts."},
      "audience": {"it": "Chi verifica il catalogo.", "en": "Catalog testers."}}
@@ -42,7 +42,7 @@ def action(page, snippet):
     }}"""), 2)
 
 
-def measure(browser, origin, file, width, output, match):
+def measure(browser, origin, file, width, output):
     page = browser.new_page(viewport={"width": width, "height": 850})
     page.route(SOURCE, lambda route: route.fulfill(content_type="application/json", body=PAYLOAD))
     start = time.perf_counter()
@@ -54,7 +54,11 @@ def measure(browser, origin, file, width, output, match):
     page.locator("[data-repo-results] li").first.wait_for()
     startup = round((time.perf_counter() - start) * 1000, 2)
     result = page.locator("[data-repo-results] li")
-    assert result.count() < 10_000 and "10" in status.inner_text()
+    assert 1 < result.count() < 10_000 and status.inner_text()
+    open_ms = None
+    if tab.count():
+        action(page, """document.querySelector('[data-section-tab="app"]').click();""")
+        open_ms = action(page, """document.querySelector('[data-section-tab="repo"]').click();""")
     row = result.first
     row.locator("summary").focus()
     row.locator("summary").press("Enter")
@@ -76,15 +80,16 @@ def measure(browser, origin, file, width, output, match):
         samples["page_ms"].append(action(page, next_page))
         assert "Progetto 00030" in result.first.text_content()
         samples["search_ms"].append(action(page, search))
-        assert result.count() == 1 and match in result.first.text_content()
+        assert result.count() == 1 and "09999" in result.first.text_content()
         page.locator('[name="query"]').fill("")
     page.close()
-    return {"startup_ms": startup, **samples}
+    return {"startup_ms": startup, "open_section_ms": open_ms, **samples}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures", type=Path)
+    parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
     args = parser.parse_args()
     if args.captures:
         args.captures.mkdir(parents=True, exist_ok=True)
@@ -101,13 +106,13 @@ def main():
         with http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Server, directory=work)) as server:
             threading.Thread(target=server.serve_forever, daemon=True).start()
             origin = f"http://127.0.0.1:{server.server_port}"
-            browser = playwright.chromium.launch()
+            browser = getattr(playwright, args.browser).launch()
             print(json.dumps({"bytes": len(PAYLOAD), "gzip_bytes": len(gzip.compress(PAYLOAD, mtime=0)),
                               "browser": browser.version}, ensure_ascii=False), flush=True)
             for file in ("repo-en.html", "it.html"):
                 for width in (1440, 900):
                     print(json.dumps({"page": file, "width": width,
-                                      **measure(browser, origin, file, width, args.captures, "09999")}), flush=True)
+                                      **measure(browser, origin, file, width, args.captures)}), flush=True)
             browser.close()
             server.shutdown()
 

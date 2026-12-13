@@ -146,6 +146,29 @@ scarica) dice tag, nome del file, SHA-256 e formato. È l'unico dato del file ch
 Si rigenera con `python3 tools/controllo_automatico.py build` (letture Mac da `tools/lettura_statica_mac.py`, su un
 Mac e senza aprire le app).
 
+## Da dove arrivano le app (decisioni di Pampa del 13 dicembre 2026)
+
+Obiettivo: almeno 2.000-3.000 app con Installa **per ogni sistema** (Mac, Linux e Windows ciascuno), come minimo
+da superare verso 10.000; nella sezione Repo tutte le repository che si trovano, oltre 10.000. Tutto da script.
+
+- **Store senza soglia di stelle.** Per le app che arrivano da Homebrew, winget, Scoop, Chocolatey, Flathub e Snap
+  non vale la soglia delle 1.000 stelle; vale solo per le schede Repo prese da GitHub.
+- **File dal sito del produttore.** Oltre al file della release GitHub del progetto, si accetta il file sul sito
+  ufficiale del produttore quando lo store (winget, Homebrew, Chocolatey, Scoop) ne pubblica l'hash.
+- **Solo app gratuite.** Licenza gratuita dichiarata: open source o freeware, scritto chiaro sulla scheda.
+- **Controlli che restano obbligatori.** Hash verificato scaricando in streaming, architettura giusta, versione non
+  indietro rispetto allo store, installazione per utente senza elevazione; sul Mac firma Developer ID e
+  notarizzazione controllate al momento di installare.
+- **Esclusi.** MacUpdate (nessuna API pubblica, termini contrari alla lettura automatica). Contenuti sessuali
+  espliciti (nsfw, porno, hentai); le repository di AI senza censura (per esempio strumenti di abliterazione,
+  modelli e frontend locali) entrano nella sezione Repo.
+- **Testi delle schede** scritti o tradotti solo con i piani a quota già pagati, mai con API a pagamento, mai
+  copiati dai README.
+- **Nuova versione** del launcher ogni volta che le app con Installa crescono di almeno 100.
+
+Fonte: decisioni di Pampa passate dalla regia (ORCHESTRATORE) a SHIFTANYTHING - MAIN il 13 dicembre 2026,
+alle 13:35 e prima; il piano con i numeri per fonte è nella issue #580.
+
 ## Cosa non può fare
 
 - **Non porta altre ricette.** Oltre a quelle sopra, nessuna ricetta, identità Flathub, pacchetto o checksum vengono

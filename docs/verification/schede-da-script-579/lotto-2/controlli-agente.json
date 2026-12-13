@@ -1,0 +1,1943 @@
+{
+  "ecosyste-repos:0000068/muxmail": [
+    {
+      "kind": "none",
+      "source": "https://github.com/0000068/muxmail/blob/v1.10.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:app.cantara.Cantara": [
+    {
+      "kind": "none",
+      "source": "https://github.com/reckel-jm/cantara/blob/v2.7.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:app.chunker.chunker": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/HiveGamesOSS/Chunker/blob/1.21.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:app.crankboy.crankboy-manager": [
+    {
+      "kind": "none",
+      "source": "https://github.com/CrankBoyHQ/crankboy-manager/blob/v1.2.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:app.katvan.Katvan": [
+    {
+      "kind": "none",
+      "source": "https://github.com/IgKh/katvan/blob/v0.14.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:app.rednotebook.RedNotebook": [
+    {
+      "kind": "none",
+      "source": "https://github.com/jendrikseipp/rednotebook/blob/v2.43/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:app.rewamp.Rewamp": [
+    {
+      "kind": "none",
+      "source": "https://github.com/yoyofr/rewamp-app/blob/v1.3.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:app.risuko.Risuko": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/YueMiyuki/Risuko/blob/v2.0.3/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:app.rufin.rufin": [
+    {
+      "kind": "api",
+      "source": "https://github.com/rufin-app/rufin/blob/v0.21.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "key"
+    }
+  ],
+  "flathub:app.vger.voyager": [
+    {
+      "kind": "none",
+      "source": "https://github.com/aeharding/voyager/blob/2.49.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:bd.com.zihad.BengalDownloadManager": [
+    {
+      "kind": "none",
+      "source": "https://github.com/tazihad/bengal-download-manager/blob/v0.3.25/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:ca._0ldsk00l.Nestopia": [
+    {
+      "kind": "none",
+      "source": "https://github.com/0ldsk00l/nestopia/blob/2.0.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:ca.wiilink.Patcher": [
+    {
+      "kind": "none",
+      "source": "https://github.com/WiiLink24/WiiLink-Patcher-GUI/blob/v1.5.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:cn.xfangfang.wiliwili": [
+    {
+      "kind": "none",
+      "source": "https://github.com/xfangfang/wiliwili/blob/v1.6.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:co.logonoff.awakeonlan": [
+    {
+      "kind": "none",
+      "source": "https://github.com/logonoff/awake-on-lan/blob/0.6.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:codes.merritt.Nyrna": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Merrit/nyrna/blob/v2.27.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.a_chacon.chaski": [
+    {
+      "kind": "none",
+      "source": "https://github.com/a-chacon/chaski-app/blob/app-v0.9.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.adilhanney.ricochlime": [
+    {
+      "kind": "none",
+      "source": "https://github.com/adil192/ricochlime/blob/v1.14.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.adilhanney.super_nonogram": [
+    {
+      "kind": "none",
+      "source": "https://github.com/adil192/super_nonogram/blob/v0.13.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.andr2i.scrolex": [
+    {
+      "kind": "none",
+      "source": "https://github.com/molecule-man/scrolex/blob/0.13.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.authormore.penpotdesktop": [
+    {
+      "kind": "none",
+      "source": "https://github.com/author-more/penpot-desktop/blob/v1.0.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.bandpassrecords.dpm": [
+    {
+      "kind": "none",
+      "source": "https://github.com/bandpassrecords/daw-project-manager/blob/v3.5.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.bishwasaha.Koncentro": [
+    {
+      "kind": "none",
+      "source": "https://github.com/kun-codes/Koncentro/blob/v1.1.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.cloudchewie.cloudotp": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Robert-Stackflow/CloudOTP/blob/V4.1.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.codedead.deadhash": [
+    {
+      "kind": "none",
+      "source": "https://github.com/CodeDead/DeadHash-js/blob/v3.1.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.dekomote.vermouth": [
+    {
+      "kind": "none",
+      "source": "https://github.com/dekomote/vermouth/blob/v2.10.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.flow_browser.flow": [
+    {
+      "kind": "none",
+      "source": "https://github.com/MultiboxLabs/flow-browser/blob/v0.12.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.github.Darazaki.Spedread": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Darazaki/Spedread/blob/v2.8.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.github.IsmaelMartinez.teams_for_linux": [
+    {
+      "kind": "none",
+      "source": "https://github.com/IsmaelMartinez/teams-for-linux/blob/v2.34.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.github.gmg137.netease-cloud-music-gtk": [
+    {
+      "kind": "none",
+      "source": "https://github.com/gmg137/netease-cloud-music-gtk/blob/2.5.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.github.mgropp.PdfJumbler": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/mgropp/pdfjumbler/blob/v-0.5.1/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:com.github.mtkennerly.ludusavi": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/mtkennerly/ludusavi/blob/v0.31.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:com.github.nrittsti.NTag": [
+    {
+      "kind": "none",
+      "source": "https://github.com/nrittsti/ntag/blob/v1.2.17/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.github.opentyrian.OpenTyrian": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/opentyrian/opentyrian/blob/v2.1.20260913/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:com.github.powertab.powertabeditor": [
+    {
+      "kind": "none",
+      "source": "https://github.com/powertab/powertabeditor/blob/2.0.22/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.github.sakya.corechess": [
+    {
+      "kind": "none",
+      "source": "https://github.com/sakya/corechess/blob/v0.20.0.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.gooseberrydevelopment.pinepods": [
+    {
+      "kind": "none",
+      "source": "https://github.com/madeofpendletonwool/PinePods/blob/0.9.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.hperrin.StreamOverlay": [
+    {
+      "kind": "none",
+      "source": "https://github.com/hperrin/stream-overlay/blob/v6.1.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.infinipaint.infinipaint": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ErrorAtLine0/infinipaint/blob/v0.6.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.js8call.JS8Call": [
+    {
+      "kind": "none",
+      "source": "https://github.com/js8call/js8call/blob/v2.3.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.kaniansky.Tunneler": [
+    {
+      "kind": "none",
+      "source": "https://github.com/kaniansky/tunneler/blob/v1.5.6/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.kavilgroup.gestimator": [
+    {
+      "kind": "mcp",
+      "source": "https://github.com/manuvarkey/GEstimator/blob/v3.2.2/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:com.kjxbyz.PicGuard": [
+    {
+      "kind": "none",
+      "source": "https://github.com/picguard/picguard/blob/v6.0.0.502/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.kristianduske.TrenchBroom": [
+    {
+      "kind": "none",
+      "source": "https://github.com/trenchbroom/trenchbroom/blob/v2026.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.ktechpit.red": [
+    {
+      "kind": "none",
+      "source": "https://github.com/keshavbhatt/red/blob/v10.4.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.ktechpit.whatsie": [
+    {
+      "kind": "none",
+      "source": "https://github.com/keshavbhatt/whatsie/blob/v6.3.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.moulberry.PandoraLauncher": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Moulberry/PandoraLauncher/blob/v6.0.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.mtkennerly.madamiru": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/mtkennerly/madamiru/blob/v0.7.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:com.notepadqq.Notepadqq": [
+    {
+      "kind": "none",
+      "source": "https://github.com/notepadqq/notepadqq/blob/v2.1.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.onekeepass.OneKeePass": [
+    {
+      "kind": "none",
+      "source": "https://github.com/OneKeePass/desktop/blob/v0.28.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.outerwildsmods.owmods_gui": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/ow-mods/ow-mod-man/blob/gui_v0.16.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:com.poppingmoon.aria": [
+    {
+      "kind": "none",
+      "source": "https://github.com/poppingmoon/aria/blob/v1.5.17/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.rtosta.zapzap": [
+    {
+      "kind": "none",
+      "source": "https://github.com/rafatosta/zapzap/blob/7.5.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.steamgriddb.SGDBoop": [
+    {
+      "kind": "none",
+      "source": "https://github.com/SteamGridDB/SGDBoop/blob/v1.4.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.swarmtunes.Swarmtunes": [
+    {
+      "kind": "none",
+      "source": "https://github.com/AceandGaming/swarmtunes-client/blob/v1.3.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.toolstack.Folio": [
+    {
+      "kind": "none",
+      "source": "https://github.com/toolstack/Folio/blob/26.01/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.vzhd1701.gridplayer": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/vzhd1701/gridplayer/blob/v0.6.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:com.yanklog.YankLog": [
+    {
+      "kind": "none",
+      "source": "https://github.com/act1labs/yanklog-linux/blob/v2.5.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:com.yutovo.yutovo": [
+    {
+      "kind": "none",
+      "source": "https://github.com/denprog/yutovo-desktop/blob/v1.8.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:de.berny23.virtual_surround_manager": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Berny23/virtual-surround-manager/blob/v1.4.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:de.gruetze_software.BingWallE": [
+    {
+      "kind": "none",
+      "source": "https://github.com/gruetze-software/BingWallE/blob/v1.6.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:dev.creeperkatze.full-steam-ahead": [
+    {
+      "kind": "none",
+      "source": "https://github.com/creeperkatze/full-steam-ahead/blob/v1.6.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:dev.j7126.combat_tracker": [
+    {
+      "kind": "none",
+      "source": "https://github.com/j7126/combat-tracker/blob/v0.8.8/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:dev.linwood.butterfly": [
+    {
+      "kind": "none",
+      "source": "https://github.com/LinwoodDev/Butterfly/blob/v2.6.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:dev.mrquantumoff.mcmodpackmanager": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/QuadrantMC/quadrant/blob/v26.12.0-stable/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:dev.nicx.mimick": [
+    {
+      "kind": "none",
+      "source": "https://github.com/nicx17/mimick/blob/v9.15.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:dev.oswald.vkCommander": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ben-oswald/vk_commander/blob/v0.0.10/readme.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:dev.pantheum.janus": [
+    {
+      "kind": "none",
+      "source": "https://github.com/gholmann16/janus/blob/v0.9.8/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:dev.project516.titledgames.microwave-man": [
+    {
+      "kind": "none",
+      "source": "https://github.com/TitledGames/Microwave-Man/blob/1.4.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:es.danirod.Cartero": [
+    {
+      "kind": "none",
+      "source": "https://github.com/danirod/cartero/blob/v26.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:eu.skribisto.skribisto": [
+    {
+      "kind": "none",
+      "source": "https://github.com/jacquetc/skribisto/blob/v3.6.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:fr.dwightstudio.JArmEmu": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Dwight-Studio/JArmEmu/blob/v1.1.8/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:fr.morfredus.AntRenamerQt": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/morfredus/ant-renamer-qt/blob/v3.4.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:fr.nytuo.cosmiccomics": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Nytuo/CosmicComics/blob/v3.2.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:fr.quentium.acters": [
+    {
+      "kind": "none",
+      "source": "https://github.com/QuentiumYT/Stacer/blob/v1.8.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:fun.dragonfly.switchfin": [
+    {
+      "kind": "none",
+      "source": "https://github.com/dragonflylee/switchfin/blob/1.0.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:im.fluffychat.Fluffychat": [
+    {
+      "kind": "none",
+      "source": "https://github.com/krille-chan/fluffychat/blob/v2.11.6/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:in.suyogtandel.picoforge": [
+    {
+      "kind": "none",
+      "source": "https://github.com/librekeys/picoforge/blob/v0.9.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:info.compassapp.COMPASS": [
+    {
+      "kind": "none",
+      "source": "https://github.com/DSPaul/COMPASS/blob/v2.0.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:ink.whis.Whis": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/frankdierolf/whis/blob/v0.7.2/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.AllanChain.sane-break": [
+    {
+      "kind": "none",
+      "source": "https://github.com/AllanChain/sane-break/blob/v0.10.7/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.Bollos00.LibreMines": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Bollos00/LibreMines/blob/v3.1.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.BrisklyDev.Brisk": [
+    {
+      "kind": "none",
+      "source": "https://github.com/BrisklyDev/brisk/blob/v2.5.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.Duecki1.CalibRaw": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/Duecki1/CalibRaw/blob/v1.6.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.Faugus.faugus-launcher": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Faugus/faugus-launcher/blob/2.6.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.KangLin.RabbitRemoteControl": [
+    {
+      "kind": "none",
+      "source": "https://github.com/KangLin/RabbitRemoteControl/blob/v0.0.37/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.MakovWait.Godots": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/MakovWait/godots/blob/v1.4.2.stable/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.Omniaevo.mqtt5-explorer": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Omniaevo/mqtt5-explorer/blob/v3.0.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.PinedaMB.VarLens": [
+    {
+      "kind": "none",
+      "source": "https://github.com/PinedaMB/VarLens/blob/v1.2.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.Querz.mcaselector": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Querz/mcaselector/blob/2.9/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.Youda008.DoomRunner": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Youda008/DoomRunner/blob/v1.9.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github._0_don.clippy": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/0-don/clippy/blob/v1.7.16/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github._66HEX.Frame": [
+    {
+      "kind": "none",
+      "source": "https://github.com/66HEX/frame/blob/0.35.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.aerocyber.sitemarker": [
+    {
+      "kind": "none",
+      "source": "https://github.com/aerocyber/sitemarker/blob/3.1.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.alamahant.Asteria": [
+    {
+      "kind": "none",
+      "source": "https://github.com/alamahant/Asteria/blob/v2.5.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.alper_han.crossmacro": [
+    {
+      "kind": "mcp",
+      "source": "https://github.com/alper-han/CrossMacro/blob/v1.5.3/docs/mcp.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.alsofelix.crabdrop": [
+    {
+      "kind": "none",
+      "source": "https://github.com/alsofelix/crabdrop/blob/v0.6.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.antimicrox.antimicrox": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/AntiMicroX/antimicrox/blob/3.6.2/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.archisman_panigrahi.QuickBib": [
+    {
+      "kind": "none",
+      "source": "https://github.com/archisman-panigrahi/QuickBib/blob/v0.9.9/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.archisman_panigrahi.typhoon": [
+    {
+      "kind": "none",
+      "source": "https://github.com/archisman-panigrahi/typhoon/blob/v1.9.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.ashbuk.dabri": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/AshBuk/dabri/blob/v2.6.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.bacmanni.jellytune": [
+    {
+      "kind": "none",
+      "source": "https://github.com/bacmanni/jellytune/blob/v1.2.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.bardiakz.Qrypt": [
+    {
+      "kind": "none",
+      "source": "https://github.com/bardiakz/qrypt/blob/v5.8.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.benjamimgois.goverlay": [
+    {
+      "kind": "none",
+      "source": "https://github.com/benjamimgois/goverlay/blob/2.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.bitpainter75.ferrumpix": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Bitpainter75/FerrumPix/blob/latest/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.bothlab.pomidaq": [
+    {
+      "kind": "none",
+      "source": "https://github.com/bothlab/pomidaq/blob/v1.0.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.db_mobile.resonance": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/db-mobile/resonance/blob/v3.6.6/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.divverent.aaaaxy": [
+    {
+      "kind": "none",
+      "source": "https://github.com/divVerent/aaaaxy/blob/v1.8.34/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.elasota.aerofoil": [
+    {
+      "kind": "none",
+      "source": "https://github.com/elasota/Aerofoil/blob/1.1.7/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.ezQuake": [
+    {
+      "kind": "none",
+      "source": "https://github.com/QW-Group/ezquake-source/blob/3.6.9/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.faridjaff.StickyNotesCanvas": [
+    {
+      "kind": "none",
+      "source": "https://github.com/faridjaff/StickyNotesCanvas/blob/v2.3.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.ferraridamiano.ConverterNOW": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ferraridamiano/ConverterNOW/blob/v4.7.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.fezlight.mine4ease": [
+    {
+      "kind": "none",
+      "source": "https://github.com/FezLight/mine4ease/blob/v0.9.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.fjrevoredo.mini-diarium": [
+    {
+      "kind": "none",
+      "source": "https://github.com/fjrevoredo/mini-diarium/blob/v0.9.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.foldynl.QLog": [
+    {
+      "kind": "mcp",
+      "source": "https://github.com/foldynl/QLog-MCP",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.fragglet.sdl_sopwith": [
+    {
+      "kind": "none",
+      "source": "https://github.com/fragglet/sdl-sopwith/blob/sdl-sopwith-2.9.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.gamingdoom.Datcord": [
+    {
+      "kind": "none",
+      "source": "https://github.com/gamingdoom/datcord/blob/0.6.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.garrett_webb.terminalpolyominos": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Garrett-Webb/terminalpolyominos/blob/v0.5.6/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.giantpinkrobots.varia": [
+    {
+      "kind": "none",
+      "source": "https://github.com/giantpinkrobots/varia/blob/v2026.11.16/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.gimletlove.imagecompare": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/gimletlove/imagecompare/blob/v1.4.3/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.gnacho.Scribe": [
+    {
+      "kind": "none",
+      "source": "https://github.com/gnacho/scribe/blob/v0.3.54/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.gnostiko.ready2rip": [
+    {
+      "kind": "none",
+      "source": "https://github.com/gnostiko/ready2rip/blob/v0.6.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.greykaizen.tur": [
+    {
+      "kind": "none",
+      "source": "https://github.com/greykaizen/tur-tauri/blob/v0.5.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.heathcliff26.go-minesweeper": [
+    {
+      "kind": "none",
+      "source": "https://github.com/heathcliff26/go-minesweeper/blob/v0.12.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.horsicq.detect-it-easy": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/horsicq/DIE-engine/blob/4.0.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.huderlem.porymap": [
+    {
+      "kind": "none",
+      "source": "https://github.com/huderlem/porymap/blob/6.3.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.idescriptor.iDescriptor": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/iDescriptor/iDescriptor/blob/v0.6.2/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.ilius.pyglossary": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/ilius/pyglossary/blob/5.6.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.jacalz.rymdport": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Jacalz/rymdport/blob/v3.9.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.ksharindam.chemcanvas": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ksharindam/chemcanvas/blob/v0.15.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.laserlicht.TowerOops": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Laserlicht/toweroops/blob/0.1.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.linx_systems.ClamUI": [
+    {
+      "kind": "none",
+      "source": "https://github.com/linx-systems/clamui/blob/v0.6.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.loot.loot": [
+    {
+      "kind": "none",
+      "source": "https://github.com/loot/loot/blob/0.29.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.luandevcodes.Crimson": [
+    {
+      "kind": "none",
+      "source": "https://github.com/LuanDevCodes/Crimson/blob/V.4.5.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.lxndr.gswatcher": [
+    {
+      "kind": "none",
+      "source": "https://github.com/lxndr/gswatcher/blob/v1.8.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.mak448a.QTCord": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mak448a/Qtcord/blob/v0.0.25/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.manisandro.gImageReader": [
+    {
+      "kind": "none",
+      "source": "https://github.com/manisandro/gImageReader/blob/v3.4.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.marco_calautti.DeltaPatcher": [
+    {
+      "kind": "none",
+      "source": "https://github.com/marco-calautti/DeltaPatcher/blob/v3.1.6/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.mcthesw.easy-nats": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mcthesw/easy-nats/blob/v0.1.39/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.meehow.Receiver": [
+    {
+      "kind": "none",
+      "source": "https://github.com/meehow/receiver/blob/v0.8.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.meypod.al-quran": [
+    {
+      "kind": "none",
+      "source": "https://github.com/meypod/al-quran/blob/v1.1.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.mfat.sshpilot": [
+    {
+      "kind": "mcp",
+      "source": "https://github.com/mfat/sshpilot/blob/v6.5.8/docs/mcp/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.mfat.tvhplayer": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mfat/tvhplayer/blob/v4.7.6/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.mhogomchungu.sirikali": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mhogomchungu/sirikali/blob/1.8.6/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.mihnea_radulescu.imagefanreloaded": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/mihnea-radulescu/imagefanreloaded/blob/1.2026.12.01/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.mihnea_radulescu.passwordsecure": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mihnea-radulescu/passwordsecure/blob/1.2026.12.08/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.mihnea_radulescu.quickpdfjoin": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mihnea-radulescu/quickpdfjoin/blob/1.2026.12.11/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.mlm_games.mages": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mlm-games/mages/blob/5.5.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.mlm_games.yadaw": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mlm-games/yadaw/blob/v0.11.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.mmp.Vice": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mmp/vice/blob/v0.15.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.mpc_qt.mpc-qt": [
+    {
+      "kind": "api",
+      "source": "https://github.com/mpc-qt/mpc-qt/blob/v26.07/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.mrmyhuang.cbetar2": [
+    {
+      "kind": "none",
+      "source": "https://github.com/MrMYHuang/cbetar2/blob/v24.0.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.mukonqi.nottodbox": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mukonqi/nottodbox/blob/v0.2.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.neil_morrison44.pocket-sync": [
+    {
+      "kind": "none",
+      "source": "https://github.com/neil-morrison44/pocket-sync/blob/v7.2.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.noobping.keycord": [
+    {
+      "kind": "none",
+      "source": "https://github.com/noobping/keycord/blob/v0.9.14/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.noobping.listenmoe": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/noobping/listenmoe/blob/v1.3.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.opennumismat.open-numismat": [
+    {
+      "kind": "none",
+      "source": "https://github.com/OpenNumismat/open-numismat/blob/1.11.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.ostapkonst.HashVerifier": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/ostapkonst/HashVerifier/blob/v2026.12.5/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.picocrypt_ng.Picocrypt-NG": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/Picocrypt-NG/Picocrypt-NG/blob/3.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.plrigaux.sysd-manager": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/plrigaux/sysd-manager/blob/v2.27.4/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.prateekmedia.pstube": [
+    {
+      "kind": "none",
+      "source": "https://github.com/prateekmedia/pstube/blob/3.1.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.ra3xdh.qucs_s": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ra3xdh/qucs_s/blob/26.2.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.radiolamp.mangojuice": [
+    {
+      "kind": "none",
+      "source": "https://github.com/radiolamp/mangojuice/blob/1.0.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.rafaelfassi.QLogExplorer": [
+    {
+      "kind": "none",
+      "source": "https://github.com/rafaelfassi/qlogexplorer/blob/v1.2.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.realgarit.PKHeX-Avalonia": [
+    {
+      "kind": "none",
+      "source": "https://github.com/realgarit/PKHeX-Avalonia/blob/v1.102.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.redddfoxxyy.pomolin": [
+    {
+      "kind": "none",
+      "source": "https://github.com/lockedmutex/Pomolin/blob/v1.1.10/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.strikerx3.ymir": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/ymir-emu/Ymir/blob/v0.4.1/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.tangsangsimida.easykiconverter": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/EasyKiconverter/EasyKiConverter/blob/v3.1.14/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.teacond.Morse": [
+    {
+      "kind": "none",
+      "source": "https://github.com/teacond/Morse/blob/v1.5.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.timcharper.EmojiClu": [
+    {
+      "kind": "none",
+      "source": "https://github.com/timcharper/EmojiClu/blob/v1.1.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.totoshko88.RustConn": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/totoshko88/RustConn/blob/v0.27.8/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.trufae.Parla": [
+    {
+      "kind": "none",
+      "source": "https://github.com/trufae/parla/blob/0.12.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.tyleruploads.mdez": [
+    {
+      "kind": "none",
+      "source": "https://github.com/tyleruploads/mdez/blob/v0.16.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.v81d.Wattage": [
+    {
+      "kind": "none",
+      "source": "https://github.com/v81d/wattage/blob/1.5.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.victoralvesf.aonsoku": [
+    {
+      "kind": "none",
+      "source": "https://github.com/victoralvesf/aonsoku/blob/v0.15.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.vmkspv.lenspect": [
+    {
+      "kind": "none",
+      "source": "https://github.com/vmkspv/lenspect/blob/v1.0.7/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.wdaniau.fstl": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/wdaniau/fstl/blob/fstl-e-v1.3.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.weiteck.Lyricade": [
+    {
+      "kind": "none",
+      "source": "https://github.com/weiteck/lyricade/blob/v0.7.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.word_sys.word-sys-pdf-editor": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/word-sys/word-sys-pdf-editor/blob/v1.12.1/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.xyproto.zsnes": [
+    {
+      "kind": "none",
+      "source": "https://github.com/xyproto/zsnes/blob/v2.3.10/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.yesser_studios.Yesser-Calculator": [
+    {
+      "kind": "none",
+      "source": "https://github.com/yesser-studios/yesser-calculator/blob/1.4.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.github.yucling.open-orpheus": [
+    {
+      "kind": "api",
+      "source": "https://github.com/YUCLing/open-orpheus/blob/v0.22.1/docs/zh/DBUS_SERVICES.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.zaps166.QMPlay2": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/zaps166/QMPlay2/blob/26.08.02/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:io.github.zarestia_dev.rclone-manager": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Zarestia-Dev/rclone-manager/blob/v0.3.8/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.pslab.PSLab": [
+    {
+      "kind": "none",
+      "source": "https://github.com/fossasia/pslab-app/blob/4.60.9/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.sourceforge.wsjt.wsjtx": [
+    {
+      "kind": "none",
+      "source": "https://github.com/WSJTX/wsjtx/blob/v3.0.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:io.speedofsound.SpeedOfSound": [
+    {
+      "kind": "none",
+      "source": "https://github.com/zugaldia/speedofsound/blob/v0.14.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:it.belloworld.mercurygram": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Mercurygram/mdesktop/blob/v7.4.7.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:it.mq1.TinyWiiBackupManager": [
+    {
+      "kind": "none",
+      "source": "https://github.com/mq1/TinyWiiBackupManager/blob/v6.2.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:jp.nonbili.meron": [
+    {
+      "kind": "none",
+      "source": "https://github.com/nonbili/meron/blob/v0.6.6/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:la.ogri.strongbox": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ogri-la/strongbox/blob/7.8.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:me.anirudhsevugan.SimpliPlay": [
+    {
+      "kind": "none",
+      "source": "https://github.com/A-Star100/simpliplay-desktop/blob/release-2.3.4.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:me.broken_by.PdfMetadataEditor": [
+    {
+      "kind": "mcp",
+      "source": "https://github.com/zaro/pdf-metadata-editor/blob/v4.5.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:me.spaceinbox.actioneer": [
+    {
+      "kind": "none",
+      "source": "https://github.com/makoni/actioneer-gtk/blob/1.4.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:me.spaceinbox.swiftynotes": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/makoni/swifty-notes-gtk/blob/1.6.1/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:net.charlesschaefer.addictiontracker": [
+    {
+      "kind": "none",
+      "source": "https://github.com/charlesschaefer/addiction-tracker/blob/app-v0.0.27/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:net.davidotek.pupgui2": [
+    {
+      "kind": "none",
+      "source": "https://github.com/DavidoTek/ProtonUp-Qt/blob/v2.16.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:net.jenyay.Outwiker": [
+    {
+      "kind": "none",
+      "source": "https://github.com/jenyay/outwiker/blob/4.1.0-stable/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:net.longturn.freeciv21": [
+    {
+      "kind": "none",
+      "source": "https://github.com/longturn/freeciv21/blob/v3.1.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:net.lutris.Lutris": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/lutris/lutris/blob/v0.5.23/README.rst",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:net.tabletopclub.TabletopClub": [
+    {
+      "kind": "none",
+      "source": "https://github.com/drwhut/tabletop-club/blob/v0.1.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:nl.euro_office.desktopeditors": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Euro-Office/DesktopEditors/blob/v9.3.8/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:nl.jknaapen.fladder": [
+    {
+      "kind": "none",
+      "source": "https://github.com/DonutWare/Fladder/blob/v0.12.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:one.jwr.interstellar": [
+    {
+      "kind": "none",
+      "source": "https://github.com/interstellar-app/interstellar/blob/v0.12.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.altaqwaa.Altaqwaa": [
+    {
+      "kind": "none",
+      "source": "https://github.com/rn0x/altaqwaa-desktop/blob/v4.0.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.archivekeep.ArchiveKeep": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/archivekeep/archivekeep/blob/v0.9.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:org.astermail.Mail": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Aster-Privacy/Aster-Mail/blob/v1.5.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.azahar_emu.Azahar": [
+    {
+      "kind": "none",
+      "source": "https://github.com/azahar-emu/azahar/blob/2127.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.beagleboard.imagingutility": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/beagleboard/bb-imager-rs/blob/1.0.23/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:org.cutwire.Drift": [
+    {
+      "kind": "mcp",
+      "source": "https://github.com/CutWire-Studios/Drift/blob/v0.9.4/docs/MCP.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "key"
+    }
+  ],
+  "flathub:org.cutwire.Prism": [
+    {
+      "kind": "none",
+      "source": "https://github.com/CutWire-Studios/Prism/blob/v0.1.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.desktop_plus.desktop-plus": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/desktop-plus/desktop-plus/blob/v3.7.2.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:org.dune3d.dune3d": [
+    {
+      "kind": "none",
+      "source": "https://github.com/dune3d/dune3d/blob/v1.4.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.endlessaccess.threadbare": [
+    {
+      "kind": "none",
+      "source": "https://github.com/endlessm/threadbare/blob/v0.2.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.eu.getcatalyst.Catalyst": [
+    {
+      "kind": "none",
+      "source": "https://github.com/CatalystDevOrg/Catalyst/blob/v3.9.8/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.feichtmeier.Musicpod": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ubuntu-flutter-community/musicpod/blob/v3.1.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.fooyin.fooyin": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/fooyin/fooyin/blob/v0.16.1/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:org.geeqie.Geeqie": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/BestImageViewer/geeqie/blob/v3.6/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:org.gitfourchette.gitfourchette": [
+    {
+      "kind": "none",
+      "source": "https://github.com/jorio/gitfourchette/blob/v1.12.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.horizon_eda.HorizonEDA": [
+    {
+      "kind": "none",
+      "source": "https://github.com/horizon-eda/horizon/blob/v2.7.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.lightning_matrix.Lightning": [
+    {
+      "kind": "none",
+      "source": "https://github.com/lightning-matrix/lightning/blob/v0.10.7/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.meshtastic.MeshtasticDesktop": [
+    {
+      "kind": "none",
+      "source": "https://github.com/meshtastic/Meshtastic-Android/blob/v2.8.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.mpz_player.mpz": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/olegantonyan/mpz/blob/2.1.9/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:org.musacad.MusaCAD": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/MusaCAD/MusaCAD/blob/v0.10.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:org.nuicpp.nui_sftp": [
+    {
+      "kind": "none",
+      "source": "https://github.com/5cript/nui-sftp/blob/v1.13.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.openscopeproject.TrguiNG": [
+    {
+      "kind": "none",
+      "source": "https://github.com/openscopeproject/TrguiNG/blob/v1.5.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.qelectrotech.QElectroTech": [
+    {
+      "kind": "none",
+      "source": "https://github.com/qelectrotech/qelectrotech-source-mirror/blob/0.100/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.quelea.Quelea": [
+    {
+      "kind": "none",
+      "source": "https://github.com/quelea-projection/Quelea/blob/v2027.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.rayforge.rayforge": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/barebaric/rayforge/blob/1.14.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:org.speedynote.SpeedyNote": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/alpha-liu-01/SpeedyNote/blob/v1.6.3/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:org.subtitld.Subtitld": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Subtitld/subtitld/blob/v26.12/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.supertuxproject.SuperTux": [
+    {
+      "kind": "none",
+      "source": "https://github.com/SuperTux/supertux/blob/v0.7.0.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:org.turbowarp.TurboWarp": [
+    {
+      "kind": "none",
+      "source": "https://github.com/TurboWarp/desktop/blob/v1.17.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:rocks.shy.VacuumTube": [
+    {
+      "kind": "none",
+      "source": "https://github.com/shy1132/VacuumTube/blob/v2.1.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:se.trixon.Mapollage": [
+    {
+      "kind": "none",
+      "source": "https://github.com/trixon/mapollage/blob/v26.03/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:sh.tat.bpmdetect": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/Tatsh/bpmdetect/blob/v0.8.11/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "flathub:software.haven.HavenDesktop": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Haven-Organization/haven-desktop/blob/haven-v0.13.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:tech.digiroad.Convertidor": [
+    {
+      "kind": "none",
+      "source": "https://github.com/GS90/Convertidor/blob/1.6.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:tech.digiroad.ImageFlow": [
+    {
+      "kind": "none",
+      "source": "https://github.com/GS90/ImageFlow/blob/1.2.6/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:uk.co.easysmartapps.WeatherWidget": [
+    {
+      "kind": "none",
+      "source": "https://github.com/gcclinux/WeatherWidget/blob/v2.3.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:us.materialio.Materialious": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Materialious/Materialious/blob/1.19.12/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:xyz.nokarin.FrameExtractor": [
+    {
+      "kind": "none",
+      "source": "https://github.com/nokarin-dev/frameextractor/blob/v1.2.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "flathub:xyz.riothedev.emojify": [
+    {
+      "kind": "none",
+      "source": "https://github.com/riothedev/emojify/blob/v1.3.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:astrofox": [
+    {
+      "kind": "none",
+      "source": "https://github.com/astrofox-io/astrofox/blob/v2.0.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:deltachat": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/deltachat/deltachat-desktop/blob/v2.69.1/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:emdash": [
+    {
+      "kind": "none",
+      "source": "https://github.com/generalaction/emdash/blob/v1.2.19/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:endless-sky": [
+    {
+      "kind": "none",
+      "source": "https://github.com/endless-sky/endless-sky/blob/v0.11.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:openhv": [
+    {
+      "kind": "none",
+      "source": "https://github.com/OpenHV/OpenHV/blob/20250725/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:osu": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ppy/osu/blob/2026.1117.0-lazer/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:oxideterm": [
+    {
+      "kind": "none",
+      "source": "https://github.com/AnalyseDeCircuit/oxideterm/blob/v2.5.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:paradev": [
+    {
+      "kind": "mcp",
+      "source": "https://docs.paradev.com/mcp-server",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "key"
+    }
+  ],
+  "homebrew:petdex": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/crafter-station/petdex/blob/desktop-v0.10.0/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:poi": [
+    {
+      "kind": "none",
+      "source": "https://github.com/poooi/poi/blob/v12.0.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:polkadot-js": [
+    {
+      "kind": "none",
+      "source": "https://github.com/polkadot-js/apps/blob/v0.171.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:pyfa": [
+    {
+      "kind": "none",
+      "source": "https://github.com/pyfa-org/Pyfa/blob/v2.71.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:runelite": [
+    {
+      "kind": "none",
+      "source": "https://github.com/runelite/launcher/blob/2.8.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:tic80": [
+    {
+      "kind": "cli",
+      "source": "https://github.com/nesbox/TIC-80/blob/v1.4.1/README.md",
+      "verified_at": "2026-12-13",
+      "official": true,
+      "auth": "none"
+    }
+  ],
+  "homebrew:turbovnc-viewer": [
+    {
+      "kind": "none",
+      "source": "https://github.com/TurboVNC/turbovnc/blob/3.3.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:weakauras-companion": [
+    {
+      "kind": "none",
+      "source": "https://github.com/WeakAuras/WeakAuras-Companion/blob/v5.3.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:widelands-app": [
+    {
+      "kind": "none",
+      "source": "https://github.com/widelands/widelands/blob/v1.3.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "homebrew:wowup": [
+    {
+      "kind": "none",
+      "source": "https://github.com/WowUp/WowUp/blob/v2.26.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ]
+}

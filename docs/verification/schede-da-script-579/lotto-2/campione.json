@@ -1,0 +1,222 @@
+[
+  {
+    "id": "com-rtosta-zapzap",
+    "app": "ZapZap",
+    "documentation": "https://github.com/rafatosta/zapzap/blob/7.5.1/README.md",
+    "release": "https://github.com/rafatosta/zapzap/releases/tag/7.5.1",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/rafatosta/zapzap/blob/7.5.1/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "io-github-rafaelfassi-qlogexplorer",
+    "app": "QLogExplorer",
+    "documentation": "https://github.com/rafaelfassi/qlogexplorer/blob/v1.2.1/README.md",
+    "release": "https://github.com/rafaelfassi/qlogexplorer/releases/tag/v1.2.1",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/rafaelfassi/qlogexplorer/blob/v1.2.1/LICENSE",
+    "formats": [
+      "SetupExe"
+    ]
+  },
+  {
+    "id": "com-adilhanney-ricochlime",
+    "app": "Ricochlime",
+    "documentation": "https://github.com/adil192/ricochlime/blob/v1.14.0/README.md",
+    "release": "https://github.com/adil192/ricochlime/releases/tag/v1.14.0",
+    "license": "AGPL-3.0",
+    "license_source": "https://github.com/adil192/ricochlime/blob/v1.14.0/LICENSE.md",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "com-github-nrittsti-ntag",
+    "app": "NTag (audio file tag editor)",
+    "documentation": "https://github.com/nrittsti/ntag/blob/v1.2.17/README.md",
+    "release": "https://github.com/nrittsti/ntag/releases/tag/v1.2.17",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/nrittsti/ntag/blob/v1.2.17/LICENCE",
+    "formats": [
+      "SetupExe"
+    ]
+  },
+  {
+    "id": "io-github-horsicq-detect-it-easy",
+    "app": "Detect It Easy",
+    "documentation": "https://github.com/horsicq/DIE-engine/blob/4.0.0/README.md",
+    "release": "https://github.com/horsicq/DIE-engine/releases/tag/4.0.0",
+    "license": "MIT",
+    "license_source": "https://github.com/horsicq/DIE-engine/blob/4.0.0/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "dev-nicx-mimick",
+    "app": "Mimick",
+    "documentation": "https://github.com/nicx17/mimick/blob/v9.15.3/README.md",
+    "release": "https://github.com/nicx17/mimick/releases/tag/v9.15.3",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/nicx17/mimick/blob/v9.15.3/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "io-github-prateekmedia-pstube",
+    "app": "PsTube",
+    "documentation": "https://github.com/prateekmedia/pstube/blob/3.1.3/README.md",
+    "release": "https://github.com/prateekmedia/pstube/releases/tag/3.1.3",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/prateekmedia/pstube/blob/3.1.3/LICENSE",
+    "formats": [
+      "SetupExe"
+    ]
+  },
+  {
+    "id": "bd-com-zihad-bengaldownloadmanager",
+    "app": "Bengal Download Manager",
+    "documentation": "https://github.com/tazihad/bengal-download-manager/blob/v0.3.25/README.md",
+    "release": "https://github.com/tazihad/bengal-download-manager/releases/tag/v0.3.25",
+    "license": "MIT",
+    "license_source": "https://github.com/tazihad/bengal-download-manager/blob/v0.3.25/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "de-berny23-virtual-surround-manager",
+    "app": "Virtual Surround",
+    "documentation": "https://github.com/Berny23/virtual-surround-manager/blob/v1.4.0/README.md",
+    "release": "https://github.com/Berny23/virtual-surround-manager/releases/tag/v1.4.0",
+    "license": "MIT",
+    "license_source": "https://github.com/Berny23/virtual-surround-manager/blob/v1.4.0/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "com-hperrin-streamoverlay",
+    "app": "Stream Overlay",
+    "documentation": "https://github.com/hperrin/stream-overlay/blob/v6.1.0/README.md",
+    "release": "https://github.com/hperrin/stream-overlay/releases/tag/v6.1.0",
+    "license": "Apache-2.0",
+    "license_source": "https://github.com/hperrin/stream-overlay/blob/v6.1.0/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "one-jwr-interstellar",
+    "app": "Interstellar",
+    "documentation": "https://github.com/interstellar-app/interstellar/blob/v0.12.0/README.md",
+    "release": "https://github.com/interstellar-app/interstellar/releases/tag/v0.12.0",
+    "license": "AGPL-3.0",
+    "license_source": "https://github.com/interstellar-app/interstellar/blob/v0.12.0/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "tech-digiroad-convertidor",
+    "app": "Convertidor",
+    "documentation": "https://github.com/GS90/Convertidor/blob/1.6.2/README.md",
+    "release": "https://github.com/GS90/Convertidor/releases/tag/1.6.2",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/GS90/Convertidor/blob/1.6.2/COPYING",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "io-github-mukonqi-nottodbox",
+    "app": "Nottodbox",
+    "documentation": "https://github.com/mukonqi/nottodbox/blob/v0.2.3/README.md",
+    "release": "https://github.com/MuKonqi/nottodbox/releases/tag/v0.2.3",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/mukonqi/nottodbox/blob/v0.2.3/LICENSE.txt",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "io-github-youda008-doomrunner",
+    "app": "Doom Runner",
+    "documentation": "https://github.com/Youda008/DoomRunner/blob/v1.9.2/README.md",
+    "release": "https://github.com/Youda008/DoomRunner/releases/tag/v1.9.2",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/Youda008/DoomRunner/blob/v1.9.2/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "com-a-chacon-chaski",
+    "app": "Chaski",
+    "documentation": "https://github.com/a-chacon/chaski-app/blob/app-v0.9.4/README.md",
+    "release": "https://github.com/a-chacon/chaski-app/releases/tag/app-v0.9.4",
+    "license": "GPL-3.0",
+    "license_source": "https://github.com/a-chacon/chaski-app/blob/app-v0.9.4/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "in-suyogtandel-picoforge",
+    "app": "PicoForge",
+    "documentation": "https://github.com/librekeys/picoforge/blob/v0.9.0/README.md",
+    "release": "https://github.com/librekeys/picoforge/releases/tag/v0.9.0",
+    "license": "AGPL-3.0",
+    "license_source": "https://github.com/librekeys/picoforge/blob/v0.9.0/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  },
+  {
+    "id": "com-steamgriddb-sgdboop",
+    "app": "SGDBoop",
+    "documentation": "https://github.com/SteamGridDB/SGDBoop/blob/v1.4.4/README.md",
+    "release": "https://github.com/SteamGridDB/SGDBoop/releases/tag/v1.4.4",
+    "license": "Zlib",
+    "license_source": "https://github.com/SteamGridDB/SGDBoop/blob/v1.4.4/LICENSE",
+    "formats": [
+      "PortableZip"
+    ]
+  },
+  {
+    "id": "de-gruetze-software-bingwalle",
+    "app": "BingWallE",
+    "documentation": "https://github.com/gruetze-software/BingWallE/blob/v1.6.4/README.md",
+    "release": "https://github.com/gruetze-software/BingWallE/releases/tag/v1.6.4",
+    "license": "MIT",
+    "license_source": "https://github.com/gruetze-software/BingWallE/blob/v1.6.4/LICENSE",
+    "formats": [
+      "PortableZip"
+    ]
+  },
+  {
+    "id": "io-github-fragglet-sdl-sopwith",
+    "app": "Sopwith",
+    "documentation": "https://github.com/fragglet/sdl-sopwith/blob/sdl-sopwith-2.9.0/README.md",
+    "release": "https://github.com/fragglet/sdl-sopwith/releases/tag/sdl-sopwith-2.9.0",
+    "license": "GPL-2.0",
+    "license_source": "https://github.com/fragglet/sdl-sopwith/blob/sdl-sopwith-2.9.0/COPYING.md",
+    "formats": [
+      "PortableZip"
+    ]
+  },
+  {
+    "id": "rocks-shy-vacuumtube",
+    "app": "VacuumTube",
+    "documentation": "https://github.com/shy1132/VacuumTube/blob/v2.1.1/README.md",
+    "release": "https://github.com/shy1132/VacuumTube/releases/tag/v2.1.1",
+    "license": "MIT",
+    "license_source": "https://github.com/shy1132/VacuumTube/blob/v2.1.1/LICENSE",
+    "formats": [
+      "AppImage"
+    ]
+  }
+]

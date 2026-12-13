@@ -13,6 +13,7 @@ import controllo_automatico as controllo
 from agente_schema import validate_agent, write_atomic
 from ai_catalogo import AI, TETTO
 from app_nuove_trending import FILE_LICENZA, LICENZE_TOPIC, chiave_repo, id_libero, scarica_licenza
+from controllo_github import adult_reason
 from schede_importate import REPO, card, rules
 
 # Keep the desktop exclusions in sync with the curated catalog contract.
@@ -106,10 +107,12 @@ def package_entry(app_id, system, repo, row, scan, today):
     return entry if entry and controllo.offers(entry) else None
 
 
-def promote(rows, catalog, auto, verified, ai, controls, today):
+def promote(rows, catalog, auto, verified, ai, controls, today, *, editorial=None, comparisons=None, limit=None):
     if len(ai["entries"]) > TETTO:
         raise ValueError(f"Catalogo AI oltre il tetto di {TETTO} schede")
     taxonomy = list(rules())
+    editorial = editorial or {}
+    comparisons = comparisons or {}
     ids = {app["id"] for app in catalog}
     reserved_ids = ids | {app["id"] for app in ai["entries"]} | DEFERRED_IDS
     repos = {chiave_repo(app["repo"]) for app in catalog if app.get("repo")}
@@ -118,6 +121,9 @@ def promote(rows, catalog, auto, verified, ai, controls, today):
     evidence, refused = [], Counter()
     coverage = Counter()
     for row in rows:
+        if limit is not None and len(evidence) == limit:
+            refused["oltre il limite del lotto"] += 1
+            continue
         identity, repo, site = row["identity"], row["repo"], row["website"]
         source, token = identity.split(":", 1)
         repo_key = chiave_repo(repo)
@@ -133,6 +139,10 @@ def promote(rows, catalog, auto, verified, ai, controls, today):
         if row.get("exclusion"):
             refused[row["exclusion"]] += 1
             continue
+        references = comparisons.get(repo.lower(), {})
+        if adult_reason(row) or adult_reason({"description": references.get("github_description")}):
+            refused["contenuti per adulti"] += 1
+            continue
         candidate = {"nome": row["name"], "repo": repo, "homepage": site,
                      "testo_fonte": row.get("summary"), "licenza_metadati": row.get("summary_license"),
                      "stelle": row["stars"], "ultima_release": {"tag": row["tag"]}}
@@ -141,8 +151,8 @@ def promote(rows, catalog, auto, verified, ai, controls, today):
         if license_evidence:
             coverage["license"] += 1
         try:
-            draft = card(candidate, source, token, {}, {}, {}, taxonomy)
-        except ValueError:
+            draft = card(candidate, source, token, editorial, {}, comparisons, taxonomy)
+        except (KeyError, ValueError):
             refused["testo bilingue da rivedere"] += 1
             continue
         coverage["taxonomy"] += 1
@@ -214,7 +224,12 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--baseline", type=Path, default=controllo.ROOT)
     parser.add_argument("--read-licenses", action="store_true", help="ricontrolla i file ai tag su GitHub")
+    parser.add_argument("--redazione", type=Path, help="testi originali per fonte:id_fonte")
+    parser.add_argument("--confronti", type=Path, help="README e descrizioni GitHub per il controllo anticopia")
+    parser.add_argument("--limit", type=int, help="numero massimo di schede da promuovere")
     args = parser.parse_args()
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit deve essere positivo")
     inputs = controllo.read_json(args.input)
     if args.read_licenses:
         for row in inputs["candidates"]:
@@ -224,7 +239,10 @@ def main():
                                for path in (controllo.CARDS, controllo.AUTO, controllo.VERIFIED))
     ai = controllo.read_json(root / AI.relative_to(controllo.ROOT))
     controls = controllo.read_json(args.controls)
-    result = promote(inputs["candidates"], catalog, auto, verified, ai, controls, date.fromisoformat(inputs["date"]))
+    result = promote(inputs["candidates"], catalog, auto, verified, ai, controls, date.fromisoformat(inputs["date"]),
+                     editorial=controllo.read_json(args.redazione) if args.redazione else None,
+                     comparisons=controllo.read_json(args.confronti) if args.confronti else None,
+                     limit=args.limit)
     args.out.mkdir(parents=True, exist_ok=True)
     for name, value in (("curated.json", catalog), ("auto-checked-platforms.json", auto), ("evidence.json", result)):
         write_atomic(args.out / name, json.dumps(value, ensure_ascii=name != "curated.json",

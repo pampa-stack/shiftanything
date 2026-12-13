@@ -13,6 +13,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'mac-ssh-keychain-280'))
+
 spec = importlib.util.spec_from_file_location('cycle', Path(__file__).with_name('native-cycle.py'))
 cycle = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cycle)

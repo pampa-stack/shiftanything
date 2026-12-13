@@ -40,6 +40,11 @@ PREFERENCE_PROOFS = {
 
 
 def check_preferences(app_name, preferences, reason):
+    from system_preferences import retry_interrupted
+    retry_interrupted(scan_preference_names, app_name, preferences, reason)
+
+
+def scan_preference_names(app_name, preferences, reason):
     # Inspect entry names only. ByHost may be absent in a new account.
     for folder in (preferences, preferences / 'ByHost'):
         if folder.is_symlink():
@@ -145,9 +150,11 @@ def native_phase(root, app_id, name, env):
 
 
 def seed_downloads(root, home, app_id, packages):
-    """Optional MAIN-authorized predownload, still rechecked by the native backend."""
+    """Stage reviewed downloads for the native installer or isolated LabPlot proof."""
     source = root / 'prefetch' / app_id
     if not source.exists() and not source.is_symlink():
+        if app_id == 'labplot':
+            raise RuntimeError('STOP LabPlot requires the two reviewed DMGs in prefetch/labplot')
         return
     approved = {'grass-gis', 'jasp', 'frescobaldi', 'tigervnc', 'librepcb', 'kid3', 'labplot', 'wireshark'}
     if app_id not in approved or source.resolve() != source or not source.is_dir():
@@ -181,16 +188,40 @@ def seed_downloads(root, home, app_id, packages):
         print('PASS predownload copied and SHA-256 checked', name, flush=True)
 
 
-def check_tcc_evidence(log, bid, applications, process_ids, phase_name):
+def check_tcc_evidence(log, bid, applications, process_ids, phase_name, reread=None):
     from tcc_permissions import permission_evidence
-    evidence = permission_evidence(log, {bid}, application_root=applications,
-                                   process_ids={int(pid) for pid in process_ids})
-    services = sorted({service.removeprefix('kTCCService') for row in evidence['requests'] for service in row['services']})
-    print('TCC', phase_name, 'services', services, 'prompted', evidence['prompted'], flush=True)
-    print('TCC OPEN EVIDENCE', json.dumps(evidence, sort_keys=True), flush=True)
+    pids = {int(pid) for pid in process_ids}
+
+    def inspect(lines):
+        evidence = permission_evidence(lines, {bid}, application_root=applications, process_ids=pids)
+        services = sorted({service.removeprefix('kTCCService') for row in evidence['requests'] for service in row['services']})
+        print('TCC', phase_name, 'services', services, 'prompted', evidence['prompted'], flush=True)
+        print('TCC OPEN EVIDENCE', json.dumps(evidence, sort_keys=True), flush=True)
+        return evidence
+
+    evidence = inspect(log)
+    if not evidence['complete'] and not evidence['prompted'] and reread is not None:
+        print('TCC', phase_name, 'retry incomplete evidence', flush=True)
+        # A later snapshot can add missing records but cannot erase an observed request.
+        evidence = inspect(log + '\n' + reread())
     if not evidence['complete'] or evidence['prompted']:
         raise RuntimeError('STOP permission prompt or incomplete TCC evidence')
     return evidence
+
+
+def prepare_window_observers(root, common):
+    # Run the actual binaries through macOS first-run checks while no app is open.
+    # Their self-tests work on synthetic data and do not request access or click.
+    deadline = time.monotonic() + common.VERIFICATION_TIMEOUT
+    for name in ('window-info', 'verification-window'):
+        try:
+            result = subprocess.run([str(root / name), '--test'], capture_output=True, text=True,
+                                    timeout=common.remaining_wait(deadline, common.VERIFICATION_TIMEOUT))
+        except subprocess.TimeoutExpired as error:
+            raise RuntimeError(f'STOP preflight of {name} timed out; never answered') from error
+        if result.returncode != 0 or not result.stdout.startswith('PASS '):
+            raise RuntimeError(f'STOP preflight of {name} failed: ' + (result.stdout + result.stderr)[-1400:])
+        print(f'PASS {name} executed its self-test before app opening', flush=True)
 
 
 def main():
@@ -226,7 +257,11 @@ def main():
                               capture_output=True, text=True, timeout=20)
     assert 'NO WINDOWS' in observer.stdout and 'trusted=true' in observer.stdout
     print('PASS own AX observer trusted; no permission requested', flush=True)
-    print('NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout', flush=True)
+    if app_id == 'labplot':
+        prepare_window_observers(root, common)
+        print('LABPLOT PROOF: stage the reviewed private DMGs, observe both openings and move the copy to private Trash', flush=True)
+    else:
+        print('NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout', flush=True)
     env = {key: value for key, value in os.environ.items()
            if key in {'HOME', 'CFFIXED_USER_HOME', 'TMPDIR', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME',
                       'XDG_CACHE_HOME', 'CRAFT_VERSIONS_FILE'}}
@@ -263,9 +298,9 @@ def main():
         main_pattern = '^' + re.escape(str(bundle / 'Contents/MacOS')) + '/'
         ids = []
         for _ in range(40):
+            common.system_windows(root, verifying_app=recipe['name'])
             if app is not None and app.poll() is not None:
                 raise RuntimeError(f"STOP sandboxed {recipe['name']} exited during startup (status {app.returncode})")
-            common.system_windows(root, verifying_app=recipe['name'])
             ids = common.pids(['-f', main_pattern])
             if ids:
                 break
@@ -282,9 +317,21 @@ def main():
         print('APP OPEN EVIDENCE', kind, '\n' + state, flush=True)
         reject_known_startup_failure(app_id, state)
         bid = identity['CFBundleIdentifier']
-        log = common.run(['/usr/bin/log', 'show', '--start', opened, '--style', 'compact',
-                          '--predicate', 'subsystem == "com.apple.TCC"'], 90)
-        check_tcc_evidence(log, bid, home / 'Applications', ids, phase_name)
+
+        from system_preferences import retry_interrupted
+
+        log_command = ['/usr/bin/log', 'show', '--start', opened, '--style', 'compact',
+                       '--predicate', 'subsystem == "com.apple.TCC"']
+
+        def read_tcc_log():
+            return retry_interrupted(common.run, log_command, 90)
+
+        def reread_tcc_log():
+            time.sleep(1)
+            common.system_windows(root, verifying_app=recipe['name'])
+            return read_tcc_log()
+
+        check_tcc_evidence(read_tcc_log(), bid, home / 'Applications', ids, phase_name, reread=reread_tcc_log)
         for sig in (signal.SIGTERM, signal.SIGKILL):
             for pid in common.pids(['-f', pattern]):
                 try:

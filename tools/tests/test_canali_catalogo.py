@@ -20,7 +20,7 @@ class CanaliCatalogoTests(unittest.TestCase):
     def setUp(self):
         self.today = date(2026, 12, 12)
         self.card = {"id": "cerulean", "name": "Cerulean", "repo": "https://github.com/upstream/Cerulean",
-                     "website": "https://cerulean.org", "delivery": "desktop", "stars": {"count": 3}}
+                     "website": "https://cerulean.org", "delivery": "desktop", "license": "MIT", "stars": {"count": 3}}
         self.release = {"tag_name": "v1.2.0", "published_at": "2026-11-01T00:00:00Z", "assets": [], "draft": False, "prerelease": False}
 
     def check(self, package, release=None, read_hash=lambda *args: "a" * 64):
@@ -136,6 +136,47 @@ Installers:
         attempt["checks"] = {"bundles": [], "archive_entries": ["Cerulean Installer.pkg"]}
         self.assertEqual(tool.mac_from_receipt(receipt, row)["rule"], "fuori")
 
+    def test_homebrew_senza_snapshot_legge_la_release(self):
+        name = "Cerulean-1.2.0-macos-arm64.dmg"
+        url = f'{self.card["repo"]}/releases/download/v1.2.0/{name}'
+        sha = "a" * 64
+        package = third.file_record("homebrew", url, sha, version="1.2.0")
+        asset = {"name": name, "browser_download_url": url, "size": 50}
+        release = dict(self.release, assets=[asset])
+        with TemporaryDirectory() as directory:
+            network = tool.studio.Rete(Path(directory), 0)
+            with (patch.object(tool, "cask_matches", return_value=[(self.card, url, package)]),
+                  patch.object(tool.releases, "github", return_value=release),
+                  patch.object(tool, "sha_of_asset", return_value=sha)):
+                report, _ = tool.measure([self.card], {}, {}, {"date": self.today.isoformat()}, {}, {},
+                                         network, self.today, dict, homebrew_only=True, casks=[])
+        self.assertEqual(report["schede"][tool.MAC][self.card["id"]]["esito"], "da_leggere_mac")
+
+    def test_homebrew_offre_solo_dopo_hash_e_lettura_sugli_stessi_byte(self):
+        name = "Cerulean-1.2.0-macos-arm64.dmg"
+        url = f'{self.card["repo"]}/releases/download/v1.2.0/{name}'
+        sha = "a" * 64
+        file = third.file_record("homebrew", url, sha, version="1.2.0")
+        release = dict(self.release, assets=[{"name": name, "browser_download_url": url, "size": 50}])
+        reading = {self.card["id"]: {"sha256": sha, "rule": "nessuna", "app": {
+            "version": "1.2.0", "bundle_id": "org.example.cerulean", "bundle_name": "Cerulean.app",
+            "team": "AB12345678",
+        }}}
+
+        def check(readings, read_hash=lambda *args: sha, package=file, card=None):
+            return tool.checked_file(card or self.card, tool.MAC, package, release, self.today,
+                                     None, readings, None, read_hash)
+
+        self.assertEqual(check(reading, lambda *args: "b" * 64)[0], "senza_canale")
+        self.assertEqual(check({})[0], "da_leggere_mac")
+        self.assertEqual(check(reading)[0], "sbloccata")
+        self.assertEqual(check(reading, package=dict(file, scope="machine"))[0], "senza_canale")
+        self.assertEqual(check(reading, package=dict(file, url="https://mirror.invalid/" + name))[0], "senza_canale")
+        self.assertEqual(check(reading, card=dict(self.card, license=None))[0], "senza_canale")
+        reading[self.card["id"]]["rule"] = "fuori"
+        reading[self.card["id"]]["why"] = "programma solo Intel"
+        self.assertEqual(check(reading)[0], "senza_canale")
+
     def test_appstream_abbina_repo_esatto_anche_per_un_pacchetto_community(self):
         xml = b"""<components>
         <component type="desktop-application"><id>org.upstream.OtherName</id>
@@ -186,6 +227,28 @@ Installers:
         row, updated, _ = tool.flathub_match(card, app_id, data.get, {}, self.today, self.release)
         self.assertIsNone(row)
         self.assertIsNone(updated)
+
+
+    def test_snap_con_versione_e_hash_validi_resta_in_attesa_dello_scope_macchina(self):
+        snap_id = "a" * 32
+        payload = {
+            "name": "cerulean", "snap-id": snap_id,
+            "snap": {"license": "MIT", "links": {"source": [self.card["repo"]]}},
+            "channel-map": [{
+                "channel": {"track": "latest", "risk": "stable", "architecture": "amd64"},
+                "version": "1.2.0", "revision": 2, "confinement": "strict",
+                "download": {"sha3-384": "b" * 96, "size": 20,
+                             "url": f"https://api.snapcraft.io/api/v1/snaps/download/{snap_id}_2.snap"},
+            }],
+        }
+        def state(raw):
+            return tool.snap_match(self.card, "cerulean", self.release, self.today, lambda *_: raw)[0]
+
+        good = json.dumps(payload)
+        self.assertEqual(state(good), "solo_537")
+        for before, after in (("amd64", "arm64"), ("1.2.0", "1.1.0"), ("b" * 96, "bad")):
+            with self.subTest(field=after):
+                self.assertEqual(state(good.replace(before, after)), "senza_canale")
 
 
 if __name__ == "__main__":

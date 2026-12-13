@@ -1,22 +1,22 @@
 """Lo standard per offrire «Installa» senza aprire l'app (#208, decisione dell'8 dic 2026).
 
 Una scheda non provata su un sistema passa lo standard se:
-1. il suo repository ha più di `MIN_STARS` stelle (il dato della scheda);
-2. l'ultima release è stabile e pubblicata da non più di `RELEASE_MAX_DAYS` giorni;
-3. quella release ha un pacchetto per quel sistema e quel chip, del componente della scheda (#447);
-4. GitHub pubblica il digest SHA-256 di quel file e il file si scarica.
+1. l'ultima release è stabile e pubblicata da non più di `RELEASE_MAX_DAYS` giorni;
+2. quella release ha un pacchetto per quel sistema e quel chip, del componente della scheda (#447);
+3. GitHub pubblica il digest SHA-256 di quel file e il file si scarica.
 
 `RELEASE_MAX_DAYS` è 1.095 (tre anni), decisione di Pampa del 9 dicembre 2026: molti programmi
 finiti e usati escono di rado. È l'unico posto dove la soglia è scritta.
 
 Qui si sceglie il pacchetto e si scrive l'esito per scheda. Cosa il launcher può installare davvero
 lo decide `controllo_automatico.py`. Le release si leggono una volta per repository e restano in
-cache su disco; nessun ciclo di attesa.
+cache su disco.
 """
 
 import json
 import re
-from datetime import date
+import tempfile
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -175,21 +175,21 @@ def flathub_bytes(card, flatpak_id):
     return None
 
 
-def evaluate_flathub(card, stars, release, system, today, verified_ids=None, commit=None):
+def evaluate_flathub(card, stars, release, system, today, verified_ids=None, commit=None, *, store_policy=False):
     """Lo standard per una scheda con id Flathub verificato: come `evaluate`,
     ma la firma OSTree/GPG di Flathub vale al posto dello hash del file.
 
-    Stelle, release stabile e fresca restano obbligatorie; il pacchetto e lo hash
+    La release stabile e fresca resta obbligatoria; il pacchetto e lo hash
     del file no: al loro posto ci sono l'id verificato e il commit del ref stabile.
     """
     def no(why, **extra):
         return {"passes": False, "why": why, **extra}
 
-    if type(stars) is not int:
-        return no("stelle sconosciute")
-    if stars <= MIN_STARS:
-        return no("stelle non oltre 1000")
-    if not release or release.get("missing"):
+    if store_policy and not str(card.get("license") or "").strip():
+        return no("licenza della scheda mancante")
+    if not release or release.get("unavailable"):
+        return no("release non verificata")
+    if release.get("missing"):
         return no("nessuna release")
     if not stable_release(release):
         return no("ultima release non stabile")
@@ -356,11 +356,9 @@ def evaluate(card, stars, release, system, today, preferred=None, former=()):
     def no(why, **extra):
         return {"passes": False, "why": why, **extra}
 
-    if type(stars) is not int:
-        return no("stelle sconosciute")
-    if stars <= MIN_STARS:
-        return no("stelle non oltre 1000")
-    if not release or release.get("missing"):
+    if not release or release.get("unavailable"):
+        return no("release non verificata")
+    if release.get("missing"):
         return no("nessuna release")
     if not stable_release(release):
         return no("ultima release non stabile")
@@ -387,6 +385,21 @@ def evaluate(card, stars, release, system, today, preferred=None, former=()):
     return no("nessun hash pubblicato per il pacchetto")
 
 
+def write_json(path, value):
+    """Sostituisce un JSON completo anche se più processi usano la stessa cache."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+        temporary = Path(handle.name)
+        try:
+            json.dump(value, handle, ensure_ascii=False, indent=2, sort_keys=True)
+            handle.write("\n")
+            handle.flush()
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
 def reduce_release(data):
     """What the cache keeps of GitHub's answer: no description, no author."""
     if not data:
@@ -397,11 +410,12 @@ def reduce_release(data):
 
 
 class Cache:
-    """One release per repository, kept on disk: a second run asks GitHub nothing."""
+    """One release per repository for discovery, in the existing on-disk format."""
 
     def __init__(self, directory, reader):
-        self.directory, self.reader, self.calls = directory, reader, 0
-        directory.mkdir(parents=True, exist_ok=True)
+        self.directory = directory
+        self.reader = reader
+        self.calls = 0
 
     def release(self, repo):
         path = self.directory / (re.sub(r"[^A-Za-z0-9._-]", "__", repo.lower()) + ".json")
@@ -409,5 +423,47 @@ class Cache:
             return json.loads(path.read_text(encoding="utf-8"))
         self.calls += 1
         value = reduce_release(self.reader(repo))
-        path.write_text(json.dumps(value, ensure_ascii=False) + "\n", encoding="utf-8")
+        write_json(path, value)
         return value
+
+
+class BatchReleaseCache:
+    """Una release datata per repository, con ripresa fra richieste."""
+
+    def __init__(self, directory, today=None):
+        self.directory = directory
+        self.today = today or datetime.now(timezone.utc).date()
+
+    def path(self, repo):
+        owner, name = repo.lower().split("/")
+        return self.directory / f"repo-{owner}" / f"{name}.json"
+
+    def get(self, repo):
+        try:
+            row = json.loads(self.path(repo).read_text(encoding="utf-8"))
+            age = (self.today - date.fromisoformat(row["date"])).days
+            if 0 <= age <= 1 and row.get("format") == 2 and isinstance(row["release"], dict):
+                return row["release"]
+        except (FileNotFoundError, KeyError, TypeError, ValueError):
+            return None
+
+    def save(self, repo, release):
+        write_json(self.path(repo), {"format": 2, "date": self.today.isoformat(), "release": release})
+
+    def batch(self, repos, read):
+        found, pending = {}, []
+        for repo in dict.fromkeys(repo.lower() for repo in repos):
+            cached = self.get(repo)
+            if cached is None:
+                pending.append(repo)
+            else:
+                found[repo] = cached
+
+        def save(repo, value):
+            self.save(repo, value)
+            found[repo] = value
+
+        errors = {}
+        for start in range(0, len(pending), 100):
+            errors.update(read(pending[start:start + 100], save))
+        return found, errors

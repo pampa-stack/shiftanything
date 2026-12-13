@@ -129,7 +129,7 @@ class Rete:
         except ValueError:
             return NON_LETTO
 
-    def leggi(self, url, nome_file, giorni=7, dati=None):
+    def leggi(self, url, nome_file, giorni=7, dati=None, *, headers=None):
         # Gli identificatori delle fonti esterne possono scegliere un nome semplice, mai un percorso.
         try:
             if "/" in nome_file:
@@ -146,7 +146,7 @@ class Rete:
         self.fatte += 1
         for tentativo in (0, 1):
             time.sleep(self.pausa)
-            intestazioni = {"User-Agent": USER_AGENT, **({"Content-Type": "application/json"} if dati else {})}
+            intestazioni = {"User-Agent": USER_AGENT, **({"Content-Type": "application/json"} if dati else {}), **(headers or {})}
             try:
                 with urlopen(Request(url, data=dati, headers=intestazioni), timeout=60) as risposta:
                     corpo = risposta.read(4 * 1024 * 1024)

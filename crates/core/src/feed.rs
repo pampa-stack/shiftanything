@@ -25,7 +25,7 @@ use crate::time::parse_rfc3339;
 pub const FEED_URL: &str = "https://api.storyteller.ai/v1/craft_apps/release_info";
 
 /// An app's entry is trusted for this long after storyteller-web fetched it.
-pub const MAX_AGE: i64 = 24 * 3600;
+pub const MAX_AGE: i64 = 3600;
 
 /// The feed, read leniently.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -84,7 +84,7 @@ pub struct RepoRename {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum FeedAnswer {
     /// Fresh: the app's latest release, or `None` when it has none.
-    Fresh(Option<Release>),
+    Fresh(Option<Box<Release>>),
     /// Not listed, never fetched, or older than [`MAX_AGE`]: ask GitHub.
     AskGitHub,
 }
@@ -153,7 +153,7 @@ impl Feed {
             None if app.former_repo.is_some() => FeedAnswer::AskGitHub,
             None => FeedAnswer::Fresh(None),
             Some(r) => match r.to_release(&repo, self.mirror.as_deref()) {
-                Some(release) => FeedAnswer::Fresh(Some(release)),
+                Some(release) => FeedAnswer::Fresh(Some(Box::new(release))),
                 None => FeedAnswer::AskGitHub,
             },
         }
@@ -199,6 +199,7 @@ impl FeedRelease {
             prerelease: self.prerelease,
             assets,
             newer_without_package: None,
+            update_without_checksum: None,
         })
     }
 }
@@ -432,7 +433,9 @@ mod tests {
         assert_eq!(r.published_at, parse_rfc3339("2026-10-09T10:00:00Z"));
         // Fresh, and no release yet.
         assert_eq!(feed.answer(app("soundcraft"), NOW), FeedAnswer::Fresh(None));
-        // Never fetched, more than a day old, or not listed: ask GitHub.
+        // Never fetched, more than an hour old, or not listed: ask GitHub.
+        let fetched_at = feed.apps["photocraft"].fetched_at.unwrap();
+        assert_eq!(feed.answer(app("photocraft"), fetched_at + 60 * 60 + 1), FeedAnswer::AskGitHub);
         assert_eq!(feed.answer(app("filmcraft"), NOW), FeedAnswer::AskGitHub);
         assert_eq!(feed.answer(app("vectorcraft"), NOW), FeedAnswer::AskGitHub);
         assert_eq!(feed.answer(app("wordcraft"), NOW), FeedAnswer::AskGitHub);

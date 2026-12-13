@@ -422,10 +422,12 @@ def _release_digest(release, name):
     return None
 
 
-def evaluate(card, stars, release, system, today, third, former=()):
+def evaluate(card, stars, release, system, today, third, former=(), *, store_policy=False):
     """Lo standard per un file di winget/Homebrew: come `standard.evaluate`.
 
     `third` e' `file_record(source, url, sha256)` con versione dal manifest.
+    La politica del lotto C (#577) richiede licenza, asset della release
+    corrente e scope utente su Windows, a prescindere dalle stelle.
     Rifiuta l'indirizzo fuori dall'autore, l'hash mancante, i formati e i tipi
     fuori elenco, il file di un'altra versione o architettura e le voci "per
     nome". La versione del manifest deve coincidere con quella della release.
@@ -444,8 +446,14 @@ def evaluate(card, stars, release, system, today, third, former=()):
     if str(third.get("kind") or "").strip().lower() in INSTALLER_OUT:
         return no("il launcher non installa questo tipo di installer da canale terzo")
     scope = str(third.get("scope") or "").strip().lower() or None
-    if system == "windows/x64" and (why := winget_scope_refusal(card.get("id"), scope)):
-        return no(why)
+    if store_policy:
+        if not str(card.get("license") or "").strip():
+            return no("licenza della scheda mancante")
+        if not any(asset.get("browser_download_url") == third["url"] for asset in (release or {}).get("assets", [])):
+            return no("il file non è pubblicato nella release corrente del repository")
+    if system == "windows/x64" and (not store_policy or scope != "machine"):
+        if why := winget_scope_refusal(card.get("id"), scope):
+            return no(why)
     if not url_inside_author(third["url"], card):
         return no("indirizzo fuori dal repository o dal dominio esatto dell'autore")
     if system == "windows/x64" and not _arch_match(third.get("arch"), system):
@@ -454,7 +462,7 @@ def evaluate(card, stars, release, system, today, third, former=()):
         return no("il manifest non dice la versione del file")
     if PRE_RELEASE.search(str(third["version"])):
         return no("il file del canale terzo è una versione di prova, non quella stabile della release")
-    tag = release.get("tag_name")
+    tag = (release or {}).get("tag_name")
     if tag is None:
         return no("nessuna release")
     # Il launcher legge la versione solo da un tag in chiaro (`version::parse`): un tag che non si
@@ -480,11 +488,9 @@ def evaluate(card, stars, release, system, today, third, former=()):
     suffix = standard.suffix_of(name, system)
     if suffix not in (THIRD_SUFFIXES.get(system) or ()):
         return no(f"il launcher non installa un pacchetto {suffix or 'sconosciuto'} da canale terzo")
-    if type(stars) is not int:
-        return no("stelle sconosciute")
-    if stars <= standard.MIN_STARS:
-        return no("stelle non oltre 1000")
-    if not release or release.get("missing"):
+    if not release or release.get("unavailable"):
+        return no("release non verificata")
+    if release.get("missing"):
         return no("nessuna release")
     if not standard.stable_release(release):
         return no("ultima release non stabile")
@@ -496,8 +502,8 @@ def evaluate(card, stars, release, system, today, third, former=()):
         return no("il nome del file non dice l'architettura giusta o è di un altro componente")
     if not third.get("size"):
         return no("lunghezza del file sconosciuta")
-    kind = THIRD_KINDS[".zip-windows" if suffix == ".zip" and system == "windows/x64"
-                       else ".zip-mac" if suffix == ".zip" else suffix]
+    if store_policy and system == "windows/x64" and scope != "user":
+        return no("il manifest non dichiara scope utente", scope=scope)
     row = {"passes": True, "why": "", "tag": tag, "asset": name, "suffix": suffix, "sha256": clean_sha(third["sha256"]),
            "bytes": third.get("size") or 0, "url": third["url"], "source": third["source"],
            "file_version": str(third["version"]).strip(),

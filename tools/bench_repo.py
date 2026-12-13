@@ -7,6 +7,7 @@ import gzip
 import http.server
 import json
 from pathlib import Path
+from statistics import median
 import tempfile
 import threading
 import time
@@ -22,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FRONT = ROOT / "apps/shiftanything-tauri-proof/frontend"
 WEB = ROOT / "apps/artcraft-launcher-web"
 ASSET = "shift-repo-v1.signed"
+WIDTHS = (1440, 390)
 
 # Original synthetic data. No third-party project names, descriptions, or assets.
 PAYLOAD = json.dumps({"format": FORMAT_REPO, "entries": [
@@ -39,7 +41,7 @@ class Server(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def action(page, snippet):
+def action(page, snippet=""):
     return round(page.evaluate(f"""async () => {{
       const before = performance.now();
       {snippet}
@@ -59,7 +61,7 @@ def measure(browser, origin, file, width, output):
     page.locator("[data-repo-results] li").first.wait_for()
     startup = round((time.perf_counter() - start) * 1000, 2)
     result = page.locator("[data-repo-results] li")
-    if not 1 < result.count() < 10_000 or not status.inner_text():
+    if result.count() != 30 or not status.inner_text():
         raise RuntimeError(f"{file}: expected a paginated catalog")
     open_ms = None
     if tab.count():
@@ -96,11 +98,46 @@ def measure(browser, origin, file, width, output):
     return {"startup_ms": startup, "open_section_ms": open_ms, **samples}
 
 
+def compare_pagination(browser, origin, path):
+    source = (FRONT / "repo.js").read_text(encoding="utf-8")
+    paginated = "const PAGE_SIZE = 30;"
+    if source.count(paginated) != 1:
+        raise RuntimeError("update the benchmark to match the production page size")
+    script = path / "repo.js"
+    script.unlink()
+    for width in WIDTHS:
+        for size in (10_000, 30):
+            script.write_text(source.replace(paginated, f"const PAGE_SIZE = {size};"), encoding="utf-8")
+            timings = []
+            heaps = []
+            for _ in range(3):
+                with browser.new_context(viewport={"width": width, "height": 850}) as context:
+                    page = context.new_page()
+                    start = time.perf_counter()
+                    page.goto(f"{origin}/repo-en.html", wait_until="domcontentloaded")
+                    results = page.locator("[data-repo-results] li")
+                    results.first.wait_for()
+                    action(page)
+                    timings.append((time.perf_counter() - start) * 1000)
+                    if results.count() != size:
+                        raise RuntimeError(f"expected {size} rendered cards")
+                    session = context.new_cdp_session(page)
+                    session.send("HeapProfiler.collectGarbage")
+                    heaps.append(session.send("Runtime.getHeapUsage")["usedSize"])
+            print(json.dumps({"page": "repo-en.html", "width": width, "page_size": size,
+                              "samples": len(timings), "median_startup_ms": round(median(timings), 2),
+                              "median_js_heap_bytes": median(heaps)}), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures", type=Path)
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
+    parser.add_argument("--compare-pagination", action="store_true",
+                        help="compare cold load and live JavaScript heap with all cards rendered (Chromium)")
     args = parser.parse_args()
+    if args.compare_pagination and args.browser != "chromium":
+        parser.error("--compare-pagination requires Chromium")
     if args.captures:
         args.captures.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="repo-web-") as work, sync_playwright() as playwright:
@@ -124,10 +161,12 @@ def main():
             browser = getattr(playwright, args.browser).launch()
             print(json.dumps({"bytes": len(PAYLOAD), "signed_bytes": len(signed), "gzip_bytes": len(gzip.compress(signed, mtime=0)),
                               "browser": browser.version}, ensure_ascii=False), flush=True)
-            for file in ("repo-en.html", "it.html"):
-                for width in (1440, 900):
+            for file in ("repo-en.html", "repo-it.html", "en.html", "it.html"):
+                for width in WIDTHS:
                     print(json.dumps({"page": file, "width": width,
                                       **measure(browser, origin, file, width, args.captures)}), flush=True)
+            if args.compare_pagination:
+                compare_pagination(browser, origin, path)
             browser.close()
             server.shutdown()
 

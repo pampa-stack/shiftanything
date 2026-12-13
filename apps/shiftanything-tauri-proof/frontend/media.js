@@ -161,16 +161,31 @@
     });
   }
 
-  // Creator cards: the initials stay until the official channel picture arrives; on any failure they stay.
-  for (const avatar of document.querySelectorAll('.creator-avatar[data-creator-image]')) {
+  // Wait for a failed avatar to leave the viewport before allowing one more request.
+  const retryAvatar = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) continue;
+      retryAvatar.unobserve(entry.target);
+      if (entry.target.isConnected) watchCreatorAvatar(entry.target, false);
+    }
+  });
+
+  function watchCreatorAvatar(avatar, canRetry) {
     queue(avatar, avatar.dataset.creatorImage, null, source => {
-      if (!source) return;
+      if (!source) {
+        if (canRetry) retryAvatar.observe(avatar);
+        return;
+      }
       const image = document.createElement('img');
       image.className = 'creator-avatar creator-avatar-img';
       image.alt = '';
       image.src = source;
       avatar.replaceWith(image);
     }, true);
+  }
+
+  for (const avatar of document.querySelectorAll('.creator-avatar[data-creator-image]')) {
+    watchCreatorAvatar(avatar, true);
   }
 
   new MutationObserver(watchDetail).observe(detailContent, { childList: true });

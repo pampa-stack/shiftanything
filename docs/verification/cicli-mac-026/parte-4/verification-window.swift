@@ -6,19 +6,22 @@ import CoreGraphics
 import Darwin
 
 let expectedExecutable = "/System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent"
-func expectedOwner(_ pid: Int32, _ executable: String, _ windows: [[String: Any]]) -> Bool {
-    pid > 0 && executable == expectedExecutable && windows.contains {
-        ($0[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value == pid
-    }
+func expectedOwner(_ pid: Int32, _ executable: String) -> Bool {
+    pid > 0 && executable == expectedExecutable
+}
+func ownerWindowCount(_ pid: Int32, _ windows: [[String: Any]]) -> Int {
+    windows.filter { ($0[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value == pid }.count
 }
 if CommandLine.arguments == [CommandLine.arguments[0], "--test"] {
     // Recorded owner PID/path from the Air; window controls are tested separately.
     let recorded: [[String: Any]] = [[kCGWindowOwnerPID as String: 645]]
-    precondition(expectedOwner(645, expectedExecutable, recorded))
-    precondition(!expectedOwner(645, "/tmp/CoreServicesUIAgent", recorded))
-    precondition(!expectedOwner(646, expectedExecutable, recorded))
-    precondition(!expectedOwner(645, expectedExecutable, []))
-    print("PASS recorded owner645/path; foreign executable/PID/missing CG owner STOP")
+    precondition(expectedOwner(645, expectedExecutable))
+    precondition(!expectedOwner(645, "/tmp/CoreServicesUIAgent"))
+    precondition(ownerWindowCount(645, recorded) == 1)
+    precondition(ownerWindowCount(646, recorded) == 0)
+    precondition(ownerWindowCount(645, []) == 0)
+    precondition(ownerWindowCount(645, recorded + recorded) == 2)
+    print("PASS verification owner identity and CG window counts")
     exit(0)
 }
 
@@ -32,7 +35,7 @@ guard CommandLine.arguments.count == 2,
 var pathBuffer = [CChar](repeating: 0, count: 4 * Int(MAXPATHLEN))
 let pathSize = proc_pidpath(pid, &pathBuffer, UInt32(pathBuffer.count))
 let executable = String(decoding: pathBuffer.prefix(while: { $0 != 0 }).map { UInt8(bitPattern: $0) }, as: UTF8.self)
-guard pathSize > 0, executable == expectedExecutable else {
+guard pathSize > 0, expectedOwner(pid, executable) else {
     fputs("STOP verification owner executable mismatch\n", stderr)
     exit(77)
 }
@@ -40,13 +43,25 @@ guard let metadata = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWind
     fputs("STOP verification CG enumeration failed\n", stderr)
     exit(77)
 }
-guard expectedOwner(pid, executable, metadata) else {
+switch ownerWindowCount(pid, metadata) {
+case 1: break
+case 0:
     fputs("STOP verification CG window not present; evidence incomplete\n", stderr)
     exit(1)
+default:
+    fputs("STOP multiple verification CG windows\n", stderr)
+    exit(77)
 }
+var incomplete = false
 func attribute(_ element: AXUIElement, _ name: String) -> CFTypeRef? {
     var value: CFTypeRef?
-    return AXUIElementCopyAttributeValue(element, name as CFString, &value) == .success ? value : nil
+    switch AXUIElementCopyAttributeValue(element, name as CFString, &value) {
+    case .success: return value
+    case .noValue, .attributeUnsupported: return nil
+    default:
+        incomplete = true
+        return nil
+    }
 }
 func text(_ element: AXUIElement, _ name: String) -> String {
     attribute(element, name) as? String ?? ""
@@ -56,7 +71,6 @@ guard let windows = attribute(app, "AXWindows") as? [AXUIElement] else {
     fputs("STOP verification windows unreadable\n", stderr)
     exit(1)
 }
-var incomplete = false
 var count = 0
 func walk(_ element: AXUIElement, _ depth: Int, _ entries: inout [[String: String]]) {
     guard depth < 32, count < 512 else { incomplete = true; return }

@@ -4,6 +4,7 @@ import html
 import io
 import json
 import re
+import sys
 import time
 from tempfile import NamedTemporaryFile
 import zipfile
@@ -11,7 +12,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote, urlencode, urlsplit, urlunsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
+from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
 
 import canali_terzi
@@ -21,13 +23,17 @@ from agente_schema import write_atomic
 ECOS = "https://{}.ecosyste.ms/api/v1/"
 SNAP = "https://api.snapcraft.io/v2/snaps/"
 SEARCH = "https://api.github.com/search/repositories?"
+GITTREND = "https://gittrend.io"
+GITTREND_ROBOTS = GITTREND + "/robots.txt"
+GITTREND_ELENCO = GITTREND + "/llms.txt"
+GITHUB_TRENDING = "https://github.com/trending/"
 REGISTRI = {"homebrew": "formulae.brew.sh", "snap": "snapcraft.io", "flathub": "flathub.org", "winget": "winget"}
 LINGUE = ("c", "c++", "c#", "dart", "go", "java", "javascript", "kotlin", "lua", "python",
           "ruby", "rust", "shell", "swift", "typescript")
 TELEGRAM = ("githubtrending", "r_coolgithubprojects", "githubfeedx")
 PRIORITA = ("homebrew", "winget", "flathub", "snap", "ecosyste-repos", "ecosyste-awesome",
             *("ecosyste-" + nome for nome in REGISTRI), "github-search", "github-trending",
-            "openalternative", *("telegram-" + nome.lower() for nome in TELEGRAM))
+            "gittrend", "openalternative", *("telegram-" + nome.lower() for nome in TELEGRAM))
 
 
 def url_web(valore):
@@ -99,8 +105,14 @@ def pacchetti_validi(righe):
     return [riga for riga in righe if riga]
 
 
+class SenzaRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def scarica(url, limite, headers):
-    with urlopen(Request(url, headers=headers), timeout=45) as risposta:
+    apri = build_opener(SenzaRedirect()).open if url in (GITTREND_ROBOTS, GITTREND_ELENCO) else urlopen
+    with apri(Request(url, headers=headers), timeout=45) as risposta:
         corpo = risposta.read(limite + 1)
         if len(corpo) > limite:
             raise ValueError("risposta oltre il limite")
@@ -117,7 +129,7 @@ class Cache:
         self.fetch = fetch
         self.richieste = self.riusi = self.assenti = 0
 
-    def bytes(self, url, limite=32 * 1024**2):
+    def bytes(self, url, limite=32 * 1024**2, *, prepara=None):
         percorso = self.radice / hashlib.sha256(url.encode()).hexdigest()
         if percorso.is_file():
             self.riusi += 1
@@ -129,6 +141,8 @@ class Cache:
             headers["Snap-Device-Series"] = "16"
         self.richieste += 1
         corpo = self.fetch(url, limite, headers)
+        if prepara is not None:
+            corpo = prepara(corpo)
         with NamedTemporaryFile(dir=self.radice, prefix=".risposta-", delete=False) as file:
             temporaneo = Path(file.name)
             try:
@@ -352,9 +366,49 @@ def github_search(cache, fonte, limite, oggi):
 def github_trending(cache, fonte, _limite, _oggi, interpreta):
     for lingua in ("", *LINGUE):
         for periodo in ("daily", "weekly", "monthly"):
-            url = f"https://github.com/trending/{quote(lingua, safe='')}?since={periodo}"
+            url = f"{GITHUB_TRENDING}{quote(lingua, safe='')}?since={periodo}"
             for repo, stelle in interpreta(cache.testo(url)):
                 yield candidato(fonte, repo, repo=f"https://github.com/{repo}", stelle=stelle)
+
+
+def repo_unici(nomi):
+    visti = set()
+    for nome in nomi:
+        if repo := repo_github(f"https://github.com/{nome}"):
+            if repo.lower() not in visti:
+                visti.add(repo.lower())
+                yield repo.removeprefix("https://github.com/")
+
+
+def da_gittrend(corpo):
+    sezioni = re.split(r"^##[ \t]+", corpo.decode("utf-8", "replace"), flags=re.M)
+    for sezione in sezioni[1:]:
+        if re.match(r"Top trending repositories \(as of \d{4}-\d{2}-\d{2}\)[ \t]*\r?\n", sezione):
+            nomi = re.findall(r"^- \[[^\]\r\n]+\]\(https://gittrend\.io/repo/"
+                              r"([A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+)\)", sezione, re.M)
+            primi = list(repo_unici(nomi))[:10]
+            if primi:
+                return "\n".join(primi).encode("ascii")
+            break
+    raise ValueError("Top GitTrend assente o illeggibile")
+
+
+def gittrend(cache, fonte, _limite, _oggi, interpreta):
+    try:
+        robots = RobotFileParser()
+        robots.parse(cache.testo(GITTREND_ROBOTS).splitlines())
+        if not robots.can_fetch(cache.user_agent, GITTREND_ELENCO):
+            raise ValueError("llms.txt non consentito da robots.txt")
+        nomi = cache.bytes(GITTREND_ELENCO, 1024**2, prepara=da_gittrend).decode("ascii").splitlines()
+    except (OSError, ValueError) as errore:
+        motivo = f"HTTP {errore.code}" if isinstance(errore, HTTPError) else str(errore)
+        print(f"{fonte}: ripiego su GitHub Trending giornaliero ({motivo})", file=sys.stderr)
+        pagina = cache.testo(GITHUB_TRENDING + "?since=daily")
+        nomi = list(repo_unici(repo for repo, _ in interpreta(pagina)))[:10]
+        if not nomi:
+            raise ValueError("pagina GitHub Trending giornaliera senza repository")
+    for nome in nomi:
+        yield candidato(fonte, nome, repo=f"https://github.com/{nome}")
 
 
 def openalternative(cache, fonte, limite, _oggi):

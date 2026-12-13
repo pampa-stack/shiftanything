@@ -11,6 +11,13 @@ import subprocess
 import sys
 import time
 import urllib.parse
+from xml.parsers.expat import ExpatError
+
+# The Air also runs a copy placed under the checkout's .prova/parte-4.
+SCRIPT = Path(__file__).resolve()
+REPO = SCRIPT.parents[2] if SCRIPT.parents[1].name == '.prova' else SCRIPT.parents[4]
+sys.path.insert(0, str(REPO / 'tools'))
+from lettura_statica_mac import load_plist
 
 
 def command(args, timeout=120):
@@ -22,7 +29,12 @@ def inspect_bundle(root, work, bundle, checks, *, allow_qt=False):
     info_path = bundle / 'Contents/Info.plist'
     if not info_path.resolve().is_relative_to(bundle.resolve()):
         return 'Info.plist esterno al bundle: non letto'
-    info = plistlib.loads((bundle / 'Contents/Info.plist').read_bytes())
+    try:
+        info = load_plist(info_path.read_bytes())
+    except (ExpatError, OSError, ValueError):
+        return 'Info.plist illeggibile'
+    if not isinstance(info, dict):
+        return 'Info.plist illeggibile'
     checks['identity'] = {k: info.get(k) for k in ('CFBundleIdentifier', 'CFBundleShortVersionString', 'CFBundleVersion', 'CFBundleExecutable')}
     executable = bundle / 'Contents/MacOS' / info['CFBundleExecutable']
     if not executable.resolve().is_relative_to(bundle.resolve()):

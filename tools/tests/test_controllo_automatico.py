@@ -179,6 +179,18 @@ class Flusso(unittest.TestCase):
         self.assertEqual(auto, {})
         self.assertIn("non coincidono", results["linux/x64"]["gimlet"]["why"])
 
+    def test_manifesto_pubblicato_deve_includere_il_pacchetto_in_modo_stretto(self):
+        nome = "gimlet-1.2.3-linux-x86_64.AppImage"
+        manifest = asset("x/gimlet", "v1.2.3", "SHA256SUMS.txt")
+        releases = self.linux(nome, manifest)
+        for file in ("altro.AppImage", nome):
+            with self.subTest(file=file):
+                auto, esiti = tool.build([card("gimlet")], {}, releases, today=DAY,
+                                         fetcher=lambda _: f"{SHA}  {file}",
+                                         head=lambda _: True, require_listed=True)
+                self.assertEqual(esiti["linux/x64"]["gimlet"]["passes"], file == nome)
+                self.assertEqual("gimlet" in auto.get("linux", {}).get("x64", {}), file == nome)
+
     def mac(self, rule="nessuna", name="Gimlet-1.2.3-arm64.dmg", **app):
         return self.build([card("gimlet")], {"gimlet": release("x/gimlet", "v1.2.3", asset("x/gimlet", "v1.2.3", name))},
                           mac={"gimlet": reading(rule, **app)})

@@ -1,0 +1,125 @@
+"""Prepare and compare a reproducible Linux sample from committed Air receipts.
+
+    python3 tools/lettura_statica_mac_confronta.py --elenco elenco.json
+    python3 tools/lettura_statica_mac_confronta.py --esiti esiti.json > confronto.json
+"""
+
+import argparse
+import json
+import re
+from collections import Counter
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from lettura_statica_mac import ARCHIVES
+from lettura_statica_mac_linux import MAX_DOWNLOAD
+
+REPO = Path(__file__).resolve().parents[1]
+MISSING = object()
+
+
+def air_sample(limit):
+    assets = {}
+    evidence = REPO / "docs/verification"
+    for path in sorted(evidence.rglob("*.json")):
+        relative = path.relative_to(REPO)
+        if "receipts" not in str(relative) and "static" not in path.name:
+            continue
+        document = json.loads(path.read_text())
+        if not isinstance(document, dict):
+            continue
+        for air in document.get("attempts", [document]):
+            if not isinstance(air, dict) or not air.get("checks"):
+                continue
+            if not all(air.get(key) for key in ("id", "url", "sha256", "bytes")):
+                continue
+            if not re.fullmatch(r"[a-f0-9]{64}", air["sha256"]) or not 0 < air["bytes"] <= MAX_DOWNLOAD:
+                continue
+            url = urlsplit(air["url"])
+            asset_path = Path(unquote(url.path))
+            asset = air.get("filename") or (asset_path.parent.name if asset_path.name == "download" else asset_path.name)
+            if url.scheme != "https" or not asset.lower().endswith(ARCHIVES):
+                continue
+            row = {key: air[key] for key in ("id", "url", "sha256", "bytes")}
+            assets.setdefault((air["url"], air["sha256"]), (str(relative), air, {**row, "asset": asset}))
+    ordered = sorted(assets.values(), key=lambda entry: entry[2]["bytes"])
+    return [(path, air, {**row, "key": str(index)}) for index, (path, air, row) in enumerate(ordered[:limit])]
+
+
+def comparable_archs(value):
+    # lipo's diagnostic embeds host-specific paths. Both readers have the
+    # same structural outcome for a main that lipo cannot identify.
+    return "script" if value.startswith(("fatal error:", "lipo:")) else value
+
+
+def field_diff(air, linux, path, differences):
+    if isinstance(air, dict) and isinstance(linux, dict):
+        for name, value in air.items():
+            field_diff(value, linux.get(name, MISSING), f"{path}.{name}", differences)
+    elif isinstance(air, list) and isinstance(linux, list) and path == "checks.bundle_checks":
+        expected = {entry.get("bundle"): entry for entry in air}
+        actual = {entry.get("bundle"): entry for entry in linux}
+        for bundle, entry in expected.items():
+            field_diff(entry, actual.get(bundle, MISSING), f"{path}[{bundle}]", differences)
+    elif linux is MISSING:
+        differences[path] = "campo assente su Linux"
+    elif path.endswith(".archs") and isinstance(air, str) and isinstance(linux, str):
+        if comparable_archs(air) != comparable_archs(linux):
+            differences[path] = "valori diversi"
+    elif air != linux:
+        differences[path] = "valori diversi"
+
+
+def compare(sample, receipts):
+    counts = Counter(expected=len(sample), verified=0, exact=0, structural=0)
+    rows = []
+    for source, air, item in sample:
+        linux = receipts.get(item["key"], {})
+        verified = linux.get("hash_verified") and all(linux.get(key) == item[key] for key in ("sha256", "bytes", "url"))
+        row = {"id": item["id"], "asset": item["asset"], "source": source, "sha256": item["sha256"]}
+        if not verified:
+            rows.append({**row, "status": linux.get("why", "ricevuta assente")})
+            continue
+        counts["verified"] += 1
+        differences = {}
+        # Some Air runs recorded the only bundle at checks.*, along with
+        # bundle_checks. Project the first bundle's fields for that format.
+        checks = linux["checks"]
+        bundle_checks = checks.get("bundle_checks", [])
+        projected = {**(bundle_checks[0] if len(bundle_checks) == 1 else {}), **checks}
+        fields = {key: air[key] for key in ("id", "url", "sha256", "bytes", "checks", "static_pass", "stop")
+                  if key in air}
+        observed = {**linux, "checks": projected}
+        for key, value in fields.items():
+            field_diff(value, observed.get(key, MISSING), key, differences)
+        counts["exact"] += not differences
+        structural_fields = {"bundles", "bundle_checks", "identity", "archs", "nested_archives", "archive_entries"}
+        structural_air = {key: value for key, value in air["checks"].items() if key in structural_fields}
+        if "bundle_checks" in structural_air:
+            structural_air["bundle_checks"] = [
+                {key: value for key, value in entry.items() if key in {"bundle", "identity", "archs"}}
+                for entry in structural_air["bundle_checks"]
+            ]
+        structural_diff = {}
+        field_diff(structural_air, projected, "checks", structural_diff)
+        counts["structural"] += bool(structural_air) and not structural_diff
+        rows.append({**row, "status": "hash verificato", "differences": differences, "structural_differences": structural_diff})
+    return {"summary": dict(counts), "packages": rows}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--limit", type=int, default=75)
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--elenco", type=Path)
+    modes.add_argument("--esiti", type=Path)
+    args = parser.parse_args()
+    sample = air_sample(args.limit)
+    if args.elenco:
+        args.elenco.write_text(json.dumps([row for _, _, row in sample], ensure_ascii=False, indent=1) + "\n")
+    else:
+        print(json.dumps(compare(sample, json.loads(args.esiti.read_text())), ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

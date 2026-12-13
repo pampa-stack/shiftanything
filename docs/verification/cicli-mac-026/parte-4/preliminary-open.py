@@ -135,11 +135,14 @@ def system_window(root, agent, pid, verifying_app, deadline=None):
             detail = observe([str(root / 'verification-window'), pid])
             try:
                 observation = json.loads(detail.stdout) if detail.returncode == 0 else {}
-                allowed = visible and isinstance(observation, dict) and verification_only(observation, verifying_app)
+                exact = isinstance(observation, dict) and verification_only(observation, verifying_app)
+                allowed = visible and exact
                 # Retry only missing/incomplete evidence, never a complete foreign dialog.
-                retry = detail.returncode == 1 or (detail.returncode == 0 and isinstance(observation, dict)
-                         and observation.get('owner') == agent
-                         and (observation.get('incomplete') is True or not observation.get('windows')))
+                # The window may appear after the first CG sample, before the detailed observer runs.
+                retry = ((exact and not visible) or detail.returncode == 1
+                         or (detail.returncode == 0 and isinstance(observation, dict)
+                             and observation.get('owner') == agent
+                             and (observation.get('incomplete') is True or not observation.get('windows'))))
             except (ValueError, TypeError, AttributeError):
                 allowed = False
             print('VERIFICATION OBSERVER\n' + detail.stdout + detail.stderr, flush=True)

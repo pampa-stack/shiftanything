@@ -135,6 +135,24 @@ class VerificationTests(unittest.TestCase):
     def test_cg_window_with_empty_ax_is_pending_until_complete_read(self):
         self.transient_gate('readable')
 
+    def test_exact_verification_appearing_between_observers_needs_a_fresh_cg_read(self):
+        readings = []
+        def run(args, **kwargs):
+            if args[0].endswith('/window-info'):
+                readings.append('cg')
+                if len(readings) == 1:
+                    return subprocess.CompletedProcess(args, 1, 'NO ONSCREEN WINDOW FOR PRIVATE PID 42', '')
+                text = 'CGWINDOW pid=42 width=400 height=70 onscreen=true'
+            elif args[0].endswith('/verification-window'):
+                readings.append('detail')
+                text = json.dumps(progress())
+            else:
+                text = '0 AXWindow'
+            return subprocess.CompletedProcess(args, 0, text, '')
+        with patch.object(common.subprocess, 'run', side_effect=run), patch.object(common.time, 'sleep'):
+            self.assertTrue(common.system_window(Path('/own'), 'CoreServicesUIAgent', '42', 'JASP'))
+        self.assertEqual(readings, ['cg', 'detail', 'cg', 'detail'])
+
     def test_unreadable_cg_window_cannot_allow_continuing(self):
         with self.assertRaisesRegex(RuntimeError, 'STOP system window'):
             self.transient_gate('unreadable')

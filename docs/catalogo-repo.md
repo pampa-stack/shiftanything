@@ -55,7 +55,21 @@ python3 -m playwright install webkit
 python3 tools/bench_repo.py --browser webkit --captures /tmp/shift578-repo-air
 ```
 
-La prova usa 10.000 progetti inventati per questa prova
-e stampa i byte, il tempo da navigazione al primo risultato e cinque misure
-per ricerca, scorrimento e cambio pagina. Un server locale serve il feed firmato con una chiave effimera.
-Le catture e gli alberi di accessibilità rimangono nella cartella dei risultati.
+La prova usa 10.000 progetti sintetici e un server locale che serve il feed
+firmato con una chiave effimera. Misura il tempo dalla navigazione al primo
+risultato e rileva cinque tempi per ricerca, scorrimento e cambio pagina.
+Salva le catture e gli alberi di accessibilità per il web e il frontend Tauri
+servito in locale, in italiano e inglese, a 1440 e 390 px.
+
+Su Chromium si può anche misurare l'effetto della paginazione:
+
+```sh
+python3 tools/bench_repo.py --browser chromium --compare-pagination --captures /tmp/shift578-repo
+```
+
+Il confronto usa la pagina web inglese a entrambe le larghezze e cambia solo
+la dimensione della pagina nella copia temporanea servita dal benchmark.
+Per ogni variante (10.000 o 30 schede) riporta le mediane di tre avvii con
+contesti browser nuovi. Il tempo include l'attesa del primo risultato visibile
+e di due frame. La memoria riportata è l'heap JavaScript vivo dopo la garbage
+collection e copre solo la memoria gestita dal motore JavaScript.

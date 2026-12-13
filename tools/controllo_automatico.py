@@ -87,8 +87,8 @@ FIRST_TIME_KINDS = frozenset()
 CONSENT_RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso"})
 SOURCES = frozenset({"digest", "winget", "homebrew", "flathub"})
 ENTRY_KEYS = frozenset({"date", "tag", "asset", "kind", "sha256", "size", "source", "sample"})
-# Solo per i canali terzi: l'ambito del manifest (`machine`, quando lo dice) e la versione del
-# manifest o del cask (quando e' indietro rispetto alla release, quella che si installa).
+# I canali terzi conservano l'URL e la versione verificata. L'ambito può essere
+# per utente da Winget o per macchina da un MSI dell'autore.
 EXTRA_KEYS = frozenset({"url", "scope", "file_version"})
 ARCHIVE_KEYS = frozenset({"program", "flat", "deb_root"})
 ARCHIVE_SUFFIXES = (".tar.gz", ".tgz", ".zip", ".deb")  # un archivio di un'app Linux: `TarGzFolder` (un .deb solo con `deb_root`)

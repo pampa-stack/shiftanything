@@ -826,7 +826,7 @@ def esegui(cards, cache, max_repo, oggi, scarica_pagina=scarica, trending=TRENDI
 def testo_rapporto(proposte, rapporto, topic=False):
     righe = [f"# App nuove, giro del {rapporto['giorno']}", "",
              f"Letti dalle fonti: {rapporto['letti_dalle_fonti']} repository. Già nel catalogo: {rapporto['gia_in_catalogo']}. "
-             f"Già valutati nei giorni scorsi: {rapporto['gia_valutati']}. Valutati oggi: {rapporto['valutati_oggi']} "
+             f"Già valutati prima di questo giro: {rapporto['gia_valutati']}. Valutati oggi: {rapporto['valutati_oggi']} "
              f"(ancora in coda: {rapporto['ancora_da_valutare']}). **Proposte: {rapporto['proposte']}.**", ""]
     if proposte:
         righe += ["| App | Stelle | Licenza | Sistemi che passano | Fonte |", "|---|---:|---|---|---|"]

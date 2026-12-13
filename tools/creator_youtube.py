@@ -230,6 +230,7 @@ CANALI_ISTITUZIONALI = {
     "UCM2UeCsmt65PJ1MHP5pXs0g",  # Caspio
     "UCvqbFHwN-nwalWPjPUKpvTA",  # Cloud Native Computing Foundation
     "UCcabW7890RKJzL968QWEykA",  # CS50, Harvard
+    "UCCsREoj8rSRkEvxWqxr74rQ",  # Cybernews
     "UCqSNdDNH1Iq25ucNmqaGvig",  # Cycling '74
     "UC79Gv3mYp6zKiSwYemEik9A",  # DataCamp
     "UCXXyKAzv7b7u4QfOBjm5uMg",  # Dolibarr
@@ -248,6 +249,7 @@ CANALI_ISTITUZIONALI = {
     "UCk6ONJlPzjw3DohAeMSgsng",  # H2O.ai
     "UCOf7UPMHBjAavgD0Qw5q5ww",  # HackerRank
     "UCHlNU7kIZhRgSbhHvFoy72w",  # Hugging Face
+    "UCKWaEZ-_VweaEx1j62do_vQ",  # IBM Technology
     "UCSNeZleDn9c74yQc-EKnVTA",  # Kaggle
     "UCfX55Sx5hEFjoC3cNs6mCUQ",  # Linux Foundation
     "UCP_lo1MFyx5IXDeD9s_6nUw",  # Meta Developers
@@ -269,6 +271,7 @@ CANALI_ISTITUZIONALI = {
 CANALI_SECONDARI = {
     "UC2D_ekI79trchAxgRq5mwpQ": "UCBr_Fu6q9iHYQCh13jmpbrg",  # Errichto Hard Algorithms → Errichto
     "UCMn28O1sQGochG94HdlthbA": "UCX9NJ471o7Wie1DQe94RVIg",  # https://fazt.dev/contenido/fazt-y-fazt-code
+    "UC7btqG2Ww0_2LwuQxpvo2HQ": "UCeVMnSShP_Iviwkknt83cww",  # ProgrammingWithHarry → CodeWithHarry
 }
 
 # Convenzione del livello (nostra, scritta, ripetibile): le parole del canale decidono.
@@ -286,7 +289,7 @@ LINGUE_TESTO = {
     "ru": ("russo", "Russian"), "uk": ("ucraino", "Ukrainian"), "pl": ("polacco", "Polish"),
     "cs": ("ceco", "Czech"), "hu": ("ungherese", "Hungarian"), "bs": ("bosniaco", "Bosnian"),
     "ja": ("giapponese", "Japanese"), "ka": ("georgiano", "Georgian"), "zh": ("cinese", "Chinese"),
-    "sk": ("slovacco", "Slovak"),
+    "sk": ("slovacco", "Slovak"), "hi": ("hindi", "Hindi"), "te": ("telugu", "Telugu"),
 }
 ARGOMENTI_TESTO = {
     "programmazione-ai": ("programmazione AI", "AI coding"),
@@ -754,7 +757,7 @@ PAROLE_LINGUA: dict[str, set[str]] = {
     "pl": {"i", "w", "na", "z", "do", "się", "nie", "jest", "dla", "jak", "to", "oraz", "kanał", "ai", "że", "co"},
     "cs": {"a", "v", "na", "se", "je", "pro", "to", "s", "do", "jak", "že", "kanál", "nebo", "které", "ale", "od"},
     "sk": {"sú", "pre", "ako", "ktoré", "ktorý", "vám", "vás", "môžete", "slovenčine",
-           "umelá", "technológie", "jednoducho", "čo", "ďalšie", "teraz", "viac"},
+           "umelá", "technológie", "futuristické", "jednoducho", "čo", "zaujalo", "ďalšie", "teraz", "viac"},
     "hu": {"a", "az", "és", "egy", "hogy", "nem", "is", "van", "csatorna", "meg", "vagy", "mint", "ez", "videók", "ha"},
     "bs": {"je", "su", "što", "sam", "koji", "koja", "koje", "kako", "ili", "ovaj", "ovo", "kanal", "naš", "našem",
            "vještačka", "inteligencija", "učenje", "sve", "možete", "dobro", "nije", "biti"},
@@ -788,6 +791,11 @@ def lingua_del(canale: dict, lingua_ricerca: str) -> tuple[list[str], bool]:
     in mancanza, quella del suo testo. Se nessuna delle due è leggibile resta la lingua della
     ricerca come indizio di scoperta, che la descrizione non afferma (secondo valore False)."""
     snippet = canale.get("snippet", {})
+    # Una dichiarazione sulla lingua dei video è più diretta della lingua usata per la bio.
+    if re.search(r"\bvideos? in hindi\b", snippet.get("description", ""), re.IGNORECASE):
+        return ["hi"], True
+    if re.search(r"\btelugu by\b", snippet.get("title", ""), re.IGNORECASE):
+        return ["te"], True
     # Il testo del canale, quando è netto, vale più del campo dichiarato: molti canali lasciano
     # «en» di default anche se scrivono e parlano in un'altra lingua (es. DevExpert, in spagnolo).
     letta = lingua_dal_testo(f"{snippet.get('title', '')} {snippet.get('description', '')}")

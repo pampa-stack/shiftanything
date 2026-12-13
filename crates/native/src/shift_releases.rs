@@ -286,7 +286,7 @@ mod tests {
 
     fn file_with(key: &SigningKey, sequence: u64, expires: &str, repo: &str) -> Vec<u8> {
         let body = format!(
-            r#"{{"schema":"shift-releases-v1","sequence":{sequence},"generated":"2026-12-13T20:00:00Z","expires":"{expires}","releases":{{"{repo}":[{{"tag_name":"v2.0.0","name":"2.0.0","draft":false,"prerelease":false,"published_at":"2026-12-13T10:00:00Z","assets":[{{"name":"app-2.0.0-x86_64.AppImage","browser_download_url":"https://github.com/{repo}/releases/download/v2.0.0/app-2.0.0-x86_64.AppImage","size":10,"digest":"sha256:{}"}}]}}]}}}}"#,
+            r#"{{"schema":"shift-releases-v1","sequence":{sequence},"generated":"2026-12-13T20:00:00Z","expires":"{expires}","latest":{{"{repo}":"v2.0.0"}},"releases":{{"{repo}":[{{"tag_name":"v2.0.0","name":"2.0.0","draft":false,"prerelease":false,"published_at":"2026-12-13T10:00:00Z","assets":[{{"name":"app-2.0.0-x86_64.AppImage","browser_download_url":"https://github.com/{repo}/releases/download/v2.0.0/app-2.0.0-x86_64.AppImage","size":10,"digest":"sha256:{}"}}]}}]}}}}"#,
             "cd".repeat(32)
         );
         let mut file = STANDARD.encode(key.sign(body.as_bytes()).to_bytes()).into_bytes();
@@ -352,6 +352,44 @@ mod tests {
         // A pressed check still asks GitHub now.
         source.versions_within(&query(OPEN), 0).unwrap();
         assert_eq!(source.inner.asked.load(Ordering::SeqCst), 1);
+    }
+
+    /// `latest` is what the file names under `latest` (none: the field is left out).
+    fn monorepo_file(latest: Option<&str>) -> Vec<u8> {
+        let release = |tag: &str| {
+            format!(
+                r#"{{"tag_name":"{tag}","draft":false,"prerelease":false,"published_at":"2026-12-13T10:00:00Z","assets":[{{"name":"app-{tag}-x86_64.AppImage","browser_download_url":"https://github.com/{OPEN}/releases/download/{tag}/app-{tag}-x86_64.AppImage","size":10,"digest":"sha256:{}"}}]}}"#,
+                "cd".repeat(32)
+            )
+        };
+        let field = latest.map(|tag| format!(r#""latest":{{"{OPEN}":"{tag}"}},"#)).unwrap_or_default();
+        let body = format!(
+            r#"{{"schema":"shift-releases-v1","sequence":1,"generated":"2026-12-13T20:00:00Z","expires":"2026-12-20T20:00:00Z",{field}"releases":{{"{OPEN}":[{},{}]}}}}"#,
+            release("plugin-v1.0.0"),
+            release("v2.0.0")
+        );
+        let mut file = STANDARD.encode(key().sign(body.as_bytes()).to_bytes()).into_bytes();
+        file.push(b'\n');
+        file.extend_from_slice(body.as_bytes());
+        file
+    }
+
+    #[test]
+    fn a_monorepo_answers_with_the_latest_tag_not_the_first_stable_release() {
+        let dir = tempfile::tempdir().unwrap();
+        let source = source(dir.path(), Ok(Some(monorepo_file(Some("v2.0.0")))));
+        assert_eq!(tag(&source.latest(&query(OPEN), false)), Some("v2.0.0"));
+        assert_eq!(source.inner.asked.load(Ordering::SeqCst), 0);
+    }
+
+    #[test]
+    fn a_repo_without_latest_or_with_a_latest_missing_from_the_list_goes_to_github() {
+        for latest in [None, Some("v9.9.9")] {
+            let dir = tempfile::tempdir().unwrap();
+            let source = source(dir.path(), Ok(Some(monorepo_file(latest))));
+            assert_eq!(tag(&source.latest(&query(OPEN), false)), Some("from-api"), "{latest:?}");
+            assert_eq!(source.inner.asked.load(Ordering::SeqCst), 1, "{latest:?}");
+        }
     }
 
     #[test]

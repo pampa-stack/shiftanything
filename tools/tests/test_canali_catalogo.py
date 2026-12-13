@@ -136,6 +136,22 @@ Installers:
         attempt["checks"] = {"bundles": [], "archive_entries": ["Cerulean Installer.pkg"]}
         self.assertEqual(tool.mac_from_receipt(receipt, row)["rule"], "fuori")
 
+    def test_homebrew_senza_snapshot_legge_la_release(self):
+        name = "Cerulean-1.2.0-macos-arm64.dmg"
+        url = f'{self.card["repo"]}/releases/download/v1.2.0/{name}'
+        sha = "a" * 64
+        package = third.file_record("homebrew", url, sha, version="1.2.0")
+        asset = {"name": name, "browser_download_url": url, "size": 50}
+        release = dict(self.release, assets=[asset])
+        with TemporaryDirectory() as directory:
+            network = tool.studio.Rete(Path(directory), 0)
+            with (patch.object(tool, "cask_matches", return_value=[(self.card, url, package)]),
+                  patch.object(tool.releases, "github", return_value=release),
+                  patch.object(tool, "sha_of_asset", return_value=sha)):
+                report, _ = tool.measure([self.card], {}, {}, {"date": self.today.isoformat()}, {}, {},
+                                         network, self.today, dict, homebrew_only=True, casks=[])
+        self.assertEqual(report["schede"][tool.MAC][self.card["id"]]["esito"], "da_leggere_mac")
+
     def test_homebrew_offre_solo_dopo_hash_e_lettura_sugli_stessi_byte(self):
         name = "Cerulean-1.2.0-macos-arm64.dmg"
         url = f'{self.card["repo"]}/releases/download/v1.2.0/{name}'

@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 from http.client import HTTPException
 from io import BytesIO
 from pathlib import Path
+from subprocess import TimeoutExpired
 from time import time
 from urllib.parse import quote, unquote, urlsplit
 from urllib.request import Request, build_opener
@@ -518,8 +519,10 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
                 else:
                     found[app_id] = ({}, "release assente dalla cache")
             else:
-                rows, errors = auto.read_releases([card], release_cache)
-                found[app_id] = (rows.get(app_id) or {}, errors.get(app_id))
+                try:
+                    found[app_id] = (release_cache.release(repo), None)
+                except (ValueError, OSError, TimeoutExpired) as error:
+                    found[app_id] = ({}, str(error)[:200])
         return found[app_id]
 
     for system in systems:
@@ -665,7 +668,8 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
             record(LINUX, card, source, "senza_canale", why)
 
     for card in candidates[LINUX]:
-        for name in sorted((snaps or {}).get(auto.repository(card).lower(), ())):
+        repo = (auto.repository(card) or "").lower()
+        for name in sorted((snaps or {}).get(repo, ())):
             source = f"https://snapcraft.io/{name}"
             release, error = release_for(card)
             if error:

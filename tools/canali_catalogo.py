@@ -59,9 +59,16 @@ def winget_rows(raw, package_id, version):
     """I campi dei manifest installer (schema pubblico winget), con scope e tipo ereditati."""
     import yaml  # già usato dallo studio #508
 
-    data = yaml.load(raw, Loader=yaml.BaseLoader)
+    class ManifestLoader(yaml.BaseLoader):
+        def construct_mapping(self, node, deep=False):
+            mapping = super().construct_mapping(node, deep=deep)
+            if len(mapping) != len(node.value):
+                raise ValueError("chiave duplicata nel manifest")
+            return mapping
+
+    data = yaml.load(raw, Loader=ManifestLoader)
     if not isinstance(data, dict) or data.get("PackageIdentifier") != package_id \
-            or data.get("PackageVersion") != version or data.get("ManifestType") != "installer":
+            or data.get("PackageVersion") != version or data.get("ManifestType") not in ("installer", "singleton"):
         raise ValueError("manifest installer diverso dall'indice")
     installers = data.get("Installers")
     if not isinstance(installers, list):
@@ -69,11 +76,16 @@ def winget_rows(raw, package_id, version):
     for row in installers:
         if not isinstance(row, dict):
             raise ValueError("installer winget non valido")
-        yield third.file_record(
+        record = third.file_record(
             "winget", row.get("InstallerUrl"), row.get("InstallerSha256"),
             kind=row.get("InstallerType", data.get("InstallerType")), version=version,
             arch=row.get("Architecture"), scope=row.get("Scope", data.get("Scope")),
         )
+        record["elevation"] = row.get("ElevationRequirement", data.get("ElevationRequirement"))
+        record["nested_kind"] = row.get("NestedInstallerType", data.get("NestedInstallerType"))
+        if any(value is not None and not isinstance(value, str) for key, value in record.items() if key != "size"):
+            raise ValueError("campo installer winget non scalare")
+        yield record
 
 
 def winget_aliases(path):

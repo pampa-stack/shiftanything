@@ -1,0 +1,18 @@
+{
+  "winget:0-don.clippy": [
+    {
+      "kind": "none",
+      "source": "https://github.com/0-don/clippy/tree/v1.7.16#readme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "winget:0xsline.OpenChatCut": [
+    {
+      "auth": "key",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/0xsline/OpenChatCut/tree/v0.2.17#using-openchatcut-with-codex--claude-code",
+      "verified_at": "2026-12-13"
+    }
+  ]
+}

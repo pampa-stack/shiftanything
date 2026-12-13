@@ -3731,6 +3731,18 @@
         "source": "digest",
         "tag": "v1.0.2"
       },
+      "agent-orchestrator": {
+        "asset": "Agent.Orchestrator.Setup.0.16.0.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "c4c64a4b4de8b85052d4a55455199f7ec92b683f5d8618c173a69a6114868eb6",
+        "size": 217732887,
+        "source": "winget",
+        "tag": "v0.16.0",
+        "url": "https://github.com/OrchestratorInc/agent-orchestrator/releases/download/v0.16.0/Agent.Orchestrator.Setup.0.16.0.exe"
+      },
       "agent-teams-ai": {
         "asset": "Agent.Teams.AI.Setup.exe",
         "date": "2026-12-13",
@@ -3750,6 +3762,18 @@
         "size": 115274393,
         "source": "digest",
         "tag": "v0.0.12"
+      },
+      "altsnap": {
+        "asset": "AltSnap1.68-x64-inst.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "daa8642e36097d6e05e27fe32dfdc6b8cca0ccdadb6d2499d81d6368d58ecd50",
+        "size": 195010,
+        "source": "winget",
+        "tag": "1.68",
+        "url": "https://github.com/RamonUnch/AltSnap/releases/download/1.68/AltSnap1.68-x64-inst.exe"
       },
       "amiberry": {
         "asset": "amiberry-8.5.0-win64.exe",
@@ -3951,6 +3975,18 @@
         "source": "digest",
         "tag": "v2.4.1"
       },
+      "breaktimer": {
+        "asset": "BreakTimer.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "61122518bb6de92413a9dd06df2e7fe55fdf15479812e52e11dbb44334bee4d9",
+        "size": 97379157,
+        "source": "winget",
+        "tag": "v2.0.3",
+        "url": "https://github.com/tom-james-watson/breaktimer-app/releases/download/v2.0.3/BreakTimer.exe"
+      },
       "brewtarget": {
         "asset": "Brewtarget.5.4.0.Windows.Installer.exe",
         "date": "2026-12-13",
@@ -4120,6 +4156,18 @@
         "size": 60045702,
         "source": "digest",
         "tag": "v2.5.10"
+      },
+      "clippy": {
+        "asset": "clippy_1.7.16_x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "9346c8045ff77d7a3fa65f633958e856ee45478b030e84aa50c25ecd764dfa2a",
+        "size": 70644079,
+        "source": "winget",
+        "tag": "v1.7.16",
+        "url": "https://github.com/0-don/clippy/releases/download/v1.7.16/clippy_1.7.16_x64-setup.exe"
       },
       "codenomad": {
         "asset": "CodeNomad-Tauri-windows-x64-1.3.0.exe",
@@ -4734,6 +4782,18 @@
         "source": "digest",
         "tag": "release-4.0.0"
       },
+      "gitify": {
+        "asset": "Gitify-Setup-8.3.0.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": true,
+        "scope": "user",
+        "sha256": "26ef09708bc92006636ac7e41ee29dafc1940f5c4a80b4b796b4b7205661093a",
+        "size": 114191027,
+        "source": "winget",
+        "tag": "v8.3.0",
+        "url": "https://github.com/gitify-app/gitify/releases/download/v8.3.0/Gitify-Setup-8.3.0.exe"
+      },
       "glazewm": {
         "asset": "glazewm-v3.10.1.exe",
         "date": "2026-12-13",
@@ -4883,6 +4943,30 @@
         "size": 262425259,
         "source": "digest",
         "tag": "v698"
+      },
+      "iloader": {
+        "asset": "iloader-windows-x64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "e43e3eb688df47307f3b769cac460cb743d8709368f4f8bb27d93afe7dc731aa",
+        "size": 6048920,
+        "source": "winget",
+        "tag": "v2.4.3",
+        "url": "https://github.com/nab138/iloader/releases/download/v2.4.3/iloader-windows-x64.exe"
+      },
+      "ipfs-desktop": {
+        "asset": "ipfs-desktop-setup-0.50.1-win-x64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "d5923409b965085d324376a385e275ae3407b2ac3613da0d663ebbb4f60248e0",
+        "size": 169875736,
+        "source": "winget",
+        "tag": "v0.50.1",
+        "url": "https://github.com/ipfs/ipfs-desktop/releases/download/v0.50.1/ipfs-desktop-setup-0.50.1-win-x64.exe"
       },
       "iptvnator": {
         "asset": "iptvnator-0.26.0-windows-x64-setup.exe",
@@ -5063,6 +5147,18 @@
         "size": 7023137,
         "source": "digest",
         "tag": "v0.7.6"
+      },
+      "lx-music": {
+        "asset": "lx-music-desktop-v2.12.7-x64-Setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "bd71c6c5438fdedef6bfee81e6ccc2a3ffaea768c47c87aaf4e40f3010dc0e04",
+        "size": 124462309,
+        "source": "winget",
+        "tag": "v2.12.7",
+        "url": "https://github.com/lyswhut/lx-music-desktop/releases/download/v2.12.7/lx-music-desktop-v2.12.7-x64-Setup.exe"
       },
       "magpie": {
         "asset": "magpie-windows-amd64.exe",
@@ -5313,6 +5409,18 @@
         "size": 28696222,
         "source": "digest",
         "tag": "v0.42.0"
+      },
+      "mqttx": {
+        "asset": "MQTTX-Setup-1.13.3-x64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "3609ffa2a63f3e558dabd1d2755024738714dd243924aa44825a21f74b65f9cd",
+        "size": 109170744,
+        "source": "winget",
+        "tag": "v1.13.3",
+        "url": "https://github.com/emqx/MQTTX/releases/download/v1.13.3/MQTTX-Setup-1.13.3-x64.exe"
       },
       "mullvad-browser": {
         "asset": "mullvad-browser-windows-x86_64-16.0.4.exe",
@@ -5567,6 +5675,18 @@
         "source": "digest",
         "tag": "app-v3.2.1"
       },
+      "open-webui": {
+        "asset": "open-webui-x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "a5bfe726d1eb84de87e3d093d8e3db6bccc385545a07b755c9ac4efa28131e5c",
+        "size": 132291365,
+        "source": "winget",
+        "tag": "v0.1.4",
+        "url": "https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-x64-setup.exe"
+      },
       "openboard": {
         "asset": "OpenBoard_Installer_1.7.7.exe",
         "date": "2026-12-12",
@@ -5577,6 +5697,18 @@
         "source": "digest",
         "tag": "v1.7.7"
       },
+      "openchatcut": {
+        "asset": "OpenChatCut-0.2.17-x64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "6e6a2d76f2d9bfceb1782ddb1dbef62d955cb55321af18525a389fa16abf9906",
+        "size": 739569414,
+        "source": "winget",
+        "tag": "v0.2.17",
+        "url": "https://github.com/0xsline/OpenChatCut/releases/download/v0.2.17/OpenChatCut-0.2.17-x64.exe"
+      },
       "opencode": {
         "asset": "opencode-desktop-win-x64.exe",
         "date": "2026-12-12",
@@ -5586,6 +5718,18 @@
         "size": 277937808,
         "source": "digest",
         "tag": "v2.5.1"
+      },
+      "opencomic": {
+        "asset": "OpenComic.Setup.2.0.1.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "69e26a3daa1c3c0a88aae9d4e2ca5edca604eac6143662b3005b34179e97f368",
+        "size": 158075008,
+        "source": "winget",
+        "tag": "v2.0.1",
+        "url": "https://github.com/ollm/OpenComic/releases/download/v2.0.1/OpenComic.Setup.2.0.1.exe"
       },
       "openhands-canvas": {
         "asset": "OpenHands-Agent-Canvas-Setup-1.53.0.exe",
@@ -5687,6 +5831,18 @@
         "source": "digest",
         "tag": "v1.12.6"
       },
+      "openworker": {
+        "asset": "OpenWorker-windows-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "fab613ed5565708140ff93514a85a49077f46b9d067bbcddec484f32fc9f896b",
+        "size": 65364059,
+        "source": "winget",
+        "tag": "v0.3.1",
+        "url": "https://github.com/andrewyng/openworker/releases/download/v0.3.1/OpenWorker-windows-setup.exe"
+      },
       "optimizer": {
         "asset": "Optimizer-17.3.exe",
         "date": "2026-12-12",
@@ -5716,6 +5872,18 @@
         "size": 27085024,
         "source": "digest",
         "tag": "v8.11.3"
+      },
+      "panwriter": {
+        "asset": "PanWriter-Setup-0.8.10.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "df2d6b952556e437bdc78037f1e19772eb0343ba46adb849a4bd5004acfcddf0",
+        "size": 237864152,
+        "source": "winget",
+        "tag": "v0.8.10",
+        "url": "https://github.com/mb21/panwriter/releases/download/v0.8.10/PanWriter-Setup-0.8.10.exe"
       },
       "paperback": {
         "asset": "paperback_setup-x64.exe",
@@ -6187,6 +6355,18 @@
         "source": "digest",
         "tag": "v2.8.12"
       },
+      "session": {
+        "asset": "session-desktop-win-x64-1.18.5.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "60ed125a4a35ed5b3ea0a33304b97f3dd070cabc4d038e1a870ba3c65329deb1",
+        "size": 128025944,
+        "source": "winget",
+        "tag": "v1.18.5",
+        "url": "https://github.com/session-foundation/session-desktop/releases/download/v1.18.5/session-desktop-win-x64-1.18.5.exe"
+      },
       "sftpgo": {
         "asset": "sftpgo_v2.8.0_windows_x86_64.exe",
         "date": "2026-12-12",
@@ -6600,6 +6780,18 @@
         "source": "digest",
         "tag": "v5.0.1"
       },
+      "thorium": {
+        "asset": "Thorium-3.5.1-x64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": true,
+        "scope": "user",
+        "sha256": "ad33003c0648b8f8f91cb9368b457701f23b1ed9443b01c94934f756f7ed98fd",
+        "size": 123492600,
+        "source": "winget",
+        "tag": "v3.5.1",
+        "url": "https://github.com/edrlab/thorium-reader/releases/download/v3.5.1/Thorium-3.5.1-x64.exe"
+      },
       "tikz-editor": {
         "asset": "TikZ.Editor_1.4.0_x64-setup.exe",
         "date": "2026-12-13",
@@ -6792,6 +6984,18 @@
         "source": "digest",
         "tag": "v0.31.0"
       },
+      "vieb": {
+        "asset": "Vieb.Setup.12.12.1.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "34d5fc24084f2d162ac12c532fb0b37a960fd0c921a4387aa9e46b7405532838",
+        "size": 113313583,
+        "source": "winget",
+        "tag": "12.12.1",
+        "url": "https://github.com/Jelmerro/Vieb/releases/download/12.12.1/Vieb.Setup.12.12.1.exe"
+      },
       "visit": {
         "asset": "visit3_5_0.win11.exe",
         "date": "2026-12-13",
@@ -6872,6 +7076,18 @@
         "source": "digest",
         "tag": "v13.53"
       },
+      "whalebird": {
+        "asset": "Whalebird-6.3.1-win-x64.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "228d71b34bac13300484aff8e31ddf2c29f66ca538b0ea036f752e6b308691d1",
+        "size": 145838535,
+        "source": "winget",
+        "tag": "v6.3.1",
+        "url": "https://github.com/h3poteto/whalebird-desktop/releases/download/v6.3.1/Whalebird-6.3.1-win-x64.exe"
+      },
       "whiteboard": {
         "asset": "Whiteboard-0.5.2-Setup.exe",
         "date": "2026-12-13",
@@ -6881,6 +7097,18 @@
         "size": 161986984,
         "source": "digest",
         "tag": "v0.5.2"
+      },
+      "winc": {
+        "asset": "Winc-0.2.991-windows-x64-setup.exe",
+        "date": "2026-12-13",
+        "kind": "SetupExe",
+        "sample": false,
+        "scope": "user",
+        "sha256": "76abc0c6f2b9ec20d24debd9f1c74cc0b0ce8c34a1f1ea7037267b9cb4eab9c1",
+        "size": 8945069,
+        "source": "winget",
+        "tag": "v0.2.991",
+        "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.2.991/Winc-0.2.991-windows-x64-setup.exe"
       },
       "windhawk": {
         "asset": "windhawk_setup.exe",

@@ -115,9 +115,12 @@ acceso è l'issue #448.
 `python3 tools/controllo_automatico.py candidati data/importatore/candidati/*.jsonl --cache CARTELLA --out ESITI.json`
 legge il formato di #575. Le release pubbliche GitHub sono raggruppate in richieste da massimo 100
 repository. La cache conserva il giorno UTC e la release completa. Riavviare con la stessa cache
-riprende dalle risposte mancanti o scadute e riusa gli esiti completi dei candidati del giorno con
-gli stessi metadati. I risultati positivi del controllo sono distinti dai pulsanti «Installa» attivi.
-Per i canali senza evidenza verificabile lo script registra il motivo. Il referto non pubblica schede.
+riprende dalle risposte mancanti o scadute. Il checkpoint riusa gli esiti completi del giorno
+corrente o precedente se i metadati e la validità della release coincidono. Gli errori di rete
+vengono riprovati. Il referto indica file e numero di ogni riga JSONL scartata. Se contiene righe
+scartate il comando termina con codice 1 dopo avere scritto gli esiti delle righe valide. I risultati positivi del controllo sono distinti dai pulsanti «Installa» attivi.
+Per i canali senza evidenza verificabile lo script registra il motivo. Per un candidato da store
+con un asset GitHub, l’hash importato si usa solo se coincide con il digest pubblicato per quell’URL. Il referto non pubblica schede.
 
 La soglia di 1.000 stelle riguarda i progetti GitHub destinati a Repo. Una scheda con pacchetto che
 supera lo standard su un solo sistema, anche se manca ancora la ricetta per offrirlo, resta nel catalogo.

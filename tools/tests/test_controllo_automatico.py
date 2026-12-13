@@ -45,6 +45,30 @@ def asset(repo, tag, name, digest=SHA):
     return {**row, "digest": f"sha256:{digest}"} if digest else row
 
 
+def candidate_github(data):
+    class GitHub:
+        calls = points = 0
+
+        def read(self, repos, save):
+            self.calls += 1
+            for repo in repos:
+                save(repo, {**data, "license": "MIT", "stars": 9})
+            return {}
+
+    return GitHub()
+
+
+def write_candidate(path, package=None):
+    source = path / "homebrew.jsonl"
+    row = {"fonte": "homebrew", "id_fonte": "gimlet", "nome": "gimlet",
+           "repo": "https://github.com/x/gimlet", "pacchetti": [], "ultima_release": {"tag": "1.2.3"}}
+    if package:
+        row["pacchetti"].append({"sistema": "macos", "canale": "homebrew", "url": package["browser_download_url"],
+                                 "sha256": SHA, "arch": "arm64", "scope": "user"})
+    source.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    return source
+
+
 def reading(rule="nessuna", sha=SHA, **app):
     found = {"bundle_id": "org.gimlet.app", "bundle_name": "Gimlet", "team": "ABCDE12345", "minimum_macos": "13.0", "version": "1.2.3"}
     return {"sha256": sha, "rule": rule, "why": "" if rule == "nessuna" else "motivo", "app": {**found, **app}}
@@ -369,31 +393,100 @@ class Flusso(unittest.TestCase):
             self.assertEqual(set(found), set(repos))
             self.assertFalse(errors)
 
-    def test_il_formato_comune_riprende_anche_dopo_la_verifica_del_pacchetto(self):
-        class GitHub:
-            calls = points = 0
+    def test_read_candidates_unisce_repo_e_homepage_anche_attraverso_un_terzo_record(self):
+        rows = [
+            {"fonte": "github", "id_fonte": "gimlet", "nome": "Gimlet", "repo": "https://github.com/x/gimlet"},
+            {"fonte": "homebrew", "id_fonte": "gimlet", "nome": "Gimlet", "homepage": "https://example.test/gimlet/",
+             "licenza": "MIT", "pacchetti": [{"canale": "homebrew"}]},
+            {"fonte": "winget", "id_fonte": "gimlet", "nome": "Gimlet", "homepage": "https://example.test/gimlet",
+             "repo": "https://github.com/X/Gimlet", "pacchetti": [{"canale": "winget"}]},
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "candidati.jsonl"
+            source.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+            cards, errors = tool.read_candidates([source])
+        self.assertEqual(errors, [])
+        self.assertEqual(len(cards), 1)
+        self.assertEqual(cards[0]["id"], "github:gimlet")
+        self.assertEqual(cards[0]["license"], "MIT")
+        self.assertEqual({package["canale"] for package in cards[0]["packages"]}, {"homebrew", "winget"})
 
-            def read(self, repos, save):
-                self.calls += 1
-                for repo in repos:
-                    save(repo, {**release(repo, "v1.2.3", asset(repo, "v1.2.3", "gimlet-1.2.3-linux-x86_64.AppImage")), "license": "MIT", "stars": 9})
-                return {}
-
+    def test_righe_invalide_segnalate_nel_referto_senza_fermare_il_lotto(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)
-            candidates = path / "homebrew.jsonl"
-            candidates.write_text(json.dumps({"fonte": "homebrew", "id_fonte": "gimlet", "nome": "gimlet",
-                                              "repo": "https://github.com/x/gimlet", "pacchetti": []}) + "\n")
-            cache = standard.Cache(path / "cache", DAY)
+            source, out = path / "candidati.jsonl", path / "esiti.json"
+            source.write_bytes(b'{"fonte":"github","id_fonte":"uno","nome":"Uno"}\n'
+                               b'{rotta\n'
+                               b'{"fonte":"github","id_fonte":"due","nome":"Due","homepage":42}\n'
+                               b'\xff\n'
+                               b'{"fonte":"github","id_fonte":"tre","nome":"Tre"}\n')
+            with mock.patch.object(sys, "stdout", io.StringIO()):
+                code = tool.main(["candidati", str(source), "--cache", str(path / "cache"), "--out", str(out)])
+            report = json.loads(out.read_text(encoding="utf-8"))
+        self.assertEqual(code, 1)
+        self.assertEqual(set(report["results"]), {"github:uno", "github:tre"})
+        self.assertEqual(report["errors"], 3)
+        self.assertEqual([(row["file"], row["line"]) for row in report["invalid_lines"]],
+                         [("candidati.jsonl", 2), ("candidati.jsonl", 3), ("candidati.jsonl", 4)])
+
+    def test_checkpoint_riprende_anche_il_giorno_dopo_e_poi_scade(self):
+        package = asset("x/gimlet", "v1.2.3", "gimlet-1.2.3-linux-x86_64.AppImage")
+        github = candidate_github(release("x/gimlet", "v1.2.3", package))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            source = write_candidate(path)
             with mock.patch.object(tool, "downloadable", return_value=True) as head:
-                first = tool.audit_candidates([candidates], cache, GitHub(), DAY)
-                self.assertEqual(first["passes"], 1)
-                self.assertEqual(first["requests"], 1)
+                first = tool.audit_candidates([source], standard.Cache(path / "cache", DAY), github, DAY)
+                self.assertEqual((first["passes"], first["requests"]), (1, 1))
             head.assert_called_once()
+            tomorrow = DAY + timedelta(days=1)
             with mock.patch.object(tool, "downloadable", side_effect=AssertionError("esito già scritto")):
-                second = tool.audit_candidates([candidates], cache, GitHub(), DAY)
-            self.assertEqual(second["requests"], 0)
+                second = tool.audit_candidates([source], standard.Cache(path / "cache", tomorrow), github, tomorrow)
+            self.assertEqual(github.calls, 1)
             self.assertEqual(second["results"], first["results"])
+            later = DAY + timedelta(days=2)
+            with mock.patch.object(tool, "downloadable", return_value=True) as head:
+                tool.audit_candidates([source], standard.Cache(path / "cache", later), github, later)
+            head.assert_called_once()
+
+    def test_audit_riprova_un_errore_temporaneo_del_canale_terzo(self):
+        package = asset("x/gimlet", "v1.2.3", "gimlet-1.2.3-arm64.dmg")
+        github = candidate_github(release("x/gimlet", "v1.2.3", package))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            source = write_candidate(path, package)
+            cache = standard.Cache(path / "cache", DAY)
+            url = package["browser_download_url"]
+            with mock.patch.object(standard, "evaluate", return_value={"passes": False, "why": "solo cask"}), \
+                    mock.patch.object(tool.third, "resolve_chain", side_effect=[
+                        (url, None, "redirect senza destinazione"), (url, 10, None)
+                    ]) as resolver:
+                first = tool.audit_candidates([source], cache, github, DAY)
+                second = tool.audit_candidates([source], cache, github, DAY)
+                third = tool.audit_candidates([source], cache, github, DAY)
+            self.assertEqual(resolver.call_count, 2)
+        self.assertEqual(first["results"]["homebrew:gimlet"]["systems"]["macos/arm64"]["why"], "redirect senza destinazione")
+        self.assertEqual((first["passes"], second["passes"], third["passes"]), (0, 1, 1))
+        self.assertEqual(second["results"]["homebrew:gimlet"]["systems"]["macos/arm64"]["source"], "homebrew")
+
+    def test_audit_rifiuta_hash_importato_senza_digest_autore(self):
+        package = asset("x/gimlet", "v1.2.3", "gimlet-1.2.3-arm64.dmg")
+        for published_hash in (None, OTHER):
+            with self.subTest(published_hash=published_hash), tempfile.TemporaryDirectory() as folder:
+                path = Path(folder)
+                source = write_candidate(path, package)
+                released = asset("x/gimlet", "v1.2.3", package["name"], digest=published_hash)
+                github = candidate_github(release("x/gimlet", "v1.2.3", released))
+                with mock.patch.object(tool.third, "resolve_chain", return_value=(package["browser_download_url"], 10, None)) as resolver, \
+                        mock.patch.object(tool, "downloadable", return_value=True):
+                    report = tool.audit_candidates([source], standard.Cache(path / "cache", DAY), github, DAY)
+                resolver.assert_not_called()
+                row = report["results"]["homebrew:gimlet"]["systems"]["macos/arm64"]
+                if published_hash is None:
+                    self.assertFalse(row["passes"])
+                else:
+                    self.assertEqual(row["sha256"], OTHER)
+                    self.assertNotEqual(row.get("source"), "homebrew")
 
     def test_github_riprende_dopo_il_reset_e_legge_le_pagine_di_asset(self):
         def page(name, more):

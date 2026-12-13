@@ -185,22 +185,38 @@ def grouped_releases(cards, cache, github):
 
 
 def read_candidates(paths):
-    """Adatta il JSONL di #575 senza usare testi o indirizzi estranei allo standard."""
-    cards, identities = {}, {}
+    """Restituisce le schede del JSONL di #575 e le righe rifiutate, senza il loro testo."""
+    cards, identities, errors = {}, {}, []
     for path in paths:
-        with path.open(encoding="utf-8") as handle:
+        with path.open("rb") as handle:
             for number, line in enumerate(handle, 1):
                 if not line.strip():
                     continue
                 try:
-                    row = json.loads(line)
+                    row = json.loads(line.decode("utf-8"))
+                    if not all(isinstance(row[key], str) and row[key].strip() for key in ("fonte", "id_fonte", "nome")):
+                        raise ValueError
+                    if any(row.get(key) is not None and not isinstance(row[key], str)
+                           for key in ("repo", "homepage", "licenza")):
+                        raise ValueError
+                    if row.get("stelle") is not None and type(row["stelle"]) is not int:
+                        raise ValueError
+                    packages, latest = row.get("pacchetti"), row.get("ultima_release")
+                    if packages is not None and (not isinstance(packages, list) or not all(
+                        isinstance(package, dict) and (package.get("canale") is None or isinstance(package["canale"], str))
+                        for package in packages
+                    )):
+                        raise ValueError
+                    if latest is not None and not isinstance(latest, dict):
+                        raise ValueError
                     app_id = f"{row['fonte']}:{row['id_fonte']}"
                     card = {"id": app_id, "name": row["nome"], "repo": row.get("repo") or "",
                             "website": row.get("homepage"), "license": row.get("licenza"),
                             "stars": {"count": row.get("stelle")},
-                            "packages": row.get("pacchetti") or [], "latest": row.get("ultima_release") or {}}
-                except (KeyError, TypeError, ValueError) as error:
-                    raise Refused(f"candidato non valido in {path.name}, riga {number}") from error
+                            "packages": packages or [], "latest": latest or {}}
+                except (KeyError, TypeError, ValueError):
+                    errors.append({"file": path.name, "line": number, "why": "candidato JSONL non valido"})
+                    continue
                 repo = repository(card)
                 homepage = (card["website"] or "").rstrip("/")
                 keys = [key for key in (("repo", repo.lower()) if repo else None,
@@ -209,21 +225,19 @@ def read_candidates(paths):
                 owners = list(dict.fromkeys(identities[key] for key in keys if key in identities))
                 owner = owners[0] if owners else app_id
                 current = cards.setdefault(owner, card)
-                for duplicate in owners[1:]:
-                    other = cards.pop(duplicate)
-                    current["packages"].extend(other["packages"])
-                    for key in other["_keys"]:
-                        identities[key] = owner
-                    current["_keys"].extend(other["_keys"])
+                duplicates = [cards.pop(duplicate) for duplicate in owners[1:]]
                 if current is not card:
-                    current["packages"].extend(card["packages"])
+                    duplicates.append(card)
+                for other in duplicates:
+                    current["packages"].extend(other["packages"])
                     for field in ("repo", "license"):
-                        current[field] = current[field] or card[field]
+                        current[field] = current[field] or other[field]
                     if current["stars"]["count"] is None:
-                        current["stars"] = card["stars"]
+                        current["stars"] = other["stars"]
+                    keys.extend(other.get("_keys", []))
                 current.setdefault("_keys", []).extend(keys)
                 identities.update(dict.fromkeys(keys, owner))
-    return list(cards.values())
+    return list(cards.values()), errors
 
 
 def candidate_store_packages(card, release):
@@ -236,19 +250,21 @@ def candidate_store_packages(card, release):
         if not system or package.get("sistema") not in (system, system.split("/")[0]):
             continue
         url = package.get("url")
-        if not url or not third.clean_sha(package.get("sha256")):
+        digest = third.clean_sha(package.get("sha256"))
+        if not url or not digest:
             continue
-        if not any(asset["browser_download_url"] == url for asset in release.get("assets", [])):
+        if not any(asset.get("browser_download_url") == url and standard.digest_of(asset) == digest
+                   for asset in release.get("assets", [])):
             continue
-        yield system, third.file_record(source, url, package["sha256"],
+        yield system, third.file_record(source, url, digest,
                                        version=package.get("versione") or card["latest"].get("tag"),
                                        arch=package.get("arch"), scope=package.get("scope"))
 
 
 def audit_candidates(paths, cache, github, today):
-    cards = read_candidates(paths)
+    cards, invalid_lines = read_candidates(paths)
     found, errors = grouped_releases(cards, cache, github)
-    checkpoint = cache.directory / "esiti-candidati" / today.isoformat()
+    checkpoint = cache.directory / "esiti-candidati"
 
     def check(card):
         app_id = card["id"]
@@ -260,20 +276,24 @@ def audit_candidates(paths, cache, github, today):
             if card["stars"]["count"] is None:
                 card["stars"]["count"] = release.get("stars")
         if card["license"] and release and not release.get("unavailable"):
-            inputs = json.dumps([1, {key: value for key, value in card.items() if key != "_keys"}, release],
+            age = standard.age_days(release, today)
+            fresh_release = age is not None and age <= standard.RELEASE_MAX_DAYS
+            inputs = json.dumps([2, {key: value for key, value in card.items() if key != "_keys"}, release, fresh_release],
                                 ensure_ascii=False, sort_keys=True).encode()
             path = checkpoint / (hashlib.sha256(inputs).hexdigest() + ".json")
             try:
-                return app_id, read_json(path)
-            except (FileNotFoundError, ValueError):
+                cached = read_json(path)
+                age = (today - date.fromisoformat(cached["date"])).days
+                if 0 <= age <= 1:
+                    return app_id, cached["record"]
+            except (FileNotFoundError, KeyError, TypeError, ValueError):
                 pass
             third_party = {app_id: dict(candidate_store_packages(card, release))}
             rows = evaluate([card], {}, found, {}, today, third_party=third_party)
             evidence = {system: row[app_id] for system, row in rows.items() if app_id in row}
             record = {"systems": evidence, "reason": "" if standard.stable_release(release) else "release assente o non stabile"}
-            temporary = {"il file non si scarica", "il digest di GitHub e SHA256SUMS non coincidono"}
-            if not any(row["why"] in temporary for row in evidence.values()):
-                write(record, path)
+            if not any(row.get("retry") for row in evidence.values()):
+                write({"date": today.isoformat(), "record": record}, path)
             return app_id, record
         return app_id, {"systems": evidence, "reason": errors.get(app_id) or
                         ("licenza non verificata" if not card["license"] else "release non verificata")}
@@ -286,7 +306,8 @@ def audit_candidates(paths, cache, github, today):
         p.get("canale") in {"homebrew", "winget", "flathub", "snap"} for p in card["packages"]
     )], {}, results)
     return {"date": today.isoformat(), "candidates": len(cards), "github_repos": len({repository(c).lower() for c in cards if repository(c)}),
-            "requests": github.calls, "points": github.points, "errors": len(errors),
+            "requests": github.calls, "points": github.points, "errors": len(errors) + len(invalid_lines),
+            "invalid_lines": invalid_lines,
             "passes": sum(any(row["passes"] for row in item["systems"].values()) for item in evaluated.values()),
             "repo": len(listed), "repo_ids": listed, "results": evaluated}
 
@@ -352,9 +373,11 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
                 continue
             row = standard.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
                                     preferred=picks.get(card["id"], {}).get(system))
+            retry = False
             if row["passes"] and not sums_agree(release, row["asset"], row["sha256"], fetcher):
                 row = {"passes": False, "why": "il digest di GitHub e SHA256SUMS non coincidono"}
-            if not row["passes"]:
+                retry = True
+            if not row["passes"] and not retry:
                 candidate = (third_party or {}).get(card["id"], {}).get(system)
                 if candidate is not None:
                     # I manifest e i cask non dicono la lunghezza: la misura il canale stesso,
@@ -365,7 +388,10 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
                     _, total, error = resolve(candidate["url"], card)
                     if error is not None:
                         row = {"passes": False, "why": error}
+                        retry = True
                     else:
+                        if not total:
+                            retry = True
                         if not candidate.get("size") and total:
                             candidate = dict(candidate, size=total)
                         row = third.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
@@ -375,6 +401,9 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
             if row["passes"]:
                 if row.get("source") not in ("winget", "homebrew") and not head(row["url"]):
                     row = {"passes": False, "why": "il file non si scarica"}
+                    retry = True
+            if retry:
+                row["retry"] = True
             result[system][card["id"]] = row
     return result
 
@@ -1131,7 +1160,8 @@ def main(argv=None):
             report = audit_candidates(args.files, standard.Cache(args.cache, today),
                                       controllo_github.Releases(), today)
             write(report, args.out)
-            print(json.dumps({key: value for key, value in report.items() if key not in ("results", "repo_ids")}))
+            print(json.dumps({key: value for key, value in report.items()
+                              if key not in ("results", "repo_ids", "invalid_lines")}))
             if report["errors"]:
                 return 1
         elif args.command == "linux-merge":

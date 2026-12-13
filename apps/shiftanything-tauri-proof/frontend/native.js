@@ -28,7 +28,9 @@
       ['https://discord.gg/Xrg2kksz2m','discord'],
       ['https://github.com/pampa-stack/shiftanything/releases','releases'],
     ]).get(link.href);
-    const appId = link.dataset?.catalogLink || link.closest('[data-app]')?.dataset?.app || link.closest('[data-app-content]')?.querySelector?.('[data-native-app]')?.dataset.nativeApp;
+    const detailAction = link.closest('[data-app-content]')?.querySelector('[data-native-app], [data-catalog-link]');
+    const appId = link.dataset.catalogLink || link.closest('[data-app]')?.dataset.app
+      || detailAction?.dataset.nativeApp || detailAction?.dataset.catalogLink;
     const open = social && link.closest('.footer-brand, .promptica-links, .launcher-update') ? invoke('open_social_link', {link:social})
       : appId ? invoke('open_catalog_link', {appId,target:link.getAttribute('href')}) : null;
     if (open) {
@@ -245,7 +247,7 @@
   window.nativeAppActivity = appActivity;
   function missingDownloadSize(snapshot, appId) {
     const delivery = catalogById.get(appId)?.delivery;
-    if (delivery === 'web') return it?'Nessun download':'No download';
+    if (delivery === 'web' || delivery === 'repo') return it?'Nessun download':'No download';
     if (delivery === 'self-hosted') return it?'Dipende dalla configurazione':'Varies by setup';
     const system = platformLabels[snapshot.platform?.os];
     // An app the project does not build for this system has no size to detect here (#480): say nothing, never «unavailable · <this system>».
@@ -334,6 +336,9 @@
     }
     if (unsupportedHere(entry, platform)) {
       return {label:it?'🔒 Non supportata':'🔒 Unsupported', reason:it?'Il progetto non supporta questo sistema.':'The project does not support this system.'};
+    }
+    if (entry?.delivery === 'repo' && https(entry.repo)) {
+      return {label:it?'Codice sorgente':'Source code', target:entry.repo};
     }
     if (verified && app?.detected && app.compatible && app.installable) return {label:labels.install, enabled:snapshot.lifecycle_enabled, operation:'install', reason:standIn};
     if (entry?.delivery === 'web' && !entry.remote && https(entry.website)) {
@@ -432,7 +437,7 @@
       controls.append(result); detail.append(controls);
     }
     if (detail) {
-      const appId = primary?.dataset.nativeApp;
+      const appId = primary?.dataset.nativeApp ?? detail.querySelector('[data-catalog-link]')?.dataset.catalogLink;
       const release = releasePresentation(snapshot, appId);
       if (release) {
         setText(detail.querySelector('.detail-facts > div:first-child > div:last-child'), release.version);

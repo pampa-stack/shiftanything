@@ -77,7 +77,9 @@ assert not profile.exists()
 print("PASS PROFILE REMOVED")
 CLEANPY
     fi
-    if (( status == 0 )); then
+    if (( status == 0 )) && [[ "$id" == labplot ]]; then
+        printf 'PASS LabPlot preference isolation with direct test launch\n'
+    elif (( status == 0 )); then
         printf 'PASS NATIVE CYCLE %s, private Trash and synthetic data preserved\n' "$id"
     fi
     exit "$status"

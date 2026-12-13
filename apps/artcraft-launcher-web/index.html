@@ -6,16 +6,26 @@
   <title>Sh*ftAnything</title>
   <link data-trunk rel="rust" data-bin="artcraft-launcher-web" data-cargo-profile="wasm-release" data-wasm-opt="z" data-weak-refs />
   <link data-trunk rel="icon" href="../../assets/app-icon/hicolor/64x64/apps/ai.storyteller.artcraft-launcher.png" />
+  <link data-trunk rel="copy-file" href="repo-en.html" />
+  <link data-trunk rel="copy-file" href="repo-it.html" />
+  <link data-trunk rel="copy-file" href="../shiftanything-tauri-proof/frontend/repo.js" />
+  <link data-trunk rel="copy-file" href="../shiftanything-tauri-proof/frontend/design.css" />
+  <link data-trunk rel="copy-file" href="../shiftanything-tauri-proof/frontend/proof.css" />
+  <link data-trunk rel="copy-dir" href="../shiftanything-tauri-proof/frontend/fonts" />
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #121316; }
     #launcher_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     #launcher_loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
       color: rgba(242, 241, 238, 0.6); font: 500 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
       letter-spacing: 0.15em; text-transform: uppercase; pointer-events: none; }
+    #launcher_repo { position: absolute; z-index: 1; bottom: 1rem; right: 1rem; padding: 0.5rem 1rem;
+      border: 1px solid currentColor; border-radius: 0.25rem; background: #121316; color: #f2f1ee;
+      font: 500 0.875rem system-ui, sans-serif; }
     @media (prefers-color-scheme: light) { html, body { background: #f2f1ee; } #launcher_loading { color: rgba(16, 16, 20, 0.62); } }
   </style>
 </head>
 <body>
+  <a id="launcher_repo" href="repo-en.html">Repo</a>
   <canvas id="launcher_canvas"></canvas>
   <div id="launcher_loading">Loading Sh*ftAnything&hellip;</div>
 </body>

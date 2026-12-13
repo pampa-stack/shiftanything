@@ -22,6 +22,7 @@ from html import escape
 from pathlib import Path
 
 from catalogo_vista import stable_provider_options
+from repo_panel import pagina_repo, pannello_repo
 
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND = ROOT / "apps" / "shiftanything-tauri-proof" / "frontend"
@@ -40,6 +41,7 @@ CREATOR = ROOT / "crates" / "core" / "creator.json"
 # finché l'installazione non è vera (#215). Lo decide il MAIN.
 SEZIONI = (
     ("app", {"it": "App", "en": "App"}, True),
+    ("repo", {"it": "Repo", "en": "Repo"}, True),
     ("ai", {"it": "AI", "en": "AI"}, True),
     ("explain", {"it": "Explain", "en": "Explain"}, True),
     ("creator", {"it": "Creator", "en": "Creator"}, True),
@@ -87,6 +89,7 @@ TESTI = {
     "ordina_recenti": {"it": "Più recenti", "en": "Most recent"},
     "ordina_nome": {"it": "Nome", "en": "Name"},
     "annuncio_app": {"it": "Sezione App", "en": "Apps section"},
+    "annuncio_repo": {"it": "Sezione Repo", "en": "Repo section"},
     "annuncio_ai": {"it": "Sezione AI", "en": "AI section"},
     "annuncio_explain": {"it": "Sezione Explain", "en": "Explain section"},
     "annuncio_creator": {"it": "Sezione Creator", "en": "Creator section"},
@@ -1169,7 +1172,7 @@ def apply(pagina, lingua, app, ai, programmi, creator=None):
     # un annuncio per chi usa uno screen reader: il cambio di sezione e quello delle spiegazioni
     annunci = " ".join(
         f'data-text-{chiave}="{escape(t("annuncio_" + chiave, lingua))}"'
-        for chiave in ("app", "ai", "explain", "creator", "prompticraft", "principiante", "intermedio", "esperto")
+        for chiave in ("app", "ai", "explain", "creator", "prompticraft", "repo", "principiante", "intermedio", "esperto")
     )
     pagina = pagina.replace(
         '<div class="body">',
@@ -1194,7 +1197,7 @@ def apply(pagina, lingua, app, ai, programmi, creator=None):
     assert pagina.count(marcatore) == 1, "il dettaglio del catalogo di Doop è cambiato"
     pagina = pagina.replace(
         marcatore,
-        pannello_explain(lingua, app, gruppi_cat, nomi_cat) + pannello_creator(lingua, creator) + pannello_prompticraft(lingua) + marcatore,
+        pannello_explain(lingua, app, gruppi_cat, nomi_cat) + pannello_creator(lingua, creator) + pannello_prompticraft(lingua) + pezzo("repopanel", pannello_repo(lingua)) + marcatore,
         1,
     )
     assert pagina.count("</body>") == 1, "la pagina di Doop è cambiata"
@@ -1203,6 +1206,7 @@ def apply(pagina, lingua, app, ai, programmi, creator=None):
         pezzo("explainscript", '<script src="explain.js"></script>')
         + pezzo("creatorscript", '<script src="creator.js"></script>')
         + pezzo("pcscript", '<script src="prompticraft.js"></script>')
+        + pezzo("reposcript", '<script type="module" src="repo.js"></script>')
         + "</body>",
         1,
     )
@@ -1353,6 +1357,7 @@ SEZIONE_JS = f"""  {MARCA_JS}
     }},
   }};
   // Explain, Creator and Prompticraft reuse the App catalog words: their view hides the catalog (#226, #212, #214).
+  sectionText.repo = sectionText.app;
   sectionText.explain = sectionText.app;
   sectionText.creator = sectionText.app;
   sectionText.prompticraft = sectionText.app;
@@ -1407,7 +1412,10 @@ SEZIONE_JS = f"""  {MARCA_JS}
     const showingExplain = section === 'explain';
     const showingCreator = section === 'creator';
     const showingPrompticraft = section === 'prompticraft';
-    const showingPanel = showingExplain || showingCreator || showingPrompticraft;
+    const showingRepo = section === 'repo';
+    const showingPanel = showingExplain || showingCreator || showingPrompticraft || showingRepo;
+    const repoPanel = document.querySelector('[data-repo-panel]');
+    if (repoPanel) repoPanel.hidden = !showingRepo;
     if (explainPanel) explainPanel.hidden = !showingExplain;
     if (creatorPanel) creatorPanel.hidden = !showingCreator;
     if (pcPanel) pcPanel.hidden = !showingPrompticraft;
@@ -1448,10 +1456,10 @@ SEZIONE_JS = f"""  {MARCA_JS}
     }}
     installFilter.hidden = section === 'ai';
     for (const group of document.querySelectorAll('.category-group')) group.open = section === 'ai';
-    const announceKey = section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : section === 'creator' ? 'textCreator' : section === 'prompticraft' ? 'textPrompticraft' : 'textApp';
+    const announceKey = showingRepo ? 'textRepo' : section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : section === 'creator' ? 'textCreator' : section === 'prompticraft' ? 'textPrompticraft' : 'textApp';
     announce(announcer?.dataset[announceKey]);
     catalog.scrollTop = 0;
-    render({{ reorder: true }});
+    if (!showingRepo) render({{ reorder: true }});
   }}
 """
 
@@ -1464,6 +1472,13 @@ def main(argv):
         pagina = percorso.read_text(encoding="utf-8")
         nuova = apply(pagina, lingua, app, ai, programmi)
         if nuova != pagina:
+            vecchi.append(percorso.name)
+            if "--check" not in argv:
+                percorso.write_text(nuova, encoding="utf-8")
+    for lingua in ("it", "en"):
+        percorso = ROOT / "apps" / "artcraft-launcher-web" / f"repo-{lingua}.html"
+        nuova = pagina_repo(lingua)
+        if not percorso.exists() or percorso.read_text(encoding="utf-8") != nuova:
             vecchi.append(percorso.name)
             if "--check" not in argv:
                 percorso.write_text(nuova, encoding="utf-8")

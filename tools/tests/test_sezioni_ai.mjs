@@ -205,12 +205,12 @@ for (const language of ['it', 'en']) {
         items: [...nav.querySelectorAll('.section-tab')].map(b => ({text: b.firstChild.textContent, soon: b.querySelector('.soon-tag')?.textContent ?? null, current: b.getAttribute('aria-current'), disabled: b.getAttribute('aria-disabled'), described: b.getAttribute('aria-describedby') && document.getElementById(b.getAttribute('aria-describedby')).textContent.length > 0})),
         separatorBefore: nav.querySelector('[role=separator]').nextElementSibling.textContent.startsWith('Prompticraft')}; })()`);
       assert.equal(bar.label, language === 'it' ? 'Sezioni' : 'Sections');
-      assert.deepEqual(bar.items.map(item => item.text), ['App', 'AI', 'Explain', 'Creator', 'Prompticraft']);
-      assert.deepEqual(bar.items.map(item => item.current), ['page', null, null, null, null]);
+      assert.deepEqual(bar.items.map(item => item.text), ['App', 'Repo', 'AI', 'Explain', 'Creator', 'Prompticraft']);
+      assert.deepEqual(bar.items.map(item => item.current), ['page', null, null, null, null, null]);
       // AI è accesa (0.24). Explain è accesa (#226). Creator è accesa (#212).
       // Prompticraft si apre e tiene «In arrivo» (#214): non è aria-disabled.
-      assert.deepEqual(bar.items.map(item => item.disabled), [null, null, null, null, null]);
-      assert.deepEqual(bar.items.map(item => item.soon), [null, null, null, null, w.soon]);
+      assert.deepEqual(bar.items.map(item => item.disabled), [null, null, null, null, null, null]);
+      assert.deepEqual(bar.items.map(item => item.soon), [null, null, null, null, null, w.soon]);
       assert.ok(bar.items.filter(item => item.disabled || item.soon).every(item => item.described), 'il motivo letto dallo screen reader c\'è');
       assert.equal(bar.separatorBefore, true);
       await page.run(click('[data-section-tab="creator"]'));
@@ -239,6 +239,7 @@ for (const language of ['it', 'en']) {
       // tastiera: le frecce, Home e Fine spostano il fuoco lungo la barra, anche sulle voci spente
       const arrow = key => page.run(`(() => { document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {key: '${key}', bubbles: true, cancelable: true})); return document.activeElement.firstChild.textContent; })()`);
       assert.equal(await page.run("(() => { const b = document.querySelector('[data-section-tab=app]'); b.focus(); return document.activeElement === b; })()"), true);
+      assert.equal(await arrow('ArrowRight'), 'Repo');
       assert.equal(await arrow('ArrowRight'), 'AI');
       assert.equal(await arrow('ArrowRight'), 'Explain');
       assert.equal(await arrow('End'), 'Prompticraft');

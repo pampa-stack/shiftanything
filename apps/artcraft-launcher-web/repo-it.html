@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repo · Sh*ftAnything</title>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="proof.css">
+  <script type="module" src="repo.js"></script>
+</head>
+<body>
+  <div class="app" data-section="repo">
+    <header class="top">
+      <a class="btn" href="index.html">App</a>
+      <a class="btn" href="repo-en.html" hreflang="en" lang="en">English</a>
+    </header>
+    <main class="main repo-panel" data-repo-panel aria-labelledby="repo-title" data-loading="Caricamento dei repository…" data-error="Catalogo dei repository non disponibile." data-empty="Il catalogo dei repository è vuoto." data-no-matches="Nessun repository corrisponde ai filtri." data-count="Repository: {first}–{last} di {total}" data-audience="Per chi è" data-free="Gratuito" data-reason="Nel catalogo non è disponibile alcun pacchetto installabile." data-open="Apri repository" data-open-error="Impossibile aprire il repository."><div class="mhead"><h1 id="repo-title" class="h">Repo</h1></div><form class="catalog-filters"><label>Cerca repository<input class="inp" type="search" name="query"></label><label>Categoria<select name="category"><option value="">Qualsiasi</option></select></label><label>Linguaggio<select name="language"><option value="">Qualsiasi</option></select></label><label>Licenza<select name="license"><option value="">Qualsiasi</option></select></label><label>Minimo di stelle<input class="inp" type="number" name="stars" min="0"></label><label>Aggiornamento<select name="days"><option value="">Qualsiasi</option><option value="30">Ultimi 30 giorni</option><option value="180">Ultimi 180 giorni</option><option value="365">Ultimo anno</option></select></label><button type="reset" class="btn">Azzera filtri</button></form><p role="status" data-repo-status tabindex="-1">Caricamento dei repository…</p><button type="button" class="btn" data-repo-retry hidden>Riprova</button><nav aria-label="Pagine" data-repo-pages hidden><button type="button" class="btn" data-repo-back>Pagina precedente</button><button type="button" class="btn" data-repo-next>Pagina successiva</button></nav><ul class="repo-results" data-repo-results></ul></main>
+  </div>
+</body>
+</html>

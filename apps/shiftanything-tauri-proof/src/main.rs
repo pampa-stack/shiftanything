@@ -61,6 +61,13 @@ fn dispatch_social_link(link: SocialLink, opener: impl FnOnce(&std::ffi::OsStr) 
     Ok(())
 }
 #[tauri::command]
+fn open_repo_link(url: String) -> Result<(), String> {
+    if !artcraft_launcher_core::shift_cards::is_github_repository(&url) {
+        return Err("Invalid repository link".into());
+    }
+    artcraft_launcher_native::process::open(std::ffi::OsStr::new(&url))
+}
+#[tauri::command]
 fn catalog_snapshot() -> Result<serde_json::Value, String> {
     eprintln!("Native catalog requested");
     Ok(serde_json::Value::Array(artcraft_launcher_core::curated::snapshot_values()))
@@ -309,6 +316,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             github_stats::project_stats,
             open_social_link,
             open_catalog_link,
+            open_repo_link,
             native_snapshot,
             record_visual_metrics,
             request_native_action,

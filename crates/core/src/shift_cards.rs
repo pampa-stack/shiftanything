@@ -421,6 +421,11 @@ fn github_repo(url: &str) -> Option<Link> {
     (found.host == "github.com" && owner_ok && name_ok && more.is_none() && !found.rest.contains(['?', '#'])).then_some(found)
 }
 
+/// Whether a link names a GitHub repository at its HTTPS root.
+pub fn is_github_repository(url: &str) -> bool {
+    github_repo(url).is_some()
+}
+
 /// Where a link of a new card may point.
 #[derive(Clone, Copy)]
 struct Allow(u8);

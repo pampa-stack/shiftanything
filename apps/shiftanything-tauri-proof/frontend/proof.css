@@ -541,3 +541,23 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
   .app[data-section="prompticraft"]:has(> .launcher-update:not([hidden])) { grid-template-rows:auto auto minmax(0,1fr) 26px; }
   .app > .top { flex-wrap:wrap; min-height:46px; row-gap:6px; }
 }
+
+/* Repo uses catalog controls and renders one page of disclosure cards. */
+.app[data-section="repo"] { grid-template-rows:auto minmax(0,1fr) 26px; }
+.app[data-section="repo"]:has(> .launcher-update:not([hidden])) { grid-template-rows:auto auto minmax(0,1fr) 26px; }
+.repo-panel { min-height:0; overflow:auto; overflow-wrap:anywhere; padding-inline:var(--space-4); }
+.repo-panel :is(.mhead, .catalog-filters) { padding-inline:0; }
+.repo-panel [data-repo-status] { margin-block:var(--space-3); }
+.repo-panel summary { cursor:pointer; padding-block:var(--space-1); }
+.repo-panel details > p { margin-block:var(--space-2); }
+.repo-panel[hidden], .repo-panel [hidden] { display:none; }
+.repo-panel .catalog-filters { flex-wrap:wrap; align-items:end; }
+.repo-panel .catalog-filters input { width:100%; min-width:0; }
+.repo-panel .catalog-filters input[type="number"] { max-width:9ch; }
+.repo-panel .repo-results { list-style:none; margin:0; padding:0; display:grid; gap:var(--space-2); }
+.repo-panel .repo-results .card { padding:var(--space-3); }
+.repo-panel nav { display:flex; flex-wrap:wrap; gap:var(--space-2); margin-block:var(--space-3); }
+.repo-panel :is(button, a, input, select, summary, [tabindex="-1"]):focus-visible {
+  outline:2px solid var(--color-brand-star);
+  outline-offset:2px;
+}

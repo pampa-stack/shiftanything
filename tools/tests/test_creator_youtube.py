@@ -763,6 +763,7 @@ class TestFonti587(unittest.TestCase):
     def test_la_lingua_dei_video_puo_essere_dichiarata_in_una_bio_inglese(self):
         canale = {"snippet": {"description": "On this channel I teach hardware. New videos in Hindi every week."}}
         self.assertEqual(cy.lingua_del(canale, "en"), (["hi"], True))
+        self.assertIsNone(cy.lingua_dal_testo("AI AI AI | example.ai"))
 
     def test_un_canale_istituzionale_e_un_secondario_non_contano_come_creator(self):
         from unittest import mock

@@ -260,6 +260,7 @@ CANALI_ISTITUZIONALI = {
     "UCJq6AEgtWeZt7ziQ-fLKOeA",  # Prismic
     "UCYzwGkfOqrevO-4TuTjPLwQ",  # RSAC
     "UC9JWnvl5ZjZv09F5RqiLptw",  # SCALER
+    "UCboaqA4fwGpljEKeUjO1iVQ",  # SHIFT AI
     "UCzz6ructab1U44QPI3HpZEQ",  # Stanford MLSys
     "UCCjyq_K1Xwfg8Lndy7lKMpA",  # TechCrunch
     "UCTVZRyybOCDBL2zLXSeQVsw",  # Thunkable
@@ -754,7 +755,7 @@ PAROLE_LINGUA: dict[str, set[str]] = {
     "fr": {"le", "les", "des", "du", "de", "et", "pour", "avec", "une", "un", "dans", "sur", "est", "vous", "chaîne", "nous", "qui"},
     "pt": {"o", "os", "as", "de", "que", "para", "com", "uma", "um", "do", "da", "em", "e", "você", "não", "canal", "mais", "são"},
     "de": {"der", "die", "das", "und", "für", "mit", "ein", "eine", "den", "von", "ist", "auf", "im", "zu", "dem", "nicht", "kanal"},
-    "pl": {"i", "w", "na", "z", "do", "się", "nie", "jest", "dla", "jak", "to", "oraz", "kanał", "ai", "że", "co"},
+    "pl": {"i", "w", "na", "z", "do", "się", "nie", "jest", "dla", "jak", "to", "oraz", "kanał", "że", "co"},
     "cs": {"a", "v", "na", "se", "je", "pro", "to", "s", "do", "jak", "že", "kanál", "nebo", "které", "ale", "od"},
     "sk": {"sú", "pre", "ako", "ktoré", "ktorý", "vám", "vás", "môžete", "slovenčine",
            "umelá", "technológie", "futuristické", "jednoducho", "čo", "zaujalo", "ďalšie", "teraz", "viac"},

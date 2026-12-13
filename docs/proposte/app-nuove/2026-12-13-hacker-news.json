@@ -9,7 +9,7 @@
    "windows": 15
   },
   "solo_repo": 105,
-  "letture_mac": 22,
+  "letture_mac": 21,
   "esiti": {
    "alias dello stesso repository": 3,
    "data della release assente o fuori dal periodo": 3,
@@ -117,8 +117,8 @@
    "proposta": {
     "sistemi": {
      "macos/arm64": {
-      "passes": true,
-      "why": "",
+      "passes": false,
+      "why": "digest discordante nella stessa release",
       "tag": "v0.1.22",
       "asset": "ZigZag.dmg",
       "suffix": ".dmg",

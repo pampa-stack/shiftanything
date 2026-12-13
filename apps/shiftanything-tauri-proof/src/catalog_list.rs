@@ -30,6 +30,7 @@ fn bundled() -> Catalog {
         include_str!("../verified-platforms.json"),
         include_str!("../catalog-edition.json"),
         Some(include_str!("../auto-checked-platforms.json")),
+        shift_catalog::today(),
     )
     .unwrap_or_else(|why| {
         eprintln!("Invalid embedded verified-apps list: {why}");

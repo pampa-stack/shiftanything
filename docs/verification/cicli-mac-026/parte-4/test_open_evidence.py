@@ -58,7 +58,7 @@ class EvidenceTests(unittest.TestCase):
                 if args[0].endswith('/window-info'):
                     return result(0, 'CGWINDOW pid=42 width=300 height=200 onscreen=true') if visible else result(1, 'NO ONSCREEN WINDOW FOR PRIVATE PID 42')
                 return result(1, 'NO WINDOWS trusted=true')
-            with patch.object(common, 'pids', side_effect=lambda args: ['42'] if args[-1] == 'universalAccessAuthWarn' else []), patch.object(common.subprocess, 'run', side_effect=run):
+            with patch.object(common, 'pids', side_effect=lambda args, timeout: ['42'] if args[-1] == 'universalAccessAuthWarn' else []), patch.object(common.subprocess, 'run', side_effect=run):
                 if visible:
                     with self.assertRaisesRegex(RuntimeError, 'system window'): common.system_windows(Path('/own'))
                 else:

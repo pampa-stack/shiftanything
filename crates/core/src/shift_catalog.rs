@@ -145,12 +145,12 @@ impl Catalog {
 
     /// The v2 list built into the app: the same verified apps, the sequence and date of the `v2` block of the edition.
     pub fn bundled_v2(verified_json: &str, edition_json: &str) -> Result<Self, String> {
-        Self::bundled_v2_with(verified_json, edition_json, None)
+        Self::bundled_v2_with(verified_json, edition_json, None, None)
     }
 
-    /// [`Self::bundled_v2`] with the automatic checks built into the app (#208), read the way a
-    /// v2 file's are.
-    pub fn bundled_v2_with(verified_json: &str, edition_json: &str, auto_json: Option<&str>) -> Result<Self, String> {
+    /// [`Self::bundled_v2`] with the automatic checks built into the app (#208).
+    /// The embedded checks have their own dates and can be newer than the signed edition (#593).
+    pub fn bundled_v2_with(verified_json: &str, edition_json: &str, auto_json: Option<&str>, today: Option<Date>) -> Result<Self, String> {
         #[derive(Deserialize)]
         struct Edition {
             v2: Block,
@@ -165,7 +165,7 @@ impl Catalog {
         let v2_day = parse_date(&edition.v2.date).map_err(|why| format!("invalid v2 edition date: {why:?}"))?;
         let mut catalog = Self { sequence: edition.v2.sequence, date: edition.v2.date, body_sha256: String::new(), ..v1 };
         if let Some(json) = auto_json {
-            catalog.auto_checked = read_auto_checked(json, v2_day);
+            catalog.auto_checked = read_auto_checked(json, today.unwrap_or(v2_day));
         }
         Ok(catalog)
     }
@@ -196,8 +196,8 @@ impl Catalog {
 
 /// The automatic checks built into the app (#208): a malformed list loses only
 /// itself, never the proven apps built in with it.
-fn read_auto_checked(json: &str, file_day: Date) -> crate::auto_check::AutoChecked {
-    serde_json::from_str(json).map(|value| read_auto_entries(&value, file_day)).unwrap_or_default()
+fn read_auto_checked(json: &str, latest_day: Date) -> crate::auto_check::AutoChecked {
+    serde_json::from_str(json).map(|value| read_auto_entries(&value, latest_day)).unwrap_or_default()
 }
 
 /// Which list this run uses, ready for the interface.
@@ -405,8 +405,9 @@ pub fn verify_as(format: Format, file: &[u8], key: &VerifyingKey, baseline: &Bas
 
 /// The automatic checks of a v2 value (#208), entry by entry: known systems and ids, a format
 /// proven on that system, a release tag and a file name the launcher would accept, a lowercase
-/// hex hash, a real date no later than the file's own. Anything else is dropped, never fatal.
-fn read_auto_entries(value: &serde_json::Value, file_day: Date) -> crate::auto_check::AutoChecked {
+/// hex hash, and a real date at most `latest_day` (the file date for signed catalogs).
+/// Anything else is dropped, never fatal.
+fn read_auto_entries(value: &serde_json::Value, latest_day: Date) -> crate::auto_check::AutoChecked {
     use crate::auto_check::{self as auto, AutoCheck, proven_kinds};
 
     let mut kept = auto::AutoChecked::new();
@@ -441,7 +442,7 @@ fn read_auto_entries(value: &serde_json::Value, file_day: Date) -> crate::auto_c
                     && (entry.kind != crate::platform::PackageKind::Msi
                         || entry.scope.is_none()
                         || (entry.source == auto::Source::Digest && auto::machine_scope(&entry)))
-                    && parse_date(&entry.date).is_ok_and(|checked| checked <= file_day)
+                    && parse_date(&entry.date).is_ok_and(|checked| checked <= latest_day)
                     && entry.mac.as_ref().is_none_or(auto::MacIdentity::well_formed)
                     && entry.archive.as_ref().is_none_or(auto::ArchiveShape::well_formed)
                     && entry.rule.as_ref().is_none_or(|rule| id_ok(&rule.replace('_', "-")));
@@ -694,7 +695,7 @@ mod tests {
     }
 
     #[test]
-    fn the_bundled_v2_list_reads_the_automatic_checks_like_a_file_would() {
+    fn the_bundled_v2_list_reads_checks_newer_than_its_edition() {
         let edition = r#"{"sequence":3,"date":"2026-11-29","content_sha256":"x","file_sha256":"abc","v2":{"sequence":2026113001,"date":"2026-11-30","content_sha256":"y"}}"#;
         let entry = |date: &str| {
             format!(
@@ -702,17 +703,24 @@ mod tests {
                 "a".repeat(64)
             )
         };
-        let catalog = Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some(&entry("2026-11-30"))).unwrap();
-        assert_eq!((catalog.sequence, catalog.date.as_str(), catalog.auto_checked.len()), (2026113001, "2026-11-30", 1));
-        assert!(Catalog::bundled_v2(r#"{"linux":{"x64":["alpha"]}}"#, edition).unwrap().auto_checked.is_empty());
-        let future = Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some(&entry("2026-12-01"))).unwrap();
+        let verified = r#"{"linux":{"x64":["alpha"]}}"#;
+        let today = Some(jiff::civil::date(2026, 12, 1));
+        let catalog = Catalog::bundled_v2_with(verified, edition, Some(&entry("2026-12-01")), today).unwrap();
+        let baseline = Catalog::bundled_v2(verified, edition).unwrap();
+        assert_eq!(catalog.baseline(), baseline.baseline());
+        assert_eq!(catalog.date, baseline.date);
+        assert_eq!(catalog.auto_checked["linux"]["x64"]["alpha"].date, "2026-12-01");
+        assert!(baseline.auto_checked.is_empty());
+        let future = Catalog::bundled_v2_with(verified, edition, Some(&entry("2026-12-02")), today).unwrap();
         assert!(
             future.auto_checked.is_empty() && future.verified["linux"]["x64"].contains("alpha"),
-            "a check dated after the edition is dropped, the list stands"
+            "a check dated after today is dropped, the list stands"
         );
-        let broken = Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some("{not json")).unwrap();
+        let no_clock = Catalog::bundled_v2_with(verified, edition, Some(&entry("2026-11-30")), None).unwrap();
+        assert!(no_clock.auto_checked["linux"]["x64"].contains_key("alpha"), "without a clock, keep checks through the edition date");
+        let broken = Catalog::bundled_v2_with(verified, edition, Some("{not json"), today).unwrap();
         assert!(broken.auto_checked.is_empty() && broken.verified["linux"]["x64"].contains("alpha"), "a malformed list loses only itself");
-        assert!(Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some("{}")).unwrap().auto_checked.is_empty());
+        assert!(Catalog::bundled_v2_with(verified, edition, Some("{}"), today).unwrap().auto_checked.is_empty());
     }
 
     #[test]

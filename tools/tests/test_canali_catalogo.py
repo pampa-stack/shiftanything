@@ -87,6 +87,8 @@ Installers:
         self.assertIsNone(tool.mac_from_receipt(receipt, dict(row, sha256="b" * 64)))
         attempt["checks"]["archs"] = "x86_64"
         self.assertEqual(tool.mac_from_receipt(receipt, row)["rule"], "fuori")
+        attempt["checks"] = {"bundles": [], "archive_entries": ["Cerulean Installer.pkg"]}
+        self.assertEqual(tool.mac_from_receipt(receipt, row)["rule"], "fuori")
 
     def test_appstream_abbina_repo_esatto_anche_per_un_pacchetto_community(self):
         xml = b"""<components>

@@ -258,12 +258,13 @@ def published_asset(card, system, package, release):
             or third._is_behind(third._numeric_core(package["version"]), third._numeric_core(tag)) \
             or third._is_behind(third._numeric_core(tag), third._numeric_core(package["version"])):
         return None
+    manifest_path = package["url"].split("?", 1)[0].split("#", 1)[0]
+    manifest_name = unquote(manifest_path.rsplit("/", 1)[-1])
     for asset in release.get("assets") or []:
         if not github_release_asset(card, tag, asset):
             continue
         digest = standard.digest_of(asset)
         name = asset["name"]
-        manifest_name = unquote(urlsplit(package["url"]).path.rsplit("/", 1)[-1])
         if digest != sha and (digest or manifest_name != name):
             continue
         if standard.platform_fit(name, system) is None or not third._file_version_matches(name, package["version"]):
@@ -285,6 +286,9 @@ def mac_from_receipt(receipt, row):
         if archs and set(archs) <= {"x86_64", "i386"}:
             return {"sha256": row["sha256"], "rule": "fuori", "why": "lettura Air: eseguibile principale solo Intel"}
         bundles = checks.get("bundles") or []
+        if row["suffix"] in {".dmg", ".zip"} and not bundles and any(
+                name.lower().endswith(".pkg") for name in checks.get("archive_entries", [])):
+            return {"sha256": row["sha256"], "rule": "fuori", "why": "lettura Air: installer .pkg dentro un contenitore senza app"}
         if "arm64" not in archs or len(bundles) != 1 or "/" in bundles[0] or not bundles[0].endswith(".app") \
                 or checks.get("nested_archives") or row["suffix"] not in {".dmg", ".zip"}:
             continue

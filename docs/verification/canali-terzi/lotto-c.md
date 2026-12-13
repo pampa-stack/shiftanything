@@ -14,7 +14,7 @@ Misura del 13 dicembre 2026 su `origin/main` (`fc0c2d0a`), dopo la decisione di 
 
 Le otto schede Windows con un pacchetto a scope macchina restano fuori dal catalogo prodotto dal lotto C. Sono Bespoke Synth, Deskflow, LMMS, Navidrome, NetBird, Sunshine, Ultimaker Cura e Upscayl.
 
-Le [ricevute Air del giro precedente](../cicli-mac-026/parte-4/receipts) documentano lo stesso SHA-256, un singolo bundle arm64 alla radice e una firma Developer ID notarizzata per Bespoke Synth, Celestia e Goxel. Le ricevute escludono GPT4All e ksnip perché l'eseguibile principale è solo Intel. NetBird resta in attesa della lettura statica sul file esatto `netbird_0.85.1_darwin.pkg`. La lettura esistente di un altro file della stessa versione ha uno SHA-256 diverso.
+Le [ricevute Air del giro precedente](../cicli-mac-026/parte-4/receipts) documentano lo stesso SHA-256, un singolo bundle arm64 alla radice e una firma Developer ID notarizzata per Bespoke Synth, Celestia e Goxel. Le ricevute escludono GPT4All e ksnip perché l'eseguibile principale è solo Intel. Il DMG di SonoBus contiene un installer PKG al posto di un bundle da copiare. NetBird resta in attesa della lettura statica sul file esatto `netbird_0.85.1_darwin.pkg`. La lettura esistente di un altro file della stessa versione ha uno SHA-256 diverso.
 
 ## Ripetere la misura
 

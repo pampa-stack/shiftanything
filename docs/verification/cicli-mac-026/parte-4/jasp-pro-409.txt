@@ -1,0 +1,61 @@
+JASP 0.98.8.0 — MacBook Pro Mac15,6, arm64, macOS 26.4 (25E246)
+13 dicembre 2026, 03:40–04:13 UTC · Refs #409
+
+Esito finale sul Pro: verifica macOS di JASP osservata, attesa senza clic.
+STOP durante l'attesa per una modifica a una preferenza Apple fuori profilo.
+La scomparsa spontanea e la successiva ripresa sono coperte dai test con fixture.
+
+Il DMG ufficiale JASP-0.98.8.0-MacOS-arm64.dmg di jasp-stats/jasp-desktop
+(v0.98.8) misura 1656189843 byte. SHA-256 verificato sul Pro:
+402a56bf0e3a50194197e6ee6f47e925f830043c1a94464d8aca243c14d11b98
+Montaggio in sola lettura, copia nel profilo temporaneo, immagine smontata.
+La copia ha superato codesign --verify --all-architectures --deep --strict
+e spctl -a -vv -t execute con source=Notarized Developer ID.
+Bundle org.jaspstats.jasp, team AWJJ3YVK9B, eseguibile arm64, PERMISSION none.
+
+Primo tentativo, 03:40–03:50 UTC. Nessuna installazione JASP nelle due cartelle Applications,
+osservatori CG/AX nativi disponibili, nessuna finestra di sistema rilevata.
+Il portachiavi privato ha superato i controlli Security.framework e GUI.
+Durante la preparazione, keychain-session.py con --identity-guard ha rilevato
+un nuovo plist al primo livello di Library/Preferences del profilo personale.
+La guardia ha interrotto la prova prima di avviare JASP. Zero clic o risposte.
+All'uscita: preferenze del portachiavi personale invariate, zero processi JASP
+privati e nessuna finestra di sistema rilevata. Profilo e DMG temporanei rimossi.
+
+Tentativi successivi nel worktree. HOME e CFFIXED_USER_HOME puntavano alla
+stessa cartella privata. Dopo la preparazione del profilo corto e la fine
+della prova concorrente #427, il controllo dei file personali è stato limitato
+a Library/Preferences e ByHost su indicazione del MAIN. Una prima osservazione
+si è interrotta per un'espressione non accettata da pgrep, corretta nella sonda.
+Al successivo avvio la guardia ha rilevato org.jasp-stats.JASP.plist nelle
+preferenze personali. Il file è stato rimosso per percorso esatto su mandato
+del MAIN, dopo averne controllato proprietario, tipo, data di creazione
+(04:06:36 UTC) e assenza di processi JASP.
+
+Ultimo tentativo, 04:13 UTC. Stesso DMG e firma ricontrollati. Il dominio
+esatto org.jasp-stats.JASP e la sua variante ByHost per il Mac erano assenti
+all'inizio. Solo questi percorsi erano ammessi come scritture della prova.
+La guardia confrontava i metadati in Preferences e ByHost. LaunchServices ha
+ricevuto la richiesta di aprire la copia privata con entrambi i percorsi HOME.
+L'osservatore ha riconosciuto la finestra di verifica di CoreServicesUIAgent
+per JASP e ha cominciato ad attenderne la scomparsa. Estratto della sonda:
+
+LaunchServices accepted private JASP launch
+NOTICE macOS verification only; never touched: JASP
+STOP other preference: modified Apple domain
+PASS personal default/search preferences unchanged at exit
+PASS exact authorized preferences absent after 10 s; no private JASP process
+
+Lo STOP dipende dal cambio di una preferenza Apple preesistente. La sonda ha
+registrato solo la categoria, senza attribuire la scrittura a JASP. Non è stato
+osservato il ritorno dalla finestra di verifica prima dello STOP. Nessun clic,
+conferma o concessione. Controllo finale CG/AX libero, nessun processo JASP,
+plist autorizzati assenti, cartelle della prova e DMG rimossi dal worktree.
+
+Regressioni mirate eseguite sul Pro con /usr/bin/python3 (3.9.6):
+12 test in test_verification_window e 2 casi CG/AX in test_open_evidence, 14 OK.
+Prima della correzione fallivano i casi con due finestre CG (uno o due PID),
+enumerazione con soli 125 ms residui e lettura AX fallita alla scomparsa.
+Con le fixture la singola verifica consente la ripresa solo quando scompare.
+Ancora visibile a 300 s, la guardia si ferma. Il tempo dei test è simulato.
+Osservatore Swift compilato sul Pro: verification-window --test, exit 0.

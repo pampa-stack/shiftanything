@@ -3,7 +3,7 @@
 use artcraft_launcher_core::Installed;
 use serde::{Deserialize, Serialize};
 
-pub use artcraft_launcher_core::flathub::{IDS, catalog_ids, supported};
+pub use artcraft_launcher_core::flathub::{IDS, supported};
 
 /// What the launcher says when `flatpak` is not on the machine. It never fakes an
 /// installed app: it names the command that installs Flatpak itself.

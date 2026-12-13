@@ -1579,7 +1579,7 @@ fn refresh_flathub(shared: &Shared, platform: Option<Platform>) {
     let Ok(flatpak) = flathub_client(&shared.host) else { return };
     let Ok(_operation) = shared.flatpak_operation.try_lock() else { return };
     let scan = flatpak.inventory_scan();
-    for id in crate::flatpak::IDS.into_iter().chain(crate::flatpak::catalog_ids()) {
+    for id in crate::flatpak::IDS.into_iter().chain(artcraft_launcher_core::flathub::catalog_ids()) {
         refresh_flathub_app(shared, &flatpak, id, Some(&scan));
     }
 }

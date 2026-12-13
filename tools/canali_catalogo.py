@@ -444,10 +444,15 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
                                   or (compiled or {}).get(bundle_id, app_id) != app_id):
                     state, reason = "senza_canale", "identità Mac già attribuita a un'altra scheda"
                 else:
-                    auto.validate({system.split("/")[0]: {system.split("/")[1]: {app_id: entry}}}, card_ids, verified)
-                    additions[system][app_id] = entry
-                    if bundle_id:
-                        claimed_bundles[bundle_id] = app_id
+                    os_name, arch = system.split("/")
+                    try:
+                        auto.validate({os_name: {arch: {app_id: entry}}}, card_ids, verified)
+                    except auto.Refused as error:
+                        state, reason = "senza_canale", str(error)
+                    else:
+                        additions[system][app_id] = entry
+                        if bundle_id:
+                            claimed_bundles[bundle_id] = app_id
             elif system == MAC and entry:
                 if (mac.get(app_id) or {}).get("sha256") != entry["sha256"]:
                     if app_id not in mac_list or (state == "da_leggere_mac" and mac_list[app_id][0] != state):

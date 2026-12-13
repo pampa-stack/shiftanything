@@ -1,0 +1,450 @@
+[
+  {
+    "asset": "Agent.Teams.AI-arm64.dmg",
+    "bytes": 479416383,
+    "id": "agent-teams-ai",
+    "sha256": "f3acc40f932beca59b3146cdd88e2509c76c55f6fbd33da5efe07182bbc5f380",
+    "url": "https://github.com/777genius/agent-teams-ai/releases/download/v2.19.0/Agent.Teams.AI-arm64.dmg"
+  },
+  {
+    "asset": "AirBattery_v1.6.3.dmg",
+    "bytes": 9518933,
+    "id": "airbattery",
+    "sha256": "724a38540195eb5490d320f3fe4a0d687b936b2f466bd094243b4b1e6045d88e",
+    "url": "https://github.com/lihaoyun6/AirBattery/releases/download/1.6.3/AirBattery_v1.6.3.dmg"
+  },
+  {
+    "asset": "Another-Redis-Desktop-Manager-mac-1.7.6-arm64.dmg",
+    "bytes": 87386065,
+    "id": "anotherredisdesktopmanager",
+    "sha256": "8300c994b183f300d922afed2b223d14af04240b627bd40672239968d0186a50",
+    "url": "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-mac-1.7.6-arm64.dmg"
+  },
+  {
+    "asset": "Applite.dmg",
+    "bytes": 7935548,
+    "id": "applite",
+    "sha256": "94955981298a61ae2d3094c04e2089eefa70d2ceb0099ef2ce0c9ab0af4e6306",
+    "url": "https://github.com/milanvarady/Applite/releases/download/v1.4.2/Applite.dmg"
+  },
+  {
+    "asset": "Bdash-1.36.0-universal.dmg",
+    "bytes": 256282354,
+    "id": "bdash",
+    "sha256": "96afceedcf711e10ffd9602cf5c4a9ea6b41691036e3457c6690203b7cad6700",
+    "url": "https://github.com/bdash-app/bdash/releases/download/v1.36.0/Bdash-1.36.0-universal.dmg"
+  },
+  {
+    "asset": "BetterCapture-2026.4-arm64.dmg",
+    "bytes": 3587408,
+    "id": "bettercapture",
+    "sha256": "6173b64653b0f2605c069f31e18e955ca9db2513ea10633b3a4d96763a9da7b1",
+    "url": "https://github.com/jsattler/BetterCapture/releases/download/v2026.4/BetterCapture-2026.4-arm64.dmg"
+  },
+  {
+    "asset": "capcap-1.7.29-macos.dmg",
+    "bytes": 9186013,
+    "id": "capcap",
+    "sha256": "300d5f6e73bfb3c72421fd5055ab06c40e9868d941873836e0375865521eb92d",
+    "url": "https://github.com/realskyrin/capcap/releases/download/release-v1.7.29/capcap-1.7.29-macos.dmg"
+  },
+  {
+    "asset": "Caprine-2.61.0-arm64.dmg",
+    "bytes": 102932128,
+    "id": "caprine",
+    "sha256": "44a2e53abeed1ecdb44d1c7c6128423fbe7fdb1e81a22288d5ad6fb10e2dfe38",
+    "url": "https://github.com/sindresorhus/caprine/releases/download/v2.61.0/Caprine-2.61.0-arm64.dmg"
+  },
+  {
+    "asset": "Cocoa-Way-v2.1.4-arm64-macos.dmg",
+    "bytes": 8547191,
+    "id": "cocoa-way",
+    "sha256": "e676589a93a2deae46b214c287d9a58e74ff76903411b039a9f105cf543d8ccd",
+    "url": "https://github.com/J-x-Z/cocoa-way/releases/download/v2.1.4/Cocoa-Way-v2.1.4-arm64-macos.dmg"
+  },
+  {
+    "asset": "CodexBar-macos-universal-0.86.0.zip",
+    "bytes": 89857368,
+    "id": "codexbar",
+    "sha256": "311b095abb53c95eecebf4ff2735bf92d81b0d34391022d223b8e112420e3e0b",
+    "url": "https://github.com/steipete/CodexBar/releases/download/v0.86.0/CodexBar-macos-universal-0.86.0.zip"
+  },
+  {
+    "asset": "Colorpicker-2.3.0-arm64.dmg",
+    "bytes": 101309493,
+    "id": "colorpicker",
+    "sha256": "98bc5be6e0d1c6193fab7f7b021635d8f35eab32bf5baabd33f599e41b79f3e8",
+    "url": "https://github.com/Toinane/colorpicker/releases/download/2.3.0/Colorpicker-2.3.0-arm64.dmg"
+  },
+  {
+    "asset": "CompressO_4.3.0_aarch64.dmg",
+    "bytes": 51790185,
+    "id": "compresso",
+    "sha256": "9c18b9e49ad637fb95cc06ccfc7fa6886dde899a9cd99a4b0d4c5ad71f8e5b34",
+    "url": "https://github.com/codeforreal1/compressO/releases/download/4.3.0/CompressO_4.3.0_aarch64.dmg"
+  },
+  {
+    "asset": "Crisp.dmg",
+    "bytes": 6122047,
+    "id": "crisp",
+    "sha256": "36776fb864f224c095c1e3b0fa28126bc81585ca204f2f08cc3913379c6a52e9",
+    "url": "https://github.com/didriksg/Crisp/releases/download/v1.8.1/Crisp.dmg"
+  },
+  {
+    "asset": "Cyberduck-9.6.0.46406.pkg",
+    "bytes": 180585682,
+    "id": "cyberduck",
+    "sha256": "1b1f10499abd4ac74f1699898acdab677c63b450baeb376856cfee26174937a9",
+    "url": "https://github.com/iterate-ch/cyberduck/releases/download/release-9-6-0/Cyberduck-9.6.0.46406.pkg"
+  },
+  {
+    "asset": "Dayflow.dmg",
+    "bytes": 110435775,
+    "id": "dayflow",
+    "sha256": "64a4224c186ad301495e4a2b47f0cbd8af5dace6fac73323886325b166fa2a75",
+    "url": "https://github.com/JerryZLiu/Dayflow/releases/download/v2.9.10/Dayflow.dmg"
+  },
+  {
+    "asset": "electerm-6.5.8-mac-arm64.dmg",
+    "bytes": 125034373,
+    "id": "electerm",
+    "sha256": "b7869c1d77de26ccab63d5fe1fc6cbc9ea1bb810f6eb54e6b0d0bb7c26a9f2fb",
+    "url": "https://github.com/electerm/electerm/releases/download/v6.5.8/electerm-6.5.8-mac-arm64.dmg"
+  },
+  {
+    "asset": "electron-mail-5.3.10-mac-arm64.dmg",
+    "bytes": 254435621,
+    "id": "electronmail",
+    "sha256": "7863a938167fe82481685157c43d2d61d8563c24f047d9fefecb6c107eef4765",
+    "url": "https://github.com/vladimiry/ElectronMail/releases/download/v5.3.10/electron-mail-5.3.10-mac-arm64.dmg"
+  },
+  {
+    "asset": "ExcalidrawZ.3.0.1.dmg",
+    "bytes": 72995537,
+    "id": "excalidrawz",
+    "sha256": "15d40d27cc0f7e354de3079afb9c07010e43ca2168b22d4f0452d73b0865b075",
+    "url": "https://github.com/chocoford/ExcalidrawZ/releases/download/v3.0.1/ExcalidrawZ.3.0.1.dmg"
+  },
+  {
+    "asset": "ExifCleaner-4.8.0-arm64.dmg",
+    "bytes": 148981781,
+    "id": "exifcleaner",
+    "sha256": "6a44065d6ce07e24e2d7ed31a8285fcbc6e557a694d054671b9d1839270d5555",
+    "url": "https://github.com/szTheory/exifcleaner/releases/download/v4.8.0/ExifCleaner-4.8.0-arm64.dmg"
+  },
+  {
+    "asset": "Ferdium-mac-7.2.3-arm64.dmg",
+    "bytes": 167567454,
+    "id": "ferdium-app",
+    "sha256": "478842403c103837b3ba3bae4b9b86df1fb4f8f1da41dc642440ac1fdd51b5b0",
+    "url": "https://github.com/ferdium/ferdium-app/releases/download/v7.2.3/Ferdium-mac-7.2.3-arm64.dmg"
+  },
+  {
+    "asset": "FineTune.dmg",
+    "bytes": 5436346,
+    "id": "finetune",
+    "sha256": "2b8af93c0f1be1870d490ffe3e8a5ef2e17bc83bf48cfc5b4b83791861cdf22e",
+    "url": "https://github.com/ronitsingh10/FineTune/releases/download/v1.9.0/FineTune.dmg"
+  },
+  {
+    "asset": "FluxMarkdown.dmg",
+    "bytes": 33244314,
+    "id": "flux-markdown",
+    "sha256": "2e196dc127f044e1cdd152596ca1e9467102b14ea3dd7edbd5a74fa5cd056d85",
+    "url": "https://github.com/xykong/flux-markdown/releases/download/v1.65.962/FluxMarkdown.dmg"
+  },
+  {
+    "asset": "FlyEnv-4.21.2-arm64.dmg",
+    "bytes": 177011449,
+    "id": "flyenv",
+    "sha256": "8aaeed634334a63bb341b5f837b153ebc3de538a5899cc7aad6e6d5e04b0fcc4",
+    "url": "https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-4.21.2-arm64.dmg"
+  },
+  {
+    "asset": "Folo-1.19.0-macos-arm64.dmg",
+    "bytes": 129941825,
+    "id": "folo",
+    "sha256": "6910578f7a0554751b223a03bd25461042b0f21e60a45a54848517b545265f93",
+    "url": "https://github.com/RSSNext/Folo/releases/download/desktop/v1.19.0/Folo-1.19.0-macos-arm64.dmg"
+  },
+  {
+    "asset": "glazewm-v3.10.1.dmg",
+    "bytes": 12250655,
+    "id": "glazewm",
+    "sha256": "94842466267d86d9da1d549fa36d8bc39052ceae4d99bffe3b6fb270842af39b",
+    "url": "https://github.com/glzr-io/glazewm/releases/download/v3.10.1/glazewm-v3.10.1.dmg"
+  },
+  {
+    "asset": "Highball.dmg",
+    "bytes": 11602344,
+    "id": "highball",
+    "sha256": "2d3e1689d54f73743039df7afdfc7110983db9e23556e05709f409db84303247",
+    "url": "https://github.com/gauthierpiarrette/highball/releases/download/v0.10.31/Highball.dmg"
+  },
+  {
+    "asset": "imhex-1.38.1-macOS-arm64.dmg",
+    "bytes": 47379315,
+    "id": "imhex",
+    "sha256": "cbe57f8f16fd9a63bf0bd393d2db695ed201948a8f9167fd10b4af96847b0ee8",
+    "url": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-macOS-arm64.dmg"
+  },
+  {
+    "asset": "kaset-v0.15.0.dmg",
+    "bytes": 20129071,
+    "id": "kaset",
+    "sha256": "44be36dfada1d8f5eeca47cac7cc1d7b7410945e2fddced42872afcca881969f",
+    "url": "https://github.com/sozercan/kaset/releases/download/v0.15.0/kaset-v0.15.0.dmg"
+  },
+  {
+    "asset": "Koodo-Reader-2.4.9-arm64.dmg",
+    "bytes": 151644065,
+    "id": "koodo-reader",
+    "sha256": "ea8b05dc16c9f720293c0a3cadcf47c62be979a1bf75422665e5c8b783e94403",
+    "url": "https://github.com/koodo-reader/koodo-reader/releases/download/v2.4.9/Koodo-Reader-2.4.9-arm64.dmg"
+  },
+  {
+    "asset": "Lunar-6.11.3.dmg",
+    "bytes": 16186116,
+    "id": "lunar",
+    "sha256": "2fd0961e4d58ad95ee5529f2c6e05d6999cd3fb2d511b77d3cbcbfbdbb74d686",
+    "url": "https://github.com/alin23/Lunar/releases/download/v6.11.3/Lunar-6.11.3.dmg"
+  },
+  {
+    "asset": "macUSB.2.6.dmg",
+    "bytes": 34720358,
+    "id": "macusb",
+    "sha256": "2e48bc5d316d859aa74429f471501726e7dccb4ffcb4e3ab1e36d6fa7defe254",
+    "url": "https://github.com/Kruszoneq/macUSB/releases/download/v2.6/macUSB.2.6.dmg"
+  },
+  {
+    "asset": "marktext-mac-arm64-0.24.0.dmg",
+    "bytes": 170916488,
+    "id": "marktext",
+    "sha256": "726631145cf2255be9ae2e4fbe06ac81181bf44da8425e73da59c9c12469a5cf",
+    "url": "https://github.com/marktext/marktext/releases/download/v0.24.0/marktext-mac-arm64-0.24.0.dmg"
+  },
+  {
+    "asset": "massCode-6.4.0-arm64.dmg",
+    "bytes": 279316094,
+    "id": "masscode",
+    "sha256": "e2e4262153343d954a0887128bc0c6dbe7895fc1ef17984df4572bfd31e885f7",
+    "url": "https://github.com/massCodeIO/massCode/releases/download/v6.4.0/massCode-6.4.0-arm64.dmg"
+  },
+  {
+    "asset": "MiaoYan.dmg",
+    "bytes": 14606065,
+    "id": "miaoyan",
+    "sha256": "f6b52e6e8c05ccce0e69bc9d9ab0d228271183040bde95383d149c4e33c533d1",
+    "url": "https://github.com/tw93/MiaoYan/releases/download/V4.14.0/MiaoYan.dmg"
+  },
+  {
+    "asset": "mockoon.setup.9.11.0.arm64.dmg",
+    "bytes": 131022776,
+    "id": "mockoon",
+    "sha256": "0f1a41b56d7b67474854c2f65fed638f6975a84535db469225da84aa3dadad8f",
+    "url": "https://github.com/mockoon/mockoon/releases/download/v9.11.0/mockoon.setup.9.11.0.arm64.dmg"
+  },
+  {
+    "asset": "multipass-1.17.2+mac-Darwin.pkg",
+    "bytes": 162675728,
+    "id": "multipass",
+    "sha256": "87bea28b67857eda23d61a5c5133dfd08da6bd082002d44585aa02bbb46dff0a",
+    "url": "https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2%2Bmac-Darwin.pkg"
+  },
+  {
+    "asset": "Museeks_0.23.4_universal.dmg",
+    "bytes": 8946394,
+    "id": "museeks",
+    "sha256": "ff8b3053fefdabb99c54868e74b4857087ac501bf91a026df60776bded2befb7",
+    "url": "https://github.com/martpie/museeks/releases/download/0.23.4/Museeks_0.23.4_universal.dmg"
+  },
+  {
+    "asset": "Muxy-2.6.0-arm64.dmg",
+    "bytes": 29507359,
+    "id": "muxy",
+    "sha256": "bac567988079e07b8f450d428c3dd124005295e0aded0ff48706fb388b10f500",
+    "url": "https://github.com/muxy-app/muxy/releases/download/v2.6.0/Muxy-2.6.0-arm64.dmg"
+  },
+  {
+    "asset": "OpenWorker-macos-arm64.dmg",
+    "bytes": 81889024,
+    "id": "openworker",
+    "sha256": "3fb2f1731e4cdb87c8b9c30ee1158841f93e1a71c551c2c16395e6b92b1982dc",
+    "url": "https://github.com/andrewyng/openworker/releases/download/v0.3.1/OpenWorker-macos-arm64.dmg"
+  },
+  {
+    "asset": "Petrichor-1.7.3-Universal.dmg",
+    "bytes": 21448164,
+    "id": "petrichor",
+    "sha256": "3d38af469ccda3df1e423d8209e8f29970190cc49f6e67193493eb3a0690ecc6",
+    "url": "https://github.com/kushalpandya/Petrichor/releases/download/v1.7.3/Petrichor-1.7.3-Universal.dmg"
+  },
+  {
+    "asset": "PicGo-3.0.5-arm64.dmg",
+    "bytes": 160182386,
+    "id": "picgo",
+    "sha256": "a98a87a9fb2a6d52c981ab9c70e0dedf87d711289d2fa040676231e13b2bdf6e",
+    "url": "https://github.com/Molunerfinn/PicGo/releases/download/v3.0.5/PicGo-3.0.5-arm64.dmg"
+  },
+  {
+    "asset": "PortKiller-v3.4.0-macos.dmg",
+    "bytes": 8307985,
+    "id": "port-killer",
+    "sha256": "5265966e7308461b76f8bc35a4b0d28ba6f72150e4715d9a68b8c91b11d8fa60",
+    "url": "https://github.com/productdevbook/port-killer/releases/download/v3.4.0/PortKiller-v3.4.0-macos.dmg"
+  },
+  {
+    "asset": "Rancher.Desktop-1.25.0.aarch64.dmg",
+    "bytes": 670867784,
+    "id": "rancher-desktop",
+    "sha256": "17b93863838fc3860d4adb0fa58a76a283011c3ea8743205b306e23f5282c671",
+    "url": "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/Rancher.Desktop-1.25.0.aarch64.dmg"
+  },
+  {
+    "asset": "RClick-v2.3.4.dmg",
+    "bytes": 1410121,
+    "id": "rclick",
+    "sha256": "40d1a143260d3433c6786302fac978c11a541f80170518e3044b2d59f45f6b4b",
+    "url": "https://github.com/wflixu/RClick/releases/download/v2.3.4/RClick-v2.3.4.dmg"
+  },
+  {
+    "asset": "Readest_0.12.26_universal.dmg",
+    "bytes": 72439899,
+    "id": "readest",
+    "sha256": "18057053f5f4c243ad4dc1417536a4dce840e1ac71119f7f36f468b564c36437",
+    "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_universal.dmg"
+  },
+  {
+    "asset": "RelaGit-mac-arm64.dmg",
+    "bytes": 132778368,
+    "id": "relagit",
+    "sha256": "8e1e86ddc2679e0b03500380a5729f097ac7252b2d4eb7324d1e9d91fb6a3f66",
+    "url": "https://github.com/relagit/relagit/releases/download/v0.16.11/RelaGit-mac-arm64.dmg"
+  },
+  {
+    "asset": "Rowel_universal.dmg",
+    "bytes": 49727612,
+    "id": "rowel",
+    "sha256": "73aa7c7d0146d20a67e5f8dee0fb671e491b4bb9bc862424e432fe26efb316ce",
+    "url": "https://github.com/fwdai/rowel/releases/download/v1.2.3/Rowel_universal.dmg"
+  },
+  {
+    "asset": "SiliconScope-4.9.5.dmg",
+    "bytes": 5245705,
+    "id": "siliconscope",
+    "sha256": "77a221fbe234420dad1130c5b8ec2a74cf7cb69a3eaadf288c92214e952817dd",
+    "url": "https://github.com/kennss/SiliconScope/releases/download/v4.9.5/SiliconScope-4.9.5.dmg"
+  },
+  {
+    "asset": "Snapzy-v2.3.0.dmg",
+    "bytes": 62989986,
+    "id": "snapzy",
+    "sha256": "b6272767c972ab61bc067b7fa8d0f9c4cd7c8491bb33c6559dc21c3d86c2f44b",
+    "url": "https://github.com/duongductrong/Snapzy/releases/download/v2.3.0/Snapzy-v2.3.0.dmg"
+  },
+  {
+    "asset": "standard-notes-3.203.0-mac-arm64.dmg",
+    "bytes": 160127566,
+    "id": "standard-notes",
+    "sha256": "971c37bb0d49db78eeace2a4e4951721749ed4c5290a619c4816e111f8013cc8",
+    "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.203.0/standard-notes-3.203.0-mac-arm64.dmg"
+  },
+  {
+    "asset": "SwitchHosts-5.0.3-mac-aarch64.dmg",
+    "bytes": 4729522,
+    "id": "switchhosts",
+    "sha256": "dcc3feabcea1906941532150f13fd6d8a30e52d21d7dcccd6df65704ffc0792c",
+    "url": "https://github.com/oldj/SwitchHosts/releases/download/v5.0.3/SwitchHosts-5.0.3-mac-aarch64.dmg"
+  },
+  {
+    "asset": "tabby-1.0.238-macos-arm64.dmg",
+    "bytes": 162632008,
+    "id": "tabby",
+    "sha256": "d61a7d1071b69ebb8296f7e62d5a224aac2b65ad8b1572c3c038dec877a35382",
+    "url": "https://github.com/Eugeny/tabby/releases/download/v1.0.238/tabby-1.0.238-macos-arm64.dmg"
+  },
+  {
+    "asset": "Tad-1.0.0-arm64.dmg",
+    "bytes": 167018363,
+    "id": "tad",
+    "sha256": "e6ab5f3cca33612c97b1741cc7555db5728acfe3d200523f30549bd629cad511",
+    "url": "https://github.com/antonycourtney/tad/releases/download/v1.0.0/Tad-1.0.0-arm64.dmg"
+  },
+  {
+    "asset": "Textream.dmg",
+    "bytes": 5780066,
+    "id": "textream",
+    "sha256": "7b9fbaee3554f9ecc47f86d5a7044a093006228efa62aafedd5255392a60d8a2",
+    "url": "https://github.com/f/textream/releases/download/v1.8.0/Textream.dmg"
+  },
+  {
+    "asset": "traycer-desktop-macos-arm64.dmg",
+    "bytes": 227619959,
+    "id": "traycer",
+    "sha256": "ab5b18057c411f349c145609866996e5c8d376ede7943b0293367addf0d025a6",
+    "url": "https://github.com/traycerai/traycer/releases/download/desktop-v1.5.4/traycer-desktop-macos-arm64.dmg"
+  },
+  {
+    "asset": "tty7-26.10.0-macos-arm64.dmg",
+    "bytes": 38951390,
+    "id": "tty7",
+    "sha256": "afb33139b6f72b8a127856162a05921cb6fdcbfbeac0afc76abc6d6bdae25c62",
+    "url": "https://github.com/l0ng-ai/tty7/releases/download/v26.10.0/tty7-26.10.0-macos-arm64.dmg"
+  },
+  {
+    "asset": "tutanota-desktop-mac.dmg",
+    "bytes": 263431424,
+    "id": "tutanota",
+    "sha256": "ef58c42b593fb35b8eb466de6d37bb6024fe88c0a7c91ccca89db5b2629fa307",
+    "url": "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-376.261210.1/tutanota-desktop-mac.dmg"
+  },
+  {
+    "asset": "Vienna3.10.8.dmg",
+    "bytes": 9348304,
+    "id": "vienna-rss",
+    "sha256": "6833fecb70c23c1ba98868086e2245c9a05a4f5a4960b019b64ca3728aaa85bd",
+    "url": "https://github.com/ViennaRSS/vienna-rss/releases/download/v/3.10.8/Vienna3.10.8.dmg"
+  },
+  {
+    "asset": "VNote-4.17.1-mac-universal.dmg",
+    "bytes": 340726833,
+    "id": "vnote",
+    "sha256": "a4a554266cdb095cf4e039b7b9b2c53e59044f2075ae53a017c980683b6d1476",
+    "url": "https://github.com/vnotex/vnote/releases/download/v4.17.1/VNote-4.17.1-mac-universal.dmg"
+  },
+  {
+    "asset": "Wave-darwin-arm64-0.14.5.dmg",
+    "bytes": 200257009,
+    "id": "waveterm",
+    "sha256": "8d72ae31bd2c3a81356d55ec86e70ea284a65bde117b52834529da3e2e40ff39",
+    "url": "https://github.com/wavetermdev/waveterm/releases/download/v0.14.5/Wave-darwin-arm64-0.14.5.dmg"
+  },
+  {
+    "asset": "Whisky-3.10.5.dmg",
+    "bytes": 13557414,
+    "id": "whisky",
+    "sha256": "4d9c1e6970ce6e941990314b33f737f0747355adf5dda04eb95877bd581f684c",
+    "url": "https://github.com/frankea/Whisky/releases/download/app-v3.10.5/Whisky-3.10.5.dmg"
+  },
+  {
+    "asset": "World.Monitor_2.11.11_aarch64.dmg",
+    "bytes": 68931224,
+    "id": "worldmonitor",
+    "sha256": "d9dc7d1a694260b7f8a51536331a2dd2c570f12fd3e77ae26d22e3b6802bc0e1",
+    "url": "https://github.com/koala73/worldmonitor/releases/download/v2.11.11/World.Monitor_2.11.11_aarch64.dmg"
+  },
+  {
+    "asset": "wox-mac-arm64.dmg",
+    "bytes": 17892905,
+    "id": "wox",
+    "sha256": "7d18207c5ec0976360cd407a87f28d1c3314b7a8c7a6116e9324c53412421a19",
+    "url": "https://github.com/Wox-launcher/Wox/releases/download/v2.5.1/wox-mac-arm64.dmg"
+  },
+  {
+    "asset": "Yaak_2026.9.1_aarch64.dmg",
+    "bytes": 69188323,
+    "id": "yaak",
+    "sha256": "9e33bd239292fca9645a4ee6c29ced1cd40ca7a741d9dbcc18a3b1e142594ee8",
+    "url": "https://github.com/mountain-loop/yaak/releases/download/v2026.9.1/Yaak_2026.9.1_aarch64.dmg"
+  }
+]

@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import date
 from pathlib import Path
 from unittest.mock import patch
@@ -163,6 +164,130 @@ class TestAppNuove(unittest.TestCase):
             proposte, _ = nuove.esegui([{"id": "app", "name": "App", "repo": "https://github.com/altro/app"}], Path(cartella), 5, OGGI, Rete(pagine),
                                        trending=("https://github.com/trending?since=daily",), liste=(), leggi_release=pagine.__getitem__)
             self.assertEqual(proposte[0]["id"], "app-2")
+
+
+class TestHackerNews(unittest.TestCase):
+    def test_riproduce_i_file_pubblicati_e_il_link_mac(self):
+        base = "2026-12-13-hacker-news"
+        rilevazioni = nuove.USCITA / f"{base}-rilevazioni.json"
+        with tempfile.TemporaryDirectory() as directory:
+            esito = nuove.main(["--riproduci-hacker-news", str(rilevazioni), "--out", directory])
+            self.assertEqual(esito, 0)
+            uscita = Path(directory)
+            for nome in (f"{base}.json", f"{base}.md", f"{base}-mac-list.json"):
+                with self.subTest(file=nome):
+                    self.assertEqual((uscita / nome).read_bytes(), (nuove.USCITA / nome).read_bytes())
+            rapporto = (uscita / f"{base}.md").read_text(encoding="utf-8")
+            self.assertIn(f"[Elenco per il MAIN]({base}-mac-list.json)", rapporto)
+
+    def test_installa_richiede_esito_fresco_auto_e_manifesto_concorde(self):
+        import controllo_automatico as controllo
+
+        base = "2026-12-13-hacker-news"
+        id_app, sistema = "rawmakase", "linux/x64"
+        for caso in ("concorde", "hash assente", "hash diverso", "esito assente",
+                     "esito non offerto", "esiti scaduti", "auto assente", "auto scaduto"):
+            with self.subTest(caso=caso), tempfile.TemporaryDirectory() as directory:
+                uscita = Path(directory)
+                rilevazioni = json.loads((nuove.USCITA / f"{base}-rilevazioni.json").read_text())
+                esiti = json.loads((nuove.USCITA / f"{base}-esiti.json").read_text())
+                auto = json.loads(controllo.AUTO.read_text())
+                voto = esiti["systems"][sistema][id_app]
+                hashes = rilevazioni["schede"][id_app]["hash_manifesto"]
+                if caso == "hash assente":
+                    del hashes[voto["asset"]]
+                elif caso == "hash diverso":
+                    hashes[voto["asset"]] = SHA
+                elif caso == "esito assente":
+                    del esiti["systems"][sistema][id_app]
+                elif caso == "esito non offerto":
+                    voto["offered"] = False
+                elif caso == "esiti scaduti":
+                    esiti["date"] = "2026-10-01"
+                elif caso == "auto assente":
+                    del auto["linux"]["x64"][id_app]
+                elif caso == "auto scaduto":
+                    auto["linux"]["x64"][id_app]["date"] = "2026-10-01"
+                input_path = uscita / f"{base}-rilevazioni.json"
+                auto_path = uscita / "auto.json"
+                for path, dati in ((input_path, rilevazioni), (uscita / f"{base}-esiti.json", esiti), (auto_path, auto)):
+                    path.write_text(json.dumps(dati), encoding="utf-8")
+                with patch.object(controllo, "AUTO", auto_path):
+                    nuove.ricostruisci_hacker_news(input_path, uscita)
+                rapporto = json.loads((uscita / f"{base}.json").read_text())
+                scheda = next(c for c in rapporto["schede"] if c["id"] == id_app)
+                self.assertEqual(scheda["proposta"]["sistemi"][sistema]["offered"], caso == "concorde")
+
+    def test_fonti_paginazione_deduplica_e_cache(self):
+        from urllib.parse import parse_qs, urlsplit
+
+        richieste = []
+
+        def scarica(url):
+            richieste.append(url)
+            parti = urlsplit(url)
+            if parti.hostname == "hn.algolia.com":
+                query = parse_qs(parti.query)
+                self.assertEqual(query["restrictSearchableAttributes"], ["url"])
+                if query["tags"] == ["front_page"]:
+                    hits = [{"url": "https://github.com/Autore/App", "objectID": "4", "points": 21}]
+                    return json.dumps({"nbPages": 1, "hits": hits}), url
+                self.assertEqual(query["tags"], ["show_hn"])
+                self.assertIn("created_at_i>=", query["numericFilters"][0])
+                if query["page"] == ["0"]:
+                    hits = [{"url": "https://github.com/Autore/App/releases", "objectID": "1", "points": 17},
+                            {"url": "https://github.com.example.com/a/r", "objectID": "2", "points": 20}]
+                else:
+                    hits = [{"url": "https://github.com/autore/app", "objectID": "3", "points": 10}]
+                return json.dumps({"nbPages": 2, "hits": hits}), url
+            self.assertEqual(parti.hostname, "news.ycombinator.com")
+            return ('<span class="titleline"><a href="https://github.com/Altro/Editor">'
+                    '<span class="titleline"><a href="https://github.com/topics/editor">'), url
+
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory)
+            righe, errori = nuove.fonti_hacker_news(cache, OGGI, scarica)
+            self.assertFalse(errori)
+            self.assertEqual([riga["repo"] for riga in righe], ["Autore/App", "Altro/Editor"])
+            self.assertEqual(righe[0]["fonti"], ["https://news.ycombinator.com/item?id=1",
+                                                 "https://news.ycombinator.com/item?id=3",
+                                                 "https://news.ycombinator.com/item?id=4"])
+            self.assertIn("https://news.ycombinator.com/front?day=2026-06-09", righe[1]["fonti"])
+            richieste.clear()
+            self.assertEqual(nuove.fonti_hacker_news(cache, OGGI, scarica), (righe, []))
+            self.assertFalse(richieste)
+
+    def test_chiave_catalogo_include_il_nome_intero(self):
+        schede = [{"repo": "https://github.com/Autore/Programma",
+                   "releases": "https://github.com/Autore/altro/releases"}]
+        chiavi = nuove.repo_del_catalogo(schede)
+        self.assertIn(nuove.chiave_repo("autore/programma"), chiavi)
+        self.assertNotIn(nuove.chiave_repo("Autore/Programmabile"), chiavi)
+        self.assertIn(nuove.chiave_repo("autore/altro"), chiavi)
+
+    def test_lettura_gh_unica_e_ammissione_release_senza_file(self):
+        repo = "Autore/Programma"
+        candidato = {"repo": repo}
+        dato = {
+            "stargazerCount": 1001, "isArchived": False, "licenseInfo": {"spdxId": "MIT"},
+            "latestRelease": {"tagName": "v1.0", "name": "", "isDraft": False, "isPrerelease": False,
+                              "publishedAt": "2026-12-01", "url": "https://github.com/Autore/Programma/releases/tag/v1.0",
+                              "releaseAssets": {"nodes": [], "pageInfo": {"hasNextPage": False}}},
+        }
+        chiamate = []
+
+        def leggi(repos):
+            chiamate.extend(repos)
+            return [dato]
+
+        with tempfile.TemporaryDirectory() as directory:
+            for _ in range(2):
+                righe = list(nuove.metadati_hn([candidato], Path(directory), leggi))
+                self.assertEqual(righe, [(candidato, dato)])
+                self.assertFalse(nuove.filtro_hn(righe[0][1], OGGI))
+        self.assertEqual(chiamate, [repo])
+        dato["latestRelease"]["isPrerelease"] = True
+        self.assertEqual(nuove.filtro_hn(dato, OGGI), "release non stabile")
 
 
 if __name__ == "__main__":

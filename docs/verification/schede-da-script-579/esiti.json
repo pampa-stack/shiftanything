@@ -3,11 +3,11 @@
   "date": "2026-12-13",
   "errors": 0,
   "github_repos": 100,
-  "passes": 51,
-  "points": 3,
+  "passes": 52,
+  "points": 4,
   "repo": 0,
   "repo_ids": {},
-  "requests": 3,
+  "requests": 4,
   "results": {
     "homebrew:athas": {
       "systems": {
@@ -434,6 +434,19 @@
       }
     },
     "homebrew:smplayer": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:sourcegit": {
       "systems": {
         "linux/x64": {
           "passes": true

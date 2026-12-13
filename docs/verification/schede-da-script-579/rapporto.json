@@ -2,7 +2,7 @@
   "cards": 100,
   "candidates": 100,
   "sample": 50,
-  "sample_sha256": "608ca31d66330b0898dd63143af4b63902982450cec1d2793f27139ed3e788db",
+  "sample_sha256": "5a2ea37d731baa442f202163a8eed4e46fb3a9c5cd2d0d537a0f1d513f3b62c0",
   "github_comparisons": 100,
   "categories": {
     "ai-sviluppo": 24,
@@ -13,8 +13,9 @@
     "impresa": 3
   },
   "availability": {
-    "pending": 49,
-    "catalog": 51
+    "pending": 48,
+    "catalog": 51,
+    "excluded": 1
   },
   "price": {
     "unknown": 97,

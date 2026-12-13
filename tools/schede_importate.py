@@ -23,6 +23,7 @@ GROUPS = {
 CATEGORY_GROUP = {category: group for group, categories in GROUPS.items() for category in categories}
 REPO = re.compile(r"https://github\.com/[a-zA-Z0-9-]{1,39}/[a-zA-Z0-9._-]{1,100}")
 SPDX = re.compile(r"[A-Za-z0-9.+() -]{1,160}")
+PROPRIETARY = "LicenseRef-Proprietary"
 SYSTEM = re.compile(r"(macos|linux|windows|freebsd)/(arm64|x64)")
 SOURCES = {
     "homebrew": ("BSD-2-Clause", "https://formulae.brew.sh/cask/"),
@@ -114,7 +115,15 @@ def prevent_copy(card_text, references):
                 raise ValueError("testo coincidente con una fonte")
 
 
-def availability(identity, repo, esiti):
+def availability(identity, repo, esiti, licence):
+    if licence == PROPRIETARY:
+        return {
+            "status": "excluded", "checked_systems": [], "install_systems": [],
+            "text": localized(
+                "La versione distribuita ha una licenza proprietaria. Esclusa dal catalogo e da Solo Repo.",
+                "The distributed version has a proprietary license. Excluded from the catalog and Repo.",
+            ),
+        }
     results = esiti.get("results", {}).get(identity, {}).get("systems", {})
     offered, passed = [], []
     for system, result in results.items():
@@ -148,13 +157,23 @@ def card(candidate, source, source_id, editorial, esiti, exclusion, taxonomy):
     homepage = https(candidate.get("homepage"))
     if not (repo or homepage):
         raise ValueError("manca un link HTTPS al progetto")
+    entry = editorial.get(identity, {})
+    license_evidence = entry.get("release_license")
     licence = candidate.get("licenza")
+    if license_evidence is not None:
+        tag = clean_text(license_evidence.get("tag"), 160)
+        if tag != (candidate.get("ultima_release") or {}).get("tag"):
+            raise ValueError("la licenza revisionata non corrisponde alla versione del pacchetto")
+        if not https(license_evidence.get("source")):
+            raise ValueError("manca la fonte della licenza revisionata")
+        licence = license_evidence.get("license")
     if not isinstance(licence, str) or not SPDX.fullmatch(licence) or licence.upper() in {
         "NONE", "NOASSERTION", "UNKNOWN", "UNLICENSED",
     }:
+        if license_evidence is not None:
+            raise ValueError("licenza revisionata non valida")
         licence = None
 
-    entry = editorial.get(identity, {})
     authored = "description" in entry
     copy, credit = (entry, None) if authored else source_copy(candidate, source, source_id, taxonomy)
     refs = exclusion.get(repo.lower(), {}) if repo else {}
@@ -177,7 +196,7 @@ def card(candidate, source, source_id, editorial, esiti, exclusion, taxonomy):
         raise ValueError("data di aggiornamento non valida")
     stars = candidate.get("stelle")
     stars = stars if type(stars) is int and 0 <= stars <= 2**53 - 1 else None
-    stage = availability(identity, repo, esiti)
+    stage = availability(identity, repo, esiti, licence)
     repo_blockers = []
     if stage["status"] == "repo":
         if stars is None or licence is None or len(licence) > 80:
@@ -188,7 +207,9 @@ def card(candidate, source, source_id, editorial, esiti, exclusion, taxonomy):
             repo_blockers.append("gratuità richiesta dal feed Repo da confermare")
     return {
         "fonte": source, "id_fonte": source_id, "nome": name, "repo": repo, "homepage": homepage,
-        "licenza": licence, "stelle": stars, "category": category, "category_group": CATEGORY_GROUP[category],
+        "licenza": licence,
+        **({"license_evidence": license_evidence} if license_evidence is not None else {}),
+        "stelle": stars, "category": category, "category_group": CATEGORY_GROUP[category],
         "language": clean_text(copy.get("language", candidate.get("linguaggio") or "—"), 80), "updated": updated,
         **fields, "attribution": credit,
         "price": {"status": price, "text": localized(*PRICE[price]), "source": entry.get("price_source")},

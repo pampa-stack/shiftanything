@@ -120,3 +120,33 @@ class SchedeImportate(unittest.TestCase):
         report, cards = self.giro(candidate, redazione=editorial, confronti=refs)
         self.assertFalse(cards)
         self.assertEqual(report["skipped"][0]["reason"], "testo coincidente con una fonte")
+
+    def test_licenza_proprietaria_del_pacchetto_prevale_sul_referto_e_sulla_licenza_storica(self):
+        applicant = {"fonte": "homebrew", "id_fonte": "monta", "nome": "Monta",
+                     "repo": "https://github.com/esempio/monta", "licenza": "GPL-3.0",
+                     "ultima_release": {"tag": "2.0"}, "licenza_metadati": "BSD-2-Clause",
+                     "testo_fonte": "Video editor"}
+        identity = "homebrew:monta"
+        redazione = {identity: {"release_license": {
+            "tag": "2.0", "license": "LicenseRef-Proprietary", "source": "https://monta.example.org/terms",
+        }}}
+        esiti = {"repo_ids": {identity: "esito storico"}, "results": {identity: {
+            "systems": {"macos/arm64": {"passes": True, "offered": True}}
+        }}}
+        _, (card,) = self.giro(applicant, esiti=esiti, redazione=redazione)
+        self.assertEqual(card["licenza"], "LicenseRef-Proprietary")
+        self.assertEqual(card["availability"]["status"], "excluded")
+        self.assertFalse(card["availability"]["install_systems"])
+        self.assertFalse(card["availability"]["checked_systems"])
+        self.assertEqual(card["license_evidence"]["tag"], applicant["ultima_release"]["tag"])
+        report, cards = self.giro({**applicant, "ultima_release": {"tag": "3.0"}}, esiti=esiti, redazione=redazione)
+        self.assertFalse(cards)
+        self.assertIn("versione del pacchetto", report["skipped"][0]["reason"])
+
+    def test_twitch_chat_descrive_i_canali_in_entrambe_le_lingue(self):
+        applicant = {"fonte": "homebrew", "id_fonte": "chat-da-diretta", "nome": "Chat da diretta",
+                     "homepage": "https://chat.example.org", "licenza_metadati": "BSD-2-Clause",
+                     "testo_fonte": "Twitch chat client"}
+        _, (card,) = self.giro(applicant)
+        self.assertIn("canali Twitch", card["description"]["it"])
+        self.assertIn("Twitch channels", card["description"]["en"])

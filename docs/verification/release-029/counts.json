@@ -1,7 +1,7 @@
 {
   "date": "2026-12-13",
   "installa": 1179,
-  "repo": 0,
+  "repo": 999,
   "repo_classificati": 153,
   "traguardi": {
     "installa": [
@@ -36,7 +36,7 @@
     }
   },
   "version": "0.29.0",
-  "commit": "62b99d6724ff345b893f6f88c2c4a28461674358",
+  "commit": "<COMMIT-DI-MAIN-DOPO-L-UNIONE>",
   "catalog": 1728,
   "install": {
     "mac": 556,

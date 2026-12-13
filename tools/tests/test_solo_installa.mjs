@@ -148,6 +148,8 @@ test('nel launcher una scheda dell\'elenco senza pacchetto esce da App, quella c
     progress: {}, favorites: [], open_for_update: [], quitting_for_update: false,
     verified_installs: [ok], offered_installs: [ok, noPackage, notChecked, fileGone, limited, installedBlocked],
     install_checks_pending: [],
+    // The list the catalog carries says 558, as on the proof machine: the line at the bottom must say what the section shows, not this.
+    catalog: {source: 'bundled', sequence: 1, date: '2026-12-13', platform_count: 558, needs_update: 0, age_days: 0, stale: false, reason: 'older'},
     install_reasons: {},
     install_blocked: {[noPackage]: 'no_package', [notChecked]: 'release_not_checked', [fileGone]: 'checked_file_gone', [limited]: 'github_limit', [installedBlocked]: 'no_package'},
     inventory: {updated_at: 0, results: {}, apps: [
@@ -183,6 +185,20 @@ test('nel launcher una scheda dell\'elenco senza pacchetto esce da App, quella c
     const card = appId => `.catalog-grid .cell[data-app="${appId}"]`;
     assert.equal(await run(`document.querySelector(${JSON.stringify(card(limited) + ' [data-native-app]')}).disabled`), true, 'github_limit: «Installa» spento');
     assert.match(await run(`document.querySelector(${JSON.stringify(card(limited) + ' .install-reason')})?.textContent ?? ''`), /GitHub.s request limit/, 'github_limit: dice il motivo');
+    // The line at the bottom and the counter at the top say the number of cards the section shows (3), and fall together when one leaves (2).
+    const numbers = "(() => ({line: document.querySelector('[data-catalog-info]')?.textContent ?? '', counter: Number(document.querySelector('[data-result-count]')?.textContent ?? -1)}))()";
+    await waitFor(async () => {
+      const {line, counter} = await run(numbers);
+      assert.equal(counter, 3);
+      assert.match(line, /· 3 apps for Windows ·/, line);
+    }, {timeout: 60000});
+    nativeSnapshot = {...snapshot, install_blocked: {...snapshot.install_blocked, [ok]: 'no_package'}, verified_installs: [], inventory: {...snapshot.inventory, apps: snapshot.inventory.apps.filter(app => app.id !== ok)}};
+    await waitFor(async () => {
+      const {line, counter} = await run(numbers);
+      assert.equal(counter, 2, 'il contatore in alto cala');
+      assert.match(line, /· 2 apps for Windows ·/, `la riga di stato cala con il contatore: ${line}`);
+    }, {timeout: 60000});
+    nativeSnapshot = snapshot;
     // Once the limit ends the card has «Installa» on again, still in the section.
     nativeSnapshot = {...snapshot, install_blocked: {...snapshot.install_blocked, [limited]: undefined}, verified_installs: [ok, limited],
       inventory: {...snapshot.inventory, apps: [...snapshot.inventory.apps, {id: limited, detected: true, installed: false, compatible: true, installable: true, update_available: false}]}};

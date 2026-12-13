@@ -843,8 +843,18 @@
     catalogInfo.dataset.catalogInfo = '';
     catalogInfo.setAttribute('role', 'status');
     status.after(catalogInfo);
+    // «N apps for <system>» is the number of cards the App section shows on this system (#642), not the size of the list the catalog carries:
+    // a card that leaves the section at run time (no package, no card) lowers it together with the counter at the top.
+    let appCount;
+    let lastSnapshot;
+    window.addEventListener('native-installable', ({detail}) => {
+      appCount = detail.available && Array.isArray(detail.base) ? detail.base.filter(id => ids.has(id)).length : undefined;
+      if (lastSnapshot) paintCatalogInfo(lastSnapshot);
+    });
     function paintCatalogInfo(snapshot) {
-      setText(catalogInfo, window.shiftFormat?.catalogLine(snapshot.catalog, snapshot.platform?.os || '', undefined, undrawn.size) || '');
+      lastSnapshot = snapshot;
+      const info = snapshot.catalog && appCount !== undefined ? {...snapshot.catalog, platform_count: appCount} : snapshot.catalog;
+      setText(catalogInfo, window.shiftFormat?.catalogLine(info, snapshot.platform?.os || '', undefined, undrawn.size) || '');
       // Narrow windows cut this line with an ellipsis (see proof.css): the whole text stays in the tooltip.
       if (catalogInfo.title !== catalogInfo.textContent) catalogInfo.title = catalogInfo.textContent;
     }

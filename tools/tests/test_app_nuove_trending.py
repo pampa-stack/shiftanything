@@ -304,12 +304,18 @@ class TestAppNuove(unittest.TestCase):
 
 class TestHackerNews(unittest.TestCase):
     def test_riproduce_i_file_pubblicati_e_il_link_mac(self):
+        import controllo_automatico as controllo
+
         base = "2026-12-13-hacker-news"
         rilevazioni = nuove.USCITA / f"{base}-rilevazioni.json"
         with tempfile.TemporaryDirectory() as directory:
-            esito = nuove.main(["--riproduci-hacker-news", str(rilevazioni), "--out", directory])
-            self.assertEqual(esito, 0)
             uscita = Path(directory)
+            with (
+                patch.object(nuove, "CARDS", uscita / "catalogo-corrente.json"),
+                patch.object(controllo, "AUTO", uscita / "controllo-corrente.json"),
+            ):
+                esito = nuove.main(["--riproduci-hacker-news", str(rilevazioni), "--out", directory])
+            self.assertEqual(esito, 0)
             for nome in (f"{base}.json", f"{base}.md", f"{base}-mac-list.json"):
                 with self.subTest(file=nome):
                     self.assertEqual((uscita / nome).read_bytes(), (nuove.USCITA / nome).read_bytes())

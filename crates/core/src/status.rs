@@ -22,6 +22,8 @@ pub enum InstallSource {
     Pacman,
     /// A Flatpak.
     Flatpak,
+    /// A store package managed by snapd.
+    Snap,
     /// An `AppImage` file found on disk.
     AppImage,
     /// A binary found on `PATH` or in a system prefix.
@@ -38,6 +40,7 @@ impl InstallSource {
             Self::Rpm => "RPM package",
             Self::Pacman => "Arch package",
             Self::Flatpak => "Flatpak",
+            Self::Snap => "Snap",
             Self::AppImage => "AppImage",
             Self::Binary => "System binary",
         }

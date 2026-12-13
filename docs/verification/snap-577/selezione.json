@@ -1,0 +1,216 @@
+{
+  "cantara": {
+    "existing": "app-cantara-cantara"
+  },
+  "fluffychat": {
+    "existing": "im-fluffychat-fluffychat"
+  },
+  "gephi": {
+    "existing": "gephi"
+  },
+  "groestlcoin-core": {
+    "existing": "groestlcoin-core",
+    "app": "qt"
+  },
+  "powertabeditor": {
+    "existing": "com-github-powertab-powertabeditor"
+  },
+  "quickbib": {
+    "existing": "io-github-archisman-panigrahi-quickbib"
+  },
+  "typhoon": {
+    "existing": "io-github-archisman-panigrahi-typhoon"
+  },
+  "glow": {
+    "name": "Glow",
+    "category": "sviluppo",
+    "description": {
+      "it": "Impagina file Markdown nel terminale.",
+      "en": "Renders Markdown documents in a terminal."
+    },
+    "audience": {
+      "it": "Per chi legge documentazione mentre lavora nel terminale.",
+      "en": "For people who read project documentation while working in a terminal."
+    }
+  },
+  "btop": {
+    "name": "btop",
+    "category": "sistema",
+    "description": {
+      "it": "Mostra in una vista interattiva memoria, CPU, dischi, rete e processi.",
+      "en": "Displays memory, CPU, disk and network activity alongside running processes."
+    },
+    "audience": {
+      "it": "Per chi controlla il carico del proprio computer dal terminale.",
+      "en": "For users tracking system load from a terminal."
+    }
+  },
+  "chessmd": {
+    "name": "ChessMD",
+    "category": "didattica",
+    "description": {
+      "it": "Rivedi partite di scacchi e raccogli le analisi con le mosse sulla scacchiera.",
+      "en": "Review chess games on a board and keep move analysis together."
+    },
+    "audience": {
+      "it": "Per chi studia le proprie partite di scacchi.",
+      "en": "For players studying their own chess games."
+    }
+  },
+  "chord-notepad": {
+    "name": "Chord Notepad",
+    "category": "voce",
+    "description": {
+      "it": "Raccoglie testo e accordi di una canzone e permette di ascoltare la progressione.",
+      "en": "Keeps song lyrics and chord progressions together with playback."
+    },
+    "audience": {
+      "it": "Per chi prepara uno spartito informale per le prove.",
+      "en": "For musicians putting together a lead sheet for rehearsal."
+    }
+  },
+  "cn-vault": {
+    "name": "CN Vault",
+    "category": "sic",
+    "description": {
+      "it": "Raccoglie le credenziali in una cassaforte di password.",
+      "en": "Keeps login credentials in a password vault."
+    },
+    "audience": {
+      "it": "Per chi organizza gli accessi alle proprie applicazioni.",
+      "en": "For people organizing their application logins."
+    }
+  },
+  "gifcurry": {
+    "name": "Gifcurry",
+    "category": "video",
+    "description": {
+      "it": "Crea GIF da spezzoni di video e aggiunge testo alle animazioni.",
+      "en": "Turns selected parts of a video into animated GIFs with optional captions."
+    },
+    "audience": {
+      "it": "Per chi vuole condividere una breve animazione tratta da un video.",
+      "en": "For people sharing a short animation cut from a video."
+    }
+  },
+  "glassdesk": {
+    "name": "GlassDesk",
+    "category": "sistema",
+    "description": {
+      "it": "Raggruppa gli elementi del desktop in riquadri e aggiunge widget.",
+      "en": "Groups desktop items into panels and adds desktop widgets."
+    },
+    "audience": {
+      "it": "Per chi vuole organizzare una scrivania con molti elementi.",
+      "en": "For people managing a crowded desktop."
+    }
+  },
+  "grainhouse": {
+    "name": "Grainhouse",
+    "category": "foto",
+    "description": {
+      "it": "Applica effetti fotografici e ingrandisce immagini per ottenere un aspetto da pellicola.",
+      "en": "Applies photographic effects and upscales images with film-inspired styling."
+    },
+    "audience": {
+      "it": "Per chi elabora immagini e sperimenta con rese fotografiche diverse.",
+      "en": "For photographers experimenting with different image treatments."
+    }
+  },
+  "harpwise": {
+    "name": "Harpwise",
+    "category": "didattica",
+    "description": {
+      "it": "Usa microfono e altoparlanti per esercitarsi con le note dell’armonica.",
+      "en": "Uses microphone input and audio playback for harmonica practice."
+    },
+    "audience": {
+      "it": "Per chi studia le note e le posizioni dell’armonica.",
+      "en": "For players learning harmonica notes and positions."
+    }
+  },
+  "heimer": {
+    "name": "Heimer",
+    "category": "progetti",
+    "description": {
+      "it": "Organizza idee collegate in una mappa da disporre sullo schermo.",
+      "en": "Arranges related ideas in a visual map of connected nodes."
+    },
+    "audience": {
+      "it": "Per chi pianifica un progetto o prepara un brainstorming.",
+      "en": "For people planning a project or running a brainstorm."
+    }
+  },
+  "indicator-sound-switcher": {
+    "name": "Sound Switcher Indicator",
+    "category": "sistema",
+    "description": {
+      "it": "Cambia dal pannello Linux il microfono o l’uscita audio in uso.",
+      "en": "Switches the active microphone or output device from the Linux panel."
+    },
+    "audience": {
+      "it": "Per chi alterna cuffie, casse e microfoni.",
+      "en": "For users switching between headphones, speakers and microphones."
+    }
+  },
+  "interactive-data-editor": {
+    "name": "Interactive Data Editor",
+    "category": "dati",
+    "description": {
+      "it": "Permette di modificare dati attraverso un’interfaccia grafica.",
+      "en": "Provides a graphical interface for interactive data editing."
+    },
+    "audience": {
+      "it": "Per chi corregge dati senza intervenire su un programma.",
+      "en": "For people adjusting data without modifying a program."
+    }
+  },
+  "logiksim": {
+    "name": "LogikSim",
+    "category": "didattica",
+    "description": {
+      "it": "Costruisce schemi logici e mostra come si propagano i segnali.",
+      "en": "Builds logic circuits and displays how signals propagate through them."
+    },
+    "audience": {
+      "it": "Per chi studia l’elettronica digitale.",
+      "en": "For people studying digital electronics."
+    }
+  },
+  "markdownblaze": {
+    "name": "MarkdownBlaze",
+    "category": "ufficio",
+    "description": {
+      "it": "Apre Markdown in una vista da leggere o stampare anche senza connessione.",
+      "en": "Opens Markdown files for reading and printing while offline."
+    },
+    "audience": {
+      "it": "Per chi consulta appunti e documenti Markdown.",
+      "en": "For readers of Markdown notes and documents."
+    }
+  },
+  "penguin-subtitle-player": {
+    "name": "Penguin Subtitle Player",
+    "category": "video",
+    "description": {
+      "it": "Mostra i sottotitoli in una finestra separata dal lettore video.",
+      "en": "Displays subtitles in a window separate from the video player."
+    },
+    "audience": {
+      "it": "Per chi segue un video con sottotitoli caricati a parte.",
+      "en": "For viewers using subtitles supplied separately from a video."
+    }
+  },
+  "jabref": {
+    "name": "JabRef",
+    "category": "dati",
+    "description": {
+      "it": "Organizza riferimenti bibliografici per i progetti di ricerca.",
+      "en": "Manages bibliographic references for research projects."
+    },
+    "audience": {
+      "it": "Per chi gestisce una bibliografia scientifica.",
+      "en": "For researchers maintaining a bibliography."
+    }
+  }
+}

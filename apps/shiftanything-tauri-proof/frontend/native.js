@@ -306,6 +306,10 @@
     no_package:['This release has no package this launcher can install on this system.','Questa release non ha un pacchetto che questo launcher sa installare per questo sistema.'],
     release_not_checked:['The latest release has not been checked yet.','L’ultima release non è ancora stata controllata.'],
     checked_file_gone:['The release no longer carries the exact file the check approved.','La release non ha più il file esatto approvato dal controllo.'],
+    snapd_missing:['Install snapd with your Linux distribution, then try again.','Installa snapd con il gestore della tua distribuzione Linux e riprova.'],
+    snapd_unavailable:['Start the snapd service, then try again.','Avvia il servizio snapd e riprova.'],
+    snap_conflicting_install:['The installed snap does not match the reviewed package.','Lo snap installato non corrisponde al pacchetto verificato.'],
+    snap_host_required:['Use the native launcher on the host to manage this package.','Per gestire questo pacchetto usa il launcher nativo sul sistema host.'],
     flatpak_unavailable:['Flatpak cannot install this app on this system now.','Flatpak non può installare questa app su questo sistema ora.'],
   };
   const notOfferedReason = code => notOfferedReasons[code]?.[it ? 1 : 0];

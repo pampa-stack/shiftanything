@@ -292,7 +292,7 @@ impl Active {
     }
 
     /// The ids offered «Installa» for one system and architecture (#468): the proven apps, the ones that
-    /// passed a fresh automatic check, and on Apple Silicon the ones installed after the person's consent.
+    /// passed a fresh automatic check, plus consent recipes on Apple Silicon and store recipes on Linux x64.
     /// The one set behind the button, the filter «Si installano qui» and the number in the status bar.
     pub fn offered_ids(&self, system: &str, architecture: &str) -> BTreeSet<String> {
         let mut ids = self.ids(system, architecture).cloned().unwrap_or_default();
@@ -303,6 +303,9 @@ impl Active {
         }
         if platform == Some(Platform { os: Os::MacOs, arch: Arch::Arm64 }) {
             ids.extend(crate::mac_consent::offered(Platform { os: Os::MacOs, arch: Arch::Arm64 }).map(str::to_owned));
+        }
+        if platform.is_some_and(crate::snap::supported) {
+            ids.extend(crate::snap::recipes().map(|(id, _)| id.to_owned()));
         }
         ids
     }
@@ -692,7 +695,9 @@ mod tests {
         let today = jiff::civil::date(2026, 12, 20);
         let active = Active::new(&catalog, Source::Remote, None, Some(("linux", "x64")), Some(today), |id| id == "alpha");
         assert_eq!(active.ids("linux", "x64").unwrap().iter().collect::<Vec<_>>(), ["alpha"]);
-        assert_eq!(active.info.platform_count, Some(1));
+        let offered = crate::snap::recipes().map(|(id, _)| id.to_owned()).chain(["alpha".into()]).collect::<BTreeSet<_>>();
+        assert_eq!(active.offered_ids("linux", "x64"), offered);
+        assert_eq!(active.info.platform_count, Some(offered.len()));
         assert_eq!(active.info.needs_update, 1);
         assert_eq!((active.info.age_days, active.info.stale), (Some(16), false));
         let old = Active::new(&catalog, Source::Cache, Some(Reject::Network), None, Some(jiff::civil::date(2027, 2, 1)), |_| true);
@@ -712,12 +717,9 @@ mod tests {
         let active = Active::new(&catalog, Source::Remote, None, Some(("linux", "x64")), today(), |id| id != "gamma");
         assert_eq!(active.auto_ids("linux", "x64"), ["beta".to_string()].into_iter().collect(), "alpha is proven: it needs no check");
         assert!(active.recipes["linux"]["x64"].contains_key("beta"), "the recipes follow the same rule");
-        assert_eq!(
-            active.info.platform_count,
-            Some(2),
-            "the bar counts what has «Installa»: alpha (proven) and beta (fresh check), not gamma (stale)"
-        );
-        assert_eq!(active.offered_ids("linux", "x64").len(), 2);
+        let offered = crate::snap::recipes().map(|(id, _)| id.to_owned()).chain(["alpha".into(), "beta".into()]).collect::<BTreeSet<_>>();
+        assert_eq!(active.offered_ids("linux", "x64"), offered);
+        assert_eq!(active.info.platform_count, Some(offered.len()));
         let later = Active::new(&catalog, Source::Cache, None, None, Some(jiff::civil::date(2027, 1, 10)), |_| true);
         assert!(later.auto.is_empty(), "every entry is stale a month later");
         assert!(later.recipes["linux"]["x64"].values().all(|entry| entry.expired), "but each still binds its app, as expired");

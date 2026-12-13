@@ -30,7 +30,8 @@ impl Request {
             let entry = crate::curated::bundled().iter().find(|a| &a.id == id).ok_or("unknown curated app")?;
             let has_recipe = crate::CraftApp::by_id(id)
                 .is_some_and(|native| entry.repo.trim_end_matches('/') == format!("https://github.com/{}", native.repo))
-                || crate::flathub::approved_catalog_identity(entry);
+                || crate::flathub::approved_catalog_identity(entry)
+                || (crate::Platform::current().is_some_and(crate::snap::supported) && crate::snap::approved(entry));
             if !ids.insert(id) || !has_recipe {
                 return Err("unapproved recipe identity".into());
             }

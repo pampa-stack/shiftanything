@@ -1185,7 +1185,8 @@ class Conteggi(unittest.TestCase):
                                  cwd=tool.ROOT, env={**os.environ, "SHIFT_WRITE_COUNTS": str(out)}, capture_output=True, text=True)
             self.assertEqual(run.returncode, 0, run.stdout[-2000:] + run.stderr[-2000:])
             app = json.loads(out.read_text())
-        notes = tool.counts(tool.read_json(tool.VERIFIED), tool.read_json(tool.AUTO), consent=tool.consent_ids())
+        snap = tool.read_json(tool.ROOT / "tools/snap_verificati.json")
+        notes = tool.counts(tool.read_json(tool.VERIFIED), tool.read_json(tool.AUTO), consent=tool.consent_ids(), snap=snap)
         self.assertEqual({system: row["dopo"] for system, row in notes.items()}, app)
 
     def test_un_esito_scade_dopo_trenta_giorni(self):

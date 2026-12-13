@@ -432,10 +432,13 @@
     // ones, minus those whose button shows a reason or a manual download (#477). It does not wait for a release read (#473).
     const installableIds = [...new Set([...offered, ...snapshot.inventory.apps.filter(app => app.installed).map(app => app.id)])]
       .filter(id => installsHere(snapshot, id, inventory.get(id), offered));
-    // `base`: what the App section lists (#642): the apps the list offers «Install» on this system and the installed ones, whatever today's
-    // release says (an offered app whose release cannot be installed now keeps a disabled «Install» with its reason, see `primaryAction`).
+    // `base`: what the App section lists (#642): the apps the list offers «Install» on this system and the installed ones. No package, no card:
+    // an offered app whose state turns off «Install» for a reason that does not pass by itself (no package, the checked file gone, the release not
+    // checked, no release, a source that cannot install) leaves the section on this system. It stays, with «Install» turned off and the reason,
+    // only for GitHub's request limit, which turns the button on again when it ends. An installed app stays, with its state («Le mie app»).
     const baseIds = [...new Set([...offered, ...snapshot.inventory.apps.filter(app => app.installed).map(app => app.id)])]
-      .filter(id => inventory.get(id)?.installed || !unsupportedHere(catalogById.get(id), snapshot.platform?.os?.toLowerCase()));
+      .filter(id => inventory.get(id)?.installed
+        || (!unsupportedHere(catalogById.get(id), snapshot.platform?.os?.toLowerCase()) && [undefined, 'github_limit'].includes(reasonCode(snapshot, id))));
     window.dispatchEvent(new CustomEvent('native-installable', {detail:{available:snapshot.lifecycle_enabled, ids:installableIds, base:baseIds, system:snapshot.platform?.os?.toLowerCase()}}));
     const detail = document.querySelector('.catalog-detail:not([hidden]) [data-app-content]');
     const primary = detail?.querySelector('[data-native-app]');

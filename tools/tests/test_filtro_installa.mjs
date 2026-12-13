@@ -112,26 +112,24 @@ for (const language of ['it', 'en']) {
     await page.close();
   });
 
-  // #642: the App section itself (no click on «Si installano qui») lists the apps the list offers «Installa» on this system, plus the installed ones,
-  // whatever today's release says: an app whose release cannot be installed now keeps a disabled «Installa» with its reason, never «GitHub releases».
-  test(`${language}: la sezione App, senza toccare il filtro, elenca le app offerte e quelle bloccate oggi hanno «Installa» spento con il motivo`, {skip, timeout: 300000}, async () => {
-    const [blocked, reasoned, ok1] = first;
+  // #642: the App section itself (no click on «Si installano qui») lists the apps the list offers «Installa» on this system, plus the installed ones.
+  // No package, no card: an app whose «Installa» is off for a reason that does not pass by itself leaves the section; only GitHub's request limit
+  // keeps it, turned off with its reason, never «GitHub releases». Rule changed with the live proof on Windows (11 cards with «Installa» off).
+  test(`${language}: la sezione App tiene le offerte, toglie quelle con un motivo che non passa da solo, e col limite di GitHub resta spenta col motivo`, {skip, timeout: 300000}, async () => {
+    const [blocked, reasoned, limited] = first;
     const installed = apps.find(app => !first.includes(app.id) && app.id !== 'powertoys').id;
-    Object.assign(state, {offered: [...first, 'powertoys'], installed: [installed], blocked: {[blocked]: 'no_package'}, reasons: {[reasoned]: 'unchecked'}});
+    Object.assign(state, {offered: [...first, 'powertoys'], installed: [installed], blocked: {[blocked]: 'no_package', [limited]: 'github_limit'}, reasons: {[reasoned]: 'unchecked'}});
     const page = await filtered(language, {toggle: false});
-    const expected = [...first, installed].sort();
-    await waitFor(async () => assert.deepEqual(await page.visible(), expected, 'in App: tutte le offerte e le installate; «non supportata» no'), {timeout: 60000});
+    const expected = [...first.filter(id => id !== blocked && id !== reasoned), installed].sort();
+    await waitFor(async () => assert.deepEqual(await page.visible(), expected, 'in App: le offerte con Installa o col limite di GitHub e le installate; «non supportata» e i motivi duraturi no'), {timeout: 60000});
     const install = language === 'it' ? 'Installa' : 'Install';
-    for (const id of [blocked, reasoned]) {
-      await waitFor(async () => {
-        const button = await page.button(id);
-        assert.equal(button.text, install, `${id}: resta «Installa»`);
-        assert.equal(button.disabled, true, `${id}: spento`);
-        assert.ok(!/GitHub|Rilasci|releases|Fonte ufficiale|Official source/.test(button.text), `${id}: niente download altrove`);
-        assert.notEqual(button.reason, '', `${id}: dice il motivo`);
-      }, {timeout: 60000});
-    }
-    assert.ok(expected.includes(ok1));
+    await waitFor(async () => {
+      const button = await page.button(limited);
+      assert.equal(button.text, install, 'resta «Installa»');
+      assert.equal(button.disabled, true, 'spento');
+      assert.ok(!/GitHub|Rilasci|releases|Fonte ufficiale|Official source/.test(button.text), 'niente download altrove');
+      assert.notEqual(button.reason, '', 'dice il motivo');
+    }, {timeout: 60000});
     await page.close();
   });
 }

@@ -166,7 +166,11 @@ for (const [index, language] of ['en', 'it'].entries()) {
           assert.equal(await page.run(`/^(GitHub|Rilasci|Fonte ufficiale|Official source)/.test(document.querySelector(${JSON.stringify(card(id) + ' [data-native-app]')}).textContent.trim())`), false, `${label}: nessun download altrove`);
         });
       };
-      for (const [code, id] of Object.entries(blockedIds)) await offeredButOff(id, words[code][index], code);
+      // A reason that does not pass by itself takes the card out of the App section (no package, no card); only GitHub's limit keeps it, turned off.
+      for (const [code, id] of Object.entries(blockedIds)) {
+        if (code === 'github_limit') { await offeredButOff(id, words[code][index], code); continue; }
+        await waitFor(async () => assert.equal(await page.run(`document.querySelector(${JSON.stringify(card(id))}).hidden`), true, `${code}: la scheda esce da App`));
+      }
       // No code from the backend, no sentence of the backend: the page words a plain «not ready now», and deduces no cause.
       const notReady = language === 'it' ? 'Il pacchetto di questa release non è pronto ora.' : 'The package of this release is not ready now.';
       await offeredButOff(quietId, notReady, 'quiet');

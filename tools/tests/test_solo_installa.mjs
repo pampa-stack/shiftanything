@@ -20,7 +20,20 @@ const chrome = [process.env.CHROME_BIN, 'google-chrome', 'chromium', 'chromium-b
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.jpg': 'image/jpeg', '.ttf': 'font/ttf'};
 let listStatus = 200;
+// The launcher side, mocked for the last test: what `native_snapshot` answers (the Rust codes are proved by the crate tests).
+let nativeSnapshot = null;
 const server = createServer((request, response) => {
+  if (request.method === 'POST') {
+    let body = '';
+    request.on('data', chunk => { body += chunk; });
+    request.on('end', () => {
+      const {cmd} = JSON.parse(body);
+      response.setHeader('Content-Type', 'application/json');
+      const out = cmd === 'native_snapshot' ? nativeSnapshot : cmd === 'catalog_snapshot' ? cards : cmd === 'set_favorite' ? [] : null;
+      response.end(JSON.stringify({ok: out}));
+    });
+    return;
+  }
   const path = request.url.split('?')[0].replace(/^\/+/, '') || 'index.html';
   if (path === 'installabili.json' && listStatus !== 200) { response.statusCode = listStatus; response.end(); return; }
   try {
@@ -122,4 +135,59 @@ test('se installabili.json non si legge la sezione App lo dice con un tasto Ripr
     assert.deepEqual(error.shown, [], 'con l\'elenco illeggibile non si mostra nessuna scheda senza Installa');
     assert.deepEqual(apps, onPage, 'dopo Riprova arriva l\'elenco');
   } finally { listStatus = 200; }
+});
+
+// Runtime rule of the App section in the launcher: no package, no card. A card of the list whose «Installa» turns off for a reason that does
+// not pass by itself leaves the section on this system; it stays with the reason only for GitHub's request limit, which ends by itself.
+// An app outside the list never shows; an installed one stays with its state.
+test('nel launcher una scheda dell\'elenco senza pacchetto esce da App, quella col limite di GitHub resta col motivo, una fuori elenco non compare', {skip, timeout: 600000}, async () => {
+  const pool = cards.filter(card => card.delivery === 'desktop' && !card.remote && !card.platform_scope_complete).map(card => card.id);
+  const [ok, noPackage, notChecked, fileGone, limited, outside, installedBlocked] = pool.slice(0, 7);
+  const snapshot = {
+    lifecycle_enabled: true, platform: {os: 'Windows', arch: 'X64'}, release_assets: {}, pending: null, offer_open_after_install: false,
+    progress: {}, favorites: [], open_for_update: [], quitting_for_update: false,
+    verified_installs: [ok], offered_installs: [ok, noPackage, notChecked, fileGone, limited, installedBlocked],
+    install_checks_pending: [],
+    install_reasons: {},
+    install_blocked: {[noPackage]: 'no_package', [notChecked]: 'release_not_checked', [fileGone]: 'checked_file_gone', [limited]: 'github_limit', [installedBlocked]: 'no_package'},
+    inventory: {updated_at: 0, results: {}, apps: [
+      {id: ok, detected: true, installed: false, compatible: true, installable: true, update_available: false},
+      {id: installedBlocked, detected: true, installed: true, compatible: true, installable: false, update_available: false, can_open: true},
+    ]},
+  };
+  nativeSnapshot = snapshot;
+  const target = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {method: 'PUT'})).json();
+  const ws = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise(resolve => ws.addEventListener('open', resolve));
+  let id = 0;
+  const waiting = new Map();
+  ws.addEventListener('message', event => { const m = JSON.parse(event.data); if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); } });
+  const send = (method, params = {}) => new Promise(resolve => { const n = ++id; waiting.set(n, resolve); ws.send(JSON.stringify({id: n, method, params})); });
+  const shim = "window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{}})}).then(r=>r.json()).then(j=>{if('error' in j)throw j.error;return j.ok})},event:{listen:async()=>()=>{}}};";
+  await send('Page.enable');
+  await send('Network.enable');
+  await send('Network.setCacheDisabled', {cacheDisabled: true});
+  await send('Page.addScriptToEvaluateOnNewDocument', {source: shim});
+  await send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false});
+  await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/en.html`});
+  const run = async expression => {
+    const result = await send('Runtime.evaluate', {expression, awaitPromise: true, returnByValue: true});
+    if (result.result?.exceptionDetails) throw new Error(JSON.stringify(result.result.exceptionDetails).slice(0, 400));
+    return result.result?.result?.value;
+  };
+  const visible = "[...document.querySelectorAll('.catalog-grid .cell')].filter(c=>!c.hidden).map(c=>c.dataset.app).sort()";
+  try {
+    // The list of the launcher: ok and limited stay, installedBlocked stays as an installed app; the three with a lasting reason and the one
+    // outside the list are not in the section.
+    await waitFor(async () => assert.deepEqual(await run(visible), [ok, limited, installedBlocked].sort()), {timeout: 180000});
+    const card = appId => `.catalog-grid .cell[data-app="${appId}"]`;
+    assert.equal(await run(`document.querySelector(${JSON.stringify(card(limited) + ' [data-native-app]')}).disabled`), true, 'github_limit: «Installa» spento');
+    assert.match(await run(`document.querySelector(${JSON.stringify(card(limited) + ' .install-reason')})?.textContent ?? ''`), /GitHub.s request limit/, 'github_limit: dice il motivo');
+    // Once the limit ends the card has «Installa» on again, still in the section.
+    nativeSnapshot = {...snapshot, install_blocked: {...snapshot.install_blocked, [limited]: undefined}, verified_installs: [ok, limited],
+      inventory: {...snapshot.inventory, apps: [...snapshot.inventory.apps, {id: limited, detected: true, installed: false, compatible: true, installable: true, update_available: false}]}};
+    await waitFor(async () => assert.equal(await run(`document.querySelector(${JSON.stringify(card(limited) + ' [data-native-app]')}).disabled`), false), {timeout: 60000});
+    assert.ok((await run(visible)).includes(limited));
+    assert.ok(!(await run(visible)).includes(outside), 'una scheda fuori dall\'elenco non compare');
+  } finally { ws.close(); await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); nativeSnapshot = null; }
 });

@@ -122,3 +122,14 @@ lo stesso repository fanno rifiutare il feed). Schede nel catalogo: 1.333 → 1.
 `installabili.json`: Mac arm64 **533**, Linux x64 **750**, Windows x64 **547** (sequenza 1: 520, 737, 532). Nessuna app tolta rispetto alla
 sequenza 1; tornate 13 su Mac, 13 su Linux, 15 su Windows, tra cui `wordcraft` su Windows (la ricevuta v0.19.1 ora è nel feed). Nessuna scheda
 in più da spostare nel feed Repo: restano 153 nascoste in App e nel feed, 1.298 schede nel catalogo.
+
+## Nessun pacchetto, nessuna scheda (regola cambiata dopo la prova dal vivo su Windows, 14 dicembre)
+
+La prova del candidato 5dd49771 su Windows ha mostrato 558 schede in App contro le 547 di `installabili.json`: nel launcher l'elenco di App era
+«offerte + installate» e non guardava il motivo di blocco, quindi 11 schede stavano in App con «Installa» spento (nessun pacchetto: localsend,
+godot-engine, appflowy; file approvato sparito: openshot-video-editor, natron, sioyek; release non ancora controllata: doop, voice-studio,
+deeptutor, openhands-canvas, karing; con magpie, che è nel file, sono 12 spente). Ora `native.js` toglie da App, su quel sistema, la scheda offerta il
+cui stato è spento per un motivo che non passa da solo (`install_blocked` o `install_reasons` con qualunque codice). Resta, con «Installa» spento e il
+motivo, solo con `github_limit`, che si riattiva da solo. Un'app già installata resta con il suo stato («Apri»/«Aggiorna»). La pagina web usa
+`installabili.json` e non cambia. Prove: `test_solo_installa.mjs` (scheda senza pacchetto fuori, `github_limit` dentro e poi riattivata, fuori elenco
+mai), `test_filtro_installa.mjs`, `test_motivo_installa.mjs` (riscritti: la regola è cambiata, non sono indeboliti).

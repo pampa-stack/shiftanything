@@ -107,6 +107,7 @@ PROGRAM_PART = re.compile(r"[A-Za-z0-9._+@ -]{1,150}")
 MAC_KEYS = frozenset({"bundle_id", "bundle_name", "team", "minimum_macos", "inner", "program"})
 USER_AGENT = "ShiftAnything-Catalog/1.0"
 MAX_MANIFEST_BYTES = 1 << 20
+DIGEST_MISMATCH = "il digest di GitHub e SHA256SUMS non coincidono"
 
 
 class Refused(Exception):
@@ -387,7 +388,7 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
                                     preferred=picks.get(card["id"], {}).get(system))
             retry = False
             if row["passes"] and not sums_agree(release, row["asset"], row["sha256"], fetcher, require_listed=require_listed):
-                row = {"passes": False, "why": "il digest di GitHub e SHA256SUMS non coincidono"}
+                row = {"passes": False, "why": DIGEST_MISMATCH}
                 retry = True
             if not row["passes"] and not retry:
                 candidate = (third_party or {}).get(card["id"], {}).get(system)

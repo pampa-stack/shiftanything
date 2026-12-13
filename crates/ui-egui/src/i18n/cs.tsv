@@ -41,6 +41,7 @@
 	Open {installed} without updating. {latest} stays available.	Otevřít {installed} bez aktualizace. Verze {latest} zůstane k dispozici.
 	{latest} is out, but Sh*ftAnything can't install it over this copy.	Verze {latest} je venku, ale Sh*ftAnything ji nemůže nainstalovat přes tuto kopii.
 	{latest} has no package for this system yet.	Verze {latest} zatím nemá balíček pro tento systém.
+	Update without a checksum: {latest} does not publish a SHA-256 for this package.	Update without a checksum: {latest} does not publish a SHA-256 for this package.
 	Sh*ftAnything can't install version {version} over this copy.	Sh*ftAnything nemůže verzi {version} nainstalovat přes tuto kopii.
 	Download for {os}	Stáhnout pro {os}
 	Download	Stáhnout

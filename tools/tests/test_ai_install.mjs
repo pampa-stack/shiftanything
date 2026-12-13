@@ -4,7 +4,7 @@
 // the empty states say their reason, Esc closes and returns focus. The Rust side is mocked here; its own writes are
 // proved by the crate tests and the live Linux proof. The page is the generator's AI-active fixture (the shipped bar
 // keeps AI «coming soon» until Pampa turns it on): same harness as test_sezioni_ai.mjs.
-import {readFileSync, mkdirSync, mkdtempSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, mkdtempSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {spawn, spawnSync} from 'node:child_process';
 import {join, extname} from 'node:path';
@@ -33,6 +33,9 @@ let lifecycle = true;
 let records = [];
 let installErrors = [];
 let calls = [];
+let repoBehind = false;
+const PIN = {tag: 'v1.2.3', sha256: 'ab'.repeat(32)};
+const OLD_TAG = 'v1.0.0';
 const entryById = id => ai.entries.find(entry => entry.id === id);
 const mcpEntry = ai.entries.find(entry => entry.kind === 'mcp' && installSpecs.has(entry.id));
 const skillEntry = ai.entries.find(entry => entry.kind === 'skill' && installSpecs.has(entry.id));
@@ -61,6 +64,7 @@ function invoke(cmd, args) {
     const entry = entryById(args.entryId);
     const spec = installSpecs.get(args.entryId);
     return {entry: entry.id, name: entry.name, kind: entry.kind, repo: entry.repo, installable: Boolean(spec),
+      pin: entry.id === repoEntry.id ? PIN : null,
       env: spec?.mcp?.env ?? [], tools: toolViews(entry),
       recorded: records.filter(record => record.entry === args.entryId).map(record => ({...record})),
       lifecycle_enabled: lifecycle, isolated_profile: false, project_ok: args.project ? true : null};
@@ -74,6 +78,7 @@ function invoke(cmd, args) {
         const record = {entry: args.entryId, kind: entry.kind, tool, scope: args.scope, project: args.project,
           path: entry.kind === 'repo' ? `${args.project}/${entry.repo.split('/').pop()}` : tool === 'claude-code' ? (args.scope === 'global' ? '~/.claude.json' : `${args.project}/.mcp.json`) : `${args.project || '~'}/.claude/skills/${entry.id.split('--').pop()}`,
           live: 'installed'};
+        if (entry.kind === 'repo') Object.assign(record, repoBehind ? {tag: OLD_TAG, sha256: 'cd'.repeat(32), update: true} : {tag: PIN.tag, sha256: PIN.sha256, update: false});
         records.push(record);
         installed.push(record);
       }
@@ -84,6 +89,11 @@ function invoke(cmd, args) {
     const before = records.length;
     records = records.filter(record => !(record.entry === args.entryId && record.tool === args.tool && record.scope === args.scope && record.project === args.project));
     return {installed: [], removed: Array(before - records.length).fill({}), errors: []};
+  }
+  if (cmd === 'ai_update_states') return Object.fromEntries(records.filter(record => record.update).map(record => [record.entry, true]));
+  if (cmd === 'ai_update') {
+    for (const record of records.filter(record => record.entry === args.entryId)) Object.assign(record, {tag: PIN.tag, sha256: PIN.sha256, update: false});
+    return {installed: [], removed: [], errors: []};
   }
   if (cmd === 'ai_undo') return null;
   if (cmd === 'ai_choose_folder') return CHOSEN;
@@ -112,7 +122,7 @@ const server = createServer((request, response) => {
 });
 
 let browser, profile, debugPort;
-async function openPage(language, width = 1440) {
+async function openPage(language, width = 1440, keepStorage = false) {
   const target = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {method: 'PUT'})).json();
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise(resolve => ws.addEventListener('open', resolve));
@@ -120,7 +130,7 @@ async function openPage(language, width = 1440) {
   const waiting = new Map();
   ws.addEventListener('message', event => { const m = JSON.parse(event.data); if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); } });
   const send = (method, params = {}) => new Promise(resolve => { const n = ++id; waiting.set(n, resolve); ws.send(JSON.stringify({id: n, method, params})); });
-  const shim = "window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{}})}).then(r=>r.json()).then(j=>{if('error' in j)throw j.error;return j.ok})},event:{listen:async()=>()=>{}}};";
+  const shim = (keepStorage ? '' : "try{localStorage.clear()}catch{};") + "window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{}})}).then(r=>r.json()).then(j=>{if('error' in j)throw j.error;return j.ok})},event:{listen:async()=>()=>{}}};";
   await send('Page.enable');
   await send('Network.enable');
   await send('Network.setCacheDisabled', {cacheDisabled: true});
@@ -143,6 +153,13 @@ async function openPage(language, width = 1440) {
   });
   return {run, send, close: async () => { await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); ws.close(); }};
 }
+// With AI_CAPTURES=<folder> the window is also saved as a PNG, for the reader of the PR.
+const shoot = async (page, name) => {
+  if (!process.env.AI_CAPTURES) return;
+  mkdirSync(process.env.AI_CAPTURES, {recursive: true});
+  const shot = await page.send('Page.captureScreenshot', {format: 'png'});
+  writeFileSync(join(process.env.AI_CAPTURES, `${name}.png`), Buffer.from(shot.result.data, 'base64'));
+};
 const click = selector => `document.querySelector(${JSON.stringify(selector)}).click()`;
 const cardButton = id => `.cell[data-section="ai"][data-app="${id}"] [data-ai-install]`;
 const dialogState = `(() => { const d = document.querySelector('.ai-install-dialog'); const visible = e => e.getClientRects().length > 0; return {
@@ -197,12 +214,14 @@ test.after(async () => {
 });
 if (!chrome && process.env.REQUIRE_CHROME) throw new Error('REQUIRE_CHROME è impostato ma non c\'è nessun Chrome o Chromium');
 const skip = !chrome && 'nessun Chrome o Chromium: prova non eseguita';
-const reset = () => { found = new Set(['claude-code', 'cursor']); lifecycle = true; records = []; installErrors = []; calls = []; };
+const reset = () => { repoBehind = false; found = new Set(['claude-code', 'cursor']); lifecycle = true; records = []; installErrors = []; calls = []; };
 
 for (const language of ['it', 'en']) {
   const words = language === 'it'
-    ? {install: 'Installa', installed: 'Installato · Gestisci', global: 'Installa globale', choose: 'Scegli una cartella', noPrograms: 'Installa prima uno di questi programmi', remove: 'Rimuovi', undo: 'Annulla ultima scrittura', open: 'Apri', readOnly: 'Prova di sola lettura'}
-    : {install: 'Install', installed: 'Installed · Manage', global: 'Install globally', choose: 'Choose a folder', noPrograms: 'Install one of these apps first', remove: 'Remove', undo: 'Undo last write', open: 'Open', readOnly: 'Read-only proof'};
+    ? {install: 'Installa', installed: 'Installato · Gestisci', global: 'Installa globale', choose: 'Scegli una cartella', noPrograms: 'Installa prima uno di questi programmi', remove: 'Rimuovi', undo: 'Annulla ultima scrittura', open: 'Apri', readOnly: 'Prova di sola lettura',
+      update: 'Aggiorna', updated: 'Aggiornato', erase: 'Elimina', updateManage: 'Aggiorna · Gestisci', unverified: 'Codice non verificato da noi', replaced: 'I file della cartella vengono sostituiti', tag: 'al tag', cancel: 'Annulla'}
+    : {install: 'Install', installed: 'Installed · Manage', global: 'Install globally', choose: 'Choose a folder', noPrograms: 'Install one of these apps first', remove: 'Remove', undo: 'Undo last write', open: 'Open', readOnly: 'Read-only proof',
+      update: 'Update', updated: 'Up to date', erase: 'Delete', updateManage: 'Update · Manage', unverified: 'Code not verified by us', replaced: 'The files in the folder are replaced', tag: 'at tag', cancel: 'Cancel'};
 
   test(`${language}: Installa apre la finestra, sceglie progetto e programmi, installa e diventa Gestisci`, {skip, timeout: 900000}, async () => {
     reset();
@@ -336,7 +355,7 @@ for (const language of ['it', 'en']) {
         const state = await page.run(dialogState);
         assert.equal(state.open, true);
         assert.equal(state.records.length, 1);
-        assert.deepEqual(state.records[0].buttons.map(b => b.text), [words.open]);
+        assert.deepEqual(state.records[0].buttons.map(b => b.text), [words.open, words.updated, words.erase]);
       });
       await page.run(click('.ai-install-record button'));
       await waitFor(async () => {
@@ -422,6 +441,126 @@ for (const language of ['it', 'en']) {
           inside: r.left >= 0 && r.right <= innerWidth, scroll: document.documentElement.scrollWidth <= innerWidth}; })()`);
         assert.equal(layout.inside, true);
         assert.equal(layout.scroll, true);
+      });
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(`${language}: Repo: conferma con tag e hash, avviso «non verificato», cartella ricordata dopo il riavvio`, {skip, timeout: 900000}, async () => {
+    reset();
+    let page = await openPage(language);
+    try {
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true);
+        assert.equal(state.path, '', 'prima volta: nessuna cartella ricordata');
+        assert.ok(state.summary.includes(`${words.tag} ${PIN.tag}`), state.summary);
+        assert.ok(state.summary.includes(PIN.sha256), 'la conferma mostra l’hash intero');
+        assert.ok(state.summary.includes(words.unverified), state.summary);
+      });
+      await page.run(click('.ai-install-choose'));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).path, CHOSEN); });
+      await shoot(page, `ai-installa-repo-conferma-${language}`);
+      await page.run(click('.ai-install-dialog [data-ai-cancel]'));
+    } finally {
+      await page.close();
+    }
+    // «riavvio»: una finestra nuova con la stessa memoria della pagina; la cartella è già lì e Installa è pronto
+    page = await openPage(language, 1440, true);
+    try {
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true);
+        assert.equal(state.path, CHOSEN);
+        assert.equal(state.confirm.disabled, false);
+      });
+      await page.run(click('[data-ai-confirm]'));
+      await waitFor(async () => {
+        const install = calls.filter(call => call.cmd === 'ai_install' && call.args.entryId === repoEntry.id);
+        assert.equal(install.length, 1);
+        assert.equal(install[0].args.project, CHOSEN);
+      });
+    } finally {
+      await page.close();
+    }
+    // senza la memoria di prima (profilo nuovo) la cartella non c'è: non si inventa
+    page = await openPage(language);
+    try {
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).path, ''); });
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(`${language}: Repo: «Aggiorna · Gestisci» sul tasto, conferma con l’avviso dei file sostituiti, Elimina`, {skip, timeout: 900000}, async () => {
+    reset();
+    repoBehind = true;
+    const page = await openPage(language);
+    try {
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).open, true); });
+      await page.run(click('.ai-install-choose'));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).confirm.disabled, false); });
+      await page.run(click('[data-ai-confirm]'));
+      // il catalogo ha un tag più nuovo di quello installato: il tasto lo dice
+      await waitFor(async () => {
+        assert.equal(await page.run(`document.querySelector(${JSON.stringify(cardButton(repoEntry.id))}).textContent`), words.updateManage);
+      });
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true);
+        assert.equal(state.records.length, 1);
+        assert.ok(state.records[0].text.includes(OLD_TAG), state.records[0].text);
+        assert.deepEqual(state.records[0].buttons.map(b => [b.text, b.disabled]), [[words.open, false], [words.update, false], [words.erase, false]]);
+      });
+      await shoot(page, `ai-repo-gestisci-${language}`);
+      // Aggiorna chiede prima: avviso dei file sostituiti, tag e hash nuovi; Annulla torna indietro senza scrivere
+      await page.run(`document.querySelectorAll('.ai-install-record button')[1].click()`);
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.ok(state.summary.includes(words.replaced), state.summary);
+        assert.ok(state.summary.includes(PIN.tag) && state.summary.includes(PIN.sha256), state.summary);
+        assert.ok(state.summary.includes(words.unverified), state.summary);
+        assert.ok(state.confirm.text.startsWith(words.update), state.confirm.text);
+        assert.equal(state.confirm.disabled, false);
+        assert.equal(await page.run(`document.querySelector('.ai-install-recorded').hidden`), true);
+      });
+      await shoot(page, `ai-repo-aggiorna-conferma-${language}`);
+      await page.run(click('.ai-install-dialog [data-ai-cancel]'));
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true, 'Annulla nella conferma non chiude la finestra');
+        assert.equal(state.records.length, 1);
+      });
+      assert.equal(calls.filter(call => call.cmd === 'ai_update').length, 0);
+      await page.run(`document.querySelectorAll('.ai-install-record button')[1].click()`);
+      await waitFor(async () => { assert.ok((await page.run(dialogState)).summary.includes(words.replaced)); });
+      await page.run(click('[data-ai-confirm]'));
+      await waitFor(async () => {
+        const update = calls.filter(call => call.cmd === 'ai_update');
+        assert.equal(update.length, 1);
+        assert.deepEqual(update[0].args, {entryId: repoEntry.id, project: CHOSEN});
+        const state = await page.run(dialogState);
+        assert.ok(state.records[0].text.includes(PIN.tag), state.records[0].text);
+        assert.deepEqual(state.records[0].buttons.map(b => [b.text, b.disabled]), [[words.open, false], [words.updated, true], [words.erase, false]]);
+        assert.equal(await page.run(`document.querySelector(${JSON.stringify(cardButton(repoEntry.id))}).textContent`), words.installed);
+      });
+      // Elimina toglie la cartella installata e il tasto torna Installa
+      await page.run(`document.querySelectorAll('.ai-install-record button')[2].click()`);
+      await waitFor(async () => {
+        const remove = calls.filter(call => call.cmd === 'ai_remove');
+        assert.equal(remove.length, 1);
+        assert.deepEqual(remove[0].args, {entryId: repoEntry.id, tool: null, scope: 'project', project: CHOSEN});
+        assert.equal((await page.run(dialogState)).records.length, 0);
+      });
+      await page.run(click('.ai-install-dialog [data-ai-cancel]'));
+      await waitFor(async () => {
+        assert.equal(await page.run(`document.querySelector(${JSON.stringify(cardButton(repoEntry.id))}).textContent`), words.install);
       });
     } finally {
       await page.close();

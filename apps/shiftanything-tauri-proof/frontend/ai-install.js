@@ -22,6 +22,10 @@
     liveInstalled: 'Installato', liveGone: 'Non più presente', liveConflict: 'Voce diversa, non toccata',
     conflictNote: 'una voce con lo stesso nome c’è già e non viene toccata', soon: 'Installa · in arrivo',
     failed: 'Installazione non riuscita', working: 'Installazione in corso…',
+    update: 'Aggiorna', updated: 'Aggiornato', updateManage: 'Aggiorna · Gestisci', delete: 'Elimina', updateMsg: 'aggiornato',
+    fetches: 'Scarica', atTag: 'al tag', unverified: 'Codice non verificato da noi: l’hash dice che i byte sono quelli del tag, non che il codice sia sicuro.',
+    updateFrom: 'Aggiorna la cartella', updateTo: 'al tag', replaced: 'I file della cartella vengono sostituiti: quelli che hai aggiunto o cambiato si perdono.',
+    installedTag: 'tag installato', working2: 'Aggiornamento in corso…', noPin: 'Questa Repo non ha un tag fisso con hash controllato: non si installa.',
   } : {
     title: 'Where to install', manage: 'Manage', where: 'Where to install it', project: 'In a project',
     global: 'Global, in every project', choose: 'Choose folder', folder: 'Folder path',
@@ -37,6 +41,10 @@
     liveInstalled: 'Installed', liveGone: 'No longer there', liveConflict: 'Different entry, left unchanged',
     conflictNote: 'an entry with the same name is already there and is left unchanged', soon: 'Install · coming soon',
     failed: 'Installation failed', working: 'Installing…',
+    update: 'Update', updated: 'Up to date', updateManage: 'Update · Manage', delete: 'Delete', updateMsg: 'updated',
+    fetches: 'Downloads', atTag: 'at tag', unverified: 'Code not verified by us: the hash says the bytes are the tag’s, not that the code is safe.',
+    updateFrom: 'Updates the folder', updateTo: 'to tag', replaced: 'The files in the folder are replaced: any you added or changed are lost.',
+    installedTag: 'installed tag', working2: 'Updating…', noPin: 'This repository has no fixed tag with a checked hash: it is not installed.',
   };
   const setText = (element, value) => { if (element && element.textContent !== value) element.textContent = value; };
   const folderName = path => (path || '').split('/').filter(Boolean).pop() || path;
@@ -99,7 +107,13 @@
   let current = null;      // the overview of the open entry
   let opener = null;       // the card button to return focus to
   let busy = false;
-  let lastProject = '';    // remembered for the next «In un progetto»
+  // The project folder chosen for a repository is kept across restarts (the webview's own storage); storage can be
+  // unavailable, and then it is only remembered until the window closes.
+  const STORE = 'shiftanything.ai.project';
+  const recall = () => { try { return window.localStorage.getItem(STORE) || ''; } catch { return ''; } };
+  const remember = folder => { try { if (folder) window.localStorage.setItem(STORE, folder); } catch { /* not kept */ } };
+  let lastProject = recall(); // remembered for the next «In un progetto»
+  let updating = null;     // the recorded repository folder an «Aggiorna» confirmation is about
   const names = new Map(); // entry id -> name, for the card buttons
 
   const scope = () => current?.kind === 'repo' ? 'project' : (dialog.querySelector('input[name="ai-scope"]:checked')?.value || 'project');
@@ -113,8 +127,15 @@
 
   function confirmState() {
     if (!current) return;
+    if (updating) {
+      confirmButton.disabled = busy || !current.lifecycle_enabled;
+      confirmButton.title = current.lifecycle_enabled ? W.update : W.readOnly;
+      setText(confirmButton, busy ? W.working2 : `${W.update} · ${current.pin?.tag || ''}`);
+      return;
+    }
     let reason = '';
     if (!current.lifecycle_enabled) reason = W.readOnly;
+    else if (current.kind === 'repo' && !current.pin) reason = W.noPin;
     else if (current.kind !== 'repo' && !current.tools.some(tool => tool.found)) reason = W.noPrograms;
     else if (current.kind !== 'repo' && checkedTools().length === 0) reason = W.noPrograms;
     else if (scope() === 'project' && !project()) reason = W.chooseFirst;
@@ -138,8 +159,12 @@
   function paintSummary() {
     if (!current) return;
     const parts = [];
-    if (current.kind === 'repo') {
-      parts.push(`${W.clones} ${current.repo} ${W.into} ${project() || '…'}.`);
+    if (updating) {
+      parts.push(`${W.updateFrom} ${updating.path} ${W.updateTo} ${current.pin.tag} (SHA-256 ${current.pin.sha256}).`, W.replaced, W.unverified);
+    } else if (current.kind === 'repo') {
+      const pin = current.pin;
+      parts.push(`${pin ? W.fetches : W.clones} ${current.repo}${pin ? ` ${W.atTag} ${pin.tag} (SHA-256 ${pin.sha256})` : ''} ${W.into} ${project() || '…'}.`);
+      if (pin) parts.push(W.unverified);
     } else {
       const verb = current.kind === 'skill' ? W.copies : W.writes;
       for (const id of checkedTools()) {
@@ -191,7 +216,8 @@
       const text = document.createElement('span');
       const toolName = view.tool ? (current.tools.find(tool => tool.id === view.tool)?.name || view.tool) : '';
       const live = view.live === 'installed' ? W.liveInstalled : view.live === 'conflict' ? W.liveConflict : W.liveGone;
-      text.textContent = `${toolName ? toolName + ' · ' : ''}${view.scope === 'project' ? (view.project || '') : W.global} · ${view.path} · ${live}`;
+      const tag = view.tag ? ` · ${W.installedTag} ${view.tag}` : '';
+      text.textContent = `${toolName ? toolName + ' · ' : ''}${view.scope === 'project' ? (view.project || '') : W.global} · ${view.path}${tag} · ${live}`;
       row.append(text);
       if (view.kind === 'repo') {
         const open = document.createElement('button');
@@ -199,6 +225,19 @@
         open.disabled = view.live !== 'installed';
         open.addEventListener('click', () => run(() => invoke('ai_open_folder', {entryId: current.entry}), W.openedMsg));
         row.append(open);
+        // Aggiorna asks first (it replaces the folder's files); Elimina takes away only the folder we installed.
+        const refresh = document.createElement('button');
+        refresh.type = 'button'; refresh.className = 'btn';
+        refresh.textContent = view.update ? W.update : W.updated;
+        refresh.disabled = !view.update || view.live !== 'installed' || !current.pin;
+        refresh.addEventListener('click', () => { updating = view; paint(); confirmButton.focus(); });
+        row.append(refresh);
+        const erase = document.createElement('button');
+        erase.type = 'button'; erase.className = 'btn'; erase.textContent = W.delete;
+        erase.disabled = view.live === 'conflict';
+        erase.title = view.live === 'conflict' ? W.conflictNote : W.delete;
+        erase.addEventListener('click', () => run(() => invoke('ai_remove', {entryId: current.entry, tool: null, scope: view.scope, project: view.project}), W.removedMsg));
+        row.append(erase);
       } else {
         const remove = document.createElement('button');
         remove.type = 'button'; remove.className = 'btn'; remove.textContent = W.remove;
@@ -232,6 +271,10 @@
     paintTools();
     paintSummary();
     paintRecords();
+    // While an update is being confirmed, only the question and its two buttons are left.
+    scopeBox.hidden = Boolean(updating);
+    if (updating) { programsBox.hidden = true; recordedBox.hidden = true; }
+    setText(cancelButton, W.cancel);
     confirmState();
   }
 
@@ -284,6 +327,11 @@
 
   confirmButton.addEventListener('click', () => {
     if (!current || confirmButton.disabled) return;
+    if (updating) {
+      const target = updating;
+      run(() => invoke('ai_update', {entryId: current.entry, project: target.project}), W.updateMsg).then(() => { updating = null; if (current) paint(); refreshStates(); });
+      return;
+    }
     const args = {entryId: current.entry, scope: scope(), project: project(), tools: checkedTools()};
     run(() => invoke('ai_install', args), W.installedMsg).then(() => {
       // A clean install closes the window; the card button now says «Installato · Gestisci».
@@ -291,23 +339,25 @@
       if ((current.recorded || []).some(view => view.live === 'installed')) dialog.close();
     });
   });
-  cancelButton.addEventListener('click', () => dialog.close());
+  cancelButton.addEventListener('click', () => { if (updating) { updating = null; paint(); } else dialog.close(); });
   // Enter in the path field confirms the path, it does not submit the dialog closed.
   dialog.querySelector('form').addEventListener('submit', event => event.preventDefault());
-  dialog.addEventListener('cancel', event => { event.preventDefault(); dialog.close(); });
-  dialog.addEventListener('close', () => { current = null; opener?.focus({preventScroll: true}); opener = null; });
+  dialog.addEventListener('cancel', event => { event.preventDefault(); if (updating) { updating = null; paint(); } else dialog.close(); });
+  dialog.addEventListener('close', () => { current = null; updating = null; opener?.focus({preventScroll: true}); opener = null; });
   el('.ai-install-choose').addEventListener('click', async () => {
     try {
       const folder = await invoke('ai_choose_folder');
       if (folder) {
         pathInput.value = folder;
         lastProject = folder;
+        remember(folder);
         if (current) await refreshOverview(current.entry);
       }
     } catch (error) { fail(String(error)); }
   });
   pathInput.addEventListener('change', () => {
     lastProject = pathInput.value.trim();
+    remember(lastProject);
     if (current) refreshOverview(current.entry).catch(error => fail(String(error)));
   });
   for (const radio of dialog.querySelectorAll('input[name="ai-scope"]')) {
@@ -320,11 +370,13 @@
   // The card buttons: «Installa» becomes «Installato · Gestisci» when a recorded install is live.
   async function refreshStates() {
     let states;
+    let behind = {};
     try { states = await invoke('ai_install_states'); } catch { return; }
+    try { behind = (await invoke('ai_update_states')) || {}; } catch { behind = {}; }
     for (const button of document.querySelectorAll('[data-ai-install][data-ai-kind]')) {
       const installed = Boolean(states[button.dataset.aiInstall]);
       const name = names.get(button.dataset.aiInstall) || button.dataset.aiName || button.dataset.aiInstall;
-      const text = installed ? W.installed : W.install;
+      const text = installed ? (behind[button.dataset.aiInstall] ? W.updateManage : W.installed) : W.install;
       setText(button, text);
       button.setAttribute('aria-label', `${text} · ${name}`);
       button.classList.toggle('ai-installed', installed);

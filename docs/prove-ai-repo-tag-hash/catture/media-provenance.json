@@ -1,0 +1,46 @@
+{
+  "catture": [
+    {
+      "file": "ai-installa-repo-conferma-en.png",
+      "sha256": "4a4ab2de18a08b8beef584491ce886109b00f8bb5741ca2420362016a03856ff",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Chrome headless su Linux, pagina dell'app con comandi simulati, finestra di dialogo della scheda AI"
+    },
+    {
+      "file": "ai-installa-repo-conferma-it.png",
+      "sha256": "79c23793f5c6810fee39bc2b73fb4c422f74e98b540310e58acbef5ab900b3e4",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Chrome headless su Linux, pagina dell'app con comandi simulati, finestra di dialogo della scheda AI"
+    },
+    {
+      "file": "ai-repo-aggiorna-conferma-en.png",
+      "sha256": "a07cd3327f2ea1055c606a7de6ef06bf6b66e56db167d58f5f567f6303e0b78d",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Chrome headless su Linux, pagina dell'app con comandi simulati, finestra di dialogo della scheda AI"
+    },
+    {
+      "file": "ai-repo-aggiorna-conferma-it.png",
+      "sha256": "74d4d35253f2a040a7ef52902052df9864673973fa32a194409ecfee7a02ffee",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Chrome headless su Linux, pagina dell'app con comandi simulati, finestra di dialogo della scheda AI"
+    },
+    {
+      "file": "ai-repo-gestisci-en.png",
+      "sha256": "a4b3a613f890ff29f00c16450ad83b28ef091bc21033b9fd3cdc4f336d111817",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Chrome headless su Linux, pagina dell'app con comandi simulati, finestra di dialogo della scheda AI"
+    },
+    {
+      "file": "ai-repo-gestisci-it.png",
+      "sha256": "fbc39895416062886730217e86014413bf87c2218c987e43a2675bc88be16e11",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Chrome headless su Linux, pagina dell'app con comandi simulati, finestra di dialogo della scheda AI"
+    }
+  ]
+}

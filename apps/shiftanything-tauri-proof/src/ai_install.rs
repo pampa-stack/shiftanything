@@ -48,6 +48,30 @@ pub struct RecordView {
     #[serde(flatten)]
     pub record: Record,
     pub live: &'static str,
+    /// The tag and archive hash a repository folder was installed from (its marker), when known.
+    pub tag: Option<String>,
+    pub sha256: Option<String>,
+    /// The catalog pins another tag or hash than the one installed: Aggiorna has something to do.
+    pub update: bool,
+}
+
+/// The fixed tag and hash a repository entry installs from, shown in the confirmation.
+#[derive(Serialize)]
+pub struct PinView {
+    pub tag: String,
+    pub sha256: String,
+}
+
+/// The installed tag and hash of a repository record and whether the catalog pins something else.
+fn repo_versions(record: &Record) -> (Option<String>, Option<String>, bool) {
+    if record.kind != "repo" {
+        return (None, None, false);
+    }
+    let dir = Path::new(&record.path);
+    let (tag, sha) = (artcraft_launcher_native::ai_install_pinned::marker_tag(dir), artcraft_launcher_native::ai_install_pinned::marker_sha256(dir));
+    let pinned = ai_install::install_spec(&record.entry).and_then(|spec| spec.pin.as_ref());
+    let update = dir.is_dir() && pinned.is_some_and(|pin| sha.as_deref() != Some(pin.sha256.as_str()));
+    (tag, sha, update)
 }
 
 #[derive(Serialize)]
@@ -57,6 +81,8 @@ pub struct Overview {
     pub kind: String,
     pub repo: String,
     pub installable: bool,
+    /// Repositories only: the tag and hash the install would fetch.
+    pub pin: Option<PinView>,
     pub env: Vec<String>,
     pub tools: Vec<ToolView>,
     pub recorded: Vec<RecordView>,
@@ -252,6 +278,40 @@ pub fn ai_install_states(state: tauri::State<'_, Mutex<NativeState>>) -> Result<
     Ok(states)
 }
 
+/// The repository entries whose installed folder is behind the catalog's pinned tag: the card
+/// button says «Aggiorna» for them.
+#[tauri::command]
+pub fn ai_update_states(state: tauri::State<'_, Mutex<NativeState>>) -> Result<BTreeMap<String, bool>, String> {
+    let (_, _, root) = profile(&state)?;
+    let mut updates = BTreeMap::new();
+    for record in load_records(&root)? {
+        if repo_versions(&record).2 {
+            updates.insert(record.entry.clone(), true);
+        }
+    }
+    Ok(updates)
+}
+
+/// Aggiorna: bring the recorded repository folder to the tag and hash the catalog pins now. It goes
+/// through the same confined request the headless interface uses, so both do the same thing.
+#[tauri::command]
+pub fn ai_update(entry_id: String, project: Option<String>, state: tauri::State<'_, Mutex<NativeState>>) -> Result<Outcome, String> {
+    let (enabled, isolated, root) = profile(&state)?;
+    if !enabled {
+        return Err("Read-only proof".into());
+    }
+    let request = artcraft_launcher_core::ai_install::AiRequest {
+        id: "ui-update".into(),
+        operation: artcraft_launcher_core::automation::Operation::Update,
+        entry: entry_id,
+        scope: InstallScope::Project,
+        tools: Vec::new(),
+        project,
+    };
+    let done = automation_roots(isolated, &root)?.execute_confirmed(&request)?;
+    Ok(Outcome { installed: Vec::new(), removed: Vec::new(), errors: done.errors })
+}
+
 /// Everything the «dove installare» window shows for one entry at one destination.
 #[tauri::command]
 pub fn ai_install_overview(entry_id: String, project: Option<String>, state: tauri::State<'_, Mutex<NativeState>>) -> Result<Overview, String> {
@@ -300,7 +360,8 @@ pub fn ai_install_overview(entry_id: String, project: Option<String>, state: tau
         .filter(|record| record.entry == entry_id)
         .map(|record| {
             let live = record_live(isolated, &root, &record);
-            RecordView { record, live: label(live) }
+            let (tag, sha256, update) = repo_versions(&record);
+            RecordView { record, live: label(live), tag, sha256, update }
         })
         .collect();
     Ok(Overview {
@@ -309,6 +370,7 @@ pub fn ai_install_overview(entry_id: String, project: Option<String>, state: tau
         kind: entry.kind.clone(),
         repo: entry.repo.clone(),
         installable: spec.is_some(),
+        pin: spec.and_then(|s| s.pin.as_ref()).map(|pin| PinView { tag: pin.tag.clone(), sha256: pin.sha256.clone() }),
         env: spec.and_then(|s| s.mcp.as_ref()).map(|mcp| mcp.env.clone()).unwrap_or_default(),
         tools,
         recorded,

@@ -511,7 +511,7 @@ impl NativeState {
                 entry
             })
             .collect();
-        for id in artcraft_launcher_core::flathub::IDS {
+        for id in artcraft_launcher_core::flathub::IDS.into_iter().chain(artcraft_launcher_core::flathub::catalog_ids()) {
             let Some(state) = self.backend.flatpak_status(id) else { continue };
             insert_repository_entry(
                 &mut apps,

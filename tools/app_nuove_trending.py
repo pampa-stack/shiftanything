@@ -30,6 +30,7 @@ f/app-nuove-AAAA-MM-GG e apre la PR delle proposte. I testi delle fonti non sono
 import argparse
 from collections import Counter
 import json
+from html import unescape
 import re
 import subprocess
 import sys
@@ -45,6 +46,7 @@ from urllib.request import Request, urlopen
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from agente_schema import write_atomic
 import aggiorna_release as releases
+from controllo_github import adult_reason
 import pr_automatica
 import standard_installabile as standard
 
@@ -490,6 +492,7 @@ def github_hn(repos):
     campi = """
         name nameWithOwner stargazerCount isArchived
         licenseInfo { spdxId }
+        description repositoryTopics(first: 100) { nodes { topic { name } } }
         defaultBranchRef { target { oid } }
         object(expression: "HEAD:") { ... on Tree { entries { name type } } }
         latestRelease {
@@ -521,7 +524,7 @@ def github_hn(repos):
 
 
 def metadati_hn(candidati, cache, leggi=github_hn):
-    directory = cache / "github"
+    directory = cache / "github-con-topic"
     for indice in range(0, len(candidati), 12):
         gruppo = []
         for voce in candidati[indice:indice + 12]:
@@ -577,6 +580,10 @@ NOME_LICENZA = re.compile(r"(?:licen[cs]e|copying)(?:[._-][a-z0-9._-]+)?", re.I)
 def filtro_hn(dato, oggi):
     if not dato:
         return "repository non disponibile"
+    topics = (dato.get("repositoryTopics") or {}).get("nodes") or []
+    motivo = adult_reason({**dato, "topics": [item["topic"]["name"] for item in topics]})
+    if motivo:
+        return motivo
     if dato["isArchived"]:
         return "repository archiviato"
     if dato["stargazerCount"] <= standard.MIN_STARS:
@@ -782,7 +789,16 @@ def esegui(cards, cache, max_repo, oggi, scarica_pagina=scarica, trending=TRENDI
             pagina = pagina_repo(pagina_html)
             if stelle and pagina["stars"] is None:
                 pagina["stars"] = stelle
-            if pagina["stars"] is None or pagina["stars"] <= standard.MIN_STARS or pagina["archived"]:
+            descrizione = re.search(r'<meta name="description" content="([^"]*)"', pagina_html)
+            topics = re.findall(r'<a(?=[^>]*\bdata-component="TopicTag")[^>]* href="/topics/([\w-]+)"', pagina_html)
+            motivo_adulti = adult_reason({
+                "description": unescape(descrizione[1]) if descrizione else None,
+                "topics": topics,
+                "isNsfw": bool(re.search(r'"isNsfw"\s*:\s*true\b', pagina_html)),
+            })
+            if motivo_adulti:
+                scheda, motivo = None, motivo_adulti
+            elif pagina["stars"] is None or pagina["stars"] <= standard.MIN_STARS or pagina["archived"]:
                 scheda, motivo = None, "stelle non oltre 1000" if pagina["stars"] is not None and not pagina["archived"] else "archiviato o senza stelle"
             elif pagina["license"] not in LICENZE_APERTE:
                 scheda, motivo = None, "nessuna licenza open source dichiarata"
@@ -810,7 +826,7 @@ def esegui(cards, cache, max_repo, oggi, scarica_pagina=scarica, trending=TRENDI
 def testo_rapporto(proposte, rapporto, topic=False):
     righe = [f"# App nuove, giro del {rapporto['giorno']}", "",
              f"Letti dalle fonti: {rapporto['letti_dalle_fonti']} repository. Già nel catalogo: {rapporto['gia_in_catalogo']}. "
-             f"Già valutati nei giorni scorsi: {rapporto['gia_valutati']}. Valutati oggi: {rapporto['valutati_oggi']} "
+             f"Già valutati prima di questo giro: {rapporto['gia_valutati']}. Valutati oggi: {rapporto['valutati_oggi']} "
              f"(ancora in coda: {rapporto['ancora_da_valutare']}). **Proposte: {rapporto['proposte']}.**", ""]
     if proposte:
         righe += ["| App | Stelle | Licenza | Sistemi che passano | Fonte |", "|---|---:|---|---|---|"]
@@ -860,6 +876,11 @@ def ricostruisci_hacker_news(rilevazioni, uscita):
             release = release_hn(rilevata["release"])
             if (release["tag_name"], release["html_url"]) != (card["release"]["version"], card["release"]["source"]):
                 raise ValueError(f"{app_id}: release diversa da quella del giro")
+            # Una discordanza nel manifesto della release sospende la lettura statica Mac.
+            digest_discordante = any(
+                righe.get(app_id, {}).get("why") == controllo.DIGEST_MISMATCH
+                for righe in esiti_auto["systems"].values()
+            )
             for sistema, lettura in rilevata["letture"].items():
                 if sistema not in standard.SYSTEMS:
                     raise ValueError(f"{app_id}: sistema {sistema} sconosciuto")
@@ -877,6 +898,8 @@ def ricostruisci_hacker_news(rilevazioni, uscita):
                                        (("tag", "tag"), ("asset", "asset"), ("sha256", "sha256"), ("size", "bytes"))))
                 if offerta:
                     offerte[os_name].add(app_id)
+                if sistema == "macos/arm64" and digest_discordante and not offerta:
+                    esito.update(passes=False, why="digest discordante nella stessa release")
                 esito["offered"] = offerta
                 if esito_auto.get("note"):
                     esito["note"] = esito_auto["note"]

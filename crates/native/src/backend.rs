@@ -630,7 +630,11 @@ impl NativeBackend {
             }
         };
         let source: Option<Arc<dyn ReleaseSource>> = if channel == artcraft_launcher_core::nightly::InstallChannel::Stable {
-            http.clone().map(|h| Arc::new(GitHubSource::new(h, paths.release_cache())) as Arc<dyn ReleaseSource>)
+            http.clone().map(|h| {
+                // The signed file of releases answers first; GitHub's API is the way out (#661).
+                let feed = crate::shift_releases::ReleaseFeed::new(&paths, h.clone());
+                Arc::new(crate::shift_releases::FeedSource::new(GitHubSource::new(h, paths.release_cache()), feed)) as Arc<dyn ReleaseSource>
+            })
         } else {
             None
         }; // Nightly never reads/writes the ordinary release-body cache.

@@ -111,7 +111,10 @@ build.MARK = lambda size=26, cls='mark', **kw: f'<img class="{cls}" width="{size
 design.MARK = build.MARK
 # Explicitly read-only at this checkpoint: no preview/simulated installs or generic command bridge.
 def action(lang, app):
-    label = design.local(lang, 'repo' if app['delivery'] == 'repo' else 'install')
+    if app['delivery'] == 'repo':
+        return (f'<a class="btn" href="{escape(app["repo"])}" data-catalog-link="{escape(app["id"])}" '
+                f'target="_blank" rel="noopener noreferrer">{design.local(lang, "repo")}</a>')
+    label = 'Installa' if lang == 'it' else 'Install'
     reason = 'Prova di sola lettura' if lang == 'it' else 'Read-only proof'
     return f'<button class="btn" type="button" data-native-app="{app["id"]}" disabled title="{reason}">{label}</button>'
 design.action = action

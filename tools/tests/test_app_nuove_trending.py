@@ -7,6 +7,7 @@ from unittest.mock import patch
 from datetime import date
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import app_nuove_trending as nuove
@@ -55,6 +56,68 @@ def mondo(repo, stelle, *, release=True, licenza="MIT", file=None):
 
 
 class TestAppNuove(unittest.TestCase):
+    def test_topic_desktop_deduplica_e_riusa_le_release_anche_per_solo_repo(self):
+        # Ricerca, licenze e release fittizie scritte per il test.
+        def item(repo, stars=2000, license="MIT", **fields):
+            return {"full_name": repo, "stargazers_count": stars, "license": {"spdx_id": license}, **fields}
+
+        def ricerca(endpoint):
+            query = parse_qs(urlsplit(endpoint).query)
+            self.assertEqual(query["sort"], ["stars"])
+            self.assertEqual(query["order"], ["desc"])
+            if query["q"][0].startswith("topic:gtk "):
+                rows = [item("o/REPO", 4000)]
+            else:
+                rows = [item("o/old", 8000), item("o/gia", 7000), item("o/scartato", 6500),
+                        item("o/prerelease", 6000), item("o/missing", 5500), item("o/repo", 4000),
+                        item("o/desktop", 3500), item("o/closed", 3000, "NOASSERTION"),
+                        item("o/archived", archived=True), item("o/piccolo", 1000)]
+            return {"items": rows, "total_count": len(rows)}
+
+        richieste = []
+
+        def release(repo):
+            richieste.append(repo)
+            if repo == "o/missing":
+                return None
+            base = f"https://github.com/{repo}/releases"
+            assets = [{"name": "desktop-x64.AppImage", "size": 100, "digest": f"sha256:{SHA}",
+                       "browser_download_url": f"{base}/download/v1/desktop-x64.AppImage"}]
+            return {"tag_name": "v1", "published_at": "2020-01-01" if repo == "o/old" else "2026-11-20",
+                    "html_url": f"{base}/tag/v1", "draft": False, "prerelease": repo == "o/prerelease",
+                    "assets": assets if repo == "o/desktop" else [], "body": "Descrizione da ignorare"}
+
+        with tempfile.TemporaryDirectory() as cartella:
+            cache = Path(cartella)
+            (cache / "stato.json").write_text('{"o/scartato":{"proposta":false,"data":"2026-01-01"}}')
+            cards = [{"id": "gia", "repo": "https://github.com/O/Gia"}]
+            args = (cards, cache, OGGI)
+            deps = {"api": ricerca, "leggi": release, "topic": ("desktop-app", "gtk")}
+            proposte, rapporto = nuove.esegui_topic_desktop(*args, **deps)
+            self.assertEqual([p["id"] for p in proposte], ["repo", "desktop"])
+            self.assertEqual(proposte[0]["proposta"]["sistemi"], {})
+            self.assertIn("linux/x64", proposte[1]["proposta"]["sistemi"])
+            self.assertEqual(sorted(richieste), ["o/desktop", "o/missing", "o/old", "o/prerelease", "o/repo"])
+            self.assertEqual((rapporto["gia_in_catalogo"], rapporto["gia_valutati"]), (1, 1))
+            self.assertEqual(sum(rapporto["scartati_perche"].values()), 4)
+            self.assertNotIn("Descrizione da ignorare", json.dumps(proposte))
+            richieste.clear()
+            self.assertEqual(nuove.esegui_topic_desktop(*args, **deps)[0], proposte)
+            self.assertEqual(richieste, [])
+
+    def test_topic_desktop_seguita_la_paginazione(self):
+        numeri = []
+
+        def ricerca(endpoint):
+            page = int(parse_qs(urlsplit(endpoint).query)["page"][0])
+            numeri.append(page)
+            start, count = (0, 100) if page == 1 else (100, 1)
+            return {"total_count": 101, "items": [{"full_name": f"o/app{i}", "stargazers_count": 2000}
+                                                 for i in range(start, start + count)]}
+
+        self.assertEqual(len(list(nuove.topic_repos("desktop-app", 1000, ricerca))), 101)
+        self.assertEqual(numeri, [1, 2])
+
     def test_trending_liste_e_pagine_si_leggono(self):
         self.assertEqual(nuove.da_trending(riga_trending("o/app", "12,345", "Un <b>editor</b>")), [("o/app", 12345)])
         testo = "[a](https://github.com/o/uno) https://github.com/O/Uno.git [b](https://github.com/topics/ai) https://github.com/p/due."

@@ -166,7 +166,8 @@ def proven(verified, system, app_id):
 def to_ask(cards, verified):
     """Le schede su GitHub non provate su almeno un sistema, con le stelle oltre la soglia."""
     return [card for card in cards
-            if card.get("delivery") != "repo" and repository(card) and ((card.get("stars") or {}).get("count") or 0) > standard.MIN_STARS
+            if card.get("delivery") != "repo" and repository(card)
+            and ((card.get("stars") or {}).get("count") or 0) > standard.MIN_STARS
             and any(not proven(verified, system, card["id"]) for system in standard.SYSTEMS)]
 
 

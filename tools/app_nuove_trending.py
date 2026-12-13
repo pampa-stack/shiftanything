@@ -7,6 +7,7 @@ una chiamata API per repository. Lo standard valuta il pacchetto per ogni sistem
 I repository con release recente e senza pacchetti candidati sono proposti con il solo link.
 
     python3 tools/app_nuove_trending.py --cache CARTELLA [--out CARTELLA] [--apri-pr]
+    python3 tools/app_nuove_trending.py --cache CARTELLA --topic-desktop [--topic-stelle-min 1000]
     python3 tools/app_nuove_trending.py importa --cache CARTELLA
 
 Con `--hacker-news` il giro separato legge Show HN e la prima pagina corrente via Algolia,
@@ -17,6 +18,10 @@ Con `--riproduci-hacker-news` rigenera offline i tre file del rapporto del giro 
 
 Il giro dei topic usa la ricerca GitHub, legge il testo delle licenze e include
 anche i repository senza pacchetto. Le risposte ridotte restano nella cache.
+
+Con `--topic-desktop` si cercano solo i topic desktop tramite GitHub, senza tetto giornaliero. Una scheda candidata
+richiede una release stabile recente anche quando manca il pacchetto. Le descrizioni, la lettura della licenza e
+la decisione finale del controllo automatico restano da completare come indicato nella scheda.
 
 Scrive le proposte in JSON e il rapporto in Markdown. Con --apri-pr prepara il ramo
 f/app-nuove-AAAA-MM-GG e apre la PR delle proposte. I testi delle fonti non sono copiati.
@@ -30,6 +35,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
@@ -64,7 +70,6 @@ LICENZE_APERTE = {
 SENZA_PACCHETTO = {"nessun pacchetto per questo sistema e chip", "solo pacchetti di un altro componente"}
 
 TOPIC_USO = ("productivity", "self-hosted", "note-taking", "privacy", "developer-tools", "multimedia", "education")
-NOME_REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+")
 LICENZE_TOPIC = {
     "MIT": "permission is hereby granted, free of charge",
     "Apache-2.0": "apache license version 2.0",
@@ -85,6 +90,122 @@ LICENZE_TOPIC = {
 }
 FILE_LICENZA = ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING", "COPYING.md", "LICENCE",
                 "LICENCE.md", "LICENCE.txt", "license", "license.md", "license.txt", "License.md")
+
+TOPIC_DESKTOP = ("desktop-app", "macos", "windows", "linux", "electron", "tauri", "gtk", "qt")
+REPO_INTERO = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9-]*/[a-zA-Z0-9_.-]+")
+LICENZE_TOPIC_DESKTOP = frozenset({
+    "0BSD", "Apache-2.0", "AGPL-3.0", "Artistic-2.0", "BSD-2-Clause", "BSD-3-Clause", "BSL-1.0",
+    "ECL-2.0", "EPL-1.0", "EPL-2.0", "GPL-2.0", "GPL-3.0", "ISC", "LGPL-2.0", "LGPL-2.1",
+    "LGPL-3.0", "MIT", "MPL-2.0", "MS-PL", "NCSA", "OSL-3.0", "PostgreSQL", "Unlicense", "Zlib",
+})
+
+
+def ricerca_github(endpoint):
+    risposta = subprocess.run(["gh", "api", "--hostname", "github.com", "--method", "GET", endpoint],
+                              check=False, capture_output=True, text=True, timeout=30)
+    if risposta.returncode:
+        if any(f"(HTTP {code})" in risposta.stderr for code in (403, 429)):
+            raise LimiteGitHub("GitHub ha limitato la ricerca per topic")
+        raise ValueError("ricerca GitHub non disponibile")
+    return json.loads(risposta.stdout)
+
+
+class LimiteGitHub(ValueError):
+    pass
+
+
+def topic_repos(topic, stelle_min, api=ricerca_github):
+    """GitHub Search limita ogni ricerca ai primi 1.000 risultati."""
+    for page in range(1, 11):
+        query = urlencode({"q": f"topic:{topic} stars:>{stelle_min} archived:false fork:false",
+                           "sort": "stars", "order": "desc", "per_page": 100, "page": page})
+        dati = api(f"search/repositories?{query}")
+        if dati.get("incomplete_results"):
+            raise ValueError("ricerca GitHub incompleta")
+        elementi = dati["items"]
+        for item in elementi:
+            repo, stelle = item.get("full_name", ""), item.get("stargazers_count")
+            if (REPO_INTERO.fullmatch(repo) and repo.split("/")[1] not in {".", ".."}
+                    and type(stelle) is int and stelle > stelle_min and not (item.get("archived") or item.get("fork"))):
+                yield repo, stelle, (item.get("license") or {}).get("spdx_id")
+        if len(elementi) < 100 or page * 100 >= dati["total_count"]:
+            break
+        if api is ricerca_github:
+            time.sleep(2.2)
+
+
+def esegui_topic_desktop(cards, cache, oggi, stelle_min=standard.MIN_STARS, api=ricerca_github,
+                 leggi=releases.github, topic=TOPIC_DESKTOP):
+    """Valuta i risultati dei topic in ordine di stelle e conserva su disco la release di ogni repo."""
+    cercati, errori = {}, []
+    for nome in topic:
+        try:
+            for repo, stelle, licenza in topic_repos(nome, stelle_min, api):
+                cercati.setdefault(repo.lower(), (repo, stelle, licenza, nome))
+        except LimiteGitHub:
+            raise
+        except (OSError, ValueError, subprocess.TimeoutExpired) as errore:
+            errori.append(f"topic {nome}: {errore.__class__.__name__}")
+        if api is ricerca_github:
+            time.sleep(2.2)
+    gia = repo_del_catalogo(cards)
+    usati = {c["id"] for c in cards}
+    valutati = {}
+    path = cache / "stato.json"
+    if path.is_file():
+        valutati = json.loads(path.read_text(encoding="utf-8"))
+    cache_release = standard.Cache(cache / "release", leggi)
+    da_valutare = sorted((riga for key, riga in cercati.items() if key not in gia and key not in valutati),
+                         key=lambda riga: (-riga[1], riga[0].lower()))
+
+    def leggi_e_filtra(riga):
+        repo, stelle, licenza, nome = riga
+        if licenza not in LICENZE_TOPIC_DESKTOP:
+            return None, "nessuna licenza open source riconosciuta", None
+        try:
+            release = cache_release.release(repo)
+        except (OSError, ValueError, subprocess.TimeoutExpired) as errore:
+            if any(f"(HTTP {code})" in str(errore) for code in (403, 429)):
+                raise ValueError("GitHub ha limitato le richieste per le release") from errore
+            return None, None, f"{repo}: {errore.__class__.__name__}"
+        if release.get("missing"):
+            return None, "nessuna release", None
+        if not standard.stable_release(release):
+            return None, "ultima release non stabile", None
+        eta = standard.age_days(release, oggi)
+        if eta is None or not 0 <= eta <= standard.RELEASE_MAX_DAYS:
+            return None, "release senza data valida negli ultimi 1095 giorni", None
+        return (repo, stelle, licenza, nome, release), None, None
+
+    proposte, scartati = [], {}
+    # I worker leggono solo le release. L'ordine delle schede e l'assegnazione degli ID seguono le stelle.
+    worker = 4
+    with ThreadPoolExecutor(max_workers=worker) as pool:
+        letture = (esito for i in range(0, len(da_valutare), worker)
+                   for esito in pool.map(leggi_e_filtra, da_valutare[i:i + worker]))
+        for dati, motivo, errore in letture:
+            if errore:
+                errori.append(errore)
+            if motivo:
+                scartati[motivo] = scartati.get(motivo, 0) + 1
+            if dati:
+                repo, stelle, licenza, nome, release = dati
+                scheda, _ = valuta(repo, {"stars": stelle, "license": licenza, "archived": False},
+                                   release, oggi, usati, ammetti_repo=True, licenze=LICENZE_TOPIC_DESKTOP)
+                scheda["fonte"] = f"topic {nome}"
+                scheda["release"] = {"version": release["tag_name"], "date": release["published_at"][:10],
+                                     "source": release["html_url"]}
+                usati.add(scheda["id"])
+                proposte.append(scheda)
+    return proposte, {
+        "giorno": oggi.isoformat(), "fonti_totali": len(topic),
+        "fonti_fallite": sum(e.startswith("topic ") for e in errori),
+        "letti_dalle_fonti": len(cercati), "gia_in_catalogo": len(cercati.keys() & gia),
+        "gia_valutati": len(cercati.keys() & (valutati.keys() - gia)),
+        "valutati_oggi": len(da_valutare), "ancora_da_valutare": 0, "proposte": len(proposte),
+        "scartati_perche": scartati, "errori": errori, "topic_desktop": True,
+    }
+
 
 
 def cerca_topic(topic, cache, api):
@@ -148,7 +269,7 @@ def esegui_topic(cards, cache, oggi, esclusi=(), api=releases.github_api, releas
         try:
             for dati in cerca_topic(topic, cache_ricerca, api):
                 repo = dati["repo"]
-                if NOME_REPO.fullmatch(repo) and repo.split("/")[1] not in (".", ".."):
+                if REPO_INTERO.fullmatch(repo) and repo.split("/")[1] not in (".", ".."):
                     fonti.setdefault(repo.lower(), {**dati, "fonte": f"topic {topic}"})
         except (OSError, ValueError, subprocess.TimeoutExpired) as errore:
             fonti_fallite += 1
@@ -566,9 +687,9 @@ def pagina_repo(html):
 
 
 def chiave_repo(url_o_repo):
-    url = url_o_repo if url_o_repo.startswith("http") else f"https://github.com/{url_o_repo}"
-    repo = repo_hn(url)
-    return (repo or url_o_repo).lower()
+    url = urlsplit(url_o_repo if "://" in url_o_repo else f"https://github.com/{url_o_repo}")
+    repo = "/".join(url.path.strip("/").split("/")[:2]).removesuffix(".git")
+    return repo.lower() if url.hostname == "github.com" and REPO_INTERO.fullmatch(repo) else url_o_repo.lower()
 
 
 def repo_del_catalogo(schede):
@@ -588,14 +709,14 @@ def id_libero(nome, usati):
     return candidato
 
 
-def valuta(repo, pagina, release, oggi, usati_id, ammetti_repo=False):
+def valuta(repo, pagina, release, oggi, usati_id, *, ammetti_repo=False, licenze=LICENZE_APERTE):
     """La scheda proposta, o (None, motivo). `pagina` da pagina_repo, `release` dalla cache dello standard."""
     if pagina["stars"] is None:
         return None, "stelle non lette"
     if pagina.get("archived"):
         return None, "repository archiviato"
     licenza = pagina["license"] or ""
-    if licenza.removesuffix("-only").removesuffix("-or-later") not in LICENZE_APERTE:
+    if licenza.removesuffix("-only").removesuffix("-or-later") not in licenze:
         return None, "nessuna licenza open source dichiarata"
     nome = repo.split("/")[1]
     scheda = {"id": id_libero(nome, usati_id), "name": nome, "repo": f"https://github.com/{repo}"}
@@ -704,6 +825,8 @@ def testo_rapporto(proposte, rapporto, topic=False):
         righe += ["Pagine non lette (si ritenta domani):", ""] + [f"- {e}" for e in rapporto["errori"]] + [""]
     if topic:
         righe += ["I pacchetti in tabella sono candidati. Gli esiti effettivi di «Installa» vengono dal controllo automatico."]
+    elif rapporto.get("topic_desktop"):
+        righe.append("Le proposte richiedono revisione editoriale e lettura della licenza. Il controllo automatico decide se mostrare Installa per ogni sistema.")
     else:
         righe += ["Le schede proposte hanno solo i campi che le pagine danno; `da_completare` elenca il resto. Nessuna app è nel catalogo "
                   "finché le schede non sono state completate e integrate."]
@@ -873,9 +996,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cache", type=Path, help="cartella che ricorda cosa è già stato valutato (e dove vanno il testo della PR e, senza --apri-pr, le proposte)")
     parser.add_argument("--max-repo", type=int, help="limite facoltativo di repository per una prova")
+    parser.add_argument("--topic-stelle-min", type=int, default=standard.MIN_STARS,
+                        help="soglia esclusiva per la ricerca per topic (minimo 1000)")
     parser.add_argument("--out", type=Path, help="dove scrivere le proposte (con --apri-pr: docs/proposte/app-nuove del repo; senza: CACHE/proposte, fuori dalla copia)")
     parser.add_argument("--apri-pr", action="store_true", help="ramo, commit, push e gh pr create")
     fonte = parser.add_mutually_exclusive_group()
+    fonte.add_argument("--topic-desktop", action="store_true", help="cerca solo nei topic GitHub desktop")
     fonte.add_argument("--hacker-news", action="store_true", help="solo Hacker News, senza tetto di repository")
     fonte.add_argument("--riproduci-hacker-news", type=Path, metavar="RILEVAZIONI",
                        help="rigenera offline le proposte pubblicate e la mac-list dalle rilevazioni del giro")
@@ -895,6 +1021,10 @@ def main(argv=None):
         parser.error("--cache è obbligatorio per scoprire nuovi repository")
     if argomenti.max_repo is not None and argomenti.max_repo < 1:
         parser.error("--max-repo deve essere positivo")
+    if argomenti.topic_desktop and argomenti.apri_pr:
+        parser.error("le proposte da topic richiedono revisione editoriale prima della PR")
+    if argomenti.topic_stelle_min < standard.MIN_STARS:
+        parser.error("--topic-stelle-min deve essere almeno 1000")
     oggi = datetime.now(timezone.utc).date()
     if argomenti.stato_precedente and not argomenti.topic_uso:
         parser.error("--stato-precedente richiede --topic-uso")
@@ -956,7 +1086,10 @@ def main(argv=None):
                 guardia.attiva(lambda: scritti)  # da qui, se il giro non finisce (errore, SIGTERM) i file del giorno si tolgono, anche dall'indice
             cards = json.loads(CARDS.read_text(encoding="utf-8"))
             cards.extend(json.loads(AI_CARDS.read_text(encoding="utf-8"))["entries"])
-            proposte, rapporto = esegui(cards, argomenti.cache, argomenti.max_repo, oggi, scarica_pagina=scarica)
+            if argomenti.topic_desktop:
+                proposte, rapporto = esegui_topic_desktop(cards, argomenti.cache, oggi, argomenti.topic_stelle_min)
+            else:
+                proposte, rapporto = esegui(cards, argomenti.cache, argomenti.max_repo, oggi, scarica_pagina=scarica)
             if rapporto["fonti_fallite"] and rapporto["fonti_fallite"] >= rapporto["fonti_totali"]:
                 # Nessuna fonte ha risposto (rete giù, GitHub irraggiungibile): non è «nessuna novità», è un giro non fatto. Systemd lo ritenta.
                 print(f"FALLITO: nessuna fonte ha risposto ({rapporto['fonti_fallite']} su {rapporto['fonti_totali']}): {'; '.join(rapporto['errori'][:4])}", file=sys.stderr)
@@ -967,7 +1100,8 @@ def main(argv=None):
                 print("Nessuna proposta oggi: niente file, niente PR.")
                 return 0
             uscita.mkdir(parents=True, exist_ok=True)
-            file_json, file_md = uscita / f"{oggi.isoformat()}.json", uscita / f"{oggi.isoformat()}.md"
+            giorno = f"{oggi.isoformat()}-topic-desktop" if argomenti.topic_desktop else oggi.isoformat()
+            file_json, file_md = uscita / f"{giorno}.json", uscita / f"{giorno}.md"
             scritti.extend([file_json, file_md])
             file_json.write_text(json.dumps({"giorno": oggi.isoformat(), "schede": proposte}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             file_md.write_text(testo_rapporto(proposte, rapporto), encoding="utf-8")

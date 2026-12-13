@@ -7,6 +7,8 @@ alle pagine serve alla pagina web, che non ha il launcher dietro; la Tauri usa l
     python3 tools/installabili_sistema.py             # riscrive frontend/installabili.json
     python3 tools/installabili_sistema.py --check     # fallisce se il file non è aggiornato
     python3 tools/installabili_sistema.py --numeri    # conteggi per sistema
+    python3 tools/installabili_sistema.py --scadenza  # il file ha più di 30 giorni?
+    python3 tools/installabili_sistema.py --today 2026-12-13   # data storica, solo se esplicita
 """
 
 import argparse
@@ -55,15 +57,30 @@ def render(doc):
     return json.dumps(doc, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
 
 
+def day(explicit, check, previous, now):
+    """La data del calcolo. Si rigenera con quella di oggi (gli esiti scadono dopo 30 giorni); una data storica solo se si
+    chiede con --today. Il controllo (`--check`) usa la data scritta nel file, così non cambia da un giorno all'altro."""
+    if explicit:
+        return explicit
+    if check and previous.get("date"):
+        return date.fromisoformat(previous["date"])
+    return now
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--numeri", action="store_true")
-    parser.add_argument("--today", type=date.fromisoformat, default=None, help="data del controllo (di base, quella scritta nel file)")
+    parser.add_argument("--today", type=date.fromisoformat, default=None, help="data storica del calcolo (di base: oggi; con --check: quella scritta nel file)")
+    parser.add_argument("--scadenza", action="store_true", help="fallisce se la data scritta nel file ha più di 30 giorni")
     args = parser.parse_args(argv)
     previous = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
-    today = args.today or (date.fromisoformat(previous["date"]) if previous.get("date") else date.today())
+    today = day(args.today, args.check, previous, date.today())
     doc = document(today)
+    if args.scadenza:
+        age = (date.today() - date.fromisoformat(previous["date"])).days if previous.get("date") else None
+        print(json.dumps({"data_del_file": previous.get("date"), "giorni": age}))
+        return 0 if age is not None and age <= 30 else 1
     if args.numeri:
         ids = {card["id"] for card in json.loads(CURATED.read_text(encoding="utf-8"))}
         offered = {name: set(values) for name, values in doc["systems"].items()}

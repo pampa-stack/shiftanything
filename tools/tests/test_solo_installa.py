@@ -35,6 +35,13 @@ class ElencoPerSistemaTest(unittest.TestCase):
         # Le schede senza «Installa» ovunque e senza repository GitHub non si vedono in App (il filtro le nasconde) e il feed non le può descrivere.
         self.assertEqual({entry["id"] for entry in stay}, {"yakuake"})
 
+    def test_la_data_e_oggi_salvo_richiesta_esplicita_e_il_controllo_usa_quella_del_file(self):
+        now, old = date(2027, 1, 20), {"date": "2026-12-13"}
+        self.assertEqual(installabili.day(None, False, old, now), now, "rigenerare usa la data di oggi, non quella del file")
+        self.assertEqual(installabili.day(date(2026, 12, 1), False, old, now), date(2026, 12, 1), "una data storica solo se esplicita")
+        self.assertEqual(installabili.day(None, True, old, now), date(2026, 12, 13), "il controllo non cambia da un giorno all'altro")
+        self.assertEqual(installabili.day(None, True, {}, now), now)
+
     def test_il_conteggio_per_sistema_e_quello_del_file_e_ogni_sistema_ne_ha_di_piu_dei_provati(self):
         doc = json.loads(installabili.OUTPUT.read_text(encoding="utf-8"))
         today = date.fromisoformat(doc["date"])

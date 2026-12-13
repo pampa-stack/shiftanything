@@ -19,8 +19,10 @@ const chrome = [process.env.CHROME_BIN, 'google-chrome', 'chromium', 'chromium-b
   .find(name => spawnSync(name, ['--version'], {stdio: 'ignore'}).status === 0);
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.jpg': 'image/jpeg', '.ttf': 'font/ttf'};
+let listStatus = 200;
 const server = createServer((request, response) => {
   const path = request.url.split('?')[0].replace(/^\/+/, '') || 'index.html';
+  if (path === 'installabili.json' && listStatus !== 200) { response.statusCode = listStatus; response.end(); return; }
   try {
     response.setHeader('Content-Type', types[extname(path)] || 'application/octet-stream');
     response.end(readFileSync(join(front, path)));
@@ -49,7 +51,7 @@ test.after(async () => { server.close(); await closeChromeProfile(browser, profi
 if (!chrome && process.env.REQUIRE_CHROME) throw new Error('REQUIRE_CHROME è impostato ma non c\'è nessun Chrome o Chromium');
 const skip = !chrome && 'nessun Chrome o Chromium: prova non eseguita';
 
-async function visibleApps(language, system, expected) {
+async function visibleApps(language, system, expected, {failFirst = false} = {}) {
   const target = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {method: 'PUT'})).json();
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise(resolve => ws.addEventListener('open', resolve));
@@ -61,6 +63,7 @@ async function visibleApps(language, system, expected) {
   await send('Page.enable');
   await send('Emulation.setUserAgentOverride', {userAgent: ua, platform: legacy, userAgentMetadata: {platform, platformVersion: '14.0.0', architecture: 'x86', model: '', mobile: false}});
   await send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false});
+  if (failFirst) listStatus = 500;
   await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/${language}.html`});
   const run = async expression => {
     const result = await send('Runtime.evaluate', {expression, awaitPromise: true, returnByValue: true});
@@ -71,13 +74,21 @@ async function visibleApps(language, system, expected) {
 
   // The page paints all cards before its script runs: wait until the list has been applied, then judge.
   const counter = "Number(document.querySelector('[data-result-count]')?.textContent ?? -1)";
+  let error;
+  if (failFirst) {
+    const state = "(() => { const box = document.querySelector('.install-list-error'); return box && !box.hidden ? box.textContent : ''; })()";
+    await waitFor(async () => assert.notEqual(await run(state), '', 'la pagina non dice che l\'elenco non si legge'), {timeout: 180000});
+    error = {text: await run(state), shown: await run(visible), count: await run(counter)};
+    listStatus = 200;
+    await run("document.querySelector('.install-list-error button').click()");
+  }
   await waitFor(async () => assert.equal(await run(counter), expected.length, 'la pagina non ha ancora applicato la lista'), {timeout: 180000});
   await sleep(1000);
   const apps = await run(visible);
   const count = await run(counter);
   ws.close();
   await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`);
-  return {apps, count};
+  return {apps, count, error};
 }
 
 test('le schede senza Installa su nessun sistema sono nel feed Repo (e nel catalogo solo se SH*FTER o Explain le citano)', () => {
@@ -100,3 +111,15 @@ for (const language of ['it', 'en']) {
     });
   }
 }
+
+test('se installabili.json non si legge la sezione App lo dice con un tasto Riprova, non resta vuota in silenzio', {skip, timeout: 300000}, async () => {
+  const offered = new Set(file.systems.linux);
+  const onPage = cards.filter(card => offered.has(card.id)).map(card => card.id).sort();
+  try {
+    const {apps, error} = await visibleApps('it', 'linux', onPage, {failFirst: true});
+    assert.match(error.text, /elenco/i);
+    assert.match(error.text, /Riprova/);
+    assert.deepEqual(error.shown, [], 'con l\'elenco illeggibile non si mostra nessuna scheda senza Installa');
+    assert.deepEqual(apps, onPage, 'dopo Riprova arriva l\'elenco');
+  } finally { listStatus = 200; }
+});

@@ -195,11 +195,34 @@
     const key = systemKey ?? guessSystem();
     return key && staticLists[key] ? staticLists[key] : staticLists.all;
   };
-  fetch('installabili.json').then(response => response.ok ? response.json() : Promise.reject(new Error(String(response.status)))).then(file => {
-    const systems = Object.fromEntries(Object.entries(file.systems ?? {}).map(([key, ids]) => [key, new Set(ids)]));
-    staticLists = {...systems, all: new Set(Object.values(systems).flatMap(ids => [...ids]))};
-    render({ reorder: true });
-  }).catch(() => {});
+  // When the list cannot be read the section says so and offers a retry: an empty page without a reason would look like an empty catalog.
+  const listError = document.createElement('div');
+  listError.className = 'catalog-empty install-list-error';
+  listError.setAttribute('role', 'alert');
+  listError.hidden = true;
+  const listErrorText = document.createElement('span');
+  listErrorText.textContent = language === 'it' ? 'Non riesco a leggere l’elenco delle app che si installano sul tuo sistema.' : 'Could not read the list of apps that install on your system.';
+  const listRetry = document.createElement('button');
+  listRetry.type = 'button';
+  listRetry.className = 'btn';
+  listRetry.textContent = language === 'it' ? 'Riprova' : 'Retry';
+  listError.append(listErrorText, ' ', listRetry);
+  empty.after(listError);
+  let listFailed = false;
+  function loadInstallableLists() {
+    listRetry.disabled = true;
+    fetch('installabili.json', {cache: 'no-store'}).then(response => response.ok ? response.json() : Promise.reject(new Error(String(response.status)))).then(file => {
+      const systems = Object.fromEntries(Object.entries(file.systems ?? {}).map(([key, ids]) => [key, new Set(ids)]));
+      if (!Object.keys(systems).length) throw new Error('empty list');
+      staticLists = {...systems, all: new Set(Object.values(systems).flatMap(ids => [...ids]))};
+      listFailed = false;
+    }).catch(() => { listFailed = true; }).finally(() => {
+      listRetry.disabled = false;
+      render({ reorder: true });
+    });
+  }
+  listRetry.addEventListener('click', loadInstallableLists);
+  loadInstallableLists();
   const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   // sezioni App · AI · Explain · Creator · Prompticraft (#115) b020a0f344
@@ -405,6 +428,8 @@
     }
     count.textContent = matched.size;
     empty.hidden = matched.size !== 0;
+    listError.hidden = !(listFailed && section === 'app' && !hereList());
+    if (!listError.hidden) empty.hidden = true;
     empty.textContent = favoritesOnly && !groups[0].elements.some(item => favorites.has(item.dataset.app) && (item.dataset.section || 'app') === section)
       ? empty.dataset.emptyFavorites : emptyFilters;
     title.textContent = favoritesOnly ? title.dataset.favoritesTitle : catalogTitle;

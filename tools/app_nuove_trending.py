@@ -7,6 +7,11 @@ una chiamata API per repository. Lo standard valuta il pacchetto per ogni sistem
 I repository con release recente e senza pacchetti candidati sono proposti con il solo link.
 
     python3 tools/app_nuove_trending.py --cache CARTELLA [--out CARTELLA] [--apri-pr]
+    python3 tools/app_nuove_trending.py importa --cache CARTELLA
+
+Con `--hacker-news` il giro separato legge Show HN e la prima pagina corrente via Algolia,
+più le prime pagine storiche dall'archivio ufficiale. Legge GitHub con GraphQL e cache su disco.
+Con `--riproduci-hacker-news` rigenera offline i tre file del rapporto del giro pubblicato.
 
     python3 tools/app_nuove_trending.py --topic-uso --cache CARTELLA [--stato-precedente FILE] [--out CARTELLA]
 
@@ -18,15 +23,17 @@ f/app-nuove-AAAA-MM-GG e apre la PR delle proposte. I testi delle fonti non sono
 """
 
 import argparse
+from collections import Counter
 import json
 import re
 import subprocess
 import sys
+import tempfile
 import time
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -238,6 +245,318 @@ def da_lista(markdown):
     return ordine
 
 
+def repo_hn(url):
+    """Accetta solo link diretti a repository GitHub (anche release e documentazione)."""
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return None
+    if parts.scheme != "https" or parts.netloc.lower() != "github.com":
+        return None
+    trovato = re.fullmatch(r"/([A-Za-z0-9][A-Za-z0-9-]*)/([A-Za-z0-9_.-]+)(?:/.*)?", parts.path)
+    if not trovato:
+        return None
+    owner, name = trovato.groups()
+    name = name.removesuffix(".git")
+    if owner.lower() in NON_REPO or not name or name in {".", ".."}:
+        return None
+    return f"{owner}/{name}"
+
+
+def cache_json(path, leggi):
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    dati = leggi()
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as file:
+        temp = Path(file.name)
+        try:
+            json.dump(dati, file, ensure_ascii=False)
+            file.write("\n")
+            file.close()
+            temp.replace(path)
+        finally:
+            temp.unlink(missing_ok=True)
+    return dati
+
+
+def fonti_hacker_news(cache, oggi, scarica_pagina=scarica):
+    """Sei mesi di Show HN via Algolia e di prime pagine dall'archivio ufficiale HN.
+
+    Algolia documenta front_page come la prima pagina corrente:
+    https://hn.algolia.com/api
+    """
+    mese = oggi.month - 6
+    anno = oggi.year
+    if mese <= 0:
+        mese += 12
+        anno -= 1
+    successivo = date(anno + (mese == 12), mese % 12 + 1, 1)
+    inizio = date(anno, mese, min(oggi.day, (successivo - timedelta(days=1)).day))
+    trovati = {}
+    errori = []
+
+    def aggiungi(url, fonte, punti):
+        repo = repo_hn(url)
+        if repo:
+            voce = trovati.setdefault(repo.lower(), {"repo": repo, "fonti": [], "punti": 0})
+            if fonte not in voce["fonti"]:
+                voce["fonti"].append(fonte)
+            voce["punti"] = max(voce["punti"], punti)
+
+    def algolia(da, fino, pagina, tag="show_hn"):
+        filtri = ",".join(
+            f"created_at_i{operatore}{int(datetime.combine(giorno, datetime.min.time(), timezone.utc).timestamp())}"
+            for giorno, operatore in ((da, ">="), (fino, "<"))
+        )
+        url = "https://hn.algolia.com/api/v1/search?" + urlencode({
+            "tags": tag, "query": "github.com", "restrictSearchableAttributes": "url",
+            "numericFilters": filtri, "hitsPerPage": 100, "page": pagina,
+        })
+        dati = json.loads(scarica_pagina(url)[0])
+        return {
+            "pagine": dati["nbPages"],
+            "hits": [[hit["url"], hit["objectID"], hit.get("points") or 0]
+                     for hit in dati["hits"] if hit.get("url") and str(hit["objectID"]).isdigit()],
+        }
+
+    da = inizio
+    while da <= oggi:
+        fino = min(da + timedelta(days=7), oggi + timedelta(days=1))
+        pagina = 0
+        try:
+            while True:
+                dati = cache_json(cache / "show-hn" / f"{da}-{fino}-{pagina}.json",
+                                  lambda: algolia(da, fino, pagina))
+                for url, id_storia, punti in dati["hits"]:
+                    aggiungi(url, f"https://news.ycombinator.com/item?id={id_storia}", punti)
+                pagina += 1
+                if pagina >= dati["pagine"]:
+                    break
+        except (OSError, ValueError, KeyError) as errore:
+            errori.append(f"Show HN {da}: {type(errore).__name__}")
+        da = fino
+
+    try:
+        attuale = cache_json(cache / "prima-pagina-attuale" / f"{oggi}.json",
+                            lambda: algolia(inizio, oggi + timedelta(days=1), 0, "front_page"))
+        for url, id_storia, punti in attuale["hits"]:
+            aggiungi(url, f"https://news.ycombinator.com/item?id={id_storia}", punti)
+    except (OSError, ValueError, KeyError) as errore:
+        errori.append(f"Prima pagina Algolia {oggi}: {type(errore).__name__}")
+
+    giorno = inizio
+    while giorno < oggi:
+        url = f"https://news.ycombinator.com/front?day={giorno}"
+        try:
+            def link_prima_pagina():
+                html, _ = scarica_pagina(url)
+                link = re.findall(r'<span class="titleline"><a href="([^"]+)"', html)
+                if not link:
+                    raise ValueError("prima pagina vuota")
+                return [link_url for link_url in link if repo_hn(link_url)]
+
+            for link in cache_json(cache / "prima-pagina" / f"{giorno}.json", link_prima_pagina):
+                aggiungi(link, url, 0)
+        except (OSError, ValueError) as errore:
+            errori.append(f"{url}: {type(errore).__name__}")
+        giorno += timedelta(days=1)
+    return sorted(trovati.values(), key=lambda voce: -voce["punti"]), errori
+
+
+def github_hn(repos):
+    """Una lettura GraphQL per repository, con metadati e asset della stessa release."""
+    campi = """
+        name nameWithOwner stargazerCount isArchived
+        licenseInfo { spdxId }
+        defaultBranchRef { target { oid } }
+        object(expression: "HEAD:") { ... on Tree { entries { name type } } }
+        latestRelease {
+            tagName name isDraft isPrerelease publishedAt url
+            releaseAssets(first: 100) {
+                nodes { name size digest downloadUrl }
+                pageInfo { hasNextPage }
+            }
+        }
+    """
+    selezioni = []
+    for indice, repo in enumerate(repos):
+        owner, name = map(json.dumps, repo.split("/"))
+        selezioni.append(f"r{indice}: repository(owner: {owner}, name: {name}) {{ {campi} }}")
+    esito = subprocess.run(
+        ["gh", "api", "graphql", "--hostname", "github.com", "-f", "query={" + " ".join(selezioni) + "}"],
+        capture_output=True, text=True, timeout=60, check=False,
+    )
+    try:
+        risposta = json.loads(esito.stdout)
+        dati = risposta["data"]
+    except (ValueError, KeyError) as errore:
+        raise ValueError("metadati GitHub non disponibili") from errore
+    if not isinstance(dati, dict) or any(
+        errore.get("type") != "NOT_FOUND" for errore in risposta.get("errors", ())
+    ):
+        raise ValueError("metadati GitHub incompleti")
+    return [dati[f"r{indice}"] for indice in range(len(repos))]
+
+
+def metadati_hn(candidati, cache, leggi=github_hn):
+    directory = cache / "github"
+    for indice in range(0, len(candidati), 12):
+        gruppo = []
+        for voce in candidati[indice:indice + 12]:
+            repo = voce["repo"]
+            owner, name = repo.lower().split("/")
+            gruppo.append((voce, directory / owner / f"{name}.json"))
+        mancanti = [(voce["repo"], path) for voce, path in gruppo if not path.exists()]
+        if mancanti:
+            dati = leggi([repo for repo, _ in mancanti])
+            for (_, path), dato in zip(mancanti, dati, strict=True):
+                cache_json(path, lambda: dato)
+        for voce, path in gruppo:
+            yield voce, json.loads(path.read_text(encoding="utf-8"))
+
+
+def release_hn(dato):
+    if not dato:
+        return {"missing": True}
+    return {
+        "tag_name": dato["tagName"], "name": dato["name"], "draft": dato["isDraft"],
+        "prerelease": dato["isPrerelease"], "published_at": dato["publishedAt"], "html_url": dato["url"],
+        "assets_incomplete": dato["releaseAssets"]["pageInfo"]["hasNextPage"],
+        "assets": [{"name": asset["name"], "size": asset["size"], "digest": asset["digest"],
+                    "browser_download_url": asset["downloadUrl"]} for asset in dato["releaseAssets"]["nodes"]]
+        if not dato["releaseAssets"]["pageInfo"]["hasNextPage"] else [],
+    }
+
+
+TESTO_LICENZA = {
+    "0BSD": "permission to use, copy, modify, and/or distribute",
+    "Apache-2.0": "apache license",
+    "AGPL-3.0": "gnu affero general public license",
+    "BSD-2-Clause": "redistribution and use in source and binary forms",
+    "BSD-3-Clause": "redistribution and use in source and binary forms",
+    "BSL-1.0": "boost software license",
+    "EPL-1.0": "eclipse public license",
+    "EPL-2.0": "eclipse public license",
+    "EUPL-1.2": "european union public licence",
+    "GPL-2.0": "gnu general public license",
+    "GPL-3.0": "gnu general public license",
+    "ISC": "permission to use, copy, modify, and/or distribute",
+    "LGPL-2.1": "gnu lesser general public license",
+    "LGPL-3.0": "gnu lesser general public license",
+    "MIT": "permission is hereby granted, free of charge",
+    "MPL-2.0": "mozilla public license",
+    "MS-PL": "microsoft public license",
+    "Unlicense": "free and unencumbered software released into the public domain",
+    "Zlib": "this software is provided",
+}
+NOME_LICENZA = re.compile(r"(?:licen[cs]e|copying)(?:[._-][a-z0-9._-]+)?", re.I)
+
+
+def filtro_hn(dato, oggi):
+    if not dato:
+        return "repository non disponibile"
+    if dato["isArchived"]:
+        return "repository archiviato"
+    if dato["stargazerCount"] <= standard.MIN_STARS:
+        return "stelle non oltre 1000"
+    if (dato.get("licenseInfo") or {}).get("spdxId") not in TESTO_LICENZA:
+        return "licenza open source non riconosciuta"
+    release = release_hn(dato.get("latestRelease"))
+    if release.get("missing"):
+        return "nessuna release"
+    if not standard.stable_release(release):
+        return "release non stabile"
+    anni = standard.age_days(release, oggi)
+    if anni is None or not 0 <= anni <= standard.RELEASE_MAX_DAYS:
+        return "data della release assente o fuori dal periodo"
+    return ""
+
+
+def licenza_hn(dato, cache, scarica_pagina=scarica):
+    repo = dato["nameWithOwner"]
+    owner, name = repo.lower().split("/")
+    revisione = dato["defaultBranchRef"]["target"]["oid"]
+    nomi = sorted(
+        (entry["name"] for entry in (dato["object"] or {}).get("entries", [])
+         if entry["type"] == "blob" and NOME_LICENZA.fullmatch(entry["name"])),
+        key=lambda nome: (len(nome), nome),
+    )
+    firma = TESTO_LICENZA[dato["licenseInfo"]["spdxId"]]
+    for nome in nomi:
+        percorso = f"{repo}/{revisione}/{quote(nome)}"
+        raw = f"https://raw.githubusercontent.com/{percorso}"
+        testo = cache_json(cache / "licenze" / owner / name / f"{revisione}-{nome}.json",
+                           lambda: scarica_pagina(raw)[0])
+        if len(testo.strip()) >= 200 and firma in " ".join(testo.lower().split()):
+            return f"https://github.com/{repo}/blob/{revisione}/{quote(nome)}"
+    return None
+
+
+def giro_hacker_news(cards, cache, oggi, scarica_pagina=scarica, leggi=github_hn):
+    candidati, errori = fonti_hacker_news(cache, oggi, scarica_pagina)
+    noti = repo_del_catalogo(cards)
+    storico = cache / "stato.json"
+    gia_valutati = json.loads(storico.read_text(encoding="utf-8")) if storico.exists() else {}
+    usati = {c["id"] for c in cards}
+    scarti, proposte = Counter(), []
+    nuovi = []
+    for voce in candidati:
+        repo = voce["repo"].lower()
+        if repo in noti:
+            scarti["già nel catalogo"] += 1
+        elif repo in gia_valutati and not gia_valutati[repo]["proposta"]:
+            scarti["già scartati"] += 1
+        else:
+            nuovi.append(voce)
+    for voce, dato in metadati_hn(nuovi, cache, leggi):
+        motivo = filtro_hn(dato, oggi)
+        if motivo:
+            scarti[motivo] += 1
+            continue
+        repo = dato["nameWithOwner"]
+        chiave = repo.lower()
+        if chiave in noti:
+            scarti["già nel catalogo"] += 1
+            continue
+        if chiave in gia_valutati and not gia_valutati[chiave]["proposta"]:
+            scarti["già scartati"] += 1
+            continue
+        try:
+            licenza = licenza_hn(dato, cache, scarica_pagina)
+        except (OSError, ValueError, KeyError) as errore:
+            errori.append(f"{repo}: licenza non letta ({type(errore).__name__})")
+            continue
+        if not licenza:
+            scarti["testo della licenza non trovato"] += 1
+            continue
+        release = release_hn(dato["latestRelease"])
+        nome = dato["name"]
+        scheda = {"id": id_libero(nome, usati), "name": nome, "repo": f"https://github.com/{repo}"}
+        sistemi, motivi = {}, {}
+        for sistema in standard.SYSTEMS:
+            if release["assets_incomplete"]:
+                motivi[sistema] = "lista dei pacchetti incompleta nella risposta GitHub"
+                continue
+            esito = standard.evaluate(scheda, dato["stargazerCount"], release, sistema, oggi)
+            if esito["passes"]:
+                sistemi[sistema] = {k: esito[k] for k in ("asset", "tag", "sha256", "url", "release_date", "bytes")}
+            else:
+                motivi[sistema] = esito["why"]
+        proposte.append({
+            **scheda, "author": repo.split("/")[0], "stars": dato["stargazerCount"],
+            "license": dato["licenseInfo"]["spdxId"], "license_url": licenza,
+            "releases": f"https://github.com/{repo}/releases",
+            "fonte": voce["fonti"][0], "fonti": voce["fonti"],
+            "release": {"version": release["tag_name"], "date": release["published_at"][:10], "source": release["html_url"]},
+            "da_completare": ["description.it", "description.en", "level", "category", "delivery"],
+            "proposta": {"sistemi": sistemi, "non_passa": motivi},
+        })
+        usati.add(scheda["id"])
+        noti.add(repo.lower())
+    return proposte, {"trovate": len(candidati), "scartate_per_motivo": dict(scarti), "errori": errori}
+
+
 def pagina_repo(html):
     """{stars, archived, license} dalla pagina di un repository."""
     stelle = re.search(r'"stargazerCount":(\d+)', html)
@@ -248,8 +567,8 @@ def pagina_repo(html):
 
 def chiave_repo(url_o_repo):
     url = url_o_repo if url_o_repo.startswith("http") else f"https://github.com/{url_o_repo}"
-    trovato = re.match(r"https://github\.com/([\w.-]+/[\w.-]+)(?:/|$)", url, re.I)
-    return trovato.group(1).removesuffix(".git").lower() if trovato else url_o_repo.lower()
+    repo = repo_hn(url)
+    return (repo or url_o_repo).lower()
 
 
 def repo_del_catalogo(schede):
@@ -391,15 +710,189 @@ def testo_rapporto(proposte, rapporto, topic=False):
     return "\n".join(righe) + "\n"
 
 
+def ricostruisci_hacker_news(rilevazioni, uscita):
+    """Rigenera il rapporto pubblicato dai dati del giro, senza rileggere le fonti live."""
+    import controllo_automatico as controllo
+
+    snapshot = controllo.read_json(rilevazioni)
+    giorno = date.fromisoformat(snapshot["giorno"])
+    esiti_path = rilevazioni.with_name(f"{giorno}-hacker-news-esiti.json")
+    esiti_auto = controllo.read_json(esiti_path)
+    data_esiti = date.fromisoformat(esiti_auto["date"])
+    esiti_freschi = 0 <= (giorno - data_esiti).days <= controllo.STALE_DAYS
+    cards = {card["id"]: card for card in controllo.read_json(CARDS)}
+    auto = controllo.read_json(controllo.AUTO)
+    schede, mac = [], []
+    offerte = {sistema: set() for sistema in ("macos", "linux", "windows")}
+    for app_id, rilevata in snapshot["schede"].items():
+        card = cards[app_id]
+        stelle = card["stars"]["count"]
+        sistemi = {}
+        if rilevata:
+            release = release_hn(rilevata["release"])
+            if (release["tag_name"], release["html_url"]) != (card["release"]["version"], card["release"]["source"]):
+                raise ValueError(f"{app_id}: release diversa da quella del giro")
+            for sistema, lettura in rilevata["letture"].items():
+                if sistema not in standard.SYSTEMS:
+                    raise ValueError(f"{app_id}: sistema {sistema} sconosciuto")
+                nome = lettura["asset"]
+                esito = standard.evaluate(card, stelle, release, sistema, giorno, preferred=nome)
+                if not esito["passes"] or esito["asset"] != nome:
+                    raise ValueError(f"{app_id}: pacchetto {nome} senza riscontro nello standard")
+                esito_auto = esiti_auto["systems"].get(sistema, {}).get(app_id, {})
+                esito = verifica_esito_hn(controllo, release, esito, esito_auto, rilevata.get("hash_manifesto", {}))
+                os_name, arch = sistema.split("/")
+                voce = auto.get(os_name, {}).get(arch, {}).get(app_id)
+                offerta = bool(esito["passes"] and esiti_freschi and esito_auto.get("offered") is True
+                               and voce and controllo.is_fresh(voce, giorno) and controllo.offers(voce)
+                               and all(voce.get(k) == esito.get(v) for k, v in
+                                       (("tag", "tag"), ("asset", "asset"), ("sha256", "sha256"), ("size", "bytes"))))
+                if offerta:
+                    offerte[os_name].add(app_id)
+                esito["offered"] = offerta
+                if esito_auto.get("note"):
+                    esito["note"] = esito_auto["note"]
+                sistemi[sistema] = esito
+                if sistema == "macos/arm64" and esito["passes"] and not offerta:
+                    mac.append({"id": app_id, **{k: esito[k] for k in ("url", "asset", "sha256", "bytes")}})
+        schede.append({
+            **{k: card[k] for k in ("id", "name", "repo")}, "stars": stelle,
+            **{k: card[k] for k in ("license", "license_url", "release", "delivery")},
+            "fonte": card["review"]["sources"][0], "proposta": {"sistemi": sistemi},
+        })
+    esiti = snapshot["esiti"]
+    if snapshot["trovate"] != len(schede) + sum(esiti.values()):
+        raise ValueError("i totali del censimento Hacker News non coincidono")
+    rapporto = {
+        "trovate": snapshot["trovate"], "entrate": len(schede),
+        "installa": {os_name: len(ids) for os_name, ids in offerte.items()},
+        "solo_repo": sum(scheda["delivery"] == "repo" for scheda in schede),
+        "letture_mac": len(mac), "esiti": esiti,
+    }
+    risultato = {"giorno": giorno.isoformat(), "rapporto": rapporto, "schede": schede}
+    base = f"{giorno}-hacker-news"
+    nome_mac = f"{base}-mac-list.json"
+    uscita.mkdir(parents=True, exist_ok=True)
+    (uscita / f"{base}.json").write_text(json.dumps(risultato, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (uscita / nome_mac).write_text(json.dumps(sorted(mac, key=lambda voce: voce["id"]), indent=2) + "\n", encoding="utf-8")
+    (uscita / f"{base}.md").write_text(rapporto_hacker_news(risultato, nome_mac), encoding="utf-8")
+
+
+def verifica_esito_hn(controllo, release, candidato, esito_auto, hash_manifesto):
+    """Una rilevazione di release non sostituisce un esito del controllo automatico."""
+    esito = dict(candidato)
+    campi = ("tag", "asset", "sha256", "bytes", "url", "release_date")
+    if esito_auto.get("passes") is not True:
+        esito.update(passes=False, why=esito_auto.get("why", "esito del controllo automatico assente"))
+    elif any(esito_auto.get(k) != candidato[k] for k in campi):
+        esito.update(passes=False, why="il pacchetto del controllo automatico è diverso")
+    else:
+        testo = "\n".join(f"{digest}  {nome}" for nome, digest in hash_manifesto.items())
+        if not controllo.sums_agree(release, candidato["asset"], candidato["sha256"], lambda _: testo,
+                                    require_listed=True):
+            esito.update(passes=False, why="hash assente o diverso nel manifesto SHA256SUMS")
+    return esito
+
+
+def rapporto_hacker_news(risultato, nome_mac):
+    rapporto = risultato["rapporto"]
+    installa = rapporto["installa"]
+    righe = [
+        f"# App nuove da Hacker News, {risultato['giorno']}", "",
+        "Show HN e prima pagina corrente via Algolia, prime pagine storiche dall’archivio ufficiale. "
+        "[Algolia](https://hn.algolia.com/api) · [Archivio Hacker News](https://news.ycombinator.com/front)", "",
+        f"**{numero_it(rapporto['trovate'])} repository trovati, {rapporto['entrate']} schede entrate, {rapporto['solo_repo']} solo repo.**",
+        f"Installa disponibile su macOS per {installa['macos']} app, su Linux per {installa['linux']} e su Windows per "
+        f"{installa['windows']}. Restano **{rapporto['letture_mac']} letture statiche** di pacchetti per Mac Apple silicon. "
+        f"[Elenco per il MAIN]({nome_mac})", "", "## Esiti del censimento", "",
+    ]
+    for motivo, n in sorted(rapporto["esiti"].items(), key=lambda riga: -riga[1]):
+        righe.append(f"- {motivo.capitalize()} — {numero_it(n)}")
+    righe += ["", "## Schede entrate", "", "| App | Stelle | Licenza letta | Installa | Lettura Mac | Fonte |",
+              "|---|---:|---|---|---|---|"]
+    for scheda in risultato["schede"]:
+        sistemi = scheda["proposta"]["sistemi"]
+        offerti = ", ".join(s for s, esito in sistemi.items() if esito["offered"]) or "—"
+        esito_mac = sistemi.get("macos/arm64", {})
+        mac = esito_mac["asset"] if esito_mac.get("passes") and not esito_mac["offered"] else "—"
+        righe.append(
+            f"| [{scheda['name']}]({scheda['repo']}) | {numero_it(scheda['stars'])} | "
+            f"[{scheda['license']}]({scheda['license_url']}) | {offerti} | {mac} | [Hacker News]({scheda['fonte']}) |"
+        )
+    return "\n".join(righe) + "\n"
+
+
+def numero_it(n):
+    return f"{n:,}".replace(",", ".")
+
+
+def importa(argv):
+    """Importa candidati per il controllo automatico e per il generatore di schede."""
+    import importatore_fonti as fonti
+
+    parser = argparse.ArgumentParser(description=importa.__doc__)
+    parser.add_argument("--cache", required=True, type=Path)
+    parser.add_argument("--out", type=Path, default=ROOT / "data/importatore/candidati")
+    parser.add_argument("--data", type=date.fromisoformat, default=datetime.now(timezone.utc).date())
+    parser.add_argument("--campione", type=int, default=0, help="limita le fonti paginate per un giro di prova")
+    parser.add_argument("--fonte", choices=fonti.PRIORITA, action="append", help="limita il giro alle fonti indicate")
+    args = parser.parse_args(argv)
+    if args.campione < 0:
+        parser.error("--campione deve essere positivo o zero")
+    if (args.campione or args.fonte) and args.out.resolve() == (ROOT / "data/importatore/candidati").resolve():
+        parser.error("specificare --out per un giro parziale")
+
+    lettori = {
+        "ecosyste-repos": fonti.ecos_repos,
+        "ecosyste-awesome": fonti.ecos_repos,
+        "homebrew": fonti.homebrew,
+        "winget": fonti.winget,
+        "flathub": fonti.flathub,
+        "snap": fonti.snap,
+        **{"ecosyste-" + nome: fonti.ecos_packages for nome in fonti.REGISTRI},
+        "github-search": fonti.github_search,
+        "github-trending": lambda *a: fonti.github_trending(*a, interpreta=da_trending),
+        "openalternative": fonti.openalternative,
+        **{"telegram-" + nome.lower(): lambda *a: fonti.telegram(*a, interpreta=da_lista) for nome in fonti.TELEGRAM},
+    }
+    sorgenti = {nome: lettori[nome] for nome in fonti.PRIORITA if not args.fonte or nome in args.fonte}
+    try:
+        # Un giro con un'altra data apre una cache nuova. La data resta stabile alla ripresa.
+        cache = fonti.Cache(args.cache / args.data.isoformat(), USER_AGENT)
+        catalogo = json.loads(CARDS.read_text(encoding="utf-8"))
+        esito = fonti.giro(cache, args.out, catalogo, args.data, args.campione, sorgenti,
+                           salva_parziale=bool(args.campione or args.fonte))
+    except (OSError, ValueError) as errore:
+        print(f"Importazione interrotta: {errore}", file=sys.stderr)
+        return 1
+    print(json.dumps({"fonti": esito, "richieste": cache.richieste, "risposte_in_cache": cache.riusi}, ensure_ascii=False))
+    return int(any("errore" in risultato for risultato in esito.values()))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--cache", required=True, type=Path, help="cartella che ricorda cosa è già stato valutato (e dove vanno il testo della PR e, senza --apri-pr, le proposte)")
+    parser.add_argument("--cache", type=Path, help="cartella che ricorda cosa è già stato valutato (e dove vanno il testo della PR e, senza --apri-pr, le proposte)")
     parser.add_argument("--max-repo", type=int, help="limite facoltativo di repository per una prova")
     parser.add_argument("--out", type=Path, help="dove scrivere le proposte (con --apri-pr: docs/proposte/app-nuove del repo; senza: CACHE/proposte, fuori dalla copia)")
     parser.add_argument("--apri-pr", action="store_true", help="ramo, commit, push e gh pr create")
-    parser.add_argument("--topic-uso", action="store_true", help="cerca solo nei topic GitHub d'uso, senza limite giornaliero")
+    fonte = parser.add_mutually_exclusive_group()
+    fonte.add_argument("--hacker-news", action="store_true", help="solo Hacker News, senza tetto di repository")
+    fonte.add_argument("--riproduci-hacker-news", type=Path, metavar="RILEVAZIONI",
+                       help="rigenera offline le proposte pubblicate e la mac-list dalle rilevazioni del giro")
+    fonte.add_argument("--topic-uso", action="store_true", help="cerca solo nei topic GitHub d'uso, senza limite giornaliero")
     parser.add_argument("--stato-precedente", type=Path, help="stato.json di un giro precedente per escludere gli scarti")
     argomenti = parser.parse_args(argv)
+    if argomenti.riproduci_hacker_news:
+        if not argomenti.out or argomenti.apri_pr:
+            parser.error("--riproduci-hacker-news richiede --out e non accetta --apri-pr")
+        try:
+            ricostruisci_hacker_news(argomenti.riproduci_hacker_news, argomenti.out)
+        except (OSError, ValueError, KeyError) as errore:
+            print(f"Rapporto Hacker News interrotto: {errore}", file=sys.stderr)
+            return 1
+        return 0
+    if argomenti.cache is None:
+        parser.error("--cache è obbligatorio per scoprire nuovi repository")
     if argomenti.max_repo is not None and argomenti.max_repo < 1:
         parser.error("--max-repo deve essere positivo")
     oggi = datetime.now(timezone.utc).date()
@@ -428,6 +921,23 @@ def main(argv=None):
             return int(bool(rapporto["fonti_fallite"] or rapporto["errori"]))
         except (OSError, ValueError) as errore:
             print(f"RIFIUTATO: {errore}", file=sys.stderr)
+            return 1
+    if argomenti.hacker_news:
+        if argomenti.apri_pr:
+            parser.error("--hacker-news richiede la revisione delle proposte prima di aprire una PR")
+        try:
+            cards = json.loads(CARDS.read_text(encoding="utf-8"))
+            cards.extend(json.loads(AI_CARDS.read_text(encoding="utf-8"))["entries"])
+            proposte, rapporto = giro_hacker_news(cards, argomenti.cache, oggi)
+            uscita = argomenti.out or argomenti.cache / "proposte"
+            uscita.mkdir(parents=True, exist_ok=True)
+            file = uscita / f"{oggi.isoformat()}-hacker-news.json"
+            file.write_text(json.dumps({"giorno": oggi.isoformat(), "schede": proposte, "rapporto": rapporto},
+                                       ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            print(f"{file}: {len(proposte)} proposte su {rapporto['trovate']} repository")
+            return int(bool(rapporto["errori"]))
+        except (OSError, ValueError, subprocess.TimeoutExpired) as errore:
+            print(f"Giro Hacker News interrotto: {errore}", file=sys.stderr)
             return 1
     ramo = f"f/app-nuove-{oggi.isoformat()}"
     titolo_generico = f"App nuove: proposte del {oggi.isoformat()}"
@@ -476,4 +986,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(importa(sys.argv[2:]) if sys.argv[1:2] == ["importa"] else main())

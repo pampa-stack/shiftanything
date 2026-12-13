@@ -32,7 +32,7 @@ RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no
 # (gpg per le firme dei nightly, ps/pgrep per i test dei processi): sull'immagine minima di Ubuntu mancano.
 # Dopo rustup: cambiarli non rifà il resto.
 RUN apt-get update \
- && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-jsonschema python3-pydantic gnupg procps \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-jsonschema python3-pydantic python3-yaml gnupg procps \
  && rm -rf /var/lib/apt/lists/*
 
 # Programmi e pacchetti che i test di tools/tests chiedono all'ambiente (#144), a versione fissa: senza, quei test saltano e il passo

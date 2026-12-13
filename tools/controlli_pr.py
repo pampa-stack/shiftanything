@@ -44,7 +44,7 @@ IMAGE_MAX_AGE = 7 * 24 * 3600
 SAFE_REF = re.compile(r"^[A-Za-z0-9._/-]{1,200}$")
 SAFE_SHA = re.compile(r"^[0-9a-f]{40}$")
 NO_COMPARE = re.compile(r"^SENZA-CONFRONTO: (.+)$", re.M)
-NO_COMPARE_STEPS = ("verifica-mcp", EDITION, "catture")  # gli unici passi che possono dire «senza confronto»; per gli altri una riga così non conta
+NO_COMPARE_STEPS = ("test-python", "verifica-mcp", EDITION, "catture")  # gli unici passi che possono dire «senza confronto»
 SAFE_PIN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*==[A-Za-z0-9][A-Za-z0-9_.!+-]*$")
 SAFE_MIRROR = re.compile(r"^https?://[A-Za-z0-9.-]+(:\d+)?(/[A-Za-z0-9._/-]*)?$")
 SAFE_PATH = re.compile(r"^/[A-Za-z0-9_./+-]+$")
@@ -127,9 +127,9 @@ if [ $code -ne 0 ]; then
   echo "SENZA-CONFRONTO: catture: ${first:-uscita $code}"
 fi
 exit $code"""
-TRUSTED_FILES = ("tools/controllo_catture.py", "tools/catture-eccezioni.json")
+TRUSTED_FILES = ("tools/controllo_catture.py", "tools/catture-eccezioni.json", "tools/controlla_io_test.py")
 STEPS = (
-    Step("test-python", "unittest", "python3 -m unittest discover -s tools/tests -p 'test_*.py'"),
+    Step("test-python", "unittest", "python3 -I -B tools/controlla_io_test.py"),
     Step("verifica-mcp", "plain", VERIFICA_MCP, ("wheels",)),
     Step("rust-fmt", "fmt", "cargo fmt --all --check", ("cargo",)),
     Step("rust-clippy", "cargo", CLIPPY, ("cargo",)),
@@ -740,7 +740,7 @@ class Checker:
         trusted = self.cfg.copy / ".cargo"
         if trusted.is_dir():
             shutil.copytree(trusted, dest / ".cargo")
-        for relative in TRUSTED_FILES:  # il controllo delle catture è quello del ramo principale, mai quello della PR
+        for relative in TRUSTED_FILES:  # i controlli fidati vengono dal ramo principale
             source, target = self.cfg.copy / relative, dest / relative
             if source.is_file() and not source.is_symlink():
                 target.parent.mkdir(parents=True, exist_ok=True)

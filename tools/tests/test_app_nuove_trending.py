@@ -321,15 +321,22 @@ class TestHackerNews(unittest.TestCase):
 
         base = "2026-12-13-hacker-news"
         id_app, sistema = "rawmakase", "linux/x64"
+        # The full snapshot is replayed above. Here every variation concerns one app on one system.
+        fonte = nuove.USCITA
+        snapshot = json.loads((fonte / f"{base}-rilevazioni.json").read_text())
+        rilevata = snapshot["schede"][id_app]
+        esiti_giro = json.loads((fonte / f"{base}-esiti.json").read_text())
+        auto_linux = json.loads(controllo.AUTO.read_text())["linux"]["x64"]
         for caso in ("concorde", "hash assente", "hash diverso", "esito assente",
                      "esito non offerto", "esiti scaduti", "auto assente", "auto scaduto"):
             with self.subTest(caso=caso), tempfile.TemporaryDirectory() as directory:
                 uscita = Path(directory)
-                rilevazioni = json.loads((nuove.USCITA / f"{base}-rilevazioni.json").read_text())
-                esiti = json.loads((nuove.USCITA / f"{base}-esiti.json").read_text())
-                auto = json.loads(controllo.AUTO.read_text())
-                voto = esiti["systems"][sistema][id_app]
-                hashes = rilevazioni["schede"][id_app]["hash_manifesto"]
+                hashes = dict(rilevata["hash_manifesto"])
+                app = {**rilevata, "letture": {sistema: rilevata["letture"][sistema]}, "hash_manifesto": hashes}
+                rilevazioni = {"giorno": snapshot["giorno"], "trovate": 1, "esiti": {}, "schede": {id_app: app}}
+                voto = dict(esiti_giro["systems"][sistema][id_app])
+                esiti = {"date": esiti_giro["date"], "systems": {sistema: {id_app: voto}}}
+                auto = {"linux": {"x64": {id_app: dict(auto_linux[id_app])}}}
                 if caso == "hash assente":
                     del hashes[voto["asset"]]
                 elif caso == "hash diverso":

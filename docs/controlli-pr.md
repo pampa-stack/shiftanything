@@ -15,7 +15,7 @@ Undici voci sotto «Checks» del commit: `vps/test-python`, `vps/verifica-mcp`, 
 
 | Voce | Cosa fa | Limite |
 |---|---|---|
-| `test-python` | `unittest discover` su `tools/tests` | con 0 test eseguiti è rosso; i test `.mjs` non girano (`unittest` non li trova; Node c'è per un test Python che controlla `catalog.js`). Nell'immagine restano saltati solo 13 test, ognuno col suo motivo: 8 che chiedono Chromium (`SHIFT_CHROME`), 4 che chiedono `mcp` (girano in `verifica-mcp`), 1 che chiede la cartella di design `doop-design`. Se manca `jsonschema`, `cryptography` o `node` il test `test_ambiente_prove` è rosso: uno skip nasconderebbe un'immagine rotta |
+| `test-python` | `unittest discover` su `tools/tests` con il limite di scritture di `tools/controlla_io_test.py` | con 0 test eseguiti è rosso; i test `.mjs` non girano (`unittest` non li trova; Node c'è per un test Python che controlla `catalog.js`). Nell'immagine restano saltati solo 13 test, ognuno col suo motivo: 8 che chiedono Chromium (`SHIFT_CHROME`), 4 che chiedono `mcp` (girano in `verifica-mcp`), 1 che chiede la cartella di design `doop-design`. Se manca `jsonschema`, `cryptography` o `node` il test `test_ambiente_prove` è rosso: uno skip nasconderebbe un'immagine rotta |
 | `verifica-mcp` | `tools/verify_mcp.py` con le ruote fissate nel file, poi `tools/tests/test_verify_mcp_ponte.py` nello stesso venv (#99) | rosso se un test fallisce, **salta** o è segnato «atteso come rotto» (nel venv `mcp` c'è, quindi non deve saltare); se la PR non ha quel file, non succede niente |
 | `rust-fmt`, `rust-clippy`, `rust-test` | `fmt --check`, clippy `-D warnings`, test con `--no-fail-fast`, su tutto il workspace (Linux) | |
 | `wasm` | `cargo xtask wasm` e clippy per `wasm32` come il job `web` | non fa `packaging/web/package.sh` (serve `trunk`) |
@@ -23,6 +23,8 @@ Undici voci sotto «Checks» del commit: `vps/test-python`, `vps/verifica-mcp`, 
 | `windows-clippy` | clippy di tutto il workspace per Windows (`gnu`) | |
 | `catture` | `tools/controllo_catture.py albero` sull'albero della PR, con lo **script e l'elenco delle eccezioni del ramo principale** (sovrascritti dopo l'estrazione: una PR non li cambia per passare); regole e provenienza in [catture-immagini.md](catture-immagini.md) | rosso se c'è un'immagine a misura di schermo senza provenienza, con segni di macOS, con un nome da Mac, o illeggibile; non si confronta col ramo base; la descrizione nomina la prima |
 | `edizione` | sul **risultato dell'unione** della testa con la punta del ramo base (#96): `catalogo_remoto.py check`, `test_catalogo_remoto.py` e `cargo test -p artcraft-launcher-core shift_catalog`: dati e schede validi, edizione ben fatta; **non** chiedono l'edizione aggiornata (si rigenera solo al rilascio, #344) | basta uno dei tre rosso; un filtro di cargo senza nessun test è rosso; ogni comando gira solo se il suo file c'è nell'albero unito; con conflitti l'esito è rosso e nomina i file; non si confronta col ramo base |
+
+Il controllo delle scritture di `vps/test-python` usa lo script del ramo principale. Confronta i contatori di `/proc/self/io` con 176 MiB per `write_bytes` e 192 MiB per `wchar`, includendo i processi figli attesi. `wchar` include anche le scritture su `tmpfs` e sulle pipe. Se un limite è superato, il passo è rosso anche quando tutti i test passano. Per eseguirlo da Linux nella radice del progetto, usare `nice -n 15 ionice -c3 python3 -I -B tools/controlla_io_test.py`.
 
 ### `vps/catture-storia`
 

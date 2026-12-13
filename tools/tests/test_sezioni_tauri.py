@@ -23,7 +23,7 @@ FRONT = ROOT / "apps" / "shiftanything-tauri-proof" / "frontend"
 APPS = json.loads((ROOT / "crates/core/curated.json").read_text(encoding="utf-8"))
 AI = json.loads((ROOT / "crates/core/ai.json").read_text(encoding="utf-8"))
 PROGRAMMI = json.loads((ROOT / "crates/core/ai-programmi.json").read_text(encoding="utf-8"))
-INSTALLABILI = {voce["id"] for voce in json.loads((ROOT / "crates/core/ai-install.json").read_text(encoding="utf-8"))["entries"]}
+INSTALLABILI = ai_pagine.voci_installabili(AI)
 PAGES = {name: (FRONT / f"{name}.html").read_text(encoding="utf-8") for name in ("index", "it", "en")}
 AI_IDS = [voce["id"] for voce in AI["entries"]]
 APP_IDS = [app["id"] for app in APPS]

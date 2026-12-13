@@ -9,10 +9,19 @@ con la stessa catena del catalogo e si pubblica nella release `catalogo`:
     python3 tools/feed_rilasci.py pubblica --out-dir DIR                  # build + firma + ricontrollo + pubblicazione, sotto un solo lock
 
 Il precedente si legge dal feed già pubblicato (o da `--previous`) e se ne verifica la FIRMA con la chiave pubblica del catalogo:
-la sequenza nuova è precedente + 1. Un 404 sul precedente è un errore; solo la prima pubblicazione, con `--prima`, parte da 1.
-`build` e `pubblica` prendono un `flock` (`--lock`, predefinito nella cartella temporanea): generare, firmare e pubblicare non si
-sovrappongono. Prima di caricare, `pubblica` rilegge la sequenza online e si ferma se non è più quella da cui è partita.
+la sequenza nuova è precedente + 1 (e deve restare sotto 2^40). Un 404 sul precedente è un errore; solo la prima pubblicazione, con
+`--prima`, parte da 1. `build` e `pubblica` prendono un `flock` (`--lock`, predefinito `feed.lock` nella cartella dei dati del
+generatore, `$XDG_DATA_HOME/shift-feed-rilasci/`, non in /tmp): generare, firmare e pubblicare non si sovrappongono. Prima di caricare,
+`pubblica` rilegge la sequenza online e si ferma se non è più quella da cui è partita. Il programma che carica (`pubblica-release.sh`)
+parte senza la chiave di firma, senza il token del feed e senza ogni altra variabile il cui nome dice «segreto» (solo `GH_TOKEN` e
+`GITHUB_TOKEN`, che `gh` usa per caricare, restano).
 Le release sono 0, o le richieste fallite sono più del 2%: nessun file scritto, nessuna firma, il file precedente resta com'è.
+Ogni errore di sistema (file, lock, programma che non parte) è un `RIFIUTATO`, mai un'eccezione.
+
+Cosa entra per ogni repo: `latest` (il tag che risponde `releases/latest`, quella release sta sempre nella lista) e le release dalla più
+nuova fino alla terza release «ordinaria» compresa, più la `latest` se è fuori, al massimo 15. «Ordinaria» è la regola del core
+(`ordinary_release_allowed`): non bozza, non prerelease, non una nightly di canale separato; lo script ne controlla il testo nel codice e,
+se è cambiato, scrive le prime 15 release invece di indovinare.
 
 Login: `gh api` (predefinito) oppure un token letto SOLO dalla variabile d'ambiente `SHIFT_FEED_TOKEN` (`--token-env`
 cambia il nome): va nell'intestazione HTTP, mai in argv e mai in un messaggio o in un log.
@@ -29,6 +38,7 @@ Se un pezzo non si legge (una costante senza `repo`, un elenco che non torna) lo
 
 import argparse
 import contextlib
+import fcntl
 import json
 import os
 import re
@@ -38,6 +48,7 @@ import tempfile
 import time
 import tomllib
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -69,14 +80,27 @@ TIME_RULE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 RELEASE_KEYS = ("tag_name", "name", "draft", "prerelease", "published_at", "assets")
 ASSET_KEYS = ("name", "browser_download_url", "size", "digest")
 DEFAULT_TOKEN_ENV = "SHIFT_FEED_TOKEN"
-# Quali release di ogni repo entrano nel file (decisione del MAIN): tutte quelle più nuove della terza stabile (non prerelease,
-# non bozza) e la terza stabile stessa, al massimo DEFAULT_MAX_RELEASES. Con `per_page` pieno il file reale era di 84,9 MB.
-STABLES_KEPT = 3
-DEFAULT_MAX_RELEASES = 10
+# Quali release di ogni repo entrano nel file (aggiunta del MAIN al #661, 13 dic 18:40 UTC): dalla più nuova fino alla terza release
+# «ordinaria» compresa, più la `latest` se è fuori, al massimo DEFAULT_MAX_RELEASES. Con `per_page` pieno il file reale era di 84,9 MB.
+ORDINARY_KEPT = 3
+DEFAULT_MAX_RELEASES = 15
 # Sopra questa quota di richieste fallite (e con 0 release) il file non si scrive e non si firma.
 MAX_FAILED_SHARE = 0.02
-LOCK_PATH = Path(tempfile.gettempdir()) / "shift-feed-rilasci.lock"
 FEED_NAME = "shift-releases-v1"
+# Le variabili che il programma di pubblicazione non vede: il nome dice «segreto». `gh` ha bisogno del suo token per caricare.
+SECRET_NAME = re.compile(r"KEY|TOKEN|SECRET|PASSW|CREDENTIAL|AUTH|PRIVATE|CHIAV|SEGRET|PAROLA|CREDENZ|PRIVAT", re.I)
+KEPT_FOR_GH = ("GH_TOKEN", "GITHUB_TOKEN")
+DEFAULT_KEY_ENV = "SHIFT_CATALOG_SIGNING_KEY"
+
+
+def data_dir():
+    """La cartella dei dati del generatore (lock): sotto la home dell'utente, non in una cartella temporanea condivisa."""
+    base = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local" / "share")
+    return Path(base) / "shift-feed-rilasci"
+
+
+def default_lock():
+    return data_dir() / "feed.lock"
 
 
 class Unreliable(Exception):
@@ -255,7 +279,16 @@ class Api:
         self.token, self.gh = token, gh
 
     def releases(self, repo, per_page):
-        path = f"repos/{repo}/releases?per_page={per_page}"
+        return self._retry(repo, f"repos/{repo}/releases?per_page={per_page}")
+
+    def latest(self, repo):
+        """La release che GitHub marca «latest» (`releases/latest`), o `None` se il repo non ne ha (404)."""
+        try:
+            return self._retry(repo, f"repos/{repo}/releases/latest")
+        except NotFound:
+            return None
+
+    def _retry(self, repo, path):
         last = "nessuna risposta"
         for attempt in range(3):
             try:
@@ -301,24 +334,59 @@ class Api:
 # --- Il file -------------------------------------------------------------------------------------------------------------
 
 
+_PLAIN_NAME = re.compile(r"[A-Za-z0-9._+-]+")
+_ENCODED_SEPARATOR = re.compile(r"%(?:2f|5c)", re.I)
+_DEVICE = re.compile(r"(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])", re.I)
+
+
+def valid_tag(tag):
+    """`release::valid_tag`: al più 64 caratteri, non comincia con un punto, solo `[A-Za-z0-9._+-]`."""
+    return len(tag) <= 64 and not tag.startswith(".") and _PLAIN_NAME.fullmatch(tag) is not None
+
+
+def valid_file_name(name):
+    """`release::valid_file_name`: fino a 200 caratteri, solo `[A-Za-z0-9._+ -]`, né punto, trattino o spazio all'inizio, né punto o spazio alla fine, né `..`, né nome di dispositivo di Windows."""
+    return (
+        0 < len(name) <= 200
+        and not name.startswith((".", "-", " "))
+        and not name.endswith((".", " "))
+        and ".." not in name
+        and re.fullmatch(r"[A-Za-z0-9._+ -]+", name) is not None
+        and _DEVICE.fullmatch(name.split(".")[0]) is None
+    )
+
+
+def canonical_download_url(url, repo, tag, name):
+    """La forma che il core accetta (`release_from_value` + `download_url_under`): `https://github.com/<repo>/releases/download/<tag>/<nome>`,
+    con `%20` al posto degli spazi del nome, e niente `?`, `#`, `\\`, `..` né `%2f`/`%5c`."""
+    prefix = f"https://github.com/{repo}/releases/download/"
+    if not isinstance(url, str) or not url.startswith(prefix):
+        return False
+    rest = url[len(prefix):]
+    if any(char in rest for char in "?#\\") or _ENCODED_SEPARATOR.search(rest):
+        return False
+    parts = rest.split("/")
+    if len(parts) != 2 or not valid_tag(parts[0]) or not valid_file_name(parts[1].replace("%20", " ")):
+        return False
+    return url in (f"{prefix}{tag}/{name}", f"{prefix}{tag}/{name.replace(' ', '%20')}")
+
+
 def trim_release(item, repo, stats):
-    """I campi dello schema di una release, o `None` per una bozza o una forma che non si legge."""
+    """I campi dello schema di una release, o `None` per una bozza o una forma che il core non legge (tag non valido)."""
     if not isinstance(item, dict) or item.get("draft") is True:
         stats["drafts"] += 1 if isinstance(item, dict) else 0
         return None
     tag = item.get("tag_name")
-    if not isinstance(tag, str) or not tag:
+    if not isinstance(tag, str) or not valid_tag(tag):
         stats["unreadable_releases"] += 1
         return None
-    prefix = f"https://github.com/{repo}/releases/download/"
     assets = []
     for asset in item.get("assets") or []:
         if not isinstance(asset, dict) or not isinstance(asset.get("name"), str):
             stats["dropped_assets"] += 1
             continue
-        url = asset.get("browser_download_url")
-        # Il core rifiuta il resto: un URL fuori dal repo non entra nel file.
-        if not isinstance(url, str) or not url.startswith(prefix):
+        # Il core rifiuta il resto: un URL che non è esattamente `<prefisso><tag>/<nome>` non entra nel file.
+        if not valid_file_name(asset["name"]) or not canonical_download_url(asset.get("browser_download_url"), repo, tag, asset["name"]):
             stats["dropped_assets"] += 1
             continue
         digest = asset.get("digest")
@@ -326,7 +394,7 @@ def trim_release(item, repo, stats):
         assets.append(
             {
                 "name": asset["name"],
-                "browser_download_url": url,
+                "browser_download_url": asset["browser_download_url"],
                 "size": size if isinstance(size, int) and not isinstance(size, bool) and size >= 0 else 0,
                 "digest": digest if isinstance(digest, str) and DIGEST_RULE.fullmatch(digest) else None,
             }
@@ -342,47 +410,117 @@ def trim_release(item, repo, stats):
     }
 
 
-def select_releases(releases, stables=STABLES_KEPT, max_releases=DEFAULT_MAX_RELEASES):
-    """Le release (già senza bozze, dalla più nuova) fino alla `stables`-esima stabile compresa, al massimo `max_releases`.
+# --- La regola «ordinaria» del core, letta dal codice -----------------------------------------------------------------------
 
-    Senza abbastanza stabili tra quelle lette si tiene quello che c'è, sempre entro il tetto.
+# Il testo delle quattro funzioni di `crates/core/src/release.rs` che la definiscono. Se cambia, la porta Python qui sotto non vale più.
+_RULE_FUNCTIONS = {
+    "pub fn ordinary_release_allowed(release: &Release) -> bool": "!separate_channel_nightly(release)",
+    "pub fn separate_channel_nightly(release: &Release) -> bool": "is_nightly(release) || release.version.as_ref().is_some_and(nightly_version)",
+    "pub fn is_nightly(release: &Release) -> bool": 'release.prerelease && release.version.as_ref().is_some_and(|v| v.pre.as_str().split(\'.\').any(|part| part.eq_ignore_ascii_case("nightly")))',
+    "fn nightly_version(version: &Version) -> bool": 'version.pre.as_str().split(\'.\').any(|part| part.eq_ignore_ascii_case("nightly"))',
+}
+_SEMVER = re.compile(
+    r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)"
+    r"(?:-(?P<pre>(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*))?"
+    r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?"
+)
+
+
+def ordinary_rule_is_unchanged():
+    """Vero se le funzioni della regola in release.rs hanno ancora il testo che questa porta riproduce."""
+    try:
+        text = (CORE_SRC / "release.rs").read_text(encoding="utf-8")
+    except OSError:
+        return False
+    for signature, body in _RULE_FUNCTIONS.items():
+        start = text.find(signature + " {")
+        if start < 0:
+            return False
+        end = text.find("\n}", start)
+        if end < 0 or " ".join(text[start + len(signature) + 2:end].split()) != body:
+            return False
+    return True
+
+
+def tag_prerelease(tag):
+    """La parte prerelease della versione che `version::parse` ricava dal tag (stringa vuota se stabile), o `None` se non è una versione."""
+    text = tag.strip().removeprefix("artcraft-v")
+    if text[:1] in ("v", "V"):
+        text = text[1:]
+    if not text or len(text) > 64:
+        return None
+    if "~" in text:
+        text = text.split("-", 1)[0].replace("~", "-")
+    found = _SEMVER.fullmatch(text)
+    if not found:
+        core, rest = re.fullmatch(r"(\d+\.\d+)([-+].*)?", text).groups() if re.fullmatch(r"\d+\.\d+(?:[-+].*)?", text) else (None, None)
+        found = _SEMVER.fullmatch(f"{core}.0{rest or ''}") if core else None
+    return None if not found else found.group("pre") or ""
+
+
+def is_ordinary(release):
+    """`release::ordinary_release_allowed` e non prerelease: una stabile del canale ordinario (le bozze non arrivano fin qui)."""
+    if release["prerelease"]:
+        return False
+    pre = tag_prerelease(release["tag_name"])
+    return pre is None or not any(part.lower() == "nightly" for part in pre.split("."))
+
+
+def select_releases(releases, latest_tag=None, max_releases=DEFAULT_MAX_RELEASES, ordinary=ORDINARY_KEPT, rule_ok=None):
+    """Le release (già senza bozze, dalla più nuova) fino alla `ordinary`-esima ordinaria compresa, più la `latest` se è fuori, al massimo `max_releases`.
+
+    Se la regola del core non si legge più come prima (`rule_ok` falso) si tengono le prime `max_releases`: non si inventa una regola.
     """
-    kept, seen = [], 0
-    for release in releases:
-        if len(kept) >= max_releases:
-            break
-        kept.append(release)
-        if not release["prerelease"]:
+    rule_ok = ordinary_rule_is_unchanged() if rule_ok is None else rule_ok
+    indexes, seen = [], 0
+    for index, release in enumerate(releases):
+        indexes.append(index)
+        if rule_ok and is_ordinary(release):
             seen += 1
-            if seen >= stables:
+            if seen >= ordinary:
                 break
-    return kept
+        if not rule_ok and len(indexes) >= max_releases:
+            break
+    latest_index = next((i for i, release in enumerate(releases) if release["tag_name"] == latest_tag), None)
+    kept = indexes[:max_releases]
+    if latest_index is not None and latest_index not in kept:
+        kept = [i for i in indexes if i != latest_index][: max_releases - 1] + [latest_index]
+    return [releases[i] for i in sorted(kept)]
 
 
 def collect(plan, api, workers=6, max_releases=DEFAULT_MAX_RELEASES):
-    """({repo: [release]}, errori, statistiche) interrogando l'API per ogni repo del piano."""
+    """({repo: [release]}, {repo: tag latest}, errori, statistiche) interrogando l'API per ogni repo del piano."""
     stats = {"drafts": 0, "unreadable_releases": 0, "dropped_assets": 0}
     problems = {}
 
     def one(repo):
         try:
-            return repo, api.releases(repo, plan[repo])
+            return repo, api.releases(repo, plan[repo]), api.latest(repo)
         except NotFound:
-            return repo, "404: il repo non c'è o non è visibile"
+            return repo, "404: il repo non c'è o non è visibile", None
         except OSError as error:
-            return repo, str(error)
+            return repo, str(error), None
 
-    releases = {}
+    releases, latest = {}, {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for repo, answer in pool.map(one, sorted(plan)):
+        for repo, answer, latest_answer in pool.map(one, sorted(plan)):
             if isinstance(answer, str):
                 problems[repo] = answer
             elif not isinstance(answer, list):
                 problems[repo] = "la risposta non è una lista"
             else:
-                kept = [trim_release(item, repo, stats) for item in answer]
-                releases[repo] = select_releases([release for release in kept if release], max_releases=max_releases)
-    return releases, problems, stats
+                kept = [release for release in (trim_release(item, repo, stats) for item in answer) if release]
+                tag = None
+                if isinstance(latest_answer, dict):
+                    latest_release = trim_release(latest_answer, repo, {"drafts": 0, "unreadable_releases": 0, "dropped_assets": 0})  # già contata nella lista
+                    if latest_release:
+                        tag = latest_release["tag_name"]
+                        if all(release["tag_name"] != tag for release in kept):
+                            kept.append(latest_release)  # fuori dalla pagina chiesta: la release `latest` sta comunque nella lista
+                releases[repo] = select_releases(kept, tag, max_releases)
+                if tag:
+                    latest[repo] = tag
+    return releases, latest, problems, stats
 
 
 def timestamp(moment):
@@ -438,30 +576,34 @@ def previous_sequence(source, public_pem, first=False):
     if not isinstance(document, dict):
         raise Refused("il feed precedente non si legge")
     sequence = document.get("sequence")
-    if document.get("schema") != SCHEMA or not isinstance(sequence, int) or isinstance(sequence, bool) or sequence < 1:
-        raise Refused("il feed precedente non ha lo schema o la sequenza attesi")
+    if document.get("schema") != SCHEMA or not isinstance(sequence, int) or isinstance(sequence, bool) or not 1 <= sequence < MAX_SEQUENCE:
+        raise Refused(f"il feed precedente non ha lo schema o una sequenza tra 1 e 2^40 - 1 (la nuova sarebbe fuori dal limite)")
     return sequence
 
 
 @contextlib.contextmanager
 def locked(path=None):
-    """Un `flock` esclusivo: chi arriva dopo aspetta. Serve a non far sovrapporre generazione, firma e pubblicazione."""
-    import fcntl
+    """Un `flock` esclusivo: chi arriva dopo aspetta. Serve a non far sovrapporre generazione, firma e pubblicazione.
 
-    with open(path or LOCK_PATH, "a+") as handle:
-        fcntl.flock(handle, fcntl.LOCK_EX)
-        try:
-            yield
-        finally:
-            fcntl.flock(handle, fcntl.LOCK_UN)
+    Il file sta nella cartella dei dati del generatore (0700), non in /tmp, dove un altro utente potrebbe averlo messo prima o averlo sostituito.
+    """
+    path = Path(path) if path else default_lock()
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    descriptor = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    try:
+        fcntl.flock(descriptor, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(descriptor)  # chiudere il descrittore libera anche il lock
 
 
-def render(releases, sequence, now):
+def render(releases, sequence, now, latest=None):
     document = {
         "schema": SCHEMA,
         "sequence": sequence,
         "generated": timestamp(now),
         "expires": timestamp(now + timedelta(days=VALID_DAYS)),
+        "latest": dict(sorted((latest or {}).items())),
         "releases": dict(sorted(releases.items())),
     }
     return json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
@@ -508,7 +650,7 @@ def _moment(value, what):
 def check_parsed(document):
     if not isinstance(document, dict) or document.get("schema") != SCHEMA:
         raise Refused(f"manca `schema: {SCHEMA}`")
-    if set(document) != {"schema", "sequence", "generated", "expires", "releases"}:
+    if set(document) != {"schema", "sequence", "generated", "expires", "latest", "releases"}:
         raise Refused("le chiavi del documento non sono quelle dello schema")
     sequence = document["sequence"]
     if not isinstance(sequence, int) or isinstance(sequence, bool) or not 1 <= sequence <= MAX_SEQUENCE:
@@ -519,6 +661,13 @@ def check_parsed(document):
     repos = document["releases"]
     if not isinstance(repos, dict) or len(repos) > MAX_REPOS:
         raise Refused("`releases` non è un oggetto di repo (o ne ha troppi)")
+    latest = document["latest"]
+    if not isinstance(latest, dict):
+        raise Refused("`latest` non è un oggetto repo → tag")
+    for repo, tag in latest.items():
+        listed = repos.get(repo)
+        if not isinstance(tag, str) or not isinstance(listed, list) or not any(isinstance(r, dict) and r.get("tag_name") == tag for r in listed):
+            raise Refused(f"latest: {repo} non punta a una release della sua lista")
     for repo, items in repos.items():
         if not REPO_RULE.fullmatch(repo) or not isinstance(items, list) or len(items) > MAX_RELEASES_PER_REPO:
             raise Refused(f"{repo}: nome o elenco di release non validi")
@@ -526,7 +675,7 @@ def check_parsed(document):
         for release in items:
             if not isinstance(release, dict) or set(release) != set(RELEASE_KEYS):
                 raise Refused(f"{repo}: una release non ha i campi dello schema")
-            if not isinstance(release["tag_name"], str) or not release["tag_name"] or release["draft"] is not False:
+            if not isinstance(release["tag_name"], str) or not valid_tag(release["tag_name"]) or release["draft"] is not False:
                 raise Refused(f"{repo}: tag mancante o bozza")
             if release["name"] is not None and not isinstance(release["name"], str):
                 raise Refused(f"{repo} {release['tag_name']}: `name` non è una stringa né null")
@@ -537,9 +686,8 @@ def check_parsed(document):
             for asset in release["assets"]:
                 if not isinstance(asset, dict) or set(asset) != set(ASSET_KEYS):
                     raise Refused(f"{repo} {release['tag_name']}: un asset non ha i campi dello schema")
-                url = asset["browser_download_url"]
-                if not isinstance(asset["name"], str) or not isinstance(url, str) or not url.startswith(prefix):
-                    raise Refused(f"{repo} {release['tag_name']}: un asset ha un URL fuori da {prefix}")
+                if not isinstance(asset["name"], str) or not canonical_download_url(asset["browser_download_url"], repo, release["tag_name"], asset["name"]):
+                    raise Refused(f"{repo} {release['tag_name']}: un asset ha un URL che non è `{prefix}<tag>/<nome>` nella forma che il core accetta")
                 if not isinstance(asset["size"], int) or isinstance(asset["size"], bool) or asset["size"] < 0:
                     raise Refused(f"{repo} {release['tag_name']}: `size` non valida")
                 digest = asset["digest"]
@@ -567,21 +715,22 @@ def _generate(out, api, previous, public_pem, first, now, plan, say, max_release
     plan = plan if plan is not None else repo_plan()
     # Il precedente prima delle richieste all'API: senza una sequenza verificata non serve chiedere niente.
     base = previous_sequence(previous, public_pem, first)
-    releases, problems, stats = collect(plan, api, max_releases=max_releases)
+    releases, latest, problems, stats = collect(plan, api, max_releases=max_releases)
     for repo, why in sorted(problems.items()):
         say(f"ATTENZIONE {repo}: {why} (resta fuori dal file, il launcher lo chiede all'API)", file=sys.stderr)
     _check_collected(releases, problems, len(plan))
     sequence = base + 1
-    data = render(releases, sequence, now)
+    data = render(releases, sequence, now, latest)
     check_document(data)
     out = Path(out)
     temporary = out.with_name(out.name + ".tmp")
     temporary.write_bytes(data)
     os.replace(temporary, out)
     report = numbers(releases, len(data))
+    report["latest"] = len(latest)
     report.update(repo_senza_risposta=len(problems), bozze_scartate=stats["drafts"], asset_scartati=stats["dropped_assets"], sequenza=sequence)
     say(
-        "repo {repo}, release {release}, asset {asset}, asset senza digest {asset_senza_digest}, byte {byte} "
+        "repo {repo}, con latest {latest}, release {release}, asset {asset}, asset senza digest {asset_senza_digest}, byte {byte} "
         "(sequenza {sequenza}; repo senza risposta {repo_senza_risposta}, bozze scartate {bozze_scartate}, asset scartati {asset_scartati})".format(**report)
     )
     return report, base
@@ -614,8 +763,14 @@ def publish(out_dir, api, key, publisher, previous=None, now=None, plan=None, sa
     return report
 
 
-def publish_with_script(signed_path):
-    env = dict(os.environ)
+def child_env(hidden=()):
+    """L'ambiente del programma che carica: senza i nomi in `hidden` (la chiave di firma, il token del feed) e senza ogni variabile il cui
+    nome dice «chiave», «token», «segreto», «password»... Restano `GH_TOKEN` e `GITHUB_TOKEN`: `gh` ne ha bisogno per caricare."""
+    return {name: value for name, value in os.environ.items() if name not in hidden and (name in KEPT_FOR_GH or not SECRET_NAME.search(name))}
+
+
+def publish_with_script(signed_path, hidden=()):
+    env = child_env(hidden)
     env.setdefault("GH_REPO", "pampa-stack/shiftanything")
     done = subprocess.run([str(ROOT / "packaging" / "pubblica-release.sh"), "catalogo", str(signed_path)], env=env)
     if done.returncode != 0:
@@ -634,8 +789,8 @@ def main(argv=None):
     for command in (build_cmd, publish_cmd):
         command.add_argument("--previous", help="il feed precedente (file o URL) per la sequenza; predefinito: quello pubblicato")
         command.add_argument("--prima", action="store_true", help="la prima pubblicazione: senza un precedente la sequenza parte da 1 (altrimenti un 404 è un errore)")
-        command.add_argument("--lock", help=f"il file del flock (predefinito {LOCK_PATH})")
-        command.add_argument("--max-releases", type=int, default=DEFAULT_MAX_RELEASES, help="il tetto di release per repo (predefinito %(default)s)")
+        command.add_argument("--lock", help="il file del flock (predefinito feed.lock nella cartella dei dati del generatore, $XDG_DATA_HOME/shift-feed-rilasci/)")
+        command.add_argument("--max-releases", type=int, default=DEFAULT_MAX_RELEASES, help="il tetto di release per repo, `latest` compresa (predefinito %(default)s)")
         command.add_argument("--token-env", help=f"legge il token da questa variabile d'ambiente (predefinito {DEFAULT_TOKEN_ENV}); senza, usa `gh api`")
     check_cmd = commands.add_parser("check")
     check_cmd.add_argument("--in", dest="source", required=True)
@@ -653,12 +808,17 @@ def main(argv=None):
             if args.command == "build":
                 build(args.out, api, **common)
             else:
-                publish(args.out_dir, api, catalogo_remoto.private_key(args.key_env), publish_with_script, **common)
+                key = catalogo_remoto.private_key(args.key_env)
+                hidden = (args.key_env, DEFAULT_KEY_ENV, env_name, DEFAULT_TOKEN_ENV)
+                publish(args.out_dir, api, key, lambda path: publish_with_script(path, hidden), **common)
         else:
             check_document(Path(args.source).read_bytes())
             print("feed valido")
     except (Refused, Unreliable, catalogo_remoto.Refused) as why:
         print(f"RIFIUTATO: {why}", file=sys.stderr)
+        return 1
+    except OSError as error:  # file, lock, programma che non parte: un rifiuto, non un'eccezione
+        print(f"RIFIUTATO: errore di sistema ({type(error).__name__}, errno {error.errno})", file=sys.stderr)
         return 1
     return 0
 

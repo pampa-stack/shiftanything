@@ -55,9 +55,19 @@ def release(repo, tag, assets=None, draft=False, prerelease=False):
 
 
 class FakeApi:
-    def __init__(self, answers):
+    def __init__(self, answers, latests=None):
         self.answers = answers
+        self.latests = latests or {}
         self.asked = []
+
+    def latest(self, repo):
+        """Come GitHub: la `latest` è quella indicata, altrimenti la prima né bozza né prerelease della lista; nessuna → 404 (`None`)."""
+        if repo in self.latests:
+            return self.latests[repo]
+        answer = self.answers.get(repo)
+        if not isinstance(answer, list):
+            return None
+        return next((r for r in answer if not r["draft"] and not r["prerelease"]), None)
 
     def releases(self, repo, per_page):
         self.asked.append((repo, per_page))
@@ -104,7 +114,8 @@ class Shape(unittest.TestCase):
         api = FakeApi({"o/r": [release("o/r", "v1.0.0"), release("o/r", "v0.9.0", draft=True)]})
         out, _ = build_to(self.dir.name, api, self.previous(4), {"o/r": 30})
         document = json.loads(out.read_text())
-        self.assertEqual(list(document), ["schema", "sequence", "generated", "expires", "releases"])
+        self.assertEqual(list(document), ["schema", "sequence", "generated", "expires", "latest", "releases"])
+        self.assertEqual(document["latest"], {"o/r": "v1.0.0"})
         self.assertEqual(document["generated"], "2026-12-13T20:00:00Z")
         self.assertEqual(document["expires"], "2026-12-20T20:00:00Z")
         [only] = document["releases"]["o/r"]  # la bozza non c'è
@@ -133,6 +144,22 @@ class Shape(unittest.TestCase):
         names = [a["name"] for a in json.loads(out.read_text())["releases"]["o/r"][0]["assets"]]
         self.assertEqual(names, ["ok.zip"])
         self.assertIn("asset scartati 4", log)
+
+    def test_urls_the_core_would_not_take_are_dropped_and_refused(self):
+        base = "https://github.com/o/r/releases/download/v1/"
+        odd = [
+            ("a.zip", base + "../a.zip"), ("b.zip", base + "b.zip?x=1"), ("c.zip", base + "c.zip#f"), ("d%2fe.zip", base + "d%2fe.zip"),
+            ("f.zip", base + "f%2Fg/f.zip"), ("g.zip", base.replace("download/v1/", "download/v1\\") + "g.zip"), ("h.zip", base + "x/h.zip"),
+            ("i+j.zip", base + "i%2Bj.zip"), ("k.zip", "https://github.com/O/R/releases/download/v1/k.zip"),
+        ]
+        api = FakeApi({"o/r": [release("o/r", "v1", assets=[asset("o/r", "v1", name, url=url) for name, url in odd] + [asset("o/r", "v1", "sp ace.zip", url=base + "sp%20ace.zip"), asset("o/r", "v1", "ok+1.zip")])]})
+        out, _ = build_to(self.dir.name, api, self.previous(1), {"o/r": 30})
+        document = json.loads(out.read_text())
+        self.assertEqual([a["name"] for a in document["releases"]["o/r"][0]["assets"]], ["sp ace.zip", "ok+1.zip"])
+        for name, url in odd:
+            document["releases"]["o/r"][0]["assets"][0] = {"name": name, "browser_download_url": url, "size": 1, "digest": None}
+            with self.assertRaises(feed.Refused, msg=url):
+                feed.check_parsed(document)
 
     def test_check_refuses_what_the_core_would_refuse(self):
         good = json.loads(feed.render({"o/r": [feed.trim_release(release("o/r", "v1"), "o/r", {"drafts": 0})]}, 3, NOW))
@@ -176,28 +203,66 @@ class Shape(unittest.TestCase):
                    public_pem=PUBLIC, lock=Path(self.dir.name) / "lock", **options)
         return json.loads(out.read_text())
 
-    def test_the_cut_keeps_everything_newer_than_the_third_stable_and_that_stable(self):
+    def test_the_cut_keeps_everything_newer_than_the_third_ordinary_release_and_that_release(self):
         items = [release("o/r", "v9", prerelease=True), release("o/r", "v8", prerelease=True), release("o/r", "v7"),
                  release("o/r", "v6-rc", prerelease=True), release("o/r", "v6"), release("o/r", "v5"), release("o/r", "v4"), release("o/r", "v3")]
         self.assertEqual(self.tags(self.build_list(items)), ["v9", "v8", "v7", "v6-rc", "v6", "v5"])
+
+    def test_a_nightly_without_the_prerelease_flag_is_not_ordinary(self):
+        items = [release("o/r", "v3.0.0-nightly.5"), release("o/r", "v3.0.0-Nightly"), release("o/r", "v2"), release("o/r", "v1"), release("o/r", "v0.9"), release("o/r", "v0.8")]
+        self.assertEqual(self.tags(self.build_list(items)), ["v3.0.0-nightly.5", "v3.0.0-Nightly", "v2", "v1", "v0.9"])
+
+    def test_the_ordinary_rule_is_read_from_the_core_and_a_change_falls_back_to_the_first_15(self):
+        self.assertTrue(feed.ordinary_rule_is_unchanged())
+        items = [release("o/r", f"v{n}") for n in range(40, 0, -1)]
+        with mock.patch.object(feed, "ordinary_rule_is_unchanged", return_value=False):
+            self.assertEqual(self.tags(self.build_list(items)), [f"v{n}" for n in range(40, 25, -1)])
 
     def test_the_stable_behind_many_prereleases_is_not_lost(self):
         items = [release("o/r", f"v2-rc{n}", prerelease=True) for n in range(6)] + [release("o/r", "v1")]
         self.assertIn("v1", self.tags(self.build_list(items)))
 
-    def test_drafts_do_not_count_as_stable(self):
+    def test_drafts_do_not_count_as_ordinary(self):
         items = [release("o/r", "v4", draft=True), release("o/r", "v3"), release("o/r", "v2", draft=True), release("o/r", "v1")]
         self.assertEqual(self.tags(self.build_list(items)), ["v3", "v1"])
 
-    def test_without_a_stable_only_what_is_there_up_to_the_cap(self):
+    def test_without_an_ordinary_release_only_what_is_there_up_to_the_cap(self):
         few = [release("o/r", f"n{n}", prerelease=True) for n in range(3)]
         self.assertEqual(len(self.tags(self.build_list(few))), 3)
         many = [release("o/r", f"n{n}", prerelease=True) for n in range(30)]
         self.assertEqual(len(self.tags(self.build_list(many))), feed.DEFAULT_MAX_RELEASES)
         self.assertEqual(len(self.tags(self.build_list(many, max_releases=4))), 4)
 
+    def test_latest_is_the_tag_github_names_and_is_always_in_the_list(self):
+        # Un monorepo: la prima stabile della lista non è la `latest`.
+        items = [release("o/r", "plugin-v9"), release("o/r", "app-v2"), release("o/r", "app-v1"), release("o/r", "app-v0.9")] + [release("o/r", f"old{n}") for n in range(20)]
+        document = self.build_list_with(items, latests={"o/r": items[2]})
+        self.assertEqual(document["latest"], {"o/r": "app-v1"})
+        self.assertIn("app-v1", self.tags(document))
+        # Fuori dall'intervallo e fuori dalla pagina chiesta: la risposta di `releases/latest` entra comunque nella lista, entro il tetto.
+        far = release("o/r", "far-v1")
+        many = [release("o/r", f"n{n}", prerelease=True) for n in range(30)]
+        document = self.build_list_with(many, latests={"o/r": far})
+        self.assertEqual(document["latest"], {"o/r": "far-v1"})
+        self.assertIn("far-v1", self.tags(document))
+        self.assertEqual(len(self.tags(document)), feed.DEFAULT_MAX_RELEASES)
+
+    def test_a_repo_without_latest_is_missing_from_latest_and_a_dangling_latest_is_refused(self):
+        document = self.build_list_with([release("o/r", "n1", prerelease=True)])
+        self.assertEqual(document["latest"], {})
+        document = self.build_list_with([release("o/r", "v1")])
+        document["latest"] = {"o/r": "v7"}
+        with self.assertRaises(feed.Refused):
+            feed.check_parsed(document)
+
+    def build_list_with(self, items, latests=None):
+        out = Path(self.dir.name) / "feed.json"
+        feed.build(out, FakeApi({"o/r": items}, latests), previous=self.previous(1), now=NOW, plan={"o/r": 30}, say=lambda *a, **k: None,
+                   public_pem=PUBLIC, lock=Path(self.dir.name) / "lock")
+        return json.loads(out.read_text())
+
     def test_a_file_over_the_cap_is_refused_and_not_written(self):
-        big = [release("o/r", f"v{n}", assets=[asset("o/r", f"v{n}", "x" * 200 + str(i)) for i in range(50)]) for n in range(5)]
+        big = [release("o/r", f"v{n}", assets=[asset("o/r", f"v{n}", "x" * 150 + str(i)) for i in range(50)]) for n in range(5)]
         out = Path(self.dir.name) / "feed.json"
         with mock.patch.object(feed, "MAX_BYTES", 10_000), self.assertRaises(feed.Refused):
             feed.build(out, FakeApi({"o/r": big}), previous=self.previous(1), now=NOW, plan={"o/r": 30}, say=lambda *a, **k: None,
@@ -302,6 +367,64 @@ class Sequence(unittest.TestCase):
             feed.publish(Path(self.dir.name) / "o", Racing({"o/r": [release("o/r", "v1")]}), KEY, uploaded.append, previous=str(online), now=NOW,
                          plan={"o/r": 30}, say=lambda *a, **k: None, public_pem=PUBLIC, lock=Path(self.dir.name) / "lock")
         self.assertEqual(uploaded, [])
+
+
+class SequenceLimit(unittest.TestCase):
+    def test_a_previous_sequence_at_the_limit_stops_instead_of_writing_a_file_the_check_refuses(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "prima.signed"
+            data = json.loads(feed.render({}, 1, NOW))
+            data["sequence"] = feed.MAX_SEQUENCE
+            path.write_bytes(catalogo_remoto.sign(json.dumps(data, separators=(",", ":")).encode(), KEY, PUBLIC))
+            with self.assertRaises(feed.Refused):
+                feed.previous_sequence(str(path), PUBLIC)
+
+
+class SystemErrors(unittest.TestCase):
+    def run_main(self, *argv, **patches):
+        stderr = io.StringIO()
+        with mock.patch.object(feed, "public_key_bytes", return_value=PUBLIC), contextlib.redirect_stderr(stderr):
+            code = feed.main(list(argv))
+        return code, stderr.getvalue()
+
+    def test_an_os_error_is_a_refusal_not_a_traceback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            code, text = self.run_main("check", "--in", str(Path(directory) / "non-c-e.json"))
+            self.assertEqual(code, 1)
+            self.assertIn("RIFIUTATO", text)
+            self.assertNotIn(directory, text)
+            blocker = Path(directory) / "file"
+            blocker.write_text("x")
+            with mock.patch.object(feed, "repo_plan", return_value={"o/r": 30}):
+                code, text = self.run_main("build", "--out", str(Path(directory) / "f.json"), "--prima", "--lock", str(blocker / "sotto" / "lock"))
+            self.assertEqual(code, 1)
+            self.assertIn("RIFIUTATO", text)
+
+    def test_the_default_lock_is_in_the_generator_data_directory_and_not_in_tmp(self):
+        with tempfile.TemporaryDirectory() as directory, mock.patch.dict(os.environ, {"XDG_DATA_HOME": directory}):
+            lock = feed.default_lock()
+            self.assertEqual(lock.parent, Path(directory) / "shift-feed-rilasci")
+            with feed.locked():
+                self.assertTrue(lock.exists())
+            self.assertEqual(lock.parent.stat().st_mode & 0o077, 0)
+        self.assertNotEqual(Path(tempfile.gettempdir()), lock.parents[1])
+
+
+class PublisherEnvironment(unittest.TestCase):
+    SECRETS = {"SHIFT_CATALOG_SIGNING_KEY": "chiave-pem", "SHIFT_FEED_TOKEN": SECRET, "ALTRA_CHIAVE": "x", "MIO_SEGRETO": "x", "DB_PASSWORD": "x", "NOME_CUSTOM": "x"}
+
+    def test_the_child_gets_no_signing_key_no_feed_token_and_no_secret_named_variable(self):
+        calls = []
+        env = {**self.SECRETS, "GH_TOKEN": "per-gh", "SHIFT_NOMI_PERSONE": "a,b", "PATH": os.environ.get("PATH", ""), "HOME": "/h"}
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(feed.subprocess, "run", lambda argv, **kw: calls.append(kw["env"]) or subprocess.CompletedProcess(argv, 0)):
+            feed.publish_with_script("/x/f.signed", hidden=("NOME_CUSTOM",))
+        [child] = calls
+        for name in self.SECRETS:
+            self.assertNotIn(name, child)
+        self.assertEqual(child["GH_TOKEN"], "per-gh")  # gh ne ha bisogno per caricare
+        self.assertEqual(child["SHIFT_NOMI_PERSONE"], "a,b")
+        self.assertEqual(child["GH_REPO"], "pampa-stack/shiftanything")
+        self.assertNotIn(SECRET, repr(child))
 
 
 class NoEmptyFeed(unittest.TestCase):

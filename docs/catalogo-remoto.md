@@ -284,7 +284,8 @@ aggiorna trova subito il v2. L'app che esce porta l'edizione incorporata di ques
 
 `shift-releases-v1.signed`, nella stessa release `catalogo`, porta le ultime release di tutti i repo che il launcher chiede all'API di GitHub,
 così non le chiede uno per uno. Lo scrive `tools/feed_rilasci.py` con lo schema FISSO del commento 7676465600 dell'issue #661
-(`schema`, `sequence`, `generated`, `expires`, `releases`: owner/repo → release con gli stessi campi dell'API). Il v1 e il v2 del catalogo non cambiano.
+(`schema`, `sequence`, `generated`, `expires`, `latest`, `releases`: owner/repo → release con gli stessi campi dell'API) e con l'aggiunta del MAIN
+(stesso issue, 13 dic 18:40 UTC: il campo `latest` e la regola delle release da tenere). Il v1 e il v2 del catalogo non cambiano.
 
 - **Quali repo** (`python3 tools/feed_rilasci.py repos`): le app di `crates/core/catalog.toml`, le ricette `COMMUNITY_RECIPES` di `curated.rs`
   e le schede di `curated.json` che `auto-checked-platforms.json` trasforma in ricetta; il repo chiesto è `release_repository()`
@@ -296,17 +297,34 @@ così non le chiede uno per uno. Lo scrive `tools/feed_rilasci.py` con lo schema
   **`LAUNCHER_REPO`**, che non è un'app dell'elenco: l'auto-aggiornamento del launcher ha il suo percorso (`self_update.rs`). Questi restano chiesti all'API come oggi.
   Se un pezzo non si legge, lo script si ferma (`RIFIUTATO`) invece di indovinare. `per_page` è quello del launcher: 100 per le app con il canale
   Nightly a parte (`SEPARATE_NIGHTLY_CHANNELS`), 30 per le altre.
-- **Cosa entra**: senza bozze, con tutti gli asset il cui `browser_download_url` comincia con `https://github.com/<repo>/releases/download/`
-  (gli altri si scartano e si contano: succede con i repo rinominati; il core fa lo stesso, anzi più stretto: `release::download_url_under` vuole il prefisso identico, maiuscole comprese, e `<tag>/<nome>`); `digest` è quello di GitHub (`sha256:<64 esadecimali>`), altrimenti `null`.
-  Le release più nuove di ogni repo sono al massimo `--max-releases` (predefinito 5): con `per_page` pieno il file era di 84,9 MB (13 dic 2026,
-  1058 repo), con 5 per repo di 18,9 MB; il tetto è 24 MiB e sopra il generatore non scrive niente.
-- **`sequence`** = quella del file già pubblicato + 1 (letta dall'URL pubblico, o da `--previous FILE|URL`; un 404 vuol dire 1, ogni altro errore ferma).
+- **Cosa entra**: senza bozze, con tutti gli asset il cui `browser_download_url` è nella forma che accetta il core, cioè esattamente
+  `https://github.com/<repo>/releases/download/<tag>/<nome>` (`%20` per gli spazi del nome; maiuscole del repo comprese), con tag e nome validi
+  (`release::valid_tag`, `valid_file_name`) e senza `?`, `#`, `\`, `..`, `%2f` o `%5c`. Gli altri si scartano e si contano (repo rinominati,
+  `%2B` al posto di `+`...): il core li scarterebbe comunque. `digest` è quello di GitHub (`sha256:<64 esadecimali>`), altrimenti `null`.
+  Il controllo (`check`, `sign`) rifiuta lo stesso un URL non canonico.
+- **`latest`** (in cima al file): `{"owner/repo": "<tag>"}` con il tag che risponde `GET /repos/<repo>/releases/latest` (una richiesta in più per repo;
+  404: il repo non c'è in `latest`, e il lettore va all'API). La release con quel tag sta sempre nella lista del repo, anche se è vecchia o fuori
+  dalla pagina chiesta (si usa la risposta di `releases/latest`).
+- **Quali release per repo**: dalla più nuova fino alla terza release «ordinaria» compresa, più la `latest` se è fuori da quell'intervallo, al massimo
+  `--max-releases` (predefinito **15**, `latest` compresa). «Ordinaria» è la regola del core, `ordinary_release_allowed` in `crates/core/src/release.rs`:
+  non bozza, non prerelease e non una nightly di canale separato (`separate_channel_nightly`: la versione del tag ha una parte `nightly` anche senza il flag).
+  Lo script controlla che il testo di quelle funzioni sia ancora quello che riproduce; se è cambiato scrive le prime 15 release invece di indovinare.
+  Misure e tetto: il file è sotto i 24 MiB (`MAX_BYTES`), e sopra il generatore non scrive niente: se succede si avvisa il MAIN prima di tagliare.
+- **`sequence`** = quella del file già pubblicato + 1, dopo aver verificato la firma del precedente con la chiave pubblica del catalogo (letto dall'URL
+  pubblico, o da `--previous FILE|URL`). Un 404 sul precedente è un errore: solo la prima pubblicazione, con **`--prima`**, parte da 1 (e `--prima` con un feed
+  già online è un errore). Una sequenza precedente che porterebbe la nuova a 2^40 o più ferma tutto. `build` e `pubblica` prendono un `flock`
+  (`--lock`, predefinito `feed.lock` in `$XDG_DATA_HOME/shift-feed-rilasci/`, cartella 0700, non in /tmp).
   **`expires`** = `generated` + 7 giorni: dopo, il launcher torna all'API.
+- **Non si scrive e non si firma** se le release sono 0 o le richieste fallite superano il 2%: il file precedente resta com'è. Ogni errore di
+  sistema (file, lock, programma che non parte) è un `RIFIUTATO` con l'esito, non un'eccezione.
+- **`pubblica`** (build, firma, ricontrollo della sequenza online, `pubblica-release.sh`): il programma che carica parte con l'ambiente SENZA la chiave di firma,
+  il token del feed e ogni variabile il cui nome contiene `KEY`, `TOKEN`, `SECRET`, `PASSW`, `AUTH`, `CHIAV`, `SEGRET`... (come `fetch_main` con `hidden`);
+  restano solo `GH_TOKEN` e `GITHUB_TOKEN`, che `gh` usa per caricare. Un test lo controlla.
 - **Login**: `gh api` (predefinito) oppure un token nella variabile d'ambiente `SHIFT_FEED_TOKEN` (`--token-env NOME`), che va solo nell'intestazione
   HTTP: mai in argv, mai in un messaggio o in un log (un test lo controlla).
 
 ```sh
-python3 tools/feed_rilasci.py build --out /tmp/feed/shift-releases-v1.json     # stampa repo, release, asset, asset senza digest, byte
+python3 tools/feed_rilasci.py build --out /tmp/feed/shift-releases-v1.json     # (--prima solo la prima volta) stampa repo, latest, release, asset, asset senza digest, byte
 python3 tools/feed_rilasci.py check --in /tmp/feed/shift-releases-v1.json
 # Firma e pubblicazione (le fa il MAIN con op-regia). `sign` non chiede l'edizione del catalogo: il feed ha il suo ciclo.
 SHIFT_CATALOG_SIGNING_KEY="$(op document get 'Sh*ftAnything firma catalogo' --vault '<cassaforte>')" \

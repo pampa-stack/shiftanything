@@ -33,7 +33,16 @@
    },
    "releases": "https://github.com/hoppscotch/hoppscotch/releases",
    "repo": "https://github.com/hoppscotch/hoppscotch",
-   "stars": 81105
+   "stars": 81105,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/hoppscotch/hoppscotch/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "caddyserver",
@@ -67,7 +76,16 @@
    },
    "releases": "https://github.com/caddyserver/caddy/releases",
    "repo": "https://github.com/caddyserver/caddy",
-   "stars": 80138
+   "stars": 80138,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/caddyserver/caddy/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "go-gitea",
@@ -101,7 +119,16 @@
    },
    "releases": "https://github.com/go-gitea/gitea/releases",
    "repo": "https://github.com/go-gitea/gitea",
-   "stars": 59604
+   "stars": 59604,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/go-gitea/gitea/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "appwrite",
@@ -135,7 +162,16 @@
    },
    "releases": "https://github.com/appwrite/appwrite/releases",
    "repo": "https://github.com/appwrite/appwrite",
-   "stars": 58882
+   "stars": 58882,
+   "agent": [
+    {
+     "kind": "mcp",
+     "source": "https://github.com/appwrite/mcp#self-hosted-appwrite",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "ClickHouse",
@@ -169,7 +205,16 @@
    },
    "releases": "https://github.com/ClickHouse/ClickHouse/releases",
    "repo": "https://github.com/ClickHouse/ClickHouse",
-   "stars": 51527
+   "stars": 51527,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/ClickHouse/ClickHouse/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "gogs",
@@ -203,7 +248,16 @@
    },
    "releases": "https://github.com/gogs/gogs/releases",
    "repo": "https://github.com/gogs/gogs",
-   "stars": 48044
+   "stars": 48044,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/gogs/gogs/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "CorentinTh",
@@ -237,7 +291,14 @@
    },
    "releases": "https://github.com/CorentinTh/it-tools/releases",
    "repo": "https://github.com/CorentinTh/it-tools",
-   "stars": 41490
+   "stars": 41490,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/CorentinTh/it-tools/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "appsmithorg",
@@ -271,7 +332,14 @@
    },
    "releases": "https://github.com/appsmithorg/appsmith/releases",
    "repo": "https://github.com/appsmithorg/appsmith",
-   "stars": 41375
+   "stars": 41375,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/appsmithorg/appsmith/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "koalaman",
@@ -305,7 +373,16 @@
    },
    "releases": "https://github.com/koalaman/shellcheck/releases",
    "repo": "https://github.com/koalaman/shellcheck",
-   "stars": 40454
+   "stars": 40454,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/koalaman/shellcheck/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "httpie",
@@ -339,7 +416,16 @@
    },
    "releases": "https://github.com/httpie/cli/releases",
    "repo": "https://github.com/httpie/cli",
-   "stars": 38760
+   "stars": 38760,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/httpie/cli/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "glanceapp",
@@ -373,7 +459,14 @@
    },
    "releases": "https://github.com/glanceapp/glance/releases",
    "repo": "https://github.com/glanceapp/glance",
-   "stars": 38608
+   "stars": 38608,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/glanceapp/glance/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "IceWhaleTech",
@@ -407,7 +500,14 @@
    },
    "releases": "https://github.com/IceWhaleTech/CasaOS/releases",
    "repo": "https://github.com/IceWhaleTech/CasaOS",
-   "stars": 37853
+   "stars": 37853,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/IceWhaleTech/CasaOS/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "dgtlmoon",
@@ -441,7 +541,16 @@
    },
    "releases": "https://github.com/dgtlmoon/changedetection.io/releases",
    "repo": "https://github.com/dgtlmoon/changedetection.io",
-   "stars": 36361
+   "stars": 36361,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/dgtlmoon/changedetection.io/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "gethomepage",
@@ -475,7 +584,14 @@
    },
    "releases": "https://github.com/gethomepage/homepage/releases",
    "repo": "https://github.com/gethomepage/homepage",
-   "stars": 34053
+   "stars": 34053,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/gethomepage/homepage/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "qier222",
@@ -560,7 +676,16 @@
    },
    "releases": "https://github.com/qier222/YesPlayMusic/releases",
    "repo": "https://github.com/qier222/YesPlayMusic",
-   "stars": 34027
+   "stars": 34027,
+   "agent": [
+    {
+     "kind": "mcp",
+     "source": "https://github.com/qier222/YesPlayMusic/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "dokku",
@@ -594,7 +719,16 @@
    },
    "releases": "https://github.com/dokku/dokku/releases",
    "repo": "https://github.com/dokku/dokku",
-   "stars": 32270
+   "stars": 32270,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/dokku/dokku/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "GoogleChrome",
@@ -628,7 +762,16 @@
    },
    "releases": "https://github.com/GoogleChrome/lighthouse/releases",
    "repo": "https://github.com/GoogleChrome/lighthouse",
-   "stars": 31363
+   "stars": 31363,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/GoogleChrome/lighthouse/blob/HEAD/readme.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "plausible",
@@ -662,7 +805,16 @@
    },
    "releases": "https://github.com/plausible/analytics/releases",
    "repo": "https://github.com/plausible/analytics",
-   "stars": 30087
+   "stars": 30087,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/plausible/analytics/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "ossrs",
@@ -696,7 +848,16 @@
    },
    "releases": "https://github.com/ossrs/srs/releases",
    "repo": "https://github.com/ossrs/srs",
-   "stars": 29504
+   "stars": 29504,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/ossrs/srs/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "ArchiveBox",
@@ -730,7 +891,16 @@
    },
    "releases": "https://github.com/ArchiveBox/ArchiveBox/releases",
    "repo": "https://github.com/ArchiveBox/ArchiveBox",
-   "stars": 29203
+   "stars": 29203,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "mlflow",
@@ -764,7 +934,14 @@
    },
    "releases": "https://github.com/mlflow/mlflow/releases",
    "repo": "https://github.com/mlflow/mlflow",
-   "stars": 29203
+   "stars": 29203,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/mlflow/mlflow/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "lissy93",
@@ -798,7 +975,14 @@
    },
    "releases": "https://github.com/lissy93/dashy/releases",
    "repo": "https://github.com/lissy93/dashy",
-   "stars": 27205
+   "stars": 27205,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/lissy93/dashy/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "d2lang",
@@ -832,7 +1016,16 @@
    },
    "releases": "https://github.com/d2lang/d2/releases",
    "repo": "https://github.com/d2lang/d2",
-   "stars": 26125
+   "stars": 26125,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/d2lang/d2/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "responsively-org",
@@ -866,7 +1059,16 @@
    },
    "releases": "https://github.com/responsively-org/responsively-app/releases",
    "repo": "https://github.com/responsively-org/responsively-app",
-   "stars": 25625
+   "stars": 25625,
+   "agent": [
+    {
+     "kind": "mcp",
+     "source": "https://github.com/responsively-org/responsively-app/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "louislam",
@@ -900,7 +1102,14 @@
    },
    "releases": "https://github.com/louislam/dockge/releases",
    "repo": "https://github.com/louislam/dockge",
-   "stars": 25013
+   "stars": 25013,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/louislam/dockge/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "marimo-team",
@@ -934,7 +1143,16 @@
    },
    "releases": "https://github.com/marimo-team/marimo/releases",
    "repo": "https://github.com/marimo-team/marimo",
-   "stars": 24021
+   "stars": 24021,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/marimo-team/marimo/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "imputnet",
@@ -968,7 +1186,14 @@
    },
    "releases": "https://github.com/imputnet/helium/releases",
    "repo": "https://github.com/imputnet/helium",
-   "stars": 23704
+   "stars": 23704,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/imputnet/helium/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "chaitin",
@@ -1002,7 +1227,16 @@
    },
    "releases": "https://github.com/chaitin/SafeLine/releases",
    "repo": "https://github.com/chaitin/SafeLine",
-   "stars": 23597
+   "stars": 23597,
+   "agent": [
+    {
+     "kind": "mcp",
+     "source": "https://github.com/chaitin/SafeLine/tree/HEAD/mcp_server",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "m1k1o",
@@ -1036,7 +1270,14 @@
    },
    "releases": "https://github.com/m1k1o/neko/releases",
    "repo": "https://github.com/m1k1o/neko",
-   "stars": 22802
+   "stars": 22802,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/m1k1o/neko/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "ImranR98",
@@ -1070,7 +1311,14 @@
    },
    "releases": "https://github.com/ImranR98/Obtainium/releases",
    "repo": "https://github.com/ImranR98/Obtainium",
-   "stars": 22563
+   "stars": 22563,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/ImranR98/Obtainium/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "jarun",
@@ -1104,7 +1352,16 @@
    },
    "releases": "https://github.com/jarun/nnn/releases",
    "repo": "https://github.com/jarun/nnn",
-   "stars": 22177
+   "stars": 22177,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/jarun/nnn/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "liriliri",
@@ -1138,7 +1395,14 @@
    },
    "releases": "https://github.com/liriliri/eruda/releases",
    "repo": "https://github.com/liriliri/eruda",
-   "stars": 21273
+   "stars": 21273,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/liriliri/eruda/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "linkwarden",
@@ -1172,7 +1436,16 @@
    },
    "releases": "https://github.com/linkwarden/linkwarden/releases",
    "repo": "https://github.com/linkwarden/linkwarden",
-   "stars": 20676
+   "stars": 20676,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/linkwarden/linkwarden/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "C4illin",
@@ -1206,7 +1479,14 @@
    },
    "releases": "https://github.com/C4illin/ConvertX/releases",
    "repo": "https://github.com/C4illin/ConvertX",
-   "stars": 19863
+   "stars": 19863,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/C4illin/ConvertX/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "alyssaxuu",
@@ -1240,7 +1520,14 @@
    },
    "releases": "https://github.com/alyssaxuu/screenity/releases",
    "repo": "https://github.com/alyssaxuu/screenity",
-   "stars": 19056
+   "stars": 19056,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/alyssaxuu/screenity/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "Automattic",
@@ -1274,7 +1561,14 @@
    },
    "releases": "https://github.com/Automattic/harper/releases",
    "repo": "https://github.com/Automattic/harper",
-   "stars": 18338
+   "stars": 18338,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/Automattic/harper/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "rmyndharis",
@@ -1308,7 +1602,16 @@
    },
    "releases": "https://github.com/rmyndharis/OpenWA/releases",
    "repo": "https://github.com/rmyndharis/OpenWA",
-   "stars": 17825
+   "stars": 17825,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/rmyndharis/OpenWA/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "suitenumerique",
@@ -1342,7 +1645,16 @@
    },
    "releases": "https://github.com/suitenumerique/docs/releases",
    "repo": "https://github.com/suitenumerique/docs",
-   "stars": 17029
+   "stars": 17029,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/suitenumerique/docs/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "alam00000",
@@ -1376,7 +1688,14 @@
    },
    "releases": "https://github.com/alam00000/bentopdf/releases",
    "repo": "https://github.com/alam00000/bentopdf",
-   "stars": 16675
+   "stars": 16675,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/alam00000/bentopdf/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "treeverse",
@@ -1410,7 +1729,16 @@
    },
    "releases": "https://github.com/treeverse/dvc/releases",
    "repo": "https://github.com/treeverse/dvc",
-   "stars": 16040
+   "stars": 16040,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/treeverse/dvc/blob/HEAD/README.rst",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "plandex-ai",
@@ -1444,7 +1772,16 @@
    },
    "releases": "https://github.com/plandex-ai/plandex/releases",
    "repo": "https://github.com/plandex-ai/plandex",
-   "stars": 15939
+   "stars": 15939,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/plandex-ai/plandex/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "GoogleContainerTools",
@@ -1478,15 +1815,24 @@
    },
    "releases": "https://github.com/GoogleContainerTools/skaffold/releases",
    "repo": "https://github.com/GoogleContainerTools/skaffold",
-   "stars": 15930
+   "stars": 15930,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/GoogleContainerTools/skaffold/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "oblien",
-   "category": "ecommerce",
+   "category": "infra",
    "delivery": "repo",
    "description": {
-    "en": "Route store orders to the channels responsible for fulfilling them.",
-    "it": "Instrada gli ordini di un negozio verso i canali incaricati di evaderli."
+    "it": "Distribuisce applicazioni da repository Git o immagini container sui server gestiti.",
+    "en": "Deploy apps from Git repositories or container images to managed servers."
    },
    "fonte": "topic self-hosted",
    "id": "openship",
@@ -1512,7 +1858,16 @@
    },
    "releases": "https://github.com/oblien/openship/releases",
    "repo": "https://github.com/oblien/openship",
-   "stars": 15559
+   "stars": 15559,
+   "agent": [
+    {
+     "kind": "mcp",
+     "source": "https://github.com/oblien/openship/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "oauth"
+    }
+   ]
   },
   {
    "author": "alexta69",
@@ -1546,7 +1901,14 @@
    },
    "releases": "https://github.com/alexta69/metube/releases",
    "repo": "https://github.com/alexta69/metube",
-   "stars": 15466
+   "stars": 15466,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/alexta69/metube/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "theonedev",
@@ -1580,7 +1942,14 @@
    },
    "releases": "https://github.com/theonedev/onedev/releases",
    "repo": "https://github.com/theonedev/onedev",
-   "stars": 15406
+   "stars": 15406,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/theonedev/onedev/blob/HEAD/readme.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "loft-sh",
@@ -1614,7 +1983,16 @@
    },
    "releases": "https://github.com/loft-sh/devpod/releases",
    "repo": "https://github.com/loft-sh/devpod",
-   "stars": 15366
+   "stars": 15366,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/loft-sh/devpod/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "Bash-it",
@@ -1648,7 +2026,16 @@
    },
    "releases": "https://github.com/Bash-it/bash-it/releases",
    "repo": "https://github.com/Bash-it/bash-it",
-   "stars": 15317
+   "stars": 15317,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/Bash-it/bash-it#diagnostics",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "plait-board",
@@ -1682,7 +2069,14 @@
    },
    "releases": "https://github.com/plait-board/drawnix/releases",
    "repo": "https://github.com/plait-board/drawnix",
-   "stars": 15174
+   "stars": 15174,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/plait-board/drawnix/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "AlexxIT",
@@ -1716,7 +2110,16 @@
    },
    "releases": "https://github.com/AlexxIT/go2rtc/releases",
    "repo": "https://github.com/AlexxIT/go2rtc",
-   "stars": 14894
+   "stars": 14894,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/AlexxIT/go2rtc/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "rommapp",
@@ -1750,7 +2153,14 @@
    },
    "releases": "https://github.com/rommapp/romm/releases",
    "repo": "https://github.com/rommapp/romm",
-   "stars": 14659
+   "stars": 14659,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/rommapp/romm/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "mealie-recipes",
@@ -1784,7 +2194,16 @@
    },
    "releases": "https://github.com/mealie-recipes/mealie/releases",
    "repo": "https://github.com/mealie-recipes/mealie",
-   "stars": 14149
+   "stars": 14149,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/mealie-recipes/mealie/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "libre-tube",
@@ -1818,7 +2237,14 @@
    },
    "releases": "https://github.com/libre-tube/LibreTube/releases",
    "repo": "https://github.com/libre-tube/LibreTube",
-   "stars": 13170
+   "stars": 13170,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/libre-tube/LibreTube/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "wallabag",
@@ -1852,7 +2278,14 @@
    },
    "releases": "https://github.com/wallabag/wallabag/releases",
    "repo": "https://github.com/wallabag/wallabag",
-   "stars": 13091
+   "stars": 13091,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/wallabag/wallabag/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "darrenburns",
@@ -1886,7 +2319,16 @@
    },
    "releases": "https://github.com/darrenburns/posting/releases",
    "repo": "https://github.com/darrenburns/posting",
-   "stars": 12683
+   "stars": 12683,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/darrenburns/posting/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "illacloud",
@@ -1920,7 +2362,16 @@
    },
    "releases": "https://github.com/illacloud/illa-builder/releases",
    "repo": "https://github.com/illacloud/illa-builder",
-   "stars": 12368
+   "stars": 12368,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/illacloud/illa-builder/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "homer-dashboard",
@@ -1954,7 +2405,14 @@
    },
    "releases": "https://github.com/homer-dashboard/homer/releases",
    "repo": "https://github.com/homer-dashboard/homer",
-   "stars": 11789
+   "stars": 11789,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/homer-dashboard/homer/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "owncast",
@@ -1988,7 +2446,14 @@
    },
    "releases": "https://github.com/owncast/owncast/releases",
    "repo": "https://github.com/owncast/owncast",
-   "stars": 11748
+   "stars": 11748,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/owncast/owncast/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "sissbruecker",
@@ -2022,7 +2487,16 @@
    },
    "releases": "https://github.com/sissbruecker/linkding/releases",
    "repo": "https://github.com/sissbruecker/linkding",
-   "stars": 11515
+   "stars": 11515,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/sissbruecker/linkding/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "voxel51",
@@ -2056,7 +2530,14 @@
    },
    "releases": "https://github.com/voxel51/fiftyone/releases",
    "repo": "https://github.com/voxel51/fiftyone",
-   "stars": 11388
+   "stars": 11388,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/voxel51/fiftyone/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "Freika",
@@ -2090,7 +2571,14 @@
    },
    "releases": "https://github.com/Freika/dawarich/releases",
    "repo": "https://github.com/Freika/dawarich",
-   "stars": 11123
+   "stars": 11123,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/Freika/dawarich/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "getarcaneapp",
@@ -2124,7 +2612,14 @@
    },
    "releases": "https://github.com/getarcaneapp/arcane/releases",
    "repo": "https://github.com/getarcaneapp/arcane",
-   "stars": 11005
+   "stars": 11005,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/getarcaneapp/arcane/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "getlago",
@@ -2158,7 +2653,16 @@
    },
    "releases": "https://github.com/getlago/lago/releases",
    "repo": "https://github.com/getlago/lago",
-   "stars": 10989
+   "stars": 10989,
+   "agent": [
+    {
+     "kind": "mcp",
+     "source": "https://github.com/getlago/lago/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "Mail-0",
@@ -2192,7 +2696,14 @@
    },
    "releases": "https://github.com/Mail-0/Zero/releases",
    "repo": "https://github.com/Mail-0/Zero",
-   "stars": 10927
+   "stars": 10927,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/Mail-0/Zero/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "iib0011",
@@ -2226,7 +2737,14 @@
    },
    "releases": "https://github.com/iib0011/omni-tools/releases",
    "repo": "https://github.com/iib0011/omni-tools",
-   "stars": 10894
+   "stars": 10894,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/iib0011/omni-tools/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "screego",
@@ -2260,7 +2778,14 @@
    },
    "releases": "https://github.com/screego/server/releases",
    "repo": "https://github.com/screego/server",
-   "stars": 10768
+   "stars": 10768,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/screego/server/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "chaitin",
@@ -2294,7 +2819,14 @@
    },
    "releases": "https://github.com/chaitin/PandaWiki/releases",
    "repo": "https://github.com/chaitin/PandaWiki",
-   "stars": 10669
+   "stars": 10669,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/chaitin/PandaWiki/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "jeffvli",
@@ -2379,7 +2911,14 @@
    },
    "releases": "https://github.com/jeffvli/feishin/releases",
    "repo": "https://github.com/jeffvli/feishin",
-   "stars": 10654
+   "stars": 10654,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/jeffvli/feishin/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "Flagsmith",
@@ -2413,7 +2952,16 @@
    },
    "releases": "https://github.com/Flagsmith/flagsmith/releases",
    "repo": "https://github.com/Flagsmith/flagsmith",
-   "stars": 10613
+   "stars": 10613,
+   "agent": [
+    {
+     "kind": "mcp",
+     "source": "https://github.com/Flagsmith/flagsmith/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "gruntwork-io",
@@ -2447,7 +2995,14 @@
    },
    "releases": "https://github.com/gruntwork-io/terragrunt/releases",
    "repo": "https://github.com/gruntwork-io/terragrunt",
-   "stars": 9959
+   "stars": 9959,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/gruntwork-io/terragrunt/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "grocy",
@@ -2481,7 +3036,16 @@
    },
    "releases": "https://github.com/grocy/grocy/releases",
    "repo": "https://github.com/grocy/grocy",
-   "stars": 9749
+   "stars": 9749,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/grocy/grocy/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "teslamate-org",
@@ -2515,7 +3079,14 @@
    },
    "releases": "https://github.com/teslamate-org/teslamate/releases",
    "repo": "https://github.com/teslamate-org/teslamate",
-   "stars": 9393
+   "stars": 9393,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/teslamate-org/teslamate/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "lollipopkit",
@@ -2600,7 +3171,16 @@
    },
    "releases": "https://github.com/lollipopkit/flutter_server_box/releases",
    "repo": "https://github.com/lollipopkit/flutter_server_box",
-   "stars": 9192
+   "stars": 9192,
+   "agent": [
+    {
+     "kind": "mcp",
+     "source": "https://github.com/lollipopkit/flutter_server_box/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "karatelabs",
@@ -2634,7 +3214,14 @@
    },
    "releases": "https://github.com/karatelabs/karate/releases",
    "repo": "https://github.com/karatelabs/karate",
-   "stars": 9026
+   "stars": 9026,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/karatelabs/karate/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "ellite",
@@ -2668,7 +3255,16 @@
    },
    "releases": "https://github.com/ellite/Wallos/releases",
    "repo": "https://github.com/ellite/Wallos",
-   "stars": 8979
+   "stars": 8979,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/ellite/Wallos/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "owncloud",
@@ -2702,7 +3298,16 @@
    },
    "releases": "https://github.com/owncloud/core/releases",
    "repo": "https://github.com/owncloud/core",
-   "stars": 8854
+   "stars": 8854,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/owncloud/core/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "xwmx",
@@ -2736,7 +3341,16 @@
    },
    "releases": "https://github.com/xwmx/nb/releases",
    "repo": "https://github.com/xwmx/nb",
-   "stars": 8502
+   "stars": 8502,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/xwmx/nb/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "ducaale",
@@ -2770,7 +3384,16 @@
    },
    "releases": "https://github.com/ducaale/xh/releases",
    "repo": "https://github.com/ducaale/xh",
-   "stars": 8370
+   "stars": 8370,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/ducaale/xh/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "traccar",
@@ -2804,7 +3427,16 @@
    },
    "releases": "https://github.com/traccar/traccar/releases",
    "repo": "https://github.com/traccar/traccar",
-   "stars": 8310
+   "stars": 8310,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/traccar/traccar/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "Suwayomi",
@@ -2838,7 +3470,14 @@
    },
    "releases": "https://github.com/Suwayomi/Suwayomi-Server/releases",
    "repo": "https://github.com/Suwayomi/Suwayomi-Server",
-   "stars": 8185
+   "stars": 8185,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/Suwayomi/Suwayomi-Server/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "logisim-evolution",
@@ -2922,7 +3561,14 @@
    },
    "releases": "https://github.com/logisim-evolution/logisim-evolution/releases",
    "repo": "https://github.com/logisim-evolution/logisim-evolution",
-   "stars": 8026
+   "stars": 8026,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/logisim-evolution/logisim-evolution/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "aceberg",
@@ -2956,7 +3602,16 @@
    },
    "releases": "https://github.com/aceberg/WatchYourLAN/releases",
    "repo": "https://github.com/aceberg/WatchYourLAN",
-   "stars": 7678
+   "stars": 7678,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/aceberg/WatchYourLAN/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "glushchenko",
@@ -2990,7 +3645,14 @@
    },
    "releases": "https://github.com/glushchenko/fsnotes/releases",
    "repo": "https://github.com/glushchenko/fsnotes",
-   "stars": 7636
+   "stars": 7636,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/glushchenko/fsnotes/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "nicotsx",
@@ -3024,7 +3686,16 @@
    },
    "releases": "https://github.com/nicotsx/zerobyte/releases",
    "repo": "https://github.com/nicotsx/zerobyte",
-   "stars": 7516
+   "stars": 7516,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/nicotsx/zerobyte/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "wger-project",
@@ -3058,7 +3729,16 @@
    },
    "releases": "https://github.com/wger-project/wger/releases",
    "repo": "https://github.com/wger-project/wger",
-   "stars": 7396
+   "stars": 7396,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/wger-project/wger/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "jrnl-org",
@@ -3092,7 +3772,16 @@
    },
    "releases": "https://github.com/jrnl-org/jrnl/releases",
    "repo": "https://github.com/jrnl-org/jrnl",
-   "stars": 7375
+   "stars": 7375,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/jrnl-org/jrnl/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "universal-ctags",
@@ -3126,7 +3815,16 @@
    },
    "releases": "https://github.com/universal-ctags/ctags/releases",
    "repo": "https://github.com/universal-ctags/ctags",
-   "stars": 7331
+   "stars": 7331,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/universal-ctags/ctags/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "0xERR0R",
@@ -3160,7 +3858,16 @@
    },
    "releases": "https://github.com/0xERR0R/blocky/releases",
    "repo": "https://github.com/0xERR0R/blocky",
-   "stars": 7320
+   "stars": 7320,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/0xERR0R/blocky/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "openstyles",
@@ -3194,7 +3901,14 @@
    },
    "releases": "https://github.com/openstyles/stylus/releases",
    "repo": "https://github.com/openstyles/stylus",
-   "stars": 7068
+   "stars": 7068,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/openstyles/stylus/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "oppia",
@@ -3228,7 +3942,14 @@
    },
    "releases": "https://github.com/oppia/oppia/releases",
    "repo": "https://github.com/oppia/oppia",
-   "stars": 7038
+   "stars": 7038,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/oppia/oppia/wiki/Installing-Oppia",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "CTFd",
@@ -3262,7 +3983,14 @@
    },
    "releases": "https://github.com/CTFd/CTFd/releases",
    "repo": "https://github.com/CTFd/CTFd",
-   "stars": 6946
+   "stars": 6946,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/CTFd/CTFd/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "crocodilestick",
@@ -3296,7 +4024,14 @@
    },
    "releases": "https://github.com/crocodilestick/Calibre-Web-Automated/releases",
    "repo": "https://github.com/crocodilestick/Calibre-Web-Automated",
-   "stars": 6758
+   "stars": 6758,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/crocodilestick/Calibre-Web-Automated/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "pawelmalak",
@@ -3330,7 +4065,14 @@
    },
    "releases": "https://github.com/pawelmalak/flame/releases",
    "repo": "https://github.com/pawelmalak/flame",
-   "stars": 6700
+   "stars": 6700,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/pawelmalak/flame/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "kucherenko",
@@ -3364,7 +4106,16 @@
    },
    "releases": "https://github.com/kucherenko/jscpd/releases",
    "repo": "https://github.com/kucherenko/jscpd",
-   "stars": 6689
+   "stars": 6689,
+   "agent": [
+    {
+     "kind": "mcp",
+     "source": "https://github.com/kucherenko/jscpd/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "hneemann",
@@ -3398,7 +4149,14 @@
    },
    "releases": "https://github.com/hneemann/Digital/releases",
    "repo": "https://github.com/hneemann/Digital",
-   "stars": 6228
+   "stars": 6228,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/hneemann/Digital/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "ankitpokhrel",
@@ -3432,7 +4190,16 @@
    },
    "releases": "https://github.com/ankitpokhrel/jira-cli/releases",
    "repo": "https://github.com/ankitpokhrel/jira-cli",
-   "stars": 6107
+   "stars": 6107,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/ankitpokhrel/jira-cli/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "Slackadays",
@@ -3466,7 +4233,16 @@
    },
    "releases": "https://github.com/Slackadays/Clipboard/releases",
    "repo": "https://github.com/Slackadays/Clipboard",
-   "stars": 5957
+   "stars": 5957,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/Slackadays/Clipboard/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "alainm23",
@@ -3500,7 +4276,14 @@
    },
    "releases": "https://github.com/alainm23/planify/releases",
    "repo": "https://github.com/alainm23/planify",
-   "stars": 5850
+   "stars": 5850,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/alainm23/planify/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "umputun",
@@ -3534,7 +4317,14 @@
    },
    "releases": "https://github.com/umputun/remark42/releases",
    "repo": "https://github.com/umputun/remark42",
-   "stars": 5662
+   "stars": 5662,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/umputun/remark42/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "Splode",
@@ -3619,7 +4409,16 @@
    },
    "releases": "https://github.com/Splode/pomotroid/releases",
    "repo": "https://github.com/Splode/pomotroid",
-   "stars": 5660
+   "stars": 5660,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/Splode/pomotroid/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "homarr-labs",
@@ -3653,7 +4452,16 @@
    },
    "releases": "https://github.com/homarr-labs/homarr/releases",
    "repo": "https://github.com/homarr-labs/homarr",
-   "stars": 5545
+   "stars": 5545,
+   "agent": [
+    {
+     "kind": "mcp",
+     "source": "https://github.com/homarr-labs/homarr/blob/release/v2/apps/docs/docs/management/mcp.mdx",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "tagspaces",
@@ -3738,7 +4546,14 @@
    },
    "releases": "https://github.com/tagspaces/tagspaces/releases",
    "repo": "https://github.com/tagspaces/tagspaces",
-   "stars": 5426
+   "stars": 5426,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/tagspaces/tagspaces/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "JuliaPluto",
@@ -3772,7 +4587,14 @@
    },
    "releases": "https://github.com/JuliaPluto/Pluto.jl/releases",
    "repo": "https://github.com/JuliaPluto/Pluto.jl",
-   "stars": 5421
+   "stars": 5421,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/JuliaPluto/Pluto.jl/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "Tribler",
@@ -3857,7 +4679,14 @@
    },
    "releases": "https://github.com/Tribler/tribler/releases",
    "repo": "https://github.com/Tribler/tribler",
-   "stars": 5372
+   "stars": 5372,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/Tribler/tribler/blob/HEAD/README.rst",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "ClearURLs",
@@ -3891,7 +4720,14 @@
    },
    "releases": "https://github.com/ClearURLs/Addon/releases",
    "repo": "https://github.com/ClearURLs/Addon",
-   "stars": 5173
+   "stars": 5173,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/ClearURLs/Addon/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "zidoro",
@@ -3976,7 +4812,14 @@
    },
    "releases": "https://github.com/zidoro/pomatez/releases",
    "repo": "https://github.com/zidoro/pomatez",
-   "stars": 4935
+   "stars": 4935,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/zidoro/pomatez/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "M66B",
@@ -4010,7 +4853,14 @@
    },
    "releases": "https://github.com/M66B/FairEmail/releases",
    "repo": "https://github.com/M66B/FairEmail",
-   "stars": 4879
+   "stars": 4879,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/M66B/FairEmail/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "sayanarijit",
@@ -4044,7 +4894,16 @@
    },
    "releases": "https://github.com/sayanarijit/xplr/releases",
    "repo": "https://github.com/sayanarijit/xplr",
-   "stars": 4860
+   "stars": 4860,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/sayanarijit/xplr/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "huynhsontung",
@@ -4078,7 +4937,14 @@
    },
    "releases": "https://github.com/huynhsontung/Screenbox/releases",
    "repo": "https://github.com/huynhsontung/Screenbox",
-   "stars": 4821
+   "stars": 4821,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/huynhsontung/Screenbox/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "meetfranz",
@@ -4112,7 +4978,14 @@
    },
    "releases": "https://github.com/meetfranz/franz/releases",
    "repo": "https://github.com/meetfranz/franz",
-   "stars": 4732
+   "stars": 4732,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/meetfranz/franz/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "muety",
@@ -4146,7 +5019,16 @@
    },
    "releases": "https://github.com/muety/wakapi/releases",
    "repo": "https://github.com/muety/wakapi",
-   "stars": 4489
+   "stars": 4489,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/muety/wakapi/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "PurpleI2P",
@@ -4180,7 +5062,14 @@
    },
    "releases": "https://github.com/PurpleI2P/i2pd/releases",
    "repo": "https://github.com/PurpleI2P/i2pd",
-   "stars": 4303
+   "stars": 4303,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/PurpleI2P/i2pd/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "nuttyartist",
@@ -4214,7 +5103,14 @@
    },
    "releases": "https://github.com/nuttyartist/notes/releases",
    "repo": "https://github.com/nuttyartist/notes",
-   "stars": 4268
+   "stars": 4268,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/nuttyartist/notes/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "redlib-org",
@@ -4248,7 +5144,14 @@
    },
    "releases": "https://github.com/redlib-org/redlib/releases",
    "repo": "https://github.com/redlib-org/redlib",
-   "stars": 4081
+   "stars": 4081,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/redlib-org/redlib/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "ivoronin",
@@ -4282,7 +5185,16 @@
    },
    "releases": "https://github.com/ivoronin/TomatoBar/releases",
    "repo": "https://github.com/ivoronin/TomatoBar",
-   "stars": 3621
+   "stars": 3621,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/ivoronin/TomatoBar/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "mortbopet",
@@ -4367,7 +5279,14 @@
    },
    "releases": "https://github.com/mortbopet/Ripes/releases",
    "repo": "https://github.com/mortbopet/Ripes",
-   "stars": 3541
+   "stars": 3541,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/mortbopet/Ripes/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "frappe",
@@ -4401,7 +5320,14 @@
    },
    "releases": "https://github.com/frappe/lms/releases",
    "repo": "https://github.com/frappe/lms",
-   "stars": 3485
+   "stars": 3485,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/frappe/lms/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "artempyanykh",
@@ -4435,7 +5361,14 @@
    },
    "releases": "https://github.com/artempyanykh/marksman/releases",
    "repo": "https://github.com/artempyanykh/marksman",
-   "stars": 3424
+   "stars": 3424,
+   "agent": [
+    {
+     "kind": "none",
+     "source": "https://github.com/artempyanykh/marksman/blob/HEAD/README.md",
+     "verified_at": "2026-12-13"
+    }
+   ]
   },
   {
    "author": "git-town",
@@ -4469,7 +5402,16 @@
    },
    "releases": "https://github.com/git-town/git-town/releases",
    "repo": "https://github.com/git-town/git-town",
-   "stars": 3412
+   "stars": 3412,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/git-town/git-town/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "dullage",
@@ -4503,7 +5445,16 @@
    },
    "releases": "https://github.com/dullage/flatnotes/releases",
    "repo": "https://github.com/dullage/flatnotes",
-   "stars": 3295
+   "stars": 3295,
+   "agent": [
+    {
+     "kind": "api",
+     "source": "https://github.com/dullage/flatnotes/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "key"
+    }
+   ]
   },
   {
    "author": "joshmedeski",
@@ -4537,7 +5488,16 @@
    },
    "releases": "https://github.com/joshmedeski/sesh/releases",
    "repo": "https://github.com/joshmedeski/sesh",
-   "stars": 2952
+   "stars": 2952,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/joshmedeski/sesh/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   },
   {
    "author": "zk-org",
@@ -4571,7 +5531,16 @@
    },
    "releases": "https://github.com/zk-org/zk/releases",
    "repo": "https://github.com/zk-org/zk",
-   "stars": 2940
+   "stars": 2940,
+   "agent": [
+    {
+     "kind": "cli",
+     "source": "https://github.com/zk-org/zk/blob/HEAD/README.md",
+     "verified_at": "2026-12-13",
+     "official": true,
+     "auth": "none"
+    }
+   ]
   }
  ]
 }

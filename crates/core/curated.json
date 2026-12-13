@@ -63361,7 +63361,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/hoppscotch/hoppscotch/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "hoppscotch",
     "category": "sviluppo",
@@ -63404,7 +63412,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/caddyserver/caddy/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "caddyserver",
     "category": "infra",
@@ -63447,7 +63463,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/go-gitea/gitea/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "go-gitea",
     "category": "sviluppo",
@@ -63490,7 +63514,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/appwrite/mcp#self-hosted-appwrite",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "appwrite",
     "category": "sviluppo",
@@ -63533,7 +63565,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/ClickHouse/ClickHouse/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "ClickHouse",
     "category": "dati",
@@ -63576,7 +63616,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/gogs/gogs/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "gogs",
     "category": "sviluppo",
@@ -63619,7 +63667,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/CorentinTh/it-tools/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "CorentinTh",
     "category": "sviluppo",
@@ -63662,7 +63716,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/appsmithorg/appsmith/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "appsmithorg",
     "category": "sviluppo",
@@ -63705,7 +63765,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/koalaman/shellcheck/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "koalaman",
     "category": "sviluppo",
@@ -63748,7 +63816,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/httpie/cli/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "httpie",
     "category": "sviluppo",
@@ -63791,7 +63867,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/glanceapp/glance/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "glanceapp",
     "category": "ufficio",
@@ -63834,7 +63916,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/IceWhaleTech/CasaOS/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "IceWhaleTech",
     "category": "infra",
@@ -63877,7 +63965,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/dgtlmoon/changedetection.io/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "dgtlmoon",
     "category": "rete",
@@ -63920,7 +64016,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/gethomepage/homepage/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "gethomepage",
     "category": "infra",
@@ -63963,7 +64065,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/qier222/YesPlayMusic/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "qier222",
     "category": "video",
@@ -64022,7 +64132,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/dokku/dokku/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "dokku",
     "category": "infra",
@@ -64065,7 +64183,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/GoogleChrome/lighthouse/blob/HEAD/readme.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "GoogleChrome",
     "category": "sviluppo",
@@ -64108,7 +64234,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/plausible/analytics/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "plausible",
     "category": "marketing",
@@ -64151,7 +64285,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/ossrs/srs/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "ossrs",
     "category": "video",
@@ -64194,7 +64336,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "ArchiveBox",
     "category": "backup",
@@ -64237,7 +64387,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/mlflow/mlflow/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "mlflow",
     "category": "dati",
@@ -64280,7 +64436,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/lissy93/dashy/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "lissy93",
     "category": "ufficio",
@@ -64323,7 +64485,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/d2lang/d2/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "d2lang",
     "category": "design",
@@ -64366,7 +64536,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/responsively-org/responsively-app/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "responsively-org",
     "category": "sviluppo",
@@ -64409,7 +64587,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/louislam/dockge/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "louislam",
     "category": "infra",
@@ -64452,7 +64636,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/marimo-team/marimo/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "marimo-team",
     "category": "dati",
@@ -64495,7 +64687,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/imputnet/helium/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "imputnet",
     "category": "rete",
@@ -64538,7 +64736,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/chaitin/SafeLine/tree/HEAD/mcp_server",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "chaitin",
     "category": "sic",
@@ -64581,7 +64787,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/m1k1o/neko/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "m1k1o",
     "category": "comm",
@@ -64624,7 +64836,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ImranR98/Obtainium/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "ImranR98",
     "category": "sistema",
@@ -64667,7 +64885,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/jarun/nnn/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "jarun",
     "category": "sistema",
@@ -64710,7 +64936,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/liriliri/eruda/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "liriliri",
     "category": "sviluppo",
@@ -64753,7 +64985,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/linkwarden/linkwarden/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "linkwarden",
     "category": "ufficio",
@@ -64796,7 +65036,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/C4illin/ConvertX/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "C4illin",
     "category": "ufficio",
@@ -64839,7 +65085,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/alyssaxuu/screenity/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "alyssaxuu",
     "category": "video",
@@ -64882,7 +65134,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Automattic/harper/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "Automattic",
     "category": "ufficio",
@@ -64925,7 +65183,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/rmyndharis/OpenWA/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "rmyndharis",
     "category": "comm",
@@ -64968,7 +65234,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/suitenumerique/docs/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "suitenumerique",
     "category": "ufficio",
@@ -65011,7 +65285,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/alam00000/bentopdf/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "alam00000",
     "category": "ufficio",
@@ -65054,7 +65334,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/treeverse/dvc/blob/HEAD/README.rst",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "treeverse",
     "category": "dati",
@@ -65097,7 +65385,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/plandex-ai/plandex/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "plandex-ai",
     "category": "agenti",
@@ -65140,7 +65436,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/GoogleContainerTools/skaffold/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "GoogleContainerTools",
     "category": "infra",
@@ -65183,14 +65487,22 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/oblien/openship/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "oauth"
+      }
+    ],
     "alternatives": [],
     "author": "oblien",
-    "category": "ecommerce",
+    "category": "infra",
     "delivery": "repo",
     "description": {
-      "en": "Route store orders to the channels responsible for fulfilling them.",
-      "it": "Instrada gli ordini di un negozio verso i canali incaricati di evaderli."
+      "it": "Distribuisce applicazioni da repository Git o immagini container sui server gestiti.",
+      "en": "Deploy apps from Git repositories or container images to managed servers."
     },
     "id": "openship",
     "level": "avanz",
@@ -65226,7 +65538,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/alexta69/metube/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "alexta69",
     "category": "video",
@@ -65269,7 +65587,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/theonedev/onedev/blob/HEAD/readme.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "theonedev",
     "category": "sviluppo",
@@ -65312,7 +65636,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/loft-sh/devpod/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "loft-sh",
     "category": "sviluppo",
@@ -65355,7 +65687,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/Bash-it/bash-it#diagnostics",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "Bash-it",
     "category": "sistema",
@@ -65398,7 +65738,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/plait-board/drawnix/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "plait-board",
     "category": "design",
@@ -65441,7 +65787,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/AlexxIT/go2rtc/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "AlexxIT",
     "category": "video",
@@ -65484,7 +65838,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/rommapp/romm/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "rommapp",
     "category": "ufficio",
@@ -65527,7 +65887,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/mealie-recipes/mealie/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "mealie-recipes",
     "category": "ufficio",
@@ -65570,7 +65938,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/libre-tube/LibreTube/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "libre-tube",
     "category": "video",
@@ -65613,7 +65987,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/wallabag/wallabag/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "wallabag",
     "category": "ufficio",
@@ -65656,7 +66036,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/darrenburns/posting/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "darrenburns",
     "category": "sviluppo",
@@ -65699,7 +66087,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/illacloud/illa-builder/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "illacloud",
     "category": "sviluppo",
@@ -65742,7 +66138,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/homer-dashboard/homer/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "homer-dashboard",
     "category": "ufficio",
@@ -65785,7 +66187,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/owncast/owncast/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "owncast",
     "category": "video",
@@ -65828,7 +66236,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/sissbruecker/linkding/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "sissbruecker",
     "category": "ufficio",
@@ -65871,7 +66287,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/voxel51/fiftyone/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "voxel51",
     "category": "dati",
@@ -65914,7 +66336,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Freika/dawarich/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "Freika",
     "category": "gis",
@@ -65957,7 +66385,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/getarcaneapp/arcane/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "getarcaneapp",
     "category": "infra",
@@ -66000,7 +66434,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/getlago/lago/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "getlago",
     "category": "contabilita",
@@ -66043,7 +66485,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Mail-0/Zero/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "Mail-0",
     "category": "comm",
@@ -66086,7 +66534,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/iib0011/omni-tools/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "iib0011",
     "category": "ufficio",
@@ -66129,7 +66583,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/screego/server/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "screego",
     "category": "comm",
@@ -66172,7 +66632,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/chaitin/PandaWiki/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "chaitin",
     "category": "note",
@@ -66215,7 +66681,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/jeffvli/feishin/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "jeffvli",
     "category": "video",
@@ -66274,7 +66746,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/Flagsmith/flagsmith/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "Flagsmith",
     "category": "sviluppo",
@@ -66317,7 +66797,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/gruntwork-io/terragrunt/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "gruntwork-io",
     "category": "infra",
@@ -66360,7 +66846,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/grocy/grocy/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "grocy",
     "category": "ufficio",
@@ -66403,7 +66897,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/teslamate-org/teslamate/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "teslamate-org",
     "category": "dati",
@@ -66446,7 +66946,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/lollipopkit/flutter_server_box/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "lollipopkit",
     "category": "infra",
@@ -66505,7 +67013,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/karatelabs/karate/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "karatelabs",
     "category": "sviluppo",
@@ -66548,7 +67062,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/ellite/Wallos/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "ellite",
     "category": "contabilita",
@@ -66591,7 +67113,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/owncloud/core/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "owncloud",
     "category": "backup",
@@ -66634,7 +67164,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/xwmx/nb/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "xwmx",
     "category": "note",
@@ -66677,7 +67215,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/ducaale/xh/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "ducaale",
     "category": "sviluppo",
@@ -66720,7 +67266,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/traccar/traccar/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "traccar",
     "category": "gis",
@@ -66763,7 +67317,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Suwayomi/Suwayomi-Server/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "Suwayomi",
     "category": "ufficio",
@@ -66806,7 +67366,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/logisim-evolution/logisim-evolution/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "logisim-evolution",
     "category": "didattica",
@@ -66865,7 +67431,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/aceberg/WatchYourLAN/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "aceberg",
     "category": "rete",
@@ -66908,7 +67482,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/glushchenko/fsnotes/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "glushchenko",
     "category": "note",
@@ -66951,7 +67531,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/nicotsx/zerobyte/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "nicotsx",
     "category": "backup",
@@ -66994,7 +67582,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/wger-project/wger/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "wger-project",
     "category": "ufficio",
@@ -67037,7 +67633,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/jrnl-org/jrnl/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "jrnl-org",
     "category": "note",
@@ -67080,7 +67684,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/universal-ctags/ctags/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "universal-ctags",
     "category": "sviluppo",
@@ -67123,7 +67735,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/0xERR0R/blocky/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "0xERR0R",
     "category": "rete",
@@ -67166,7 +67786,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/openstyles/stylus/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "openstyles",
     "category": "design",
@@ -67209,7 +67835,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/oppia/oppia/wiki/Installing-Oppia",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "oppia",
     "category": "didattica",
@@ -67252,7 +67884,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/CTFd/CTFd/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "CTFd",
     "category": "didattica",
@@ -67295,7 +67933,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/crocodilestick/Calibre-Web-Automated/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "crocodilestick",
     "category": "ufficio",
@@ -67338,7 +67982,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/pawelmalak/flame/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "pawelmalak",
     "category": "ufficio",
@@ -67381,7 +68031,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/kucherenko/jscpd/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "kucherenko",
     "category": "sviluppo",
@@ -67424,7 +68082,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/hneemann/Digital/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "hneemann",
     "category": "didattica",
@@ -67467,7 +68131,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/ankitpokhrel/jira-cli/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "ankitpokhrel",
     "category": "progetti",
@@ -67510,7 +68182,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/Slackadays/Clipboard/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "Slackadays",
     "category": "sistema",
@@ -67553,7 +68233,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/alainm23/planify/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "alainm23",
     "category": "progetti",
@@ -67596,7 +68282,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/umputun/remark42/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "umputun",
     "category": "comm",
@@ -67639,7 +68331,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/Splode/pomotroid/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "Splode",
     "category": "ufficio",
@@ -67698,7 +68398,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "mcp",
+        "source": "https://github.com/homarr-labs/homarr/blob/release/v2/apps/docs/docs/management/mcp.mdx",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "homarr-labs",
     "category": "infra",
@@ -67741,7 +68449,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/tagspaces/tagspaces/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "tagspaces",
     "category": "sistema",
@@ -67800,7 +68514,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/JuliaPluto/Pluto.jl/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "JuliaPluto",
     "category": "didattica",
@@ -67843,7 +68563,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/Tribler/tribler/blob/HEAD/README.rst",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "Tribler",
     "category": "rete",
@@ -67902,7 +68628,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ClearURLs/Addon/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "ClearURLs",
     "category": "rete",
@@ -67945,7 +68677,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/zidoro/pomatez/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "zidoro",
     "category": "ufficio",
@@ -68004,7 +68742,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/M66B/FairEmail/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "M66B",
     "category": "comm",
@@ -68047,7 +68791,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/sayanarijit/xplr/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "sayanarijit",
     "category": "sistema",
@@ -68090,7 +68842,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/huynhsontung/Screenbox/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "huynhsontung",
     "category": "video",
@@ -68133,7 +68891,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/meetfranz/franz/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "meetfranz",
     "category": "comm",
@@ -68176,7 +68940,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/muety/wakapi/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "muety",
     "category": "sviluppo",
@@ -68219,7 +68991,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/PurpleI2P/i2pd/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "PurpleI2P",
     "category": "rete",
@@ -68262,7 +69040,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/nuttyartist/notes/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "nuttyartist",
     "category": "note",
@@ -68305,7 +69089,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/redlib-org/redlib/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "redlib-org",
     "category": "rete",
@@ -68348,7 +69138,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/ivoronin/TomatoBar/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "ivoronin",
     "category": "ufficio",
@@ -68391,7 +69189,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/mortbopet/Ripes/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "mortbopet",
     "category": "didattica",
@@ -68450,7 +69254,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/frappe/lms/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "frappe",
     "category": "didattica",
@@ -68493,7 +69303,13 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/artempyanykh/marksman/blob/HEAD/README.md",
+        "verified_at": "2026-12-13"
+      }
+    ],
     "alternatives": [],
     "author": "artempyanykh",
     "category": "note",
@@ -68536,7 +69352,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/git-town/git-town/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "git-town",
     "category": "sviluppo",
@@ -68579,7 +69403,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "api",
+        "source": "https://github.com/dullage/flatnotes/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "key"
+      }
+    ],
     "alternatives": [],
     "author": "dullage",
     "category": "note",
@@ -68622,7 +69454,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/joshmedeski/sesh/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "joshmedeski",
     "category": "sviluppo",
@@ -68665,7 +69505,15 @@
     }
   },
   {
-    "agent": [],
+    "agent": [
+      {
+        "kind": "cli",
+        "source": "https://github.com/zk-org/zk/blob/HEAD/README.md",
+        "verified_at": "2026-12-13",
+        "official": true,
+        "auth": "none"
+      }
+    ],
     "alternatives": [],
     "author": "zk-org",
     "category": "note",

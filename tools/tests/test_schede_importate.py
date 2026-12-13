@@ -63,14 +63,14 @@ class SchedeImportate(unittest.TestCase):
         candidate = {"fonte": "homebrew", "id_fonte": "cartella", "repo": repo,
                      "nome": "Cartella", "testo_fonte": "File manager", "licenza_metadati": "BSD-2-Clause"}
         identity = "homebrew:cartella"
-        esiti = {"repo_ids": {identity: "nessun pacchetto"}, "results": {
-            "macos/arm64": {identity: {"passes": True}}, "linux/x64": {identity: {"passes": False}},
-        }}
+        esiti = {"repo_ids": {identity: "nessun pacchetto"}, "results": {identity: {"systems": {
+            "macos/arm64": {"passes": True}, "linux/x64": {"passes": False},
+        }}}}
         _, (card,) = self.giro(candidate, esiti=esiti)
         self.assertEqual(card["availability"]["status"], "catalog")
         self.assertEqual(card["availability"]["checked_systems"], ["macos/arm64"])
         self.assertEqual(card["availability"]["install_systems"], [])
-        esiti["results"]["macos/arm64"] = {identity: {"passes": True, "offered": True}}
+        esiti["results"][identity]["systems"]["macos/arm64"]["offered"] = True
         _, (card,) = self.giro(candidate, esiti=esiti)
         self.assertEqual(card["availability"]["install_systems"], ["macos/arm64"])
 

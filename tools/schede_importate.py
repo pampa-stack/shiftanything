@@ -113,10 +113,9 @@ def prevent_copy(card_text, references):
 
 
 def availability(identity, repo, esiti):
-    results = esiti.get("results", {})
+    results = esiti.get("results", {}).get(identity, {}).get("systems", {})
     offered, passed = [], []
-    for system, entries in results.items():
-        result = entries.get(identity)
+    for system, result in results.items():
         if SYSTEM.fullmatch(system) and result and result.get("passes") is True:
             passed.append(system)
             if result.get("offered") is True:

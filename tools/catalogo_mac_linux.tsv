@@ -106,3 +106,8 @@ yattee	407770fa0086673b20492269a246308711be15aab39238f689aff04f97174aa8	video	Gu
 yellowdot	8eabaeb550e3cd293acdd80307d678f80e49c36ed6281e46594dfd8d5a74588f	sistema	Modifica la visibilità degli indicatori di privacy di macOS.	Change the visibility of macOS privacy indicators.
 zedis	74caf6f9f3e244744658d1ec715f205588e9491d39f63bb24e26efe2c9bb5bfb	dati	Consulta i dati Redis attraverso una finestra dedicata.	Browse Redis data from a desktop interface.
 zentty	ec08d07369102c6d94c613b70008390d8e904b61416a8c0262c20037257a68c6	sviluppo	Apri un terminale per lavorare con assistenti di programmazione.	Open a terminal for working with coding assistants.
+keystore-explorer	3a99ad0a02bd9f00541e075037739a560cac977518dcbee55f4f6d60d8613daf	sic	Gestisce chiavi, certificati e archivi di chiavi Java in una finestra.	Manage Java keys, certificates, and keystores in a window.
+microsoft-azure-storage-explorer	de56c6dbaed2392547a4ec27fcd51f9e50ad78534bfc81c123e7749cacfdcfb9	infra	Sfoglia e gestisce i dati dei tuoi account Azure Storage.	Browse and manage the data in your Azure Storage accounts.
+proton-mail-bridge	61eeef380ba95764b439cfaeed75f344c5ccb343cb21fa42b44c07359c0618a7	comm	Collega Proton Mail ai programmi di posta che usano IMAP e SMTP.	Connect Proton Mail to mail apps that use IMAP and SMTP.
+purge	948fa061024648862bcb824cd593afc936e08e4a5f1e860730fc67bf26d83738	sistema	Libera spazio spostando cache e file inutili nel Cestino.	Free up space by moving caches and junk files to the Trash.
+threat-dragon	195de8598d0a8311e2be64bf7be89852b710d06956078a9caa685d7d9f46d71f	sic	Disegna i modelli delle minacce di un sistema.	Draw threat models for a system.

@@ -1,0 +1,65 @@
+[
+  {
+    "asset": "YesPlayMusic-3.1.1-macos.dmg",
+    "bytes": 23935706,
+    "id": "yesplaymusic",
+    "sha256": "073b67d35dea5fff8b7a9d4cfd812a250f6f3c5a268ad382139dced9e87290bb",
+    "url": "https://github.com/qier222/YesPlayMusic/releases/download/v3.1.1/YesPlayMusic-3.1.1-macos.dmg"
+  },
+  {
+    "asset": "Feishin-1.17.0-mac-arm64.dmg",
+    "bytes": 214442295,
+    "id": "feishin",
+    "sha256": "48d3f97408b616ca6a4262371a7daefda2ea29d6922717dede40fbf91ffb31b8",
+    "url": "https://github.com/jeffvli/feishin/releases/download/v1.17.0/Feishin-1.17.0-mac-arm64.dmg"
+  },
+  {
+    "asset": "ServerBox-1.0.2072-arm64.dmg",
+    "bytes": 56408349,
+    "id": "flutter-server-box",
+    "sha256": "504d0382686e4eecbf3f807e9b57fd096ba4aff486045f8a1852799018a1cd86",
+    "url": "https://github.com/lollipopkit/flutter_server_box/releases/download/v1.0.2072/ServerBox-1.0.2072-arm64.dmg"
+  },
+  {
+    "asset": "logisim-evolution-5.1.0-aarch64.dmg",
+    "bytes": 82517270,
+    "id": "logisim-evolution",
+    "sha256": "6a4a41115b9e348c5bdee88d1744bbad97e5fa8a3d80fc8bee5722bc9c580ed8",
+    "url": "https://github.com/logisim-evolution/logisim-evolution/releases/download/v5.1.0/logisim-evolution-5.1.0-aarch64.dmg"
+  },
+  {
+    "asset": "Pomotroid_1.7.1_universal.dmg",
+    "bytes": 16584248,
+    "id": "pomotroid",
+    "sha256": "2ccc0f4d64a8491f9771cb5a3c8df46b37ead752bd6592dcc9d562e4c139fd4a",
+    "url": "https://github.com/Splode/pomotroid/releases/download/v1.7.1/Pomotroid_1.7.1_universal.dmg"
+  },
+  {
+    "asset": "tagspaces-mac-arm64-6.15.1.dmg",
+    "bytes": 163679428,
+    "id": "tagspaces",
+    "sha256": "dbff1fe428fa0a838b3f2c72b24722b853e8a7b0472194d92cb22ba9225d573d",
+    "url": "https://github.com/tagspaces/tagspaces/releases/download/v6.15.1/tagspaces-mac-arm64-6.15.1.dmg"
+  },
+  {
+    "asset": "tribler-8.4.3-arm.dmg",
+    "bytes": 42157323,
+    "id": "tribler",
+    "sha256": "5f6541b71f5537469728db8b7cda2fd0e2a11a33a3185db3339c518843b33e3c",
+    "url": "https://github.com/Tribler/tribler/releases/download/v8.4.3/tribler-8.4.3-arm.dmg"
+  },
+  {
+    "asset": "Pomatez-v1.11.0-mac-arm64.dmg",
+    "bytes": 101349383,
+    "id": "pomatez",
+    "sha256": "7c24b6ddf6f913ec4eec26f097788d42eb0ead3c96560f579d0fd8babb6f405b",
+    "url": "https://github.com/zidoro/pomatez/releases/download/v1.11.0/Pomatez-v1.11.0-mac-arm64.dmg"
+  },
+  {
+    "asset": "Ripes-v2.3.1-mac-universal2.zip",
+    "bytes": 69210520,
+    "id": "ripes",
+    "sha256": "17028445e74666360f3db6f6bded52187e52a0dcffce4e1f1b20bb59db84f81a",
+    "url": "https://github.com/mortbopet/Ripes/releases/download/v2.3.1/Ripes-v2.3.1-mac-universal2.zip"
+  }
+]

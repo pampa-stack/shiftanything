@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Own Air proof: old install/open, normal update, new open, native remove."""
 import datetime
+from contextlib import contextmanager
 import hashlib
 import importlib.util
 import json
@@ -27,6 +28,95 @@ def reject_known_startup_failure(app_id, state):
     if (app_id == 'jellyfin' and 'not running from' in text
             and 'applications' in text and 'exiting' in text):
         raise RuntimeError('STOP Jellyfin cannot run from private Applications; startup failed')
+
+
+PROBE_PLIST = re.compile(r'org\.shiftanything\.(?:proof\.|Probe)[0-9a-f]{32}(?:\.[0-9a-f-]+)?\.plist', re.I)
+
+
+def check_labplot_preferences(preferences, reason):
+    # Inspect entry names only. ByHost may be absent in a new account.
+    for folder in (preferences, preferences / 'ByHost'):
+        if folder.is_symlink():
+            raise RuntimeError('STOP cannot inspect linked Preferences directory')
+        try:
+            with os.scandir(folder) as entries:
+                for entry in entries:
+                    if 'labplot' in entry.name.casefold():
+                        raise RuntimeError('STOP LabPlot preference ' + reason)
+                    if PROBE_PLIST.fullmatch(entry.name):
+                        raise RuntimeError('STOP preference probe residue ' + reason)
+        except FileNotFoundError:
+            if folder == preferences:
+                raise
+
+
+def stop_labplot_group(process):
+    # A worker can outlive the app. Address its group even if the leader exited.
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        try:
+            os.killpg(process.pid, sig)
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                process.poll()  # Reap our own child before checking for group members.
+                os.killpg(process.pid, 0)
+                time.sleep(0.1)
+        except ProcessLookupError:
+            process.wait(timeout=5)
+            return
+    raise RuntimeError('STOP LabPlot proof processes survived shutdown')
+
+
+def labplot_sandbox_command(preferences, executable):
+    # cfprefsd can write on behalf of the app; CFPreferences can also fall back
+    # to writing the plist directly. The two restrictions cover both routes.
+    policy = '''(version 1)
+        (allow default)
+        (deny user-preference-write)
+        (deny file-write* (subpath (param "PREFERENCES")))'''
+    return ['/usr/bin/sandbox-exec', '-D', 'PREFERENCES=' + str(preferences.resolve()),
+            '-p', policy, str(executable)]
+
+
+@contextmanager
+def isolated_labplot(home, bundle, env):
+    """Block preference-service writes by the app and its children during this proof."""
+    import pwd
+    login_home = Path(pwd.getpwuid(os.getuid()).pw_dir).resolve()
+    executable = bundle / 'Contents/MacOS/labplot'
+    if (home.resolve() == login_home or env.get('HOME') != str(home)
+            or env.get('CFFIXED_USER_HOME') != str(home)
+            or not (home / '.shift280-profile').is_file()
+            or executable.resolve() != home.resolve() / 'Applications/LabPlot.app/Contents/MacOS/labplot'):
+        raise RuntimeError('STOP LabPlot requires a private profile and installed copy')
+    preferences = login_home / 'Library/Preferences'
+    check_labplot_preferences(preferences, 'already exists')
+    # Launch Services would start a new process outside the proof's sandbox.
+    process = subprocess.Popen(
+        labplot_sandbox_command(preferences, executable), start_new_session=True,
+        env=env, cwd=home, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        yield process
+    finally:
+        opening_error = sys.exc_info()[1]
+        failures = []
+        try:
+            stop_labplot_group(process)
+        except Exception as error:
+            failures.append(f'process cleanup failed: {error}')
+        try:
+            deadline = time.monotonic() + 10
+            while True:
+                check_labplot_preferences(preferences, 'appeared outside the profile')
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    break
+                time.sleep(min(0.25, remaining))
+        except Exception as error:
+            failures.insert(0, str(error))
+        if failures:
+            if opening_error is not None:
+                failures.append(f'opening error: {opening_error}')
+            raise RuntimeError(' | '.join(failures))
 
 
 def native_phase(root, app_id, name, env):
@@ -96,6 +186,8 @@ def check_tcc_evidence(log, bid, applications, process_ids, phase_name):
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError('STOP proof requires enabled assertions')
     app_id, home, out = sys.argv[1:]
     home, out = Path(home), Path(out)
     root = home.parent
@@ -150,11 +242,21 @@ def main():
     def open_check(phase_name, bundle, identity):
         common.system_windows(root)
         opened = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-        phase(phase_name)
+        if app_id == 'labplot':
+            print('LABPLOT PROOF: direct launch with personal preferences protected', flush=True)
+            with isolated_labplot(home, bundle, env) as app:
+                observe_and_close(phase_name, bundle, identity, opened, app)
+        else:
+            phase(phase_name)
+            observe_and_close(phase_name, bundle, identity, opened)
+
+    def observe_and_close(phase_name, bundle, identity, opened, app=None):
         pattern = '^' + re.escape(str(home / 'Applications')) + '/'
         main_pattern = '^' + re.escape(str(bundle / 'Contents/MacOS')) + '/'
         ids = []
         for _ in range(40):
+            if app is not None and app.poll() is not None:
+                raise RuntimeError(f'STOP sandboxed LabPlot exited during startup (status {app.returncode})')
             common.system_windows(root, verifying_app=recipe['name'])
             ids = common.pids(['-f', main_pattern])
             if ids:
@@ -192,7 +294,8 @@ def main():
     open_check('open', bundle, identity)
     phase('remove')
     assert (home / 'synthetic-user-data.txt').read_bytes() == b'synthetic user data\n'
-    print('PASS NATIVE LIFECYCLE', app_id, 'await outside cleanup and personal Keychain final checks', flush=True)
+    result = 'PASS WITH SANDBOXED TEST LAUNCH' if app_id == 'labplot' else 'PASS NATIVE LIFECYCLE'
+    print(result, app_id, 'await outside cleanup and personal Keychain final checks', flush=True)
 
 
 if __name__ == '__main__':

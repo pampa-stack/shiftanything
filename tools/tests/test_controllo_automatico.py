@@ -62,6 +62,15 @@ class Standard(unittest.TestCase):
         self.assertTrue(row["passes"], row["why"])
         self.assertEqual((row["asset"], row["sha256"]), (self.APPIMAGE["name"], SHA))
 
+    def test_una_scheda_repo_non_offre_installa_anche_con_un_asset_omonimo(self):
+        project = {**card("gimlet"), "delivery": "repo"}
+        data = release("x/gimlet", "v1.2.3", self.APPIMAGE)
+        auto, results = tool.build([project], {}, {"gimlet": data}, today=DAY,
+                                   head=lambda url: self.fail("una scheda repo non legge il pacchetto"))
+        self.assertFalse(auto)
+        self.assertFalse(results["linux/x64"]["gimlet"]["passes"])
+        self.assertIn("gimlet", tool.repo_list([project], {}, results, {}))
+
     def test_le_stelle_devono_essere_oltre_la_soglia(self):
         data = release("x/gimlet", "v1.2.3", self.APPIMAGE)
         self.assertFalse(self.row(data, stars=standard.MIN_STARS)["passes"])
@@ -111,6 +120,15 @@ class Standard(unittest.TestCase):
             self.assertTrue(standard.same_component(mine, names), mine)
         for other in ("open-webui-cli-1.2.0-linux-amd64.tar.gz", "pipelines-1.2.0-linux-amd64.zip", "open-webui-server.AppImage"):
             self.assertFalse(standard.same_component(other, names), other)
+
+    def test_codexbar_desktop_non_e_il_componente_della_barra_menu(self):
+        repo = "steipete/CodexBar"
+        scheda = card("codexbar", repo=f"https://github.com/{repo}", name="CodexBar")
+        linux = asset(repo, "v1.0", "CodexBarDesktop-v1.0-linux-x86_64.tar.gz")
+        mac = asset(repo, "v1.0", "CodexBar-macos-universal-1.0.zip")
+        data = release(repo, "v1.0", linux, mac)
+        self.assertFalse(standard.evaluate(scheda, 5000, data, "linux/x64", DAY, preferred=linux["name"])["passes"])
+        self.assertEqual(standard.evaluate(scheda, 5000, data, "macos/arm64", DAY)["asset"], mac["name"])
 
     def test_il_nome_del_file_puo_avere_spazi_dentro_come_nel_launcher(self):
         # Come `valid_file_name` in Rust: spazi dentro, mai ai bordi, niente `..` ne' nomi da Windows.
@@ -169,6 +187,18 @@ class Flusso(unittest.TestCase):
                                    manifests={manifest["browser_download_url"]: text})
         self.assertEqual(auto, {})
         self.assertIn("non coincidono", results["linux/x64"]["gimlet"]["why"])
+
+    def test_manifesto_pubblicato_deve_includere_il_pacchetto_in_modo_stretto(self):
+        nome = "gimlet-1.2.3-linux-x86_64.AppImage"
+        manifest = asset("x/gimlet", "v1.2.3", "SHA256SUMS.txt")
+        releases = self.linux(nome, manifest)
+        for file in ("altro.AppImage", nome):
+            with self.subTest(file=file):
+                auto, esiti = tool.build([card("gimlet")], {}, releases, today=DAY,
+                                         fetcher=lambda _: f"{SHA}  {file}",
+                                         head=lambda _: True, require_listed=True)
+                self.assertEqual(esiti["linux/x64"]["gimlet"]["passes"], file == nome)
+                self.assertEqual("gimlet" in auto.get("linux", {}).get("x64", {}), file == nome)
 
     def mac(self, rule="nessuna", name="Gimlet-1.2.3-arm64.dmg", **app):
         return self.build([card("gimlet")], {"gimlet": release("x/gimlet", "v1.2.3", asset("x/gimlet", "v1.2.3", name))},
@@ -250,14 +280,31 @@ class Flusso(unittest.TestCase):
             self.assertEqual((results["windows/x64"]["gimlet"]["passes"], results["windows/x64"]["gimlet"]["offered"]), (True, True), name)
             self.assertEqual(auto["windows"]["x64"]["gimlet"]["kind"], kind, name)
 
-    def test_windows_offre_gli_msi_solo_con_le_proprieta_per_utente(self):
+    def test_ambito_utente_del_canale_terzo_passa_la_validazione(self):
+        """Codex #537: un manifest winget con ambito utente è legittimo (installa per utente
+        senza chiedere nulla) e non deve far fallire la generazione dei dati."""
+        entry = {"date": "2026-11-30", "tag": "v1.2.3", "asset": "gimlet-1.2.3-win-x64.exe", "kind": "SetupExe",
+                 "sha256": "a" * 64, "size": 10, "source": "winget",
+                 "url": "https://github.com/x/gimlet/releases/download/v1.2.3/gimlet-1.2.3-win-x64.exe",
+                 "scope": "user", "sample": tool.in_sample("gimlet")}
+        tool.validate({"windows": {"x64": {"gimlet": entry}}}, {"gimlet"}, {})
+        for change, reason in (({"scope": "tutti"}, "ambito"),
+                               ({"scope": "machine"}, "macchina"),
+                               ({"file_version": "1.2.2"}, "versione della release")):
+            with self.subTest(change=change), self.assertRaisesRegex(tool.Refused, reason):
+                tool.validate({"windows": {"x64": {"gimlet": dict(entry, **change)}}}, {"gimlet"}, {})
+
+    def test_windows_offre_gli_msi_con_ambito_letto(self):
         row = {"passes": True, "asset": "gimlet-x64.msi", "tag": "v1", "sha256": "a" * 64, "bytes": 10, "suffix": ".msi"}
         per_utente = {"gimlet": {"sha256": "a" * 64, "per_user": True, "why": ""}}
         entry, why = tool.entry_of("gimlet", "windows/x64", row, {}, DAY, windows=per_utente)
         self.assertEqual((entry["kind"], why), ("Msi", ""))
         per_macchina = {"gimlet": {"sha256": "a" * 64, "per_user": False, "why": "ALLUSERS=1: installazione per macchina"}}
         entry, why = tool.entry_of("gimlet", "windows/x64", row, {}, DAY, windows=per_macchina)
-        self.assertEqual((entry, why), (None, "ALLUSERS=1: installazione per macchina"))
+        self.assertEqual((entry["scope"], why), ("machine", ""))
+        tool.validate({"windows": {"x64": {"gimlet": entry}}}, {"gimlet"}, {})
+        azione = {"gimlet": {**per_macchina["gimlet"], "why": "azione da amministratore: esempio"}}
+        self.assertIsNone(tool.entry_of("gimlet", "windows/x64", row, {}, DAY, windows=azione)[0])
         entry, why = tool.entry_of("gimlet", "windows/x64", row, {}, DAY)
         self.assertEqual((entry, why), (None, "pacchetto Windows non ancora letto"))
         scambiato = {**row, "sha256": "b" * 64}
@@ -269,7 +316,7 @@ class Flusso(unittest.TestCase):
             self.assertIsNone(entry, name)
             self.assertIn("non installa", why)
 
-    def test_windows_da_esiti_offre_gli_msi_solo_per_utente_e_dice_le_voci(self):
+    def test_windows_da_esiti_offre_gli_msi_di_ambito_noto_e_dice_le_voci(self):
         esiti = {"summary": {"windows/x64": {}}, "systems": {"windows/x64": {
             "a": {"passes": True, "asset": "a-setup-x64.exe", "tag": "v1", "sha256": "a" * 64, "bytes": 10, "why": ""},
             "b": {"passes": True, "asset": "b-x64.7z", "tag": "v1", "sha256": "b" * 64, "bytes": 10, "why": ""},
@@ -289,12 +336,12 @@ class Flusso(unittest.TestCase):
             return True, ""
 
         merged = tool.windows_da_esiti(esiti, cards, {"windows": {"x64": ["w"]}}, before, DAY, fetch=fake)
-        self.assertEqual(sorted(merged["windows"]["x64"]), ["a", "m"], "solo ciò che passa, è installabile e non è già provato; il vecchio esito si rifà")
+        self.assertEqual(sorted(merged["windows"]["x64"]), ["a", "m", "p"], "solo ciò che passa, è installabile e non è già provato; il vecchio esito si rifà")
         self.assertEqual(merged["linux"], before["linux"])
-        self.assertEqual(esiti["summary"]["windows/x64"]["passa, con tasto"], 2)
-        self.assertEqual(esiti["summary"]["windows/x64"]["passa, senza tasto"], 4, "b è un .7z, w è già provata, p è per macchina, q non si legge")
+        self.assertEqual(esiti["summary"]["windows/x64"]["passa, con tasto"], 3)
+        self.assertEqual(esiti["summary"]["windows/x64"]["passa, senza tasto"], 3, "b è un .7z, w è già provata, q non si legge")
         self.assertEqual(esiti["systems"]["windows/x64"]["b"]["offered"], False)
-        self.assertEqual(esiti["systems"]["windows/x64"]["p"]["note"], "ALLUSERS=1: installazione per macchina")
+        self.assertEqual(merged["windows"]["x64"]["p"]["scope"], "machine")
         self.assertEqual(esiti["systems"]["windows/x64"]["q"]["note"], "MSI non ancora letto: rete assente")
 
     def test_windows_da_esiti_scarta_il_pacchetto_che_dal_vivo_scrive_per_macchina(self):

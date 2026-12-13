@@ -143,29 +143,6 @@ class _NoRedirect(HTTPRedirectHandler):
 GITHUB_CDN = frozenset({"release-assets.githubusercontent.com", "objects.githubusercontent.com"})
 
 
-def _version_tuple(text):
-    """La versione come numeri confrontabili, o None se non si legge."""
-    try:
-        return tuple(int(part) for part in str(text or "").split("."))
-    except ValueError:
-        return None
-
-
-def _is_behind(wanted, tagged):
-    """La versione del manifest e' piu' vecchia di quella della release.
-
-    Solo indietro: una versione piu' nuova della release non e' ancora
-    uscita dall'autore, e senza numeri non si confronta niente.
-    """
-    old, new = _version_tuple(wanted), _version_tuple(tagged)
-    if old is None or new is None:
-        return False
-    size = max(len(old), len(new))
-    old = old + (0,) * (size - len(old))
-    new = new + (0,) * (size - len(new))
-    return old < new
-
-
 def _hop_ok(url, card, initial_host):
     """Il salto rispetta la regola dell'autore, o e' la CDN di GitHub dopo github.com."""
     if not url.startswith("https://"):
@@ -246,67 +223,33 @@ def file_record(source, url, sha256, size=0, kind=None, version=None, arch=None,
 INSTALLER_OUT = frozenset({"msi", "msix", "msixbundle", "appx", "wix", "burn"})
 
 
-def _manifest_defaults(manifest_text):
-    """Versione, tipo e ambito del manifest (righe fuori dagli installer)."""
-    version, kind, scope = None, None, None
-    for line in str(manifest_text or "").splitlines():
-        stripped = line.strip()
-        if stripped.startswith(("- ", "#")) or ":" not in stripped:
-            continue
-        key, _, value = stripped.partition(":")
-        key = key.strip().lower()
-        value = value.strip().strip("'\"")
-        if key == "packageversion" and not version:
-            version = value
-        elif key == "installertype" and not kind:
-            kind = value
-        elif key == "scope" and not scope:
-            scope = value
-    return version, kind, scope
-
-
 def winget_installers(manifest_text):
-    """Gli installer di un manifest winget, con solo la libreria standard.
+    """Legge solo i dati della sequenza Installers, con gli eventuali valori di default."""
+    import yaml
 
-    Per installer: indirizzo, SHA-256, architettura, tipo e ambito (con i
-    valori del manifest quando mancano); in più la versione del pacchetto del
-    manifest. Le voci "per nome" (senza indirizzo) non escono da qui.
-    """
-    version, default_kind, default_scope = _manifest_defaults(manifest_text)
-    found, current = [], {}
-    for line in str(manifest_text or "").splitlines():
-        stripped = line.strip()
-        if stripped.startswith("- "):
-            if current:
-                found.append(current)
-                current = {}
-            stripped = stripped[2:].strip()
-        if ":" not in stripped:
-            continue
-        key, _, value = stripped.partition(":")
-        key = key.strip().lower()
-        value = value.strip().strip("'\"")
-        if key in ("installerurl", "url"):
-            current["url"] = value
-        elif key in ("installersha256", "sha256", "hash"):
-            current["sha256"] = value
-        elif key in ("architecture", "arch"):
-            current["arch"] = value
-        elif key in ("installertype", "type"):
-            current["kind"] = value
-        elif key in ("scope",):
-            current["scope"] = value
-    if current:
-        found.append(current)
+    if not isinstance(manifest_text, str) or len(manifest_text) > 1 << 20:
+        return []
+    try:
+        # BaseLoader lascia i valori scalari come testo, anche per versioni come 20.5.
+        manifest = yaml.load(manifest_text, Loader=yaml.BaseLoader)
+    except (yaml.YAMLError, RecursionError):
+        return []
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("Installers"), list):
+        return []
     rows = []
-    for row in found:
-        if not row.get("url"):
+    for installer in manifest["Installers"]:
+        if not isinstance(installer, dict):
             continue
-        row.setdefault("kind", default_kind)
-        row.setdefault("scope", default_scope)
-        if version is not None:
-            row["version"] = version
-        rows.append(row)
+        row = {
+            "url": installer.get("InstallerUrl"),
+            "sha256": installer.get("InstallerSha256"),
+            "arch": installer.get("Architecture"),
+            "kind": installer.get("InstallerType", manifest.get("InstallerType")),
+            "scope": installer.get("Scope", manifest.get("Scope")),
+            "version": manifest.get("PackageVersion"),
+        }
+        if row["url"] and all(value is None or isinstance(value, str) for value in row.values()):
+            rows.append(row)
     return rows
 
 
@@ -348,11 +291,8 @@ def _arch_match(arch, system):
 def pick(files, source, system):
     """Il file del canale terzo per questo sistema, o None.
 
-    Su Windows solo l'installer x64 di un tipo installabile, anche con ambito
-    da macchina (il launcher lo dice prima e chiede il permesso a Windows);
-    burn/wix/msi restano fuori. Su Mac il file arm64, o l'unico file quando il
-    cask ne offre uno solo (universale). L'hash e la versione restano quelli
-    letti dal manifest: niente sostituzioni.
+    Su Windows solo installer x64 di ambito utente o non dichiarato.
+    Su Mac un file arm64, oppure l'unico candidato senza marchio incompatibile.
     """
     if SOURCES.get(source) != system:
         return None
@@ -365,6 +305,8 @@ def pick(files, source, system):
         if kind in INSTALLER_OUT:
             continue
         scope = str(row.get("scope") or "").strip().lower() or None
+        if source == "winget" and scope not in (None, "user"):
+            continue
         record = file_record(source, row["url"], sha, row.get("size") or 0,
                              kind=row.get("kind"), version=row.get("version"),
                              arch=row.get("arch"), scope=scope)
@@ -374,15 +316,13 @@ def pick(files, source, system):
             if _arch_match(record["arch"], system):
                 return record
         return None
-    if len(candidates) == 1:
-        return candidates[0]
     for record in candidates:
-        name = record["url"].rsplit("/", 1)[-1].split("?", 1)[0]
         try:
-            name = unquote(name)
+            name = unquote(urlparse(record["url"]).path.rsplit("/", 1)[-1])
         except ValueError:
             continue
-        if standard.platform_fit(name, system) == 0:
+        fit = standard.platform_fit(name, system)
+        if fit == 0 or (fit is not None and len(candidates) == 1):
             return record
     return None
 
@@ -391,6 +331,20 @@ def _numeric_core(text):
     """Il cuore numerico iniziale (`1.2.3.4`) di un tag o di una versione, o None."""
     found = NUMERIC_CORE.match(str(text or "").replace("_", ".").split(",")[0].strip())
     return found.group(1) if found else None
+
+
+def matches_release_version(file_version, tag):
+    """Il file del canale rappresenta la stessa versione della release."""
+    wanted = _numeric_core(file_version)
+    return wanted is not None and wanted == _numeric_core(tag)
+
+
+def winget_scope_refusal(app_id, scope):
+    if scope == "machine" or app_id == "cloudcompare":
+        return "installazione per macchina esclusa dal canale terzo"
+    if scope not in (None, "user"):
+        return "ambito dell'installer sconosciuto"
+    return None
 
 
 URL_VERSION = re.compile(r"[vV]?(\d+(?:\.\d+)+)")
@@ -476,13 +430,10 @@ def evaluate(card, stars, release, system, today, third, former=(), *, store_pol
     corrente e scope utente su Windows, a prescindere dalle stelle.
     Rifiuta l'indirizzo fuori dall'autore, l'hash mancante, i formati e i tipi
     fuori elenco, il file di un'altra versione o architettura e le voci "per
-    nome". Un manifest indietro rispetto alla release passa con la sua
-    versione, il suo hash e il suo indirizzo; uno avanti (una versione che
-    l'autore non ha ancora pubblicato) no. L'ambito da macchina passa ma resta
-    scritto nell'esito: il launcher lo dice prima e chiede il permesso a
-    Windows. Il nome del file deve dire da solo l'architettura giusta ed essere
-    del componente della scheda (niente rinomina da fuori) e ogni versione
-    scritta nell'indirizzo deve essere quella del file. Il resto e' dello
+    nome". La versione del manifest deve coincidere con quella della release.
+    Un installer Winget per tutta la macchina resta fuori. Il nome del file
+    deve essere compatibile con l'architettura e il componente della scheda.
+    Ogni versione scritta nell'indirizzo deve essere quella del file. Il resto è dello
     standard, riusato.
     """
     def no(why, **extra):
@@ -500,6 +451,9 @@ def evaluate(card, stars, release, system, today, third, former=(), *, store_pol
             return no("licenza della scheda mancante")
         if not any(asset.get("browser_download_url") == third["url"] for asset in (release or {}).get("assets", [])):
             return no("il file non è pubblicato nella release corrente del repository")
+    if system == "windows/x64" and (not store_policy or scope != "machine"):
+        if why := winget_scope_refusal(card.get("id"), scope):
+            return no(why)
     if not url_inside_author(third["url"], card):
         return no("indirizzo fuori dal repository o dal dominio esatto dell'autore")
     if system == "windows/x64" and not _arch_match(third.get("arch"), system):
@@ -515,8 +469,7 @@ def evaluate(card, stars, release, system, today, third, former=(), *, store_pol
     # legge non installa mai («la versione scelta non è ancora disponibile»), quindi niente tasto.
     if not re.fullmatch(r"[vV]?\d+(?:\.\d+){1,3}", str(tag)):
         return no("tag che il launcher non legge come versione")
-    wanted, tagged = _numeric_core(third["version"]), _numeric_core(tag)
-    if not wanted or not tagged or (wanted != tagged and (store_policy or not _is_behind(wanted, tagged))):
+    if not matches_release_version(third["version"], tag):
         return no("il file del canale terzo non è della versione della release")
     if not _file_version_matches(third["url"], third["version"]):
         return no("il nome del file nomina un'altra versione")

@@ -61,19 +61,57 @@ def scan_preference_names(app_name, preferences, reason):
                 raise
 
 
+def proof_group_pids(group):
+    """PIDs now in the process group, read with ps. Empty if ps cannot say."""
+    try:
+        out = subprocess.run(['/bin/ps', '-axo', 'pid=,pgid='], capture_output=True,
+                             text=True, timeout=10, check=True).stdout
+    except (OSError, subprocess.SubprocessError):
+        return set()
+    pids = set()
+    for line in out.splitlines():
+        fields = line.split()
+        if len(fields) == 2 and fields[1] == str(group):
+            pids.add(int(fields[0]))
+    return pids
+
+
+def recorded_pids_alive(pids):
+    """Check each recorded PID alone: killpg's EPERM does not say which member refused."""
+    for pid in pids:
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            continue
+        except PermissionError:
+            continue  # Alive but not ours (reused PID, other user): not a proof process.
+        return True
+    return False
+
+
 def stop_preference_proof_group(process):
     # A worker can outlive the app. Address its group even if the leader exited.
+    # macOS killpg answers EPERM when a target has another user's id (killpg(2)),
+    # POSIX kill(2) when no target may be signalled; neither says one of ours lives.
+    recorded = {process.pid}
     for sig in (signal.SIGTERM, signal.SIGKILL):
         try:
+            recorded |= proof_group_pids(process.pid)
             os.killpg(process.pid, sig)
             deadline = time.monotonic() + 5
             while time.monotonic() < deadline:
                 process.poll()  # Reap our own child before checking for group members.
+                recorded |= proof_group_pids(process.pid)
                 os.killpg(process.pid, 0)
                 time.sleep(0.1)
         except ProcessLookupError:
             process.wait(timeout=5)
             return
+        except PermissionError:
+            if not recorded_pids_alive(recorded):
+                process.poll()
+                return
+            # One of our processes still lives: keep going to the next signal.
     raise RuntimeError('STOP preference proof processes survived shutdown')
 
 

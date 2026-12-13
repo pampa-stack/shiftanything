@@ -213,10 +213,34 @@ def make_card(node, chosen, release, today, blobs):
     return entry, evidence
 
 
-def project_cards(nodes, directory, today, count, github=None):
+def known_repos(paths):
+    """I repository gia scelti da altri lotti, per non proporre due schede della stessa app."""
+    names = set()
+    for path in paths:
+        with path.open(encoding="utf-8") as handle:
+            for line in handle:
+                if line.strip():
+                    names.add(json.loads(line)["repo"].lower().rstrip("/"))
+    return names
+
+
+def candidate_seed(paths):
+    """I repository GitHub dei candidati dell'importatore, senza ripetizioni e nell'ordine di lettura."""
+    seen = {}
+    for path in paths:
+        with path.open(encoding="utf-8") as handle:
+            for line in handle:
+                repo = json.loads(line).get("repo") if line.strip() else None
+                if repo and repo.startswith("https://github.com/"):
+                    seen.setdefault(repo.lower(), repo.removeprefix("https://github.com/"))
+    return list(seen.values())
+
+
+def project_cards(nodes, directory, today, count, github=None, excluded=frozenset(), passing=None):
     apps = read(ROOT / "crates/core/curated.json")
     installed = {app["repo"].lower().rstrip("/") for app in apps}
     installed.update(repo.lower().rstrip("/") for repo in standard.flathub_verificati().values())
+    installed.update(excluded)
     taxonomy = list(taxa())
     review = reviewed_copy()
     github = github or controllo_github.Releases()
@@ -232,18 +256,18 @@ def project_cards(nodes, directory, today, count, github=None):
         if chosen := selected(node, today, installed, taxonomy, review):
             batch.append((node, chosen))
         if len(batch) == 60:
-            assess(batch, github, releases, directory, today, entries, evidence, stats)
+            assess(batch, github, releases, directory, today, entries, evidence, stats, passing)
             batch.clear()
             print(dict(stats), flush=True)
             if len(entries) >= count:
                 break
     if batch and len(entries) < count:
-        assess(batch, github, releases, directory, today, entries, evidence, stats)
+        assess(batch, github, releases, directory, today, entries, evidence, stats, passing)
     print(f"{dict(stats)}; GraphQL: {github.calls} richieste, {github.points} punti", flush=True)
     return entries[:count], evidence[:count]
 
 
-def assess(batch, github, releases, directory, today, entries, evidence, stats):
+def assess(batch, github, releases, directory, today, entries, evidence, stats, passing=None):
     found, failed = releases.batch([node["nameWithOwner"] for node, _ in batch], github.read)
     stats["release_error"] += len(failed)
     accepted = {}
@@ -257,6 +281,9 @@ def assess(batch, github, releases, directory, today, entries, evidence, stats):
                    for system in standard.SYSTEMS}
         if any(result["passes"] for result in systems.values()):
             stats["package"] += 1
+            if passing is not None:
+                passing.append({"repo": chosen[0], "tag": release.get("tag_name"),
+                                "systems": sorted(system for system, result in systems.items() if result["passes"])})
             continue
         accepted[repo] = node, chosen, release, systems
     references = dict(readmes(github, directory / "readmes", accepted))
@@ -282,28 +309,38 @@ def main():
     parser.add_argument("--count", type=int, default=1000, choices=range(1, catalogo_repo.MAX_ENTRIES + 1), metavar="N")
     parser.add_argument("--ecos-pages", type=int, default=10, metavar="N")
     parser.add_argument("--github-pages", nargs="+", type=Path, help="pagine GraphQL Search già raccolte")
+    parser.add_argument("--candidati", nargs="+", type=Path, help="JSONL dell'importatore: legge solo questi repository")
+    parser.add_argument("--escludi", nargs="+", type=Path, default=[], help="JSONL di altri lotti da non ripetere")
     args = parser.parse_args()
     directory = args.cache / args.date.isoformat()
     directory.mkdir(parents=True, exist_ok=True)
     github = controllo_github.Releases()
     ecos = importatore_fonti.Cache(directory / "ecosyste", "ShiftAnything-Catalog/1.0")
     try:
-        seed = list(ecos_index(ecos, args.date, args.ecos_pages)) if args.ecos_pages > 0 else []
+        if args.candidati:
+            seed = candidate_seed(args.candidati)
+        else:
+            seed = list(ecos_index(ecos, args.date, args.ecos_pages)) if args.ecos_pages > 0 else []
     except (HTTPError, URLError, TimeoutError, ValueError) as error:
         print(f"Indice ecosyste.ms indisponibile: {error}", flush=True)
         seed = []
     print(f"{len(seed)} righe idonee nell'indice ecosyste.ms", flush=True)
     extra = github_meta(github, seed)
-    if args.github_pages:
+    if args.candidati:
+        nodes = sorted(extra, key=lambda node: (-node["stargazerCount"], node["nameWithOwner"].lower()))
+    elif args.github_pages:
         rows = [node for path in args.github_pages for node in read(path)["nodes"] if node]
         rows.extend(extra)
         nodes = sorted(rows, key=lambda node: (-node["stargazerCount"], node["nameWithOwner"].lower()))
     else:
         nodes = chain(extra, search_index(github, directory, args.date, 1001, 2**31 - 1))
-    entries, evidence = project_cards(nodes, directory, args.date, args.count, github)
-    if len(entries) != args.count:
-        parser.exit(1, f"Solo {len(entries)} schede pubblicabili su {args.count} richieste\n")
+    passing = []
+    entries, evidence = project_cards(nodes, directory, args.date, args.count, github,
+                                      known_repos(args.escludi), passing)
     args.out.mkdir(parents=True, exist_ok=True)
+    write_atomic(args.out / "con-pacchetto.json", json.dumps(passing, indent=1, ensure_ascii=False) + "\n")
+    if len(entries) != args.count and not args.candidati:
+        parser.exit(1, f"Solo {len(entries)} schede pubblicabili su {args.count} richieste\n")
     by_repo = {entry["repo"]: entry for entry in entries}
     sample = sorted(evidence, key=lambda row: hashlib.sha256(row["repo"].lower().encode()).digest())[:20]
     for row in sample:

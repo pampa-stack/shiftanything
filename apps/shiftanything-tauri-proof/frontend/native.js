@@ -422,7 +422,9 @@
     // ones, minus those whose button shows a reason or a manual download (#477). It does not wait for a release read (#473).
     const installableIds = [...new Set([...offered, ...snapshot.inventory.apps.filter(app => app.installed).map(app => app.id)])]
       .filter(id => installsHere(snapshot, id, inventory.get(id), offered));
-    window.dispatchEvent(new CustomEvent('native-installable', {detail:{available:snapshot.lifecycle_enabled, ids:installableIds}}));
+    // `base`: what the App section lists (#642), the apps offered «Install» here and the installed ones, whatever the release read says today.
+    const baseIds = [...new Set([...offered, ...snapshot.inventory.apps.filter(app => app.installed).map(app => app.id)])];
+    window.dispatchEvent(new CustomEvent('native-installable', {detail:{available:snapshot.lifecycle_enabled, ids:installableIds, base:baseIds, system:snapshot.platform?.os?.toLowerCase()}}));
     const detail = document.querySelector('.catalog-detail:not([hidden]) [data-app-content]');
     const primary = detail?.querySelector('[data-native-app]');
     if (primary && !detail.querySelector('.native-management')) {

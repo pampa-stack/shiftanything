@@ -4515,17 +4515,6 @@
         "tag": "v1.14.2",
         "url": "https://github.com/liriliri/aya/releases/download/v1.14.2/AYA-1.14.2-mac-arm64.dmg"
       },
-      "background-music": {
-        "asset": "BackgroundMusic-0.5.0.pkg",
-        "date": "2026-12-12",
-        "kind": "MacPkg",
-        "rule": "installatore_pkg",
-        "sample": false,
-        "sha256": "c7742b48ac2e9ea955fea66e5c13bb56be5f1487e0b12bad93820984bccb69ef",
-        "size": 806818,
-        "source": "digest",
-        "tag": "v0.5.0"
-      },
       "backrest": {
         "asset": "Backrest-macOS-arm64.app.zip",
         "date": "2026-12-12",

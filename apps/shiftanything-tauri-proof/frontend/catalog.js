@@ -176,6 +176,30 @@
   resetFilters.before(installFilter);
   let installable = new Set();
   let installOnly = false;
+  // The App section lists only the apps that have «Install» on the system of the person looking (#642): in the Tauri app the list the launcher
+  // offers here (installed ones included); on the web page the list of `installabili.json` for the visitor's system, or for the three systems
+  // together when the system is not known. Until a list is known nothing is shown, so no card without «Install» flashes by.
+  let nativeBase;
+  let staticLists;
+  let systemKey;
+  const guessSystem = () => {
+    const text = `${navigator.userAgentData?.platform || navigator.platform || ''} ${navigator.userAgent || ''}`;
+    if (/android/i.test(text)) return undefined;
+    if (/win/i.test(text)) return 'windows';
+    if (/mac|iphone|ipad/i.test(text)) return 'macos';
+    return /linux|x11|cros/i.test(text) ? 'linux' : undefined;
+  };
+  const hereList = () => {
+    if (nativeBase) return nativeBase;
+    if (!staticLists) return undefined;
+    const key = systemKey ?? guessSystem();
+    return key && staticLists[key] ? staticLists[key] : staticLists.all;
+  };
+  fetch('installabili.json').then(response => response.ok ? response.json() : Promise.reject(new Error(String(response.status)))).then(file => {
+    const systems = Object.fromEntries(Object.entries(file.systems ?? {}).map(([key, ids]) => [key, new Set(ids)]));
+    staticLists = {...systems, all: new Set(Object.values(systems).flatMap(ids => [...ids]))};
+    render({ reorder: true });
+  }).catch(() => {});
   const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   // sezioni App · AI · Explain · Creator · Prompticraft (#115) b020a0f344
@@ -351,6 +375,7 @@
       return (section === 'ai' ? (!levelAi.value || data.level === levelAi.value) && (kind === 'all' || data.kind === kind) : (level === 'all_apps' || data.level === level))
         && (!favoritesOnly || favorites.has(data.app))
         && (!installOnly || installable.has(data.app))
+        && (section !== 'app' || (data.section || 'app') !== 'app' || hereList()?.has(data.app))
         && (data.section || 'app') === section
         && (!provider.value || data.provider === provider.value)
         && (!starsMin.value || Number(data.stars) > Number(starsMin.value))
@@ -417,6 +442,11 @@
 
   window.addEventListener('native-installable', ({detail}) => {
     installFilter.disabled = !detail.available;
+    systemKey = detail.system || systemKey;
+    const base = detail.available && Array.isArray(detail.base) ? new Set(detail.base) : undefined;
+    const baseChanged = (base?.size ?? -1) !== (nativeBase?.size ?? -1) || (base && [...base].some(id => !nativeBase.has(id)));
+    nativeBase = base;
+    if (baseChanged) render();
     const next = new Set(detail.ids);
     const changed = next.size !== installable.size || [...next].some(id => !installable.has(id));
     installable = next;

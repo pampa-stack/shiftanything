@@ -15,6 +15,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import controllo_automatico as tool
+from controllo_github import Releases
 import lettura_archivio_linux as archivio
 import lettura_statica_mac as lettura
 import standard_installabile as standard
@@ -44,6 +45,30 @@ def asset(repo, tag, name, digest=SHA):
     return {**row, "digest": f"sha256:{digest}"} if digest else row
 
 
+def candidate_github(data):
+    class GitHub:
+        calls = points = 0
+
+        def read(self, repos, save):
+            self.calls += 1
+            for repo in repos:
+                save(repo, {**data, "license": "MIT", "stars": 9})
+            return {}
+
+    return GitHub()
+
+
+def write_candidate(path, package=None):
+    source = path / "homebrew.jsonl"
+    row = {"fonte": "homebrew", "id_fonte": "gimlet", "nome": "gimlet",
+           "repo": "https://github.com/x/gimlet", "pacchetti": [], "ultima_release": {"tag": "1.2.3"}}
+    if package:
+        row["pacchetti"].append({"sistema": "macos", "canale": "homebrew", "url": package["browser_download_url"],
+                                 "sha256": SHA, "arch": "arm64", "scope": "user"})
+    source.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    return source
+
+
 def reading(rule="nessuna", sha=SHA, **app):
     found = {"bundle_id": "org.gimlet.app", "bundle_name": "Gimlet", "team": "ABCDE12345", "minimum_macos": "13.0", "version": "1.2.3"}
     return {"sha256": sha, "rule": rule, "why": "" if rule == "nessuna" else "motivo", "app": {**found, **app}}
@@ -69,13 +94,12 @@ class Standard(unittest.TestCase):
                                    head=lambda url: self.fail("una scheda repo non legge il pacchetto"))
         self.assertFalse(auto)
         self.assertFalse(results["linux/x64"]["gimlet"]["passes"])
-        self.assertIn("gimlet", tool.repo_list([project], {}, results, {}))
+        self.assertIn("gimlet", tool.repo_list([project], {}, results))
 
-    def test_le_stelle_devono_essere_oltre_la_soglia(self):
+    def test_le_stelle_non_escludono_un_pacchetto_installabile(self):
         data = release("x/gimlet", "v1.2.3", self.APPIMAGE)
-        self.assertFalse(self.row(data, stars=standard.MIN_STARS)["passes"])
-        self.assertFalse(self.row(data, stars=None)["passes"])
-        self.assertTrue(self.row(data, stars=standard.MIN_STARS + 1)["passes"])
+        self.assertTrue(self.row(data, stars=1)["passes"])
+        self.assertTrue(self.row(data, stars=None)["passes"])
 
     def test_una_release_vecchia_o_non_stabile_non_passa(self):
         old = release("x/gimlet", "v1.2.3", self.APPIMAGE, published="2023-01-01T00:00:00Z")
@@ -211,6 +235,23 @@ class Flusso(unittest.TestCase):
                                         "minimum_macos": "13.0"})
         self.assertNotIn("rule", entry)
         tool.validate(auto, {"gimlet"}, {})
+
+    def test_clipy_resta_senza_offerta_dopo_la_lettura_mac(self):
+        repo = "Clipy/Clipy"
+        name = "Clipy_1.4.2.dmg"
+        cards = [card("clipy", repo=f"https://github.com/{repo}")]
+        found = {"clipy": release(repo, "1.4.2", asset(repo, "1.4.2", name))}
+        mac = {"clipy": reading(version="1.4.2", bundle_id="com.clipy-app.Clipy", bundle_name="Clipy")}
+        auto, results = self.build(cards, found, mac=mac)
+        self.assertFalse(results["macos/arm64"]["clipy"]["offered"])
+        self.assertIn("Accessibilità", results["macos/arm64"]["clipy"]["note"])
+        self.assertNotIn("clipy", auto.get("macos", {}).get("arm64", {}))
+
+        previous = {"macos": {"arm64": {"clipy": {"date": DAY.isoformat(), "asset": name}}}}
+        auto, _ = self.build(cards, found, mac=mac, previous=previous)
+        kept = auto["macos"]["arm64"]["clipy"]
+        self.assertEqual(kept["asset"], name)
+        self.assertFalse(tool.is_fresh(kept, DAY))
 
     def test_mac_con_una_regola_mancante_la_scrive_e_non_offre(self):
         auto, results = self.mac("installatore_pkg")
@@ -371,27 +412,236 @@ class Flusso(unittest.TestCase):
         self.assertEqual(asked, [{"gimlet"}])
 
     def test_un_repository_che_non_risponde_non_ferma_gli_altri(self):
-        class Cache:
-            def release(self, repo):
-                if repo == "x/gimlet":
-                    raise ValueError("GitHub API non disponibile")
-                return release(repo, "v1")
+        class GitHub:
+            def read(self, repos, save):
+                self_asked = set(repos)
+                if "x/other" in self_asked:
+                    save("x/other", release("x/other", "v1"))
+                return {"x/gimlet": "GitHub API non disponibile"}
 
-        found, errors = tool.read_releases([card("gimlet"), card("other")], Cache())
+        with tempfile.TemporaryDirectory() as folder:
+            found, errors = tool.grouped_releases([card("gimlet"), card("other")], standard.BatchReleaseCache(Path(folder), DAY), GitHub())
         self.assertEqual((list(found), list(errors)), (["other"], ["gimlet"]))
+
+    def test_la_cache_riprende_dopo_il_primo_gruppo(self):
+        repos = [f"example/project-{i}" for i in range(101)]
+        batches = []
+
+        def interrupted(batch, save):
+            batches.append(batch)
+            if len(batches) > 1:
+                raise KeyboardInterrupt
+            for repo in batch:
+                save(repo, {"missing": True})
+            return {}
+
+        def finish(batch, save):
+            self.assertEqual(batch, repos[-1:])
+            save(batch[0], {"missing": True})
+            return {}
+
+        with tempfile.TemporaryDirectory() as folder:
+            cache = standard.BatchReleaseCache(Path(folder), DAY)
+            with self.assertRaises(KeyboardInterrupt):
+                cache.batch(repos, interrupted)
+            found, errors = standard.BatchReleaseCache(Path(folder), DAY).batch(repos, finish)
+            self.assertEqual(set(found), set(repos))
+            self.assertFalse(errors)
+
+    def test_read_candidates_unisce_repo_e_homepage_anche_attraverso_un_terzo_record(self):
+        rows = [
+            {"fonte": "github", "id_fonte": "gimlet", "nome": "Gimlet", "repo": "https://github.com/x/gimlet"},
+            {"fonte": "homebrew", "id_fonte": "gimlet", "nome": "Gimlet", "homepage": "https://example.test/gimlet/",
+             "licenza": "MIT", "pacchetti": [{"canale": "homebrew"}]},
+            {"fonte": "winget", "id_fonte": "gimlet", "nome": "Gimlet", "homepage": "https://example.test/gimlet",
+             "repo": "https://github.com/X/Gimlet", "pacchetti": [{"canale": "winget"}]},
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "candidati.jsonl"
+            source.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+            cards, errors = tool.read_candidates([source])
+        self.assertEqual(errors, [])
+        self.assertEqual(len(cards), 1)
+        self.assertEqual(cards[0]["id"], "github:gimlet")
+        self.assertEqual(cards[0]["license"], "MIT")
+        self.assertEqual({package["canale"] for package in cards[0]["packages"]}, {"homebrew", "winget"})
+
+    def test_righe_invalide_segnalate_nel_referto_senza_fermare_il_lotto(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            source, out = path / "candidati.jsonl", path / "esiti.json"
+            source.write_bytes(b'{"fonte":"github","id_fonte":"uno","nome":"Uno"}\n'
+                               b'{rotta\n'
+                               b'{"fonte":"github","id_fonte":"due","nome":"Due","homepage":42}\n'
+                               b'\xff\n'
+                               b'{"fonte":"github","id_fonte":"tre","nome":"Tre"}\n')
+            with mock.patch.object(sys, "stdout", io.StringIO()):
+                code = tool.main(["candidati", str(source), "--cache", str(path / "cache"), "--out", str(out)])
+            report = json.loads(out.read_text(encoding="utf-8"))
+        self.assertEqual(code, 1)
+        self.assertEqual(set(report["results"]), {"github:uno", "github:tre"})
+        self.assertEqual(report["errors"], 3)
+        self.assertEqual([(row["file"], row["line"]) for row in report["invalid_lines"]],
+                         [("candidati.jsonl", 2), ("candidati.jsonl", 3), ("candidati.jsonl", 4)])
+
+    def test_audit_esclude_contenuti_per_adulti_prima_dei_pacchetti(self):
+        # Identificativi pubblici da #576 e segnali sintetici basati sui casi segnalati.
+        cases = [
+            ("twobirdsfly/Hentai-Park", {"description": "Browser for adult content"}, "descrizione"),
+            ("51bodila/all-uncensored-ai", {"repositoryTopics": {"nodes": [
+                {"topic": {"name": "uncensored-ai"}},
+            ]}}, "topic"),
+            ("example/flagged", {"isNsfw": True}, "flag"),
+        ]
+        rows = [{"fonte": "gittrend", "id_fonte": repo, "nome": repo.split("/")[1],
+                 "repo": f"https://github.com/{repo}"} for repo, _, _ in cases]
+        rows.append({"fonte": "gittrend", "id_fonte": "example/benign", "nome": "Benign",
+                     "repo": "https://github.com/example/benign"})
+        rows.append({"fonte": "gittrend", "id_fonte": "example/imported", "nome": "Imported",
+                     "repo": "https://github.com/example/imported", "is_nsfw": True})
+
+        def query(text):
+            self.assertIn("description", text)
+            self.assertIn("repositoryTopics", text)
+            self.assertNotIn('"imported"', text)
+            metadata = {"isPrivate": False, "stargazerCount": 2000, "licenseInfo": {"spdxId": "MIT"}}
+            return {"data": {f"r{i}": {**metadata, **fields} for i, fields in enumerate(
+                [fields for _, fields, _ in cases] + [{"description": "Adult education and XxxTools"}]
+            )}}
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            source = path / "candidati.jsonl"
+            source.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+            cache = standard.BatchReleaseCache(path / "cache", DAY)
+            first = tool.audit_candidates([source], cache, Releases(query=query), DAY)
+            cached = tool.audit_candidates([source], cache, Releases(query=self.fail), DAY)
+        self.assertEqual(len(first["excluded"]), len(cases) + 1)
+        self.assertIn("flag", first["excluded"]["gittrend:example/imported"])
+        for repo, _, signal in cases:
+            app_id = f"gittrend:{repo}"
+            self.assertIn(signal, first["excluded"][app_id])
+            self.assertFalse(first["results"][app_id]["systems"])
+            self.assertNotIn(app_id, first["repo_ids"])
+        self.assertIn("gittrend:example/benign", first["repo_ids"])
+        self.assertEqual(cached["excluded"], first["excluded"])
+
+    def test_checkpoint_riprende_anche_il_giorno_dopo_e_poi_scade(self):
+        package = asset("x/gimlet", "v1.2.3", "gimlet-1.2.3-linux-x86_64.AppImage")
+        github = candidate_github(release("x/gimlet", "v1.2.3", package))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            source = write_candidate(path)
+            with mock.patch.object(tool, "downloadable", return_value=True) as head:
+                first = tool.audit_candidates([source], standard.BatchReleaseCache(path / "cache", DAY), github, DAY)
+                self.assertEqual((first["passes"], first["requests"]), (1, 1))
+            head.assert_called_once()
+            tomorrow = DAY + timedelta(days=1)
+            with mock.patch.object(tool, "downloadable", side_effect=AssertionError("esito già scritto")):
+                second = tool.audit_candidates([source], standard.BatchReleaseCache(path / "cache", tomorrow), github, tomorrow)
+            self.assertEqual(github.calls, 1)
+            self.assertEqual(second["results"], first["results"])
+            later = DAY + timedelta(days=2)
+            with mock.patch.object(tool, "downloadable", return_value=True) as head:
+                tool.audit_candidates([source], standard.BatchReleaseCache(path / "cache", later), github, later)
+            head.assert_called_once()
+
+    def test_audit_riprova_un_errore_temporaneo_del_canale_terzo(self):
+        package = asset("x/gimlet", "v1.2.3", "gimlet-1.2.3-arm64.dmg")
+        github = candidate_github(release("x/gimlet", "v1.2.3", package))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            source = write_candidate(path, package)
+            cache = standard.BatchReleaseCache(path / "cache", DAY)
+            url = package["browser_download_url"]
+            with mock.patch.object(standard, "evaluate", return_value={"passes": False, "why": "solo cask"}), \
+                    mock.patch.object(tool.third, "resolve_chain", side_effect=[
+                        (url, None, "redirect senza destinazione"), (url, 10, None)
+                    ]) as resolver:
+                first = tool.audit_candidates([source], cache, github, DAY)
+                second = tool.audit_candidates([source], cache, github, DAY)
+                third = tool.audit_candidates([source], cache, github, DAY)
+            self.assertEqual(resolver.call_count, 2)
+        self.assertEqual(first["results"]["homebrew:gimlet"]["systems"]["macos/arm64"]["why"], "redirect senza destinazione")
+        self.assertEqual((first["passes"], second["passes"], third["passes"]), (0, 1, 1))
+        self.assertEqual(second["results"]["homebrew:gimlet"]["systems"]["macos/arm64"]["source"], "homebrew")
+
+    def test_audit_rifiuta_hash_importato_senza_digest_autore(self):
+        package = asset("x/gimlet", "v1.2.3", "gimlet-1.2.3-arm64.dmg")
+        for published_hash in (None, OTHER):
+            with self.subTest(published_hash=published_hash), tempfile.TemporaryDirectory() as folder:
+                path = Path(folder)
+                source = write_candidate(path, package)
+                released = asset("x/gimlet", "v1.2.3", package["name"], digest=published_hash)
+                github = candidate_github(release("x/gimlet", "v1.2.3", released))
+                with mock.patch.object(tool.third, "resolve_chain", return_value=(package["browser_download_url"], 10, None)) as resolver, \
+                        mock.patch.object(tool, "downloadable", return_value=True):
+                    report = tool.audit_candidates([source], standard.BatchReleaseCache(path / "cache", DAY), github, DAY)
+                resolver.assert_not_called()
+                row = report["results"]["homebrew:gimlet"]["systems"]["macos/arm64"]
+                if published_hash is None:
+                    self.assertFalse(row["passes"])
+                else:
+                    self.assertEqual(row["sha256"], OTHER)
+                    self.assertNotEqual(row.get("source"), "homebrew")
+
+    def test_github_riprende_dopo_il_reset_e_legge_le_pagine_di_asset(self):
+        def page(name, more):
+            return {"tagName": "v1", "isDraft": False, "isPrerelease": False,
+                    "publishedAt": "2026-11-01T10:00:00Z", "url": "https://github.com/x/a/releases/tag/v1",
+                    "releaseAssets": {"nodes": [{"name": name, "size": 1, "digest": f"sha256:{SHA}",
+                                                 "downloadUrl": f"https://github.com/x/a/releases/download/v1/{name}"}],
+                                      "pageInfo": {"hasNextPage": more, "endCursor": "next" if more else None}}}
+
+        def reply(field, name, more):
+            return {"data": {"rateLimit": {"cost": 1, "remaining": 500, "resetAt": "2000-01-01T00:00:00Z"},
+                             "r0": {"isPrivate": False, "stargazerCount": 2000, "licenseInfo": {"spdxId": "MIT"},
+                                    field: page(name, more)}}}
+
+        query = mock.Mock(side_effect=[
+            {"errors": [{"type": "RATE_LIMITED"}]},
+            reply("latestRelease", "first.zip", True), reply("release", "second.zip", False),
+        ])
+        wait = mock.Mock()
+        github = Releases(query=query, wait=wait)
+        github.budget = {"remaining": 500, "resetAt": "2000-01-01T00:00:00Z"}
+        saved = {}
+        self.assertFalse(github.read(["x/a"], saved.__setitem__))
+        wait.assert_called_once()
+        self.assertEqual([a["name"] for a in saved["x/a"]["assets"]], ["first.zip", "second.zip"])
+        self.assertIn('after: "next"', query.call_args.args[0])
+
+    def test_conteggio_unico_e_repo_distinte_dai_pacchetti(self):
+        cards = [card("a"), card("b"), card("repo")]
+        verified = {"macos": {"arm64": ["a"]}, "linux": {"x64": ["a", "b"]}}
+        snapshot = tool.count_document(cards, verified, {}, {"repo", "a", "fuori"}, DAY,
+                                       repo_catalog={"entries": [card("repo"), card("a"), card("repo")]})
+        self.assertEqual(snapshot["installa"], 2)
+        self.assertEqual(snapshot["repo"], 1)
+        released = {s: {"a": {"passes": False, "why": "nessuna release"}} for s in standard.SYSTEMS}
+        released["macos/arm64"]["a"] = {"passes": True, "offered": False}
+        self.assertFalse(tool.repo_list(cards, {}, released))
 
     def test_per_sapere_se_si_scarica_non_si_scarica(self):
         with mock.patch.object(tool, "urlopen", side_effect=OSError("giù")) as opened:
             self.assertFalse(tool.downloadable("https://example.test/pkg"))
         self.assertEqual(opened.call_args.args[0].get_method(), "HEAD")
 
-    def test_una_release_si_chiede_una_volta_sola(self):
+    def test_una_release_scaduta_si_rilegge(self):
+        def read(repos, save):
+            calls.extend(repos)
+            for repo in repos:
+                save(repo, release(repo, "v1"))
+            return {}
+
         calls = []
         with tempfile.TemporaryDirectory() as folder:
-            cache = standard.Cache(Path(folder), lambda repo: calls.append(repo) or release(repo, "v1"))
-            cache.release("x/gimlet")
-            standard.Cache(Path(folder), lambda repo: self.fail("già in cache")).release("x/gimlet")
-        self.assertEqual(calls, ["x/gimlet"])
+            path = Path(folder)
+            standard.BatchReleaseCache(path, DAY).batch(["x/gimlet"], read)
+            standard.BatchReleaseCache(path, DAY + timedelta(days=1)).batch(["x/gimlet"], read)
+            self.assertEqual(calls, ["x/gimlet"])
+            standard.BatchReleaseCache(path, DAY + timedelta(days=2)).batch(["x/gimlet"], read)
+        self.assertEqual(calls, ["x/gimlet", "x/gimlet"])
 
 
 def msi_bytes(properties=(), customs=(), sequences=(), wide=False, omit=()):

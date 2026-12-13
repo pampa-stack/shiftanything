@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import isola_git  # noqa: E402,F401  (git isolato dalla configurazione dell'utente, #144)
 import aggiorna_release as updater
+from ai_catalogo import LOTTO
 
 ROOT = Path(__file__).resolve().parents[2]
 COMMAND = ROOT / "deploy" / "sentinella-giornaliera.sh"
@@ -71,8 +72,11 @@ class DailyCommandTests(unittest.TestCase):
         # A local "origin" with the branch the command must follow, and the dedicated copy cloned from it.
         self.seed, self.copy = self.root / "seed", self.root / "copia"
         self.seed.mkdir()
-        shutil.copytree(ROOT / "tools", self.seed / "tools",
-                        ignore=shutil.ignore_patterns("__pycache__", "tests", "*.pyc"))
+        tools = self.seed / "tools"
+        tools.mkdir()
+        for name in ("aggiorna_release.py", "apri_issue_aggiornamenti.py"):
+            shutil.copyfile(ROOT / "tools" / name, tools / name)
+        (tools / "doc-hashes.json").write_text('{"schema": 1, "apps": {}}', encoding="utf-8")
         self.git(self.seed, "init", "-q", "-b", BRANCH)
         self.git(self.seed, "add", "-A")
         self.git(self.seed, "commit", "-q", "-m", "ramo principale")
@@ -99,33 +103,41 @@ class DailyCommandTests(unittest.TestCase):
         log = (self.root / "gh.log").read_text(encoding="utf-8") if (self.root / "gh.log").exists() else ""
         return result, log
 
-    def seed_ai_files(self):
-        (self.seed / "crates" / "core").mkdir(parents=True)
-        for name in ("ai.json", "ai-testi.json", "ai-programmi.json", "ai-categorie.json", "ai-vocabolario.txt"):
-            shutil.copyfile(ROOT / "crates" / "core" / name, self.seed / "crates" / "core" / name)
+    def seed_ai_files(self, voci):
+        core = self.seed / "crates" / "core"
+        core.mkdir(parents=True)
+        for name in ("ai-programmi.json", "ai-categorie.json", "ai-vocabolario.txt"):
+            shutil.copyfile(ROOT / "crates" / "core" / name, core / name)
+        ai = core / "ai.json"
+        ai.write_text(json.dumps({"format": 1, "entries": voci}), encoding="utf-8")
+        # The weekly discovery is not due, so the daily run only needs valid JSON here.
+        (core / "ai-testi.json").write_text("{}", encoding="utf-8")
+        shutil.copyfile(ROOT / "tools" / "ai_catalogo.py", self.seed / "tools" / "ai_catalogo.py")
         today = datetime.now(timezone.utc).date().isoformat()  # the weekly discovery is not due: it would need the lists
         (self.seed / "tools" / "ai-baseline.json").write_text(json.dumps({"last_discovery": today, "link_per_lista": {}}), encoding="utf-8")
         self.git(self.seed, "add", "-A")
         self.git(self.seed, "commit", "-q", "-m", "voci AI")
         fake = self.root / "graphql.py"
         fake.write_text(FAKE_GRAPHQL_PY, encoding="utf-8")
-        return {"FAKE_GRAPHQL": str(fake), "FAKE_AI": str(ROOT / "crates" / "core" / "ai.json"), "FAKE_TODAY": today}
+        return {"FAKE_GRAPHQL": str(fake), "FAKE_AI": str(ai), "FAKE_TODAY": today}
 
     def test_the_ai_entries_are_checked_when_the_branch_carries_their_files(self):
         # #115: three entries are gone for the (fake) API, so the issue says they leave the filter.
         voci = json.loads((ROOT / "crates" / "core" / "ai.json").read_text(encoding="utf-8"))["entries"]
         gone = [voce["repo"].removeprefix("https://github.com/") for voce in voci[:3]]
-        flags = self.seed_ai_files()
+        flags = self.seed_ai_files(voci[:LOTTO + 1])
         result, log = self.run_command(self.observed, FAKE_GONE=",".join(gone), **flags)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("voci AI cambiate: 3", result.stdout)
+        self.assertGreater(log.count("api graphql"), 1)
         body = (self.root / "body.md").read_text(encoding="utf-8")
         self.assertIn("esce dal filtro", body)
         self.assertIn(voci[0]["id"], body)
 
     def test_a_broken_ai_answer_does_not_stop_the_app_releases(self):
         # An empty GitHub answer for the AI entries must not hide the release of the apps (the issue still opens).
-        flags = self.seed_ai_files()
+        voci = json.loads((ROOT / "crates" / "core" / "ai.json").read_text(encoding="utf-8"))["entries"]
+        flags = self.seed_ai_files(voci[:1])
         flags.pop("FAKE_GRAPHQL")  # the default fake answers {"data":{}}
         result, log = self.run_command({**self.observed, "version": "v0.4.0", "date": "2026-10-01"}, **flags)
         self.assertEqual(result.returncode, 0, result.stderr)

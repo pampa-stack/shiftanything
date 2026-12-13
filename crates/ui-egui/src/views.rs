@@ -137,8 +137,11 @@ fn update_split<'a>(ui: &Ui, place: Place, main_w: f32, open: &'a str, update: &
 
 /// Why a newer release noted beside an installed copy isn't offered as an update: `newer` from
 /// [`LauncherUi::out_of_reach`].
-fn out_of_reach_tip(newer: Option<String>, no_package: bool) -> Option<String> {
-    let why = if no_package {
+fn out_of_reach_tip(newer: Option<String>, entry: &AppEntry) -> Option<String> {
+    if let Some(version) = entry.release().and_then(|release| release.update_without_checksum.as_deref()) {
+        return Some(fmt(tl!("Update without a checksum: {latest} does not publish a SHA-256 for this package."), &[("latest", version)]));
+    }
+    let why = if entry.newer_without_package().is_some() {
         // An older release stands in for it (#105).
         tl!("{latest} has no package for this system yet.")
     } else {
@@ -611,7 +614,7 @@ impl LauncherUi {
                 let spans: Vec<(&str, egui::Color32)> =
                     version.iter().map(|(text, lit)| (text.as_str(), if *lit { highlight } else { t.muted })).collect();
                 let r = widgets::hud_elided_spans(&mut strip_ui, &spans, room);
-                if let Some(tip) = out_of_reach_tip(self.out_of_reach(&entry), entry.newer_without_package().is_some()) {
+                if let Some(tip) = out_of_reach_tip(self.out_of_reach(&entry), &entry) {
                     r.on_hover_text(tip);
                 }
             }
@@ -966,7 +969,7 @@ impl LauncherUi {
                 response
             })
             .inner;
-        if let Some(tip) = out_of_reach_tip(self.out_of_reach(entry), entry.newer_without_package().is_some()) {
+        if let Some(tip) = out_of_reach_tip(self.out_of_reach(entry), entry) {
             r.on_hover_text(tip);
         }
     }
@@ -1753,6 +1756,7 @@ mod tests {
             notes: String::new(),
             prerelease: false,
             newer_without_package: None,
+            update_without_checksum: None,
             assets: vec![
                 asset(&format!("{LAUNCHER_ID}-0.4.1-linux-x86_64.flatpak")),
                 asset(&format!("{LAUNCHER_ID}-0.4.1-linux-x86_64.AppImage")),

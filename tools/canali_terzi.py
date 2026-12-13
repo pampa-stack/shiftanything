@@ -462,7 +462,7 @@ def evaluate(card, stars, release, system, today, third, former=(), *, store_pol
         return no("il manifest non dice la versione del file")
     if PRE_RELEASE.search(str(third["version"])):
         return no("il file del canale terzo è una versione di prova, non quella stabile della release")
-    tag = release.get("tag_name")
+    tag = (release or {}).get("tag_name")
     if tag is None:
         return no("nessuna release")
     # Il launcher legge la versione solo da un tag in chiaro (`version::parse`): un tag che non si
@@ -488,12 +488,9 @@ def evaluate(card, stars, release, system, today, third, former=(), *, store_pol
     suffix = standard.suffix_of(name, system)
     if suffix not in (THIRD_SUFFIXES.get(system) or ()):
         return no(f"il launcher non installa un pacchetto {suffix or 'sconosciuto'} da canale terzo")
-    if not store_policy:
-        if type(stars) is not int:
-            return no("stelle sconosciute")
-        if stars <= standard.MIN_STARS:
-            return no("stelle non oltre 1000")
-    if not release or release.get("missing"):
+    if not release or release.get("unavailable"):
+        return no("release non verificata")
+    if release.get("missing"):
         return no("nessuna release")
     if not standard.stable_release(release):
         return no("ultima release non stabile")

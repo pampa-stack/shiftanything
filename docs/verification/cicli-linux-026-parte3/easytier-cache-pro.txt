@@ -1,0 +1,41 @@
+EasyTier #337 — prova del 13 dicembre 2026, 05:57–05:58 UTC
+
+Host: MacBook Pro, macOS 26.4 arm64. Guest locale Docker Desktop: Ubuntu
+24.04.5 LTS arm64 con systemd, pacchetti amd64 in emulazione, rete scollegata.
+Xvfb per leggere il titolo delle finestre. Polkit autorizzava l'utente di prova
+nel guest. L'osservatore ha registrato solo testo.
+
+DEB ufficiali EasyTier/EasyTier, SHA-256 confrontati con i digest delle release:
+v2.4.5  72d1e0888f34772bf28fcf4d87c914eb0e76549a704d1eeed1a2965586433c86
+v2.6.4  0d916a68420adbd4e1cce9c516bbf287c6594b549304d28effdd1eb43632dee5
+
+Il controllo ha usato ciclo-guest.sh da main (a3047a12, identico in 4d7314c5).
+Un adattatore ha installato, aggiornato e rimosso i DEB con dpkg. Per ogni
+versione ha avviato il comando della voce desktop da utente normale. Il test
+riguarda i file lasciati dalla prova. Il backend Rust e il feed restano da verificare.
+
+Prima, stesso guest e due versioni:
+  WINDOW Easytier GUI: v2.4.5    PROCESS euid=0 easytier-gui    MESA uid=0 gid=0 mode=700
+  WINDOW Easytier GUI: v2.6.4    PROCESS euid=0 easytier-gui    MESA uid=0 gid=0 mode=700
+  Dopo dpkg -r, find da utente normale: Permission denied su .dbus e .cache/mesa_shader_cache.
+  Uscita del ciclo: 1.
+
+Dopo, script SHA-256 2beacd73ec1739891ba7bbb2bf9f044a7a6bf9f1690462a8d8637178793b1154:
+  WINDOW Easytier GUI: v2.4.5    PROCESS euid=0 easytier-gui    MESA uid=0 gid=0 mode=700
+  WINDOW Easytier GUI: v2.6.4    PROCESS euid=0 easytier-gui    MESA uid=0 gid=0 mode=700
+  Inventario prima della pulizia: 11 directory Mesa UID:GID 0:0, modo 0700 nella home di prova.
+  Dopo la pulizia: 0 home /tmp/shift-easytier.*, 0 processi easytier-gui.
+  find sulla home del desktop come UID 1000: uscita 0. Ciclo: uscita 0.
+
+Controllo nativo sul Pro: la home del desktop era una cartella temporanea
+condivisa con il guest. find e shasum su macOS, prima e dopo, poi cmp: uscita 0.
+  .cache
+  .cache/mesa_shader_cache
+  .cache/mesa_shader_cache/keep
+  b8fc4c048ac9a210970a43f727ab3838e9c28b88fa841cc480e059e0f0da79fa  .cache/mesa_shader_cache/keep
+
+Regressione mirata, bash test-easytier-cache.sh nel guest:
+  main: find su .cache/mesa_shader_cache/ab: Permission denied; test: uscita 1.
+  ramo: finestra con uscita 0 e con uscita 42; test: uscita 0.
+  In entrambi i casi il processo figlio ha rilasciato il lock, la home
+  temporanea è stata rimossa e la cache preesistente è rimasta leggibile.

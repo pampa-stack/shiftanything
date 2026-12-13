@@ -32,15 +32,18 @@ qui si legge e non si scarica nessun pacchetto.
 import argparse
 import json
 import re
+import shutil
 import sqlite3
 import sys
+import tempfile
 import time
 import zipfile
 from datetime import datetime, timezone
-from pathlib import Path
 from http.client import HTTPException
-from urllib.parse import quote
+from io import BytesIO
+from pathlib import Path
 from urllib.error import HTTPError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -66,14 +69,49 @@ FORMATI_INSTALLATI = {"macos/arm64": (".dmg", ".zip"), "linux/x64": (".appimage"
                       "windows/x64": (".exe", ".zip")}
 
 
+def percorso_cache(cache, nome):
+    parti = nome.split("/")
+    if not all(NOME_CACHE.fullmatch(parte) for parte in parti) or cache.is_symlink():
+        raise ValueError(f"percorso cache non valido: {nome}")
+    percorso = cache
+    for parte in parti:
+        percorso /= parte
+        if percorso.is_symlink():
+            raise ValueError(f"link simbolico nella cache: {percorso}")
+    if not percorso.resolve().is_relative_to(cache.resolve()):
+        raise ValueError(f"percorso fuori dalla cache: {percorso}")
+    return percorso
+
+
+def salva_cache(cache, nome, sorgente):
+    percorso = percorso_cache(cache, nome)
+    percorso.parent.mkdir(parents=True, exist_ok=True)
+    file = tempfile.NamedTemporaryFile(dir=percorso.parent, delete=False)
+    temporaneo = Path(file.name)
+    try:
+        with file:
+            shutil.copyfileobj(sorgente, file)
+        temporaneo.replace(percorso_cache(cache, nome))
+    finally:
+        temporaneo.unlink(missing_ok=True)
+    return percorso
+
+
+def estrai_indice_winget(cache, msix, nome):
+    with zipfile.ZipFile(percorso_cache(cache, msix)) as archivio, archivio.open("Public/index.db") as indice:
+        return salva_cache(cache, nome, indice)
+
+
 def scarica(url, destinazione, giorni=3):
     """Un file in cache, riletto dopo `giorni`. Una richiesta gentile per volta."""
+    cache, nome = destinazione.parent, destinazione.name
+    destinazione = percorso_cache(cache, nome)
     if destinazione.is_file() and time.time() - destinazione.stat().st_mtime < giorni * 86400:
         return destinazione.read_bytes()
     time.sleep(0.3)
     with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=120) as risposta:
         corpo = risposta.read(400 * 1024 * 1024)
-    destinazione.write_bytes(corpo)
+    salva_cache(cache, nome, BytesIO(corpo))
     return corpo
 
 
@@ -93,11 +131,11 @@ class Rete:
 
     def leggi(self, url, nome_file, giorni=7, dati=None, *, headers=None):
         # Gli identificatori delle fonti esterne possono scegliere un nome semplice, mai un percorso.
-        if not NOME_CACHE.fullmatch(nome_file):
-            self.fallite += 1
-            return NON_LETTO
-        percorso = self.cache / nome_file
-        if percorso.is_symlink():
+        try:
+            if "/" in nome_file:
+                raise ValueError("nome cache composto")
+            percorso = percorso_cache(self.cache, nome_file)
+        except (OSError, ValueError):
             self.fallite += 1
             return NON_LETTO
         if percorso.is_file() and time.time() - percorso.stat().st_mtime < giorni * 86400:
@@ -112,7 +150,7 @@ class Rete:
             try:
                 with urlopen(Request(url, data=dati, headers=intestazioni), timeout=60) as risposta:
                     corpo = risposta.read(4 * 1024 * 1024)
-                percorso.write_bytes(corpo)
+                salva_cache(self.cache, nome_file, BytesIO(corpo))
                 return corpo
             except HTTPError as errore:
                 if errore.code == 404:
@@ -510,13 +548,9 @@ def main(argv=None):
     ids_flathub = json.loads(scarica(URL_FLATHUB, cache / "flathub-lista.json"))
 
     rete = Rete(cache, argomenti.max_richieste)
-    msix = cache / "winget-source.msix"
-    scarica(URL_WINGET, msix)
-    lavoro = cache / "winget-index"
-    lavoro.mkdir(exist_ok=True)
-    with zipfile.ZipFile(msix) as archivio:
-        archivio.extract("Public/index.db", lavoro)
-    indice = indice_winget(lavoro / "Public" / "index.db")
+    msix = "winget-source.msix"
+    scarica(URL_WINGET, cache / msix)
+    indice = indice_winget(estrai_indice_winget(cache, msix, "winget-index/Public/index.db"))
 
     def dettaglio(app_id):
         grezzo = rete.leggi(f"{URL_FLATHUB}/{app_id}", f"flathub-{app_id}.json")

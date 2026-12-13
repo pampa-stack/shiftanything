@@ -266,6 +266,20 @@ class TestRete(unittest.TestCase):
                 self.assertIs(rete.leggi("https://x.example/manifest", file.name), NL)
                 richiesta.assert_not_called()
 
+    def test_scarica_rifiuta_un_link_nella_cache_da_aggiornare(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cache = root / "cache"
+            cache.mkdir()
+            outside = root / "documento.json"
+            outside.write_bytes(b"originale")
+            (cache / "cask.json").symlink_to(outside)
+            with mock.patch.object(st, "urlopen", return_value=self.risposta(b"{}")) as richiesta:
+                with self.assertRaises(ValueError):
+                    st.scarica("https://x.example/cask", cache / "cask.json", giorni=0)
+                richiesta.assert_not_called()
+            self.assertEqual(outside.read_bytes(), b"originale")
+
     def test_un_429_si_aspetta_una_volta_poi_e_non_letto_e_il_404_e_assente(self):
         with tempfile.TemporaryDirectory() as t:
             rete = st.Rete(Path(t), 10, pausa=0)

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3 -B
 """Run one proof command with an unlocked, private Keychain; passwords use stdin only."""
 import sys
 

@@ -1,11 +1,15 @@
 """Dati sintetici scritti per questi test, con la licenza del repository."""
 
+import hashlib
 import json
 from datetime import date
 from io import BytesIO
 from pathlib import Path
 import sys
 import unittest
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import canali_catalogo as tool
@@ -57,6 +61,48 @@ class CanaliCatalogoTests(unittest.TestCase):
         mirror = dict(package, url=f'https://community.invalid/{asset["name"]}')
         self.assertEqual(self.check(mirror)[2]["url"], asset["browser_download_url"])
         self.assertEqual(self.check(mirror, read_hash=lambda *args: "b" * 64)[0], "senza_canale")
+
+    def test_cache_rifiuta_dimensione_e_hash_da_link_simbolici(self):
+        url = self.windows_asset()["browser_download_url"]
+        size = 50
+        package_key = hashlib.sha256(json.dumps([url, self.card["repo"], self.card["website"]]).encode()).hexdigest()
+        hash_key = hashlib.sha256(json.dumps([url, size, self.today.isoformat()]).encode()).hexdigest()
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            cache = root / "cache"
+            cache.mkdir()
+            for name, value in ((f"pacchetto-{package_key}.json", size), (f"sha256-{hash_key}.json", "b" * 64)):
+                outside = root / name
+                outside.write_text(json.dumps(value), encoding="utf-8")
+                (cache / name).symlink_to(outside)
+            with patch.object(third, "resolve_chain") as resolve:
+                with self.subTest(field="size"):
+                    _, cached_size, error = tool.resolve_cached(tool.studio.Rete(cache, 10), url, self.card)
+                    self.assertIsNone(cached_size)
+                    self.assertTrue(error)
+                with self.subTest(field="sha256"), self.assertRaises(ValueError):
+                    tool.sha_of_asset(cache, url, self.card, size, self.today)
+                resolve.assert_not_called()
+
+    def test_indice_winget_rifiuta_una_directory_cache_collegata(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            cache = root / "cache"
+            cache.mkdir()
+            outside = root / "esterno"
+            outside.mkdir()
+            (cache / "Public").symlink_to(outside, target_is_directory=True)
+            with ZipFile(cache / "source.msix", "w") as archive:
+                archive.writestr("Public/index.db", b"indice sintetico")
+            with self.assertRaises(ValueError):
+                tool.studio.estrai_indice_winget(cache, "source.msix", "Public/index.db")
+            self.assertFalse((outside / "index.db").exists())
+
+    def test_un_asset_della_release_troppo_vecchia_non_sblocca_installa(self):
+        release = dict(self.release, published_at="2020-01-01T00:00:00Z", assets=[self.windows_asset()])
+        package = third.file_record("winget", self.windows_asset()["browser_download_url"], "a" * 64,
+                                    kind="inno", version="1.2.0", arch="x64", scope="user")
+        self.assertEqual(self.check(package, release)[0], "senza_canale")
 
     def test_winget_eredita_scope_utente_dal_manifest(self):
         installer = b"""
@@ -155,6 +201,12 @@ Installers:
                 row, updated, _ = tool.flathub_match(dict(card, delivery=delivery), app_id, data.get, {}, self.today, self.release)
                 self.assertIsNone(row)
                 self.assertIsNone(updated)
+        detail_url = f"{tool.studio.URL_FLATHUB}/{app_id}"
+        detail = json.loads(data[detail_url])
+        detail["releases"][0]["version"] = "1.3.0"
+        data[detail_url] = json.dumps(detail).encode()
+        row, _, _ = tool.flathub_match(card, app_id, data.get, {}, self.today, self.release)
+        self.assertEqual(row["tag"], "1.3.0")
         del data[ref_url]
         row, updated, _ = tool.flathub_match(card, app_id, data.get, {}, self.today, self.release)
         self.assertIsNone(row)

@@ -37,9 +37,9 @@ WINDOWS_REFUSALS = {
 }
 
 
-def read_cached(network, url):
+def read_cached(network, url, **options):
     key = hashlib.sha256(url.encode()).hexdigest()
-    return network.leggi(url, f"dati-{key}")
+    return network.leggi(url, f"dati-{key}", **options)
 
 
 def same_repo(url, card):
@@ -102,26 +102,8 @@ def winget_matches(cards, index, reader):
                 suffix = standard.suffix_of(url.split("?", 1)[0], WINDOWS)
                 if row["kind"] not in INSTALLER_TYPES.get(suffix, ()):
                     continue
-                if not third.url_inside_author(url, card):
-                    continue
-                if not same_repo(url, card):
-                    # Per un download sul dominio dell'autore, il manifest locale deve
-                    # collegare anche il progetto al repo della scheda.
-                    locale = reader(base + ".locale.en-US.yaml")
-                    if locale is studio.NON_LETTO:
-                        yield card, manifest_url, None
-                        continue
-                    if not locale:
-                        continue
-                    try:
-                        data = yaml.load(locale, Loader=yaml.BaseLoader)
-                    except yaml.YAMLError:
-                        yield card, manifest_url, None
-                        continue
-                    if not isinstance(data, dict) or data.get("PackageIdentifier") != package_id \
-                            or data.get("PackageVersion") != version or not same_repo(data.get("PackageUrl"), card):
-                        continue
-                yield card, manifest_url, row
+                if same_repo(url, card) and third.url_inside_author(url, card):
+                    yield card, manifest_url, row
 
 
 def cask_matches(cards, casks):
@@ -129,11 +111,10 @@ def cask_matches(cards, casks):
                if not cask.get("disabled") and not cask.get("deprecated")]
     for card in cards:
         for cask, files in indexed:
-            homepage_matches = same_repo(cask.get("homepage"), card)
             seen_files = set()
             for row in files:
                 url = row["url"]
-                if not (homepage_matches or same_repo(url, card)) or not third.url_inside_author(url, card) \
+                if not same_repo(url, card) or not third.url_inside_author(url, card) \
                         or studio.solo_intel(url) or not third.clean_sha(row["sha256"]):
                     continue
                 key = url, row["sha256"], str(row["version"])
@@ -181,6 +162,11 @@ def flathub_match(card, app_id, reader, allowed, today, release):
     if str(verified).lower() != "true" or not any(
             same_repo(urls.get(key), card) for key in ("homepage", "bugtracker", "vcs-browser")):
         return None, None, "API Flathub senza conferma dello stesso repo verificato"
+    current = third._numeric_core((release or {}).get("tag_name"))
+    stable = next((item.get("version") for item in detail.get("releases", [])
+                   if item.get("type") == "stable"), None)
+    if not current or third._numeric_core(stable) != current or third.PRE_RELEASE.search(str(stable)):
+        return None, None, "versione stabile Flathub diversa dalla release corrente"
     size = summary.get("download_size")
     if summary.get("branch") != "stable" or "x86_64" not in (summary.get("arches") or []) \
             or type(size) is not int or size <= 0:
@@ -205,42 +191,89 @@ def flathub_match(card, app_id, reader, allowed, today, release):
         return None, None, "ref Flathub non letto"
     commit = standard.flathub_commit(app_id, reader=lambda _: (ref or b"").decode("ascii", "replace"))
     updated = dict(card, distribution=channels)
-    row = standard.evaluate_flathub(updated, card["stars"]["count"], release, LINUX, today,
-                                    {**allowed, app_id: card["repo"]}, commit)
+    row = standard.evaluate_flathub(updated, (card.get("stars") or {}).get("count"), release, LINUX, today,
+                                    {**allowed, app_id: card["repo"]}, commit, store_policy=True)
     if not row["passes"]:
         return None, None, row["why"]
     return row, updated, ""
 
 
+SNAP_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+SNAP_INFO = "https://api.snapcraft.io/v2/snaps/info/"
+
+
+def snap_candidates(path):
+    if not path.is_file():
+        return {}
+    by_repo = defaultdict(set)
+    with path.open(encoding="utf-8") as stream:
+        for line in stream:
+            candidate = json.loads(line)
+            name = candidate.get("id_fonte")
+            repo = standard.GITHUB_REPO.fullmatch(candidate.get("repo") or "")
+            if candidate.get("fonte") == "snap" and repo and isinstance(name, str) \
+                    and len(name) <= 40 and SNAP_NAME.fullmatch(name):
+                by_repo[repo[1].lower()].add(name)
+    return by_repo
+
+
+def snap_match(card, name, release, today, reader):
+    """Controlla il candidato contro lo Store. Snapd gestisce installazioni macchina."""
+    url = SNAP_INFO + name + "?fields=links,license,version,download,revision,confinement"
+    raw = reader(url, {"Snap-Device-Series": "16", "Snap-Device-Architecture": "amd64"})
+    if raw is studio.NON_LETTO:
+        return "non_misurato", "dati Snap Store non letti"
+    try:
+        info = json.loads(raw or "{}")
+        snap = info.get("snap") or {}
+        links = (snap.get("links") or {}).get("source") or []
+        if info.get("name") != name or not any(same_repo(link, card) for link in links):
+            return "senza_canale", "Snap Store senza conferma del repository"
+        if not snap.get("license") or not card.get("license"):
+            return "senza_canale", "licenza mancante"
+        age = standard.age_days(release or {}, today)
+        current = third._numeric_core((release or {}).get("tag_name"))
+        if not current or not standard.stable_release(release) or age is None or not 0 <= age <= standard.RELEASE_MAX_DAYS:
+            return "senza_canale", "release GitHub stabile e recente assente"
+        for row in info.get("channel-map") or []:
+            channel, download = row["channel"], row.get("download") or {}
+            version = row.get("version")
+            if channel.get("architecture") != "amd64" or channel.get("risk") != "stable" \
+                    or channel.get("track") != (info.get("default-track") or "latest") \
+                    or row.get("confinement") != "strict":
+                continue
+            if third._numeric_core(version) != current or third.PRE_RELEASE.search(str(version)):
+                continue
+            revision, snap_id = row.get("revision"), info.get("snap-id")
+            if not isinstance(snap_id, str) or not re.fullmatch(r"[a-zA-Z0-9]{32}", snap_id) \
+                    or type(revision) is not int or revision <= 0:
+                continue
+            if download.get("url") != f"https://api.snapcraft.io/api/v1/snaps/download/{snap_id}_{revision}.snap" \
+                    or not re.fullmatch(r"[a-f0-9]{96}", download.get("sha3-384") or ""):
+                continue
+            return "solo_537", "snapd richiede un'installazione con scope macchina"
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return "non_misurato", "dati Snap Store illeggibili"
+    return "senza_canale", "nessuna revisione stabile amd64 con versione e hash richiesti"
+
+
 def checked_file(card, system, row, release, today, resolve, mac):
-    stars = (card.get("stars") or {}).get("count")
-    # Verifica ogni vincolo senza contattare l'URL. La dimensione reale viene misurata sotto.
-    preliminary = third.evaluate(card, stars, release, system, today, dict(row, size=1))
-    if not preliminary["passes"]:
-        return "senza_canale", preliminary["why"], None
-    version = third._numeric_core(row["version"])
-    behind = version != third._numeric_core(release["tag_name"])
+    if not release:
+        return "senza_canale", "nessuna release", None
     scope = (row.get("scope") or "").lower()
-    if scope not in {"", "user", "machine"}:
-        return "senza_canale", "ambito winget sconosciuto", None
-    known_failure = WINDOWS_REFUSALS.get((card["id"], version)) if system == WINDOWS else None
+    if system == WINDOWS and scope == "machine":
+        return "solo_537", "scope macchina", None
+    known_failure = WINDOWS_REFUSALS.get((card["id"], third._numeric_core(row.get("version")))) if system == WINDOWS else None
     if known_failure:
         return "senza_canale", known_failure, None
+    # Verifica i metadati prima di contattare l'indirizzo.
+    preliminary = third.evaluate(card, None, release, system, today, dict(row, size=1), store_policy=True)
+    if not preliminary["passes"]:
+        return "senza_canale", preliminary["why"], None
     _, size, error = resolve(row["url"], card)
     if error or not size:
         return "non_misurato", error or "dimensione del file non ottenuta", None
-    verdict = third.evaluate(card, stars, release, system, today, dict(row, size=size))
-    if not verdict["passes"]:
-        return "senza_canale", verdict["why"], None
-    if behind or scope == "machine":
-        reason = "versione indietro" if behind else "scope macchina"
-        # La versione del file serve anche per controllare la versione dentro il bundle.
-        if system == MAC:
-            mac_row = dict(verdict, tag=version)
-            entry, note = auto.entry_of(card["id"], system, mac_row, mac, today)
-            if not entry or not auto.offers(entry):
-                return "solo_537", f"{reason}; {note}", verdict
-        return "solo_537", reason, verdict
+    verdict = dict(preliminary, bytes=size)
     entry_row = {k: v for k, v in verdict.items() if k not in {"scope", "file_version"}}
     entry, why = auto.entry_of(card["id"], system, entry_row, mac, today)
     if not entry or not auto.offers(entry):
@@ -267,8 +300,7 @@ def already_offered(card, system, verified, entries, consent, today):
         or bool(entry and auto.is_fresh(entry, today) and auto.offers(entry))
 
 
-def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, compiled_bundles):
-    targets = studio.bloccate(esiti)
+def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, compiled_bundles, snaps=None):
     consent = auto.consent_ids()
     card_ids = {card["id"] for card in cards}
     report = {system: {} for system in standard.SYSTEMS}
@@ -290,16 +322,6 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
             app_id = card["id"]
             if not auto.repository(card) or already_offered(card, system, verified, system_entries, consent, today):
                 continue
-            if app_id not in targets[system]:
-                if app_id in esiti["systems"][system] or ((card.get("stars") or {}).get("count") or 0) <= standard.MIN_STARS:
-                    continue
-                # Una scheda arrivata dopo il rapporto entra se lo standard la ferma per lo stesso motivo.
-                release, error = release_for(card)
-                if error:
-                    report[system][app_id] = [{"esito": "non_misurato", "motivo": "release GitHub non letta"}]
-                    continue
-                if standard.evaluate(card, card["stars"]["count"], release, system, today)["why"] != studio.BLOCCO:
-                    continue
             candidates[system].append(card)
             report[system][app_id] = []
 
@@ -343,7 +365,7 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
             if error:
                 record(system, card, source, "non_misurato", "release GitHub non letta")
                 continue
-            if standard.evaluate(card, card["stars"]["count"], release, system, today)["passes"]:
+            if standard.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today)["passes"]:
                 record(system, card, source, "pacchetto_autore", "la release corrente offre un pacchetto diretto")
                 continue
             state, reason, entry = checked_file(card, system, row, release, today, resolve, mac)
@@ -378,7 +400,7 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
             if error:
                 record(LINUX, card, source, "non_misurato", "release GitHub non letta")
                 continue
-            if standard.evaluate(card, card["stars"]["count"], release, LINUX, today)["passes"]:
+            if standard.evaluate(card, (card.get("stars") or {}).get("count"), release, LINUX, today)["passes"]:
                 record(LINUX, card, source, "pacchetto_autore", "la release corrente offre un pacchetto diretto")
                 continue
             try:
@@ -397,6 +419,17 @@ def measure(cards, verified, entries, esiti, mac, allowed_data, network, today, 
                 record(LINUX, card, source, "sbloccata", "")
                 break
             record(LINUX, card, source, "senza_canale", why)
+
+    for card in candidates[LINUX]:
+        for name in sorted((snaps or {}).get(auto.repository(card).lower(), ())):
+            source = f"https://snapcraft.io/{name}"
+            release, error = release_for(card)
+            if error:
+                record(LINUX, card, source, "non_misurato", "release GitHub non letta")
+                continue
+            state, reason = snap_match(card, name, release, today,
+                                       lambda url, headers: read_cached(network, url, headers=headers))
+            record(LINUX, card, source, state, reason)
 
     counts = {}
     # Una riga per scheda: quando un match riesce, altri candidati carenti non la fanno contare due volte.
@@ -418,6 +451,8 @@ def main():
     parser.add_argument("--cache", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--mac", type=Path, default=auto.REPORT / "lettura-mac.json")
+    parser.add_argument("--snap", type=Path, default=auto.ROOT / "data/importatore/candidati/snap.jsonl",
+                        help="candidati Snap nel formato comune dell'importatore")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
@@ -426,7 +461,7 @@ def main():
     allowed = auto.read_json(allowlist)
     today = datetime.now(timezone.utc).date()
     result, updates = measure(cards, verified, entries, auto.read_json(studio.ESITI), auto.read_json(args.mac),
-                              allowed, studio.Rete(args.cache, 1500), today, lambda: auto.rust("bundles"))
+                              allowed, studio.Rete(args.cache, 1500), today, lambda: auto.rust("bundles"), snap_candidates(args.snap))
     auto.write(result, args.report)
     print(json.dumps(result["totali"], ensure_ascii=False, indent=2))
     for system, additions in result["aggiunte"].items():

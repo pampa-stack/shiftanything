@@ -468,7 +468,7 @@ def _release_digest(release, name):
     return None
 
 
-def evaluate(card, stars, release, system, today, third, former=()):
+def evaluate(card, stars, release, system, today, third, former=(), *, store_policy=False):
     """Lo standard per un file di winget/Homebrew: come `standard.evaluate`.
 
     `third` e' `file_record(source, url, sha256)` con versione dal manifest.
@@ -493,6 +493,13 @@ def evaluate(card, stars, release, system, today, third, former=()):
     if str(third.get("kind") or "").strip().lower() in INSTALLER_OUT:
         return no("il launcher non installa questo tipo di installer da canale terzo")
     scope = str(third.get("scope") or "").strip().lower() or None
+    if store_policy:
+        if not str(card.get("license") or "").strip():
+            return no("licenza della scheda mancante")
+        if system == "windows/x64" and scope != "user":
+            return no("il manifest non dichiara scope utente")
+        if not any(asset.get("browser_download_url") == third["url"] for asset in (release or {}).get("assets", [])):
+            return no("il file non è pubblicato nella release corrente del repository")
     if not url_inside_author(third["url"], card):
         return no("indirizzo fuori dal repository o dal dominio esatto dell'autore")
     if system == "windows/x64" and not _arch_match(third.get("arch"), system):
@@ -509,7 +516,7 @@ def evaluate(card, stars, release, system, today, third, former=()):
     if not re.fullmatch(r"[vV]?\d+(?:\.\d+){1,3}", str(tag)):
         return no("tag che il launcher non legge come versione")
     wanted, tagged = _numeric_core(third["version"]), _numeric_core(tag)
-    if not wanted or not tagged or (wanted != tagged and not _is_behind(wanted, tagged)):
+    if not wanted or not tagged or (wanted != tagged and (store_policy or not _is_behind(wanted, tagged))):
         return no("il file del canale terzo non è della versione della release")
     if not _file_version_matches(third["url"], third["version"]):
         return no("il nome del file nomina un'altra versione")
@@ -528,10 +535,11 @@ def evaluate(card, stars, release, system, today, third, former=()):
     suffix = standard.suffix_of(name, system)
     if suffix not in (THIRD_SUFFIXES.get(system) or ()):
         return no(f"il launcher non installa un pacchetto {suffix or 'sconosciuto'} da canale terzo")
-    if type(stars) is not int:
-        return no("stelle sconosciute")
-    if stars <= standard.MIN_STARS:
-        return no("stelle non oltre 1000")
+    if not store_policy:
+        if type(stars) is not int:
+            return no("stelle sconosciute")
+        if stars <= standard.MIN_STARS:
+            return no("stelle non oltre 1000")
     if not release or release.get("missing"):
         return no("nessuna release")
     if not standard.stable_release(release):

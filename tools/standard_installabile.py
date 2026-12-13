@@ -175,7 +175,7 @@ def flathub_bytes(card, flatpak_id):
     return None
 
 
-def evaluate_flathub(card, stars, release, system, today, verified_ids=None, commit=None):
+def evaluate_flathub(card, stars, release, system, today, verified_ids=None, commit=None, *, store_policy=False):
     """Lo standard per una scheda con id Flathub verificato: come `evaluate`,
     ma la firma OSTree/GPG di Flathub vale al posto dello hash del file.
 
@@ -185,10 +185,14 @@ def evaluate_flathub(card, stars, release, system, today, verified_ids=None, com
     def no(why, **extra):
         return {"passes": False, "why": why, **extra}
 
-    if type(stars) is not int:
-        return no("stelle sconosciute")
-    if stars <= MIN_STARS:
-        return no("stelle non oltre 1000")
+    if store_policy:
+        if not str(card.get("license") or "").strip():
+            return no("licenza della scheda mancante")
+    else:
+        if type(stars) is not int:
+            return no("stelle sconosciute")
+        if stars <= MIN_STARS:
+            return no("stelle non oltre 1000")
     if not release or release.get("missing"):
         return no("nessuna release")
     if not stable_release(release):

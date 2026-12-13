@@ -38,5 +38,14 @@ Si installano con un clic: Mac 237, Linux 370, Windows 247 (0.27.1: 233, 364, 24
 ## Prove dal vivo
 
 - **#266 (pulsanti Installa vuoti su Mac):** app presa dal DMG della release, profilo isolato sul Mac Pro, finestra in background letta con `orca computer`. Scheda Meetily Community: «INSTALLA» leggibile, testo scuro su fondo chiaro. Cattura letta nella cache locale, non nel repo. Ticket chiuso.
-- **Aggiornamento dal vivo da 0.27.1:** non provato. Le copie 0.26-0.27.1 leggono `latest.json`, che fino al 23 dicembre è il ponte 0.26.0 (decisione A della #497): fino ad allora non vedono la 0.28 come aggiornamento, senza errori. Le copie 0.28 leggono `latest-9BEADA6A1F5971CC.json`. La prova da 0.27.1 si fa il 23 dicembre, quando `latest.json` torna alla release corrente.
+- **Aggiornamento dal vivo da 0.27.1:** vedi «Ponte chiuso» sotto.
 - La pagina /shiftanything del sito legge versione e conti da `api.github.com/…/releases/latest` e da `counts.json`; l'HTML statico porta ancora 0.27.1 come testo di ripiego.
+
+## Ponte chiuso il 13 dicembre 2026 (#497)
+
+Decisione di Pampa: chiudere il ponte subito. Alle 01:16 UTC l'asset `latest.json` della v0.28.0 è diventato il manifest 0.28.0 firmato con la chiave `9BEADA6A1F5971CC` (SHA-256 `48e3a2d7…`, uguale a `latest-9BEADA6A1F5971CC.json`); il ponte resta come `latest-ponte-0.26.0.json` (`c5be9949…`); `SHA256SUMS.txt` aggiornato con le due righe. `releases/latest/download/latest.json` risponde 0.28.0.
+
+- **Mac (Air):** copia 0.27.1 ufficiale (archivio verificato con `SHA256SUMS.txt`, notarizzata) in un profilo isolato. Stato letto: `current=0.27.1`, `available_version=0.28.0`. L'app si è aggiornata alla 0.28.0 senza clic: dopo, `Info.plist` 0.28.0, `shiftanything 0.28.0`, stato `up_to_date`, firma valida e `Notarized Developer ID`, programma identico byte per byte a quello dell'archivio 0.28.0 pubblicato (`ebb9fe1f…`). Nessun dialogo di sistema a schermo. Solo ricevute a testo.
+- **Linux:** contenitore usa e getta `shift-upd-028` sull'AX42 (Ubuntu 24.04) con il DEB 0.27.1 ufficiale, polkit limitato a `shiftanything --install-update-deb … 0.28.0`, Xvfb. Stato `available 0.28.0`; un clic con xdotool su «Installa» alle 01:32:32 UTC; alle 01:32:57 `dpkg-query` 0.28.0, nuovo processo, stato `up_to_date`, `/usr/bin/shiftanything` `73c7e58a…` identico al binario del DEB 0.28.0. Contenitore rimosso.
+- **Windows (VM A):** 0.27.1 installata. Avviata, stato `available 0.28.0`, banner «Aggiornamento Sh*ftAnything 0.28.0 · Versione in uso: 0.27.1» letto sullo schermo della VM; un clic con la tavoletta QMP su «Installa» alle 01:42:05 UTC (ora dell'host); alle 01:43:11 eseguibile e `DisplayVersion` 0.28.0, processo riavviato dal percorso installato, stato `up_to_date`, banner sparito, catalogo da 624 app. Nella VM era aperta una finestra di Sysprep lasciata da prima: non toccata.
+- **Copie 0.20.4-0.25:** leggono `latest.json` firmato con la chiave nuova e mostrano l'errore di firma; devono scaricare la nuova versione dalla pagina di download.

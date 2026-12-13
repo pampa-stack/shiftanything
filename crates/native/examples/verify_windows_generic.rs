@@ -4,6 +4,7 @@
 //!
 //! `verify_windows_generic identify <file>` says what the file is, from its bytes;
 //! `verify_windows_generic install <id> <name> <kind> <file> <tag> <sha256> <size>` installs it for this account;
+//! `verify_windows_generic install-machine <id> <name> <kind> <file> <tag> <sha256> <size>` uses the consent flow.
 //! `verify_windows_generic remove <id> <name>` removes what `install` put (the record it printed is kept beside the data).
 //! `verify_windows_generic sweep` removes the leftover `generic-*` staging folders, as the launcher does at startup;
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
@@ -25,7 +26,7 @@ fn main() -> Result<(), String> {
         return Err("Run only in the disposable Windows verification VM (SHIFT_WINDOWS_MSI_QA=disposable-vm)".into());
     }
     let mut args = std::env::args().skip(1);
-    let phase = args.next().ok_or("expected identify, install, remove or sweep")?;
+    let phase = args.next().ok_or("expected identify, install, install-machine, remove or sweep")?;
     let app_of = |id: &str, name: &str| {
         // An app of the signed list is data: this one is the launcher's own description with the id and name of the entry.
         let (id, name): (&'static str, &'static str) = (Box::leak(id.to_string().into_boxed_str()), Box::leak(name.to_string().into_boxed_str()));
@@ -72,7 +73,7 @@ fn main() -> Result<(), String> {
     let paths = Paths::new()?;
     let kept = paths.data.join(format!("generic-proof-{id}.json"));
     match phase.as_str() {
-        "install" => {
+        "install" | "install-machine" => {
             let kind = args.next().and_then(|text| Kind::declared(&text)).ok_or("expected a kind: nsis, inno, msi or zip")?;
             let file = args.next().ok_or("expected a file")?;
             let (tag, sha256, size) =
@@ -83,7 +84,7 @@ fn main() -> Result<(), String> {
                 sha256,
                 size: size.parse().map_err(|_| "the size is not a number")?,
                 kind: kind.into(),
-                machine_scope: false,
+                machine_scope: phase == "install-machine",
             };
             let record = install(&app, &package, std::path::Path::new(&file), &paths, &RealSystem, None, &mut |record, version| {
                 println!("ACCEPT kind={:?} path={} registered_version={}", record.kind, record.path.display(), version.unwrap_or("-"));
@@ -99,7 +100,7 @@ fn main() -> Result<(), String> {
             std::fs::remove_file(&kept).map_err(|e| e.to_string())?;
             println!("PASS remove {}", app.name);
         }
-        _ => return Err("expected identify, install, remove or sweep".into()),
+        _ => return Err("expected identify, install, install-machine, remove or sweep".into()),
     }
     Ok(())
 }

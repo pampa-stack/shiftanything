@@ -24,6 +24,9 @@ pub const RELEASE_ASSET_PREFIX: &str = "https://github.com/pampa-stack/shiftanyt
 pub const ASSET_URL: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-catalog-v1.signed";
 /// The file that also carries cards (#81). The v1 file stays as it is for the apps that only read it (0.22.0).
 pub const ASSET_URL_V2: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-catalog-v2.signed";
+pub const REPO_ASSET_URL: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-repo-v1.signed";
+pub const MAX_REPO_BODY_BYTES: usize = 16 << 20;
+pub const MAX_REPO_FILE_BYTES: usize = MAX_REPO_BODY_BYTES + MAX_SIGNATURE_BYTES + 1;
 pub const PUBLIC_KEY_PEM: &str = include_str!("../assets/shift-catalog-public-key.pem");
 /// Signed JSON only; the signature line comes on top of this.
 pub const MAX_BODY_BYTES: usize = 4 << 20;
@@ -145,12 +148,12 @@ impl Catalog {
 
     /// The v2 list built into the app: the same verified apps, the sequence and date of the `v2` block of the edition.
     pub fn bundled_v2(verified_json: &str, edition_json: &str) -> Result<Self, String> {
-        Self::bundled_v2_with(verified_json, edition_json, None)
+        Self::bundled_v2_with(verified_json, edition_json, None, None)
     }
 
-    /// [`Self::bundled_v2`] with the automatic checks built into the app (#208), read the way a
-    /// v2 file's are.
-    pub fn bundled_v2_with(verified_json: &str, edition_json: &str, auto_json: Option<&str>) -> Result<Self, String> {
+    /// [`Self::bundled_v2`] with the automatic checks built into the app (#208).
+    /// The embedded checks have their own dates and can be newer than the signed edition (#593).
+    pub fn bundled_v2_with(verified_json: &str, edition_json: &str, auto_json: Option<&str>, today: Option<Date>) -> Result<Self, String> {
         #[derive(Deserialize)]
         struct Edition {
             v2: Block,
@@ -165,7 +168,7 @@ impl Catalog {
         let v2_day = parse_date(&edition.v2.date).map_err(|why| format!("invalid v2 edition date: {why:?}"))?;
         let mut catalog = Self { sequence: edition.v2.sequence, date: edition.v2.date, body_sha256: String::new(), ..v1 };
         if let Some(json) = auto_json {
-            catalog.auto_checked = read_auto_checked(json, v2_day);
+            catalog.auto_checked = read_auto_checked(json, today.unwrap_or(v2_day));
         }
         Ok(catalog)
     }
@@ -196,8 +199,8 @@ impl Catalog {
 
 /// The automatic checks built into the app (#208): a malformed list loses only
 /// itself, never the proven apps built in with it.
-fn read_auto_checked(json: &str, file_day: Date) -> crate::auto_check::AutoChecked {
-    serde_json::from_str(json).map(|value| read_auto_entries(&value, file_day)).unwrap_or_default()
+fn read_auto_checked(json: &str, latest_day: Date) -> crate::auto_check::AutoChecked {
+    serde_json::from_str(json).map(|value| read_auto_entries(&value, latest_day)).unwrap_or_default()
 }
 
 /// Which list this run uses, ready for the interface.
@@ -276,8 +279,12 @@ impl Active {
                 entries.retain(|id, _| !proven.is_some_and(|ids| ids.contains(id)) && (known(id) || crate::standard::has_card(id)));
             }
         }
-        let auto = crate::auto_check::usable(&recipes, today, |_| true);
         crate::auto_check::mark_expired(&mut recipes, today);
+        // #352: an older signed catalog can still offer Clipy. Keep the recipe to manage installed copies.
+        if let Some(entry) = recipes.get_mut("macos").and_then(|arches| arches.get_mut("arm64")).and_then(|entries| entries.get_mut("clipy")) {
+            entry.expired = true;
+        }
+        let auto = crate::auto_check::usable(&recipes, today, |_| true);
         let mut active = Self { verified, auto, recipes, info };
         // The number the status bar shows is the number of «Installa» (#468): one source, the same set.
         active.info.platform_count = platform.map(|(system, architecture)| active.offered_ids(system, architecture).len());
@@ -329,7 +336,11 @@ pub fn key_from_pem(pem: &str) -> Result<VerifyingKey, Reject> {
 
 /// Splits the file into the signature line and the signed bytes.
 pub fn split(file: &[u8]) -> Result<(&[u8], &[u8]), Reject> {
-    if file.len() > MAX_BODY_BYTES + MAX_SIGNATURE_BYTES + 1 {
+    split_capped(file, MAX_BODY_BYTES)
+}
+
+fn split_capped(file: &[u8], max_bytes: usize) -> Result<(&[u8], &[u8]), Reject> {
+    if file.len() > max_bytes + MAX_SIGNATURE_BYTES + 1 {
         return Err(Reject::TooLarge);
     }
     let end = file.iter().position(|b| *b == b'\n').ok_or(Reject::MissingSignature)?;
@@ -337,6 +348,20 @@ pub fn split(file: &[u8]) -> Result<(&[u8], &[u8]), Reject> {
         return Err(Reject::MissingSignature);
     }
     Ok((&file[..end], &file[end + 1..]))
+}
+
+/// Authenticates the Repo payload with the same envelope and pinned key as the app catalog.
+pub fn verify_repo_payload(file: &[u8]) -> Result<&[u8], Reject> {
+    verified_body(file, &pinned_key()?, MAX_REPO_BODY_BYTES)
+}
+
+fn verified_body<'a>(file: &'a [u8], key: &VerifyingKey, max_bytes: usize) -> Result<&'a [u8], Reject> {
+    let (signature, body) = split_capped(file, max_bytes)?;
+    if body.len() > max_bytes {
+        return Err(Reject::TooLarge);
+    }
+    check_signature(body, signature, max_bytes, key).map_err(|_| Reject::BadSignature)?;
+    Ok(body)
 }
 
 /// Checks a whole downloaded or cached v1 file. Order: size → signature → parse → format → age →
@@ -352,11 +377,7 @@ pub fn verify_v2(file: &[u8], key: &VerifyingKey, baseline: &Baseline, today: Op
 }
 
 pub fn verify_as(format: Format, file: &[u8], key: &VerifyingKey, baseline: &Baseline, today: Option<Date>) -> Result<Catalog, Reject> {
-    let (signature, body) = split(file)?;
-    if body.len() > MAX_BODY_BYTES {
-        return Err(Reject::TooLarge);
-    }
-    check_signature(body, signature, MAX_BODY_BYTES, key).map_err(|_| Reject::BadSignature)?;
+    let body = verified_body(file, key, MAX_BODY_BYTES)?;
     #[derive(Deserialize)]
     struct Head {
         format: u32,
@@ -405,8 +426,9 @@ pub fn verify_as(format: Format, file: &[u8], key: &VerifyingKey, baseline: &Bas
 
 /// The automatic checks of a v2 value (#208), entry by entry: known systems and ids, a format
 /// proven on that system, a release tag and a file name the launcher would accept, a lowercase
-/// hex hash, a real date no later than the file's own. Anything else is dropped, never fatal.
-fn read_auto_entries(value: &serde_json::Value, file_day: Date) -> crate::auto_check::AutoChecked {
+/// hex hash, and a real date at most `latest_day` (the file date for signed catalogs).
+/// Anything else is dropped, never fatal.
+fn read_auto_entries(value: &serde_json::Value, latest_day: Date) -> crate::auto_check::AutoChecked {
     use crate::auto_check::{self as auto, AutoCheck, proven_kinds};
 
     let mut kept = auto::AutoChecked::new();
@@ -438,7 +460,10 @@ fn read_auto_entries(value: &serde_json::Value, file_day: Date) -> crate::auto_c
                         }),
                     }
                     && auto::source_carries_kind(entry.source, entry.kind)
-                    && parse_date(&entry.date).is_ok_and(|checked| checked <= file_day)
+                    && (entry.kind != crate::platform::PackageKind::Msi
+                        || entry.scope.is_none()
+                        || (entry.source == auto::Source::Digest && auto::machine_scope(&entry)))
+                    && parse_date(&entry.date).is_ok_and(|checked| checked <= latest_day)
                     && entry.mac.as_ref().is_none_or(auto::MacIdentity::well_formed)
                     && entry.archive.as_ref().is_none_or(auto::ArchiveShape::well_formed)
                     && entry.rule.as_ref().is_none_or(|rule| id_ok(&rule.replace('_', "-")));
@@ -552,6 +577,16 @@ mod tests {
         file.push(b'\n');
         file.extend_from_slice(body);
         file
+    }
+
+    #[test]
+    fn repo_envelope_checks_the_same_signature_over_the_exact_bytes() {
+        let payload = br#"{"format":"shift-repo-v1","entries":[]}"#;
+        let mut file = signed_with(&key(), payload);
+        assert_eq!(verified_body(&file, &key().verifying_key(), MAX_REPO_BODY_BYTES), Ok(payload.as_slice()));
+        file.push(b' ');
+        assert_eq!(verified_body(&file, &key().verifying_key(), MAX_REPO_BODY_BYTES), Err(Reject::BadSignature));
+        assert_eq!(verified_body(payload, &key().verifying_key(), MAX_REPO_BODY_BYTES), Err(Reject::MissingSignature));
     }
 
     fn none() -> Baseline {
@@ -691,7 +726,26 @@ mod tests {
     }
 
     #[test]
-    fn the_bundled_v2_list_reads_the_automatic_checks_like_a_file_would() {
+    fn a_fresh_signed_check_cannot_offer_clipy_on_macos() {
+        let entry = serde_json::json!({
+            "date": "2026-12-04", "tag": "1.4.2", "asset": "Clipy_1.4.2.dmg", "kind": "Dmg",
+            "sha256": "a".repeat(64), "size": 10, "source": "digest", "sample": false,
+            "mac": {"bundle_id": "com.clipy-app.Clipy", "bundle_name": "Clipy", "team": "BBCHAJ584H"}
+        });
+        let mut document: serde_json::Value = serde_json::from_str(&body_v2(2026120401, "2026-12-04", "[]", 0)).unwrap();
+        document["auto_checked"] = serde_json::json!({"macos": {"arm64": {"clipy": entry}}});
+        let catalog = v2(&signed(&document.to_string()), &none()).unwrap();
+        let day = jiff::civil::date(2026, 12, 4);
+        let active = Active::new(&catalog, Source::Cache, None, Some(("macos", "arm64")), Some(day), |_| true);
+        assert!(!active.offered_ids("macos", "arm64").contains("clipy"));
+        assert!(!active.auto_ids("macos", "arm64").contains("clipy"));
+        let platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        assert!(crate::auto_check::checked(&active.recipes, &["clipy"], platform));
+        assert!(!crate::auto_check::current(&active.recipes, &["clipy"], platform));
+    }
+
+    #[test]
+    fn the_bundled_v2_list_reads_checks_newer_than_its_edition() {
         let edition = r#"{"sequence":3,"date":"2026-11-29","content_sha256":"x","file_sha256":"abc","v2":{"sequence":2026113001,"date":"2026-11-30","content_sha256":"y"}}"#;
         let entry = |date: &str| {
             format!(
@@ -699,17 +753,24 @@ mod tests {
                 "a".repeat(64)
             )
         };
-        let catalog = Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some(&entry("2026-11-30"))).unwrap();
-        assert_eq!((catalog.sequence, catalog.date.as_str(), catalog.auto_checked.len()), (2026113001, "2026-11-30", 1));
-        assert!(Catalog::bundled_v2(r#"{"linux":{"x64":["alpha"]}}"#, edition).unwrap().auto_checked.is_empty());
-        let future = Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some(&entry("2026-12-01"))).unwrap();
+        let verified = r#"{"linux":{"x64":["alpha"]}}"#;
+        let today = Some(jiff::civil::date(2026, 12, 1));
+        let catalog = Catalog::bundled_v2_with(verified, edition, Some(&entry("2026-12-01")), today).unwrap();
+        let baseline = Catalog::bundled_v2(verified, edition).unwrap();
+        assert_eq!(catalog.baseline(), baseline.baseline());
+        assert_eq!(catalog.date, baseline.date);
+        assert_eq!(catalog.auto_checked["linux"]["x64"]["alpha"].date, "2026-12-01");
+        assert!(baseline.auto_checked.is_empty());
+        let future = Catalog::bundled_v2_with(verified, edition, Some(&entry("2026-12-02")), today).unwrap();
         assert!(
             future.auto_checked.is_empty() && future.verified["linux"]["x64"].contains("alpha"),
-            "a check dated after the edition is dropped, the list stands"
+            "a check dated after today is dropped, the list stands"
         );
-        let broken = Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some("{not json")).unwrap();
+        let no_clock = Catalog::bundled_v2_with(verified, edition, Some(&entry("2026-11-30")), None).unwrap();
+        assert!(no_clock.auto_checked["linux"]["x64"].contains_key("alpha"), "without a clock, keep checks through the edition date");
+        let broken = Catalog::bundled_v2_with(verified, edition, Some("{not json"), today).unwrap();
         assert!(broken.auto_checked.is_empty() && broken.verified["linux"]["x64"].contains("alpha"), "a malformed list loses only itself");
-        assert!(Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some("{}")).unwrap().auto_checked.is_empty());
+        assert!(Catalog::bundled_v2_with(verified, edition, Some("{}"), today).unwrap().auto_checked.is_empty());
     }
 
     #[test]
@@ -898,6 +959,10 @@ mod tests {
         for kind in ["Dmg", "MacZip", "AppImage", "Deb"] {
             assert!(file(windows(kind, "alpha-1.0.dmg"), "windows", "x64").unwrap().auto_checked.is_empty(), "{kind} is not offered on Windows");
         }
+        let mut machine_msi = windows("Msi", "alpha-1.0-win-x64.msi");
+        machine_msi["scope"] = "machine".into();
+        let catalog = file(machine_msi, "windows", "x64").unwrap();
+        assert!(crate::auto_check::machine_scope(&catalog.auto_checked["windows"]["x64"]["alpha"]));
         assert!(
             file(windows("SetupExe", "alpha-1.0-setup.exe"), "windows", "arm64").unwrap().auto_checked.is_empty(),
             "nothing is proven on Windows arm64"

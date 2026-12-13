@@ -10,7 +10,9 @@ use std::time::Duration;
 use artcraft_launcher_core::mac_consent::{self, MachO, Question, Recipe};
 use artcraft_launcher_core::{Asset, PackageKind, Release};
 
-use super::macos::{DISK_IMAGES, applications_dir, close_leftover, copy_bundle, destination_for, extract_app_zip, same_release, with_open_image};
+use super::macos::{
+    DISK_IMAGES, applications_dir, attach_with_retry, close_leftover, copy_bundle, destination_for, extract_app_zip, same_release, with_open_image,
+};
 use super::macos_images::{Opened, mounts_folder, sha256_of};
 use super::{CraftApp, Installed, Paths, process, staging_dir, swap_into_place};
 use crate::mac_consent::CONSENT_REQUIRED;
@@ -83,40 +85,62 @@ pub(super) fn install(package: &Package<'_>, place: &Place<'_>) -> Result<PathBu
         }
         None => file.to_path_buf(),
     };
-    let license = license_of(&image, work.path())?;
-    let accepts = license.is_some();
-    if let Some(text) = license
-        && !crate::mac_consent::load(place.paths).license_accepted(app.id, &release.tag, sha256)
-    {
-        return ask(package, place.paths, Some(text), false);
-    }
-    let mut opened = Opened::new(&mounts_folder(), &image)?;
-    let mount = opened.mount().to_path_buf();
-    attach(&image, &mount, accepts, work.path())?;
-    let source = mount.join(format!("{}.app", recipe.bundle));
-    with_open_image(&mount, place.close, |close| {
-        opened.mounted()?;
-        place_bundle(package, place, &source, close)
+    let consent = Consent { app, release, sha256, paths: place.paths };
+    with_disk_image(&image, work.path(), Some(&consent), place.close, |mount, close| {
+        place_bundle(package, place, &mount.join(format!("{}.app", recipe.bundle)), close)
     })
 }
 
-/// Records the question and stops: the caller places nothing.
-fn ask(package: &Package<'_>, paths: &Paths, license: Option<String>, apple_unchecked: bool) -> Result<PathBuf, String> {
-    let Package { app, release, sha256, .. } = *package;
-    crate::mac_consent::ask(
-        paths,
-        Question {
-            app: app.id.into(),
-            name: app.name.into(),
-            publisher: app.publisher.into(),
-            repo: app.repo.into(),
-            version: release.tag.clone(),
-            sha256: sha256.into(),
-            license,
-            apple_unchecked,
-        },
-    )?;
-    Err(format!("{}: {CONSENT_REQUIRED}", app.name))
+/// The verified download and the profile that owns the person's answer.
+pub(super) struct Consent<'a> {
+    pub app: &'a CraftApp,
+    pub release: &'a Release,
+    pub sha256: &'a str,
+    pub paths: &'a Paths,
+}
+
+impl Consent<'_> {
+    fn ask<T>(&self, license: Option<String>, apple_unchecked: bool) -> Result<T, String> {
+        crate::mac_consent::ask(
+            self.paths,
+            Question {
+                app: self.app.id.into(),
+                name: self.app.name.into(),
+                publisher: self.app.publisher.into(),
+                repo: self.app.repo.into(),
+                version: self.release.tag.clone(),
+                sha256: self.sha256.into(),
+                license,
+                apple_unchecked,
+            },
+        )?;
+        Err(format!("{}: {CONSENT_REQUIRED}", self.app.name))
+    }
+}
+
+/// Both ordinary DMGs and recipe packages pass this check before hdiutil can mount a volume.
+pub(super) fn with_disk_image<T>(
+    image: &Path,
+    work: &Path,
+    consent: Option<&Consent<'_>>,
+    close: fn(&Path) -> Result<(), String>,
+    copy: impl FnOnce(&Path, &mut dyn FnMut() -> Result<(), String>) -> Result<T, String>,
+) -> Result<T, String> {
+    let license = license_of(image, work)?;
+    let accepts = license.is_some();
+    if let Some(text) = license {
+        let consent = consent.ok_or("This disk image requires licence acceptance in Sh*ftAnything before installation.")?;
+        if !crate::mac_consent::load(consent.paths).license_accepted(consent.app.id, &consent.release.tag, consent.sha256) {
+            return consent.ask(Some(text), false);
+        }
+    }
+    let mut opened = Opened::new(&mounts_folder(), image)?;
+    let mount = opened.mount().to_path_buf();
+    attach(image, &mount, accepts, work)?;
+    with_open_image(&mount, close, |close| {
+        opened.mounted()?;
+        copy(&mount, close)
+    })
 }
 
 /// `copied` is called once the app is out of `source`: its `Err` places nothing.
@@ -142,7 +166,7 @@ fn place_bundle(package: &Package<'_>, place: &Place<'_>, source: &Path, copied:
     check_architecture(&staged).map_err(|why| format!("{}: {why}, so it wasn't installed.", app.name))?;
     if !apple_checked(app, recipe, &staged)? {
         if !crate::mac_consent::load(place.paths).unchecked_accepted(app.id, &release.tag, sha256) {
-            return ask(package, place.paths, None, true);
+            return Consent { app, release, sha256, paths: place.paths }.ask(None, true);
         }
         remove_quarantine(&staged)?;
     }
@@ -325,22 +349,20 @@ fn attach(image: &Path, mount: &Path, accept: bool, work: &Path) -> Result<(), S
     let (Some(image), Some(mount_s)) = (image.to_str(), mount.to_str()) else { return Err("unusual characters in the cache folder's path".into()) };
     let args = ["attach", "-nobrowse", "-readonly", "-noautoopen", "-noverify", "-mountpoint", mount_s, image];
     let _one_at_a_time = DISK_IMAGES.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-    let attached = if accept {
-        let answer = work.join("answer");
+    let answer = work.join("answer");
+    if accept {
         std::fs::write(&answer, "Y\n").map_err(|e| e.to_string())?;
-        let mut command = process::command(HDIUTIL);
-        // The licence is paged to standard output; the person has read it in the launcher.
-        command.args(args).env("PAGER", "/bin/cat");
-        process::run_with_input(command, std::fs::File::open(answer).map_err(|e| e.to_string())?, HDIUTIL, TOOL)
-    } else {
-        process::run(HDIUTIL, &args, TOOL)
-    };
-    let Err(reason) = attached else { return Ok(()) };
-    let failed = format!("couldn't open the disk image: {reason}");
-    match close_leftover(mount) {
-        Ok(()) => Err(failed),
-        Err(still_open) => Err(format!("{failed}. {still_open}")),
     }
+    let timeout = Duration::from_secs(300);
+    let run = || {
+        if !accept {
+            return process::run(HDIUTIL, &args, timeout);
+        }
+        let mut command = process::command(HDIUTIL);
+        command.args(args).env("PAGER", "/bin/cat");
+        process::run_with_input(command, std::fs::File::open(&answer).map_err(|e| e.to_string())?, HDIUTIL, timeout)
+    };
+    attach_with_retry(run, || close_leftover(mount), |wait| std::thread::sleep(Duration::from_secs(wait)))
 }
 
 #[cfg(test)]
@@ -544,6 +566,52 @@ mod tests {
     }
 
     #[test]
+    fn ordinary_dmg_requests_its_licence_and_still_checks_the_publisher() {
+        use crate::http::{Http, Stop};
+        use crate::install::{self, InstallLocations, Job};
+
+        let fixture = Fixture::new(true, Some("Licence for our ordinary DMG"));
+        let release = artcraft_launcher_core::release::release_from_sums(
+            app().repo,
+            &fixture.release.tag,
+            &[(fixture.sha256.clone(), "photocraft-1.0.0-macos-universal.dmg".into())],
+        );
+        let asset = &release.assets[0];
+        let cached = install::download_path(&fixture.paths, asset);
+        std::fs::create_dir_all(cached.parent().unwrap()).unwrap();
+        std::fs::copy(&fixture.image, &cached).unwrap();
+        let http = Http::new().unwrap();
+        let locations = InstallLocations { root: Some(fixture.root.path().join("Applications").display().to_string()), ..Default::default() };
+        let run = || {
+            let mut job = Job {
+                http: &http,
+                paths: &fixture.paths,
+                stop: &Stop::default(),
+                phase: &mut |_| {},
+                install_locations: &locations,
+                replace: false,
+                approved_path: None,
+                downgrade: None,
+                batch: None,
+                place: None,
+                put_back: None,
+            };
+            install::install(app(), &release, asset, PackageKind::Dmg, None, None, &mut job).unwrap_err()
+        };
+        let error = run();
+        assert!(error.contains(CONSENT_REQUIRED), "{error}");
+        assert_eq!(fixture.question().license.as_deref(), Some("Licence for our ordinary DMG"));
+        fixture.answer(false);
+        assert!(run().contains(CONSENT_REQUIRED));
+        assert_eq!(fixture.installed(), 0);
+        fixture.answer(true);
+        // Our ad-hoc fixture is not signed by the publisher pinned for the ordinary installer.
+        let error = run();
+        assert!(error.contains("developer identity"), "{error}");
+        assert_eq!(fixture.installed(), 0);
+    }
+
+    #[test]
     fn a_licence_is_shown_before_the_disk_image_opens_and_a_no_opens_nothing() {
         let fixture = Fixture::new(true, Some("Our own test licence\rSecond line"));
         let image = fixture.image.canonicalize().unwrap().display().to_string();
@@ -563,8 +631,13 @@ mod tests {
         assert!(fixture.install(&fixture.sha256).is_err());
         assert!(fixture.question().apple_unchecked && fixture.installed() == 0);
         fixture.answer(true);
-        fixture.install(&fixture.sha256).unwrap();
+        let bundle = fixture.install(&fixture.sha256).unwrap();
         assert!(!mounted());
+        tool(bundle.join("Contents/MacOS/PhotoCraft").to_str().unwrap(), &[]);
+        let trash = fixture.root.path().join("Trash");
+        std::fs::create_dir(&trash).unwrap();
+        super::super::macos::move_to_trash_in(&bundle, &trash).unwrap();
+        assert!(!bundle.exists() && trash.join("PhotoCraft.app").exists());
     }
 
     #[test]

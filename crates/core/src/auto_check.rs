@@ -63,7 +63,7 @@ pub struct AutoCheck {
     /// digest entry; an install takes exactly this URL when it is set.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
-    /// Third-party channels only: the manifest's scope when it says `machine`.
+    /// The declared scope of a Winget manifest or the checked machine scope of an author's MSI.
     /// The card says so before the click and Windows is asked for permission;
     /// declining it is [`crate::protocol::PERMISSION_DECLINED`].
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -88,8 +88,8 @@ pub struct AutoCheck {
     /// launcher can install it without a recipe compiled for this app ([`crate::standard`]).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub archive: Option<ArchiveShape>,
-    /// Set by this launcher at start-up when the check is older than [`STALE_AFTER_DAYS`]; never read
-    /// from a file. An expired check offers and installs nothing, but still binds its app: a copy it
+    /// Set by this launcher at start-up when the check is suspended or outside its freshness window;
+    /// never read from a file. An expired check offers and installs nothing, but still binds its app: a copy it
     /// once installed is never updated to a package nobody checked.
     #[serde(skip)]
     pub expired: bool,
@@ -177,10 +177,8 @@ pub type AutoChecked = BTreeMap<String, BTreeMap<String, BTreeMap<String, AutoCh
 /// The package formats an automatic check may install, per system: the ones the launcher can take
 /// without anything written for that app. Linux x64: an AppImage. macOS arm64: a disk image, a zip,
 /// a gzip-compressed tar archive or a package holding one notarized Developer ID app, whose identity
-/// travels in the entry. Windows x64: a setup program, a portable ZIP or a Windows Installer package,
-/// which the generic install runs for the user's own account only ([`crate::windows_generic`]) and
-/// refuses, with a sentence, when it needs more: a per-machine MSI (its properties ask for the whole
-/// computer) is never run. The other systems have no proven cycle, so the check stays off there.
+/// travels in the entry. Windows x64: a setup program, a portable ZIP or a Windows Installer package.
+/// A checked package with machine scope asks for administrator permission.
 pub fn proven_kinds(platform: Platform) -> &'static [PackageKind] {
     match (platform.os, platform.arch) {
         (Os::Linux, Arch::X64) => &[PackageKind::AppImage, PackageKind::TarGzFolder, PackageKind::Flatpak],
@@ -243,15 +241,18 @@ pub fn fresh(entry: &AutoCheck, today: Date) -> bool {
         .is_ok_and(|checked| today.since(checked).is_ok_and(|span| (0..=STALE_AFTER_DAYS).contains(&i64::from(span.get_days()))))
 }
 
-/// The entries worth using in this run: fresh on `today` (none when the day is unknown) and with
-/// a recipe compiled into this version of the app.
+/// The entries worth using in this run: enabled, fresh on `today` (none when the day is unknown)
+/// and with a recipe compiled into this version of the app.
 pub fn usable(auto: &AutoChecked, today: Option<Date>, known: impl Fn(&str) -> bool) -> AutoChecked {
     let mut kept = AutoChecked::new();
     let Some(today) = today else { return kept };
     for (system, architectures) in auto {
         for (architecture, entries) in architectures {
-            let fresh: BTreeMap<_, _> =
-                entries.iter().filter(|(id, entry)| known(id) && fresh(entry, today)).map(|(id, entry)| (id.clone(), entry.clone())).collect();
+            let fresh: BTreeMap<_, _> = entries
+                .iter()
+                .filter(|(id, entry)| !entry.expired && known(id) && fresh(entry, today))
+                .map(|(id, entry)| (id.clone(), entry.clone()))
+                .collect();
             if !fresh.is_empty() {
                 kept.entry(system.clone()).or_default().insert(architecture.clone(), fresh);
             }
@@ -420,12 +421,11 @@ pub fn third_party_url_ok(app: &crate::CraftApp, url: &str) -> bool {
     bare_host(&host) == bare_host(&site)
 }
 
-/// Whether the entry asks Windows for permission: a winget manifest with a
-/// machine scope. Anything else — another source, another scope, no scope —
-/// installs and removes without asking.
+/// Whether the checked package asks Windows for permission for a machine installation.
 #[must_use]
 pub fn machine_scope(entry: &AutoCheck) -> bool {
-    matches!(entry.source, Source::Winget) && entry.scope.as_deref() == Some("machine")
+    entry.scope.as_deref() == Some("machine")
+        && (entry.source == Source::Winget || (entry.source == Source::Digest && entry.kind == PackageKind::Msi))
 }
 
 /// Whether `installed` already has the third-party file's own version: with a
@@ -923,7 +923,7 @@ mod tests {
     }
 
     #[test]
-    fn only_a_winget_manifest_with_a_machine_scope_asks_windows_for_permission() {
+    fn checked_msis_and_winget_manifests_ask_windows_for_permission_at_machine_scope() {
         let winget_machine = AutoCheck { source: Source::Winget, scope: Some("machine".into()), ..entry(PackageKind::SetupExe, DAY) };
         assert!(machine_scope(&winget_machine));
         let winget_user = AutoCheck { source: Source::Winget, scope: None, ..entry(PackageKind::SetupExe, DAY) };
@@ -934,6 +934,9 @@ mod tests {
         assert!(!machine_scope(&digest_machine));
         let homebrew_machine = AutoCheck { source: Source::Homebrew, scope: Some("machine".into()), ..entry(PackageKind::Dmg, DAY) };
         assert!(!machine_scope(&homebrew_machine));
+        let msi = entry(PackageKind::Msi, DAY);
+        assert!(!machine_scope(&msi));
+        assert!(machine_scope(&AutoCheck { scope: Some("machine".into()), ..msi }));
     }
 
     #[test]

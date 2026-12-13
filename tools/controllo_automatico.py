@@ -75,8 +75,8 @@ SYSTEMS = (("macos", "arm64"), ("macos", "x64"), ("linux", "x64"), ("linux", "ar
 PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder", "Flatpak"}), "macos/arm64": frozenset({"Dmg", "MacZip", "MacTarGz", "MacPkg"}),
                 "windows/x64": frozenset({"PortableZip", "SetupExe", "Msi"})}
 # Il formato di un pacchetto Windows dal suffisso del file; un MSI riceve il tasto solo se la
-# lettura statica delle sue proprietà (`msi_scope`, come windows_generic.rs) dice per utente:
-# niente ALLUSERS=1, niente azioni da amministratore. Senza lettura non c'è tasto.
+# lettura statica delle sue proprietà (`msi_scope`, come windows_generic.rs) determina
+# l’ambito: per utente, oppure ALLUSERS=1 con consenso amministratore.
 WINDOWS_KINDS = {".exe": "SetupExe", ".zip": "PortableZip", ".msi": "Msi"}
 # Le regole che il launcher non ha ancora, e i formati che possono portarle: l'esito le registra e non offre niente.
 RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso", "eseguibile_senza_app",
@@ -87,8 +87,8 @@ FIRST_TIME_KINDS = frozenset()
 CONSENT_RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso"})
 SOURCES = frozenset({"digest", "winget", "homebrew", "flathub"})
 ENTRY_KEYS = frozenset({"date", "tag", "asset", "kind", "sha256", "size", "source", "sample"})
-# Solo per i canali terzi: l'ambito del manifest (`machine`, quando lo dice) e la versione del
-# manifest o del cask (quando e' indietro rispetto alla release, quella che si installa).
+# I canali terzi conservano l'URL e la versione verificata. L'ambito può essere
+# per utente da Winget o per macchina da un MSI dell'autore.
 EXTRA_KEYS = frozenset({"url", "scope", "file_version"})
 ARCHIVE_KEYS = frozenset({"program", "flat", "deb_root"})
 ARCHIVE_SUFFIXES = (".tar.gz", ".tgz", ".zip", ".deb")  # un archivio di un'app Linux: `TarGzFolder` (un .deb solo con `deb_root`)
@@ -166,7 +166,8 @@ def proven(verified, system, app_id):
 def to_ask(cards, verified):
     """Le schede su GitHub non provate su almeno un sistema, con le stelle oltre la soglia."""
     return [card for card in cards
-            if repository(card) and ((card.get("stars") or {}).get("count") or 0) > standard.MIN_STARS
+            if card.get("delivery") != "repo" and repository(card)
+            and ((card.get("stars") or {}).get("count") or 0) > standard.MIN_STARS
             and any(not proven(verified, system, card["id"]) for system in standard.SYSTEMS)]
 
 
@@ -201,7 +202,7 @@ def launcher_picks(found, selector=None):
     return {**picks, "_bundles": selector("bundles")}
 
 
-def sums_agree(release, name, digest, fetcher):
+def sums_agree(release, name, digest, fetcher, *, require_listed=False):
     """Se la release pubblica anche un `SHA256SUMS`, deve dire lo stesso del digest."""
     manifest = next((a for a in release.get("assets") or [] if str(a.get("name", "")).upper() in ("SHA256SUMS.TXT", "SHA256SUMS")), None)
     if manifest is None:
@@ -210,7 +211,7 @@ def sums_agree(release, name, digest, fetcher):
         listed = listed_hash(fetcher(manifest["browser_download_url"]) or "", name)
     except (OSError, ValueError):
         return False
-    return listed is None or listed == digest
+    return listed == digest or (listed is None and not require_listed)
 
 
 def downloadable(url):
@@ -222,7 +223,7 @@ def downloadable(url):
         return False
 
 
-def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, third_party=None, resolve=None):
+def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, third_party=None, resolve=None, *, require_listed=False):
     """Lo standard per ogni scheda non provata, per sistema: `{sistema: {id: esito}}`.
 
     `third_party` è `{id: {sistema: file_record}}` dai manifest winget o dai
@@ -240,9 +241,12 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
         for system in standard.SYSTEMS:
             if proven(verified, system, card["id"]):
                 continue
+            if card.get("delivery") == "repo":
+                result[system][card["id"]] = {"passes": False, "why": "scheda del repository"}
+                continue
             row = standard.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
                                     preferred=picks.get(card["id"], {}).get(system))
-            if row["passes"] and not sums_agree(release, row["asset"], row["sha256"], fetcher):
+            if row["passes"] and not sums_agree(release, row["asset"], row["sha256"], fetcher, require_listed=require_listed):
                 row = {"passes": False, "why": "il digest di GitHub e SHA256SUMS non coincidono"}
             if not row["passes"]:
                 candidate = (third_party or {}).get(card["id"], {}).get(system)
@@ -282,6 +286,8 @@ FAT_FREE = 0xFFFFFFFF
 # Pacchetti che nelle proprietà promettono per utente ma, girando da utente standard, scrivono
 # per macchina: gli stessi byte della prova dal vivo (l'identità è tag e hash), niente tasto
 # finché una nuova prova sugli stessi byte non dice altro. La prova resta nel referto citato.
+MSI_ALLUSERS_MACHINE = "ALLUSERS=1: installazione per macchina"
+
 MSI_LIVE_MACHINE_WRITES = {
     ("vikunja", "799544a17624f130eb8892405ad4dbd7c49fe60a01826367a867e3798c968ca6"):
         "l'installazione scrive per macchina (prova7, docs/verification/formati-mancanti/log/prova7-source-msi-2byte.log)",
@@ -459,7 +465,7 @@ def msi_scope(data):
         return False, "proprietà MSI illeggibili"
     for key, value in properties:
         if key == b"ALLUSERS" and (value or b"") == b"1":
-            return False, "ALLUSERS=1: installazione per macchina"
+            return False, MSI_ALLUSERS_MACHINE
     try:
         customs = _msi_rows(streams, strings, width, "CustomAction", (True, False, True, True))
         sequence = _msi_rows(streams, strings, width, "InstallExecuteSequence", (True, True, False))
@@ -472,7 +478,7 @@ def msi_scope(data):
         if kind & MSI_NOADMIN:
             return False, f"azione da amministratore: {action.decode('utf-8', 'replace')}"
         if kind & 63 == MSI_PROPERTY_SET and source == b"ALLUSERS" and (target or b"").strip() == b"1":
-            return False, "ALLUSERS=1: installazione per macchina"
+            return False, MSI_ALLUSERS_MACHINE
     return True, ""
 
 
@@ -541,11 +547,16 @@ def entry_of(app_id, system, row, mac, today, linux=None, windows=None):
             if not reading or reading.get("sha256") != row["sha256"]:
                 return None, "pacchetto Windows non ancora letto"
             if not reading.get("per_user", False):
-                return None, reading.get("why") or "MSI per macchina"
+                if reading.get("why") != MSI_ALLUSERS_MACHINE or base["source"] != "digest":
+                    return None, reading.get("why") or "ambito MSI sconosciuto"
+                base["scope"] = "machine"
             return {**base, "kind": windows_kind, "sample": in_sample(app_id)}, ""
         return {**base, "kind": windows_kind, "sample": in_sample(app_id)}, ""
     if system != "macos/arm64":
         return None, "sistema senza installazione senza ricetta"
+    if app_id == "clipy":
+        # #352: la lettura statica non vede il dialogo all'apertura. Solo una nuova prova dal vivo può riaprire l'offerta.
+        return None, "Clipy 1.4.1 chiede Accessibilità al primo avvio (prova Mac #352)"
     reading = mac.get(app_id)
     if not reading or reading.get("sha256") != row["sha256"]:
         return None, "pacchetto Mac non ancora letto"
@@ -608,7 +619,7 @@ def evaluate_flathub(cards, verified, found, today, commits=None):
     allowed = standard.flathub_verificati()
     fetch = commits.__getitem__ if isinstance(commits, dict) else None
     for card in cards:
-        if not repository(card) or proven(verified, "linux/x64", card["id"]):
+        if card.get("delivery") == "repo" or not repository(card) or proven(verified, "linux/x64", card["id"]):
             continue
         flatpak_id = standard.flathub_id_of(card)
         if not flatpak_id or flatpak_id not in allowed:
@@ -629,10 +640,11 @@ def evaluate_flathub(cards, verified, found, today, commits=None):
 
 
 def build(cards, verified, found, picks=None, mac=None, previous=None, today=None, fetcher=None, head=None, linux=None,
-          third_party=None, resolve=None, flathub=None):
+          third_party=None, resolve=None, flathub=None, *, require_listed=False):
     """Il dato `{os: {arch: {id: voce}}}` e gli esiti dello standard con, per chi passa, perché il tasto non c'è."""
     today = today or datetime.now(timezone.utc).date()
-    results = evaluate(cards, verified, found, picks or {}, today, fetcher, head, third_party, resolve)
+    results = evaluate(cards, verified, found, picks or {}, today, fetcher, head, third_party, resolve,
+                       require_listed=require_listed)
     for app_id, row in evaluate_flathub(cards, verified, found, today, flathub).items():
         if not results["linux/x64"].get(app_id, {}).get("passes"):
             results["linux/x64"][app_id] = row
@@ -695,7 +707,9 @@ def repo_list(cards, verified, results, mac):
         if any(proven(verified, system, app_id) for system in standard.SYSTEMS):
             continue
         rows = [results[system].get(app_id) for system in standard.SYSTEMS]
-        if all(row and not row["passes"] and row["why"] in empty for row in rows):
+        if card.get("delivery") == "repo":
+            listed[app_id] = "scheda del repository"
+        elif all(row and not row["passes"] and row["why"] in empty for row in rows):
             listed[app_id] = "nessun pacchetto per Mac, Linux o Windows nell'ultima release"
         elif (mac.get(app_id) or {}).get("rule") == "eseguibile_senza_app" and card.get("delivery") != "desktop":
             listed[app_id] = "solo un programma da terminale o un server: nessuna app"
@@ -778,15 +792,22 @@ def validate(auto, card_ids, verified):
                     raise Refused(f"{where}: l'indirizzo sta solo in un esito da canale terzo")
                 if entry["source"] in ("winget", "homebrew"):
                     scope = entry.get("scope")
-                    if scope is not None and scope != "machine":
+                    if scope is not None and scope not in ("machine", "user"):
                         raise Refused(f"{where}: ambito del canale terzo non valido")
+                    if entry["source"] == "winget" and (why := third.winget_scope_refusal(app_id, scope)):
+                        raise Refused(f"{where}: {why}")
                     file_version = entry.get("file_version")
                     if file_version is not None and (not isinstance(file_version, str) or not 0 < len(file_version) <= 100
                             or not any(c.isdigit() for c in file_version)
                             or any(c.isspace() or c in "/\\" or ord(c) < 32 for c in file_version)):
                         raise Refused(f"{where}: versione del file del canale terzo non valida")
-                elif entry.get("scope") is not None or entry.get("file_version") is not None:
-                    raise Refused(f"{where}: ambito e versione del file stanno solo in un esito da canale terzo")
+                    if file_version is not None and not third.matches_release_version(file_version, entry["tag"]):
+                        raise Refused(f"{where}: il file del canale terzo non è della versione della release")
+                elif entry.get("file_version") is not None or (
+                    entry.get("scope") is not None
+                    and (entry["source"], entry["kind"], entry["scope"]) != ("digest", "Msi", "machine")
+                ):
+                    raise Refused(f"{where}: ambito o versione del file incompatibili con la fonte")
                 if (entry["kind"] == "Flatpak") != (entry["source"] == "flathub"):
                     raise Refused(f"{where}: Flatpak va solo con fonte flathub e viceversa")
                 if entry["sample"] != (in_sample(app_id) or entry["kind"] in FIRST_TIME_KINDS):

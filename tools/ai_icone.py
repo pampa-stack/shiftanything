@@ -8,6 +8,7 @@ failures. Existing records are reused. Pillow is needed only for normalization.
 Owner avatars are pinned by hash (#338): a fresh acquisition that downloads an
 avatar differing from the registered one keeps the registered icon and reports
 the id until --accept-avatar-change is given.
+Reviewed owner portraits are excluded by the manifest even with that option.
 """
 import argparse
 from datetime import datetime, timezone
@@ -32,6 +33,7 @@ MANIFEST = ASSETS / 'SOURCES.json'
 FRONTEND = ROOT / 'apps/shiftanything-tauri-proof/frontend'
 SIZE = 64
 LIMIT = 4 * 1024 * 1024
+AVATAR_EXCLUDED_REASON = 'Owner avatar excluded after portrait review (#338); no usable repository logo.'
 
 
 def digest(data):
@@ -225,24 +227,33 @@ def acquire(cache, pause, accept_avatar_change=False):
     SOURCES.json. When they differ, the id is returned and the registered icon
     is left in place until the change is accepted with ``accept_avatar_change``;
     the cache record is not stored, so the next run checks the avatar again.
-    When no download succeeds, the registered icon is kept instead of degrading
-    to generated initials. SOURCES.json is rewritten once at the end, so an
-    interrupted run leaves the full baseline for the resume to compare against.
+    When no download succeeds, the registered logo or eligible avatar is kept
+    instead of degrading to initials. SOURCES.json is replaced atomically at the
+    end, so an interrupted run leaves the baseline and exclusions readable.
     """
     cache.mkdir(parents=True, exist_ok=True)
     ASSETS.mkdir(parents=True, exist_ok=True)
     entries = json.loads((ROOT / 'crates/core/ai.json').read_text())['entries']
     try:
-        registered = {record['id']: record for record in json.loads(MANIFEST.read_text())['icons']}
-    except OSError:
-        registered = {}
+        manifest = json.loads(MANIFEST.read_text())
+    except FileNotFoundError:
+        manifest = {'icons': []}
+    registered = {record['id']: record for record in manifest['icons']}
+    exclusions = manifest.get('owner_avatar_exclusions', {})
     changed = []
     records = []
     for index, entry in enumerate(entries):
+        avatar_excluded = entry['id'] in exclusions
+        filename = f'{entry["id"]}.png'
+        icon_file = ASSETS / filename
         record_file = cache / (entry['id'] + '.json')
-        if record_file.exists():
-            record = json.loads(record_file.read_text())
-        else:
+        record = json.loads(record_file.read_text()) if record_file.exists() else None
+        if avatar_excluded and record is not None:
+            # A cache from before the review may describe an image we replaced.
+            if (record['kind'] == 'owner-avatar' or not icon_file.is_file()
+                    or digest(icon_file.read_bytes()) != record['sha256']):
+                record = None
+        if record is None:
             record = {'id': entry['id'], 'title': entry['name'], 'author': entry['author'], 'repo': entry['repo'],
                       'retrieved_at': datetime.now(timezone.utc).isoformat(), 'attempts': [],
                       'license': None, 'license_note': 'Image licence not declared; project code licence is not assumed.',
@@ -261,7 +272,10 @@ def acquire(cache, pause, accept_avatar_change=False):
             record['project_license'] = entry['license']
             record['logo_discovery'] = logo or 'No repository-hosted README/root logo found in the available page.'
             data = None
-            for kind, url in [('repository-logo', logo), ('owner-avatar', f'https://github.com/{entry["repo"].split("/")[3]}.png')]:
+            sources = [('repository-logo', logo)]
+            if not avatar_excluded:
+                sources.append(('owner-avatar', f'https://github.com/{entry["repo"].split("/")[3]}.png'))
+            for kind, url in sources:
                 if not url:
                     continue
                 raw, error = request_once(url, pause)
@@ -278,10 +292,12 @@ def acquire(cache, pause, accept_avatar_change=False):
                 data = initials(entry['name'])
                 record.update(kind='generated-initials', source='tools/ai_icone.py:initials',
                               license='MIT OR Apache-2.0', license_note='Original script and letter forms by ShiftAnything contributors.',
-                              fallback_reason='No usable repository logo or GitHub owner avatar after one attempt per source.')
+                              fallback_reason=AVATAR_EXCLUDED_REASON if avatar_excluded else
+                              'No usable repository logo or GitHub owner avatar after one attempt per source.')
             previous = registered.get(entry['id'])
+            eligible_kinds = ('repository-logo',) if avatar_excluded else ('repository-logo', 'owner-avatar')
             if ('source_sha256' not in record and previous is not None
-                    and previous.get('kind') in ('repository-logo', 'owner-avatar')):
+                    and previous.get('kind') in eligible_kinds):
                 record['attempts'].append({'url': entry['repo'], 'purpose': 'icon review',
                                            'error': 'No usable download; kept the registered icon.'})
                 record.update(kind=previous['kind'], source=previous['source'],
@@ -308,14 +324,17 @@ def acquire(cache, pause, accept_avatar_change=False):
                     records.append(record)
                     print(f'{index + 1}/{len(entries)} {record["id"]}: owner-avatar change held for review', flush=True)
                     continue
-            filename = f'{entry["id"]}.png'
-            (ASSETS / filename).write_bytes(data)
+            icon_file.write_bytes(data)
             record.update(file=f'assets/ai-icons/{filename}', sha256=digest(data), bytes=len(data), size=[SIZE, SIZE],
                           transform='Contained, centered on transparent 64x64 canvas, optimized PNG; generated initials use opaque dark background.')
             record_file.write_text(json.dumps(record, indent=2, ensure_ascii=False) + '\n')
         records.append(record)
         print(f'{index + 1}/{len(entries)} {record["id"]}: {record["kind"]}', flush=True)
-    MANIFEST.write_text(json.dumps({'format': 1, 'total_bytes': sum(r['bytes'] for r in records), 'icons': records}, indent=2, ensure_ascii=False) + '\n')
+    manifest.update(format=1, total_bytes=sum(r['bytes'] for r in records), icons=records)
+    with tempfile.TemporaryDirectory(dir=MANIFEST.parent, prefix='.ai-icons-') as directory:
+        staged_manifest = Path(directory) / MANIFEST.name
+        staged_manifest.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        staged_manifest.replace(MANIFEST)
     return changed
 
 
@@ -339,6 +358,7 @@ def verify():
         raise ValueError('AI icon coverage differs from catalog')
     total = 0
     by_id = {entry['id']: entry for entry in entries}
+    exclusions = records.get('owner_avatar_exclusions', {})
     for record in icons:
         entry = by_id[record['id']]
         if record['repo'] != entry['repo'] or record['file'] != f'assets/ai-icons/{entry["id"]}.png':
@@ -347,8 +367,11 @@ def verify():
             raise ValueError(f'Incomplete provenance: {record["id"]}')
         if record['kind'] not in ('repository-logo', 'owner-avatar', 'generated-initials'):
             raise ValueError(f'Unknown icon source: {record["id"]}')
-        if record['kind'] == 'owner-avatar' and record['source'] != f'https://github.com/{entry["repo"].split("/")[3]}.png':
-            raise ValueError(f'Avatar belongs to a different owner: {record["id"]}')
+        if record['kind'] == 'owner-avatar':
+            if record['id'] in exclusions:
+                raise ValueError(f'Excluded owner avatar: {record["id"]}')
+            if record['source'] != f'https://github.com/{entry["repo"].split("/")[3]}.png':
+                raise ValueError(f'Avatar belongs to a different owner: {record["id"]}')
         if record['kind'] != 'generated-initials' and not re.fullmatch('[0-9a-f]{64}', record.get('source_sha256', '')):
             raise ValueError(f'Missing original content hash: {record["id"]}')
         data = (ROOT / record['file']).read_bytes()

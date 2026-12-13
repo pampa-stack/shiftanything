@@ -30,6 +30,9 @@ def reject_known_startup_failure(app_id, state):
         raise RuntimeError('STOP Jellyfin cannot run from private Applications; startup failed')
 
 
+PROBE_PLIST = re.compile(r'org\.shiftanything\.(?:proof\.|Probe)[0-9a-f]{32}(?:\.[0-9a-f-]+)?\.plist', re.I)
+
+
 def check_labplot_preferences(preferences, reason):
     # Inspect entry names only. ByHost may be absent in a new account.
     for folder in (preferences, preferences / 'ByHost'):
@@ -37,8 +40,11 @@ def check_labplot_preferences(preferences, reason):
             raise RuntimeError('STOP cannot inspect linked Preferences directory')
         try:
             with os.scandir(folder) as entries:
-                if any('labplot' in entry.name.casefold() for entry in entries):
-                    raise RuntimeError('STOP LabPlot preference ' + reason)
+                for entry in entries:
+                    if 'labplot' in entry.name.casefold():
+                        raise RuntimeError('STOP LabPlot preference ' + reason)
+                    if PROBE_PLIST.fullmatch(entry.name):
+                        raise RuntimeError('STOP preference probe residue ' + reason)
         except FileNotFoundError:
             if folder == preferences:
                 raise
@@ -92,8 +98,12 @@ def isolated_labplot(home, bundle, env):
         yield process
     finally:
         opening_error = sys.exc_info()[1]
+        failures = []
         try:
             stop_labplot_group(process)
+        except Exception as error:
+            failures.append(f'process cleanup failed: {error}')
+        try:
             deadline = time.monotonic() + 10
             while True:
                 check_labplot_preferences(preferences, 'appeared outside the profile')
@@ -101,10 +111,12 @@ def isolated_labplot(home, bundle, env):
                 if remaining <= 0:
                     break
                 time.sleep(min(0.25, remaining))
-        except Exception as cleanup_error:
+        except Exception as error:
+            failures.insert(0, str(error))
+        if failures:
             if opening_error is not None:
-                raise opening_error from cleanup_error
-            raise
+                failures.append(f'opening error: {opening_error}')
+            raise RuntimeError(' | '.join(failures))
 
 
 def native_phase(root, app_id, name, env):
@@ -174,6 +186,8 @@ def check_tcc_evidence(log, bid, applications, process_ids, phase_name):
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError('STOP proof requires enabled assertions')
     app_id, home, out = sys.argv[1:]
     home, out = Path(home), Path(out)
     root = home.parent

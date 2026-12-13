@@ -1,11 +1,10 @@
-"""Synthetic app and test domains. The defaults probe exercises the macOS user service."""
+"""macOS proof tests. All writable fixtures belong to private worktree homes."""
 import importlib.util
 import os
-import plistlib
+import json
 import re
 import subprocess
 import threading
-import time
 import uuid
 from pathlib import Path
 import sys
@@ -19,21 +18,16 @@ cycle = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cycle)
 
 
-def proof_residues(preferences):
-    domain = re.compile(r'org\.shiftanything\.(?:proof\.|Probe)[0-9a-f]{32}(?:\.[0-9a-f-]+)?\.plist', re.I)
-    names = []
-    for folder in (preferences, preferences / 'ByHost'):
-        if folder.is_symlink():
-            raise RuntimeError('Cannot inspect linked Preferences directory')
-        if folder == preferences or folder.exists():
-            names.extend(p.name for p in folder.iterdir() if domain.fullmatch(p.name))
-    return sorted(names)
+def setUpModule():
+    if sys.platform != 'darwin':
+        raise RuntimeError('LabPlot proof requires macOS; no proof was run')
 
 
-@unittest.skipUnless(sys.platform == 'darwin', 'requires macOS sandbox-exec')
 class LabPlotPreferencesTests(unittest.TestCase):
     def setUp(self):
         work = Path(__file__).resolve().parents[4] / '.prova'
+        if work.is_symlink():
+            raise RuntimeError('Test scratch directory must be inside the worktree')
         work.mkdir(exist_ok=True)
         scratch = tempfile.TemporaryDirectory(dir=work)
         self.addCleanup(scratch.cleanup)
@@ -50,10 +44,8 @@ class LabPlotPreferencesTests(unittest.TestCase):
         executable.chmod(0o700)
         self.executable = executable
         (self.home / '.shift280-profile').touch()
-        self.env = {'HOME': str(self.home), 'CFFIXED_USER_HOME': str(self.home),
+        self.env = {'HOME': str(self.home), 'CFFIXED_USER_HOME': str(self.home), 'TMPDIR': str(self.home),
                     'TEST_FEEDBACK': str(self.feedback)}
-        import pwd
-        self.login_prefs = Path(pwd.getpwuid(os.getuid()).pw_dir) / 'Library/Preferences'
         account = patch('pwd.getpwuid', return_value=SimpleNamespace(pw_dir=str(login)))
         account.start()
         self.addCleanup(account.stop)
@@ -84,67 +76,41 @@ class LabPlotPreferencesTests(unittest.TestCase):
                 self.assertTrue(path.is_file())
                 path.unlink()
 
-    def test_cfprefsd_denies_a_domain_write(self):
-        self.assertEqual(proof_residues(self.login_prefs), [])
-        domain = 'org.shiftanything.proof.' + uuid.uuid4().hex
-        defaults = '/usr/bin/defaults'
-        self.addCleanup(self.verify_probe_cleanup, domain)
-        # cfprefsd runs as the login user, regardless of the proof's HOME.
-        sandbox = cycle.labplot_sandbox_command(self.login_prefs, defaults)
-        private = self.home / 'control'
-        subprocess.run([*sandbox, 'write', str(private), 'proof', '-string', 'after'],
-                       env=self.env, capture_output=True, timeout=10, check=True)
-        self.assertEqual(plistlib.loads(private.with_suffix('.plist').read_bytes()), {'proof': 'after'})
-        attempted = subprocess.run([*sandbox, 'write', domain, 'proof', '-string', 'after'],
-                                   env=self.env, capture_output=True, timeout=10)
-        self.assertNotEqual(attempted.returncode, 0)
-        readback = subprocess.run([defaults, 'read', domain, 'proof'], env=self.env,
-                                  capture_output=True, timeout=10)
-        self.assertNotEqual(readback.returncode, 0)
+    def test_sandbox_denies_unrestricted_preference_writes(self):
+        # Ask the kernel about this process's policy. No CFPreferences write is issued,
+        # even if the policy is missing or accidentally allows the operation.
+        query = """import ctypes, os
+check = ctypes.CDLL('/usr/lib/libsandbox.1.dylib').sandbox_check
+check.argtypes = (ctypes.c_int, ctypes.c_char_p, ctypes.c_int)
+print(check(os.getpid(), b'user-preference-write', 0))
+"""
+        command = cycle.labplot_sandbox_command(self.feedback.parent, '/usr/bin/python3')
+        result = subprocess.run([*command, '-I', '-B', '-S', '-c', query], env=self.env,
+                                cwd=self.home, capture_output=True, timeout=10, check=True)
+        self.assertEqual(result.stdout.strip(), b'1')
 
-    def verify_probe_cleanup(self, domain):
-        # A broken policy still has to clean up its own UUID, then fail the test.
-        target = self.login_prefs / (domain + '.plist')
-        leaked = False
-        deadline = time.monotonic() + 10
-        while True:
-            if os.path.lexists(target):
-                self.assertFalse(target.is_symlink())
-                values = plistlib.loads(target.read_bytes())
-                self.assertIn(values, ({}, {'proof': 'after'}))
-                leaked = True
-                if values:
-                    subprocess.run(['/usr/bin/defaults', 'delete', domain], env=self.env,
-                                   capture_output=True, timeout=10, check=True)
-                # defaults delete can leave a valid but empty plist on disk.
-                if os.path.lexists(target):
-                    self.assertFalse(target.is_symlink())
-                    self.assertEqual(plistlib.loads(target.read_bytes()), {})
-                    target.unlink()
-            remaining = deadline - time.monotonic()
-            if remaining <= 0:
-                break
-            time.sleep(min(0.25, remaining))
-        self.assertEqual(proof_residues(self.login_prefs), [])
-        self.assertFalse(leaked, 'The daemon wrote a plist in the login preferences')
-
-    def test_empty_plist_is_removed_but_still_fails_the_probe(self):
-        self.login_prefs = self.feedback.parent  # Synthetic login.
-        domain = 'org.shiftanything.proof.' + uuid.uuid4().hex
-        leftover = self.login_prefs / (domain + '.plist')
-        leftover.write_bytes(plistlib.dumps({}, fmt=plistlib.FMT_BINARY))
-        with self.assertRaisesRegex(AssertionError, 'daemon wrote'):
-            self.verify_probe_cleanup(domain)
-        self.assertFalse(leftover.exists())
-
-    def test_residue_check_recognises_both_probe_names(self):
+    def test_residue_check_reports_empty_probe_plist_and_dangling_link(self):
         prefs = self.feedback.parent
-        (prefs / 'ByHost').mkdir()
-        first = prefs / ('org.shiftanything.Probe' + uuid.uuid4().hex + '.plist')
-        second = prefs / 'ByHost' / ('org.shiftanything.proof.' + uuid.uuid4().hex + '.plist')
-        for path in (first, second, prefs / 'unrelated.plist'):
-            path.touch()
-        self.assertEqual(set(proof_residues(prefs)), {first.name, second.name})
+        byhost = prefs / 'ByHost'
+        byhost.mkdir()
+        empty = prefs / ('org.shiftanything.Probe' + uuid.uuid4().hex + '.plist')
+        link = byhost / ('org.shiftanything.proof.' + uuid.uuid4().hex + '.plist')
+        empty.touch()
+        with self.assertRaisesRegex(RuntimeError, 'probe residue'):
+            cycle.check_labplot_preferences(prefs, 'during check')
+        self.assertTrue(empty.is_file())
+        empty.rename(prefs / 'unrelated.plist')
+        link.symlink_to(self.home / 'absent')
+        with self.assertRaisesRegex(RuntimeError, 'probe residue'):
+            cycle.check_labplot_preferences(prefs, 'during check')
+        self.assertTrue(link.is_symlink())
+
+    def test_startup_error_and_external_residue_are_both_reported(self):
+        with self.assertRaisesRegex(RuntimeError, 'outside the profile.*startup failed'):
+            with cycle.isolated_labplot(self.home, self.bundle, self.env):
+                self.feedback.touch()
+                raise RuntimeError('startup failed')
+        self.assertTrue(self.feedback.exists())
 
     def test_orphan_worker_stops_with_its_process_group(self):
         self.executable.write_text('#!/bin/sh\n/bin/sleep 30 &\necho $! > "$HOME/worker"\n')
@@ -165,13 +131,42 @@ class LabPlotPreferencesTests(unittest.TestCase):
                 self.addCleanup(flush.join)
         self.assertTrue(late.exists())
 
+    def test_non_macos_cannot_report_a_successful_proof(self):
+        run = """import runpy, sys, unittest
+sys.platform = 'linux'
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name='__main__')
+"""
+        result = subprocess.run([sys.executable, '-I', '-B', '-S', '-c', run, str(Path(__file__).resolve()),
+                                 'ReceiptTests.test_receipt_uses_the_reviewed_mac_count'],
+                                env=self.env, cwd=self.home, capture_output=True, text=True, timeout=10)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('no proof was run', result.stderr)
+        self.assertIn('Ran 0 tests', result.stderr)
+
+    def test_optimized_python_stops_before_profile_setup(self):
+        script = Path(__file__).resolve().with_name('native-cycle.py')
+        result = subprocess.run([sys.executable, '-I', '-B', '-S', '-O', str(script)],
+                                env=self.env, cwd=self.home, capture_output=True, text=True, timeout=10)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('requires enabled assertions', result.stdout)
+
 
 class ReceiptTests(unittest.TestCase):
     def test_receipt_uses_the_reviewed_mac_count(self):
         folder = Path(__file__).parent
+        baseline = json.loads((folder / 'ever-verified.json').read_text())['current_main_mac']
+        additions = set()
+        for path in folder.glob('*-recursive-native-pass.txt'):
+            app = path.name.split('-recursive-native-pass.txt')[0]
+            self.assertIn(f'PASS NATIVE CYCLE {app},', path.read_text())
+            additions.add(app)
+        self.assertNotIn('labplot', additions)
+        expected = baseline + len(additions)
         reviewed = re.search(r'Mac(\d+)/Linux', (folder / 'README.md').read_text())
         headline = (folder / 'labplot-checks.txt').read_text().splitlines()[0]
-        self.assertEqual(re.search(r'Mac(\d+)', headline)[1], reviewed[1])
+        self.assertEqual(int(re.search(r'Mac(\d+)', headline)[1]), expected)
+        self.assertEqual(int(reviewed[1]), expected)
 
 
 if __name__ == '__main__':

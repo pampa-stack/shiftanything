@@ -71,16 +71,6 @@
         "source": "digest",
         "tag": "v8.5.0"
       },
-      "anarlog": {
-        "asset": "anarlog-linux-x86_64.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "7b7ee92512a70e2953a7a7bd44c3d97df550ee39dc9cc2dc41c9b7b9750e1bb8",
-        "size": 300014072,
-        "source": "digest",
-        "tag": "desktop_v2.0.14"
-      },
       "anchor-wallet": {
         "asset": "linux-anchor-wallet-1.4.0-x86_64.AppImage",
         "date": "2026-12-13",
@@ -180,16 +170,6 @@
         "size": 131552180,
         "source": "digest",
         "tag": "v0.17.3"
-      },
-      "ardia": {
-        "asset": "Ardia-0.2.50-linux-x64.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "6a8e202375c0539cd5f475b63183b1db379714e3349c89ad03cc609e9e611745",
-        "size": 210147832,
-        "source": "digest",
-        "tag": "v0.2.50"
       },
       "artisan": {
         "asset": "artisan-linux-5.0.0.AppImage",
@@ -460,16 +440,6 @@
         "size": 125367787,
         "source": "digest",
         "tag": "v2.8.3"
-      },
-      "colorpicker": {
-        "asset": "Colorpicker-2.3.0.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "39a595c8b66d195f538f4294cd466c19250c510d0878993cb07d098845f3c2d8",
-        "size": 90548085,
-        "source": "digest",
-        "tag": "2.3.0"
       },
       "colour-contrast-analyser": {
         "asset": "Colour-Contrast-Analyser-Setup-3.5.5.AppImage",
@@ -901,26 +871,6 @@
         "source": "digest",
         "tag": "v9.15.3"
       },
-      "dev-pantheum-janus": {
-        "asset": "Janus-0.9.8-x86_64.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "3a32c2abcddacfdb58d83588218cdc2299b4e7a85eb2175a7c8c8732ea121f66",
-        "size": 1122616,
-        "source": "digest",
-        "tag": "v0.9.8"
-      },
-      "diri": {
-        "asset": "diri_0.12.0_x86_64.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "87709d9d35f097b4b0a600fa6189fbfd381dfb62342a36e0932d434aa490ed8d",
-        "size": 51046904,
-        "source": "digest",
-        "tag": "v0.12.0"
-      },
       "easytier": {
         "asset": "easytier-gui_2.6.4_amd64.AppImage",
         "date": "2026-12-12",
@@ -980,16 +930,6 @@
         "size": 239636322,
         "source": "digest",
         "tag": "v5.3.10"
-      },
-      "electrum-grs": {
-        "asset": "electrum-grs-4.8.4-x86_64.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "cc84366f3f6812a4ea53789c1879a18f5f47c4423187276dff0bb6980b03b3c1",
-        "size": 82413760,
-        "source": "digest",
-        "tag": "v4.8.4"
       },
       "elephicon": {
         "asset": "Elephicon_5.0.1_amd64.AppImage",
@@ -1730,16 +1670,6 @@
         "source": "digest",
         "tag": "v4.7.1"
       },
-      "io-github-fezlight-mine4ease": {
-        "asset": "Mine4Ease-Linux-0.9.4.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "7b037f6202dd529fc5d66f58e599d3e3a10c6244bb34b5ae954a335c6e9a839c",
-        "size": 265957551,
-        "source": "digest",
-        "tag": "v0.9.4"
-      },
       "io-github-fjrevoredo-mini-diarium": {
         "asset": "Mini-Diarium-0.9.0-linux.AppImage",
         "date": "2026-12-13",
@@ -1930,16 +1860,6 @@
         "source": "digest",
         "tag": "v4.7.6"
       },
-      "io-github-mlm-games-mages": {
-        "asset": "mages-5.5.5-x86_64.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "f0037e70585c56830b35eec30b18a226c34e51fa42eae741731ec5eade029f64",
-        "size": 217426424,
-        "source": "digest",
-        "tag": "5.5.5"
-      },
       "io-github-mpc-qt-mpc-qt": {
         "asset": "mpc-qt-linux-x64-26.07.AppImage",
         "date": "2026-12-13",
@@ -1959,16 +1879,6 @@
         "size": 117747131,
         "source": "digest",
         "tag": "v24.0.0"
-      },
-      "io-github-mukonqi-nottodbox": {
-        "asset": "nottodbox.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": true,
-        "sha256": "4da23c6a2a0ac86e31c6ed894467cbf6536aa1fa76a23b2d24cc26dd7ba3d146",
-        "size": 76397048,
-        "source": "digest",
-        "tag": "v0.2.3"
       },
       "io-github-neil-morrison44-pocket-sync": {
         "asset": "Pocket.Sync_7.2.1_amd64.AppImage",
@@ -2119,16 +2029,6 @@
         "size": 41350336,
         "source": "digest",
         "tag": "0.12.0"
-      },
-      "io-github-tyleruploads-mdez": {
-        "asset": "MDEZ++-x86_64.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "d6d3cfdc8950a92e9420e72f32bb8517fca262042b0766eb9d453ac1c9519a18",
-        "size": 34023928,
-        "source": "digest",
-        "tag": "v0.16.0"
       },
       "io-github-v81d-wattage": {
         "asset": "Wattage-x86_64.AppImage",
@@ -2439,16 +2339,6 @@
         "size": 133979453,
         "source": "digest",
         "tag": "v2.12.7"
-      },
-      "macro": {
-        "asset": "Macro-2026.1210.2-x86_64-linux.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "92724686423f9f3a45eafabb12f92cc38b3d7062f814bc4d468fcf6fbfdae6cd",
-        "size": 259140088,
-        "source": "digest",
-        "tag": "v2026.12.10.2"
       },
       "mailx": {
         "asset": "MailX_0.9.1_linux-x64.AppImage",
@@ -3094,16 +2984,6 @@
         "source": "digest",
         "tag": "0.100"
       },
-      "org-rayforge-rayforge": {
-        "asset": "Rayforge-1.14.0-x86_64.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "0ea9edfdfd45614a6a2a8b755a38c7016a9c1bd11c5ec331ee5394ad98e83e27",
-        "size": 475456704,
-        "source": "digest",
-        "tag": "1.14.0"
-      },
       "org-subtitld-subtitld": {
         "asset": "Subtitld-26.12.02.1703-x86_64.AppImage",
         "date": "2026-12-13",
@@ -3593,16 +3473,6 @@
         "size": 130715934,
         "source": "digest",
         "tag": "v2.3.0"
-      },
-      "snapmaker-orca": {
-        "asset": "Snapmaker_Orca_Linux_ubuntu_2404_V2.4.2.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "aa0a0fd603f8070911edd6346dafc388daf75e1d3fe08cff8f8c910e36f07b58",
-        "size": 137746936,
-        "source": "digest",
-        "tag": "v2.4.2"
       },
       "software-haven-havendesktop": {
         "asset": "Haven-linux-x64.AppImage",
@@ -4143,26 +4013,6 @@
         "size": 21255360,
         "source": "digest",
         "tag": "v2.5.1"
-      },
-      "xyz-nokarin-frameextractor": {
-        "asset": "FrameExtractor-linux.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "5aa39402e21ff38fa122567e3d540f0833c924001a1a79bd3c247c933a3d794c",
-        "size": 129705152,
-        "source": "digest",
-        "tag": "v1.2.0"
-      },
-      "xyz-riothedev-emojify": {
-        "asset": "Emojify-x86_64.AppImage",
-        "date": "2026-12-13",
-        "kind": "AppImage",
-        "sample": false,
-        "sha256": "a6cfe4bcd5d382fe495f6543e51ae24c7b86de5efd9f2fc3ed2e7d400478105d",
-        "size": 39057912,
-        "source": "digest",
-        "tag": "v1.3.3"
       },
       "yaak": {
         "asset": "yaak_2026.9.1_amd64.AppImage",
@@ -4792,24 +4642,6 @@
         "tag": "3.9.0",
         "url": "https://github.com/drata/agent-releases/releases/download/3.9.0/Drata-Agent-mac.dmg"
       },
-      "cask-airdash-deb96ef048d3902d": {
-        "asset": "airdash.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "io.flown.airdashn",
-          "bundle_name": "AirDash158",
-          "minimum_macos": "11.0",
-          "team": "V5SYU7LHMG"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": true,
-        "sha256": "990a683d6200fe595da3963bbcb0ec806d7f4d755a1ec73bd1ae21e50a5079fd",
-        "size": 37526878,
-        "source": "homebrew",
-        "tag": "v2.0.158",
-        "url": "https://github.com/simonbengtsson/airdash/releases/download/v2.0.158/airdash.dmg"
-      },
       "cask-airi-df7fe5c065c70173": {
         "asset": "AIRI-0.16.1-darwin-arm64.dmg",
         "date": "2026-12-13",
@@ -4900,24 +4732,6 @@
         "tag": "v26.12.131",
         "url": "https://github.com/XueshiQiao/AnyDrag/releases/download/v26.12.131/AnyDrag.dmg"
       },
-      "cask-app-573af9a3a0ba2734": {
-        "asset": "acreom-1.20.4-arm64.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.acreom.acreom-desktop",
-          "bundle_name": "acreom",
-          "minimum_macos": "10.13",
-          "team": "XX457Q8D6V"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": false,
-        "sha256": "91b673c58c1c531f3dd7c16d7a2c2f4a4bc7e5cde04e04fa54f54e50214e1233",
-        "size": 159909662,
-        "source": "homebrew",
-        "tag": "v1.20.4",
-        "url": "https://github.com/Acreom/app/releases/download/v1.20.4/acreom-1.20.4-arm64.dmg"
-      },
       "cask-app-73f70331ec537f3b": {
         "asset": "luxury-yacht-v2.14.0-macos-arm64.dmg",
         "date": "2026-12-13",
@@ -4953,24 +4767,6 @@
         "source": "homebrew",
         "tag": "0.15.9",
         "url": "https://github.com/vcamapp/app/releases/download/0.15.9/VCam.0.15.9.dmg"
-      },
-      "cask-asciidocfx-b6f4a7eb2f7d2495": {
-        "asset": "AsciidocFX_Mac_M1.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.install4j.7853-9376-5862-1224.1188",
-          "bundle_name": "AsciidocFX Installer",
-          "minimum_macos": "10.11",
-          "team": "R9WQ9B9566"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": false,
-        "sha256": "eb4510935a93df580633a7508be2c719f827a889ea6ded72f2a5956ba3b1a9a8",
-        "size": 247275850,
-        "source": "homebrew",
-        "tag": "v1.8.10",
-        "url": "https://github.com/asciidocfx/AsciidocFX/releases/download/v1.8.10/AsciidocFX_Mac_M1.dmg"
       },
       "cask-atoll-e4a6c4480f1c8c2e": {
         "asset": "Atoll-3.1.0.dmg",
@@ -5097,24 +4893,6 @@
         "source": "homebrew",
         "tag": "1.1.4",
         "url": "https://github.com/IntelliScape/caffeine/releases/download/1.1.4/Caffeine.dmg"
-      },
-      "cask-captain-3c4fd60f0efbb324": {
-        "asset": "Captain-10.5.0-arm64.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.electron.captain",
-          "bundle_name": "Captain",
-          "minimum_macos": "10.11.0",
-          "team": "U6X2HP972P"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": false,
-        "sha256": "fa9a7d9efb07c9ed837ab856be7ed9e503a01a7614c8bedaeb11420bc647bcfd",
-        "size": 78982927,
-        "source": "homebrew",
-        "tag": "v10.5.0",
-        "url": "https://github.com/RickWong/Captain/releases/download/v10.5.0/Captain-10.5.0-arm64.dmg"
       },
       "cask-cardinal-a178a24710198bc2": {
         "asset": "Cardinal_0.1.23_aarch64.dmg",
@@ -5331,24 +5109,6 @@
         "source": "homebrew",
         "tag": "v0.12.0",
         "url": "https://github.com/crest-browser/Crest/releases/download/v0.12.0/Installer-Crest-0.12.0.dmg"
-      },
-      "cask-crystalfetch-66c111481eb55785": {
-        "asset": "CrystalFetch.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "llc.turing.CrystalFetch",
-          "bundle_name": "CrystalFetch",
-          "minimum_macos": "12.0",
-          "team": "WDNLXAD4W8"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": false,
-        "sha256": "6e428a419bc5deded21da0c9eafae4507fd5b2fb6e2c8cf8b59f97522f01deee",
-        "size": 4373785,
-        "source": "homebrew",
-        "tag": "v2.2.0",
-        "url": "https://github.com/TuringSoftware/CrystalFetch/releases/download/v2.2.0/CrystalFetch.dmg"
       },
       "cask-dangerzone-04fc4ef7f041ebe4": {
         "asset": "Dangerzone-0.11.2-arm64.dmg",
@@ -5851,42 +5611,6 @@
         "tag": "v1.11.0",
         "url": "https://github.com/nickustinov/itsytv-macos/releases/download/v1.11.0/Itsytv-1.11.0.dmg"
       },
-      "cask-jabref-f21a67ee937df64d": {
-        "asset": "JabRef-5.15-arm64.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "JabRef",
-          "bundle_name": "JabRef",
-          "minimum_macos": "10.9",
-          "team": "6792V39SK3"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": false,
-        "sha256": "c4637b9bbfa075c9e25636203e0fda73bbf8ef0166ca35866dbdd13d9f589430",
-        "size": 204228122,
-        "source": "homebrew",
-        "tag": "v5.15",
-        "url": "https://github.com/JabRef/jabref/releases/download/v5.15/JabRef-5.15-arm64.dmg"
-      },
-      "cask-jandi-ce38d8d79d9b0f8a": {
-        "asset": "jandi.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.tmsae.jandi",
-          "bundle_name": "jandi",
-          "minimum_macos": "13.0",
-          "team": "U6GQL8JQMT"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": false,
-        "sha256": "b2bf4a52247f171d19412b23e5d8a7f461b3d54c2cf3fc7b13bde5afe5457895",
-        "size": 1920868,
-        "source": "homebrew",
-        "tag": "v1.15",
-        "url": "https://github.com/techinpark/Jandi/releases/download/v1.15/jandi.dmg"
-      },
       "cask-jasper-e02b8e0e917e82f4": {
         "asset": "jasper_v2.0.0_mac_arm64.zip",
         "date": "2026-12-13",
@@ -6084,24 +5808,6 @@
         "tag": "v1.2.4",
         "url": "https://github.com/MACE-App/MACE/releases/download/v1.2.4/M.A.C.E.V1.2.4.dmg"
       },
-      "cask-maciasl-cb30944e7f15f917": {
-        "asset": "MaciASL-1.6.5-RELEASE.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "org.acidanthera.MaciASL",
-          "bundle_name": "MaciASL",
-          "minimum_macos": "10.9",
-          "team": "DHK4829982"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": false,
-        "sha256": "67071f4e91167360e4881ed2532cf6cc3cdcc4850b1ccbcaf4e13f270465f878",
-        "size": 6747197,
-        "source": "homebrew",
-        "tag": "1.6.5",
-        "url": "https://github.com/acidanthera/MaciASL/releases/download/1.6.5/MaciASL-1.6.5-RELEASE.dmg"
-      },
       "cask-macmediakeyforwarder-fd46f3912d798316": {
         "asset": "MacMediaKeyForwarder.dmg",
         "date": "2026-12-13",
@@ -6228,23 +5934,6 @@
         "tag": "v3.65.1",
         "url": "https://github.com/zoidsh/meru/releases/download/v3.65.1/Meru-3.65.1-arm64.dmg"
       },
-      "cask-mgba-854471dec251dfc7": {
-        "asset": "mGBA-0.10.5-macos.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.endrift.mgba-qt",
-          "bundle_name": "mGBA",
-          "team": "VY3RGA6GFN"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": false,
-        "sha256": "443b490ec728293dfcde1cb9db160f73d94c457cb1864f3ce0407e60e174b09c",
-        "size": 33363374,
-        "source": "homebrew",
-        "tag": "0.10.5",
-        "url": "https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-macos.dmg"
-      },
       "cask-mountmate-a6dc53f0f8c170fd": {
         "asset": "MountMate_6.11.dmg",
         "date": "2026-12-13",
@@ -6351,24 +6040,6 @@
         "source": "homebrew",
         "tag": "v1.0.2",
         "url": "https://github.com/Neywa-Labs/nativ/releases/download/v1.0.2/Nativ-1.0.2.dmg"
-      },
-      "cask-neon-wallet-d8911190abc16a13": {
-        "asset": "Neon.2.25.1.arm64.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.electron.neon",
-          "bundle_name": "Neon",
-          "minimum_macos": "10.11.0",
-          "team": "5DRRKCU6DK"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": false,
-        "sha256": "6b4b6008d2984484e2848d352616ef3263529ca5d0f0738ebf04300e6e6beb02",
-        "size": 179253431,
-        "source": "homebrew",
-        "tag": "v2.25.1",
-        "url": "https://github.com/CityOfZion/neon-wallet/releases/download/v2.25.1/Neon.2.25.1.arm64.dmg"
       },
       "cask-netron-7049bbf66940e03f": {
         "asset": "Netron-9.4.0-mac.zip",
@@ -6766,41 +6437,6 @@
         "tag": "v3.5.1",
         "url": "https://github.com/rashn/RuSwitcher/releases/download/v3.5.1/RuSwitcher-3.5.1.dmg"
       },
-      "cask-sanesidebuttons-e5afaf62ca78e5c5": {
-        "asset": "SaneSideButtons.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.janhuelsmann.SaneSideButtons",
-          "bundle_name": "SaneSideButtons",
-          "minimum_macos": "15.0",
-          "team": "B7HSFEB698"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": false,
-        "sha256": "694a381e7dcef5a237e2eedb203c4fb63008faea7e3615c0070c437a53740403",
-        "size": 1432856,
-        "source": "homebrew",
-        "tag": "1.4.1",
-        "url": "https://github.com/thealpa/SaneSideButtons/releases/download/1.4.1/SaneSideButtons.dmg"
-      },
-      "cask-satdump-0051e7b995f8f49d": {
-        "asset": "SatDump-macOS-Silicon.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.altillimity.satdump",
-          "bundle_name": "SatDump",
-          "team": "B46G593P4D"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": false,
-        "sha256": "a84cdf81b27a8b484b654ccafe6072cd5b3e7dc06fc3280dd2b801a2ffeef93c",
-        "size": 51760495,
-        "source": "homebrew",
-        "tag": "1.2.2",
-        "url": "https://github.com/SatDump/SatDump/releases/download/1.2.2/SatDump-macOS-Silicon.dmg"
-      },
       "cask-sc-menu-9c7a73d35c258c5b": {
         "asset": "SC_Menu.dmg",
         "date": "2026-12-13",
@@ -6980,24 +6616,6 @@
         "source": "homebrew",
         "tag": "v2.7.0",
         "url": "https://github.com/Tahul/space-rabbit/releases/download/v2.7.0/Space-Rabbit.dmg"
-      },
-      "cask-spacedrive-853617c037e53874": {
-        "asset": "Spacedrive-darwin-aarch64.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.spacedrive.desktop",
-          "bundle_name": "Spacedrive",
-          "minimum_macos": "11.0",
-          "team": "XF923AZS22"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": false,
-        "sha256": "d018fa1a3b312d480b972700df7a5722f22da2a16d6ad8c997667f6708e70b47",
-        "size": 83734297,
-        "source": "homebrew",
-        "tag": "0.4.3",
-        "url": "https://github.com/spacedriveapp/spacedrive/releases/download/0.4.3/Spacedrive-darwin-aarch64.dmg"
       },
       "cask-sparrow-8439d0eb56c3c820": {
         "asset": "Sparrow-2.5.7-aarch64.dmg",
@@ -7521,42 +7139,6 @@
         "tag": "v0.1.17",
         "url": "https://github.com/FrigadeHQ/yap/releases/download/v0.1.17/Yap.dmg"
       },
-      "cask-yattee-9da210d52123e81c": {
-        "asset": "Yattee-1.5.1-macOS.zip",
-        "date": "2026-12-13",
-        "kind": "MacZip",
-        "mac": {
-          "bundle_id": "stream.yattee.app",
-          "bundle_name": "Yattee",
-          "minimum_macos": "11.0",
-          "team": "78Z5H3M6RJ"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": false,
-        "sha256": "46def4264ad5f8d5dfdf38ff0f503e38e1a62e2c510059960b0c292ec3dc1e62",
-        "size": 25359639,
-        "source": "homebrew",
-        "tag": "v1.5.1",
-        "url": "https://github.com/yattee/yattee/releases/download/v1.5.1/Yattee-1.5.1-macOS.zip"
-      },
-      "cask-yellowdot-b1eb54248771ce86": {
-        "asset": "YellowDot-2.6.dmg",
-        "date": "2026-12-13",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.lowtechguys.YellowDot",
-          "bundle_name": "YellowDot",
-          "minimum_macos": "13.0",
-          "team": "RDDXV84A73"
-        },
-        "rule": "copia_developer_id_verifica_mac",
-        "sample": false,
-        "sha256": "f94b255f1cc580ab250541581104d1b5ee65542fdd7694c7f9b20c30b86b4659",
-        "size": 1308726,
-        "source": "homebrew",
-        "tag": "v2.6",
-        "url": "https://github.com/FuzzyIdeas/YellowDot/releases/download/v2.6/YellowDot-2.6.dmg"
-      },
       "cask-zedis-15e970aa4de6fc24": {
         "asset": "Zedis-aarch64.dmg",
         "date": "2026-12-13",
@@ -7592,22 +7174,6 @@
         "source": "homebrew",
         "tag": "v0.6.2",
         "url": "https://github.com/dedene/zentty/releases/download/v0.6.2/Zentty.dmg"
-      },
-      "celestia": {
-        "asset": "celestia-1.6.4-macOS.zip",
-        "date": "2026-12-13",
-        "kind": "MacZip",
-        "mac": {
-          "bundle_id": "space.celestia.Celestia",
-          "bundle_name": "Celestia",
-          "team": "22NR5428TD"
-        },
-        "sample": false,
-        "sha256": "bfb0d0070be9a240a9e3df39495a43223a18dc7757f523ba71dbe8f0bdcaf9e3",
-        "size": 43447609,
-        "source": "homebrew",
-        "tag": "1.6.4",
-        "url": "https://github.com/CelestiaProject/Celestia/releases/download/1.6.4/celestia-1.6.4-macOS.zip"
       },
       "certimate": {
         "asset": "certimate_v0.4.39_darwin_arm64.zip",
@@ -11125,16 +10691,6 @@
         "source": "digest",
         "tag": "5.1.1.10"
       },
-      "anarlog": {
-        "asset": "anarlog-windows-x86_64-setup.exe",
-        "date": "2026-12-13",
-        "kind": "SetupExe",
-        "sample": false,
-        "sha256": "e0a04904c65df9eb6a89922781129522623c0b48290802e02b01416aa4eb4d61",
-        "size": 112518128,
-        "source": "digest",
-        "tag": "desktop_v2.0.14"
-      },
       "angryip": {
         "asset": "ipscan-3.12.2-win.exe",
         "date": "2026-12-12",
@@ -11587,16 +11143,6 @@
         "source": "digest",
         "tag": "v0.7.67"
       },
-      "colorpicker": {
-        "asset": "Colorpicker.Setup.2.3.0.exe",
-        "date": "2026-12-13",
-        "kind": "SetupExe",
-        "sample": false,
-        "sha256": "56b5aad41efe7e2010ccf4ac1f90ecdb928252b1f5e85320c250c6a8268ef951",
-        "size": 90377920,
-        "source": "digest",
-        "tag": "2.3.0"
-      },
       "com-andr2i-scrolex": {
         "asset": "scrolex-0.13.1-x86_64-windows.zip",
         "date": "2026-12-13",
@@ -11706,16 +11252,6 @@
         "size": 17955160,
         "source": "digest",
         "tag": "v6.0.0.502"
-      },
-      "com-kristianduske-trenchbroom": {
-        "asset": "TrenchBroom-Win64-AMD64-v2026.2-Release.zip",
-        "date": "2026-12-13",
-        "kind": "PortableZip",
-        "sample": false,
-        "sha256": "dd2c5491851275a805110ce465eee3deb45be98e80b00e7b21bb6d250de57fe6",
-        "size": 54803517,
-        "source": "digest",
-        "tag": "v2026.2"
       },
       "com-mtkennerly-madamiru": {
         "asset": "madamiru-v0.7.0-win64.zip",
@@ -12502,16 +12038,6 @@
         "source": "digest",
         "tag": "v0.14.1"
       },
-      "groestlcoin-core": {
-        "asset": "groestlcoin-32.1-win64-setup-unsigned.exe",
-        "date": "2026-12-13",
-        "kind": "SetupExe",
-        "sample": false,
-        "sha256": "90cc36b3adbda8b7e82ed58c5a65c058422f709d4c2d1bfe52bec0afaed52e52",
-        "size": 30376927,
-        "source": "digest",
-        "tag": "v32.1"
-      },
       "gui-for-singbox": {
         "asset": "GUI.for.SingBox-windows-amd64.zip",
         "date": "2026-12-12",
@@ -12995,16 +12521,6 @@
         "size": 30046635,
         "source": "digest",
         "tag": "26.08.02"
-      },
-      "io-pslab-pslab": {
-        "asset": "PSLab-x86_64-4.60.9+765-Installer.exe",
-        "date": "2026-12-13",
-        "kind": "SetupExe",
-        "sample": false,
-        "sha256": "9bf887485fec99318100097bc9edc295d283001656e7f33df82d90928bd11c4f",
-        "size": 44578901,
-        "source": "digest",
-        "tag": "4.60.9"
       },
       "ipfs-desktop": {
         "asset": "ipfs-desktop-setup-0.50.1-win-x64.exe",
@@ -13563,16 +13079,6 @@
         "size": 3064165,
         "source": "digest",
         "tag": "v1.3.0"
-      },
-      "net-jenyay-outwiker": {
-        "asset": "outwiker_4.1.0_win.exe",
-        "date": "2026-12-13",
-        "kind": "SetupExe",
-        "sample": false,
-        "sha256": "bca966fabb594169417986ef0aec2332566427c18db4e99e6c05d7d5eed5a90e",
-        "size": 31309133,
-        "source": "digest",
-        "tag": "4.1.0-stable"
       },
       "net-longturn-freeciv21": {
         "asset": "Freeciv21-v3.1.3-Windows-x86_64.exe",

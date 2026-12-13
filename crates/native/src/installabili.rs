@@ -111,7 +111,8 @@ mod tests {
             })
             .collect();
         let body = format!(
-            r#"{{"schema":"shift-releases-v1","sequence":1,"generated":"2026-12-13T20:00:00Z","expires":"2026-12-20T20:00:00Z","releases":{{"{}":[{{"tag_name":"v0.5.0","name":"0.5.0","draft":false,"prerelease":false,"published_at":"2026-12-13T10:00:00Z","assets":[{}]}}]}}}}"#,
+            r#"{{"schema":"shift-releases-v1","sequence":1,"generated":"2026-12-13T20:00:00Z","expires":"2026-12-20T20:00:00Z","latest":{{"{}":"v0.5.0"}},"releases":{{"{}":[{{"tag_name":"v0.5.0","name":"0.5.0","draft":false,"prerelease":false,"published_at":"2026-12-13T10:00:00Z","assets":[{}]}}]}}}}"#,
+            EXAMPLE_APP.repo,
             EXAMPLE_APP.repo,
             assets.join(",")
         );

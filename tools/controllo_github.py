@@ -32,15 +32,19 @@ def adult_reason(metadata):
 
 
 def request(query):
-    response = subprocess.run(
-        ["gh", "api", "--hostname", "github.com", "graphql", "--include", "--input", "-"],
-        input=json.dumps({"query": query}), capture_output=True, text=True, timeout=120, check=False,
-    )
-    header, separator, body = response.stdout.partition("\n\n")
-    try:
-        reply = json.loads(body if separator else header)
-    except ValueError:
-        reply = {"message": "risposta non JSON"}
+    # Una query pesante puo ricevere dal gateway una risposta non JSON (502): si riprova due volte.
+    for attempt in range(3):
+        response = subprocess.run(
+            ["gh", "api", "--hostname", "github.com", "graphql", "--include", "--input", "-"],
+            input=json.dumps({"query": query}), capture_output=True, text=True, timeout=120, check=False,
+        )
+        header, separator, body = response.stdout.partition("\n\n")
+        try:
+            reply = json.loads(body if separator else header)
+            break
+        except ValueError:
+            reply = {"message": "risposta non JSON"}
+            time.sleep(5 * (attempt + 1))
     headers = {}
     for line in header.splitlines()[1:]:
         key, colon, value = line.partition(":")

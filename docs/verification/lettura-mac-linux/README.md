@@ -48,6 +48,20 @@ python3 tools/catalogo_mac_linux.py \
 
 `CODA_581_CONFORME` contiene la data della misura e le righe della coda #581 con struttura conforme e provenienza `schede` o `candidati`. `BUNDLE_COMPILATI` è il risultato di `cargo run -p artcraft-launcher-core --example auto_check -- bundles` sulla base del catalogo. Il generatore riusa la misura #581 e i metadati #583, abbina la lettura a URL, nome, digest e lunghezza e controlla i conflitti di identità. Per le nuove schede verifica la licenza al tag e sceglie le descrizioni bilingui dalla tassonomia #579 o dalla [redazione per questo lotto](../../../tools/catalogo_mac_linux.tsv), legata al digest del sommario Homebrew. I sommari hanno [attribuzione BSD-2-Clause](../schede-da-script-579/LICENSE.homebrew-cask). Scrive i due dati incorporati e un referto con l'esito di ciascun asset.
 
+## Esito della coda con Team ID
+
+La rilettura CMS ha riconfermato struttura, digest e Team ID per tutti i **341 asset** conformi della #581, per **36.596.501.021 byte**. I pacchetti e le estrazioni sono stati rimossi a fine lettura.
+
+| Origine nella #581 | Letti con Team ID | Nuove offerte |
+| --- | ---: | ---: |
+| Schede esistenti | 51 | 50 |
+| Candidati | 290 | 276 |
+| Totale | **341** | **326** |
+
+Dei 276 candidati ammessi, 109 hanno già una scheda nella base aggiornata e 167 entrano nel catalogo. In totale si attivano 159 offerte su schede già presenti e 167 su schede nuove. `install_key_counts` su macOS Apple Silicon passa da **240 a 566**.
+
+Il [referto del catalogo](catalogo-cms.json) conserva anche i 15 esiti esclusi. Sette identità erano già riservate, sette versioni interne differivano dalla release e l'identificatore del bundle di KCC conteneva spazi, che il launcher esclude. Si può usare il referto come `CODA_581_CONFORME` per rigenerare il dato sulla stessa base.
+
 ## Misura storica su AX42 prima del Team ID
 
 Il [confronto Air](confronto-air.json) elenca i campi discordanti o assenti per pacchetto. Il campione comprende i 75 asset più piccoli con ricevuta Air compatibile nel repository, deduplicati per URL e SHA-256. Sono stati verificati i byte di 74 asset. FileZilla ha restituito byte incompatibili con la ricevuta Air.

@@ -49,6 +49,7 @@ def read_tagged_license(repo, tag, repository_spdx, fetch=scarica_licenza):
             raise
         text = re.sub(r"^[ \t]*[=-]{3,}[ \t]*$", "", text, flags=re.M)
         normalized = re.sub(r"\s+", " ", text.lower().replace("*", "").replace("_", ""))
+        normalized = normalized.replace("license, version ", "license version ")
         normalized = normalized.replace("version 2,", "version 2.0,").replace("version 3,", "version 3.0,")
         if marker in normalized:
             return {"tag": tag, "license": repository_spdx,

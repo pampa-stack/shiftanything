@@ -45,6 +45,9 @@ class SchedeInstallabili(unittest.TestCase):
 
         tagged = read_tagged_license(REPO, TAG, "GPL-3.0", read)
         self.assertEqual(release_license(REPO, TAG, "GPL-3.0", tagged, [])["source"], f"{REPO}/blob/{TAG}/LICENSE-GPL-3.0")
+        heading = "The GNU General Public License, Version 2, June 1991"
+        source = read_tagged_license(REPO, TAG, "GPL-2.0", lambda url: (heading, url))
+        self.assertEqual(source["license"], "GPL-2.0")
 
     def test_appstream_deve_riferirsi_allo_stesso_progetto_e_release(self):
         stream = {"source": "https://flathub.org/api/v2/appstream/example.app",

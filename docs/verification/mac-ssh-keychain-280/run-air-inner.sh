@@ -18,7 +18,7 @@ stop_app() {
     return 0
 }
 # Seed the release list with the two official releases, so listing versions needs no API quota.
-python3 -I - "$id" "$root/$id.tsv" "$root/repos.tsv" "$profile/Library/Caches/ShiftAnything/releases.json" <<'PY'
+python3 -I -B - "$id" "$root/$id.tsv" "$root/repos.tsv" "$profile/Library/Caches/ShiftAnything/releases.json" <<'PY'
 from pathlib import Path
 import json, sys, time
 app, tsv, repos, cache = sys.argv[1:]
@@ -116,7 +116,7 @@ bundle=$(find "$profile/Applications" -maxdepth 1 -name '*.app' -print -quit)
 bid=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$bundle/Contents/Info.plist")
 "$root/timeout" 90 log show --start "$opened" --style compact --predicate 'subsystem == "com.apple.TCC"' > "$profile/tmp/tcc.log" 2>/dev/null || { echo "FAIL system log not read"; exit 1; }
 grep -q "identifier=$bid," "$profile/tmp/tcc.log" || { echo "FAIL no TCC line for $bid in the system log: the check would see nothing"; exit 1; }
-python3 -I - "$bid" "$profile/tmp/tcc.log" <<'PY'
+python3 -I -B - "$bid" "$profile/tmp/tcc.log" <<'PY'
 import re, sys
 bid, path = sys.argv[1:]
 lines = open(path, errors='replace').read().splitlines()

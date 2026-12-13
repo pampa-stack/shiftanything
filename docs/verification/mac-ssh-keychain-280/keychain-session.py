@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Run one proof command with an unlocked, private Keychain; passwords use stdin only."""
+import sys
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+
 from contextlib import contextmanager
 import os
 import plistlib
@@ -12,7 +17,6 @@ from pathlib import Path
 import secrets
 import shlex
 import subprocess
-import sys
 import time
 from system_preferences import (system_preference_name, loaded_launchd_labels,
                                 loaded_preference_label, launchd_notice,

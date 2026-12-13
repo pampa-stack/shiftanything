@@ -38,6 +38,9 @@ ETICHETTE = {
     "ai_tipo": ("Tipo", "Type"),
     "ai_nessuna_licenza": ("Nessuna licenza dichiarata", "No license declared"),
     "ai_copyleft": ("Copyleft", "Copyleft"),
+    "ai_senza_filtri": ("Senza filtri", "Unfiltered"),
+    "ai_senza_filtri_nota": ("Senza i filtri di rifiuto del modello: risponde anche dove altri rifiutano. Uso a tuo rischio e nel rispetto della legge.",
+                             "Without the model's refusal filters: it answers where others refuse. Use at your own risk and within the law."),
 }
 LIVELLO = {"base": ("Principiante", "Beginner"), "intermedio": ETICHETTE["spiegazioni_intermedio"], "avanz": ("Esperto", "Expert")}  # il livello della voce (etichetta e filtro)
 
@@ -100,6 +103,14 @@ def pulsante_installa(lingua, app, kind):
     )
 
 
+def badge_senza_filtri(lingua, voce):
+    """Il badge delle voci senza filtri di rifiuto (0.30): entrano nel catalogo, ma si segnalano."""
+    if not voce.get("senza_filtri"):
+        return ""
+    i = lingua_indice(lingua)
+    return f'<span class="bdg" data-ai-unfiltered="true" title="{escape(ETICHETTE["ai_senza_filtri_nota"][i])}">{escape(ETICHETTE["ai_senza_filtri"][i])}</span>'
+
+
 def badge_licenza(lingua, voce):
     """Una riga in più nei badge della card: copyleft (da segnalare) o licenza non dichiarata."""
     spdx = voce["license"]["spdx"]
@@ -157,7 +168,7 @@ def applica(design, ai, lingua, programmi):
         tipo = design.LABELS["ai_" + voce["kind"]][i]
         html, sostituiti = re.subn(r'(<div class="c-tag">)[^<]*(</div>)', lambda m: m[1] + escape(f"{tipo} · {funzione}") + m[2], html, count=1)
         assert sostituiti == 1, "la scheda di Doop non ha più la riga sotto il nome"
-        extra_badge = badge_livello(voce, lang) + badge_licenza(lang, voce)
+        extra_badge = badge_livello(voce, lang) + badge_licenza(lang, voce) + badge_senza_filtri(lang, voce)
         html = re.sub(r'(<div class="badges"[^>]*>.*?)(</div>)', lambda m: m[1] + extra_badge + m[2], html, count=1, flags=re.S)
         return html
 

@@ -503,8 +503,14 @@ def fetch_msi_reading(app_id, repo, row):
         return msi_scope(target.read_bytes())
 
 
+# La prova #336 riguarda la scelta iniziale della cartella su Linux.
+OFFER_SUSPENSIONS = {("linux/x64", "mouzi"): "offerta sospesa: scelta iniziale della cartella da verificare (#336)"}
+
+
 def entry_of(app_id, system, row, mac, today, linux=None, windows=None):
     """La voce del dato per un esito che passa lo standard, o `(None, motivo)` se il launcher non la prende."""
+    if reason := OFFER_SUSPENSIONS.get((system, app_id)):
+        return None, reason
     base = {"date": today.isoformat(), "tag": row["tag"], "asset": row["asset"], "sha256": row["sha256"], "size": row["bytes"],
             "source": row.get("source", "digest")}
     if row.get("source") in ("winget", "homebrew") and row.get("url"):
@@ -670,7 +676,8 @@ def build(cards, verified, found, picks=None, mac=None, previous=None, today=Non
     for os_name, archs in (previous or {}).items():
         for arch, entries in archs.items():
             for app_id, entry in entries.items():
-                if app_id in ids and "rule" not in entry and not proven(verified, f"{os_name}/{arch}", app_id) \
+                if app_id in ids and (f"{os_name}/{arch}", app_id) not in OFFER_SUSPENSIONS \
+                        and "rule" not in entry and not proven(verified, f"{os_name}/{arch}", app_id) \
                         and app_id not in auto.get(os_name, {}).get(arch, {}):
                     auto.setdefault(os_name, {}).setdefault(arch, {})[app_id] = {**entry, "date": min(entry["date"], expired)}
     return auto, results
@@ -749,6 +756,8 @@ def validate(auto, card_ids, verified):
                 raise Refused(f"{system}/{arch}: oltre 2000 esiti")
             for app_id, entry in entries.items():
                 where = f"{system}/{arch}: {app_id}"
+                if reason := OFFER_SUSPENSIONS.get((f"{system}/{arch}", app_id)):
+                    raise Refused(f"{where}: {reason}")
                 if app_id not in card_ids:
                     raise Refused(f"{where}: id senza scheda")
                 if app_id in verified.get(system, {}).get(arch, []):

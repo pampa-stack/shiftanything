@@ -156,6 +156,20 @@ class Standard(unittest.TestCase):
 
 
 class Flusso(unittest.TestCase):
+    def test_mouzi_linux_package_check_does_not_restore_offer(self):
+        row = {"tag": "v0.2.1", "asset": "Mouzi_0.2.1_amd64.AppImage", "sha256": SHA, "bytes": 10, "suffix": ".appimage"}
+        previous_entry, _ = tool.entry_of("alpha", "linux/x64", row, {}, DAY)
+        self.assertIsNotNone(previous_entry)
+        previous = {"linux": {"x64": {"mouzi": previous_entry}}}
+        results = {"linux/x64": {"mouzi": {**row, "passes": True}}}
+
+        with mock.patch.object(tool, "evaluate", return_value=results), mock.patch.object(tool, "evaluate_flathub", return_value={}):
+            auto, outcomes = tool.build([card("mouzi")], {}, {}, previous=previous, today=DAY)
+
+        self.assertNotIn("mouzi", auto.get("linux", {}).get("x64", {}))
+        self.assertFalse(outcomes["linux/x64"]["mouzi"]["offered"])
+        self.assertTrue(outcomes["linux/x64"]["mouzi"]["note"])
+
     """`build` senza rete: cosa accende il tasto, cosa registra una regola, cosa non entra."""
 
     def build(self, cards, releases_by_id, mac=None, verified=None, previous=None, manifests=None, head=lambda url: True, day=DAY):

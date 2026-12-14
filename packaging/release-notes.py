@@ -18,10 +18,12 @@ TARGETS = (
     ("Linux x64", "linux", "x64"),
     ("Windows x64", "windows", "x64"),
 )
-# The notes say how many apps the launcher installs on each system, the "Installa" key: the same number as
-# `python3 tools/controllo_automatico.py counts` ("dopo"), read from the release commit.
+# The notes say how many apps the launcher installs on each system, the "Installa" key: the same number the App section shows,
+# read from `frontend/installabili.json` of the release commit (#674). Not `controllo_automatico.counts`: that counts recipes,
+# the file counts the cards that have a package in the release feed (#662).
+INSTALLABLE_FILE = f"{TAURI}/frontend/installabili.json"
+INSTALLABLE_KEYS = {"Mac": "macos", "Linux": "linux", "Windows": "windows"}
 SYSTEM_NAMES = {"Mac": "Mac Apple Silicon", "Linux": "Linux x64", "Windows": "Windows x64"}
-INSTALL_TARGETS = (("Mac", "macos/arm64"), ("Linux", "linux/x64"), ("Windows", "windows/x64"))
 
 
 def read_json(commit, filename):
@@ -139,9 +141,19 @@ def install_snapshot(commit, today=None):
         sys.path.remove(str(ROOT / "tools"))
 
 
-def install_key_counts(commit, today=None):
-    rows = install_snapshot(commit, today)["sistemi"]
-    return {label: rows[key]["dopo"] for label, key in INSTALL_TARGETS}
+def install_key_counts(commit):
+    """{Mac, Linux, Windows: app che la sezione App mostra} al commit, dalle liste di `installabili.json` (#674)."""
+    try:
+        systems = read_json(commit, INSTALLABLE_FILE)["systems"]
+        counts = {}
+        for label, key in INSTALLABLE_KEYS.items():
+            ids = systems[key]
+            if not isinstance(ids, list) or len(set(ids)) != len(ids):
+                raise ValueError(f"{key}: expected a list of unique app IDs")
+            counts[label] = len(ids)
+    except (KeyError, TypeError, subprocess.CalledProcessError) as why:
+        raise ValueError(f"{INSTALLABLE_FILE} is missing or malformed at {commit[:12]} (tools/installabili_sistema.py)") from why
+    return counts
 
 
 def main():
@@ -159,7 +171,7 @@ def main():
         if args.previous:
             resolve_commit(args.previous)
         snapshot = install_snapshot(commit)
-        with_key = {label: snapshot["sistemi"][key]["dopo"] for label, key in INSTALL_TARGETS}
+        with_key = install_key_counts(commit)
         version = read_json(commit, f"{TAURI}/tauri.conf.json")["version"]
     except (ValueError, subprocess.CalledProcessError) as error:
         parser.error(str(error))

@@ -1,0 +1,2028 @@
+{
+ "giorno": "2026-12-14",
+ "schede": [
+  {
+   "id": "shannon",
+   "name": "shannon",
+   "repo": "https://github.com/KeygraphHQ/shannon",
+   "author": "KeygraphHQ",
+   "license": "AGPL-3.0",
+   "releases": "https://github.com/KeygraphHQ/shannon/releases",
+   "stars": 53579,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "llmfit",
+   "name": "llmfit",
+   "repo": "https://github.com/AlexsJones/llmfit",
+   "author": "AlexsJones",
+   "license": "MIT",
+   "releases": "https://github.com/AlexsJones/llmfit/releases",
+   "stars": 40345,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "llmfit-v1.1.24-aarch64-apple-darwin.tar.gz",
+      "tag": "v1.1.24",
+      "sha256": "70b42208f467db40dbd60a73f7a37fc0fcef9d15133f3566bea8f7a54e0e0232",
+      "url": "https://github.com/AlexsJones/llmfit/releases/download/v1.1.24/llmfit-v1.1.24-aarch64-apple-darwin.tar.gz",
+      "release_date": "2026-12-13",
+      "bytes": 8128258
+     },
+     "windows/x64": {
+      "asset": "llmfit-v1.1.24-x86_64-pc-windows-msvc.zip",
+      "tag": "v1.1.24",
+      "sha256": "24371a56c7359b1ef7fdb701468a73c6ad9815e21177448497039100ec4ed8d8",
+      "url": "https://github.com/AlexsJones/llmfit/releases/download/v1.1.24/llmfit-v1.1.24-x86_64-pc-windows-msvc.zip",
+      "release_date": "2026-12-13",
+      "bytes": 7691794
+     }
+    },
+    "non_passa": {
+     "linux/x64": "solo pacchetti di un altro componente"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "libredesk",
+   "name": "libredesk",
+   "repo": "https://github.com/abhinavxd/libredesk",
+   "author": "abhinavxd",
+   "license": "AGPL-3.0",
+   "releases": "https://github.com/abhinavxd/libredesk/releases",
+   "stars": 4371,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "libredesk_2.10.0_darwin_arm64.tar.gz",
+      "tag": "v2.10.0",
+      "sha256": "a9513a1fdbe8c37134faf28e203494263807d45c464139c17e16b91cddbf8cf8",
+      "url": "https://github.com/abhinavxd/libredesk/releases/download/v2.10.0/libredesk_2.10.0_darwin_arm64.tar.gz",
+      "release_date": "2026-12-02",
+      "bytes": 17076692
+     },
+     "linux/x64": {
+      "asset": "libredesk_2.10.0_linux_amd64.tar.gz",
+      "tag": "v2.10.0",
+      "sha256": "aa4a4416ac55d780b44d72c3a845a508cea79fa3c4a3b67ffbc663a30b4f4e2a",
+      "url": "https://github.com/abhinavxd/libredesk/releases/download/v2.10.0/libredesk_2.10.0_linux_amd64.tar.gz",
+      "release_date": "2026-12-02",
+      "bytes": 17717572
+     }
+    },
+    "non_passa": {
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "magnitude",
+   "name": "magnitude",
+   "repo": "https://github.com/magnitudedev/magnitude",
+   "author": "magnitudedev",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/magnitudedev/magnitude/releases",
+   "stars": 19159,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "magnitude-desktop-darwin-arm64.dmg",
+      "tag": "@magnitudedev/cli@0.3.29",
+      "sha256": "c330954e366ee47af82a69db74584f42e4768afd347250ab592b4cd3cc0d2a5e",
+      "url": "https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev/cli%400.3.29/magnitude-desktop-darwin-arm64.dmg",
+      "release_date": "2026-12-13",
+      "bytes": 214907015
+     },
+     "linux/x64": {
+      "asset": "magnitude-desktop_0.3.29-100_amd64.deb",
+      "tag": "@magnitudedev/cli@0.3.29",
+      "sha256": "8a9d708563f58bd7292f79890cc3ae7ed9d8bb7d2bb7e621bd4009394bf9492f",
+      "url": "https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev/cli%400.3.29/magnitude-desktop_0.3.29-100_amd64.deb",
+      "release_date": "2026-12-13",
+      "bytes": 201875928
+     },
+     "windows/x64": {
+      "asset": "magnitude-desktop-windows-x64-0.3.29.exe",
+      "tag": "@magnitudedev/cli@0.3.29",
+      "sha256": "ae7c5bb511d99b51454ebcd5b9bb48d8e07e76ca6c2fd73b08024dbdab958de4",
+      "url": "https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev/cli%400.3.29/magnitude-desktop-windows-x64-0.3.29.exe",
+      "release_date": "2026-12-13",
+      "bytes": 255504168
+     }
+    },
+    "non_passa": {},
+    "solo_repo": false
+   },
+   "fonte": "https://github.com/trending?since=weekly"
+  },
+  {
+   "id": "openui",
+   "name": "openui",
+   "repo": "https://github.com/thesysdev/openui",
+   "author": "thesysdev",
+   "license": "MIT",
+   "releases": "https://github.com/thesysdev/openui/releases",
+   "stars": 23467,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://github.com/trending?since=weekly"
+  },
+  {
+   "id": "minimind",
+   "name": "minimind",
+   "repo": "https://github.com/jingyaogong/minimind",
+   "author": "jingyaogong",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/jingyaogong/minimind/releases",
+   "stars": 76846,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://github.com/trending?since=monthly"
+  },
+  {
+   "id": "ladybird",
+   "name": "ladybird",
+   "repo": "https://github.com/LadybirdBrowser/ladybird",
+   "author": "LadybirdBrowser",
+   "license": "BSD-2-Clause",
+   "releases": "https://github.com/LadybirdBrowser/ladybird/releases",
+   "stars": 71638,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://github.com/trending?since=monthly"
+  },
+  {
+   "id": "app",
+   "name": "app",
+   "repo": "https://github.com/standardnotes/app",
+   "author": "standardnotes",
+   "license": "AGPL-3.0",
+   "releases": "https://github.com/standardnotes/app/releases",
+   "stars": 6761,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "solo pacchetti di un altro componente",
+     "linux/x64": "solo pacchetti di un altro componente",
+     "windows/x64": "solo pacchetti di un altro componente"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "folo",
+   "name": "Folo",
+   "repo": "https://github.com/RSSNext/Folo",
+   "author": "RSSNext",
+   "license": "AGPL-3.0",
+   "releases": "https://github.com/RSSNext/Folo/releases",
+   "stars": 39489,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Folo-1.19.0-macos-arm64.dmg",
+      "tag": "desktop/v1.19.0",
+      "sha256": "6910578f7a0554751b223a03bd25461042b0f21e60a45a54848517b545265f93",
+      "url": "https://github.com/RSSNext/Folo/releases/download/desktop/v1.19.0/Folo-1.19.0-macos-arm64.dmg",
+      "release_date": "2026-12-11",
+      "bytes": 129941825
+     },
+     "linux/x64": {
+      "asset": "Folo-1.19.0-linux-x64.AppImage",
+      "tag": "desktop/v1.19.0",
+      "sha256": "dd5ed1942af17ca178044a5e0baf130a48ddf8e27611d5487fad237743fad4f2",
+      "url": "https://github.com/RSSNext/Folo/releases/download/desktop/v1.19.0/Folo-1.19.0-linux-x64.AppImage",
+      "release_date": "2026-12-11",
+      "bytes": 139931074
+     },
+     "windows/x64": {
+      "asset": "Folo-1.19.0-windows-x64.exe",
+      "tag": "desktop/v1.19.0",
+      "sha256": "5f17bacaba296f74dc39d44109cd88c4f5eff989499087a3d3a21a22ff5a0916",
+      "url": "https://github.com/RSSNext/Folo/releases/download/desktop/v1.19.0/Folo-1.19.0-windows-x64.exe",
+      "release_date": "2026-12-11",
+      "bytes": 155994928
+     }
+    },
+    "non_passa": {},
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "vienna-rss",
+   "name": "vienna-rss",
+   "repo": "https://github.com/ViennaRSS/vienna-rss",
+   "author": "ViennaRSS",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/ViennaRSS/vienna-rss/releases",
+   "stars": 1984,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Vienna3.10.8.dmg",
+      "tag": "v/3.10.8",
+      "sha256": "6833fecb70c23c1ba98868086e2245c9a05a4f5a4960b019b64ca3728aaa85bd",
+      "url": "https://github.com/ViennaRSS/vienna-rss/releases/download/v/3.10.8/Vienna3.10.8.dmg",
+      "release_date": "2026-07-19",
+      "bytes": 9348304
+     }
+    },
+    "non_passa": {
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "colorpicker",
+   "name": "colorpicker",
+   "repo": "https://github.com/toinane/colorpicker",
+   "author": "toinane",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/toinane/colorpicker/releases",
+   "stars": 1909,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Colorpicker-2.3.0-arm64.dmg",
+      "tag": "2.3.0",
+      "sha256": "98bc5be6e0d1c6193fab7f7b021635d8f35eab32bf5baabd33f599e41b79f3e8",
+      "url": "https://github.com/Toinane/colorpicker/releases/download/2.3.0/Colorpicker-2.3.0-arm64.dmg",
+      "release_date": "2025-10-02",
+      "bytes": 101309493
+     },
+     "linux/x64": {
+      "asset": "Colorpicker-2.3.0.AppImage",
+      "tag": "2.3.0",
+      "sha256": "39a595c8b66d195f538f4294cd466c19250c510d0878993cb07d098845f3c2d8",
+      "url": "https://github.com/Toinane/colorpicker/releases/download/2.3.0/Colorpicker-2.3.0.AppImage",
+      "release_date": "2025-10-02",
+      "bytes": 90548085
+     },
+     "windows/x64": {
+      "asset": "Colorpicker.Setup.2.3.0.exe",
+      "tag": "2.3.0",
+      "sha256": "56b5aad41efe7e2010ccf4ac1f90ecdb928252b1f5e85320c250c6a8268ef951",
+      "url": "https://github.com/Toinane/colorpicker/releases/download/2.3.0/Colorpicker.Setup.2.3.0.exe",
+      "release_date": "2025-10-02",
+      "bytes": 90377920
+     }
+    },
+    "non_passa": {},
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "pencil",
+   "name": "pencil",
+   "repo": "https://github.com/evolus/pencil",
+   "author": "evolus",
+   "license": "GPL-2.0",
+   "releases": "https://github.com/evolus/pencil/releases",
+   "stars": 9939,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "capcap",
+   "name": "capcap",
+   "repo": "https://github.com/realskyrin/capcap",
+   "author": "realskyrin",
+   "license": "MIT",
+   "releases": "https://github.com/realskyrin/capcap/releases",
+   "stars": 1161,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "capcap-1.7.29-macos.dmg",
+      "tag": "release-v1.7.29",
+      "sha256": "300d5f6e73bfb3c72421fd5055ab06c40e9868d941873836e0375865521eb92d",
+      "url": "https://github.com/realskyrin/capcap/releases/download/release-v1.7.29/capcap-1.7.29-macos.dmg",
+      "release_date": "2026-12-09",
+      "bytes": 9186013
+     }
+    },
+    "non_passa": {
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "diffusionbee-stable-diffusion-ui",
+   "name": "diffusionbee-stable-diffusion-ui",
+   "repo": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui",
+   "author": "divamgupta",
+   "license": "AGPL-3.0",
+   "releases": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui/releases",
+   "stars": 13596,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "solo pacchetti di un altro componente",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "tinypng4mac",
+   "name": "TinyPNG4Mac",
+   "repo": "https://github.com/kyleduo/TinyPNG4Mac",
+   "author": "kyleduo",
+   "license": "MIT",
+   "releases": "https://github.com/kyleduo/TinyPNG4Mac/releases",
+   "stars": 4006,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "solo pacchetti di un altro componente",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "turbo-fieldfare",
+   "name": "turbo-fieldfare",
+   "repo": "https://github.com/drumih/turbo-fieldfare",
+   "author": "drumih",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/drumih/turbo-fieldfare/releases",
+   "stars": 7499,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "mastodon",
+   "name": "mastodon",
+   "repo": "https://github.com/mastodon/mastodon",
+   "author": "mastodon",
+   "license": "AGPL-3.0",
+   "releases": "https://github.com/mastodon/mastodon/releases",
+   "stars": 50660,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "misskey",
+   "name": "misskey",
+   "repo": "https://github.com/misskey-dev/misskey",
+   "author": "misskey-dev",
+   "license": "AGPL-3.0",
+   "releases": "https://github.com/misskey-dev/misskey/releases",
+   "stars": 11428,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "kaset",
+   "name": "kaset",
+   "repo": "https://github.com/sozercan/kaset",
+   "author": "sozercan",
+   "license": "MIT",
+   "releases": "https://github.com/sozercan/kaset/releases",
+   "stars": 2736,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "kaset-v0.15.0.dmg",
+      "tag": "v0.15.0",
+      "sha256": "44be36dfada1d8f5eeca47cac7cc1d7b7410945e2fddced42872afcca881969f",
+      "url": "https://github.com/sozercan/kaset/releases/download/v0.15.0/kaset-v0.15.0.dmg",
+      "release_date": "2026-11-29",
+      "bytes": 20129071
+     }
+    },
+    "non_passa": {
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "xbmc",
+   "name": "xbmc",
+   "repo": "https://github.com/xbmc/xbmc",
+   "author": "xbmc",
+   "license": "GPL-2.0",
+   "releases": "https://github.com/xbmc/xbmc/releases",
+   "stars": 21621,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "ytmdesktop",
+   "name": "ytmdesktop",
+   "repo": "https://github.com/ytmdesktop/ytmdesktop",
+   "author": "ytmdesktop",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/ytmdesktop/ytmdesktop/releases",
+   "stars": 6852,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "solo pacchetti di un altro componente",
+     "linux/x64": "solo pacchetti di un altro componente",
+     "windows/x64": "solo pacchetti di un altro componente"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "donutbrowser",
+   "name": "donutbrowser",
+   "repo": "https://github.com/donutbrowser/donutbrowser",
+   "author": "donutbrowser",
+   "license": "AGPL-3.0",
+   "releases": "https://github.com/donutbrowser/donutbrowser/releases",
+   "stars": 4996,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "solo pacchetti di un altro componente",
+     "linux/x64": "solo pacchetti di un altro componente",
+     "windows/x64": "solo pacchetti di un altro componente"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "helium",
+   "name": "helium",
+   "repo": "https://github.com/imputnet/helium",
+   "author": "imputnet",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/imputnet/helium/releases",
+   "stars": 23766,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "mullvadvpn-app",
+   "name": "mullvadvpn-app",
+   "repo": "https://github.com/mullvad/mullvadvpn-app",
+   "author": "mullvad",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/mullvad/mullvadvpn-app/releases",
+   "stars": 7877,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "clipboard",
+   "name": "Clipboard",
+   "repo": "https://github.com/Slackadays/Clipboard",
+   "author": "Slackadays",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/Slackadays/Clipboard/releases",
+   "stars": 5957,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "windows/x64": {
+      "asset": "clipboard-windows-amd64.zip",
+      "tag": "0.10.0",
+      "sha256": "ec40414e692b4ee69a98f7ee89d5ce5ca4bbbf44211823726531da82815fa2ab",
+      "url": "https://github.com/Slackadays/Clipboard/releases/download/0.10.0/clipboard-windows-amd64.zip",
+      "release_date": "2024-11-17",
+      "bytes": 1152686
+     }
+    },
+    "non_passa": {
+     "macos/arm64": "nessun hash pubblicato per il pacchetto",
+     "linux/x64": "nessun hash pubblicato per il pacchetto"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "sketchybar",
+   "name": "SketchyBar",
+   "repo": "https://github.com/FelixKratz/SketchyBar",
+   "author": "FelixKratz",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/FelixKratz/SketchyBar/releases",
+   "stars": 12682,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "tomatobar",
+   "name": "TomatoBar",
+   "repo": "https://github.com/ivoronin/TomatoBar",
+   "author": "ivoronin",
+   "license": "MIT",
+   "releases": "https://github.com/ivoronin/TomatoBar/releases",
+   "stars": 3621,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "jankyborders",
+   "name": "JankyBorders",
+   "repo": "https://github.com/FelixKratz/JankyBorders",
+   "author": "FelixKratz",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/FelixKratz/JankyBorders/releases",
+   "stars": 3930,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "flowvision",
+   "name": "FlowVision",
+   "repo": "https://github.com/netdcy/FlowVision",
+   "author": "netdcy",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/netdcy/FlowVision/releases",
+   "stars": 1499,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "rclick",
+   "name": "RClick",
+   "repo": "https://github.com/wflixu/RClick",
+   "author": "wflixu",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/wflixu/RClick/releases",
+   "stars": 1221,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "RClick-v2.3.4.dmg",
+      "tag": "v2.3.4",
+      "sha256": "40d1a143260d3433c6786302fac978c11a541f80170518e3044b2d59f45f6b4b",
+      "url": "https://github.com/wflixu/RClick/releases/download/v2.3.4/RClick-v2.3.4.dmg",
+      "release_date": "2026-11-14",
+      "bytes": 1410121
+     }
+    },
+    "non_passa": {
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "lunar",
+   "name": "Lunar",
+   "repo": "https://github.com/alin23/Lunar",
+   "author": "alin23",
+   "license": "MIT",
+   "releases": "https://github.com/alin23/Lunar/releases",
+   "stars": 5747,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Lunar-6.11.3.dmg",
+      "tag": "v6.11.3",
+      "sha256": "2fd0961e4d58ad95ee5529f2c6e05d6999cd3fb2d511b77d3cbcbfbdbb74d686",
+      "url": "https://github.com/alin23/Lunar/releases/download/v6.11.3/Lunar-6.11.3.dmg",
+      "release_date": "2026-10-25",
+      "bytes": 16186116
+     }
+    },
+    "non_passa": {
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "airbattery",
+   "name": "AirBattery",
+   "repo": "https://github.com/lihaoyun6/AirBattery",
+   "author": "lihaoyun6",
+   "license": "AGPL-3.0",
+   "releases": "https://github.com/lihaoyun6/AirBattery/releases",
+   "stars": 3009,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "AirBattery_v1.6.3.dmg",
+      "tag": "1.6.3",
+      "sha256": "724a38540195eb5490d320f3fe4a0d687b936b2f466bd094243b4b1e6045d88e",
+      "url": "https://github.com/lihaoyun6/AirBattery/releases/download/1.6.3/AirBattery_v1.6.3.dmg",
+      "release_date": "2025-06-10",
+      "bytes": 9518933
+     }
+    },
+    "non_passa": {
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "backgroundmusic",
+   "name": "BackgroundMusic",
+   "repo": "https://github.com/kyleneideck/BackgroundMusic",
+   "author": "kyleneideck",
+   "license": "GPL-2.0",
+   "releases": "https://github.com/kyleneideck/BackgroundMusic/releases",
+   "stars": 19418,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "BackgroundMusic-0.5.0.pkg",
+      "tag": "v0.5.0",
+      "sha256": "c7742b48ac2e9ea955fea66e5c13bb56be5f1487e0b12bad93820984bccb69ef",
+      "url": "https://github.com/kyleneideck/BackgroundMusic/releases/download/v0.5.0/BackgroundMusic-0.5.0.pkg",
+      "release_date": "2026-06-10",
+      "bytes": 806818
+     }
+    },
+    "non_passa": {
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "keepingyouawake",
+   "name": "KeepingYouAwake",
+   "repo": "https://github.com/newmarcel/KeepingYouAwake",
+   "author": "newmarcel",
+   "license": "MIT",
+   "releases": "https://github.com/newmarcel/KeepingYouAwake/releases",
+   "stars": 7114,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "ntfstool",
+   "name": "ntfstool",
+   "repo": "https://github.com/ntfstool/ntfstool",
+   "author": "ntfstool",
+   "license": "MIT",
+   "releases": "https://github.com/ntfstool/ntfstool/releases",
+   "stars": 4296,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "removemacai",
+   "name": "RemoveMacAI",
+   "repo": "https://github.com/omlahore/RemoveMacAI",
+   "author": "omlahore",
+   "license": "MIT",
+   "releases": "https://github.com/omlahore/RemoveMacAI/releases",
+   "stars": 6564,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "removemacai-darwin-arm64.tar.gz",
+      "tag": "v1.3.6",
+      "sha256": "0d377f74a3dba618dc8ec234b158ce4b95811f889df6e9ef68a49d3cb4c35be9",
+      "url": "https://github.com/omlahore/RemoveMacAI/releases/download/v1.3.6/removemacai-darwin-arm64.tar.gz",
+      "release_date": "2026-12-13",
+      "bytes": 880975
+     }
+    },
+    "non_passa": {
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "rpcs3",
+   "name": "rpcs3",
+   "repo": "https://github.com/RPCS3/rpcs3",
+   "author": "RPCS3",
+   "license": "GPL-2.0",
+   "releases": "https://github.com/RPCS3/rpcs3/releases",
+   "stars": 20628,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "whisky",
+   "name": "Whisky",
+   "repo": "https://github.com/frankea/Whisky",
+   "author": "frankea",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/frankea/Whisky/releases",
+   "stars": 1251,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Whisky-3.10.5.dmg",
+      "tag": "app-v3.10.5",
+      "sha256": "4d9c1e6970ce6e941990314b33f737f0747355adf5dda04eb95877bd581f684c",
+      "url": "https://github.com/frankea/Whisky/releases/download/app-v3.10.5/Whisky-3.10.5.dmg",
+      "release_date": "2026-12-05",
+      "bytes": 13557414
+     }
+    },
+    "non_passa": {
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "qlmarkdown",
+   "name": "QLMarkdown",
+   "repo": "https://github.com/sbarex/QLMarkdown",
+   "author": "sbarex",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/sbarex/QLMarkdown/releases",
+   "stars": 3838,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "flux-markdown",
+   "name": "flux-markdown",
+   "repo": "https://github.com/xykong/flux-markdown",
+   "author": "xykong",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/xykong/flux-markdown/releases",
+   "stars": 1388,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "FluxMarkdown.dmg",
+      "tag": "v1.65.962",
+      "sha256": "2e196dc127f044e1cdd152596ca1e9467102b14ea3dd7edbd5a74fa5cd056d85",
+      "url": "https://github.com/xykong/flux-markdown/releases/download/v1.65.962/FluxMarkdown.dmg",
+      "release_date": "2026-12-11",
+      "bytes": 33244314
+     }
+    },
+    "non_passa": {
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "sourcecodesyntaxhighlight",
+   "name": "SourceCodeSyntaxHighlight",
+   "repo": "https://github.com/sbarex/SourceCodeSyntaxHighlight",
+   "author": "sbarex",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/sbarex/SourceCodeSyntaxHighlight/releases",
+   "stars": 4372,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "brew",
+   "name": "brew",
+   "repo": "https://github.com/Homebrew/brew",
+   "author": "Homebrew",
+   "license": "BSD-2-Clause",
+   "releases": "https://github.com/Homebrew/brew/releases",
+   "stars": 50574,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "solo pacchetti di un altro componente",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  },
+  {
+   "id": "create-tauri-app",
+   "name": "create-tauri-app",
+   "repo": "https://github.com/tauri-apps/create-tauri-app",
+   "author": "tauri-apps",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/tauri-apps/create-tauri-app/releases",
+   "stars": 1663,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/tauri-apps/awesome-tauri/dev/README.md"
+  },
+  {
+   "id": "ambie",
+   "name": "ambie",
+   "repo": "https://github.com/jenius-apps/ambie",
+   "author": "jenius-apps",
+   "license": "MIT",
+   "releases": "https://github.com/jenius-apps/ambie/releases",
+   "stars": 2244,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md"
+  },
+  {
+   "id": "explorerpatcher",
+   "name": "ExplorerPatcher",
+   "repo": "https://github.com/valinet/ExplorerPatcher",
+   "author": "valinet",
+   "license": "GPL-2.0",
+   "releases": "https://github.com/valinet/ExplorerPatcher/releases",
+   "stars": 34561,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "solo pacchetti di un altro componente"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md"
+  },
+  {
+   "id": "nomeiryoui",
+   "name": "noMeiryoUI",
+   "repo": "https://github.com/Tatsu-syo/noMeiryoUI",
+   "author": "Tatsu-syo",
+   "license": "MIT",
+   "releases": "https://github.com/Tatsu-syo/noMeiryoUI/releases",
+   "stars": 6837,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "solo pacchetti di un altro componente"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md"
+  },
+  {
+   "id": "sophia-script-for-windows",
+   "name": "Sophia-Script-for-Windows",
+   "repo": "https://github.com/farag2/Sophia-Script-for-Windows",
+   "author": "farag2",
+   "license": "MIT",
+   "releases": "https://github.com/farag2/Sophia-Script-for-Windows/releases",
+   "stars": 10034,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "windows/x64": {
+      "asset": "Sophia.Script.for.Windows.10.v7.1.0.zip",
+      "tag": "8.1.0",
+      "sha256": "ecc11da7632033a8481bf11079b51bbc4f04e028b8ddb617f319d0e7634a2b0b",
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/releases/download/8.1.0/Sophia.Script.for.Windows.10.v7.1.0.zip",
+      "release_date": "2026-10-31",
+      "bytes": 487889
+     }
+    },
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md"
+  },
+  {
+   "id": "retrobar",
+   "name": "RetroBar",
+   "repo": "https://github.com/dremin/RetroBar",
+   "author": "dremin",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/dremin/RetroBar/releases",
+   "stars": 4506,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md"
+  },
+  {
+   "id": "variety",
+   "name": "variety",
+   "repo": "https://github.com/varietywalls/variety",
+   "author": "varietywalls",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/varietywalls/variety/releases",
+   "stars": 1737,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md"
+  },
+  {
+   "id": "libredb-studio",
+   "name": "libredb-studio",
+   "repo": "https://github.com/libredb/libredb-studio",
+   "author": "libredb",
+   "license": "MIT",
+   "releases": "https://github.com/libredb/libredb-studio/releases",
+   "stars": 1411,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "linux/x64": {
+      "asset": "libredb-studio-desktop-2.0.0-linux-x64.AppImage",
+      "tag": "2.0.0",
+      "sha256": "519772a28364a92b73266c7279b044168ad6d9bf1e8837c0f2c3b6a5c0e56a79",
+      "url": "https://github.com/libredb/libredb-studio/releases/download/2.0.0/libredb-studio-desktop-2.0.0-linux-x64.AppImage",
+      "release_date": "2026-12-11",
+      "bytes": 214333944
+     }
+    },
+    "non_passa": {
+     "macos/arm64": "solo pacchetti di un altro componente",
+     "windows/x64": "solo pacchetti di un altro componente"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md"
+  },
+  {
+   "id": "persepolis",
+   "name": "persepolis",
+   "repo": "https://github.com/persepolisdm/persepolis",
+   "author": "persepolisdm",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/persepolisdm/persepolis/releases",
+   "stars": 7506,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "persepolis_5.2.0_macos.dmg",
+      "tag": "5.2.0",
+      "sha256": "548b4b07904f8ec57d7f5d746459bf32a1bd0e0ae710e58108a37e3f17043895",
+      "url": "https://github.com/persepolisdm/persepolis/releases/download/5.2.0/persepolis_5.2.0_macos.dmg",
+      "release_date": "2025-07-14",
+      "bytes": 82815958
+     },
+     "linux/x64": {
+      "asset": "persepolis_5.2.0.2_all.deb",
+      "tag": "5.2.0",
+      "sha256": "2cdbdd8e9f6669958d1ad03aaf1b29bd0e883f09ac0efe3701fed57b41f8160b",
+      "url": "https://github.com/persepolisdm/persepolis/releases/download/5.2.0/persepolis_5.2.0.2_all.deb",
+      "release_date": "2025-07-14",
+      "bytes": 297062
+     }
+    },
+    "non_passa": {
+     "windows/x64": "solo pacchetti di un altro componente"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md"
+  },
+  {
+   "id": "waydroid",
+   "name": "waydroid",
+   "repo": "https://github.com/waydroid/waydroid",
+   "author": "waydroid",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/waydroid/waydroid/releases",
+   "stars": 12687,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md"
+  },
+  {
+   "id": "yt-dlp",
+   "name": "yt-dlp",
+   "repo": "https://github.com/yt-dlp/yt-dlp",
+   "author": "yt-dlp",
+   "license": "Unlicense",
+   "releases": "https://github.com/yt-dlp/yt-dlp/releases",
+   "stars": 215336,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "yt-dlp_macos.zip",
+      "tag": "2026.12.12",
+      "sha256": "29148ce37b511c90c7df1972b0c42746b20eef22dfc307224a1364ca3b5e1991",
+      "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_macos.zip",
+      "release_date": "2026-12-13",
+      "bytes": 55660414
+     },
+     "linux/x64": {
+      "asset": "yt-dlp_linux.zip",
+      "tag": "2026.12.12",
+      "sha256": "37490532c844b62736f0625b355ef7af7f9006ffc7a7fcb51a4a0edd07294367",
+      "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_linux.zip",
+      "release_date": "2026-12-13",
+      "bytes": 41508826
+     },
+     "windows/x64": {
+      "asset": "yt-dlp.exe",
+      "tag": "2026.12.12",
+      "sha256": "4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6",
+      "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe",
+      "release_date": "2026-12-13",
+      "bytes": 23676803
+     }
+    },
+    "non_passa": {},
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md"
+  },
+  {
+   "id": "cookcli",
+   "name": "CookCLI",
+   "repo": "https://github.com/cooklang/CookCLI",
+   "author": "cooklang",
+   "license": "MIT",
+   "releases": "https://github.com/cooklang/CookCLI/releases",
+   "stars": 1473,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "linux/x64": {
+      "asset": "cookcli_0.42.0-1_amd64.deb",
+      "tag": "v0.42.0",
+      "sha256": "16046b9f63645d9f7b6839c6d67122b9484bf41588e5bc76d93d373038992d1e",
+      "url": "https://github.com/cooklang/cookcli/releases/download/v0.42.0/cookcli_0.42.0-1_amd64.deb",
+      "release_date": "2026-12-01",
+      "bytes": 9437124
+     }
+    },
+    "non_passa": {
+     "macos/arm64": "solo pacchetti di un altro componente",
+     "windows/x64": "solo pacchetti di un altro componente"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md"
+  },
+  {
+   "id": "sway",
+   "name": "sway",
+   "repo": "https://github.com/swaywm/sway",
+   "author": "swaywm",
+   "license": "MIT",
+   "releases": "https://github.com/swaywm/sway/releases",
+   "stars": 17618,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md"
+  },
+  {
+   "id": "niri",
+   "name": "niri",
+   "repo": "https://github.com/niri-wm/niri",
+   "author": "niri-wm",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/niri-wm/niri/releases",
+   "stars": 29557,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md"
+  },
+  {
+   "id": "cyberduck",
+   "name": "cyberduck",
+   "repo": "https://github.com/iterate-ch/cyberduck",
+   "author": "iterate-ch",
+   "license": "GPL-3.0",
+   "releases": "https://github.com/iterate-ch/cyberduck/releases",
+   "stars": 4958,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Cyberduck-9.6.0.46406.pkg",
+      "tag": "release-9-6-0",
+      "sha256": "1b1f10499abd4ac74f1699898acdab677c63b450baeb376856cfee26174937a9",
+      "url": "https://github.com/iterate-ch/cyberduck/releases/download/release-9-6-0/Cyberduck-9.6.0.46406.pkg",
+      "release_date": "2026-11-05",
+      "bytes": 180585682
+     },
+     "windows/x64": {
+      "asset": "Cyberduck-Installer-9.6.0.46406.msi",
+      "tag": "release-9-6-0",
+      "sha256": "a59c54fb56957c2451222b0f6ba5584ba159a4c2c75cfe89633856a64ba15aac",
+      "url": "https://github.com/iterate-ch/cyberduck/releases/download/release-9-6-0/Cyberduck-Installer-9.6.0.46406.msi",
+      "release_date": "2026-11-05",
+      "bytes": 89780224
+     }
+    },
+    "non_passa": {
+     "linux/x64": "solo pacchetti di un altro componente"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/Axorax/awesome-free-apps/main/README.md"
+  }
+ ]
+}

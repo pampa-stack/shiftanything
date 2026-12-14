@@ -26,7 +26,7 @@ Le ricevute sono nella PR 667:
 ## Aggiornamento automatico 0.28.0 → 0.29.0
 - **Linux** (container Ubuntu 24.04, utente non privilegiato, pkexec): un clic, riavvio da solo, `dpkg` 0.29.0. Il binario installato `1de835e5…` è uguale a quello del deb pubblicato.
 - **Windows** (VM, utente standard, nessun UAC): un clic sul banner, riavvio da solo. L'exe installato `24558a1c…` è uguale a quello del setup pubblicato, e la voce di disinstallazione dell'utente dice 0.29.0.
-- **Mac:** prova chiesta alla regia sul Pro, esito da aggiungere.
+- **Mac** (Pro arm64, macOS 26.4, profilo pulito con HOME isolata): DMG 0.28.0 pubblicato in `~/Applications`, banner «0.29.0», un clic su «Installa» e riavvio da solo dalla stessa cartella (PID 50725 → 52560). Entro 43 s la versione è 0.29.0, nessuna password né Touch ID. L'eseguibile dopo il riavvio è uguale byte per byte a quello del DMG 0.29.0 pubblicato (`9eda0a82…`).
 
 ## Da sapere
 - Le note dicono «Si installano con un clic: 540 / 753 / 558» (ricette), mentre App mostra 533 / 750 / 547: il primo punto delle novità lo spiega. Allinearli è la #674.

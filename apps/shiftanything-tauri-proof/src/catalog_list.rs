@@ -49,19 +49,9 @@ fn platform_names(platform: Option<Platform>) -> Option<(String, String)> {
     platform.map(|p| (p.os.label().to_ascii_lowercase(), p.arch.label().to_ascii_lowercase()))
 }
 
-/// Only an id with a recipe compiled into this version can be listed as installable: a native
-/// recipe, or an approved Flathub identity for its card. This is a filter on what a signed file can
-/// name, not the install gate: every install request is still checked by
-/// `automation::Request::validate` (which also pins the repository), then by asset, checksum and
-/// publisher checks. (A stricter copy of `validate` here would drop `invoke-community`, whose
-/// recipe downloads from `invoke-ai/launcher` while its card points at `invoke-ai/InvokeAI`.)
+/// Only an id with a recipe compiled into this version can be listed as installable (`curated::has_recipe`).
 fn has_recipe(id: &str) -> bool {
-    use artcraft_launcher_core::flathub;
-    // Only the cards built into this version: a card from the signed file never has a recipe.
-    curated::NATIVE_APPS.iter().any(|app| app.id == id)
-        || curated::bundled()
-            .iter()
-            .any(|card| card.id == id && (flathub::approved_catalog_identity(card) || flathub::catalog_flatpak_id(card).is_some()))
+    curated::has_recipe(id)
 }
 
 /// The list built into the app, without looking at the network or at any saved copy.

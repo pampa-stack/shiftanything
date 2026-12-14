@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Own Air proof: old install/open, normal update, new open, native remove."""
 import datetime
+import errno as errno_names
 from contextlib import contextmanager
 import hashlib
 import importlib.util
@@ -40,6 +41,11 @@ PREFERENCE_PROOFS = {
 
 
 def check_preferences(app_name, preferences, reason):
+    from system_preferences import retry_interrupted
+    retry_interrupted(scan_preference_names, app_name, preferences, reason)
+
+
+def scan_preference_names(app_name, preferences, reason):
     # Inspect entry names only. ByHost may be absent in a new account.
     for folder in (preferences, preferences / 'ByHost'):
         if folder.is_symlink():
@@ -56,20 +62,100 @@ def check_preferences(app_name, preferences, reason):
                 raise
 
 
+def proof_group_pids(group):
+    """PIDs now in the process group, read with ps. Empty if ps cannot say."""
+    try:
+        out = subprocess.run(['/bin/ps', '-axo', 'pid=,pgid='], capture_output=True,
+                             text=True, timeout=10, check=True).stdout
+    except (OSError, subprocess.SubprocessError):
+        return set()
+    pids = set()
+    for line in out.splitlines():
+        fields = line.split()
+        if len(fields) == 2 and fields[1] == str(group):
+            pids.add(int(fields[0]))
+    return pids
+
+
+def recorded_pids_alive(pids):
+    """Check each recorded PID alone: killpg's EPERM does not say which member refused."""
+    for pid in pids:
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            continue
+        except PermissionError:
+            continue  # Alive but not ours (reused PID, other user): not a proof process.
+        return True
+    return False
+
+
+# Command names macOS itself starts on behalf of an app (LaunchServices and friends).
+KNOWN_SYSTEM_HELPERS = {'lsd', 'lsboxd', 'coreservicesd', 'launchservicesd', 'iconservicesagent'}
+
+
+def group_members(group):
+    """Live members of the group, read with ps -g. Command name only, never a path."""
+    try:
+        out = subprocess.run(['/bin/ps', '-g', str(group), '-o', 'pid=,ppid=,pgid=,uid=,comm='],
+                             capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    members = []
+    for line in out.splitlines():
+        fields = line.split(None, 4)
+        if len(fields) == 5 and fields[0].isdigit():
+            members.append({'pid': fields[0], 'ppid': fields[1], 'pgid': fields[2],
+                            'uid': fields[3], 'comm': os.path.basename(fields[4].strip())})
+    return members
+
+
+def survivors_report(group, error):
+    """One line for the receipt: the exact errno and who is alive in the group."""
+    code = 'none'
+    if error is not None and error.errno is not None:
+        code = f'{errno_names.errorcode.get(error.errno, "unknown")} ({error.errno})'
+    members = group_members(group)
+    if members is None:
+        return f'errno {code}; ps could not list group {group}'
+    if not members:
+        return f'errno {code}; ps lists no live process in group {group}'
+    listing = '; '.join(f"pid {m['pid']} ppid {m['ppid']} pgid {m['pgid']} uid {m['uid']} comm {m['comm']}"
+                        for m in members)
+    names = {m['comm'] for m in members}
+    kind = ''
+    if names <= KNOWN_SYSTEM_HELPERS:
+        kind = ' [only a known macOS system helper is alive; regia decides]'
+    return f'errno {code}; live in group {group}: {listing}{kind}'
+
+
 def stop_preference_proof_group(process):
     # A worker can outlive the app. Address its group even if the leader exited.
+    # macOS killpg answers EPERM when a target has another user's id (killpg(2)),
+    # POSIX kill(2) when no target may be signalled; neither says one of ours lives.
+    recorded = {process.pid}
+    last_error = None
     for sig in (signal.SIGTERM, signal.SIGKILL):
         try:
+            recorded |= proof_group_pids(process.pid)
             os.killpg(process.pid, sig)
             deadline = time.monotonic() + 5
             while time.monotonic() < deadline:
                 process.poll()  # Reap our own child before checking for group members.
+                recorded |= proof_group_pids(process.pid)
                 os.killpg(process.pid, 0)
                 time.sleep(0.1)
         except ProcessLookupError:
             process.wait(timeout=5)
             return
-    raise RuntimeError('STOP preference proof processes survived shutdown')
+        except PermissionError as error:
+            last_error = error
+            if not recorded_pids_alive(recorded):
+                process.poll()
+                return
+            # One of our processes still lives: keep going to the next signal.
+    raise RuntimeError('STOP preference proof processes survived shutdown: '
+                       + survivors_report(process.pid, last_error))
 
 
 def preference_sandbox_command(preferences, executable):
@@ -145,9 +231,11 @@ def native_phase(root, app_id, name, env):
 
 
 def seed_downloads(root, home, app_id, packages):
-    """Optional MAIN-authorized predownload, still rechecked by the native backend."""
+    """Stage reviewed downloads for the native installer or isolated LabPlot proof."""
     source = root / 'prefetch' / app_id
     if not source.exists() and not source.is_symlink():
+        if app_id == 'labplot':
+            raise RuntimeError('STOP LabPlot requires the two reviewed DMGs in prefetch/labplot')
         return
     approved = {'grass-gis', 'jasp', 'frescobaldi', 'tigervnc', 'librepcb', 'kid3', 'labplot', 'wireshark'}
     if app_id not in approved or source.resolve() != source or not source.is_dir():
@@ -181,16 +269,40 @@ def seed_downloads(root, home, app_id, packages):
         print('PASS predownload copied and SHA-256 checked', name, flush=True)
 
 
-def check_tcc_evidence(log, bid, applications, process_ids, phase_name):
+def check_tcc_evidence(log, bid, applications, process_ids, phase_name, reread=None):
     from tcc_permissions import permission_evidence
-    evidence = permission_evidence(log, {bid}, application_root=applications,
-                                   process_ids={int(pid) for pid in process_ids})
-    services = sorted({service.removeprefix('kTCCService') for row in evidence['requests'] for service in row['services']})
-    print('TCC', phase_name, 'services', services, 'prompted', evidence['prompted'], flush=True)
-    print('TCC OPEN EVIDENCE', json.dumps(evidence, sort_keys=True), flush=True)
+    pids = {int(pid) for pid in process_ids}
+
+    def inspect(lines):
+        evidence = permission_evidence(lines, {bid}, application_root=applications, process_ids=pids)
+        services = sorted({service.removeprefix('kTCCService') for row in evidence['requests'] for service in row['services']})
+        print('TCC', phase_name, 'services', services, 'prompted', evidence['prompted'], flush=True)
+        print('TCC OPEN EVIDENCE', json.dumps(evidence, sort_keys=True), flush=True)
+        return evidence
+
+    evidence = inspect(log)
+    if not evidence['complete'] and not evidence['prompted'] and reread is not None:
+        print('TCC', phase_name, 'retry incomplete evidence', flush=True)
+        # A later snapshot can add missing records but cannot erase an observed request.
+        evidence = inspect(log + '\n' + reread())
     if not evidence['complete'] or evidence['prompted']:
         raise RuntimeError('STOP permission prompt or incomplete TCC evidence')
     return evidence
+
+
+def prepare_window_observers(root, common):
+    # Run the actual binaries through macOS first-run checks while no app is open.
+    # Their self-tests work on synthetic data and do not request access or click.
+    deadline = time.monotonic() + common.VERIFICATION_TIMEOUT
+    for name in ('window-info', 'verification-window'):
+        try:
+            result = subprocess.run([str(root / name), '--test'], capture_output=True, text=True,
+                                    timeout=common.remaining_wait(deadline, common.VERIFICATION_TIMEOUT))
+        except subprocess.TimeoutExpired as error:
+            raise RuntimeError(f'STOP preflight of {name} timed out; never answered') from error
+        if result.returncode != 0 or not result.stdout.startswith('PASS '):
+            raise RuntimeError(f'STOP preflight of {name} failed: ' + (result.stdout + result.stderr)[-1400:])
+        print(f'PASS {name} executed its self-test before app opening', flush=True)
 
 
 def main():
@@ -226,7 +338,11 @@ def main():
                               capture_output=True, text=True, timeout=20)
     assert 'NO WINDOWS' in observer.stdout and 'trusted=true' in observer.stdout
     print('PASS own AX observer trusted; no permission requested', flush=True)
-    print('NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout', flush=True)
+    if app_id == 'labplot':
+        prepare_window_observers(root, common)
+        print('LABPLOT PROOF: stage the reviewed private DMGs, observe both openings and move the copy to private Trash', flush=True)
+    else:
+        print('NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout', flush=True)
     env = {key: value for key, value in os.environ.items()
            if key in {'HOME', 'CFFIXED_USER_HOME', 'TMPDIR', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME',
                       'XDG_CACHE_HOME', 'CRAFT_VERSIONS_FILE'}}
@@ -263,9 +379,9 @@ def main():
         main_pattern = '^' + re.escape(str(bundle / 'Contents/MacOS')) + '/'
         ids = []
         for _ in range(40):
+            common.system_windows(root, verifying_app=recipe['name'])
             if app is not None and app.poll() is not None:
                 raise RuntimeError(f"STOP sandboxed {recipe['name']} exited during startup (status {app.returncode})")
-            common.system_windows(root, verifying_app=recipe['name'])
             ids = common.pids(['-f', main_pattern])
             if ids:
                 break
@@ -282,9 +398,21 @@ def main():
         print('APP OPEN EVIDENCE', kind, '\n' + state, flush=True)
         reject_known_startup_failure(app_id, state)
         bid = identity['CFBundleIdentifier']
-        log = common.run(['/usr/bin/log', 'show', '--start', opened, '--style', 'compact',
-                          '--predicate', 'subsystem == "com.apple.TCC"'], 90)
-        check_tcc_evidence(log, bid, home / 'Applications', ids, phase_name)
+
+        from system_preferences import retry_interrupted
+
+        log_command = ['/usr/bin/log', 'show', '--start', opened, '--style', 'compact',
+                       '--predicate', 'subsystem == "com.apple.TCC"']
+
+        def read_tcc_log():
+            return retry_interrupted(common.run, log_command, 90)
+
+        def reread_tcc_log():
+            time.sleep(1)
+            common.system_windows(root, verifying_app=recipe['name'])
+            return read_tcc_log()
+
+        check_tcc_evidence(read_tcc_log(), bid, home / 'Applications', ids, phase_name, reread=reread_tcc_log)
         for sig in (signal.SIGTERM, signal.SIGKILL):
             for pid in common.pids(['-f', pattern]):
                 try:

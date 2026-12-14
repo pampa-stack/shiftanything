@@ -90,6 +90,11 @@
                 }
               }
             }
+          },
+          "senza_filtri": {
+            "type": "boolean",
+            "const": true,
+            "description": "Modello o strumento senza i filtri di rifiuto: entra con il badge «Senza filtri» (0.30)."
           }
         }
       }

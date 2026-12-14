@@ -85,9 +85,11 @@ PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder", "Flatpak"}), 
 # lettura statica delle sue proprietà (`msi_scope`, come windows_generic.rs) determina
 # l’ambito: per utente, oppure ALLUSERS=1 con consenso amministratore.
 WINDOWS_KINDS = {".exe": "SetupExe", ".zip": "PortableZip", ".msi": "Msi"}
-# Le regole che il launcher non ha ancora, e i formati che possono portarle: l'esito le registra e non offre niente.
+# Le regole registrate nell'esito e i formati che possono portarle.
+MAC_CMS_RULE = "copia_developer_id_verifica_mac"
+MAC_CMS_KINDS = frozenset({"Dmg", "MacZip", "MacTarGz"})
 RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso", "eseguibile_senza_app",
-                   "archivio_nell_archivio", "installatore_pkg", "archivio_tar"})
+                   "archivio_nell_archivio", "installatore_pkg", "archivio_tar", MAC_CMS_RULE})
 RULE_KINDS = {"macos/arm64": frozenset({"Dmg", "MacZip", "MacPkg", "MacTarGz", "MacTarXz"})}
 FIRST_TIME_KINDS = frozenset()
 # Le regole che il launcher ha (crates/core/src/standard.rs): con queste il tasto c'è, dietro il sì della persona.
@@ -706,18 +708,24 @@ def entry_of(app_id, system, row, mac, today, linux=None, windows=None, flathub_
     if not reading or reading.get("sha256") != row["sha256"]:
         return None, "pacchetto Mac non ancora letto"
     rule = reading["rule"]
+    if str(reading.get("reader", "")).startswith("linux-cms-"):
+        if not linux_mac_copy(reading, row):
+            return None, "lettura Linux senza ricetta di copia Mac e Team ID per gli stessi byte"
+        rule = MAC_CMS_RULE
     if rule == "fuori":
         return None, reading["why"]
     app = reading.get("app") or {}
     entry = {**base, "kind": kind, "sample": in_sample(app_id)}
     if rule == "nessuna" and kind not in PROVEN_KINDS[system]:
         rule = "archivio_tar"
+    if rule == MAC_CMS_RULE and (kind not in MAC_CMS_KINDS or not row["asset"].endswith((".dmg", ".zip", ".tar.gz", ".tgz"))):
+        return None, "formato di copia non supportato dal launcher"
     # The launcher reads the file name's suffix as it is written: `.dmg`, `.zip`, `.tar.gz`, `.tgz` and `.pkg` only.
     if rule == "nessuna" and not row["asset"].endswith((".dmg", ".zip", ".tar.gz", ".tgz", ".pkg")):
         return None, "estensione del file che il launcher non riconosce"
     # The launcher installs only a bundle whose version is the release's own, with or without a consent.
     if app and (plain_version(row["tag"]) is None or plain_version(row["tag"]) != plain_version(app.get("version"))):
-        if rule == "nessuna" or (rule in CONSENT_RULES and plain_version(row["tag"]) is not None):
+        if rule in ("nessuna", MAC_CMS_RULE) or (rule in CONSENT_RULES and plain_version(row["tag"]) is not None):
             return None, f"la versione dentro l'app ({app.get('version')}) non è quella della release ({row['tag']})"
     # Found installing LibreCAD v2.2.1.6: a tag the launcher cannot read is never installed. Furnace has its own reader.
     if rule in CONSENT_RULES and plain_version(row["tag"]) is None and app_id != "furnace":
@@ -725,17 +733,40 @@ def entry_of(app_id, system, row, mac, today, linux=None, windows=None, flathub_
     identity = mac_identity(reading, app_id)
     if identity:
         entry["mac"] = identity
+    if rule == MAC_CMS_RULE:
+        try:
+            check_identity(identity, app_id, complete=True)
+        except Refused as error:
+            return None, str(error)
+        return {**entry, "rule": rule}, ""
     if rule == "nessuna":
         return entry, ""
     return {**entry, "rule": rule}, reading["why"]
 
 
+MAC_CMS_READER = "linux-cms-v2"
+
+
+def linux_mac_copy(reading, row):
+    """Match the exact measured asset and require a Team ID for the user-copy recipe."""
+    app = reading.get("app") or {}
+    return (reading.get("reader") == MAC_CMS_READER
+            and reading.get("hash_verified") is True
+            and all(reading.get(field) == row.get(field) and row.get(field) is not None
+                    for field in ("sha256", "bytes", "url", "asset"))
+            and reading.get("structural_pass") is True and reading.get("checks", {}).get("scope") == "user"
+            and reading.get("apps") == 1 and not reading.get("license") and not reading.get("inner")
+            and app.get("depth") == 1 and "arm64" in app.get("archs", [])
+            and isinstance(app.get("team"), str) and re.fullmatch(r"[A-Z0-9]{10}", app["team"]) is not None)
+
+
 def mac_identity(reading, app_id):
     """Ciò che la lettura ha trovato nel pacchetto, nelle sole forme che il launcher accetta. Il team
-    c'è solo se i controlli di Apple sono passati: senza, il launcher chiede il consenso."""
+    viene dalla verifica Air o dal firmatario CMS di una ricetta di copia Linux."""
     app = reading.get("app") or {}
     found = {"bundle_id": app.get("bundle_id"), "bundle_name": app.get("bundle_name"),
-             "team": app.get("team") if app.get("signature", "developer_id_notarizzata") == "developer_id_notarizzata" else None,
+             "team": app.get("team") if (app.get("signature", "developer_id_notarizzata") == "developer_id_notarizzata"
+                                         or reading.get("reader") == MAC_CMS_READER) else None,
              "minimum_macos": str(app["minimum_macos"]) if app.get("minimum_macos") else None, "inner": reading.get("inner")}
     programs = reading.get("programs") or []
     own = [p for p in programs if standard.squash(app_id) in standard.squash(p.rsplit("/", 1)[-1])]
@@ -914,8 +945,13 @@ def validate(auto, card_ids, verified):
                 allowed = RULE_KINDS.get(f"{system}/{arch}", frozenset()) if rule else kinds
                 if entry["kind"] not in allowed:
                     raise Refused(f"{where}: formato {entry['kind']} non provato su questo sistema")
-                if system == "macos" and (rule is None or identity is not None):
-                    check_identity(identity, where, complete=rule is None)
+                if rule == MAC_CMS_RULE:
+                    if f"{system}/{arch}" != "macos/arm64" or entry["kind"] not in MAC_CMS_KINDS:
+                        raise Refused(f"{where}: la copia Developer ID richiede un archivio Mac Apple Silicon")
+                    if isinstance(identity, dict) and identity.keys() & {"inner", "program"}:
+                        raise Refused(f"{where}: la copia Developer ID richiede un bundle alla radice")
+                if system == "macos" and (rule in (None, MAC_CMS_RULE) or identity is not None):
+                    check_identity(identity, where, complete=rule in (None, MAC_CMS_RULE))
                 elif identity is not None:
                     raise Refused(f"{where}: l'identità Mac sta solo in un esito Mac")
                 if not isinstance(entry["sha256"], str) or not SHA256_RULE.fullmatch(entry["sha256"]):
@@ -1010,6 +1046,9 @@ def offers(entry):
     if "rule" not in entry:
         return True
     identity = entry.get("mac") or {}
+    if entry["rule"] == MAC_CMS_RULE:
+        return (entry["kind"] in MAC_CMS_KINDS and not identity.keys() & {"inner", "program"}
+                and all(identity.get(field) for field in ("bundle_id", "bundle_name", "team")))
     return (entry["rule"] in CONSENT_RULES and entry["kind"] in ("Dmg", "MacZip", "MacTarGz") and "program" not in identity
             and identity.get("bundle_id") not in (None, "com.github.Electron") and bool(identity.get("bundle_name")))
 
@@ -1224,7 +1263,13 @@ def main(argv=None):
             previous_path = args.out or COUNTS
             previous = read_json(previous_path) if previous_path.exists() else None
             eligible = passing_ids(read_json(args.esiti))
-            repo_catalog = read_json(args.repo_catalog) if args.repo_catalog.exists() else {}
+            if args.repo_catalog.exists():
+                repo_catalog = read_json(args.repo_catalog)
+            else:
+                import catalogo_repo
+
+                feed_source = ROOT / "data" / "repo" / "repo-verificati.jsonl"
+                repo_catalog = catalogo_repo.feed([feed_source], read_json(CARDS)) if feed_source.exists() else {}
             route_file = ROOT / "tools/snap_verificati.json"
             snap = read_json(route_file) if route_file.exists() else {}
             snapshot = count_document(read_json(CARDS), read_json(VERIFIED), auto, read_json(args.repo),

@@ -634,7 +634,11 @@ impl NativeBackend {
             }
         };
         let source: Option<Arc<dyn ReleaseSource>> = if channel == artcraft_launcher_core::nightly::InstallChannel::Stable {
-            http.clone().map(|h| Arc::new(GitHubSource::new(h, paths.release_cache())) as Arc<dyn ReleaseSource>)
+            http.clone().map(|h| {
+                // The signed file of releases answers first; GitHub's API is the way out (#661).
+                let feed = crate::shift_releases::ReleaseFeed::new(&paths, h.clone());
+                Arc::new(crate::shift_releases::FeedSource::new(GitHubSource::new(h, paths.release_cache()), feed)) as Arc<dyn ReleaseSource>
+            })
         } else {
             None
         }; // Nightly never reads/writes the ordinary release-body cache.
@@ -3142,8 +3146,7 @@ fn with_package_here(
     if app.id == LAUNCHER_ID
         || shared.channel != artcraft_launcher_core::nightly::InstallChannel::Stable
         || repository_route(app.id, Some(platform), shared.channel)
-        || !(shared.has_copy(app) || artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform))
-        || !(shared.has_copy(app) || artcraft_launcher_core::platform::reviewed_recipe_on(&stems, platform))
+        || !artcraft_launcher_core::platform::stand_in_allowed(&stems, platform, shared.has_copy(app))
         || has_package(release)
     {
         return latest;

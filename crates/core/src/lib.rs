@@ -34,6 +34,7 @@ pub mod release;
 pub mod rollback;
 pub mod shift_cards;
 pub mod shift_catalog;
+pub mod shift_releases;
 pub mod snap;
 pub mod standard;
 pub mod status;

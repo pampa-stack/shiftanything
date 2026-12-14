@@ -146,6 +146,31 @@ scarica) dice tag, nome del file, SHA-256 e formato. È l'unico dato del file ch
 Si rigenera con `python3 tools/controllo_automatico.py build` (letture Mac da `tools/lettura_statica_mac.py`, su un
 Mac e senza aprire le app).
 
+## Da dove arrivano le app (decisioni di Pampa del 13 dicembre 2026)
+
+Obiettivo: almeno 2.000-3.000 app con Installa **per ogni sistema** (Mac, Linux e Windows ciascuno), come minimo
+da superare verso 10.000; nella sezione Repo tutte le repository che si trovano, oltre 10.000. Tutto da script.
+
+- **Store senza soglia di stelle.** Per le app che arrivano da Homebrew, winget, Scoop, Chocolatey, Flathub e Snap
+  non vale la soglia delle 1.000 stelle; vale solo per le schede Repo prese da GitHub.
+- **File dal sito del produttore.** Oltre al file della release GitHub del progetto, si accetta il file sul sito
+  ufficiale del produttore quando lo store (winget, Homebrew, Chocolatey, Scoop) ne pubblica l'hash.
+- **Solo app gratuite.** Licenza gratuita dichiarata: open source o freeware, scritto chiaro sulla scheda.
+- **Ogni fonte gratuita va bene** (13:40): store, release, e anche indici aperti come ecosyste.ms (packages, repos,
+  liste awesome) e le altre librerie e indici aperti, purché i loro termini non vietino la lettura automatica.
+- **Controlli che restano obbligatori.** Hash verificato scaricando in streaming, architettura giusta, versione non
+  indietro rispetto allo store, installazione per utente senza elevazione; sul Mac firma Developer ID e
+  notarizzazione controllate al momento di installare.
+- **Esclusi.** MacUpdate (nessuna API pubblica, termini contrari alla lettura automatica). Contenuti sessuali
+  espliciti (nsfw, porno, hentai); le repository di AI senza censura (per esempio strumenti di abliterazione,
+  modelli e frontend locali) entrano nella sezione Repo.
+- **Testi delle schede** scritti o tradotti solo con i piani a quota già pagati, mai con API a pagamento, mai
+  copiati dai README.
+- **Nuova versione** del launcher ogni volta che le app con Installa crescono di almeno 100.
+
+Fonte: decisioni di Pampa passate dalla regia (ORCHESTRATORE) a SHIFTANYTHING - MAIN il 13 dicembre 2026,
+alle 13:35 e alle 13:40; il piano con i numeri per fonte è nella issue #580.
+
 ## Cosa non può fare
 
 - **Non porta altre ricette.** Oltre a quelle sopra, nessuna ricetta, identità Flathub, pacchetto o checksum vengono
@@ -254,6 +279,68 @@ SHIFT_CATALOG_RELEASE=1 cargo test -p artcraft-launcher-core shift_catalog
 Il primo dice se l'edizione v1 e v2 coincide con i dati e le schede di adesso; gli altri due rifanno la stessa prova con i test Python e Rust,
 che senza `SHIFT_CATALOG_RELEASE=1` controllano solo la forma. Poi pubblicare il v1 e il v2 come sopra **prima** dell'uscita, così chi
 aggiorna trova subito il v2. L'app che esce porta l'edizione incorporata di questo momento: per questo dev'essere fresca qui.
+
+## Il feed delle release (#661)
+
+`shift-releases-v1.signed`, nella stessa release `catalogo`, porta le ultime release di tutti i repo che il launcher chiede all'API di GitHub,
+così non le chiede uno per uno. Lo scrive `tools/feed_rilasci.py` con lo schema FISSO del commento 7676465600 dell'issue #661
+(`schema`, `sequence`, `generated`, `expires`, `latest`, `releases`: owner/repo → release con gli stessi campi dell'API) e con l'aggiunta del MAIN
+(stesso issue, 13 dic 18:40 UTC: il campo `latest` e la regola delle release da tenere). Il v1 e il v2 del catalogo non cambiano.
+
+- **Quali repo** (`python3 tools/feed_rilasci.py repos`): le app di `crates/core/catalog.toml`, le ricette `COMMUNITY_RECIPES` di `curated.rs`
+  e le schede di `curated.json` che `auto-checked-platforms.json` trasforma in ricetta; il repo chiesto è `release_repository()`
+  (godot-builds, nextcloud-releases) e, quando non ha release, il `former_repo`. Fuori:
+  le costanti che `crates/native/src/source.rs` importa da `curated` (Blender, Firefox, VLC...: pubblicano altrove) e ogni repo non GitHub. Fuori, con il motivo
+  (decisione della Regia, 13 dic 2026): **Termix** e **Magpie**, il cui pacchetto Mac si completa con la misura letta dalla CDN (`complete_termix_package`,
+  `complete_magpie_package`) e con filtri propri su tag e asset; **OpenCode**, la cui versione desktop viene dal suo manifest e da un filtro sul tag
+  (`opencode_desktop_manifest`, `opencode_desktop_version`); **Ente Auth**, il cui repo è condiviso con altre app e la cui ultima versione si legge da ente.com;
+  **`LAUNCHER_REPO`**, che non è un'app dell'elenco: l'auto-aggiornamento del launcher ha il suo percorso (`self_update.rs`). Questi restano chiesti all'API come oggi.
+  Se un pezzo non si legge, lo script si ferma (`RIFIUTATO`) invece di indovinare. `per_page` è quello del launcher: 100 per le app con il canale
+  Nightly a parte (`SEPARATE_NIGHTLY_CHANNELS`), 30 per le altre.
+- **Cosa entra**: senza bozze, con tutti gli asset il cui `browser_download_url` è nella forma che accetta il core, cioè esattamente
+  `https://github.com/<repo>/releases/download/<tag>/<nome>` (`%20` per gli spazi del nome; maiuscole del repo comprese), con tag e nome validi
+  (`release::valid_tag`, `valid_file_name`) e senza `?`, `#`, `\`, `..`, `%2f` o `%5c`. Gli altri si scartano e si contano (repo rinominati,
+  `%2B` al posto di `+`...): il core li scarterebbe comunque. `digest` è quello di GitHub (`sha256:<64 esadecimali>`), altrimenti `null`.
+  Il controllo (`check`, `sign`) rifiuta lo stesso un URL non canonico.
+- **`latest`** (in cima al file): `{"owner/repo": "<tag>"}` con il tag che risponde `GET /repos/<repo>/releases/latest` (una richiesta in più per repo;
+  404: il repo non c'è in `latest`, e il lettore va all'API). La release con quel tag sta sempre nella lista del repo, anche se è vecchia o fuori
+  dalla pagina chiesta (si usa la risposta di `releases/latest`).
+- **Quali release per repo**: dalla più nuova fino alla terza release «ordinaria» compresa, più la `latest` se è fuori da quell'intervallo, al massimo
+  `--max-releases` (predefinito **15**, `latest` compresa). «Ordinaria» è la regola del core, `ordinary_release_allowed` in `crates/core/src/release.rs`:
+  non bozza, non prerelease e non una nightly di canale separato (`separate_channel_nightly`: la versione del tag ha una parte `nightly` anche senza il flag).
+  Lo script controlla che il testo di quelle funzioni sia ancora quello che riproduce; se è cambiato scrive le prime 15 release invece di indovinare.
+  Misure e tetto: il file è sotto i 24 MiB (`MAX_BYTES`), e sopra il generatore non scrive niente: se succede si avvisa il MAIN prima di tagliare.
+- **Asset che restano fuori (#671, strada 1)**: quelli che il core non sceglie mai e non legge, cioè i nomi che finiscono per `DROPPED_SUFFIXES`
+  in `tools/feed_rilasci.py` (`.sig`, `.blockmap`, `.yml`, `.yaml`, `.zsync`, `.delta`, `.minisig`). Restano i checksum (`SHA256SUMS`, `SHA256SUMS.txt`,
+  `checksums.txt`) e le firme `.asc`. La lista non si copia a mano: il test `the_assets_the_feed_drops_are_never_picked_or_read`
+  (`crates/core/src/shift_releases.rs`) la legge dal generatore e prova contro il core che nessun suffisso sia un pacchetto, un nome rivisto,
+  un checksum o un `.asc`. Il generatore stampa i byte prima e dopo. Il tetto di 24 MiB resta quello della 0.29, scritto nel codice dei client già
+  pubblicati: v1 non si alza.
+- **`sequence`** = quella del file già pubblicato + 1, dopo aver verificato la firma del precedente con la chiave pubblica del catalogo (letto dall'URL
+  pubblico, o da `--previous FILE|URL`). Un 404 sul precedente è un errore: solo la prima pubblicazione, con **`--prima`**, parte da 1 (e `--prima` con un feed
+  già online è un errore). Una sequenza precedente che porterebbe la nuova a 2^40 o più ferma tutto. `build` e `pubblica` prendono un `flock`
+  (`--lock`, predefinito `feed.lock` in `$XDG_DATA_HOME/shift-feed-rilasci/`, cartella 0700, non in /tmp).
+  **`expires`** = `generated` + 7 giorni: dopo, il launcher torna all'API.
+- **Non si scrive e non si firma** se le release sono 0 o le richieste fallite superano il 2%: il file precedente resta com'è. Ogni errore di
+  sistema (file, lock, programma che non parte) è un `RIFIUTATO` con l'esito, non un'eccezione.
+- **`pubblica`** (build, firma, ricontrollo della sequenza online, `pubblica-release.sh`): il programma che carica parte con l'ambiente SENZA la chiave di firma,
+  il token del feed e ogni variabile il cui nome contiene `KEY`, `TOKEN`, `SECRET`, `PASSW`, `AUTH`, `CHIAV`, `SEGRET`... (come `fetch_main` con `hidden`);
+  restano solo `GH_TOKEN` e `GITHUB_TOKEN`, che `gh` usa per caricare. Un test lo controlla.
+- **Login**: `gh api` (predefinito) oppure un token nella variabile d'ambiente `SHIFT_FEED_TOKEN` (`--token-env NOME`), che va solo nell'intestazione
+  HTTP: mai in argv, mai in un messaggio o in un log (un test lo controlla).
+
+```sh
+python3 tools/feed_rilasci.py build --out /tmp/feed/shift-releases-v1.json     # (--prima solo la prima volta) stampa repo, latest, release, asset, asset senza digest, byte
+python3 tools/feed_rilasci.py check --in /tmp/feed/shift-releases-v1.json
+# Firma e pubblicazione (le fa il MAIN con op-regia). `sign` non chiede l'edizione del catalogo: il feed ha il suo ciclo.
+SHIFT_CATALOG_SIGNING_KEY="$(op document get 'Sh*ftAnything firma catalogo' --vault '<cassaforte>')" \
+  python3 tools/catalogo_remoto.py sign --in /tmp/feed/shift-releases-v1.json --out /tmp/feed/shift-releases-v1.signed
+python3 tools/catalogo_remoto.py verify --in /tmp/feed/shift-releases-v1.signed --public-key crates/core/assets/shift-catalog-public-key.pem
+GH_REPO=pampa-stack/shiftanything packaging/pubblica-release.sh catalogo /tmp/feed/shift-releases-v1.signed
+```
+
+`sign` e `verify` ricontrollano lo schema (`feed_rilasci.check_parsed`) e accettano il tetto di 24 MiB solo per questo file (gli altri restano a 16 MiB o 4 MiB).
+Per provare con una chiave di prova: `SHIFT_CATALOG_SIGNING_KEY` con una chiave generata e `PUBLIC_KEY` cambiata nei test (vedi `tools/tests/test_feed_rilasci.py`).
 
 ## Prova in locale (build di prova)
 

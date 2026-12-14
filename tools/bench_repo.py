@@ -1,4 +1,4 @@
-"""Measure the 10,000-entry Repo browser flow with Playwright and a locally signed feed."""
+"""Measure the Repo browser flow with Playwright and a locally signed feed."""
 
 import argparse
 import base64
@@ -50,35 +50,48 @@ def action(page, snippet=""):
     }}"""), 2)
 
 
-def measure(browser, origin, file, width, output):
+def measure(browser, origin, file, width, output, entries):
     page = browser.new_page(viewport={"width": width, "height": 850})
     start = time.perf_counter()
     page.goto(f"{origin}/{file}", wait_until="domcontentloaded")
     tab = page.locator('[data-section-tab="repo"]')
-    if tab.count():
+    has_tab = tab.count() > 0
+    if has_tab:
+        tab.evaluate("""element => element.addEventListener('click',
+          () => performance.mark('repo-bench-open'), {once: true})""")
         tab.click()
     status = page.locator("[data-repo-status]")
     page.locator("[data-repo-results] li").first.wait_for()
     startup = round((time.perf_counter() - start) * 1000, 2)
+    first_open_ms = None
+    if has_tab:
+        first_open_ms = round(page.evaluate("""() => performance
+          .measure('repo-bench-ready', 'repo-bench-open').duration"""), 2)
     result = page.locator("[data-repo-results] li")
     if result.count() != 30 or not status.inner_text():
         raise RuntimeError(f"{file}: expected a paginated catalog")
     open_ms = None
-    if tab.count():
-        action(page, """document.querySelector('[data-section-tab="app"]').click();""")
-        open_ms = action(page, """document.querySelector('[data-section-tab="repo"]').click();""")
+    if has_tab:
+        openings = []
+        for _ in range(5):
+            action(page, """document.querySelector('[data-section-tab="app"]').click();""")
+            openings.append(action(page, """document.querySelector('[data-section-tab="repo"]').click();"""))
+        open_ms = median(openings)
     row = result.first
     row.locator("summary").focus()
     row.locator("summary").press("Enter")
-    if row.locator("a").get_attribute("href") != "https://github.com/prova-repo/progetto-00000":
+    if row.locator("a").get_attribute("href") != entries[0]["repo"]:
         raise RuntimeError(f"{file}: first card links to the wrong repository")
     name = f"{Path(file).stem}-{width}"
     if output:
         page.screenshot(path=output / f"{name}.png")
         (output / f"{name}.aria.yml").write_text(page.locator("[data-repo-panel]").aria_snapshot(), encoding="utf-8")
     page.locator("summary").first.press("Enter")
-    search = """const field = document.querySelector('[name="query"]');
-      field.value = '09999'; field.dispatchEvent(new Event('input', {bubbles: true}));"""
+    # A longest repository URL cannot be a prefix of another repository URL.
+    target = max(reversed(entries), key=lambda entry: len(entry["repo"]))
+    search = f"""const field = document.querySelector('[name="query"]');
+      field.value = {json.dumps(target["repo"])};
+      field.dispatchEvent(new Event('input', {{bubbles: true}}));"""
     scroll = """document.querySelector('[data-repo-panel]').scrollTop = 500;"""
     next_page = """document.querySelector('[data-repo-next]').click();"""
     samples = {"search_ms": [], "scroll_ms": [], "page_ms": []}
@@ -88,17 +101,18 @@ def measure(browser, origin, file, width, output):
         if not page.locator("[data-repo-panel]").evaluate("(el) => el.scrollTop") > 0:
             raise RuntimeError(f"{file}: the result panel did not scroll")
         samples["page_ms"].append(action(page, next_page))
-        if "Progetto 00030" not in result.first.text_content():
+        if result.first.locator("summary").text_content() != entries[30]["name"]:
             raise RuntimeError(f"{file}: the next page did not show the next entries")
         samples["search_ms"].append(action(page, search))
-        if result.count() != 1 or "09999" not in result.first.text_content():
+        if result.count() != 1 or result.first.locator("summary").text_content() != target["name"]:
             raise RuntimeError(f"{file}: search did not return the expected entry")
         page.locator('[name="query"]').fill("")
     page.close()
-    return {"startup_ms": startup, "open_section_ms": open_ms, **samples}
+    return {"startup_ms": startup, "first_open_section_ms": first_open_ms,
+            "open_section_ms": open_ms, **samples}
 
 
-def compare_pagination(browser, origin, path):
+def compare_pagination(browser, origin, path, total):
     source = (FRONT / "repo.js").read_text(encoding="utf-8")
     paginated = "const PAGE_SIZE = 30;"
     if source.count(paginated) != 1:
@@ -106,7 +120,7 @@ def compare_pagination(browser, origin, path):
     script = path / "repo.js"
     script.unlink()
     for width in WIDTHS:
-        for size in (10_000, 30):
+        for size in (total, 30):
             script.write_text(source.replace(paginated, f"const PAGE_SIZE = {size};"), encoding="utf-8")
             timings = []
             heaps = []
@@ -132,12 +146,17 @@ def compare_pagination(browser, origin, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures", type=Path)
+    parser.add_argument("--payload", type=Path, help="unsigned shift-repo-v1 JSON to sign for the benchmark")
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
     parser.add_argument("--compare-pagination", action="store_true",
                         help="compare cold load and live JavaScript heap with all cards rendered (Chromium)")
     args = parser.parse_args()
     if args.compare_pagination and args.browser != "chromium":
         parser.error("--compare-pagination requires Chromium")
+    payload = args.payload.read_bytes() if args.payload else PAYLOAD
+    entries = json.loads(payload)["entries"]
+    if len(entries) < 31:
+        parser.error("the benchmark requires at least 31 entries")
     if args.captures:
         args.captures.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="repo-web-") as work, sync_playwright() as playwright:
@@ -146,7 +165,7 @@ def main():
         key = Ed25519PrivateKey.generate()
         public = key.public_key()
         encoded = base64.b64encode(public.public_bytes(Encoding.DER, PublicFormat.SubjectPublicKeyInfo))
-        signed = sign(PAYLOAD, key, public.public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo))
+        signed = sign(payload, key, public.public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo))
         (path / ASSET).write_bytes(signed)
         for page in (WEB / "repo-en.html", WEB / "repo-it.html", FRONT / "en.html", FRONT / "it.html"):
             markup = page.read_bytes().replace(repo_public_key().encode("ascii"), encoded)
@@ -159,14 +178,15 @@ def main():
             threading.Thread(target=server.serve_forever, daemon=True).start()
             origin = f"http://127.0.0.1:{server.server_port}"
             browser = getattr(playwright, args.browser).launch()
-            print(json.dumps({"bytes": len(PAYLOAD), "signed_bytes": len(signed), "gzip_bytes": len(gzip.compress(signed, mtime=0)),
+            print(json.dumps({"entries": len(entries), "bytes": len(payload), "signed_bytes": len(signed),
+                              "gzip_bytes": len(gzip.compress(signed, mtime=0)),
                               "browser": browser.version}, ensure_ascii=False), flush=True)
             for file in ("repo-en.html", "repo-it.html", "en.html", "it.html"):
                 for width in WIDTHS:
                     print(json.dumps({"page": file, "width": width,
-                                      **measure(browser, origin, file, width, args.captures)}), flush=True)
+                                      **measure(browser, origin, file, width, args.captures, entries)}), flush=True)
             if args.compare_pagination:
-                compare_pagination(browser, origin, path)
+                compare_pagination(browser, origin, path, len(entries))
             browser.close()
             server.shutdown()
 

@@ -6,6 +6,16 @@ Launcher's own code and original assets are MIT OR Apache-2.0 (see [`LICENSE-MIT
 in the same change; third-party assets must be permissively licensed and keep their license file
 next to them.
 
+## Apple PKI for offline Developer ID verification
+
+The public DER certificates below are unchanged X.509 trust material issued by Apple Inc. and downloaded from the [Apple PKI repository](https://www.apple.com/certificateauthority/). They are used by the Linux reader only. The reader pins each DER SHA-256 in [macho_team.py](tools/macho_team.py).
+
+| File under `tools/apple-pki/` | Apple download |
+| --- | --- |
+| `AppleIncRootCertificate.cer` | [Apple Inc. Root](https://www.apple.com/appleca/AppleIncRootCertificate.cer) |
+| `DeveloperIDCA.cer` | [Developer ID G1](https://www.apple.com/certificateauthority/DeveloperIDCA.cer) |
+| `DeveloperIDG2CA.cer` | [Developer ID G2](https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer) |
+
 ## Windows portable cleanup
 
 | Component | Author | Source | License |
@@ -246,6 +256,13 @@ our own inputs, under MIT OR Apache-2.0. The daily watcher and Hacker News tests
 take small excerpts from this repository's catalog and published round data.
 The test for the I/O limit generates an ASCII file in a temporary directory.
 
+The temporary lifecycle files and inline TCC records in
+`docs/verification/cicli-mac-026/parte-4/test_native_tcc.py` for #427 are
+original work by the project contributors, MIT OR Apache-2.0. The test creates
+them from its own invented application, request IDs and permission outcomes.
+The wrapper and Keychain tests for #427 also create their own temporary
+directories and simulate system reads and interruptions under the same licence.
+
 ## Editorial batch verification (#579)
 
 | Path | Title | Author | Source | License |
@@ -255,3 +272,4 @@ The test for the I/O limit generates an ASCII file in a temporary directory.
 | `docs/verification/schede-da-script-579/linux-windows.json` (campo `summary`) | Homebrew Cask candidate summaries | Homebrew contributors | [Homebrew Cask API](https://formulae.brew.sh/api/cask.json), snapshot del 13 dicembre 2026 | BSD-2-Clause, [licenza](docs/verification/schede-da-script-579/LICENSE.homebrew-cask) |
 | `docs/verification/schede-da-script-579/linux-windows.json` (altri campi), `tools/tests/test_schede_installabili.py` | Evidenze dei pacchetti e casi sintetici | Sh*ftAnything contributors | Dati fattuali raccolti su AX42 il 13 dicembre 2026 da release GitHub e, dove indicato, [Flathub AppStream API](https://flathub.org/api/v2/appstream). I test usano URL ed hash sintetici. | MIT OR Apache-2.0 |
 | `data/repo/`, `tools/schede_repo.tsv`, `tools/tests/test_schede_repo.py` | Schede Repo, referto e casi sintetici | Sh*ftAnything contributors | Testo bilingue originale generato dalle regole redazionali. Dati fattuali da [GitHub GraphQL](https://docs.github.com/en/graphql) ed [ecosyste.ms Repos](https://repos.ecosyste.ms/docs/index.html), raccolti il 13 dicembre 2026. Provenienza e metodo in [data/repo/README.md](data/repo/README.md). | MIT OR Apache-2.0 per il testo e i test originali. I metadati di ecosyste.ms sono forniti sotto CC BY-SA 4.0. |
+| `tools/schede_repo_lotto3.tsv` | Regole di classificazione e testi bilingui del lotto 3 | Sh*ftAnything contributors | Testo originale scritto per queste regole; nessun testo copiato da altri progetti. | MIT OR Apache-2.0 |

@@ -57,18 +57,21 @@ function build(feed, catalog, locale, used) {
     return node;
   }
 
-  function externalLink(style, text, url) {
+  function externalLink(style, text, url, repo) {
     const link = element('a', text, style);
     link.href = url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.dataset.doopOn = 'click';
     link.dataset.doopAction = `url:${url}`;
+    // Sotto Tauri native.js intercetta questo marcatore prima del ramo catalogo (#717):
+    // ogni link del feed apre il repo con open_repo_link, mai con open_catalog_link.
+    link.dataset.repoLink = repo ?? url;
     return link;
   }
 
   function links(into, entry) {
-    const stars = externalLink('star-count', `★ ${compact.format(entry.stars)}`, `${entry.repo}/stargazers`);
+    const stars = externalLink('star-count', `★ ${compact.format(entry.stars)}`, `${entry.repo}/stargazers`, entry.repo);
     stars.title = starTitle(entry);
     stars.setAttribute('aria-label', starTitle(entry));
     into.append(stars, externalLink('source-link', 'GitHub', entry.repo));
@@ -290,12 +293,12 @@ async function start() {
   if (!catalog || !dataElement || typeof window.__aiFeedAdd !== 'function') return;
   const feed = JSON.parse(dataElement.textContent);
   const root = document.querySelector('.app');
-  const box = alertBox(catalog, feed.labels, () => void run(true));
+  const box = alertBox(catalog, feed.labels, () => void run());
   const syncAlert = () => {
     box.hidden = box.dataset.failed !== 'true' || root.dataset.section !== 'ai';
   };
   new MutationObserver(syncAlert).observe(root, {attributes: true, attributeFilter: ['data-section']});
-  const run = async retry => {
+  const run = async () => {
     try {
       const result = await loadFeed();
       if (result === 'added' || result === 'empty') {
@@ -306,7 +309,6 @@ async function start() {
       box.dataset.failed = 'true';
       syncAlert();
     }
-    void retry;
   };
   const applyHash = () => {
     if (location.hash !== '#repo') return;
@@ -315,7 +317,7 @@ async function start() {
     if (kind?.getAttribute('aria-pressed') !== 'true') kind.click();
   };
   window.addEventListener('hashchange', applyHash);
-  await run(false);
+  await run();
   applyHash();
 }
 

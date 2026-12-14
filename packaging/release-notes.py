@@ -141,19 +141,26 @@ def install_snapshot(commit, today=None):
         sys.path.remove(str(ROOT / "tools"))
 
 
-def install_key_counts(commit):
-    """{Mac, Linux, Windows: app che la sezione App mostra} al commit, dalle liste di `installabili.json` (#674)."""
+def install_key_counts(commit, today=None):
+    """{Mac, Linux, Windows: app che la sezione App mostra} al commit, dalle liste di `installabili.json` (#674).
+
+    Il file deve essere quello di `tools/installabili_sistema.py` (`problem`, #677): formato e data giusti, non più vecchio di 30
+    giorni, e solo id che esistono nel catalogo dello stesso commit, così le note non dicono N+1 mentre App mostra N."""
     try:
-        systems = read_json(commit, INSTALLABLE_FILE)["systems"]
-        counts = {}
-        for label, key in INSTALLABLE_KEYS.items():
-            ids = systems[key]
-            if not isinstance(ids, list) or len(set(ids)) != len(ids):
-                raise ValueError(f"{key}: expected a list of unique app IDs")
-            counts[label] = len(ids)
-    except (KeyError, TypeError, subprocess.CalledProcessError) as why:
-        raise ValueError(f"{INSTALLABLE_FILE} is missing or malformed at {commit[:12]} (tools/installabili_sistema.py)") from why
-    return counts
+        doc = read_json(commit, INSTALLABLE_FILE)
+        catalog_ids = {app["id"] for app in read_json(commit, "crates/core/curated.json")}
+    except (KeyError, TypeError, ValueError, subprocess.CalledProcessError) as why:
+        raise ValueError(f"{INSTALLABLE_FILE} is missing or malformed at {commit[:12]}: {why} (tools/installabili_sistema.py)") from why
+    sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        import installabili_sistema
+
+        why = installabili_sistema.problem(doc, today or datetime.now(timezone.utc).date(), catalog_ids)
+    finally:
+        sys.path.remove(str(ROOT / "tools"))
+    if why:
+        raise ValueError(f"{INSTALLABLE_FILE} at {commit[:12]}: {why} (tools/installabili_sistema.py)")
+    return {label: len(doc["systems"][key]) for label, key in INSTALLABLE_KEYS.items()}
 
 
 def main():
@@ -181,6 +188,7 @@ def main():
 
     if args.counts_out:
         snapshot.update(version=version, commit=commit, catalog=catalog_size,
+                        nota_sistemi="sistemi/*/dopo conta le ricette del controllo automatico, non le app: il numero di App di ogni sistema è install",
                         install={label.lower(): count for label, count in with_key.items()})
         args.counts_out.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
     print(f"## Sh*ftAnything {version} beta\n")

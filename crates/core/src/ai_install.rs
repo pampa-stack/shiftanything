@@ -588,8 +588,9 @@ pub fn valid_skill_path(name: &str) -> bool {
     if name.chars().any(|c| c.is_control() || c.is_whitespace() && c != ' ') {
         return false;
     }
-    // No whitespace at all is safer for a path copied into folders; spaces would survive
-    // but are never produced by the generator.
+    // No whitespace at all is safer for a path copied into folders; the generator
+    // (`tools/ai_install_dati.py`) drops such paths before writing the catalog, so
+    // `check_skills` refusing them here is the backstop, never the common case.
     if name.chars().any(char::is_whitespace) {
         return false;
     }
@@ -603,10 +604,11 @@ pub fn valid_skill_path(name: &str) -> bool {
 }
 
 /// The folder name a skill path installs as: its last segment. The empty path is the repo
-/// root itself, named by the caller.
+/// root itself, installed from the source folder the launcher unpacks for this entry
+/// (`ai-cache/<entry_id>`), so it takes the whole entry id, not its suffix.
 pub fn skill_dest_name(skill: &str, entry_id: &str) -> String {
     if skill.is_empty() {
-        return entry_id.rsplit("--").next().unwrap_or(entry_id).to_string();
+        return entry_id.to_string();
     }
     skill.rsplit('/').next().unwrap_or(skill).to_string()
 }
@@ -1063,7 +1065,11 @@ mod tests {
         }
         assert!(check_skills("ai-o--r", &["a/x".into(), "b/y".into()]).is_ok());
         assert_eq!(check_skills("ai-o--r", &["a/dup".into(), "b/dup".into()]), Err("DOPPIA"));
-        assert_eq!(check_skills("ai-o--dup", &["".into(), "skills/dup".into()]), Err("DOPPIA"));
+        // The repo root installs as the whole entry id, so it never collides with a
+        // same-named skill folder (e.g. `""` plus `skills/frontend-slides`).
+        assert!(check_skills("ai-o--dup", &["".into(), "skills/dup".into()]).is_ok());
+        // A real collision with the root is a skill folder carrying the whole entry id.
+        assert_eq!(check_skills("ai-o--dup", &["".into(), "skills/ai-o--dup".into()]), Err("DOPPIA"));
         assert_eq!(check_skills("ai-o--r", &["../evil".into()]), Err("PERCORSO"));
         assert_eq!(check_skills("ai-o--r", &["/abs".into()]), Err("PERCORSO"));
     }

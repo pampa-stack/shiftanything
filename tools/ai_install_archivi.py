@@ -84,6 +84,9 @@ def classifica(voci):
 
 def _leggi_ottale(campo):
     try:
+        if campo[:1] >= b"\x80":
+            # Codifica base-256 (binaria, big-endian): oltre 8 GiB non sta in ottale.
+            return int.from_bytes(bytes(b & 0x7F if i == 0 else b for i, b in enumerate(campo)), "big")
         return int(campo.rstrip(b"\0 ").decode("ascii").strip() or "0", 8)
     except Exception:
         return None
@@ -133,19 +136,32 @@ def _pax_path(dati):
         record = resto[spazio + 1 : lunghezza]
         chiave, _, valore = record.partition(b"=")
         if chiave == b"path":
-            return valore.decode("utf-8", "replace")
+            return valore.decode("utf-8", "replace").rstrip("\0").removesuffix("\n")
         resto = resto[lunghezza:]
     return None
+
+
+def _salta(gz, n):
+    """Scarta `n` byte del flusso senza tenerli in memoria, a pezzi di 64 KiB."""
+    while n > 0:
+        pezzo = gz.read(min(n, 65536))
+        if not pezzo:
+            raise ValueError("archivio troncato")
+        n -= len(pezzo)
 
 
 def scansiona_tar(gz):
     """Legge il flusso decompresso a blocchi di 512 byte e rende le voci
     (nome, tipo, dimensione) con le stesse regole di `scan`: ogni intestazione conta,
     sparse e cartelle con dati rifiutate, estese oltre 1 MiB rifiutate, PAX `size`
-    rifiutate. Risolve i nomi lunghi GNU e gli override `path=` PAX per la voce dopo."""
+    rifiutate. Risolve i nomi lunghi GNU e gli override `path=` PAX per la voce dopo.
+    Come `scan` in Rust, non tiene mai in memoria il contenuto delle voci: i contenuti
+    che servono (PAX, nomi lunghi) si leggono solo entro 1 MiB, gli altri si scorrono
+    a pezzi, e una dimensione annunciata oltre il tetto si rifiuta prima di leggere."""
     voci = []
     lungo = None
     pax_path = None
+    numero, totale = 0, 0
     while True:
         blocco = gz.read(512)
         if not blocco:
@@ -161,22 +177,39 @@ def scansiona_tar(gz):
         if dimensione is None:
             raise ValueError("intestazione illeggibile")
         nome = _nome_tar(blocco)
-        # Dati dell'intestazione estesa (letti comunque per avanzare).
         resto = dimensione + (-dimensione % 512)
-        dati = gz.read(resto) if resto else b""
-        if len(dati) < resto:
-            raise ValueError("archivio troncato")
-        corpo = dati[:dimensione]
+        # Ogni intestazione conta, come in `scan`: oltre il tetto si registra la voce
+        # e ci si ferma, così `classifica` rifiuta senza aver letto il contenuto.
+        # `file` qui vuol dire voce di contenuto (i flag che sotto finiscono in
+        # `insicuro` o `file` di `classifica`), come `declared` in `scan`.
+        contenuto = tipo not in ("g", "x", "K", "L", "S", "5", "1", "2", "3", "4", "6")
+        numero += 1
+        if contenuto:
+            totale += dimensione
+        if numero > MAX_VOCI or totale > MAX_SPACCHETTATO:
+            voci.append((nome, "file" if contenuto else "estesa", dimensione))
+            break
 
         if tipo == "g":
             voci.append((nome or "pax_global_header", "paxglobale", dimensione))
-            if dimensione > MAX_ESTESA or _chiave_pax_imposta_size(corpo):
+            if dimensione > MAX_ESTESA:
+                voci.append((nome, "paxsize", dimensione))
+                break
+            corpo = gz.read(dimensione) if dimensione else b""
+            if len(corpo) < dimensione:
+                raise ValueError("archivio troncato")
+            _salta(gz, resto - dimensione)
+            if _chiave_pax_imposta_size(corpo):
                 voci.append((nome, "paxsize", dimensione))
             continue
         if tipo == "x":
             voci.append((nome, "estesa", dimensione))
             if dimensione > MAX_ESTESA:
-                continue
+                break
+            corpo = gz.read(dimensione) if dimensione else b""
+            if len(corpo) < dimensione:
+                raise ValueError("archivio troncato")
+            _salta(gz, resto - dimensione)
             if _chiave_pax_imposta_size(corpo):
                 voci.append((nome, "paxsize", dimensione))
                 continue
@@ -186,33 +219,47 @@ def scansiona_tar(gz):
             continue
         if tipo in ("K", "L"):
             voci.append((nome, "estesa", dimensione))
-            if dimensione <= MAX_ESTESA:
-                lungo = corpo.decode("utf-8", "replace").rstrip("\0")
+            if dimensione > MAX_ESTESA:
+                break
+            corpo = gz.read(dimensione) if dimensione else b""
+            if len(corpo) < dimensione:
+                raise ValueError("archivio troncato")
+            _salta(gz, resto - dimensione)
+            lungo = corpo.decode("utf-8", "replace").rstrip("\0")
             continue
         if tipo == "S":
             voci.append((nome, "sparse", dimensione))
+            if dimensione > MAX_SPACCHETTATO:
+                break
+            _salta(gz, resto)
             continue
         if tipo == "5":
             if dimensione > 0:
                 voci.append((nome, "dir_dati", dimensione))
+                if dimensione > MAX_SPACCHETTATO:
+                    break
+                _salta(gz, resto)
             else:
                 voci.append((nome, "dir", 0))
             continue
         if tipo in ("1", "2"):
             voci.append((pax_path or lungo or nome, "link", dimensione))
             lungo = pax_path = None
+            _salta(gz, resto)
             continue
         if tipo in ("3", "4", "6"):
             voci.append((pax_path or lungo or nome, "altro", dimensione))
             lungo = pax_path = None
+            _salta(gz, resto)
             continue
         # File regolari ('0', '\0', '7' e altri contigui): il nome lungo/PAX vale per questa voce.
         effettivo = pax_path or lungo or nome
         lungo = pax_path = None
         if not effettivo or effettivo.startswith("/") or any(p in ("", ".", "..") for p in effettivo.split("/")):
             voci.append((effettivo or nome, "insicuro", dimensione))
-            continue
-        voci.append((effettivo, "file", dimensione))
+        else:
+            voci.append((effettivo, "file", dimensione))
+        _salta(gz, resto)
     return voci
 
 

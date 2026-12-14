@@ -118,9 +118,10 @@ pub fn install_dest(dest: &Path, entry_id: &str) -> Result<PathBuf, String> {
 }
 
 /// Install `archive` (already downloaded) into `dest`, which must not exist, or be ours at the
-/// same hash and with the same files. A folder that is not ours is never touched. When the hash
-/// matches but the user added, changed or removed a file since, this refuses with the list
-/// (like an update): it never claims `AlreadyCurrent` on a different folder.
+/// same hash. A folder that is not ours is never touched. When the hash matches, a repeated
+/// install is already current and changes nothing: the user's files (a `node_modules` born from
+/// running the repo, a marker of an older version with no list of files) are left alone, and an
+/// update stays the operation that checks them.
 pub fn install_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo: &str) -> Result<Pinned, String> {
     check_hash(archive, source)?;
     refuse_link(dest)?;
@@ -129,7 +130,6 @@ pub fn install_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id
             return Err(format!("{} already exists and is not this entry's; it is left unchanged", dest.display()));
         }
         if marker_sha256(dest).as_deref() == Some(source.sha256.as_str()) {
-            crate::ai_install::refuse_user_changes(dest, crate::ai_install::Folder::Repo)?;
             return Ok(Pinned::AlreadyCurrent);
         }
         return Err(format!("{} holds another version of this entry; use update", dest.display()));

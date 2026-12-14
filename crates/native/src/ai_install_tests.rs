@@ -467,6 +467,29 @@ fn two_skills_with_the_same_folder_name_are_refused_before_anything_is_written()
 }
 
 #[test]
+fn the_repo_root_installs_as_the_whole_entry_id_not_its_suffix() {
+    let dir = tempfile::tempdir().unwrap();
+    // The source folder mirrors production (`ai-cache/<entry_id>`), which is what names the root.
+    let repo = dir.path().join("ai-x--y");
+    std::fs::create_dir_all(&repo).unwrap();
+    std::fs::write(repo.join("SKILL.md"), "root").unwrap();
+    for folder in ["skills/dup", "x/ai-x--y"] {
+        let path = repo.join(folder);
+        std::fs::create_dir_all(&path).unwrap();
+        std::fs::write(path.join("SKILL.md"), "x").unwrap();
+    }
+    let skills = dir.path().join("skills");
+    // `""` installs as `ai-x--y`, so a skill ending in the entry suffix (`dup`) does not collide.
+    let done = install_skills(&repo, &["".to_string(), "skills/dup".to_string()], &skills, "ai-x--y", "https://github.com/x/y").unwrap();
+    assert_eq!(done, vec![skills.join("ai-x--y"), skills.join("dup")]);
+    // A skill folder carrying the whole entry id collides with the root and is refused.
+    let skills2 = dir.path().join("skills2");
+    let error = install_skills(&repo, &["".to_string(), "x/ai-x--y".to_string()], &skills2, "ai-x--y", "https://github.com/x/y").unwrap_err();
+    assert!(error.contains("two skills") && error.contains("ai-x--y") && error.contains("nothing was installed"), "{error}");
+    assert!(!skills2.exists(), "nothing is written when the root collides");
+}
+
+#[test]
 fn a_clone_whose_git_folder_is_gone_cannot_be_proved_ours_and_stays() {
     let dir = tempfile::tempdir().unwrap();
     let dest = dir.path().join("proj").join("y");

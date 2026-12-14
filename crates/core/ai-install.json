@@ -820,7 +820,8 @@
    },
    "verified_by_us": false,
    "skills": [
-    ""
+    "",
+    "plugins/frontend-slides/skills/frontend-slides"
    ]
   },
   {
@@ -1531,7 +1532,8 @@
     ".claude/skills/reproducing-ci-locally",
     ".claude/skills/review-page-ui",
     ".claude/skills/sibling-sweep",
-    ".claude/skills/verifying-external-behavior"
+    ".claude/skills/verifying-external-behavior",
+    "skills/ffmpeg-skill"
    ]
   },
   {
@@ -2154,6 +2156,7 @@
    "verified_by_us": false,
    "skills": [
     "",
+    "plugins/avoid-ai-writing-directory/skills/avoid-ai-writing",
     "skills/ai-writing-detector",
     "skills/avoid-ai-writing-router",
     "skills/false-positive-reviewer",

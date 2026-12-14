@@ -647,11 +647,9 @@ pub fn skill_folders(repo_dir: &Path, named: &[String]) -> Result<Vec<PathBuf>, 
 pub fn install_skills(repo_dir: &Path, named: &[String], skills_dir: &Path, entry_id: &str, repo: &str) -> Result<Vec<PathBuf>, String> {
     let mut seen = std::collections::BTreeSet::new();
     for skill in named {
-        let dest_name = if skill.is_empty() {
-            entry_id.rsplit("--").next().unwrap_or(entry_id).to_string()
-        } else {
-            skill.rsplit('/').next().unwrap_or(skill).to_string()
-        };
+        // The empty skill is the repo root, installed from the unpacked source folder
+        // (`ai-cache/<entry_id>`), so it takes the whole entry id, not its suffix.
+        let dest_name = if skill.is_empty() { entry_id.to_string() } else { skill.rsplit('/').next().unwrap_or(skill).to_string() };
         if !seen.insert(dest_name.clone()) {
             return Err(format!("the catalog names two skills of {entry_id} as `{dest_name}`; nothing was installed"));
         }
@@ -662,7 +660,7 @@ pub fn install_skills(repo_dir: &Path, named: &[String], skills_dir: &Path, entr
             .file_name()
             .map(|n| n.to_string_lossy().into_owned())
             .filter(|n| !n.is_empty() && n != ".")
-            .unwrap_or_else(|| entry_id.rsplit("--").next().unwrap_or(entry_id).to_string());
+            .unwrap_or_else(|| entry_id.to_string());
         let dest = skills_dir.join(&name);
         if dest.exists() {
             if marker_entry(&dest).as_deref() == Some(entry_id) {

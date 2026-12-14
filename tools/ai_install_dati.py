@@ -65,12 +65,30 @@ MOTIVI = {
     "non_github": ("Il codice non è su GitHub: per ora si installa solo da lì.", "The code is not on GitHub: for now we only install from there."),
     "skill_assente": ("Nella versione pubblicata non c'è nessuna cartella con SKILL.md: non c'è niente da copiare.", "The published version has no folder with SKILL.md: there is nothing to copy."),
     "troppe_skill": ("La versione contiene oltre 200 skill: non si copiano tutte con un clic.", "The version holds over 200 skills: they are not all copied in one click."),
+    "skill_non_valide": ("Nella versione pubblicata nessuna cartella con SKILL.md ha un nome che il launcher può installare.", "In the published version no folder with SKILL.md has a name the launcher can install."),
     "mcp_senza_comando": ("Né il registro MCP ufficiale né il README dichiarano un comando di avvio verificabile.", "Neither the official MCP registry nor the README declares a verifiable start command."),
     "mcp_segnaposto": ("Il comando dichiarato contiene un segnaposto da compilare a mano: non si scrive in automatico.", "The declared command contains a placeholder to fill in by hand: it is not written automatically."),
     "mcp_versione_non_fissata": ("Il comando non indica una versione esatta e non si riesce a fissarne una: non si installa.", "The command names no exact version and none can be pinned: it is not installed."),
 }
 SEGNAPOSTO = ("path/to", "your-", "your_", "your ", "absolute", "example.com", "<", ">", "{", "}")
 VERSIONE_ESATTA = re.compile(r"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
+
+
+def percorso_skill_valido(s):
+    """La forma di un percorso skill, come `valid_skill_path` in Rust: relativo con
+    `/` solo, niente `.`/`..`, mai assoluto o con separatori strani, mai spazi o
+    controlli. La radice `""` vale sempre. Le fixture (`tests/…`) restano a `sorgenti`."""
+    if not isinstance(s, str):
+        return False
+    if s == "":
+        return True
+    if len(s) > 512 or "\0" in s or "\\" in s:
+        return False
+    if s.startswith("/") or s.endswith("/") or "//" in s:
+        return False
+    if any(c.isspace() or ord(c) < 32 for c in s):
+        return False
+    return all(p not in ("", ".", "..") for p in s.split("/"))
 
 
 def segnaposto(spec):
@@ -229,16 +247,25 @@ def costruisci(sorgenti_path, registro_path=None):
                 continue
             voce = {"id": e["id"], "source": {k: src[k] for k in ("tag", "commit", "archive", "sha256", "bytes")}, "verified_by_us": False}
             if e["kind"] == "skill":
-                # Una voce non nomina mai due skill con lo stesso nome di cartella: la seconda
-                # sostituirebbe la prima in silenzio e l'esito conterebbe cartelle che non ci sono.
-                # Si tiene la prima occorrenza, in modo stabile.
+                # I percorsi che `valid_skill_path` rifiuta (uno spazio, un `..`) si
+                # scartano prima di scrivere: uno solo basterebbe a far fallire
+                # `install_catalog()` per tutte le voci. Una voce non nomina mai due
+                # skill con lo stesso nome di cartella: la seconda sostituirebbe la
+                # prima in silenzio e l'esito conterebbe cartelle che non ci sono.
+                # Si tiene la prima occorrenza, in modo stabile. La radice "" si installa
+                # dalla cartella sorgente (`ai-cache/<id>`), quindi prende tutto l'id,
+                # mai il suffisso: "" non collide con `skills/<suffisso>`.
                 viste, uniche = set(), []
-                suffisso = e["id"].rsplit("--", 1)[-1]
                 for s in src["skills"]:
-                    dest = suffisso if s == "" else s.rsplit("/", 1)[-1]
+                    if not percorso_skill_valido(s):
+                        continue
+                    dest = e["id"] if s == "" else s.rsplit("/", 1)[-1]
                     if dest not in viste:
                         viste.add(dest)
                         uniche.append(s)
+                if not uniche:
+                    non.append({"id": e["id"], "reason": "skill_non_valide"})
+                    continue
                 voce["skills"] = uniche
             entries.append(voce)
             continue
@@ -288,19 +315,17 @@ def check():
             assert re.fullmatch(r"[0-9a-f]{64}", src.get("sha256", "")) and re.fullmatch(r"[0-9a-f]{40}", src.get("commit", "")) and src.get("tag"), f"E_SORGENTE {e['id']}"
         if kind == "skill":
             assert e.get("skills"), f"E_SKILL {e['id']}"
-            # Come il controllo Rust (`check_skills`): percorsi relativi con `/` solo, niente
-            # `.`/`..`, mai assoluti o con separatori strani, e mai due con lo stesso nome di cartella.
+            # Come il controllo Rust (`check_skills`): la forma di `percorso_skill_valido`
+            # (la radice "" prende tutto l'id della voce, cartella sorgente `ai-cache/<id>`)
+            # e mai due skill con lo stesso nome di cartella.
             viste = set()
-            suffisso = e["id"].rsplit("--", 1)[-1]
             for s in e["skills"]:
-                assert isinstance(s, str) and not (s.startswith("/") or "\\" in s or s.endswith("/") or "//" in s), f"E_SKILL_PERCORSO {e['id']}: {s}"
+                assert percorso_skill_valido(s), f"E_SKILL_PERCORSO {e['id']}: {s}"
                 parti = [] if s == "" else s.split("/")
-                assert all(p not in ("", ".", "..") for p in parti), f"E_SKILL_PERCORSO {e['id']}: {s}"
-                assert not any(c.isspace() or ord(c) < 32 for c in s), f"E_SKILL_PERCORSO {e['id']}: {s}"
                 # Mai fixture di prova come skill vere (cartelle di test o `site/public`).
                 assert not any(p in ("tests", "test", "fixtures", "__tests__", "node_modules", ".git") for p in parti), f"E_SKILL_FIXTURE {e['id']}: {s}"
                 assert not (s == "site/public" or s.endswith("/site/public") or "/site/public/" in s), f"E_SKILL_FIXTURE {e['id']}: {s}"
-                dest = suffisso if s == "" else s.rsplit("/", 1)[-1]
+                dest = e["id"] if s == "" else s.rsplit("/", 1)[-1]
                 assert dest not in viste, f"E_SKILL_DOPPIA {e['id']}: {dest}"
                 viste.add(dest)
     for u in data["unavailable"]:

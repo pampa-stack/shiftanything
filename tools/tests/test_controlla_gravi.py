@@ -41,6 +41,14 @@ class Gravi(unittest.TestCase):
         self.assertTrue(cg.gravi_aperti(pr, T, "2026-12-14T19:00:00Z"))
         self.assertFalse(cg.gravi_aperti({"comments": [c("GRAVI: 1", when="2026-12-14T18:59:59.999+00:00")]}, T, "2026-12-14T19:00:00Z"))
 
+    def test_esempio_citato_prima_del_verdetto_non_ferma(self):
+        pr = {"comments": [c("un grave scritto a parole senza riga «GRAVI: 1» non ferma\nGRAVI: 0\n\nGravi aperti: 0")]}
+        self.assertFalse(cg.gravi_aperti(pr, T, D))
+
+    def test_verdetto_finale_con_un_grave_ferma_anche_dopo_zeri_citati(self):
+        pr = {"comments": [c("prima revisione: Gravi aperti: 0\nseconda: GRAVI: 1")]}
+        self.assertTrue(cg.gravi_aperti(pr, T, D))
+
     def test_ingresso_rotto_esce_2_non_1(self):
         esito = subprocess.run([sys.executable, str(PERCORSO), T, D], input="non json", capture_output=True, text=True)
         self.assertEqual(esito.returncode, 2)

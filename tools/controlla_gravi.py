@@ -2,7 +2,8 @@
 """Esce 1 se un commento o una revisione GitHub sulla testa della PR ha gravi aperti; 2 se lo strumento non può decidere.
 uso: controlla_gravi.py SHA_TESTA DATA_COMMIT_ISO < pr.json   (gh pr view N --json comments,reviews)
 Un testo conta se nomina la testa (primi 7 caratteri) oppure è stato scritto o modificato dopo il commit della testa.
-Gravi aperti = il numero più grande dopo «gravi» («Gravi aperti: 1», «GRAVI: 2», «**Gravi: 0.**»)."""
+Gravi aperti = il numero dopo l'ULTIMO «gravi» del testo, cioè il verdetto finale («Gravi aperti: 1», «GRAVI: 2», «**Gravi: 0.**»):
+un «GRAVI: 1» citato come esempio prima del verdetto non conta."""
 import json, re, sys
 from datetime import datetime
 
@@ -32,8 +33,8 @@ def gravi_aperti(pr, testa, data_commit):
         if not (nomina or dopo):
             continue
         numeri = [int(n) for n in GRAVI.findall(corpo)]
-        if numeri and max(numeri) > 0:
-            bloccanti.append((max(d for d in date if d), max(numeri), url))
+        if numeri and numeri[-1] > 0:
+            bloccanti.append((max((d for d in date if d), key=quando), numeri[-1], url))
     return bloccanti
 
 

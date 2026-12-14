@@ -7,6 +7,7 @@ import re
 import sys
 from pathlib import Path
 
+import categorie_decise
 import decisioni_repo
 from catalogo_remoto import FORMAT_REPO, MAX_REPO_BYTES, Refused, no_duplicate_keys
 
@@ -78,10 +79,12 @@ def validate_entries(entries):
         seen.add(key)
 
 
-def build(files, installed_repos, decisions=None, to_decide=None):
+def build(files, installed_repos, decisions=None, to_decide=None, decided=None):
     """Il feed dai JSONL. Le decisioni per repo si applicano qui, ultima barriera: `fuori` esce, `sic` cambia categoria e frase,
-    e un repo segnalato in `da-decidere.tsv` e non deciso rifiuta la pubblicazione."""
+    e un repo segnalato in `da-decidere.tsv` e non deciso rifiuta la pubblicazione. Poi categoria e pubblico decisi per repo
+    (`categorie-decise.tsv`) valgono sopra quelli che la scheda aveva (#680)."""
     decisions = decisioni_repo.carica() if decisions is None else decisions
+    decided = categorie_decise.carica() if decided is None else decided
     if undecided := decisioni_repo.senza_decisione(decisions, to_decide):
         raise ValueError(f"{len(undecided)} repo segnalati senza decisione in strumenti-esclusi.tsv, il primo è {undecided[0]}")
     entries = {}
@@ -95,6 +98,7 @@ def build(files, installed_repos, decisions=None, to_decide=None):
                     entry = card(candidate)
                     if (entry := decisioni_repo.applica(entry, decisions)) is None:
                         continue
+                    entry = categorie_decise.applica(entry, decided, decisions)
                     key = entry["repo"].lower().rstrip("/")
                     if key in installed_repos:
                         continue

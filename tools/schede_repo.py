@@ -12,6 +12,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 
 import catalogo_repo
+import categorie_decise
 import controllo_github
 import decisioni_repo
 import importatore_fonti
@@ -142,7 +143,7 @@ def matching_ecos(cache, entry):
             "pushed": (row.get("pushed_at") or "")[:10]}
 
 
-def selected(node, today, installed, taxonomy, review=None, decisions=None, pending=None):
+def selected(node, today, installed, taxonomy, review=None, decisions=None, pending=None, decided=None):
     """La scheda scelta per il nodo GitHub, o None.
 
     La decisione per repo (`decisioni_repo`) viene prima di ogni altra regola: `fuori` esclude, `sic` fissa categoria e
@@ -169,6 +170,11 @@ def selected(node, today, installed, taxonomy, review=None, decisions=None, pend
         return None
     if decision == decisioni_repo.SIC:
         return repo, license_id, "sic", *decisioni_repo.SIC_COPIA
+    # Categoria e pubblico decisi per repo (#680) valgono prima delle regole sulle parole, che restano il segnale per gli altri.
+    decided = categorie_decise.carica() if decided is None else decided
+    if choice := decided.get(node["nameWithOwner"].lower()):
+        what, who = categorie_decise.frasi(*choice[:2])
+        return repo, license_id, choice[0], what, who
     if review and (copy := review.get(node["nameWithOwner"].lower())):
         return repo, license_id, *copy
     # Prefer the declared purpose to features mentioned later in the summary.

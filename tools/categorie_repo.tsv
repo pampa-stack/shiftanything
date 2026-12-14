@@ -1,0 +1,32 @@
+# categoria	a cosa serve (per il modello: scopo del progetto che la rende giusta)	cosa fa (it)	cosa fa (en)
+# Le categorie sono quelle del launcher (crates/ui-egui/src/curated.rs) più giochi, casa e eventi (#680, ancora da aggiungere al launcher).
+# Le frasi sono le uniche parole di categoria che finiscono nelle schede: il modello sceglie la chiave, non scrive testo.
+ufficio	documenti, fogli di calcolo, presentazioni, PDF, firma, stampa, scansione	Aiuta a preparare, convertire o consultare documenti e PDF.	Helps prepare, convert or read documents and PDFs.
+foto	fotografie e immagini: ritocco, conversione, generazione di immagini, OCR	Aiuta a creare, ritoccare o convertire fotografie e immagini.	Helps create, retouch or convert photographs and images.
+design	grafica, interfacce, disegno vettoriale, modellazione 3D, stampa 3D, font, temi grafici	Aiuta a progettare grafica, interfacce o modelli 3D.	Helps design graphics, interfaces or 3D models.
+video	audio, musica, video, animazione, sottotitoli, scaricare o convertire media	Aiuta a ascoltare, registrare, montare o convertire suoni e filmati.	Helps play, record, edit or convert sound and video.
+voce	riconoscimento e sintesi vocale, trascrizioni, riunioni, assistenti vocali	Aiuta a trascrivere, sintetizzare o gestire la voce e le riunioni.	Helps transcribe, synthesize or handle voice and meetings.
+comm	chat, posta, messaggistica, videochiamate, social, comunità	Aiuta a comunicare con persone, gruppi e comunità.	Helps communicate with people, groups and communities.
+sviluppo	librerie, framework, linguaggi, compilatori, editor, strumenti e test per chi programma	Aiuta chi scrive software con componenti e strumenti per programmare.	Helps people who write software with components and programming tools.
+re	reverse engineering, decompilazione, analisi di firmware o di programmi senza sorgenti	Aiuta a analizzare programmi o firmware di cui non si hanno i sorgenti.	Helps analyze programs or firmware without access to their source code.
+agenti	assistenti AI, agenti, client di modelli linguistici, strumenti che servono a far lavorare un modello	Aiuta a usare assistenti e agenti basati su modelli linguistici.	Helps use assistants and agents built on language models.
+sic	sicurezza difensiva, cifratura, password, firewall, controllo di vulnerabilità dei propri sistemi	Aiuta a proteggere o a controllare la sicurezza di sistemi e dati.	Helps protect or check the security of systems and data.
+infra	monitoraggio, log, server, container, cloud, distribuzione e gestione di servizi	Aiuta a gestire, distribuire e tenere sotto controllo server e servizi.	Helps run, deploy and monitor servers and services.
+sistema	utilità del sistema operativo, file e cartelle, terminale, emulazione, dispositivi e driver, desktop	Aiuta a gestire il computer, i file e i dispositivi.	Helps manage the computer, its files and devices.
+rete	protocolli e strumenti di rete, DNS, proxy, trasferimento di file, scaricare in rete	Aiuta a gestire connessioni, indirizzi e trasferimenti in rete.	Helps manage network connections, addresses and transfers.
+vpn	VPN, tunnel, accesso remoto a reti e computer	Aiuta a collegarsi in modo protetto a reti e computer a distanza.	Helps connect securely to networks and computers remotely.
+dati	database, analisi dei dati, apprendimento automatico, reti neurali, grafici dei dati	Aiuta a conservare, analizzare o usare dati e modelli che apprendono dai dati.	Helps store, analyze or use data and models that learn from data.
+backup	copie di sicurezza, sincronizzazione, ripristino	Aiuta a copiare, sincronizzare e ripristinare archivi.	Helps copy, sync and restore archives.
+contabilita	contabilità, fatture, spese, bilanci, finanza personale o aziendale	Aiuta a tenere la contabilità, le fatture e le spese.	Helps keep accounts, invoices and expenses.
+crm	gestione di clienti e contatti, ERP, gestionali aziendali	Aiuta a seguire clienti, contatti e processi aziendali.	Helps follow customers, contacts and business processes.
+marketing	campagne, newsletter, social media, SEO, statistiche del sito	Aiuta a preparare e misurare campagne di comunicazione.	Helps prepare and measure communication campaigns.
+ecommerce	negozi online, vendita di prodotti, pagamenti, ordini	Aiuta a vendere prodotti o servizi in rete.	Helps sell products or services online.
+progetti	gestione di progetti e attività, lavagne di compiti, calendari di lavoro	Aiuta a organizzare attività, scadenze e progetti.	Helps organize tasks, deadlines and projects.
+note	note, wiki, basi di conoscenza, segnalibri, lettura e studio organizzati	Aiuta a scrivere, ordinare e ritrovare note e conoscenze.	Helps write, organize and find notes and knowledge.
+architettura	CAD, BIM, progettazione di edifici, impianti e oggetti tecnici	Aiuta a disegnare edifici, impianti e oggetti tecnici al computer.	Helps draw buildings, plants and technical objects on the computer.
+gis	mappe, dati geografici, GPS, percorsi	Aiuta a lavorare con mappe, luoghi e dati geografici.	Helps work with maps, places and geographic data.
+accessibilita	accessibilità per persone con difficoltà di vista, udito o movimento, lettori di schermo, contenuti accessibili	Rende programmi e contenuti più facili da usare per chi ha difficoltà di vista, udito o movimento.	Makes programs and content easier to use for people with vision, hearing or movement difficulties.
+didattica	insegnare e imparare: corsi, esercizi, materiale di studio, strumenti per la scienza	Aiuta a insegnare, imparare o fare ricerca in una materia.	Helps teach, learn or do research in a subject.
+giochi	videogiochi, emulatori di giochi, motori di gioco, strumenti per chi gioca o sviluppa giochi (NUOVA)	Aiuta a giocare o a sviluppare videogiochi.	Helps play or develop video games.
+casa	casa connessa: domotica, sensori, automazioni della casa, dispositivi smart (NUOVA)	Aiuta a controllare e automatizzare la casa e i suoi dispositivi connessi.	Helps control and automate the home and its connected devices.
+eventi	organizzare eventi: biglietti, iscrizioni, prenotazioni, calendari di eventi (NUOVA)	Aiuta a organizzare eventi, iscrizioni e prenotazioni.	Helps organize events, registrations and bookings.

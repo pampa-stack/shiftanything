@@ -85,7 +85,12 @@ def applica(scheda, decisioni):
         return None
     (it, en), (chi_it, chi_en) = SIC_COPIA
     # Le frasi che seguono la funzione (gratuità del codice, release) restano quelle della scheda.
-    coda = {lang: scheda["description"][lang][max(scheda["description"][lang].find(marca), 0):] if marca in scheda["description"][lang] else ""
-            for lang, marca in (("it", " Il codice è disponibile gratis."), ("en", " The code is available free of charge."))}
-    return {**scheda, "category": "sic", "description": {"it": it + coda["it"], "en": en + coda["en"]},
+    coda_scheda = coda(scheda)
+    return {**scheda, "category": "sic", "description": {"it": it + coda_scheda["it"], "en": en + coda_scheda["en"]},
             "audience": {"it": chi_it, "en": chi_en}}
+
+
+def coda(scheda):
+    """Le frasi che seguono la funzione, per lingua: gratuità del codice e release (vuota se la scheda non le ha)."""
+    return {lang: scheda["description"][lang][max(scheda["description"][lang].find(marca), 0):] if marca in scheda["description"][lang] else ""
+            for lang, marca in (("it", " Il codice è disponibile gratis."), ("en", " The code is available free of charge."))}

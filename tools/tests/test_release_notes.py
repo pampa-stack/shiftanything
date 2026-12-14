@@ -39,10 +39,11 @@ def edition_of(cards, verified, stale=False, auto=None):
     return base
 
 
-def commit(root, version, windows, stale_edition=False, proven=None, auto=None, consent=None, repo_lines=None):
+def commit(root, version, windows, stale_edition=False, proven=None, auto=None, consent=None, repo_lines=None, installable=None):
     """`repo_lines`: righe di `data/repo/repo-verificati.jsonl`, il file da cui nasce il feed Repo pubblicato;
     `proven`: sistema → {id: versione provata} al posto di quella uguale alla scheda (v1.0) per ogni app verificata (#385);
-    `False` lascia `verified-versions.json` fuori dal commit."""
+    `False` lascia `verified-versions.json` fuori dal commit; `installable`: sistema → app di `frontend/installabili.json` (#674),
+    di base tante quante le verificate di quel sistema; `False` lascia il file fuori dal commit."""
     ids = [f"app-{n}" for n in range(30)]
     cards = [{"id": app, "release": {"version": "v1.0"}} for app in ids]
     verified = {
@@ -61,6 +62,9 @@ def commit(root, version, windows, stale_edition=False, proven=None, auto=None, 
     }
     if proven is not False:
         files[f"{TAURI}/verified-versions.json"] = versions
+    if installable is not False:
+        files[f"{TAURI}/frontend/installabili.json"] = {"date": "2026-12-13", "format": "shift-installabili-v1", "systems": installable or {
+            "macos": ids[:2], "linux": ids[:2], "windows": ids[:windows]}}
     if auto is not None:
         files[f"{TAURI}/auto-checked-platforms.json"] = auto
     for name, data in files.items():
@@ -113,36 +117,48 @@ class ReleaseNotesTests(unittest.TestCase):
         for dropped in ("precedente", "non nota", "non ancora provata", "Di cui", "verificat", "Verificat", "Installabil"):
             self.assertNotIn(dropped, out)
 
-    def test_the_notes_count_the_apps_with_the_install_key_as_controllo_automatico_does(self):
-        # One number, one source: the notes and `controllo_automatico.py counts` say the same for the release commit. A fresh
-        # automatic check adds an app; a stale one, or a kind the launcher does not install, adds none.
+    def test_the_notes_count_the_apps_as_the_app_section_does(self):
+        # #674: one number, one source. The notes say what `installabili.json` of the release commit lists, which is what the App
+        # section shows, even when the recipes of `controllo_automatico.counts` (a fresh check, a consent recipe) say more.
         notes = load_script()
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         import controllo_automatico
 
         today = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).date()
-        def entry(app_id, checked):
+        def entry(app_id):
             sample = controllo_automatico.in_sample(app_id) or "AppImage" in controllo_automatico.FIRST_TIME_KINDS
-            return {"asset": "a.AppImage", "date": checked, "kind": "AppImage", "sha256": "0" * 64, "size": 1, "tag": "v1.0",
+            return {"asset": "a.AppImage", "date": today.isoformat(), "kind": "AppImage", "sha256": "0" * 64, "size": 1, "tag": "v1.0",
                     "sample": sample, "source": "digest"}
-        auto = {"linux": {"x64": {"app-20": entry("app-20", today.isoformat()), "app-21": entry("app-21", "2020-01-01")}}}
+        auto = {"linux": {"x64": {"app-20": entry("app-20")}}}
+        ids = [f"app-{n}" for n in range(30)]
+        listed = {"macos": ids[:3], "linux": ids[:5], "windows": ids[:4]}
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             subprocess.run(["git", "init", "-q", str(root)], check=True)
-            # A consent recipe of the launcher lights the key on the Mac too, with no verification or automatic check (#474).
-            ref = commit(root, "0.1.0", windows=2, auto=auto, consent='    ..dmg(\n        "app-25",\n')
-            code, out, err = self.run_notes(notes, root, ref)
+            ref = commit(root, "0.1.0", windows=2, auto=auto, consent='    ..dmg(\n        "app-25",\n', installable=listed)
+            code, out, err = self.run_notes(notes, root, ref, "--counts-out", str(root / "counts.json"))
+            written = json.loads((root / "counts.json").read_text(encoding="utf-8"))
             verified = json.loads((root / TAURI / "verified-platforms.json").read_text(encoding="utf-8"))
-            consent = controllo_automatico.consent_ids(root / "crates/core/src/mac_consent.rs")
+            recipes = controllo_automatico.counts(verified, auto, consent=controllo_automatico.consent_ids(root / "crates/core/src/mac_consent.rs"))
         self.assertEqual(code, 0, err)
-        rows = controllo_automatico.counts(verified, auto, consent=consent)
-        line = next(row for row in out.splitlines() if row.startswith("Si installano con un clic:"))
-        said = dict(part.rsplit(" ", 1) for part in line.removeprefix("Si installano con un clic: ").rstrip(".").split(", "))
-        said = {label.split()[0]: count for label, count in said.items()}
-        self.assertEqual({label: int(count) for label, count in said.items()},
-                         {"Mac": rows["macos/arm64"]["dopo"], "Linux": rows["linux/x64"]["dopo"], "Windows": rows["windows/x64"]["dopo"]})
-        self.assertGreater(int(said["Linux"]), len(verified["linux"]["x64"]), "a fresh automatic check adds an app")
-        self.assertGreater(int(said["Mac"]), len(verified["macos"]["arm64"]), "a consent recipe adds an app")
+        self.assertIn("Si installano con un clic: Mac Apple Silicon 3, Linux x64 5, Windows x64 4.", out)
+        self.assertEqual(written["install"], {"mac": 3, "linux": 5, "windows": 4})
+        self.assertNotEqual(recipes["linux/x64"]["dopo"], 5, "the recipes disagree: the notes must not follow them")
+
+    def test_a_release_without_a_readable_installabili_json_is_stopped(self):
+        notes = load_script()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            missing = commit(root, "0.1.0", windows=2, installable=False)
+            code, out, err = self.run_notes(notes, root, missing)
+            self.assertEqual(code, 2)
+            self.assertEqual(out, "")
+            self.assertIn("installabili.json", err)
+            broken = commit(root, "0.2.0", windows=2, installable={"macos": ["app-1"], "linux": ["app-1", "app-1"], "windows": ["app-1"]})
+            code, out, err = self.run_notes(notes, root, broken)
+            self.assertEqual(code, 2)
+            self.assertIn("linux", err)
 
     def test_counts_json_counts_the_repo_cards_of_the_published_feed(self):
         # The Repo cards live in data/repo/repo-verificati.jsonl and reach the launcher through the feed `catalogo_repo.py` builds;

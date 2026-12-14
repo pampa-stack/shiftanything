@@ -66,14 +66,26 @@ def senza_decisione(decisioni, path=None):
     return [repo for repo in segnalati(path) if repo.lower() not in decisioni]
 
 
-def scrivi_da_decidere(casi, path=None):
-    """Scrive i casi {repo: (segnale, descrizione, topic)} nel file da rivedere, in ordine stabile."""
+def scrivi_da_decidere(casi, path=None, decisioni=None):
+    """Unisce i casi {repo: (segnale, descrizione, topic)} del giro a quelli già nel file da rivedere.
+
+    Un caso aperto in un giro precedente resta finché non ha la sua decisione in `decisioni` (repo in minuscolo);
+    un caso del giro sostituisce la riga vecchia dello stesso repo. Ordine stabile, nessun doppione.
+    """
     path = path or DA_DECIDERE
-    righe = [INTESTAZIONE_DA_DECIDERE]
-    for repo in sorted(casi, key=str.lower):
-        segnale, descrizione, topic = casi[repo]
-        righe.append("\t".join((repo, segnale, " ".join(descrizione.split()), " ".join(topic))) + "\n")
-    path.write_text("".join(righe), encoding="utf-8")
+    decisioni = decisioni or {}
+    righe = {}
+    commenti = []
+    if path.exists():
+        for riga in path.read_text(encoding="utf-8").splitlines():
+            if riga.startswith("#"):
+                commenti.append(riga + "\n")
+            elif riga.strip():
+                righe[riga.split("\t")[0].lower()] = riga
+    for repo, (segnale, descrizione, topic) in casi.items():
+        righe[repo.lower()] = "\t".join((repo, segnale, " ".join(descrizione.split()), " ".join(topic)))
+    aperti = [righe[chiave] + "\n" for chiave in sorted(righe) if chiave not in decisioni]
+    path.write_text("".join(commenti or [INTESTAZIONE_DA_DECIDERE]) + "".join(aperti), encoding="utf-8")
 
 
 def applica(scheda, decisioni):

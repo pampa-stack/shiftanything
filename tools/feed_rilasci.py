@@ -86,6 +86,11 @@ DIGEST_RULE = re.compile(r"sha256:[0-9a-f]{64}")
 TIME_RULE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 RELEASE_KEYS = ("tag_name", "name", "draft", "prerelease", "published_at", "assets")
 ASSET_KEYS = ("name", "browser_download_url", "size", "digest")
+# Gli asset che il core non sceglie mai e non legge (#671, strada 1): restano fuori dal file, che deve stare sotto i 24 MiB che la 0.29
+# ha scritto nel codice. Dentro restano i checksum (`SHA256SUMS*`, `checksums.txt`, `.sha256`) e le firme `.asc` che il core legge.
+# NON si copia a mano: `crates/core/src/shift_releases.rs` (test `the_assets_the_feed_drops_are_never_picked_or_read`) legge questa riga
+# e prova contro il core che nessun suffisso qui sotto sia un pacchetto, un checksum, una firma `.asc` o un nome rivisto.
+DROPPED_SUFFIXES = (".sig", ".blockmap", ".yml", ".yaml", ".zsync", ".delta", ".minisig")
 DEFAULT_TOKEN_ENV = "SHIFT_FEED_TOKEN"
 # Quali release di ogni repo entrano nel file (aggiunta del MAIN al #661, 13 dic 18:40 UTC, e finestra di 4 ordinarie e tetto 20 dalla
 # decisione sulle ricevute): dalla più nuova fino alla quarta release «ordinaria» compresa, più la `latest` se è fuori, al massimo
@@ -683,6 +688,23 @@ def locked(path=None):
         os.close(descriptor)  # chiudere il descrittore libera anche il lock
 
 
+def is_inert(name):
+    """Un asset che il core non sceglie e non legge: il suo nome finisce per uno dei `DROPPED_SUFFIXES` (maiuscole comprese)."""
+    return name.lower().endswith(DROPPED_SUFFIXES)
+
+
+def drop_inert(releases):
+    """Copia di `releases` senza gli asset inerti, e quanti ne ha tolti. Non tocca l'originale."""
+    kept, dropped = {}, 0
+    for repo, items in releases.items():
+        kept[repo] = []
+        for item in items:
+            assets = [asset for asset in item["assets"] if not is_inert(asset["name"])]
+            dropped += len(item["assets"]) - len(assets)
+            kept[repo].append({**item, "assets": assets})
+    return kept, dropped
+
+
 def render(releases, sequence, now, latest=None):
     document = {
         "schema": SCHEMA,
@@ -806,7 +828,10 @@ def _generate(out, api, previous, public_pem, first, now, plan, say, max_release
         say(f"ATTENZIONE {repo}: {why} (resta fuori dal file, il launcher lo chiede all'API)", file=sys.stderr)
     _check_collected(releases, problems, len(plan))
     sequence = base + 1
+    bytes_before = len(render(releases, sequence, now, latest))
+    releases, inert = drop_inert(releases)
     data = render(releases, sequence, now, latest)
+    say(f"asset inerti tolti {inert}: byte prima {bytes_before}, dopo {len(data)} (tetto {MAX_BYTES})")
     check_document(data)
     out = Path(out)
     temporary = out.with_name(out.name + ".tmp")
@@ -814,6 +839,7 @@ def _generate(out, api, previous, public_pem, first, now, plan, say, max_release
     os.replace(temporary, out)
     report = numbers(releases, len(data))
     report["latest"] = len(latest)
+    report.update(byte_prima=bytes_before, asset_inerti=inert)
     report.update(repo_senza_risposta=len(problems), bozze_scartate=stats["drafts"], asset_scartati=stats["dropped_assets"], sequenza=sequence)
     report.update(
         tag_ricevute=stats["receipt_tags"], tag_ricevute_aggiunti=stats["receipt_added"], tag_404=len(stats["receipt_404"]),

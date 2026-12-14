@@ -118,7 +118,10 @@ pub fn install_dest(dest: &Path, entry_id: &str) -> Result<PathBuf, String> {
 }
 
 /// Install `archive` (already downloaded) into `dest`, which must not exist, or be ours at the
-/// same hash. A folder that is not ours is never touched.
+/// same hash. A folder that is not ours is never touched. When the hash matches, a repeated
+/// install is already current and changes nothing: the user's files (a `node_modules` born from
+/// running the repo, a marker of an older version with no list of files) are left alone, and an
+/// update stays the operation that checks them.
 pub fn install_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo: &str) -> Result<Pinned, String> {
     check_hash(archive, source)?;
     refuse_link(dest)?;

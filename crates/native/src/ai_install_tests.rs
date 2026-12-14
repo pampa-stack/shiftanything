@@ -444,10 +444,49 @@ fn folders_left_by_a_cut_short_operation_are_named_and_kept() {
     let dest = dir.path().join("widget");
     std::fs::create_dir_all(dir.path().join(".shiftanything-removing-abc/previous")).unwrap();
     std::fs::create_dir_all(dir.path().join(".shiftanything-old-xyz")).unwrap();
+    std::fs::create_dir_all(dir.path().join(".shiftanything-staging-xyz")).unwrap();
     std::fs::create_dir_all(dir.path().join("mine")).unwrap();
     let found: Vec<String> = leftovers(&dest).iter().map(|p| p.file_name().unwrap().to_string_lossy().into_owned()).collect();
-    assert_eq!(found, [".shiftanything-old-xyz", ".shiftanything-removing-abc"]);
+    assert_eq!(found, [".shiftanything-old-xyz", ".shiftanything-removing-abc", ".shiftanything-staging-xyz"]);
     assert!(dir.path().join(".shiftanything-removing-abc/previous").is_dir());
+}
+
+#[test]
+fn two_skills_with_the_same_folder_name_are_refused_before_anything_is_written() {
+    let dir = tempfile::tempdir().unwrap();
+    let repo = dir.path().join("repo");
+    for folder in ["a/dup", "b/dup"] {
+        let path = repo.join(folder);
+        std::fs::create_dir_all(&path).unwrap();
+        std::fs::write(path.join("SKILL.md"), "x").unwrap();
+    }
+    let skills = dir.path().join("skills");
+    let error = install_skills(&repo, &["a/dup".to_string(), "b/dup".to_string()], &skills, "ai-x--y", "https://github.com/x/y").unwrap_err();
+    assert!(error.contains("two skills") && error.contains("dup") && error.contains("nothing was installed"), "{error}");
+    assert!(!skills.exists(), "nothing is written when the names collide");
+}
+
+#[test]
+fn the_repo_root_installs_as_the_whole_entry_id_not_its_suffix() {
+    let dir = tempfile::tempdir().unwrap();
+    // The source folder mirrors production (`ai-cache/<entry_id>`), which is what names the root.
+    let repo = dir.path().join("ai-x--y");
+    std::fs::create_dir_all(&repo).unwrap();
+    std::fs::write(repo.join("SKILL.md"), "root").unwrap();
+    for folder in ["skills/dup", "x/ai-x--y"] {
+        let path = repo.join(folder);
+        std::fs::create_dir_all(&path).unwrap();
+        std::fs::write(path.join("SKILL.md"), "x").unwrap();
+    }
+    let skills = dir.path().join("skills");
+    // `""` installs as `ai-x--y`, so a skill ending in the entry suffix (`dup`) does not collide.
+    let done = install_skills(&repo, &["".to_string(), "skills/dup".to_string()], &skills, "ai-x--y", "https://github.com/x/y").unwrap();
+    assert_eq!(done, vec![skills.join("ai-x--y"), skills.join("dup")]);
+    // A skill folder carrying the whole entry id collides with the root and is refused.
+    let skills2 = dir.path().join("skills2");
+    let error = install_skills(&repo, &["".to_string(), "x/ai-x--y".to_string()], &skills2, "ai-x--y", "https://github.com/x/y").unwrap_err();
+    assert!(error.contains("two skills") && error.contains("ai-x--y") && error.contains("nothing was installed"), "{error}");
+    assert!(!skills2.exists(), "nothing is written when the root collides");
 }
 
 #[test]

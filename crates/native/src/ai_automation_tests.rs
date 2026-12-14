@@ -505,6 +505,74 @@ fn a_skill_installs_the_named_folders_from_its_checked_archive_only() {
     assert_eq!(records.len(), spec.skills.len());
 }
 
+/// Aggiorna works on the recorded folder (`record.path`), never on `project.join(name)`: a
+/// voice installed beside an old 0.28/0.29 clone lives in `<name>-2`, and an update through
+/// the confirmed session path (`request` + `decide`) must refresh that folder, leaving the
+/// old clone untouched.
+#[test]
+fn update_uses_the_recorded_folder_not_the_guessed_name() {
+    let sb = Sandbox::new();
+    let mut session = sb.session();
+    let catalog = ai_catalog::catalog().unwrap();
+    let entry = catalog
+        .entries
+        .iter()
+        .find(|e| e.kind == "repo" && artcraft_launcher_core::ai_install::install_spec(&e.id).is_some())
+        .expect("a repository with a fixed tag");
+    let name = crate::ai_install::repo_folder_name(&entry.repo).unwrap().to_string();
+    // An old 0.28/0.29 clone still sits at `<name>`: marked, with `.git`, never touched.
+    let old = sb.project.join(&name);
+    std::fs::create_dir_all(old.join(".git")).unwrap();
+    std::fs::write(old.join("README.md"), "old clone").unwrap();
+    std::fs::write(old.join(MARKER_FILE), marker(&entry.id, &entry.repo).to_string()).unwrap();
+
+    let (v1, v2) = (tag_archive("v1", "one"), tag_archive("v2", "two"));
+    let pin = |tag: &str, bytes: &[u8]| SourceSpec {
+        tag: tag.into(),
+        commit: "c".repeat(40),
+        archive: format!("https://codeload.github.com/x/y/tar.gz/refs/tags/{tag}"),
+        sha256: crate::ai_install::bytes_hash(bytes),
+        bytes: bytes.len() as u64,
+    };
+    let (pin1, pin2) = (pin("v1", &v1), pin("v2", &v2));
+    set_mock_source_for_test(&entry.id, pin1.clone(), vec![("v1".into(), v1.clone()), ("v2".into(), v2.clone())], &entry.repo);
+
+    let project = sb.project.to_string_lossy().into_owned();
+    let install = AiRequest {
+        id: "req-rec-1".into(),
+        operation: Operation::Install,
+        entry: entry.id.clone(),
+        scope: InstallScope::Project,
+        tools: vec![],
+        project: Some(project.clone()),
+    };
+    session.request(install).unwrap();
+    let done = session.decide("req-rec-1", true).unwrap();
+    assert!(done.errors.is_empty(), "{done:?}");
+    assert_eq!(done.installed.len(), 1);
+    let dest = PathBuf::from(&done.installed[0].path);
+    assert_eq!(dest, sb.project.join(format!("{name}-2")), "install goes beside the old clone");
+    assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "one");
+    assert_eq!(std::fs::read_to_string(old.join("README.md")).unwrap(), "old clone");
+
+    set_mock_source_for_test(&entry.id, pin2.clone(), vec![("v1".into(), v1.clone()), ("v2".into(), v2.clone())], &entry.repo);
+    let update = AiRequest {
+        id: "req-rec-2".into(),
+        operation: Operation::Update,
+        entry: entry.id.clone(),
+        scope: InstallScope::Project,
+        tools: vec![],
+        project: Some(project.clone()),
+    };
+    session.request(update).unwrap();
+    let updated = session.decide("req-rec-2", true).unwrap();
+    assert!(updated.errors.is_empty(), "{updated:?}");
+    assert!(updated.state.contains("updated"), "{}", updated.state);
+    assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "two");
+    assert_eq!(std::fs::read_to_string(old.join("README.md")).unwrap(), "old clone");
+    clear_mock_source_for_test();
+}
+
 /// Aggiorna goes through the session's own validation: it needs a record of an install here, and
 /// a repository that has a fixed tag and hash; without either it is refused with its reason.
 #[test]

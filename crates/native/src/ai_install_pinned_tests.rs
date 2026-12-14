@@ -107,6 +107,29 @@ fn a_wrong_hash_is_refused_before_anything_is_written() {
 }
 
 #[test]
+fn a_repeated_install_at_the_same_hash_is_already_current_and_keeps_everything() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = project.path().join("widget");
+    let v1 = archive("widget-v1.0.0", &[("README.md", "one"), ("keep.txt", "keep")]);
+    let pin = source("v1.0.0", &v1);
+    install_pinned(&v1, &pin, &dest, ENTRY, REPO).unwrap();
+    // The user ran the repo (`node_modules` was born) and removed a file: installing the
+    // same tag again is already current and touches nothing, instead of refusing.
+    std::fs::remove_file(dest.join("keep.txt")).unwrap();
+    std::fs::write(dest.join(".env"), "SECRET=1").unwrap();
+    let before = snapshot(&dest);
+    assert_eq!(install_pinned(&v1, &pin, &dest, ENTRY, REPO).unwrap(), Pinned::AlreadyCurrent);
+    assert_eq!(snapshot(&dest), before);
+    // The same for a marker of an older version (a hash but no list of files).
+    let mut marker: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(dest.join(MARKER_FILE)).unwrap()).unwrap();
+    marker.as_object_mut().unwrap().remove("files");
+    std::fs::write(dest.join(MARKER_FILE), marker.to_string()).unwrap();
+    assert_eq!(install_pinned(&v1, &pin, &dest, ENTRY, REPO).unwrap(), Pinned::AlreadyCurrent);
+    assert_eq!(std::fs::read_to_string(dest.join(".env")).unwrap(), "SECRET=1");
+    assert_eq!(names(project.path()), ["widget"], "no staging folder is left");
+}
+
+#[test]
 fn update_replaces_the_old_source_with_the_new_tag_and_is_idle_when_current() {
     let project = tempfile::tempdir().unwrap();
     let dest = project.path().join("widget");

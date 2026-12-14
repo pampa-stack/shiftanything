@@ -635,6 +635,27 @@ class TestPubblicaRelease(unittest.TestCase):
             self.assertEqual([c.split(" catalogo")[0] for c in chiamate], ["release view", "release create", "release upload"])
             self.assertTrue(chiamate[2].endswith("--clobber"))
 
+    def test_ogni_chiamata_a_gh_passa_il_repository_esplicito(self):
+        """#636: senza `--repo`, in un clone con un altro remote `gh` pubblicherebbe sul repository sbagliato."""
+        def repo_di(chiamata):
+            parti = chiamata.split()
+            return parti[parti.index("--repo") + 1] if "--repo" in parti else None
+        with tempfile.TemporaryDirectory() as t:
+            tmp = Path(t)
+            ambiente = {**self.preparazione(t, {"latest.json": "{}"}, catalogo={"shift-catalog-v1.signed": "firma\n{}\n"}), "GH_VIEW": "1"}
+            ambiente.pop("SHIFT_REPO", None)
+            self.assertEqual(self.lancia_script(ambiente, "release", "v0.27.2", str(tmp / "assets"), str(tmp / "note.md"), self.COMMIT).returncode, 0)
+            self.assertEqual(self.lancia_script(ambiente, "catalogo", str(tmp / "shift-catalog-v1.signed")).returncode, 0)
+            chiamate = self.gh_chiamato(t)
+            self.assertEqual(len(chiamate), 4, chiamate)  # release create, view, create, upload
+            for c in chiamate:
+                self.assertEqual(repo_di(c), "pampa-stack/shiftanything", c)
+            # Un altro valore, scelto da chi lancia, arriva a tutte le chiamate.
+            (tmp / "gh.log").unlink()
+            ambiente["SHIFT_REPO"] = "altro/repo"
+            self.assertEqual(self.lancia_script(ambiente, "catalogo", str(tmp / "shift-catalog-v1.signed")).returncode, 0)
+            self.assertEqual({repo_di(c) for c in self.gh_chiamato(t)}, {"altro/repo"})
+
     def test_senza_l_elenco_dei_nomi_non_si_pubblica_niente(self):
         with tempfile.TemporaryDirectory() as t:
             ambiente = self.preparazione(t, {"latest.json": "{}"})

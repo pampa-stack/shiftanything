@@ -1,11 +1,13 @@
 """Categoria e pubblico decisi una volta per repo da un modello (#680): il file vale prima delle regole, e lo script accetta
 solo risposte valide contro l'elenco chiuso."""
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import catalogo_repo
@@ -226,6 +228,34 @@ class LavoroTest(unittest.TestCase):
         self.assertEqual(rows["a/uno"][3], "2026-12-13")
         self.assertEqual(len(rows), 3)
 
+    def test_a_riguardo_repo_is_asked_again_and_its_row_is_replaced(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            model = RispostaFinta('{"a/uno": ["note", "studio-lettura"], "a/due": ["giochi", "giocatori"]}')
+            done = {"a/uno": ("video", "suoni-filmati", "glm-5.3-flash", "2026-12-13"),
+                    "a/tre": ("video", "suoni-filmati", "glm-5.3-flash", "2026-12-13")}
+            skipped = decidi.lavora(list(self.VOCI), self.VOCI, model, decidi.Contatore(folder / "t.json"), done,
+                                    folder / "o.tsv", avanza=lambda _: None, riguardo={"a/uno"},
+                                    nome_modello="glm-5.3", oggi=date(2026, 12, 14))
+            rows = categorie_decise.carica(folder / "o.tsv")
+        self.assertEqual(skipped, {})
+        self.assertEqual(model.chiamate, 1)
+        self.assertEqual(rows["a/uno"][:2], ("note", "studio-lettura"))
+        self.assertEqual(rows["a/uno"][2:], ("glm-5.3", "2026-12-14"))
+        self.assertEqual(rows["a/due"][:2], ("giochi", "giocatori"))
+        self.assertEqual(rows["a/tre"], ("video", "suoni-filmati", "glm-5.3-flash", "2026-12-13"))
+
+    def test_a_row_that_stays_is_rewritten_with_its_written_case(self):
+        """Anche le righe non toccate passano da `scrivi`: servono le maiuscole con cui erano scritte."""
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            model = RispostaFinta('{"a/uno": ["note", "studio-lettura"]}')
+            done = {"a/altro": ("video", "suoni-filmati", "m", "2026-12-13")}
+            decidi.lavora(["a/uno"], {"a/uno": self.VOCI["a/uno"]}, model, decidi.Contatore(folder / "t.json"), done,
+                          folder / "o.tsv", avanza=lambda _: None, scritti={"a/altro": "A/Altro"})
+            riga = (folder / "o.tsv").read_text(encoding="utf-8").splitlines()[1]
+        self.assertTrue(riga.startswith("A/Altro\t"), riga)
+
     def test_the_request_to_the_model_cuts_long_text_and_carries_the_closed_lists(self):
         long = {"a/x": {"descrizione": "parola " * 200, "argomenti": [f"t{i}" for i in range(40)], "linguaggio": "Go"}}
         line = json.loads(decidi.richiesta(long))
@@ -243,6 +273,13 @@ class MisuraTest(unittest.TestCase):
         self.assertNotEqual(first, misura.campione(decided, 2, 50))
         self.assertFalse(set(misura.campione(decided, 1, 50, escludi=first[:10])) & set(first[:10]))
 
+    def test_a_fixed_sample_file_takes_its_repos_and_only_the_decided_ones(self):
+        decided = {f"a/r{i:03}": ("video", "suoni-filmati", "m", "2026-12-14") for i in range(300)}
+        with tempfile.TemporaryDirectory() as folder:
+            percorso = Path(folder) / "fissati.txt"
+            percorso.write_text("A/R002\na/r001\na/r300\n", encoding="utf-8")
+            self.assertEqual(misura.fissati(decided, percorso), ["a/r001", "a/r002"])
+
     def test_a_card_is_wrong_when_the_category_or_the_audience_is_wrong(self):
         outcomes = {"a/1": ("giusta", "giusta", "", ""), "a/2": ("sbagliata", "giusta", "", ""),
                     "a/3": ("giusta", "sbagliata", "", ""), "a/4": ("giusta", "dubbia", "", "")}
@@ -259,6 +296,42 @@ class TettoDollariTest(unittest.TestCase):
         with self.assertRaises(misura.TettoDollari):
             judge.chiedi("istruzioni", "una scheda", 3500)
         self.assertEqual(judge.spesa, 0.0)
+
+
+class GiudiceCodexTest(unittest.TestCase):
+    """Il giudice Codex riprova: una misura di 200 schede non si perde per una chiamata caduta."""
+
+    @staticmethod
+    def run_con_esiti(esiti):
+        """Uno `subprocess.run` finto che scrive il file dell'ultima risposta solo quando l'esito è buono."""
+        prove = {"n": 0}
+
+        def run(comando, **_):
+            n = prove["n"]
+            prove["n"] += 1
+            if esiti[n]:
+                percorso = Path(comando[comando.index("--output-last-message") + 1])
+                percorso.write_text('{"a/1": ["giusta", "giusta", "ok", "video"]}', encoding="utf-8")
+            return subprocess.CompletedProcess(comando, 0 if esiti[n] else 1, "", "")
+
+        return run, prove
+
+    def test_a_call_that_fails_twice_still_gets_an_answer(self):
+        giudice = misura.GiudiceCodex(tentativi=3)
+        run, prove = self.run_con_esiti((False, False, True))
+        with mock.patch.object(misura.subprocess, "run", run), mock.patch.object(misura.time, "sleep"):
+            testo, token = giudice.chiedi("istruzioni", "schede", 100)
+        self.assertEqual(prove["n"], 3)
+        self.assertEqual(testo, '{"a/1": ["giusta", "giusta", "ok", "video"]}')
+        self.assertEqual(token, 0)
+
+    def test_the_judge_gives_up_after_three_failures(self):
+        giudice = misura.GiudiceCodex(tentativi=3)
+        run, prove = self.run_con_esiti((False, False, False))
+        with mock.patch.object(misura.subprocess, "run", run), mock.patch.object(misura.time, "sleep"):
+            with self.assertRaises(RuntimeError):
+                giudice.chiedi("istruzioni", "schede", 100)
+        self.assertEqual(prove["n"], 3)
 
 
 # Casi della issue 680 e della PR 685 (chiusa): repo e categorie accettabili, scritte prima di leggere ciò che il modello ha deciso.

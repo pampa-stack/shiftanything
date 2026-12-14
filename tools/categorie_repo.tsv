@@ -3,7 +3,7 @@
 # Le frasi sono le uniche parole di categoria che finiscono nelle schede: il modello sceglie la chiave, non scrive testo.
 ufficio	documenti, fogli di calcolo, presentazioni, PDF, firma, stampa, scansione	Aiuta a preparare, convertire o consultare documenti e PDF.	Helps prepare, convert or read documents and PDFs.
 foto	fotografie e immagini: ritocco, conversione, generazione di immagini, OCR	Aiuta a creare, ritoccare o convertire fotografie e immagini.	Helps create, retouch or convert photographs and images.
-design	grafica, interfacce, disegno vettoriale, modellazione 3D, stampa 3D, font, temi grafici	Aiuta a progettare grafica, interfacce o modelli 3D.	Helps design graphics, interfaces or 3D models.
+design	grafica, interfacce, disegno vettoriale, modellazione 3D, font, temi grafici	Aiuta a progettare grafica, interfacce o modelli 3D.	Helps design graphics, interfaces or 3D models.
 video	audio, musica, video, animazione, sottotitoli, scaricare o convertire media	Aiuta a ascoltare, registrare, montare o convertire suoni e filmati.	Helps play, record, edit or convert sound and video.
 voce	riconoscimento e sintesi vocale, trascrizioni, riunioni, assistenti vocali	Aiuta a trascrivere, sintetizzare o gestire la voce e le riunioni.	Helps transcribe, synthesize or handle voice and meetings.
 comm	chat, posta, messaggistica, videochiamate, social, comunità	Aiuta a comunicare con persone, gruppi e comunità.	Helps communicate with people, groups and communities.
@@ -12,7 +12,7 @@ re	reverse engineering, decompilazione, analisi di firmware o di programmi senza
 agenti	assistenti AI, agenti, client di modelli linguistici, strumenti che servono a far lavorare un modello	Aiuta a usare assistenti e agenti basati su modelli linguistici.	Helps use assistants and agents built on language models.
 sic	sicurezza difensiva, cifratura, password, firewall, controllo di vulnerabilità dei propri sistemi	Aiuta a proteggere o a controllare la sicurezza di sistemi e dati.	Helps protect or check the security of systems and data.
 infra	monitoraggio, log, server, container, cloud, distribuzione e gestione di servizi	Aiuta a gestire, distribuire e tenere sotto controllo server e servizi.	Helps run, deploy and monitor servers and services.
-sistema	utilità del sistema operativo, file e cartelle, terminale, emulazione, dispositivi e driver, desktop	Aiuta a gestire il computer, i file e i dispositivi.	Helps manage the computer, its files and devices.
+sistema	utilità del sistema operativo, file e cartelle, terminale, emulazione, dispositivi e driver, desktop, firmware e stampanti 3D	Aiuta a gestire il computer, i file e i dispositivi.	Helps manage the computer, its files and devices.
 rete	protocolli e strumenti di rete, DNS, proxy, trasferimento di file, scaricare in rete	Aiuta a gestire connessioni, indirizzi e trasferimenti in rete.	Helps manage network connections, addresses and transfers.
 vpn	VPN, tunnel, accesso remoto a reti e computer	Aiuta a collegarsi in modo protetto a reti e computer a distanza.	Helps connect securely to networks and computers remotely.
 dati	database, analisi dei dati, apprendimento automatico, reti neurali, grafici dei dati	Aiuta a conservare, analizzare o usare dati e modelli che apprendono dai dati.	Helps store, analyze or use data and models that learn from data.

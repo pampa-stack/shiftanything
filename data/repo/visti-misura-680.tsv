@@ -1,0 +1,565 @@
+00-Evan/shattered-pixel-dungeon
+0x1abin/MultiButton
+0x7c13/Notepads
+0x7c13/Notepads	sistema	desktop	giusta	sbagliata	Editor di testo di uso generale: serve a scrivere e modificare testi, non a personalizzare il desktop.	sistema
+0xERR0R/blocky
+0xJacky/nginx-ui
+0xNikilite/oboromi
+1038lab/ComfyUI-RMBG
+11cafe/comfyui-workspace-manager
+12Knocksinna/Office365itpros
+1jehuang/mermaid-rs-renderer
+1Panel-dev/1Panel
+1Remote/1Remote
+21st-dev/magic-mcp
+255kb/stack-on-a-budget
+2noise/ChatTTS
+2Retr0/GodotOceanWaves
+3b1b/manim
+3dg1luk43/ha_washdata
+43PR/dotfiles
+4sval/FModel
+514-labs/dnsglobe
+51bodila/all-uncensored-ai
+567-labs/instructor
+5ime/video_spider
+64characters/Telephone
+666ghj/MiroFish
+6pac/SlickGrid
+7h30th3r0n3/Raspyjack
+869413421/ai-moive-studio
+89luca89/distrobox
+917Dhj/DeepPaperNote
+a11yproject/a11yproject.com
+a13xp0p0v/linux-kernel-defence-map
+a2aproject/A2A
+aaa1115910/bv
+AAChartModel/AAChartKit-Swift
+aadi1011/AI-ML-Roadmap-from-scratch
+AAndyProgram/SCrawler
+abenz1267/walker
+abetlen/llama-cpp-python
+abhinavsingh/proxy.py
+abhiTronix/vidgear
+abiosoft/colima
+abpframework/abp
+abraunegg/onedrive
+absadiki/subsai
+absmach/magistrala
+abus-aikorea/voice-pro
+academa-labs/manimgx
+AcademySoftwareFoundation/OpenImageIO
+AcademySoftwareFoundation/OpenImageIO	foto	foto-automatiche	giusta	giusta	Legge, scrive ed elabora immagini e permette di automatizzarne la trasformazione.	foto
+acaudwell/Logstalgia
+AccessKit/accesskit
+accrescent/accrescent
+accrescent/accrescent	sistema	dispositivi-mobili	giusta	giusta	Negozio di applicazioni Android per chi usa o gestisce dispositivi mobili.	sistema
+ACE-Music/ACE-Music-V1-Flash
+aceberg/WatchYourLAN
+aceinnolab/Inkycal
+acidanthera/MaciASL
+acidanthera/OpenCorePkg
+acidanthera/VirtualSMC
+acl-dev/acl
+acmesh-official/acme.sh
+Acreom/app
+ACreTeam/ac-decomp
+ACreTeam/ac-decomp	re	analisi-programmi	giusta	giusta	Decompila un videogioco ed è rivolto a chi analizza programmi senza sorgenti.	re
+actions/runner-images
+actions/typescript-action
+activemerchant/active_merchant
+adafruit/Adafruit_CAD_Parts
+adafruit/Adafruit_CAD_Parts	design	progettazione-tecnica	giusta	giusta	Fornisce modelli CAD di componenti e parti: sono pertinenti sia modellazione 3D sia progettazione di oggetti tecnici.	architettura
+adafruit/Adafruit_NeoPixel
+adafruit/Adafruit_Sensor
+adafruit/DHT-sensor-library
+Adam-CAD/CADAM
+adam-mcdaniel/dune
+adi1090x/polybar-themes
+ading2210/linuxpdf
+AdisonCavani/distro-grub-themes
+adithya-s-k/omniparse
+Aditya1404Sal/wasmdroid
+adityatelange/hugo-PaperMod
+AdnanHodzic/auto-cpufreq
+adobe/leonardo
+adonisjs/core
+adonno/tagreader
+aduros/wasm4
+advplyr/audiobookshelf
+advplyr/audiobookshelf-app
+AeonLucid/AndroidNativeEmu
+AerialScreensaver/Aerial
+afar1/fieldtheory-cli
+aframevr/aframe
+afteracademy/nodejs-backend-architecture-typescript
+ag2ai/faststream
+ageitgey/face_recognition
+agent-infra/sandbox
+agentconnect-md/agentconnect
+agentic-commerce-protocol/agentic-commerce-protocol
+agentskills/agentskills	agenti	modelli-linguistici	giusta	giusta	Specifica e documentazione riguardano capacità utilizzabili dagli agenti AI.	agenti
+agharsallah/esp-labs-web	didattica	imparare-insegnare	giusta	giusta	Propone lezioni e simulatori interattivi per imparare a usare ESP32-S3.	didattica
+ahmetoner/whisper-asr-webservice
+ahonn/hexo-theme-even
+ahonn/hexo-theme-even	design	aspetto-prodotti	giusta	giusta	Tema grafico per personalizzare l'aspetto di siti Hexo.	design
+ahujasid/camera-to-blender
+Aider-AI/aider
+aiekick/ImGuiFileDialog
+airbnb/react-sketchapp
+AiuniAI/Unique3D
+alex-shpak/hugo-book
+alicevision/Meshroom
+alicevision/Meshroom	design	progettazione-tecnica	giusta	sbagliata	Serve alla ricostruzione 3D tramite fotogrammetria, non alla progettazione CAD di edifici o impianti.	design
+alok722/namaste-javascript-notes	didattica	imparare-insegnare	giusta	giusta	Appunti di un corso JavaScript destinati allo studio.	didattica
+amberframework/amber	sviluppo	sviluppo-web	giusta	giusta	È un framework Crystal destinato allo sviluppo di applicazioni web.	sviluppo
+andremichelle/openDAW	video	suoni-filmati	giusta	giusta	È una workstation audio per registrazione e produzione musicale.	video
+andrewnguonly/Lumos	agenti	ai-privata	giusta	giusta	È un assistente per la navigazione web basato su modelli linguistici locali.	agenti
+Antynea/grub-btrfs	sistema	terminale	giusta	giusta	Integra snapshot Btrfs nel menu di avvio; è pertinente a utenti Linux che lavorano al terminale.	sistema
+AnuPpuccin/AnuPpuccin
+apekshik/anymachine
+apify/crawlee-python	sviluppo	componenti-software	giusta	giusta	Libreria Python riutilizzabile per scraping e automazione del browser.	sviluppo
+apollographql/apollo-client	sviluppo	componenti-software	giusta	giusta	È un client GraphQL riutilizzabile dagli sviluppatori nelle proprie applicazioni.	sviluppo
+asciimoo/wuzz	sviluppo	api	giusta	giusta	L’ispezione interattiva HTTP è utile a chi sviluppa e mantiene API.	sviluppo
+AsimovMac/asimov	backup	archivi-al-sicuro	giusta	giusta	Gestisce esclusioni dai backup Time Machine, utile a chi protegge i propri archivi.	backup
+Astro-Han/karpathy-llm-wiki
+athul/archie
+AUTOMATIC1111/stable-diffusion-webui
+autowarefoundation/autoware	sistema	sistemi-dispositivi	giusta	giusta	È software per sistemi di guida autonoma, usato da chi sviluppa e mette a punto veicoli e dispositivi.	sistema
+aws/aws-sdk-go-v2
+axios/axios	sviluppo	componenti-software	giusta	giusta	Client HTTP riutilizzabile nello sviluppo di software JavaScript.	sviluppo
+bearcraft-studios/procraft
+beclab/Olares	infra	ai-privata	giusta	giusta	Sistema cloud personale per ospitare servizi e agenti AI con attenzione alla riservatezza dei dati.	infra
+BenjaminSauder/EdgeFlow
+benkuper/Chataigne	video	suoni-filmati	giusta	giusta	Gli argomenti audio, MIDI, DMX e timeline indicano uno strumento per produzioni artistiche e audiovisive.	video
+bethgelab/foolbox	dati	modelli-neurali	giusta	giusta	Genera esempi avversari per valutare il comportamento delle reti neurali.	dati
+better-auth/better-auth	sviluppo	sviluppo-web	giusta	giusta	Framework di autenticazione destinato a chi sviluppa applicazioni e servizi web.	sviluppo
+bigcapitalhq/bigcapital	contabilita	contabilita	giusta	giusta	Gestisce contabilità, fatture e spese per chi svolge attività amministrative.	contabilita
+Bingeljell/image-to-3dlab
+black7375/Firefox-UI-Fix
+block/buzz	comm	comunicazione	giusta	giusta	La descrizione presenta una piattaforma di comunicazione, coerente con categoria e pubblico.	comm
+bootdotdev/bootdev
+braver/programmingfonts
+browser-use/macos-harness
+bubkoo/html-to-image	sviluppo	interfacce	giusta	giusta	Componente per sviluppatori che genera immagini da elementi DOM delle interfacce web.	sviluppo
+buo/homebrew-cask-upgrade	sistema	terminale	giusta	giusta	Aggiorna dal terminale le applicazioni installate tramite Homebrew Cask.	sistema
+CaiJimmy/hugo-theme-stack
+carbon-design-system/carbon
+carson-katri/dream-textures
+catdad/canvas-confetti
+catppuccin/catppuccin
+catppuccin/discord
+catppuccin/tmux
+Checkmarx/kics	sic	sicurezza-propria	giusta	giusta	Controlla vulnerabilità e configurazioni insicure nell'infrastruttura descritta come codice.	sic
+cheipstudio-cmyk/cheip-os	sistema	dispositivi-mobili	giusta	giusta	Sistema operativo per recuperare telefoni e tablet non più aggiornati.	sistema
+ChineseSubFinder/ChineseSubFinder	video	contenuti-multimediali	giusta	giusta	Scarica automaticamente sottotitoli e si integra con strumenti per gestire raccolte multimediali.	video
+cinnyapp/cinny
+ClearURLs/Addon
+ClearURLs/Addon	sic	sicurezza-propria	giusta	sbagliata	Protegge la privacy rimuovendo tracciamenti dagli URL; serve a chi naviga, non a controllare la sicurezza dei sistemi.	sic
+ClickHouse/ClickHouse	dati	archivi-dati	giusta	giusta	Database per analisi in tempo reale, usato da chi gestisce archivi di dati.	dati
+Clooos/Home-Assistant-Mobile-First	casa	casa-connessa	giusta	giusta	Interfaccia per Home Assistant, pertinente alla gestione della casa connessa.	casa
+clusterzx/paperless-ai
+cnbattle/douyin	rete	contenuti-multimediali	giusta	giusta	Raccoglie tramite crawling gli elenchi di video di Douyin, utili anche per preparare archivi multimediali.	rete
+community-archive/obsidian-zotero-integration	note	studio-lettura	giusta	giusta	Importa riferimenti, note e annotazioni in Obsidian per organizzare letture e studio.	note
+corna/me_cleaner
+cortezaproject/corteza
+cortezaproject/corteza	crm	clienti-processi	sbagliata	dubbia	La descrizione indica una piattaforma low-code, senza elementi sufficienti per confermare un uso CRM o il pubblico aziendale indicato.	sviluppo
+cross-rs/cross	sviluppo	componenti-software	giusta	giusta	Strumento per compilare e testare codice Rust su più piattaforme, rivolto a sviluppatori.	sviluppo
+cypht-org/cypht	comm	comunicazione	giusta	giusta	Aggregatore webmail per comunicare tramite posta elettronica.	comm
+d2lang/d2
+d2lang/d2	sviluppo	sviluppo-web	giusta	sbagliata	È un linguaggio per creare diagrammi, non uno strumento dedicato allo sviluppo di siti o servizi web.	sviluppo
+daeuniverse/gg	rete	terminale	giusta	giusta	È uno strumento proxy da riga di comando, adatto a chi usa spesso il terminale.	rete
+Darkkal44/qylock
+dataelement/bisheng
+datarhei/restreamer
+deepfounder-ai/desigma
+dembrandt/dembrandt
+dillonzq/LoveIt
+dip/cmdk	sviluppo	componenti-interfaccia	giusta	giusta	Componente React per menu di comandi, destinato a chi sviluppa interfacce.	sviluppo
+dokku/dokku	infra	hosting	giusta	giusta	Gestisce la distribuzione e il ciclo di vita di applicazioni ospitate su server.	infra
+dracula/dracula-theme
+dracula/dracula-theme	design	aspetto-prodotti	giusta	giusta	È un tema grafico multipiattaforma per personalizzare l'aspetto dei programmi.	design
+dromara/Sa-Token	sviluppo	componenti-software	giusta	giusta	Framework Java riutilizzabile per autenticazione e autorizzazione nelle applicazioni.	sviluppo
+dw-0/kiauh
+ecomfe/fontmin
+EliverLara/Nordic
+EliverLara/Sweet
+elizabetdev/react-kawaii
+emilkowalski/skills
+entropy-research/Devon	agenti	sviluppo-con-ai	giusta	giusta	È un assistente AI che affianca chi sviluppa software.	agenti
+EpicGames/BlenderTools
+EpistasisLab/tpot	dati	dati-predittivi	giusta	giusta	Automatizza l'ottimizzazione di modelli e pipeline di apprendimento automatico per esperimenti e applicazioni predittive.	dati
+erdwin90/crypto-bar-mac	contabilita	finestre-pulsanti	giusta	giusta	Mostra quotazioni di criptovalute, ambito finanziario; l’app nella barra dei menu offre un’interfaccia grafica.	contabilita
+erikw/tmux-powerline	sistema	terminale	giusta	giusta	Personalizza la barra di stato di tmux per chi usa il terminale.	sistema
+EthanYoQ/Pagekin	agenti	ai-privata	giusta	giusta	Assiste la scrittura di romanzi con AI e consente modelli locali tramite Ollama, coerenti con il pubblico indicato.	agenti
+everfu/hexo-theme-solitude
+Evil0ctal/Douyin_TikTok_Download_API
+evolus/pencil
+excalidraw/excalidraw
+ExperienceLovelace/ha-floorplan	casa	casa-connessa	giusta	giusta	Permette di visualizzare e controllare dispositivi domestici tramite Home Assistant.	casa
+fahrez182/AxManager	sistema	dispositivi-mobili	giusta	giusta	Consente di gestire applicazioni e sistema Android, quindi si rivolge a utenti di dispositivi mobili.	sistema
+fanmingming/live
+fanmingming/live	video	suoni-filmati	giusta	sbagliata	Risorse e strumenti per TV e IPTV; il pubblico indicato riguarda ascolto, registrazione e montaggio anziché gestione di queste risorse.	video
+Fannovel16/comfyui_controlnet_aux	foto	immagini-ai	giusta	giusta	Fornisce preprocessori ControlNet per i flussi di generazione di immagini in ComfyUI.	foto
+farhanashrafdev/90DaysOfCyberSecurity
+fastify/fastify	sviluppo	api	giusta	giusta	Framework web per Node.js adatto a sviluppare e mantenere API HTTP.	sviluppo
+fcambus/spleen
+feelfreelinux/octo4a
+fengyuanchen/cropperjs	sviluppo	componenti-interfaccia	giusta	giusta	È una libreria JavaScript per integrare il ritaglio delle immagini nelle interfacce.	sviluppo
+fi3ework/hexo-theme-archer
+Figma-Linux/figma-linux
+figma/plugin-samples
+fluidd-core/fluidd
+fogleman/sdf
+Francis-Rings/StableAnimator	video	video-ai	giusta	giusta	Genera video con intelligenza artificiale a partire da immagini e pose.	video
+franciszzj/Leffa	foto	immagini-ai	giusta	giusta	Genera immagini controllabili di persone tramite intelligenza artificiale.	foto
+frenck/home-assistant-config	casa	casa-connessa	giusta	giusta	Configurazione di Home Assistant dedicata alla domotica.	casa
+Gedsh/InviZible
+geerlingguy/raspberry-pi-pcie-devices	sistema	sistemi-dispositivi	giusta	giusta	Catalogo di compatibilità hardware utile a chi costruisce o configura sistemi Raspberry Pi.	sistema
+GenieFramework/Genie.jl	sviluppo	sviluppo-web	giusta	giusta	Framework Julia destinato allo sviluppo di applicazioni e servizi web.	sviluppo
+ghostty-org/ghostty
+gilbarbara/logos
+GiovanniPasq/agentic-rag-for-dummies	agenti	modelli-linguistici	giusta	giusta	Progetto didattico di agenti RAG per chi sperimenta applicazioni con modelli linguistici.	agenti
+gnif/LookingGlass	sistema	sistemi-dispositivi	giusta	giusta	Permette la visualizzazione a bassa latenza di macchine virtuali con GPU dedicata, nell'ambito della configurazione di sistemi.	sistema
+gnunn1/tilix	sistema	terminale	giusta	giusta	Emulatore di terminale Linux per chi usa frequentemente la riga di comando.	sistema
+go-delve/delve
+gohugo-ananke/ananke
+gokayfem/glsl-studies
+Gonzalo-D-Sales/obsidian-velocity
+Gonzalo-D-Sales/obsidian-velocity	design	desktop	giusta	sbagliata	È un tema grafico per Obsidian, rivolto a chi personalizza l'applicazione, non il desktop.	design
+google-gemini/gemini-fullstack-langgraph-quickstart	agenti	modelli-linguistici	giusta	giusta	Fornisce un punto di partenza per sviluppare agenti con Gemini e LangGraph.	agenti
+google/model-viewer
+GoogleChrome/modern-web-guidance	sviluppo	sviluppo-con-ai	giusta	giusta	Fornisce buone pratiche web agli agenti di programmazione e a chi li usa per sviluppare.	agenti
+graphile/worker	sviluppo	componenti-software	giusta	giusta	Fornisce una coda di lavori riutilizzabile nelle applicazioni Node.js e PostgreSQL.	sviluppo
+GraphiteEditor/Graphite
+guysoft/FullPageOS	sistema	sistemi-dispositivi	giusta	giusta	È una distribuzione per Raspberry Pi che avvia un browser a pagina intera.	sistema
+guysoft/OctoPi
+gyf-dev/ImmersionBar	sviluppo	interfacce	giusta	giusta	Libreria Android per gestire barre di stato e navigazione nelle interfacce.	sviluppo
+HaD0Yun/CozyClay
+hahahumble/speechgpt
+hahahumble/speechgpt	voce	voce	giusta	sbagliata	Applicazione per conversare con ChatGPT anche a voce; il pubblico indicato descrive attività professionali diverse.	voce
+HamletDuFromage/aio-switch-updater	giochi	giocatori	giusta	giusta	Aggiorna firmware, software personalizzato e codici cheat su Nintendo Switch, rivolgendosi agli utenti della console.	giochi
+HariSekhon/DevOps-Bash-tools
+hedgedoc/hedgedoc	note	studio-lettura	giusta	giusta	Editor collaborativo di note Markdown, utile anche per organizzare appunti di studio e lettura.	note
+hermit-os/kernel	sistema	sistemi-dispositivi	giusta	giusta	È un kernel leggero destinato a chi costruisce o configura sistemi.	sistema
+hetznercloud/cli
+hexo-theme-solitude
+heyform/heyform
+heyform/heyform	eventi	eventi	sbagliata	sbagliata	Crea moduli, quiz e sondaggi generici; organizzazione di eventi e biglietteria non emergono come scopo o pubblico principale.	ufficio
+home-assistant/core	casa	casa-connessa	giusta	giusta	Automatizza la casa e i dispositivi connessi, con controllo locale.	casa
+homeassistant-apps/app-cloudflared	vpn	accesso-remoto	giusta	giusta	Consente l'accesso remoto a Home Assistant tramite un tunnel Cloudflared.	vpn
+HomeSpan/HomeSpan	casa	dispositivi-collegati	giusta	giusta	La libreria permette di costruire dispositivi HomeKit per la domotica.	casa
+HQarroum/docker-android
+hqarroum/docker-android
+huggingface/datasets
+huggingface/diffusers	dati	modelli-neurali	giusta	giusta	Fornisce modelli neurali generativi e strumenti PyTorch per chi li sviluppa o valuta.	dati
+huggingface/finetrainers	dati	modelli-neurali	giusta	giusta	Addestra modelli di diffusione ed è rivolto a chi sviluppa modelli neurali.	dati
+Huxpro/huxpro.github.io
+iart-ai/motion-skills
+iconoir-icons/iconoir
+iconoir-icons/iconoir	design	aspetto-prodotti	giusta	giusta	Libreria di icone SVG per chi realizza la grafica di siti e applicazioni.	design
+igdmapps/igdm
+ilya-zlobintsev/LACT
+ImpulseAdventure/GUIslice	sviluppo	sistemi-dispositivi	giusta	giusta	Strumento per sviluppare interfacce grafiche su dispositivi embedded e touchscreen.	sviluppo
+InfiniTimeOrg/InfiniTime	sistema	sistemi-dispositivi	giusta	giusta	Firmware per smartwatch, adatto a chi configura o sviluppa dispositivi embedded.	sistema
+influxdata/telegraf
+ivanceras/svgbob
+jackocnr/intl-tel-input
+jakearchibald/svgomg
+Jakeschincariol/instagram-agent-skill
+jamisonderek/flipper-zero-tutorials
+jaywcjlove/free-font
+jdan/98.css
+jean-voila/FeurStagram	comm	dispositivi-mobili	giusta	giusta	È un client Instagram per messaggi e storie; il pubblico mobile è generico ma pertinente.	comm
+jekalmin/extended_openai_conversation	casa	casa-connessa	giusta	giusta	Integra un agente conversazionale in Home Assistant per controllare dispositivi domestici.	casa
+jekyll/minima
+jerryc127/hexo-theme-butterfly
+jiangcuo/pxvirt	infra	server-aziendali	giusta	giusta	È una piattaforma di virtualizzazione per gestire infrastrutture server su architetture alternative.	infra
+jlas1/Klicky-Probe
+Josh-XT/AGiXT	agenti	automazione-ai	giusta	giusta	Orchestra agenti AI per automatizzare ed eseguire compiti semplici o complessi.	agenti
+JuanBindez/pytubefix
+juspay/hyperswitch
+juspay/hyperswitch-prism	ecommerce	componenti-software	giusta	giusta	Libreria per integrare pagamenti, destinata a sviluppatori.	ecommerce
+JustVugg/colibri	agenti	ai-privata	giusta	giusta	Esegue modelli AI sull'hardware locale, consentendo di elaborare testi senza inviarli a servizi esterni.	agenti
+karakeep-app/karakeep	note	studio-lettura	giusta	giusta	Organizza segnalibri, note e immagini per ritrovare materiale da leggere o studiare.	note
+Kav-K/GPTDiscord
+KDE/krita
+keinsaasforever/better-chatbot	agenti	automazione-ai	giusta	giusta	Ambiente AI per agenti, MCP e automazione di flussi di lavoro.	agenti
+kejilion/sh
+Keyitdev/sddm-astronaut-theme
+KhronosGroup/glTF-Blender-IO
+KimMeen/Time-LLM
+kitian616/jekyll-TeXt-theme
+KittyKatt/screenFetch
+klaudiosinani/tusk	note	finestre-pulsanti	giusta	giusta	È un'applicazione desktop per Evernote; il pubblico è generico ma coerente.	note
+Klipper3d/klipper
+KlipperScreen/KlipperScreen
+Kong/insomnia	sviluppo	api	giusta	giusta	Client per progettare e utilizzare API, comprese quelle HTTP.	sviluppo
+Kosinkadink/ComfyUI-AnimateDiff-Evolved
+kubernetes/kubernetes
+KwaiMmu/KwaiMind
+kyleisah/Klipper-Adaptive-Meshing-Purging
+Lambada10/SongSync
+lassekongo83/adw-gtk3
+leejet/stable-diffusion.cpp	foto	immagini-ai	giusta	giusta	Esegue modelli di diffusione per generare e trasformare immagini con l'intelligenza artificiale.	foto
+lektor/lektor
+lepture/mistune
+liebridunin1973/meshmuse
+Lightricks/LTX-Video
+liixini/skwd-wall
+linuxboot/heads	sistema	sistemi-dispositivi	giusta	giusta	Ambiente di avvio sicuro per chi configura firmware e sistemi.	sistema
+LinuxCNC/linuxcnc	sistema	sistemi-dispositivi	giusta	giusta	Controlla macchine e dispositivi fisici, adatto a chi costruisce o mette a punto tali sistemi.	sistema
+linuxdotexe/nordic-wallpapers
+lobehub/sd-webui-lobe-theme
+losehu/uv-k5-firmware-custom	sistema	sistemi-dispositivi	giusta	giusta	Firmware per dispositivi Quansheng UV-K5/K6, adatto a chi li configura o modifica.	sistema
+louisfb01/start-machine-learning
+Loyalsoldier/v2ray-rules-dat	rete	rete-casa-ufficio	giusta	giusta	Fornisce regole di instradamento e classificazione dei domini per strumenti di rete.	rete
+luc-github/ESP3D
+luckyframework/lucky	sviluppo	sviluppo-web	giusta	giusta	È un framework Crystal per sviluppare applicazioni e servizi web.	sviluppo
+lukasoppermann/design-tokens
+Lxtharia/minegrub-theme	sistema	desktop	giusta	giusta	Tema del bootloader GRUB per personalizzare il sistema, pertinente a chi cerca personalizzazione del desktop.	sistema
+m1k1o/neko	sistema	accesso-remoto	giusta	giusta	Offre un browser virtuale accessibile e controllabile da remoto tramite WebRTC.	sistema
+made-in-common/drauu
+made-in-common/fontaine
+MadMaxChow/VLOOK
+magefree/mage
+magicuidesign/magicui
+mainplane-ai/mainplane	agenti	automazione-ai	giusta	giusta	Orchestra agenti AI per eseguire compiti sulle proprie macchine.	agenti
+mainsail-crew/mainsail
+makeplane/plane	progetti	progetti-gruppo	giusta	giusta	Piattaforma per organizzare progetti, attività e sprint di un gruppo.	progetti
+malxau/yori	sistema	terminale	giusta	giusta	Shell alternativa a CMD per chi lavora dalla riga di comando.	sistema
+Manavarya09/design-extract
+manyfold3d/manyfold
+mapbox/geojson.io	gis	mappe	giusta	giusta	Crea, visualizza e condivide dati geografici, utili anche nelle applicazioni cartografiche.	gis
+MariaLetta/free-gophers-pack
+MarlinFirmware/Configurations
+MarlinFirmware/Configurations	design	sistemi-dispositivi	giusta	giusta	Configurazioni di firmware per la stampa 3D, utili a chi mette a punto stampanti e dispositivi.	design
+MarlinFirmware/Marlin
+MarlinFirmware/Marlin	design	sistemi-dispositivi	giusta	giusta	È firmware per stampanti 3D, ambito incluso in design, usato anche da chi costruisce o configura dispositivi.	design
+mastodon/mastodon-ios	comm	dispositivi-mobili	giusta	giusta	Client mobile per il social Mastodon; il pubblico è generico ma pertinente.	comm
+Mattiwatti/EfiGuard
+Mattiwatti/EfiGuard	re	analisi-programmi	sbagliata	sbagliata	Modifica le protezioni del kernel all'avvio; non ha come scopo l'analisi di programmi senza sorgenti.	sistema
+Mayandev/notion-avatar
+mbrlabs/Lorien
+met4citizen/TalkingHead
+met4citizen/TalkingHead	voce	voce	sbagliata	giusta	Lo scopo principale è animare avatar 3D con sincronizzazione labiale, anche per assistenti vocali.	video
+meta/rocksdb	dati	componenti-software	giusta	giusta	È un archivio persistente chiave-valore integrabile nel software come libreria.	dati
+mfussenegger/nvim-lint	sviluppo	qualita-codice	giusta	giusta	Plugin per Neovim che controlla il codice tramite strumenti di linting.	sviluppo
+mgba-emu/mgba	giochi	giocatori	giusta	giusta	Emulatore di console Game Boy, destinato a chi gioca o sviluppa giochi.	giochi
+microsoft/FFmpegInterop	sviluppo	componenti-software	giusta	giusta	Fornisce codice di esempio per sviluppatori che integrano FFmpeg nelle applicazioni Windows.	sviluppo
+microsoft/waza
+mifi/editly	video	suoni-filmati	giusta	giusta	Serve al montaggio video da riga di comando e tramite API.	video
+minecraft-linux/mcpelauncher-manifest	giochi	altre-piattaforme	giusta	giusta	Avvia Minecraft Bedrock su Linux e macOS, permettendo di giocare su piattaforme alternative.	giochi
+mirai-mamori/Sakurairo
+mitmproxy/mitmproxy	sic	sicurezza-autorizzata	giusta	giusta	Proxy per ispezionare traffico HTTP, destinato anche a verifiche di sicurezza autorizzate.	sic
+mobxjs/mobx-state-tree
+mockk/mockk	sviluppo	qualita-codice	giusta	giusta	Libreria di mocking per testare codice Kotlin e verificarne la qualità.	sviluppo
+mrexodia/TitanHide	re	analisi-programmi	giusta	giusta	Driver di occultamento legato all'anti-debugging, pertinente all'analisi e al reverse engineering di programmi.	re
+MrForExample/ComfyUI-3D-Pack
+mssun/passforios
+muesli/termenv	sviluppo	terminale	giusta	giusta	Libreria per sviluppare applicazioni da terminale; il pubblico è generico ma pertinente.	sviluppo
+Munter/subfont
+muxinc/media-chrome
+mypaint/mypaint
+n00mkrad/flowframes
+nanxiaobei/hugo-paper
+NASA-AMMOS/3DTilesRendererJS
+naudio/NAudio
+naudio/NAudio	video	suoni-filmati	sbagliata	sbagliata	È una libreria per sviluppatori .NET che realizzano software audio e MIDI, non un programma per ascoltare o montare media.	sviluppo
+NdoleStudio/httpsms	comm	comunicazione	giusta	giusta	Consente di inviare e ricevere SMS tramite API, anche per comunicare con clienti e gruppi.	comm
+nerfstudio-project/nerfstudio
+nerfstudio-project/nerfstudio	design	modelli-neurali	giusta	giusta	Studio per ricostruzioni e grafica 3D con modelli neurali, utile anche a chi li sviluppa e valuta.	design
+neutrinolabs/xrdp	vpn	accesso-remoto	giusta	giusta	È un server RDP per l'accesso remoto ai computer, compreso nella categoria vpn indicata.	vpn
+Neywa-Labs/mlx-audio	voce	voce	giusta	giusta	Offre riconoscimento, sintesi e trasformazione della voce per applicazioni vocali.	voce
+Neywa-Labs/mlx-vlm	dati	modelli-neurali	giusta	giusta	Pacchetto per inferenza e addestramento di modelli neurali visivi e linguistici.	dati
+NG-ZORRO/ng-zorro-antd
+ngx-translate/core
+ngxs/store
+nikitabobko/AeroSpace	sistema	desktop	giusta	giusta	Gestisce la disposizione delle finestre sul desktop macOS.	sistema
+NilsIrl/dockerc	infra	componenti-software	giusta	giusta	Compila immagini container in eseguibili, facilitando la distribuzione e il riuso di software containerizzato.	infra
+niumoo/bing-wallpaper
+nodemcu/nodemcu-firmware
+nodemcu/nodemcu-firmware	casa	dispositivi-collegati	sbagliata	giusta	Firmware generico per microcontrollori connessi, senza una destinazione principale alla domotica.	sistema
+nornir-automation/nornir
+nortikin/sverchok
+nteract/semiotic
+nunocoracao/blowfish
+Nutlope/hallmark
+nutti/fake-bpy-module
+nutti/Screencast-Keys
+nvk/llm-wiki	agenti	automazione-ai	giusta	giusta	Fornisce basi di conoscenza e flussi di ricerca per agenti AI.	agenti
+NVlabs/LongLive
+o-gs/dji-firmware-tools
+OAID/Tengine	dati	modelli-neurali	giusta	giusta	Motore di inferenza neurale per dispositivi embedded, adatto a chi sviluppa o valuta modelli.	dati
+OctoPrint/OctoPrint
+ooolabdev/ooosplat
+open-telemetry/opentelemetry-collector	infra	monitoraggio	giusta	giusta	Raccoglie telemetria e metriche per monitorare servizi e rilevare problemi.	infra
+opengeos/leafmap
+openstyles/stylus
+opentypejs/opentype.js
+oppia/oppia	didattica	imparare-insegnare	giusta	giusta	È una piattaforma educativa per insegnare e apprendere attraverso lezioni interattive.	didattica
+otiai10/gosseract	sviluppo	componenti-software	giusta	giusta	Pacchetto Go che offre funzionalità OCR riutilizzabili dagli sviluppatori.	sviluppo
+p0n1/epub_to_audiobook
+p0n1/epub_to_audiobook	voce	voce	giusta	sbagliata	Converte libri EPUB in audiolibri tramite sintesi vocale; si rivolge a chi vuole creare audiolibri.	voce
+paperless-ngx/paperless-ngx	ufficio	documenti	giusta	giusta	Scansiona, indicizza e archivia documenti per chi li gestisce o consulta abitualmente.	ufficio
+PapirusDevelopmentTeam/papirus-icon-theme
+paradoxxxzero/gnome-shell-system-monitor-applet	infra	desktop	giusta	giusta	Monitora le risorse del sistema e personalizza la barra del desktop; sono accettabili infra e sistema.	sistema
+passivestar/quickmenu
+Paymenter/Paymenter	ecommerce	vendita-online	giusta	giusta	Gestisce un negozio online per vendere servizi di hosting.	ecommerce
+pctrade/end4-pC
+pengchujin/jzsub	video	contenuti-multimediali	giusta	giusta	Scarica video e produce MP4 con copertine e sottotitoli bilingui.	video
+penpot/penpot
+pguso/ai-agents-from-scratch	didattica	imparare-insegnare	giusta	giusta	È un percorso didattico per imparare a costruire agenti AI.	didattica
+phase1geo/Minder	note	studio-lettura	giusta	giusta	Le mappe mentali aiutano a organizzare conoscenze, letture e materiale di studio.	note
+PHP-FFMpeg/PHP-FFMpeg
+pingcap/tidb
+pinterest/gestalt
+piskelapp/piskel
+pissang/claygl
+pixijs/pixijs
+platers/obsidian-linter
+plausible/community-edition
+plausible/community-edition	marketing	hosting	sbagliata	giusta	La descrizione presenta una configurazione Docker Compose per ospitare un servizio.	infra
+playcanvas/splat-transform
+pocketsvg/PocketSVG
+poiyomi/PoiyomiToonShader
+probonopd/MiniDexed	video	suoni-filmati	giusta	giusta	È un sintetizzatore musicale, adatto anche a chi produce e registra suoni.	video
+projectstorm/react-diagrams
+prusa3d/Prusa-Firmware
+psf/requests
+qualcomm/GenieX	agenti	ai-privata	giusta	giusta	Permette di eseguire modelli linguistici e visivi localmente, evitando di inviare i testi a servizi esterni.	agenti
+QuantumLeaps/modern-embedded-programming-course	didattica	imparare-insegnare	giusta	giusta	Contiene materiale di accompagnamento a un corso di programmazione embedded.	didattica
+Radarr/Radarr
+Radivarig/UvSquares
+rafaelmardojai/firefox-gnome-theme
+RayBytes/ChatMock	sviluppo	modelli-linguistici	giusta	giusta	Offre un'API compatibile con OpenAI e Ollama per integrare modelli linguistici nelle applicazioni.	agenti
+redis/ioredis	sviluppo	componenti-software	giusta	giusta	Client Redis per Node.js riutilizzabile nello sviluppo software.	sviluppo
+refact0r/system24
+remsky/Kokoro-FastAPI	voce	voce	giusta	giusta	Espone un servizio di sintesi vocale utile per doppiaggi e assistenti vocali.	voce
+ricosjp/truck
+rileytestut/Delta
+riothedev/emojify
+riothedev/emojify	sviluppo	componenti-software	dubbia	dubbia	Mancano descrizione e argomenti: il solo linguaggio non permette di stabilire scopo e pubblico; sviluppo resta provvisoria.	sviluppo
+rootfont/rootfont
+rushter/MLAlgorithms
+rushter/mlalgorithms
+s60sc/ESP32-CAM_MJPEG2SD
+s60sc/ESP32-CAM_MJPEG2SD	casa	dispositivi-collegati	sbagliata	giusta	Serve principalmente a registrare e trasmettere video da ESP32; non emerge una finalità specifica di domotica.	video
+saadeghi/daisyui
+sabamdarif/termux-desktop	sistema	dispositivi-mobili	giusta	giusta	Installa un ambiente desktop Linux su Android per utenti di dispositivi mobili.	sistema
+sainnhe/sonokai
+sainnhe/sonokai	design	desktop	giusta	sbagliata	È un tema cromatico per Vim, rivolto a chi personalizza l'editor, non il desktop.	design
+saleor/saleor	ecommerce	vendita-online	giusta	giusta	Fornisce un'API per negozi online, carrelli e vendita multicanale.	ecommerce
+SamHerbert/SVG-Loaders
+Sandflow-ai/sand3d
+sayanarijit/xplr	sistema	terminale	giusta	giusta	Gestore di file con interfaccia testuale per chi lavora al terminale.	sistema
+sbrin/lopaka
+sclevine/yj	sistema	terminale	giusta	giusta	Utilità da terminale per convertire formati di dati e configurazione.	sistema
+seatonjiang/kratos
+sebbbi/NoGraphicsAPI	sviluppo	componenti-software	giusta	giusta	API grafica riutilizzabile da chi sviluppa software.	sviluppo
+sedthh/pyxelate	foto	foto-automatiche	giusta	giusta	Trasforma immagini in pixel art tramite una classe Python.	foto
+seeARMS/keystone	casa	casa-connessa	giusta	giusta	Aggiunge ricerca e rilevamenti AI alle telecamere connesse di UniFi Protect.	casa
+seebi/dircolors-solarized
+semgrep/semgrep
+serafimcloud/21st
+servo/pathfinder
+shlinkio/shlink	marketing	campagne	giusta	giusta	Accorcia gli URL, un servizio utile anche a chi prepara campagne di comunicazione.	marketing
+shu223/Pulsator	sviluppo	interfacce	giusta	giusta	Componente Swift per sviluppare interfacce iOS con animazioni pulsanti.	sviluppo
+sightmachine/SimpleCV	dati	dati-predittivi	giusta	giusta	Framework di visione artificiale per analizzare immagini e sviluppare applicazioni ed esperimenti sui dati visivi.	dati
+simple-icons/simple-icons
+simpsoka/zigzag
+sirius1024/iterm2-with-oh-my-zsh	sistema	terminale	giusta	giusta	Configurazione dell'ambiente terminale con iTerm2 e Oh My Zsh.	sistema
+SleepyCatHey/CozyPixels
+snapmaker/orcaslicer
+socketio/socket.io	sviluppo	sviluppo-web	giusta	giusta	Componente per integrare comunicazioni bidirezionali nelle applicazioni web.	sviluppo
+spacedriveapp/spacedrive
+sqlkata/querybuilder
+StreamController/StreamController	sistema	desktop	giusta	giusta	Gestisce un dispositivo Stream Deck su Linux per personalizzare comandi e interazioni con il desktop.	sistema
+SuiteCRM/SuiteCRM	crm	clienti-processi	giusta	giusta	Gestisce clienti, contatti, opportunità commerciali e processi aziendali.	crm
+svnaxis/obsidian-baseline
+svnaxis/obsidian-baseline	design	aspetto-prodotti	giusta	giusta	Tema grafico per personalizzare l'aspetto di Obsidian.	design
+swagger-api/swagger-core	sviluppo	api	giusta	giusta	Fornisce integrazioni per generare specifiche delle API REST, utili a chi le sviluppa e mantiene.	sviluppo
+swar/nba_api
+swar/nba_api	dati	dati-predittivi	sbagliata	giusta	È principalmente un client API per programmatori; i dati statistici ottenuti possono alimentare esperimenti e applicazioni predittive.	sviluppo
+tavianator/bfs	sistema	terminale	giusta	giusta	Utilità da terminale per cercare file e percorrere cartelle.	sistema
+TencentARC/InstantMesh
+tensorflow/tensorflow
+testcontainers/testcontainers-java
+testcontainers/testcontainers-node
+the-moonwitch/Cozette
+the3deer/android-3D-model-viewer
+themix-project/themix-gui
+thomseddon/traefik-forward-auth
+tikv/tikv	dati	cloud	giusta	giusta	Database distribuito transazionale usato da chi gestisce servizi distribuiti.	dati
+tinode/chat	comm	comunicazione	giusta	giusta	È una piattaforma di messaggistica per comunicare con persone, gruppi e comunità.	comm
+tinygrad/tinygrad	dati	modelli-neurali	giusta	giusta	I riferimenti a PyTorch e micrograd indicano strumenti per sviluppare modelli neurali.	dati
+tkashkin/Adwaita-for-Steam
+toinane/colorpicker
+tomkp/react-split-pane	sviluppo	componenti-interfaccia	giusta	giusta	Componente React per sviluppare interfacce, adatto a chi realizza schermate e librerie di componenti.	sviluppo
+tools/catalogo_repo.py
+tools/correggi_schede_repo.py
+tools/schede_repo.py
+tools/schede_repo_categorie.tsv
+topfreegames/pitaya	giochi	videogiochi	giusta	giusta	È un framework per sviluppare server di videogiochi.	giochi
+trinodb/trino	dati	archivi-dati	giusta	giusta	È un motore SQL distribuito per interrogare grandi quantità di dati.	dati
+tuan3w/obsidian-template	note	studio-lettura	giusta	giusta	Offre modelli per organizzare note e conoscenze in Obsidian.	note
+typesense/typesense
+tywr/Nordwand-Mono
+uber/react-vis
+Uberi/speech_recognition	voce	trascrizioni	giusta	giusta	Offre riconoscimento vocale per trascrivere audio e integrare input vocale in Python.	voce
+ubuntu/yaru
+ucupumar/ucupaint
+uiriansan/SilentSDDM
+Ultimaker/CuraEngine
+ultralytics/yolov3	dati	modelli-neurali	giusta	giusta	Implementa modelli neurali per rilevare oggetti, con addestramento e valutazione.	dati
+USCiLab/cereal	sviluppo	componenti-software	giusta	giusta	Libreria C++ per la serializzazione, destinata a chi sviluppa software.	sviluppo
+userdocs/qbittorrent-nox-static
+userdocs/qbittorrent-nox-static	rete	terminale	sbagliata	giusta	Lo script serve a compilare un eseguibile statico; è usato da chi lavora al terminale.	sviluppo
+VAST-AI-Research/TripoSplat
+vbauerster/mpb
+VectorSpaceLab/OmniGen	foto	immagini-ai	giusta	giusta	Genera e modifica immagini con modelli di intelligenza artificiale.	foto
+veedstudio/open-edit	video	contenuti-multimediali	giusta	giusta	La finalità principale è montare e produrre video, anche tramite agenti AI.	video
+vercel-labs/portless	sviluppo	sviluppo-web	giusta	giusta	Semplifica gli indirizzi locali dei servizi durante lo sviluppo web.	sviluppo
+vinceliuice/Colloid-gtk-theme
+vinceliuice/Fluent-gtk-theme
+vinceliuice/Graphite-gtk-theme
+vinceliuice/grub2-themes
+vinceliuice/MacTahoe-gtk-theme
+vinceliuice/Mojave-gtk-theme
+vinceliuice/Qogir-theme
+vinceliuice/Tela-icon-theme
+vinceliuice/WhiteSur-gtk-theme
+vinceliuice/WhiteSur-icon-theme
+vincentsch/explainroo
+vincentsch/explainroo	video	sviluppo-con-ai	giusta	sbagliata	Produce video dimostrativi narrati tramite agenti AI; il pubblico indicato riguarda invece lo sviluppo software.	video
+voidauth/voidauth	sic	server-aziendali	giusta	giusta	Fornisce autenticazione centralizzata e accesso unico per servizi autogestiti.	sic
+volantis-x/hexo-theme-volantis
+VoronDesign/Voron-0
+VoronDesign/Voron-2
+waybarrios/vllm-mlx	agenti	modelli-linguistici	giusta	giusta	Esegue modelli linguistici e supporta strumenti e applicazioni basati su LLM.	agenti
+WebODM/OpenSplat
+wgsxm/PartCrafter
+wgsxm/PartCrafter	design	immagini-ai	giusta	sbagliata	Genera modelli e mesh 3D con IA; il pubblico pertinente crea oggetti o scene tridimensionali.	design
+whyisdifficult/jiratui
+whylabs/whylogs
+wilbowes/EchoMuse	casa	casa-connessa	giusta	giusta	Assistente vocale integrato con Home Assistant per controllare la casa connessa.	casa
+workspacer/workspacer	sistema	desktop	giusta	giusta	Gestisce le finestre di Windows per organizzare e personalizzare il desktop.	sistema
+wshxbqq/GLSL-Card
+wustho/epr	note	studio-lettura	giusta	giusta	Lettore EPUB da terminale adatto alla lettura e allo studio.	note
+xcharts-team/xcharts
+XCharts-Team/XCharts
+xcp-ng/xcp
+xCuri0/ReBarUEFI	sistema	sistemi-dispositivi	giusta	giusta	Componente UEFI per abilitare Resizable BAR, rivolto a chi configura sistemi.	sistema
+xiaolin/react-image-gallery	sviluppo	componenti-interfaccia	giusta	giusta	È un componente React per sviluppare gallerie e caroselli di immagini nelle interfacce.	sviluppo
+xojs/xo	sviluppo	qualita-codice	giusta	giusta	Linter JavaScript e TypeScript per controllare stile e qualità del codice.	sviluppo
+xorbitsai/inference	agenti	ai-privata	giusta	giusta	Esegue e serve modelli AI anche localmente, consentendo di mantenere privati i dati inviati ai modelli.	agenti
+xou816/spot	video	suoni-filmati	giusta	giusta	Gli argomenti indicano un'applicazione Spotify, destinata all'ascolto musicale.	video
+YouMind-OpenLab/ai-image-prompts-skill	foto	immagini-ai	giusta	giusta	Raccoglie prompt dedicati alla generazione di immagini con modelli AI.	foto
+YunYouJun/hexo-theme-yun
+zegl/kube-score
+Zhefan-Xu/NavRL
+Zhefan-Xu/NavRL	didattica	modelli-neurali	sbagliata	giusta	Il progetto riguarda l'apprendimento per rinforzo applicato al volo autonomo; lo scopo principale non è didattico.	dati
+zuruoke/watermark-removal	foto	foto-automatiche	giusta	giusta	Usa l'apprendimento automatico per rimuovere filigrane dalle immagini tramite inpainting.	foto
+zutrinken/attila
+zutrinken/attila	design	aspetto-prodotti	giusta	giusta	È un tema per Ghost destinato a definire l'aspetto grafico di un blog.	design
+Zylann/godot_voxel	giochi	videogiochi	giusta	giusta	Modulo voxel per un motore di gioco, destinato a chi sviluppa videogiochi.	giochi

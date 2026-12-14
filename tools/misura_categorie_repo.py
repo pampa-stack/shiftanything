@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -36,6 +37,12 @@ def campione(decise, seme=SEME, quante=200, escludi=()):
     esclusi = {decisioni_repo.repo_di(r) for r in escludi}
     universo = sorted(r for r in decise if r not in esclusi)
     return random.Random(seme).sample(universo, min(quante, len(universo)))
+
+
+def fissati(decise, percorso):
+    """I repo del file (uno per riga), solo quelli che hanno una riga: il campione di un giro già misurato."""
+    voluti = {decisioni_repo.repo_di(r) for r in percorso.read_text().split()}
+    return sorted(r for r in decise if r in voluti)
 
 
 def istruzioni(categorie, pubblici):
@@ -109,18 +116,27 @@ class Giudice:
 
 
 class GiudiceCodex:
-    """Il giudice di un'altra famiglia (OpenAI) con la CLI Codex del piano, in sola lettura; senza costo a dollari."""
+    """Il giudice di un'altra famiglia (OpenAI) con la CLI Codex del piano, in sola lettura; senza costo a dollari.
+    Una chiamata che cade si ripete: una misura di 200 schede non si perde per un inciampo solo."""
 
     nome, spesa = "codex", 0.0
+    TENTATIVI = 3
+    PAUSA = 30
+
+    def __init__(self, tentativi=TENTATIVI, pausa=PAUSA):
+        self.tentativi, self.pausa = tentativi, pausa
 
     def chiedi(self, sistema, utente, massimo):
-        with tempfile.TemporaryDirectory() as cartella:
-            uscita = Path(cartella) / "risposta.txt"
-            fatto = subprocess.run(["codex", "exec", "--skip-git-repo-check", "-s", "read-only", "--output-last-message", str(uscita), "-"],
-                                   input=sistema + "\n\nSCHEDE:\n" + utente, capture_output=True, text=True, timeout=600, check=False, cwd=cartella)
-            if not uscita.exists():
-                raise RuntimeError(f"codex non ha risposto: {fatto.stderr[-300:]}")
-            return uscita.read_text(encoding="utf-8"), 0
+        for prova in range(self.tentativi):
+            with tempfile.TemporaryDirectory() as cartella:
+                uscita = Path(cartella) / "risposta.txt"
+                fatto = subprocess.run(["codex", "exec", "--skip-git-repo-check", "-s", "read-only", "--output-last-message", str(uscita), "-"],
+                                        input=sistema + "\n\nSCHEDE:\n" + utente, capture_output=True, text=True, timeout=600,
+                                        check=False, cwd=cartella)
+                if uscita.exists():
+                    return uscita.read_text(encoding="utf-8"), 0
+            time.sleep(self.pausa * (prova + 1))
+        raise RuntimeError(f"codex non ha risposto: {(fatto.stderr or fatto.stdout or 'nessun output')[-300:]}")
 
 
 def giudica(nomi, voci, decise, giudice, *, lotto=LOTTO, categorie=None, pubblici=None, avanza=print):
@@ -157,13 +173,17 @@ def main():
     parser.add_argument("--metadati", required=True, type=Path)
     parser.add_argument("--decise", type=Path, default=categorie_decise.DECISE)
     parser.add_argument("--escludi", type=Path, help="file con i repo visti mentre si scrivevano prompt e categorie")
+    parser.add_argument("--fissati", type=Path, help="file con un repo per riga: giudica quelle schede invece di pescare un campione")
     parser.add_argument("--seme", type=int, default=SEME)
     parser.add_argument("--quante", type=int, default=200)
     parser.add_argument("--giudice", default=GIUDICE)
     parser.add_argument("--uscita", required=True, type=Path)
     args = parser.parse_args()
     decise = categorie_decise.carica(args.decise)
-    scelti = campione(decise, args.seme, args.quante, args.escludi.read_text().split() if args.escludi else ())
+    if args.fissati:
+        scelti = fissati(decise, args.fissati)
+    else:
+        scelti = campione(decise, args.seme, args.quante, args.escludi.read_text().split() if args.escludi else ())
     scritti = {decisioni_repo.repo_di(s["repo"]): s["repo"].removeprefix("https://github.com/") for s in decidi.schede().values()}
     nomi = [scritti[r] for r in scelti]
     voci = decidi.metadati(nomi, args.metadati)
@@ -178,7 +198,8 @@ def main():
         categoria, pubblico = decise[nome.lower()][:2]
         righe.append("\t".join((nome, categoria, pubblico, *esiti.get(nome, ("non giudicata", "non giudicata", "", "")))) + "\n")
     args.uscita.write_text("".join(righe), encoding="utf-8")
-    print(json.dumps({"seme": args.seme, "schede": len(nomi), "giudizi": riepilogo(esiti, nomi), "token": token, "spesa_dollari": round(giudice.spesa, 4)}, ensure_ascii=False))
+    print(json.dumps({"seme": None if args.fissati else args.seme, "schede": len(nomi), "giudizi": riepilogo(esiti, nomi),
+                      "token": token, "spesa_dollari": round(giudice.spesa, 4)}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -175,6 +175,7 @@ Come scegliere la categoria:
 
 Come scegliere il pubblico: la persona che trarrebbe vantaggio dal progetto. Il pubblico non è legato alla categoria.
 La chiave «sicurezza-autorizzata» vale solo per strumenti con cui si prova la sicurezza di sistemi altrui (categoria «sic»).
+Se nessun pubblico dell'elenco descrive davvero quella persona, scegli «generico».
 
 CATEGORIE:
 {elenco_categorie}
@@ -246,18 +247,20 @@ def decidi_lotto(modello, contatore, lotto, categorie, pubblici, intestazione, r
 
 
 def lavora(nomi, voci, modello, contatore, decise, uscita, *, lotto=LOTTO, massimo_lotti=None, nome_modello=MODELLO,
-           oggi=None, ragiona=False, categorie=None, pubblici=None, avanza=print):
+           oggi=None, ragiona=False, categorie=None, pubblici=None, avanza=print, riguardo=(), scritti=None):
     """Decide i repo di `nomi` (come li scrive GitHub) che non hanno ancora una riga, un lotto alla volta, e riscrive `uscita`
-    dopo ogni lotto. `decise` sono le righe già decise ({repo in minuscolo: riga}). Restituisce {repo: motivo} dei non decisi.
+    dopo ogni lotto. `decise` sono le righe già decise ({repo in minuscolo: riga}); i repo di `riguardo` (in minuscolo) si
+    rifanno anche se hanno già una riga. `scritti` ({repo in minuscolo: nome come lo scrive GitHub}) serve perché anche le
+    righe non toccate vengono riscritte, e non devono cambiare maiuscole. Restituisce {repo: motivo} dei non decisi.
     Si ferma (senza perdere nulla) al tetto di token e al limite di uso del fornitore."""
     categorie = categorie_decise.categorie() if categorie is None else categorie
     pubblici = categorie_decise.pubblici() if pubblici is None else pubblici
     oggi = (oggi or date.today()).isoformat()
     intestazione = sistema(categorie, pubblici)
-    scritti = {nome.lower(): nome for nome in nomi}
+    scritti = {nome.lower(): nome for nome in nomi} if scritti is None else scritti
     righe = {scritti.get(chiave, chiave): riga[:2] + riga[2:] for chiave, riga in decise.items()}
     non_decisi = {}
-    da_fare = [n for n in nomi if n.lower() not in decise and n in voci]
+    da_fare = [n for n in nomi if (n.lower() not in decise or n.lower() in riguardo) and n in voci]
     for numero, inizio in enumerate(range(0, len(da_fare), lotto), 1):
         if massimo_lotti is not None and numero > massimo_lotti:
             break
@@ -281,6 +284,7 @@ def main():
     parser.add_argument("--contatore", required=True, type=Path, help="file del conteggio dei token (si riprende da lì)")
     parser.add_argument("--uscita", type=Path, default=categorie_decise.DECISE)
     parser.add_argument("--repo", type=Path, help="file con un repo per riga: decide solo quelli (prove)")
+    parser.add_argument("--riguarda", type=Path, help="file con un repo per riga: rifà la decisione anche di quelli che hanno già una riga")
     parser.add_argument("--lotto", type=int, default=LOTTO, choices=range(1, 31))
     parser.add_argument("--max-lotti", type=int)
     parser.add_argument("--tetto", type=int, default=TETTO)
@@ -291,19 +295,26 @@ def main():
 
     fuori = {r for r, scelta in decisioni_repo.carica().items() if scelta[0] == decisioni_repo.FUORI}
     # Una scheda con l'avviso sull'uso autorizzato lo conserva: non si decide.
-    nomi = sorted((s["repo"].removeprefix("https://github.com/") for s in schede().values() if not categorie_decise.ha_avviso(s)),
+    schede_repo = schede()
+    nomi = sorted((s["repo"].removeprefix("https://github.com/") for s in schede_repo.values() if not categorie_decise.ha_avviso(s)),
                   key=str.lower)
     nomi = [n for n in nomi if n.lower() not in fuori]
     if args.repo:
         voluti = {decisioni_repo.repo_di(r) for r in args.repo.read_text().split()}
         nomi = [n for n in nomi if n.lower() in voluti]
+    riguardo = set()
+    if args.riguarda:
+        riguardo = {decisioni_repo.repo_di(r) for r in args.riguarda.read_text().split()}
+        nomi = [n for n in nomi if n.lower() in riguardo]
     voci = metadati(nomi, args.metadati)
     contatore = Contatore(args.contatore, args.tetto)
     modello = Modello(args.modello, args.chiave, args.ragiona)
+    scritti = {decisioni_repo.repo_di(s["repo"]): s["repo"].removeprefix("https://github.com/") for s in schede_repo.values()}
     non_decisi = lavora(nomi, voci, modello, contatore, categorie_decise.carica(args.uscita), args.uscita, lotto=args.lotto,
-                        massimo_lotti=args.max_lotti, nome_modello=args.modello, ragiona=args.ragiona)
+                        massimo_lotti=args.max_lotti, nome_modello=args.modello, ragiona=args.ragiona, riguardo=riguardo,
+                        scritti=scritti)
     mancano = {**{n: "non trovato su GitHub" for n in nomi if n not in voci}, **non_decisi}
-    if not args.repo:
+    if not (args.repo or args.riguarda):
         decisi = categorie_decise.carica(args.uscita)
         mancano |= {n: "non ancora deciso (lavoro interrotto)" for n in nomi if n.lower() not in decisi and n not in mancano}
         if mancano:

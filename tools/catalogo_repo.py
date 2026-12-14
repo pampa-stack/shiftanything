@@ -13,6 +13,18 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = re.compile(r"https://github\.com/[a-zA-Z0-9-]{1,39}/[a-zA-Z0-9._-]{1,100}")
 MAX_ENTRIES = 10_000
 
+# Earlier groups are more directly useful for individual or small-business work.
+UTILITY_GROUPS = (
+    {"accessibilita", "backup", "comm", "contabilita", "crm", "ecommerce", "note", "ufficio"},
+    {"design", "foto", "gis", "sistema", "video", "voce"},
+    {"agenti", "dati", "infra", "rete", "sic"},
+)
+UTILITY_RANK = {category: rank for rank, group in enumerate(UTILITY_GROUPS) for category in group}
+
+
+def utility_order(category, stars, repo):
+    return UTILITY_RANK.get(category, len(UTILITY_GROUPS)), -stars, repo.lower()
+
 
 def checked_text(value, limit):
     if not isinstance(value, str) or not value.strip() or len(value.encode("utf-16-le")) // 2 > limit:
@@ -85,7 +97,7 @@ def build(files, installed_repos):
                     raise ValueError(f"{path.name}:{number}: {error}") from error
     if len(entries) > MAX_ENTRIES:
         raise ValueError("more than 10,000 repository entries")
-    ordered = sorted(entries.values(), key=lambda entry: (-entry["stars"], entry["repo"].lower()))
+    ordered = sorted(entries.values(), key=lambda entry: utility_order(entry["category"], entry["stars"], entry["repo"]))
     blob = (json.dumps({"format": FORMAT_REPO, "entries": ordered}, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
     if len(blob) > MAX_REPO_BYTES:
         raise ValueError("repository catalog exceeds the download limit")

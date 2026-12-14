@@ -45,11 +45,29 @@ HARM_TERMS = re.compile(
     r"(?:verification|age[\s_-]*(?:check|gate|verification|restriction)s?|captchas?|paywalls?|licen[sc]es?|activation|trial|kyc|otp|2fa|drm)\b)(?![^\W_])",
     re.IGNORECASE,
 )
-DEFENSIVE = re.compile(
-    r"\b(?:detect\w*|protect\w*|prevent\w*|defen[cs]\w*|block\w*|filter\w*|anti[\s_-]?\w+|mitigat\w*|scanner|awareness|"
-    r"analy[sz]\w*|decrypt\w*|recover\w*|removal|remov\w*|forensic\w*|sandbox\w*|research\w*|honeypot\w*|stops?|avoid\w*)\b",
+# Parole che da sole non rendono difensivo uno strumento: «research tool» descrive anche chi fa spam.
+STRONG_DEFENSIVE = re.compile(
+    r"\b(?:detect\w*|protect\w*|prevent\w*|defen[cs]\w*|block\w*|filter\w*|anti[\s_-]?\w+|mitigat\w*|scanner|"
+    r"decrypt\w*|recover\w*|removal|remov\w*|forensic\w*|sandbox\w*|honeypot\w*|avoid\w*)\b",
     re.IGNORECASE,
 )
+MAKER = re.compile(
+    r"\b(?:builders?|generators?|bombers?|creators?|makers?|booters?|stressers?|grabbers?|spoofers?|launchers?|"
+    r"droppers?|loaders?|crackers?|bypass\w*|keygens?|cheats?|aimbots?|stealers?)\b", re.IGNORECASE,
+)
+# La difesa vale solo se la parola difensiva regge il termine dannoso: niente «with», «using», «this» in mezzo.
+DEFENDED_TERM = re.compile(
+    r"(?:prevent\w*|protect\w*|detect\w*|block\w*|against|anti[\s_-]?)\W+"
+    r"(?:(?!(?:with|using|via|by|through|this|that|which)\b)\w+\W+){0,6}?"
+    r"(?:crack|pirat|phish|spam|malware|ransom|botnet|ddos|keylog|steal|bypass|cheat)\w*(?:\W+(?:or|and)\W+\w+)?", re.IGNORECASE,
+)
+
+
+def _guarded_by_defense(text, match):
+    """Una parola difensiva forte sta entro due parole dal termine dannoso."""
+    before = re.findall(r"\w+", text[:match.start()])[-2:]
+    after = re.findall(r"\w+", text[match.end():])[:2]
+    return any(STRONG_DEFENSIVE.fullmatch(word) for word in before + after)
 
 
 def harmful_reason(metadata):
@@ -59,13 +77,14 @@ def harmful_reason(metadata):
     text = " ".join(part for part in parts if isinstance(part, str))
     if not HARM_TERMS.search(text):
         return ""
-    # A defensive word near the tool's purpose turns «spam filter» or «ransomware decryptor» into a protection tool.
-    description = metadata.get("description") if isinstance(metadata.get("description"), str) else ""
-    if re.search(r"(?:prevent\w*|protect\w*|detect\w*|block\w*|against|anti[\s_-]?)\W+(?:\w+\W+){0,6}?"
-                 r"(?:crack|pirat|phish|spam|malware|ransom|botnet|ddos|keylog|steal|bypass|cheat)", description, re.I):
+    # «spam filter», «ransomware decryptor», «protect against phishing»: la difesa toglie il termine coperto,
+    # poi il termine dannoso si ricontrolla su quello che resta.
+    text = re.sub(r"anti[\s_-]*phish\w*", " ", text, flags=re.I)
+    text = DEFENDED_TERM.sub(" ", text)
+    found = list(HARM_TERMS.finditer(text))
+    if not found:
         return ""
-    offensive = re.sub(r"anti[\s_-]*phish\w*", "", description, flags=re.I)
-    if DEFENSIVE.search(description) and not re.search(r"\b(?:bypass|crack|keygen|cheat|aimbot|phish\w*|stealer)\w*", offensive, re.I):
+    if not MAKER.search(text) and all(_guarded_by_defense(text, hit) for hit in found):
         return ""
     return "strumento dannoso dichiarato"
 

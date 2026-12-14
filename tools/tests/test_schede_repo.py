@@ -109,6 +109,25 @@ class StrumentiDannosiTest(unittest.TestCase):
             with self.subTest(description):
                 self.assertEqual(schede_repo.controllo_github.harmful_reason({"description": description}), "")
 
+    def test_a_defensive_word_does_not_excuse_a_harmful_purpose(self):
+        for description in (
+            "Protect your accounts with this bypass license activation tool",
+            "Spam sender research tool",
+            "Malware builder for security research",
+            "Ransomware generator to protect and detect weak backups",
+        ):
+            with self.subTest(description):
+                self.assertTrue(schede_repo.controllo_github.harmful_reason({"description": description}))
+
+    def test_defensive_security_descriptions_stay_in(self):
+        for description in (
+            "Protect your accounts: detects phishing pages and blocks them",
+            "Spam sender detection and research of abuse reports",
+            "Research toolkit for malware analysis and ransomware recovery",
+        ):
+            with self.subTest(description):
+                self.assertEqual(schede_repo.controllo_github.harmful_reason({"description": description}), "")
+
     def test_a_platform_name_alone_does_not_make_a_messaging_tool(self):
         taxonomy = list(schede_repo.taxa())
         node = project("Scrapes public posts and exports them as spreadsheets for twitter research")

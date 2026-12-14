@@ -1062,9 +1062,10 @@ def consent_ids(path=MAC_CONSENT):
     return set(re.findall(r'\.\.(?:dmg|zip)\(\s*"([^"]+)"', Path(path).read_text(encoding="utf-8")))
 
 
-def offered_sets(verified, auto=None, today=None, consent=()):
+def offered_sets(verified, auto=None, today=None, consent=(), *, snap=()):
     """Le app offerte per sistema: prima (solo le provate) e dopo (più il controllo automatico fresco e, su Apple Silicon,
-    le ricette di consenso del launcher). Lo stesso numero dell'app (`Active::offered_ids`, #474)."""
+    le ricette di consenso del launcher, più le ricette Snap su Linux x64). Lo stesso numero
+    dell'app (`Active::offered_ids`, #474)."""
     rows = {}
     for system, arch in SYSTEMS:
         proven = verified.get(system, {}).get(arch, [])
@@ -1075,13 +1076,15 @@ def offered_sets(verified, auto=None, today=None, consent=()):
                         if offers(entry) and is_fresh(entry, today or datetime.now(timezone.utc).date())}
         if (system, arch) == ("macos", "arm64"):
             offered |= set(consent)
+        if (system, arch) == ("linux", "x64"):
+            offered.update(snap)
         rows[f"{system}/{arch}"] = (set(proven), offered)
     return rows
 
 
-def counts(verified, auto=None, today=None, consent=()):
+def counts(verified, auto=None, today=None, consent=(), *, snap=()):
     return {system: {"prima": len(before), "dopo": len(after)}
-            for system, (before, after) in offered_sets(verified, auto, today, consent).items()}
+            for system, (before, after) in offered_sets(verified, auto, today, consent, snap=snap).items()}
 
 
 def passing_ids(report):
@@ -1091,11 +1094,11 @@ def passing_ids(report):
 
 
 def count_document(cards, verified, auto, repo_ids, today, consent=(), previous=None, repo_catalog=None,
-                   eligible=()):
+                   eligible=(), snap=()):
     """Conta il catalogo pubblicabile e riporta a parte le classificazioni in attesa di #578."""
 
     ids = {card["id"] for card in cards}
-    systems = offered_sets(verified, auto, today, consent)
+    systems = offered_sets(verified, auto, today, consent, snap=ids.intersection(snap))
     installed = ids.intersection(set().union(*(after for _, after in systems.values())))
     blocked = installed | set(eligible)
     classified = ids.intersection(repo_ids) - blocked
@@ -1267,8 +1270,10 @@ def main(argv=None):
 
                 feed_source = ROOT / "data" / "repo" / "repo-verificati.jsonl"
                 repo_catalog = catalogo_repo.feed([feed_source], read_json(CARDS)) if feed_source.exists() else {}
+            route_file = ROOT / "tools/snap_verificati.json"
+            snap = read_json(route_file) if route_file.exists() else {}
             snapshot = count_document(read_json(CARDS), read_json(VERIFIED), auto, read_json(args.repo),
-                                      datetime.now(timezone.utc).date(), consent_ids(), previous, repo_catalog, eligible)
+                                      datetime.now(timezone.utc).date(), consent_ids(), previous, repo_catalog, eligible, snap=snap)
             if args.out:
                 write(snapshot, args.out)
             print(json.dumps(snapshot, indent=2))

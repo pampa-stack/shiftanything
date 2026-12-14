@@ -57,6 +57,7 @@ mod setup_exe;
 pub mod shift_catalog;
 pub mod shift_releases;
 pub mod single_instance;
+pub mod snap;
 pub mod source;
 #[cfg(any(windows, test))]
 pub mod windows_generic;

@@ -72684,7 +72684,18 @@
           "size_max": 134032096
         }
       ]
-    }
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "gephi",
+        "source": "https://snapcraft.io/gephi",
+        "download_size": 147869696,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/gephi"
+      }
+    ]
   },
   {
     "id": "gg",
@@ -79732,7 +79743,18 @@
           "size_max": 5354004
         }
       ]
-    }
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "cantara",
+        "source": "https://snapcraft.io/cantara",
+        "download_size": 4517888,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/cantara"
+      }
+    ]
   },
   {
     "id": "app-chunker-chunker",
@@ -81394,7 +81416,18 @@
           "size_max": 11982656
         }
       ]
-    }
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "powertabeditor",
+        "source": "https://snapcraft.io/powertabeditor",
+        "download_size": 57499648,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/powertabeditor"
+      }
+    ]
   },
   {
     "id": "com-github-sakya-corechess",
@@ -83406,7 +83439,18 @@
           "size_max": 31495918
         }
       ]
-    }
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "fluffychat",
+        "source": "https://snapcraft.io/fluffychat",
+        "download_size": 104341504,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/fluffychat"
+      }
+    ]
   },
   {
     "id": "in-suyogtandel-picoforge",
@@ -84518,7 +84562,18 @@
           "size_max": 259931966
         }
       ]
-    }
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "quickbib",
+        "source": "https://snapcraft.io/quickbib",
+        "download_size": 5079040,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/quickbib"
+      }
+    ]
   },
   {
     "id": "io-github-archisman-panigrahi-typhoon",
@@ -84568,7 +84623,18 @@
           "size_max": 140916202
         }
       ]
-    }
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "typhoon",
+        "source": "https://snapcraft.io/typhoon",
+        "download_size": 134889472,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/typhoon"
+      }
+    ]
   },
   {
     "id": "io-github-ashbuk-dabri",
@@ -101301,5 +101367,613 @@
       "date": "2026-12-13",
       "source": "https://github.com/dedene/zentty/stargazers"
     }
+  },
+  {
+    "id": "btop",
+    "name": "btop",
+    "repo": "https://github.com/aristocratos/btop",
+    "author": "aristocratos",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Mostra in una vista interattiva memoria, CPU, dischi, rete e processi.",
+      "en": "Displays memory, CPU, disk and network activity alongside running processes."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/aristocratos/btop/blob/main/LICENSE",
+    "website": "https://github.com/aristocratos/btop",
+    "releases": "https://github.com/aristocratos/btop/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "btop",
+        "source": "https://snapcraft.io/btop",
+        "download_size": 1007616,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/btop"
+      }
+    ]
+  },
+  {
+    "id": "chessmd",
+    "name": "ChessMD",
+    "repo": "https://github.com/ChessMD/ChessMD",
+    "author": "ChessMD",
+    "level": "avanz",
+    "category": "didattica",
+    "description": {
+      "it": "Rivedi partite di scacchi e raccogli le analisi con le mosse sulla scacchiera.",
+      "en": "Review chess games on a board and keep move analysis together."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0-or-later",
+    "license_url": "https://github.com/ChessMD/ChessMD/blob/master/LICENSE",
+    "website": "https://github.com/ChessMD/ChessMD",
+    "releases": "https://github.com/ChessMD/ChessMD/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "chessmd",
+        "source": "https://snapcraft.io/chessmd",
+        "download_size": 209813504,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/chessmd"
+      }
+    ]
+  },
+  {
+    "id": "chord-notepad",
+    "name": "Chord Notepad",
+    "repo": "https://github.com/chibicitiberiu/chord-notepad",
+    "author": "chibicitiberiu",
+    "level": "avanz",
+    "category": "voce",
+    "description": {
+      "it": "Raccoglie testo e accordi di una canzone e permette di ascoltare la progressione.",
+      "en": "Keeps song lyrics and chord progressions together with playback."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0-or-later",
+    "license_url": "https://github.com/chibicitiberiu/chord-notepad/blob/main/LICENSE",
+    "website": "https://github.com/chibicitiberiu/chord-notepad",
+    "releases": "https://github.com/chibicitiberiu/chord-notepad/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "chord-notepad",
+        "source": "https://snapcraft.io/chord-notepad",
+        "download_size": 191123456,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/chord-notepad"
+      }
+    ]
+  },
+  {
+    "id": "cn-vault",
+    "name": "CN Vault",
+    "repo": "https://github.com/Marjuk06/CN-Vault",
+    "author": "Marjuk06",
+    "level": "avanz",
+    "category": "sic",
+    "description": {
+      "it": "Raccoglie le credenziali in una cassaforte di password.",
+      "en": "Keeps login credentials in a password vault."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/Marjuk06/CN-Vault/blob/main/LICENSE",
+    "website": "https://github.com/Marjuk06/CN-Vault",
+    "releases": "https://github.com/Marjuk06/CN-Vault/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "cn-vault",
+        "source": "https://snapcraft.io/cn-vault",
+        "download_size": 7405568,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/cn-vault"
+      }
+    ]
+  },
+  {
+    "id": "gifcurry",
+    "name": "Gifcurry",
+    "repo": "https://github.com/lettier/gifcurry",
+    "author": "lettier",
+    "level": "avanz",
+    "category": "video",
+    "description": {
+      "it": "Crea GIF da spezzoni di video e aggiunge testo alle animazioni.",
+      "en": "Turns selected parts of a video into animated GIFs with optional captions."
+    },
+    "alternatives": [],
+    "license": "BSD-3-Clause",
+    "license_url": "https://github.com/lettier/gifcurry/blob/master/LICENSE",
+    "website": "https://github.com/lettier/gifcurry",
+    "releases": "https://github.com/lettier/gifcurry/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "gifcurry",
+        "source": "https://snapcraft.io/gifcurry",
+        "download_size": 157188096,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/gifcurry"
+      }
+    ]
+  },
+  {
+    "id": "glassdesk",
+    "name": "GlassDesk",
+    "repo": "https://github.com/Stapc-svg/GlassDesk",
+    "author": "Stapc-svg",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Raggruppa gli elementi del desktop in riquadri e aggiunge widget.",
+      "en": "Groups desktop items into panels and adds desktop widgets."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/Stapc-svg/GlassDesk/blob/main/LICENSE",
+    "website": "https://github.com/Stapc-svg/GlassDesk",
+    "releases": "https://github.com/Stapc-svg/GlassDesk/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "glassdesk",
+        "source": "https://snapcraft.io/glassdesk",
+        "download_size": 126976,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/glassdesk"
+      }
+    ]
+  },
+  {
+    "id": "glow",
+    "name": "Glow",
+    "repo": "https://github.com/charmbracelet/glow",
+    "author": "charmbracelet",
+    "level": "avanz",
+    "category": "sviluppo",
+    "description": {
+      "it": "Impagina file Markdown nel terminale.",
+      "en": "Renders Markdown documents in a terminal."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/charmbracelet/glow/blob/main/LICENSE",
+    "website": "https://github.com/charmbracelet/glow",
+    "releases": "https://github.com/charmbracelet/glow/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "glow",
+        "source": "https://snapcraft.io/glow",
+        "download_size": 5152768,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/glow"
+      }
+    ]
+  },
+  {
+    "id": "grainhouse",
+    "name": "Grainhouse",
+    "repo": "https://github.com/jegly/Grainhouse",
+    "author": "jegly",
+    "level": "avanz",
+    "category": "foto",
+    "description": {
+      "it": "Applica effetti fotografici e ingrandisce immagini per ottenere un aspetto da pellicola.",
+      "en": "Applies photographic effects and upscales images with film-inspired styling."
+    },
+    "alternatives": [],
+    "license": "AGPL-3.0-only",
+    "license_url": "https://github.com/jegly/Grainhouse/blob/main/LICENSE",
+    "website": "https://github.com/jegly/Grainhouse",
+    "releases": "https://github.com/jegly/Grainhouse/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "grainhouse",
+        "source": "https://snapcraft.io/grainhouse",
+        "download_size": 94355456,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/grainhouse"
+      }
+    ]
+  },
+  {
+    "id": "harpwise",
+    "name": "Harpwise",
+    "repo": "https://github.com/marcIhm/harpwise",
+    "author": "marcIhm",
+    "level": "avanz",
+    "category": "didattica",
+    "description": {
+      "it": "Usa microfono e altoparlanti per esercitarsi con le note dell’armonica.",
+      "en": "Uses microphone input and audio playback for harmonica practice."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/marcIhm/harpwise/blob/main/LICENSE",
+    "website": "https://github.com/marcIhm/harpwise",
+    "releases": "https://github.com/marcIhm/harpwise/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "harpwise",
+        "source": "https://snapcraft.io/harpwise",
+        "download_size": 91832320,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/harpwise"
+      }
+    ]
+  },
+  {
+    "id": "heimer",
+    "name": "Heimer",
+    "repo": "https://github.com/juzzlin/Heimer",
+    "author": "juzzlin",
+    "level": "base",
+    "category": "progetti",
+    "description": {
+      "it": "Organizza idee collegate in una mappa da disporre sullo schermo.",
+      "en": "Arranges related ideas in a visual map of connected nodes."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0+",
+    "license_url": "https://github.com/juzzlin/Heimer/blob/master/COPYING",
+    "website": "https://github.com/juzzlin/Heimer",
+    "releases": "https://github.com/juzzlin/Heimer/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "heimer",
+        "source": "https://snapcraft.io/heimer",
+        "download_size": 113381376,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/heimer"
+      }
+    ]
+  },
+  {
+    "id": "indicator-sound-switcher",
+    "name": "Sound Switcher Indicator",
+    "repo": "https://github.com/yktoo/indicator-sound-switcher",
+    "author": "yktoo",
+    "level": "avanz",
+    "category": "sistema",
+    "description": {
+      "it": "Cambia dal pannello Linux il microfono o l’uscita audio in uso.",
+      "en": "Switches the active microphone or output device from the Linux panel."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/yktoo/indicator-sound-switcher/blob/dev/COPYING",
+    "website": "https://github.com/yktoo/indicator-sound-switcher",
+    "releases": "https://github.com/yktoo/indicator-sound-switcher/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "indicator-sound-switcher",
+        "source": "https://snapcraft.io/indicator-sound-switcher",
+        "download_size": 27865088,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/indicator-sound-switcher"
+      }
+    ]
+  },
+  {
+    "id": "interactive-data-editor",
+    "name": "Interactive Data Editor",
+    "repo": "https://github.com/Koushikphy/Interactive_Data_Editor",
+    "author": "Koushikphy",
+    "level": "avanz",
+    "category": "dati",
+    "description": {
+      "it": "Permette di modificare dati attraverso un’interfaccia grafica.",
+      "en": "Provides a graphical interface for interactive data editing."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/Koushikphy/Interactive_Data_Editor/blob/master/LICENSE",
+    "website": "https://github.com/Koushikphy/Interactive_Data_Editor",
+    "releases": "https://github.com/Koushikphy/Interactive_Data_Editor/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "interactive-data-editor",
+        "source": "https://snapcraft.io/interactive-data-editor",
+        "download_size": 76484608,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/interactive-data-editor"
+      }
+    ]
+  },
+  {
+    "id": "jabref",
+    "name": "JabRef",
+    "repo": "https://github.com/JabRef/jabref",
+    "author": "JabRef",
+    "level": "avanz",
+    "category": "dati",
+    "description": {
+      "it": "Organizza riferimenti bibliografici per i progetti di ricerca.",
+      "en": "Manages bibliographic references for research projects."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/JabRef/jabref/blob/main/LICENSE",
+    "website": "https://github.com/JabRef/jabref",
+    "releases": "https://github.com/JabRef/jabref/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "jabref",
+        "source": "https://snapcraft.io/jabref",
+        "download_size": 218652672,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/jabref"
+      }
+    ]
+  },
+  {
+    "id": "logiksim",
+    "name": "LogikSim",
+    "repo": "https://github.com/christianbrugger/logiksim",
+    "author": "christianbrugger",
+    "level": "avanz",
+    "category": "didattica",
+    "description": {
+      "it": "Costruisce schemi logici e mostra come si propagano i segnali.",
+      "en": "Builds logic circuits and displays how signals propagate through them."
+    },
+    "alternatives": [],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/christianbrugger/logiksim/blob/master/LICENSE",
+    "website": "https://github.com/christianbrugger/logiksim",
+    "releases": "https://github.com/christianbrugger/logiksim/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "logiksim",
+        "source": "https://snapcraft.io/logiksim",
+        "download_size": 37744640,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/logiksim"
+      }
+    ]
+  },
+  {
+    "id": "markdownblaze",
+    "name": "MarkdownBlaze",
+    "repo": "https://github.com/bwets/MarkdownBlaze",
+    "author": "bwets",
+    "level": "base",
+    "category": "ufficio",
+    "description": {
+      "it": "Apre Markdown in una vista da leggere o stampare anche senza connessione.",
+      "en": "Opens Markdown files for reading and printing while offline."
+    },
+    "alternatives": [],
+    "license": "MIT",
+    "license_url": "https://github.com/bwets/MarkdownBlaze/blob/main/LICENSE",
+    "website": "https://github.com/bwets/MarkdownBlaze",
+    "releases": "https://github.com/bwets/MarkdownBlaze/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "markdownblaze",
+        "source": "https://snapcraft.io/markdownblaze",
+        "download_size": 44625920,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/markdownblaze"
+      }
+    ]
+  },
+  {
+    "id": "penguin-subtitle-player",
+    "name": "Penguin Subtitle Player",
+    "repo": "https://github.com/carsonip/Penguin-Subtitle-Player",
+    "author": "carsonip",
+    "level": "avanz",
+    "category": "video",
+    "description": {
+      "it": "Mostra i sottotitoli in una finestra separata dal lettore video.",
+      "en": "Displays subtitles in a window separate from the video player."
+    },
+    "alternatives": [],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/carsonip/Penguin-Subtitle-Player/blob/master/LICENSE",
+    "website": "https://github.com/carsonip/Penguin-Subtitle-Player",
+    "releases": "https://github.com/carsonip/Penguin-Subtitle-Player/releases",
+    "delivery": "desktop",
+    "logo": "",
+    "screenshots": [],
+    "media_source": null,
+    "agent": [],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "snap",
+        "id": "penguin-subtitle-player",
+        "source": "https://snapcraft.io/penguin-subtitle-player",
+        "download_size": 266240,
+        "download_size_checked": "2026-12-13",
+        "download_size_source": "https://snapcraft.io/penguin-subtitle-player"
+      }
+    ]
   }
 ]

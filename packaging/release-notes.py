@@ -135,7 +135,7 @@ def install_snapshot(commit, today=None):
         return controllo_automatico.count_document(
             cards, verified, auto, optional(f"{report}/senza-app.json"),
             today or datetime.now(timezone.utc).date(), consent, optional(f"{report}/counts.json"),
-            repo_feed, eligible,
+            repo_feed, eligible, snap=optional("tools/snap_verificati.json"),
         )
     finally:
         sys.path.remove(str(ROOT / "tools"))

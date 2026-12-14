@@ -183,7 +183,7 @@ pub fn proofs(platform: Option<Platform>) -> &'static BTreeMap<String, Proof> {
 /// (#468). Apple Silicon is always a key: its consent recipes (`mac_consent`) are offered even when the list names no
 /// macOS at all, and the bar counts them (#477).
 fn offered_map(active: &Active) -> std::collections::BTreeMap<(String, String), BTreeSet<String>> {
-    let mut keys: BTreeSet<(String, String)> = BTreeSet::from([("macos".to_owned(), "arm64".to_owned())]);
+    let mut keys: BTreeSet<(String, String)> = BTreeSet::from([("macos".to_owned(), "arm64".to_owned()), ("linux".to_owned(), "x64".to_owned())]);
     for (system, architectures) in &active.verified {
         keys.extend(architectures.keys().map(|architecture| (system.clone(), architecture.clone())));
     }
@@ -215,7 +215,11 @@ pub fn reasons(platform: Option<Platform>) -> &'static BTreeMap<String, NotOffer
         let consent: BTreeSet<&str> = artcraft_launcher_core::mac_consent::offered(platform).collect();
         let found = curated::apps()
             .iter()
-            .filter(|card| !proven.contains(&card.id) && !consent.contains(card.id.as_str()))
+            .filter(|card| {
+                !proven.contains(&card.id)
+                    && !consent.contains(card.id.as_str())
+                    && !(artcraft_launcher_core::snap::supported(platform) && artcraft_launcher_core::snap::approved(card))
+            })
             .filter_map(|card| {
                 artcraft_launcher_core::auto_check::not_offered(&active().recipes, &card.id, platform).map(|why| (card.id.clone(), why))
             })

@@ -94,6 +94,10 @@ pub enum Blocked {
     CheckedFileGone,
     /// The app installs through Flatpak, which cannot do it here now.
     FlatpakUnavailable,
+    SnapdMissing,
+    SnapdUnavailable,
+    SnapConflictingInstall,
+    SnapHostRequired,
     /// GitHub's hourly request limit (60 without login) stopped the read of the latest release: it is asked again by itself
     /// when the limit ends.
     GithubLimit,
@@ -544,6 +548,31 @@ impl NativeState {
                 },
             );
         }
+        if platform.is_some_and(artcraft_launcher_core::snap::supported) {
+            for (id, _) in artcraft_launcher_core::snap::recipes() {
+                if self.backend.flatpak_status(id).is_some() {
+                    continue;
+                }
+                let state = self.backend.snap_status(id);
+                let installed = state.as_ref().is_some_and(|state| state.installed.is_some());
+                let installable = self.enabled && state.as_ref().is_some_and(|state| state.unavailable.is_none()) && !installed;
+                insert_repository_entry(
+                    &mut apps,
+                    InventoryEntry {
+                        id: id.into(),
+                        detected: state.is_some(),
+                        installed,
+                        compatible: true,
+                        installable,
+                        can_open: Some(installed),
+                        can_remove: Some(installed),
+                        installed_version: state.and_then(|state| state.version_label),
+                        job: self.jobs.get(id).map(|phase| format!("{phase:?}")),
+                        ..Default::default()
+                    },
+                );
+            }
+        }
         // What the verified cycle proves against the card's version now (#385).
         let proofs = crate::catalog_list::proofs(platform);
         for entry in &mut apps {
@@ -616,8 +645,10 @@ impl NativeState {
                 .filter(|app| verified.contains(&app.id) && !app.installed && !reasons.contains_key(&app.id))
                 .filter(|app| {
                     let detecting = !self.initial_detection_complete && !app.detected;
-                    let checking_release =
-                        !self.initial_release_check_complete && !self.latest.contains_key(&app.id) && self.backend.flatpak_status(&app.id).is_none();
+                    let checking_release = !self.initial_release_check_complete
+                        && !self.latest.contains_key(&app.id)
+                        && self.backend.flatpak_status(&app.id).is_none()
+                        && artcraft_launcher_core::snap::recipe(&app.id).is_none();
                     detecting || checking_release
                 })
                 .map(|app| app.id.clone())
@@ -633,6 +664,16 @@ impl NativeState {
                 .filter(|app| verified.contains(&app.id) && !app.installed && !app.installable && app.job.is_none())
                 .filter(|app| !reasons.contains_key(&app.id) && !install_checks_pending.contains(&app.id))
                 .filter_map(|app| {
+                    use artcraft_launcher_native::snap::Unavailable;
+                    if let Some(state) = self.backend.snap_status(&app.id) {
+                        let why = match state.unavailable? {
+                            Unavailable::Missing => Blocked::SnapdMissing,
+                            Unavailable::Daemon => Blocked::SnapdUnavailable,
+                            Unavailable::ConflictingInstall => Blocked::SnapConflictingInstall,
+                            Unavailable::Host => Blocked::SnapHostRequired,
+                        };
+                        return Some((app.id.clone(), why));
+                    }
                     let stems: Vec<&str> = artcraft_launcher_core::standard::apps()
                         .iter()
                         .find(|card| card.id == app.id)

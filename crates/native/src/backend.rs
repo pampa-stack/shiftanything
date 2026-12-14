@@ -163,6 +163,10 @@ struct Shared {
     flatpak: Mutex<HashMap<String, crate::flatpak::Status>>,
     #[cfg(target_os = "linux")]
     flatpak_operation: Mutex<()>,
+    #[cfg(target_os = "linux")]
+    snap: Mutex<HashMap<String, crate::snap::Status>>,
+    #[cfg(target_os = "linux")]
+    snap_operation: Mutex<()>,
     jobs: Mutex<HashMap<String, Arc<Stop>>>,
     /// Process lifetime is shared; per-channel installed state and job views are not.
     lifecycle: Arc<ProcessLifecycle>,
@@ -669,6 +673,10 @@ impl NativeBackend {
             flatpak: Mutex::new(HashMap::new()),
             #[cfg(target_os = "linux")]
             flatpak_operation: Mutex::new(()),
+            #[cfg(target_os = "linux")]
+            snap: Mutex::new(HashMap::new()),
+            #[cfg(target_os = "linux")]
+            snap_operation: Mutex::new(()),
             jobs: Mutex::new(HashMap::new()),
             lifecycle,
             manifest: Mutex::new(Manifest::load(&paths.manifest())),
@@ -860,7 +868,7 @@ impl NativeBackend {
         std::thread::spawn(move || {
             let busy = busy;
             #[cfg(target_os = "linux")]
-            refresh_flathub(&shared, platform);
+            refresh_repository_apps(&shared, platform);
             // Leftovers from interrupted installs or older versions of the launcher. A paused
             // download stays a month; a finished one kept after a failed install, a week.
             http::clean_downloads(&paths.downloads(), Duration::from_secs(30 * 86_400), Duration::from_secs(7 * 86_400));
@@ -868,7 +876,7 @@ impl NativeBackend {
             let manifest = shared.manifest.lock().unwrap_or_else(PoisonError::into_inner).clone();
             for app in artcraft_launcher_core::hosted_catalog::apps()
                 .iter()
-                .filter(|app| platform.is_none_or(|p| app.runs_on(p.os)) && !routes_to_flathub(app.id, platform, shared.channel))
+                .filter(|app| platform.is_none_or(|p| app.runs_on(p.os)) && !repository_route(app.id, platform, shared.channel))
             {
                 let found = shared.host.detect(app, &manifest, &snapshot);
                 publish_detected(app, found, &shared, platform);
@@ -1057,7 +1065,7 @@ impl NativeBackend {
         #[cfg(target_os = "linux")]
         {
             let (shared, platform) = (self.shared.clone(), self.platform);
-            std::thread::spawn(move || refresh_flathub(&shared, platform));
+            std::thread::spawn(move || refresh_repository_apps(&shared, platform));
         }
         let (Some(source), Some(http)) = (self.source.clone(), self.http.clone()) else {
             if self.shared.channel == artcraft_launcher_core::nightly::InstallChannel::Stable {
@@ -1208,6 +1216,10 @@ impl NativeBackend {
     /// entry and the place back. A batch prepares every member before starting any, so no worker
     /// can reach a free download slot ahead of a row above it that hasn't taken its place yet.
     fn prepare_job(&self, app_id: &str, work: Work) -> Option<Box<dyn FnOnce() + Send>> {
+        if routes_to_snap(app_id, self.platform, self.shared.channel) {
+            self.shared.emit(Event::JobFinished { app: app_id.into(), result: Err("This package uses the reviewed stable store channel".into()) });
+            return None;
+        }
         // This is also called by bulk installs: a guard only in start_job is bypassable.
         if routes_to_flathub(app_id, self.platform, self.shared.channel) {
             self.shared.emit(Event::JobFinished { app: app_id.into(), result: Err("Flathub supports the reviewed stable branch".into()) });
@@ -1382,7 +1394,7 @@ impl NativeBackend {
         let mut ids: Vec<&str> = Vec::new();
         let mut repository = Vec::new();
         for id in apps {
-            if routes_to_flathub(id, self.platform, self.shared.channel) {
+            if repository_route(id, self.platform, self.shared.channel) {
                 if !running.contains_key(id) && !repository.contains(&id) {
                     repository.push(id);
                 }
@@ -1398,7 +1410,7 @@ impl NativeBackend {
         }
         drop(running);
         for id in repository {
-            self.start_flatpak(id, Work::Install(None), expected);
+            self.start_repository_job(id, Work::Install(None), expected);
         }
         #[cfg(any(target_os = "linux", windows))]
         let batch = (!ids.is_empty()).then(|| {
@@ -1517,7 +1529,24 @@ impl NativeBackend {
         None
     }
 
-    fn start_flatpak(&self, app: &str, work: Work, expected: Option<bool>) {
+    /// The last snapd inventory result. Reading it does not run a process.
+    pub fn snap_status(&self, app: &str) -> Option<crate::snap::Status> {
+        #[cfg(target_os = "linux")]
+        if routes_to_snap(app, self.platform, self.shared.channel) {
+            return self.shared.snap.lock().unwrap_or_else(PoisonError::into_inner).get(app).cloned();
+        }
+        let _ = app;
+        None
+    }
+
+    fn start_repository_job(&self, app: &str, work: Work, expected: Option<bool>) {
+        #[cfg(target_os = "linux")]
+        if routes_to_snap(app, self.platform, self.shared.channel)
+            && let Some(recipe) = artcraft_launcher_core::snap::recipe(app)
+        {
+            self.spawn_repository_job(app, move |shared, paths, app, stop| run_snap(shared, paths, app, recipe, work, expected, stop));
+            return;
+        }
         #[cfg(target_os = "linux")]
         if let Some(status) = self.flatpak_status(app) {
             let work = match work {
@@ -1529,28 +1558,33 @@ impl NativeBackend {
                     return;
                 }
             };
-            let stop = Arc::new(Stop::default());
-            match self.shared.reserve_job(app, stop.clone()) {
-                Admission::AlreadyActive => return,
-                Admission::Restarting => {
-                    self.shared.emit(Event::JobFinished { app: app.into(), result: Err("The launcher is restarting".into()) });
-                    return;
-                }
-                Admission::Reserved => {}
-            }
-            let shared = self.shared.clone();
-            let paths = self.paths.clone();
-            let app = app.to_owned();
-            let job = JobGuard { shared: shared.clone(), app_id: app.clone() };
-            (self.spawn)(Box::new(move || {
-                let result = run_flathub(&shared, &paths, &app, work, &stop);
-                drop(job);
-                shared.emit(Event::JobFinished { app, result });
-            }));
+            self.spawn_repository_job(app, move |shared, paths, app, stop| run_flathub(shared, paths, app, work, stop));
             return;
         }
         let _ = (work, expected);
         self.shared.emit(Event::JobFinished { app: app.into(), result: Err("This platform does not have a reviewed Flathub recipe".into()) });
+    }
+
+    #[cfg(target_os = "linux")]
+    fn spawn_repository_job(&self, app: &str, run: impl FnOnce(&Shared, &Paths, &str, &Stop) -> Result<String, String> + Send + 'static) {
+        let stop = Arc::new(Stop::default());
+        match self.shared.reserve_job(app, stop.clone()) {
+            Admission::AlreadyActive => return,
+            Admission::Restarting => {
+                self.shared.emit(Event::JobFinished { app: app.into(), result: Err("The launcher is restarting".into()) });
+                return;
+            }
+            Admission::Reserved => {}
+        }
+        let shared = self.shared.clone();
+        let paths = self.paths.clone();
+        let app = app.to_owned();
+        let job = JobGuard { shared: shared.clone(), app_id: app.clone() };
+        (self.spawn)(Box::new(move || {
+            let result = run(&shared, &paths, &app, &stop);
+            drop(job);
+            shared.emit(Event::JobFinished { app, result });
+        }));
     }
 }
 
@@ -1573,6 +1607,89 @@ fn flathub_client(host: &HostDetection) -> Result<crate::flatpak::UserFlatpak, S
 
 fn routes_to_flathub(app: &str, platform: Option<Platform>, channel: artcraft_launcher_core::nightly::InstallChannel) -> bool {
     channel == artcraft_launcher_core::nightly::InstallChannel::Stable && platform.is_some_and(|platform| crate::flatpak::supported(app, platform))
+}
+
+fn routes_to_snap(app: &str, platform: Option<Platform>, channel: artcraft_launcher_core::nightly::InstallChannel) -> bool {
+    cfg!(target_os = "linux")
+        && channel == artcraft_launcher_core::nightly::InstallChannel::Stable
+        && platform.is_some_and(artcraft_launcher_core::snap::supported)
+        && artcraft_launcher_core::snap::recipe(app).is_some()
+        && !routes_to_flathub(app, platform, channel)
+}
+
+fn repository_route(app: &str, platform: Option<Platform>, channel: artcraft_launcher_core::nightly::InstallChannel) -> bool {
+    routes_to_flathub(app, platform, channel) || routes_to_snap(app, platform, channel)
+}
+
+#[cfg(target_os = "linux")]
+fn refresh_repository_apps(shared: &Shared, platform: Option<Platform>) {
+    refresh_flathub(shared, platform);
+    if !platform.is_some_and(artcraft_launcher_core::snap::supported) {
+        return;
+    }
+    let Ok(_operation) = shared.snap_operation.try_lock() else { return };
+    let inventory = snap_inventory(shared);
+    for (id, recipe) in artcraft_launcher_core::snap::recipes().filter(|(id, _)| routes_to_snap(id, platform, shared.channel)) {
+        publish_snap(shared, id, inventory.status(recipe));
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn snap_inventory(shared: &Shared) -> crate::snap::Inventory {
+    if matches!(shared.host, HostDetection::System) {
+        crate::snap::Inventory::scan()
+    } else {
+        crate::snap::Inventory::unavailable(crate::snap::Unavailable::Host)
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn publish_snap(shared: &Shared, app: &str, state: crate::snap::Status) {
+    let mut states = shared.snap.lock().unwrap_or_else(PoisonError::into_inner);
+    if states.get(app) == Some(&state) {
+        return;
+    }
+    shared.store_detected(app, state.installed.as_ref());
+    let installable = state.unavailable.is_none() && state.installed.is_none();
+    let installed = state.installed.clone();
+    states.insert(app.into(), state);
+    drop(states);
+    shared.emit_all([Event::Installable { app: app.into(), installable }, Event::Detected { app: app.into(), installed }]);
+}
+
+#[cfg(target_os = "linux")]
+fn run_snap(
+    shared: &Shared,
+    paths: &Paths,
+    app: &str,
+    recipe: &artcraft_launcher_core::snap::Recipe,
+    work: Work,
+    expected: Option<bool>,
+    stop: &Stop,
+) -> Result<String, String> {
+    use crate::snap::Action;
+    if !matches!(shared.host, HostDetection::System) {
+        return Err(crate::snap::Unavailable::Host.message().into());
+    }
+    let lock = shared.snap_operation.lock().unwrap_or_else(PoisonError::into_inner);
+    stop.check()?;
+    let (action, phase, message) = match work {
+        Work::Launch(args) => {
+            let command = crate::snap::open(recipe, &args)?;
+            drop(lock);
+            crate::process::check_desktop_start(command, crate::process::DESKTOP_START_GRACE, Some(&paths.launch_log(app)))?;
+            return Ok("Launch request accepted".into());
+        }
+        Work::Install(_) if expected != Some(true) => (Action::Install, JobPhase::Installing, "App installed through snapd"),
+        Work::Uninstall => (Action::Remove, JobPhase::Removing, "App removed through snapd"),
+        Work::Install(_) => return Err("snapd updates this package automatically".into()),
+        Work::Replace(_) | Work::Chosen(_) => return Err("This package uses the reviewed stable store channel".into()),
+    };
+    shared.emit(Event::Progress { app: app.into(), phase });
+    let result = crate::snap::change(recipe, action, stop);
+    let state = result.as_ref().map_or_else(|_| snap_inventory(shared).status(recipe), Clone::clone);
+    publish_snap(shared, app, state);
+    result.map(|_| message.into())
 }
 
 #[cfg(target_os = "linux")]
@@ -2519,7 +2636,7 @@ fn installable_event(app: &CraftApp, shared: &Shared, platform: Option<Platform>
         let installable = nightly_installable(app, shared, platform, enabled && fresh);
         return Some(Event::Installable { app: app.id.into(), installable });
     }
-    if routes_to_flathub(app.id, platform, shared.channel) {
+    if repository_route(app.id, platform, shared.channel) {
         return None;
     }
     let existing = shared.installed.lock().unwrap_or_else(PoisonError::into_inner).get(app.id).cloned()?;
@@ -2586,7 +2703,7 @@ fn publish_detected(app: &CraftApp, found: Option<Installed>, shared: &Shared, p
 /// with the settings and state as they are now, one report at a time (`planning`), so a worker
 /// that started before a settings change never has the last word.
 fn report_partial(app: &CraftApp, shared: &Shared, paths: &Paths, platform: Option<Platform>) {
-    if routes_to_flathub(app.id, platform, shared.channel) {
+    if repository_route(app.id, platform, shared.channel) {
         return;
     }
     let _one_at_a_time = shared.planning.lock().unwrap_or_else(PoisonError::into_inner);
@@ -3028,7 +3145,7 @@ fn with_package_here(
     };
     if app.id == LAUNCHER_ID
         || shared.channel != artcraft_launcher_core::nightly::InstallChannel::Stable
-        || routes_to_flathub(app.id, Some(platform), shared.channel)
+        || repository_route(app.id, Some(platform), shared.channel)
         || !artcraft_launcher_core::platform::stand_in_allowed(&stems, platform, shared.has_copy(app))
         || has_package(release)
     {
@@ -3577,8 +3694,8 @@ impl Backend for NativeBackend {
                 });
             }
             Command::Install { app } => {
-                if routes_to_flathub(&app, self.platform, self.shared.channel) {
-                    self.start_flatpak(&app, Work::Install(None), None);
+                if repository_route(&app, self.platform, self.shared.channel) {
+                    self.start_repository_job(&app, Work::Install(None), None);
                 } else {
                     self.start_job(&app, Work::Install(None));
                 }
@@ -3588,6 +3705,9 @@ impl Backend for NativeBackend {
                 // This command never turns an Update into an Install or vice versa.
                 let valid = !apps.is_empty()
                     && apps.iter().all(|id| {
+                        if routes_to_snap(id, self.platform, self.shared.channel) {
+                            return !installed && self.snap_status(id).is_some_and(|state| state.installed.is_none() && state.unavailable.is_none());
+                        }
                         self.flatpak_status(id).map_or_else(
                             || {
                                 CraftApp::by_id(id).is_some_and(|app| self.platform.is_some_and(|p| app.runs_on(p.os)))
@@ -3612,8 +3732,8 @@ impl Backend for NativeBackend {
                 self.start_job(&app, Work::Chosen(Chosen { tag, fallback }));
             }
             Command::Uninstall { app } => {
-                if routes_to_flathub(&app, self.platform, self.shared.channel) {
-                    self.start_flatpak(&app, Work::Uninstall, None);
+                if repository_route(&app, self.platform, self.shared.channel) {
+                    self.start_repository_job(&app, Work::Uninstall, None);
                 } else {
                     self.start_job(&app, Work::Uninstall);
                 }
@@ -3640,8 +3760,8 @@ impl Backend for NativeBackend {
                 }
             }
             Command::Launch { app, args } => {
-                if routes_to_flathub(&app, self.platform, self.shared.channel) {
-                    self.start_flatpak(&app, Work::Launch(args), None);
+                if repository_route(&app, self.platform, self.shared.channel) {
+                    self.start_repository_job(&app, Work::Launch(args), None);
                     return;
                 }
                 let Some(def) = CraftApp::by_id(&app) else {
@@ -4744,6 +4864,10 @@ mod tests {
             flatpak: Mutex::new(HashMap::new()),
             #[cfg(target_os = "linux")]
             flatpak_operation: Mutex::new(()),
+            #[cfg(target_os = "linux")]
+            snap: Mutex::new(HashMap::new()),
+            #[cfg(target_os = "linux")]
+            snap_operation: Mutex::new(()),
             jobs: Mutex::new(HashMap::new()),
             lifecycle: Arc::new(ProcessLifecycle::default()),
             manifest: Mutex::new(Manifest::default()),

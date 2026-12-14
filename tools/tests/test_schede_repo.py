@@ -65,7 +65,7 @@ def project(description, topics=(), name="esempio"):
 
 class ClassificazioneTest(unittest.TestCase):
     def choose(self, node):
-        return schede_repo.selected(node, date.today(), set(), list(schede_repo.taxa()))
+        return schede_repo.selected(node, date.today(), set(), list(schede_repo.taxa()), None, {})
 
     def test_uncensored_language_models_are_not_filtered_out(self):
         chosen = self.choose(project("Fully automatic censorship removal for language models", ["uncensored"]))
@@ -148,6 +148,18 @@ class StrumentiDannosiTest(unittest.TestCase):
             self.assertEqual(schede_repo.decisioni_repo.senza_decisione(decisions(uno="dentro", due="fuori"), path), [])
             with self.assertRaises(ValueError):
                 schede_repo.catalogo_repo.build([], set(), {}, path)
+
+    def test_a_second_round_keeps_open_cases_and_drops_only_decided_ones(self):
+        scrivi = schede_repo.decisioni_repo.scrivi_da_decidere
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "da-decidere.tsv"
+            scrivi({"prova/b": ("parole", "uno", ["t"]), "prova/A": ("topic", "due", [])}, path)
+            scrivi({"prova/c": ("parole", "tre", [])}, path, decisions(b="dentro"))
+            righe = [r.split("\t")[0] for r in path.read_text(encoding="utf-8").splitlines() if r and not r.startswith("#")]
+            self.assertEqual(righe, ["prova/A", "prova/c"])
+            scrivi({"prova/a": ("parole", "due di nuovo", [])}, path)
+            righe = [r.split("\t")[0] for r in path.read_text(encoding="utf-8").splitlines() if r and not r.startswith("#")]
+            self.assertEqual(righe, ["prova/a", "prova/c"])
 
     def test_the_feed_drops_a_fuori_card_and_rewrites_a_sic_card(self):
         card = {"repo": "https://github.com/prova/esempio", "category": "dati",

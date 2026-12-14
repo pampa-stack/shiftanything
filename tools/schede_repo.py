@@ -357,7 +357,7 @@ def main():
         nodes, directory, args.date, args.count, github, exclude=exclude, rank=bool(args.github_pages or args.exclude_existing),
         first=args.prima, pending=pending)
     if pending:
-        decisioni_repo.scrivi_da_decidere(pending)
+        decisioni_repo.scrivi_da_decidere(pending, decisioni=decisioni_repo.carica())
         parser.exit(1, f"{len(pending)} repo segnalati senza decisione: vedi {decisioni_repo.DA_DECIDERE.relative_to(ROOT)}; "
                        f"nessun lotto si pubblica finché non stanno in {decisioni_repo.DECISIONI.relative_to(ROOT)}\n")
     if len(entries) != args.count:

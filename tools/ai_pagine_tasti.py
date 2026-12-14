@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ai_pagine
+import dettagli_a_parte
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGINE = [ROOT / "apps/shiftanything-tauri-proof/frontend" / nome for nome in ("it.html", "en.html", "index.html")]
@@ -63,12 +64,12 @@ def main():
     vecchi = 0
     voci, installabili = carica()
     for pagina in PAGINE:
-        testo = pagina.read_text(encoding="utf-8")
+        testo = dettagli_a_parte.leggi(pagina)
         aggiornato = riallinea(testo, voci, installabili)
         if aggiornato != testo:
             vecchi += 1
             if modo == "scrivi":
-                pagina.write_text(aggiornato, encoding="utf-8")
+                dettagli_a_parte.scrivi(pagina, aggiornato)
     if modo == "check" and vecchi:
         sys.exit(f"{vecchi} pagine con tasti Installa non allineati a ai-install.json: python3 tools/ai_pagine_tasti.py scrivi")
     print("ok" if modo == "check" else f"riscritte {vecchi} pagine")

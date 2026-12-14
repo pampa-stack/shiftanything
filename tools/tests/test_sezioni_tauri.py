@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dipendenze_prove import richiede_node  # noqa: E402
 import ai_pagine
 import ai_scheda
+import dettagli_a_parte
 import etichette_tauri
 import sezioni_tauri
 
@@ -24,7 +25,7 @@ APPS = json.loads((ROOT / "crates/core/curated.json").read_text(encoding="utf-8"
 AI = json.loads((ROOT / "crates/core/ai.json").read_text(encoding="utf-8"))
 PROGRAMMI = json.loads((ROOT / "crates/core/ai-programmi.json").read_text(encoding="utf-8"))
 INSTALLABILI = ai_pagine.voci_installabili(AI)
-PAGES = {name: (FRONT / f"{name}.html").read_text(encoding="utf-8") for name in ("index", "it", "en")}
+PAGES = {name: dettagli_a_parte.leggi(FRONT / f"{name}.html") for name in ("index", "it", "en")}
 AI_IDS = [voce["id"] for voce in AI["entries"]]
 APP_IDS = [app["id"] for app in APPS]
 

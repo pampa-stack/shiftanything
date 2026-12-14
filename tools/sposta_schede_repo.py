@@ -29,6 +29,7 @@ from datetime import date
 from pathlib import Path
 
 import catalogo_repo
+import dettagli_a_parte
 import installabili_sistema as installabili
 
 ROOT = installabili.ROOT
@@ -198,7 +199,7 @@ def main(argv=None):
     gone = {card["id"] for card in go}
     for name in PAGES[:2]:
         path = FRONTEND / name
-        path.write_text(strip_page(path.read_text(encoding="utf-8"), sorted(gone)), encoding="utf-8")
+        dettagli_a_parte.scrivi(path, strip_page(dettagli_a_parte.leggi(path), sorted(gone)))
     keep = [card for card in cards if card["id"] not in gone]
     installabili.CURATED.write_text(json.dumps(keep, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     # I controlli automatici di una scheda che non c'è più non servono a nessuno (e `catalogo_remoto.py check` li rifiuta).
@@ -214,7 +215,7 @@ def main(argv=None):
     funzioni_catalogo.main(["genera"])
     sezioni_tauri.main([])
     for name in PAGES[:2]:
-        left = [app for app in gone if re.search(rf'data-app="{re.escape(app)}"|data-app-detail="{re.escape(app)}"|app-detail-{re.escape(app)}"', (FRONTEND / name).read_text(encoding="utf-8"))]
+        left = [app for app in gone if re.search(rf'data-app="{re.escape(app)}"|data-app-detail="{re.escape(app)}"|app-detail-{re.escape(app)}"', dettagli_a_parte.leggi(FRONTEND / name))]
         assert not left, f"{name}: restano riferimenti a {left[:5]}"
     print(json.dumps({**report, "schede_nel_catalogo_ora": len(keep), "righe_nel_feed": len(rows)}))
     return 0

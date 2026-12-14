@@ -21,6 +21,7 @@ import sys
 from html import escape
 from pathlib import Path
 
+import dettagli_a_parte
 from catalogo_vista import stable_provider_options
 from repo_panel import pagina_repo, pannello_repo
 
@@ -1191,6 +1192,9 @@ MARCA_JS = "// sezioni App · AI · Explain · Creator · Prompticraft (#115)"
 MARCA_JS_VECCHIA = "// sezioni App · AI (#115)"  # la bozza: va tolta ripartendo da catalog.js di Doop
 
 # Le righe di `catalog.js` di Doop da toccare, una volta sola ciascuna: (vecchio, nuovo). SEZIONE_JS (sotto) entra davanti alla riga delle categorie.
+CLIC_DETTAGLIO_VECCHIO = "    document.addEventListener('click', event => {\n      const button = event.target.closest('[data-app-detail]');\n      if (!button) return;\n      const template = document.getElementById(`app-detail-${button.dataset.appDetail}`);\n      if (!template) return;\n      const surface = button.closest('main');\n      origin = {button, surface, scrollTop:surface?.scrollTop ?? 0};\n      detailContent.replaceChildren(template.content.cloneNode(true));\n      renderCapabilities(button.dataset.appDetail);\n      updateHearts();\n      detail.hidden = back.hidden = false;\n      app.setAttribute('data-detail-active', '');\n      detail.scrollTop = 0;\n      const title = detailContent.querySelector('h1');\n      title.tabIndex = -1;\n      title.focus({preventScroll:true});\n      document.dispatchEvent(new Event('app-detail-open'));\n    });\n"
+CLIC_DETTAGLIO_NUOVO = "    // The detail templates come in lots when a detail opens (#704): a missing or failed one is said in the detail, the grid stays.\n    const detailProblem = {\n      it: {title: 'Scheda non disponibile', missing: 'Questa scheda non è nell’elenco.', failed: 'Non siamo riusciti a caricare la scheda. Torna indietro e riprova.'},\n      en: {title: 'Details unavailable', missing: 'This app is not in the list.', failed: 'The details could not be loaded. Go back and try again.'},\n    }[language];\n    function problemContent(kind) {\n      const wrap = document.createElement('div');\n      wrap.className = 'detail-wrap';\n      const heading = document.createElement('h1');\n      heading.textContent = detailProblem.title;\n      const text = document.createElement('p');\n      text.setAttribute('role', 'alert');\n      text.textContent = detailProblem[kind];\n      wrap.append(heading, text);\n      return wrap;\n    }\n    let opening = 0;\n    document.addEventListener('click', async event => {\n      const button = event.target.closest('[data-app-detail]');\n      if (!button) return;\n      const id = button.dataset.appDetail;\n      const mine = ++opening;\n      let template = document.getElementById(`app-detail-${id}`);\n      let problem = '';\n      if (!template) {\n        try {\n          template = await window.shiftDetails?.template(id);\n        } catch (error) {\n          problem = 'failed';\n          console.warn('Detail not loaded', error);\n        }\n        if (!template && !problem) problem = 'missing';\n        if (mine !== opening) return;\n      }\n      const surface = button.closest('main');\n      origin = {button, surface, scrollTop:surface?.scrollTop ?? 0};\n      detailContent.replaceChildren(template ? template.content.cloneNode(true) : problemContent(problem));\n      if (template) {\n        renderCapabilities(id);\n        updateHearts();\n      }\n      detail.hidden = back.hidden = false;\n      app.setAttribute('data-detail-active', '');\n      detail.scrollTop = 0;\n      const title = detailContent.querySelector('h1');\n      title.tabIndex = -1;\n      title.focus({preventScroll:true});\n      if (template) document.dispatchEvent(new Event('app-detail-open'));\n    });\n"
+
 RIGA_CATEGORIE = "  const categories = new Map([...category.options].map(option => [option.value, option.textContent]));"
 MODIFICHE_JS = (
     ("  const catalogTitle = title.textContent;", "  let catalogTitle = title.textContent;"),
@@ -1255,6 +1259,7 @@ MODIFICHE_JS = (
         "  for (const select of [starsMin, levelAi, program]) select.addEventListener('change', () => render());\n"
         "  catalog.addEventListener('favorites-changed', () => render());",
     ),
+    (CLIC_DETTAGLIO_VECCHIO, CLIC_DETTAGLIO_NUOVO),
 )
 
 
@@ -1437,12 +1442,12 @@ def main(argv):
     vecchi = []
     for lingua in ("it", "en"):
         percorso = FRONTEND / f"{lingua}.html"
-        pagina = percorso.read_text(encoding="utf-8")
+        pagina = dettagli_a_parte.leggi(percorso)
         nuova = apply(pagina, lingua, app, ai, programmi)
         if nuova != pagina:
             vecchi.append(percorso.name)
             if "--check" not in argv:
-                percorso.write_text(nuova, encoding="utf-8")
+                dettagli_a_parte.scrivi(percorso, nuova)
     for lingua in ("it", "en"):
         percorso = ROOT / "apps" / "artcraft-launcher-web" / f"repo-{lingua}.html"
         pagina_tauri = (FRONTEND / f"{lingua}.html").read_text(encoding="utf-8")

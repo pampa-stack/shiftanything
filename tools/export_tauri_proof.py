@@ -38,6 +38,7 @@ import agente_schema
 import ai_pagine
 import ai_scheda
 import ai_icone
+import dettagli_a_parte
 import etichette_tauri
 import sezioni_tauri
 # Doop draws one {kind, source} per card; the real badge (official MCP, community MCP with stars and licence, none found) is set afterwards.
@@ -133,7 +134,7 @@ if catalog_only:
     gallery_assets = {escape(url): file for url, file in mapping.items()}
     for language in ['it', 'en']:
         document = out / f'{language}.html'
-        page = document.read_text()
+        page = dettagli_a_parte.leggi(document)
         begin = '<div class="body">'
         end = '<dialog class="catalog-detail"'
         existing_start = page.index(begin)
@@ -149,7 +150,7 @@ if catalog_only:
         )
         fragment = "\n".join(line.rstrip() for line in fragment.split("\n"))
         page = etichette_tauri.apply(page[:existing_start] + fragment + page[existing_end:], agents, language)
-        document.write_text(sezioni_tauri.apply(page, language, curated_apps, ai_file, ai_programs))
+        dettagli_a_parte.scrivi(document, sezioni_tauri.apply(page, language, curated_apps, ai_file, ai_programs))
     (out / 'index.html').write_text((out / 'it.html').read_text())
     # The pages now come from these design files: say so (the media list is the one the full export wrote).
     provenance['design'] = {name: hashlib.sha256((source/name).read_bytes()).hexdigest() for name in ['doop_build.py', 'doop_catalogo.py', 'doop_catalogo.js']}
@@ -201,7 +202,7 @@ for language in ['it', 'en']:
     stylesheets = ('design', 'proof', 'discoveries', 'shifter', 'settings')
     page = re.sub(r'<style>.*?</style>', ''.join(f'<link rel="stylesheet" href="{name}.css">' for name in stylesheets), page, flags=re.S)
     modules = ('native', 'management', 'discoveries', 'shifter', 'settings', 'media')
-    page = re.sub(r'<script>.*?</script>', '<script src="numbers.js"></script><script src="find-match.js"></script><script src="activity.js"></script><script src="cards.js"></script><script src="catalog.js"></script>' + ''.join(f'<script defer src="{name}.js"></script>' for name in modules), page, flags=re.S)
+    page = re.sub(r'<script>.*?</script>', '<script src="numbers.js"></script><script src="details.js"></script><script src="find-match.js"></script><script src="activity.js"></script><script src="cards.js"></script><script src="catalog.js"></script>' + ''.join(f'<script defer src="{name}.js"></script>' for name in modules), page, flags=re.S)
     page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">')
     # Brand URLs are generated inside the credit function, separately from catalog image().
     for url, target in mapping.items():
@@ -219,7 +220,7 @@ for language in ['it', 'en']:
     page = '\n'.join(line.rstrip() for line in page.splitlines()) + '\n'
     page = etichette_tauri.apply(page, agents, language)
     page = sezioni_tauri.apply(page, language, curated_apps, ai_file, ai_programs)
-    (out / f'{language}.html').write_text(page)
+    dettagli_a_parte.scrivi(out / f'{language}.html', page)
     css = sezioni_tauri.applica_token_design(styles)
     # Same 18px token for the footer mark; --space-4 is part of the pinned :root block.
     assert css.count('.footer-mark{width:14px;height:14px;') == 1

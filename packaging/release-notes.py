@@ -18,10 +18,12 @@ TARGETS = (
     ("Linux x64", "linux", "x64"),
     ("Windows x64", "windows", "x64"),
 )
-# The notes say how many apps the launcher installs on each system, the "Installa" key: the same number as
-# `python3 tools/controllo_automatico.py counts` ("dopo"), read from the release commit.
+# The notes say how many apps the launcher installs on each system, the "Installa" key: the same number the App section shows,
+# read from `frontend/installabili.json` of the release commit (#674). Not `controllo_automatico.counts`: that counts recipes,
+# the file counts the cards that have a package in the release feed (#662).
+INSTALLABLE_FILE = f"{TAURI}/frontend/installabili.json"
+INSTALLABLE_KEYS = {"Mac": "macos", "Linux": "linux", "Windows": "windows"}
 SYSTEM_NAMES = {"Mac": "Mac Apple Silicon", "Linux": "Linux x64", "Windows": "Windows x64"}
-INSTALL_TARGETS = (("Mac", "macos/arm64"), ("Linux", "linux/x64"), ("Windows", "windows/x64"))
 
 
 def read_json(commit, filename):
@@ -140,8 +142,25 @@ def install_snapshot(commit, today=None):
 
 
 def install_key_counts(commit, today=None):
-    rows = install_snapshot(commit, today)["sistemi"]
-    return {label: rows[key]["dopo"] for label, key in INSTALL_TARGETS}
+    """{Mac, Linux, Windows: app che la sezione App mostra} al commit, dalle liste di `installabili.json` (#674).
+
+    Il file deve essere quello di `tools/installabili_sistema.py` (`problem`, #677): formato e data giusti, non più vecchio di 30
+    giorni, e solo id che esistono nel catalogo dello stesso commit, così le note non dicono N+1 mentre App mostra N."""
+    try:
+        doc = read_json(commit, INSTALLABLE_FILE)
+        catalog_ids = {app["id"] for app in read_json(commit, "crates/core/curated.json")}
+    except (KeyError, TypeError, ValueError, subprocess.CalledProcessError) as why:
+        raise ValueError(f"{INSTALLABLE_FILE} is missing or malformed at {commit[:12]}: {why} (tools/installabili_sistema.py)") from why
+    sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        import installabili_sistema
+
+        why = installabili_sistema.problem(doc, today or datetime.now(timezone.utc).date(), catalog_ids)
+    finally:
+        sys.path.remove(str(ROOT / "tools"))
+    if why:
+        raise ValueError(f"{INSTALLABLE_FILE} at {commit[:12]}: {why} (tools/installabili_sistema.py)")
+    return {label: len(doc["systems"][key]) for label, key in INSTALLABLE_KEYS.items()}
 
 
 def main():
@@ -159,7 +178,7 @@ def main():
         if args.previous:
             resolve_commit(args.previous)
         snapshot = install_snapshot(commit)
-        with_key = {label: snapshot["sistemi"][key]["dopo"] for label, key in INSTALL_TARGETS}
+        with_key = install_key_counts(commit)
         version = read_json(commit, f"{TAURI}/tauri.conf.json")["version"]
     except (ValueError, subprocess.CalledProcessError) as error:
         parser.error(str(error))
@@ -169,6 +188,7 @@ def main():
 
     if args.counts_out:
         snapshot.update(version=version, commit=commit, catalog=catalog_size,
+                        nota_sistemi="sistemi/*/dopo conta le ricette del controllo automatico, non le app: il numero di App di ogni sistema è install",
                         install={label.lower(): count for label, count in with_key.items()})
         args.counts_out.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
     print(f"## Sh*ftAnything {version} beta\n")

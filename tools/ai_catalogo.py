@@ -335,6 +335,8 @@ def controlla(ai, programmi, categorie, app_curate):
             no("E_LICENZA", f"{etichetta}: «declared» non corrisponde a {spdx!r}")
         if bool(voce.get("copyleft")) != e_copyleft(spdx):
             no("E_COPYLEFT", f"{etichetta}: copyleft non segnalato giusto per {spdx!r}")
+        if "senza_filtri" in voce and voce["senza_filtri"] is not True:
+            no("E_SENZA_FILTRI", f"{etichetta}: senza_filtri, se c'è, deve essere true")
         testi = voce.get("text", {})
         for livello, massimo in (("beginner", MAX_PRINCIPIANTE), ("intermediate", MAX_INTERMEDIO), ("expert", MAX_ESPERTO)):
             for lingua in ("it", "en"):
@@ -474,6 +476,7 @@ def costruisci(candidati, testi, programmi, categorie, app_curate, oggi):
             "last_commit": fatti["ultimo_commit"][:10],
             "license": {"spdx": spdx if dichiarata else None, "declared": dichiarata},
             "copyleft": e_copyleft(spdx),
+            **({"senza_filtri": True} if redazione.get("senza_filtri") else {}),
             "compatible": compatibili(redazione["kind"], programmi),
             "text": redazione["text"],
         })

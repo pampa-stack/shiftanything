@@ -35,6 +35,7 @@ OUTPUT = APP / "frontend" / "installabili.json"
 FORMAT = "shift-installabili-v1"
 # chiave del sistema nella pagina (`snapshot.platform.os` in minuscolo) -> (sistema, architettura) del catalogo
 SYSTEMS = {"macos": ("macos", "arm64"), "linux": ("linux", "x64"), "windows": ("windows", "x64")}
+MAX_AGE_DAYS = 30
 COMMAND = ["cargo", "run", "-q", "-p", "artcraft-launcher-native", "--example", "installabili", "--"]
 
 
@@ -81,6 +82,37 @@ def render(doc):
     return json.dumps(doc, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
 
 
+def age_days(doc, today):
+    """I giorni tra la data scritta nel file e `today`, o None se la data manca o non è una data."""
+    try:
+        return (today - date.fromisoformat(doc["date"])).days
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def problem(doc, today, catalog_ids=None):
+    """Perché `doc` (il contenuto di installabili.json) non va bene come «le app con Installa di oggi», o None se va bene:
+    formato, data, scadenza di 30 giorni (la regola di `--scadenza`) e, con `catalog_ids`, id che il catalogo non ha."""
+    if not isinstance(doc, dict) or doc.get("format") != FORMAT:
+        return f"format is not {FORMAT}"
+    age = age_days(doc, today)
+    if age is None:
+        return "date is missing or not a date"
+    if age > MAX_AGE_DAYS:
+        return f"date {doc['date']} is {age} days old, more than {MAX_AGE_DAYS}"
+    systems = doc.get("systems")
+    if not isinstance(systems, dict):
+        return "systems is missing"
+    for name in SYSTEMS:
+        ids = systems.get(name)
+        if not isinstance(ids, list) or len(set(ids)) != len(ids):
+            return f"{name}: expected a list of unique app IDs"
+        unknown = sorted(set(ids) - set(catalog_ids)) if catalog_ids is not None else []
+        if unknown:
+            return f"{name}: IDs not in the catalog of this edition: {', '.join(unknown[:5])}"
+    return None
+
+
 def day(explicit, now):
     """La data del calcolo: oggi, salvo una data storica chiesta con --today. Vale anche per `--check`: un file i cui esiti sono
     scaduti (30 giorni) non coincide più con l'elenco di oggi e il controllo fallisce."""
@@ -99,9 +131,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     previous = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
     if args.scadenza:
-        age = (date.today() - date.fromisoformat(previous["date"])).days if previous.get("date") else None
+        age = age_days(previous, date.today())
         print(json.dumps({"data_del_file": previous.get("date"), "giorni": age}))
-        return 0 if age is not None and age <= 30 else 1
+        return 0 if age is not None and age <= MAX_AGE_DAYS else 1
     feed = args.feed or (Path(os.environ["SHIFT_RELEASES_FEED"]) if os.environ.get("SHIFT_RELEASES_FEED") else None)
     if args.no_feed:
         feed = None

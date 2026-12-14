@@ -1,29 +1,50 @@
 #!/usr/bin/env python3
-"""Esce 1 se un commento di revisione sulla testa della PR ha gravi aperti.
-uso: controlla_gravi.py SHA_TESTA DATA_COMMIT_ISO < commenti.json  (gh pr view --json comments)
-Un commento conta se nomina la testa (primi 7 caratteri o più) oppure è stato scritto dopo il commit della testa.
-Gravi aperti = il numero più grande dopo «gravi» (es. «Gravi aperti: 1», «GRAVI: 2», «**Gravi: 0.**»)."""
+"""Esce 1 se un commento o una revisione GitHub sulla testa della PR ha gravi aperti; 2 se lo strumento non può decidere.
+uso: controlla_gravi.py SHA_TESTA DATA_COMMIT_ISO < pr.json   (gh pr view N --json comments,reviews)
+Un testo conta se nomina la testa (primi 7 caratteri) oppure è stato scritto o modificato dopo il commit della testa.
+Gravi aperti = il numero più grande dopo «gravi» («Gravi aperti: 1», «GRAVI: 2», «**Gravi: 0.**»)."""
 import json, re, sys
+from datetime import datetime
 
 GRAVI = re.compile(r"gravi(?:\s+aperti)?\W{0,6}(\d+)", re.I)
 
-def gravi_aperti(commenti, testa, data_commit):
+
+def quando(testo):
+    """Data ISO di GitHub o di git (Z, +00:00, millisecondi) in un datetime confrontabile; None se manca."""
+    if not testo:
+        return None
+    return datetime.fromisoformat(testo.replace("Z", "+00:00"))
+
+
+def testi(pr):
+    for c in pr.get("comments") or []:
+        yield c.get("body") or "", [c.get("createdAt"), c.get("lastEditedAt"), c.get("updatedAt")], c.get("url", "")
+    for r in pr.get("reviews") or []:
+        yield r.get("body") or "", [r.get("submittedAt"), r.get("lastEditedAt"), r.get("updatedAt")], r.get("url", "") or "revisione"
+
+
+def gravi_aperti(pr, testa, data_commit):
+    soglia = quando(data_commit)
     bloccanti = []
-    for c in commenti:
-        corpo = c.get("body") or ""
+    for corpo, date, url in testi(pr):
         nomina = testa[:7].lower() in corpo.lower()
-        dopo = (c.get("createdAt") or "") >= data_commit
+        dopo = any(d and quando(d) >= soglia for d in date)
         if not (nomina or dopo):
             continue
         numeri = [int(n) for n in GRAVI.findall(corpo)]
         if numeri and max(numeri) > 0:
-            bloccanti.append((c.get("createdAt"), max(numeri), c.get("url", "")))
+            bloccanti.append((max(d for d in date if d), max(numeri), url))
     return bloccanti
 
+
 if __name__ == "__main__":
-    testa, data = sys.argv[1], sys.argv[2]
-    commenti = json.load(sys.stdin)["comments"]
-    b = gravi_aperti(commenti, testa, data)
-    for quando, n, url in b:
-        print(f"FERMO: commento del {quando} con {n} gravi aperti sulla testa: {url}")
+    try:
+        testa, data = sys.argv[1], sys.argv[2]
+        pr = json.load(sys.stdin)
+        b = gravi_aperti(pr, testa, data)
+    except (IndexError, ValueError, TypeError) as errore:
+        print(f"ERRORE DELLO STRUMENTO, non decido: {errore}")
+        sys.exit(2)
+    for data_testo, n, url in b:
+        print(f"FERMO: testo del {data_testo} con {n} gravi aperti sulla testa: {url}")
     sys.exit(1 if b else 0)

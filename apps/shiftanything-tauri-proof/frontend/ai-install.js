@@ -114,6 +114,7 @@
   const remember = folder => { try { if (folder) window.localStorage.setItem(STORE, folder); } catch { /* not kept */ } };
   let lastProject = recall(); // remembered for the next «In un progetto»
   let updating = null;     // the recorded repository folder an «Aggiorna» confirmation is about
+  let deleting = null;     // the recorded repository folder an «Elimina» confirmation is about
   const names = new Map(); // entry id -> name, for the card buttons
 
   const scope = () => current?.kind === 'repo' ? 'project' : (dialog.querySelector('input[name="ai-scope"]:checked')?.value || 'project');
@@ -131,6 +132,12 @@
       confirmButton.disabled = busy || !current.lifecycle_enabled;
       confirmButton.title = current.lifecycle_enabled ? W.update : W.readOnly;
       setText(confirmButton, busy ? W.working2 : `${W.update} · ${current.pin?.tag || ''}`);
+      return;
+    }
+    if (deleting) {
+      confirmButton.disabled = busy || !current.lifecycle_enabled;
+      confirmButton.title = current.lifecycle_enabled ? W.delete : W.readOnly;
+      setText(confirmButton, busy ? W.working : W.delete);
       return;
     }
     let reason = '';
@@ -160,7 +167,9 @@
     if (!current) return;
     const parts = [];
     if (updating) {
-      parts.push(`${W.updateFrom} ${updating.path} ${W.updateTo} ${current.pin.tag} (SHA-256 ${current.pin.sha256}).`, W.replaced, W.unverified);
+      parts.push(`${W.updateFrom} ${updating.path} ${W.updateTo} ${current.pin?.tag || ''} (SHA-256 ${current.pin?.sha256 || ''}).`, W.replaced, W.unverified);
+    } else if (deleting) {
+      parts.push(`${W.delete}: ${deleting.path}.`);
     } else if (current.kind === 'repo') {
       const pin = current.pin;
       parts.push(`${pin ? W.fetches : W.clones} ${current.repo}${pin ? ` ${W.atTag} ${pin.tag} (SHA-256 ${pin.sha256})` : ''} ${W.into} ${project() || '…'}.`);
@@ -225,7 +234,7 @@
         open.disabled = view.live !== 'installed';
         open.addEventListener('click', () => run(() => invoke('ai_open_folder', {entryId: current.entry}), W.openedMsg));
         row.append(open);
-        // Aggiorna asks first (it replaces the folder's files); Elimina takes away only the folder we installed.
+        // Aggiorna asks first (it replaces the folder's files); Elimina asks first too.
         const refresh = document.createElement('button');
         refresh.type = 'button'; refresh.className = 'btn';
         refresh.textContent = view.update ? W.update : W.updated;
@@ -236,7 +245,7 @@
         erase.type = 'button'; erase.className = 'btn'; erase.textContent = W.delete;
         erase.disabled = view.live === 'conflict';
         erase.title = view.live === 'conflict' ? W.conflictNote : W.delete;
-        erase.addEventListener('click', () => run(() => invoke('ai_remove', {entryId: current.entry, tool: null, scope: view.scope, project: view.project}), W.removedMsg));
+        erase.addEventListener('click', () => { deleting = view; paint(); confirmButton.focus(); });
         row.append(erase);
       } else {
         const remove = document.createElement('button');
@@ -271,9 +280,9 @@
     paintTools();
     paintSummary();
     paintRecords();
-    // While an update is being confirmed, only the question and its two buttons are left.
-    scopeBox.hidden = Boolean(updating);
-    if (updating) { programsBox.hidden = true; recordedBox.hidden = true; }
+    // While an update or a deletion is being confirmed, only the question and its two buttons are left.
+    scopeBox.hidden = Boolean(updating || deleting);
+    if (updating || deleting) { programsBox.hidden = true; recordedBox.hidden = true; }
     setText(cancelButton, W.cancel);
     confirmState();
   }
@@ -332,6 +341,11 @@
       run(() => invoke('ai_update', {entryId: current.entry, project: target.project}), W.updateMsg).then(() => { updating = null; if (current) paint(); refreshStates(); });
       return;
     }
+    if (deleting) {
+      const target = deleting;
+      run(() => invoke('ai_remove', {entryId: current.entry, tool: null, scope: target.scope, project: target.project}), W.removedMsg).then(() => { deleting = null; if (current) paint(); refreshStates(); });
+      return;
+    }
     const args = {entryId: current.entry, scope: scope(), project: project(), tools: checkedTools()};
     run(() => invoke('ai_install', args), W.installedMsg).then(() => {
       // A clean install closes the window; the card button now says «Installato · Gestisci».
@@ -339,11 +353,11 @@
       if ((current.recorded || []).some(view => view.live === 'installed')) dialog.close();
     });
   });
-  cancelButton.addEventListener('click', () => { if (updating) { updating = null; paint(); } else dialog.close(); });
+  cancelButton.addEventListener('click', () => { if (updating || deleting) { updating = null; deleting = null; paint(); } else dialog.close(); });
   // Enter in the path field confirms the path, it does not submit the dialog closed.
   dialog.querySelector('form').addEventListener('submit', event => event.preventDefault());
-  dialog.addEventListener('cancel', event => { event.preventDefault(); if (updating) { updating = null; paint(); } else dialog.close(); });
-  dialog.addEventListener('close', () => { current = null; updating = null; opener?.focus({preventScroll: true}); opener = null; });
+  dialog.addEventListener('cancel', event => { event.preventDefault(); if (updating || deleting) { updating = null; deleting = null; paint(); } else dialog.close(); });
+  dialog.addEventListener('close', () => { current = null; updating = null; deleting = null; opener?.focus({preventScroll: true}); opener = null; });
   el('.ai-install-choose').addEventListener('click', async () => {
     try {
       const folder = await invoke('ai_choose_folder');

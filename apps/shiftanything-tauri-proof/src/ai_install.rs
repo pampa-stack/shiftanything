@@ -69,8 +69,8 @@ fn repo_versions(record: &Record) -> (Option<String>, Option<String>, bool) {
     }
     let dir = Path::new(&record.path);
     let (tag, sha) = (artcraft_launcher_native::ai_install_pinned::marker_tag(dir), artcraft_launcher_native::ai_install_pinned::marker_sha256(dir));
-    let pinned = ai_install::install_spec(&record.entry).and_then(|spec| spec.pin.as_ref());
-    let update = dir.is_dir() && pinned.is_some_and(|pin| sha.as_deref() != Some(pin.sha256.as_str()));
+    let source = ai_install::install_spec(&record.entry).and_then(|spec| spec.source.as_ref());
+    let update = dir.is_dir() && source.is_some_and(|source| sha.as_deref() != Some(source.sha256.as_str()));
     (tag, sha, update)
 }
 
@@ -300,13 +300,16 @@ pub fn ai_update(entry_id: String, project: Option<String>, state: tauri::State<
     if !enabled {
         return Err("Read-only proof".into());
     }
+    // Like install, remove and overview: the folder must be absolute, real and inside home,
+    // so a symlink cannot move the update somewhere else after the check.
+    let project_path = validate_project(project.as_deref())?;
     let request = artcraft_launcher_core::ai_install::AiRequest {
         id: "ui-update".into(),
         operation: artcraft_launcher_core::automation::Operation::Update,
         entry: entry_id,
         scope: InstallScope::Project,
         tools: Vec::new(),
-        project,
+        project: project_path.as_ref().map(|path| path.to_string_lossy().into_owned()),
     };
     let done = automation_roots(isolated, &root)?.execute_confirmed(&request)?;
     Ok(Outcome { installed: Vec::new(), removed: Vec::new(), errors: done.errors })
@@ -370,7 +373,7 @@ pub fn ai_install_overview(entry_id: String, project: Option<String>, state: tau
         kind: entry.kind.clone(),
         repo: entry.repo.clone(),
         installable: spec.is_some(),
-        pin: spec.and_then(|s| s.pin.as_ref()).map(|pin| PinView { tag: pin.tag.clone(), sha256: pin.sha256.clone() }),
+        pin: spec.and_then(|s| s.source.as_ref()).map(|source| PinView { tag: source.tag.clone(), sha256: source.sha256.clone() }),
         env: spec.and_then(|s| s.mcp.as_ref()).map(|mcp| mcp.env.clone()).unwrap_or_default(),
         tools,
         recorded,
@@ -649,6 +652,56 @@ mod tests {
         assert!(tool_found(&roots, AiTool::ClaudeCode));
         std::fs::create_dir_all(roots.home.join(".cursor")).unwrap();
         assert!(tool_found(&roots, AiTool::Cursor));
+    }
+
+    #[test]
+    fn project_symlinks_cannot_escape_home() {
+        // The control `ai_update` shares with install, remove and overview: a folder that
+        // looks inside home but points outside is refused after canonicalization.
+        let home = tempfile::tempdir().unwrap();
+        let outside = tempfile::tempdir().unwrap();
+        let link = home.path().join("progetto");
+        #[cfg(unix)]
+        std::os::unix::fs::symlink(outside.path(), &link).unwrap();
+        #[cfg(not(unix))]
+        std::os::windows::fs::symlink_dir(outside.path(), &link).unwrap();
+        assert!(validate_project_in(Some(&link.to_string_lossy()), home.path()).unwrap_err().contains("inside your home"));
+    }
+
+    #[test]
+    fn repo_versions_compares_the_installed_hash_with_the_pin() {
+        // `ai_update_states` reads this, not a flag the window mocks: the same hash as the
+        // catalog pin means nothing to do, another hash means «Aggiorna».
+        let entry = "ai-firecrawl--firecrawl";
+        let source = ai_install::install_spec(entry).expect("a repo entry with a fixed tag").source.clone().expect("a fixed tag");
+        let dir = tempfile::tempdir().unwrap();
+        let dest = dir.path().join("firecrawl");
+        std::fs::create_dir_all(&dest).unwrap();
+        let write_marker = |tag: &str, sha: &str| {
+            let text = serde_json::json!({"entry": entry, "tag": tag, "sha256": sha}).to_string();
+            std::fs::write(dest.join(ai_install::MARKER_FILE), text).unwrap();
+        };
+        let record = || Record {
+            entry: entry.into(),
+            kind: "repo".into(),
+            tool: None,
+            scope: InstallScope::Project,
+            project: None,
+            path: dest.to_string_lossy().into_owned(),
+        };
+        write_marker(&source.tag, &source.sha256);
+        assert_eq!(repo_versions(&record()), (Some(source.tag.clone()), Some(source.sha256.clone()), false));
+        let other_sha = "cd".repeat(32);
+        write_marker("v0.0.0", &other_sha);
+        let (tag, sha, update) = repo_versions(&record());
+        assert_eq!((tag.as_deref(), sha.as_deref(), update), (Some("v0.0.0"), Some(other_sha.as_str()), true));
+        // Another kind or a missing folder never asks for «Aggiorna», even with a pin.
+        let mut other = record();
+        other.kind = "skill".into();
+        assert_eq!(repo_versions(&other), (None, None, false));
+        let mut gone = record();
+        gone.path = dest.join("missing").to_string_lossy().into_owned();
+        assert_eq!(repo_versions(&gone).2, false);
     }
 
     #[test]

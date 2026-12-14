@@ -543,8 +543,26 @@ for (const language of ['it', 'en']) {
         assert.deepEqual(state.records[0].buttons.map(b => [b.text, b.disabled]), [[words.open, false], [words.updated, true], [words.erase, false]]);
         assert.equal(await page.run(`document.querySelector(${JSON.stringify(cardButton(repoEntry.id))}).textContent`), words.installed);
       });
-      // Elimina toglie la cartella installata e il tasto torna Installa
+      // Elimina chiede conferma come Aggiorna: la domanda nomina la cartella, Annulla non toglie nulla
       await page.run(`document.querySelectorAll('.ai-install-record button')[2].click()`);
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.ok(state.summary.includes(words.erase), state.summary);
+        assert.equal(state.confirm.text, words.erase);
+        assert.equal(state.confirm.disabled, false);
+        assert.equal(await page.run(`document.querySelector('.ai-install-recorded').hidden`), true);
+      });
+      assert.equal(calls.filter(call => call.cmd === 'ai_remove').length, 0, 'la conferma chiede prima di togliere');
+      await page.run(click('.ai-install-dialog [data-ai-cancel]'));
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true, 'Annulla nella conferma non chiude la finestra');
+        assert.equal(state.records.length, 1);
+      });
+      assert.equal(calls.filter(call => call.cmd === 'ai_remove').length, 0);
+      await page.run(`document.querySelectorAll('.ai-install-record button')[2].click()`);
+      await waitFor(async () => { assert.ok((await page.run(dialogState)).summary.includes(words.erase)); });
+      await page.run(click('[data-ai-confirm]'));
       await waitFor(async () => {
         const remove = calls.filter(call => call.cmd === 'ai_remove');
         assert.equal(remove.length, 1);

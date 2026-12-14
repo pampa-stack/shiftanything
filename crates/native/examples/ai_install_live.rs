@@ -91,7 +91,7 @@ fn main() -> Result<(), String> {
             "repo" => {
                 let project = project.as_ref().ok_or("a repo install needs a project directory")?;
                 let name = repo_folder_name(&entry.repo).ok_or("no folder name")?;
-                let dest = project.join(name);
+                let dest = artcraft_launcher_native::ai_install_pinned::install_dest(&project.join(name), entry_id)?;
                 let fixed = need()?.source.as_ref().ok_or("this repository has no fixed tag with a checked hash")?;
                 let archive = fetch_checked(entry, fixed)?;
                 artcraft_launcher_native::ai_install_pinned::install_pinned(&archive, fixed, &dest, entry_id, &entry.repo)?;

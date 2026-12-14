@@ -23,7 +23,7 @@ use crate::ai_install::{
     AiRoots, backup_dir, install_mcp, install_skills, installed_skill_names, mcp_state, remove_clone, remove_mcp, remove_skill, repo_folder_name,
     skill_state, undo,
 };
-use crate::ai_install_pinned::{Pinned, ensure_pinned, fetch_archive, install_pinned, update_pinned};
+use crate::ai_install_pinned::{Pinned, ensure_pinned, fetch_archive, install_dest, install_pinned, update_pinned};
 
 /// Profile and automation roots that bound every AI read and write.
 #[derive(Clone, Debug)]
@@ -464,7 +464,16 @@ impl AiAutomationRoots {
         let project = roots.project.as_deref().ok_or("choose a folder for the repository first")?;
         let project_text = Some(project.to_string_lossy().into_owned());
         let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
-        let dest = project.join(name);
+        let wanted = project.join(name);
+        outcome.notes.extend(left_behind(&wanted));
+        let dest = install_dest(&wanted, &request.entry)?;
+        if dest != wanted {
+            outcome.notes.push(format!(
+                "{} was installed by an earlier version with git and is not touched; the new copy is in {}",
+                wanted.display(),
+                dest.display()
+            ));
+        }
         self.check_write(&dest)?;
         let PinnedSource { source, fetch } = source;
         let result = fetch(&entry.repo, source).and_then(|archive| install_pinned(&archive, source, &dest, &request.entry, &entry.repo));
@@ -498,7 +507,7 @@ impl AiAutomationRoots {
         let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
         let dest = project.join(name);
         self.check_write(&dest)?;
-        let mut outcome = AiOutcome { id: request.id.clone(), ..Default::default() };
+        let mut outcome = AiOutcome { id: request.id.clone(), notes: left_behind(&dest), ..Default::default() };
         let PinnedSource { source, fetch } = source;
         let result = fetch(&entry.repo, source).and_then(|archive| update_pinned(&archive, source, &dest, &request.entry, &entry.repo));
         outcome.state = match result {
@@ -508,12 +517,6 @@ impl AiAutomationRoots {
                 request.entry,
                 source.tag,
                 left.display()
-            ),
-            Ok(Pinned::InstalledYourFilesKept { path, changes }) => format!(
-                "completed: updated {} to {}; the previous folder changed while the update ran ({changes}), so it was not deleted and is in {}",
-                request.entry,
-                source.tag,
-                path.display()
             ),
             Ok(Pinned::AlreadyCurrent) => format!("completed: {} is already at {}", request.entry, source.tag),
             Err(error) => {
@@ -540,6 +543,9 @@ impl AiAutomationRoots {
                 continue;
             }
             matched_any = true;
+            if record.kind == "repo" {
+                outcome.notes.extend(left_behind(Path::new(&record.path)));
+            }
             match self.remove_one_record(&roots, &record) {
                 Ok(()) => outcome.removed.push(record),
                 Err(error) => {
@@ -652,6 +658,10 @@ pub struct AiOutcome {
     pub undone: Option<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub errors: Vec<String>,
+    /// What is true and the user should know, but is not a failure: where a new copy went, or
+    /// folders an interrupted operation left behind.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub notes: Vec<String>,
 }
 
 /// Stateful headless confirmation session for AI automation requests.
@@ -810,6 +820,14 @@ type FetchArchive = dyn Fn(&str, &SourceSpec) -> Result<Vec<u8>, String>;
 /// The archive of a fixed tag, downloaded over HTTPS from codeload.github.com.
 fn fetch_pinned(repo: &str, source: &SourceSpec) -> Result<Vec<u8>, String> {
     fetch_archive(&crate::http::Http::new()?, repo, source)
+}
+
+/// The folders a cut-short operation left beside `dest`, named for the outcome (never deleted).
+fn left_behind(dest: &Path) -> Vec<String> {
+    crate::ai_install::leftovers(dest)
+        .iter()
+        .map(|path| format!("{} was left by an operation that did not finish; it may hold your files, so it is kept", path.display()))
+        .collect()
 }
 
 fn push_record(records: &mut Vec<AiRecord>, record: AiRecord) {

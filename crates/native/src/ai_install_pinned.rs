@@ -14,7 +14,9 @@ use std::path::{Component, Path, PathBuf};
 use artcraft_launcher_core::ai_install::{MARKER_FILE, SourceSpec, pinned_marker};
 use serde_json::Value;
 
-use crate::ai_install::{Folder, Recorded, bytes_hash, changes_since, marker_entry, refuse_user_changes, summary, tree_hashes, valid_github_repo};
+use crate::ai_install::{
+    Folder, Recorded, bytes_hash, changes_since, changes_text, is_old_clone, marker_entry, refuse_user_changes, tree_hashes, valid_github_repo,
+};
 
 /// The largest archive downloaded.
 pub const MAX_ARCHIVE: usize = artcraft_launcher_core::ai_install::MAX_ARCHIVE_BYTES as usize;
@@ -53,9 +55,6 @@ pub enum Pinned {
     /// The folder was written from the fixed tag, but the previous version could not be deleted
     /// completely afterwards: what is left of it is in this folder.
     InstalledOldKept(PathBuf),
-    /// The folder was written from the fixed tag, but the previous version held changes of the
-    /// user's that appeared while the update ran: it was not deleted and is in this folder.
-    InstalledYourFilesKept { path: PathBuf, changes: String },
     /// The folder already holds exactly this tag and hash: nothing was touched.
     AlreadyCurrent,
 }
@@ -104,6 +103,20 @@ pub fn check_hash(archive: &[u8], source: &SourceSpec) -> Result<(), String> {
     }
 }
 
+/// Where a repository entry is installed: `dest`, unless `dest` is a git clone that version
+/// 0.28/0.29 made for this same entry. That clone is never written into, so the new copy goes in the
+/// first folder beside it that is free: `<name>-2`, `<name>-3`, and so on.
+pub fn install_dest(dest: &Path, entry_id: &str) -> Result<PathBuf, String> {
+    if !(present(dest) && marker_entry(dest).as_deref() == Some(entry_id) && is_old_clone(dest)) {
+        return Ok(dest.to_path_buf());
+    }
+    let name = dest.file_name().ok_or("the folder has no name")?.to_string_lossy().into_owned();
+    (2..1000)
+        .map(|n| dest.with_file_name(format!("{name}-{n}")))
+        .find(|candidate| !present(candidate))
+        .ok_or_else(|| format!("{} is a clone from an earlier version and no folder beside it is free", dest.display()))
+}
+
 /// Install `archive` (already downloaded) into `dest`, which must not exist, or be ours at the
 /// same hash. A folder that is not ours is never touched.
 pub fn install_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo: &str) -> Result<Pinned, String> {
@@ -125,15 +138,16 @@ pub fn install_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id
 
 /// Replace the folder we installed with the source of the new `source`. The folder must be ours
 /// for this entry; when it already holds this hash nothing changes. The new source is unpacked and
-/// checked first, then swapped in, and put back if the swap fails. Before anything else the folder
-/// is compared with the list of files we wrote: a file the user added, changed or removed stops
-/// the update with nothing touched.
+/// checked first, then swapped in, and put back if the swap fails. The folder is compared with the
+/// list of files we wrote before anything is touched, and again after it is moved aside, before the
+/// new one takes its place: a file the user added, changed or removed stops the update, and the old
+/// folder is back where it was. A clone of version 0.28/0.29 is never updated.
 pub fn update_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo: &str) -> Result<Pinned, String> {
     update(archive, source, dest, entry_id, repo, true, &|_| {})
 }
 
-/// `between` runs after the first comparison and the unpacking, before the swap: a test puts a
-/// file there to prove that one added in that window is not deleted.
+/// `between` runs after the first comparison and the unpacking, before the old folder is moved
+/// aside: a test puts a file there to prove that one added in that window stops the update.
 fn update(
     archive: &[u8],
     source: &SourceSpec,
@@ -162,7 +176,6 @@ fn update(
     Ok(match swap(staging, old, dest, recorded.as_ref(), |from, to| std::fs::rename(from, to))? {
         Swapped::Clean => Pinned::Installed,
         Swapped::NotDeleted(left) => Pinned::InstalledOldKept(left),
-        Swapped::YourFiles { path, changes } => Pinned::InstalledYourFilesKept { path, changes },
     })
 }
 
@@ -181,17 +194,16 @@ enum Swapped {
     Clean,
     /// The old folder could not be deleted completely: what is left is here.
     NotDeleted(PathBuf),
-    /// The old folder, checked again after it was moved aside, is not what we wrote: it was not
-    /// deleted and is here, with what differs.
-    YourFiles { path: PathBuf, changes: String },
 }
 
-/// Move `dest` aside into `old`, put the staged folder in its place, and drop the old one, but
-/// only after it is compared again, there, with what we wrote (`recorded`): a file that appeared
-/// between the first comparison and the move is the user's, so the old folder is kept and named.
-/// When the second step fails the old one is moved back; when that fails too, the old folder is the
-/// user's only copy, so it is kept and the error says where it is. When the swap worked but the old
-/// folder can't be deleted (completely), it is `Ok` with where it is, not silence.
+/// Move `dest` aside into `old`, compare it there, again, with what we wrote (`recorded`), and only
+/// then put the staged folder in its place and drop the old one. When the second comparison finds
+/// a difference (a file that appeared after the first one is the user's) or can't be made, the old
+/// folder goes back, the staged one is deleted (it is only our own unpacking) and the update is an
+/// error: nothing was replaced. When the old one can't be put back, it is the user's only copy, so
+/// it is kept and the error says where it is. When the staged folder can't be moved in, the old one
+/// is moved back too. When the swap worked but the old folder can't be deleted (completely), it is
+/// `Ok` with where it is, not silence.
 fn swap(
     staging: tempfile::TempDir,
     old: tempfile::TempDir,
@@ -201,21 +213,26 @@ fn swap(
 ) -> Result<Swapped, String> {
     let old_path = old.path().join("previous");
     rename(dest, &old_path).map_err(|e| format!("couldn't move the old version away ({e}); it is left unchanged"))?;
+    if let Some(recorded) = recorded {
+        let why = match changes_since(&old_path, recorded) {
+            Ok(changes) if changes.is_empty() => None,
+            Ok(changes) => Some(format!("{}: it changed while the update ran", changes_text(dest, &changes))),
+            Err(e) => Some(format!("{e}: the folder could not be checked after it was moved aside")),
+        };
+        if let Some(why) = why {
+            return match rename(&old_path, dest) {
+                Ok(()) => Err(format!("{why}; the old folder is back and nothing was replaced")),
+                Err(back) => {
+                    let _ = old.keep();
+                    Err(format!("{why}; the old folder couldn't be put back ({back}) and nothing was replaced: it is kept in {}", old_path.display()))
+                }
+            };
+        }
+    }
     match rename(staging.path(), dest) {
         Ok(()) => {
             let _ = staging.keep();
             let left = old.path().to_path_buf();
-            if let Some(recorded) = recorded {
-                let found = match changes_since(&old_path, recorded) {
-                    Ok(changes) if changes.is_empty() => None,
-                    Ok(changes) => Some(summary(&changes)),
-                    Err(e) => Some(e),
-                };
-                if let Some(changes) = found {
-                    let _ = old.keep();
-                    return Ok(Swapped::YourFiles { path: old_path, changes });
-                }
-            }
             Ok(old.close().map_or(Swapped::NotDeleted(left), |()| Swapped::Clean))
         }
         Err(e) => match rename(&old_path, dest) {

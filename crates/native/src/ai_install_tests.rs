@@ -133,8 +133,9 @@ fn clone_marks_and_removes_only_ours() {
     clone_repo(&src.to_string_lossy(), &dest, "ai-x--y").unwrap();
     assert!(dest.join("README.md").is_file());
     assert!(remove_clone(&dest, "ai-other").unwrap_err().contains("kept"));
-    assert_eq!(remove_clone(&dest, "ai-x--y").unwrap(), Detection::NotInstalled);
-    assert!(!dest.exists());
+    // A clone of this kind is never removed by the launcher, not even untouched.
+    assert!(remove_clone(&dest, "ai-x--y").unwrap_err().contains("earlier version with git"));
+    assert!(dest.join(".git").is_dir());
 }
 
 #[test]
@@ -164,7 +165,7 @@ fn skill_source_reuses_our_clone_and_keeps_other_folders() {
     assert!(source.join("deep-research").join("SKILL.md").is_file());
     // A folder that is not ours is never replaced by the clone.
     let other = cache.join("ai-x--y");
-    remove_clone(&other, "ai-x--y").unwrap();
+    std::fs::remove_dir_all(&other).unwrap();
     std::fs::create_dir_all(&other).unwrap();
     std::fs::write(other.join("mine.txt"), "x").unwrap();
     assert!(skill_source(&src.to_string_lossy(), &cache, "ai-x--y").is_err());
@@ -407,50 +408,46 @@ fn names_in(dir: &Path) -> Vec<String> {
 }
 
 #[test]
-fn a_clone_with_anything_of_the_users_is_never_removed() {
+fn a_clone_from_an_earlier_version_is_never_removed_and_git_is_not_asked() {
     let dir = tempfile::tempdir().unwrap();
     let src = git_source(dir.path());
     let proj = dir.path().join("proj");
-    let git = |dest: &Path, args: &[&str]| {
-        assert!(
-            std::process::Command::new("git")
-                .args(["-c", "user.email=t@t", "-c", "user.name=t"])
-                .args(args)
-                .current_dir(dest)
-                .output()
-                .unwrap()
-                .status
-                .success()
-        )
-    };
     type Edit = (&'static str, fn(&Path));
-    let edits: [Edit; 3] = [
-        ("?? .env", |d| std::fs::write(d.join(".env"), "SECRET=1").unwrap()),
-        ("!! build.log", |d| std::fs::write(d.join("build.log"), "log").unwrap()),
-        (" M README.md", |d| std::fs::write(d.join("README.md"), "mine").unwrap()),
+    let edits: [Edit; 4] = [
+        ("untouched", |_| {}),
+        ("file added", |d| std::fs::write(d.join(".env"), "SECRET=1").unwrap()),
+        ("file changed", |d| std::fs::write(d.join("README.md"), "mine").unwrap()),
+        ("local commit", |d| {
+            std::fs::write(d.join("work.txt"), "mine").unwrap();
+            let git = |args: &[&str]| assert!(std::process::Command::new("git").args(args).current_dir(d).output().unwrap().status.success());
+            git(&["add", "work.txt"]);
+            git(&["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "mine"]);
+        }),
     ];
-    for (n, (seen, edit)) in edits.into_iter().enumerate() {
-        // The marker is the one an earlier version wrote: no list of files.
+    for (n, (what, edit)) in edits.into_iter().enumerate() {
         let dest = proj.join(format!("clone-{n}"));
         clone_repo(&src.to_string_lossy(), &dest, "ai-x--y").unwrap();
         edit(&dest);
+        let before = tree_hashes(&dest).unwrap();
+        let head = std::fs::read(dest.join(".git/HEAD")).unwrap();
         let error = remove_clone(&dest, "ai-x--y").unwrap_err();
-        assert!(error.contains(seen) && error.contains("nothing was touched"), "{error}");
-        assert!(dest.join(".git").is_dir() && dest.join(MARKER_FILE).is_file());
+        assert!(error.contains("earlier version with git") && error.contains(&dest.display().to_string()), "{what}: {error}");
+        assert_eq!(tree_hashes(&dest).unwrap(), before, "{what}");
+        assert_eq!(std::fs::read(dest.join(".git/HEAD")).unwrap(), head);
         assert_eq!(names_in(&proj).len(), n + 1, "nothing is left beside the clone: {:?}", names_in(&proj));
     }
-    // Work kept in a stash is the user's too.
-    let dest = proj.join("stashed");
-    clone_repo(&src.to_string_lossy(), &dest, "ai-x--y").unwrap();
-    std::fs::write(dest.join("README.md"), "mine").unwrap();
-    git(&dest, &["stash"]);
-    let error = remove_clone(&dest, "ai-x--y").unwrap_err();
-    assert!(error.contains("stash entry"), "{error}");
-    assert!(dest.join(".git").is_dir());
-    // Once the user has nothing in it, it goes.
-    git(&dest, &["stash", "drop"]);
-    remove_clone(&dest, "ai-x--y").unwrap();
-    assert!(!dest.exists());
+}
+
+#[test]
+fn folders_left_by_a_cut_short_operation_are_named_and_kept() {
+    let dir = tempfile::tempdir().unwrap();
+    let dest = dir.path().join("widget");
+    std::fs::create_dir_all(dir.path().join(".shiftanything-removing-abc/previous")).unwrap();
+    std::fs::create_dir_all(dir.path().join(".shiftanything-old-xyz")).unwrap();
+    std::fs::create_dir_all(dir.path().join("mine")).unwrap();
+    let found: Vec<String> = leftovers(&dest).iter().map(|p| p.file_name().unwrap().to_string_lossy().into_owned()).collect();
+    assert_eq!(found, [".shiftanything-old-xyz", ".shiftanything-removing-abc"]);
+    assert!(dir.path().join(".shiftanything-removing-abc/previous").is_dir());
 }
 
 #[test]

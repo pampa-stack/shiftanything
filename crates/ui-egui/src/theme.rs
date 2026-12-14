@@ -202,6 +202,52 @@ fn visuals(t: &Tokens) -> Visuals {
     v
 }
 
+/// World data for `family` (a catalog card's name): `text` drawn whole where an installed
+/// face covers it, with every other run replaced by one ellipsis. CJK faces stay unloaded until
+/// text actually needs one: the first undrawable run installs the system's CJK faces behind
+/// every family and draws whole when one covers the runs (#699). Where the system has no font
+/// for the run's script the card shows a mark instead of panicking the missing-glyph policy;
+/// the accessible name and search keep the real text. UI strings we author stay raw, so the
+/// panic still guards their coverage.
+///
+/// `cjk` is the UI language's installed face, as in [`install_fonts`]; `size` must match the
+/// laid-out style (glyph coverage itself does not vary with it).
+pub fn drawable_text(ctx: &egui::Context, cjk: Option<Lang>, family: &FontFamily, size: f32, text: &str) -> String {
+    let id = FontId::new(size, family.clone());
+    if ctx.fonts_mut(|fonts| fonts.has_glyphs(&id, text)) {
+        return text.to_owned();
+    }
+    install_fonts_with_data(ctx, cjk);
+    ctx.request_repaint();
+    if ctx.fonts_mut(|fonts| fonts.has_glyphs(&id, text)) {
+        return text.to_owned();
+    }
+    ctx.fonts_mut(|fonts| mark_undrawable_runs(|s| fonts.has_glyphs(&id, s), text))
+}
+
+/// `text` with every run `covered` cannot draw replaced by one ellipsis. Pure: it loads nothing,
+/// so the marks are deterministic on every machine.
+fn mark_undrawable_runs(mut covered: impl FnMut(&str) -> bool, text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut missing = false;
+    for c in text.chars() {
+        let mut buf = [0u8; 4];
+        if covered(c.encode_utf8(&mut buf)) {
+            if missing {
+                out.push('…');
+                missing = false;
+            }
+            out.push(c);
+        } else {
+            missing = true;
+        }
+    }
+    if missing {
+        out.push('…');
+    }
+    out
+}
+
 /// Applies both appearances (egui switches between them with the theme preference).
 pub fn apply(ctx: &egui::Context, choice: ThemeChoice) {
     ctx.set_visuals_of(egui::Theme::Dark, visuals(&Tokens::DARK));
@@ -299,6 +345,40 @@ type Face<'a> = (&'a str, &'static [u8], &'a [([u8; 4], f32)], FontFamily);
 /// for a language that needs no CJK font.
 pub fn install_fonts(ctx: &egui::Context, cjk: Option<Lang>) {
     ctx.set_fonts(font_definitions(cjk));
+}
+
+/// Registers the fonts like [`install_fonts`], with the system's CJK faces for the scripts other
+/// than the UI language behind every family as well. Catalog, feed and release-note data is
+/// multi-script whatever the UI draws in, so a Chinese card name draws on an English UI (#699).
+/// The UI language's own face keeps priority: it is pushed first, the data faces behind it.
+///
+/// Only for the moment world data actually needs a CJK face ([`drawable_text`]): the faces stay
+/// unloaded until text asks for them, as opening a page must not read tens of MB of font.
+pub(crate) fn install_fonts_with_data(ctx: &egui::Context, cjk: Option<Lang>) {
+    let mut fonts = font_definitions(cjk);
+    for (name, face) in data_cjk_faces(cjk) {
+        fonts.font_data.insert(name.clone(), face);
+        for stack in fonts.families.values_mut() {
+            stack.push(name.clone());
+        }
+    }
+    ctx.set_fonts(fonts);
+}
+
+/// The system's CJK faces for the CJK scripts other than the UI language `cjk`, at most one per
+/// script. Empty on the web and where the system has no CJK font at all; then [`drawable_text`]
+/// keeps world data from panicking the missing-glyph policy.
+fn data_cjk_faces(except: Option<Lang>) -> Vec<(String, Arc<FontData>)> {
+    let mut faces = Vec::new();
+    for lang in [Lang::ZH_CN, Lang::ZH_TW, Lang::JA] {
+        if Some(lang) == except {
+            continue;
+        }
+        if let Some(face) = cjk_font(lang) {
+            faces.push((format!("CJK-{}", lang.code()), face));
+        }
+    }
+    faces
 }
 
 /// The font stack both the native and the web app use.
@@ -501,6 +581,46 @@ mod tests {
                     "{family:?} lacks a glyph in the representative dynamic notes/feed fixture"
                 );
             });
+        }
+    }
+
+    /// Undrawable runs become one ellipsis each, deterministically on every machine: the
+    /// bundled faces have no CJK glyphs anywhere, and the pure substitution loads nothing.
+    #[test]
+    fn undrawable_runs_become_one_ellipsis_each() {
+        const NAME: &str = "CBETA 電子佛典閱讀器2(非官方)";
+        let ctx = egui::Context::default();
+        // The bundled stack only, so no system font can make the marks pass vacuously.
+        ctx.set_fonts(font_definitions(None));
+        let mut output = ctx.run_ui(egui::RawInput::default(), |_| {});
+        output.textures_delta.clear();
+        for (family, size) in [(display(), 18.0), (medium(), 13.5), (egui::FontFamily::Proportional, 14.0)] {
+            let id = FontId::new(size, family.clone());
+            ctx.fonts_mut(|fonts| {
+                assert!(fonts.has_glyphs(&id, "PhotoCraft"), "{family:?} draws Latin");
+                assert_eq!(mark_undrawable_runs(|s| fonts.has_glyphs(&id, s), NAME), "CBETA …2(…)", "{family:?}");
+                assert_eq!(mark_undrawable_runs(|s| fonts.has_glyphs(&id, s), "電子"), "…", "{family:?}");
+            });
+        }
+    }
+
+    /// World data draws whole where the system has a Chinese face (installed on demand) and
+    /// keeps the marks where it has none (#699).
+    #[test]
+    fn display_data_draws_whole_with_a_chinese_face_and_marks_without() {
+        const NAME: &str = "CBETA 電子佛典閱讀器2(非官方)";
+        let ctx = egui::Context::default();
+        install_fonts(&ctx, None);
+        let mut output = ctx.run_ui(egui::RawInput::default(), |_| {});
+        output.textures_delta.clear();
+        let got = drawable_text(&ctx, Some(Lang::ZH_CN), &display(), 18.0, NAME);
+        if cjk_font_available(Lang::ZH_CN) {
+            assert_eq!(got, NAME);
+            for family in [medium(), egui::FontFamily::Proportional] {
+                assert_eq!(drawable_text(&ctx, Some(Lang::ZH_CN), &family, 18.0, NAME), NAME, "{family:?} keeps the whole name");
+            }
+        } else {
+            assert_eq!(got, "CBETA …2(…)");
         }
     }
 }

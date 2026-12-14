@@ -146,7 +146,10 @@ impl LauncherUi {
                                 if let Some(icon) = self.picture_source(&app.id, "catalog-logo").or_else(|| crate::icons::app(&app.id)) {
                                     ui.add(egui::Image::new(icon).fit_to_exact_size(egui::vec2(28.0, 28.0)).alt_text(format!("{} logo", app.name)));
                                 }
-                                if ui.button(&app.name).clicked() {
+                                // World data: a name no installed face draws installs the system CJK
+                                // faces on demand, else shows a mark instead of panicking (#699).
+                                if ui.button(crate::theme::drawable_text(ui.ctx(), self.cjk_font, &crate::theme::medium(), 13.5, &app.name)).clicked()
+                                {
                                     self.curated.detail = Some(app.id.clone());
                                 }
                             });
@@ -235,7 +238,9 @@ impl LauncherUi {
                 ui.add(egui::Image::new(icon).fit_to_exact_size(egui::vec2(40.0, 40.0)).alt_text(format!("{} logo", app.name)));
             }
             ui.vertical(|ui| {
-                ui.label(egui::RichText::new(&app.name).font(egui::FontId::new(18.0, crate::theme::display())));
+                // World data: a name no installed face draws shows a mark instead of panicking (#699).
+                let name = crate::theme::drawable_text(ui.ctx(), self.cjk_font, &crate::theme::display(), 18.0, &app.name);
+                ui.label(egui::RichText::new(name).font(egui::FontId::new(18.0, crate::theme::display())));
                 ui.horizontal(|ui| {
                     ui.label(egui::RichText::new(&app.author).size(11.0).color(t.muted));
                     if let Some(stars) = &app.stars {

@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "b039dffd22fd024d7192875a7fc94b5d69002fb7",
-  "content_sha256": "52bc3d41e3990ed34eccbbbdf4185368a4049380bfd83875fb1e9ea9d5f4b617"
+  "content_sha256": "ac32e09039fd99a9e047232a223f91b8c6e966a295c374d26a490ec87c232f78"
  },
  "commit": "b039dffd22fd024d7192875a7fc94b5d69002fb7",
  "faq": [
@@ -73,8 +73,8 @@
   },
   {
    "answer": {
-    "en": "You need a link to download, which the app passes to yt-dlp. The program has a reference version (`YtdlpBundledVersion`) and passes options to ffmpeg to process the files.",
-    "it": "Serve un link da scaricare, che l'app passa a yt-dlp. Il programma ha una versione di riferimento (`YtdlpBundledVersion`) e, per elaborare i file, passa opzioni a ffmpeg."
+    "en": "You need a link to download, which the app hands to the download tool. The program ships a reference version of that tool and passes its choices to the video converter to process the files.",
+    "it": "Serve un link da scaricare, che l'app passa allo strumento di download. Il programma include una versione di riferimento di quello strumento e, per elaborare i file, passa le sue scelte al convertitore video."
    },
    "cites": [
     {

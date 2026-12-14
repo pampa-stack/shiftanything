@@ -25,7 +25,7 @@ Q='{repository(owner:"pampa-stack",name:"shiftanything"){id ref(qualifiedName:"r
 read -r ID M < <(gh api graphql -f query="$Q" --jq '.data.repository | "\(.id) \(.ref.target.oid)"') || exit 1
 [ -n "${M:-}" ] || exit 1
 TAG="rollback-pre-$N-$(date -u +%Y%m%d)-${M:0:7}"
-ESISTE=$(gh api "repos/$R/git/ref/tags/$TAG" --jq .object.sha 2>/dev/null || true)
+ESISTE=$(gh api "repos/$R/git/ref/tags/$TAG" --jq .object.sha 2>/dev/null) || ESISTE=""
 if [ "$ESISTE" = "$M" ]; then
   echo "$TAG c'è già sulla punta di main $M: lo riuso"
 elif [ -n "$ESISTE" ]; then
@@ -36,4 +36,4 @@ else
 fi
 gravi || exit 1
 gh pr merge "$N" --repo "$R" --merge --match-head-commit "$SHA" || exit 1
-gh pr view "$N" --repo "$R" --json state,mergeCommit --jq "\"$N \"+.state+\" \"+.mergeCommit.oid"
+gh pr view "$N" --repo "$R" --json state,mergeCommit --jq "\"$N \"+.state+\" \"+(.mergeCommit.oid // \"(commit di unione non ancora disponibile)\")"

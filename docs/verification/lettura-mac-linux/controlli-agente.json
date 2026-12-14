@@ -1,0 +1,1234 @@
+{
+  "cask-adrafinil-8d6ba7207c647138": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/kageroumado/adrafinil/blob/v1.15.0/REFERENCE.md",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/kageroumado/adrafinil/blob/v1.15.0/REFERENCE.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-agent-releases-3dd4ecdf050b3bca": [
+    {
+      "kind": "none",
+      "source": "https://help.drata.com/en/articles/4742932-how-does-the-drata-agent-work",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-airdash-deb96ef048d3902d": [
+    {
+      "kind": "none",
+      "source": "https://github.com/simonbengtsson/airdash/blob/v2.0.158/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-airi-df7fe5c065c70173": [
+    {
+      "kind": "none",
+      "source": "https://github.com/moeru-ai/airi/blob/v0.16.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-aks-desktop-a6fd4aad2fa56257": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Azure/aks-desktop/blob/v0.11.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-amical-5d3924a4acced180": [
+    {
+      "kind": "none",
+      "source": "https://github.com/amicalhq/amical/blob/v1.14.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-annotate-c4e6ad43a4c37bf2": [
+    {
+      "auth": "none",
+      "kind": "api",
+      "official": true,
+      "source": "https://github.com/epilande/Annotate/blob/v1.9.0/README.md#url-scheme",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-anydrag-28b038fa616187c6": [
+    {
+      "kind": "none",
+      "source": "https://github.com/XueshiQiao/AnyDrag/blob/v26.12.131/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-app-573af9a3a0ba2734": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Acreom/app/blob/v1.20.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-app-73f70331ec537f3b": [
+    {
+      "kind": "none",
+      "source": "https://github.com/luxury-yacht/app/blob/v2.14.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-app-d285b0f8047d2243": [
+    {
+      "kind": "none",
+      "source": "https://github.com/vcamapp/app/blob/0.15.9/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-asciidocfx-b6f4a7eb2f7d2495": [
+    {
+      "kind": "none",
+      "source": "https://asciidocfx.com/#_features",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-atoll-e4a6c4480f1c8c2e": [
+    {
+      "auth": "none",
+      "kind": "api",
+      "official": true,
+      "source": "https://github.com/Ebullioscopic/AtollRPC#usage",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-atv-desktop-remote-b212dc436e53a351": [
+    {
+      "kind": "none",
+      "source": "https://github.com/bsharper/atv-desktop-remote/blob/v2.2.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-battery-f74db82d054e92eb": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/actuallymentor/battery/blob/v1.4.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-beat-link-trigger-cd922796756083da": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Deep-Symmetry/beat-link-trigger/blob/v8.0.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-bettercmdtab-0ca665e6ab6805c3": [
+    {
+      "kind": "none",
+      "source": "https://github.com/rokartur/BetterCmdTab/blob/26.8/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-bifrost-b7817e88f8031219": [
+    {
+      "kind": "none",
+      "source": "https://github.com/zacharee/Bifrost/blob/2.1.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-caffeine-e950ba6de17f3bb9": [
+    {
+      "kind": "none",
+      "source": "https://github.com/IntelliScape/caffeine/blob/1.1.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-captain-3c4fd60f0efbb324": [
+    {
+      "kind": "none",
+      "source": "https://github.com/RickWong/Captain/blob/v10.5.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-cardinal-a178a24710198bc2": [
+    {
+      "kind": "none",
+      "source": "https://github.com/cardisoft/cardinal/blob/v0.1.23/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-chia-blockchain-65c6e770e3925ae8": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/Chia-Network/chia-blockchain/blob/2.7.6/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-claude-status-bar-2050eabc64f9d6a1": [
+    {
+      "kind": "none",
+      "source": "https://github.com/m1ckc3s/claude-status-bar/blob/v0.4.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-claudebar-40e6c57563ab5431": [
+    {
+      "kind": "none",
+      "source": "https://github.com/tddworks/ClaudeBar/blob/v0.5.38/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-claudoscope-322f6e99d9887a51": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/cordwainersmith/Claudoscope/blob/v1.5.0/README.md#settings",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-clearance-6f5d0d6456ce2437": [
+    {
+      "kind": "none",
+      "source": "https://github.com/prime-radiant-inc/clearance/blob/v1.3.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-clementine-68cbdadaccea4747": [
+    {
+      "kind": "none",
+      "source": "https://github.com/clementine-player/Clementine/blob/1.4.9/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-cmd-39062fea9dd3c7d5": [
+    {
+      "kind": "none",
+      "source": "https://github.com/getcmd-dev/cmd/blob/v0.2.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-compositor-dd3c93f739f3048e": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/robbietilton/Compositor/blob/v1.9.3/docs/mcp.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-context-f450bcf95b34b639": [
+    {
+      "kind": "none",
+      "source": "https://github.com/indragiek/Context/blob/v1.0.10/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-craft-launcher-2c3b0cbd6b5ce73d": [
+    {
+      "kind": "none",
+      "source": "https://github.com/storytold/craft-launcher/blob/v0.20.9/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-crest-2841b6e5c753ffbb": [
+    {
+      "kind": "none",
+      "source": "https://github.com/crest-browser/Crest/blob/v0.12.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-crystalfetch-66c111481eb55785": [
+    {
+      "kind": "none",
+      "source": "https://github.com/TuringSoftware/CrystalFetch/blob/v2.2.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-dangerzone-04fc4ef7f041ebe4": [
+    {
+      "kind": "none",
+      "source": "https://github.com/freedomofpress/dangerzone/blob/v0.11.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-dimble-299908d8ce1b2da9": [
+    {
+      "kind": "none",
+      "source": "https://github.com/fif7y/dimble/blob/v1.0.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-dmenu-mac-6b7d1afbb3b406ac": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/oNaiPs/dmenu-mac/blob/0.9.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-dorso-9232ba46f96a61da": [
+    {
+      "kind": "none",
+      "source": "https://github.com/tldev/dorso/blob/v1.17.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-drawpen-552cccd5e8a00306": [
+    {
+      "kind": "none",
+      "source": "https://github.com/DmytroVasin/DrawPen/blob/v0.0.65/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-ds4-control-693703c06945287b": [
+    {
+      "kind": "none",
+      "source": "https://github.com/notatestuser/ds4-control/blob/v1.9.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-dusklight-bf0eb9ae616c1e02": [
+    {
+      "kind": "none",
+      "source": "https://github.com/TwilitRealm/dusklight/blob/v2.0.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-eqmac-58b7e21c49ee528b": [
+    {
+      "auth": "none",
+      "kind": "api",
+      "official": true,
+      "source": "https://github.com/bitgapp/eqMac/blob/v1.9.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-equinox-a1c526b88851c4a8": [
+    {
+      "kind": "none",
+      "source": "https://github.com/rlxone/Equinox/blob/v7.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-etcher-e8d379435405099e": [
+    {
+      "kind": "none",
+      "source": "https://github.com/balena-io/etcher/blob/v2.1.12/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-exelearning-1d6f1fae1f58e7ea": [
+    {
+      "kind": "none",
+      "source": "https://github.com/exelearning/exelearning/blob/v4.0.6/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-forel-11e7cf282e0b860a": [
+    {
+      "kind": "none",
+      "source": "https://github.com/lab421/forel/blob/v1.2.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-freellmapi-7e9a60d56a04f201": [
+    {
+      "auth": "key",
+      "kind": "api",
+      "official": true,
+      "source": "https://github.com/tashfeenahmed/freellmapi/blob/v0.16.72/README.md",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "auth": "key",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/tashfeenahmed/freellmapi/blob/v0.16.72/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-freepdf-b403f58aa688635f": [
+    {
+      "kind": "none",
+      "source": "https://github.com/zstar1003/FreePDF/blob/v6.0.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-furtherance-0d342c12e24e3cd6": [
+    {
+      "kind": "none",
+      "source": "https://github.com/unobserved-io/Furtherance/blob/26.7.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-gitcomet-18252d8b55393277": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/Auto-Explore/GitComet/blob/v0.3.6/README.md#cli-modes",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-gonhanh-org-37fa3f9fa65ddee4": [
+    {
+      "kind": "none",
+      "source": "https://github.com/khaphanspace/gonhanh.org/blob/v1.0.165/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-gopher64-965611b1ab3e03c7": [
+    {
+      "kind": "none",
+      "source": "https://github.com/gopher64/gopher64/blob/v1.2.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-gyroflow-f5062795d4afe8cf": [
+    {
+      "kind": "none",
+      "source": "https://github.com/gyroflow/gyroflow/blob/v1.7.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-hagimi-monitor-fcff3f1b89268bc8": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Acerola-1/hagimi-monitor/blob/v1.8.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-headroom-desktop-5e91f36da9fd7ebc": [
+    {
+      "kind": "none",
+      "source": "https://github.com/gglucass/headroom-desktop/blob/v0.9.71/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-hex-4cc347b05336b6bc": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/anomalyco/hex/blob/v3.8.1/README.md",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/anomalyco/hex/blob/v3.8.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-hotkeyclash-554ee6f1d7df477e": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Wunderlandmedia/HotkeyClash/blob/v0.9.6/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-httptoolkit-desktop-be92d057d8ff09e9": [
+    {
+      "kind": "none",
+      "source": "https://github.com/httptoolkit/httptoolkit-desktop/blob/v1.27.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-hyprmac-34e621f10c921562": [
+    {
+      "kind": "none",
+      "source": "https://github.com/zacharytgray/HyprMac/blob/v0.30.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-image-optimizer-a936df44ce969632": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/antonreshetov/image-optimizer/blob/v2.1.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-itsypad-macos-810fd8409dc3a19f": [
+    {
+      "kind": "none",
+      "source": "https://github.com/nickustinov/itsypad-macos/blob/v1.20.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-itsytv-macos-3ac04b97edd86de3": [
+    {
+      "auth": "none",
+      "kind": "api",
+      "official": true,
+      "source": "https://github.com/nickustinov/itsytv-macos/blob/v1.11.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-jabref-f21a67ee937df64d": [
+    {
+      "kind": "none",
+      "source": "https://github.com/JabRef/jabref/blob/v5.15/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-jandi-ce38d8d79d9b0f8a": [
+    {
+      "kind": "none",
+      "source": "https://github.com/techinpark/Jandi/blob/v1.15/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-jasper-e02b8e0e917e82f4": [
+    {
+      "kind": "none",
+      "source": "https://github.com/jasperapp/jasper/blob/v2.0.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-k6-studio-d0c9e67f8183ccf6": [
+    {
+      "kind": "none",
+      "source": "https://github.com/grafana/k6-studio/blob/v2.1.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-keyty-dbd67658b8fba7ea": [
+    {
+      "kind": "none",
+      "source": "https://github.com/keytyapp/Keyty/blob/v1.9.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-khuaplayer-8685e5baf0915a48": [
+    {
+      "kind": "none",
+      "source": "https://github.com/nake13/khuaplayer/blob/v0.9.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-koe-e1a7e7cc60035a59": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/missuo/koe/blob/v1.0.33/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-launcher-ccb060d8589b71ee": [
+    {
+      "kind": "none",
+      "source": "https://github.com/runelite/launcher/blob/2.8.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-ltx-desktop-576d76f76465abc3": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Lightricks/LTX-Desktop/blob/v1.3.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-lunarbar-77a4107474f652a6": [
+    {
+      "kind": "none",
+      "source": "https://github.com/LunarBar-app/LunarBar/blob/v1.10.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-lyricfever-a59163ce23ec1505": [
+    {
+      "kind": "none",
+      "source": "https://github.com/aviwadhwa2003/LyricFever/blob/v3.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-maaassistantarknights-f2ee587f868ce4aa": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://docs.maa.plus/zh-cn/manual/cli/",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-mace-3cf72ee54b161466": [
+    {
+      "kind": "none",
+      "source": "https://github.com/MACE-App/MACE/blob/v1.2.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-maciasl-cb30944e7f15f917": [
+    {
+      "kind": "none",
+      "source": "https://github.com/acidanthera/MaciASL/blob/1.6.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-macmediakeyforwarder-fd46f3912d798316": [
+    {
+      "kind": "none",
+      "source": "https://github.com/quentinlesceller/macmediakeyforwarder/blob/v4.7.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-macos-wakatime-a942cf98cf37c1d2": [
+    {
+      "kind": "none",
+      "source": "https://github.com/wakatime/macos-wakatime/blob/v5.28.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-macsai-0237a526e7e4f6bc": [
+    {
+      "kind": "none",
+      "source": "https://github.com/iliyami/MacSai/blob/v1.33.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-mactoy-c7a81931655bf324": [
+    {
+      "kind": "none",
+      "source": "https://github.com/cashcon57/mactoy/blob/v0.8.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-mater-8e6a9242a804a6d2": [
+    {
+      "kind": "none",
+      "source": "https://github.com/jasonlong/mater/blob/v3.0.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-materialcraft-4c41c2f64c269a50": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md#use-it-from-ai-agents-mcp",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-meru-4117c12ef62ab0ee": [
+    {
+      "kind": "none",
+      "source": "https://github.com/zoidsh/meru/blob/v3.65.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-mgba-854471dec251dfc7": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/mgba-emu/mgba/blob/0.10.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-mountmate-a6dc53f0f8c170fd": [
+    {
+      "kind": "none",
+      "source": "https://github.com/homielab/mountmate/blob/v6.11/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-msbuildstructuredlog-3c9b9fcabf10a34c": [
+    {
+      "kind": "none",
+      "source": "https://github.com/KirillOsenkov/MSBuildStructuredLog/blob/v2.3.269/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-mtmr-a871013cad4ceab8": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Toxblh/MTMR/blob/v0.29.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-muesli-cd4c957368d9ff80": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/Muesli-HQ/muesli/blob/v0.8.7/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-munkiadmin-ab8347a2a7778775": [
+    {
+      "kind": "none",
+      "source": "https://github.com/hjuutilainen/munkiadmin/blob/v1.10.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-nativ-f3cfcd45d7a248c0": [
+    {
+      "auth": "none",
+      "kind": "api",
+      "official": true,
+      "source": "https://github.com/Neywa-Labs/nativ/blob/v1.0.2/README.md#use-nativ-as-a-local-api-server",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-neon-wallet-d8911190abc16a13": [
+    {
+      "kind": "none",
+      "source": "https://github.com/CityOfZion/neon-wallet/blob/v2.25.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-netron-7049bbf66940e03f": [
+    {
+      "kind": "none",
+      "source": "https://github.com/lutzroeder/netron/blob/v9.4.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-nodebox-21d61f6bed58cf0e": [
+    {
+      "kind": "none",
+      "source": "https://github.com/nodebox/nodebox/blob/v3.2.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-nook-a3e54f3d40736265": [
+    {
+      "kind": "none",
+      "source": "https://github.com/nook-browser/Nook/blob/v1.7.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-notchi-6286af9e39afcb29": [
+    {
+      "kind": "none",
+      "source": "https://github.com/sk-ruban/notchi/blob/v1.3.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-obelisk-5d1865d5bd1f23fb": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Zagrios/Obelisk/blob/v0.6.5/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-open-vibe-island-d711ee00ce773d5f": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Octane0411/open-vibe-island/blob/v1.4.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-openaudible-16fa6f206326a879": [
+    {
+      "kind": "none",
+      "source": "https://github.com/openaudible/openaudible/blob/v5.4/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-opendisplay-0b3c86d16b6d6738": [
+    {
+      "kind": "none",
+      "source": "https://github.com/peetzweg/opendisplay/blob/v1.33.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-openusage-0c74814b9be015ee": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/robinebers/openusage/blob/v0.8.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-orchard-bde58bb4ed0bdcca": [
+    {
+      "kind": "none",
+      "source": "https://github.com/andrew-waters/orchard/blob/v2.7.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-pareto-mac-a20e934759536e6f": [
+    {
+      "auth": "none",
+      "kind": "api",
+      "official": true,
+      "source": "https://github.com/ParetoSecurity/pareto-mac/blob/1.52.0/README.md#helper-commands-120",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-passepartout-5928311d98eee950": [
+    {
+      "kind": "none",
+      "source": "https://github.com/partout-io/passepartout/blob/v3.12.10/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-phosphene-b5667df90931fca9": [
+    {
+      "kind": "none",
+      "source": "https://github.com/kageroumado/phosphene/blob/v1.12.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-phtv-96dabbe24ccfb6a3": [
+    {
+      "kind": "none",
+      "source": "https://github.com/PhamHungTien/PHTV/blob/v3.7.11/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-ping-island-cea49cf28e18b966": [
+    {
+      "kind": "none",
+      "source": "https://github.com/erha19/ping-island/blob/v0.33.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-programmable-tooltip-09a6854a8cc2c537": [
+    {
+      "kind": "none",
+      "source": "https://github.com/tanin47/programmable-tooltip/blob/v5.1.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-provisionql-a4a0d4984bdefaf2": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ealeksandrov/ProvisionQL/blob/2.0.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-quicksilver-1ae0756c9cff7808": [
+    {
+      "kind": "none",
+      "source": "https://github.com/quicksilver/Quicksilver/blob/v2.6.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-restfox-a8916bbd7e665205": [
+    {
+      "kind": "none",
+      "source": "https://github.com/flawiddsouza/Restfox/blob/v0.42.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-rotki-c54e040f10dbc0fc": [
+    {
+      "auth": "none",
+      "kind": "api",
+      "official": true,
+      "source": "https://rotki.readthedocs.io/en/latest/api.html",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-rsyncui-18fe39228d6ff00b": [
+    {
+      "kind": "none",
+      "source": "https://github.com/rsyncOSX/RsyncUI/blob/v3.6.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-ruswitcher-0c0f606f5e17dca0": [
+    {
+      "kind": "none",
+      "source": "https://github.com/rashn/RuSwitcher/blob/v3.5.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-sanesidebuttons-e5afaf62ca78e5c5": [
+    {
+      "kind": "none",
+      "source": "https://github.com/thealpa/SaneSideButtons/blob/1.4.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-satdump-0051e7b995f8f49d": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/SatDump/SatDump/blob/1.2.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-sc-menu-9c7a73d35c258c5b": [
+    {
+      "kind": "none",
+      "source": "https://github.com/boberito/sc_menu/blob/2.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-screendrop-187f1b88a065c075": [
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/fayazara/Screendrop/blob/v0.44.0/README.md#ai-agents-mcp",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-search-a1fc0b59f087d3bc": [
+    {
+      "kind": "none",
+      "source": "https://github.com/driceroland/Search/blob/v1.0.28/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-sensible-side-buttons-458fe5eccef12a7b": [
+    {
+      "kind": "none",
+      "source": "https://github.com/archagon/sensible-side-buttons/blob/1.0.7/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-showyedge-abf391352637c4a3": [
+    {
+      "kind": "none",
+      "source": "https://github.com/pqrs-org/ShowyEdge/blob/v6.4.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-sidebarfavorites-0dc31018f8d054d2": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ivg-design/SidebarFavorites/blob/v1.3.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-sidequest-93cf91a709087cf9": [
+    {
+      "kind": "none",
+      "source": "https://github.com/SideQuestVR/SideQuest/blob/v1.4.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-simplenote-electron-23fc970e03a3fb61": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Automattic/simplenote-electron/blob/v2.27.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-solidtime-desktop-b7a1a7e5e0347cfe": [
+    {
+      "kind": "none",
+      "source": "https://github.com/solidtime-io/solidtime-desktop/blob/v0.3.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-space-rabbit-cea7ed4c191ee2db": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Tahul/space-rabbit/blob/v2.7.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-spacedrive-853617c037e53874": [
+    {
+      "kind": "none",
+      "source": "https://github.com/spacedriveapp/spacedrive/blob/0.4.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-sparrow-8439d0eb56c3c820": [
+    {
+      "kind": "none",
+      "source": "https://github.com/sparrowwallet/sparrow/blob/2.5.7/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-speedcrunch-a27f5587f3110d26": [
+    {
+      "kind": "none",
+      "source": "https://github.com/heldercorreia/speedcrunch/blob/v1.2.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-stablebar-3bb070eb64fb50eb": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/stablebox/StableBar/blob/v0.22.0/docs/command-line.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-status-trio-c2ec3916cb07a3d9": [
+    {
+      "kind": "none",
+      "source": "https://github.com/lingyired/status-trio/blob/v1.12.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-studio-95260394bd35106b": [
+    {
+      "kind": "none",
+      "source": "https://github.com/eez-open/studio/blob/v0.29.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-swama-aeb66164570aedfd": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/Trans-N-ai/swama/blob/v2.5.1/README.md",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "auth": "none",
+      "kind": "api",
+      "official": true,
+      "source": "https://github.com/Trans-N-ai/swama/blob/v2.5.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-tauritavern-4ced713e12957f55": [
+    {
+      "kind": "none",
+      "source": "https://github.com/Darkatse/TauriTavern/blob/v2.5.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-tev-44d7df64f92e1b6d": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/Tom94/tev/blob/v2.14.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-textgrabber2-646223f5ffc178ca": [
+    {
+      "kind": "none",
+      "source": "https://github.com/TextGrabber2-app/TextGrabber2/blob/v1.12.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-thedesk-next-cfa31273d578be6d": [
+    {
+      "kind": "none",
+      "source": "https://github.com/cutls/thedesk-next/blob/v25.6.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-tinyhand-3be9ceb5dff73dda": [
+    {
+      "auth": "none",
+      "kind": "api",
+      "official": true,
+      "source": "https://github.com/nilbuild/tinyhand/blob/v1.1.0/README.md#automation",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-toolhive-studio-8bcbcc1cd2b3bfe2": [
+    {
+      "kind": "none",
+      "source": "https://github.com/stacklok/toolhive-studio/blob/v0.44.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-tutti-ceb2ccc503c6ccd6": [
+    {
+      "kind": "none",
+      "source": "https://github.com/tutti-os/tutti/blob/v0.2.33/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-twinejs-65463efcc0114e17": [
+    {
+      "kind": "none",
+      "source": "https://github.com/klembot/twinejs/blob/2.12.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-typewhisper-mac-c5821733c48aff59": [
+    {
+      "auth": "key",
+      "kind": "api",
+      "official": true,
+      "source": "https://github.com/TypeWhisper/typewhisper-mac/blob/v1.8.3/README.md",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "auth": "key",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/TypeWhisper/typewhisper-mac/blob/v1.8.3/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-unnaturalscrollwheels-4a4efdad449e8e20": [
+    {
+      "kind": "none",
+      "source": "https://github.com/ther0n/UnnaturalScrollWheels/blob/1.4.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-uzu-57fad57697ce1d6d": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/trymirai/uzu/blob/0.7.14/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-vcmi-3fe6439676a1cc04": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://forum.vcmi.eu/t/vcmi-0-97-released/895",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-vibe-notch-8daa388925e0bf47": [
+    {
+      "kind": "none",
+      "source": "https://github.com/farouqaldori/vibe-notch/blob/v1.3.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-vibeproxy-7e38d7265c394562": [
+    {
+      "kind": "none",
+      "source": "https://github.com/automazeio/vibeproxy/blob/v1.8.358/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-volumehud-39e7dcb196af5637": [
+    {
+      "kind": "none",
+      "source": "https://github.com/dannystewart/volumeHUD/blob/v4.0.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-vv-bee5e3745874e758": [
+    {
+      "kind": "none",
+      "source": "https://github.com/vv-vim/vv/blob/v2.6.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-wallpapermachine-a0b682f03f972eb0": [
+    {
+      "kind": "none",
+      "source": "https://github.com/MMFoundation/WallpaperMachine/blob/v1.20.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-wblock-d0c8b0744a9154eb": [
+    {
+      "kind": "none",
+      "source": "https://github.com/0xCUB3/wBlock/blob/4.0.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-whodb-7ba6f918b07f355d": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/clidey/whodb/blob/0.142.0/README.md#cli-and-mcp-server",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "auth": "none",
+      "kind": "mcp",
+      "official": true,
+      "source": "https://github.com/clidey/whodb/blob/0.142.0/README.md#cli-and-mcp-server",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-witsy-9633a7a3add5ba91": [
+    {
+      "auth": "none",
+      "kind": "api",
+      "official": true,
+      "source": "https://github.com/Kochava-Studios/witsy/blob/v3.5.2/README.md",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/Kochava-Studios/witsy/blob/v3.5.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-wowup-4053b2211a267538": [
+    {
+      "kind": "none",
+      "source": "https://github.com/WowUp/WowUp/blob/v2.26.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-writer-computer-f8d767118aeed41b": [
+    {
+      "kind": "none",
+      "source": "https://github.com/joelbqz/writer-computer/blob/v0.8.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-yap-c52f43a7bc534b8d": [
+    {
+      "kind": "none",
+      "source": "https://github.com/FrigadeHQ/yap/blob/v0.1.17/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-yattee-9da210d52123e81c": [
+    {
+      "kind": "none",
+      "source": "https://github.com/yattee/yattee/blob/v1.5.1/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-yellowdot-b1eb54248771ce86": [
+    {
+      "kind": "none",
+      "source": "https://github.com/FuzzyIdeas/YellowDot/blob/v2.6/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-zedis-15e970aa4de6fc24": [
+    {
+      "kind": "none",
+      "source": "https://github.com/vicanso/zedis/blob/v0.19.0/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "cask-zentty-2f334c70e083c5e6": [
+    {
+      "auth": "none",
+      "kind": "cli",
+      "official": true,
+      "source": "https://github.com/dedene/zentty/blob/v0.6.2/README.md",
+      "verified_at": "2026-12-13"
+    }
+  ]
+}

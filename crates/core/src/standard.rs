@@ -43,7 +43,9 @@ struct Completed {
 
 static RUN: OnceLock<Standard> = OnceLock::new();
 
-/// The launcher's rules a macOS entry can ask for. Any other offers nothing.
+/// A Linux receipt that needs the native Developer ID and notarization checks.
+pub(crate) const MAC_CMS_RULE: &str = "copia_developer_id_verifica_mac";
+
 const CONSENT_RULES: [&str; 2] = ["apri_senza_firma_con_consenso", "licenza_dmg_con_consenso"];
 
 /// The bundle id and name of an entry whose rule this version has: a disk image, a zip or a tar archive, and an
@@ -128,7 +130,7 @@ fn build(entries: &AutoChecked, platform: Platform, compiled: &[CraftApp], cards
             continue;
         }
         let mut app = found.and_then(|at| standard.apps.get(at).copied()).unwrap_or_else(|| from_card(card, repository));
-        if platform.os == Os::MacOs && entry.rule.is_some() {
+        if platform.os == Os::MacOs && entry.rule.is_some() && entry.rule.as_deref() != Some(MAC_CMS_RULE) {
             // A reviewed team means this version already installs the app with Apple's checks.
             let Some((bundle_id, bundle_name)) = consent_bundle(entry).filter(|_| app.mac_team.is_none()) else { continue };
             if standard.apps.iter().any(|other| other.id != app.id && other.bundle == Some(bundle_id)) {
@@ -170,7 +172,7 @@ fn build(entries: &AutoChecked, platform: Platform, compiled: &[CraftApp], cards
             if crate::archivi_linux::RECIPES.iter().any(|recipe| recipe.id == app.id) {
                 continue;
             }
-            let Some(recipe) = archive_recipe(&app, entry) else { continue };
+            let Some(recipe) = archive_recipe(&app, entry, &card.category) else { continue };
             standard.archives.push(recipe);
         }
         match found.and_then(|at| standard.apps.get_mut(at)) {
@@ -190,7 +192,7 @@ const ARCHIVE_BYTES_FLOOR: u64 = 200_000_000;
 
 /// The recipe of a `.tar.gz` or `.zip` app folder the list names: the checked file is its only receipt, the program
 /// and the folder shape are the list's, and nothing else is promised (no service, no key, no system library).
-fn archive_recipe(app: &CraftApp, entry: &AutoCheck) -> Option<&'static ArchiveRecipe> {
+fn archive_recipe(app: &CraftApp, entry: &AutoCheck, category: &str) -> Option<&'static ArchiveRecipe> {
     let shape = entry.archive.as_ref().filter(|shape| shape.well_formed())?;
     // A `.deb` is taken only with the folder of its own files to unpack; the other formats have none.
     let suffix_fits = if shape.deb_root.is_some() {
@@ -207,9 +209,20 @@ fn archive_recipe(app: &CraftApp, entry: &AutoCheck) -> Option<&'static ArchiveR
     Some(Box::leak(Box::new(ArchiveRecipe {
         id: app.id,
         repo: app.repo,
-        layout: ArchiveLayout { entry: keep(&shape.program), keep: &[], user_folders: &[], libraries: &[], plain_path_only: false },
+        layout: ArchiveLayout { entry: keep(&shape.program), keep: &[], user_folders: &[], libraries: &[], plain_path_only: true },
         icon: None,
-        categories: "Utility;",
+        categories: match category {
+            "agenti" | "sviluppo" | "re" => "Development;",
+            "infra" | "sistema" | "backup" | "sic" => "System;",
+            "rete" | "vpn" | "comm" => "Network;",
+            "ufficio" | "note" | "progetti" | "contabilita" | "crm" | "marketing" | "ecommerce" => "Office;",
+            "foto" | "design" => "Graphics;",
+            "video" => "AudioVideo;Video;",
+            "voce" => "AudioVideo;Audio;",
+            "didattica" => "Education;",
+            "dati" | "architettura" | "gis" => "Science;",
+            _ => "Utility;",
+        },
         wm_class: None,
         programs: &[],
         limits: Limits { entries: ARCHIVE_ENTRIES, bytes },
@@ -273,6 +286,10 @@ pub fn installable(entry: &AutoCheck, platform: Platform) -> bool {
         return false;
     }
     match (platform.os, platform.arch) {
+        (Os::MacOs, Arch::Arm64) if entry.rule.as_deref() == Some(MAC_CMS_RULE) => {
+            matches!(entry.kind, PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacTarGz)
+                && entry.mac.as_ref().is_some_and(|identity| identity.inner.is_none() && identity.program.is_none() && identity.complete().is_some())
+        }
         (Os::MacOs, Arch::Arm64) if entry.rule.is_some() => consent_bundle(entry).is_some(),
         _ => entry.rule.is_none() && (platform.os != Os::MacOs || entry.mac.as_ref().and_then(crate::auto_check::MacIdentity::complete).is_some()),
     }
@@ -314,6 +331,31 @@ mod tests {
             minimum_macos: Some("13.0".into()),
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn linux_developer_id_copy_requires_a_team_and_uses_the_native_signed_recipe() {
+        let cards = crate::curated::bundled();
+        let card = cards
+            .iter()
+            .find(|card| {
+                card_repository(card).is_some()
+                    && !crate::curated::NATIVE_APPS.iter().any(|app| app.id == card.id)
+                    && card_repository(card).is_some_and(|repo| crate::mac_consent::recipe_of(&card.id, repo).is_none())
+            })
+            .unwrap();
+        let signed = entry(PackageKind::Dmg, Some(identity("org.example.linux-cms")), Some(MAC_CMS_RULE));
+        assert!(installable(&signed, MAC));
+        let mut incomplete = signed.clone();
+        incomplete.mac.as_mut().unwrap().team = None;
+        assert!(!installable(&incomplete, MAC));
+        assert!(!installable(&signed, Platform { os: Os::MacOs, arch: Arch::X64 }));
+        let entries = BTreeMap::from([("macos".into(), BTreeMap::from([("arm64".into(), BTreeMap::from([(card.id.clone(), signed)]))]))]);
+        let built = build(&entries, MAC, &crate::curated::NATIVE_APPS, cards);
+        let app = built.apps.iter().find(|app| app.id == card.id).unwrap();
+        assert_eq!(app.mac_team, Some("ABCDE12345"));
+        assert_eq!(built.mac.first().map(|recipe| recipe.id), Some(app.id));
+        assert!(built.consent.is_empty());
     }
 
     /// A card with no compiled recipe and one the cards do not have: only the first gets a recipe,

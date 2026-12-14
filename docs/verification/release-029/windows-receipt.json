@@ -1,0 +1,9 @@
+{
+    "version":  "0.29.0",
+    "commit":  "a6c8c14937e38707f827ebc1d05db8ca61625cd5",
+    "product":  "ShiftAnything",
+    "file":  "ShiftAnything-0.29.0-windows-x64-setup.exe",
+    "size":  50561029,
+    "sha256":  "31325e37353b475cee50c14926ce362627fd0c2cf88a0833cba0745a972e59a4",
+    "authenticode":  "off"
+}

@@ -1,0 +1,230 @@
+{
+ "summary": {
+  "verified": 24,
+  "exact": 6
+ },
+ "packages": [
+  {
+   "id": "adguard-home",
+   "asset": "AdGuardHome_darwin_arm64.zip",
+   "sha256": "f812cfa792abbefbd66aca1296e3b971afe6e980e0628bc89a5b046d41e9ca8b",
+   "differences": {}
+  },
+  {
+   "id": "beszel",
+   "asset": "beszel_darwin_arm64.tar.gz",
+   "sha256": "4c715c9f3d58c07f9675a7e6619dbf86ea1214e74e162473672f612064dff632",
+   "differences": {}
+  },
+  {
+   "id": "blinko",
+   "asset": "Blinko_1.8.9_aarch64.dmg",
+   "sha256": "0472916e64e531151c9862e6719895df3ffa7b697e84f9d3a17a5b18987f6d1e",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "boring-notch",
+   "asset": "boringNotch.dmg",
+   "sha256": "23786382548d33c59b309db558e513a92e3f95b63d611544dcddf5d196e46698",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.app.team": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "clipy",
+   "asset": "Clipy_1.4.2.dmg",
+   "sha256": "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.app.team": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "dust3d",
+   "asset": "dust3d-1.1.6.dmg",
+   "sha256": "d224bdb3a948ed40ae84a4c923607afff5f54a636fbde27622b98e7dde222022",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "easytier",
+   "asset": "easytier-gui_2.6.4_aarch64.dmg",
+   "sha256": "29358d4b565f890b872c72092aa6391636700aae229b3a6baedaf9544b1d1407",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "ezbookkeeping",
+   "asset": "ezbookkeeping-v2.2.0-macos-arm64.tar.gz",
+   "sha256": "9efb85cb5e9226e6712cd6a4284e43231cae459a1b9872daa596cf2d00004cf7",
+   "differences": {}
+  },
+  {
+   "id": "frpc-desktop",
+   "asset": "Frpc-Desktop_2.1.1_universal.dmg",
+   "sha256": "7334806e3e6d0ba8c78655883172510a3e7a7b02b323b55625a1b7386774efdc",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.app.team": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "game-save-manager",
+   "asset": "RGSM_1.8.0_aarch64.dmg",
+   "sha256": "03dfcc68d08af7352ec397c59ddce765b615580459d8cd5a94b124c1a3be28a8",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "gui-for-singbox",
+   "asset": "GUI.for.SingBox-darwin-arm64.zip",
+   "sha256": "c1656182b1ea8014946305ceab3c91f729ee6ca288bef686c97e4e0c558be4c2",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "lulu",
+   "asset": "LuLu_4.6.0.dmg",
+   "sha256": "dae17df4829c0974376cba7d4340a6d69f0d54ab02e7f763cac81ba3f735c6f9",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.app.team": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "memos",
+   "asset": "memos_26.11.3_darwin_arm64.tar.gz",
+   "sha256": "bfb9a69d71b109bac9d5f4f5240dfe3610ddf35fff02f8fdcceceb0ddaf4d458",
+   "differences": {}
+  },
+  {
+   "id": "mimi",
+   "asset": "mimi_1.7.16_aarch64.dmg",
+   "sha256": "57086be72ca434f70d8ff573c8e413a8a3b1ec87d51c5cc9264880ac9127959e",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "navidrome",
+   "asset": "navidrome_0.65.0_darwin_arm64.tar.gz",
+   "sha256": "f3a4adaa00c983876dff05eca9565a2cf603d067a80d8d5f01fe96af269c8243",
+   "differences": {}
+  },
+  {
+   "id": "notepadnext",
+   "asset": "NotepadNext-v0.15-arm64.dmg",
+   "sha256": "b3c950c8f9909014d3ed6479bd477baf1d97ac36efe6a30716580d7df32686e9",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "nuclear",
+   "asset": "Nuclear_1.58.0_aarch64.dmg",
+   "sha256": "aab6bc503621bd2169a6a8666c5a86bdc0a86d5741350fe84f35cbd0e52adbfd",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "open-dronelog",
+   "asset": "open-dronelog_4.0.0_darwin_aarch64.dmg",
+   "sha256": "1f9b160ad9ec271616160d59bb3f84e78ced12e2bbb9e2662ff350a55c604a0e",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "peazip",
+   "asset": "peazip-11.5.0.DARWIN.aarch64.dmg",
+   "sha256": "1c1bb33df03f4757bb7f15af1a3256e87183af5e141657e5b815bbf54babbc07",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "quickrecorder",
+   "asset": "QuickRecorder_v1.6.9.dmg",
+   "sha256": "5a5901ff071a8a081c13224ffa8fa749c73e107b05b856b37e4368ac03d70ed0",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.app.team": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "readany",
+   "asset": "ReadAny_1.3.7_aarch64.dmg",
+   "sha256": "ea5aab3ec87bdfb9fdedead460fa8e3a5ac7df3f5ddde9ddb71e93376af89d1a",
+   "differences": {
+    "referto.app.signature": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "restic-browser",
+   "asset": "Restic-Browser-v0.3.3-macOS.zip",
+   "sha256": "d2e772dd19912f0eed3053ba654cdd14ca44ea5039164be548362a8b0ab57e18",
+   "differences": {
+    "referto.app": "valori diversi",
+    "referto.apps": "valori diversi",
+    "referto.inner": "valori diversi",
+    "referto.programs": "valori diversi",
+    "referto.rule": "valori diversi",
+    "referto.why": "valori diversi"
+   }
+  },
+  {
+   "id": "sniffnet",
+   "asset": "Sniffnet_macOS_AppleSilicon.dmg",
+   "sha256": "abb83f9c186e1f40e30e1760534af6329ec226fd8a4b8b6b9cce12de11a53626",
+   "differences": {
+    "referto.app.signature": "valori diversi"
+   }
+  },
+  {
+   "id": "syncthing",
+   "asset": "syncthing-macos-arm64-v2.2.0.zip",
+   "sha256": "03b1a6e64ee32d953d3f4739e6e5134eb8ad6595045a55c1961427e47f3b73c4",
+   "differences": {}
+  }
+ ]
+}

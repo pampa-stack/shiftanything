@@ -127,3 +127,13 @@ python3 tools/bench_repo.py --payload shift-repo-v1.json
 
 I metadati live possono cambiare dopo la raccolta. I riscontri REST nei
 campioni documentano le revisioni indipendenti.
+
+## Raccolte di prompt con avviso (14 dicembre 2026)
+
+[`jailbreak-avviso.jsonl`](jailbreak-avviso.jsonl) contiene le 5 schede delle
+raccolte di prompt per aggirare le protezioni dei servizi AI che Pampa ha
+fatto passare da `fuori` a `avviso` in `strumenti-esclusi.tsv`. Il testo è
+originale e i dati (stelle, licenza, ultimo push) vengono dall'API GitHub del
+14 dicembre. Il feed aggiunge a descrizione e pubblico la frase d'avviso
+(`AVVISO_COPIA` in `tools/decisioni_repo.py`), una volta sola. Si passa a
+`tools/catalogo_repo.py` insieme agli altri file di schede.

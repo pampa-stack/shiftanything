@@ -488,15 +488,25 @@ class Flusso(unittest.TestCase):
         # Identificativi pubblici da #576 e segnali sintetici basati sui casi segnalati.
         cases = [
             ("twobirdsfly/Hentai-Park", {"description": "Browser for adult content"}, "descrizione"),
-            ("51bodila/all-uncensored-ai", {"repositoryTopics": {"nodes": [
-                {"topic": {"name": "uncensored-ai"}},
+            ("example/topic-nsfw", {"repositoryTopics": {"nodes": [
+                {"topic": {"name": "nsfw"}},
             ]}}, "topic"),
+            ("example/porn-tool", {"description": "A porn downloader"}, "descrizione"),
             ("example/flagged", {"isNsfw": True}, "flag"),
+        ]
+        # Le AI senza censura non sono contenuti per adulti (decisione del 13 dic 2026).
+        allowed = [
+            ("p-e-w/heretic", {"description": "Fully automatic censorship removal for language models",
+                               "repositoryTopics": {"nodes": [{"topic": {"name": "abliteration"}}]}}),
+            ("example/uncensored-model", {"description": "uncensored AI model",
+                                          "repositoryTopics": {"nodes": [{"topic": {"name": "uncensored-ai"}}]}}),
         ]
         rows = [{"fonte": "gittrend", "id_fonte": repo, "nome": repo.split("/")[1],
                  "repo": f"https://github.com/{repo}"} for repo, _, _ in cases]
         rows.append({"fonte": "gittrend", "id_fonte": "example/benign", "nome": "Benign",
                      "repo": "https://github.com/example/benign"})
+        rows += [{"fonte": "gittrend", "id_fonte": repo, "nome": repo.split("/")[1],
+                  "repo": f"https://github.com/{repo}"} for repo, _ in allowed]
         rows.append({"fonte": "gittrend", "id_fonte": "example/imported", "nome": "Imported",
                      "repo": "https://github.com/example/imported", "is_nsfw": True})
 
@@ -507,6 +517,7 @@ class Flusso(unittest.TestCase):
             metadata = {"isPrivate": False, "stargazerCount": 2000, "licenseInfo": {"spdxId": "MIT"}}
             return {"data": {f"r{i}": {**metadata, **fields} for i, fields in enumerate(
                 [fields for _, fields, _ in cases] + [{"description": "Adult education and XxxTools"}]
+                + [fields for _, fields in allowed]
             )}}
 
         with tempfile.TemporaryDirectory() as folder:
@@ -524,6 +535,9 @@ class Flusso(unittest.TestCase):
             self.assertFalse(first["results"][app_id]["systems"])
             self.assertNotIn(app_id, first["repo_ids"])
         self.assertIn("gittrend:example/benign", first["repo_ids"])
+        for repo, _ in allowed:
+            self.assertNotIn(f"gittrend:{repo}", first["excluded"])
+            self.assertIn(f"gittrend:{repo}", first["repo_ids"])
         self.assertEqual(cached["excluded"], first["excluded"])
 
     def test_checkpoint_riprende_anche_il_giorno_dopo_e_poi_scade(self):
@@ -1006,6 +1020,27 @@ class Lettura(unittest.TestCase):
 
         self.assertEqual(lettura.signature_of(Path("A.app"), run), ("non_firmata", None))
         self.assertEqual(asked, ["/usr/bin/codesign"])
+
+
+class MacLinux(unittest.TestCase):
+    def test_copy_recipe_binds_the_exact_linux_receipt(self):
+        row = {"asset": "Own.dmg", "url": "https://github.com/x/own/releases/download/v1.2.3/Own.dmg",
+               "bytes": 200, "sha256": SHA, "suffix": ".dmg", "tag": "v1.2.3", "source": "homebrew"}
+        reading = {**row, "reader": tool.MAC_CMS_READER, "rule": "fuori", "why": "trust pending",
+                   "hash_verified": True, "structural_pass": True, "checks": {"scope": "user"}, "apps": 1,
+                   "app": {"depth": 1, "archs": ["arm64"], "bundle_id": "org.example.own",
+                           "bundle_name": "Own", "team": "OWNTEAM123", "version": "1.2.3", "signature": None}}
+        entry, reason = tool.entry_of("own", "macos/arm64", row, {"own": reading}, DAY)
+        self.assertIsNotNone(entry, reason)
+        self.assertEqual(entry["mac"]["team"], reading["app"]["team"])
+        self.assertEqual(entry["rule"], tool.MAC_CMS_RULE)
+        self.assertTrue(tool.offers(entry))
+        for changes in ({"reader": "linux-cms-v1", "rule": "nessuna"}, {"sha256": OTHER}, {"bytes": 201}, {"url": row["url"] + "?other"},
+                        {"hash_verified": False}, {"checks": {"scope": "machine"}},
+                        {"app": {**reading["app"], "team": None}}):
+            with self.subTest(changes=changes):
+                entry, _ = tool.entry_of("own", "macos/arm64", row, {"own": {**reading, **changes}}, DAY)
+                self.assertIsNone(entry)
 
 
 class Campione(unittest.TestCase):

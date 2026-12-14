@@ -1,4 +1,18 @@
 """Closed metadata-only noise policy authorized by MAIN on 8 December 2026."""
+import errno
+
+
+def retry_interrupted(read, *args):
+    """Restart an interrupted read at most twice, propagating every other error."""
+    for _ in range(2):
+        try:
+            return read(*args)
+        except OSError as error:
+            if error.errno != errno.EINTR:
+                raise
+    return read(*args)
+
+
 SYSTEM_DOMAINS = frozenset({
     'ContextStoreAgent', 'TokenBucketRateLimiter', 'diagnostics_agent',
     'familycircled', 'knowledge-agent', 'pbs', 'siriknowledged',

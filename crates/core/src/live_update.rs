@@ -198,7 +198,11 @@ fn earlier(auto: &AutoChecked, copy: &Copy<'_>, release: &Release, version: &str
     let (repo, stems, platform) = (copy.repo, copy.stems, copy.platform);
     let entry = crate::auto_check::entry_of(auto, stems, platform);
     // An entry with a rule this version lacks says nothing of its own: the app's recipe, if it has one, is used.
-    if let Some(entry) = entry.filter(|entry| entry.rule.is_none() && allowed.contains(&entry.kind)) {
+    if let Some(entry) = entry.filter(|entry| {
+        allowed.contains(&entry.kind)
+            && (entry.rule.is_none()
+                || (entry.rule.as_deref() == Some(crate::standard::MAC_CMS_RULE) && crate::standard::installable(entry, platform)))
+    }) {
         return Some(Some(Earlier {
             tag: entry.tag.clone(),
             asset: entry.asset.clone(),

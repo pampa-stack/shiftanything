@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-14",
+  "installa": 1144,
+  "repo": 999,
+  "repo_classificati": 130,
+  "traguardi": {
+    "installa": [
+      1000
+    ],
+    "repo": []
+  },
+  "sistemi": {
+    "macos/arm64": {
+      "prima": 184,
+      "dopo": 540
+    },
+    "macos/x64": {
+      "prima": 0,
+      "dopo": 0
+    },
+    "linux/x64": {
+      "prima": 351,
+      "dopo": 753
+    },
+    "linux/arm64": {
+      "prima": 0,
+      "dopo": 0
+    },
+    "windows/x64": {
+      "prima": 130,
+      "dopo": 558
+    },
+    "freebsd/x64": {
+      "prima": 0,
+      "dopo": 0
+    }
+  },
+  "version": "0.30.0",
+  "commit": "e9dd6482d911e5c111133d932d0883caa9373c45",
+  "catalog": 1298,
+  "nota_sistemi": "sistemi/*/dopo conta le ricette del controllo automatico, non le app: il numero di App di ogni sistema \u00e8 install",
+  "install": {
+    "mac": 533,
+    "linux": 750,
+    "windows": 547
+  }
+}

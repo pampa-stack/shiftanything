@@ -7,13 +7,16 @@
 //! in place only when whole, so a refused or broken archive leaves the project as it was. Removal
 //! touches only a folder carrying our marker (`.shiftanything-install.json`).
 
+use std::collections::BTreeMap;
 use std::io::Read;
 use std::path::{Component, Path, PathBuf};
 
 use artcraft_launcher_core::ai_install::{MARKER_FILE, SourceSpec, pinned_marker};
 use serde_json::Value;
 
-use crate::ai_install::{bytes_hash, marker_entry, valid_github_repo};
+use crate::ai_install::{
+    Folder, Recorded, bytes_hash, changes_since, changes_text, is_old_clone, marker_entry, refuse_user_changes, tree_hashes, valid_github_repo,
+};
 
 /// The largest archive downloaded.
 pub const MAX_ARCHIVE: usize = artcraft_launcher_core::ai_install::MAX_ARCHIVE_BYTES as usize;
@@ -45,10 +48,13 @@ impl Limits {
 }
 
 /// What an install or an update did.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Pinned {
     /// The folder was written from the fixed tag.
     Installed,
+    /// The folder was written from the fixed tag, but the previous version could not be deleted
+    /// completely afterwards: what is left of it is in this folder.
+    InstalledOldKept(PathBuf),
     /// The folder already holds exactly this tag and hash: nothing was touched.
     AlreadyCurrent,
 }
@@ -97,6 +103,20 @@ pub fn check_hash(archive: &[u8], source: &SourceSpec) -> Result<(), String> {
     }
 }
 
+/// Where a repository entry is installed: `dest`, unless `dest` is a git clone that version
+/// 0.28/0.29 made for this same entry. That clone is never written into, so the new copy goes in the
+/// first folder beside it that is free: `<name>-2`, `<name>-3`, and so on.
+pub fn install_dest(dest: &Path, entry_id: &str) -> Result<PathBuf, String> {
+    if !(present(dest) && marker_entry(dest).as_deref() == Some(entry_id) && is_old_clone(dest)) {
+        return Ok(dest.to_path_buf());
+    }
+    let name = dest.file_name().ok_or("the folder has no name")?.to_string_lossy().into_owned();
+    (2..1000)
+        .map(|n| dest.with_file_name(format!("{name}-{n}")))
+        .find(|candidate| !present(candidate))
+        .ok_or_else(|| format!("{} is a clone from an earlier version and no folder beside it is free", dest.display()))
+}
+
 /// Install `archive` (already downloaded) into `dest`, which must not exist, or be ours at the
 /// same hash. A folder that is not ours is never touched.
 pub fn install_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo: &str) -> Result<Pinned, String> {
@@ -118,8 +138,25 @@ pub fn install_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id
 
 /// Replace the folder we installed with the source of the new `source`. The folder must be ours
 /// for this entry; when it already holds this hash nothing changes. The new source is unpacked and
-/// checked first, then swapped in, and put back if the swap fails.
+/// checked first, then swapped in, and put back if the swap fails. The folder is compared with the
+/// list of files we wrote before anything is touched, and again after it is moved aside, before the
+/// new one takes its place: a file the user added, changed or removed stops the update, and the old
+/// folder is back where it was. A clone of version 0.28/0.29 is never updated.
 pub fn update_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo: &str) -> Result<Pinned, String> {
+    update(archive, source, dest, entry_id, repo, true, &|_| {})
+}
+
+/// `between` runs after the first comparison and the unpacking, before the old folder is moved
+/// aside: a test puts a file there to prove that one added in that window stops the update.
+fn update(
+    archive: &[u8],
+    source: &SourceSpec,
+    dest: &Path,
+    entry_id: &str,
+    repo: &str,
+    guard_user_files: bool,
+    between: &dyn Fn(&Path),
+) -> Result<Pinned, String> {
     refuse_link(dest)?;
     if !present(dest) {
         return Err(format!("{} is not installed here; install it first", dest.display()));
@@ -128,14 +165,18 @@ pub fn update_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id:
         return Err(format!("{} is not this entry's folder; it is kept", dest.display()));
     }
     check_hash(archive, source)?;
+    let recorded = if guard_user_files { Some(refuse_user_changes(dest, Folder::Repo)?) } else { None };
     if marker_sha256(dest).as_deref() == Some(source.sha256.as_str()) {
         return Ok(Pinned::AlreadyCurrent);
     }
     let staging = stage(archive, source, dest, entry_id, repo)?;
     let parent = dest.parent().ok_or("the folder has no parent")?;
     let old = tempfile::Builder::new().prefix(".shiftanything-old-").tempdir_in(parent).map_err(|e| format!("couldn't prepare the swap ({e})"))?;
-    swap(staging, old, dest, |from, to| std::fs::rename(from, to))?;
-    Ok(Pinned::Installed)
+    between(dest);
+    Ok(match swap(staging, old, dest, recorded.as_ref(), |from, to| std::fs::rename(from, to))? {
+        Swapped::Clean => Pinned::Installed,
+        Swapped::NotDeleted(left) => Pinned::InstalledOldKept(left),
+    })
 }
 
 /// Put the staged folder at `dest`. It is kept only once it is there: a refused move leaves
@@ -146,16 +187,53 @@ fn place(staging: tempfile::TempDir, dest: &Path, rename: impl Fn(&Path, &Path) 
     Ok(())
 }
 
-/// Move `dest` aside into `old`, put the staged folder in its place, and drop the old one. When
-/// the second step fails the old one is moved back; when that fails too, the old folder is the
-/// user's only copy, so it is kept and the error says where it is.
-fn swap(staging: tempfile::TempDir, old: tempfile::TempDir, dest: &Path, rename: impl Fn(&Path, &Path) -> std::io::Result<()>) -> Result<(), String> {
+/// How a swap that put the new folder in place ended.
+#[derive(Debug)]
+enum Swapped {
+    /// The old folder is gone.
+    Clean,
+    /// The old folder could not be deleted completely: what is left is here.
+    NotDeleted(PathBuf),
+}
+
+/// Move `dest` aside into `old`, compare it there, again, with what we wrote (`recorded`), and only
+/// then put the staged folder in its place and drop the old one. When the second comparison finds
+/// a difference (a file that appeared after the first one is the user's) or can't be made, the old
+/// folder goes back, the staged one is deleted (it is only our own unpacking) and the update is an
+/// error: nothing was replaced. When the old one can't be put back, it is the user's only copy, so
+/// it is kept and the error says where it is. When the staged folder can't be moved in, the old one
+/// is moved back too. When the swap worked but the old folder can't be deleted (completely), it is
+/// `Ok` with where it is, not silence.
+fn swap(
+    staging: tempfile::TempDir,
+    old: tempfile::TempDir,
+    dest: &Path,
+    recorded: Option<&Recorded>,
+    rename: impl Fn(&Path, &Path) -> std::io::Result<()>,
+) -> Result<Swapped, String> {
     let old_path = old.path().join("previous");
     rename(dest, &old_path).map_err(|e| format!("couldn't move the old version away ({e}); it is left unchanged"))?;
+    if let Some(recorded) = recorded {
+        let why = match changes_since(&old_path, recorded) {
+            Ok(changes) if changes.is_empty() => None,
+            Ok(changes) => Some(format!("{}: it changed while the update ran", changes_text(dest, &changes))),
+            Err(e) => Some(format!("{e}: the folder could not be checked after it was moved aside")),
+        };
+        if let Some(why) = why {
+            return match rename(&old_path, dest) {
+                Ok(()) => Err(format!("{why}; the old folder is back and nothing was replaced")),
+                Err(back) => {
+                    let _ = old.keep();
+                    Err(format!("{why}; the old folder couldn't be put back ({back}) and nothing was replaced: it is kept in {}", old_path.display()))
+                }
+            };
+        }
+    }
     match rename(staging.path(), dest) {
         Ok(()) => {
             let _ = staging.keep();
-            Ok(())
+            let left = old.path().to_path_buf();
+            Ok(old.close().map_or(Swapped::NotDeleted(left), |()| Swapped::Clean))
         }
         Err(e) => match rename(&old_path, dest) {
             Ok(()) => Err(format!("couldn't put the new version in place ({e}); the old one is back")),
@@ -185,9 +263,11 @@ fn refuse_link(dest: &Path) -> Result<(), String> {
 
 /// Put the verified source of `source` in `dest`, whatever `dest` held of ours before: the folder
 /// a skill's folders are copied from. A folder that is not ours is never touched.
+/// This folder is the launcher's own cache, never the user's data, so it is not compared with the
+/// list of files first.
 pub fn ensure_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo: &str) -> Result<Pinned, String> {
     if present(dest) && marker_entry(dest).as_deref() == Some(entry_id) {
-        update_pinned(archive, source, dest, entry_id, repo)
+        update(archive, source, dest, entry_id, repo, false, &|_| {})
     } else {
         install_pinned(archive, source, dest, entry_id, repo)
     }
@@ -215,7 +295,8 @@ fn stage(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo:
         .tempdir_in(parent)
         .map_err(|e| format!("couldn't prepare {} ({e})", parent.display()))?;
     unpack(archive, staging.path())?;
-    let text = serde_json::to_string_pretty(&pinned_marker(entry_id, repo, source)).map_err(|e| e.to_string())?;
+    let files: BTreeMap<String, String> = tree_hashes(staging.path())?;
+    let text = serde_json::to_string_pretty(&pinned_marker(entry_id, repo, source, &files)).map_err(|e| e.to_string())?;
     // Written last, so a file of the archive named like the marker can never stand in for ours.
     crate::paths::write_atomic(&staging.path().join(MARKER_FILE), text.as_bytes())?;
     Ok(staging)
@@ -261,6 +342,9 @@ fn scan(archive: &[u8], limits: &Limits) -> Result<(), String> {
         if extended && size > limits.extended {
             return Err("the archive has an extended header that is too large".into());
         }
+        if kind.is_gnu_sparse() {
+            return Err("the archive has a sparse file; it is not installed".into());
+        }
         if kind.is_dir() && size > 0 {
             return Err("the archive has a folder that carries data; it is not installed".into());
         }
@@ -271,20 +355,42 @@ fn scan(archive: &[u8], limits: &Limits) -> Result<(), String> {
         let padded = size.div_ceil(512) * 512;
         let mut part = input.by_ref().take(padded);
         let pax = kind.is_pax_local_extensions() || kind.is_pax_global_extensions();
-        let (taken, has_size) = if pax {
+        let (taken, sets_size) = if pax {
             let mut data = Vec::new();
             let n = std::io::copy(&mut part, &mut data).map_err(|e| format!("the archive is damaged ({e})"))?;
-            (n, data.windows(6).any(|w| w == b" size="))
+            (n, pax_sets_size(&data[..data.len().min(size as usize)]))
         } else {
             (std::io::copy(&mut part, &mut std::io::sink()).map_err(|e| format!("the archive is damaged ({e})"))?, false)
         };
-        if has_size {
-            return Err("the archive has an extended header that sets a size; it is not installed".into());
+        if sets_size {
+            return Err("the archive has an extended header that sets a size or a sparse file; it is not installed".into());
         }
         if taken != padded {
             return Err("the archive is damaged or unpacks to too much data".into());
         }
     }
+}
+
+/// Whether the PAX records `data` (`<length> <key>=<value>\n`, the length counting the whole
+/// record) set `size`, or a GNU sparse map: only the key is read, so a path that contains
+/// ` size=` in its value is not taken for it. A record that doesn't parse counts as one: `tar`
+/// might read it differently from this walk.
+fn pax_sets_size(data: &[u8]) -> bool {
+    let mut rest = data;
+    while !rest.is_empty() {
+        let Some(space) = rest.iter().position(|b| *b == b' ') else { return true };
+        let Some(length) = std::str::from_utf8(&rest[..space]).ok().and_then(|n| n.parse::<usize>().ok()) else { return true };
+        if length <= space + 1 || length > rest.len() {
+            return true;
+        }
+        let record = &rest[space + 1..length];
+        let key = record.split(|b| *b == b'=').next().unwrap_or_default();
+        if key == b"size" || key.starts_with(b"GNU.sparse") {
+            return true;
+        }
+        rest = &rest[length..];
+    }
+    false
 }
 
 /// Unpack a GitHub tag `.tar.gz` into `to`, dropping its single top folder. Refuses a path that

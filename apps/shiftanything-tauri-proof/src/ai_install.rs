@@ -398,7 +398,8 @@ pub fn ai_install(
         "repo" => {
             let project = project_path.as_ref().ok_or("choose a folder for the repository first")?;
             let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
-            let dest = project.join(name);
+            // A clone of version 0.28/0.29 is never written into: the new copy goes in a folder beside it.
+            let dest = artcraft_launcher_native::ai_install_pinned::install_dest(&project.join(name), &entry_id)?;
             let fixed = spec.source.as_ref().ok_or("this repository has no fixed tag with a checked hash")?;
             let installed = artcraft_launcher_native::http::Http::new()
                 .and_then(|http| artcraft_launcher_native::ai_install_pinned::fetch_archive(&http, &entry.repo, fixed))

@@ -675,9 +675,11 @@ pub fn marker(entry_id: &str, repo: &str) -> Value {
 }
 
 /// The marker of a folder installed from a fixed tag: it also records the tag, the commit and the
-/// archive hash, which is how «Aggiorna» knows whether the installed source is the current one.
-pub fn pinned_marker(entry_id: &str, repo: &str, source: &SourceSpec) -> Value {
-    json!({"entry": entry_id, "repo": repo, "by": "shiftanything", "tag": source.tag, "commit": source.commit, "sha256": source.sha256})
+/// archive hash, which is how «Aggiorna» knows whether the installed source is the current one,
+/// and the SHA-256 of every file it wrote (`files`, path → hash), which is how «Aggiorna» and
+/// «Elimina» know whether the user has added, changed or removed something since.
+pub fn pinned_marker(entry_id: &str, repo: &str, source: &SourceSpec, files: &std::collections::BTreeMap<String, String>) -> Value {
+    json!({"entry": entry_id, "repo": repo, "by": "shiftanything", "tag": source.tag, "commit": source.commit, "sha256": source.sha256, "files": files})
 }
 
 #[cfg(test)]

@@ -65,7 +65,7 @@ def project(description, topics=(), name="esempio"):
 
 class ClassificazioneTest(unittest.TestCase):
     def choose(self, node):
-        return schede_repo.selected(node, date.today(), set(), list(schede_repo.taxa()))
+        return schede_repo.selected(node, date.today(), set(), list(schede_repo.taxa()), None, {})
 
     def test_uncensored_language_models_are_not_filtered_out(self):
         chosen = self.choose(project("Fully automatic censorship removal for language models", ["uncensored"]))
@@ -149,6 +149,18 @@ class StrumentiDannosiTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 schede_repo.catalogo_repo.build([], set(), {}, path)
 
+    def test_a_second_round_keeps_open_cases_and_drops_only_decided_ones(self):
+        scrivi = schede_repo.decisioni_repo.scrivi_da_decidere
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "da-decidere.tsv"
+            scrivi({"prova/b": ("parole", "uno", ["t"]), "prova/A": ("topic", "due", [])}, path)
+            scrivi({"prova/c": ("parole", "tre", [])}, path, decisions(b="dentro"))
+            righe = [r.split("\t")[0] for r in path.read_text(encoding="utf-8").splitlines() if r and not r.startswith("#")]
+            self.assertEqual(righe, ["prova/A", "prova/c"])
+            scrivi({"prova/a": ("parole", "due di nuovo", [])}, path)
+            righe = [r.split("\t")[0] for r in path.read_text(encoding="utf-8").splitlines() if r and not r.startswith("#")]
+            self.assertEqual(righe, ["prova/a", "prova/c"])
+
     def test_the_feed_drops_a_fuori_card_and_rewrites_a_sic_card(self):
         card = {"repo": "https://github.com/prova/esempio", "category": "dati",
                 "description": {"it": "Fa altro. Il codice è disponibile gratis. Nessuna release.",
@@ -161,6 +173,29 @@ class StrumentiDannosiTest(unittest.TestCase):
         self.assertIn("autorizzazione", sic["description"]["it"] + sic["audience"]["it"])
         self.assertIn("authorized", sic["description"]["en"] + sic["audience"]["en"])
         self.assertTrue(sic["description"]["it"].endswith("Il codice è disponibile gratis. Nessuna release."))
+
+    def test_an_avviso_card_keeps_its_category_and_gets_the_warning_once(self):
+        card = {"repo": "https://github.com/prova/esempio", "category": "agenti",
+                "description": {"it": "Fa altro.", "en": "Does other."}, "audience": {"it": "Chi vuole.", "en": "People."}}
+        decide = decisions(esempio="avviso")
+        first = schede_repo.decisioni_repo.applica(card, decide)
+        self.assertEqual(first["category"], "agenti")
+        for key in ("description", "audience"):
+            self.assertIn("termini d'uso", first[key]["it"])
+            self.assertIn("terms of use", first[key]["en"])
+            self.assertTrue(first[key]["it"].startswith(card[key]["it"]))
+        self.assertEqual(schede_repo.decisioni_repo.applica(first, decide), first)
+
+    def test_the_feed_refuses_an_avviso_card_that_no_longer_fits_its_limits(self):
+        long = "x" * 380
+        line = {"audience": {"it": "a", "en": "a"}, "category": "agenti", "description": {"it": long, "en": long},
+                "fonte": "f", "id_fonte": "prova/esempio", "language": "—", "licenza": "MIT", "nome": "esempio",
+                "repo": "https://github.com/prova/esempio", "stelle": 1, "updated": "2026-12-01"}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "c.jsonl"
+            path.write_text(__import__("json").dumps(line) + "\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                schede_repo.catalogo_repo.build([path], set(), decisions(esempio="avviso"), FRASI.with_name("non-esiste.tsv"))
 
     def test_the_decision_file_of_the_repository_is_well_formed_and_every_flag_is_decided(self):
         table = schede_repo.decisioni_repo.carica()

@@ -125,10 +125,90 @@ fn update_replaces_the_old_source_with_the_new_tag_and_is_idle_when_current() {
     assert_eq!(marker_tag(&dest).as_deref(), Some("v1.1.0"));
     assert_eq!(names(project.path()), ["widget"]);
 
-    // Already at this tag and hash: nothing is rewritten, so a file the user added stays.
-    std::fs::write(dest.join("mine.txt"), "notes").unwrap();
+    // Already at this tag and hash: nothing is rewritten.
     assert_eq!(update_pinned(&v2, &pin2, &dest, ENTRY, REPO).unwrap(), Pinned::AlreadyCurrent);
-    assert!(dest.join("mine.txt").is_file());
+}
+
+/// The folder as the disk holds it: every path with its bytes, the marker included.
+fn snapshot(dir: &Path) -> Vec<(String, String)> {
+    let mut found: Vec<(String, String)> = crate::ai_install::tree_hashes(dir).unwrap().into_iter().collect();
+    found.push(("marker".into(), std::fs::read_to_string(dir.join(MARKER_FILE)).unwrap()));
+    found
+}
+
+#[test]
+fn update_and_elimina_refuse_when_the_user_added_changed_or_removed_a_file() {
+    let v1 = archive("widget-v1.0.0", &[("README.md", "one"), ("src/lib.rs", "code")]);
+    let v2 = archive("widget-v1.1.0", &[("README.md", "two")]);
+    let (pin1, pin2) = (source("v1.0.0", &v1), source("v1.1.0", &v2));
+    type Edit = (&'static str, fn(&Path));
+    let edits: [Edit; 3] = [
+        ("added .env", |d| std::fs::write(d.join(".env"), "SECRET=1").unwrap()),
+        ("changed README.md", |d| std::fs::write(d.join("README.md"), "mine").unwrap()),
+        ("removed src/lib.rs", |d| std::fs::remove_file(d.join("src/lib.rs")).unwrap()),
+    ];
+    for (named, edit) in edits {
+        let project = tempfile::tempdir().unwrap();
+        let dest = project.path().join("widget");
+        install_pinned(&v1, &pin1, &dest, ENTRY, REPO).unwrap();
+        edit(&dest);
+        let before = snapshot(&dest);
+        // Same tag as installed, and a newer one: both refuse; Elimina too.
+        for error in [
+            update_pinned(&v1, &pin1, &dest, ENTRY, REPO).unwrap_err(),
+            update_pinned(&v2, &pin2, &dest, ENTRY, REPO).unwrap_err(),
+            crate::ai_install::remove_clone(&dest, ENTRY).unwrap_err(),
+        ] {
+            assert!(error.contains(named) && error.contains("nothing was touched"), "{error}");
+        }
+        assert_eq!(snapshot(&dest), before, "{named}");
+        assert_eq!(names(project.path()), ["widget"], "no staging or old folder is left");
+    }
+}
+
+#[test]
+fn the_refusal_names_the_first_ten_changes_and_counts_the_rest() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = project.path().join("widget");
+    let v1 = archive("widget-v1.0.0", &[("README.md", "one")]);
+    install_pinned(&v1, &source("v1.0.0", &v1), &dest, ENTRY, REPO).unwrap();
+    for n in 0..13 {
+        std::fs::write(dest.join(format!("mine-{n:02}.txt")), "x").unwrap();
+    }
+    let error = update_pinned(&v1, &source("v1.0.0", &v1), &dest, ENTRY, REPO).unwrap_err();
+    assert_eq!(error.matches("added mine-").count(), 10, "{error}");
+    assert!(error.contains("and 3 more"), "{error}");
+}
+
+#[test]
+fn an_untouched_folder_updates_and_a_marker_without_a_list_is_refused() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = project.path().join("widget");
+    let v1 = archive("widget-v1.0.0", &[("README.md", "one")]);
+    let v2 = archive("widget-v1.1.0", &[("README.md", "two")]);
+    install_pinned(&v1, &source("v1.0.0", &v1), &dest, ENTRY, REPO).unwrap();
+    // Opening a file for reading, or the exec bit, is not a change.
+    let _ = std::fs::read(dest.join("README.md")).unwrap();
+    assert_eq!(update_pinned(&v2, &source("v1.1.0", &v2), &dest, ENTRY, REPO).unwrap(), Pinned::Installed);
+    assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "two");
+    // The new marker lists the new files, so the next update works too.
+    assert_eq!(update_pinned(&v1, &source("v1.0.0", &v1), &dest, ENTRY, REPO).unwrap(), Pinned::Installed);
+
+    // A marker of an older version has a hash but no list: both operations refuse.
+    let mut marker: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(dest.join(MARKER_FILE)).unwrap()).unwrap();
+    marker.as_object_mut().unwrap().remove("files");
+    std::fs::write(dest.join(MARKER_FILE), marker.to_string()).unwrap();
+    let before = snapshot(&dest);
+    for error in
+        [update_pinned(&v2, &source("v1.1.0", &v2), &dest, ENTRY, REPO).unwrap_err(), crate::ai_install::remove_clone(&dest, ENTRY).unwrap_err()]
+    {
+        assert!(error.contains("did not record its files") && error.contains("nothing was touched"), "{error}");
+    }
+    assert_eq!(snapshot(&dest), before);
+    // A marker that can't be read at all is refused the same way.
+    std::fs::write(dest.join(MARKER_FILE), "{ not json").unwrap();
+    assert!(update_pinned(&v2, &source("v1.1.0", &v2), &dest, ENTRY, REPO).is_err());
+    assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "one");
 }
 
 #[test]
@@ -302,7 +382,7 @@ fn a_decompression_bomb_is_cut_at_the_limit_not_unpacked() {
 #[test]
 fn headers_of_every_kind_count_as_files() {
     let globals: Vec<_> = (0..1000)
-        .map(|n| ("pax_global_header".to_string(), tar::EntryType::XGlobalHeader, 0o644, format!("{n}").into_bytes(), String::new()))
+        .map(|_| ("pax_global_header".to_string(), tar::EntryType::XGlobalHeader, 0o644, b"20 comment=abcdefgh\n".to_vec(), String::new()))
         .collect();
     let mut entries = globals;
     entries.push(file("widget-v1/a.txt", "a"));
@@ -373,7 +453,7 @@ fn when_the_swap_and_the_restore_both_fail_the_old_folder_is_kept_and_named() {
         calls.set(calls.get() + 1);
         if calls.get() == 1 { std::fs::rename(from, to) } else { Err(std::io::Error::other("locked")) }
     };
-    let error = swap(staging, old, &dest, rename).unwrap_err();
+    let error = swap(staging, old, &dest, None, rename).unwrap_err();
     assert!(error.contains("couldn't put the old one back"), "{error}");
     assert!(error.contains(&old_path.display().to_string()), "{error}");
     assert!(!error.contains("the old one is back"), "{error}");
@@ -395,7 +475,7 @@ fn when_only_the_new_version_fails_to_move_in_the_old_one_is_back_and_nothing_is
         calls.set(calls.get() + 1);
         if calls.get() == 2 { Err(std::io::Error::other("locked")) } else { std::fs::rename(from, to) }
     };
-    let error = swap(staging, old, &dest, rename).unwrap_err();
+    let error = swap(staging, old, &dest, None, rename).unwrap_err();
     assert!(error.contains("the old one is back"), "{error}");
     assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "mine");
     assert_eq!(names(project.path()), ["widget"]);
@@ -515,6 +595,149 @@ fn links_that_leave_the_folder_or_lead_elsewhere_are_refused_and_leave_the_proje
     }
 }
 
+#[cfg(unix)]
+#[test]
+fn an_old_folder_that_cannot_be_deleted_after_the_swap_is_named() {
+    use std::os::unix::fs::PermissionsExt;
+    let project = tempfile::tempdir().unwrap();
+    let dest = installed(project.path());
+    // A read-only folder inside the old version: its file can't be unlinked (unless root).
+    let locked = dest.join("locked");
+    std::fs::create_dir(&locked).unwrap();
+    std::fs::write(locked.join("f"), "x").unwrap();
+    std::fs::set_permissions(&locked, std::fs::Permissions::from_mode(0o500)).unwrap();
+    let (staging, old) = swap_parts(project.path());
+    let left = old.path().join("previous");
+    let result = swap(staging, old, &dest, None, |from, to| std::fs::rename(from, to));
+    let _ = std::fs::set_permissions(left.join("locked"), std::fs::Permissions::from_mode(0o700));
+    if left.exists() {
+        assert!(matches!(result, Ok(Swapped::NotDeleted(_))), "{result:?}");
+        assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "new");
+    } else {
+        assert!(matches!(result, Ok(Swapped::Clean)), "{result:?}");
+    }
+}
+
+fn pax(records: &[&str]) -> Vec<u8> {
+    let mut body = Vec::new();
+    for record in records {
+        let mut length = record.len() + 2;
+        length += length.to_string().len();
+        if (record.len() + 2 + length.to_string().len()).to_string().len() != length.to_string().len() {
+            length += 1;
+        }
+        body.extend(format!("{length} {record}\n").bytes());
+    }
+    let mut header = tar::Header::new_gnu();
+    header.set_entry_type(tar::EntryType::XHeader);
+    header.set_size(body.len() as u64);
+    header.set_path("PaxHeader").unwrap();
+    header.set_cksum();
+    let mut raw = header.as_bytes().to_vec();
+    raw.extend(&body);
+    raw.resize(512 + body.len().div_ceil(512) * 512, 0);
+    let mut file = tar::Header::new_gnu();
+    file.set_size(0);
+    file.set_path("top/a.txt").unwrap();
+    file.set_cksum();
+    raw.extend(file.as_bytes());
+    raw.extend([0u8; 1024]);
+    let mut gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
+    gz.write_all(&raw).unwrap();
+    gz.finish().unwrap()
+}
+
+#[test]
+fn only_a_real_pax_size_key_or_a_sparse_entry_is_refused_not_a_path_that_says_size() {
+    let big = Limits { files: 10, unpacked: 1 << 20, extended: 1 << 20 };
+    // The path contains " size=" in its value, which is no key.
+    assert!(unpack_small(&pax(&["path=top/dir with size=3/a.txt"]), big).is_ok());
+    assert!(unpack_small(&pax(&["comment=a size=4 b"]), big).is_ok());
+    for hostile in ["size=5", "GNU.sparse.size=9", "GNU.sparse.map=0,1"] {
+        let error = unpack_small(&pax(&["path=top/a.txt", hostile]), big).unwrap_err();
+        assert!(error.contains("sets a size"), "{hostile}: {error}");
+    }
+    let sparse = header_only(tar::EntryType::GNUSparse, 0, "top/s");
+    assert!(unpack_small(&sparse, big).unwrap_err().contains("sparse"));
+}
+
+#[test]
+fn a_file_added_between_the_two_checks_stops_the_update_and_the_old_folder_is_back() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = installed(project.path());
+    let v2 = archive("widget-v1.1.0", &[("README.md", "two")]);
+    let before = snapshot(&dest);
+    // The user's editor saves `.env` after the first comparison, before the old folder is moved aside.
+    let late = |d: &Path| std::fs::write(d.join(".env"), "SECRET=1").unwrap();
+    let error = update(&v2, &source("v1.1.0", &v2), &dest, ENTRY, REPO, true, &late).unwrap_err();
+    assert!(error.contains("added .env") && error.contains("back") && error.contains("nothing was replaced"), "{error}");
+    assert!(!error.contains("nothing was touched"), "{error}");
+    // The old version and the user's file are where they were, and no new or old folder is left.
+    assert_eq!(std::fs::read_to_string(dest.join(".env")).unwrap(), "SECRET=1");
+    assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "mine");
+    std::fs::remove_file(dest.join(".env")).unwrap();
+    assert_eq!(snapshot(&dest), before);
+    assert_eq!(names(project.path()), ["widget"]);
+}
+
+#[test]
+fn when_the_second_check_cannot_be_made_the_error_says_so_and_the_old_folder_is_back() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = installed(project.path());
+    let v2 = archive("widget-v1.1.0", &[("README.md", "two")]);
+    // A name that is not text makes the comparison itself fail, not find a change.
+    #[cfg(unix)]
+    {
+        use std::os::unix::ffi::OsStrExt;
+        let late = |d: &Path| std::fs::write(d.join(std::ffi::OsStr::from_bytes(b"caf\xe9")), "x").unwrap();
+        let error = update(&v2, &source("v1.1.0", &v2), &dest, ENTRY, REPO, true, &late).unwrap_err();
+        assert!(error.contains("not valid text") && error.contains("could not be checked") && !error.contains("changed while"), "{error}");
+        assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "mine");
+        assert_eq!(names(project.path()), ["widget"]);
+    }
+}
+
+/// A clone as version 0.28/0.29 left it: a marker with no list of files, and a `.git` folder.
+fn old_clone(dest: &Path) {
+    std::fs::create_dir_all(dest.join(".git")).unwrap();
+    std::fs::write(dest.join(".git/HEAD"), "ref: refs/heads/main\n").unwrap();
+    std::fs::write(dest.join("README.md"), "one").unwrap();
+    std::fs::write(dest.join(MARKER_FILE), artcraft_launcher_core::ai_install::marker(ENTRY, REPO).to_string()).unwrap();
+}
+
+#[test]
+fn an_old_clone_is_never_removed_updated_or_written_into_with_or_without_files_of_the_user() {
+    let v2 = archive("widget-v1.1.0", &[("README.md", "two")]);
+    let pin = source("v1.1.0", &v2);
+    for added in [false, true] {
+        let project = tempfile::tempdir().unwrap();
+        let dest = project.path().join("widget");
+        old_clone(&dest);
+        if added {
+            std::fs::write(dest.join(".env"), "SECRET=1").unwrap();
+        }
+        let before = snapshot(&dest);
+        for error in [
+            crate::ai_install::remove_clone(&dest, ENTRY).unwrap_err(),
+            update_pinned(&v2, &pin, &dest, ENTRY, REPO).unwrap_err(),
+            install_pinned(&v2, &pin, &dest, ENTRY, REPO).unwrap_err(),
+        ] {
+            assert!(!error.is_empty());
+            if !error.contains("use update") {
+                assert!(error.contains("earlier version with git") && error.contains(&dest.display().to_string()), "{error}");
+            }
+        }
+        assert_eq!(snapshot(&dest), before, "added: {added}");
+        assert_eq!(names(project.path()), ["widget"]);
+        // Installa goes to a new folder beside it, which the old one never sees.
+        let target = install_dest(&dest, ENTRY).unwrap();
+        assert_eq!(target, project.path().join("widget-2"));
+        install_pinned(&v2, &pin, &target, ENTRY, REPO).unwrap();
+        assert_eq!(install_dest(&dest, ENTRY).unwrap(), project.path().join("widget-3"));
+        assert_eq!(snapshot(&dest), before);
+    }
+}
+
 #[test]
 fn an_archive_of_too_many_entries_stays_refused_when_links_make_up_the_count() {
     let project = tempfile::tempdir().unwrap();
@@ -524,4 +747,24 @@ fn an_archive_of_too_many_entries_stays_refused_when_links_make_up_the_count() {
     let bytes = build(all);
     let error = install_pinned(&bytes, &source("v1", &bytes), &dest, ENTRY, REPO).unwrap_err();
     assert!(error.contains("too many files"), "{error}");
+}
+
+#[test]
+fn install_dest_keeps_the_folder_when_it_is_not_an_old_clone() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = project.path().join("widget");
+    assert_eq!(install_dest(&dest, ENTRY).unwrap(), dest);
+    let v1 = archive("widget-v1.0.0", &[("README.md", "one")]);
+    install_pinned(&v1, &source("v1.0.0", &v1), &dest, ENTRY, REPO).unwrap();
+    assert_eq!(install_dest(&dest, ENTRY).unwrap(), dest);
+}
+
+#[test]
+fn a_swap_with_nothing_new_in_the_old_folder_deletes_it() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = installed(project.path());
+    let v2 = archive("widget-v1.1.0", &[("README.md", "two")]);
+    let done = update(&v2, &source("v1.1.0", &v2), &dest, ENTRY, REPO, true, &|_| {}).unwrap();
+    assert_eq!(done, Pinned::Installed);
+    assert_eq!(names(project.path()), ["widget"]);
 }

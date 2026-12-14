@@ -13,15 +13,17 @@ use std::path::{Component, Path, PathBuf};
 
 use artcraft_launcher_core::ai_catalog;
 use artcraft_launcher_core::ai_install::{
-    AiInventoryEntry, AiRecord, AiRecordState, AiRequest, AiTool, AiToolState, Detection, InstallScope, MARKER_FILE, install_spec, tools_for,
+    AiInventoryEntry, AiRecord, AiRecordState, AiRequest, AiTool, AiToolState, Detection, InstallScope, MARKER_FILE, SourceSpec, install_spec,
+    tools_for,
 };
 use artcraft_launcher_core::automation::{Operation, Snapshot};
 use serde::{Deserialize, Serialize};
 
 use crate::ai_install::{
-    AiRoots, backup_dir, clone_repo, install_mcp, install_skills, installed_skill_names, mcp_state, remove_clone, remove_mcp, remove_skill,
-    repo_folder_name, skill_source, skill_state, undo,
+    AiRoots, backup_dir, install_mcp, install_skills, installed_skill_names, mcp_state, remove_clone, remove_mcp, remove_skill, repo_folder_name,
+    skill_state, undo,
 };
+use crate::ai_install_pinned::{Pinned, ensure_pinned, fetch_archive, install_dest, install_pinned, update_pinned};
 
 /// Profile and automation roots that bound every AI read and write.
 #[derive(Clone, Debug)]
@@ -254,6 +256,9 @@ impl AiAutomationRoots {
         if request.operation == Operation::Remove && !self.has_matching_record(request, project_text.as_deref(), false)? {
             return Err("nothing the launcher installed here to remove".into());
         }
+        if request.operation == Operation::Update && !self.has_matching_record(request, project_text.as_deref(), false)? {
+            return Err("nothing the launcher installed here to update".into());
+        }
         if request.operation == Operation::Cancel && !self.has_matching_record(request, project_text.as_deref(), true)? {
             return Err("nothing the launcher installed here to undo".into());
         }
@@ -335,6 +340,7 @@ impl AiAutomationRoots {
         self.validate_request(request)?;
         match request.operation {
             Operation::Install => self.execute_install(request),
+            Operation::Update => self.execute_update(request),
             Operation::Remove => self.execute_remove(request),
             Operation::Cancel => self.execute_undo(request),
             Operation::Open => self.execute_open(request, opener),
@@ -351,8 +357,14 @@ impl AiAutomationRoots {
         let mut outcome = AiOutcome { id: request.id.clone(), ..Default::default() };
         match entry.kind.as_str() {
             "mcp" => self.install_mcp_entry(&roots, request, spec, &mut records, &mut outcome)?,
-            "skill" => self.install_skill_entry(&roots, entry, request, spec, &mut records, &mut outcome)?,
-            "repo" => self.install_repo_entry(&roots, entry, request, &mut records, &mut outcome)?,
+            "skill" => {
+                let source = spec.source.as_ref().ok_or(NO_SOURCE)?;
+                self.install_skill_entry(&roots, request, spec, &PinnedSource { source, fetch: &fetch_pinned }, &mut records, &mut outcome)?
+            }
+            "repo" => {
+                let source = spec.source.as_ref().ok_or(NO_SOURCE)?;
+                self.install_repo_entry(&roots, entry, request, &PinnedSource { source, fetch: &fetch_pinned }, &mut records, &mut outcome)?
+            }
             other => return Err(format!("unknown entry kind {other}")),
         }
         self.save_records(&records)?;
@@ -400,16 +412,22 @@ impl AiAutomationRoots {
     fn install_skill_entry(
         &self,
         roots: &AiRoots,
-        entry: &ai_catalog::Entry,
         request: &AiRequest,
         spec: &artcraft_launcher_core::ai_install::InstallSpec,
+        pinned: &PinnedSource<'_>,
         records: &mut Vec<AiRecord>,
         outcome: &mut AiOutcome,
     ) -> Result<(), String> {
+        let entry = ai_catalog::entry(&request.entry).ok_or("unknown AI entry")?;
         let project_text = roots.project.as_ref().map(|p| p.to_string_lossy().into_owned());
         let cache = self.state_dir.join("ai-cache");
         self.check_write(&cache)?;
-        let source = skill_source(&entry.repo, &cache, &request.entry)?;
+        // The same download, hash check and unpacking as a repository; only the skill folders named
+        // in the catalog are then copied out of it.
+        let PinnedSource { source: fixed, fetch } = pinned;
+        let source = cache.join(&request.entry);
+        self.check_write(&source)?;
+        fetch(&entry.repo, fixed).and_then(|archive| ensure_pinned(&archive, fixed, &source, &request.entry, &entry.repo))?;
         for tool in &request.tools {
             let dir = roots.skills_dir(*tool, request.scope)?;
             self.check_write(&dir)?;
@@ -439,16 +457,28 @@ impl AiAutomationRoots {
         roots: &AiRoots,
         entry: &ai_catalog::Entry,
         request: &AiRequest,
+        source: &PinnedSource<'_>,
         records: &mut Vec<AiRecord>,
         outcome: &mut AiOutcome,
     ) -> Result<(), String> {
         let project = roots.project.as_deref().ok_or("choose a folder for the repository first")?;
         let project_text = Some(project.to_string_lossy().into_owned());
         let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
-        let dest = project.join(name);
+        let wanted = project.join(name);
+        outcome.notes.extend(left_behind(&wanted));
+        let dest = install_dest(&wanted, &request.entry)?;
+        if dest != wanted {
+            outcome.notes.push(format!(
+                "{} was installed by an earlier version with git and is not touched; the new copy is in {}",
+                wanted.display(),
+                dest.display()
+            ));
+        }
         self.check_write(&dest)?;
-        match clone_repo(&entry.repo, &dest, &request.entry) {
-            Ok(()) => {
+        let PinnedSource { source, fetch } = source;
+        let result = fetch(&entry.repo, source).and_then(|archive| install_pinned(&archive, source, &dest, &request.entry, &entry.repo));
+        match result {
+            Ok(_) => {
                 let record = AiRecord {
                     entry: request.entry.clone(),
                     kind: "repo".into(),
@@ -463,6 +493,38 @@ impl AiAutomationRoots {
             Err(error) => outcome.errors.push(error),
         }
         Ok(())
+    }
+
+    /// Aggiorna: bring the folder we installed to the tag and hash the catalog pins now.
+    fn execute_update(&self, request: &AiRequest) -> Result<AiOutcome, String> {
+        let entry = ai_catalog::entry(&request.entry).ok_or("unknown AI entry")?;
+        let source = install_spec(&request.entry).and_then(|spec| spec.source.as_ref()).ok_or(NO_SOURCE)?;
+        self.update_repo_entry(entry, request, &PinnedSource { source, fetch: &fetch_pinned })
+    }
+
+    fn update_repo_entry(&self, entry: &ai_catalog::Entry, request: &AiRequest, source: &PinnedSource<'_>) -> Result<AiOutcome, String> {
+        let project = self.validate_project(request.project.as_deref(), true)?.ok_or("choose a folder for the repository first")?;
+        let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
+        let dest = project.join(name);
+        self.check_write(&dest)?;
+        let mut outcome = AiOutcome { id: request.id.clone(), notes: left_behind(&dest), ..Default::default() };
+        let PinnedSource { source, fetch } = source;
+        let result = fetch(&entry.repo, source).and_then(|archive| update_pinned(&archive, source, &dest, &request.entry, &entry.repo));
+        outcome.state = match result {
+            Ok(Pinned::Installed) => format!("completed: updated {} to {}", request.entry, source.tag),
+            Ok(Pinned::InstalledOldKept(left)) => format!(
+                "completed: updated {} to {}; the previous version could not be deleted completely, and what is left of it is in {}",
+                request.entry,
+                source.tag,
+                left.display()
+            ),
+            Ok(Pinned::AlreadyCurrent) => format!("completed: {} is already at {}", request.entry, source.tag),
+            Err(error) => {
+                outcome.errors.push(error);
+                format!("failed: {}", outcome.errors.join("; "))
+            }
+        };
+        Ok(outcome)
     }
 
     fn execute_remove(&self, request: &AiRequest) -> Result<AiOutcome, String> {
@@ -481,6 +543,9 @@ impl AiAutomationRoots {
                 continue;
             }
             matched_any = true;
+            if record.kind == "repo" {
+                outcome.notes.extend(left_behind(Path::new(&record.path)));
+            }
             match self.remove_one_record(&roots, &record) {
                 Ok(()) => outcome.removed.push(record),
                 Err(error) => {
@@ -593,6 +658,10 @@ pub struct AiOutcome {
     pub undone: Option<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub errors: Vec<String>,
+    /// What is true and the user should know, but is not a failure: where a new copy went, or
+    /// folders an interrupted operation left behind.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub notes: Vec<String>,
 }
 
 /// Stateful headless confirmation session for AI automation requests.
@@ -734,6 +803,31 @@ impl AiAutomationSession {
             }
         }
     }
+}
+
+/// The words for an entry the catalog gives no fixed tag and hash for: it is never taken from a branch.
+const NO_SOURCE: &str = "this entry has no fixed tag with a checked hash, so it is not installed";
+
+/// A source fixed by tag and hash, and how its archive is fetched (a test supplies its own).
+struct PinnedSource<'a> {
+    source: &'a SourceSpec,
+    fetch: &'a FetchArchive,
+}
+
+/// Gives the archive bytes of a repository at a fixed tag.
+type FetchArchive = dyn Fn(&str, &SourceSpec) -> Result<Vec<u8>, String>;
+
+/// The archive of a fixed tag, downloaded over HTTPS from codeload.github.com.
+fn fetch_pinned(repo: &str, source: &SourceSpec) -> Result<Vec<u8>, String> {
+    fetch_archive(&crate::http::Http::new()?, repo, source)
+}
+
+/// The folders a cut-short operation left beside `dest`, named for the outcome (never deleted).
+fn left_behind(dest: &Path) -> Vec<String> {
+    crate::ai_install::leftovers(dest)
+        .iter()
+        .map(|path| format!("{} was left by an operation that did not finish; it may hold your files, so it is kept", path.display()))
+        .collect()
 }
 
 fn push_record(records: &mut Vec<AiRecord>, record: AiRecord) {

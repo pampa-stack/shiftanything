@@ -1,0 +1,977 @@
+{
+ "summary": {
+  "expected": 75,
+  "verified": 74,
+  "exact": 11,
+  "structural": 73
+ },
+ "packages": [
+  {
+   "id": "gifski",
+   "asset": "Gifski.2.23.0.-.macOS.13.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/gifski.json",
+   "sha256": "bfa4891464b76be9f306a3e8200b7873c70d2ad90575653575993c08793bf364",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux",
+    "checks.bundle_checks[Gifski.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Gifski.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[Gifski.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[Gifski.app].permissions": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "silverbullet-previous",
+   "asset": "sb-darwin-aarch64.zip",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/silverbullet-previous.json",
+   "sha256": "6204e0f32ed5f4701dcfaecddc0748237b0eb78136e7937a06a9c8e45b0914d2",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "silverbullet",
+   "asset": "sb-darwin-aarch64.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/silverbullet.json",
+   "sha256": "40d428ce26fece051a5fd99fa6dbfc7cae688d5215ad619a1e045ad0a2482472",
+   "status": "hash verificato",
+   "differences": {},
+   "structural_differences": {}
+  },
+  {
+   "id": "goxel",
+   "asset": "goxel-0.15.1-mac.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/goxel.json",
+   "sha256": "5a9213166e77bbb80f839499943af37524f5866f37d1948bcaddf9a3fec8f27a",
+   "status": "hash verificato",
+   "differences": {
+    "checks.signature_identity": "campo assente su Linux",
+    "checks.codesign": "campo assente su Linux",
+    "checks.gatekeeper": "campo assente su Linux",
+    "checks.permissions": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "webodm",
+   "asset": "WebODM_Manager.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/webodm.json",
+   "sha256": "a6ee268bbd14a243e0801c73e199722e48d966a5cf12b3f2a7aa9c5ed10671b7",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[WebODM Manager.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[WebODM Manager.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[WebODM Manager.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[WebODM Manager.app].permissions": "campo assente su Linux",
+    "checks.bundle_checks[WebODM Manager.app].qt_frameworks": "campo assente su Linux",
+    "checks.bundle_checks[WebODM Manager.app].preferences_imports": "campo assente su Linux",
+    "checks.bundle_checks[WebODM Manager.app].preferences_imports_unreadable": "campo assente su Linux",
+    "static_pass": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "markeron",
+   "asset": "MarkerOn_2.42.0_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/markeron.json",
+   "sha256": "bdffe675ff9c1f90d38f5c332724711da4eabc05760598462f3615ab72e8272f",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[MarkerOn.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[MarkerOn.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "markeron-previous",
+   "asset": "MarkerOn_2.43.0_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/markeron-previous.json",
+   "sha256": "a3e30b2fc8ff45b0e365eae0844e04ce48dad93650a0054759474a69a84a00fe",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[MarkerOn.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[MarkerOn.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "markeron-current",
+   "asset": "MarkerOn_2.44.0_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/markeron-current.json",
+   "sha256": "23c75139775ba47bc98d62d4b07e37e38c11bdcf2b78207b65517a262e009a45",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[MarkerOn.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[MarkerOn.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "eul",
+   "asset": "eul.app.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/eul.json",
+   "sha256": "09b036f1e934472d55a0417e2a3ce736559caf81a38537c94ab2c6331f258851",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux",
+    "checks.bundle_checks[eul.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[eul.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[eul.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[eul.app].permissions": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "vibe-kanban-current",
+   "asset": "macos-arm64-vibe-kanban-mcp.zip",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/vibe-kanban-current.json",
+   "sha256": "ffe502c2b78a97828930831023904dc721c0cf3694c685d7991c7a039cfe27b5",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "vibe-kanban-previous",
+   "asset": "macos-arm64-vibe-kanban-mcp.zip",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/vibe-kanban-previous.json",
+   "sha256": "67097ae08dc0cbcea243d4100eccb12fcb8f82e0e7afe6e2edd7c15a286d7a91",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "quickrecorder",
+   "asset": "QuickRecorder_v1.6.9.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/quickrecorder.json",
+   "sha256": "5a5901ff071a8a081c13224ffa8fa749c73e107b05b856b37e4368ac03d70ed0",
+   "status": "hash verificato",
+   "differences": {
+    "checks.signature_identity": "campo assente su Linux",
+    "checks.codesign": "campo assente su Linux",
+    "checks.gatekeeper": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "gui-for-singbox-previous",
+   "asset": "GUI.for.SingBox-darwin-arm64.zip",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/gui-for-singbox-previous.json",
+   "sha256": "474bd2b7345f5a3d1675581f6fafab61b04b229c421fc11b232e6a15841195fd",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "gui-for-singbox",
+   "asset": "GUI.for.SingBox-darwin-arm64.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/gui-for-singbox.json",
+   "sha256": "c1656182b1ea8014946305ceab3c91f729ee6ca288bef686c97e4e0c558be4c2",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "linux-command-library-previous",
+   "asset": "cli-macos-arm64.zip",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/linux-command-library-previous.json",
+   "sha256": "a67591dddfc218662f1f0612466d39a42b7b1e07804507f6184e694f9a42407a",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "linux-command-library-current",
+   "asset": "cli-macos-arm64.zip",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/linux-command-library-current.json",
+   "sha256": "aa43f2e6ee7d80d245c5bc6de88f6442b272d7015ea45712439303e5ce496da7",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "lulu",
+   "asset": "LuLu_4.6.0.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/lulu.json",
+   "sha256": "dae17df4829c0974376cba7d4340a6d69f0d54ab02e7f763cac81ba3f735c6f9",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[LuLu.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[LuLu.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[LuLu.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[LuLu.app].permissions": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "tigervnc",
+   "asset": "TigerVNC-1.15.0.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/previous-tigervnc.json",
+   "sha256": "e43877091f694558f003c2b0e686585c80ed19dd8c8280f0e9817a48b269176c",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[TigerVNC viewer 1.15.0.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[TigerVNC viewer 1.15.0.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[TigerVNC viewer 1.15.0.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[TigerVNC viewer 1.15.0.app].permissions": "campo assente su Linux",
+    "checks.bundle_checks[TigerVNC viewer 1.15.0.app].qt_frameworks": "campo assente su Linux",
+    "checks.bundle_checks[TigerVNC viewer 1.15.0.app].preferences_imports": "campo assente su Linux",
+    "checks.bundle_checks[TigerVNC viewer 1.15.0.app].preferences_imports_unreadable": "campo assente su Linux",
+    "static_pass": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "hermes-agent",
+   "asset": "Hermes-Setup.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/hermes-agent.json",
+   "sha256": "b61e047efe3059faf1c55fec3252e661f2d2a993a7a3eebf5cc6a9aa5c1790f5",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[Hermes.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Hermes.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[Hermes.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[Hermes.app].permissions": "campo assente su Linux",
+    "checks.bundle_checks[Hermes.app].qt_frameworks": "campo assente su Linux",
+    "checks.bundle_checks[Hermes.app].preferences_imports": "campo assente su Linux",
+    "checks.bundle_checks[Hermes.app].preferences_imports_unreadable": "campo assente su Linux",
+    "static_pass": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "tigervnc",
+   "asset": "TigerVNC-1.16.0.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/tigervnc.json",
+   "sha256": "40b67a1478b798eed07df54e23bd3975c91b7abb07497044f93fe9b20f63ed5d",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[TigerVNC.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[TigerVNC.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[TigerVNC.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[TigerVNC.app].permissions": "campo assente su Linux",
+    "checks.bundle_checks[TigerVNC.app].qt_frameworks": "campo assente su Linux",
+    "checks.bundle_checks[TigerVNC.app].preferences_imports": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "mimi-previous",
+   "asset": "mimi_1.7.15_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/mimi-previous.json",
+   "sha256": "462690eb22f75f56aa62f790d29a279dc4c676e5a9f0dbf16619ea2b0811e0d6",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[mimi.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[mimi.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "aerospace",
+   "asset": "AeroSpace-v0.21.3-Beta.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/aerospace.json",
+   "sha256": "bdbd3fedb3a41bdd3987d241dd5cc1d8b74a56fdbc0d76a98e6925c5cfef4ce4",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux",
+    "checks.bundle_checks[AeroSpace-v0.21.3-Beta/AeroSpace.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[AeroSpace-v0.21.3-Beta/AeroSpace.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "dozer",
+   "asset": "Dozer.4.0.0.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/dozer.json",
+   "sha256": "d8d37a114c9dab2f16a56e60d8a977115ba34fe408ff7947d0d74028f1f22843",
+   "status": "hash verificato",
+   "differences": {
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "xbar",
+   "asset": "xbar.v2.1.7-beta.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/xbar.json",
+   "sha256": "0a7ea7c40e4d4e2ecce0dae3c9c3773d459ddf5af86744f70c44b9f9901bc73f",
+   "status": "hash verificato",
+   "differences": {
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "restic-browser",
+   "asset": "Restic-Browser-v0.3.3-macOS.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/restic-browser-plain-tar.json",
+   "sha256": "d2e772dd19912f0eed3053ba654cdd14ca44ea5039164be548362a8b0ab57e18",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux",
+    "checks.bundle_checks[Restic-Browser.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Restic-Browser.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[Restic-Browser.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[Restic-Browser.app].permissions": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "mimi",
+   "asset": "mimi_1.7.16_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/mimi.json",
+   "sha256": "57086be72ca434f70d8ff573c8e413a8a3b1ec87d51c5cc9264880ac9127959e",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[mimi.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[mimi.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "game-save-manager-previous",
+   "asset": "RGSM_1.6.0_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/game-save-manager-previous.json",
+   "sha256": "5a3d305b2928dfc81460280c359638d58d89928661d0755d465e2b19b6a529f7",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[RGSM.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[RGSM.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "vikunja-previous",
+   "asset": "veans-v2.7.1-darwin-10.15-arm64-full.zip",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/vikunja-previous.json",
+   "sha256": "7380fdd4b479ffc316385f597dba557de3225a0a585c907babcd05d4e5e088f7",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "vikunja",
+   "asset": "veans-v2.8.0-darwin-10.15-arm64-full.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/vikunja.json",
+   "sha256": "d52872dc2bc8d2def62394735d40d2376d3ec7e8d1b33bec8729ae3c64fe252d",
+   "status": "hash verificato",
+   "differences": {},
+   "structural_differences": {}
+  },
+  {
+   "id": "easytier-previous",
+   "asset": "easytier-gui_2.4.5_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/easytier-previous.json",
+   "sha256": "6d95ed6b53cf1cce7229700fb47645d927c6092e5eddcfbf84be19b4ab5cd473",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[easytier-gui.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[easytier-gui.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "listmonk",
+   "asset": "listmonk_6.2.0_darwin_arm64.tar.gz",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/listmonk.json",
+   "sha256": "692ebcbec722319c1d0c7705ea0d7191e1be38e8ec40b417f2f9210fbe4c601b",
+   "status": "hash verificato",
+   "differences": {},
+   "structural_differences": {}
+  },
+  {
+   "id": "boring-notch",
+   "asset": "boringNotch.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/boring-notch.json",
+   "sha256": "23786382548d33c59b309db558e513a92e3f95b63d611544dcddf5d196e46698",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[boringNotch.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[boringNotch.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[boringNotch.app].gatekeeper": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "netbird",
+   "asset": "netbird-ui_0.85.0_darwin_arm64_signed.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/netbird.json",
+   "sha256": "7e7a00cb4396c8e2b5d89f98f7b3997194afa2d6b782245f703e15770398645c",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux",
+    "checks.archive_entries": "valori diversi"
+   },
+   "structural_differences": {
+    "checks.archive_entries": "valori diversi"
+   }
+  },
+  {
+   "id": "backrest",
+   "asset": "backrest_Darwin_arm64.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/backrest.json",
+   "sha256": "30079625a085cb41cd7c06d8f43ae58e8de66ae32cc88a89ab0530d7d48dcf36",
+   "status": "hash verificato",
+   "differences": {
+    "checks.signature_identity": "campo assente su Linux",
+    "checks.codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "backrest-previous",
+   "asset": "backrest_Darwin_arm64.zip",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/backrest-previous.json",
+   "sha256": "a4786bdd231d7d4392a34f51dac5018d85d7302536f0c57bbad42b064e844f4b",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux",
+    "checks.bundle_checks[Backrest.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Backrest.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "adguard-home-current",
+   "asset": "AdGuardHome_darwin_arm64.zip",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/adguard-home-current.json",
+   "sha256": "f812cfa792abbefbd66aca1296e3b971afe6e980e0628bc89a5b046d41e9ca8b",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "aerial",
+   "asset": "Aerial-4.2.0.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/aerial.json",
+   "sha256": "fed8598012d14cdc042984c73bf1ba6dbd1d7024cf880251b12648883a4f6f7b",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux",
+    "checks.bundle_checks[Aerial.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Aerial.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[Aerial.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[Aerial.app].permissions": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "adguard-home-previous",
+   "asset": "AdGuardHome_darwin_arm64.zip",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/adguard-home-previous.json",
+   "sha256": "3eff4f8a08e7981a9a92dfb37264386ce49f88cb555a53d4c463decdaf14ceae",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "easytier",
+   "asset": "easytier-gui_2.6.4_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/easytier.json",
+   "sha256": "29358d4b565f890b872c72092aa6391636700aae229b3a6baedaf9544b1d1407",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[easytier-gui.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[easytier-gui.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "beszel",
+   "asset": "beszel_darwin_arm64.tar.gz",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/beszel.json",
+   "sha256": "4c715c9f3d58c07f9675a7e6619dbf86ea1214e74e162473672f612064dff632",
+   "status": "hash verificato",
+   "differences": {},
+   "structural_differences": {}
+  },
+  {
+   "id": "netbird",
+   "asset": "nblink_0.84.1_darwin_arm64.tar.gz",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/netbird.json",
+   "sha256": "59bb48868e8e3b19a21e78d88b9d2f601ebad79e569b2fb51fe3b96f0522db26",
+   "status": "hash verificato",
+   "differences": {},
+   "structural_differences": {}
+  },
+  {
+   "id": "syncthing",
+   "asset": "syncthing-macos-arm64-v2.1.7.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/syncthing.json",
+   "sha256": "2df075b463231a307c91da657157beaed06383a941ba7ea04d33d536e3c4af38",
+   "status": "hash verificato",
+   "differences": {},
+   "structural_differences": {}
+  },
+  {
+   "id": "game-save-manager",
+   "asset": "RGSM_1.8.0_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/game-save-manager.json",
+   "sha256": "03dfcc68d08af7352ec397c59ddce765b615580459d8cd5a94b124c1a3be28a8",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[RGSM.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[RGSM.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "frpc-desktop",
+   "asset": "Frpc-Desktop_2.0.3_universal.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/frpc-desktop.json",
+   "sha256": "275da5d78229a85c6e961f8e16736493489bc155f8d4c2217b709262e2de8a52",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[Frpc-Desktop.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Frpc-Desktop.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "syncthing-current",
+   "asset": "syncthing-macos-arm64-v2.2.0.zip",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/syncthing-current.json",
+   "sha256": "03b1a6e64ee32d953d3f4739e6e5134eb8ad6595045a55c1961427e47f3b73c4",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "filezilla",
+   "asset": "FileZilla_3.72.1_macos-arm64.app.tar.bz2",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/filezilla.json",
+   "sha256": "d2830c8c5167faf3d5f94f9eadb558bc589c6015b2febcdc4514736561f6363e",
+   "status": "dimensione o SHA-256 discordanti"
+  },
+  {
+   "id": "blinko",
+   "asset": "Blinko_1.8.9_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/blinko.json",
+   "sha256": "0472916e64e531151c9862e6719895df3ffa7b697e84f9d3a17a5b18987f6d1e",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[Blinko.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Blinko.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "blinko-previous",
+   "asset": "Blinko_1.8.8_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/blinko-previous.json",
+   "sha256": "c40e6fc2eef9552dbc9c198d47dc7b601784c5f6cd35dafbb823f0de045d0642",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[Blinko.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Blinko.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "ksnip",
+   "asset": "ksnip-1.10.1.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/ksnip.json",
+   "sha256": "a029364951e0377f3e625a7af70313d1266145a62185e8e127286b5564b11e08",
+   "status": "hash verificato",
+   "differences": {
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "clipy",
+   "asset": "Clipy_1.4.1.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/previous-clipy.json",
+   "sha256": "14c067482ab1eb4f207e5b22ca276ce3fb19968e02142238e4d8e197c594bce3",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[Clipy.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Clipy.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[Clipy.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[Clipy.app].permissions": "campo assente su Linux",
+    "checks.bundle_checks[Clipy.app].qt_frameworks": "campo assente su Linux",
+    "checks.bundle_checks[Clipy.app].preferences_imports": "campo assente su Linux",
+    "checks.bundle_checks[Clipy.app].preferences_imports_unreadable": "campo assente su Linux",
+    "static_pass": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "clipy",
+   "asset": "Clipy_1.4.2.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/clipy.json",
+   "sha256": "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[Clipy.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Clipy.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[Clipy.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[Clipy.app].permissions": "campo assente su Linux",
+    "checks.bundle_checks[Clipy.app].qt_frameworks": "campo assente su Linux",
+    "checks.bundle_checks[Clipy.app].preferences_imports": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "sniffnet",
+   "asset": "Sniffnet_macOS_AppleSilicon.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/sniffnet.json",
+   "sha256": "abb83f9c186e1f40e30e1760534af6329ec226fd8a4b8b6b9cce12de11a53626",
+   "status": "hash verificato",
+   "differences": {
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "open-dronelog-previous",
+   "asset": "open-dronelog_3.4.0_darwin_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/open-dronelog-previous.json",
+   "sha256": "be57acd4bef696253f80754a2c813443d1509b86c50868465a32de3fe5bb4c47",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[Open DroneLog.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Open DroneLog.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "open-dronelog",
+   "asset": "open-dronelog_4.0.0_darwin_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/open-dronelog.json",
+   "sha256": "1f9b160ad9ec271616160d59bb3f84e78ced12e2bbb9e2662ff350a55c604a0e",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[Open DroneLog.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Open DroneLog.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "frpc-desktop-previous",
+   "asset": "Frpc-Desktop_2.1.0_universal.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/frpc-desktop-previous.json",
+   "sha256": "3c76bdb5fef543b60d999b7fce6e9680b0a8978f83d4d55fd45eac5d6bb61ce2",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[Frpc-Desktop.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Frpc-Desktop.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[Frpc-Desktop.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[Frpc-Desktop.app].permissions": "campo assente su Linux",
+    "checks.bundle_checks[Frpc-Desktop.app].qt_frameworks": "campo assente su Linux",
+    "checks.bundle_checks[Frpc-Desktop.app].preferences_imports": "campo assente su Linux",
+    "checks.bundle_checks[Frpc-Desktop.app].preferences_imports_unreadable": "campo assente su Linux",
+    "static_pass": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "frpc-desktop-current",
+   "asset": "Frpc-Desktop_2.1.1_universal.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/frpc-desktop-current.json",
+   "sha256": "7334806e3e6d0ba8c78655883172510a3e7a7b02b323b55625a1b7386774efdc",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[Frpc-Desktop.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Frpc-Desktop.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[Frpc-Desktop.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[Frpc-Desktop.app].permissions": "campo assente su Linux",
+    "checks.bundle_checks[Frpc-Desktop.app].qt_frameworks": "campo assente su Linux",
+    "checks.bundle_checks[Frpc-Desktop.app].preferences_imports": "campo assente su Linux",
+    "checks.bundle_checks[Frpc-Desktop.app].preferences_imports_unreadable": "campo assente su Linux",
+    "static_pass": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "dust3d",
+   "asset": "dust3d-1.1.6.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/dust3d.json",
+   "sha256": "d224bdb3a948ed40ae84a4c923607afff5f54a636fbde27622b98e7dde222022",
+   "status": "hash verificato",
+   "differences": {
+    "checks.signature_identity": "campo assente su Linux",
+    "checks.codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "sumatrapdf",
+   "asset": "SumatraPDF-mac-arm64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/sumatrapdf-update-metadata.json",
+   "sha256": "269962853f7ffc4da3ae73af40cae4f9cd5a1169e08c192e499a5e43c9423718",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[SumatraPDF.app].update_feeds": "campo assente su Linux",
+    "checks.bundle_checks[SumatraPDF.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[SumatraPDF.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[SumatraPDF.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[SumatraPDF.app].permissions": "campo assente su Linux",
+    "checks.bundle_checks[SumatraPDF.app].qt_frameworks": "campo assente su Linux",
+    "checks.bundle_checks[SumatraPDF.app].preferences_imports": "campo assente su Linux",
+    "checks.bundle_checks[SumatraPDF.app].preferences_imports_unreadable": "campo assente su Linux",
+    "static_pass": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "sniffnet-previous",
+   "asset": "Sniffnet_macOS_AppleSilicon.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/sniffnet-previous.json",
+   "sha256": "49f9169f8720d35f08133273d47b2cb983ad9b77636aa837301bbfb1a0a03774",
+   "status": "hash verificato",
+   "differences": {},
+   "structural_differences": {}
+  },
+  {
+   "id": "readany-previous",
+   "asset": "ReadAny_1.3.6_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/readany-previous.json",
+   "sha256": "9ade724871aaffdd915938d174b18c7f54c7f296a871b51556fb0abd31fa85b7",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[ReadAny.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[ReadAny.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "readany",
+   "asset": "ReadAny_1.3.7_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/readany.json",
+   "sha256": "ea5aab3ec87bdfb9fdedead460fa8e3a5ac7df3f5ddde9ddb71e93376af89d1a",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[ReadAny.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[ReadAny.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "ezbookkeeping",
+   "asset": "ezbookkeeping-v2.2.0-macos-arm64.tar.gz",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/ezbookkeeping.json",
+   "sha256": "9efb85cb5e9226e6712cd6a4284e43231cae459a1b9872daa596cf2d00004cf7",
+   "status": "hash verificato",
+   "differences": {},
+   "structural_differences": {}
+  },
+  {
+   "id": "nuclear",
+   "asset": "Nuclear_1.56.4_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/nuclear.json",
+   "sha256": "2632528185c171887fdae906165be6a154021de71952bf257c55bb78eba9eb39",
+   "status": "hash verificato",
+   "differences": {
+    "checks.signature_identity": "campo assente su Linux",
+    "checks.codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "nuclear-previous",
+   "asset": "Nuclear_1.57.0_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/nuclear-previous.json",
+   "sha256": "0b088781fdcc6d1269cb5bec1c93697e5a50cac235bb68e8a8620f26f75e5d7b",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[Nuclear.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Nuclear.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "nuclear",
+   "asset": "Nuclear_1.58.0_aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/nuclear.json",
+   "sha256": "aab6bc503621bd2169a6a8666c5a86bdc0a86d5741350fe84f35cbd0e52adbfd",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[Nuclear.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[Nuclear.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "openinterminal",
+   "asset": "OpenInTerminal.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/openinterminal.json",
+   "sha256": "14df8720783492fb430237e221604ac332f1025b1d51019e230b796daa387765",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux",
+    "checks.bundle_checks[OpenInTerminal.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[OpenInTerminal.app].codesign": "campo assente su Linux",
+    "checks.bundle_checks[OpenInTerminal.app].gatekeeper": "campo assente su Linux",
+    "checks.bundle_checks[OpenInTerminal.app].permissions": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "navidrome",
+   "asset": "navidrome_0.65.0_darwin_arm64.tar.gz",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/navidrome.json",
+   "sha256": "f3a4adaa00c983876dff05eca9565a2cf603d067a80d8d5f01fe96af269c8243",
+   "status": "hash verificato",
+   "differences": {},
+   "structural_differences": {}
+  },
+  {
+   "id": "peazip",
+   "asset": "peazip-11.5.0.DARWIN.aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/peazip.json",
+   "sha256": "1c1bb33df03f4757bb7f15af1a3256e87183af5e141657e5b815bbf54babbc07",
+   "status": "hash verificato",
+   "differences": {
+    "checks.signature_identity": "campo assente su Linux",
+    "checks.codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "memos",
+   "asset": "memos_26.11.3_darwin_arm64.tar.gz",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/memos.json",
+   "sha256": "bfb9a69d71b109bac9d5f4f5240dfe3610ddf35fff02f8fdcceceb0ddaf4d458",
+   "status": "hash verificato",
+   "differences": {},
+   "structural_differences": {}
+  },
+  {
+   "id": "peazip-previous",
+   "asset": "peazip-11.4.0.DARWIN.aarch64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/peazip-previous.json",
+   "sha256": "b31ec81e13dbe21a6189637855e55b827b2c7de046ba97060b689ace3f6248f9",
+   "status": "hash verificato",
+   "differences": {
+    "checks.bundle_checks[peazip.app].signature_identity": "campo assente su Linux",
+    "checks.bundle_checks[peazip.app].codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "notepadnext",
+   "asset": "NotepadNext-v0.15-arm64.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/notepadnext.json",
+   "sha256": "b3c950c8f9909014d3ed6479bd477baf1d97ac36efe6a30716580d7df32686e9",
+   "status": "hash verificato",
+   "differences": {
+    "checks.signature_identity": "campo assente su Linux",
+    "checks.codesign": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "angryip-previous",
+   "asset": "ipscan-3.12.1-macArm64.zip",
+   "source": "docs/verification/cicli-mac-026/parte-6/static-receipts/angryip-previous.json",
+   "sha256": "4dfe0ffd15b11d61aeaec12b293e3c2ce827c98485476eaa2ea082722f612ed2",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "angryip",
+   "asset": "ipscan-3.12.2-macArm64.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/angryip.json",
+   "sha256": "d27ba31ed018fdb2230f03b57d0a4bc568d31bd6da694d8150c58fcb9862839b",
+   "status": "hash verificato",
+   "differences": {
+    "checks.extractors": "campo assente su Linux",
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "openscad",
+   "asset": "OpenSCAD-2021.01.dmg",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/openscad.json",
+   "sha256": "4e4568e19992636ba497c04bc2238399c92314fcb7bf75dc3632aa623ca3635e",
+   "status": "hash verificato",
+   "differences": {
+    "stop": "valori diversi"
+   },
+   "structural_differences": {}
+  },
+  {
+   "id": "czkawka",
+   "asset": "mac_krokiet_all_backends_arm64.zip",
+   "source": "docs/verification/cicli-mac-026/parte-4/receipts/czkawka.json",
+   "sha256": "b7514b5963b585bb6e103534ef4e2ec883b2f1a135a2c74323f413f3c7d260f5",
+   "status": "hash verificato",
+   "differences": {},
+   "structural_differences": {}
+  }
+ ]
+}

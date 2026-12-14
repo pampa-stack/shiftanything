@@ -4,7 +4,7 @@
 # carica, e se il controllo non passa NON chiama `gh`. Nessun comando a mano da ricordare.
 #
 #   pubblica-release.sh release TAG CARTELLA_FILE NOTE.md COMMIT      bozza GitHub con tutti i file della cartella, le note e `--target COMMIT`
-#   pubblica-release.sh catalogo FILE.signed [FILE.signed ...]        carica i file firmati nella release `catalogo` (la crea se manca)
+#   pubblica-release.sh catalogo FILE [FILE ...]                      carica nella release `catalogo` i `.signed`, i loro `.signed.gz` e gli `.indice.json` (la crea se manca)
 #
 # `SHIFT_NOMI_PERSONE` è obbligatoria (nomi di persona, virgola o a capo, da 1Password, mai nel repo): senza, il controllo non è valido
 # e lo script si ferma. Per i test: SHIFT_GH è il comando al posto di `gh`, SHIFT_PYTHON quello al posto di `python3`.
@@ -44,14 +44,21 @@ case "$comando" in
   catalogo)
     [[ $# -ge 1 ]] || usage
     for file in "$@"; do
-      [[ -f "$file" && "$file" == *.signed ]] || fail 'Si caricano solo file .signed che esistono.'
+      [[ -f "$file" && ( "$file" == *.signed || "$file" == *.signed.gz || "$file" == *.indice.json ) ]] \
+        || fail 'Si caricano solo file .signed, .signed.gz e .indice.json che esistono.'
     done
     args=(--solo-assets)
     for file in "$@"; do args+=(--file "$file"); done
     controlla "${args[@]}"
     "$gh_bin" release view catalogo --repo "$repo" >/dev/null 2>&1 \
       || "$gh_bin" release create catalogo --repo "$repo" --latest=false --title "Elenco delle app verificate" --notes "File firmati letti dall'app all'avvio. Non è una versione."
-    "$gh_bin" release upload catalogo --repo "$repo" "$@" --clobber
+    # Gli indici per ultimi: un lettore che vede una sequenza nuova nell'indice deve trovare già online il file che essa indica.
+    pesanti=(); indici=()
+    for file in "$@"; do
+      if [[ "$file" == *.indice.json ]]; then indici+=("$file"); else pesanti+=("$file"); fi
+    done
+    [[ ${#pesanti[@]} -eq 0 ]] || "$gh_bin" release upload catalogo --repo "$repo" "${pesanti[@]}" --clobber
+    [[ ${#indici[@]} -eq 0 ]] || "$gh_bin" release upload catalogo --repo "$repo" "${indici[@]}" --clobber
     ;;
   *) usage ;;
 esac

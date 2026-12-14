@@ -67,7 +67,7 @@ class Pagine(unittest.TestCase):
             self.assertNotIn("data-native-app=\"ai-", pagina)
             self.assertEqual(len(re.findall(r'data-ai-kind="', pagina)), 3 * len(INSTALLABILI), nome)
 
-    def test_la_barra_ha_solo_le_cinque_sezioni_che_funzionano(self):
+    def test_la_barra_ha_solo_le_quattro_sezioni_che_funzionano(self):
         for nome in ("it", "en"):
             pagina = PAGES[nome]
             barra = re.search(r'<nav class="sections" aria-label="([^"]+)">(.*?)</nav>', pagina, re.S)
@@ -83,8 +83,9 @@ class Pagine(unittest.TestCase):
                 self.assertNotIn("aria-disabled", attributi, testo)
                 self.assertEqual("aria-current" in attributi, 'data-section-tab="app"' in attributi, testo)
                 self.assertNotRegex(testo, "In arrivo|Coming soon")
-            # Una sezione che non funziona non si mostra spenta: Prompticraft è fuori dalla barra (0.30).
-            self.assertEqual(len(re.findall(r"data-section-tab=", pagina)), 5, nome)
+            # Una sezione che non funziona non si mostra spenta: Prompticraft è fuori dalla barra (0.30);
+            # la scheda Repo è entrata nella sezione AI (0.30.1): niente voce Repo, niente pannello Repo.
+            self.assertEqual(len(re.findall(r"data-section-tab=", pagina)), 4, nome)
             self.assertEqual(len(re.findall(r"data-section-soon=", pagina)), 0, nome)
             self.assertIn('data-section-tab="ai"', pagina)
             self.assertNotIn('data-section-soon="ai"', pagina)
@@ -94,7 +95,9 @@ class Pagine(unittest.TestCase):
             self.assertNotIn('data-section-soon="creator"', pagina)
             self.assertNotIn('data-section-tab="prompticraft"', pagina)
             self.assertNotIn("data-prompticraft-panel", pagina)
-        self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI], ["app", "repo", "ai", "explain", "creator"])
+            self.assertNotIn('data-section-tab="repo"', pagina)
+            self.assertNotIn("data-repo-panel", pagina)
+        self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI], ["app", "ai", "explain", "creator"])
         self.assertTrue(all(s[2] for s in sezioni_tauri.SEZIONI))
 
     def test_il_modulo_della_finestra_dove_installare_carica_dopo_native(self):
@@ -104,6 +107,10 @@ class Pagine(unittest.TestCase):
     @richiede_node
     def test_ai_install_js_ha_una_sintassi_valida(self):
         self.assertEqual(subprocess.run(["node", "--check", str(FRONT / "ai-install.js")], capture_output=True).returncode, 0)
+
+    @richiede_node
+    def test_ai_repo_js_ha_una_sintassi_valida(self):
+        self.assertEqual(subprocess.run(["node", "--check", str(FRONT / "ai-repo.js")], capture_output=True).returncode, 0)
 
     def test_le_schede_della_sezione_ai_che_non_funzionano_non_si_mostrano(self):
         for nome in ("it", "en"):
@@ -115,10 +122,45 @@ class Pagine(unittest.TestCase):
     def test_ogni_filtro_di_design_c_e_in_tutte_e_due_le_lingue(self):
         for nome in ("it", "en"):
             pagina = PAGES[nome]
-            for chiave in ("provider", "category", "stars_min", "level_ai", "program", "sort"):
+            for chiave in ("provider", "category", "stars_min", "level_ai", "program", "language_ai", "license_ai", "sort"):
                 self.assertEqual(len(re.findall(rf'<select data-filter="{chiave}"', pagina)), 1, f"{nome} {chiave}")
+            # Il filtro Repo della sezione AI mostra anche le voci del feed firmato (0.30.1).
             self.assertEqual(re.findall(r'data-catalog-kind="(\w+)"', pagina), ["all", "repo", "mcp", "skill"])
             self.assertEqual(re.findall(r'data-explain="(\w+)"', pagina), ["beginner", "intermediate", "expert"])
+
+    def test_il_feed_repo_entra_in_ai_a_runtime(self):
+        for nome in ("it", "en"):
+            pagina = PAGES[nome]
+            self.assertIn("<!--s:feedscript-->", pagina, nome)
+            self.assertIn('<script type="module" src="ai-repo.js"></script>', pagina, nome)
+            self.assertNotIn("reposcript", pagina, nome)
+            self.assertNotIn('<script type="module" src="repo.js"></script>', pagina, nome)
+            blocco = re.search(r'<!--s:feeddata--><script type="application/json" data-feed-data>(.*?)</script><!--/s:feeddata-->', pagina, re.S)
+            self.assertIsNotNone(blocco, nome)
+            dati = json.loads(blocco[1])
+            self.assertTrue(dati["key"], nome)
+            # I nomi delle categorie sono quelli del pannello Repo: riserva + nomi App (vince l'App).
+            self.assertEqual(dati["categories"]["giochi"], "Giochi" if nome == "it" else "Games")
+            self.assertIn("labels", dati)
+            for chiave in ("open", "audience", "free", "reason", "error", "retry", "updated", "language",
+                            "license", "type", "project", "stars", "details"):
+                self.assertTrue(dati["labels"][chiave], f"{nome} {chiave}")
+            # Niente annuncio per la sezione Repo: la voce non c'è più.
+            self.assertNotIn("data-text-repo=", pagina, nome)
+            self.assertNotIn("Sezione Repo", pagina, nome)
+            self.assertNotIn("Repo section", pagina, nome)
+
+    def test_le_pagine_repo_del_web_reindirizzano_al_launcher(self):
+        for lingua in ("it", "en"):
+            percorso = ROOT / "apps" / "artcraft-launcher-web" / f"repo-{lingua}.html"
+            pagina = percorso.read_text(encoding="utf-8")
+            self.assertIn('http-equiv="refresh" content="0; url=index.html"', pagina, lingua)
+            self.assertIn('href="index.html"', pagina, lingua)
+            self.assertNotIn("data-repo-panel", pagina, lingua)
+        indice = (ROOT / "apps" / "artcraft-launcher-web" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("launcher_repo", indice)
+        self.assertNotIn("repo-it.html", indice)
+        self.assertNotIn("repo-en.html", indice)
 
     def test_il_riquadro_di_ogni_scheda_ha_i_tre_testi_della_voce(self):
         for nome in ("it", "en"):
@@ -161,6 +203,10 @@ class Pagine(unittest.TestCase):
         self.assertIn(sezioni_tauri.MARCA_JS, script)
         self.assertIn("(data.section || 'app') === section", script)
         self.assertIn(sezioni_tauri.marca_js(), script)
+        # Il feed Repo entra in AI a runtime con lingua e licenza (0.30.1).
+        self.assertIn("window.__aiFeedAdd", script)
+        self.assertIn("data.language", script)
+        self.assertIn("data.license", script)
 
     @richiede_node
     def test_catalog_js_ha_una_sintassi_valida(self):

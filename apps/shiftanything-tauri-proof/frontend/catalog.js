@@ -225,13 +225,15 @@
   loadInstallableLists();
   const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-  // sezioni App · AI · Explain · Creator · Prompticraft (#115) b020a0f344
+  // sezioni App · AI · Explain · Creator · Prompticraft (#115) 0fa2e74fe3
   const sectionRoot = document.querySelector('.app');
   sectionRoot.dataset.section = 'app';
   const starsMin = select('stars_min');
   const levelAi = select('level_ai');
   const program = select('program');
-  const filterSelects = [provider, category, starsMin, levelAi, program];
+  const languageAi = select('language_ai');
+  const licenseAi = select('license_ai');
+  const filterSelects = [provider, category, starsMin, levelAi, program, languageAi, licenseAi];
   const sectionTabs = [...document.querySelectorAll('[data-section-tab]')];
   const soonTabs = [...document.querySelectorAll('[data-section-soon]')];
   const kindButtons = [...document.querySelectorAll('[data-catalog-kind]')];
@@ -248,6 +250,8 @@
   const allProviders = [...provider.options];
   const allCategories = [...category.options];
   const allSorts = [...sort.options];
+  const allLanguages = [...languageAi.options];
+  const allLicenses = [...licenseAi.options];
   const sectionsOf = option => (option.dataset.sections || '').split(' ');
   const headerLabels = [...table.querySelectorAll('.table-labels span')];
   const counter = count.parentElement;
@@ -266,7 +270,6 @@
     },
   };
   // Explain, Creator and Prompticraft reuse the App catalog words: their view hides the catalog (#226, #212, #214).
-  sectionText.repo = sectionText.app;
   sectionText.explain = sectionText.app;
   sectionText.creator = sectionText.app;
   sectionText.prompticraft = sectionText.app;
@@ -277,8 +280,12 @@
     // Authors, categories and sort orders of the active section only. The browser picks an option by itself when a select is refilled: say «all».
     provider.replaceChildren(...allProviders.filter(option => !option.value || sectionsOf(option).includes(section)));
     category.replaceChildren(...allCategories.filter(option => !option.value || sectionsOf(option).includes(section)));
+    languageAi.replaceChildren(...allLanguages.filter(option => !option.value || sectionsOf(option).includes(section)));
+    licenseAi.replaceChildren(...allLicenses.filter(option => !option.value || sectionsOf(option).includes(section)));
     provider.selectedIndex = 0;
     category.selectedIndex = 0;
+    languageAi.selectedIndex = 0;
+    licenseAi.selectedIndex = 0;
     if (section === 'ai') {
       const options = ['stars', 'latest', 'name'].map(value => {
         const option = allSorts.find(candidate => candidate.value === value).cloneNode(true);
@@ -321,10 +328,7 @@
     const showingExplain = section === 'explain';
     const showingCreator = section === 'creator';
     const showingPrompticraft = section === 'prompticraft';
-    const showingRepo = section === 'repo';
-    const showingPanel = showingExplain || showingCreator || showingPrompticraft || showingRepo;
-    const repoPanel = document.querySelector('[data-repo-panel]');
-    if (repoPanel) repoPanel.hidden = !showingRepo;
+    const showingPanel = showingExplain || showingCreator || showingPrompticraft;
     if (explainPanel) explainPanel.hidden = !showingExplain;
     if (creatorPanel) creatorPanel.hidden = !showingCreator;
     if (pcPanel) pcPanel.hidden = !showingPrompticraft;
@@ -344,7 +348,7 @@
     }
     favoritesOnly = false;
     installOnly = false;
-    search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = '';
+    search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = languageAi.value = licenseAi.value = '';
     level = initialLevel;
     kind = 'all';
     filterOptions();
@@ -365,11 +369,43 @@
     }
     installFilter.hidden = section === 'ai';
     for (const group of document.querySelectorAll('.category-group')) group.open = section === 'ai';
-    const announceKey = showingRepo ? 'textRepo' : section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : section === 'creator' ? 'textCreator' : section === 'prompticraft' ? 'textPrompticraft' : 'textApp';
+    const announceKey = section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : section === 'creator' ? 'textCreator' : section === 'prompticraft' ? 'textPrompticraft' : 'textApp';
     announce(announcer?.dataset[announceKey]);
     catalog.scrollTop = 0;
-    if (!showingRepo) render({ reorder: true });
+    if (!showingPanel) render({ reorder: true });
   }
+  // Le voci del feed Repo firmato entrano nella sezione AI a runtime (0.30.1, `ai-repo.js`): schede, righe
+  // e modelli di dettaglio con `data-section="ai"` e `data-kind="repo"`. Un repo che è già una voce AI
+  // (stesso `https://github.com/<owner>/<repo>`, senza distinguere maiuscole) non entra: resta la voce AI.
+  window.__aiFeedAdd = function(feed) {
+    const grid = catalog.querySelector('[data-catalog-grid]');
+    const rows = table.querySelector('[data-catalog-rows]');
+    for (const item of feed.items) {
+      if (document.querySelector(`[data-app="${CSS.escape(item.id)}"]`)) continue;
+      grid.append(item.cell); rows.append(item.row); document.body.append(item.template);
+      groups[0].elements.push(item.cell); groups[1].elements.push(item.row);
+      index.set(item.id, index.size); searchById.set(item.id, item.search);
+    }
+    const ensureOption = (select, options, value, label) => {
+      let found = options.find(option => option.value === value);
+      if (!found) {
+        found = new Option(label, value); found.dataset.sections = 'ai'; options.push(found);
+      } else {
+        const parts = new Set((found.dataset.sections || '').split(' ').filter(Boolean));
+        parts.add('ai'); found.dataset.sections = [...parts].join(' ');
+      }
+      if (section === 'ai' && ![...select.options].includes(found)) {
+        // Aggiungere un'opzione non deve mai cambiare il filtro attivo: l'append sposta la selezione in alcuni casi.
+        const current = select.value;
+        select.append(found);
+        if (select.value !== current) select.value = current;
+      }
+    };
+    for (const [value, label] of feed.categories) ensureOption(category, allCategories, value, label);
+    for (const [value, label] of feed.languages) ensureOption(languageAi, allLanguages, value, label);
+    for (const [value, label] of feed.licenses) ensureOption(licenseAi, allLicenses, value, label);
+    render({ reorder: true });
+  };
   const categories = new Map([...category.options].map(option => [option.value, option.textContent]));
   const index = new Map(groups[0].elements.map((item, position) => [item.dataset.app, position]));
   const searchById = new Map(groups[0].elements.map(({dataset}) => [
@@ -395,7 +431,7 @@
     const q = normalize(search.value).trim().split(/\s+/).filter(Boolean);
     const matchesScope = item => {
       const data = item.dataset;
-      return (section === 'ai' ? (!levelAi.value || data.level === levelAi.value) && (kind === 'all' || data.kind === kind) : (level === 'all_apps' || data.level === level))
+      return (section === 'ai' ? (!levelAi.value || data.level === levelAi.value) && (kind === 'all' || data.kind === kind) && (!languageAi.value || !data.language || data.language === languageAi.value) && (!licenseAi.value || !data.license || data.license === licenseAi.value) : (level === 'all_apps' || data.level === level))
         && (!favoritesOnly || favorites.has(data.app))
         && (!installOnly || installable.has(data.app))
         && (section !== 'app' || (data.section || 'app') !== 'app' || hereList()?.has(data.app))
@@ -486,7 +522,7 @@
     if (favoritesOnly === showFavorites) return;
     favoritesOnly = showFavorites;
     setInstallOnly(false);
-    search.value = provider.value = starsMin.value = levelAi.value = program.value = '';
+    search.value = provider.value = starsMin.value = levelAi.value = program.value = languageAi.value = licenseAi.value = '';
     kind = 'all';
     category.value = favoritesOnly ? '' : initialCategory;
     level = favoritesOnly ? 'all_apps' : initialLevel;
@@ -508,7 +544,7 @@
   // The scripts of the App tabs set aria-pressed and `on` on every `.bar .seg > *`: an item that is off must not become a toggle.
   for (const tab of document.querySelectorAll('[data-ai-soon]')) new MutationObserver(() => { if (tab.hasAttribute('aria-pressed')) tab.removeAttribute('aria-pressed'); if (tab.classList.contains('on')) tab.classList.remove('on'); }).observe(tab, {attributes: true, attributeFilter: ['aria-pressed', 'class']});
   filterOptions();
-  for (const select of [starsMin, levelAi, program]) select.addEventListener('change', () => render());
+  for (const select of [starsMin, levelAi, program, languageAi, licenseAi]) select.addEventListener('change', () => render());
   catalog.addEventListener('favorites-changed', () => render());
   favoritesButton.addEventListener('click', () => switchView(true));
   catalogButton.addEventListener('click', () => switchView(false));
@@ -539,7 +575,7 @@
     render();
   });
   resetFilters.addEventListener('click', () => {
-    search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = '';
+    search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = languageAi.value = licenseAi.value = '';
     kind = 'all';
     sort.value = section === 'ai' ? 'stars' : 'featured';
     level = favoritesOnly ? 'all_apps' : initialLevel;

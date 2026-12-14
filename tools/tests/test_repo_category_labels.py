@@ -1,10 +1,12 @@
 """Nomi di riserva delle categorie Repo (#680): `giochi`, `casa` ed `eventi`.
 
 La #695 porta da remoto tre categorie che nessuna app usa, quindi
-`estrai_categorie_app` non le trova nei nomi della sezione App e
-`frontend/repo.js` mostrerebbe la sigla grezza. La riserva in
-`tools/repo_panel.py` (CATEGORIE_RISERVA) copre proprio quelle tre chiavi
-e il nome della sezione App vince sempre su di essa.
+`estrai_categorie_app` non le trova nei nomi della sezione App e il feed
+mostrerebbe la sigla grezza. La riserva in `tools/repo_panel.py`
+(CATEGORIE_RISERVA) copre proprio quelle tre chiavi e il nome della
+sezione App vince sempre su di essa. Dal 0.30.1 i nomi viaggiano nel
+blocco `data-feed-data` delle pagine (la scheda Repo è dentro AI) invece
+che nell'attributo del pannello Repo.
 """
 
 import html
@@ -82,9 +84,9 @@ RISERVA_EN = {"giochi": "Games", "casa": "Smart home", "eventi": "Events"}
 
 def etichette(pagina):
     testo = (FRONTEND / pagina).read_text(encoding="utf-8")
-    incontro = re.search(r'data-category-labels="([^"]*)"', testo)
-    assert incontro, f"pannello Repo assente in {pagina}"
-    return json.loads(html.unescape(incontro.group(1)))
+    incontro = re.search(r'<script type="application/json" data-feed-data>(.*?)</script>', testo, re.S)
+    assert incontro, f"dati del feed assenti in {pagina}"
+    return json.loads(incontro.group(1))["categories"]
 
 
 class EtichetteRepoTest(unittest.TestCase):

@@ -63,6 +63,12 @@ python3 -c "import json,re;ai=json.load(open('crates/core/ai.json'));w=set();[w.
 (`doop_build.py`, `doop_catalogo.py`, `doop_catalogo.js`) non sono nella repo: il test li legge da `SHIFT_DOOP_DIR` o da
 `/mnt/dati/lavori/doop-design` e, se non ci sono, salta la prova sul generatore e lo dice.
 
+## Fonti verso 10.000+ (PR 8)
+
+`tools/ai_fonti.py scopri` raccoglie candidati da quattro fonti gratuite (GitHub per topic, registro MCP ufficiale, liste awesome,
+Hugging Face), con soglia di stelle propria (100) e senza doppioni; `conta` dà i numeri per fonte e per tipo. Non scrive `ai.json`
+(tetto 500 e testi nostri restano finché non c'è il feed firmato, PR 7). Misure e limiti: `docs/stato/ai-fonti-10k.md`.
+
 ## La sentinella
 
 `tools/aggiorna_release.py --ai-baseline tools/ai-baseline.json` (lo stesso timer e la stessa issue `aggiornamenti-app`) segnala

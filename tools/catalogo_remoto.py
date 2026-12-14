@@ -48,7 +48,7 @@ MAX_REPO_BYTES = 16 << 20
 # Il feed delle release (#661, `tools/feed_rilasci.py`): ha un `schema`, non un `format`, e un tetto suo.
 SCHEMA_RELEASES = "shift-releases-v1"
 MAX_RELEASES_BYTES = 24 << 20
-MAX_CARDS = 2000
+MAX_CARDS = 2500
 # Le chiavi di una scheda che viaggiano nel file (le stesse che `crates/core/src/shift_cards.rs` legge); `functions` resta incorporato.
 CARD_KEYS = (
     "id name author level delivery category description alternatives license repo website logo screenshots license_url media_source "

@@ -37,7 +37,7 @@ pub const MAX_ID_BYTES: usize = 80;
 /// Older than this, the interface says so: a signature proves who wrote the file, not when.
 pub const STALE_AFTER_DAYS: i64 = 30;
 /// At most this many cards in a v2 file.
-pub const MAX_CARDS: usize = 2000;
+pub const MAX_CARDS: usize = 2500;
 
 /// Which of the two files: the list of verified apps (v1), or that list plus cards (v2).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

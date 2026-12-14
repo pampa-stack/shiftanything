@@ -1278,8 +1278,9 @@ class ModoDocumentazioneTests(Fixture):
             ee.check_entry(self.entry(mode="altro"), self.clone, readme=README)
         entry = self.docs_entry(self.doc_claim(sha256="1" * 64))
         entry["checked"] = None
-        row = ee.index_row(ee.seal(entry), ee.render_entry(entry))
+        row = ee.index_row(ee.seal(entry), ee.render_entry(entry), ee.part_base(1))
         self.assertEqual(row["mode"], "docs")
+        self.assertEqual(row["base"], ee.part_base(1))
 
 
 class ControllaTests(Fixture):
@@ -1658,6 +1659,23 @@ class FirmaTests(Fixture):
         with mock.patch.object(ee, "MAX_ENTRIES", 0), self.assertRaises(cr.Refused):
             self.built()
 
+    def test_con_tetto_basso_le_voci_si_dividono_e_la_firma_resta_valida(self):
+        for id_ in ("beta", "gamma"):
+            (self.data / f"{id_}.json").write_text(json.dumps(self.filled(self.entry(id=id_))))
+        cards = [{**self.card, "id": id_} for id_ in ("alfa", "beta", "gamma")]
+        (self.root / "cards.json").write_text(json.dumps(cards))
+        with mock.patch.object(ee, "MAX_PART_ASSETS", 2):
+            ee.build(self.out, today=None)
+            data = (self.out / ee.FILE_NAME).read_bytes()
+            document = json.loads(data)
+        self.assertEqual(
+            [(part["release"], part["count"]) for part in document["parts"]],
+            [("spiegazioni", 2), ("spiegazioni-2", 1)],
+        )
+        self.assertEqual(document["entries"][-1], {**document["entries"][-1], "base": ee.part_base(2)})
+        self.assertEqual(document["entries"][-1]["id"], "gamma")
+        ee.verify(ee.sign(data, self.key, self.public, directory=self.out), self.public, directory=self.out)
+
     def test_la_chiave_sbagliata_non_firma(self):
         stranger = Ed25519PrivateKey.generate()
         with self.assertRaises(cr.Refused):
@@ -1698,6 +1716,86 @@ class FirmaTests(Fixture):
             os.environ.pop("SHIFT_EXPLANATIONS_SIGNING_KEY", None)
             self.assertEqual(ee.main(["sign", "--in", str(built), "--out", str(self.out / "x.signed")]), 1)
             self.assertFalse((self.out / "x.signed").exists())
+
+
+class PartiTests(unittest.TestCase):
+    """Formato 3 (#708): oltre 1.000 voci le release si aggiungono (`spiegazioni`, `spiegazioni-2`, ...)."""
+
+    def entry(self, id_):
+        return {
+            "id": id_, "release": "v1", "repo": "https://github.com/esempio/progetto", "commit": "0" * 40,
+            "mode": "code", "model": "modello-finto", "generated_at": "2026-12-14",
+        }
+
+    def built(self, n):
+        ids = [f"app-{i:04d}" for i in range(n)]
+        parts = ee.chunk_parts(ids)
+        by_part = {id_: part for part in parts for id_ in part["ids"]}
+        rows = [ee.index_row(self.entry(id_), json.dumps({"id": id_}).encode(), by_part[id_]["base"]) for id_ in ids]
+        return ee.render({"sequence": 1, "date": "2026-12-14"}, rows, parts)
+
+    def test_nomi_delle_release_in_sequenza(self):
+        self.assertEqual(ee.part_release(1), "spiegazioni")
+        self.assertEqual(ee.part_release(2), "spiegazioni-2")
+        self.assertEqual(ee.part_release(10), "spiegazioni-10")
+        with self.assertRaises(cr.Refused):
+            ee.part_release(0)
+
+    def test_base_e_numero_di_parte_vanno_e_tornano(self):
+        for number in (1, 2, 300):
+            self.assertEqual(ee.base_part_number(ee.part_base(number)), number)
+        for bad in (
+            f"{ee.RELEASE_DOWNLOAD}/spiegazioni-1",  # la parte 1 non ha numero
+            f"{ee.RELEASE_DOWNLOAD}/spiegazioni-0",
+            f"{ee.RELEASE_DOWNLOAD}/altro",
+            f"{ee.RELEASE_DOWNLOAD}/spiegazioni/extra",
+            "https://example.com/spiegazioni",
+            None, 42,
+        ):
+            self.assertIsNone(ee.base_part_number(bad), bad)
+
+    def test_mille_voci_stanno_in_una_parte_sola(self):
+        document = json.loads(self.built(1000))
+        self.assertEqual(document["format"], 3)
+        self.assertEqual(document["parts"], [{"release": "spiegazioni", "base": ee.part_base(1), "count": 1000}])
+        self.assertTrue(all(row["base"] == ee.part_base(1) for row in document["entries"]))
+        ee.check_document(self.built(1000))
+
+    def test_la_voce_1001_finisce_nella_release_nuova_e_l_indice_ci_punta(self):
+        document = json.loads(self.built(1001))
+        self.assertEqual(
+            [(part["release"], part["count"]) for part in document["parts"]],
+            [("spiegazioni", 1000), ("spiegazioni-2", 1)],
+        )
+        rows = document["entries"]
+        self.assertEqual(rows[-1]["id"], "app-1000")
+        self.assertEqual(rows[-1]["base"], ee.part_base(2))
+        self.assertTrue(all(row["base"] == ee.part_base(1) for row in rows[:1000]))
+        ee.check_document(self.built(1001))  # la prova chiesta dalla issue: l'indice punta alla release nuova
+
+    def test_base_count_o_parti_sbagliati_rifiutati(self):
+        document = json.loads(self.built(1001))
+        altered = copy.deepcopy(document)
+        altered["entries"][-1]["base"] = ee.part_base(1)  # la voce 1.001 non può stare nella prima release
+        with self.assertRaises(cr.Refused):
+            ee.check_document(json.dumps(altered).encode())
+        altered = copy.deepcopy(document)
+        altered["parts"][1]["count"] = 2  # il count non torna con le righe
+        with self.assertRaises(cr.Refused):
+            ee.check_document(json.dumps(altered).encode())
+        altered = copy.deepcopy(document)
+        del altered["parts"]  # senza parti non è un indice di formato 3
+        with self.assertRaises(cr.Refused):
+            ee.check_document(json.dumps(altered).encode())
+        altered = copy.deepcopy(document)
+        altered["parts"][0]["release"] = "spiegazioni-1"  # nome fuori sequenza
+        with self.assertRaises(cr.Refused):
+            ee.check_document(json.dumps(altered).encode())
+
+    def test_indice_senza_parti_non_passa(self):
+        document = {"kind": "shift-explanations-index", "format": 2, "sequence": 1, "date": "2026-12-14", "entries": []}
+        with self.assertRaises(cr.Refused):
+            ee.check_document(json.dumps(document).encode())
 
 
 if __name__ == "__main__":

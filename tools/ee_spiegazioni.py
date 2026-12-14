@@ -47,11 +47,14 @@ SOURCES = ROOT / "ee" / "sorgenti.json"
 LAVORO = ROOT / "ee" / "lavoro"
 PUBLIC_KEY = cr.PUBLIC_KEY
 KIND = "shift-explanations-index"
-FORMAT = 2
-FILE_NAME = "shift-explanations-v2.json"
+FORMAT = 3
+FILE_NAME = "shift-explanations-v3.json"
 MAX_BYTES = 1 << 20  # l'indice firmato; ogni voce è un file a parte
 MAX_ENTRY_BYTES = 32 << 10
 MAX_ENTRIES = 2000
+MAX_PART_ASSETS = 1000  # tetto asset di una release GitHub: una parte dell'indice = una release
+FIRST_RELEASE = "spiegazioni"  # la parte 1 sta nella release con questo nome, la 2 in `spiegazioni-2`, ...
+RELEASE_DOWNLOAD = "https://github.com/pampa-stack/shiftanything/releases/download"  # base degli URL delle parti
 MODES = ("code", "docs")
 MAX_PAGE = 1 << 20
 MAX_CLAIMS = 8
@@ -73,6 +76,7 @@ TAG_RULE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/+@-]{0,99}")
 SHA_RULE = re.compile(r"[0-9a-f]{40}")
 SHA256_RULE = re.compile(r"[0-9a-f]{64}")
 ENTRY_FILE_RULE = re.compile(r"ee-([a-z0-9][a-z0-9._-]{0,79})-([0-9a-f]{16})\.json")
+PART_TAG_RULE = re.compile(r"spiegazioni(?:-([2-9][0-9]*))?")  # `spiegazioni`, `spiegazioni-2`, ... (mai `spiegazioni-1`)
 DOC_PATH = re.compile(r"[^?#]*\.(?:md|mdx|rst|txt|adoc)", re.IGNORECASE)
 REPO_RULE = re.compile(r"https://github\.com/([A-Za-z0-9][A-Za-z0-9._-]{0,38})/([A-Za-z0-9._-]{1,100})")
 LINES_RULE = re.compile(r"([0-9]{1,7})(?:-([0-9]{1,7}))?")
@@ -1422,16 +1426,57 @@ def render_entry(entry):
     return (json.dumps(entry, separators=(",", ":"), ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
 
 
-def index_row(entry, data):
+def part_release(number):
+    """Il nome della release GitHub della parte `number` (da 1): `spiegazioni`, `spiegazioni-2`, ..."""
+    if not isinstance(number, int) or number < 1:
+        raise Refused(f"numero di parte non valido: {number!r}")
+    return FIRST_RELEASE if number == 1 else f"{FIRST_RELEASE}-{number}"
+
+
+def part_base(number):
+    """L'URL base da cui si scaricano i file della parte: `{base}/{file}`."""
+    return f"{RELEASE_DOWNLOAD}/{part_release(number)}"
+
+
+def base_part_number(base):
+    """Il numero della parte dal suo URL base, o `None` se non è l'URL di una parte."""
+    prefix = RELEASE_DOWNLOAD + "/"
+    if not isinstance(base, str) or not base.startswith(prefix):
+        return None
+    if "/" in base[len(prefix):]:
+        return None
+    match = PART_TAG_RULE.fullmatch(base[len(prefix):])
+    if not match:
+        return None
+    return int(match.group(1)) if match.group(1) else 1
+
+
+def chunk_parts(sorted_ids):
+    """Voci ordinate per id divise in parti da al massimo MAX_PART_ASSETS: ognuna ha release, base e gli id che contiene.
+
+    La voce 1.001 finisce nella parte 2 (`spiegazioni-2`); le parti crescono solo in coda."""
+    parts = []
+    for number, start in enumerate(range(0, len(sorted_ids), MAX_PART_ASSETS), start=1):
+        ids = sorted_ids[start:start + MAX_PART_ASSETS]
+        parts.append({"release": part_release(number), "base": part_base(number), "ids": ids})
+    return parts
+
+
+def index_row(entry, data, base):
     digest = hashlib.sha256(data).hexdigest()
     return {
         "id": entry["id"], "release": entry["release"], "repo": entry["repo"], "commit": entry["commit"], "mode": entry.get("mode", "code"),
         "model": entry["model"], "generated_at": entry["generated_at"], "file": f"ee-{entry['id']}-{digest[:16]}.json", "sha256": digest, "size": len(data),
+        "base": base,
     }
 
 
-def render(edition, rows):
-    document = {"kind": KIND, "format": FORMAT, "sequence": edition["sequence"], "date": edition["date"], "entries": rows}
+def render(edition, rows, parts):
+    document = {
+        "kind": KIND, "format": FORMAT, "sequence": edition["sequence"], "date": edition["date"],
+        "parts": [{"release": part["release"], "base": part["base"], "count": len(part["ids"])} for part in parts],
+        "entries": rows,
+    }
     data = (json.dumps(document, separators=(",", ":"), ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
     if len(data) > MAX_BYTES:
         raise Refused(f"l'indice è {len(data)} byte: il tetto è {MAX_BYTES}")
@@ -1456,7 +1501,7 @@ def check_card_match(entries, cards):
             raise Refused(f"{entry['id']}: il repo del codice della scheda è cambiato")
 
 
-ROW_FIELDS = {"id", "release", "repo", "commit", "mode", "model", "generated_at", "file", "sha256", "size"}
+ROW_FIELDS = {"id", "release", "repo", "commit", "mode", "model", "generated_at", "file", "sha256", "size", "base"}
 
 
 def check_row(row):
@@ -1475,6 +1520,8 @@ def check_row(row):
         raise Refused(f"{row['id']}: dimensione fuori dal tetto di {MAX_ENTRY_BYTES} byte")
     if row["file"] != f"ee-{row['id']}-{row['sha256'][:16]}.json" or not ENTRY_FILE_RULE.fullmatch(row["file"]):
         raise Refused(f"{row['id']}: nome del file non valido")
+    if base_part_number(row["base"]) is None:
+        raise Refused(f"{row['id']}: URL base non valido (vuole `{RELEASE_DOWNLOAD}/<release>` con release `spiegazioni`, `spiegazioni-2`, ...)")
     try:
         datetime.strptime(row["generated_at"], "%Y-%m-%d")
     except (ValueError, TypeError):
@@ -1505,6 +1552,20 @@ def check_document(data, directory=None):
     ids = [row["id"] for row in rows]
     if len(set(ids)) != len(ids) or ids != sorted(ids):
         raise Refused("id doppi o non in ordine")
+    parts = document.get("parts")
+    if not isinstance(parts, list):
+        raise Refused("mancano le parti (release) dell'indice")
+    seen = []
+    for number, part in enumerate(parts, start=1):
+        if not isinstance(part, dict) or set(part) != {"release", "base", "count"}:
+            raise Refused("parte dell'indice con campi diversi da release, base e count")
+        if part["release"] != part_release(number) or part["base"] != part_base(number):
+            raise Refused(f"la parte {number} vuole release `{part_release(number)}` con base `{part_base(number)}`")
+        if not isinstance(part["count"], int) or not 1 <= part["count"] <= MAX_PART_ASSETS:
+            raise Refused(f"parte `{part['release']}`: count fuori dal tetto di {MAX_PART_ASSETS} asset")
+        seen += [number] * part["count"]
+    if [base_part_number(row["base"]) for row in rows] != seen:
+        raise Refused("le righe non stanno nelle parti dichiarate (ordine, base o count non tornano)")
     if directory is not None:
         for row in rows:
             path = Path(directory) / row["file"]
@@ -1518,7 +1579,7 @@ def check_document(data, directory=None):
             except ValueError:
                 raise Refused(f"{row['id']}: il file della voce non è JSON") from None
             check_entry(entry, stored=True)
-            if index_row(entry, body) != row:
+            if index_row(entry, body, row["base"]) != row:
                 raise Refused(f"{row['id']}: i campi dell'indice non coincidono con quelli della voce")
     return document
 
@@ -1543,15 +1604,17 @@ def build(out_dir, today=None, recheck=False):
         if failures:
             raise Refused(f"{len(failures)} voci su {len(entries)} non passano il ricontrollo:\n" + "\n".join(failures))
     files = {entry["id"]: render_entry(entry) for entry in entries}
-    rows = [index_row(entry, files[entry["id"]]) for entry in entries]
+    parts = chunk_parts([entry["id"] for entry in entries])
+    by_part = {id_: part for part in parts for id_ in part["ids"]}
+    rows = [index_row(entry, files[entry["id"]], by_part[entry["id"]]["base"]) for entry in entries]
     edition = load_edition()
     digest = hashlib.sha256(json.dumps(rows, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
     changed = digest != edition["content_sha256"]
     if changed:
         day = (today or datetime.now(timezone.utc)).strftime("%Y-%m-%d")
         edition = {"sequence": edition["sequence"] + 1, "date": day, "content_sha256": digest}
-        edition["file_sha256"] = hashlib.sha256(render(edition, rows)).hexdigest()
-    data = render(edition, rows)
+        edition["file_sha256"] = hashlib.sha256(render(edition, rows, parts)).hexdigest()
+    data = render(edition, rows, parts)
     if hashlib.sha256(data).hexdigest() != edition["file_sha256"]:
         raise Refused("l'indice prodotto non ha l'hash registrato nell'edizione")
     out = Path(out_dir)
@@ -1828,7 +1891,9 @@ def main(argv=None):
             return 1 if report["da_rifare"] else 0
         elif args.command == "build":
             edition = build(args.out, recheck=args.ricontrolla)
-            print(f"edizione {edition['sequence']} del {edition['date']} scritta in {args.out}")
+            document = json.loads(Path(args.out, FILE_NAME).read_bytes())
+            summary = ", ".join(f"{part['release']}: {part['count']} file" for part in document["parts"])
+            print(f"edizione {edition['sequence']} del {edition['date']} scritta in {args.out} ({summary or 'nessuna voce'})")
         elif args.command == "sign":
             data = Path(args.source).read_bytes()
             if args.prova:
@@ -1844,7 +1909,8 @@ def main(argv=None):
             print(f"firmato: {args.out}")
         else:
             document = verify(Path(args.source).read_bytes(), Path(args.public_key).read_bytes(), Path(args.dir) if args.dir else None)
-            print(f"firma e indice validi: {len(document['entries'])} voci, sequenza {document['sequence']}")
+            summary = ", ".join(f"{part['release']}: {part['count']} file" for part in document["parts"])
+            print(f"firma e indice validi: {len(document['entries'])} voci in {len(document['parts'])} release ({summary}), sequenza {document['sequence']}")
     except Refused as why:
         print(f"RIFIUTATO: {why}", file=sys.stderr)
         return 1

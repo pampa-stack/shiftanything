@@ -12,14 +12,15 @@ La sezione Explain spiega un'app a due livelli: **base** (per chi non è tecnico
 | Strumento | `tools/ee_spiegazioni.py` |
 | Test (senza rete) | `tools/tests/test_ee_spiegazioni.py` |
 
-## Il file firmato (formato 2)
+## Il file firmato (formato 3)
 
-- **Indice** `shift-explanations-v2.signed`: una riga di firma Ed25519 in base64 e poi i byte firmati, lo stesso schema di `shift-catalog-v1.signed` ([catalogo-remoto.md](catalogo-remoto.md)) e la stessa chiave pubblica incorporata. Contiene una riga per app: `id`, `release`, `repo`, `commit`, `mode`, `model`, `generated_at`, `file`, `sha256`, `size`. Le righe sono ordinate per `id`; massimo 2.000; indice sotto 1 MiB.
-- **Un file per app**, `ee-<id>-<primi 16 caratteri dello sha256>.json`, non firmato ma fissato dall'indice (sha256 e dimensione): chi lo scarica ricalcola l'hash prima di leggerlo. Voce sotto 32 KiB.
+- **Indice** `shift-explanations-v3.signed`: una riga di firma Ed25519 in base64 e poi i byte firmati, lo stesso schema di `shift-catalog-v1.signed` ([catalogo-remoto.md](catalogo-remoto.md)) e la stessa chiave pubblica incorporata. Contiene le **parti** (`parts`: `release`, `base`, `count`) e una riga per app: `id`, `release`, `repo`, `commit`, `mode`, `model`, `generated_at`, `file`, `sha256`, `size`, `base`. Le righe sono ordinate per `id`; massimo 2.000; indice sotto 1 MiB.
+- **Un file per app**, `ee-<id>-<primi 16 caratteri dello sha256>.json`, non firmato ma fissato dall'indice (sha256 e dimensione): chi lo scarica ricalcola l'hash prima di leggerlo. Voce sotto 32 KiB. Il file si scarica da `{base}/{file}`, con `base` l'URL base della sua parte scritto nella riga.
+- **Più release** (#708): i file stanno come asset di release GitHub (`spiegazioni`, `spiegazioni-2`, ..., `--latest=false`), al massimo 1.000 asset per release; a ogni edizione i file vecchi vanno cancellati. Le voci, in ordine di `id`, riempiono la parte 1 fino a 1.000 file, poi la parte 2, e così via; l'indice dice per ogni parte la release e l'URL base. La prova: con 1.001 voci l'ultima sta in `spiegazioni-2` e l'indice ci punta (`PartiTests` in `tools/tests/test_ee_spiegazioni.py`).
 - Perché non un file solo: il catalogo ha 4 MiB per 591 schede; 591 voci da 10-32 KiB sarebbero 6-19 MiB da scaricare per aprire una sola app. L'app scarica l'indice (~200 KiB per 591 app) all'apertura di Explain e il file di una voce solo quando la apri. Il v1 «tutto in un file» è stato scartato prima di pubblicarlo (decisione della regia, 29 nov).
 - Il campo `kind` (`shift-explanations-index`) è nei byte firmati: un file del catalogo, firmato con la stessa chiave, non passa come indice di spiegazioni.
-- Come per il catalogo: `sequence` solo cresce, `date` è quella dell'edizione, campi sconosciuti si ignorano, un cambio che rompe la lettura ha un altro nome di file (`-v3`). **Finché l'app non porta con sé un'edizione incorporata, la `sequence` non protegge da un ritorno indietro**: lo farà il lettore Rust, in un lavoro successivo.
-- **Limite noto**: i file stanno come asset di una release GitHub (`spiegazioni`, `--latest=false`), al massimo 1.000 asset; a ogni edizione i file vecchi vanno cancellati. Oltre 1.000 voci servono più release (formato 3).
+- Come per il catalogo: `sequence` solo cresce, `date` è quella dell'edizione, campi sconosciuti si ignorano, un cambio che rompe la lettura ha un altro nome di file (`-v4`). **Finché l'app non porta con sé un'edizione incorporata, la `sequence` non protegge da un ritorno indietro**: lo farà il lettore Rust, in un lavoro successivo.
+- L'esempio firmato in `ee/prova/` resta in formato 2 (la chiave di prova non è nella repo e non si può rifirmare da qui); lo rigenera la regia.
 
 ## La voce
 
@@ -112,8 +113,8 @@ La **firma di produzione** la fa la regia sul Pro, con la stessa chiave del cata
 ```sh
 python3 tools/ee_spiegazioni.py build --out /tmp/ee --ricontrolla
 SHIFT_EXPLANATIONS_SIGNING_KEY="$(op document get 'Sh*ftAnything — firma catalogo' --vault '<cassaforte>')" \
-  python3 tools/ee_spiegazioni.py sign --in /tmp/ee/shift-explanations-v2.json --out /tmp/ee/shift-explanations-v2.signed
-python3 tools/ee_spiegazioni.py verify --in /tmp/ee/shift-explanations-v2.signed --public-key crates/core/assets/shift-catalog-public-key.pem --dir /tmp/ee
+  python3 tools/ee_spiegazioni.py sign --in /tmp/ee/shift-explanations-v3.json --out /tmp/ee/shift-explanations-v3.signed
+python3 tools/ee_spiegazioni.py verify --in /tmp/ee/shift-explanations-v3.signed --public-key crates/core/assets/shift-catalog-public-key.pem --dir /tmp/ee
 ```
 
 `sign` rifiuta se: la chiave privata non è quella incorporata, l'indice non è quello dell'edizione registrata, un file di voce non corrisponde a sha256 e dimensione dell'indice, o una voce non è sigillata. **Non pubblicare da qui**: la pubblicazione (release `spiegazioni`) è un passo a parte e lo fa la regia.

@@ -137,4 +137,4 @@ Il giro mensile scrive [counts.json](counts.json) con l’unione dei pulsanti at
 e le voci uniche di `data/repo.json`. Le classificazioni preliminari sono riportate come
 `repo_classificati`. Il giro con PR accoda un messaggio alla Regia per ciascun traguardo
 attraversato (Installa 1.000, 2.000, 3.000; Repo 5.000, 10.000). Il comando
-`python3 packaging/release-notes.py COMMIT --counts-out counts.json` esporta i conteggi dal commit della release.
+`python3 packaging/release-notes.py COMMIT --counts-out counts.json` esporta i conteggi dal commit della release. Nel `counts.json` della release `sistemi/*/dopo` conta le ricette del controllo, non le app: il numero di App di ogni sistema è `install`, letto da `installabili.json` dopo aver controllato formato, data (non oltre 30 giorni) e id del catalogo (#677).

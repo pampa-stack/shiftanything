@@ -1,9 +1,8 @@
 // Run: node --test tools/tests/test_sezioni_highlight.mjs
 // #225 + #226: the section bar of the real pages (frontend/it.html, en.html +
 // catalog.js) in a real browser. The open section is the only one with
-// aria-current="page" (App, AI, Explain and Prompticraft open their view;
-// Prompticraft keeps «In arrivo» on the bar, Creator stays off and never
-// takes the highlight), and at 900/1280/1440 px
+// aria-current="page" (App, Repo, AI, Explain and Creator open their view;
+// the bar has no «In arrivo» voice left, Prompticraft is gone), and at 900/1280/1440 px
 // every section voice stays on one row inside the 46 px bar with nothing
 // scrolling sideways. Needs Chrome or Chromium (CHROME_BIN); without one the
 // tests are skipped, not passed.
@@ -48,7 +47,7 @@ async function openPage(port, debugPort, language, width) {
   };
   // La pagina pesa 11 MB: la barra è in testa ma il pannello è in fondo, e catalog.js
   // accende la sezione solo dopo il parse. Si aspetta tutto prima di toccare la pagina.
-  for (let i = 0; i < 200 && !(await run("document.querySelectorAll('.sections .section-tab').length === 6 && !!document.querySelector('[data-explain-panel]') && !!document.querySelector('.app').dataset.section")); i++) await sleep(250);
+  for (let i = 0; i < 200 && !(await run("document.querySelectorAll('.sections .section-tab').length === 5 && !!document.querySelector('[data-explain-panel]') && !!document.querySelector('.app').dataset.section")); i++) await sleep(250);
   await sleep(800);
   return {run, send, close: async () => { await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); ws.close(); }};
 }
@@ -59,7 +58,6 @@ const stateOf = `(() => { const tabs = [...document.querySelectorAll('.sections 
     section: document.querySelector('.app').dataset.section,
     panel: !document.querySelector('[data-explain-panel]').hidden,
     creator: !document.querySelector('[data-creator-panel]').hidden,
-    pc: !document.querySelector('[data-prompticraft-panel]').hidden,
     body: !document.querySelector('.app > .body').hidden, bar: !document.querySelector('.app > .bar').hidden,
     status: document.querySelector('[data-section-status]').textContent}; })()`;
 const layoutOf = `(() => { const items = [...document.querySelectorAll('.sections .section-tab')];
@@ -114,35 +112,26 @@ for (const language of ['it', 'en']) {
       const announced = language === 'it' ? 'Sezione Explain' : 'Explain section';
       let state = await page.run(stateOf);
       assert.deepEqual([state.count, state.text, state.section], [1, ['App'], 'app'], 'all\u2019inizio una sola voce accesa: App');
-      assert.deepEqual([state.panel, state.pc, state.body, state.bar], [false, false, true, true]);
+      assert.deepEqual([state.panel, state.body, state.bar], [false, true, true]);
       await page.run(click('[data-section-tab="explain"]'));
       await sleep(400);
       state = await page.run(stateOf);
       assert.deepEqual([state.count, state.text, state.section], [1, ['Explain'], 'explain'], 'aperta Explain, la voce accesa è Explain');
-      assert.deepEqual([state.panel, state.pc, state.body, state.bar], [true, false, false, false], 'il pannello comune si vede, il catalogo no');
+      assert.deepEqual([state.panel, state.body, state.bar], [true, false, false], 'il pannello comune si vede, il catalogo no');
       assert.ok(state.status.includes(announced), `annuncio: ${state.status}`);
       await page.run(click('[data-section-tab="app"]'));
       await sleep(400);
       state = await page.run(stateOf);
       assert.deepEqual([state.count, state.text, state.section], [1, ['App'], 'app'], 'tornati alle App');
-      assert.deepEqual([state.panel, state.pc, state.body, state.bar], [false, false, true, true]);
-      const pcAnnounced = language === 'it' ? 'Sezione Prompticraft' : 'Prompticraft section';
-      await page.run(click('[data-section-tab="prompticraft"]'));
-      await sleep(400);
-      state = await page.run(stateOf);
-      assert.deepEqual([state.count, state.text, state.section], [1, ['Prompticraft'], 'prompticraft'], 'aperta Prompticraft');
-      assert.deepEqual([state.panel, state.pc, state.body, state.bar], [false, true, false, false], 'il pannello Prompticraft si vede, il catalogo no');
-      assert.ok(state.status.includes(pcAnnounced), `annuncio: ${state.status}`);
-      await page.run(click('[data-section-tab="app"]'));
-      await sleep(400);
-      state = await page.run(stateOf);
-      assert.deepEqual([state.count, state.text], [1, ['App']], 'tornati alle App');
+      assert.deepEqual([state.panel, state.body, state.bar], [false, true, true]);
+      // niente «In arrivo» nella barra e nessuna voce Prompticraft: cinque voci tutte accese
+      assert.deepEqual(await page.run(`({soon: document.querySelectorAll('.sections .soon-tag, .sections [aria-disabled="true"]').length, prompticraft: !!document.querySelector('[data-section-tab="prompticraft"], [data-prompticraft-panel]'), tabs: [...document.querySelectorAll('.sections .section-tab')].map(t => t.dataset.sectionTab)})`), {soon: 0, prompticraft: false, tabs: ['app', 'repo', 'ai', 'explain', 'creator']});
       const creatorAnnounced = language === 'it' ? 'Sezione Creator' : 'Creator section';
       await page.run(click('[data-section-tab="creator"]'));
       await sleep(400);
       state = await page.run(stateOf);
       assert.deepEqual([state.count, state.text, state.section], [1, ['Creator'], 'creator'], 'aperta Creator');
-      assert.deepEqual([state.panel, state.creator, state.pc, state.body, state.bar], [false, true, false, false, false], 'il pannello Creator si vede, il catalogo no');
+      assert.deepEqual([state.panel, state.creator, state.body, state.bar], [false, true, false, false], 'il pannello Creator si vede, il catalogo no');
       assert.ok(state.status.includes(creatorAnnounced), `annuncio: ${state.status}`);
       await page.run(click('[data-section-tab="app"]'));
       await sleep(400);

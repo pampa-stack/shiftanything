@@ -66,7 +66,7 @@ test.after(async () => { server.close(); await closeChromeProfile(browser, profi
 if (!chrome && process.env.REQUIRE_CHROME) throw new Error('REQUIRE_CHROME è impostato ma non c\'è nessun Chrome o Chromium');
 const skip = !chrome && 'nessun Chrome o Chromium: prova non eseguita';
 
-async function filtered(language) {
+async function filtered(language, {toggle = true} = {}) {
   const target = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {method: 'PUT'})).json();
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise(resolve => ws.addEventListener('open', resolve));
@@ -86,9 +86,10 @@ async function filtered(language) {
   };
   const filter = '.install-filter';
   await waitFor(async () => assert.equal(await run(`!!document.querySelector('${filter}') && !document.querySelector('${filter}').disabled`), true), {timeout: 120000});
-  await run(`document.querySelector('${filter}').click()`);
+  if (toggle) await run(`document.querySelector('${filter}').click()`);
   const visible = "[...document.querySelectorAll('.catalog-grid .cell')].filter(c=>!c.hidden).map(c=>c.dataset.app).sort()";
-  return {visible: () => run(visible), close: async () => { ws.close(); await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); }};
+  const button = id => run(`(() => { const b = document.querySelector('.catalog-grid .cell[data-app="${id}"] [data-native-app]'); return b ? {text: b.textContent.trim(), disabled: b.disabled, reason: b.parentElement.querySelector('.install-reason')?.textContent.trim() ?? ''} : null; })()`);
+  return {visible: () => run(visible), button, close: async () => { ws.close(); await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); }};
 }
 
 for (const language of ['it', 'en']) {
@@ -108,6 +109,27 @@ for (const language of ['it', 'en']) {
     const expected = [...first.filter(id => id !== blocked && id !== reasoned), installed].sort();
     await waitFor(async () => assert.deepEqual(await page.visible(), expected, 'Apri sì; motivo, blocco e «non supportata» no'), {timeout: 60000});
     assert.ok(expected.includes(ok1) && expected.includes(ok2) && !expected.includes('powertoys'));
+    await page.close();
+  });
+
+  // #642: the App section itself (no click on «Si installano qui») lists the apps the list offers «Installa» on this system, plus the installed ones.
+  // No package, no card: an app whose «Installa» is off for a reason that does not pass by itself leaves the section; only GitHub's request limit
+  // keeps it, turned off with its reason, never «GitHub releases». Rule changed with the live proof on Windows (11 cards with «Installa» off).
+  test(`${language}: la sezione App tiene le offerte, toglie quelle con un motivo che non passa da solo, e col limite di GitHub resta spenta col motivo`, {skip, timeout: 300000}, async () => {
+    const [blocked, reasoned, limited] = first;
+    const installed = apps.find(app => !first.includes(app.id) && app.id !== 'powertoys').id;
+    Object.assign(state, {offered: [...first, 'powertoys'], installed: [installed], blocked: {[blocked]: 'no_package', [limited]: 'github_limit'}, reasons: {[reasoned]: 'unchecked'}});
+    const page = await filtered(language, {toggle: false});
+    const expected = [...first.filter(id => id !== blocked && id !== reasoned), installed].sort();
+    await waitFor(async () => assert.deepEqual(await page.visible(), expected, 'in App: le offerte con Installa o col limite di GitHub e le installate; «non supportata» e i motivi duraturi no'), {timeout: 60000});
+    const install = language === 'it' ? 'Installa' : 'Install';
+    await waitFor(async () => {
+      const button = await page.button(limited);
+      assert.equal(button.text, install, 'resta «Installa»');
+      assert.equal(button.disabled, true, 'spento');
+      assert.ok(!/GitHub|Rilasci|releases|Fonte ufficiale|Official source/.test(button.text), 'niente download altrove');
+      assert.notEqual(button.reason, '', 'dice il motivo');
+    }, {timeout: 60000});
     await page.close();
   });
 }

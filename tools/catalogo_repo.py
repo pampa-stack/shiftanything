@@ -7,6 +7,7 @@ import re
 import sys
 from pathlib import Path
 
+import decisioni_repo
 from catalogo_remoto import FORMAT_REPO, MAX_REPO_BYTES, Refused, no_duplicate_keys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,7 +78,12 @@ def validate_entries(entries):
         seen.add(key)
 
 
-def build(files, installed_repos):
+def build(files, installed_repos, decisions=None, to_decide=None):
+    """Il feed dai JSONL. Le decisioni per repo si applicano qui, ultima barriera: `fuori` esce, `sic` cambia categoria e frase,
+    e un repo segnalato in `da-decidere.tsv` e non deciso rifiuta la pubblicazione."""
+    decisions = decisioni_repo.carica() if decisions is None else decisions
+    if undecided := decisioni_repo.senza_decisione(decisions, to_decide):
+        raise ValueError(f"{len(undecided)} repo segnalati senza decisione in strumenti-esclusi.tsv, il primo è {undecided[0]}")
     entries = {}
     for path in files:
         with path.open(encoding="utf-8") as source:
@@ -87,6 +93,8 @@ def build(files, installed_repos):
                 try:
                     candidate = json.loads(line, object_pairs_hook=no_duplicate_keys)
                     entry = card(candidate)
+                    if (entry := decisioni_repo.applica(entry, decisions)) is None:
+                        continue
                     key = entry["repo"].lower().rstrip("/")
                     if key in installed_repos:
                         continue

@@ -3,6 +3,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
@@ -83,103 +84,89 @@ class ClassificazioneTest(unittest.TestCase):
         self.assertEqual(self.choose(project("Our team's notes", ["mcp-server"]))[2], "agenti")
 
 
+FRASI = Path(__file__).with_name("frasi_dannose.tsv")
+
+
+def decisions(**by_repo):
+    return {f"prova/{name}": (decision, "motivo di prova", "chi", "2026-12-14") for name, decision in by_repo.items()}
+
+
 class StrumentiDannosiTest(unittest.TestCase):
-    def test_declared_harmful_tools_are_excluded(self):
-        for description, topics in (
-            ("A verified tool that lets you bypass discord verification", []),
-            ("Grab cam shots and GPS location from the target's phone camera by sending a link", ["hacking"]),
-            ("Phishing toolkit with ready-made login pages", []),
-            ("The best open source sms bomber", ["spammer"]),
-            ("Remote access trojan builder for Windows", []),
-            ("Cracked software activation keygen", []),
-            ("A free Minecraft hacked client", []),
-        ):
+    """Le parole segnalano; decide il file delle decisioni per repo (#679)."""
+
+    def pick(self, node, table=None, pending=None):
+        return schede_repo.selected(node, date.today(), set(), list(schede_repo.taxa()), None, table or {}, pending)
+
+    def test_every_phrase_of_the_table_is_flagged_and_never_published_undecided(self):
+        rows = [line.split("\t") for line in FRASI.read_text(encoding="utf-8").splitlines() if line and not line.startswith("#")]
+        self.assertGreaterEqual(sum(row[1] == "si" for row in rows), 40)
+        for phrase, flagged in rows:
+            with self.subTest(phrase):
+                node = project(phrase, ["mcp-server"])  # un topic neutro dà una categoria: l'esclusione non è della taxonomy
+                pending = {}
+                self.assertEqual(bool(schede_repo.controllo_github.harmful_reason(node)), flagged == "si")
+                self.assertEqual(self.pick(node, pending=pending) is None, flagged == "si")
+                self.assertEqual(bool(pending), flagged == "si")
+
+    def test_github_topics_flag_a_project_whose_words_look_harmless(self):
+        for topic in ("malware", "phishing", "wifi-hacking", "rat", "stealer", "keylogger", "ransomware", "botnet", "ddos",
+                      "credential-stealer", "exploit"):
+            with self.subTest(topic):
+                node = project("A friendly utility for your computer", [topic])
+                pending = {}
+                self.assertIsNone(self.pick(node, pending=pending))
+                self.assertIn("prova/esempio", pending)
+
+    def test_a_flagged_card_without_a_decision_is_not_published(self):
+        node = project("Phishing that avoids detection", ["mcp-server"])
+        self.assertIsNone(self.pick(node))
+        self.assertIsNotNone(self.pick(node, decisions(esempio="dentro")))
+
+    def test_the_decision_file_beats_every_other_rule(self):
+        node = project("Calendar and notes app", ["mcp-server"])
+        self.assertIsNotNone(self.pick(node))
+        self.assertIsNone(self.pick(node, decisions(esempio="fuori")))
+
+    def test_a_security_testing_tool_stays_only_in_sic_with_the_warning(self):
+        for description in ("Phishing awareness lab with a keylogger", "A calendar for teams"):
+            node = project(description, ["mcp-server"])
+            chosen = self.pick(node, decisions(esempio="sic"))
             with self.subTest(description):
-                node = project(description, topics)
-                self.assertIsNone(schede_repo.selected(node, date.today(), set(), list(schede_repo.taxa())))
-                self.assertTrue(schede_repo.controllo_github.harmful_reason({**node, "topics": topics}))
-
-    def test_defensive_and_neutral_tools_stay_in(self):
-        for description in (
-            "Spam filter for mail servers", "Ransomware decryptor and recovery tool", "Efficient DDoS protection proxy",
-            "Open-source anti-phishing training", "Malware analysis sandbox", "DPI bypass tool to circumvent censorship",
-            "An Android library that prevents your app from being pirated or cracked",
-            "Proxy panel for VLESS, Trojan and Warp configurations",
-        ):
-            with self.subTest(description):
-                self.assertEqual(schede_repo.controllo_github.harmful_reason({"description": description}), "")
-
-    def assertExcluded(self, description):
-        node = project(description, ["mcp-server"])  # un topic neutro dà una categoria: l'esclusione è del filtro
-        self.assertTrue(schede_repo.controllo_github.harmful_reason(node), description)
-        self.assertIsNone(schede_repo.selected(node, date.today(), set(), list(schede_repo.taxa())), description)
-
-    def assertStaysIn(self, description):
-        node = project(description, ["mcp-server"])
-        self.assertEqual(schede_repo.controllo_github.harmful_reason(node), "", description)
-        self.assertIsNotNone(schede_repo.selected(node, date.today(), set(), list(schede_repo.taxa())), description)
-
-    def test_a_defensive_word_does_not_excuse_a_harmful_purpose(self):
-        for description in (
-            "Protect your accounts with this bypass license activation tool",
-            "Spam sender research tool",
-            "Malware builder for security research",
-            "Ransomware generator to protect and detect weak backups",
-            "Phishing filter evasion toolkit",
-            "Protect against malware builders for Windows",
-            "Phishing kit for Office 365",
-        ):
-            with self.subTest(description):
-                self.assertExcluded(description)
-
-    def test_a_harmful_term_that_is_the_object_of_a_tool_is_never_excused(self):
-        for description in (
-            "Protect against keygen generators for Windows apps",
-            "Avoid detection with this stealer builder for browsers",
-            "Anti-detection token grabber builder",
-            "Defend against trojan generators: a trojan generator with antivirus evasion",
-            "Block detection: rootkit builder for Linux",
-            "A bomber for sms bomb attacks, detect and avoid blocks",
-            "Phishing page generator that can defeat a spam filter",
-            "Builder for ransomware that protects itself from antivirus",
-            "Keygen generator that will prevent license abuse",
-            "Antivirus evasion for stealer payloads",
-        ):
-            with self.subTest(description):
-                self.assertExcluded(description)
-
-    def test_defensive_security_descriptions_stay_in(self):
-        for description in (
-            "Protect your accounts: detects phishing pages and blocks them",
-            "Spam sender detection and research of abuse reports",
-            "Research toolkit for malware analysis and ransomware recovery",
-            "Antivirus that detects phishing pages",
-            "Prevent keygen abuse",
-            "Detect and block keygen use in licensed software",
-            "Protects users against infostealer attacks",
-            "Rootkit detection and removal tool",
-            "Phishing filter for mail servers",
-        ):
-            with self.subTest(description):
-                self.assertStaysIn(description)
-
-    def test_known_security_testing_tools_stay_in_with_a_warning_in_the_security_category(self):
-        for name, description in (
-            ("ESP32-Marauder", "A suite of WiFi/Bluetooth offensive and defensive tools for the ESP32"),
-            ("FZEasyMarauderFlash", "Flash ESP32 Marauder firmware onto the Flipper Zero WiFi dev board easily"),
-            ("XSStrike", "Most advanced XSS scanner."),
-            ("SecLists", "SecLists is the security tester's companion: lists used during security assessments"),
-            ("PayloadsAllTheThings", "A list of useful payloads and bypass for Web Application Security and Pentest/CTF"),
-            ("bbot", "OSINT automation for hackers."),
-        ):
-            with self.subTest(name):
-                node = project(description, name=name)
-                self.assertEqual(schede_repo.controllo_github.harmful_reason(node), "")
-                chosen = schede_repo.selected(node, date.today(), set(), list(schede_repo.taxa()))
-                self.assertIsNotNone(chosen)
                 self.assertEqual(chosen[2], "sic")
-                self.assertIn("da usare solo su sistemi e reti tuoi o con autorizzazione", chosen[4][0])
-                self.assertIn("only on systems and networks you own or are authorized to test", chosen[4][1])
+                for text in (*chosen[3], *chosen[4]):
+                    self.assertTrue("da usare solo su sistemi e reti tuoi o con autorizzazione" in text
+                                    or "only on systems and networks you own or are authorized to test" in text)
+                self.assertIn("da usare solo su sistemi e reti tuoi o con autorizzazione", chosen[3][0] + chosen[4][0])
+                self.assertIn("only on systems and networks you own or are authorized to test", chosen[3][1] + chosen[4][1])
+
+    def test_an_undecided_flag_blocks_the_importer(self):
+        self.assertEqual(schede_repo.decisioni_repo.senza_decisione({}, FRASI.with_name("non-esiste.tsv")), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "da-decidere.tsv"
+            schede_repo.decisioni_repo.scrivi_da_decidere({"prova/uno": ("parole", "d", ["t"]), "prova/due": ("topic", "d", [])}, path)
+            self.assertEqual(sorted(schede_repo.decisioni_repo.senza_decisione({}, path)), ["prova/due", "prova/uno"])
+            self.assertEqual(schede_repo.decisioni_repo.senza_decisione(decisions(uno="dentro", due="fuori"), path), [])
+            with self.assertRaises(ValueError):
+                schede_repo.catalogo_repo.build([], set(), {}, path)
+
+    def test_the_feed_drops_a_fuori_card_and_rewrites_a_sic_card(self):
+        card = {"repo": "https://github.com/prova/esempio", "category": "dati",
+                "description": {"it": "Fa altro. Il codice è disponibile gratis. Nessuna release.",
+                                "en": "Does other. The code is available free of charge. No release."},
+                "audience": {"it": "Chi vuole.", "en": "People."}}
+        self.assertIsNone(schede_repo.decisioni_repo.applica(card, decisions(esempio="fuori")))
+        self.assertEqual(schede_repo.decisioni_repo.applica(card, decisions(esempio="dentro")), card)
+        sic = schede_repo.decisioni_repo.applica(card, decisions(esempio="sic"))
+        self.assertEqual(sic["category"], "sic")
+        self.assertIn("autorizzazione", sic["description"]["it"] + sic["audience"]["it"])
+        self.assertIn("authorized", sic["description"]["en"] + sic["audience"]["en"])
+        self.assertTrue(sic["description"]["it"].endswith("Il codice è disponibile gratis. Nessuna release."))
+
+    def test_the_decision_file_of_the_repository_is_well_formed_and_every_flag_is_decided(self):
+        table = schede_repo.decisioni_repo.carica()
+        self.assertEqual(schede_repo.decisioni_repo.senza_decisione(table), [])
+        for repo in ("justcallmekoko/esp32marauder", "fr4nkfletcher/esp32-marauder-cheap-yellow-display", "skeletonman03/fzeasymarauderflash"):
+            self.assertEqual(table.get(repo, ("",))[0], "sic", repo)
 
     def test_a_platform_name_alone_does_not_make_a_messaging_tool(self):
         taxonomy = list(schede_repo.taxa())

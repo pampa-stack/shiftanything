@@ -45,79 +45,40 @@ HARM_TERMS = re.compile(
     r"(?:verification|age[\s_-]*(?:check|gate|verification|restriction)s?|captchas?|paywalls?|licen[sc]es?|activation|trial|kyc|otp|2fa|drm)\b)(?![^\W_])",
     re.IGNORECASE,
 )
-# Parole che da sole non rendono difensivo uno strumento: «research tool» descrive anche chi fa spam.
-STRONG_DEFENSIVE = re.compile(
-    r"\b(?:detect\w*|protect\w*|prevent\w*|defen[cs]\w*|block\w*|filter\w*|anti[\s_-]?\w+|mitigat\w*|scanner|"
-    r"decrypt\w*|recover\w*|removal|remov\w*|forensic\w*|sandbox\w*|honeypot\w*|avoid\w*)\b",
+# Topic GitHub che mettono un repo fra i casi da decidere (oltre ai termini del testo): da soli non escludono nulla.
+HARM_TOPICS = frozenset({
+    "malware", "phishing", "exploit", "exploits", "wifi-hacking", "wifi-cracking", "rat", "stealer", "keylogger",
+    "ransomware", "botnet", "ddos", "credential-stealer", "infostealer", "password-stealer", "token-grabber",
+    "trojan", "rootkit", "spyware", "backdoor", "c2", "hacking-tool", "hacking-tools", "password-cracker",
+    "spammer", "sms-bomber", "keygen", "crack", "cracked", "cheat", "cheats", "aimbot", "doxxing", "dox",
+    "credential-harvesting", "account-checker", "hwid-spoofer", "bypass", "evasion", "av-evasion", "antivirus-evasion",
+    "social-engineering", "deauth",
+})
+
+
+# Parole di sicurezza offensiva, elusione e sblocco: troppo generiche per escludere, giuste per far decidere una persona.
+SEGNALI = re.compile(
+    r"(?<![^\W_])(?:marauder|offensive|pentest\w*|red[\s_-]?team\w*|exploit\w*|payloads?|wi-?fi[\s_-]*(?:attack|crack\w*|hack\w*)|"
+    r"jailbreak\w*|anti[\s_-]?detect\w*|undetect\w*|stealth\w*|bypass\w*|evad\w*|evasion|spoof\w*|rogue[\s_-]*ap|hacking|"
+    r"deauth\w*|unleashed|unlocked|jamm\w*)(?![^\W_])",
     re.IGNORECASE,
 )
-# Chi produce, elude o distribuisce: se il termine dannoso è l'oggetto di uno di questi, nessuna parola difensiva lo scusa.
-TOOL_NOUN = re.compile(
-    r"(?:builders?|generators?|creators?|makers?|senders?|bombers?|grabbers?|stealers?|booters?|stressers?|droppers?|"
-    r"loaders?|crackers?|spoofers?|launchers?|crypters?|packers?|injectors?|keygens?|evasion|evad\w+|bypass\w*|obfuscat\w*)",
-    re.IGNORECASE,
-)
-TOOL_OF = re.compile(TOOL_NOUN.pattern + r"\W+(?:for|of)\W+(?:(?:a|an|the|your|any)\W+)?$", re.IGNORECASE)
-# La difesa vale solo se la parola difensiva regge il termine dannoso: niente «with», «using», «this» in mezzo.
-DEFENDED_TERM = re.compile(
-    r"(?:prevent\w*|protect\w*|detect\w*|block\w*|against|anti[\s_-]?)\W+"
-    r"(?:(?!(?:with|using|via|by|through|this|that|which)\b)\w+\W+){0,6}?"
-    r"(?:crack|pirat|phish|spam|malware|ransom|botnet|ddos|keylog|(?:info)?steal|bypass|cheat|keygen|bomb|grab|troj|rootkit)\w*"
-    r"(?:\W+(?:or|and)\W+\w+)?", re.IGNORECASE,
-)
-_TOKEN = re.compile(r"\w+|[.;,:!?()]")
-
-
-def _is_tool_object(text, match):
-    """Il termine dannoso è l'oggetto di uno strumento che lo produce, elude o distribuisce.
-
-    Conta un nome di strumento dentro il termine composto («malware builders»), nelle due parole dopo,
-    o subito prima con «for/of» («builder for ransomware»). Un nome seguito da una parola difensiva
-    («spam sender detection») è la cosa rilevata, non lo strumento.
-    """
-    if TOOL_OF.search(text[:match.start()]):
-        return True
-    inside = _TOKEN.findall(match.group(0))
-    tokens = inside + _TOKEN.findall(text[match.end():])[:3]
-    # Un termine da solo («stealer») non è lo strumento: conta l'ultima parola solo nei composti.
-    first = len(inside) - 1 if len(inside) > 1 else len(inside)
-    for i in range(first, min(len(inside) + 2, len(tokens))):
-        if not tokens[i].isalnum() and tokens[i] != "_":
-            if i >= len(inside):
-                break  # la punteggiatura chiude la frase
-            continue
-        if TOOL_NOUN.fullmatch(tokens[i]) and not (i + 1 < len(tokens) and STRONG_DEFENSIVE.fullmatch(tokens[i + 1])):
-            return True
-    return False
-
-
-def _guarded_by_defense(text, match):
-    """Una parola difensiva forte sta entro due parole dal termine dannoso."""
-    before = re.findall(r"\w+", text[:match.start()])[-2:]
-    after = re.findall(r"\w+", text[match.end():])[:2]
-    return any(STRONG_DEFENSIVE.fullmatch(word) for word in before + after)
-
-
-def _strip_defended(pattern, text):
-    """Toglie «protect against phishing» ecc., ma non quando il termine è l'oggetto di un builder, kit o simili."""
-    return pattern.sub(lambda hit: hit.group(0) if _is_tool_object(text, hit) else " ", text)
 
 
 def harmful_reason(metadata):
-    """Strumenti dannosi dichiarati: phishing, stealer, RAT, keylogger, ransomware, botnet, DDoS, spam, bypass di verifiche, crack e cheat."""
-    topics = metadata.get("topics") or []
-    parts = [metadata.get("description"), metadata.get("name"), *(topics if isinstance(topics, list) else [])]
+    """Segnala, non decide: restituisce il motivo se nome, descrizione o topic GitHub toccano uno strumento che può colpire altri.
+
+    Nessuna parola difensiva lo scusa e nessuna parola lo esclude: chi segnala manda il repo a una decisione per repo
+    (`decisioni_repo`, `data/repo/strumenti-esclusi.tsv`). Una regola sulle parole lascia sempre passare qualcosa;
+    il costo di un falso allarme è una riga «dentro» nel file delle decisioni."""
+    topics = [t for t in (metadata.get("topics") or []) if isinstance(t, str)] if isinstance(metadata.get("topics"), list) else []
+    parts = [metadata.get("description"), metadata.get("name"), *topics]
     text = " ".join(part for part in parts if isinstance(part, str))
-    if not HARM_TERMS.search(text):
-        return ""
-    # «spam filter», «ransomware decryptor», «protect against phishing»: la difesa toglie il termine coperto,
-    # poi il termine dannoso si ricontrolla su quello che resta.
-    text = _strip_defended(re.compile(r"anti[\s_-]*phish\w*", re.I), text)
-    text = _strip_defended(DEFENDED_TERM, text)
-    found = list(HARM_TERMS.finditer(text))
-    if all(_guarded_by_defense(text, hit) and not _is_tool_object(text, hit) for hit in found):
-        return ""
-    return "strumento dannoso dichiarato"
+    if any(topic.lower() in HARM_TOPICS for topic in topics):
+        return "topic GitHub da decidere"
+    if HARM_TERMS.search(text) or SEGNALI.search(text):
+        return "parole da decidere"
+    return ""
 
 
 def request(query):

@@ -13,6 +13,7 @@ from urllib.parse import quote
 
 import catalogo_repo
 import controllo_github
+import decisioni_repo
 import importatore_fonti
 import schede_importate
 import standard_installabile as standard
@@ -141,7 +142,16 @@ def matching_ecos(cache, entry):
             "pushed": (row.get("pushed_at") or "")[:10]}
 
 
-def selected(node, today, installed, taxonomy, review=None):
+def selected(node, today, installed, taxonomy, review=None, decisions=None, pending=None):
+    """La scheda scelta per il nodo GitHub, o None.
+
+    La decisione per repo (`decisioni_repo`) viene prima di ogni altra regola: `fuori` esclude, `sic` fissa categoria e
+    frase d'uso autorizzato, `dentro` toglie la segnalazione. Le parole e i topic GitHub non decidono: un repo segnalato
+    e non deciso non si pubblica e finisce in `pending` (poi in `data/repo/da-decidere.tsv`)."""
+    decisions = decisioni_repo.carica() if decisions is None else decisions
+    decision = decisions.get(node["nameWithOwner"].lower(), (None,))[0]
+    if decision == decisioni_repo.FUORI:
+        return None
     repo = "https://github.com/" + node["nameWithOwner"]
     license_id = (node.get("licenseInfo") or {}).get("spdxId")
     topics = [row["topic"]["name"] for row in node["repositoryTopics"]["nodes"]]
@@ -151,9 +161,14 @@ def selected(node, today, installed, taxonomy, review=None):
             or node["stargazerCount"] <= 1000 or not cutoff(today).isoformat() <= (node["pushedAt"] or "")[:10] <= today.isoformat()
             or AWESOME.search(node["name"]) or "awesome-list" in topics
             or COLLECTION.search(description)
-            or controllo_github.adult_reason({**node, "topics": topics})
-            or controllo_github.harmful_reason({**node, "topics": topics})):
+            or controllo_github.adult_reason({**node, "topics": topics})):
         return None
+    if decision is None and (reason := controllo_github.harmful_reason({**node, "topics": topics})):
+        if pending is not None:
+            pending[node["nameWithOwner"]] = reason, description, topics
+        return None
+    if decision == decisioni_repo.SIC:
+        return repo, license_id, "sic", *decisioni_repo.SIC_COPIA
     if review and (copy := review.get(node["nameWithOwner"].lower())):
         return repo, license_id, *copy
     # Prefer the declared purpose to features mentioned later in the summary.
@@ -231,13 +246,14 @@ def priority_text(node):
     return " ".join([node["name"], node.get("description") or "", *topics])
 
 
-def project_cards(nodes, directory, today, count, github=None, *, exclude=(), rank=False, first=None):
+def project_cards(nodes, directory, today, count, github=None, *, exclude=(), rank=False, first=None, pending=None):
     apps = read(ROOT / "crates/core/curated.json")
     installed = {app["repo"].lower().rstrip("/") for app in apps}
     installed.update(repo.lower().rstrip("/") for repo in standard.flathub_verificati().values())
     installed.update(repo.lower().rstrip("/") for repo in exclude)
     taxonomy = list(taxa())
     review = reviewed_copy()
+    decisions = decisioni_repo.carica()
     github = github or controllo_github.Releases()
     releases = standard.BatchReleaseCache(directory / "releases", today)
     seen, entries, evidence = set(), [], []
@@ -250,7 +266,7 @@ def project_cards(nodes, directory, today, count, github=None, *, exclude=(), ra
                 continue
             seen.add(node["nameWithOwner"].lower())
             stats["read"] += 1
-            if chosen := selected(node, today, installed, taxonomy, review):
+            if chosen := selected(node, today, installed, taxonomy, review, decisions, pending):
                 yield node, chosen
 
     eligible = candidates()
@@ -336,8 +352,14 @@ def main():
         nodes = rows
     else:
         nodes = chain(extra, search_index(github, directory, args.date, 1001, 2**31 - 1))
+    pending = {}
     entries, evidence = project_cards(
-        nodes, directory, args.date, args.count, github, exclude=exclude, rank=bool(args.github_pages or args.exclude_existing), first=args.prima)
+        nodes, directory, args.date, args.count, github, exclude=exclude, rank=bool(args.github_pages or args.exclude_existing),
+        first=args.prima, pending=pending)
+    if pending:
+        decisioni_repo.scrivi_da_decidere(pending)
+        parser.exit(1, f"{len(pending)} repo segnalati senza decisione: vedi {decisioni_repo.DA_DECIDERE.relative_to(ROOT)}; "
+                       f"nessun lotto si pubblica finché non stanno in {decisioni_repo.DECISIONI.relative_to(ROOT)}\n")
     if len(entries) != args.count:
         parser.exit(1, f"Solo {len(entries)} schede pubblicabili su {args.count} richieste\n")
     args.out.mkdir(parents=True, exist_ok=True)

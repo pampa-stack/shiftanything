@@ -444,3 +444,84 @@ fn a_link_at_the_destination_is_never_followed_replaced_or_removed() {
     assert!(std::fs::symlink_metadata(&link).unwrap().file_type().is_symlink());
     assert_eq!(std::fs::read_to_string(real.join("README.md")).unwrap(), "mine");
 }
+
+fn link(path: &str, target: &str) -> (String, tar::EntryType, u32, Vec<u8>, String) {
+    (path.into(), tar::EntryType::Symlink, 0o777, vec![], target.into())
+}
+
+fn dir(path: &str) -> (String, tar::EntryType, u32, Vec<u8>, String) {
+    (path.into(), tar::EntryType::Directory, 0o755, vec![], String::new())
+}
+
+#[cfg(unix)]
+#[test]
+fn relative_links_that_stay_inside_the_folder_are_installed_as_links() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = project.path().join("widget");
+    let bytes = build(vec![
+        dir("widget-v1/"),
+        dir("widget-v1/docs/"),
+        dir("widget-v1/skills/"),
+        file("widget-v1/README.md", "readme"),
+        file("widget-v1/docs/guide.md", "guide"),
+        // A link written before its target in the archive, a link up one level, one onto a folder.
+        link("widget-v1/docs/readme-link", "../README.md"),
+        link("widget-v1/docs/same", "./guide.md"),
+        link("widget-v1/skills/docs", "../docs"),
+        link("widget-v1/root", "."),
+    ]);
+    install_pinned(&bytes, &source("v1", &bytes), &dest, ENTRY, REPO).unwrap();
+    assert_eq!(std::fs::read_to_string(dest.join("docs/readme-link")).unwrap(), "readme");
+    assert_eq!(std::fs::read_to_string(dest.join("docs/same")).unwrap(), "guide");
+    assert_eq!(std::fs::read_to_string(dest.join("skills/docs/guide.md")).unwrap(), "guide");
+    assert!(std::fs::symlink_metadata(dest.join("docs/readme-link")).unwrap().file_type().is_symlink());
+    // Removing the install removes the links and never what they point at.
+    crate::ai_install::remove_clone(&dest, ENTRY).unwrap();
+    assert!(names(project.path()).is_empty());
+}
+
+#[test]
+fn links_that_leave_the_folder_or_lead_elsewhere_are_refused_and_leave_the_project_as_it_was() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = project.path().join("widget");
+    let base = || vec![dir("widget-v1/"), dir("widget-v1/a/"), file("widget-v1/a/x.txt", "x"), file("widget-v1/top.txt", "top")];
+    let with = |extra: Vec<(String, tar::EntryType, u32, Vec<u8>, String)>| {
+        let mut all = base();
+        all.extend(extra);
+        build(all)
+    };
+    let hostile = [
+        ("absolute", with(vec![link("widget-v1/l", "/etc/passwd")])),
+        ("absolute inside", with(vec![link("widget-v1/l", "/widget-v1/top.txt")])),
+        ("up out of the folder", with(vec![link("widget-v1/l", "../top.txt")])),
+        ("up out of a deep folder", with(vec![link("widget-v1/a/l", "../../../x")])),
+        ("up and back in by name", with(vec![link("widget-v1/l", "../widget-v1/top.txt")])),
+        ("to another link", with(vec![link("widget-v1/one", "top.txt"), link("widget-v1/two", "one")])),
+        ("through a link to a folder", with(vec![link("widget-v1/d", "a"), link("widget-v1/l", "d/x.txt")])),
+        ("a link inside a link", with(vec![link("widget-v1/d", "a"), link("widget-v1/d/l", "../top.txt")])),
+        ("to nothing", with(vec![link("widget-v1/l", "missing.txt")])),
+        ("empty target", with(vec![link("widget-v1/l", "")])),
+        ("backslash", with(vec![link("widget-v1/l", "a\\x.txt")])),
+        ("hard link", with(vec![("widget-v1/h".into(), tar::EntryType::Link, 0o644, vec![], "widget-v1/top.txt".into())])),
+        (
+            "link to a device entry",
+            with(vec![("widget-v1/null".into(), tar::EntryType::Char, 0o666, vec![], String::new()), link("widget-v1/l", "null")]),
+        ),
+        ("link where a file is", with(vec![link("widget-v1/top.txt", "a/x.txt")])),
+    ];
+    for (label, bytes) in hostile {
+        assert!(install_pinned(&bytes, &source("v1", &bytes), &dest, ENTRY, REPO).is_err(), "{label}");
+        assert!(names(project.path()).is_empty(), "{label}: left {:?}", names(project.path()));
+    }
+}
+
+#[test]
+fn an_archive_of_too_many_entries_stays_refused_when_links_make_up_the_count() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = project.path().join("widget");
+    let mut all = vec![file("widget-v1/t", "t")];
+    all.extend((0..=MAX_FILES).map(|n| link(&format!("widget-v1/l{n}"), "t")));
+    let bytes = build(all);
+    let error = install_pinned(&bytes, &source("v1", &bytes), &dest, ENTRY, REPO).unwrap_err();
+    assert!(error.contains("too many files"), "{error}");
+}

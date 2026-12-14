@@ -288,7 +288,8 @@ fn scan(archive: &[u8], limits: &Limits) -> Result<(), String> {
 }
 
 /// Unpack a GitHub tag `.tar.gz` into `to`, dropping its single top folder. Refuses a path that
-/// leaves the folder, a link or any entry that is not a plain file or folder, a second top
+/// leaves the folder, a link that is absolute, leaves the folder, points at another link or at
+/// nothing, a hard link or any entry that is not a plain file, folder or link, a second top
 /// folder, and an archive of too many or too large files.
 fn unpack(archive: &[u8], to: &Path) -> Result<(), String> {
     unpack_with(archive, to, &LIMITS)
@@ -300,6 +301,7 @@ fn unpack_with(archive: &[u8], to: &Path, limits: &Limits) -> Result<(), String>
     let mut tarball = tar::Archive::new(stream(archive, limits));
     let entries = tarball.entries().map_err(|e| format!("the archive is not a .tar.gz file ({e})"))?;
     let mut top: Option<std::ffi::OsString> = None;
+    let mut links: Vec<(PathBuf, PathBuf)> = Vec::new();
     let mut count = 0usize;
     let mut written = 0u64;
     for entry in entries {
@@ -335,7 +337,20 @@ fn unpack_with(archive: &[u8], to: &Path, limits: &Limits) -> Result<(), String>
         let is_dir = match kind {
             EntryType::Directory => true,
             EntryType::Regular | EntryType::Continuous => false,
-            EntryType::Symlink | EntryType::Link => return Err(format!("the archive holds a link ({shown}); it is not installed")),
+            EntryType::Symlink => {
+                // Created after every file is written, once the target can be checked.
+                let target = entry
+                    .link_name()
+                    .map_err(|e| format!("the archive has an unreadable link ({e})"))?
+                    .map(std::borrow::Cow::into_owned)
+                    .unwrap_or_default();
+                if relative.as_os_str().is_empty() {
+                    return Err(format!("the archive has a link where its top folder should be: {shown}"));
+                }
+                links.push((relative, target));
+                continue;
+            }
+            EntryType::Link => return Err(format!("the archive holds a hard link ({shown}); it is not installed")),
             _ => return Err(format!("the archive holds something that is not a file or folder ({shown}); it is not installed")),
         };
         if relative.as_os_str().is_empty() {
@@ -372,7 +387,63 @@ fn unpack_with(archive: &[u8], to: &Path, limits: &Limits) -> Result<(), String>
     if top.is_none() {
         return Err("the archive is empty".into());
     }
+    make_links(to, &links)
+}
+
+/// The place a relative link at `link` points to, as a path inside the unpacked folder: no root,
+/// no drive, and `..` never above the folder. Nothing on disk is read.
+fn link_target(link: &Path, target: &Path) -> Result<PathBuf, String> {
+    let mut at: Vec<&std::ffi::OsStr> = link.parent().into_iter().flat_map(Path::components).filter_map(|c| c.as_os_str().into()).collect();
+    if target.as_os_str().is_empty() || target.to_string_lossy().contains('\\') {
+        return Err(format!("the archive has a link ({}) with no usable target; it is not installed", link.display()));
+    }
+    for part in target.components() {
+        match part {
+            Component::Normal(name) => at.push(name),
+            Component::CurDir => {}
+            Component::ParentDir if at.pop().is_some() => {}
+            _ => return Err(format!("the archive has a link ({}) that leaves its folder; it is not installed", link.display())),
+        }
+    }
+    Ok(at.into_iter().collect())
+}
+
+/// Create the links an archive holds, only the relative ones whose target is, once resolved, a
+/// file or folder of the archive itself: not another link, not under one, not missing. A link
+/// is written last so nothing is ever written through it.
+fn make_links(to: &Path, links: &[(PathBuf, PathBuf)]) -> Result<(), String> {
+    if links.is_empty() {
+        return Ok(());
+    }
+    let link_paths: std::collections::HashSet<&Path> = links.iter().map(|(path, _)| path.as_path()).collect();
+    for (path, target) in links {
+        if path.ancestors().skip(1).any(|up| link_paths.contains(up)) {
+            return Err(format!("the archive has something inside a link ({}); it is not installed", path.display()));
+        }
+        let resolved = link_target(path, target)?;
+        if resolved.ancestors().any(|up| link_paths.contains(up) && !up.as_os_str().is_empty()) {
+            return Err(format!("the archive has a link ({}) to another link; it is not installed", path.display()));
+        }
+        let real = to.join(&resolved);
+        let kind = std::fs::symlink_metadata(&real).map(|meta| meta.file_type());
+        if !kind.is_ok_and(|kind| kind.is_file() || kind.is_dir()) {
+            return Err(format!("the archive has a link ({}) to something it does not hold; it is not installed", path.display()));
+        }
+    }
+    for (path, target) in links {
+        make_link(&to.join(path), target)?;
+    }
     Ok(())
+}
+
+#[cfg(unix)]
+fn make_link(at: &Path, target: &Path) -> Result<(), String> {
+    std::os::unix::fs::symlink(target, at).map_err(|e| format!("couldn't create the link {} ({e})", at.display()))
+}
+
+#[cfg(not(unix))]
+fn make_link(at: &Path, _target: &Path) -> Result<(), String> {
+    Err(format!("the archive holds a link ({}); links are not installed on this system", at.display()))
 }
 
 #[cfg(test)]

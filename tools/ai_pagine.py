@@ -111,11 +111,12 @@ def badge_licenza(lingua, voce):
 
 
 def voci_installabili(ai):
-    """Gli id delle voci con Installa vero: quelle di `ai-install.json`, e per il tipo Repo solo se hanno `pin` (tag fisso con hash,
-    #578). Una Repo senza pin non si installa: il tasto resta «in arrivo» e non è un Installa finto."""
+    """Gli id delle voci con Installa vero: quelle di `ai-install.json` che il codice sa installare. Una Repo o una skill si installa
+    solo da un tag fisso con hash (`source`, #578): senza, il tasto resta «in arrivo» e non è un Installa finto. Un MCP si installa
+    dal suo comando, senza `source`."""
     tipo = {voce["id"]: voce["kind"] for voce in ai["entries"]}
     dati = json.loads(INSTALL.read_text(encoding="utf-8"))["entries"]
-    return {voce["id"] for voce in dati if tipo.get(voce["id"]) != "repo" or voce.get("pin")}
+    return {voce["id"] for voce in dati if tipo.get(voce["id"]) == "mcp" or voce.get("source")}
 
 
 def applica(design, ai, lingua, programmi):

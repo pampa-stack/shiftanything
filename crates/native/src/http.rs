@@ -343,6 +343,14 @@ impl Http {
         Self::get_bytes_with(agent, physical.as_ref(), max)
     }
 
+    /// GET one large file (a source archive) with the download client, which allows minutes for
+    /// the body instead of seconds. `Ok(None)` for a 404; more than `max` bytes is refused.
+    pub fn get_archive_bytes(&self, url: &str, max: usize) -> Result<Option<Vec<u8>>, String> {
+        let agent = if is_loopback(url) { &self.direct_download } else { &self.download };
+        let (physical, agent) = self.request(url, agent)?;
+        Self::get_bytes_with(agent, physical.as_ref(), max)
+    }
+
     /// Nightly-only transport: one bounded decoded body and one elapsed-time budget, including
     /// redirects and body reads. Callers own logical URLs and the overall discovery budget;
     /// this method owns transport failure/backoff, not authoritative absence (except HTTP 404).

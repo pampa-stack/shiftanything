@@ -25,8 +25,6 @@ ETICHETTE = {
     "spiegazioni_intermedio": ("Intermedio", "Intermediate"),
     "ai": ("Strumento AI", "AI tool"),
     "ai_installa": ("Installa", "Install"),
-    "ai_in_arrivo": ("Installa · in arrivo", "Install · coming soon"),
-    "ai_in_arrivo_nota": ("L'installazione arriva in una prossima versione.", "Installation arrives in a later version."),
     "ai_compatibile": ("Funziona con", "Works with"),
     "ai_compatibile_nota": (
         "Secondo la documentazione del programma, non provato con questa voce.",
@@ -82,17 +80,6 @@ def categorie(design, categorie_ai):
     design.CATEGORY_GROUPS = (*design.CATEGORY_GROUPS, (GRUPPO[0], tuple(chiavi)))
 
 
-def pulsante_in_arrivo(lingua, app):
-    """Il tasto Installa delle voci AI senza installazione verificata: presente, disattivato, con «in arrivo». Non ha `data-native-app`:
-    il ciclo di `native.js` che riscrive ogni secondo i tasti delle app non lo tocca e non può mostrare «Download non disponibile»."""
-    testo = ETICHETTE["ai_in_arrivo"][lingua_indice(lingua)]
-    nota = ETICHETTE["ai_in_arrivo_nota"][lingua_indice(lingua)]
-    return (
-        f'<button class="btn" type="button" data-ai-install="{escape(app["id"])}" disabled '
-        f'aria-label="{escape(testo)}" title="{escape(nota)}">{escape(testo)}</button>'
-    )
-
-
 def pulsante_installa(lingua, app, kind):
     """Il tasto Installa di una voce con installazione verificata (#211): attivo, apre la finestra «dove installare» (`ai-install.js`).
     Come quello spento non ha `data-native-app`: il ciclo dei tasti delle app di `native.js` non lo tocca."""
@@ -133,7 +120,7 @@ def badge_licenza(lingua, voce):
 
 def applica(design, ai, lingua, programmi):
     """Collega il generatore alle voci AI per questa lingua: dopo la chiamata `design.listing` le disegna con i suoi componenti.
-    Il tasto Installa è attivo solo per le voci di `ai-install.json` (installazione verificata, #211); le altre restano «in arrivo»."""
+    Il tasto Installa è attivo solo per le voci di `ai-install.json` (installazione verificata, #211); le altre non hanno il tasto."""
     voci = {voce["id"]: voce for voce in ai["entries"]}
     installabili = {voce["id"] for voce in json.loads(INSTALL.read_text(encoding="utf-8"))["entries"]}
     originali = {nome: getattr(design, nome) for nome in ("action", "app_attributes", "card", "detail_content")}
@@ -154,7 +141,7 @@ def applica(design, ai, lingua, programmi):
             return originali["action"](lang, app)
         if app["id"] in installabili:
             return pulsante_installa(lang, app, voci[app["id"]]["kind"])
-        return pulsante_in_arrivo(lang, app)
+        return ""  # nessuna installazione verificata: niente tasto, né spento né «in arrivo» (card, riga e dettaglio)
 
     def scheda(lang, app, **extra):
         html = originali["card"](lang, app, **extra)

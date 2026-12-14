@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -39,11 +40,12 @@ def edition_of(cards, verified, stale=False, auto=None):
     return base
 
 
-def commit(root, version, windows, stale_edition=False, proven=None, auto=None, consent=None, repo_lines=None, installable=None):
+def commit(root, version, windows, stale_edition=False, proven=None, auto=None, consent=None, repo_lines=None, installable=None, installable_head=None, raw_installable=None):
     """`repo_lines`: righe di `data/repo/repo-verificati.jsonl`, il file da cui nasce il feed Repo pubblicato;
     `proven`: sistema → {id: versione provata} al posto di quella uguale alla scheda (v1.0) per ogni app verificata (#385);
     `False` lascia `verified-versions.json` fuori dal commit; `installable`: sistema → app di `frontend/installabili.json` (#674),
-    di base tante quante le verificate di quel sistema; `False` lascia il file fuori dal commit."""
+    di base tante quante le verificate di quel sistema; `False` lascia il file fuori dal commit; `installable_head`: campi `format` e `date`
+    al posto di quelli buoni (#677); `raw_installable`: il testo del file, anche rotto."""
     ids = [f"app-{n}" for n in range(30)]
     cards = [{"id": app, "release": {"version": "v1.0"}} for app in ids]
     verified = {
@@ -63,14 +65,15 @@ def commit(root, version, windows, stale_edition=False, proven=None, auto=None, 
     if proven is not False:
         files[f"{TAURI}/verified-versions.json"] = versions
     if installable is not False:
-        files[f"{TAURI}/frontend/installabili.json"] = {"date": "2026-12-13", "format": "shift-installabili-v1", "systems": installable or {
+        files[f"{TAURI}/frontend/installabili.json"] = {"date": (date.today() - timedelta(days=1)).isoformat(), "format": "shift-installabili-v1",
+                                                         **(installable_head or {}), "systems": installable or {
             "macos": ids[:2], "linux": ids[:2], "windows": ids[:windows]}}
     if auto is not None:
         files[f"{TAURI}/auto-checked-platforms.json"] = auto
     for name, data in files.items():
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(data), encoding="utf-8")
+        path.write_text(raw_installable if raw_installable is not None and name.endswith("installabili.json") else json.dumps(data), encoding="utf-8")
     if repo_lines is not None:
         path = root / "data/repo/repo-verificati.jsonl"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -159,6 +162,57 @@ class ReleaseNotesTests(unittest.TestCase):
             code, out, err = self.run_notes(notes, root, broken)
             self.assertEqual(code, 2)
             self.assertIn("linux", err)
+
+    def stopped(self, **kwargs):
+        notes = load_script()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            ref = commit(root, "0.1.0", windows=2, **kwargs)
+            code, out, err = self.run_notes(notes, root, ref)
+        self.assertEqual(code, 2, out)
+        self.assertEqual(out, "")
+        return err
+
+    def test_an_id_the_catalog_of_the_same_edition_does_not_have_is_not_counted(self):
+        # #677: a wrong or removed ID would make the notes say N+1 while the App section shows N.
+        err = self.stopped(installable={"macos": ["app-1"], "linux": ["app-1", "app-gone"], "windows": ["app-1"]})
+        self.assertIn("app-gone", err)
+        self.assertIn("linux", err)
+
+    def test_a_file_of_another_format_or_without_a_date_is_stopped(self):
+        # #677: the same format and date that tools/installabili_sistema.py knows.
+        self.assertIn("format", self.stopped(installable_head={"format": "shift-installabili-v0"}))
+        self.assertIn("date", self.stopped(installable_head={"date": "ieri"}))
+
+    def test_a_file_older_than_thirty_days_is_stopped_and_thirty_is_fine(self):
+        # #677: the age rule of `installabili_sistema.py --scadenza`: a stale file would announce expired numbers as current.
+        old = (date.today() - timedelta(days=31)).isoformat()
+        self.assertIn("30", self.stopped(installable_head={"date": old}))
+        notes = load_script()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            ref = commit(root, "0.1.0", windows=2, installable_head={"date": (date.today() - timedelta(days=30)).isoformat()})
+            code, _, err = self.run_notes(notes, root, ref)
+        self.assertEqual(code, 0, err)
+
+    def test_a_broken_installabili_json_names_the_file(self):
+        # #677: a JSON that does not parse says which file, not just "Expecting value".
+        self.assertIn("installabili.json", self.stopped(raw_installable="{not json"))
+
+    def test_counts_json_says_which_number_is_the_app_count(self):
+        # #677: `sistemi/*/dopo` are recipes (they can differ from the apps); the app count of the notes is `install`.
+        notes = load_script()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            ref = commit(root, "0.1.0", windows=2)
+            code, _, err = self.run_notes(notes, root, ref, "--counts-out", str(root / "counts.json"))
+            written = json.loads((root / "counts.json").read_text(encoding="utf-8"))
+        self.assertEqual(code, 0, err)
+        self.assertIn("install", written["nota_sistemi"])
+        self.assertIn("ricett", written["nota_sistemi"])
 
     def test_counts_json_counts_the_repo_cards_of_the_published_feed(self):
         # The Repo cards live in data/repo/repo-verificati.jsonl and reach the launcher through the feed `catalogo_repo.py` builds;

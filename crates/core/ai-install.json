@@ -17,57 +17,6 @@
    "verified_by_us": false
   },
   {
-   "id": "ai-mattpocock--skills",
-   "source": {
-    "tag": "v1.3.2",
-    "commit": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
-    "archive": "https://codeload.github.com/mattpocock/skills/tar.gz/refs/tags/v1.3.2",
-    "sha256": "74c155a89776b00c5a0d9bd196cc8b8208d45890bf0665f0619b4fafdf74c7bc",
-    "bytes": 262262
-   },
-   "verified_by_us": false,
-   "skills": [
-    "skills/engineering/ask-matt",
-    "skills/engineering/code-review",
-    "skills/engineering/codebase-design",
-    "skills/engineering/diagnosing-bugs",
-    "skills/engineering/domain-modeling",
-    "skills/engineering/grill-with-docs",
-    "skills/engineering/implement",
-    "skills/engineering/implement-spec",
-    "skills/engineering/improve-codebase-architecture",
-    "skills/engineering/pr",
-    "skills/engineering/prototype",
-    "skills/engineering/research",
-    "skills/engineering/retro",
-    "skills/engineering/setup-matt-pocock-skills",
-    "skills/engineering/tdd",
-    "skills/engineering/to-spec",
-    "skills/engineering/to-tickets",
-    "skills/engineering/triage",
-    "skills/engineering/wayfinder",
-    "skills/engineering/wizard",
-    "skills/in-progress/chief-of-staff",
-    "skills/in-progress/claude-handoff",
-    "skills/in-progress/loop-me",
-    "skills/in-progress/setup-ts-deep-modules",
-    "skills/in-progress/writing-beats",
-    "skills/in-progress/writing-fragments",
-    "skills/in-progress/writing-shape",
-    "skills/misc/git-guardrails-claude-code",
-    "skills/misc/migrate-to-shoehorn",
-    "skills/misc/scaffold-exercises",
-    "skills/misc/setup-pre-commit",
-    "skills/productivity/grill-me",
-    "skills/productivity/grilling",
-    "skills/productivity/handoff",
-    "skills/productivity/teach",
-    "skills/productivity/to-questionnaire",
-    "skills/productivity/wait-what",
-    "skills/productivity/writing-for-agents"
-   ]
-  },
-  {
    "id": "ai-obra--superpowers",
    "source": {
     "tag": "v7.1.0",
@@ -107,17 +56,6 @@
    "verified_by_us": false
   },
   {
-   "id": "ai-n8n-io--n8n",
-   "source": {
-    "tag": "n8n@3.5.6",
-    "commit": "e0804bab8702a0a0313b632e4180f3a3cfff4226",
-    "archive": "https://codeload.github.com/n8n-io/n8n/tar.gz/refs/tags/n8n%403.5.6",
-    "sha256": "6f9051d9a2a4b5c0100724f4765bcbd0bc3051d0eb954b6abe883481f8932a33",
-    "bytes": 66928971
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-dietrichgebert--ponytail",
    "source": {
     "tag": "v5.4.0",
@@ -145,28 +83,6 @@
    ]
   },
   {
-   "id": "ai-huggingface--transformers",
-   "source": {
-    "tag": "v5.27.1",
-    "commit": "7c10499824af65dad91c0f7e0122ab6282d5994c",
-    "archive": "https://codeload.github.com/huggingface/transformers/tar.gz/refs/tags/v5.27.1",
-    "sha256": "188fd49732985125872800b792de4ea7620d09aeacdaa713959bc619cc108fb8",
-    "bytes": 19574749
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-langgenius--dify",
-   "source": {
-    "tag": "1.21.0",
-    "commit": "2f409bc90a333987e460be51f9a14b4953d8cb43",
-    "archive": "https://codeload.github.com/langgenius/dify/tar.gz/refs/tags/1.21.0",
-    "sha256": "32a5a247911d6263f3e79ce595afdd976b32a6e73436b099e6685368f2f8c8a0",
-    "bytes": 43166623
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-open-webui--open-webui",
    "source": {
     "tag": "v0.14.0",
@@ -176,32 +92,6 @@
     "bytes": 18279884
    },
    "verified_by_us": false
-  },
-  {
-   "id": "ai-nextlevelbuilder--ui-ux-pro-max-skill",
-   "source": {
-    "tag": "v2.15.0",
-    "commit": "a38d04c3d5c298c851dbe5e6ee1965ee3de42cb5",
-    "archive": "https://codeload.github.com/nextlevelbuilder/ui-ux-pro-max-skill/tar.gz/refs/tags/v2.15.0",
-    "sha256": "633f8b71a7bea2e354ac0792ed2ffde0b7995cbf4eac2c852235e1f8f46400f6",
-    "bytes": 8072659
-   },
-   "verified_by_us": false,
-   "skills": [
-    ".claude/skills/banner-design",
-    ".claude/skills/brand",
-    ".claude/skills/design",
-    ".claude/skills/design-system",
-    ".claude/skills/slides",
-    ".claude/skills/ui-styling",
-    ".claude/skills/ui-ux-pro-max",
-    "cli/assets/skills/banner-design",
-    "cli/assets/skills/brand",
-    "cli/assets/skills/design",
-    "cli/assets/skills/design-system",
-    "cli/assets/skills/slides",
-    "cli/assets/skills/ui-styling"
-   ]
   },
   {
    "id": "ai-farion1231--cc-switch",
@@ -249,94 +139,6 @@
     "bytes": 20051565
    },
    "verified_by_us": false
-  },
-  {
-   "id": "ai-garrytan--gstack",
-   "source": {
-    "tag": "v1.111.0.0",
-    "commit": "04fe900d96099ed9b5c499d22cf945ba72ff229b",
-    "archive": "https://codeload.github.com/garrytan/gstack/tar.gz/refs/tags/v1.111.0.0",
-    "sha256": "c824a8b954dc2e9ab9733421ee8f6d7719ae40b65adc0582257831eebd4e4776",
-    "bytes": 31707179
-   },
-   "verified_by_us": false,
-   "skills": [
-    "",
-    "autoplan",
-    "benchmark",
-    "benchmark-models",
-    "browse",
-    "browser-skills/hackernews-frontpage",
-    "build-check",
-    "canary",
-    "captain",
-    "capy/skill/gstack",
-    "careful",
-    "ci-audit",
-    "codex",
-    "context-restore",
-    "context-save",
-    "design-consultation",
-    "design-html",
-    "design-motion",
-    "design-review",
-    "design-shotgun",
-    "design-taste",
-    "deslop-shared-libs",
-    "devex-review",
-    "diagram",
-    "digital-twin",
-    "document-generate",
-    "document-release",
-    "eval-plan",
-    "freeze",
-    "gstack-upgrade",
-    "guard",
-    "health",
-    "ios-clean",
-    "ios-design-review",
-    "ios-fix",
-    "ios-qa",
-    "ios-sync",
-    "land-and-deploy",
-    "landing-report",
-    "learn",
-    "make-pdf",
-    "modernize",
-    "office-hours",
-    "open-gstack-browser",
-    "openclaw/skills/gstack-openclaw-ceo-review",
-    "openclaw/skills/gstack-openclaw-office-hours",
-    "openclaw/skills/gstack-openclaw-retro",
-    "pair-agent",
-    "plan-ceo-review",
-    "plan-design-review",
-    "plan-devex-review",
-    "plan-eng-review",
-    "plan-tune",
-    "port",
-    "qa",
-    "qa-only",
-    "qm/sandbox/skills/gstack-plan",
-    "qm/sandbox/skills/gstack-review",
-    "retro",
-    "review",
-    "runaway-stopper",
-    "scrape",
-    "setup-browser-cookies",
-    "setup-deploy",
-    "setup-gbrain",
-    "ship",
-    "skillify",
-    "spec",
-    "sync-gbrain",
-    "test-audit",
-    "test/fixtures/context-bill/tree-a/alpha",
-    "test/fixtures/context-bill/tree-a/beta",
-    "ubicloud",
-    "unfreeze",
-    "write-skill"
-   ]
   },
   {
    "id": "ai-ggml-org--llama-cpp",
@@ -456,45 +258,6 @@
    ]
   },
   {
-   "id": "ai-addyosmani--agent-skills",
-   "source": {
-    "tag": "0.6.19",
-    "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
-    "archive": "https://codeload.github.com/addyosmani/agent-skills/tar.gz/refs/tags/0.6.19",
-    "sha256": "0df9582f29a364c1b3fcdd956c788c6bac233a871a60f38db399e95502c8e60a",
-    "bytes": 495391
-   },
-   "verified_by_us": false,
-   "skills": [
-    "skills/accessibility-engineering",
-    "skills/api-and-interface-design",
-    "skills/browser-testing-with-devtools",
-    "skills/ci-cd-and-automation",
-    "skills/code-review-and-quality",
-    "skills/code-simplification",
-    "skills/constraint-driven-development",
-    "skills/context-engineering",
-    "skills/debugging-and-error-recovery",
-    "skills/deprecation-and-migration",
-    "skills/documentation-and-adrs",
-    "skills/doubt-driven-development",
-    "skills/frontend-ui-engineering",
-    "skills/git-workflow-and-versioning",
-    "skills/idea-refine",
-    "skills/incremental-implementation",
-    "skills/interview-me",
-    "skills/observability-and-instrumentation",
-    "skills/performance-optimization",
-    "skills/planning-and-task-breakdown",
-    "skills/security-and-hardening",
-    "skills/shipping-and-launch",
-    "skills/source-driven-development",
-    "skills/spec-driven-development",
-    "skills/test-driven-development",
-    "skills/using-agent-skills"
-   ]
-  },
-  {
    "id": "ai-browser-use--browser-use",
    "source": {
     "tag": "1.0.12",
@@ -504,65 +267,6 @@
     "bytes": 1292566
    },
    "verified_by_us": false
-  },
-  {
-   "id": "ai-thedotmack--claude-mem",
-   "source": {
-    "tag": "v17.4.0",
-    "commit": "86900b43ea719ccf1ed36d8a197147ab8801a27f",
-    "archive": "https://codeload.github.com/thedotmack/claude-mem/tar.gz/refs/tags/v17.4.0",
-    "sha256": "aa3b91026f6f212220955cb699e30e3fc43cab20efa87a9967d1071756a72f18",
-    "bytes": 34225330
-   },
-   "verified_by_us": false,
-   "skills": [
-    ".claude/skills/community-sweep",
-    "claude-mem-cursor/skills/agent-cost-report",
-    "claude-mem-cursor/skills/install",
-    "claude-mem-cursor/skills/mem-search",
-    "claude-mem-grok-bot/skills/agent-cost-report",
-    "claude-mem-grok-bot/skills/host-observer",
-    "claude-mem-grok-bot/skills/install",
-    "claude-mem-grok-bot/skills/mem-search",
-    "cowork/skills/agent-cost-report",
-    "cowork/skills/mem-search",
-    "cowork/skills/mem-setup",
-    "integrations/eve/template/.agents/skills/dashboard-chat-best-practices",
-    "integrations/eve/template/.agents/skills/eve-chat-template-eve",
-    "openclaw",
-    "openclaw/skills/agent-cost-report",
-    "plugin/skills/agent-cost-report",
-    "plugin/skills/babysit",
-    "plugin/skills/backup-setup",
-    "plugin/skills/build",
-    "plugin/skills/build-and-release",
-    "plugin/skills/ccs-align",
-    "plugin/skills/childhood",
-    "plugin/skills/cloud-sync",
-    "plugin/skills/codex-setup",
-    "plugin/skills/design-is",
-    "plugin/skills/do",
-    "plugin/skills/handoff",
-    "plugin/skills/how-it-works",
-    "plugin/skills/knowledge-agent",
-    "plugin/skills/learn-codebase",
-    "plugin/skills/make-plan",
-    "plugin/skills/mem-search",
-    "plugin/skills/mode-creator",
-    "plugin/skills/oh-my-issues",
-    "plugin/skills/owner-goals",
-    "plugin/skills/pathfinder",
-    "plugin/skills/release",
-    "plugin/skills/request-progress",
-    "plugin/skills/screenpipe",
-    "plugin/skills/smart-explore",
-    "plugin/skills/standup",
-    "plugin/skills/timeline-report",
-    "plugin/skills/version-bump",
-    "plugin/skills/weekly-digests",
-    "plugin/skills/what-the",
-    "plugin/skills/wowerpoint"
-   ]
   },
   {
    "id": "ai-panniantong--agent-reach",
@@ -579,17 +283,6 @@
    ]
   },
   {
-   "id": "ai-google-gemini--gemini-cli",
-   "source": {
-    "tag": "v0.73.0",
-    "commit": "749d4f22852febf6f7e56cc5005ec052b6faffb2",
-    "archive": "https://codeload.github.com/google-gemini/gemini-cli/tar.gz/refs/tags/v0.73.0",
-    "sha256": "7ee6b6abcbd8344dbe989d6da6862b62b0dcba3e9c1be11c37b0b3219f33e9a9",
-    "bytes": 23350190
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-rasbt--llms-from-scratch",
    "source": {
     "tag": "v1.0.20",
@@ -597,17 +290,6 @@
     "archive": "https://codeload.github.com/rasbt/LLMs-from-scratch/tar.gz/refs/tags/v1.0.20",
     "sha256": "2bad522501bc8874bc0e5bdc78c73b39ad9cb1d281507a836cbe9ac3dbc327e6",
     "bytes": 2455189
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-d4vinci--scrapling",
-   "source": {
-    "tag": "v0.5.3",
-    "commit": "96d6aa5060e98cb1bebfceb96c95a7d947caebfa",
-    "archive": "https://codeload.github.com/D4Vinci/Scrapling/tar.gz/refs/tags/v0.5.3",
-    "sha256": "83c995e9de615ca2941f7c7cb93b337144d7b4ee536dffa3bb3b83976c26c12b",
-    "bytes": 4009209
    },
    "verified_by_us": false
   },
@@ -640,17 +322,6 @@
     "archify",
     "archify-pr"
    ]
-  },
-  {
-   "id": "ai-vllm-project--vllm",
-   "source": {
-    "tag": "v0.35.0",
-    "commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
-    "archive": "https://codeload.github.com/vllm-project/vllm/tar.gz/refs/tags/v0.35.0",
-    "sha256": "26a02ee58bf51eef107d7e96a1579b2fb5a38479b28555a45bfbf204e7367b0f",
-    "bytes": 54696583
-   },
-   "verified_by_us": false
   },
   {
    "id": "ai-egonex-ai--understand-anything",
@@ -686,24 +357,6 @@
     "bytes": 5317770
    },
    "verified_by_us": false
-  },
-  {
-   "id": "ai-career-ops-hq--career-ops",
-   "source": {
-    "tag": "career-ops-v1.41.0",
-    "commit": "22a615dd3907d924bbb2995dbe76f64056a73f2e",
-    "archive": "https://codeload.github.com/career-ops-hq/career-ops/tar.gz/refs/tags/career-ops-v1.41.0",
-    "sha256": "64b2d17db89a72d77ece3326b6b73408ae1e367794d6d1253d1baca702a0daa1",
-    "bytes": 29712208
-   },
-   "verified_by_us": false,
-   "skills": [
-    ".agents/skills/career-ops",
-    "antigravity-directory/skills/career-ops",
-    "claude-directory/skills/career-ops",
-    "cursor-directory/skills/career-ops",
-    "openai-directory/skills/career-ops"
-   ]
   },
   {
    "id": "ai-bytedance--deer-flow",
@@ -767,17 +420,6 @@
    ]
   },
   {
-   "id": "ai-hiyouga--llamafactory",
-   "source": {
-    "tag": "v0.9.5",
-    "commit": "7af909522a951e3ad9f022ea6f88b6755257eaa5",
-    "archive": "https://codeload.github.com/hiyouga/LlamaFactory/tar.gz/refs/tags/v0.9.5",
-    "sha256": "363b749a5f3574f837f784a02f5ada4ea4b53309b635b92af033253d41138348",
-    "bytes": 5210876
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-thedaviddias--front-end-checklist",
    "source": {
     "tag": "v2.0",
@@ -796,102 +438,6 @@
     "archive": "https://codeload.github.com/ai-job-search-dev/ai-job-search/tar.gz/refs/tags/v2.2.1",
     "sha256": "0c6ffb8265a2c17d6e9a4f8c01c96ce849548ee3bf465ccc38db99f113860d68",
     "bytes": 1559222
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-code-yeongyu--oh-my-openagent",
-   "source": {
-    "tag": "v5.1.108",
-    "commit": "269b764f4593cf79c4646cf505d8a166215bebf3",
-    "archive": "https://codeload.github.com/code-yeongyu/oh-my-openagent/tar.gz/refs/tags/v5.1.108",
-    "sha256": "71ba67395b7e9880f8cf1076c592ed600d608ce50fb984fd72d80cbc99b0f730",
-    "bytes": 59979909
-   },
-   "verified_by_us": false,
-   "skills": [
-    ".agents/skills/codex-qa",
-    ".agents/skills/get-unpublished-changes",
-    ".agents/skills/github-triage",
-    ".agents/skills/hyperplan",
-    ".agents/skills/omomomo",
-    ".agents/skills/opencode-qa",
-    ".agents/skills/pre-publish-review",
-    ".agents/skills/publish",
-    ".agents/skills/remove-deadcode",
-    ".agents/skills/security-research",
-    ".agents/skills/senpi-qa",
-    ".agents/skills/tech-debt-audit",
-    ".agents/skills/work-with-pr",
-    ".opencode/skills/github-triage",
-    ".opencode/skills/pre-publish-review",
-    ".opencode/skills/work-with-pr",
-    "packages/omo-codex/plugin/components/comment-checker/skills/comment-checker",
-    "packages/omo-codex/plugin/components/lcx/skills/lcx-contribute-bug-fix",
-    "packages/omo-codex/plugin/components/lcx/skills/lcx-doctor",
-    "packages/omo-codex/plugin/components/lcx/skills/lcx-report-bug",
-    "packages/omo-codex/plugin/components/lsp/skills/lsp",
-    "packages/omo-codex/plugin/components/rules/skills/rules",
-    "packages/omo-codex/plugin/components/teammode/skills/teammode",
-    "packages/omo-codex/plugin/components/ultrawork/skills/ulw-plan",
-    "packages/omo-codex/plugin/components/ulw-loop/skills/ulw-loop",
-    "packages/omo-senpi/skills/give-me-tips",
-    "packages/omo-senpi/skills/hyperplan",
-    "packages/omo-senpi/skills/init-deep",
-    "packages/omo-senpi/skills/mass-ulw",
-    "packages/omo-senpi/skills/omo-relay",
-    "packages/omo-senpi/skills/onboarding",
-    "packages/omo-senpi/skills/ultrawork",
-    "packages/omo-senpi/skills/ulw-loop",
-    "packages/omo-senpi/skills/ulw-plan",
-    "packages/omo-senpi/skills/ulw-research",
-    "packages/omo-senpi/skills/visualize",
-    "packages/omo-senpi/src/components/x-search/skill",
-    "packages/shared-skills/skills/ast-grep",
-    "packages/shared-skills/skills/browser",
-    "packages/shared-skills/skills/coding-agent-sessions",
-    "packages/shared-skills/skills/data-scientist",
-    "packages/shared-skills/skills/debugging",
-    "packages/shared-skills/skills/eval-integrity",
-    "packages/shared-skills/skills/frontend",
-    "packages/shared-skills/skills/git",
-    "packages/shared-skills/skills/github",
-    "packages/shared-skills/skills/init-deep",
-    "packages/shared-skills/skills/lsp-setup",
-    "packages/shared-skills/skills/programming",
-    "packages/shared-skills/skills/refactor",
-    "packages/shared-skills/skills/remove-ai-slops",
-    "packages/shared-skills/skills/review-work",
-    "packages/shared-skills/skills/ultimate-browsing",
-    "packages/shared-skills/skills/ulw-execute",
-    "packages/shared-skills/skills/ulw-plan",
-    "packages/shared-skills/skills/ulw-research",
-    "packages/shared-skills/skills/visual-qa",
-    "packages/skills-loader-core/src/features/builtin-skills/dev-browser",
-    "packages/skills-loader-core/src/features/builtin-skills/frontend",
-    "packages/skills-loader-core/src/features/builtin-skills/hyperplan",
-    "packages/skills-loader-core/src/features/builtin-skills/security-research"
-   ]
-  },
-  {
-   "id": "ai-mem0ai--mem0",
-   "source": {
-    "tag": "ts-v3.3.1",
-    "commit": "94c3fe9f238f3dbf29c9ce98643bd71eb13077cd",
-    "archive": "https://codeload.github.com/mem0ai/mem0/tar.gz/refs/tags/ts-v3.3.1",
-    "sha256": "09592ac64e0264ac4bed9cf4ba78fc3fa6eb297ddfbce0f6a9256d9146eb8bf4",
-    "bytes": 20015498
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-openinterpreter--openinterpreter",
-   "source": {
-    "tag": "rust-v0.0.71",
-    "commit": "cc09c2e27612fd23e3247d7e390d53a3a4bcb4d9",
-    "archive": "https://codeload.github.com/openinterpreter/openinterpreter/tar.gz/refs/tags/rust-v0.0.71",
-    "sha256": "0357c3be01a5540b523a74bef6d8d234f43d57092934bfbe1136307eb8ec189b",
-    "bytes": 18672538
    },
    "verified_by_us": false
   },
@@ -988,17 +534,6 @@
    ]
   },
   {
-   "id": "ai-herdrdev--herdr",
-   "source": {
-    "tag": "v0.9.5",
-    "commit": "2ecf19a92fc3a7fff75b6ce3655ef04f4625ec01",
-    "archive": "https://codeload.github.com/herdrdev/herdr/tar.gz/refs/tags/v0.9.5",
-    "sha256": "a2486b09a8153630f6a19e72606ba1c961a6194bce13c09cba67ccce5e4252de",
-    "bytes": 10976525
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-hkuds--nanobot",
    "source": {
     "tag": "v0.5.0",
@@ -1056,17 +591,6 @@
    "verified_by_us": false
   },
   {
-   "id": "ai-milvus-io--milvus",
-   "source": {
-    "tag": "v3.0.7",
-    "commit": "8847de5afdac0f7fa419b1aa9df394d210201059",
-    "archive": "https://codeload.github.com/milvus-io/milvus/tar.gz/refs/tags/v3.0.7",
-    "sha256": "22accbf39c406cf83fe42a0c7c6c3f3df24d6aae342119dbd5e88ffca06d936c",
-    "bytes": 38834145
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-langchain-ai--langgraph",
    "source": {
     "tag": "1.3.3",
@@ -1085,50 +609,6 @@
     "archive": "https://codeload.github.com/lyogavin/airllm/tar.gz/refs/tags/v4.0.1",
     "sha256": "9b2da90d1af619c3f73e37c79cae97cf177b2a92fe9e48ecb48ab7714c1c1c36",
     "bytes": 2480162
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-agno-agi--agno",
-   "source": {
-    "tag": "v3.3.3",
-    "commit": "e699dd45f12f5f54b4570b9571e353c45611db53",
-    "archive": "https://codeload.github.com/agno-agi/agno/tar.gz/refs/tags/v3.3.3",
-    "sha256": "e84e3c545781e2c571a3adbd7565c03fe3e4a96a2e027d9ceb3d0ead1847f576",
-    "bytes": 23515039
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-tinyhumansai--openhuman",
-   "source": {
-    "tag": "v0.64.15",
-    "commit": "0de45077b0b18f1a5a3594ee2a90588cbf920950",
-    "archive": "https://codeload.github.com/tinyhumansai/openhuman/tar.gz/refs/tags/v0.64.15",
-    "sha256": "dc0511757182456fdc5c712321318fa3ede9bfca3c60b9b097608cf37720fb85",
-    "bytes": 24454765
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-chatboxai--chatbox",
-   "source": {
-    "tag": "v1.25.0",
-    "commit": "1120dbe63fce3928f7ec0dd59430cd4269f1b2b9",
-    "archive": "https://codeload.github.com/chatboxai/chatbox/tar.gz/refs/tags/v1.25.0",
-    "sha256": "39d6da372c44b177e8fbe2acfb5c33a9083595a17a8faa8ccdba4431986d3a4d",
-    "bytes": 23939004
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-hpcaitech--colossalai",
-   "source": {
-    "tag": "v0.5.0",
-    "commit": "d322ff8cd9bf81d5d85bc7ef9c910184cd9e2057",
-    "archive": "https://codeload.github.com/hpcaitech/ColossalAI/tar.gz/refs/tags/v0.5.0",
-    "sha256": "2dcfdf40a1004663c529516166480feecd06ccd32b5a382046e6493e8e183a2c",
-    "bytes": 3132044
    },
    "verified_by_us": false
   },
@@ -1204,28 +684,6 @@
    ]
   },
   {
-   "id": "ai-the-vibe-company--quivr",
-   "source": {
-    "tag": "v2.29.1",
-    "commit": "c79d1069180e3033954e42a6c74085f72dd004ae",
-    "archive": "https://codeload.github.com/The-Vibe-Company/quivr/tar.gz/refs/tags/v2.29.1",
-    "sha256": "e9e181d048d817ab7416654f0fb2b1aff65d2db49d8a10ab45d35ae86ec6d3e0",
-    "bytes": 19005370
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-sgl-project--sglang",
-   "source": {
-    "tag": "v1.0.0",
-    "commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
-    "archive": "https://codeload.github.com/sgl-project/sglang/tar.gz/refs/tags/v1.0.0",
-    "sha256": "f76703df6b4f52743f46887cc92649d3da8699850d14498938a232f27b6f5af8",
-    "bytes": 46796475
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-google--langextract",
    "source": {
     "tag": "v1.7.2",
@@ -1244,17 +702,6 @@
     "archive": "https://codeload.github.com/stanfordnlp/dspy/tar.gz/refs/tags/3.5.0",
     "sha256": "c4ecb7beb771ea8a768245b9de6c5e9e97fd4c391c43f8e50d38f99086fd55d5",
     "bytes": 17835214
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-copilotkit--copilotkit",
-   "source": {
-    "tag": "v1.92.1",
-    "commit": "3bddf3c9cc8e14227768e79598415335d41bb8b4",
-    "archive": "https://codeload.github.com/CopilotKit/CopilotKit/tar.gz/refs/tags/v1.92.1",
-    "sha256": "46c9c6f8214086cb86f6e5e2b9c6078c2c260c8fd20c87022ce70e16d7853bb5",
-    "bytes": 51611146
    },
    "verified_by_us": false
   },
@@ -1288,17 +735,6 @@
     "archive": "https://codeload.github.com/ItzCrazyKns/Vane/tar.gz/refs/tags/v1.12.2",
     "sha256": "6adc7448e6ccd062c5810626dcbc20f1c3ae17e04528e719345e2ce2c0ff79e8",
     "bytes": 35748533
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-langfuse--langfuse",
-   "source": {
-    "tag": "v4.98.0",
-    "commit": "9daae4bb4893b22f439e56bfd6fcc8858b2c077c",
-    "archive": "https://codeload.github.com/langfuse/langfuse/tar.gz/refs/tags/v4.98.0",
-    "sha256": "a9ce6dda86475f23c8813fd748aa22a183fc140751cb1447536a3227fcb8c59b",
-    "bytes": 17544269
    },
    "verified_by_us": false
   },
@@ -1338,17 +774,6 @@
    "verified_by_us": false
   },
   {
-   "id": "ai-vxcontrol--pentagi",
-   "source": {
-    "tag": "v2.3.0",
-    "commit": "bfe9bf15a5748c71d265cad6c1ef8eab293ce98b",
-    "archive": "https://codeload.github.com/vxcontrol/pentagi/tar.gz/refs/tags/v2.3.0",
-    "sha256": "1dbcf5955ce974751dd4c8b6d011caf33df3043d121b90685cf967bc1cc3b5fe",
-    "bytes": 52855617
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-openai--codex-plugin-cc",
    "source": {
     "tag": "v1.0.6",
@@ -1362,28 +787,6 @@
     "plugins/codex/skills/codex-cli-runtime",
     "plugins/codex/skills/codex-result-handling",
     "plugins/codex/skills/gpt-5-4-prompting"
-   ]
-  },
-  {
-   "id": "ai-vercel-labs--agent-skills",
-   "source": {
-    "tag": "agent-skills-18e8440f8e9eebe072fe1617bf19af957e942a97",
-    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
-    "archive": "https://codeload.github.com/vercel-labs/agent-skills/tar.gz/refs/tags/agent-skills-18e8440f8e9eebe072fe1617bf19af957e942a97",
-    "sha256": "f0b24ac6a5053cfcc1b042e3d2c4b6986ba7bbcab076f671d6668e8c0f1f41ca",
-    "bytes": 834896
-   },
-   "verified_by_us": false,
-   "skills": [
-    "skills/composition-patterns",
-    "skills/deploy-to-vercel",
-    "skills/react-best-practices",
-    "skills/react-native-skills",
-    "skills/react-view-transitions",
-    "skills/vercel-cli-with-tokens",
-    "skills/vercel-optimize",
-    "skills/web-design-guidelines",
-    "skills/writing-guidelines"
    ]
   },
   {
@@ -1647,17 +1050,6 @@
    "verified_by_us": false
   },
   {
-   "id": "ai-gitleaks--gitleaks",
-   "source": {
-    "tag": "v8.30.1",
-    "commit": "83d9cd684c87d95d656c1458ef04895a7f1cbd8e",
-    "archive": "https://codeload.github.com/gitleaks/gitleaks/tar.gz/refs/tags/v8.30.1",
-    "sha256": "e90fb266d75837e75894c778bf594ab8e2787f12dce5a62651f21b893eaf9abb",
-    "bytes": 306061
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-tencentcloud--tencentdb-agent-memory",
    "source": {
     "tag": "v2.0.4",
@@ -1721,28 +1113,6 @@
    "verified_by_us": false
   },
   {
-   "id": "ai-chroma-core--chroma",
-   "source": {
-    "tag": "1.5.9",
-    "commit": "11f3c7435e71024aa0a2b53710a28d3289d922d1",
-    "archive": "https://codeload.github.com/chroma-core/chroma/tar.gz/refs/tags/1.5.9",
-    "sha256": "c54784fa131cb6b0183d725e03c79906a231c5c38d9f81e243e13807fb3ddf76",
-    "bytes": 22066575
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-yamadashy--repomix",
-   "source": {
-    "tag": "v1.19.0",
-    "commit": "20cc7837e9a72e646c7dbfeeb20dbf7b6f5ea12d",
-    "archive": "https://codeload.github.com/yamadashy/repomix/tar.gz/refs/tags/v1.19.0",
-    "sha256": "0add59735e9cacd000705821e0751d20aae4ad07adf9454224985e8179b036f4",
-    "bytes": 4217858
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-jarrodwatts--claude-hud",
    "source": {
     "tag": "v0.15.0",
@@ -1761,17 +1131,6 @@
     "archive": "https://codeload.github.com/NVIDIA/SkillSpector/tar.gz/refs/tags/v2.13.9",
     "sha256": "a0fed86c066b34deadb45066499c749fae0f740d0fe5e3d6226cbdcbc9bbc544",
     "bytes": 3051836
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-prefecthq--fastmcp",
-   "source": {
-    "tag": "v4.2.9",
-    "commit": "ee09c36d812a545ffd1b7fd04544d09881cdcaba",
-    "archive": "https://codeload.github.com/PrefectHQ/fastmcp/tar.gz/refs/tags/v4.2.9",
-    "sha256": "583ec4664666f6927d85915ce450ab86854e0bf26bac9d7200e5bff2223eba82",
-    "bytes": 42985145
    },
    "verified_by_us": false
   },
@@ -1818,65 +1177,6 @@
     "bytes": 25213210
    },
    "verified_by_us": false
-  },
-  {
-   "id": "ai-everyinc--compound-engineering-plugin",
-   "source": {
-    "tag": "compound-engineering-v3.40.0",
-    "commit": "fee989473c030702c76a8e3e9df69f06cf49fb85",
-    "archive": "https://codeload.github.com/EveryInc/compound-engineering-plugin/tar.gz/refs/tags/compound-engineering-v3.40.0",
-    "sha256": "5b59fdd58cfbe5f7b60f963bd21815764cdb064d29e6e93cea17d11fea10876b",
-    "bytes": 6744368
-   },
-   "verified_by_us": false,
-   "skills": [
-    ".agents/skills/ce-skill-work",
-    "skills/ce-babysit-pr",
-    "skills/ce-bakeoff",
-    "skills/ce-brainstorm",
-    "skills/ce-code-review",
-    "skills/ce-commit",
-    "skills/ce-commit-push-pr",
-    "skills/ce-compound",
-    "skills/ce-compound-refresh",
-    "skills/ce-debug",
-    "skills/ce-doc-review",
-    "skills/ce-dogfood",
-    "skills/ce-explain",
-    "skills/ce-handoff",
-    "skills/ce-help",
-    "skills/ce-ideate",
-    "skills/ce-noslop",
-    "skills/ce-optimize",
-    "skills/ce-plan",
-    "skills/ce-polish",
-    "skills/ce-pov",
-    "skills/ce-product-pulse",
-    "skills/ce-promote",
-    "skills/ce-proof",
-    "skills/ce-prototype",
-    "skills/ce-resolve-pr-feedback",
-    "skills/ce-retro",
-    "skills/ce-retune",
-    "skills/ce-riffrec-feedback-analysis",
-    "skills/ce-setup",
-    "skills/ce-simplify-code",
-    "skills/ce-strategy",
-    "skills/ce-sweep",
-    "skills/ce-test-browser",
-    "skills/ce-test-xcode",
-    "skills/ce-work",
-    "skills/ce-worktree",
-    "skills/lfg",
-    "skills/wtf",
-    "tests/fixtures/custom-paths/custom-skills/custom-skill",
-    "tests/fixtures/custom-paths/skills/default-skill",
-    "tests/fixtures/sample-plugin/skills/agent-only-skill",
-    "tests/fixtures/sample-plugin/skills/claude-only-skill",
-    "tests/fixtures/sample-plugin/skills/disabled-skill",
-    "tests/fixtures/sample-plugin/skills/skill-one",
-    "tests/skill-eval-cell/fixtures/review-roster-skill-prose/skills/release-notes"
-   ]
   },
   {
    "id": "ai-browserbase--stagehand",
@@ -2065,54 +1365,10 @@
    "verified_by_us": false
   },
   {
-   "id": "ai-coze-dev--coze-studio",
-   "source": {
-    "tag": "v0.5.1",
-    "commit": "72cecff858a5a18662c5d9d1a4764c53ebc98317",
-    "archive": "https://codeload.github.com/coze-dev/coze-studio/tar.gz/refs/tags/v0.5.1",
-    "sha256": "d82effac5d334abe2c206a1c14fa6e8eecfc035a036ff96035f07d2420f660a5",
-    "bytes": 22817380
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-swe-agent--swe-agent",
-   "source": {
-    "tag": "v1.1.0",
-    "commit": "0f3acafacabc0def8cc76b4e48acb4b6cf302cb9",
-    "archive": "https://codeload.github.com/SWE-agent/SWE-agent/tar.gz/refs/tags/v1.1.0",
-    "sha256": "385d29b3916097ac2ecb7b891dbcfe09c01b6738d38257f153306f0beca68979",
-    "bytes": 26489956
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-ccusage--ccusage",
-   "source": {
-    "tag": "v20.1.3",
-    "commit": "862b4ba960e23f65a7c425dfc10b0ee49b547f00",
-    "archive": "https://codeload.github.com/ccusage/ccusage/tar.gz/refs/tags/v20.1.3",
-    "sha256": "50efa9e4f2d1cd49bf1124b26f262b79882aa17c7b9e7710b7d3853fac77b41d",
-    "bytes": 6486922
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-apify--apify-mcp-server",
    "mcp": {
     "name": "apify-mcp-server",
     "url": "https://mcp.apify.com/"
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-nvidia--megatron-lm",
-   "source": {
-    "tag": "core_v0.20.1",
-    "commit": "f7aa73b2d9cdda75421be7067d221a5cb90e0f43",
-    "archive": "https://codeload.github.com/NVIDIA/Megatron-LM/tar.gz/refs/tags/core_v0.20.1",
-    "sha256": "4fa06d7ce036baaa5a81c5070b3a88b4205c0399cb2cb1359c5daa1909400115",
-    "bytes": 17251388
    },
    "verified_by_us": false
   },
@@ -2135,17 +1391,6 @@
     "archive": "https://codeload.github.com/MemoriLabs/Memori/tar.gz/refs/tags/v3.3.6",
     "sha256": "cf56038b8f2ae01f06889b7bad97b0987e8e40c7932257d527c09ee60ea50c4d",
     "bytes": 1018759
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-ryancodrai--turbovec",
-   "source": {
-    "tag": "v1.1.2",
-    "commit": "c3b043b992290ff223b903046af7f6683768241c",
-    "archive": "https://codeload.github.com/RyanCodrai/turbovec/tar.gz/refs/tags/v1.1.2",
-    "sha256": "ac00f2c4895d177f345db9955a25487ba1ff93dc198bd2367bb75808199d1b2d",
-    "bytes": 2418918
    },
    "verified_by_us": false
   },
@@ -2224,17 +1469,6 @@
    ]
   },
   {
-   "id": "ai-triggerdotdev--trigger-dev",
-   "source": {
-    "tag": "v4.9.7",
-    "commit": "bf9aa004c6d195acd31a56d8879d19e4f10616f1",
-    "archive": "https://codeload.github.com/triggerdotdev/trigger.dev/tar.gz/refs/tags/v4.9.7",
-    "sha256": "d307eefbad1f14414c0cf0c665acf7c50ef95870ec5964beea41e1a8a7a6fa80",
-    "bytes": 47499324
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-browser-use--web-ui",
    "source": {
     "tag": "v3.0.0",
@@ -2303,17 +1537,6 @@
    "verified_by_us": false
   },
   {
-   "id": "ai-e2b-dev--e2b",
-   "source": {
-    "tag": "@e2b/code-interpreter-python@2.11.14",
-    "commit": "409068c865cdbc38c968088f6a274d1421b712c2",
-    "archive": "https://codeload.github.com/e2b-dev/E2B/tar.gz/refs/tags/%40e2b%2Fcode-interpreter-python%402.11.14",
-    "sha256": "8d4e31b9815af2c244e160dfc5857f859d1757563cd62c8ed8269e68a7d916a6",
-    "bytes": 2884898
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-waooai--waoowaoo",
    "source": {
     "tag": "v0.4.1",
@@ -2357,33 +1580,6 @@
    ]
   },
   {
-   "id": "ai-e2e-inc--e2e",
-   "source": {
-    "tag": "@e2e-dev/core@0.26.1",
-    "commit": "26eb3231f29b0015bdc1725f648b30086868677d",
-    "archive": "https://codeload.github.com/e2e-inc/e2e/tar.gz/refs/tags/%40e2e-dev%2Fcore%400.26.1",
-    "sha256": "41a4bda6ec7e4f2868af917f051419e3261ae7bda7daf523988a1e0062bdd957",
-    "bytes": 30720408
-   },
-   "verified_by_us": false,
-   "skills": [
-    ".claude/skills/unbox-ai",
-    ".claude/skills/unslop",
-    ".dev/skills/authoring-docs",
-    ".dev/skills/babysit",
-    ".dev/skills/merge-risk",
-    ".dev/skills/ship-pr",
-    ".dev/skills/verify",
-    ".dev/skills/writing-pr",
-    "plugins/e2e/skills/create-verification-skill",
-    "plugins/e2e/skills/e2e",
-    "plugins/e2e/skills/migrate-to-e2e",
-    "skills/create-verification-skill",
-    "skills/e2e",
-    "skills/migrate-to-e2e"
-   ]
-  },
-  {
    "id": "ai-lsdefine--genericagent",
    "source": {
     "tag": "v0.2.1",
@@ -2391,17 +1587,6 @@
     "archive": "https://codeload.github.com/lsdefine/GenericAgent/tar.gz/refs/tags/v0.2.1",
     "sha256": "21b739ac338200ccf96e6d009d9db3b21eea1e170a142a0946f7d3c7f626beef",
     "bytes": 25208137
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-nanobrowser--nanobrowser",
-   "source": {
-    "tag": "v0.3.0",
-    "commit": "f1e912d7c9e859eec6638702be920c78a8eff0ea",
-    "archive": "https://codeload.github.com/nanobrowser/nanobrowser/tar.gz/refs/tags/v0.3.0",
-    "sha256": "336506bdaf99a6001f7948c86f0d367c45136585558c62b85e0642cb7f8ec50f",
-    "bytes": 980523
    },
    "verified_by_us": false
   },
@@ -2457,28 +1642,6 @@
     "archive": "https://codeload.github.com/Lightning-AI/litgpt/tar.gz/refs/tags/v0.5.14",
     "sha256": "9517238121dd4572ab5fe39a41e7ce30144f64fde9b0745b28f2046a4b703a38",
     "bytes": 1058696
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-sirmalloc--ccstatusline",
-   "source": {
-    "tag": "v2.2.34",
-    "commit": "0c94df755665ed7794f082863821fd5f428cdf60",
-    "archive": "https://codeload.github.com/sirmalloc/ccstatusline/tar.gz/refs/tags/v2.2.34",
-    "sha256": "0ccb791c993bb99f122d22f9ed1e3f87aa2bb96b27ca157746d339ededa6cea0",
-    "bytes": 6316097
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-genspark-ai--genoffice",
-   "source": {
-    "tag": "v0.14.835",
-    "commit": "7cee0f7200c52a7b8ab8979e943866e56c991b40",
-    "archive": "https://codeload.github.com/genspark-ai/genoffice/tar.gz/refs/tags/v0.14.835",
-    "sha256": "802a43a92dc282b6d5dd444e194d71284ff6a3a9bda97e0307d04533d97f5e04",
-    "bytes": 46862564
    },
    "verified_by_us": false
   },
@@ -2647,17 +1810,6 @@
    "verified_by_us": false
   },
   {
-   "id": "ai-cocoindex-io--cocoindex",
-   "source": {
-    "tag": "v1.4.0",
-    "commit": "e64f3d6b362e0acc7facefb256f2ef19af9e3372",
-    "archive": "https://codeload.github.com/cocoindex-io/cocoindex/tar.gz/refs/tags/v1.4.0",
-    "sha256": "ab3f8819a30d8f87b551b081c594d5722321790ed25e0e273725d5b54df183a2",
-    "bytes": 26357217
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-ibelick--ui-skills",
    "source": {
     "tag": "v0.2.3",
@@ -2686,31 +1838,6 @@
      "mcp"
     ],
     "env": []
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-nicobailon--visual-explainer",
-   "source": {
-    "tag": "v0.16.0",
-    "commit": "147ecdc8c5a096f1ddd6319db8be9ee7f6ee9821",
-    "archive": "https://codeload.github.com/nicobailon/visual-explainer/tar.gz/refs/tags/v0.16.0",
-    "sha256": "84f6c6073e76d4b391f25033ce43401bd3640c2024c4af157614e3fe0e978cd2",
-    "bytes": 1968269
-   },
-   "verified_by_us": false,
-   "skills": [
-    "plugins/visual-explainer"
-   ]
-  },
-  {
-   "id": "ai-startrail-org--pixelrag",
-   "source": {
-    "tag": "v0.4.0",
-    "commit": "03369a780960dd7043289fe4feb41e6135d6753c",
-    "archive": "https://codeload.github.com/StarTrail-org/PixelRAG/tar.gz/refs/tags/v0.4.0",
-    "sha256": "9f7c93ed1c41ffb58afcec5bc72c5345727def27a147cb31723d89ccaf5f0434",
-    "bytes": 14612694
    },
    "verified_by_us": false
   },
@@ -2785,17 +1912,6 @@
    "verified_by_us": false
   },
   {
-   "id": "ai-companion-inc--feynman",
-   "source": {
-    "tag": "v0.5.83",
-    "commit": "a430645f318a90e1fd065dcf70a172fa3a108322",
-    "archive": "https://codeload.github.com/Companion-Inc/feynman/tar.gz/refs/tags/v0.5.83",
-    "sha256": "cd132279f8b9c229151369f82e0ff2754d73dfc61017df83902f0be678aeb3e5",
-    "bytes": 1570712
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-getbindu--bindu",
    "source": {
     "tag": "2026.48.4",
@@ -2849,119 +1965,6 @@
     "bytes": 614471
    },
    "verified_by_us": false
-  },
-  {
-   "id": "ai-mvschwarz--openrig",
-   "source": {
-    "tag": "v0.7.32",
-    "commit": "1b01bc72d62156c2cab4a5a1b1490193169258fe",
-    "archive": "https://codeload.github.com/mvschwarz/openrig/tar.gz/refs/tags/v0.7.32",
-    "sha256": "ca8e7f0409d6a7f55114ec70016a3557fd04c87cca5d587ae21fe2883fd469e3",
-    "bytes": 21557947
-   },
-   "verified_by_us": false,
-   "skills": [
-    ".agents/skills/developing-openrig",
-    ".claude/skills/developing-openrig",
-    "packages/daemon/assets/plugins/openrig-core/skills/agent-operated-software",
-    "packages/daemon/assets/plugins/openrig-core/skills/agent-operated-workflows",
-    "packages/daemon/assets/plugins/openrig-core/skills/applying-a-permission-policy",
-    "packages/daemon/assets/plugins/openrig-core/skills/claude-compaction-restore",
-    "packages/daemon/assets/plugins/openrig-core/skills/delegating-work",
-    "packages/daemon/assets/plugins/openrig-core/skills/forming-an-openrig-mental-model",
-    "packages/daemon/assets/plugins/openrig-core/skills/loading-addressable-markdown",
-    "packages/daemon/assets/plugins/openrig-core/skills/messaging-the-human",
-    "packages/daemon/assets/plugins/openrig-core/skills/mission-slice-sop",
-    "packages/daemon/assets/plugins/openrig-core/skills/openrig-operating-model",
-    "packages/daemon/assets/plugins/openrig-core/skills/openrig-skills",
-    "packages/daemon/assets/plugins/openrig-core/skills/openrig-user",
-    "packages/daemon/assets/plugins/openrig-core/skills/orienting-to-an-inherited-seat",
-    "packages/daemon/assets/plugins/openrig-core/skills/queue-handoff",
-    "packages/daemon/assets/plugins/openrig-core/skills/refocusing",
-    "packages/daemon/assets/plugins/openrig-core/skills/retiring-and-inheriting-a-seat",
-    "packages/daemon/assets/plugins/openrig-core/skills/seat-continuity-and-handover",
-    "packages/daemon/assets/plugins/openrig-core/skills/session-compaction-and-restore",
-    "packages/daemon/assets/plugins/openrig-core/skills/software-for-agents",
-    "packages/daemon/assets/plugins/openrig/skills/working-with-an-openrig-team",
-    "packages/daemon/assets/skills/rigs",
-    "packages/daemon/specs/agents/apps/vault-specialist/skills/vault-user",
-    "packages/daemon/specs/agents/shared/skills/core/agent-starters",
-    "packages/daemon/specs/agents/shared/skills/core/agent-startup-and-context-ingestion",
-    "packages/daemon/specs/agents/shared/skills/core/cross-host-rig-commands",
-    "packages/daemon/specs/agents/shared/skills/core/human-in-the-loop",
-    "packages/daemon/specs/agents/shared/skills/core/messaging-the-human",
-    "packages/daemon/specs/agents/shared/skills/core/openrig-architect",
-    "packages/daemon/specs/agents/shared/skills/core/openrig-cmux",
-    "packages/daemon/specs/agents/shared/skills/core/openrig-herdr",
-    "packages/daemon/specs/agents/shared/skills/core/openrig-skills",
-    "packages/daemon/specs/agents/shared/skills/core/openrig-software-factory",
-    "packages/daemon/specs/agents/shared/skills/core/openrig-upgrade",
-    "packages/daemon/specs/agents/shared/skills/core/rig-bundles-and-shareable-artifacts",
-    "packages/daemon/specs/agents/shared/skills/core/rig-lifecycle",
-    "packages/daemon/specs/agents/shared/skills/core/session-source-fork",
-    "packages/daemon/specs/agents/shared/skills/core/specification-system",
-    "packages/daemon/specs/agents/shared/skills/core/topology-mutation-and-seat-management",
-    "packages/daemon/specs/agents/shared/skills/core/watchdog",
-    "packages/daemon/specs/agents/shared/skills/core/working-with-an-openrig-team",
-    "packages/daemon/specs/agents/shared/skills/pm/backlog-capture",
-    "packages/daemon/specs/agents/shared/skills/pm/context-builder",
-    "packages/daemon/specs/agents/shared/skills/pm/exec-summary",
-    "packages/daemon/specs/agents/shared/skills/pm/office-hours",
-    "packages/daemon/specs/agents/shared/skills/pm/plan-review",
-    "packages/daemon/specs/agents/shared/skills/pm/requirements-writer",
-    "packages/daemon/specs/agents/shared/skills/pm/ui-mockup",
-    "packages/daemon/specs/agents/shared/skills/pods/development-team",
-    "packages/daemon/specs/agents/shared/skills/pods/orchestration-team",
-    "packages/daemon/specs/agents/shared/skills/pods/oversight-team",
-    "packages/daemon/specs/agents/shared/skills/pods/review-team",
-    "packages/daemon/specs/agents/shared/skills/process/agent-browser",
-    "packages/daemon/specs/agents/shared/skills/process/context-engineering",
-    "packages/daemon/specs/agents/shared/skills/process/dogfood",
-    "packages/daemon/specs/agents/shared/skills/process/frontend-design",
-    "packages/daemon/specs/agents/shared/skills/process/systematic-debugging",
-    "packages/daemon/specs/agents/shared/skills/process/test-driven-development",
-    "packages/daemon/specs/agents/shared/skills/process/verification-before-completion",
-    "packages/daemon/test/fixtures/scenarios/agents/stock-worker/skills/base",
-    "packages/daemon/test/fixtures/scenarios/agents/wrapped-worker/skills/extra",
-    "plugins/claude-directory/skills/working-with-an-openrig-team",
-    "skills/_canonical/core/agent-starters",
-    "skills/_canonical/core/agent-startup-and-context-ingestion",
-    "skills/_canonical/core/cross-host-rig-commands",
-    "skills/_canonical/core/human-in-the-loop",
-    "skills/_canonical/core/messaging-the-human",
-    "skills/_canonical/core/openrig-architect",
-    "skills/_canonical/core/openrig-cmux",
-    "skills/_canonical/core/openrig-herdr",
-    "skills/_canonical/core/openrig-skills",
-    "skills/_canonical/core/openrig-software-factory",
-    "skills/_canonical/core/openrig-upgrade",
-    "skills/_canonical/core/rig-bundles-and-shareable-artifacts",
-    "skills/_canonical/core/rig-lifecycle",
-    "skills/_canonical/core/session-source-fork",
-    "skills/_canonical/core/specification-system",
-    "skills/_canonical/core/topology-mutation-and-seat-management",
-    "skills/_canonical/core/watchdog",
-    "skills/_canonical/core/working-with-an-openrig-team",
-    "skills/_canonical/pm/backlog-capture",
-    "skills/_canonical/pm/context-builder",
-    "skills/_canonical/pm/exec-summary",
-    "skills/_canonical/pm/office-hours",
-    "skills/_canonical/pm/plan-review",
-    "skills/_canonical/pm/requirements-writer",
-    "skills/_canonical/pm/ui-mockup",
-    "skills/_canonical/pods/development-team",
-    "skills/_canonical/pods/orchestration-team",
-    "skills/_canonical/pods/oversight-team",
-    "skills/_canonical/pods/review-team",
-    "skills/_canonical/process/agent-browser",
-    "skills/_canonical/process/context-engineering",
-    "skills/_canonical/process/dogfood",
-    "skills/_canonical/process/frontend-design",
-    "skills/_canonical/process/systematic-debugging",
-    "skills/_canonical/process/test-driven-development",
-    "skills/_canonical/process/verification-before-completion",
-    "skills/rigs"
-   ]
   },
   {
    "id": "ai-irinabuht12-oss--google-ads-meta-ads-mcp",
@@ -3110,28 +2113,6 @@
    "verified_by_us": false
   },
   {
-   "id": "ai-xerrors--yuxi",
-   "source": {
-    "tag": "v0.8.0",
-    "commit": "0fa68b050af3ce3d605e5abad7bfc123f0158169",
-    "archive": "https://codeload.github.com/xerrors/Yuxi/tar.gz/refs/tags/v0.8.0",
-    "sha256": "949a5a8f8fd4719dc518a95e471a39306301a35b7e53b27e6d1cc1fb405dccf9",
-    "bytes": 6438558
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-chatlab--chatlab",
-   "source": {
-    "tag": "v0.37.9",
-    "commit": "f6fc654ca80336db6008a69ec0dd07ef189c233f",
-    "archive": "https://codeload.github.com/ChatLab/ChatLab/tar.gz/refs/tags/v0.37.9",
-    "sha256": "0af5d9ade30641ec3f3860ff67eaf6a7e62f34fb526361fa1a4d88c46f0f85b5",
-    "bytes": 4917662
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-agentdeskai--browser-tools-mcp",
    "mcp": {
     "name": "browser-tools-mcp",
@@ -3163,17 +2144,6 @@
     "archive": "https://codeload.github.com/adbar/trafilatura/tar.gz/refs/tags/v2.4.0",
     "sha256": "0e7bd0e3b3a11ce009a84219dd475590566171473f18a1660d674848864811ee",
     "bytes": 31757380
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-arcreel--arcreel",
-   "source": {
-    "tag": "v0.40.0",
-    "commit": "199a2831a976dd4f3d98f0ecb459f532adbfb6ae",
-    "archive": "https://codeload.github.com/ArcReel/ArcReel/tar.gz/refs/tags/v0.40.0",
-    "sha256": "43e2ff6858b946b1b5fcfcc11c4f288bb198918178d93f35c160011aeda2386b",
-    "bytes": 30453539
    },
    "verified_by_us": false
   },
@@ -3219,20 +2189,6 @@
    "verified_by_us": false
   },
   {
-   "id": "ai-sawyerhood--dev-browser",
-   "source": {
-    "tag": "v1.0.0",
-    "commit": "520ba5cb4fa2856a501376cd8a62fe54a6576549",
-    "archive": "https://codeload.github.com/SawyerHood/dev-browser/tar.gz/refs/tags/v1.0.0",
-    "sha256": "71128fd9f25c590021e0f414d59977e20be298275b7de3f1b6696ef43b202a7b",
-    "bytes": 276782
-   },
-   "verified_by_us": false,
-   "skills": [
-    "skills/dev-browser"
-   ]
-  },
-  {
    "id": "ai-conorbronsdon--avoid-ai-writing",
    "source": {
     "tag": "v3.41.0",
@@ -3265,45 +2221,6 @@
     "bytes": 61636
    },
    "verified_by_us": false
-  },
-  {
-   "id": "ai-sergebulaev--linkedin-skills",
-   "source": {
-    "tag": "v1.1.32",
-    "commit": "5fee38cb1736ff6e28d6cb2360fd04239622517f",
-    "archive": "https://codeload.github.com/sergebulaev/linkedin-skills/tar.gz/refs/tags/v1.1.32",
-    "sha256": "759ee0d9c440e5dd9212f0d4487ca88bd95f793a1aa305d1d10e9051981c87ac",
-    "bytes": 2232511
-   },
-   "verified_by_us": false,
-   "skills": [
-    "",
-    ".codex-marketplace/linkedin-skills",
-    ".codex-marketplace/linkedin-skills/skills/linkedin-comment-drafter",
-    ".codex-marketplace/linkedin-skills/skills/linkedin-content-planner",
-    ".codex-marketplace/linkedin-skills/skills/linkedin-employee-advocacy",
-    ".codex-marketplace/linkedin-skills/skills/linkedin-engager-analytics",
-    ".codex-marketplace/linkedin-skills/skills/linkedin-hook-extractor",
-    ".codex-marketplace/linkedin-skills/skills/linkedin-humanizer",
-    ".codex-marketplace/linkedin-skills/skills/linkedin-interviewer",
-    ".codex-marketplace/linkedin-skills/skills/linkedin-post-writer",
-    ".codex-marketplace/linkedin-skills/skills/linkedin-profile-optimizer",
-    ".codex-marketplace/linkedin-skills/skills/linkedin-reply-handler",
-    ".codex-marketplace/linkedin-skills/skills/linkedin-repurposer",
-    ".codex-marketplace/linkedin-skills/skills/linkedin-thread-monitor",
-    "skills/linkedin-comment-drafter",
-    "skills/linkedin-content-planner",
-    "skills/linkedin-employee-advocacy",
-    "skills/linkedin-engager-analytics",
-    "skills/linkedin-hook-extractor",
-    "skills/linkedin-humanizer",
-    "skills/linkedin-interviewer",
-    "skills/linkedin-post-writer",
-    "skills/linkedin-profile-optimizer",
-    "skills/linkedin-reply-handler",
-    "skills/linkedin-repurposer",
-    "skills/linkedin-thread-monitor"
-   ]
   },
   {
    "id": "ai-q00--ouroboros",
@@ -3720,32 +2637,6 @@
    "verified_by_us": false
   },
   {
-   "id": "ai-dagger--container-use",
-   "source": {
-    "tag": "v0.4.2",
-    "commit": "89ebe7765ec067a07c51de104822056eb217c1b9",
-    "archive": "https://codeload.github.com/dagger/container-use/tar.gz/refs/tags/v0.4.2",
-    "sha256": "951105f0b4a9bfd9f52e7bb3a2d245e800df4b8449704cd34001833ee888a02d",
-    "bytes": 1752857
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-avdlee--swiftui-agent-skill",
-   "source": {
-    "tag": "5.3.0",
-    "commit": "62bd760f005093d1e2e4de5db156e456a5f96400",
-    "archive": "https://codeload.github.com/AvdLee/SwiftUI-Agent-Skill/tar.gz/refs/tags/5.3.0",
-    "sha256": "5e314b00a03431feb4577c42344cee5ebe8cfa5bbc5045d8044bcedad30d4f95",
-    "bytes": 579213
-   },
-   "verified_by_us": false,
-   "skills": [
-    ".agents/skills/update-swiftui-apis",
-    "skills/swiftui-expert-skill"
-   ]
-  },
-  {
    "id": "ai-microsoft--mcp",
    "mcp": {
     "name": "microsoft-mcp-servers",
@@ -3801,17 +2692,6 @@
      "workspace-mcp==2.10.0"
     ],
     "env": []
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-nicedreamzapp--claude-code-local",
-   "source": {
-    "tag": "v1.0.0",
-    "commit": "080bcc7bb4c852f44a322bcfc3edde418525914c",
-    "archive": "https://codeload.github.com/nicedreamzapp/claude-code-local/tar.gz/refs/tags/v1.0.0",
-    "sha256": "50ecda09abf3b172e0918c319c7e81f455a7719f0b5a30ed92c8cf3d17a01c20",
-    "bytes": 1669226
    },
    "verified_by_us": false
   },
@@ -4069,17 +2949,6 @@
    ]
   },
   {
-   "id": "ai-mikeyobrien--ralph-orchestrator",
-   "source": {
-    "tag": "v2.12.0",
-    "commit": "7d36cc76495e2145699d0191d35414f0e9d7a801",
-    "archive": "https://codeload.github.com/mikeyobrien/ralph-orchestrator/tar.gz/refs/tags/v2.12.0",
-    "sha256": "347eae359b3f9ba8cb177aa2b14a8c40f1781224b13b123c7b01d09493d32003",
-    "bytes": 3473994
-   },
-   "verified_by_us": false
-  },
-  {
    "id": "ai-simon-he95--markstream-vue",
    "source": {
     "tag": "markstream-vue@2.0.37",
@@ -4312,25 +3181,6 @@
    "verified_by_us": false
   },
   {
-   "id": "ai-kenryu42--cc-safety-net",
-   "source": {
-    "tag": "v2.9.6",
-    "commit": "06a6639e3162486c4abd05656498d100262c3897",
-    "archive": "https://codeload.github.com/kenryu42/cc-safety-net/tar.gz/refs/tags/v2.9.6",
-    "sha256": "f83c36e49ecffb3d273bd918cac1a2168ef9994e684096ea4d35e4f58c5f2f92",
-    "bytes": 3130302
-   },
-   "verified_by_us": false,
-   "skills": [
-    ".agents/skills/ccsn-find-simplifications",
-    ".agents/skills/ccsn-no-comments",
-    ".agents/skills/verify-ccsn",
-    ".agents/skills/verify-project-tighten-only",
-    ".claude/skills/release-notes",
-    "skills/cc-safety-net"
-   ]
-  },
-  {
    "id": "ai-vmoranv--jshookmcp",
    "mcp": {
     "name": "jshookmcp",
@@ -4528,17 +3378,6 @@
      "TOKEN_SAVIOR_CLIENT",
      "TOKEN_SAVIOR_PROFILE"
     ]
-   },
-   "verified_by_us": false
-  },
-  {
-   "id": "ai-fcakyon--claude-codex-settings",
-   "source": {
-    "tag": "v2.12.0",
-    "commit": "9930871c1f5ee3a372249bb85e23c8206c0ecd17",
-    "archive": "https://codeload.github.com/fcakyon/claude-codex-settings/tar.gz/refs/tags/v2.12.0",
-    "sha256": "b6fa3037346977065a89dce92d7eb6658a21bc7cdde2e0450c4dd0c513207ac9",
-    "bytes": 3696657
    },
    "verified_by_us": false
   },
@@ -5254,12 +4093,260 @@
   {
    "id": "ai-sonicloudtech--mouse-mcp",
    "reason": "mcp_versione_non_fissata"
+  },
+  {
+   "id": "ai-addyosmani--agent-skills",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-agno-agi--agno",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-arcreel--arcreel",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-avdlee--swiftui-agent-skill",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-career-ops-hq--career-ops",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-ccusage--ccusage",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-chatboxai--chatbox",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-chatlab--chatlab",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-chroma-core--chroma",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-cocoindex-io--cocoindex",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-code-yeongyu--oh-my-openagent",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-companion-inc--feynman",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-copilotkit--copilotkit",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-coze-dev--coze-studio",
+   "reason": "archivio_troppo_vasto"
+  },
+  {
+   "id": "ai-d4vinci--scrapling",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-dagger--container-use",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-e2b-dev--e2b",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-e2e-inc--e2e",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-everyinc--compound-engineering-plugin",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-fcakyon--claude-codex-settings",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-garrytan--gstack",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-genspark-ai--genoffice",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-gitleaks--gitleaks",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-google-gemini--gemini-cli",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-herdrdev--herdr",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-hiyouga--llamafactory",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-hpcaitech--colossalai",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-huggingface--transformers",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-kenryu42--cc-safety-net",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-langfuse--langfuse",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-langgenius--dify",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-mattpocock--skills",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-mem0ai--mem0",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-mikeyobrien--ralph-orchestrator",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-milvus-io--milvus",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-mvschwarz--openrig",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-n8n-io--n8n",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-nanobrowser--nanobrowser",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-nextlevelbuilder--ui-ux-pro-max-skill",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-nicedreamzapp--claude-code-local",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-nicobailon--visual-explainer",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-nvidia--megatron-lm",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-openinterpreter--openinterpreter",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-prefecthq--fastmcp",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-ryancodrai--turbovec",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-sawyerhood--dev-browser",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-sergebulaev--linkedin-skills",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-sgl-project--sglang",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-sirmalloc--ccstatusline",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-startrail-org--pixelrag",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-swe-agent--swe-agent",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-the-vibe-company--quivr",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-thedotmack--claude-mem",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-tinyhumansai--openhuman",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-triggerdotdev--trigger-dev",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-vercel-labs--agent-skills",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-vllm-project--vllm",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-vxcontrol--pentagi",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-xerrors--yuxi",
+   "reason": "archivio_con_link"
+  },
+  {
+   "id": "ai-yamadashy--repomix",
+   "reason": "archivio_con_link"
   }
  ],
  "reasons": {
+  "archivio_con_link": {
+   "it": "L'archivio della versione contiene link o file speciali: per sicurezza il launcher non lo apre, quindi non si installa con un clic.",
+   "en": "The version's archive holds links or special files: for safety the launcher does not open it, so it is not installed in one click."
+  },
   "archivio_troppo_grande": {
    "it": "L'archivio della versione pesa oltre 64 MiB: troppo per installarlo con un clic.",
    "en": "The version's archive is over 64 MiB: too large to install in one click."
+  },
+  "archivio_troppo_vasto": {
+   "it": "L'archivio della versione ha troppi file (oltre 20.000) o pesa oltre 512 MiB spacchettato: non si installa con un clic.",
+   "en": "The version's archive has too many files (over 20,000) or is over 512 MiB unpacked: it is not installed in one click."
   },
   "mcp_segnaposto": {
    "it": "Il comando dichiarato contiene un segnaposto da compilare a mano: non si scrive in automatico.",

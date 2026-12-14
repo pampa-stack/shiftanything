@@ -964,7 +964,7 @@ mod tests {
             assert_eq!(source.archive_for(&entry.repo).as_deref(), Some(source.archive.as_str()), "{}", spec.id);
             checked += 1;
         }
-        assert!(checked > 200, "only {checked} sources");
+        assert!(checked > 100, "only {checked} sources");
     }
 
     #[test]

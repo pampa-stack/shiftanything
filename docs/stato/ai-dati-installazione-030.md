@@ -5,18 +5,24 @@ non dipendono dal sistema, il tasto Installa è attivo per le stesse voci ovunqu
 
 | Tipo | Voci | Con Installa (prima) | Con Installa (dopo) | Con motivo scritto |
 |---|---|---|---|---|
-| Repo | 266 | 52 | 178 | 88 |
-| Skill | 73 | 30 | 51 | 22 |
+| Repo | 266 | 52 | 134 | 132 |
+| Skill | 73 | 30 | 35 | 38 |
 | MCP | 119 | 29 | 66 | 53 |
-| Totale | 458 | 111 | 295 | 163 |
+| Totale | 458 | 111 | 235 | 223 |
 
-Ogni voce è in una sola delle due liste (`entries` o `unavailable`): 295 + 163 = 458, 0 voci senza stato.
+Ogni voce è in una sola delle due liste (`entries` o `unavailable`): 235 + 223 = 458, 0 voci senza stato.
 
-## Motivi (163 voci)
+Dopo la PR 3 (un solo formato, `source`), 60 voci con tag e hash (44 repo, 16 skill) sono passate da `entries` a `unavailable`:
+il loro archivio contiene link simbolici (59) o troppi file (1: oltre 20.000), che il codice di installazione rifiuta per sicurezza.
+Prima erano 178 repo e 51 skill con Installa: 178 − 44 = 134, 51 − 16 = 35. Lo strumento è `tools/ai_install_archivi.py`.
+
+## Motivi (223 voci)
 
 | Motivo | Voci |
 |---|---|
 | Archivio del tag oltre 64 MiB | 60 |
+| Archivio con link o file speciali (rifiutato dal codice) | 59 |
+| Archivio con oltre 20.000 file (rifiutato dal codice) | 1 |
 | Nessun tag di versione | 48 |
 | MCP: né registro né README dichiarano un comando | 32 |
 | MCP: comando con segnaposto | 11 |
@@ -37,14 +43,14 @@ Ogni voce è in una sola delle due liste (`entries` o `unavailable`): 295 + 163 
 
 - Ricontrollo a campione: 12 archivi riscaricati a caso, 12 hash uguali (GitHub non ha cambiato i byte).
 - 50 su 50 versioni MCP `npx` / `uvx` esistono su npm / PyPI.
-- Pagine: 295 tasti Installa attivi e 163 spenti per pagina (it, en, index), contati dall'HTML; `test_sezioni_ai.mjs` (IT, EN) rosso con le pagine vecchie, verde con le nuove; `test_ai_install.mjs` 6 su 6.
+- Pagine: 235 tasti Installa attivi e 223 spenti per pagina (it, en, index), contati dall'HTML; `test_sezioni_ai.mjs` (IT, EN) rosso con le pagine vecchie, verde con le nuove; `test_ai_install.mjs` 6 su 6.
 - Non provato qui: l'installazione vera di repo e skill con l'hash (è la PR 3) e le voci MCP Docker o remote.
 
 ## Le 38 voci che perdono il tasto
 
 Delle 111 voci con Installa prima, 38 oggi non hanno un tag con hash (archivio oltre 64 MiB, nessun tag, MCP senza versione fissabile):
 prima si installavano con `git clone` del ramo, ora portano il motivo scritto. Dato di fatto, non un errore: una voce con Installa
-senza tag fisso e hash è proprio ciò che la regola di sicurezza vieta. Le 222 voci nuove compensano: 111 − 38 + 222 = 295.
+senza tag fisso e hash è proprio ciò che la regola di sicurezza vieta. Le 222 voci nuove, meno le 60 con archivio rifiutato dal codice, compensano: 111 − 38 + 222 − 60 = 235.
 
 ## Rigenerare
 
@@ -52,5 +58,7 @@ senza tag fisso e hash è proprio ciò che la regola di sicurezza vieta. Le 222 
 python3 tools/ai_install_sorgenti.py --cache sorgenti.json   # tag, commit, hash (GitHub, ~35 minuti)
 python3 tools/ai_install_dati.py costruisci --sorgenti sorgenti.json --registro registro.json
 python3 tools/ai_install_dati.py check
+python3 tools/ai_install_archivi.py scansiona --cache archivi.json   # legge ogni archivio in streaming (~4 GB, ~20 minuti)
+python3 tools/ai_install_archivi.py applica --cache archivi.json     # sposta in `unavailable` quelli che il codice rifiuta
 python3 tools/ai_pagine_tasti.py scrivi   # rifà i tasti Installa di it.html, en.html, index.html (senza i file di design)
 ```

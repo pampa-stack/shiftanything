@@ -49,17 +49,9 @@ fn platform_names(platform: Option<Platform>) -> Option<(String, String)> {
     platform.map(|p| (p.os.label().to_ascii_lowercase(), p.arch.label().to_ascii_lowercase()))
 }
 
-/// Only an id with a recipe compiled into this version can be listed as installable: a native
-/// recipe, or an approved Flathub identity for its card. This is a filter on what a signed file can
-/// name, not the install gate: every install request is still checked by
-/// `automation::Request::validate` (which also pins the repository), then by asset, checksum and
-/// publisher checks. (A stricter copy of `validate` here would drop `invoke-community`, whose
-/// recipe downloads from `invoke-ai/launcher` while its card points at `invoke-ai/InvokeAI`.)
+/// Only an id with a recipe compiled into this version can be listed as installable (`curated::has_recipe`).
 fn has_recipe(id: &str) -> bool {
-    use artcraft_launcher_core::flathub;
-    // Only the cards built into this version: a card from the signed file never has a recipe.
-    curated::NATIVE_APPS.iter().any(|app| app.id == id)
-        || curated::bundled().iter().any(|card| card.id == id && flathub::approved_catalog_identity(card))
+    curated::has_recipe(id)
 }
 
 /// The list built into the app, without looking at the network or at any saved copy.
@@ -341,6 +333,16 @@ mod tests {
         assert!(brings_cards(&file(built_in.sequence + 1), &built_in));
         assert!(!brings_cards(&file(built_in.sequence), &built_in), "the same edition: its cards are the ones built in");
         assert!(!brings_cards(&Catalog { cards: vec![], ..file(built_in.sequence + 1) }, &built_in));
+    }
+
+    #[test]
+    fn a_checked_flatpak_can_be_offered_for_a_gitlab_card() {
+        let catalog = bundled();
+        let platform = ("linux", "x64");
+        let checked = &catalog.auto_checked[platform.0][platform.1]["firmware"];
+        let day = checked.date.parse().unwrap();
+        let active = Active::new(&catalog, Source::Bundled, None, Some(platform), Some(day), has_recipe);
+        assert!(active.offered_ids(platform.0, platform.1).contains("firmware"));
     }
 
     #[test]

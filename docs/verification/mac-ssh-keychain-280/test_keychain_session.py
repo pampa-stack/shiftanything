@@ -1,3 +1,4 @@
+import errno
 import importlib.util
 import io
 from pathlib import Path
@@ -385,6 +386,46 @@ class KeychainSessionTests(unittest.TestCase):
                     ['/usr/bin/security', 'default-keychain', '-d', 'user', '-s', '/personal/default'],
                     ['/usr/bin/security', 'list-keychains', '-d', 'user', '-s', '/personal/login', '/Library/Keychains/System.keychain']])
                 broker.assert_not_called()
+
+    def test_preferences_only_proof_retries_eintr_without_scanning_containers(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            home = root / 'profile'
+            home.mkdir()
+            (home / '.shift280-profile').touch()
+            login = root / 'login'
+            preferences = login / 'Library/Preferences'
+            byhost = preferences / 'ByHost'
+            byhost.mkdir(parents=True)
+            (login / 'Library/Containers').mkdir()
+            private_apps = home / 'Applications'
+            private_apps.mkdir()
+            searched = []
+            scan = os.scandir
+
+            def interrupt_once(path):
+                path = Path(path)
+                self.assertIn(path, (preferences, byhost, private_apps))
+                searched.append(path)
+                if path == byhost and searched.count(byhost) == 1:
+                    raise InterruptedError(errno.EINTR, 'synthetic interruption')
+                return scan(path)
+
+            prefs = (b'"/synthetic/login"', b'"/synthetic/login"')
+            probe = subprocess.CompletedProcess([], 0, stdout='PASS own probe')
+            with (patch.object(module.pwd, 'getpwuid', return_value=SimpleNamespace(pw_dir=login)),
+                  patch.object(module.os, 'scandir', side_effect=interrupt_once),
+                  patch.object(module, 'preferences', return_value=prefs),
+                  patch.object(module, 'configure', return_value=(home / 'private', 'synthetic')),
+                  patch.object(module.subprocess, 'run', return_value=probe),
+                  patch.object(module, 'gui_unlock'), patch.object(module, 'stop_profile_apps'),
+                  patch.object(module, 'loaded_launchd_labels', side_effect=AssertionError('unscoped lookup')),
+                  patch.object(module.PreferenceGuard, 'run', return_value=probe) as child):
+                result = module.main([str(home), '--preferences-only', '--', '/own-child'])
+                self.assertEqual(result, 0)
+                self.assertTrue(any(call.args[0] == ['/own-child'] for call in child.call_args_list))
+            self.assertGreater(searched.count(byhost), 1)
+            self.assertIn(private_apps, searched)
 
     def test_unrestorable_baseline_prevents_any_keychain_write(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -1,0 +1,27 @@
+{
+  "cards": 100,
+  "candidates": 100,
+  "sample": 50,
+  "sample_sha256": "5a2ea37d731baa442f202163a8eed4e46fb3a9c5cd2d0d537a0f1d513f3b62c0",
+  "github_comparisons": 100,
+  "categories": {
+    "ai-sviluppo": 24,
+    "creativita": 24,
+    "sistema-infrastruttura": 25,
+    "tecnica-apprendimento": 7,
+    "lavoro-documenti": 17,
+    "impresa": 3
+  },
+  "availability": {
+    "pending": 48,
+    "catalog": 51,
+    "excluded": 1
+  },
+  "price": {
+    "unknown": 97,
+    "free": 1,
+    "freemium": 2
+  },
+  "repo_blocked": 0,
+  "skipped": []
+}

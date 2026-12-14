@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import controllo_automatico_mensile as mensile
@@ -79,6 +80,24 @@ class TestMensile(unittest.TestCase):
                     mensile.giro(Path(c), radice_finta(r), esecutore(chiamate, rompi=rotto), e_mac=False, ha_cargo=True)
             self.assertEqual(passi(chiamate)[-1], ultimo_atteso)
             self.assertIn("è fallito", str(errore.exception))
+
+    def test_riprende_le_notifiche_dal_traguardo_non_consegnato(self):
+        prima = {"traguardi": {"installa": [1000], "repo": []}}
+        dopo = {"installa": 2020, "repo": 5050, "traguardi": {"installa": [1000, 2000], "repo": [5000]}}
+        link = "https://example.test/giro"
+        with tempfile.TemporaryDirectory() as folder:
+            pending = Path(folder) / "pending.json"
+            mensile.registra_traguardi(prima, dopo, pending)
+            with patch.object(mensile, "esegui", side_effect=[None, mensile.Fermo("non disponibile")]), \
+                    patch.object(mensile.subprocess, "run", return_value=SimpleNamespace(returncode=1)):
+                with self.assertRaises(mensile.Fermo):
+                    mensile.avvisa_traguardi(pending, link)
+            with patch.object(mensile, "esegui") as send:
+                mensile.avvisa_traguardi(pending, link)
+                mensile.avvisa_traguardi(pending, link)
+            send.assert_called_once()
+            self.assertIn("Sh*ftAnything: traguardo 5000 repo", send.call_args.args[0])
+            self.assertIn(link, send.call_args.args[0][-1])
 
     def test_il_testo_della_pr_ha_i_conteggi_prima_e_dopo(self):
         testo = mensile.testo_pr("2026-12-09", CONTI_PRIMA, CONTI_DOPO, ["Letture Mac non rinnovate (serve un Mac): x"])

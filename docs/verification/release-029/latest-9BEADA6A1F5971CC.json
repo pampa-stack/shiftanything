@@ -1,0 +1,17 @@
+{
+  "version": "0.29.0",
+  "platforms": {
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUTWNWa2ZhdHJxbXkwS3JQY2lHTzc2d0dLcVpSeVBpK3VUM1I2Vll2VzNOenhYZFVrakdIV3RUK3RIRWZHMGovNDVPSmRLSjB2amxpWVhjTkQrTThDUTBPakZhNVlZK3dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjA3MDkwCWZpbGU6U2hpZnRBbnl0aGluZy0wLjI5LjAtbWFjb3MtYXJtNjQuYXBwLnRhci5negl2ZXJzaW9uOjAuMjkuMApwbkIwc1pNckZMdmJFdm50VWxLNmw3YW1jRUlVNlIzc1M5RXlmSWUyeURlSHRtNnA4Z2szR05LNWxEWlZjcmVLMVZrQXBWREFud2h6SVloUHg1TElEdz09Cg==",
+      "url": "https://github.com/pampa-stack/shiftanything/releases/download/v0.29.0/ShiftAnything-0.29.0-macos-arm64.app.tar.gz"
+    },
+    "linux-x86_64-deb": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUTWNWa2ZhdHJxbTFXdkNiNThCdzM5eER5Q0M3Z09maFEyR1hJQUJhV3lRZm5DMEtyYk16VnBuZllNZVNqbEdwc1ordkNvWFNRMFFYZFRETEJ4cVZYNWxjWEo2NGd4ckFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjA3MDkwCWZpbGU6U2hpZnRBbnl0aGluZy0wLjI5LjAtbGludXgtYW1kNjQuZGViCXZlcnNpb246MC4yOS4wCjRJbWw5TS9YVzFNYVNlUVBzUVN5SnNKdU1OK0E4Q0ViV21kMnFwOEpzOC96bkY2dVgrNHRCU1B3TTkzUThRY3NScTZyemN0RlB1RzRvOUo3STl4c0JBPT0K",
+      "url": "https://github.com/pampa-stack/shiftanything/releases/download/v0.29.0/ShiftAnything-0.29.0-linux-amd64.deb"
+    },
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUTWNWa2ZhdHJxbTROSFEvK0xnamwrRWJTWnoxZjJZSWJ1bFoxaXJJcytFS2s2bWpVN29VcC9SdXUvUnNMNEN5SHViN1ZhT0kva21pamYzL0d0MzVGMXM4UmlpZlNMdWdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjA3MDkwCWZpbGU6U2hpZnRBbnl0aGluZy0wLjI5LjAtd2luZG93cy14NjQtc2V0dXAuZXhlCXZlcnNpb246MC4yOS4wClZQZFJ5SXVjMmhkTmhGM1dvWjViajRsS3lSSVpaUTltVFRuNGhKVkp5TkxXdEM4c3cvd0dUNkNEYUl1OFJ3T2c4L2ZxUHRnR3RCc3JVSXNxL0hKZ0N3PT0K",
+      "url": "https://github.com/pampa-stack/shiftanything/releases/download/v0.29.0/ShiftAnything-0.29.0-windows-x64-setup.exe"
+    }
+  }
+}

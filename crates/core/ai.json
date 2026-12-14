@@ -7218,44 +7218,6 @@
       }
     },
     {
-      "id": "ai-pythagora-io--gpt-pilot",
-      "name": "gpt-pilot",
-      "author": "Pythagora-io",
-      "repo": "https://github.com/Pythagora-io/gpt-pilot",
-      "kind": "repo",
-      "category": "ai-codice",
-      "level": "avanz",
-      "lists": [
-        "awesome-ai-agents"
-      ],
-      "stars": {
-        "count": 33626,
-        "date": "2026-12-07",
-        "source": "https://github.com/Pythagora-io/gpt-pilot/stargazers"
-      },
-      "last_commit": "2026-06-12",
-      "license": {
-        "spdx": null,
-        "declared": false
-      },
-      "copyleft": false,
-      "compatible": [],
-      "text": {
-        "beginner": {
-          "it": "Prova a sviluppare un'intera applicazione da una tua descrizione.",
-          "en": "Tries to build a whole application from your description."
-        },
-        "intermediate": {
-          "it": "Descrivi l'applicazione che vuoi a GPT Pilot: l'agente di sviluppo la costruisce passo passo, chiedendoti conferma lungo la strada.",
-          "en": "Describe the app you want to GPT Pilot: the development agent builds it step by step, asking for your confirmation along the way."
-        },
-        "expert": {
-          "it": "GPT Pilot scrive applicazioni complete dialogando con lo sviluppatore, come assistente di codice e progetto di ricerca.",
-          "en": "GPT Pilot writes complete applications in dialogue with the developer, as both coding assistant and research project."
-        }
-      }
-    },
-    {
       "id": "ai-getzep--graphiti",
       "name": "graphiti",
       "author": "getzep",

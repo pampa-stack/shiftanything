@@ -45,16 +45,10 @@ SEZIONI = (
     ("ai", {"it": "AI", "en": "AI"}, True),
     ("explain", {"it": "Explain", "en": "Explain"}, True),
     ("creator", {"it": "Creator", "en": "Creator"}, True),
-    ("prompticraft", {"it": "Prompticraft", "en": "Prompticraft"}, True),
 )
-ANTEPRIMA = frozenset({"prompticraft"})
-SEPARATORE_PRIMA_DI = "prompticraft"
+SEPARATORE_PRIMA_DI = None  # nessun separatore: le sezioni che non funzionano non si mostrano (0.30)
 # Schede della sezione AI che non funzionano ancora (passi 3 e 4 della #114; la Classifica aspetta la misura di Pampa).
-SCHEDE_IN_ARRIVO = (
-    ("installed", {"it": "Installati", "en": "Installed"}),
-    ("starter", {"it": "Starter kit", "en": "Starter kits"}),
-    ("ranking", {"it": "Classifica", "en": "Ranking"}),
-)
+SCHEDE_IN_ARRIVO = ()  # Installati, Starter kit e Classifica non si mostrano finché non funzionano
 TESTI = {
     "sezioni": {"it": "Sezioni", "en": "Sections"},
     "in_arrivo": {"it": "In arrivo", "en": "Coming soon"},
@@ -324,12 +318,7 @@ def pannello_explain(lingua, app, gruppi_cat=None, nomi_categorie=None):
         '<div class="explain-bar">'
         f'<div class="explain-tabs" role="group" aria-label="{escape(et("schede", lingua))}">'
         f'<button type="button" class="on" data-explain-tab="explain" aria-pressed="true">{escape(et("spiega", lingua))}</button>'
-        f'<button type="button" class="soon-tab" data-explain-soon="favorites" aria-disabled="true" aria-describedby="explain-tab-soon-note">'
-        f'{escape(et("preferiti", lingua))}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
-        f'<button type="button" class="soon-tab" data-explain-soon="history" aria-disabled="true" aria-describedby="explain-tab-soon-note">'
-        f'{escape(et("cronologia", lingua))}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
         "</div>"
-        f'<span id="explain-tab-soon-note" class="sr-only">{escape(t("in_arrivo_nota_scheda", lingua))}</span>'
         '<div class="spacer"></div>'
         f'<input class="inp" type="search" data-explain-search placeholder="{escape(et("cerca", lingua))}" aria-label="{escape(et("cerca", lingua))}">'
         "</div>"
@@ -366,9 +355,6 @@ def pannello_explain(lingua, app, gruppi_cat=None, nomi_categorie=None):
         '<div class="grid explain-grid" data-explain-grid></div>'
         f'<p class="catalog-empty" data-explain-empty hidden>{escape(et("nessuna", lingua))}</p></div>'
         '<article class="explain-detail" data-explain-detail hidden></article>'
-        '<div class="explain-craft"><img class="explain-icon" src="brand/explain-e.svg" alt="" width="38" height="38">'
-        f'<div class="explain-craft-copy"><h2>{escape(et("craft_titolo", lingua))}</h2><p>{escape(et("craft_testo", lingua))}</p></div>'
-        f'<button type="button" class="btn accent" data-explain-go-prompticraft>{escape(et("vai", lingua))}</button></div>'
         '<div class="explain-pending" data-explain-pending-wrap>'
         f'<div class="explain-section-bar"><h2>{escape(et("non_spiegate", lingua))}</h2>'
         f'<span class="bdg" data-explain-pending-badge>{totale_attesa}</span></div>'
@@ -988,32 +974,15 @@ def pezzo(nome, html):
 
 
 def barra_sezioni(lingua):
+    """Solo le sezioni che funzionano: App, Repo, AI, Explain, Creator. Una sezione che non funziona non si mostra spenta."""
     voci = []
     for identificativo, nomi, attiva in SEZIONI:
+        assert attiva, f"la sezione {identificativo} non funziona: non va in SEZIONI"
         if identificativo == SEPARATORE_PRIMA_DI:
             voci.append('<span class="section-sep" role="separator" aria-orientation="vertical"></span>')
-        nome = escape(nomi[lingua])
-        if attiva:
-            corrente = ' aria-current="page"' if identificativo == "app" else ""
-            if identificativo in ANTEPRIMA:
-                # Si apre, e tiene «In arrivo»: l'installazione non c'è ancora (#214, #215).
-                voci.append(
-                    f'<button type="button" class="section-tab" data-section-tab="{identificativo}"{corrente} '
-                    f'aria-describedby="prompticraft-bar-note">{nome}'
-                    f'<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
-                )
-            else:
-                voci.append(f'<button type="button" class="section-tab" data-section-tab="{identificativo}"{corrente}>{nome}</button>')
-        else:
-            voci.append(
-                f'<button type="button" class="section-tab" data-section-soon="{identificativo}" aria-disabled="true" '
-                f'aria-describedby="section-soon-note">{nome}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
-            )
-    nota = (
-        f'<span id="section-soon-note" class="sr-only">{escape(t("in_arrivo_nota_sezione", lingua))}</span>'
-        f'<span id="prompticraft-bar-note" class="sr-only">{escape(t("prompticraft_barra", lingua))}</span>'
-    )
-    return pezzo("nav", f'<nav class="sections" aria-label="{escape(t("sezioni", lingua))}">{"".join(voci)}{nota}</nav>')
+        corrente = ' aria-current="page"' if identificativo == "app" else ""
+        voci.append(f'<button type="button" class="section-tab" data-section-tab="{identificativo}"{corrente}>{escape(nomi[lingua])}</button>')
+    return pezzo("nav", f'<nav class="sections" aria-label="{escape(t("sezioni", lingua))}">{"".join(voci)}</nav>')
 
 
 def schede_ai_in_arrivo(lingua):
@@ -1218,7 +1187,7 @@ def apply(pagina, lingua, app, ai, programmi, creator=None):
     assert pagina.count(marcatore) == 1, "il dettaglio del catalogo di Doop è cambiato"
     pagina = pagina.replace(
         marcatore,
-        pannello_explain(lingua, app, gruppi_cat, nomi_cat) + pannello_creator(lingua, creator) + pannello_prompticraft(lingua) + pezzo("repopanel", pannello_repo(lingua, nomi_cat)) + marcatore,
+        pannello_explain(lingua, app, gruppi_cat, nomi_cat) + pannello_creator(lingua, creator) + pezzo("repopanel", pannello_repo(lingua, nomi_cat)) + marcatore,
         1,
     )
     assert pagina.count("</body>") == 1, "la pagina di Doop è cambiata"
@@ -1226,7 +1195,6 @@ def apply(pagina, lingua, app, ai, programmi, creator=None):
         "</body>",
         pezzo("explainscript", '<script src="explain.js"></script>')
         + pezzo("creatorscript", '<script src="creator.js"></script>')
-        + pezzo("pcscript", '<script src="prompticraft.js"></script>')
         + pezzo("reposcript", '<script type="module" src="repo.js"></script>')
         + "</body>",
         1,

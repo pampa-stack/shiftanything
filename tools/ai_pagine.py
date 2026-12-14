@@ -25,8 +25,6 @@ ETICHETTE = {
     "spiegazioni_intermedio": ("Intermedio", "Intermediate"),
     "ai": ("Strumento AI", "AI tool"),
     "ai_installa": ("Installa", "Install"),
-    "ai_in_arrivo": ("Installa · in arrivo", "Install · coming soon"),
-    "ai_in_arrivo_nota": ("L'installazione arriva in una prossima versione.", "Installation arrives in a later version."),
     "ai_compatibile": ("Funziona con", "Works with"),
     "ai_compatibile_nota": (
         "Secondo la documentazione del programma, non provato con questa voce.",
@@ -38,6 +36,9 @@ ETICHETTE = {
     "ai_tipo": ("Tipo", "Type"),
     "ai_nessuna_licenza": ("Nessuna licenza dichiarata", "No license declared"),
     "ai_copyleft": ("Copyleft", "Copyleft"),
+    "ai_senza_filtri": ("Senza filtri", "Unfiltered"),
+    "ai_senza_filtri_nota": ("Senza i filtri di rifiuto del modello: risponde anche dove altri rifiutano. Uso a tuo rischio e nel rispetto della legge.",
+                             "Without the model's refusal filters: it answers where others refuse. Use at your own risk and within the law."),
 }
 LIVELLO = {"base": ("Principiante", "Beginner"), "intermedio": ETICHETTE["spiegazioni_intermedio"], "avanz": ("Esperto", "Expert")}  # il livello della voce (etichetta e filtro)
 
@@ -79,17 +80,6 @@ def categorie(design, categorie_ai):
     design.CATEGORY_GROUPS = (*design.CATEGORY_GROUPS, (GRUPPO[0], tuple(chiavi)))
 
 
-def pulsante_in_arrivo(lingua, app):
-    """Il tasto Installa delle voci AI senza installazione verificata: presente, disattivato, con «in arrivo». Non ha `data-native-app`:
-    il ciclo di `native.js` che riscrive ogni secondo i tasti delle app non lo tocca e non può mostrare «Download non disponibile»."""
-    testo = ETICHETTE["ai_in_arrivo"][lingua_indice(lingua)]
-    nota = ETICHETTE["ai_in_arrivo_nota"][lingua_indice(lingua)]
-    return (
-        f'<button class="btn" type="button" data-ai-install="{escape(app["id"])}" disabled '
-        f'aria-label="{escape(testo)}" title="{escape(nota)}">{escape(testo)}</button>'
-    )
-
-
 def pulsante_installa(lingua, app, kind):
     """Il tasto Installa di una voce con installazione verificata (#211): attivo, apre la finestra «dove installare» (`ai-install.js`).
     Come quello spento non ha `data-native-app`: il ciclo dei tasti delle app di `native.js` non lo tocca."""
@@ -98,6 +88,24 @@ def pulsante_installa(lingua, app, kind):
         f'<button class="btn" type="button" data-ai-install="{escape(app["id"])}" data-ai-kind="{escape(kind)}" '
         f'data-ai-name="{escape(app["name"])}" aria-label="{escape(testo)} · {escape(app["name"])}">{escape(testo)}</button>'
     )
+
+
+def badge_senza_filtri(lingua, voce):
+    """Il badge delle voci senza filtri di rifiuto (0.30): entrano nel catalogo, ma si segnalano."""
+    if not voce.get("senza_filtri"):
+        return ""
+    i = lingua_indice(lingua)
+    nota = escape(ETICHETTE["ai_senza_filtri_nota"][i])
+    # La nota sta nel testo (nascosto alla vista, letto da chi usa uno screen reader) e nel title (per il mouse): un span non si raggiunge con la tastiera.
+    return f'<span class="bdg warn" data-ai-unfiltered="true" title="{nota}">{escape(ETICHETTE["ai_senza_filtri"][i])}<span class="sr-only"> · {nota}</span></span>'
+
+
+def aggiungi_badge(html, voce, lingua):
+    """Mette i badge di AI nella riga della card (alta 19 px, senza andare a capo: il resto si taglia). «Senza filtri» va per primo,
+    perché è quello che l'utente deve vedere: non può finire tagliato dietro livello e licenza."""
+    prima = badge_senza_filtri(lingua, voce)
+    dopo = badge_livello(voce, lingua) + badge_licenza(lingua, voce)
+    return re.sub(r'(<div class="badges"[^>]*>)(.*?)(</div>)', lambda m: m[1] + prima + m[2] + dopo + m[3], html, count=1, flags=re.S)
 
 
 def badge_licenza(lingua, voce):
@@ -110,11 +118,20 @@ def badge_licenza(lingua, voce):
     return ""
 
 
+def voci_installabili(ai):
+    """Gli id delle voci con Installa vero: quelle di `ai-install.json` che il codice sa installare. Una Repo o una skill si installa
+    solo da un tag fisso con hash (`source`, #578): senza, il tasto resta «in arrivo» e non è un Installa finto. Un MCP si installa
+    dal suo comando, senza `source`."""
+    tipo = {voce["id"]: voce["kind"] for voce in ai["entries"]}
+    dati = json.loads(INSTALL.read_text(encoding="utf-8"))["entries"]
+    return {voce["id"] for voce in dati if tipo.get(voce["id"]) == "mcp" or voce.get("source")}
+
+
 def applica(design, ai, lingua, programmi):
     """Collega il generatore alle voci AI per questa lingua: dopo la chiamata `design.listing` le disegna con i suoi componenti.
-    Il tasto Installa è attivo solo per le voci di `ai-install.json` (installazione verificata, #211); le altre restano «in arrivo»."""
+    Il tasto Installa è attivo solo per le voci di `ai-install.json` (installazione verificata, #211); le altre non hanno il tasto."""
     voci = {voce["id"]: voce for voce in ai["entries"]}
-    installabili = {voce["id"] for voce in json.loads(INSTALL.read_text(encoding="utf-8"))["entries"]}
+    installabili = voci_installabili(ai)
     originali = {nome: getattr(design, nome) for nome in ("action", "app_attributes", "card", "detail_content")}
 
     def e_ai(app):
@@ -133,7 +150,7 @@ def applica(design, ai, lingua, programmi):
             return originali["action"](lang, app)
         if app["id"] in installabili:
             return pulsante_installa(lang, app, voci[app["id"]]["kind"])
-        return pulsante_in_arrivo(lang, app)
+        return ""  # nessuna installazione verificata: niente tasto, né spento né «in arrivo» (card, riga e dettaglio)
 
     def scheda(lang, app, **extra):
         html = originali["card"](lang, app, **extra)
@@ -157,8 +174,7 @@ def applica(design, ai, lingua, programmi):
         tipo = design.LABELS["ai_" + voce["kind"]][i]
         html, sostituiti = re.subn(r'(<div class="c-tag">)[^<]*(</div>)', lambda m: m[1] + escape(f"{tipo} · {funzione}") + m[2], html, count=1)
         assert sostituiti == 1, "la scheda di Doop non ha più la riga sotto il nome"
-        extra_badge = badge_livello(voce, lang) + badge_licenza(lang, voce)
-        html = re.sub(r'(<div class="badges"[^>]*>.*?)(</div>)', lambda m: m[1] + extra_badge + m[2], html, count=1, flags=re.S)
+        html = aggiungi_badge(html, voce, lang)
         return html
 
     def dettaglio(lang, app, **extra):

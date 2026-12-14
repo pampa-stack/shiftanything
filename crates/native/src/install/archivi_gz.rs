@@ -56,6 +56,7 @@ pub fn install(app: &CraftApp, file: &Path, recipe: &ArchiveRecipe, paths: &Path
         busy: Some(if recipe.programs.is_empty() { exe_in_use } else { folder_in_use }),
         entry_from: recipe.entry_from,
         deb_root: recipe.deb_root,
+        in_place_update: recipe.allows_in_place_update(),
     };
     archive_tree::install_with(app, file, &recipe.layout, paths, options)
 }
@@ -92,12 +93,16 @@ fn status_of(head: &[u8]) -> Option<u16> {
 /// in a folder shared with other apps).
 pub fn app_folder(app: &CraftApp, entry: &Path) -> Option<PathBuf> {
     let recipe = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo)?;
+    recipe_folder(recipe, entry)
+}
+
+pub(super) fn recipe_folder(recipe: &ArchiveRecipe, entry: &Path) -> Option<PathBuf> {
     let start = Path::new(recipe.layout.entry);
     if !entry.ends_with(start) {
         return None;
     }
     let folder = entry.ancestors().nth(start.components().count())?;
-    (folder.file_name()? == app.id).then(|| folder.to_path_buf())
+    (folder.file_name()? == recipe.id).then(|| folder.to_path_buf())
 }
 
 /// Makes the recipe's user folders that don't exist yet, inside `folder`, before a program without a window starts: some

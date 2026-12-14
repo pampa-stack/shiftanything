@@ -43,11 +43,14 @@ pub struct Options {
     pub entry_from: Option<artcraft_launcher_core::archivi_linux::EntryFrom>,
     /// The download is a Debian package: only this folder of its `data.tar` (`usr/share/grafana`) is unpacked, and it becomes the app folder.
     pub deb_root: Option<&'static str>,
+    /// Whether a reviewed data policy allows this archive to replace an installed folder.
+    pub in_place_update: bool,
 }
 
 impl Options {
     /// What the reviewed Umi-OCR archive needs.
-    pub const DEFAULT: Self = Self { entries: MAX_ENTRIES, bytes: MAX_UNPACKED_BYTES, flat: false, busy: None, entry_from: None, deb_root: None };
+    pub const DEFAULT: Self =
+        Self { entries: MAX_ENTRIES, bytes: MAX_UNPACKED_BYTES, flat: false, busy: None, entry_from: None, deb_root: None, in_place_update: true };
 }
 
 /// Folders the dynamic loader searches on Debian and Ubuntu (multiarch), Fedora and openSUSE
@@ -201,8 +204,18 @@ pub fn install_with(app: &CraftApp, file: &Path, layout: &ArchiveLayout, paths: 
         if options.busy.is_some_and(|busy| busy(&dest)) {
             return Err(format!("{} is running. Quit it, then try again.", app.name));
         }
-        carry_user_data(&dest, &top, layout)?;
-        swap_into_place(&top, &dest)?;
+        if options.in_place_update {
+            carry_user_data(&dest, &top, layout)?;
+            swap_into_place(&top, &dest)?;
+        } else {
+            match std::fs::symlink_metadata(&dest) {
+                Ok(_) => return Err(format!("{} needs an app-specific update recipe to preserve local settings.", app.name)),
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                Err(error) => return Err(format!("couldn't inspect {} ({error})", dest.display())),
+            }
+            // A plain rename also refuses to replace a nonempty directory that appeared since the check.
+            std::fs::rename(&top, &dest).map_err(|error| format!("couldn't put {} in place ({error})", dest.display()))?;
+        }
         Ok(dest.join(layout.entry))
     });
     let _ = std::fs::remove_dir_all(&staged);
@@ -2143,6 +2156,44 @@ mod tests {
         }
         writer.finish().unwrap();
         out
+    }
+
+    #[test]
+    fn a_generic_archive_update_leaves_local_settings_in_place() {
+        use artcraft_launcher_core::archivi_linux::{ArchiveRecipe, Limits};
+
+        let (root, paths) = setup();
+        let app = app();
+        let recipe = ArchiveRecipe {
+            id: app.id,
+            repo: app.repo,
+            layout: ArchiveLayout { keep: &[], ..LAYOUT },
+            icon: None,
+            categories: "Utility;",
+            wm_class: None,
+            programs: &[],
+            limits: Limits { entries: 10, bytes: 1024 },
+            flat: true,
+            service: None,
+            secrets: &[],
+            entry_from: None,
+            deb_root: None,
+            receipts: &[],
+        };
+        let first = zip_file(root.path(), "first.zip", &[("run.sh", b"#!/bin/sh\necho first\n", 0o755), ("config.ini", b"default", 0o600)]);
+        let next = zip_file(root.path(), "next.zip", &[("run.sh", b"#!/bin/sh\necho next\n", 0o755), ("config.ini", b"new default", 0o600)]);
+        let install = |file: &Path| super::super::archivi_gz::install(&app, file, &recipe, &paths);
+        let entry = install(&first).unwrap();
+        let folder = paths.apps().join(app.id);
+        std::fs::write(folder.join("config.ini"), b"my settings").unwrap();
+        std::fs::write(folder.join("notes.txt"), b"my notes").unwrap();
+        let old_program = std::fs::read(&entry).unwrap();
+
+        let update = install(&next);
+        assert_eq!(std::fs::read(folder.join("config.ini")).unwrap(), b"my settings");
+        assert_eq!(std::fs::read(folder.join("notes.txt")).unwrap(), b"my notes");
+        assert_eq!(std::fs::read(entry).unwrap(), old_program);
+        assert!(update.unwrap_err().contains("settings"));
     }
 
     #[test]

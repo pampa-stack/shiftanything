@@ -220,6 +220,16 @@ pub struct ArchiveRecipe {
     pub receipts: &'static [Receipt],
 }
 
+impl ArchiveRecipe {
+    /// The signed list describes package contents. Replacing an installed folder also needs a
+    /// reviewed recipe or explicit paths for the data the app writes there.
+    pub fn allows_in_place_update(&self) -> bool {
+        !self.layout.keep.is_empty()
+            || !self.layout.user_folders.is_empty()
+            || RECIPES.iter().any(|recipe| (recipe.id, recipe.repo) == (self.id, self.repo))
+    }
+}
+
 /// The install identity of Filee: what native detection, the menu entry and the removal bind to.
 pub const FILEE: crate::CraftApp = crate::CraftApp {
     id: "filee",
@@ -1608,6 +1618,11 @@ pub fn add_digests(repo: &str, tag: &str, assets: &mut [Asset]) {
             asset.sha256 = Some(receipt.sha256.to_string());
         }
     }
+}
+
+/// The (repository, tag) of every receipt of every recipe, the signed list's included.
+pub fn receipt_tags() -> impl Iterator<Item = (&'static str, &'static str)> {
+    all().flat_map(|recipe| recipe.receipts.iter().map(|receipt| (recipe.repo, receipt.tag)))
 }
 
 /// The kind of package every recipe here installs.

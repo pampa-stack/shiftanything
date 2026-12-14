@@ -65,9 +65,9 @@ class Explain(unittest.TestCase):
     def test_titoli_riga_quando_arriva_e_rimando_in_entrambe_le_lingue(self):
         it, _ = payload("it")
         en, _ = payload("en")
-        for testo in ("Non ancora spiegate · le prepariamo noi", "prossima edizione del catalogo", "Vai a ExplainCraft", "Base · non tecnico", "Avanzato · tecnico"):
+        for testo in ("Non ancora spiegate · le prepariamo noi", "prossima edizione del catalogo", "Base · non tecnico", "Avanzato · tecnico"):
             self.assertIn(testo, it)
-        for testo in ("Not yet explained · we prepare them for you", "next catalog edition", "Go to ExplainCraft", "Basic · non-technical", "Advanced · technical"):
+        for testo in ("Not yet explained · we prepare them for you", "next catalog edition", "Basic · non-technical", "Advanced · technical"):
             self.assertIn(testo, en)
 
     def test_la_barra_ha_la_voce_explain_accesa_e_icona_e_script_ci_sono(self):
@@ -76,7 +76,6 @@ class Explain(unittest.TestCase):
             self.assertIn('data-section-tab="explain"', pagina)
             self.assertNotIn('data-section-soon="explain"', pagina)
             self.assertRegex(pagina, r'data-section-tab="explain"[^>]*>Explain</button>')
-            self.assertIn('src="brand/explain-e.svg"', pagina)
             self.assertIn('<script src="explain.js"></script>', pagina)
             self.assertIn('data-explain-panel hidden', pagina)
         icona = (FRONT / "brand" / "explain-e.svg").read_text(encoding="utf-8")
@@ -161,7 +160,7 @@ class Explain(unittest.TestCase):
             self.assertIn('<nav class="rail"', pannello, lingua)
             self.assertIn('class="explain-filters"', pannello, lingua)
             self.assertIn('class="grid explain-grid"', pannello, lingua)
-            self.assertIn('data-explain-go-prompticraft', pannello, lingua)
+            self.assertNotIn('data-explain-go-prompticraft', pannello, lingua)
             markup = re.sub(r'<script[^>]*>.*?</script>', '', pannello, flags=re.S)
             self.assertNotIn('role="tablist"', markup, lingua)
             self.assertNotIn('role="tab"', markup, lingua)

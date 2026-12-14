@@ -1,0 +1,24 @@
+edizione pronta per il rilascio nel commit a6c8c14937e38707f827ebc1d05db8ca61625cd5
+PASS Windows NSIS setup identity and version
+PASS ShiftAnything embeds the catalog of a6c8c14937e38707f827ebc1d05db8ca61625cd5
+PASS notarized macOS installer and updater archive round-trip
+PASS linux-shiftanything embeds the catalog of a6c8c14937e38707f827ebc1d05db8ca61625cd5
+PASS ShiftAnything-0.29.0-macos-arm64.app.tar.gz key=9BEADA6A1F5971CC version=0.29.0
+PASS ShiftAnything-0.29.0-linux-amd64.deb key=9BEADA6A1F5971CC version=0.29.0
+PASS ShiftAnything-0.29.0-windows-x64-setup.exe key=9BEADA6A1F5971CC version=0.29.0
+ShiftAnything-0.29.0-macos-arm64.app.tar.gz: OK
+ShiftAnything-0.29.0-macos-arm64.app.tar.gz.sig: OK
+ShiftAnything-0.29.0-linux-amd64.deb: OK
+ShiftAnything-0.29.0-linux-amd64.deb.sig: OK
+ShiftAnything-0.29.0-linux-amd64.tar.gz: OK
+ShiftAnything-0.29.0-windows-x64-setup.exe: OK
+ShiftAnything-0.29.0-windows-x64-setup.exe.sig: OK
+ShiftAnything-macos-arm64.dmg: OK
+ShiftAnything-linux-amd64.deb: OK
+ShiftAnything-linux-amd64.tar.gz: OK
+ShiftAnything-windows-x64-setup.exe: OK
+latest.json: OK
+latest-9BEADA6A1F5971CC.json: OK
+PASS fixed download names match the versioned files
+CONTROLLO OK: 71 file senza percorsi locali né nomi di persona (6 nomi cercati)
+PASS local updater assets ready for GitHub release v0.29.0 in <cartella di uscita>

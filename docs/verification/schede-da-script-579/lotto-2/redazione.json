@@ -1,0 +1,2873 @@
+{
+  "ecosyste-repos:0000068/muxmail": {
+    "category": "comm",
+    "description": {
+      "it": "Consulta due caselle di posta dalla stessa finestra.",
+      "en": "Check two email inboxes from the same window."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:app.cantara.Cantara": {
+    "category": "voce",
+    "description": {
+      "it": "Proietta i testi dei canti durante una funzione religiosa.",
+      "en": "Project song lyrics during a church service."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:app.chunker.chunker": {
+    "category": "sistema",
+    "description": {
+      "it": "Trasferisce mondi di Minecraft fra edizioni che usano formati diversi.",
+      "en": "Move Minecraft worlds between editions with different save formats."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:app.crankboy.crankboy-manager": {
+    "category": "sistema",
+    "description": {
+      "it": "Copia le ROM dal computer al dispositivo CrankBoy.",
+      "en": "Copy ROM files from a computer to a CrankBoy device."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:app.katvan.Katvan": {
+    "category": "ufficio",
+    "description": {
+      "it": "Scrive documenti in Typst con supporto per la scrittura da destra a sinistra.",
+      "en": "Work on Typst documents with support for right-to-left writing."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:app.rednotebook.RedNotebook": {
+    "category": "note",
+    "description": {
+      "it": "Tiene un diario personale organizzato per data.",
+      "en": "Keep a personal journal organised by date."
+    },
+    "audience": {
+      "it": "Chi organizza appunti e annotazioni personali.",
+      "en": "People keeping notes and personal records."
+    }
+  },
+  "flathub:app.rewamp.Rewamp": {
+    "category": "voce",
+    "description": {
+      "it": "Riproduce musica chiptune e brani nei formati dei tracker.",
+      "en": "Listen to chiptunes and music saved in tracker formats."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:app.risuko.Risuko": {
+    "category": "rete",
+    "description": {
+      "it": "Gestisce i download tramite più protocolli da un'unica finestra.",
+      "en": "Manage downloads over several protocols from one window."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:app.rufin.rufin": {
+    "category": "voce",
+    "description": {
+      "it": "Ascolta e gestisce una raccolta musicale sul computer.",
+      "en": "Listen to and manage a music collection on your computer."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:app.vger.voyager": {
+    "category": "comm",
+    "description": {
+      "it": "Segue discussioni e comunità su Lemmy.",
+      "en": "Follow discussions and communities on Lemmy."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:bd.com.zihad.BengalDownloadManager": {
+    "category": "rete",
+    "description": {
+      "it": "Gestisce i trasferimenti di file scaricati dalla rete.",
+      "en": "Manage file transfers downloaded from the network."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:ca._0ldsk00l.Nestopia": {
+    "category": "sistema",
+    "description": {
+      "it": "Esegue software per NES in un ambiente emulato.",
+      "en": "Run NES software in an emulated environment."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:ca.wiilink.Patcher": {
+    "category": "sistema",
+    "description": {
+      "it": "Prepara i file necessari per ripristinare alcuni canali WiiConnect24.",
+      "en": "Prepare files to restore selected WiiConnect24 channels."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:cn.xfangfang.wiliwili": {
+    "category": "video",
+    "description": {
+      "it": "Sfoglia e riproduce i video pubblicati su Bilibili.",
+      "en": "Browse and play videos published on Bilibili."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:co.logonoff.awakeonlan": {
+    "category": "rete",
+    "description": {
+      "it": "Invia un segnale Wake-on-LAN per accendere un computer remoto configurato.",
+      "en": "Send a Wake-on-LAN packet to start a configured remote computer."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:codes.merritt.Nyrna": {
+    "category": "sistema",
+    "description": {
+      "it": "Sospende un programma in esecuzione per riprenderlo in seguito.",
+      "en": "Pause a running program and resume it later."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:com.a_chacon.chaski": {
+    "category": "ufficio",
+    "description": {
+      "it": "Raccoglie i feed dei siti in un lettore da consultare sul desktop.",
+      "en": "Collect website feeds in a reader you can browse from the desktop."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:com.adilhanney.ricochlime": {
+    "category": "sistema",
+    "description": {
+      "it": "Affronta ondate di mostri in uno sparatutto.",
+      "en": "Face waves of monsters in a shooter."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:com.adilhanney.super_nonogram": {
+    "category": "sistema",
+    "description": {
+      "it": "Risolve griglie di nonogrammi generate dal programma.",
+      "en": "Solve nonogram grids generated by the app."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:com.andr2i.scrolex": {
+    "category": "ufficio",
+    "description": {
+      "it": "Legge PDF ed ebook con le pagine disposte in orizzontale.",
+      "en": "Read PDFs and ebooks in a horizontal layout."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:com.authormore.penpotdesktop": {
+    "category": "design",
+    "description": {
+      "it": "Apre l'ambiente di progettazione Penpot in una finestra sul desktop.",
+      "en": "Open the Penpot design workspace in a desktop window."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.bandpassrecords.dpm": {
+    "category": "voce",
+    "description": {
+      "it": "Ordina i progetti audio creati con diverse workstation.",
+      "en": "Organise audio projects made with different workstations."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.bishwasaha.Koncentro": {
+    "category": "progetti",
+    "description": {
+      "it": "Organizza il lavoro in intervalli con timer, attività e blocco dei siti.",
+      "en": "Plan focus intervals with a timer, tasks and website blocking."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.cloudchewie.cloudotp": {
+    "category": "sic",
+    "description": {
+      "it": "Genera i codici temporanei usati per l'autenticazione a due fattori.",
+      "en": "Generate the temporary codes used for two-factor authentication."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.codedead.deadhash": {
+    "category": "sic",
+    "description": {
+      "it": "Calcola l'impronta di un file e la confronta con il valore atteso.",
+      "en": "Compute a file fingerprint and check it against an expected value."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.dekomote.vermouth": {
+    "category": "sistema",
+    "description": {
+      "it": "Organizza l'avvio di giochi Windows su un desktop KDE.",
+      "en": "Manage how Windows games launch on a KDE desktop."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:com.flow_browser.flow": {
+    "category": "rete",
+    "description": {
+      "it": "Sfoglia i siti in un browser da desktop.",
+      "en": "Browse websites in a desktop browser."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.github.Darazaki.Spedread": {
+    "category": "accessibilita",
+    "description": {
+      "it": "Mostra le parole in sequenza per esercitarsi nella lettura rapida.",
+      "en": "Display words in sequence to practise speed reading."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.github.IsmaelMartinez.teams_for_linux": {
+    "category": "comm",
+    "description": {
+      "it": "Apre il client web di Teams in una finestra per Linux.",
+      "en": "Open the Teams web client in a Linux desktop window."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:com.github.gmg137.netease-cloud-music-gtk": {
+    "category": "voce",
+    "description": {
+      "it": "Accede alla musica del servizio NetEase da un lettore GTK.",
+      "en": "Access music from NetEase through a GTK player."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.github.mgropp.PdfJumbler": {
+    "category": "ufficio",
+    "description": {
+      "it": "Riordina, ruota e combina le pagine dei PDF.",
+      "en": "Reorder, rotate and combine pages from PDF files."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:com.github.mtkennerly.ludusavi": {
+    "category": "backup",
+    "description": {
+      "it": "Conserva una copia dei salvataggi dei giochi installati sul computer.",
+      "en": "Keep a backup of saves from games installed on the computer."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.github.nrittsti.NTag": {
+    "category": "voce",
+    "description": {
+      "it": "Modifica i metadati associati ai file musicali.",
+      "en": "Edit the metadata attached to music files."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.github.opentyrian.OpenTyrian": {
+    "category": "sistema",
+    "description": {
+      "it": "Avvia su sistemi moderni la versione portata dello sparatutto Tyrian.",
+      "en": "Run a port of the Tyrian shooter on modern systems."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:com.github.powertab.powertabeditor": {
+    "category": "voce",
+    "description": {
+      "it": "Legge e riscrive parti musicali in tablatura per chitarra.",
+      "en": "Read and edit guitar parts written in tablature."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.github.sakya.corechess": {
+    "category": "sistema",
+    "description": {
+      "it": "Gioca e analizza partite di scacchi usando un motore compatibile.",
+      "en": "Play and analyse chess games using a compatible engine."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:com.gooseberrydevelopment.pinepods": {
+    "category": "voce",
+    "description": {
+      "it": "Gestisce una raccolta di podcast su un'istanza Pinepods.",
+      "en": "Manage a podcast collection on a Pinepods instance."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.hperrin.StreamOverlay": {
+    "category": "design",
+    "description": {
+      "it": "Mostra pagine web in sovrimpressione sullo schermo.",
+      "en": "Display web pages as an overlay on the screen."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.infinipaint.infinipaint": {
+    "category": "design",
+    "description": {
+      "it": "Disegna su una tela con spazio per spostarsi tra le varie parti di un lavoro.",
+      "en": "Draw on a canvas with room to move around different parts of a piece."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.js8call.JS8Call": {
+    "category": "rete",
+    "description": {
+      "it": "Scambia brevi messaggi via radioamatoriale nel modo digitale JS8.",
+      "en": "Exchange short messages over amateur radio using the JS8 digital mode."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.kaniansky.Tunneler": {
+    "category": "sistema",
+    "description": {
+      "it": "Scava passaggi e affronta un carro avversario in un labirinto.",
+      "en": "Dig passages and take on an opposing tank in a maze."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:com.kavilgroup.gestimator": {
+    "category": "contabilita",
+    "description": {
+      "it": "Prepara stime dei costi per lavori civili ed elettrici.",
+      "en": "Prepare cost estimates for civil and electrical projects."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.kjxbyz.PicGuard": {
+    "category": "foto",
+    "description": {
+      "it": "Appone una filigrana a un'immagine prima di condividerla.",
+      "en": "Add a watermark to an image before sharing it."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.kristianduske.TrenchBroom": {
+    "category": "design",
+    "description": {
+      "it": "Costruisce livelli per giochi basati sul motore di Quake.",
+      "en": "Build levels for games based on the Quake engine."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.ktechpit.red": {
+    "category": "video",
+    "description": {
+      "it": "Guarda YouTube in una vista adatta allo schermo della TV.",
+      "en": "Watch YouTube in a view suited to a television screen."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.ktechpit.whatsie": {
+    "category": "comm",
+    "description": {
+      "it": "Apre le conversazioni di WhatsApp Web in una finestra separata.",
+      "en": "Open WhatsApp Web conversations in a dedicated window."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:com.moulberry.PandoraLauncher": {
+    "category": "sistema",
+    "description": {
+      "it": "Configura e avvia istanze di Minecraft.",
+      "en": "Set up and start Minecraft instances."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:com.mtkennerly.madamiru": {
+    "category": "video",
+    "description": {
+      "it": "Riproduce più contenuti multimediali in un'unica finestra.",
+      "en": "Play multiple pieces of media in the same window."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.notepadqq.Notepadqq": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Modifica file di testo e codice con un editor da desktop.",
+      "en": "Edit text files and code in a desktop editor."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.onekeepass.OneKeePass": {
+    "category": "sic",
+    "description": {
+      "it": "Conserva le password in un archivio utilizzabile senza connessione.",
+      "en": "Keep passwords in a vault that can be used offline."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.outerwildsmods.owmods_gui": {
+    "category": "sistema",
+    "description": {
+      "it": "Gestisce l'installazione delle modifiche per Outer Wilds.",
+      "en": "Manage the installation of mods for Outer Wilds."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:com.poppingmoon.aria": {
+    "category": "comm",
+    "description": {
+      "it": "Legge e pubblica messaggi sulle istanze Misskey.",
+      "en": "Read and post messages on Misskey instances."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:com.rtosta.zapzap": {
+    "category": "comm",
+    "description": {
+      "it": "Riunisce le conversazioni di WhatsApp Web in un'app desktop.",
+      "en": "Bring WhatsApp Web conversations into a desktop app."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:com.steamgriddb.SGDBoop": {
+    "category": "sistema",
+    "description": {
+      "it": "Applica alla libreria Steam immagini selezionate in SteamGridDB.",
+      "en": "Apply artwork selected in SteamGridDB to a Steam library."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:com.swarmtunes.Swarmtunes": {
+    "category": "voce",
+    "description": {
+      "it": "Ascolta i brani raccolti intorno al progetto Neuro-sama.",
+      "en": "Listen to the music collected around the Neuro-sama project."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.toolstack.Folio": {
+    "category": "note",
+    "description": {
+      "it": "Organizza appunti scritti in Markdown.",
+      "en": "Organise notes written in Markdown."
+    },
+    "audience": {
+      "it": "Chi organizza appunti e annotazioni personali.",
+      "en": "People keeping notes and personal records."
+    }
+  },
+  "flathub:com.vzhd1701.gridplayer": {
+    "category": "video",
+    "description": {
+      "it": "Confronta filmati riproducendoli contemporaneamente in una griglia.",
+      "en": "Compare clips by playing them simultaneously in a grid."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:com.yanklog.YankLog": {
+    "category": "sistema",
+    "description": {
+      "it": "Ritrova il testo copiato in precedenza cercando nella cronologia degli appunti.",
+      "en": "Find previously copied text by searching your clipboard history."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:com.yutovo.yutovo": {
+    "category": "dati",
+    "description": {
+      "it": "Inserisce calcoli e risultati in un documento modificabile.",
+      "en": "Place calculations and results in an editable document."
+    },
+    "audience": {
+      "it": "Chi lavora con misure, dati o simulazioni.",
+      "en": "People working with measurements, data or simulations."
+    }
+  },
+  "flathub:de.berny23.virtual_surround_manager": {
+    "category": "voce",
+    "description": {
+      "it": "Configura l'audio surround virtuale per l'ascolto in cuffia.",
+      "en": "Configure virtual surround audio for headphone listening."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:de.gruetze_software.BingWallE": {
+    "category": "foto",
+    "description": {
+      "it": "Raccoglie le immagini pubblicate dai servizi Bing e Spotlight.",
+      "en": "Collect images published by the Bing and Spotlight services."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:dev.creeperkatze.full-steam-ahead": {
+    "category": "sistema",
+    "description": {
+      "it": "Aggiunge titoli di altre librerie alla raccolta di Steam.",
+      "en": "Add titles from other libraries to your Steam collection."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:dev.j7126.combat_tracker": {
+    "category": "progetti",
+    "description": {
+      "it": "Annota l'andamento di un combattimento durante una partita di ruolo.",
+      "en": "Track the progress of a tabletop role-playing encounter."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:dev.linwood.butterfly": {
+    "category": "note",
+    "description": {
+      "it": "Combina schizzi e appunti su una tela che si può espandere.",
+      "en": "Combine sketches and notes on a canvas that can expand."
+    },
+    "audience": {
+      "it": "Chi organizza appunti e annotazioni personali.",
+      "en": "People keeping notes and personal records."
+    }
+  },
+  "flathub:dev.mrquantumoff.mcmodpackmanager": {
+    "category": "sistema",
+    "description": {
+      "it": "Ordina le modifiche di Minecraft in raccolte gestibili dall'app.",
+      "en": "Organise Minecraft mods into collections you can manage from the app."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:dev.nicx.mimick": {
+    "category": "backup",
+    "description": {
+      "it": "Sincronizza foto e video con un server Immich e permette di sfogliarne la raccolta.",
+      "en": "Sync photos and videos to an Immich server and browse its library."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:dev.oswald.vkCommander": {
+    "category": "infra",
+    "description": {
+      "it": "Consulta e gestisce i dati di un'istanza Valkey da un'interfaccia grafica.",
+      "en": "Browse and manage data in a Valkey instance through a graphical interface."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:dev.pantheum.janus": {
+    "category": "ufficio",
+    "description": {
+      "it": "Apre e modifica file di testo sul desktop.",
+      "en": "Open and edit plain-text files on the desktop."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:dev.project516.titledgames.microwave-man": {
+    "category": "sistema",
+    "description": {
+      "it": "Controlla un elettrodomestico come personaggio di un gioco.",
+      "en": "Control a household appliance as the character in a game."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:es.danirod.Cartero": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Invia richieste HTTP e osserva le risposte durante lo sviluppo di un'API.",
+      "en": "Send HTTP requests and inspect responses while developing an API."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:eu.skribisto.skribisto": {
+    "category": "ufficio",
+    "description": {
+      "it": "Organizza appunti e sezioni di un romanzo durante la scrittura.",
+      "en": "Organise notes and sections of a novel as you write."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:fr.dwightstudio.JArmEmu": {
+    "category": "didattica",
+    "description": {
+      "it": "Simula un processore ARMv7 per esercitarsi con le sue istruzioni.",
+      "en": "Simulate an ARMv7 processor to practise using its instructions."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:fr.morfredus.AntRenamerQt": {
+    "category": "sistema",
+    "description": {
+      "it": "Applica operazioni di rinomina a gruppi di file.",
+      "en": "Apply renaming operations to groups of files."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:fr.nytuo.cosmiccomics": {
+    "category": "ufficio",
+    "description": {
+      "it": "Sfoglia fumetti e libri digitali da un unico lettore.",
+      "en": "Browse comics and digital books in one reader."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:fr.quentium.acters": {
+    "category": "sistema",
+    "description": {
+      "it": "Consulta lo stato di Linux e gestisce le opzioni di manutenzione.",
+      "en": "Inspect the state of a Linux system and manage maintenance options."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:fun.dragonfly.switchfin": {
+    "category": "video",
+    "description": {
+      "it": "Accede alle raccolte multimediali di un server Jellyfin.",
+      "en": "Access the media libraries on a Jellyfin server."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:im.fluffychat.Fluffychat": {
+    "category": "comm",
+    "description": {
+      "it": "Partecipa a conversazioni e stanze sulla rete Matrix.",
+      "en": "Join conversations and rooms on the Matrix network."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:in.suyogtandel.picoforge": {
+    "category": "sic",
+    "description": {
+      "it": "Configura chiavi hardware di sicurezza compatibili.",
+      "en": "Configure compatible hardware security keys."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:info.compassapp.COMPASS": {
+    "category": "progetti",
+    "description": {
+      "it": "Organizza riferimenti e materiali per partite di ruolo da tavolo.",
+      "en": "Organise reference material for tabletop role-playing sessions."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:ink.whis.Whis": {
+    "category": "voce",
+    "description": {
+      "it": "Trascrive il parlato in testo.",
+      "en": "Transcribe speech into text."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.AllanChain.sane-break": {
+    "category": "accessibilita",
+    "description": {
+      "it": "Ricorda quando fare una pausa durante il lavoro al computer.",
+      "en": "Get reminders to take breaks while using the computer."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.Bollos00.LibreMines": {
+    "category": "sistema",
+    "description": {
+      "it": "Rivela le caselle di una griglia evitando quelle con le mine.",
+      "en": "Reveal cells on a grid while avoiding the mines."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.BrisklyDev.Brisk": {
+    "category": "rete",
+    "description": {
+      "it": "Scarica file e segue i trasferimenti in corso in un'unica finestra.",
+      "en": "Download files and track active transfers in one window."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.Duecki1.CalibRaw": {
+    "category": "foto",
+    "description": {
+      "it": "Sviluppa immagini RAW con regolazioni che lasciano intatto l'originale.",
+      "en": "Develop RAW photos with edits that leave the original intact."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.Faugus.faugus-launcher": {
+    "category": "sistema",
+    "description": {
+      "it": "Organizza l'avvio di giochi da una finestra che raccoglie i titoli.",
+      "en": "Start games from a window that keeps your titles together."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.KangLin.RabbitRemoteControl": {
+    "category": "rete",
+    "description": {
+      "it": "Si collega a un altro computer per visualizzarne e usarne il desktop.",
+      "en": "Connect to another computer to view and operate its desktop."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.MakovWait.Godots": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Gestisce più versioni del motore Godot sullo stesso computer.",
+      "en": "Manage multiple versions of the Godot engine on one computer."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.Omniaevo.mqtt5-explorer": {
+    "category": "infra",
+    "description": {
+      "it": "Si collega a un broker MQTT 5 per scambiare e osservare messaggi.",
+      "en": "Connect to an MQTT 5 broker to exchange and inspect messages."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.PinedaMB.VarLens": {
+    "category": "dati",
+    "description": {
+      "it": "Esamina dati e ne confronta i valori in una vista grafica.",
+      "en": "Inspect data and compare values in a graphical view."
+    },
+    "audience": {
+      "it": "Chi lavora con misure, dati o simulazioni.",
+      "en": "People working with measurements, data or simulations."
+    }
+  },
+  "flathub:io.github.Querz.mcaselector": {
+    "category": "sistema",
+    "description": {
+      "it": "Seleziona e gestisce porzioni di un mondo salvato di Minecraft.",
+      "en": "Select and manage sections of a saved Minecraft world."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.Youda008.DoomRunner": {
+    "category": "sistema",
+    "description": {
+      "it": "Salva profili per avviare i motori di gioco derivati da Doom.",
+      "en": "Save launch profiles for game engines derived from Doom."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github._0_don.clippy": {
+    "category": "sistema",
+    "description": {
+      "it": "Organizza e sincronizza gli appunti con opzioni di cifratura.",
+      "en": "Organise and sync clipboard items with encryption options."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github._66HEX.Frame": {
+    "category": "video",
+    "description": {
+      "it": "Converte audio, video, immagini e sottotitoli con funzioni basate su FFmpeg.",
+      "en": "Convert audio, video, images and subtitles with tools backed by FFmpeg."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.aerocyber.sitemarker": {
+    "category": "ufficio",
+    "description": {
+      "it": "Raccoglie e ordina i link ai siti da consultare di nuovo.",
+      "en": "Collect and organise links to websites you want to revisit."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:io.github.alamahant.Asteria": {
+    "category": "dati",
+    "description": {
+      "it": "Interpreta una carta natale con funzioni basate sull'intelligenza artificiale.",
+      "en": "Interpret a birth chart with AI features."
+    },
+    "audience": {
+      "it": "Chi lavora con misure, dati o simulazioni.",
+      "en": "People working with measurements, data or simulations."
+    }
+  },
+  "flathub:io.github.alper_han.crossmacro": {
+    "category": "sistema",
+    "description": {
+      "it": "Registra e ripete operazioni con mouse e tastiera.",
+      "en": "Record and replay mouse and keyboard actions."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.alsofelix.crabdrop": {
+    "category": "backup",
+    "description": {
+      "it": "Sfoglia e trasferisce oggetti su uno spazio di archiviazione compatibile con S3.",
+      "en": "Browse and transfer objects in S3-compatible storage."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.antimicrox.antimicrox": {
+    "category": "accessibilita",
+    "description": {
+      "it": "Associa i comandi di un gamepad ad azioni di mouse e tastiera.",
+      "en": "Map gamepad controls to mouse and keyboard actions."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.archisman_panigrahi.QuickBib": {
+    "category": "ufficio",
+    "description": {
+      "it": "Recupera una voce bibliografica BibTeX partendo dal DOI o da un altro identificatore supportato.",
+      "en": "Retrieve a BibTeX citation from a DOI or another supported identifier."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:io.github.archisman_panigrahi.typhoon": {
+    "category": "sistema",
+    "description": {
+      "it": "Consulta il meteo attuale e le previsioni della località scelta.",
+      "en": "Check current weather and forecasts for a selected location."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.ashbuk.dabri": {
+    "category": "voce",
+    "description": {
+      "it": "Trascrive l'audio in locale, anche senza accesso a Internet.",
+      "en": "Transcribe audio locally without requiring Internet access."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.bacmanni.jellytune": {
+    "category": "voce",
+    "description": {
+      "it": "Ascolta la musica di una libreria ospitata su Jellyfin.",
+      "en": "Listen to music from a library hosted on a Jellyfin server."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.bardiakz.Qrypt": {
+    "category": "sic",
+    "description": {
+      "it": "Comprime e cifra testi brevi prima di salvarli o condividerli.",
+      "en": "Compress and encrypt short text before saving or sharing it."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.benjamimgois.goverlay": {
+    "category": "sistema",
+    "description": {
+      "it": "Configura le informazioni mostrate in sovrimpressione durante un gioco.",
+      "en": "Configure the information shown in an overlay while gaming."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.bitpainter75.ferrumpix": {
+    "category": "foto",
+    "description": {
+      "it": "Organizza fotografie e modifica immagini usando livelli e strumenti per file RAW.",
+      "en": "Organise photographs and edit images with layers and RAW tools."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.bothlab.pomidaq": {
+    "category": "dati",
+    "description": {
+      "it": "Visualizza e registra video da microscopi UCLA Miniscope.",
+      "en": "View and record video from UCLA Miniscopes."
+    },
+    "audience": {
+      "it": "Chi lavora con misure, dati o simulazioni.",
+      "en": "People working with measurements, data or simulations."
+    }
+  },
+  "flathub:io.github.db_mobile.resonance": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Prova i servizi web e analizza le relative risposte.",
+      "en": "Test web services and inspect their responses."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.divverent.aaaaxy": {
+    "category": "sistema",
+    "description": {
+      "it": "Esplora stanze collegate in modi insoliti in un platform a rompicapo.",
+      "en": "Explore unusually connected rooms in a puzzle platformer."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.elasota.aerofoil": {
+    "category": "sistema",
+    "description": {
+      "it": "Pilota un aeroplano di carta tra gli ostacoli di Glider PRO.",
+      "en": "Guide a paper aeroplane through the obstacles of Glider PRO."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.ezQuake": {
+    "category": "sistema",
+    "description": {
+      "it": "Si collega a partite multigiocatore di QuakeWorld.",
+      "en": "Connect to multiplayer QuakeWorld matches."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.faridjaff.StickyNotesCanvas": {
+    "category": "note",
+    "description": {
+      "it": "Dispone i promemoria come foglietti su una tela.",
+      "en": "Arrange reminders as sticky notes on a canvas."
+    },
+    "audience": {
+      "it": "Chi organizza appunti e annotazioni personali.",
+      "en": "People keeping notes and personal records."
+    }
+  },
+  "flathub:io.github.ferraridamiano.ConverterNOW": {
+    "category": "dati",
+    "description": {
+      "it": "Converte misure e importi tra unità e valute.",
+      "en": "Convert measurements and amounts between units and currencies."
+    },
+    "audience": {
+      "it": "Chi lavora con misure, dati o simulazioni.",
+      "en": "People working with measurements, data or simulations."
+    }
+  },
+  "flathub:io.github.fezlight.mine4ease": {
+    "category": "sistema",
+    "description": {
+      "it": "Mantiene configurazioni separate per più istanze di Minecraft.",
+      "en": "Keep separate configurations for multiple Minecraft instances."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.fjrevoredo.mini-diarium": {
+    "category": "note",
+    "description": {
+      "it": "Conserva un diario sul computer in forma cifrata.",
+      "en": "Keep an encrypted journal on your computer."
+    },
+    "audience": {
+      "it": "Chi organizza appunti e annotazioni personali.",
+      "en": "People keeping notes and personal records."
+    }
+  },
+  "flathub:io.github.foldynl.QLog": {
+    "category": "rete",
+    "description": {
+      "it": "Registra i collegamenti effettuati da una stazione radioamatoriale.",
+      "en": "Log contacts made from an amateur radio station."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.fragglet.sdl_sopwith": {
+    "category": "sistema",
+    "description": {
+      "it": "Pilota un biplano in un gioco arcade a scorrimento.",
+      "en": "Fly a biplane in a scrolling arcade game."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.gamingdoom.Datcord": {
+    "category": "comm",
+    "description": {
+      "it": "Accede a Discord mediante un client che usa il motore di Firefox.",
+      "en": "Use Discord through a client running on the Firefox engine."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:io.github.garrett_webb.terminalpolyominos": {
+    "category": "sistema",
+    "description": {
+      "it": "Impila pezzi composti da più quadrati in un gioco da terminale.",
+      "en": "Stack pieces made up of squares in a terminal game."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.giantpinkrobots.varia": {
+    "category": "rete",
+    "description": {
+      "it": "Gestisce nello stesso pannello download diretti, torrent e video.",
+      "en": "Manage direct downloads, torrents and videos in one panel."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.gimletlove.imagecompare": {
+    "category": "foto",
+    "description": {
+      "it": "Esamina due immagini affiancate per confrontarne i dettagli.",
+      "en": "Inspect two images side by side to compare details."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.gnacho.Scribe": {
+    "category": "ufficio",
+    "description": {
+      "it": "Modifica documenti Markdown e ne vede l'anteprima mentre scrive.",
+      "en": "Edit Markdown documents and preview them as you type."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:io.github.gnostiko.ready2rip": {
+    "category": "voce",
+    "description": {
+      "it": "Estrae le tracce dai CD e le salva come file audio.",
+      "en": "Extract tracks from CDs and save them as audio files."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.greykaizen.tur": {
+    "category": "rete",
+    "description": {
+      "it": "Gestisce download affidandoli a diversi motori di trasferimento.",
+      "en": "Manage downloads backed by several transfer engines."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.heathcliff26.go-minesweeper": {
+    "category": "sistema",
+    "description": {
+      "it": "Usa gli indizi numerici per individuare mine nascoste su una griglia.",
+      "en": "Use numbered clues to locate hidden mines on a grid."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.horsicq.detect-it-easy": {
+    "category": "sic",
+    "description": {
+      "it": "Esamina un file e identifica il formato e le caratteristiche rilevate.",
+      "en": "Inspect a file to identify its format and detected characteristics."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.huderlem.porymap": {
+    "category": "design",
+    "description": {
+      "it": "Modifica mappe per progetti di decompilazione dei giochi Pokémon di terza generazione.",
+      "en": "Edit maps for third-generation Pokémon decompilation projects."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.idescriptor.iDescriptor": {
+    "category": "sistema",
+    "description": {
+      "it": "Consulta e gestisce dispositivi mobili Apple collegati al computer.",
+      "en": "Inspect and manage Apple mobile devices attached to the computer."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.ilius.pyglossary": {
+    "category": "ufficio",
+    "description": {
+      "it": "Converte dizionari digitali fra formati differenti.",
+      "en": "Convert digital dictionaries between file formats."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:io.github.jacalz.rymdport": {
+    "category": "rete",
+    "description": {
+      "it": "Trasferisce file fra dispositivi usando connessioni cifrate.",
+      "en": "Transfer files between devices over encrypted connections."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.ksharindam.chemcanvas": {
+    "category": "dati",
+    "description": {
+      "it": "Disegna formule strutturali di molecole in un editor grafico.",
+      "en": "Draw molecular structures in a graphical editor."
+    },
+    "audience": {
+      "it": "Chi lavora con misure, dati o simulazioni.",
+      "en": "People working with measurements, data or simulations."
+    }
+  },
+  "flathub:io.github.laserlicht.TowerOops": {
+    "category": "sistema",
+    "description": {
+      "it": "Costruisce torri su una griglia e affronta un avversario in un rompicapo a turni.",
+      "en": "Build towers on a grid and face an opponent in a turn-based puzzle."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.linx_systems.ClamUI": {
+    "category": "sic",
+    "description": {
+      "it": "Avvia scansioni di file tramite un'interfaccia grafica per ClamAV.",
+      "en": "Start file scans from a graphical interface for ClamAV."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.loot.loot": {
+    "category": "sistema",
+    "description": {
+      "it": "Ordina il caricamento delle modifiche in giochi supportati come Skyrim e Fallout.",
+      "en": "Arrange the load order of mods for supported games such as Skyrim and Fallout."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.luandevcodes.Crimson": {
+    "category": "video",
+    "description": {
+      "it": "Salva contenuti multimediali per consultarli offline e li converte in altri formati.",
+      "en": "Save media for offline access and convert it to other formats."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.lxndr.gswatcher": {
+    "category": "infra",
+    "description": {
+      "it": "Segue lo stato dei server di gioco e li amministra da una finestra.",
+      "en": "Monitor and administer game servers from a desktop window."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.mak448a.QTCord": {
+    "category": "comm",
+    "description": {
+      "it": "Legge e invia messaggi su Discord da un client Qt.",
+      "en": "Read and send Discord messages from a Qt client."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:io.github.manisandro.gImageReader": {
+    "category": "accessibilita",
+    "description": {
+      "it": "Estrae testo da immagini con il riconoscimento ottico di Tesseract.",
+      "en": "Extract text from images with Tesseract optical recognition."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.marco_calautti.DeltaPatcher": {
+    "category": "sistema",
+    "description": {
+      "it": "Crea e applica patch binarie in formato xdelta.",
+      "en": "Create and apply binary patches in the xdelta format."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.mcthesw.easy-nats": {
+    "category": "infra",
+    "description": {
+      "it": "Esplora flussi e messaggi su server che usano NATS e JetStream.",
+      "en": "Explore streams and messages on servers using NATS and JetStream."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.meehow.Receiver": {
+    "category": "voce",
+    "description": {
+      "it": "Sfoglia e ascolta emittenti radiofoniche disponibili via internet.",
+      "en": "Browse and listen to radio stations available over the Internet."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.meypod.al-quran": {
+    "category": "ufficio",
+    "description": {
+      "it": "Consulta il testo del Corano in un lettore da desktop.",
+      "en": "Browse the text of the Quran in a desktop reader."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:io.github.mfat.sshpilot": {
+    "category": "rete",
+    "description": {
+      "it": "Organizza i collegamenti a server via SSH.",
+      "en": "Organise connections to servers over SSH."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.mfat.tvhplayer": {
+    "category": "video",
+    "description": {
+      "it": "Sintonizza programmi in diretta e gestisce registrazioni tramite Tvheadend.",
+      "en": "Tune in to live programmes and manage recordings through Tvheadend."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.mhogomchungu.sirikali": {
+    "category": "sic",
+    "description": {
+      "it": "Monta e gestisce cartelle cifrate mediante motori compatibili.",
+      "en": "Mount and manage encrypted folders using compatible backends."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.mihnea_radulescu.imagefanreloaded": {
+    "category": "foto",
+    "description": {
+      "it": "Sfoglia raccolte di immagini in schede separate.",
+      "en": "Browse image collections in separate tabs."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.mihnea_radulescu.passwordsecure": {
+    "category": "sic",
+    "description": {
+      "it": "Tiene le credenziali in un archivio accessibile offline.",
+      "en": "Keep credentials in a vault that can be accessed offline."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.mihnea_radulescu.quickpdfjoin": {
+    "category": "ufficio",
+    "description": {
+      "it": "Unisce più documenti PDF in un unico file.",
+      "en": "Combine several PDF documents into a single file."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:io.github.mlm_games.mages": {
+    "category": "comm",
+    "description": {
+      "it": "Partecipa a conversazioni Matrix con supporto alla cifratura.",
+      "en": "Take part in Matrix conversations with encryption support."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:io.github.mlm_games.yadaw": {
+    "category": "voce",
+    "description": {
+      "it": "Abbozza progetti audio in una workstation da desktop.",
+      "en": "Sketch audio projects in a desktop workstation."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.mmp.Vice": {
+    "category": "didattica",
+    "description": {
+      "it": "Simula la gestione del traffico aereo in uno scenario di esercitazione.",
+      "en": "Practise managing air traffic in a simulated scenario."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.mpc_qt.mpc-qt": {
+    "category": "video",
+    "description": {
+      "it": "Riproduce file multimediali attraverso un'interfaccia Qt basata su libmpv.",
+      "en": "Play media files through a Qt interface backed by libmpv."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.mrmyhuang.cbetar2": {
+    "category": "ufficio",
+    "description": {
+      "it": "Consulta i testi del canone buddhista digitale CBETA.",
+      "en": "Browse texts from the CBETA digital Buddhist canon."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:io.github.mukonqi.nottodbox": {
+    "category": "note",
+    "description": {
+      "it": "Ordina appunti, attività da svolgere e voci di diario.",
+      "en": "Organise notes, tasks and journal entries."
+    },
+    "audience": {
+      "it": "Chi organizza appunti e annotazioni personali.",
+      "en": "People keeping notes and personal records."
+    }
+  },
+  "flathub:io.github.neil_morrison44.pocket-sync": {
+    "category": "sistema",
+    "description": {
+      "it": "Gestisce file e contenuti per la console Analogue Pocket.",
+      "en": "Manage files and content for an Analogue Pocket console."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.noobping.keycord": {
+    "category": "sic",
+    "description": {
+      "it": "Consulta e modifica le credenziali archiviate in password store.",
+      "en": "Browse and edit credentials kept in password stores."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.noobping.listenmoe": {
+    "category": "voce",
+    "description": {
+      "it": "Ascolta i canali radio dedicati alla musica pop giapponese e coreana.",
+      "en": "Listen to radio channels for Japanese and Korean pop music."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.opennumismat.open-numismat": {
+    "category": "dati",
+    "description": {
+      "it": "Cataloga monete e altri oggetti da collezione con schede individuali.",
+      "en": "Catalogue coins and other collectibles in individual records."
+    },
+    "audience": {
+      "it": "Chi lavora con misure, dati o simulazioni.",
+      "en": "People working with measurements, data or simulations."
+    }
+  },
+  "flathub:io.github.ostapkonst.HashVerifier": {
+    "category": "sic",
+    "description": {
+      "it": "Crea impronte di controllo e verifica che coincidano con quelle attese.",
+      "en": "Generate checksums and verify them against expected values."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.picocrypt_ng.Picocrypt-NG": {
+    "category": "sic",
+    "description": {
+      "it": "Protegge e riapre file mediante cifratura.",
+      "en": "Protect files with encryption and decrypt them when needed."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.plrigaux.sysd-manager": {
+    "category": "sistema",
+    "description": {
+      "it": "Consulta, avvia e arresta le unità di systemd da un pannello.",
+      "en": "Inspect, start and stop systemd units from a panel."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.prateekmedia.pstube": {
+    "category": "video",
+    "description": {
+      "it": "Riproduce e scarica video da una raccolta online.",
+      "en": "Play and download videos from an online collection."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.ra3xdh.qucs_s": {
+    "category": "dati",
+    "description": {
+      "it": "Disegna circuiti e ne simula il comportamento con motori SPICE.",
+      "en": "Draw circuits and simulate their behaviour with SPICE engines."
+    },
+    "audience": {
+      "it": "Chi lavora con misure, dati o simulazioni.",
+      "en": "People working with measurements, data or simulations."
+    }
+  },
+  "flathub:io.github.radiolamp.mangojuice": {
+    "category": "sistema",
+    "description": {
+      "it": "Imposta quali dati sulle prestazioni mostrare con MangoHud.",
+      "en": "Choose the performance readings to display with MangoHud."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.rafaelfassi.QLogExplorer": {
+    "category": "dati",
+    "description": {
+      "it": "Sfoglia i registri e cerca eventi nei file di log.",
+      "en": "Browse logs and search for events in log files."
+    },
+    "audience": {
+      "it": "Chi lavora con misure, dati o simulazioni.",
+      "en": "People working with measurements, data or simulations."
+    }
+  },
+  "flathub:io.github.realgarit.PKHeX-Avalonia": {
+    "category": "sistema",
+    "description": {
+      "it": "Apre e modifica salvataggi dei giochi Pokémon supportati.",
+      "en": "Open and edit saves from supported Pokémon games."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.redddfoxxyy.pomolin": {
+    "category": "progetti",
+    "description": {
+      "it": "Alterna sessioni di lavoro e pause con un timer Pomodoro.",
+      "en": "Alternate work sessions and breaks with a Pomodoro timer."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.strikerx3.ymir": {
+    "category": "sistema",
+    "description": {
+      "it": "Esegue software per Sega Saturn in emulazione.",
+      "en": "Run Sega Saturn software in an emulator."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.tangsangsimida.easykiconverter": {
+    "category": "architettura",
+    "description": {
+      "it": "Adatta componenti elettronici per usarli nelle librerie di diversi ambienti CAD.",
+      "en": "Adapt electronic components for libraries used by different CAD tools."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.teacond.Morse": {
+    "category": "didattica",
+    "description": {
+      "it": "Fa esercitare con i segnali del codice Morse.",
+      "en": "Practise recognising signals in Morse code."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.timcharper.EmojiClu": {
+    "category": "sistema",
+    "description": {
+      "it": "Ricava la disposizione degli elementi di una griglia a partire da indizi logici.",
+      "en": "Deduce the arrangement of a grid from a set of logic clues."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.totoshko88.RustConn": {
+    "category": "rete",
+    "description": {
+      "it": "Raccoglie e organizza le sessioni di collegamento remoto.",
+      "en": "Collect and organise remote connection sessions."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.trufae.Parla": {
+    "category": "comm",
+    "description": {
+      "it": "Usa le conversazioni di Delta Chat in un client per GNOME.",
+      "en": "Use Delta Chat conversations in a GNOME client."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:io.github.tyleruploads.mdez": {
+    "category": "ufficio",
+    "description": {
+      "it": "Modifica documenti scritti in Markdown da una finestra desktop.",
+      "en": "Edit Markdown documents from a desktop window."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:io.github.v81d.Wattage": {
+    "category": "sistema",
+    "description": {
+      "it": "Consulta capacità, energia residua e stato delle batterie rilevate da UPower.",
+      "en": "Check capacity, remaining energy and health of batteries detected by UPower."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.victoralvesf.aonsoku": {
+    "category": "voce",
+    "description": {
+      "it": "Ascolta una libreria musicale ospitata su un server Navidrome o Subsonic.",
+      "en": "Listen to a music library hosted on a Navidrome or Subsonic server."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.vmkspv.lenspect": {
+    "category": "sic",
+    "description": {
+      "it": "Analizza file per individuare possibili minacce.",
+      "en": "Scan files for potential threats."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.wdaniau.fstl": {
+    "category": "design",
+    "description": {
+      "it": "Sfoglia modelli tridimensionali salvati in formato STL.",
+      "en": "Inspect three-dimensional models saved in STL format."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.weiteck.Lyricade": {
+    "category": "voce",
+    "description": {
+      "it": "Scarica e organizza i testi delle canzoni.",
+      "en": "Download and organise song lyrics."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.word_sys.word-sys-pdf-editor": {
+    "category": "ufficio",
+    "description": {
+      "it": "Interviene sul testo contenuto nei documenti PDF.",
+      "en": "Edit text in PDF documents."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:io.github.xyproto.zsnes": {
+    "category": "sistema",
+    "description": {
+      "it": "Avvia software per Super Nintendo in un ambiente emulato.",
+      "en": "Start Super Nintendo software in an emulated environment."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:io.github.yesser_studios.Yesser-Calculator": {
+    "category": "dati",
+    "description": {
+      "it": "Esegue calcoli in un'app che si può ampliare con estensioni.",
+      "en": "Make calculations in an app that can be extended with add-ons."
+    },
+    "audience": {
+      "it": "Chi lavora con misure, dati o simulazioni.",
+      "en": "People working with measurements, data or simulations."
+    }
+  },
+  "flathub:io.github.yucling.open-orpheus": {
+    "category": "voce",
+    "description": {
+      "it": "Ascolta il catalogo NetEase Cloud Music da Linux.",
+      "en": "Listen to the NetEase Cloud Music catalogue from Linux."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.zaps166.QMPlay2": {
+    "category": "video",
+    "description": {
+      "it": "Riproduce file video e audio in un lettore multimediale.",
+      "en": "Play video and audio files in a media player."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.github.zarestia_dev.rclone-manager": {
+    "category": "backup",
+    "description": {
+      "it": "Sfoglia e sincronizza archivi remoti attraverso rclone.",
+      "en": "Browse and sync remote storage through rclone."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.pslab.PSLab": {
+    "category": "dati",
+    "description": {
+      "it": "Usa gli strumenti di misura del dispositivo Pocket Science Lab.",
+      "en": "Use the measuring instruments provided by Pocket Science Lab hardware."
+    },
+    "audience": {
+      "it": "Chi lavora con misure, dati o simulazioni.",
+      "en": "People working with measurements, data or simulations."
+    }
+  },
+  "flathub:io.sourceforge.wsjt.wsjtx": {
+    "category": "rete",
+    "description": {
+      "it": "Scambia segnali digitali a bassa potenza sulle bande radioamatoriali.",
+      "en": "Exchange weak digital signals on amateur radio bands."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:io.speedofsound.SpeedOfSound": {
+    "category": "accessibilita",
+    "description": {
+      "it": "Detta testo da inserire nelle applicazioni del desktop Linux.",
+      "en": "Dictate text for insertion into Linux desktop apps."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:it.belloworld.mercurygram": {
+    "category": "comm",
+    "description": {
+      "it": "Accede da un client alternativo alle conversazioni di Telegram.",
+      "en": "Access Telegram conversations through an alternative client."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:it.mq1.TinyWiiBackupManager": {
+    "category": "backup",
+    "description": {
+      "it": "Conserva copie e gestisce contenuti homebrew per la console Wii.",
+      "en": "Keep backups and manage homebrew content for the Wii console."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:jp.nonbili.meron": {
+    "category": "comm",
+    "description": {
+      "it": "Presenta le email come conversazioni organizzate in bacheche.",
+      "en": "Present email as conversations organised into boards."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:la.ogri.strongbox": {
+    "category": "sistema",
+    "description": {
+      "it": "Installa e aggiorna le estensioni di World of Warcraft.",
+      "en": "Install and update World of Warcraft add-ons."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:me.anirudhsevugan.SimpliPlay": {
+    "category": "video",
+    "description": {
+      "it": "Apre contenuti audio e video in una finestra di riproduzione.",
+      "en": "Open audio and video in a playback window."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:me.broken_by.PdfMetadataEditor": {
+    "category": "ufficio",
+    "description": {
+      "it": "Modifica le informazioni descrittive salvate nei file PDF.",
+      "en": "Edit descriptive information stored in PDF files."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:me.spaceinbox.actioneer": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Segue lo stato delle esecuzioni dei flussi di GitHub Actions.",
+      "en": "Track runs of GitHub Actions workflows."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:me.spaceinbox.swiftynotes": {
+    "category": "note",
+    "description": {
+      "it": "Scrive note Markdown con anteprima in un'app GTK.",
+      "en": "Write Markdown notes with a preview in a GTK app."
+    },
+    "audience": {
+      "it": "Chi organizza appunti e annotazioni personali.",
+      "en": "People keeping notes and personal records."
+    }
+  },
+  "flathub:net.charlesschaefer.addictiontracker": {
+    "category": "note",
+    "description": {
+      "it": "Registra abitudini e uso di sostanze in un diario personale.",
+      "en": "Record habits and substance use in a personal log."
+    },
+    "audience": {
+      "it": "Chi organizza appunti e annotazioni personali.",
+      "en": "People keeping notes and personal records."
+    }
+  },
+  "flathub:net.davidotek.pupgui2": {
+    "category": "sistema",
+    "description": {
+      "it": "Installa e aggiorna strumenti di compatibilità basati su Wine e Proton.",
+      "en": "Install and update compatibility tools based on Wine and Proton."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:net.jenyay.Outwiker": {
+    "category": "note",
+    "description": {
+      "it": "Organizza appunti in una wiki personale con una struttura ad albero.",
+      "en": "Organise notes in a personal wiki with a tree structure."
+    },
+    "audience": {
+      "it": "Chi organizza appunti e annotazioni personali.",
+      "en": "People keeping notes and personal records."
+    }
+  },
+  "flathub:net.longturn.freeciv21": {
+    "category": "sistema",
+    "description": {
+      "it": "Guida una civiltà in un gioco strategico a turni.",
+      "en": "Lead a civilisation in a turn-based strategy game."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:net.lutris.Lutris": {
+    "category": "sistema",
+    "description": {
+      "it": "Raccoglie e avvia giochi su Linux usando diversi ambienti di esecuzione.",
+      "en": "Collect and launch games on Linux using different runtimes."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:net.tabletopclub.TabletopClub": {
+    "category": "sistema",
+    "description": {
+      "it": "Allestisce un tavolo virtuale in tre dimensioni per i giochi da tavolo.",
+      "en": "Set up a three-dimensional virtual table for board games."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:nl.euro_office.desktopeditors": {
+    "category": "ufficio",
+    "description": {
+      "it": "Modifica documenti, fogli di calcolo e presentazioni in locale.",
+      "en": "Edit documents, spreadsheets and presentations locally."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:nl.jknaapen.fladder": {
+    "category": "video",
+    "description": {
+      "it": "Sfoglia e riproduce contenuti di un server Jellyfin.",
+      "en": "Browse and play media from a Jellyfin server."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:one.jwr.interstellar": {
+    "category": "comm",
+    "description": {
+      "it": "Segue conversazioni e profili sulle piattaforme del fediverso.",
+      "en": "Follow conversations and profiles on fediverse platforms."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:org.altaqwaa.Altaqwaa": {
+    "category": "ufficio",
+    "description": {
+      "it": "Consulta il Corano e gli orari delle preghiere.",
+      "en": "Read the Quran and check prayer times."
+    },
+    "audience": {
+      "it": "Chi lavora con documenti o materiali di consultazione.",
+      "en": "People working with documents or reference material."
+    }
+  },
+  "flathub:org.archivekeep.ArchiveKeep": {
+    "category": "backup",
+    "description": {
+      "it": "Prepara copie dei file per la conservazione nel tempo.",
+      "en": "Make copies of files for long-term preservation."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.astermail.Mail": {
+    "category": "comm",
+    "description": {
+      "it": "Gestisce posta elettronica con supporto alla cifratura tra mittente e destinatario.",
+      "en": "Handle email with support for encryption between sender and recipient."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:org.azahar_emu.Azahar": {
+    "category": "sistema",
+    "description": {
+      "it": "Esegue software per Nintendo 3DS in un ambiente emulato.",
+      "en": "Run Nintendo 3DS software in an emulated environment."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:org.beagleboard.imagingutility": {
+    "category": "sistema",
+    "description": {
+      "it": "Scrive immagini di sistema su supporti per schede BeagleBoard.",
+      "en": "Write system images to media for BeagleBoard hardware."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:org.cutwire.Drift": {
+    "category": "video",
+    "description": {
+      "it": "Monta sequenze video ed esporta il risultato.",
+      "en": "Assemble video sequences and export the result."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.cutwire.Prism": {
+    "category": "design",
+    "description": {
+      "it": "Combina e attiva elementi visivi durante una performance dal vivo.",
+      "en": "Combine and trigger visuals during a live performance."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.desktop_plus.desktop-plus": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Gestisce repository Git da un'interfaccia grafica.",
+      "en": "Manage Git repositories through a graphical interface."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.dune3d.dune3d": {
+    "category": "design",
+    "description": {
+      "it": "Modella oggetti in tre dimensioni con parametri modificabili.",
+      "en": "Model three-dimensional objects with editable parameters."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.endlessaccess.threadbare": {
+    "category": "sistema",
+    "description": {
+      "it": "Esplora un mondo fantasy e contribuisce a ricostruirlo con gli strumenti del gioco.",
+      "en": "Explore a fantasy world and help rebuild it using the tools in the game."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:org.eu.getcatalyst.Catalyst": {
+    "category": "rete",
+    "description": {
+      "it": "Consulta i siti in un browser che offre opzioni di personalizzazione.",
+      "en": "Browse websites in a browser with customisable options."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.feichtmeier.Musicpod": {
+    "category": "voce",
+    "description": {
+      "it": "Riunisce musica, podcast e stazioni radio Internet nello stesso lettore.",
+      "en": "Bring music, podcasts and Internet radio stations into one player."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.fooyin.fooyin": {
+    "category": "voce",
+    "description": {
+      "it": "Sfoglia una libreria musicale e riproduce i brani in una vista personalizzabile.",
+      "en": "Browse a music library and play tracks in a customisable view."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.geeqie.Geeqie": {
+    "category": "foto",
+    "description": {
+      "it": "Sfoglia raccolte di foto e apre i singoli file per esaminarli.",
+      "en": "Browse photo collections and open individual files for inspection."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.gitfourchette.gitfourchette": {
+    "category": "sviluppo",
+    "description": {
+      "it": "Esamina le modifiche e lavora con i repository Git da una finestra.",
+      "en": "Review changes and work with Git repositories from a desktop window."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.horizon_eda.HorizonEDA": {
+    "category": "architettura",
+    "description": {
+      "it": "Progetta schemi e circuiti stampati per sistemi elettronici.",
+      "en": "Design schematics and printed circuit boards for electronic systems."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.lightning_matrix.Lightning": {
+    "category": "comm",
+    "description": {
+      "it": "Scambia messaggi ed effettua chiamate tramite Matrix.",
+      "en": "Exchange messages and make calls over Matrix."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:org.meshtastic.MeshtasticDesktop": {
+    "category": "rete",
+    "description": {
+      "it": "Comunica attraverso la rete mesh di dispositivi radio Meshtastic.",
+      "en": "Communicate over a mesh network of Meshtastic radios."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.mpz_player.mpz": {
+    "category": "voce",
+    "description": {
+      "it": "Sfoglia la musica locale per cartella e riproduce i brani selezionati.",
+      "en": "Browse local music by folder and play selected tracks."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.musacad.MusaCAD": {
+    "category": "design",
+    "description": {
+      "it": "Traccia disegni tecnici in due dimensioni.",
+      "en": "Draft two-dimensional technical drawings."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.nuicpp.nui_sftp": {
+    "category": "rete",
+    "description": {
+      "it": "Si collega con SSH e trasferisce file tramite SFTP.",
+      "en": "Connect over SSH and transfer files through SFTP."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.openscopeproject.TrguiNG": {
+    "category": "rete",
+    "description": {
+      "it": "Gestisce a distanza i trasferimenti del servizio Transmission.",
+      "en": "Manage transfers remotely on a Transmission service."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.qelectrotech.QElectroTech": {
+    "category": "architettura",
+    "description": {
+      "it": "Disegna schemi di impianti e collegamenti elettrici.",
+      "en": "Draw diagrams of electrical systems and connections."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.quelea.Quelea": {
+    "category": "voce",
+    "description": {
+      "it": "Prepara e proietta i testi dei canti durante le celebrazioni.",
+      "en": "Prepare and project song lyrics during services."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.rayforge.rayforge": {
+    "category": "design",
+    "description": {
+      "it": "Prepara lavori di taglio e incisione per macchine laser.",
+      "en": "Prepare cutting and engraving jobs for laser machines."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.speedynote.SpeedyNote": {
+    "category": "note",
+    "description": {
+      "it": "Annota a mano libera con una penna digitale.",
+      "en": "Take handwritten notes with a digital pen."
+    },
+    "audience": {
+      "it": "Chi organizza appunti e annotazioni personali.",
+      "en": "People keeping notes and personal records."
+    }
+  },
+  "flathub:org.subtitld.Subtitld": {
+    "category": "video",
+    "description": {
+      "it": "Prepara, traduce e adatta i sottotitoli di un video.",
+      "en": "Prepare, translate and adapt subtitles for video."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:org.supertuxproject.SuperTux": {
+    "category": "sistema",
+    "description": {
+      "it": "Attraversa livelli a piattaforme con il pinguino Tux.",
+      "en": "Guide Tux the penguin through platform levels."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:org.turbowarp.TurboWarp": {
+    "category": "didattica",
+    "description": {
+      "it": "Compone giochi e animazioni con blocchi di programmazione visuale.",
+      "en": "Build games and animations with visual programming blocks."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:rocks.shy.VacuumTube": {
+    "category": "video",
+    "description": {
+      "it": "Guarda YouTube tramite l'interfaccia progettata per i televisori.",
+      "en": "Watch YouTube through its television interface."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:se.trixon.Mapollage": {
+    "category": "gis",
+    "description": {
+      "it": "Posiziona fotografie georeferenziate in un file KML.",
+      "en": "Place geotagged photographs in a KML file."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:sh.tat.bpmdetect": {
+    "category": "voce",
+    "description": {
+      "it": "Stima la velocità di un brano in battiti al minuto.",
+      "en": "Estimate a track's tempo in beats per minute."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:software.haven.HavenDesktop": {
+    "category": "comm",
+    "description": {
+      "it": "Segue conversazioni Matrix e integra aggiornamenti dal fediverso.",
+      "en": "Follow Matrix conversations and see updates from the fediverse."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "flathub:tech.digiroad.Convertidor": {
+    "category": "dati",
+    "description": {
+      "it": "Calcola il valore equivalente di una misura in un'altra unità.",
+      "en": "Calculate the equivalent of a measurement in another unit."
+    },
+    "audience": {
+      "it": "Chi lavora con misure, dati o simulazioni.",
+      "en": "People working with measurements, data or simulations."
+    }
+  },
+  "flathub:tech.digiroad.ImageFlow": {
+    "category": "video",
+    "description": {
+      "it": "Trasforma filmati in sequenze di immagini animate.",
+      "en": "Turn video clips into animated image sequences."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:uk.co.easysmartapps.WeatherWidget": {
+    "category": "sistema",
+    "description": {
+      "it": "Mostra le previsioni meteo e l'ora di diverse città.",
+      "en": "Display weather forecasts and the time in different cities."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "flathub:us.materialio.Materialious": {
+    "category": "video",
+    "description": {
+      "it": "Cerca e riproduce video tramite un client alternativo per YouTube.",
+      "en": "Find and play videos through an alternative YouTube client."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:xyz.nokarin.FrameExtractor": {
+    "category": "video",
+    "description": {
+      "it": "Salva singoli fotogrammi estratti da un filmato.",
+      "en": "Save individual frames extracted from a video."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "flathub:xyz.riothedev.emojify": {
+    "category": "comm",
+    "description": {
+      "it": "Trova emoji e le copia per incollarle in altre app.",
+      "en": "Find emoji and copy them for pasting into other apps."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "homebrew:astrofox": {
+    "category": "design",
+    "description": {
+      "it": "Compone visualizzazioni animate da abbinare alla musica.",
+      "en": "Compose animated visuals to accompany music."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "homebrew:deltachat": {
+    "category": "comm",
+    "description": {
+      "it": "Scambia messaggi attraverso un account di posta compatibile con Delta Chat.",
+      "en": "Exchange messages through a mail account compatible with Delta Chat."
+    },
+    "audience": {
+      "it": "Chi usa strumenti di comunicazione su desktop.",
+      "en": "People who communicate using desktop tools."
+    }
+  },
+  "homebrew:emdash": {
+    "category": "agenti",
+    "description": {
+      "it": "Organizza il lavoro di più assistenti di programmazione in sessioni parallele.",
+      "en": "Organise multiple coding assistants into parallel work sessions."
+    },
+    "audience": {
+      "it": "Chi lavora con assistenti di programmazione.",
+      "en": "People who work with coding assistants."
+    }
+  },
+  "homebrew:endless-sky": {
+    "category": "sistema",
+    "description": {
+      "it": "Esplora lo spazio, commercia risorse e affronta battaglie tra astronavi.",
+      "en": "Explore space, trade resources and take part in ship battles."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "homebrew:openhv": {
+    "category": "sistema",
+    "description": {
+      "it": "Controlla unità e basi in un gioco strategico di fantascienza in tempo reale.",
+      "en": "Command units and bases in a real-time science-fiction strategy game."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "homebrew:osu": {
+    "category": "sistema",
+    "description": {
+      "it": "Segue il ritmo dei brani con sequenze di input a tempo.",
+      "en": "Follow the beat of each track with timed inputs."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "homebrew:oxideterm": {
+    "category": "rete",
+    "description": {
+      "it": "Gestisce sessioni di terminale locale e connessioni SSH.",
+      "en": "Manage local terminal sessions and SSH connections."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "homebrew:paradev": {
+    "category": "agenti",
+    "description": {
+      "it": "Raccoglie le sessioni parallele di assistenti di programmazione in uno spazio di lavoro.",
+      "en": "Collect parallel coding assistant sessions in one workspace."
+    },
+    "audience": {
+      "it": "Chi lavora con assistenti di programmazione.",
+      "en": "People who work with coding assistants."
+    }
+  },
+  "homebrew:petdex": {
+    "category": "sistema",
+    "description": {
+      "it": "Sfoglia personaggi animati da usare con gli assistenti di programmazione compatibili.",
+      "en": "Browse animated companions for compatible coding assistants."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "homebrew:poi": {
+    "category": "sistema",
+    "description": {
+      "it": "Apre il gioco KanColle in un browser dedicato con strumenti di supporto.",
+      "en": "Open KanColle in a dedicated browser with companion tools."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "homebrew:polkadot-js": {
+    "category": "contabilita",
+    "description": {
+      "it": "Accede agli account e alle funzioni delle reti Polkadot e Substrate.",
+      "en": "Access accounts and features on Polkadot and Substrate networks."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "homebrew:pyfa": {
+    "category": "sistema",
+    "description": {
+      "it": "Esamina le configurazioni e gli equipaggiamenti delle navi di EVE Online.",
+      "en": "Review ship fittings and equipment in EVE Online."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "homebrew:runelite": {
+    "category": "sistema",
+    "description": {
+      "it": "Avvia Old School RuneScape con strumenti e opzioni aggiuntive.",
+      "en": "Launch Old School RuneScape with additional tools and options."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "homebrew:tic80": {
+    "category": "didattica",
+    "description": {
+      "it": "Programma, disegna e riproduce piccoli giochi in un computer virtuale.",
+      "en": "Program, draw and play small games in a virtual computer."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "homebrew:turbovnc-viewer": {
+    "category": "rete",
+    "description": {
+      "it": "Accede a un desktop remoto tramite il protocollo VNC.",
+      "en": "Access a remote desktop over the VNC protocol."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "homebrew:weakauras-companion": {
+    "category": "backup",
+    "description": {
+      "it": "Aggiorna le configurazioni di WeakAuras e ne conserva copie di sicurezza.",
+      "en": "Update WeakAuras configurations and keep backup copies."
+    },
+    "audience": {
+      "it": "Chi usa questo tipo di strumento sul desktop.",
+      "en": "People who use this kind of desktop tool."
+    }
+  },
+  "homebrew:widelands-app": {
+    "category": "sistema",
+    "description": {
+      "it": "Costruisce insediamenti, gestisce risorse e guida lo sviluppo in un gioco di strategia.",
+      "en": "Build settlements, manage resources and guide development in a strategy game."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  },
+  "homebrew:wowup": {
+    "category": "sistema",
+    "description": {
+      "it": "Aggiorna le estensioni di World of Warcraft da un gestore desktop.",
+      "en": "Update World of Warcraft add-ons from a desktop manager."
+    },
+    "audience": {
+      "it": "Chi cerca uno strumento da usare sul proprio computer.",
+      "en": "People looking for a tool to use on their computer."
+    }
+  }
+}

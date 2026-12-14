@@ -25,13 +25,19 @@ class PrefetchTests(unittest.TestCase):
         return source, home, packages
 
     def test_both_reviewed_packages_are_copied_without_consuming_the_predownload(self):
-        for app_id in ('grass-gis', 'wireshark'):
+        for app_id in ('grass-gis', 'wireshark', 'labplot'):
             with self.subTest(app_id=app_id), tempfile.TemporaryDirectory() as temporary:
                 root = Path(temporary).resolve()
                 source, home, packages = self.prepare(root, app_id)
                 cycle.seed_downloads(root, home, app_id, packages)
                 for _, name, *_ in packages:
                     self.assertEqual((source / name).read_bytes(), (home / 'Library/Caches/ShiftAnything/downloads' / name).read_bytes())
+
+    def test_labplot_proof_requires_prefetched_images(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            with self.assertRaisesRegex(RuntimeError, 'reviewed DMGs'):
+                cycle.seed_downloads(root, root / 'profile', 'labplot', [])
 
     def test_changed_second_package_stops_before_copying_the_first(self):
         for field in ['bytes', 'size']:

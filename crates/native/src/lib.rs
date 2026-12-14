@@ -10,6 +10,7 @@
 pub mod agents;
 pub mod ai_automation;
 pub mod ai_install;
+pub mod ai_install_pinned;
 pub mod backend;
 pub mod desktop_entry;
 pub mod detect;

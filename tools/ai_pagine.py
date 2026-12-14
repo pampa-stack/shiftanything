@@ -118,11 +118,20 @@ def badge_licenza(lingua, voce):
     return ""
 
 
+def voci_installabili(ai):
+    """Gli id delle voci con Installa vero: quelle di `ai-install.json` che il codice sa installare. Una Repo o una skill si installa
+    solo da un tag fisso con hash (`source`, #578): senza, il tasto resta «in arrivo» e non è un Installa finto. Un MCP si installa
+    dal suo comando, senza `source`."""
+    tipo = {voce["id"]: voce["kind"] for voce in ai["entries"]}
+    dati = json.loads(INSTALL.read_text(encoding="utf-8"))["entries"]
+    return {voce["id"] for voce in dati if tipo.get(voce["id"]) == "mcp" or voce.get("source")}
+
+
 def applica(design, ai, lingua, programmi):
     """Collega il generatore alle voci AI per questa lingua: dopo la chiamata `design.listing` le disegna con i suoi componenti.
     Il tasto Installa è attivo solo per le voci di `ai-install.json` (installazione verificata, #211); le altre non hanno il tasto."""
     voci = {voce["id"]: voce for voce in ai["entries"]}
-    installabili = {voce["id"] for voce in json.loads(INSTALL.read_text(encoding="utf-8"))["entries"]}
+    installabili = voci_installabili(ai)
     originali = {nome: getattr(design, nome) for nome in ("action", "app_attributes", "card", "detail_content")}
 
     def e_ai(app):

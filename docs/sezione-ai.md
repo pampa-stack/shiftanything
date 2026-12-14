@@ -84,6 +84,32 @@ un elenco che rende meno della metà dei link dell'ultima volta; una risposta di
 trovato») o con un errore; 10 o più voci, e più di una su cinque, che escono nella stessa notte. Un ultimo commit con data
 futura non passa il filtro. Se le righe superano 200, si tagliano per prime quelle delle voci AI e la issue lo dice.
 
+## Installare una Repo o una skill: tag fisso e hash (#578)
+
+Una voce di tipo Repo o skill si installa solo da un **tag fisso** e solo se l'archivio del tag ha l'**hash SHA-256** scritto nel
+catalogo. Il formato è uno solo, quello di `crates/core/ai-install.json` (`source`):
+`{"tag": "v1.2.3", "commit": "…40 cifre…", "archive": "https://codeload.github.com/<o>/<r>/tar.gz/refs/tags/<tag>", "sha256": "…64 cifre minuscole…", "bytes": 12345}`.
+Non esiste più il `git clone` del ramo: un ramo cambia, un tag con hash no.
+
+- **Fonte**: solo l'indirizzo `archive`, su codeload.github.com, scaricato su HTTPS (tetto 64 MiB). Il codice lo ricostruisce
+  da repo e tag della voce (`SourceSpec::archive_for`) e rifiuta una riga del catalogo che punta altrove. L'hash è quello dei
+  byte del `.tar.gz`: si ricalcola con `curl -L <archive> | sha256sum`.
+- **Prima di scrivere**: se l'hash non coincide, non si scrive niente e l'errore dice atteso e ricevuto. L'archivio si apre in
+  una cartella accanto alla destinazione e si sposta al suo posto solo quando è intero. Si rifiutano percorsi che escono
+  dalla cartella, link (simbolici o fisici) e file speciali, più cartelle in cima, troppi file (20.000) o più di 512 MiB
+  spacchettati.
+- **Repo, dove**: dentro la cartella del progetto scelta, con il nome del repo. Il file `.shiftanything-install.json`
+  (marcatore) porta voce, repo, tag, commit e hash.
+- **Skill, dove**: lo stesso archivio si apre nella cartella `ai-cache/<voce>` del launcher (con lo stesso marcatore) e se ne
+  copiano nella cartella del programma **solo** le cartelle elencate in `skills` del catalogo.
+- **Aggiorna** (Repo): porta la cartella al tag e all'hash che il catalogo indica ora; se coincidono già, non tocca niente.
+  Sostituisce il contenuto della cartella: i file aggiunti dall'utente nella cartella si perdono (la finestra di conferma, PR 5,
+  lo dirà).
+- **Elimina**: toglie solo una cartella con il marcatore della stessa voce; ogni altra cartella resta.
+- **Senza tag con hash**: la voce sta in `unavailable` con il motivo scritto; non ha Installa e la scheda scrive il motivo.
+- **Avviso**: l'hash dice che i byte sono quelli del tag, non che il codice sia sicuro. La finestra «Dove installare» deve dire
+  «codice non verificato da noi» sulle voci con `verified_by_us = false` (PR 5).
+
 ## Cosa non c'è ancora
 
 Le schermate (PR 2); Installa, aggiorna, elimina (passo 2); gli installati già presenti (passo 3); Starter kit (passo 4); le voci AI

@@ -2,7 +2,8 @@
 //!
 //! An AI entry installs deterministically, never through an agent: an MCP entry is one named
 //! server in a client's configuration file, a skill entry is a folder copied into the client's
-//! skills folder, a repo entry is a `git clone`. This module owns the shapes and the formats:
+//! skills folder, a repo entry is a tag archive unpacked from `codeload.github.com` after its
+//! SHA-256 is checked. This module owns the shapes and the formats:
 //! which file and key each client reads, how an entry renders in that format, and whether a
 //! configuration already holds it. Filesystem work (backup, merge, copy, clone) lives in the
 //! native crate.
@@ -571,6 +572,62 @@ pub fn valid_server_name(name: &str) -> bool {
     !name.is_empty() && name.len() <= 64 && name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-' || c == '_')
 }
 
+/// A skill path inside its repository, like `source`: relative, with `/` only, no `.` or
+/// `..` segment, no absolute path and no strange separator. The empty name is the repo root
+/// itself.
+pub fn valid_skill_path(name: &str) -> bool {
+    if name.is_empty() {
+        return true;
+    }
+    if name.len() > 512 || name.contains('\0') || name.contains('\\') {
+        return false;
+    }
+    if name.starts_with('/') || name.contains("//") || name.ends_with('/') {
+        return false;
+    }
+    if name.chars().any(|c| c.is_control() || c.is_whitespace() && c != ' ') {
+        return false;
+    }
+    // No whitespace at all is safer for a path copied into folders; spaces would survive
+    // but are never produced by the generator.
+    if name.chars().any(char::is_whitespace) {
+        return false;
+    }
+    let mut parts = name.split('/');
+    for part in &mut parts {
+        if part.is_empty() || part == "." || part == ".." {
+            return false;
+        }
+    }
+    true
+}
+
+/// The folder name a skill path installs as: its last segment. The empty path is the repo
+/// root itself, named by the caller.
+pub fn skill_dest_name(skill: &str, entry_id: &str) -> String {
+    if skill.is_empty() {
+        return entry_id.rsplit("--").next().unwrap_or(entry_id).to_string();
+    }
+    skill.rsplit('/').next().unwrap_or(skill).to_string()
+}
+
+/// The skill folders of one catalog entry, checked like `source`: every path is a valid
+/// relative skill path, and no two map to the same folder name (the second would silently
+/// replace the first and the outcome would count folders that are not there).
+fn check_skills(entry_id: &str, skills: &[String]) -> Result<(), &'static str> {
+    let mut names = std::collections::BTreeSet::new();
+    for skill in skills {
+        if !valid_skill_path(skill) {
+            return Err("PERCORSO");
+        }
+        let dest = skill_dest_name(skill, entry_id);
+        if !names.insert(dest) {
+            return Err("DOPPIA");
+        }
+    }
+    Ok(())
+}
+
 /// The bundled install specs (`ai-install.json`, made by `tools/ai_install_dati.py`), after
 /// checks. An entry with no spec here is not installable yet.
 pub fn install_catalog() -> Result<&'static InstallCatalog, &'static str> {
@@ -594,6 +651,7 @@ pub fn install_catalog() -> Result<&'static InstallCatalog, &'static str> {
             if let Some(source) = &entry.source {
                 check_source(source).map_err(|e| format!("E_SORGENTE: {} ({e})", entry.id))?;
             }
+            check_skills(&entry.id, &entry.skills).map_err(|e| format!("E_SKILL_{}: {} ({})", e, entry.id, entry.skills.join(",")))?;
         }
         for item in &catalog.unavailable {
             if !ids.insert(item.id.as_str()) {
@@ -990,6 +1048,24 @@ mod tests {
         };
         assert!(request.validate().is_ok(), "{:?}", request.validate());
         assert!(AiRequest { operation: Operation::Install, ..request }.validate().is_err());
+    }
+
+    /// Skill folders are validated like `source`: relative paths with `/` only, no `.` or
+    /// `..`, no absolute path and no strange separator; two skills of one entry never map
+    /// to the same folder name, or the second would silently replace the first.
+    #[test]
+    fn skills_are_validated_like_source_and_never_share_a_folder_name() {
+        assert!(valid_skill_path("skills/a"));
+        assert!(valid_skill_path(""));
+        assert!(valid_skill_path(".claude/skills/impeccable"));
+        for bad in ["/abs/path", "a/../b", "../b", "a/./b", "a\\b", "a//b", "a/", ".", "..", "a/b "] {
+            assert!(!valid_skill_path(bad), "{bad:?}");
+        }
+        assert!(check_skills("ai-o--r", &["a/x".into(), "b/y".into()]).is_ok());
+        assert_eq!(check_skills("ai-o--r", &["a/dup".into(), "b/dup".into()]), Err("DOPPIA"));
+        assert_eq!(check_skills("ai-o--dup", &["".into(), "skills/dup".into()]), Err("DOPPIA"));
+        assert_eq!(check_skills("ai-o--r", &["../evil".into()]), Err("PERCORSO"));
+        assert_eq!(check_skills("ai-o--r", &["/abs".into()]), Err("PERCORSO"));
     }
 
     /// A tag of `.` or `..` would leave `refs/tags/` once the address is normalised, and an empty

@@ -229,7 +229,17 @@ def costruisci(sorgenti_path, registro_path=None):
                 continue
             voce = {"id": e["id"], "source": {k: src[k] for k in ("tag", "commit", "archive", "sha256", "bytes")}, "verified_by_us": False}
             if e["kind"] == "skill":
-                voce["skills"] = src["skills"]
+                # Una voce non nomina mai due skill con lo stesso nome di cartella: la seconda
+                # sostituirebbe la prima in silenzio e l'esito conterebbe cartelle che non ci sono.
+                # Si tiene la prima occorrenza, in modo stabile.
+                viste, uniche = set(), []
+                suffisso = e["id"].rsplit("--", 1)[-1]
+                for s in src["skills"]:
+                    dest = suffisso if s == "" else s.rsplit("/", 1)[-1]
+                    if dest not in viste:
+                        viste.add(dest)
+                        uniche.append(s)
+                voce["skills"] = uniche
             entries.append(voce)
             continue
         srv = registro.get(norm(e["repo"]))
@@ -278,6 +288,21 @@ def check():
             assert re.fullmatch(r"[0-9a-f]{64}", src.get("sha256", "")) and re.fullmatch(r"[0-9a-f]{40}", src.get("commit", "")) and src.get("tag"), f"E_SORGENTE {e['id']}"
         if kind == "skill":
             assert e.get("skills"), f"E_SKILL {e['id']}"
+            # Come il controllo Rust (`check_skills`): percorsi relativi con `/` solo, niente
+            # `.`/`..`, mai assoluti o con separatori strani, e mai due con lo stesso nome di cartella.
+            viste = set()
+            suffisso = e["id"].rsplit("--", 1)[-1]
+            for s in e["skills"]:
+                assert isinstance(s, str) and not (s.startswith("/") or "\\" in s or s.endswith("/") or "//" in s), f"E_SKILL_PERCORSO {e['id']}: {s}"
+                parti = [] if s == "" else s.split("/")
+                assert all(p not in ("", ".", "..") for p in parti), f"E_SKILL_PERCORSO {e['id']}: {s}"
+                assert not any(c.isspace() or ord(c) < 32 for c in s), f"E_SKILL_PERCORSO {e['id']}: {s}"
+                # Mai fixture di prova come skill vere (cartelle di test o `site/public`).
+                assert not any(p in ("tests", "test", "fixtures", "__tests__", "node_modules", ".git") for p in parti), f"E_SKILL_FIXTURE {e['id']}: {s}"
+                assert not (s == "site/public" or s.endswith("/site/public") or "/site/public/" in s), f"E_SKILL_FIXTURE {e['id']}: {s}"
+                dest = suffisso if s == "" else s.rsplit("/", 1)[-1]
+                assert dest not in viste, f"E_SKILL_DOPPIA {e['id']}: {dest}"
+                viste.add(dest)
     for u in data["unavailable"]:
         assert u["id"] in ai and u["id"] not in seen, f"E_NON {u['id']}"
         assert u["reason"] in data["reasons"], f"E_MOTIVO {u['id']}"

@@ -72,14 +72,7 @@
     ".openclaw/skills/ponytail-gain",
     ".openclaw/skills/ponytail-help",
     ".openclaw/skills/ponytail-review",
-    ".openclaw/skills/ponytail-task-to-pr",
-    "skills/ponytail",
-    "skills/ponytail-audit",
-    "skills/ponytail-debt",
-    "skills/ponytail-gain",
-    "skills/ponytail-help",
-    "skills/ponytail-review",
-    "skills/ponytail-task-to-pr"
+    ".openclaw/skills/ponytail-task-to-pr"
    ]
   },
   {
@@ -193,10 +186,7 @@
     "plugins/caveman/skills/caveman-stats",
     "plugins/caveman/skills/megacave",
     "plugins/caveman/skills/ultracave",
-    "skills/cavecrew",
-    "skills/caveman",
     "skills/caveman-commit",
-    "skills/caveman-compress",
     "skills/caveman-discover",
     "skills/caveman-evidence-review",
     "skills/caveman-explore",
@@ -206,14 +196,11 @@
     "skills/caveman-optimize",
     "skills/caveman-review",
     "skills/caveman-setup",
-    "skills/caveman-stats",
     "skills/investigate-first",
     "skills/lean-build",
-    "skills/megacave",
     "skills/migration",
     "skills/safe-refactor",
     "skills/surgical-patch",
-    "skills/ultracave",
     "skills/verify-and-stop"
    ]
   },
@@ -228,33 +215,7 @@
    },
    "verified_by_us": false,
    "skills": [
-    ".agent/skills/impeccable",
-    ".agents/skills/impeccable",
-    ".claude/skills/impeccable",
-    ".cursor/skills/impeccable",
-    ".devin/skills/impeccable",
-    ".dsh/skills/impeccable",
-    ".gemini/skills/impeccable",
-    ".github/skills/impeccable",
-    ".grok/skills/impeccable",
-    ".hermes/skills/impeccable",
-    ".kiro/skills/impeccable",
-    ".omp/skills/impeccable",
-    ".opencode/skills/impeccable",
-    ".pi/skills/impeccable",
-    ".qoder/skills/impeccable",
-    ".rovodev/skills/impeccable",
-    ".trae-cn/skills/impeccable",
-    ".trae/skills/impeccable",
-    ".veto/skills/impeccable",
-    ".vibe/skills/impeccable",
-    "cursor-plugin/skills/impeccable",
-    "plugin/skills/impeccable",
-    "tests/oracle/workspaces/ctx-pin/.agents/skills/impeccable",
-    "tests/oracle/workspaces/ctx-pin/.claude/skills/audit",
-    "tests/oracle/workspaces/ctx-pin/.claude/skills/impeccable",
-    "tests/oracle/workspaces/ctx-pin/.cursor/skills/impeccable",
-    "workspace/custom-skills/impeccable"
+    ".agent/skills/impeccable"
    ]
   },
   {
@@ -859,8 +820,7 @@
    },
    "verified_by_us": false,
    "skills": [
-    "",
-    "plugins/frontend-slides/skills/frontend-slides"
+    ""
    ]
   },
   {
@@ -1248,13 +1208,10 @@
    "skills": [
     ".claude/skills/confidence-check",
     "plugins/superclaude/skills/brainstorm",
-    "plugins/superclaude/skills/confidence-check",
     "plugins/superclaude/skills/deep-research",
     "plugins/superclaude/skills/pm",
     "plugins/superclaude/skills/token-efficiency",
-    "plugins/superclaude/skills/troubleshoot",
-    "skills/confidence-check",
-    "src/superclaude/skills/confidence-check"
+    "plugins/superclaude/skills/troubleshoot"
    ]
   },
   {
@@ -1464,8 +1421,7 @@
     "skills/wiki-lint",
     "skills/wiki-mode",
     "skills/wiki-query",
-    "skills/wiki-retrieve",
-    "tests/fixtures/contracts/valid/skills/example"
+    "skills/wiki-retrieve"
    ]
   },
   {
@@ -1575,8 +1531,7 @@
     ".claude/skills/reproducing-ci-locally",
     ".claude/skills/review-page-ui",
     ".claude/skills/sibling-sweep",
-    ".claude/skills/verifying-external-behavior",
-    "skills/ffmpeg-skill"
+    ".claude/skills/verifying-external-behavior"
    ]
   },
   {
@@ -1789,7 +1744,6 @@
    },
    "verified_by_us": false,
    "skills": [
-    "apps/memos-local-openclaw/site/public",
     "apps/memos-local-openclaw/skill/browserwing-admin",
     "apps/memos-local-openclaw/skill/browserwing-executor",
     "apps/memos-local-openclaw/skill/memos-memory-guide",
@@ -2200,10 +2154,7 @@
    "verified_by_us": false,
    "skills": [
     "",
-    "plugins/avoid-ai-writing-directory/skills/avoid-ai-writing",
-    "plugins/avoid-ai-writing/skills/avoid-ai-writing",
     "skills/ai-writing-detector",
-    "skills/avoid-ai-writing",
     "skills/avoid-ai-writing-router",
     "skills/false-positive-reviewer",
     "skills/file-edit-in-place",

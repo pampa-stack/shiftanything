@@ -444,10 +444,26 @@ fn folders_left_by_a_cut_short_operation_are_named_and_kept() {
     let dest = dir.path().join("widget");
     std::fs::create_dir_all(dir.path().join(".shiftanything-removing-abc/previous")).unwrap();
     std::fs::create_dir_all(dir.path().join(".shiftanything-old-xyz")).unwrap();
+    std::fs::create_dir_all(dir.path().join(".shiftanything-staging-xyz")).unwrap();
     std::fs::create_dir_all(dir.path().join("mine")).unwrap();
     let found: Vec<String> = leftovers(&dest).iter().map(|p| p.file_name().unwrap().to_string_lossy().into_owned()).collect();
-    assert_eq!(found, [".shiftanything-old-xyz", ".shiftanything-removing-abc"]);
+    assert_eq!(found, [".shiftanything-old-xyz", ".shiftanything-removing-abc", ".shiftanything-staging-xyz"]);
     assert!(dir.path().join(".shiftanything-removing-abc/previous").is_dir());
+}
+
+#[test]
+fn two_skills_with_the_same_folder_name_are_refused_before_anything_is_written() {
+    let dir = tempfile::tempdir().unwrap();
+    let repo = dir.path().join("repo");
+    for folder in ["a/dup", "b/dup"] {
+        let path = repo.join(folder);
+        std::fs::create_dir_all(&path).unwrap();
+        std::fs::write(path.join("SKILL.md"), "x").unwrap();
+    }
+    let skills = dir.path().join("skills");
+    let error = install_skills(&repo, &["a/dup".to_string(), "b/dup".to_string()], &skills, "ai-x--y", "https://github.com/x/y").unwrap_err();
+    assert!(error.contains("two skills") && error.contains("dup") && error.contains("nothing was installed"), "{error}");
+    assert!(!skills.exists(), "nothing is written when the names collide");
 }
 
 #[test]

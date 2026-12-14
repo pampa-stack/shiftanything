@@ -281,9 +281,14 @@ impl AiAutomationRoots {
             }
             "repo" => {
                 let project = project.as_ref().ok_or("choose a folder for the repository first")?;
-                let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
-                let dest = project.join(name);
-                self.check_write(&dest)?;
+                if request.operation == Operation::Update {
+                    let dest = self.recorded_repo_dest(request, project_text.as_deref()).ok_or("nothing the launcher installed here to update")?;
+                    self.check_write(&dest)?;
+                } else {
+                    let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
+                    let dest = project.join(name);
+                    self.check_write(&dest)?;
+                }
             }
             other => return Err(format!("unknown entry kind {other}")),
         }
@@ -300,6 +305,19 @@ impl AiAutomationRoots {
                 && r.project.as_deref() == project_text
                 && (!mcp_only || r.kind == "mcp")
         }))
+    }
+
+    /// The recorded repository folder an update must work on: the `record.path` of the latest
+    /// install of this entry in this project, never `project.join(name)`. An entry installed
+    /// beside an old clone lives in `<name>-2`, and only the record knows it.
+    fn recorded_repo_dest(&self, request: &AiRequest, project_text: Option<&str>) -> Option<PathBuf> {
+        let tool = request.tools.first().copied();
+        let records = self.load_records().ok()?;
+        records
+            .iter()
+            .rev()
+            .find(|r| r.entry == request.entry && r.tool == tool && r.scope == request.scope && r.project.as_deref() == project_text)
+            .map(|r| PathBuf::from(&r.path))
     }
 
     /// Resolve the recorded repository clone for `entry_id`, verifying it still exists, stays inside
@@ -351,6 +369,7 @@ impl AiAutomationRoots {
     fn execute_install(&self, request: &AiRequest) -> Result<AiOutcome, String> {
         let entry = ai_catalog::entry(&request.entry).ok_or("unknown AI entry")?;
         let spec = install_spec(&request.entry).ok_or("this entry has no installation yet")?;
+        let pinned = active_source(&request.entry);
         let project_path = self.validate_project(request.project.as_deref(), true)?;
         let roots = self.ai_roots(project_path);
         let mut records = self.load_records()?;
@@ -358,11 +377,11 @@ impl AiAutomationRoots {
         match entry.kind.as_str() {
             "mcp" => self.install_mcp_entry(&roots, request, spec, &mut records, &mut outcome)?,
             "skill" => {
-                let source = spec.source.as_ref().ok_or(NO_SOURCE)?;
+                let source = pinned.as_ref().or(spec.source.as_ref()).ok_or(NO_SOURCE)?;
                 self.install_skill_entry(&roots, request, spec, &PinnedSource { source, fetch: &fetch_pinned }, &mut records, &mut outcome)?
             }
             "repo" => {
-                let source = spec.source.as_ref().ok_or(NO_SOURCE)?;
+                let source = pinned.as_ref().or(spec.source.as_ref()).ok_or(NO_SOURCE)?;
                 self.install_repo_entry(&roots, entry, request, &PinnedSource { source, fetch: &fetch_pinned }, &mut records, &mut outcome)?
             }
             other => return Err(format!("unknown entry kind {other}")),
@@ -496,16 +515,23 @@ impl AiAutomationRoots {
     }
 
     /// Aggiorna: bring the folder we installed to the tag and hash the catalog pins now.
+    /// The folder is the recorded one (`record.path`), never `project.join(name)`: a voice
+    /// installed beside an old clone lives in `<name>-2` and only the record knows it.
     fn execute_update(&self, request: &AiRequest) -> Result<AiOutcome, String> {
         let entry = ai_catalog::entry(&request.entry).ok_or("unknown AI entry")?;
-        let source = install_spec(&request.entry).and_then(|spec| spec.source.as_ref()).ok_or(NO_SOURCE)?;
-        self.update_repo_entry(entry, request, &PinnedSource { source, fetch: &fetch_pinned })
+        let pinned = active_source(&request.entry);
+        let spec_source = install_spec(&request.entry).and_then(|spec| spec.source.clone());
+        let source = pinned.or(spec_source).ok_or(NO_SOURCE)?;
+        self.update_repo_entry(entry, request, &PinnedSource { source: &source, fetch: &fetch_pinned })
     }
 
     fn update_repo_entry(&self, entry: &ai_catalog::Entry, request: &AiRequest, source: &PinnedSource<'_>) -> Result<AiOutcome, String> {
         let project = self.validate_project(request.project.as_deref(), true)?.ok_or("choose a folder for the repository first")?;
-        let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
-        let dest = project.join(name);
+        let project_text = Some(project.to_string_lossy().into_owned());
+        let dest = self
+            .recorded_repo_dest(request, project_text.as_deref())
+            .or_else(|| repo_folder_name(&entry.repo).map(|name| project.join(name)))
+            .ok_or("nothing the launcher installed here to update")?;
         self.check_write(&dest)?;
         let mut outcome = AiOutcome { id: request.id.clone(), notes: left_behind(&dest), ..Default::default() };
         let PinnedSource { source, fetch } = source;
@@ -819,7 +845,54 @@ type FetchArchive = dyn Fn(&str, &SourceSpec) -> Result<Vec<u8>, String>;
 
 /// The archive of a fixed tag, downloaded over HTTPS from codeload.github.com.
 fn fetch_pinned(repo: &str, source: &SourceSpec) -> Result<Vec<u8>, String> {
+    #[cfg(test)]
+    if let Some(bytes) = mock_archive(repo, source) {
+        return Ok(bytes);
+    }
     fetch_archive(&crate::http::Http::new()?, repo, source)
+}
+
+/// The install source the confirmed path uses: the catalog's, unless a test pinned one.
+fn active_source(entry_id: &str) -> Option<SourceSpec> {
+    #[cfg(test)]
+    if let Some(source) = mock_source(entry_id) {
+        return Some(source);
+    }
+    install_spec(entry_id)?.source.clone()
+}
+
+#[cfg(test)]
+thread_local! {
+    static MOCK_SOURCES: std::cell::RefCell<std::collections::HashMap<String, SourceSpec>> =
+        std::cell::RefCell::new(std::collections::HashMap::new());
+    static MOCK_ARCHIVES: std::cell::RefCell<std::collections::HashMap<(String, String), Vec<u8>>> =
+        std::cell::RefCell::new(std::collections::HashMap::new());
+}
+
+#[cfg(test)]
+fn mock_source(entry_id: &str) -> Option<SourceSpec> {
+    MOCK_SOURCES.with(|map| map.borrow().get(entry_id).cloned())
+}
+
+#[cfg(test)]
+fn mock_archive(repo: &str, source: &SourceSpec) -> Option<Vec<u8>> {
+    MOCK_ARCHIVES.with(|map| map.borrow().get(&(repo.to_string(), source.tag.clone())).cloned())
+}
+
+#[cfg(test)]
+pub(crate) fn set_mock_source_for_test(entry_id: &str, source: SourceSpec, archives: Vec<(String, Vec<u8>)>, repo: &str) {
+    MOCK_SOURCES.with(|map| map.borrow_mut().insert(entry_id.to_string(), source));
+    MOCK_ARCHIVES.with(|map| {
+        for (tag, bytes) in archives {
+            map.borrow_mut().insert((repo.to_string(), tag), bytes);
+        }
+    });
+}
+
+#[cfg(test)]
+pub(crate) fn clear_mock_source_for_test() {
+    MOCK_SOURCES.with(|map| map.borrow_mut().clear());
+    MOCK_ARCHIVES.with(|map| map.borrow_mut().clear());
 }
 
 /// The folders a cut-short operation left beside `dest`, named for the outcome (never deleted).

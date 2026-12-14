@@ -3,8 +3,8 @@
 //! Deterministic writes only, in the style of [`crate::agents`]: a client configuration that
 //! does not parse is never overwritten, a same-named entry that is not the one being installed
 //! is never replaced, and every write first leaves a backup copy (`<file>.bak-211`) that
-//! [`undo`] restores. Skills are copied folders with a marker file; repos are `git clone`s with
-//! the same marker, so removal only ever deletes what this module installed.
+//! [`undo`] restores. Skills are copied folders with a marker file; repos are unpacked tag
+//! archives with the same marker, so removal only ever deletes what this module installed.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -536,9 +536,9 @@ pub(crate) fn refuse_user_changes(dir: &Path, folder: Folder) -> Result<Recorded
     }
 }
 
-/// Folders of an operation that was cut short (a crash, a power loss): `.shiftanything-removing-*`
-/// and `.shiftanything-old-*` beside `dir`. They are named, never deleted: they may hold the
-/// user's files.
+/// Folders of an operation that was cut short (a crash, a power loss):
+/// `.shiftanything-removing-*`, `.shiftanything-old-*` and `.shiftanything-staging-*`
+/// beside `dir`. They are named, never deleted: they may hold the user's files.
 pub fn leftovers(dir: &Path) -> Vec<PathBuf> {
     let Some(parent) = dir.parent() else { return Vec::new() };
     let Ok(read) = std::fs::read_dir(parent) else { return Vec::new() };
@@ -547,7 +547,7 @@ pub fn leftovers(dir: &Path) -> Vec<PathBuf> {
         .filter(|entry| {
             let name = entry.file_name();
             let name = name.to_string_lossy();
-            name.starts_with(".shiftanything-removing-") || name.starts_with(".shiftanything-old-")
+            name.starts_with(".shiftanything-removing-") || name.starts_with(".shiftanything-old-") || name.starts_with(".shiftanything-staging-")
         })
         .map(|entry| entry.path())
         .collect();
@@ -641,8 +641,21 @@ pub fn skill_folders(repo_dir: &Path, named: &[String]) -> Result<Vec<PathBuf>, 
 }
 
 /// Copy a repo's skill folders into `skills_dir`, each with our marker. A folder that already
-/// exists without our marker (or for another entry) is never overwritten.
+/// exists without our marker (or for another entry) is never overwritten. Two named skills
+/// mapping to the same folder name are refused before anything is written: the second would
+/// silently replace the first and the outcome would count folders that are not there.
 pub fn install_skills(repo_dir: &Path, named: &[String], skills_dir: &Path, entry_id: &str, repo: &str) -> Result<Vec<PathBuf>, String> {
+    let mut seen = std::collections::BTreeSet::new();
+    for skill in named {
+        let dest_name = if skill.is_empty() {
+            entry_id.rsplit("--").next().unwrap_or(entry_id).to_string()
+        } else {
+            skill.rsplit('/').next().unwrap_or(skill).to_string()
+        };
+        if !seen.insert(dest_name.clone()) {
+            return Err(format!("the catalog names two skills of {entry_id} as `{dest_name}`; nothing was installed"));
+        }
+    }
     let mut installed = Vec::new();
     for folder in skill_folders(repo_dir, named)? {
         let name = folder

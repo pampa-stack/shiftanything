@@ -107,6 +107,26 @@ fn a_wrong_hash_is_refused_before_anything_is_written() {
 }
 
 #[test]
+fn install_never_claims_current_when_the_user_changed_or_removed_a_file() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = project.path().join("widget");
+    let v1 = archive("widget-v1.0.0", &[("README.md", "one"), ("keep.txt", "keep")]);
+    let pin = source("v1.0.0", &v1);
+    install_pinned(&v1, &pin, &dest, ENTRY, REPO).unwrap();
+    // A file removed by the user: installing the same tag again refuses with the list,
+    // like an update does, instead of claiming `AlreadyCurrent`.
+    std::fs::remove_file(dest.join("keep.txt")).unwrap();
+    let error = install_pinned(&v1, &pin, &dest, ENTRY, REPO).unwrap_err();
+    assert!(error.contains("removed keep.txt") && !error.contains("AlreadyCurrent"), "{error}");
+    // The same for an added file.
+    std::fs::write(dest.join("keep.txt"), "keep").unwrap();
+    std::fs::write(dest.join(".env"), "SECRET=1").unwrap();
+    let error = install_pinned(&v1, &pin, &dest, ENTRY, REPO).unwrap_err();
+    assert!(error.contains("added .env"), "{error}");
+    assert_eq!(names(project.path()), ["widget"]);
+}
+
+#[test]
 fn update_replaces_the_old_source_with_the_new_tag_and_is_idle_when_current() {
     let project = tempfile::tempdir().unwrap();
     let dest = project.path().join("widget");

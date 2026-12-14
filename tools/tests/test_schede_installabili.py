@@ -3,6 +3,7 @@ import sys
 import unittest
 from datetime import date
 from pathlib import Path
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ai_catalogo import TETTO
@@ -35,6 +36,18 @@ class SchedeInstallabili(unittest.TestCase):
         tagged = read_tagged_license(REPO, TAG, "MIT", read)
         self.assertEqual(release_license(REPO, TAG, "MIT", tagged, [])["license"], "MIT")
         self.assertIsNone(release_license(REPO, "v2.0", "MIT", tagged, []))
+
+    def test_la_licenza_con_nome_spdx_e_intestazione_markdown_si_riconosce(self):
+        def read(url):
+            if not url.endswith("/LICENSE-GPL-3.0"):
+                raise HTTPError(url, 404, "not found", {}, None)
+            return "GNU General Public License\n==========================\n\n_Version 3, 29 June 2007_\n", url
+
+        tagged = read_tagged_license(REPO, TAG, "GPL-3.0", read)
+        self.assertEqual(release_license(REPO, TAG, "GPL-3.0", tagged, [])["source"], f"{REPO}/blob/{TAG}/LICENSE-GPL-3.0")
+        heading = "The GNU General Public License, Version 2, June 1991"
+        source = read_tagged_license(REPO, TAG, "GPL-2.0", lambda url: (heading, url))
+        self.assertEqual(source["license"], "GPL-2.0")
 
     def test_appstream_deve_riferirsi_allo_stesso_progetto_e_release(self):
         stream = {"source": "https://flathub.org/api/v2/appstream/example.app",

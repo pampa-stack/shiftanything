@@ -10,6 +10,7 @@
 pub mod agents;
 pub mod ai_automation;
 pub mod ai_install;
+pub mod ai_install_pinned;
 pub mod backend;
 pub mod desktop_entry;
 pub mod detect;
@@ -21,6 +22,7 @@ mod github_budget;
 pub mod hosted_catalog;
 pub mod http;
 pub mod install;
+pub mod installabili;
 pub mod login;
 pub mod mac_consent;
 pub mod manifest;
@@ -53,6 +55,7 @@ pub mod self_update;
 #[cfg(any(windows, test))]
 mod setup_exe;
 pub mod shift_catalog;
+pub mod shift_releases;
 pub mod single_instance;
 pub mod source;
 #[cfg(any(windows, test))]

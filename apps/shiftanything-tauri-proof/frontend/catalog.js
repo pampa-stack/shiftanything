@@ -176,6 +176,53 @@
   resetFilters.before(installFilter);
   let installable = new Set();
   let installOnly = false;
+  // The App section lists only the apps that have «Install» on the system of the person looking (#642): in the Tauri app the list the launcher
+  // offers here (installed ones included); on the web page the list of `installabili.json` for the visitor's system, or for the three systems
+  // together when the system is not known. Until a list is known nothing is shown, so no card without «Install» flashes by.
+  let nativeBase;
+  let staticLists;
+  let systemKey;
+  const guessSystem = () => {
+    const text = `${navigator.userAgentData?.platform || navigator.platform || ''} ${navigator.userAgent || ''}`;
+    if (/android/i.test(text)) return undefined;
+    if (/win/i.test(text)) return 'windows';
+    if (/mac|iphone|ipad/i.test(text)) return 'macos';
+    return /linux|x11|cros/i.test(text) ? 'linux' : undefined;
+  };
+  const hereList = () => {
+    if (nativeBase) return nativeBase;
+    if (!staticLists) return undefined;
+    const key = systemKey ?? guessSystem();
+    return key && staticLists[key] ? staticLists[key] : staticLists.all;
+  };
+  // When the list cannot be read the section says so and offers a retry: an empty page without a reason would look like an empty catalog.
+  const listError = document.createElement('div');
+  listError.className = 'catalog-empty install-list-error';
+  listError.setAttribute('role', 'alert');
+  listError.hidden = true;
+  const listErrorText = document.createElement('span');
+  listErrorText.textContent = language === 'it' ? 'Non riesco a leggere l’elenco delle app che si installano sul tuo sistema.' : 'Could not read the list of apps that install on your system.';
+  const listRetry = document.createElement('button');
+  listRetry.type = 'button';
+  listRetry.className = 'btn';
+  listRetry.textContent = language === 'it' ? 'Riprova' : 'Retry';
+  listError.append(listErrorText, ' ', listRetry);
+  empty.after(listError);
+  let listFailed = false;
+  function loadInstallableLists() {
+    listRetry.disabled = true;
+    fetch('installabili.json', {cache: 'no-store'}).then(response => response.ok ? response.json() : Promise.reject(new Error(String(response.status)))).then(file => {
+      const systems = Object.fromEntries(Object.entries(file.systems ?? {}).map(([key, ids]) => [key, new Set(ids)]));
+      if (!Object.keys(systems).length) throw new Error('empty list');
+      staticLists = {...systems, all: new Set(Object.values(systems).flatMap(ids => [...ids]))};
+      listFailed = false;
+    }).catch(() => { listFailed = true; }).finally(() => {
+      listRetry.disabled = false;
+      render({ reorder: true });
+    });
+  }
+  listRetry.addEventListener('click', loadInstallableLists);
+  loadInstallableLists();
   const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   // sezioni App · AI · Explain · Creator · Prompticraft (#115) b020a0f344
@@ -351,6 +398,7 @@
       return (section === 'ai' ? (!levelAi.value || data.level === levelAi.value) && (kind === 'all' || data.kind === kind) : (level === 'all_apps' || data.level === level))
         && (!favoritesOnly || favorites.has(data.app))
         && (!installOnly || installable.has(data.app))
+        && (section !== 'app' || (data.section || 'app') !== 'app' || hereList()?.has(data.app))
         && (data.section || 'app') === section
         && (!provider.value || data.provider === provider.value)
         && (!starsMin.value || Number(data.stars) > Number(starsMin.value))
@@ -380,6 +428,8 @@
     }
     count.textContent = matched.size;
     empty.hidden = matched.size !== 0;
+    listError.hidden = !(listFailed && section === 'app' && !hereList());
+    if (!listError.hidden) empty.hidden = true;
     empty.textContent = favoritesOnly && !groups[0].elements.some(item => favorites.has(item.dataset.app) && (item.dataset.section || 'app') === section)
       ? empty.dataset.emptyFavorites : emptyFilters;
     title.textContent = favoritesOnly ? title.dataset.favoritesTitle : catalogTitle;
@@ -417,6 +467,11 @@
 
   window.addEventListener('native-installable', ({detail}) => {
     installFilter.disabled = !detail.available;
+    systemKey = detail.system || systemKey;
+    const base = detail.available && Array.isArray(detail.base) ? new Set(detail.base) : undefined;
+    const baseChanged = (base?.size ?? -1) !== (nativeBase?.size ?? -1) || (base && [...base].some(id => !nativeBase.has(id)));
+    nativeBase = base;
+    if (baseChanged) render();
     const next = new Set(detail.ids);
     const changed = next.size !== installable.size || [...next].some(id => !installable.has(id));
     installable = next;

@@ -125,14 +125,15 @@ for (const language of ['it', 'en']) {
       try {
         await page.run(injectOf(false));
         await sleep(300);
-        for (const section of ['app', 'ai', 'explain', 'creator', 'prompticraft']) {
+        for (const section of ['app', 'repo', 'ai', 'explain', 'creator']) {
           await page.run(`document.querySelector('[data-section-tab="${section}"]').click()`);
           await sleep(500);
           const layout = await page.run(layoutOf);
           assert.deepEqual(layout.hits, [], `${section}: controlli separati da nomi e tag a ${width} px: ${layout.hits}`);
           assert.deepEqual(layout.outside, [], `${section}: la barra contiene le sue azioni a ${width} px: ${layout.outside}`);
           assert.equal(layout.scrollX, false, `${section}: niente scorrimento orizzontale a ${width} px`);
-          if (width >= 900) assert.equal(layout.top, 46, `${section}: la barra resta da 46 px a ${width} px`);
+          // Repo ha il suo pannello e una barra più bassa (33 px a 1200 e 1400): l'altezza fissa vale per le sezioni che condividono la barra del catalogo
+          if (width >= 900 && section !== 'repo') assert.equal(layout.top, 46, `${section}: la barra resta da 46 px a ${width} px`);
         }
       } finally {
         await page.close();
@@ -180,7 +181,7 @@ for (const language of ['it', 'en']) {
           assert.equal(active, true, `a ${width} px «${name}» prende il fuoco`);
           assert.equal(sized, true, `a ${width} px «${name}» ha un rettangolo visibile`);
         }
-        assert.deepEqual(keyboard.order, ['app', 'ai', 'explain', 'creator', 'prompticraft', 'app'], `a ${width} px le frecce girano fra le cinque voci`);
+        assert.deepEqual(keyboard.order, ['app', 'repo', 'ai', 'explain', 'creator', 'app'], `a ${width} px le frecce girano fra le cinque voci (App, Repo, AI, Explain, Creator)`);
       } finally {
         await page.close();
       }

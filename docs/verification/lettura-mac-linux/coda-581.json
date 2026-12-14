@@ -1,0 +1,46 @@
+{
+  "gruppi": {
+    "schede_esistenti": {
+      "attesi": 52,
+      "byte_attesi": 5320022485,
+      "esaminati": 52,
+      "sha256_confermati": 52,
+      "byte_confermati": 5320022485,
+      "lettura_completata": 51,
+      "struttura_conforme": 51
+    },
+    "fuori_catalogo": {
+      "attesi": 345,
+      "byte_attesi": 35679389804,
+      "esaminati": 345,
+      "sha256_confermati": 345,
+      "byte_confermati": 35679389804,
+      "lettura_completata": 317,
+      "struttura_conforme": 290
+    }
+  },
+  "totale": {
+    "attesi": 397,
+    "byte_attesi": 40999412289,
+    "esaminati": 397,
+    "sha256_confermati": 397,
+    "byte_confermati": 40999412289,
+    "lettura_completata": 368,
+    "struttura_conforme": 341
+  },
+  "motivi_struttura_non_conforme": {
+    "estrazione rifiutata (7z, codice 2)": 28,
+    "identità del bundle mancante": 8,
+    "il programma principale non è per Apple Silicon: x86_64": 5,
+    "contenuto mancante nel componente": 4,
+    "l'app sta in un archivio dentro l'archivio": 2,
+    "il programma principale non è per Apple Silicon: script": 2,
+    "helper privilegiato dichiarato": 1,
+    "solo programmi da terminale, nessuna .app": 1,
+    "nessuna app e nessun programma nel pacchetto": 1,
+    "eseguibile principale assente": 1,
+    "plist UDIF non disponibile": 1,
+    "più di un'app nel pacchetto": 1,
+    "Info.plist illeggibile": 1
+  }
+}

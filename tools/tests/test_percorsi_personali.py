@@ -614,6 +614,18 @@ class TestPubblicaRelease(unittest.TestCase):
             self.assertEqual(self.gh_chiamato(t), [])
             self.assertIn("shift-catalog-v2.signed", r.stderr)
 
+    def test_il_feed_leggero_si_carica_con_l_indice_per_ultimo(self):
+        with tempfile.TemporaryDirectory() as t:
+            tmp = Path(t)
+            ambiente = self.preparazione(t, {}, catalogo={"f.signed": "firma\n{}\n", "f.signed.gz": "gz", "f.indice.json": "{}\n"})
+            r = self.lancia_script(ambiente, "catalogo", str(tmp / "f.signed"), str(tmp / "f.signed.gz"), str(tmp / "f.indice.json"))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            caricamenti = [riga for riga in self.gh_chiamato(t) if riga.startswith("release upload")]
+            self.assertEqual(len(caricamenti), 2)
+            self.assertIn("f.signed.gz", caricamenti[0])
+            self.assertNotIn("indice", caricamenti[0])
+            self.assertIn("f.indice.json", caricamenti[1])
+
     def test_il_catalogo_pulito_si_carica_e_la_release_catalogo_si_crea_se_manca(self):
         with tempfile.TemporaryDirectory() as t:
             ambiente = {**self.preparazione(t, {}, catalogo={"shift-catalog-v1.signed": "firma\n{}\n", "shift-catalog-v2.signed": "firma\n{}\n"}), "GH_VIEW": "1"}

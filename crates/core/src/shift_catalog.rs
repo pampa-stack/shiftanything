@@ -355,7 +355,7 @@ pub fn verify_repo_payload(file: &[u8]) -> Result<&[u8], Reject> {
     verified_body(file, &pinned_key()?, MAX_REPO_BODY_BYTES)
 }
 
-fn verified_body<'a>(file: &'a [u8], key: &VerifyingKey, max_bytes: usize) -> Result<&'a [u8], Reject> {
+pub(crate) fn verified_body<'a>(file: &'a [u8], key: &VerifyingKey, max_bytes: usize) -> Result<&'a [u8], Reject> {
     let (signature, body) = split_capped(file, max_bytes)?;
     if body.len() > max_bytes {
         return Err(Reject::TooLarge);

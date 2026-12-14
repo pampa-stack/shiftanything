@@ -45,6 +45,9 @@ FORMAT = 1
 FORMAT_V2 = 2
 FORMAT_REPO = "shift-repo-v1"
 MAX_REPO_BYTES = 16 << 20
+# Il feed delle release (#661, `tools/feed_rilasci.py`): ha un `schema`, non un `format`, e un tetto suo.
+SCHEMA_RELEASES = "shift-releases-v1"
+MAX_RELEASES_BYTES = 24 << 20
 MAX_CARDS = 2500
 # Le chiavi di una scheda che viaggiano nel file (le stesse che `crates/core/src/shift_cards.rs` legge); `functions` resta incorporato.
 CARD_KEYS = (
@@ -351,17 +354,27 @@ def edition_committed():
 
 
 def read_signed_document(data):
-    if len(data) > MAX_REPO_BYTES:
+    if len(data) > MAX_RELEASES_BYTES:
         raise Refused("il file supera il tetto")
     document = json.loads(data.decode("utf-8"), object_pairs_hook=no_duplicate_keys)
     if not isinstance(document, dict):
         raise Refused("il documento non è un oggetto JSON")
+    if len(data) > MAX_REPO_BYTES and document.get("schema") != SCHEMA_RELEASES:
+        raise Refused("il file supera il tetto")
     return document
 
 
 def check_document(data):
     """Controlli prima di firmare: il file è davvero quello che l'app accetterà."""
     document = read_signed_document(data)
+    if document.get("schema") == SCHEMA_RELEASES:
+        from feed_rilasci import Refused as FeedRefused, check_parsed
+
+        try:
+            check_parsed(document)
+        except FeedRefused as error:
+            raise Refused(f"feed delle release non valido: {error}") from error
+        return
     if document.get("format") == FORMAT_REPO:
         from catalogo_repo import validate_entries
 
@@ -497,9 +510,10 @@ def main(argv=None):
                 print("catalog-edition.json è cambiato: committalo (e fallo entrare in main) PRIMA di firmare", file=sys.stderr)
         elif args.command == "sign":
             data = Path(args.source).read_bytes()
-            # Repo has its own document and publishing cycle. The v1/v2 app edition
+            # Repo and the release feed have their own document and publishing cycle. The v1/v2 app edition
             # must still match the committed edition on main before signing.
-            if read_signed_document(data).get("format") != FORMAT_REPO:
+            kind = read_signed_document(data)
+            if kind.get("format") != FORMAT_REPO and kind.get("schema") != SCHEMA_RELEASES:
                 check_edition(release=True)
                 if edition_committed() is False:
                     raise Refused("catalog-edition.json ha modifiche non committate: committa l'edizione prima di firmare")

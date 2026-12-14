@@ -138,6 +138,11 @@ impl AiRequest {
     /// The request names one installable catalog entry and an operation that entry can do.
     /// A secret, a shell command or any other field is rejected by the schema before this runs.
     pub fn validate(&self) -> Result<(), String> {
+        self.validate_with(install_spec)
+    }
+
+    /// [`Self::validate`] against a given source of install specs, so a test can offer one.
+    fn validate_with(&self, spec_of: impl Fn(&str) -> Option<&'static InstallSpec>) -> Result<(), String> {
         if !Self::valid_id(&self.id) {
             return Err("invalid request identity".into());
         }
@@ -145,14 +150,24 @@ impl AiRequest {
             self.operation,
             crate::automation::Operation::Install
                 | crate::automation::Operation::Remove
+                | crate::automation::Operation::Update
                 | crate::automation::Operation::Open
                 | crate::automation::Operation::Cancel
         ) {
             return Err("this operation is not available for an AI entry".into());
         }
         let entry = crate::ai_catalog::entry(&self.entry).ok_or("unknown AI entry")?;
-        if install_spec(&self.entry).is_none() {
-            return Err("this entry has no installation yet".into());
+        // Taking away or opening a repository we installed, or taking away a skill, never needs a
+        // source: what was put there earlier can always be removed.
+        let repo_housekeeping = (entry.kind == "repo"
+            && matches!(self.operation, crate::automation::Operation::Remove | crate::automation::Operation::Open))
+            || (entry.kind == "skill" && self.operation == crate::automation::Operation::Remove);
+        if spec_of(&self.entry).is_none() && !repo_housekeeping {
+            return Err(if entry.kind == "repo" {
+                "this repository has no fixed tag with a checked hash, so it is not installed".into()
+            } else {
+                "this entry has no installation yet".into()
+            });
         }
         self.check_tools(entry)?;
         self.check_kind(entry.kind.as_str())?;
@@ -176,7 +191,7 @@ impl AiRequest {
     fn check_kind(&self, kind: &str) -> Result<(), String> {
         use crate::automation::Operation;
         match (kind, &self.operation) {
-            ("repo", Operation::Install | Operation::Remove) => {
+            ("repo", Operation::Install | Operation::Update | Operation::Remove) => {
                 if !self.tools.is_empty() || self.scope != InstallScope::Project || self.project.is_none() {
                     return Err("a repository install needs a project folder and no client".into());
                 }
@@ -200,6 +215,7 @@ impl AiRequest {
                 self.check_scope()?;
             }
             ("skill", Operation::Cancel) => return Err("undo restores a configuration file".into()),
+            ("mcp" | "skill", Operation::Update) => return Err("only a repository installed from a fixed tag can be updated here".into()),
             ("mcp" | "skill", Operation::Open) => return Err("open is only for a repository clone the launcher recorded".into()),
             _ => return Err("unknown entry kind".into()),
         }
@@ -249,16 +265,90 @@ pub struct McpSpec {
     pub env: Vec<String>,
 }
 
-/// The installable form of one AI catalog entry. Absent from `ai-install.json` means the
-/// entry is not installable yet: the UI keeps «Installa · in arrivo» for it.
+/// The fixed source of a repo or skill entry: one release tag of the entry's repository, the
+/// full commit it points to, and the SHA-256 of the tag's `.tar.gz` archive. Install fetches
+/// `archive` and refuses the bytes unless their SHA-256 is `sha256`; it never follows a branch.
+/// The hash proves the bytes are the tag's, not that the code is safe (see
+/// [`InstallSpec::verified_by_us`]).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SourceSpec {
+    pub tag: String,
+    /// The 40-hex commit the tag pointed to when the hash was taken.
+    pub commit: String,
+    /// `https://codeload.github.com/<owner>/<repo>/tar.gz/refs/tags/<tag>`.
+    pub archive: String,
+    /// Lowercase 64-hex SHA-256 of the archive bytes.
+    pub sha256: String,
+    pub bytes: u64,
+}
+
+impl SourceSpec {
+    /// The archive address this source must have for `repo` (`https://github.com/<owner>/<repo>`):
+    /// `https://codeload.github.com/<owner>/<repo>/tar.gz/refs/tags/<tag>`, the tag percent-encoded
+    /// as one path segment. `None` when `repo` is not exactly such an address. The launcher
+    /// downloads only this address, so a catalog line cannot send it somewhere else.
+    pub fn archive_for(&self, repo: &str) -> Option<String> {
+        let path = repo.strip_prefix("https://github.com/")?;
+        if path.contains(['?', '#', '%']) || path.chars().any(char::is_whitespace) {
+            return None;
+        }
+        let path = path.trim_end_matches('/');
+        let path = path.strip_suffix(".git").unwrap_or(path);
+        let mut parts = path.split('/');
+        let (owner, name) = match (parts.next(), parts.next(), parts.next()) {
+            (Some(owner), Some(name), None) => (owner, name),
+            _ => return None,
+        };
+        if [owner, name].iter().any(|part| part.is_empty() || *part == "." || *part == "..") {
+            return None;
+        }
+        if !plain_tag(&self.tag) {
+            return None;
+        }
+        let mut tag = String::new();
+        for byte in self.tag.bytes() {
+            if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
+                tag.push(char::from(byte));
+            } else {
+                tag.push_str(&format!("%{byte:02X}"));
+            }
+        }
+        Some(format!("https://codeload.github.com/{owner}/{name}/tar.gz/refs/tags/{tag}"))
+    }
+}
+
+/// The installable form of one AI catalog entry. Absent from `entries` in `ai-install.json`
+/// means the entry has no safe way to install: it is then listed in `unavailable` with its reason.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct InstallSpec {
     pub id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mcp: Option<McpSpec>,
-    /// Skill folder names (each holding `SKILL.md`) inside the entry's repository.
+    /// Skill folders (each holding `SKILL.md`) inside the entry's repository, relative to its root;
+    /// the root itself is the empty name.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub skills: Vec<String>,
+    /// The pinned tag and hash of a repo or skill entry (`None` for an MCP entry).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source: Option<SourceSpec>,
+    /// Whether we read the code. `false`: the UI shows «codice non verificato da noi».
+    #[serde(default)]
+    pub verified_by_us: bool,
+}
+
+/// An entry with no safe way to install: the reason is written, in both languages, in
+/// [`InstallCatalog::reasons`] under `reason`.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Unavailable {
+    pub id: String,
+    pub reason: String,
+}
+
+/// A written reason, shown on the entry that cannot be installed.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Reason {
+    pub it: String,
+    pub en: String,
 }
 
 /// The parsed `ai-install.json`: install specs by entry id, from a verified source only.
@@ -268,6 +358,11 @@ pub struct InstallCatalog {
     pub checked_on: String,
     pub source: String,
     pub entries: Vec<InstallSpec>,
+    /// Entries without a safe installation, each with a reason code from `reasons`.
+    #[serde(default)]
+    pub unavailable: Vec<Unavailable>,
+    #[serde(default)]
+    pub reasons: std::collections::BTreeMap<String, Reason>,
 }
 
 /// One AI entry the launcher installed: where, and for which client. `tool` is `None` for a
@@ -496,6 +591,17 @@ pub fn install_catalog() -> Result<&'static InstallCatalog, &'static str> {
             {
                 return Err(format!("E_NOME: {}", entry.id));
             }
+            if let Some(source) = &entry.source {
+                check_source(source).map_err(|e| format!("E_SORGENTE: {} ({e})", entry.id))?;
+            }
+        }
+        for item in &catalog.unavailable {
+            if !ids.insert(item.id.as_str()) {
+                return Err(format!("E_ID_DOPPIO: {}", item.id));
+            }
+            if !catalog.reasons.contains_key(&item.reason) {
+                return Err(format!("E_MOTIVO: {}", item.id));
+            }
         }
         Ok(catalog)
     })
@@ -503,9 +609,54 @@ pub fn install_catalog() -> Result<&'static InstallCatalog, &'static str> {
     .map_err(String::as_str)
 }
 
-/// The install spec of one AI catalog entry, if it is installable.
+/// The install spec of one AI catalog entry, if it is installable. A repository or skill entry is
+/// installable only with a fixed tag and hash ([`SourceSpec`]); without them it has no spec, so no
+/// «Installa» is offered and a request for it is refused. The launcher never takes a branch.
 pub fn install_spec(id: &str) -> Option<&'static InstallSpec> {
-    install_catalog().ok()?.entries.iter().find(|e| e.id == id)
+    let spec = install_catalog().ok()?.entries.iter().find(|e| e.id == id)?;
+    let needs_source = crate::ai_catalog::entry(id).is_some_and(|entry| matches!(entry.kind.as_str(), "repo" | "skill"));
+    if needs_source && spec.source.is_none() { None } else { Some(spec) }
+}
+
+/// The written reason an entry has no safe installation, or `None` when it installs (or is unknown).
+pub fn unavailable_reason(id: &str) -> Option<&'static Reason> {
+    let catalog = install_catalog().ok()?;
+    let item = catalog.unavailable.iter().find(|u| u.id == id)?;
+    catalog.reasons.get(&item.reason)
+}
+
+/// The most bytes an archive may have: what the launcher downloads, and so what a catalog may say.
+pub const MAX_ARCHIVE_BYTES: u64 = 64 * 1024 * 1024;
+
+/// A tag that names one tag: not empty, not `.` or `..` (which leave `refs/tags/` once the address
+/// is normalised), not an option, no control or space.
+fn plain_tag(tag: &str) -> bool {
+    !(tag.is_empty()
+        || tag.len() > 128
+        || matches!(tag, "." | "..")
+        || tag.starts_with('-')
+        || tag.chars().any(|c| c.is_control() || c.is_whitespace()))
+}
+
+/// A source is a tag, a full commit, a SHA-256 and an archive on codeload.github.com for that tag.
+fn check_source(source: &SourceSpec) -> Result<(), &'static str> {
+    let hex = |text: &str, len: usize| text.len() == len && text.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b));
+    if !plain_tag(&source.tag) {
+        return Err("tag");
+    }
+    if !(1..=MAX_ARCHIVE_BYTES).contains(&source.bytes) {
+        return Err("bytes");
+    }
+    if !hex(&source.commit, 40) {
+        return Err("commit");
+    }
+    if !hex(&source.sha256, 64) {
+        return Err("sha256");
+    }
+    if !source.archive.starts_with("https://codeload.github.com/") || !source.archive.contains("/tar.gz/refs/tags/") {
+        return Err("archive");
+    }
+    Ok(())
 }
 
 /// The clients an entry can be installed into: the ones its `compatible[]` names (the programs
@@ -523,12 +674,90 @@ pub fn marker(entry_id: &str, repo: &str) -> Value {
     json!({"entry": entry_id, "repo": repo, "by": "shiftanything"})
 }
 
+/// The marker of a folder installed from a fixed tag: it also records the tag, the commit and the
+/// archive hash, which is how «Aggiorna» knows whether the installed source is the current one,
+/// and the SHA-256 of every file it wrote (`files`, path → hash), which is how «Aggiorna» and
+/// «Elimina» know whether the user has added, changed or removed something since.
+pub fn pinned_marker(entry_id: &str, repo: &str, source: &SourceSpec, files: &std::collections::BTreeMap<String, String>) -> Value {
+    json!({"entry": entry_id, "repo": repo, "by": "shiftanything", "tag": source.tag, "commit": source.commit, "sha256": source.sha256, "files": files})
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     fn spec() -> McpSpec {
         McpSpec { name: "markitdown".into(), command: Some("uvx".into()), args: vec!["markitdown-mcp".into()], url: None, env: vec![] }
+    }
+
+    /// Every catalog entry is either installable or carries its written reason: never both,
+    /// never neither, so no button is a false «Installa» and none is silent.
+    #[test]
+    fn every_ai_entry_installs_or_says_why_not() {
+        let catalog = install_catalog().unwrap();
+        for entry in &crate::ai_catalog::catalog().unwrap().entries {
+            let installs = install_spec(&entry.id).is_some();
+            let reason = unavailable_reason(&entry.id);
+            assert!(installs != reason.is_some(), "{}: installs={installs}, reason={reason:?}", entry.id);
+            if let Some(reason) = reason {
+                assert!(!reason.it.is_empty() && !reason.en.is_empty(), "{} has an empty reason", entry.id);
+            }
+        }
+        let known: std::collections::BTreeSet<&str> = crate::ai_catalog::catalog().unwrap().entries.iter().map(|e| e.id.as_str()).collect();
+        assert!(catalog.entries.iter().all(|e| known.contains(e.id.as_str())));
+        assert!(catalog.unavailable.iter().all(|u| known.contains(u.id.as_str())));
+    }
+
+    /// A repo or skill entry installs from one tag with a hash; an MCP entry from one exact version.
+    #[test]
+    fn installable_entries_are_pinned() {
+        let catalog = install_catalog().unwrap();
+        for spec in &catalog.entries {
+            let entry = crate::ai_catalog::entry(&spec.id).unwrap();
+            match entry.kind.as_str() {
+                "mcp" => {
+                    assert!(spec.source.is_none(), "{}", spec.id);
+                    let mcp = spec.mcp.as_ref().unwrap_or_else(|| panic!("{} has no command", spec.id));
+                    if mcp.url.is_none() {
+                        let pinned = mcp.args.iter().any(|a| {
+                            a.contains("==")
+                                || a.rsplit_once('@').is_some_and(|(n, v)| !n.is_empty() && v.chars().next().is_some_and(|c| c.is_ascii_digit()))
+                                || a.contains("@sha256:")
+                                || a.rsplit_once(':').is_some_and(|(_, v)| v.chars().next().is_some_and(|c| c.is_ascii_digit()))
+                        });
+                        assert!(pinned, "{} runs {:?} {:?} without an exact version", spec.id, mcp.command, mcp.args);
+                    }
+                }
+                kind => {
+                    let source = spec.source.as_ref().unwrap_or_else(|| panic!("{kind} {} has no tag and hash", spec.id));
+                    assert!(source.archive.ends_with(&source.tag) || source.archive.contains("/tar.gz/refs/tags/"), "{}", spec.id);
+                    assert!(source.archive.contains(entry.repo.trim_start_matches("https://github.com/")), "{}: archive is not of its repo", spec.id);
+                    assert_eq!(kind == "skill", !spec.skills.is_empty(), "{}", spec.id);
+                }
+            }
+            assert!(!spec.verified_by_us, "{}: we have read no code, the flag must stay false until we do", spec.id);
+        }
+    }
+
+    #[test]
+    fn a_source_needs_tag_commit_hash_and_a_tag_archive() {
+        let good = SourceSpec {
+            tag: "v1.0.0".into(),
+            commit: "a".repeat(40),
+            archive: "https://codeload.github.com/o/r/tar.gz/refs/tags/v1.0.0".into(),
+            sha256: "b".repeat(64),
+            bytes: 1,
+        };
+        assert!(check_source(&good).is_ok());
+        for (field, bad) in [
+            ("tag", SourceSpec { tag: String::new(), ..good.clone() }),
+            ("commit", SourceSpec { commit: "main".into(), ..good.clone() }),
+            ("sha256", SourceSpec { sha256: "B".repeat(64), ..good.clone() }),
+            ("archive", SourceSpec { archive: "https://codeload.github.com/o/r/tar.gz/refs/heads/main".into(), ..good.clone() }),
+            ("archive", SourceSpec { archive: "https://example.com/o/r/tar.gz/refs/tags/v1.0.0".into(), ..good.clone() }),
+        ] {
+            assert_eq!(check_source(&bad), Err(field));
+        }
     }
 
     #[test]
@@ -635,7 +864,7 @@ mod tests {
         let tools = tools_for(mcp);
         assert!(tools.contains(&AiTool::ClaudeCode) && tools.contains(&AiTool::VsCode));
         assert_eq!(tools.len(), AiTool::ALL.len());
-        let repo = catalog.entries.iter().find(|e| e.kind == "repo").unwrap();
+        let repo = catalog.entries.iter().find(|e| e.kind == "repo" && install_spec(&e.id).is_none()).unwrap();
         assert!(tools_for(repo).is_empty());
     }
 
@@ -655,8 +884,23 @@ mod tests {
         let catalog = crate::ai_catalog::catalog().unwrap();
         let mcp = catalog.entries.iter().find(|e| e.kind == "mcp" && install_spec(&e.id).is_some()).unwrap();
         let skill = catalog.entries.iter().find(|e| e.kind == "skill" && install_spec(&e.id).is_some()).unwrap();
-        let repo = catalog.entries.iter().find(|e| e.kind == "repo" && install_spec(&e.id).is_some()).unwrap();
-        let unverified = catalog.entries.iter().find(|e| install_spec(&e.id).is_none()).unwrap();
+        // A repository without a source is not installable: one is offered here.
+        let repo = catalog.entries.iter().find(|e| e.kind == "repo" && install_spec(&e.id).is_none()).unwrap();
+        let offered: &'static InstallSpec = Box::leak(Box::new(InstallSpec {
+            id: repo.id.clone(),
+            mcp: None,
+            skills: vec![],
+            source: Some(SourceSpec {
+                tag: "v1.0.0".into(),
+                commit: "c".repeat(40),
+                archive: "https://codeload.github.com/o/r/tar.gz/refs/tags/v1.0.0".into(),
+                sha256: "a".repeat(64),
+                bytes: 1,
+            }),
+            verified_by_us: false,
+        }));
+        let with_source = |id: &str| if id == repo.id { Some(offered) } else { install_spec(id) };
+        let unverified = catalog.entries.iter().find(|e| install_spec(&e.id).is_none() && e.kind != "repo").unwrap();
 
         let global_mcp = AiRequest {
             id: "req-1".into(),
@@ -673,7 +917,6 @@ mod tests {
         assert!(AiRequest { entry: "ai-missing--entry".into(), ..global_mcp.clone() }.validate().is_err());
         assert!(AiRequest { entry: unverified.id.clone(), ..global_mcp.clone() }.validate().is_err());
         assert!(AiRequest { id: "bad/id".into(), ..global_mcp.clone() }.validate().is_err());
-        assert!(AiRequest { operation: Operation::Update, ..global_mcp.clone() }.validate().is_err());
         assert!(AiRequest { operation: Operation::Open, ..global_mcp.clone() }.validate().is_err());
         assert!(AiRequest { project: Some("/tmp/proj".into()), ..global_mcp.clone() }.validate().is_err());
 
@@ -705,11 +948,117 @@ mod tests {
             tools: vec![],
             project: Some("/home/u/proj".into()),
         };
-        assert!(repo_install.validate().is_ok());
+        assert!(repo_install.validate_with(with_source).is_ok());
+        // Without a fixed tag and hash a repository is refused, with the reason written.
+        assert!(repo_install.validate().unwrap_err().contains("fixed tag"));
+        // Aggiorna is for repositories only; it needs the same project folder and no client.
+        let repo_update = AiRequest { operation: Operation::Update, ..repo_install.clone() };
+        assert!(repo_update.validate_with(with_source).is_ok());
+        assert!(AiRequest { project: None, ..repo_update.clone() }.validate_with(with_source).is_err());
+        assert!(AiRequest { operation: Operation::Update, ..skill_req.clone() }.validate().is_err());
+        assert!(AiRequest { operation: Operation::Update, ..global_mcp.clone() }.validate().is_err());
+        // Elimina and Apri on a repository need no source.
+        assert!(AiRequest { operation: Operation::Remove, ..repo_install.clone() }.validate().is_ok());
         let repo_open = AiRequest { operation: Operation::Open, project: None, ..repo_install.clone() };
+        // The repository here has no source in the catalog: Apri works without one, as installed earlier.
         assert!(repo_open.validate().is_ok());
-        assert!(AiRequest { operation: Operation::Open, project: Some("/home/u/proj".into()), ..repo_install.clone() }.validate().is_err());
-        assert!(AiRequest { operation: Operation::Open, scope: InstallScope::Global, project: None, ..repo_install }.validate().is_err());
+        assert!(repo_open.validate_with(with_source).is_ok());
+        assert!(
+            AiRequest { operation: Operation::Open, project: Some("/home/u/proj".into()), ..repo_install.clone() }
+                .validate_with(with_source)
+                .is_err()
+        );
+        assert!(
+            AiRequest { operation: Operation::Open, scope: InstallScope::Global, project: None, ..repo_install }.validate_with(with_source).is_err()
+        );
+    }
+
+    /// A skill that can no longer be installed can still be taken away; nothing else is offered
+    /// for it without a source.
+    #[test]
+    fn a_skill_without_a_source_can_still_be_removed() {
+        use crate::automation::Operation;
+        let catalog = crate::ai_catalog::catalog().unwrap();
+        let skill = catalog.entries.iter().find(|e| e.kind == "skill" && install_spec(&e.id).is_none()).expect("a skill without a source");
+        let request = AiRequest {
+            id: "req-9".into(),
+            operation: Operation::Remove,
+            entry: skill.id.clone(),
+            scope: InstallScope::Project,
+            tools: vec![AiTool::ClaudeCode],
+            project: Some("/home/u/proj".into()),
+        };
+        assert!(request.validate().is_ok(), "{:?}", request.validate());
+        assert!(AiRequest { operation: Operation::Install, ..request }.validate().is_err());
+    }
+
+    /// A tag of `.` or `..` would leave `refs/tags/` once the address is normalised, and an empty
+    /// one would name the folder itself; the size the catalog gives is the download's cap.
+    #[test]
+    fn a_tag_that_leaves_the_tag_folder_and_a_size_out_of_range_are_refused() {
+        let source = |tag: &str, bytes: u64| SourceSpec {
+            tag: tag.into(),
+            commit: "a".repeat(40),
+            archive: "https://codeload.github.com/o/r/tar.gz/refs/tags/v1".into(),
+            sha256: "b".repeat(64),
+            bytes,
+        };
+        for tag in ["", ".", ".."] {
+            assert!(source(tag, 1).archive_for("https://github.com/o/r").is_none(), "{tag:?}");
+            assert_eq!(check_source(&source(tag, 1)), Err("tag"), "{tag:?}");
+        }
+        assert!(source("v1..2", 1).archive_for("https://github.com/o/r").is_some());
+        assert!(check_source(&source("v1", MAX_ARCHIVE_BYTES)).is_ok());
+        for bytes in [0, MAX_ARCHIVE_BYTES + 1] {
+            assert_eq!(check_source(&source("v1", bytes)), Err("bytes"), "{bytes}");
+        }
+    }
+
+    /// Every catalog line names the archive of its own repository and tag, and nothing else: the
+    /// address the launcher downloads is the one rebuilt from the entry, not read from the data.
+    #[test]
+    fn every_source_archive_is_the_one_of_its_entry() {
+        let mut checked = 0;
+        for spec in &install_catalog().unwrap().entries {
+            let Some(source) = &spec.source else { continue };
+            let entry = crate::ai_catalog::entry(&spec.id).unwrap();
+            assert_eq!(source.archive_for(&entry.repo).as_deref(), Some(source.archive.as_str()), "{}", spec.id);
+            checked += 1;
+        }
+        assert!(checked > 100, "only {checked} sources");
+    }
+
+    #[test]
+    fn a_source_archive_is_built_only_for_a_plain_github_repository() {
+        let source = |tag: &str| SourceSpec { tag: tag.into(), commit: "a".repeat(40), archive: String::new(), sha256: "b".repeat(64), bytes: 1 };
+        assert_eq!(
+            source("v1.2.3").archive_for("https://github.com/o/r").as_deref(),
+            Some("https://codeload.github.com/o/r/tar.gz/refs/tags/v1.2.3")
+        );
+        assert_eq!(
+            source("pkg/v1@2").archive_for("https://github.com/o/r.git/").as_deref(),
+            Some("https://codeload.github.com/o/r/tar.gz/refs/tags/pkg%2Fv1%402")
+        );
+        for repo in [
+            "https://gitlab.com/o/r",
+            "http://github.com/o/r",
+            "https://github.com/o",
+            "https://github.com/o/r/tree/x",
+            "https://github.com/../r",
+            "https://github.com/o/r?x=1",
+            "/tmp/r",
+        ] {
+            assert!(source("v1").archive_for(repo).is_none(), "{repo}");
+        }
+    }
+
+    #[test]
+    fn a_repository_or_skill_without_a_source_has_no_install_spec() {
+        let catalog = crate::ai_catalog::catalog().unwrap();
+        for entry in catalog.entries.iter().filter(|e| matches!(e.kind.as_str(), "repo" | "skill")) {
+            let in_file = install_catalog().unwrap().entries.iter().find(|s| s.id == entry.id);
+            assert_eq!(install_spec(&entry.id).is_some(), in_file.is_some_and(|s| s.source.is_some()), "{}", entry.id);
+        }
     }
 
     #[test]

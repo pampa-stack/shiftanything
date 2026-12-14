@@ -38,6 +38,16 @@ TEXT = {
 }
 
 
+# Riserva per le categorie Repo che nessuna app usa ancora (#680): la #695
+# porta da remoto `giochi`, `casa` ed `eventi`. Il nome della sezione App
+# vince sempre su questa riserva (vedi `pannello_repo` sotto).
+CATEGORIE_RISERVA = {
+    "giochi": {"it": "Giochi", "en": "Games"},
+    "casa": {"it": "Casa intelligente", "en": "Smart home"},
+    "eventi": {"it": "Eventi", "en": "Events"},
+}
+
+
 def pannello_repo(language, categories, *, hidden=True):
     def tl(english):
         return escape(TEXT[english] if language == "it" else english, quote=True)
@@ -62,7 +72,9 @@ def pannello_repo(language, categories, *, hidden=True):
         }.items()
     )
     visibility = ' hidden' if hidden else ''
-    category_labels = escape(json.dumps(categories, ensure_ascii=False), quote=True)
+    unite = {chiave: nomi[language] for chiave, nomi in CATEGORIE_RISERVA.items()}
+    unite.update(categories or {})
+    category_labels = escape(json.dumps(unite, ensure_ascii=False), quote=True)
     public_key = escape(repo_public_key(), quote=True)
     return (
         f'<main class="main repo-panel" data-repo-panel{visibility} aria-labelledby="repo-title" data-repo-key="{public_key}" data-category-labels="{category_labels}" {data}>'

@@ -345,10 +345,27 @@ impl Http {
 
     /// GET one large file (a source archive) with the download client, which allows minutes for
     /// the body instead of seconds. `Ok(None)` for a 404; more than `max` bytes is refused.
+    /// Only `https://codeload.github.com/` (or a loopback fixture), never followed to another
+    /// address: a 3xx is an error, and the bytes are asked for exactly as published, so a proxy
+    /// can't gzip a `.tar.gz` under the hash.
     pub fn get_archive_bytes(&self, url: &str, max: usize) -> Result<Option<Vec<u8>>, String> {
-        let agent = if is_loopback(url) { &self.direct_download } else { &self.download };
+        let loopback = is_loopback(url);
+        if !loopback && !url.starts_with("https://codeload.github.com/") {
+            return Err("source archives must come from https://codeload.github.com".into());
+        }
+        let agent = if loopback { &self.direct_download } else { &self.download };
         let (physical, agent) = self.request(url, agent)?;
-        Self::get_bytes_with(agent, physical.as_ref(), max)
+        let mut req = agent.get(physical.as_ref()).header("Accept-Encoding", "identity");
+        req = if loopback {
+            req.config().max_redirects(0).max_redirects_will_error(false).build()
+        } else {
+            req.config().https_only(true).max_redirects(0).max_redirects_will_error(false).build()
+        };
+        let resp = req.call().map_err(|e| format!("{UNREACHABLE} {} ({e})", host(url)))?;
+        if (300..400).contains(&resp.status().as_u16()) {
+            return Err(format!("{} answered HTTP {} (a redirect); the archive is not followed anywhere else", host(url), resp.status().as_u16()));
+        }
+        Self::bytes_of(resp, url, max)
     }
 
     /// Nightly-only transport: one bounded decoded body and one elapsed-time budget, including
@@ -546,7 +563,12 @@ impl Http {
     }
 
     fn get_bytes_with(agent: &ureq::Agent, url: &str, max: usize) -> Result<Option<Vec<u8>>, String> {
-        let mut resp = agent.get(url).call().map_err(|e| format!("{UNREACHABLE} {} ({e})", host(url)))?;
+        let resp = agent.get(url).call().map_err(|e| format!("{UNREACHABLE} {} ({e})", host(url)))?;
+        Self::bytes_of(resp, url, max)
+    }
+
+    /// The body of a 200 within `max` bytes, `None` for a 404, an error for anything else.
+    fn bytes_of(mut resp: ureq::http::Response<ureq::Body>, url: &str, max: usize) -> Result<Option<Vec<u8>>, String> {
         match resp.status().as_u16() {
             200 => {
                 let announced = resp.headers().get("content-length").and_then(|v| v.to_str().ok()).and_then(|v| v.parse::<u64>().ok());
@@ -2197,5 +2219,38 @@ pub(crate) mod tests {
         let result = http.get_bytes(&format!("http://127.0.0.1:{port}/test.bin"), 100);
         assert!(result.is_err());
         assert!(result.unwrap_err().contains("more than 100 bytes"));
+    }
+
+    /// A source archive is never followed to another address, is asked for as published, and
+    /// comes only from codeload.github.com over HTTPS (#578).
+    #[test]
+    fn an_archive_is_not_followed_through_a_redirect_and_is_asked_for_as_published() {
+        let (url, _) = serve(b"archive".to_vec(), vec![Reply::Moved]);
+        let error = Http::new().unwrap().get_archive_bytes(&url, 1024).unwrap_err();
+        assert!(error.contains("302") && error.contains("redirect"), "{error}");
+
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let seen = std::thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            let mut reader = BufReader::new(stream.try_clone().unwrap());
+            let mut head = String::new();
+            let mut line = String::new();
+            while reader.read_line(&mut line).unwrap_or(0) > 0 && line != "\r\n" {
+                head.push_str(&line.to_ascii_lowercase());
+                line.clear();
+            }
+            let _ = write!(stream, "HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok");
+            head
+        });
+        let got = Http::new().unwrap().get_archive_bytes(&format!("http://127.0.0.1:{port}/a.tar.gz"), 1024).unwrap();
+        assert_eq!(got.as_deref(), Some(&b"ok"[..]));
+        assert!(seen.join().unwrap().contains("accept-encoding: identity"));
+
+        for elsewhere in
+            ["https://example.com/a.tar.gz", "http://codeload.github.com/a/b/tar.gz/refs/tags/v1", "https://codeload.github.com.evil.test/a"]
+        {
+            assert!(Http::new().unwrap().get_archive_bytes(elsewhere, 1024).is_err(), "{elsewhere}");
+        }
     }
 }

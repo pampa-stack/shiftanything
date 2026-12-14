@@ -16,10 +16,33 @@ use serde_json::Value;
 use crate::ai_install::{bytes_hash, marker_entry, valid_github_repo};
 
 /// The largest archive downloaded.
-pub const MAX_ARCHIVE: usize = 64 * 1024 * 1024;
+pub const MAX_ARCHIVE: usize = artcraft_launcher_core::ai_install::MAX_ARCHIVE_BYTES as usize;
 /// The most files, and the most unpacked bytes, one archive may hold.
 const MAX_FILES: usize = 20_000;
 const MAX_UNPACKED: u64 = 512 * 1024 * 1024;
+/// The largest extended header (PAX or GNU long name) one entry may carry: `tar` reads it whole
+/// into memory, so it is refused by its announced size before `tar` sees it.
+const MAX_EXTENDED: u64 = 1024 * 1024;
+
+/// What one archive may hold. A value, not constants, so a test can use small ones.
+#[derive(Clone, Copy)]
+struct Limits {
+    /// Entries of every kind, headers included.
+    files: usize,
+    /// Bytes of content, extended headers included.
+    unpacked: u64,
+    extended: u64,
+}
+
+const LIMITS: Limits = Limits { files: MAX_FILES, unpacked: MAX_UNPACKED, extended: MAX_EXTENDED };
+
+impl Limits {
+    /// The most bytes the decompressed stream may have: the content plus the 512-byte header
+    /// and the padding of every entry.
+    fn stream(&self) -> u64 {
+        self.unpacked + self.files as u64 * 1024
+    }
+}
 
 /// What an install or an update did.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -56,9 +79,9 @@ fn valid_hash(hash: &str) -> bool {
 pub fn fetch_archive(http: &crate::http::Http, repo: &str, source: &SourceSpec) -> Result<Vec<u8>, String> {
     let url = archive_url(repo, source)?;
     if source.bytes == 0 || source.bytes > MAX_ARCHIVE as u64 {
-        return Err(format!("the archive of tag {} is larger than the {} MiB limit", source.tag, MAX_ARCHIVE >> 20));
+        return Err(format!("the catalog gives no usable size for the archive of tag {} (1 byte to {} MiB)", source.tag, MAX_ARCHIVE >> 20));
     }
-    http.get_archive_bytes(&url, MAX_ARCHIVE)?.ok_or_else(|| format!("the tag {} was not found in {repo}", source.tag))
+    http.get_archive_bytes(&url, source.bytes as usize)?.ok_or_else(|| format!("the tag {} was not found in {repo}", source.tag))
 }
 
 /// Refuse bytes whose SHA-256 is not the catalog's.
@@ -78,7 +101,8 @@ pub fn check_hash(archive: &[u8], source: &SourceSpec) -> Result<(), String> {
 /// same hash. A folder that is not ours is never touched.
 pub fn install_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo: &str) -> Result<Pinned, String> {
     check_hash(archive, source)?;
-    if dest.exists() {
+    refuse_link(dest)?;
+    if present(dest) {
         if marker_entry(dest).as_deref() != Some(entry_id) {
             return Err(format!("{} already exists and is not this entry's; it is left unchanged", dest.display()));
         }
@@ -88,7 +112,7 @@ pub fn install_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id
         return Err(format!("{} holds another version of this entry; use update", dest.display()));
     }
     let staging = stage(archive, source, dest, entry_id, repo)?;
-    std::fs::rename(staging.keep(), dest).map_err(|e| format!("couldn't put {} in place ({e})", dest.display()))?;
+    place(staging, dest, |from, to| std::fs::rename(from, to))?;
     Ok(Pinned::Installed)
 }
 
@@ -96,7 +120,8 @@ pub fn install_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id
 /// for this entry; when it already holds this hash nothing changes. The new source is unpacked and
 /// checked first, then swapped in, and put back if the swap fails.
 pub fn update_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo: &str) -> Result<Pinned, String> {
-    if !dest.exists() {
+    refuse_link(dest)?;
+    if !present(dest) {
         return Err(format!("{} is not installed here; install it first", dest.display()));
     }
     if marker_entry(dest).as_deref() != Some(entry_id) {
@@ -109,19 +134,59 @@ pub fn update_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id:
     let staging = stage(archive, source, dest, entry_id, repo)?;
     let parent = dest.parent().ok_or("the folder has no parent")?;
     let old = tempfile::Builder::new().prefix(".shiftanything-old-").tempdir_in(parent).map_err(|e| format!("couldn't prepare the swap ({e})"))?;
-    let old_path = old.path().join("previous");
-    std::fs::rename(dest, &old_path).map_err(|e| format!("couldn't move the old version away ({e}); it is left unchanged"))?;
-    if let Err(e) = std::fs::rename(staging.keep(), dest) {
-        let _ = std::fs::rename(&old_path, dest);
-        return Err(format!("couldn't put the new version in place ({e}); the old one is back"));
-    }
+    swap(staging, old, dest, |from, to| std::fs::rename(from, to))?;
     Ok(Pinned::Installed)
+}
+
+/// Put the staged folder at `dest`. It is kept only once it is there: a refused move leaves
+/// nothing behind.
+fn place(staging: tempfile::TempDir, dest: &Path, rename: impl Fn(&Path, &Path) -> std::io::Result<()>) -> Result<(), String> {
+    rename(staging.path(), dest).map_err(|e| format!("couldn't put {} in place ({e})", dest.display()))?;
+    let _ = staging.keep();
+    Ok(())
+}
+
+/// Move `dest` aside into `old`, put the staged folder in its place, and drop the old one. When
+/// the second step fails the old one is moved back; when that fails too, the old folder is the
+/// user's only copy, so it is kept and the error says where it is.
+fn swap(staging: tempfile::TempDir, old: tempfile::TempDir, dest: &Path, rename: impl Fn(&Path, &Path) -> std::io::Result<()>) -> Result<(), String> {
+    let old_path = old.path().join("previous");
+    rename(dest, &old_path).map_err(|e| format!("couldn't move the old version away ({e}); it is left unchanged"))?;
+    match rename(staging.path(), dest) {
+        Ok(()) => {
+            let _ = staging.keep();
+            Ok(())
+        }
+        Err(e) => match rename(&old_path, dest) {
+            Ok(()) => Err(format!("couldn't put the new version in place ({e}); the old one is back")),
+            Err(back) => {
+                let _ = old.keep();
+                Err(format!(
+                    "couldn't put the new version in place ({e}) and couldn't put the old one back ({back}); the old version is in {}",
+                    old_path.display()
+                ))
+            }
+        },
+    }
+}
+
+/// Something is at `path`, a link included (a broken one too).
+fn present(path: &Path) -> bool {
+    std::fs::symlink_metadata(path).is_ok()
+}
+
+/// A link at `dest` is never followed, written over or replaced.
+fn refuse_link(dest: &Path) -> Result<(), String> {
+    match std::fs::symlink_metadata(dest) {
+        Ok(meta) if meta.file_type().is_symlink() => Err(format!("{} is a link; it is left unchanged", dest.display())),
+        _ => Ok(()),
+    }
 }
 
 /// Put the verified source of `source` in `dest`, whatever `dest` held of ours before: the folder
 /// a skill's folders are copied from. A folder that is not ours is never touched.
 pub fn ensure_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo: &str) -> Result<Pinned, String> {
-    if dest.exists() && marker_entry(dest).as_deref() == Some(entry_id) {
+    if present(dest) && marker_entry(dest).as_deref() == Some(entry_id) {
         update_pinned(archive, source, dest, entry_id, repo)
     } else {
         install_pinned(archive, source, dest, entry_id, repo)
@@ -156,12 +221,83 @@ fn stage(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo:
     Ok(staging)
 }
 
+/// The decompressed stream of `archive`, cut at what `limits` allow, so a small `.tar.gz` can
+/// never be read out to more than that.
+fn stream(archive: &[u8], limits: &Limits) -> impl Read {
+    flate2::read::GzDecoder::new(archive).take(limits.stream())
+}
+
+/// Walk the headers of the decompressed archive without unpacking it, and refuse what `tar`
+/// would otherwise buffer or decompress before the caller sees an entry: an extended header over
+/// `limits.extended` (read whole into memory), a PAX `size` that makes `tar` and this walk
+/// disagree, a folder that carries data, more entries than `limits.files` (every kind counts) and
+/// more content than `limits.unpacked`.
+fn scan(archive: &[u8], limits: &Limits) -> Result<(), String> {
+    let mut input = stream(archive, limits);
+    let (mut entries, mut declared) = (0usize, 0u64);
+    loop {
+        let mut block = [0u8; 512];
+        let mut filled = 0;
+        while filled < block.len() {
+            match input.read(&mut block[filled..]).map_err(|e| format!("the archive is damaged ({e})"))? {
+                0 => break,
+                n => filled += n,
+            }
+        }
+        if filled == 0 || block.iter().all(|b| *b == 0) {
+            return Ok(());
+        }
+        if filled < block.len() {
+            return Err("the archive is damaged or unpacks to too much data".into());
+        }
+        let header = tar::Header::from_byte_slice(&block);
+        let size = header.entry_size().map_err(|e| format!("the archive is damaged ({e})"))?;
+        entries += 1;
+        if entries > limits.files {
+            return Err("the archive holds too many files".into());
+        }
+        let kind = header.entry_type();
+        let extended = kind.is_gnu_longname() || kind.is_gnu_longlink() || kind.is_pax_local_extensions() || kind.is_pax_global_extensions();
+        if extended && size > limits.extended {
+            return Err("the archive has an extended header that is too large".into());
+        }
+        if kind.is_dir() && size > 0 {
+            return Err("the archive has a folder that carries data; it is not installed".into());
+        }
+        declared = declared.saturating_add(size);
+        if declared > limits.unpacked {
+            return Err("the archive unpacks to too much data".into());
+        }
+        let padded = size.div_ceil(512) * 512;
+        let mut part = input.by_ref().take(padded);
+        let pax = kind.is_pax_local_extensions() || kind.is_pax_global_extensions();
+        let (taken, has_size) = if pax {
+            let mut data = Vec::new();
+            let n = std::io::copy(&mut part, &mut data).map_err(|e| format!("the archive is damaged ({e})"))?;
+            (n, data.windows(6).any(|w| w == b" size="))
+        } else {
+            (std::io::copy(&mut part, &mut std::io::sink()).map_err(|e| format!("the archive is damaged ({e})"))?, false)
+        };
+        if has_size {
+            return Err("the archive has an extended header that sets a size; it is not installed".into());
+        }
+        if taken != padded {
+            return Err("the archive is damaged or unpacks to too much data".into());
+        }
+    }
+}
+
 /// Unpack a GitHub tag `.tar.gz` into `to`, dropping its single top folder. Refuses a path that
 /// leaves the folder, a link or any entry that is not a plain file or folder, a second top
 /// folder, and an archive of too many or too large files.
 fn unpack(archive: &[u8], to: &Path) -> Result<(), String> {
+    unpack_with(archive, to, &LIMITS)
+}
+
+fn unpack_with(archive: &[u8], to: &Path, limits: &Limits) -> Result<(), String> {
     use tar::EntryType;
-    let mut tarball = tar::Archive::new(flate2::read::GzDecoder::new(archive));
+    scan(archive, limits)?;
+    let mut tarball = tar::Archive::new(stream(archive, limits));
     let entries = tarball.entries().map_err(|e| format!("the archive is not a .tar.gz file ({e})"))?;
     let mut top: Option<std::ffi::OsString> = None;
     let mut count = 0usize;
@@ -169,13 +305,16 @@ fn unpack(archive: &[u8], to: &Path) -> Result<(), String> {
     for entry in entries {
         let mut entry = entry.map_err(|e| format!("the archive is damaged ({e})"))?;
         let kind = entry.header().entry_type();
+        count += 1;
+        if count > limits.files {
+            return Err("the archive holds too many files".into());
+        }
         // The comment header GitHub puts first (the commit) names no file.
         if kind == EntryType::XGlobalHeader {
             continue;
         }
-        count += 1;
-        if count > MAX_FILES {
-            return Err("the archive holds too many files".into());
+        if kind == EntryType::Directory && entry.size() > 0 {
+            return Err("the archive has a folder that carries data; it is not installed".into());
         }
         let raw = entry.path().map_err(|e| format!("the archive has an unreadable path ({e})"))?.into_owned();
         let shown = raw.display().to_string();
@@ -215,11 +354,11 @@ fn unpack(archive: &[u8], to: &Path) -> Result<(), String> {
         }
         let executable = entry.header().mode().is_ok_and(|mode| mode & 0o111 != 0);
         let mut out = std::fs::File::create(&target).map_err(|e| format!("couldn't write {} ({e})", target.display()))?;
-        let room = MAX_UNPACKED - written;
+        let room = limits.unpacked - written;
         let copied =
             std::io::copy(&mut entry.by_ref().take(room + 1), &mut out).map_err(|e| format!("couldn't unpack {} ({e})", relative.display()))?;
         written += copied;
-        if written > MAX_UNPACKED {
+        if written > limits.unpacked {
             return Err("the archive unpacks to too much data".into());
         }
         #[cfg(unix)]

@@ -1,10 +1,10 @@
-#!/usr/bin/env python3
 """Riallinea i tasti Installa delle pagine AI già generate a `crates/core/ai-install.json`.
 
-Le pagine `it.html`, `en.html` e `index.html` sono committate e portano, per ogni voce AI, il tasto Installa
-attivo (voce in `entries`) o spento «in arrivo» (voce non installabile). Quando cambia `ai-install.json` i tasti
-vanno rifatti; questo script lo fa senza i file di design di Regia, con le stesse funzioni di `ai_pagine.py`
-(`pulsante_installa`, `pulsante_in_arrivo`), quindi l'HTML è identico a quello del generatore. Idempotente.
+Le pagine `it.html`, `en.html` e `index.html` sono committate e portano, per ogni voce AI, il tasto Installa solo se la voce
+è installabile (come il generatore: una voce non installabile non ha nessun tasto, né spento né «in arrivo»). Quando cambia
+`ai-install.json` i tasti vanno rifatti; questo script lo fa senza i file di design di Regia, con la stessa funzione di
+`ai_pagine.py` (`pulsante_installa`), quindi l'HTML è identico a quello del generatore. Toglie il tasto alle voci diventate
+non installabili e lo rimette (scheda, riga e dettaglio) a quelle tornate installabili. Idempotente.
 
 Uso: python3 tools/ai_pagine_tasti.py [scrivi|check]
 """
@@ -19,31 +19,52 @@ import ai_pagine
 ROOT = Path(__file__).resolve().parent.parent
 PAGINE = [ROOT / "apps/shiftanything-tauri-proof/frontend" / nome for nome in ("it.html", "en.html", "index.html")]
 TASTO = re.compile(r'<button class="btn" type="button" data-ai-install="([^"]+)"[^>]*>[^<]*</button>')
+VOCE_AI = re.compile(r'data-app-detail="(ai-[^"]+)"')
+LINGUA = re.compile(r'<html lang="(\w+)"')
+# I tre posti del tasto: la scheda (`c-acts`, prima di «Vedi scheda»), la riga della tabella (dopo il cuore, prima di
+# «Vedi scheda») e il dettaglio (in fondo a `detail-actions`, nel `<template>` della voce).
+SCHEDA = '<div class="c-acts"><button type="button" class="btn" data-app-detail="{id}">'
+RIGA = '</svg></button><button class="btn" type="button" data-app-detail="{id}">'
+FINE_AZIONI = '</svg></button></div></div> <div class="detail-facts">'
 
 
-def riallinea(testo):
+def riallinea(testo, voci, installabili):
+    """`voci`: id → voce di `ai.json`; `installabili`: gli id con Installa vero."""
+    lingua = "en" if LINGUA.search(testo) and LINGUA.search(testo)[1] == "en" else "it"
+
+    def tasto(id_):
+        voce = voci[id_]
+        return ai_pagine.pulsante_installa(lingua, {"id": id_, "name": voce["name"]}, voce["kind"])
+
+    def esistente(m):
+        return tasto(m[1]) if m[1] in installabili else ""
+
+    testo = TASTO.sub(esistente, testo)
+    for id_ in sorted(installabili & voci.keys()):
+        # Ogni posto è idempotente da sé: col tasto già presente il testo cercato non c'è.
+        testo = testo.replace(SCHEDA.format(id=id_), '<div class="c-acts">' + tasto(id_) + SCHEDA.format(id=id_)[len('<div class="c-acts">'):], 1)
+        testo = testo.replace(RIGA.format(id=id_), "</svg></button>" + tasto(id_) + RIGA.format(id=id_)[len("</svg></button>"):], 1)
+        inizio = testo.find(f'<template id="app-detail-{id_}">')
+        if inizio >= 0:
+            fine = testo.find(FINE_AZIONI, inizio)
+            if 0 <= fine < testo.find("</template>", inizio):
+                testo = testo[:fine] + "</svg></button>" + tasto(id_) + FINE_AZIONI[len("</svg></button>"):] + testo[fine + len(FINE_AZIONI):]
+    return testo
+
+
+def carica():
     ai = json.loads((ROOT / "crates/core/ai.json").read_text(encoding="utf-8"))
-    voci = {e["id"]: e for e in ai["entries"]}
     # La stessa regola del generatore: Repo e skill solo con tag fisso e hash (`source`), un MCP dal suo comando.
-    installabili = ai_pagine.voci_installabili(ai)
-
-    def nuovo(m):
-        voce = voci[m[1]]
-        lingua = "en" if re.search(r">Install\b", m[0]) else "it"
-        app = {"id": voce["id"], "name": voce["name"]}
-        if voce["id"] in installabili:
-            return ai_pagine.pulsante_installa(lingua, app, voce["kind"])
-        return ai_pagine.pulsante_in_arrivo(lingua, app)
-
-    return TASTO.sub(nuovo, testo)
+    return {e["id"]: e for e in ai["entries"]}, ai_pagine.voci_installabili(ai)
 
 
 def main():
     modo = sys.argv[1] if len(sys.argv) > 1 else "check"
     vecchi = 0
+    voci, installabili = carica()
     for pagina in PAGINE:
         testo = pagina.read_text(encoding="utf-8")
-        aggiornato = riallinea(testo)
+        aggiornato = riallinea(testo, voci, installabili)
         if aggiornato != testo:
             vecchi += 1
             if modo == "scrivi":

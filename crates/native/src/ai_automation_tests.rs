@@ -504,3 +504,40 @@ fn a_skill_installs_the_named_folders_from_its_checked_archive_only() {
     assert!(!skills_dir.join("other").exists());
     assert_eq!(records.len(), spec.skills.len());
 }
+
+/// Aggiorna goes through the session's own validation: it needs a record of an install here, and
+/// a repository that has a fixed tag and hash; without either it is refused with its reason.
+#[test]
+fn update_is_validated_by_the_session_against_its_records() {
+    let sb = Sandbox::new();
+    let roots = sb.roots();
+    let catalog = ai_catalog::catalog().unwrap();
+    let entry = catalog
+        .entries
+        .iter()
+        .find(|e| e.kind == "repo" && artcraft_launcher_core::ai_install::install_spec(&e.id).is_some())
+        .expect("a repository with a fixed tag");
+    let without = catalog.entries.iter().find(|e| e.kind == "repo" && artcraft_launcher_core::ai_install::install_spec(&e.id).is_none()).unwrap();
+    let request = |id: &str| AiRequest {
+        id: "req-upd-1".into(),
+        operation: Operation::Update,
+        entry: id.into(),
+        scope: InstallScope::Project,
+        tools: vec![],
+        project: Some(sb.project.to_string_lossy().into_owned()),
+    };
+    // An entry without a fixed tag is refused before anything is looked at.
+    assert!(roots.validate_request(&request(&without.id)).unwrap_err().contains("fixed tag"));
+    let error = roots.validate_request(&request(&entry.id)).unwrap_err();
+    assert!(error.contains("nothing the launcher installed here to update"), "{error}");
+    let record = AiRecord {
+        entry: entry.id.clone(),
+        kind: "repo".into(),
+        tool: None,
+        scope: InstallScope::Project,
+        project: Some(sb.project.to_string_lossy().into_owned()),
+        path: sb.project.join("x").to_string_lossy().into_owned(),
+    };
+    roots.save_records(&[record]).unwrap();
+    assert!(roots.validate_request(&request(&entry.id)).is_ok(), "{:?}", roots.validate_request(&request(&entry.id)));
+}

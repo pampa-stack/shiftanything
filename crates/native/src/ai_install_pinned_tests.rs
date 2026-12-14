@@ -254,3 +254,193 @@ fn a_skill_source_is_unpacked_once_and_replaced_by_a_newer_tag() {
     assert!(ensure_pinned(&v1, &lying, &dest, ENTRY, REPO).unwrap_err().contains("does not match"));
     assert_eq!(std::fs::read_to_string(dest.join("skills/a/SKILL.md")).unwrap(), "two");
 }
+
+/// A tar header that announces `size` bytes of `kind` and nothing after it, gzipped: what a
+/// hostile archive sends before any data that would have to be read.
+fn header_only(kind: tar::EntryType, size: u64, name: &str) -> Vec<u8> {
+    let mut header = tar::Header::new_gnu();
+    header.set_entry_type(kind);
+    header.set_size(size);
+    header.set_path(name).unwrap();
+    header.set_cksum();
+    let mut gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
+    gz.write_all(header.as_bytes()).unwrap();
+    gz.finish().unwrap()
+}
+
+fn small(files: usize, unpacked: u64, extended: u64) -> Limits {
+    Limits { files, unpacked, extended }
+}
+
+fn unpack_small(bytes: &[u8], limits: Limits) -> Result<(), String> {
+    let to = tempfile::tempdir().unwrap();
+    unpack_with(bytes, to.path(), &limits)
+}
+
+#[test]
+fn a_decompression_bomb_is_cut_at_the_limit_not_unpacked() {
+    // 4 MiB of zeros is a few KiB of gzip; the limit is 1 MiB.
+    let bomb = build(vec![file("widget-v1/zeros", &"\0".repeat(4 << 20))]);
+    assert!(bomb.len() < 64 * 1024, "{}", bomb.len());
+    let limits = small(100, 1 << 20, 1024);
+    let error = unpack_small(&bomb, limits).unwrap_err();
+    assert!(error.contains("too much data"), "{error}");
+    // Whatever tar asks for, the stream itself ends at the limit.
+    let mut read = 0u64;
+    let mut input = stream(&bomb, &limits);
+    let mut buf = vec![0u8; 64 * 1024];
+    loop {
+        match input.read(&mut buf).unwrap() {
+            0 => break,
+            n => read += n as u64,
+        }
+    }
+    assert_eq!(read, limits.stream());
+    assert!(read < 4 << 20);
+}
+
+#[test]
+fn headers_of_every_kind_count_as_files() {
+    let globals: Vec<_> = (0..1000)
+        .map(|n| ("pax_global_header".to_string(), tar::EntryType::XGlobalHeader, 0o644, format!("{n}").into_bytes(), String::new()))
+        .collect();
+    let mut entries = globals;
+    entries.push(file("widget-v1/a.txt", "a"));
+    let bytes = build(entries);
+    let error = unpack_small(&bytes, small(100, 1 << 20, 1024)).unwrap_err();
+    assert!(error.contains("too many files"), "{error}");
+    // The same archive is fine when the limit is not reached.
+    assert!(unpack_small(&bytes, small(2000, 1 << 20, 1024)).is_ok());
+}
+
+#[test]
+fn a_folder_that_carries_data_is_refused() {
+    let inflated = build(vec![("widget-v1/".into(), tar::EntryType::Directory, 0o755, vec![b'x'; 8192], String::new())]);
+    let error = unpack_small(&inflated, small(100, 1 << 20, 1024)).unwrap_err();
+    assert!(error.contains("folder that carries data"), "{error}");
+    // A folder with no data is the ordinary case.
+    assert!(unpack_small(&archive("widget-v1", &[("a.txt", "a")]), small(100, 1 << 20, 1024)).is_ok());
+}
+
+#[test]
+fn an_extended_header_over_the_cap_is_refused_before_it_is_read() {
+    // The header announces a gigabyte; none of it follows. Refused by the announcement.
+    for kind in [tar::EntryType::XHeader, tar::EntryType::XGlobalHeader, tar::EntryType::GNULongName] {
+        let bytes = header_only(kind, 1 << 30, "pax_header");
+        let to = tempfile::tempdir().unwrap();
+        let error = unpack_with(&bytes, to.path(), &LIMITS).unwrap_err();
+        assert!(error.contains("extended header that is too large"), "{kind:?}: {error}");
+    }
+    // A pax header that sets the size of the next entry would make tar and our walk disagree.
+    let sized = build(vec![("pax".into(), tar::EntryType::XHeader, 0o644, b"13 size=9999\n".to_vec(), String::new()), file("widget-v1/a.txt", "a")]);
+    let error = unpack_small(&sized, small(100, 1 << 20, 1024)).unwrap_err();
+    assert!(error.contains("sets a size"), "{error}");
+}
+
+#[test]
+fn a_hostile_archive_of_the_production_limits_leaves_the_project_as_it_was() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = project.path().join("widget");
+    let bytes = header_only(tar::EntryType::XHeader, 1 << 30, "pax_header");
+    assert!(install_pinned(&bytes, &source("v1", &bytes), &dest, ENTRY, REPO).is_err());
+    assert!(names(project.path()).is_empty());
+}
+
+/// Put `bytes` under `dest` as the installed version, return its path.
+fn installed(project: &Path) -> PathBuf {
+    let dest = project.join("widget");
+    let bytes = archive("widget-v1.0.0", &[("README.md", "mine")]);
+    install_pinned(&bytes, &source("v1.0.0", &bytes), &dest, ENTRY, REPO).unwrap();
+    dest
+}
+
+fn swap_parts(project: &Path) -> (tempfile::TempDir, tempfile::TempDir) {
+    let staging = tempfile::Builder::new().prefix(".shiftanything-staging-").tempdir_in(project).unwrap();
+    std::fs::write(staging.path().join("README.md"), "new").unwrap();
+    let old = tempfile::Builder::new().prefix(".shiftanything-old-").tempdir_in(project).unwrap();
+    (staging, old)
+}
+
+#[test]
+fn when_the_swap_and_the_restore_both_fail_the_old_folder_is_kept_and_named() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = installed(project.path());
+    let (staging, old) = swap_parts(project.path());
+    let old_path = old.path().join("previous");
+    let calls = std::cell::Cell::new(0);
+    // The first move (the old one aside) works; the new one in and the old one back are refused.
+    let rename = |from: &Path, to: &Path| {
+        calls.set(calls.get() + 1);
+        if calls.get() == 1 { std::fs::rename(from, to) } else { Err(std::io::Error::other("locked")) }
+    };
+    let error = swap(staging, old, &dest, rename).unwrap_err();
+    assert!(error.contains("couldn't put the old one back"), "{error}");
+    assert!(error.contains(&old_path.display().to_string()), "{error}");
+    assert!(!error.contains("the old one is back"), "{error}");
+    // The user's folder is where the error says it is, whole.
+    assert_eq!(std::fs::read_to_string(old_path.join("README.md")).unwrap(), "mine");
+    assert!(marker_entry(&old_path).is_some());
+    assert!(!dest.exists());
+    // The staging folder is not left behind.
+    assert!(names(project.path()).iter().all(|n| !n.starts_with(".shiftanything-staging-")), "{:?}", names(project.path()));
+}
+
+#[test]
+fn when_only_the_new_version_fails_to_move_in_the_old_one_is_back_and_nothing_is_left() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = installed(project.path());
+    let (staging, old) = swap_parts(project.path());
+    let calls = std::cell::Cell::new(0);
+    let rename = |from: &Path, to: &Path| {
+        calls.set(calls.get() + 1);
+        if calls.get() == 2 { Err(std::io::Error::other("locked")) } else { std::fs::rename(from, to) }
+    };
+    let error = swap(staging, old, &dest, rename).unwrap_err();
+    assert!(error.contains("the old one is back"), "{error}");
+    assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "mine");
+    assert_eq!(names(project.path()), ["widget"]);
+}
+
+#[test]
+fn a_refused_move_into_place_removes_the_staging_folder() {
+    let project = tempfile::tempdir().unwrap();
+    let (staging, _old) = swap_parts(project.path());
+    let staged = staging.path().to_path_buf();
+    let error = place(staging, &project.path().join("widget"), |_, _| Err(std::io::Error::other("locked"))).unwrap_err();
+    assert!(error.contains("couldn't put"), "{error}");
+    assert!(!staged.exists());
+    // A move that works keeps the folder, now at its place.
+    let (staging, _old2) = swap_parts(project.path());
+    let dest = project.path().join("widget");
+    place(staging, &dest, |from, to| std::fs::rename(from, to)).unwrap();
+    assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "new");
+}
+
+#[cfg(unix)]
+#[test]
+fn a_link_at_the_destination_is_never_followed_replaced_or_removed() {
+    use std::os::unix::fs::symlink;
+    let project = tempfile::tempdir().unwrap();
+    let bytes = archive("widget-v1.0.0", &[("README.md", "one")]);
+    let pin = source("v1.0.0", &bytes);
+
+    // A broken link: nothing is unpacked, nothing is left, the link stays.
+    let broken = project.path().join("broken");
+    symlink(project.path().join("nowhere"), &broken).unwrap();
+    for result in [install_pinned(&bytes, &pin, &broken, ENTRY, REPO), update_pinned(&bytes, &pin, &broken, ENTRY, REPO)] {
+        assert!(result.unwrap_err().contains("is a link"));
+    }
+    assert!(ensure_pinned(&bytes, &pin, &broken, ENTRY, REPO).is_err());
+    assert!(std::fs::symlink_metadata(&broken).unwrap().file_type().is_symlink());
+    assert_eq!(names(project.path()), ["broken"]);
+
+    // A link to a folder of ours: its marker is not read through the link, the folder is untouched.
+    let real = installed(project.path());
+    let link = project.path().join("link");
+    symlink(&real, &link).unwrap();
+    let newer = archive("widget-v1.1.0", &[("README.md", "two")]);
+    assert!(update_pinned(&newer, &source("v1.1.0", &newer), &link, ENTRY, REPO).unwrap_err().contains("is a link"));
+    assert!(crate::ai_install::remove_clone(&link, ENTRY).is_err());
+    assert!(std::fs::symlink_metadata(&link).unwrap().file_type().is_symlink());
+    assert_eq!(std::fs::read_to_string(real.join("README.md")).unwrap(), "mine");
+}

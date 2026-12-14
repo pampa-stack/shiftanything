@@ -157,10 +157,11 @@ impl AiRequest {
             return Err("this operation is not available for an AI entry".into());
         }
         let entry = crate::ai_catalog::entry(&self.entry).ok_or("unknown AI entry")?;
-        // Taking away or opening a repository we installed never needs a source: a folder put there
-        // earlier can always be removed.
-        let repo_housekeeping =
-            entry.kind == "repo" && matches!(self.operation, crate::automation::Operation::Remove | crate::automation::Operation::Open);
+        // Taking away or opening a repository we installed, or taking away a skill, never needs a
+        // source: what was put there earlier can always be removed.
+        let repo_housekeeping = (entry.kind == "repo"
+            && matches!(self.operation, crate::automation::Operation::Remove | crate::automation::Operation::Open))
+            || (entry.kind == "skill" && self.operation == crate::automation::Operation::Remove);
         if spec_of(&self.entry).is_none() && !repo_housekeeping {
             return Err(if entry.kind == "repo" {
                 "this repository has no fixed tag with a checked hash, so it is not installed".into()
@@ -299,6 +300,9 @@ impl SourceSpec {
             _ => return None,
         };
         if [owner, name].iter().any(|part| part.is_empty() || *part == "." || *part == "..") {
+            return None;
+        }
+        if !plain_tag(&self.tag) {
             return None;
         }
         let mut tag = String::new();
@@ -621,15 +625,27 @@ pub fn unavailable_reason(id: &str) -> Option<&'static Reason> {
     catalog.reasons.get(&item.reason)
 }
 
+/// The most bytes an archive may have: what the launcher downloads, and so what a catalog may say.
+pub const MAX_ARCHIVE_BYTES: u64 = 64 * 1024 * 1024;
+
+/// A tag that names one tag: not empty, not `.` or `..` (which leave `refs/tags/` once the address
+/// is normalised), not an option, no control or space.
+fn plain_tag(tag: &str) -> bool {
+    !(tag.is_empty()
+        || tag.len() > 128
+        || matches!(tag, "." | "..")
+        || tag.starts_with('-')
+        || tag.chars().any(|c| c.is_control() || c.is_whitespace()))
+}
+
 /// A source is a tag, a full commit, a SHA-256 and an archive on codeload.github.com for that tag.
 fn check_source(source: &SourceSpec) -> Result<(), &'static str> {
     let hex = |text: &str, len: usize| text.len() == len && text.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b));
-    if source.tag.is_empty()
-        || source.tag.len() > 128
-        || source.tag.starts_with('-')
-        || source.tag.chars().any(|c| c.is_control() || c.is_whitespace())
-    {
+    if !plain_tag(&source.tag) {
         return Err("tag");
+    }
+    if !(1..=MAX_ARCHIVE_BYTES).contains(&source.bytes) {
+        return Err("bytes");
     }
     if !hex(&source.commit, 40) {
         return Err("commit");
@@ -942,6 +958,8 @@ mod tests {
         // Elimina and Apri on a repository need no source.
         assert!(AiRequest { operation: Operation::Remove, ..repo_install.clone() }.validate().is_ok());
         let repo_open = AiRequest { operation: Operation::Open, project: None, ..repo_install.clone() };
+        // The repository here has no source in the catalog: Apri works without one, as installed earlier.
+        assert!(repo_open.validate().is_ok());
         assert!(repo_open.validate_with(with_source).is_ok());
         assert!(
             AiRequest { operation: Operation::Open, project: Some("/home/u/proj".into()), ..repo_install.clone() }
@@ -951,6 +969,47 @@ mod tests {
         assert!(
             AiRequest { operation: Operation::Open, scope: InstallScope::Global, project: None, ..repo_install }.validate_with(with_source).is_err()
         );
+    }
+
+    /// A skill that can no longer be installed can still be taken away; nothing else is offered
+    /// for it without a source.
+    #[test]
+    fn a_skill_without_a_source_can_still_be_removed() {
+        use crate::automation::Operation;
+        let catalog = crate::ai_catalog::catalog().unwrap();
+        let skill = catalog.entries.iter().find(|e| e.kind == "skill" && install_spec(&e.id).is_none()).expect("a skill without a source");
+        let request = AiRequest {
+            id: "req-9".into(),
+            operation: Operation::Remove,
+            entry: skill.id.clone(),
+            scope: InstallScope::Project,
+            tools: vec![AiTool::ClaudeCode],
+            project: Some("/home/u/proj".into()),
+        };
+        assert!(request.validate().is_ok(), "{:?}", request.validate());
+        assert!(AiRequest { operation: Operation::Install, ..request }.validate().is_err());
+    }
+
+    /// A tag of `.` or `..` would leave `refs/tags/` once the address is normalised, and an empty
+    /// one would name the folder itself; the size the catalog gives is the download's cap.
+    #[test]
+    fn a_tag_that_leaves_the_tag_folder_and_a_size_out_of_range_are_refused() {
+        let source = |tag: &str, bytes: u64| SourceSpec {
+            tag: tag.into(),
+            commit: "a".repeat(40),
+            archive: "https://codeload.github.com/o/r/tar.gz/refs/tags/v1".into(),
+            sha256: "b".repeat(64),
+            bytes,
+        };
+        for tag in ["", ".", ".."] {
+            assert!(source(tag, 1).archive_for("https://github.com/o/r").is_none(), "{tag:?}");
+            assert_eq!(check_source(&source(tag, 1)), Err("tag"), "{tag:?}");
+        }
+        assert!(source("v1..2", 1).archive_for("https://github.com/o/r").is_some());
+        assert!(check_source(&source("v1", MAX_ARCHIVE_BYTES)).is_ok());
+        for bytes in [0, MAX_ARCHIVE_BYTES + 1] {
+            assert_eq!(check_source(&source("v1", bytes)), Err("bytes"), "{bytes}");
+        }
     }
 
     /// Every catalog line names the archive of its own repository and tag, and nothing else: the

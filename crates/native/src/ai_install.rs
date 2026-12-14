@@ -522,6 +522,9 @@ pub fn clone_repo(repo: &str, dest: &Path, entry_id: &str) -> Result<(), String>
 
 /// Remove a clone this module made; anything else is kept.
 pub fn remove_clone(dest: &Path, entry_id: &str) -> Result<Detection, String> {
+    if std::fs::symlink_metadata(dest).is_ok_and(|meta| meta.file_type().is_symlink()) {
+        return Err(format!("{} is a link; it is kept", dest.display()));
+    }
     if !dest.exists() {
         return Ok(Detection::NotInstalled);
     }

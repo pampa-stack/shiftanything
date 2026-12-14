@@ -14,6 +14,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import lettura_statica_mac as lettura
 
 
+class FinestraNotturnaTest(unittest.TestCase):
+    def test_a_finestra_scaduta_non_scarica_e_rimuove_la_cartella_del_pacchetto(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(lettura, "command") as command:
+            work = Path(tmp)
+            item = {"id": "app", "asset": "App.zip", "url": "https://github.com/own/app/releases/download/v1/App.zip",
+                    "sha256": "a" * 64}
+            result = lettura.inspect(item, work, work / "da-cancellare.txt", deadline=lettura.time.monotonic() - 1)
+            command.assert_not_called()
+            self.assertTrue(result["retry"])
+            self.assertFalse((work / "pacchetti" / "app").exists())
+
+
 def package_info(location="/Applications"):
     return (b'<?xml version="1.0" encoding="UTF-8"?>\n'
             b'<pkg-info format-version="2" identifier="org.own.pkg" version="1.0" install-location="'

@@ -1,0 +1,10 @@
+[Unit]
+ConditionUser=!root
+Description=Controllo notturno delle app ShiftAnything
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:%h/.cargo/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=%h/.config/shiftanything/controllo-notturno.env
+ExecStart=/usr/bin/flock --nonblock --conflict-exit-code 3 %h/prove/riprova.lock /usr/bin/nice -n 10 /usr/bin/ionice -c 3 %h/shiftanything-automatico/deploy/giro-con-pr.sh controllo-notturno
+TimeoutStartSec=4h30min

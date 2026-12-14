@@ -19,12 +19,17 @@ import hashlib
 import json
 import os
 import plistlib
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
+from datetime import datetime
 from pathlib import Path, PurePosixPath
+from urllib.parse import unquote, urlsplit
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from standard_installabile import write_json
@@ -47,7 +52,7 @@ APPLE_DOUBLE_MAGIC = b"\x00\x05\x16\x07"
 
 
 def command(args, timeout=300):
-    result = subprocess.run(args, capture_output=True, timeout=timeout, check=False)
+    result = subprocess.run(args, stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout, check=False)
     return result.returncode, result.stdout.decode("utf-8", "replace"), result.stderr.decode("utf-8", "replace")
 
 
@@ -181,33 +186,38 @@ def walk(directory, archives=ARCHIVES):
     return bundles, nested, binaries
 
 
-def open_package(package, directory, mounts, found):
+def open_package(package, directory, mounts, found, run=command):
     """Mounts or unpacks `package` into the empty `directory`; a reason when it cannot."""
     name = package.name.lower()
     if name.endswith(".dmg"):
-        code, info, err = command(["/usr/bin/hdiutil", "imageinfo", "-plist", str(package)])
+        code, info, err = run(["/usr/bin/hdiutil", "imageinfo", "-plist", str(package)])
         if code:
             return "immagine non leggibile: " + err.strip()[-200:]
         if load_plist(info.encode()).get("Properties", {}).get("Software License Agreement"):
             found["license"] = True
             # A copy without the licence window, next to the download, only to read the bundle's identity.
             copy = directory.parent / f"{directory.name}-senza-finestra"
-            code, _, err = command(["/usr/bin/hdiutil", "convert", str(package), "-format", "UDTO", "-o", str(copy)], 900)
+            code, _, err = run(["/usr/bin/hdiutil", "convert", str(package), "-format", "UDTO", "-o", str(copy)], 900)
             if code:
                 return "copia senza finestra di licenza non riuscita: " + err.strip()[-200:]
             package = copy.with_name(copy.name + ".cdr")
-        code, _, err = command(["/usr/bin/hdiutil", "attach", "-readonly", "-nobrowse", "-noautoopen", "-mountpoint",
+        try:
+            code, _, err = run(["/usr/bin/hdiutil", "attach", "-readonly", "-nobrowse", "-noautoopen", "-mountpoint",
                                 str(directory), str(package)])
+        except subprocess.TimeoutExpired:
+            if directory.is_mount():
+                mounts.append(directory)
+            raise
         if code:
             return "mount rifiutato: " + err.strip()[-200:]
         mounts.append(directory)
         return None
-    listed, listing, _ = command(["/usr/bin/tar", "-tf", str(package)])
+    listed, listing, _ = run(["/usr/bin/tar", "-tf", str(package)])
     if listed or any(Path(line).is_absolute() or ".." in Path(line).parts for line in listing.splitlines()):
         return "archivio non leggibile o con percorsi fuori dalla cartella"
     extract = (["/usr/bin/ditto", "-x", "-k", str(package), str(directory)] if name.endswith(".zip")
                else ["/usr/bin/tar", "--no-same-owner", "-xf", str(package), "-C", str(directory)])
-    code, _, err = command(extract, 600)
+    code, _, err = run(extract, 600)
     return "estrazione rifiutata: " + err.strip()[-200:] if code else None
 
 
@@ -412,7 +422,15 @@ def classify(found):
     return NONE, ""
 
 
-def inspect(item, work, plan):
+def inspect(item, work, plan, deadline=None):
+    def run(args, timeout=300):
+        if deadline is not None:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("finestra delle letture Mac terminata")
+            timeout = min(timeout, remaining)
+        return command(args, timeout)
+
     package_name = item["asset"]
     assert package_name not in ("", ".", "..") and "/" not in package_name and item["url"].startswith("https://github.com/")
     assert all(c.isalnum() or c == "-" for c in item["id"])
@@ -428,20 +446,22 @@ def inspect(item, work, plan):
         limit = min(2_200_000_000, item["bytes"])
         if limit <= 0 or limit != item["bytes"]:
             return {**result, "rule": OUT, "why": "dimensione oltre il limite di lettura"}
-        code, _, err = command(["/usr/bin/curl", "--proto", "=https", "--proto-redir", "=https", "-fLsS", "--max-time", "900",
+        code, _, err = run(["/usr/bin/curl", "--proto", "=https", "--proto-redir", "=https", "-fLsS", "--max-time", "900",
                                 "--max-filesize", str(limit), "--limit-rate", "8M", "-o", str(package), item["url"]], 920)
         if code:
             return {**result, "rule": OUT, "why": "download non riuscito: " + err.strip()[-200:], "retry": True}
         digest = hashlib.sha256()
         with package.open("rb") as stream:
             for block in iter(lambda: stream.read(1 << 20), b""):
+                if deadline is not None and time.monotonic() >= deadline:
+                    raise TimeoutError("finestra delle letture Mac terminata")
                 digest.update(block)
         if package.stat().st_size != item["bytes"] or digest.hexdigest() != item["sha256"]:
             return {**result, "rule": OUT, "why": "il file scaricato non ha l'hash pubblicato"}
         if package_name.lower().endswith(".pkg"):
-            code, out, _ = command(["/usr/sbin/pkgutil", "--check-signature", str(package)])
+            code, out, _ = run(["/usr/sbin/pkgutil", "--check-signature", str(package)])
             result["pkg_notarized"] = not code and "trusted by the Apple notary service" in out
-            blocked = expand_and_read_pkg(package, folder, found)
+            blocked = expand_and_read_pkg(package, folder, found, run)
             if blocked is not None:
                 return {**result, "rule": PKG, "why": blocked, "license": False,
                         "inner": None, "programs": None, "apps": 0, "app": None}
@@ -450,7 +470,7 @@ def inspect(item, work, plan):
             for level in range(2):
                 directory = folder / f"contenuto-{level}"
                 directory.mkdir()
-                why = open_package(current, directory, mounts, found)
+                why = open_package(current, directory, mounts, found, run)
                 if why:
                     return {**result, "rule": OUT, "why": why}
                 bundles, nested, binaries = walk(directory)
@@ -460,7 +480,7 @@ def inspect(item, work, plan):
                     found["programs"] = sorted(str(b.relative_to(directory)) for b in binaries
                                                if os.access(b, os.X_OK) and b.suffix not in (".dylib", ".so"))[:20]
                     for number, bundle in enumerate(bundles):
-                        reading = read_bundle(bundle, stage=folder / "copie" / f"{level}-{number}")
+                        reading = read_bundle(bundle, run, stage=folder / "copie" / f"{level}-{number}")
                         found["bundles"].append({**reading, "depth": len(bundle.relative_to(directory).parts)})
                         shutil.rmtree(folder / "copie" / f"{level}-{number}", ignore_errors=True)
                     break
@@ -484,29 +504,90 @@ def inspect(item, work, plan):
         shutil.rmtree(folder)
 
 
+def leggi_lotto(jobs, work, done, deadline=None):
+    for item in jobs:
+        if deadline is not None and time.monotonic() >= deadline:
+            print("finestra delle letture Mac terminata", file=sys.stderr)
+            break
+        old = done.get(item["id"])
+        if old and old["sha256"] == item["sha256"] and not old.get("retry"):
+            continue
+        if shutil.disk_usage(work).free < MIN_FREE + 3 * item.get("bytes", 0):
+            print(item["id"], "saltata: spazio insufficiente", file=sys.stderr, flush=True)
+            continue
+        reading = inspect(item, work, work / "da-cancellare.txt", deadline)
+        done[item["id"]] = reading
+        yield reading
+
+
+def valida_lotto(jobs):
+    import controllo_automatico as controllo
+    if not isinstance(jobs, list) or len(jobs) > 2000:
+        raise ValueError("attesa una lista di al massimo 2000 pacchetti")
+    ids = set()
+    for item in jobs:
+        if not isinstance(item, dict) or item.keys() != {"id", "asset", "url", "sha256", "bytes"}:
+            raise ValueError("campi del pacchetto non validi")
+        ident, asset, url, digest, size = (item[key] for key in ("id", "asset", "url", "sha256", "bytes"))
+        if (not isinstance(ident, str) or not controllo.NAME_RULE.fullmatch(ident)
+                or not all(char.isalnum() or char == "-" for char in ident) or ident in ids
+                or not controllo.asset_name_ok(asset) or not asset.lower().endswith(ARCHIVES)
+                or not isinstance(digest, str) or not controllo.SHA256_RULE.fullmatch(digest)
+                or type(size) is not int or size <= 0
+                or not isinstance(url, str) or not url.startswith("https://github.com/")):
+            raise ValueError("identità del pacchetto non valida")
+        parsed = urlsplit(url)
+        parts = parsed.path.split("/")
+        if (parsed.query or parsed.fragment or len(parts) != 7 or parts[3:5] != ["releases", "download"]
+                or not all(controllo.NAME_RULE.fullmatch(part) and part not in {".", ".."} for part in parts[1:3])
+                or not all(re.fullmatch(r"[A-Za-z0-9._+@~-]+", part) and part not in {".", ".."}
+                           for part in unquote(parts[5]).split("/"))
+                or unquote(parts[6]) != asset):
+            raise ValueError("atteso un pacchetto di una release GitHub")
+        ids.add(ident)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("elenco", type=Path)
-    parser.add_argument("esiti", type=Path)
-    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("elenco", type=Path, nargs="?")
+    parser.add_argument("esiti", type=Path, nargs="?")
+    parser.add_argument("--work", type=Path)
+    parser.add_argument("--stdio", action="store_true", help="legge il lotto JSON da stdin e restituisce gli esiti JSON")
     args = parser.parse_args(argv)
     assert sys.platform == "darwin" and os.uname().machine == "arm64", "serve un Mac Apple Silicon"
+    if args.stdio:
+        if args.elenco or args.esiti or args.work:
+            parser.error("--stdio si usa da solo")
+        try:
+            payload = sys.stdin.buffer.read((4 << 20) + 1)
+            if len(payload) > 4 << 20:
+                raise ValueError("lotto troppo grande")
+            jobs = json.loads(payload)
+            valida_lotto(jobs)
+        except ValueError as error:
+            parser.error(str(error))
+        now = datetime.now(ZoneInfo("Europe/Rome"))
+        if now.hour >= 7:
+            parser.error("letture Mac disponibili dalle 00:00 alle 07:00 (Europe/Rome)")
+        end = now.replace(hour=7, minute=0, second=0, microsecond=0)
+        deadline = time.monotonic() + (end.timestamp() - now.timestamp())
+        work = Path(tempfile.mkdtemp(prefix="shiftanything-mac-"))
+        readings = {row["id"]: row for row in leggi_lotto(jobs, work, {}, deadline)}
+        # Un errore di smontaggio in inspect richiede intervento: lascia intatta la cartella.
+        shutil.rmtree(work)
+        print(json.dumps(readings))
+        return 0
+    if not all((args.elenco, args.esiti, args.work)):
+        parser.error("servono elenco, esiti e --work")
     work = args.work.resolve()
     if not work.exists():
         work.mkdir(parents=True)
         (work / ".lettura-statica").touch()
     assert (work / ".lettura-statica").is_file(), "la cartella di lavoro non è di questo script"
     done = json.loads(args.esiti.read_text(encoding="utf-8")) if args.esiti.exists() else {}
-    for item in json.loads(args.elenco.read_text(encoding="utf-8")):
-        old = done.get(item["id"])
-        if old and old["sha256"] == item["sha256"] and not old.get("retry"):
-            continue
-        if shutil.disk_usage(work).free < MIN_FREE + 3 * item.get("bytes", 0):
-            print(item["id"], "saltata: spazio insufficiente", flush=True)
-            continue
-        done[item["id"]] = inspect(item, work, work / "da-cancellare.txt")
+    for reading in leggi_lotto(json.loads(args.elenco.read_text(encoding="utf-8")), work, done):
         write_json(args.esiti, done)
-        print(len(done), item["id"], done[item["id"]]["rule"], done[item["id"]]["why"], flush=True)
+        print(len(done), reading["id"], reading["rule"], reading["why"], flush=True)
     print("FINE", flush=True)
     return 0
 

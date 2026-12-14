@@ -4,7 +4,7 @@
 # loggato dove `gh pr create` è permesso; sulle altre (VPS1) si lancia con --senza-pr (il testo resta in CACHE/NOME/pr/pr.md, fuori dalla copia).
 # Un solo giro alla volta (lucchetto con mkdir, funziona anche su macOS). Usa una copia dedicata del repo (mai un worktree di lavoro) e il login di `gh` già presente: nessun token nuovo.
 #
-#   giro-con-pr.sh app-nuove|controllo-mensile [--senza-pr]
+#   giro-con-pr.sh app-nuove|controllo-notturno|controllo-mensile [--senza-pr]
 #
 # Variabili d'ambiente, tutte facoltative:
 #   SHIFT_COPIA_AUTOMATICA  copia dedicata (predefinita: $HOME/shiftanything-automatico; si crea con `gh repo clone pampa-stack/shiftanything`)
@@ -30,7 +30,8 @@ main() {
   # launchd parte con /usr/bin:/bin:/usr/sbin:/sbin: né brew né cargo si troverebbero (il giro fallirebbe a metà).
   export PATH="${SHIFT_PATH_EXTRA-$HOME/.cargo/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin}:$PATH"
   local servono=(git gh python3 ps)
-  if [ "$nome" = "controllo-mensile" ]; then servono+=(cargo); fi
+  if [ "$nome" = "controllo-mensile" ] || [ "$nome" = "controllo-notturno" ]; then servono+=(cargo); fi
+  if [ "$nome" = "controllo-notturno" ]; then servono+=(ssh); fi
   local mancano=() cmd
   for cmd in "${servono[@]}"; do
     command -v "$cmd" >/dev/null 2>&1 || mancano+=("$cmd")
@@ -45,7 +46,8 @@ main() {
   case "$nome" in
     app-nuove) script=tools/app_nuove_trending.py ;;
     controllo-mensile) script=tools/controllo_automatico_mensile.py ;;
-    *) echo "uso: giro-con-pr.sh app-nuove|controllo-mensile [--senza-pr]" >&2; exit 64 ;;
+    controllo-notturno) script=tools/controllo_notturno.py ;;
+    *) echo "uso: giro-con-pr.sh app-nuove|controllo-notturno|controllo-mensile [--senza-pr]" >&2; exit 64 ;;
   esac
   local apri=(--apri-pr)
   if [ "${1:-}" = "--senza-pr" ]; then apri=(); fi

@@ -25,6 +25,7 @@ import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -188,6 +189,7 @@ def main(argv=None):
     parser.add_argument("--cartella", required=True, type=Path, help="vuota: ci si scaricano i file")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--solo", nargs="*", help="solo questi id")
+    parser.add_argument("--strict", action="store_true", help="ferma il giro su errori di trasporto")
     args = parser.parse_args(argv)
     args.cartella.mkdir(parents=True, exist_ok=True)
     if any(args.cartella.iterdir()):
@@ -210,7 +212,7 @@ def main(argv=None):
     def inspect(job):
         app_id, row, identity = job
         repo = cards[app_id]["repo"].removeprefix("https://github.com/").strip("/")
-        url = f"https://github.com/{repo}/releases/download/{row['tag']}/{row['asset']}"
+        url = f"https://github.com/{repo}/releases/download/{quote(row['tag'], safe='')}/{quote(row['asset'], safe='')}"
         if shutil.disk_usage(args.cartella).free < MIN_FREE + WORKERS * MAX_BYTES:
             return app_id, {**identity, "retry": True, "why": "spazio insufficiente"}
         try:
@@ -219,6 +221,8 @@ def main(argv=None):
                 download(url, target, row["sha256"], row["bytes"])
                 reading, why = read_archive(app_id, target, row["asset"])
         except (OSError, ValueError, tarfile.TarError, zipfile.BadZipFile) as error:
+            if args.strict and isinstance(error, OSError):
+                raise
             return app_id, {**identity, "retry": True, "why": f"non letto: {str(error)[:120]}"}
         return app_id, {**identity, **({"archive": reading} if reading else {"why": why})}
 

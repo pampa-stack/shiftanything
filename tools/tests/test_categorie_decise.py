@@ -261,6 +261,73 @@ class TettoDollariTest(unittest.TestCase):
         self.assertEqual(judge.spesa, 0.0)
 
 
+# Casi della issue 680 e della PR 685 (chiusa): repo e categorie accettabili, scritte prima di leggere ciò che il modello ha deciso.
+# Il campione a mano della 685 è stato letto mentre si scrivevano le categorie: qui serve come controllo, non come misura.
+CONTROLLI = {
+    'kejilion/sh': ('infra', 'sistema'),
+    'rileytestut/Delta': ('design', 'giochi'),
+    'browser-use/macos-harness': ('agenti',),
+    'KittyKatt/screenFetch': ('sistema',),
+    'nornir-automation/nornir': ('infra', 'rete', 'sviluppo'),
+    'xcp-ng/xcp': ('infra', 'sistema'),
+    'aiekick/ImGuiFileDialog': ('sviluppo',),
+    'jamisonderek/flipper-zero-tutorials': ('didattica', 'sistema'),
+    'Kosinkadink/ComfyUI-AnimateDiff-Evolved': ('video',),
+    'PHP-FFMpeg/PHP-FFMpeg': ('sviluppo', 'video'),
+    'JuanBindez/pytubefix': ('sviluppo', 'video'),
+    'AAndyProgram/SCrawler': ('foto', 'video'),
+    'o-gs/dji-firmware-tools': ('re', 'sistema'),
+    'corna/me_cleaner': ('re', 'sic', 'sistema'),
+    'ilya-zlobintsev/LACT': ('infra', 'sistema'),
+    'NVlabs/LongLive': ('video',),
+    'n00mkrad/flowframes': ('video',),
+    'Kav-K/GPTDiscord': ('agenti', 'comm'),
+    'Aider-AI/aider': ('agenti', 'sviluppo'),
+    'vbauerster/mpb': ('sviluppo',),
+    'Lambada10/SongSync': ('video',),
+    'clusterzx/paperless-ai': ('ufficio',),
+    'microsoft/waza': ('agenti', 'sviluppo'),
+    'KwaiMmu/KwaiMind': ('foto',),
+    'piskelapp/piskel': ('design',),
+    'mssun/passforios': ('sic',),
+    'igdmapps/igdm': ('comm',),
+    'Munter/subfont': ('sviluppo',),
+    'whyisdifficult/jiratui': ('progetti',),
+    'bootdotdev/bootdev': ('didattica',),
+    'Gedsh/InviZible': ('sic', 'vpn'),
+    'hetznercloud/cli': ('infra',),
+    'lektor/lektor': ('sviluppo',),
+    'farhanashrafdev/90DaysOfCyberSecurity': ('didattica', 'sic'),
+    'nteract/semiotic': ('dati', 'sviluppo'),
+    'psf/requests': ('sviluppo',),
+    'kubernetes/kubernetes': ('infra',),
+    'ahmetoner/whisper-asr-webservice': ('voce',),
+    'AUTOMATIC1111/stable-diffusion-webui': ('foto',),
+    'tensorflow/tensorflow': ('dati',),
+    'platers/obsidian-linter': ('note',),
+    'Lightricks/LTX-Video': ('video',),
+    'cinnyapp/cinny': ('comm',),
+    'sqlkata/querybuilder': ('dati', 'sviluppo'),
+    'influxdata/telegraf': ('infra',),
+    'Radarr/Radarr': ('rete', 'video'),
+    'hexo-theme-solitude': ('design', 'sviluppo'),
+    'Klipper3d/klipper': ('sistema',),
+}
+# Le tre decisioni che oggi non rientrano (misurate il 14 dicembre 2026): da correggere a mano o con un lotto nuovo.
+NOTE_SBAGLIATE = {"Kosinkadink/ComfyUI-AnimateDiff-Evolved", "Munter/subfont", "Klipper3d/klipper"}
+
+
+class ControlliTest(unittest.TestCase):
+    """Il file `categorie-decise.tsv` sui casi che la regola a parole sbagliava."""
+
+    def test_the_decided_categories_fit_the_known_cases(self):
+        decided = categorie_decise.carica()
+        present = {repo: accepted for repo, accepted in CONTROLLI.items() if repo.lower() in decided}
+        self.assertGreaterEqual(len(present), 40)
+        wrong = {repo for repo, accepted in present.items() if decided[repo.lower()][0] not in accepted}
+        self.assertEqual(wrong, NOTE_SBAGLIATE & set(present))
+
+
 class TabelleTest(unittest.TestCase):
     def test_every_category_has_an_italian_and_an_english_sentence_and_the_new_ones_exist(self):
         for key, (purpose, (it, en)) in CATEGORIE.items():

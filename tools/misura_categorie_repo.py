@@ -10,7 +10,9 @@ import argparse
 import json
 import random
 import re
+import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -106,6 +108,21 @@ class Giudice:
         return dati["choices"][0]["message"].get("content") or "", usati.get("total_tokens") or 0
 
 
+class GiudiceCodex:
+    """Il giudice di un'altra famiglia (OpenAI) con la CLI Codex del piano, in sola lettura; senza costo a dollari."""
+
+    nome, spesa = "codex", 0.0
+
+    def chiedi(self, sistema, utente, massimo):
+        with tempfile.TemporaryDirectory() as cartella:
+            uscita = Path(cartella) / "risposta.txt"
+            fatto = subprocess.run(["codex", "exec", "--skip-git-repo-check", "-s", "read-only", "--output-last-message", str(uscita), "-"],
+                                   input=sistema + "\n\nSCHEDE:\n" + utente, capture_output=True, text=True, timeout=600, check=False, cwd=cartella)
+            if not uscita.exists():
+                raise RuntimeError(f"codex non ha risposto: {fatto.stderr[-300:]}")
+            return uscita.read_text(encoding="utf-8"), 0
+
+
 def giudica(nomi, voci, decise, giudice, *, lotto=LOTTO, categorie=None, pubblici=None, avanza=print):
     """Ogni scheda del campione, giudicata; una risposta non valida si ripete una volta, poi la scheda resta senza giudizio."""
     categorie = categorie_decise.categorie() if categorie is None else categorie
@@ -151,7 +168,7 @@ def main():
     nomi = [scritti[r] for r in scelti]
     voci = decidi.metadati(nomi, args.metadati)
     nomi = [n for n in nomi if n in voci]
-    giudice = Giudice(args.giudice)
+    giudice = GiudiceCodex() if args.giudice == "codex" else Giudice(args.giudice)
     try:
         esiti, token = giudica(nomi, voci, decise, giudice)
     except TettoDollari as fermo:

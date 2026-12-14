@@ -351,7 +351,7 @@ if __name__ == "__main__":
 
 # --- Revisione della PR #494: un test per ogni difetto ---------------------------------------
 
-def giro_isolato(carte, canali, ricerche, errori=None, oggi=OGGI, **opzioni):
+def giro_isolato(carte, canali, ricerche, errori=None, oggi=OGGI, username=None, **opzioni):
     """Un giro intero in una cartella nuova. carte: voci già nel file; canali: i canali dell'API finta;
     ricerche: {testo della ricerca: [id canale]}; errori: {metodo: ErroreApi da alzare}."""
     per_id = {c["id"]: c for c in canali}
@@ -375,7 +375,8 @@ def giro_isolato(carte, canali, ricerche, errori=None, oggi=OGGI, **opzioni):
                 trovato = per_handle.get(parametri["forHandle"].lstrip("@"))
                 return json.dumps({"items": [pulito(trovato)] if trovato else []}).encode()
             if "forUsername" in parametri:
-                return json.dumps({"items": []}).encode()
+                trovato = per_id.get((username or {}).get(parametri["forUsername"]))
+                return json.dumps({"items": [pulito(trovato)] if trovato else []}).encode()
             return json.dumps({"items": [pulito(per_id[i]) for i in parametri["id"].split(",") if i in per_id]}).encode()
         if metodo == "playlistItems":
             trovato = per_id.get(parametri["playlistId"][2:])
@@ -732,3 +733,126 @@ class TestRevisione494Quinta(unittest.TestCase):
         per_url = {c["url"]: c for c in doc["entries"][0]["channels"]}
         self.assertEqual(per_url["https://www.youtube.com/@Nasc2"]["followers"], 50_000)
         self.assertEqual(per_url["https://www.youtube.com/@Ok"]["followers"], 90_000)
+
+
+class TestFonti587(unittest.TestCase):
+    def test_una_lettura_riprende_dopo_timeout(self):
+        from unittest import mock
+
+        risposta = mock.MagicMock()
+        risposta.__enter__.return_value.read.return_value = b"risposta"
+        with mock.patch.object(cy.urllib.request, "urlopen", side_effect=[TimeoutError, risposta]) as rete:
+            with mock.patch.object(cy.time, "sleep"):
+                self.assertEqual(cy._leggi_url("https://example.test/readme"), b"risposta")
+        self.assertEqual(rete.call_count, 2)
+
+    def test_temi_tech_anche_nella_lingua_del_canale(self):
+        for descrizione in ("Cursos de desenvolvimento web", "Tutoriels de cybersécurité"):
+            canale = {"snippet": {"description": descrizione}}
+            self.assertEqual(cy.argomenti_del(canale)[0], ["strumenti-notizie"])
+        generico = {"snippet": {"description": "Decoding family relationships"}}
+        self.assertEqual(cy.argomenti_del(generico)[0], [])
+
+    def test_una_citazione_in_altra_scrittura_non_cambia_la_lingua(self):
+        self.assertEqual(cy.lingua_dal_testo(
+            "I teach software engineering on this channel and on my blog. 中文"), "en")
+        self.assertEqual(cy.lingua_dal_testo("이 채널에서는 인공지능을 공부합니다."), "ko")
+        self.assertEqual(cy.lingua_dal_testo(
+            "この動画は人工知能の解説です。 https://example.test/very-long-link-to-download-the-resources"), "ja")
+
+    def test_la_lingua_dei_video_puo_essere_dichiarata_in_una_bio_inglese(self):
+        canale = {"snippet": {"description": "On this channel I teach hardware. New videos in Hindi every week."}}
+        self.assertEqual(cy.lingua_del(canale, "en"), (["hi"], True))
+        self.assertIsNone(cy.lingua_dal_testo("AI AI AI | example.ai"))
+
+    def test_un_canale_istituzionale_e_un_secondario_non_contano_come_creator(self):
+        from unittest import mock
+
+        id_principale, id_secondario, id_istituzione = ("UC" + c * 22 for c in "FGH")
+        canali = [canale(i, titolo, titolo.lower(), iscritti=50_000, attivo_giorni_fa=1,
+                         descrizione="Programming tutorials on this channel", lingua_audio="en")
+                  for i, titolo in ((id_secondario, "Secondo"), (id_principale, "Primo"), (id_istituzione, "Istituto"))]
+        fonti = {("id", c["id"]): ["lista"] for c in canali}
+        with mock.patch.object(cy, "CANALI_SECONDARI", {id_secondario: id_principale}):
+            with mock.patch.object(cy, "CANALI_ISTITUZIONALI", {id_istituzione}):
+                doc, report, _, _ = giro_isolato(
+                    [], canali, {}, scoperta=(fonti, {"lista": {"errore": None}}))
+        self.assertEqual([v["name"] for v in doc["entries"]], ["Primo"])
+        self.assertEqual({r["motivo"] for r in report["fuori"]},
+                         {"canale secondario", "canale aziendale (non un creator)"})
+
+    def test_la_ricerca_facoltativa_conserva_le_due_fonti(self):
+        id_video = "UC" + "E" * 22
+        voce = canale(id_video, "Voce", "voce", iscritti=50_000, attivo_giorni_fa=1,
+                      descrizione="Learn Linux and programming with us.", lingua_audio="en")
+        doc, report, _, _ = giro_isolato(
+            [], [voce], {"tech": [id_video]}, cerca_anche=True,
+            scoperta=({("id", id_video): ["lista"]}, {"lista": {"errore": None}}))
+        scheda, = doc["entries"]
+        fonti = report["fonti_per_scheda"][scheda["id"]]
+        self.assertIn("lista", fonti)
+        ricerca, = set(fonti) - {"lista"}
+        self.assertEqual(report["fonti_ricerche"][ricerca], OGGI.isoformat())
+        self.assertNotIn("key=", ricerca)
+
+    def test_scoperta_unisce_le_fonti_senza_visitare_i_link(self):
+        from unittest import mock
+
+        def readme(url):
+            if url == "https://raw.githubusercontent.com/prova/awesome/HEAD/README.md":
+                return b"[Video](https://www.youtube.com/@Voce/videos) https://x.com/Voce"
+            if url == "https://raw.githubusercontent.com/prova/catalogo/HEAD/README.md":
+                return (b"https://youtube.com/@voce https://twitter.com/voce "
+                        b"https://youtube.com.example/@falso https://youtube.com/watch?v=falso")
+            if url == "https://example.test/lista":
+                return b'<a href="https://www.youtube.com/@voce">Canale</a>'
+            self.fail(f"Richiesta inattesa: {url}")
+
+        with mock.patch.object(cy, "FONTI_AWESOME", ("prova/awesome",)):
+            with mock.patch.object(cy, "FONTI_WEB", ("https://example.test/lista",)):
+                candidati, fonti = cy.scopri_fonti(OGGI, [], readme, ["prova/catalogo"])
+        self.assertEqual(set(candidati), {("handle", "voce"), ("x", "voce")})
+        self.assertEqual(set(candidati[("handle", "voce")]), set(fonti))
+        self.assertEqual(set(candidati[("x", "voce")]), set(fonti) - {"https://example.test/lista"})
+        self.assertEqual({f["gruppo"] for f in fonti.values()}, {"awesome", "catalogo", "lista-web"})
+
+    def test_gli_alias_legacy_non_sono_handle(self):
+        riferimenti = cy.profili_da(
+            "https://youtube.com/@Voce https://youtube.com/user/Voce https://youtube.com/c/Voce")
+        self.assertEqual(riferimenti, {("handle", "voce"), ("username", "voce"), ("custom", "voce")})
+        voce = canale("UC" + "D" * 22, "Voce", "voce", iscritti=50_000, attivo_giorni_fa=1,
+                      descrizione="Learn Linux and programming with us.", lingua_audio="en")
+        fonti = {"lista": {"errore": None}}
+        for tipo in ("custom", "username"):
+            with self.subTest(tipo=tipo):
+                doc, _, chiamate, _ = giro_isolato(
+                    [], [voce], {}, username={"voce": voce["id"]},
+                    scoperta=({(tipo, "voce"): ["lista"]}, fonti))
+                self.assertTrue(all("forHandle" not in c for c in chiamate))
+                self.assertEqual(bool(doc["entries"]), tipo == "username")
+
+    def test_importa_una_sola_scheda_per_id_con_immagine_e_criteri(self):
+        id_valido = "UC" + "A" * 22
+        validi = canale(id_valido, "Voce", "voce", iscritti=50_000, attivo_giorni_fa=1,
+                        descrizione="Learn Linux and programming with us.", lingua_audio="en")
+        validi["snippet"]["customUrl"] = "voce"
+        senza_foto = canale("UC" + "B" * 22, "Senza foto", "senza-foto", iscritti=50_000, attivo_giorni_fa=1,
+                            descrizione="Linux", lingua_audio="en")
+        senza_foto["snippet"].pop("thumbnails")
+        sotto_soglia = canale("UC" + "C" * 22, "Soglia", "soglia", iscritti=10_000, attivo_giorni_fa=1,
+                             descrizione="Linux", lingua_audio="en")
+        fonti = {"lista": {"errore": None}, "readme": {"errore": None}}
+        candidati = {("handle", "voce"): ["lista"], ("id", id_valido): ["readme"],
+                     ("handle", "senza-foto"): ["lista"], ("handle", "soglia"): ["lista"],
+                     ("tiktok", "@voce"): ["lista"]}
+        doc, report, chiamate, _ = giro_isolato(
+            [], [validi, senza_foto, sotto_soglia], {}, scoperta=(candidati, fonti))
+        self.assertEqual([v["name"] for v in doc["entries"]], ["Voce"])
+        voce, = doc["entries"]
+        self.assertEqual(voce["channels"][0]["followers_source"], cy.fonte_api(id_valido))
+        self.assertEqual(voce["channels"][0]["followers_checked_on"], OGGI.isoformat())
+        self.assertTrue(voce["image"]["url"])
+        self.assertTrue(voce["channels"][0]["url"].endswith(id_valido))
+        self.assertEqual(report["nuovi_per_fonte"], {"lista": 1, "readme": 1})
+        self.assertEqual(report["fonti_per_scheda"], {voce["id"]: ["lista", "readme"]})
+        self.assertTrue(all(not c.startswith("search:") for c in chiamate))

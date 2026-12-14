@@ -4,7 +4,10 @@
 Uso:
   python3 tools/creator_youtube.py --piano                 # cosa cerca, senza chiave
   python3 tools/creator_youtube.py --check                 # regole del file + ordine
-  set -a; . ~/.config/shiftanything/youtube.env; set +a   # carica la chiave dal file, fuori dal repo
+  python3 tools/creator_youtube.py --scopri               # fonti pubbliche, senza chiave
+  # Per --aggiorna, iniettare YOUTUBE_API_KEY da 1Password nell’ambiente.
+  python3 tools/creator_youtube.py --aggiorna --da-fonti   # verifica i candidati scoperti
+  python3 tools/creator_youtube.py --aggiorna --da-fonti --cerca-anche --paesi IT,ES,BR,US
   python3 tools/creator_youtube.py --aggiorna [--paesi IT,DE]
                                                           # rilegge i canali e riscrive creator.json
 
@@ -19,9 +22,9 @@ Criteri (#433, scritti nel ticket):
   chi nasconde il contatore resta fuori con il motivo «contatore nascosto»;
 - ultimo contenuto entro 6 mesi da checked_on, letto dall'ultimo video della playlist uploads
   (i documenti della API dicono di usare playlistItems.list, non search.list);
-- argomento AI e automazioni: i candidati arrivano da ricerche per argomento nella lingua del
+- argomento tech, open source, AI e automazioni: i candidati arrivano da ricerche per argomento nella lingua del
   paese (search.list type=channel, regionCode, relevanceLanguage, order=viewCount) e devono
-  far match almeno un argomento della tabella ARGOMENTI_PAROLE sul titolo e sulla descrizione;
+  avere un tema riconoscibile dal titolo e dalla descrizione;
 - paese solo se dichiarato dal canale (snippet.country), con la fonte in ogni scheda;
 - lingua da snippet.defaultAudioLanguage o defaultLanguage, altrimenti la lingua della ricerca;
 - ordinamento del file: iscritti del canale principale decrescente, poi nome dalla A alla Z.
@@ -48,12 +51,15 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import concurrent.futures
 import hashlib
+import html
 import json
 import os
 import re
 import sys
 import tempfile
+import time
 import unicodedata
 import urllib.error
 import urllib.parse
@@ -190,6 +196,14 @@ ANCORE_AI = [
     "生成ai", "机器学习", "機械学習", "大模型", "智能体", "大语言模型", "langchain", "llamaindex", "crewai",
     "huggingface", "hugging face", "neural network", "neural networks", "large language model", "vibe coding",
 ]
+ANCORE_TECH = [
+    "open source", "linux", "software development", "software engineering", "software engineer",
+    "computer science", "programming", "coding", "cybersecurity", "devops", "web development",
+    "game development", "data engineering", "data science", "tech reviews", "tech news",
+    "programación", "desarrollo web", "ciberseguridad", "programação", "desenvolvimento web",
+    "programmazione", "sviluppo web", "informatica", "programmation", "développement web",
+    "cybersécurité", "programmierung", "softwareentwicklung", "webentwicklung",
+]
 
 # La sezione raccoglie persone e piccoli studi che insegnano o raccontano AI (creator.rs): un
 # canale dove l'azienda è il soggetto resta fuori, con il motivo scritto nel report. Le formule
@@ -200,7 +214,66 @@ AZIENDE_PAROLE = [
     "the official channel of", "welcome to the official", "global leader", "world's leading",
     "world leader in", " kgaa", "se & co", "manufacturer", "supplier of", "our products",
     "our solutions", "our company", "is a company", "is a corporation", "we are a company",
+    "online training provider", "professional training platform", "edtech company",
 ]
+# Canali intestati a prodotti, aziende o istituzioni, rilevati nel lotto #587.
+# L'ID della Data API resta valido quando viene rinominato l'handle.
+CANALI_ISTITUZIONALI = {
+    "UC5qxlwEKM7-5YZudb24l0bg",  # AI at Meta
+    "UCrDwWp7EBBv4NwvScIpBDOA",  # Anthropic
+    "UCvP5cfpfIgkb0Dt8o7Qt21A",  # Automattic
+    "UCtatfZMf-8EkIwASXM4ts0A",  # AssemblyAI
+    "UCHUCowIfMiQd_IeLDaftV_g",  # Audacity
+    "UCJ6q9Ie29ajGqKApbLqfBOg",  # Black Hat
+    "UCo1NHk_bgbAbDBc4JinrXww",  # Bugcrowd
+    "UC8hYZGEkI2dDO8scT8C5UQA",  # Carnegie Mellon University
+    "UCM2UeCsmt65PJ1MHP5pXs0g",  # Caspio
+    "UCvqbFHwN-nwalWPjPUKpvTA",  # Cloud Native Computing Foundation
+    "UCcabW7890RKJzL968QWEykA",  # CS50, Harvard
+    "UCCsREoj8rSRkEvxWqxr74rQ",  # Cybernews
+    "UCqSNdDNH1Iq25ucNmqaGvig",  # Cycling '74
+    "UC79Gv3mYp6zKiSwYemEik9A",  # DataCamp
+    "UCXXyKAzv7b7u4QfOBjm5uMg",  # Dolibarr
+    "UCvtT19MZW8dq5Wwfu6B0oxw",  # .NET
+    "UCt9kG_EDX8zwGSC1-ycJJVA",  # Elementor
+    "UC8lxnUR_CzruT2KA6cb7p0Q",  # Envato
+    "UCP4bf6IHJJQehibu6ai__cg",  # Firebase
+    "UCwXdFgeE9KYzlDdR7TG9cMw",  # Flutter
+    "UCn3bV5kx77HsVwtnlCeEi_A",  # Frappe
+    "UC0JB7TSe49lg56u6qH8y_MQ",  # GDC
+    "UC7c3Kb6jYCRj4JOHHZTxKsQ",  # GitHub
+    "UCP7jMXSY2xbc3KCAE0MHQ-A",  # Google DeepMind
+    "UC_x5XG1OV2P6uZZ5FSM9Ttw",  # Google for Developers
+    "UCO5cgpkcYjnsdxZdEDR3Jog",  # Google Quantum AI
+    "UCObs0kLIrDjX2LLSybqNaEA",  # Great Learning
+    "UCk6ONJlPzjw3DohAeMSgsng",  # H2O.ai
+    "UCOf7UPMHBjAavgD0Qw5q5ww",  # HackerRank
+    "UCHlNU7kIZhRgSbhHvFoy72w",  # Hugging Face
+    "UCKWaEZ-_VweaEx1j62do_vQ",  # IBM Technology
+    "UCSNeZleDn9c74yQc-EKnVTA",  # Kaggle
+    "UCfX55Sx5hEFjoC3cNs6mCUQ",  # Linux Foundation
+    "UCP_lo1MFyx5IXDeD9s_6nUw",  # Meta Developers
+    "UCBpxspUNl1Th33XbugiHJzw",  # MIT CSAIL
+    "UCiHVTkJtWSdc9N3h0nUGWLg",  # n8n
+    "UC982FhzZx87lIWCimFiry_w",  # NHN Cloud
+    "UCAqS8G72uv9P5HG1IfgnQ9g",  # Penpot
+    "UCJq6AEgtWeZt7ziQ-fLKOeA",  # Prismic
+    "UCYzwGkfOqrevO-4TuTjPLwQ",  # RSAC
+    "UC9JWnvl5ZjZv09F5RqiLptw",  # SCALER
+    "UCboaqA4fwGpljEKeUjO1iVQ",  # SHIFT AI
+    "UCzz6ructab1U44QPI3HpZEQ",  # Stanford MLSys
+    "UCCjyq_K1Xwfg8Lndy7lKMpA",  # TechCrunch
+    "UCTVZRyybOCDBL2zLXSeQVsw",  # Thunkable
+    "UCLq8gNoee7oXM7MvTdjyQvA",  # Vercel
+    "UCELSb-IYi_d5rYFOxWeOz5g",  # Webflow
+}
+
+# Canali dichiarati secondari dallo stesso creator nella pagina pubblica.
+CANALI_SECONDARI = {
+    "UC2D_ekI79trchAxgRq5mwpQ": "UCBr_Fu6q9iHYQCh13jmpbrg",  # Errichto Hard Algorithms → Errichto
+    "UCMn28O1sQGochG94HdlthbA": "UCX9NJ471o7Wie1DQe94RVIg",  # https://fazt.dev/contenido/fazt-y-fazt-code
+    "UC7btqG2Ww0_2LwuQxpvo2HQ": "UCeVMnSShP_Iviwkknt83cww",  # ProgrammingWithHarry → CodeWithHarry
+}
 
 # Convenzione del livello (nostra, scritta, ripetibile): le parole del canale decidono.
 LIVELLI_PAROLE: dict[str, list[str]] = {
@@ -217,6 +290,7 @@ LINGUE_TESTO = {
     "ru": ("russo", "Russian"), "uk": ("ucraino", "Ukrainian"), "pl": ("polacco", "Polish"),
     "cs": ("ceco", "Czech"), "hu": ("ungherese", "Hungarian"), "bs": ("bosniaco", "Bosnian"),
     "ja": ("giapponese", "Japanese"), "ka": ("georgiano", "Georgian"), "zh": ("cinese", "Chinese"),
+    "sk": ("slovacco", "Slovak"), "hi": ("hindi", "Hindi"), "te": ("telugu", "Telugu"),
 }
 ARGOMENTI_TESTO = {
     "programmazione-ai": ("programmazione AI", "AI coding"),
@@ -311,6 +385,125 @@ def riferimento_canale(url: str) -> tuple[str, str] | None:
     return ("handle", handle) if handle else None
 
 
+FONTI_AWESOME = (
+    "JoseDeFreitas/awesome-youtubers",
+    "gusanmaz/awesome-youtube",
+    "kunalmanik/Awesome-Youtube-Channels",
+    "Ralpberry-Labs/best-youtube-channels-for-programmers",
+    "Vimal379/awesome-dev-youtube",
+    "jonchretien/awesome-videos",
+    "topicplay/YouTubeList",
+    "ErikCH/DevYouTubeList",
+    "thisdot/tech-learning-resources",
+    "rcarubbi/awesome-youtubers",
+    "benthecoder/yt-channels-DS-AI-ML-CS",
+    "wpacademy/educational-youtube-channels",
+    "best-of-ai/best-ai-youtube-channels",
+    "dgwyer/ml-resources",
+    "victor-explore/AI-Content-Creators",
+    "wesleyheron/youtube-br-desenvolvimento",
+    "linsa-io/youtube",
+    "PrejudiceNeutrino/YouTube_Channels",
+    "rcarubbi/awesome-spanish-youtubers",
+    "ArisGuimera/Tutoriales-programacion",
+    "MrDonkey08/Recursos-de-computacion-e-informatica",
+    "syntaxerror404page/concocimiento_en_programacion",
+    "House-of-Vibes/vibe-coding-community-and-learning-resources",
+)
+FONTI_WEB = (
+    "https://yigitkonur.com/research/ai-youtube-channels-to-follow-2026",
+    "https://keeranai.com/ai-youtubers",
+    "https://www.hyzenpro.com/best-ai-youtube-channels/",
+    "https://www.hyzenpro.com/best-ai-youtube-channels/automation/",
+    "https://aidatahub.io/youtube",
+)
+REPO_GITHUB = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+")
+LINK_PROFILO = re.compile(
+    r"https?://(?:www\.|m\.)?(?:youtube\.com|x\.com|twitter\.com|instagram\.com|tiktok\.com)"
+    r"/[^\s<>()\[\]\x22\x27?#]+", re.IGNORECASE,
+)
+PROFILI_SOCIAL = {
+    "x.com": ("x", r"[A-Za-z0-9_]{1,15}"),
+    "twitter.com": ("x", r"[A-Za-z0-9_]{1,15}"),
+    "instagram.com": ("instagram", r"[A-Za-z0-9_.]{1,30}"),
+    "tiktok.com": ("tiktok", r"@[A-Za-z0-9_.]{1,24}"),
+}
+
+
+def profili_da(testo: str) -> set[tuple[str, str]]:
+    """Legge riferimenti, senza copiare testo, seguire link o accedere ai social."""
+    profili = set()
+    for link in LINK_PROFILO.findall(html.unescape(testo)):
+        url = urllib.parse.urlsplit(link)
+        host = url.hostname.removeprefix("www.").removeprefix("m.")
+        percorso = urllib.parse.unquote(url.path).rstrip("/")
+        if host == "youtube.com":
+            if rif := riferimento_canale(f"https://youtube.com{percorso}"):
+                tipo, nome = rif
+                if percorso.startswith("/user/"):
+                    tipo = "username"
+                elif percorso.startswith("/c/"):
+                    tipo = "custom"
+                if tipo == "id" or re.fullmatch(r"[\w.·-]{1,100}", nome):
+                    profili.add((tipo, nome if tipo == "id" else nome.casefold()))
+        elif host in PROFILI_SOCIAL:
+            tipo, formato = PROFILI_SOCIAL[host]
+            nome = percorso.removeprefix("/")
+            if re.fullmatch(formato, nome) and nome.casefold() not in {
+                "home", "share", "search", "explore", "intent", "login", "about", "accounts", "privacy",
+            }:
+                profili.add((tipo, nome.casefold()))
+    return profili
+
+
+def scopri_fonti(oggi: dt.date, extra: list[str], leggi=None, catalogo=None) -> tuple[dict, dict]:
+    """Unisce per riferimento e conserva tutte le fonti che lo citano."""
+    leggi = leggi or _leggi_url
+    if catalogo is None:
+        schede = json.loads((DATI.parent / "curated.json").read_text(encoding="utf-8"))
+        catalogo = [s.get("repo", "").removeprefix("https://github.com/") for s in schede]
+    repo = {}
+    for gruppo, lista in (("awesome", (*FONTI_AWESOME, *extra)), ("catalogo", catalogo)):
+        for nome in lista:
+            if REPO_GITHUB.fullmatch(nome) and not any(p in {".", ".."} for p in nome.split("/")):
+                repo.setdefault(nome.casefold(), (gruppo, nome))
+
+    sorgenti = [
+        (gruppo, [f"https://raw.githubusercontent.com/{nome}/HEAD/{file}"
+                  for file in ("README.md", "readme.md", "README.rst")])
+        for gruppo, nome in repo.values()
+    ]
+    sorgenti.extend(("lista-web", [url]) for url in FONTI_WEB)
+
+    def leggi_fonte(voce):
+        gruppo, urls = voce
+        for url in urls:
+            try:
+                testo = leggi(url).decode("utf-8", "replace")
+            except ErroreApi as errore:
+                if not str(errore).startswith("404 "):
+                    return gruppo, url, None, "lettura fallita"
+            else:
+                return gruppo, url, profili_da(testo), None
+        return gruppo, urls[-1], None, "pagina non trovata" if gruppo == "lista-web" else "README non trovato"
+
+    candidati = {}
+    fonti = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        for gruppo, url, profili, errore in pool.map(leggi_fonte, sorgenti):
+            fonti[url] = {"gruppo": gruppo, "letta_il": oggi.isoformat() if errore is None else None,
+                          "profili": len(profili or ()), "errore": errore}
+            for profilo in sorted(profili or ()):
+                candidati.setdefault(profilo, []).append(url)
+    return candidati, fonti
+
+
+def rapporto_fonti(candidati: dict, fonti: dict) -> dict:
+    return {"fonti": fonti, "riferimenti_distinti": len(candidati),
+            "candidati": [{"tipo": tipo, "id_fonte": nome, "fonti": urls}
+                          for (tipo, nome), urls in candidati.items()]}
+
+
 def url_canale(custom_url: str | None, channel_id: str) -> str:
     handle = custom_url.lstrip("@") if custom_url else ""
     if handle and not ID_CANALE.fullmatch(handle):
@@ -320,6 +513,10 @@ def url_canale(custom_url: str | None, channel_id: str) -> str:
 
 def fonte_api(channel_id: str) -> str:
     return f"{FONTI_API}?part=snippet,statistics,contentDetails&id={channel_id}"
+
+
+def url_api(metodo: str, parametri: dict[str, str]) -> str:
+    return f"{API}/{metodo}?{urllib.parse.urlencode(sorted(parametri.items()))}"
 
 
 class ErroreApi(Exception):
@@ -369,19 +566,26 @@ def riduci(metodo: str, corpo: dict) -> dict:
 def _leggi_url(url: str) -> bytes:
     """La rete vera: urllib, con la chiave mai nell'eventuale messaggio d'errore."""
     richiesta = urllib.request.Request(url, headers={"User-Agent": "ShiftAnything-creator/1.0"})
-    try:
-        with urllib.request.urlopen(richiesta, timeout=30) as risposta:
-            corpo = risposta.read(LIMITE_RISPOSTA + 1)
-            if len(corpo) > LIMITE_RISPOSTA:
-                raise ErroreApi("risposta troppo grande")
-            return corpo
-    except urllib.error.HTTPError as errore:
-        completo = errore.read(LIMITE_RISPOSTA).decode("utf-8", "replace")
-        completo = re.sub(r"AIza[0-9A-Za-z_-]{30,}", "[chiave]", completo)
-        classe = QuotaFinita if e_quota(errore.code, completo) else ErroreApi
-        raise classe(f"{errore.code} {errore.reason}: {completo[:300]}") from None
-    except (urllib.error.URLError, TimeoutError, OSError) as errore:
-        raise ErroreApi(f"rete: {errore}") from None
+    for tentativo in range(3):
+        try:
+            with urllib.request.urlopen(richiesta, timeout=30) as risposta:
+                corpo = risposta.read(LIMITE_RISPOSTA + 1)
+                if len(corpo) > LIMITE_RISPOSTA:
+                    raise ErroreApi("risposta troppo grande")
+                return corpo
+        except urllib.error.HTTPError as errore:
+            completo = errore.read(LIMITE_RISPOSTA).decode("utf-8", "replace")
+            quota = e_quota(errore.code, completo)
+            if quota:
+                raise QuotaFinita(f"{errore.code} quota finita") from None
+            problema = f"{errore.code} risposta HTTP non riuscita"
+            if errore.code not in {500, 502, 503, 504}:
+                raise ErroreApi(problema) from None
+        except (urllib.error.URLError, TimeoutError, OSError) as errore:
+            problema = f"rete: {type(errore).__name__}"
+        if tentativo < 2:
+            time.sleep(2 ** tentativo)
+    raise ErroreApi(problema)
 
 
 class Api:
@@ -409,8 +613,7 @@ class Api:
             pass  # la cache è solo un risparmio di quota: se non si scrive, il giro continua
 
     def _get(self, metodo: str, parametri: dict[str, str], costo_unita: int = 1) -> dict:
-        query = urllib.parse.urlencode(sorted(parametri.items()))
-        url_senza_chiave = f"{API}/{metodo}?{query}"
+        url_senza_chiave = url_api(metodo, parametri)
         digest = hashlib.sha256(url_senza_chiave.encode()).hexdigest()[:24]
         percorso = self.cache / f"{digest}.json"
         if self.usa_cache and percorso.exists():
@@ -437,7 +640,7 @@ class Api:
                 raise QuotaFinita(str(errore)) from None
             raise
         except Exception as errore:  # noqa: BLE001 - la rete può fallire in molti modi
-            raise ErroreApi(f"{metodo}: {errore}") from None
+            raise ErroreApi(f"{metodo}: risposta illeggibile ({type(errore).__name__})") from None
         corpo = riduci(metodo, corpo)
         if self.usa_cache:
             self._salva_cache(percorso, {"url": url_senza_chiave, "salvato_il": self.oggi.isoformat(), "risposta": corpo})
@@ -478,10 +681,13 @@ class Api:
             return {**risposta["items"][0], "_letto_il": self.letta_il}
         return None
 
-    def canale_per_handle(self, handle: str) -> dict | None:
+    def canale_per_handle(self, handle: str, *, solo_handle: bool = False) -> dict | None:
         risposta = self._get("channels", {"part": "snippet,statistics,contentDetails", "forHandle": handle})
         if risposta.get("items"):
             return {**risposta["items"][0], "_letto_il": self.letta_il}
+        return None if solo_handle else self.canale_per_username(handle)
+
+    def canale_per_username(self, handle: str) -> dict | None:
         risposta = self._get("channels", {"part": "snippet,statistics,contentDetails", "forUsername": handle})
         if risposta.get("items"):
             return {**risposta["items"][0], "_letto_il": self.letta_il}
@@ -516,7 +722,7 @@ def argomenti_del(canale: dict) -> tuple[list[str], bool]:
     snippet = canale.get("snippet", {})
     testo = f"{snippet.get('title', '')} {snippet.get('description', '')}"
     if not ha_tema_ai(testo):
-        return [], False
+        return (["strumenti-notizie"] if parole_intere(testo, ANCORE_TECH) else []), False
     trovati = [argomento for argomento in ARGOMENTI_PAROLE if match_parole(testo, ARGOMENTI_PAROLE[argomento])]
     if trovati:
         return trovati, False
@@ -526,7 +732,7 @@ def argomenti_del(canale: dict) -> tuple[list[str], bool]:
 def e_azienda(canale: dict) -> bool:
     snippet = canale.get("snippet", {})
     testo = f"{snippet.get('title', '')} {snippet.get('description', '')}"
-    return bool(match_parole(testo, AZIENDE_PAROLE))
+    return canale.get("id") in CANALI_ISTITUZIONALI or bool(match_parole(testo, AZIENDE_PAROLE))
 
 
 def livello_del(canale: dict) -> str:
@@ -549,8 +755,10 @@ PAROLE_LINGUA: dict[str, set[str]] = {
     "fr": {"le", "les", "des", "du", "de", "et", "pour", "avec", "une", "un", "dans", "sur", "est", "vous", "chaîne", "nous", "qui"},
     "pt": {"o", "os", "as", "de", "que", "para", "com", "uma", "um", "do", "da", "em", "e", "você", "não", "canal", "mais", "são"},
     "de": {"der", "die", "das", "und", "für", "mit", "ein", "eine", "den", "von", "ist", "auf", "im", "zu", "dem", "nicht", "kanal"},
-    "pl": {"i", "w", "na", "z", "do", "się", "nie", "jest", "dla", "jak", "to", "oraz", "kanał", "ai", "że", "co"},
+    "pl": {"i", "w", "na", "z", "do", "się", "nie", "jest", "dla", "jak", "to", "oraz", "kanał", "że", "co"},
     "cs": {"a", "v", "na", "se", "je", "pro", "to", "s", "do", "jak", "že", "kanál", "nebo", "které", "ale", "od"},
+    "sk": {"sú", "pre", "ako", "ktoré", "ktorý", "vám", "vás", "môžete", "slovenčine",
+           "umelá", "technológie", "futuristické", "jednoducho", "čo", "zaujalo", "ďalšie", "teraz", "viac"},
     "hu": {"a", "az", "és", "egy", "hogy", "nem", "is", "van", "csatorna", "meg", "vagy", "mint", "ez", "videók", "ha"},
     "bs": {"je", "su", "što", "sam", "koji", "koja", "koje", "kako", "ili", "ovaj", "ovo", "kanal", "naš", "našem",
            "vještačka", "inteligencija", "učenje", "sve", "možete", "dobro", "nije", "biti"},
@@ -560,14 +768,19 @@ PAROLE_LINGUA: dict[str, set[str]] = {
 def lingua_dal_testo(testo: str) -> str | None:
     """Lingua del testo: alfabeto (cirillico, cinese, giapponese) o parole frequenti; None se non
     c'è un vincitore netto (almeno 3 parole e il doppio della seconda)."""
-    if re.search(r"[\u10a0-\u10ff]", testo):
-        return "ka"
-    if re.search(r"[\u3040-\u30ff]", testo):
-        return "ja"
-    if re.search(r"[\u4e00-\u9fff]", testo):
-        return "zh"
-    if re.search(r"[\u0400-\u04ff]", testo):
-        return "uk" if re.search(r"[іїєґ]", testo.lower()) else "ru"
+    testo = re.sub(r"https?://\S+", " ", testo)
+    lettere = sum(c.isalpha() for c in testo)
+    cinese_giapponese = "ja" if re.search(r"[\u3040-\u30ff]", testo) else "zh"
+    cirillico = "uk" if re.search(r"[іїєґ]", testo.lower()) else "ru"
+    for intervallo, lingua in (
+        (r"[\u10a0-\u10ff]", "ka"),
+        (r"[\u3040-\u30ff\u4e00-\u9fff]", cinese_giapponese),
+        (r"[\u0400-\u04ff]", cirillico),
+        (r"[\uac00-\ud7af]", "ko"),
+    ):
+        caratteri = len(re.findall(intervallo, testo))
+        if caratteri and 2 * caratteri >= lettere:
+            return lingua
     parole = re.findall(r"[^\W\d_]+", testo.lower())
     punti = sorted(((sum(1 for p in parole if p in lessico), lingua) for lingua, lessico in PAROLE_LINGUA.items()), reverse=True)
     (migliore, lingua), (secondo, _) = punti[0], punti[1]
@@ -579,6 +792,11 @@ def lingua_del(canale: dict, lingua_ricerca: str) -> tuple[list[str], bool]:
     in mancanza, quella del suo testo. Se nessuna delle due è leggibile resta la lingua della
     ricerca come indizio di scoperta, che la descrizione non afferma (secondo valore False)."""
     snippet = canale.get("snippet", {})
+    # Una dichiarazione sulla lingua dei video è più diretta della lingua usata per la bio.
+    if re.search(r"\bvideos? in hindi\b", snippet.get("description", ""), re.IGNORECASE):
+        return ["hi"], True
+    if re.search(r"\btelugu by\b", snippet.get("title", ""), re.IGNORECASE):
+        return ["te"], True
     # Il testo del canale, quando è netto, vale più del campo dichiarato: molti canali lasciano
     # «en» di default anche se scrivono e parlano in un'altra lingua (es. DevExpert, in spagnolo).
     letta = lingua_dal_testo(f"{snippet.get('title', '')} {snippet.get('description', '')}")
@@ -685,7 +903,7 @@ def motivo_criteri(canale: dict, limite_attivita: dt.date) -> str | None:
 
 
 def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche: int, usa_cache: bool,
-                     transport=None) -> int:
+                     transport=None, scoperta=None, cerca_anche: bool = False) -> int:
     chiave = os.environ.get("YOUTUBE_API_KEY", "").strip()
     if not chiave:
         print("Serve YOUTUBE_API_KEY nell'ambiente (mai in argv, mai nei file).", file=sys.stderr)
@@ -705,11 +923,17 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
     # 1) Riletti: ogni canale YouTube di ogni scheda si rilegge per conto suo (handle, o id per gli URL /channel/UC…).
     lavori: list[tuple[tuple[str, str], dict, dict]] = []
     visti_handle: set[tuple[str, str]] = set()
+    id_in_catalogo: set[str] = set()
     for voce in voci:
         for canale_voce in voce["channels"]:
             if canale_voce["type"] != "youtube":
                 continue
-            rif = riferimento_canale(canale_voce["url"])
+            fonte = canale_voce.get("followers_source", "")
+            id_fonte = (urllib.parse.parse_qs(urllib.parse.urlsplit(fonte).query).get("id", [""])[0]
+                        if fonte.startswith(FONTI_API + "?") else "")
+            rif = ("id", id_fonte) if ID_CANALE.fullmatch(id_fonte) else riferimento_canale(canale_voce["url"])
+            if rif and rif[0] == "id":
+                id_in_catalogo.add(rif[1])
             if rif and (rif[0], rif[1] if rif[0] == "id" else rif[1].casefold()) not in visti_handle:
                 visti_handle.add((rif[0], rif[1] if rif[0] == "id" else rif[1].casefold()))
                 lavori.append((rif, voce, canale_voce))
@@ -835,29 +1059,59 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             piano.append((paese, lingua, nome))
 
     candidati: dict[str, str] = {}
-    for paese, lingua, domanda in ([] if parziale else piano):
+    fonti_per_id: dict[str, set[str]] = {}
+    fonti_ricerche: dict[str, str] = {}
+    for paese, lingua, domanda in ([] if parziale or (scoperta is not None and not cerca_anche) else piano):
         if api.ricerche_spese >= max_ricerche:
             motivo_fuori.append({"ricerca": domanda, "motivo": "tetto ricerche raggiunto"})
             parziale = True
             break
         try:
-            risultati = api.cerca(
-                part="snippet", q=domanda, type="channel", regionCode=paese,
-                relevanceLanguage="zh-Hans" if lingua == "zh" else "zh-Hant" if lingua == "zh-TW" else lingua,
-                order="viewCount", maxResults="50",
-            )
+            parametri = {
+                "part": "snippet", "q": domanda, "type": "channel", "regionCode": paese,
+                "relevanceLanguage": {"zh": "zh-Hans", "zh-TW": "zh-Hant"}.get(lingua, lingua),
+                "order": "viewCount", "maxResults": "50",
+            }
+            risultati = api.cerca(**parametri)
         except QuotaFinita as errore:
             # Quota finita lato Google (anche per ricerche di altri): si tengono i candidati già trovati.
             parziale = True
             motivo_fuori.append({"ricerca": domanda, "motivo": "quota ricerche del giorno finita", "errore": str(errore)[:120]})
             break
+        fonte = url_api("search", parametri)
+        fonti_ricerche[fonte] = api.letta_il
         for voce_ricerca in risultati.get("items", []):
             identificativo = voce_ricerca.get("id", {}).get("channelId")
             if identificativo:
                 candidati.setdefault(identificativo, lingua)
+                fonti_per_id.setdefault(identificativo, set()).add(fonte)
 
-    # 3) Dati completi dei candidati nuovi.
-    id_nuovi = [i for i in candidati if i not in per_canale_api]
+    # 3) Dati completi dei candidati nuovi. Gli alias vengono uniti per ID ufficiale.
+    scoperti = {}
+    if scoperta is not None:
+        riferimenti, fonti = scoperta
+        parziale |= any(f["errore"] == "lettura fallita" for f in fonti.values())
+        for (tipo, nome), urls in riferimenti.items():
+            if tipo == "id":
+                candidati.setdefault(nome, "en")
+                fonti_per_id.setdefault(nome, set()).update(urls)
+            elif tipo in {"handle", "username"} and not api.quota_finita:
+                try:
+                    # La Data API distingue @handle e /user/. Non offre un filtro per /c/.
+                    canale = (api.canale_per_handle(nome, solo_handle=True) if tipo == "handle"
+                              else api.canale_per_username(nome))
+                except QuotaFinita:
+                    api.quota_finita = True
+                    parziale = True
+                    motivo_fuori.append({"motivo": "quota finita risolvendo i riferimenti"})
+                    continue
+                if canale:
+                    canale_id = canale["id"]
+                    candidati.setdefault(canale_id, "en")
+                    scoperti[canale_id] = canale
+                    fonti_per_id.setdefault(canale_id, set()).update(urls)
+
+    id_nuovi = [i for i in candidati if i not in id_in_catalogo and i not in per_canale_api and i not in scoperti]
     per_paese_passati: dict[str | None, int] = {}
     try:
         da_valutare = api.canali(id_nuovi)
@@ -868,12 +1122,24 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
     if api.quota_finita:
         parziale = True
         motivo_fuori.append({"motivo": "quota del giorno finita leggendo i candidati (blocchi già letti tenuti)"})
+    aggiunti_per_fonte = {}
+    fonti_per_scheda = {}
+    da_valutare.extend(c for i, c in scoperti.items() if i not in id_in_catalogo and i not in per_canale_api)
+    da_valutare.sort(key=lambda c: c["id"] in CANALI_SECONDARI)
+    id_catalogati = id_in_catalogo | per_canale_api.keys()
     for canale in da_valutare:
         statistiche = canale.get("statistics", {})
         snippet = canale.get("snippet", {})
-        url = url_canale(snippet.get("customUrl"), canale["id"])
+        custom_url = snippet.get("customUrl") or ""
+        # Per le schede nuove un custom URL legacy non prova che esista il relativo @handle.
+        url = url_canale(custom_url if scoperta is None or custom_url.startswith("@") else None, canale["id"])
         if url.rstrip("/").casefold() in per_url:
             # Canale già in catalogo con un'altra URL: niente scheda doppia, resta quella verificata.
+            continue
+        principale = CANALI_SECONDARI.get(canale["id"])
+        if principale in id_catalogati:
+            motivo_fuori.append({"canale": snippet.get("title", canale["id"]), "motivo": "canale secondario",
+                                 "fonte": fonte_api(principale)})
             continue
         iscritti = int(statistiche.get("subscriberCount") or 0)
         se_non_passa = {}
@@ -900,6 +1166,9 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             se_non_passa = {"motivo": f"non attivo da 6 mesi (ultimo {ultimo})"}
         if not se_non_passa and not lingua_del(canale, "en")[1]:
             se_non_passa = {"motivo": "lingua non dichiarata né leggibile dal testo"}
+        immagine = immagine_da(canale)
+        if scoperta is not None and not se_non_passa and not immagine:
+            se_non_passa = {"motivo": "immagine ufficiale assente"}
         if se_non_passa:
             motivo_fuori.append({"canale": snippet.get("title", canale["id"]), **se_non_passa})
             continue
@@ -923,7 +1192,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             "name": nome,
             "channels": [{
                 "type": "youtube",
-                "url": url_canale(snippet.get("customUrl"), canale["id"]),
+                "url": url,
                 "followers": iscritti,
                 "followers_source": fonte_api(canale["id"]),
                 "followers_checked_on": canale.get("_letto_il", oggi.isoformat()),
@@ -938,11 +1207,16 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             "description": descrizione_da(nome, argomenti, da_sigla, lingua_codice[0], lingua_dichiarata),
             "image": None,
         }
-        immagine = immagine_da(canale)
         if immagine:
             immagine["checked_on"] = canale.get("_letto_il", oggi.isoformat())
             voce_nuova["image"] = immagine
+        fonti_scheda = sorted(fonti_per_id.get(canale["id"], ()))
+        if fonti_scheda:
+            fonti_per_scheda[identificativo] = fonti_scheda
+        for fonte in fonti_scheda:
+            aggiunti_per_fonte[fonte] = aggiunti_per_fonte.get(fonte, 0) + 1
         voci.append(voce_nuova)
+        id_catalogati.add(canale["id"])
         per_id[identificativo] = voce_nuova
         per_url[voce_nuova["channels"][0]["url"].rstrip("/").casefold()] = voce_nuova
         passati.add(identificativo)
@@ -950,7 +1224,8 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
 
     # 4) Scrittura: stesso ordine sempre (iscritti decrescente, poi nome) e stesso formato, in modo
     # atomico. La data del controllo è di oggi solo se il giro è completo; altrimenti il giro è parziale.
-    voci[:] = [voce for voce in voci if voce["id"] not in set(rimuovere)]
+    rimossi = set(rimuovere)
+    voci[:] = [voce for voce in voci if voce["id"] not in rimossi]
     doc["entries"] = ordina(voci)
     if not parziale:
         doc["checked_on"] = oggi.isoformat()
@@ -965,7 +1240,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
         "voci": len(doc["entries"]),
         "riletti": riletti_ok,
         "nuovi": sum(per_paese_passati.values()),
-        "rimossi": len(set(rimuovere)),
+        "rimossi": len(rimossi),
         "per_paese": per_paese_totale,
         "sotto_quota_50": sorted(
             [(p, n) for p, n in per_paese_totale.items() if p != "non dichiarato" and n < CARTELLA_PAESI],
@@ -975,6 +1250,12 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
         "unita": api.unita_spese,
         "ricerche": api.ricerche_spese,
     }
+    if scoperta is not None:
+        rapporto["scoperta"] = rapporto_fonti(*scoperta)
+        rapporto["nuovi_per_fonte"] = dict(sorted(aggiunti_per_fonte.items()))
+        rapporto["fonti_per_scheda"] = fonti_per_scheda
+        if cerca_anche:
+            rapporto["fonti_ricerche"] = fonti_ricerche
     scrivi_atomico(REPORT, json.dumps(rapporto, ensure_ascii=False, indent=2) + "\n")
     print(f"Scritte {len(doc['entries'])} voci ({riletti_ok} rilette, {rapporto['nuovi']} nuove, {rapporto['rimossi']} uscite)"
           f"{' · GIRO PARZIALE (quota o tetto)' if parziale else ''}; "
@@ -987,6 +1268,11 @@ def main() -> int:
     parser.add_argument("--piano", action="store_true", help="stampa le ricerche previste")
     parser.add_argument("--check", action="store_true", help="controlla creator.json (ordine e immagini)")
     parser.add_argument("--aggiorna", action="store_true", help="rilegge i canali e riscrive creator.json")
+    parser.add_argument("--scopri", action="store_true", help="elenca candidati pubblici senza chiave YouTube")
+    parser.add_argument("--da-fonti", action="store_true", help="con --aggiorna, usa le fonti pubbliche invece della ricerca API")
+    parser.add_argument("--cerca-anche", action="store_true", help="con --da-fonti, aggiunge la ricerca YouTube nei paesi scelti")
+    parser.add_argument("--lista", action="append", default=[], metavar="OWNER/REPO",
+                        help="lista GitHub pubblica aggiuntiva, anche trovata su awesome.ecosyste.ms")
     parser.add_argument("--paesi", default="", help="limita --aggiorna a questi paesi (es. IT,DE)")
     parser.add_argument("--max-ricerche", type=int, default=90, help="tetto search.list per giro")
     parser.add_argument("--nocache", action="store_true", help="ignora la cache delle risposte")
@@ -996,10 +1282,27 @@ def main() -> int:
         return 0
     if argomenti.check:
         return comando_check()
+    if any(not REPO_GITHUB.fullmatch(nome) or any(p in {".", ".."} for p in nome.split("/"))
+           for nome in argomenti.lista):
+        parser.error("--lista richiede OWNER/REPO")
+    if argomenti.da_fonti and not argomenti.aggiorna:
+        parser.error("--da-fonti richiede --aggiorna")
+    if argomenti.cerca_anche and not (argomenti.da_fonti and argomenti.paesi):
+        parser.error("--cerca-anche richiede --da-fonti e --paesi")
+    if argomenti.da_fonti and argomenti.paesi and not argomenti.cerca_anche:
+        parser.error("--da-fonti usa --paesi solo con --cerca-anche")
+    if argomenti.lista and not (argomenti.scopri or argomenti.da_fonti):
+        parser.error("--lista richiede --scopri o --da-fonti")
+    if argomenti.scopri:
+        print(json.dumps(rapporto_fonti(*scopri_fonti(dt.date.today(), argomenti.lista)), ensure_ascii=False, indent=2))
+        return 0
     if argomenti.aggiorna:
         paesi = [p.strip().upper() for p in argomenti.paesi.split(",") if p.strip()]
-        return comando_aggiorna(dt.date.today(), paesi, argomenti.max_ricerche, not argomenti.nocache,
-                                transport=_leggi_url)
+        oggi = dt.date.today()
+        scoperta = (scopri_fonti(oggi, argomenti.lista)
+                    if argomenti.da_fonti and os.environ.get("YOUTUBE_API_KEY", "").strip() else None)
+        return comando_aggiorna(oggi, paesi, argomenti.max_ricerche, not argomenti.nocache,
+                                transport=_leggi_url, scoperta=scoperta, cerca_anche=argomenti.cerca_anche)
     parser.print_help()
     return 0
 

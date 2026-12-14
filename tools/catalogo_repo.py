@@ -87,7 +87,7 @@ def build(files, installed_repos):
                 try:
                     candidate = json.loads(line, object_pairs_hook=no_duplicate_keys)
                     entry = card(candidate)
-                    key = entry["repo"].lower()
+                    key = entry["repo"].lower().rstrip("/")
                     if key in installed_repos:
                         continue
                     if key in entries and entries[key] != entry:
@@ -104,15 +104,28 @@ def build(files, installed_repos):
     return blob
 
 
+def shown_repos(apps):
+    """The repositories of the apps the App section shows (those with «Installa» on a system): the Repo feed leaves them out.
+    A card the catalog keeps only for SH*FTER or Explain, with no «Installa» anywhere, is not in the App section, so the feed lists it (#642)."""
+    import installabili_sistema
+
+    shown = installabili_sistema.shown_ids()
+    return {app.get("repo", "").lower().rstrip("/") for app in apps if app.get("id") in shown}
+
+
+def feed(files, apps):
+    """The published Repo feed as a dict: the same bytes `main` writes, so a count of it is a count of what the launcher downloads."""
+    return json.loads(build(files, shown_repos(apps)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reviewed", nargs="+", type=Path, help="JSONL selected as Repo-only by catalog review")
     args = parser.parse_args()
     apps = json.loads((ROOT / "crates/core/curated.json").read_text(encoding="utf-8"))
-    installed_repos = {app["repo"].lower().rstrip("/") for app in apps}
     try:
         # Emit only complete, validated catalogs. The caller can redirect to a staging file.
-        sys.stdout.buffer.write(build(args.reviewed, installed_repos))
+        sys.stdout.buffer.write(build(args.reviewed, shown_repos(apps)))
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
 

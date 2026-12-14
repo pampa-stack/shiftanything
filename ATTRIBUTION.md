@@ -273,3 +273,9 @@ directories and simulate system reads and interruptions under the same licence.
 | `docs/verification/schede-da-script-579/linux-windows.json` (altri campi), `tools/tests/test_schede_installabili.py` | Evidenze dei pacchetti e casi sintetici | Sh*ftAnything contributors | Dati fattuali raccolti su AX42 il 13 dicembre 2026 da release GitHub e, dove indicato, [Flathub AppStream API](https://flathub.org/api/v2/appstream). I test usano URL ed hash sintetici. | MIT OR Apache-2.0 |
 | `data/repo/`, `tools/schede_repo.tsv`, `tools/tests/test_schede_repo.py` | Schede Repo, referto e casi sintetici | Sh*ftAnything contributors | Testo bilingue originale generato dalle regole redazionali. Dati fattuali da [GitHub GraphQL](https://docs.github.com/en/graphql) ed [ecosyste.ms Repos](https://repos.ecosyste.ms/docs/index.html), raccolti il 13 dicembre 2026. Provenienza e metodo in [data/repo/README.md](data/repo/README.md). | MIT OR Apache-2.0 per il testo e i test originali. I metadati di ecosyste.ms sono forniti sotto CC BY-SA 4.0. |
 | `tools/schede_repo_lotto3.tsv` | Regole di classificazione e testi bilingui del lotto 3 | Sh*ftAnything contributors | Testo originale scritto per queste regole; nessun testo copiato da altri progetti. | MIT OR Apache-2.0 |
+
+## Flathub AppStream summaries
+
+| Path | Title | Author | Source | License |
+|---|---|---|---|---|
+| `crates/core/curated.json`, cards with `attribution.source = "flathub"` | Application summaries | The AppStream MetaInfo contributors for each application | `tools/flathub_catalogo.py` matches the API v2 summary against the MetaInfo shipped in the stable x86_64 commit. Each card credits its Flathub page and records the MetaInfo object URL, the commit, and the SHA-256 of the decompressed XML when read from OSTree. The Italian text uses the licensed Italian summary where available, or original text based on AppStream categories and summaries. | CC0-1.0 for the imported summaries |

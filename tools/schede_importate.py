@@ -90,6 +90,48 @@ def source_copy(candidate, source, source_id, taxonomy):
     return matches[0], {"source": source, "id": source_id, "license": allowed[0], "url": url}
 
 
+# AppStream uses the freedesktop.org desktop category vocabulary. These
+# Italian descriptions are used when the licensed MetaInfo has no Italian summary.
+FLATHUB_CATEGORIES = {
+    "Audio": ("voce", "Applicazione desktop per lavorare con l’audio."),
+    "AudioVideo": ("video", "Applicazione desktop per riprodurre o elaborare contenuti multimediali."),
+    "Development": ("sviluppo", "Strumento desktop per lo sviluppo software."),
+    "Education": ("didattica", "Applicazione desktop per l’apprendimento."),
+    "Game": ("didattica", "Gioco per desktop."),
+    "Graphics": ("design", "Applicazione desktop per lavorare con contenuti grafici."),
+    "Network": ("rete", "Applicazione desktop per servizi di rete."),
+    "Office": ("ufficio", "Applicazione desktop per il lavoro d’ufficio."),
+    "Science": ("dati", "Applicazione desktop per attività scientifiche."),
+    "Settings": ("sistema", "Strumento desktop per configurare il sistema."),
+    "System": ("sistema", "Strumento desktop per la gestione del sistema."),
+    "Utility": ("sistema", "Utilità per il desktop."),
+    "Video": ("video", "Applicazione desktop per lavorare con i video."),
+}
+
+
+def flathub_copy(candidate, source_id, taxonomy):
+    if candidate.get("licenza_metadati") != "CC0-1.0":
+        raise ValueError("serve un sommario AppStream CC0")
+    english = clean_text(candidate.get("testo_fonte"), 400)
+    categories = candidate.get("categorie_appstream", [])
+    specific = [item for item in categories if item not in {"AudioVideo", "Utility", "Settings"}]
+    category, fallback = next((FLATHUB_CATEGORIES[item] for item in specific + categories
+                               if item in FLATHUB_CATEGORIES), (None, None))
+    try:
+        rewritten, credit = source_copy(candidate, "flathub", source_id, taxonomy)
+    except ValueError:
+        rewritten = None
+        credit = {"source": "flathub", "id": source_id, "license": "CC0-1.0",
+                  "url": SOURCES["flathub"][1] + quote(source_id, safe="")}
+    if rewritten:
+        category = rewritten["category"]
+        fallback = rewritten["description"]["it"]
+    if not category:
+        raise ValueError("sommario senza una categoria univoca")
+    italian = candidate.get("sommario_it") or fallback
+    return category, localized(clean_text(italian, 400), english), credit
+
+
 def normalized(text):
     return " ".join(re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", text).casefold()))
 

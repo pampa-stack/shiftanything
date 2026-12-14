@@ -30,7 +30,8 @@ impl Request {
             let entry = crate::curated::bundled().iter().find(|a| &a.id == id).ok_or("unknown curated app")?;
             let has_recipe = crate::CraftApp::by_id(id)
                 .is_some_and(|native| entry.repo.trim_end_matches('/') == format!("https://github.com/{}", native.repo))
-                || crate::flathub::approved_catalog_identity(entry);
+                || crate::flathub::approved_catalog_identity(entry)
+                || crate::flathub::catalog_flatpak_id(entry).is_some();
             if !ids.insert(id) || !has_recipe {
                 return Err("unapproved recipe identity".into());
             }
@@ -161,7 +162,7 @@ mod tests {
     }
     #[test]
     fn flathub_copies_can_open_without_ownership_but_cannot_be_removed() {
-        for id in crate::flathub::IDS {
+        for id in crate::flathub::IDS.into_iter().chain(crate::flathub::catalog_ids()) {
             let open = Request { id: "web-test".into(), operation: Operation::Open, apps: vec![id.into()] };
             let remove = Request { operation: Operation::Remove, ..open.clone() };
             let mut snapshot = Snapshot {

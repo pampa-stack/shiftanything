@@ -341,6 +341,16 @@
         "source": "digest",
         "tag": "v5.4.0"
       },
+      "buzz-2": {
+        "asset": "io.github.chidiwilliams.Buzz",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "0d5bd451fda5acc0c446bcee1a3d7013f19865c26b7ab8a1e3739d7fec813a85",
+        "size": 5205599536,
+        "source": "flathub",
+        "tag": "1.4.5"
+      },
       "cables": {
         "asset": "cables-0.12.1-linux-x64.AppImage",
         "date": "2026-12-13",
@@ -1156,6 +1166,3006 @@
         "source": "digest",
         "tag": "v13.0.2"
       },
+      "flathub-app-drey-dialect": {
+        "asset": "app.drey.Dialect",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "f9c4d12cf8b9714816ac521c94b114ffbbb91ff600391f127d8dc25e45ab47a9",
+        "size": 2146336,
+        "source": "flathub",
+        "tag": "2.6.1"
+      },
+      "flathub-app-organicmaps-desktop": {
+        "asset": "app.organicmaps.desktop",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "c4caaf398e5e739c36f764bf798288dc43fa6828aff494647463d16b749f8a60",
+        "size": 166814838,
+        "source": "flathub",
+        "tag": "2026.11.16-3"
+      },
+      "flathub-app-xmcl-voxelum": {
+        "asset": "app.xmcl.voxelum",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "2153c5c65b074c665a9adcf846c30b11c62b534ea75ac37185fdfecc73e16b45",
+        "size": 157616287,
+        "source": "flathub",
+        "tag": "v0.76.0"
+      },
+      "flathub-ch-bailu-gtk-meteo": {
+        "asset": "ch.bailu.gtk_meteo",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "388c8548ce625018941487e4d6cbe5e0f2df492be27227a2e6cda0c50f4adc77",
+        "size": 74549494,
+        "source": "flathub",
+        "tag": "0.2.4"
+      },
+      "flathub-com-arviceblot-eso-addon-manager": {
+        "asset": "com.arviceblot.eso-addon-manager",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "165e2815001bf5459cdf504d79b2507973f24f15a03988f96975dfa21621be17",
+        "size": 10548087,
+        "source": "flathub",
+        "tag": "0.4.23"
+      },
+      "flathub-com-cerebralnomad-recipescribe": {
+        "asset": "com.cerebralnomad.recipescribe",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "951e4015ce5791c8bca4080cd89b03b084978cc0ad34d001483bb4c04a84260b",
+        "size": 10530568,
+        "source": "flathub",
+        "tag": "3.0.0"
+      },
+      "flathub-com-cinecred-cinecred": {
+        "asset": "com.cinecred.cinecred",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "fb914af670ebc8ec508c3f2e3743c65b051418e28c3935265e86ce12de8b8806",
+        "size": 131820048,
+        "source": "flathub",
+        "tag": "1.9.1"
+      },
+      "flathub-com-connorcode-mslicer": {
+        "asset": "com.connorcode.mslicer",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "f7d84f093c47f85ac02d4c616947763854ae291a8b4184a924cfd5c9ed31b0b2",
+        "size": 16572816,
+        "source": "flathub",
+        "tag": "0.10.1"
+      },
+      "flathub-com-danklinux-dankcalendar": {
+        "asset": "com.danklinux.dankcalendar",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "c554be6a63f64131ad41b40d11ceccdd5f8df50630a6203123349e261855ee4a",
+        "size": 29240817,
+        "source": "flathub",
+        "tag": "2.1.1"
+      },
+      "flathub-com-digitalgex-rustdiff": {
+        "asset": "com.digitalgex.RustDiff",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "133369d1b2211686114710c9ee7e66047c77e3b0bbdbecb28360281540ef5c3d",
+        "size": 6605459,
+        "source": "flathub",
+        "tag": "1.0.6"
+      },
+      "flathub-com-esrille-furiganapad": {
+        "asset": "com.esrille.furiganapad",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8ba0b0c56fecfa8a0835ee00bacb33fc5bb3506af5001f27df43badd1be9b63c",
+        "size": 1437414,
+        "source": "flathub",
+        "tag": "0.7.2"
+      },
+      "flathub-com-francescogaglione-cosmicmoney": {
+        "asset": "com.francescogaglione.cosmicmoney",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "af3d831eec0ed8ad81adcbb77607fdb0beb5b27afc2dde5121b47df790ca4731",
+        "size": 33571941,
+        "source": "flathub",
+        "tag": "0.4.0"
+      },
+      "flathub-com-georgefb-quickaccess": {
+        "asset": "com.georgefb.quickaccess",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "c8ea981b8536779d9fa0502d5db4abca5fff480fcea0e7c406bdd360def74645",
+        "size": 2012620,
+        "source": "flathub",
+        "tag": "3.2.0"
+      },
+      "flathub-com-github-adbeveridge-raider": {
+        "asset": "com.github.ADBeveridge.Raider",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "b262ff5fff4bcc1116d428c35de95866fc554ff6583897b2187fd50b0c5e6e7e",
+        "size": 130471,
+        "source": "flathub",
+        "tag": "3.1.0"
+      },
+      "flathub-com-github-amatcoder-mednaffe": {
+        "asset": "com.github.AmatCoder.mednaffe",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8dddc951c6bfc8dd79360a7dca6abd02a034c563e1f22c04f50a08e80251988a",
+        "size": 7725488,
+        "source": "flathub",
+        "tag": "0.9.3-1.32.1"
+      },
+      "flathub-com-github-bvschaik-julius": {
+        "asset": "com.github.bvschaik.julius",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d0abf2b141da411bdd96aee5943562046ff444f4c6a24121d4646d06938d2c70",
+        "size": 2677660,
+        "source": "flathub",
+        "tag": "1.8.0"
+      },
+      "flathub-com-github-d4nj1-tlpui": {
+        "asset": "com.github.d4nj1.tlpui",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "35f6929c5ecfe15d2fa1b14dfb76d181f4a4468866a57dbd201b69bd987b18ba",
+        "size": 3043918,
+        "source": "flathub",
+        "tag": "1.11.0"
+      },
+      "flathub-com-github-gijsgoudzwaard-image-optimizer": {
+        "asset": "com.github.gijsgoudzwaard.image-optimizer",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "ca8f1a38fd0fa08e6a16065bcd7f14764fa940f5988fc7e50512252fb972b4fa",
+        "size": 13286751,
+        "source": "flathub",
+        "tag": "0.6.0"
+      },
+      "flathub-com-github-hugolabe-wike": {
+        "asset": "com.github.hugolabe.Wike",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "a967cace4d42231eb2deca2f068420c83177c29e28f98dbbb99897dda92f58d9",
+        "size": 8701538,
+        "source": "flathub",
+        "tag": "3.2.1"
+      },
+      "flathub-com-github-huluti-coulr": {
+        "asset": "com.github.huluti.Coulr",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8e4ec92cd488402796eb05ba2ce92eee39fc6af8e4ec0725e84c75f5f1ec2c91",
+        "size": 109472,
+        "source": "flathub",
+        "tag": "2.3.1"
+      },
+      "flathub-com-github-jmlich-geotagging": {
+        "asset": "com.github.jmlich.geotagging",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "758e08a2a0327bcf995bc5bf3009336218fac293c9066863155a75d664cb4538",
+        "size": 141280862,
+        "source": "flathub",
+        "tag": "0.7.8"
+      },
+      "flathub-com-github-johnfactotum-quicklookup": {
+        "asset": "com.github.johnfactotum.QuickLookup",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d47a363df5a051f1de5ef41fc83ef4a212bbcc5cfb52739fda25328c3b2689f5",
+        "size": 388461,
+        "source": "flathub",
+        "tag": "2.1.2"
+      },
+      "flathub-com-github-kalibari-audok": {
+        "asset": "com.github.kalibari.audok",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "f01ecf818e02ccaf9e52e0bac15f392aaa7477cd4fb171df873a7131127c83f4",
+        "size": 3371202,
+        "source": "flathub",
+        "tag": "1.0.29"
+      },
+      "flathub-com-github-makhber-makhber": {
+        "asset": "com.github.makhber.Makhber",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "42a27e9d373b4c67bbbe192404069e881838fa0b735886a808b5aac204604a12",
+        "size": 13069028,
+        "source": "flathub",
+        "tag": "0.9.8.3"
+      },
+      "flathub-com-github-matoking-protontricks": {
+        "asset": "com.github.Matoking.protontricks",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "36b47695e68ccbcaf515a28387164a7848b7ee59bd487e22458ced7d9550d418",
+        "size": 13047275,
+        "source": "flathub",
+        "tag": "1.15.2"
+      },
+      "flathub-com-github-rafostar-clapper": {
+        "asset": "com.github.rafostar.Clapper",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "6e840c66586688d27fb27b5b9d78285c0c63a361b8de01184d5763b6d7c344bf",
+        "size": 23289550,
+        "source": "flathub",
+        "tag": "0.10.0"
+      },
+      "flathub-com-github-rkoesters-xkcd-gtk": {
+        "asset": "com.github.rkoesters.xkcd-gtk",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "3a476c7a52b28351f53f022cd2bc764c1fd220555c03b2cd743c2b04b9c8ec47",
+        "size": 6532302,
+        "source": "flathub",
+        "tag": "1.7.3"
+      },
+      "flathub-com-github-ryonakano-reco": {
+        "asset": "com.github.ryonakano.reco",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "e843698c3c18566fcbd74044439d2685929402dd0f9f4602d64c2d578009e1a3",
+        "size": 407735,
+        "source": "flathub",
+        "tag": "5.2.2"
+      },
+      "flathub-com-github-skylot-jadx": {
+        "asset": "com.github.skylot.jadx",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "228f7a7fcac99b6954c4a4f7725c0e3dfb6587b34e4dba8549e2e7ca5157be8a",
+        "size": 158301507,
+        "source": "flathub",
+        "tag": "1.5.7"
+      },
+      "flathub-com-github-unrud-djpdf": {
+        "asset": "com.github.unrud.djpdf",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "77aa88a831109623fb042679bb9c36410f1ff06f97eb6fbc19bfa12415b0b195",
+        "size": 127507213,
+        "source": "flathub",
+        "tag": "0.5.14"
+      },
+      "flathub-com-github-unrud-remotetouchpad": {
+        "asset": "com.github.unrud.RemoteTouchpad",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "cf21c36786308454f5901b771d1796d5a24f7bc8e5fdf8eab14cb5741c9282f5",
+        "size": 4535819,
+        "source": "flathub",
+        "tag": "1.5.6"
+      },
+      "flathub-com-github-vikdevelop-timer": {
+        "asset": "com.github.vikdevelop.timer",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "b6838edc12644f89354a627c1a5266576374de428245a050e507d1470c173dfd",
+        "size": 449516,
+        "source": "flathub",
+        "tag": "3.5"
+      },
+      "flathub-com-infochunk-openmadoola": {
+        "asset": "com.infochunk.OpenMadoola",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "0e36517aed04cbe99bf6c120cc56805f53990ed96675aa2062def2f3a82a898f",
+        "size": 1790531,
+        "source": "flathub",
+        "tag": "1.26"
+      },
+      "flathub-com-inform7-ide": {
+        "asset": "com.inform7.IDE",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "0133eca07cbc4bc5e25f04357eea3ab2f5d66b4a3f02fb1ea968f506256a61e4",
+        "size": 25771686,
+        "source": "flathub",
+        "tag": "2.0.3"
+      },
+      "flathub-com-inochi2d-inochi-session": {
+        "asset": "com.inochi2d.inochi-session",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "532c9dbb59d4daa476e88f441a37704871456165a09795441ba68968d87f619e",
+        "size": 20370109,
+        "source": "flathub",
+        "tag": "0.8.7"
+      },
+      "flathub-com-jeffser-pigment": {
+        "asset": "com.jeffser.Pigment",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "04a8e43dbf2e310649bd3bccac4cf7bb6bed8e7424a8cee26d523841b9a38b5a",
+        "size": 7852135,
+        "source": "flathub",
+        "tag": "0.5.6"
+      },
+      "flathub-com-jwestall-forecast": {
+        "asset": "com.jwestall.Forecast",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8e885e79b2b84de950c38a60d5191e91e533cfb39aacbdec0220c50c4c13d128",
+        "size": 14443057,
+        "source": "flathub",
+        "tag": "1.3.1"
+      },
+      "flathub-com-kgurgul-cpuinfo": {
+        "asset": "com.kgurgul.cpuinfo",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d7ac74515d17d282126dbeb70fab6208b5959e08f8a55491176444d12b749f7a",
+        "size": 88027825,
+        "source": "flathub",
+        "tag": "1.10.0"
+      },
+      "flathub-com-ktechpit-omnidict": {
+        "asset": "com.ktechpit.omnidict",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "4ff661de51ef2d9d134150e1e85b22844a7570fc6dbfafb26323b800f5f91084",
+        "size": 2232551,
+        "source": "flathub",
+        "tag": "1.3.0"
+      },
+      "flathub-com-ktechpit-pixelbatch": {
+        "asset": "com.ktechpit.pixelbatch",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "4dbfa8d563d61d61e29a104081689e80e033251c36620874d4487774415f6414",
+        "size": 28257072,
+        "source": "flathub",
+        "tag": "1.0.0"
+      },
+      "flathub-com-ktechpit-pixelfx": {
+        "asset": "com.ktechpit.pixelfx",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "bd86c7e749079454176407ffed02bee7538b455492ac528c8be8763819839edd",
+        "size": 15074306,
+        "source": "flathub",
+        "tag": "2.0.4"
+      },
+      "flathub-com-lablicate-openchrom": {
+        "asset": "com.lablicate.OpenChrom",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "556f4d235db0239fb532015ec112532ce5bdd2f35b79afe7377f3955e93a94a1",
+        "size": 275933438,
+        "source": "flathub",
+        "tag": "1.6.45"
+      },
+      "flathub-com-leinardi-gx52": {
+        "asset": "com.leinardi.gx52",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "fd797da06ba30f0db44289c8a504efafd8c31f738ac5ab2fc83e6e16ba492648",
+        "size": 4922990,
+        "source": "flathub",
+        "tag": "1.1.2"
+      },
+      "flathub-com-markdeepwell-gity": {
+        "asset": "com.markdeepwell.GitY",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "fc4864ba9c3826d260e69d2621eeb34b4577f35ed98a837302b89445d863c39b",
+        "size": 4717124,
+        "source": "flathub",
+        "tag": "2026.8"
+      },
+      "flathub-com-modrinth-modrinthapp": {
+        "asset": "com.modrinth.ModrinthApp",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "25c9028dd89bf25210e5987880486e36fa694b67c2480d41b7b1e4564cff4fcc",
+        "size": 57185036,
+        "source": "flathub",
+        "tag": "0.23.1"
+      },
+      "flathub-com-neatdecisions-detwinner": {
+        "asset": "com.neatdecisions.Detwinner",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "bb841f6b3df66608c6c36e035356f8aba73c55d504bc73bbc187c3eb4648650a",
+        "size": 5035609,
+        "source": "flathub",
+        "tag": "0.4.2"
+      },
+      "flathub-com-nitrokey-nitrokey-app2": {
+        "asset": "com.nitrokey.nitrokey-app2",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "ebcc24f0152cf1c1754b0c0475ac78ce8243ea34e6a2aa22e63342086ea304c2",
+        "size": 222352294,
+        "source": "flathub",
+        "tag": "2.7.1"
+      },
+      "flathub-com-p1security-diagng": {
+        "asset": "com.p1security.diagng",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "3e689a4565f4c0538952ef5a083dbc1945f1614867a19f5b6bd2e18dceb5b450",
+        "size": 7975623,
+        "source": "flathub",
+        "tag": "0.1.8"
+      },
+      "flathub-com-rafaelmardojai-blanket": {
+        "asset": "com.rafaelmardojai.Blanket",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "5ca1aeabaad9610273c644415a6f93320524ca5b9bc8aceef96f0327e1ab30b2",
+        "size": 17978865,
+        "source": "flathub",
+        "tag": "0.8.0"
+      },
+      "flathub-com-rafaelmardojai-webfontkitgenerator": {
+        "asset": "com.rafaelmardojai.WebfontKitGenerator",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d18745af4ab9657eb03fbd9ae1b8376fd89e9729319dc438f5d438e1538ce338",
+        "size": 5365313,
+        "source": "flathub",
+        "tag": "1.3.0"
+      },
+      "flathub-com-ranfdev-distroshelf": {
+        "asset": "com.ranfdev.DistroShelf",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "74936cd54a47ca4672504d49e50e132b114a92067638b1d773f050f48083ff35",
+        "size": 4019819,
+        "source": "flathub",
+        "tag": "1.5.2"
+      },
+      "flathub-com-teeworlds-teeworlds": {
+        "asset": "com.teeworlds.Teeworlds",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "1e92bd479788e214a5880e399dd925d51ae4fb5085b289bbf5e7d557ab1d7434",
+        "size": 12505627,
+        "source": "flathub",
+        "tag": "0.7.5"
+      },
+      "flathub-com-unicornsonlsd-finamp": {
+        "asset": "com.unicornsonlsd.finamp",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "79f038925c5082d730769309c9221b2850987e7d4b9609552dbb3cc2a9670a04",
+        "size": 78460048,
+        "source": "flathub",
+        "tag": "1.0.2"
+      },
+      "flathub-de-halaszovich-pmbrowser": {
+        "asset": "de.halaszovich.PMbrowser",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "b584b25248adc317354292d82c43b74b6a72d16be709aab54099829055c17d98",
+        "size": 625001,
+        "source": "flathub",
+        "tag": "2.5.3"
+      },
+      "flathub-de-mediathekview-mediathekview": {
+        "asset": "de.mediathekview.MediathekView",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "2f7c7ac327f9b0784ae719b16f7c78a19f3c3c1754c4e3c4986ab4f6860e3fe7",
+        "size": 125249218,
+        "source": "flathub",
+        "tag": "15.0.0"
+      },
+      "flathub-dev-diegovsky-riff": {
+        "asset": "dev.diegovsky.Riff",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "72a41d9ec93cce55aaa02a9eb6385318fddb69cb70a63dceed0b21c8bef3bb57",
+        "size": 13524193,
+        "source": "flathub",
+        "tag": "26.10"
+      },
+      "flathub-dev-edfloreshz-calculator": {
+        "asset": "dev.edfloreshz.Calculator",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "e97f0e8cb16f9e2304db4825de59817dded3008fd02e5fbde992be867f70d719",
+        "size": 32535555,
+        "source": "flathub",
+        "tag": "0.2.1"
+      },
+      "flathub-dev-edfloreshz-cosmictweaks": {
+        "asset": "dev.edfloreshz.CosmicTweaks",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "476d82767e0854d1954944c93d3c6306b2d8e72ddbe90702a830a2075e6ac863",
+        "size": 39045366,
+        "source": "flathub",
+        "tag": "0.2.7"
+      },
+      "flathub-dev-edfloreshz-tasks": {
+        "asset": "dev.edfloreshz.Tasks",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "2355d3ef75dc7fd0edd71a160756dabf226da7eba46b4aa8be47ac20225493c6",
+        "size": 38825803,
+        "source": "flathub",
+        "tag": "0.4.3"
+      },
+      "flathub-dev-fredol-open-tv": {
+        "asset": "dev.fredol.open-tv",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "baaa70ccf0721b1aa473c99e0c5e716b5c3670f793e13deb40a519b75b2079b1",
+        "size": 111594942,
+        "source": "flathub",
+        "tag": "1.9.1"
+      },
+      "flathub-dev-ftb-ftb-app": {
+        "asset": "dev.ftb.ftb-app",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "5cfab4798ed86cc4c440cf000db747a3261c96f4883b6a830286e4b5510b78ff",
+        "size": 141264318,
+        "source": "flathub",
+        "tag": "1.30.0"
+      },
+      "flathub-dev-goats-xivlauncher": {
+        "asset": "dev.goats.xivlauncher",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "15ef11aa1ce5643a1cf5e72bb9c19f54af13cc8a6bb4c408fa81cb4453d1a448",
+        "size": 56177547,
+        "source": "flathub",
+        "tag": "1.4.0"
+      },
+      "flathub-dev-ibrahimcetin-reins": {
+        "asset": "dev.ibrahimcetin.reins",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "2549affe532cd18e4f06a291814df260d2d6534ca94ab1f4951d3bbf3e93419a",
+        "size": 18311665,
+        "source": "flathub",
+        "tag": "1.3.3"
+      },
+      "flathub-dev-khcrysalis-plumeimpactor": {
+        "asset": "dev.khcrysalis.PlumeImpactor",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "2589daf540de6b89ae080395b9f154065faf5c8070e58c2ab0cf249675c98f5e",
+        "size": 18908210,
+        "source": "flathub",
+        "tag": "v2.7.3"
+      },
+      "flathub-dev-manufloso-sim-65c02": {
+        "asset": "dev.manufloso.sim_65c02",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "08accf72788328a7d57e7513d7dd414c5680d973f8597ce19180aadcf3fa88ec",
+        "size": 135924008,
+        "source": "flathub",
+        "tag": "2.8.0"
+      },
+      "flathub-dev-mariinkys-cedilla": {
+        "asset": "dev.mariinkys.Cedilla",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "7a3ed11ec8abedf3c23a7e1e28d6382278441fc4a8823db6eb4d7fd7749f5c09",
+        "size": 68036609,
+        "source": "flathub",
+        "tag": "0.1.15"
+      },
+      "flathub-dev-mariinkys-oboete": {
+        "asset": "dev.mariinkys.Oboete",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "53b3964da65f50f58426920c94073b661c50c84cff09cd79b42ce1f05ae354a3",
+        "size": 36274383,
+        "source": "flathub",
+        "tag": "0.2.8"
+      },
+      "flathub-dev-mariinkys-starrydex": {
+        "asset": "dev.mariinkys.StarryDex",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "37ed58d4f31e591396474468f79dce52cf1f88c41f6e3023ac474e70f2c211aa",
+        "size": 70236690,
+        "source": "flathub",
+        "tag": "0.4.1"
+      },
+      "flathub-dev-mohfy-quizbite": {
+        "asset": "dev.mohfy.quizbite",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "e4fe76f2645dfde80c51be69ffcadf19a81c31e0bfecace482a2493e0600cd78",
+        "size": 6424590,
+        "source": "flathub",
+        "tag": "2.1.0"
+      },
+      "flathub-dev-overlayed-overlayed": {
+        "asset": "dev.overlayed.Overlayed",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "2e066fc9809c7102cd319f08502888827540af1f48cd5e48c946d3452786d1f8",
+        "size": 10745389,
+        "source": "flathub",
+        "tag": "0.6.2"
+      },
+      "flathub-dev-qwery-addwater": {
+        "asset": "dev.qwery.AddWater",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "762b213986b3f74ef012939b104370ee8641fbf1bdd7f91c38a4a89d94d6743c",
+        "size": 5308935,
+        "source": "flathub",
+        "tag": "1.3"
+      },
+      "flathub-dev-rotstein-smashedpumpkin": {
+        "asset": "dev.rotstein.SmashedPumpkin",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "a1b5bbf846f71a2ed6325e09698e0ef877d2c4c91887b9811dee314f1ea554a3",
+        "size": 90274678,
+        "source": "flathub",
+        "tag": "0.6.0"
+      },
+      "flathub-dev-schlaubi-tonbrett": {
+        "asset": "dev.schlaubi.Tonbrett",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "36b136bf61717ca811496b6ecca34dba25ae04ec8c387e0ccf6d24b69b198a21",
+        "size": 79272039,
+        "source": "flathub",
+        "tag": "3.3.3"
+      },
+      "flathub-dev-slimevr-slimevr": {
+        "asset": "dev.slimevr.SlimeVR",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "bc1faf2a647bef4ea6bd4251cc8ac95727dc830a682e897687f8d9338bb69f58",
+        "size": 242989544,
+        "source": "flathub",
+        "tag": "21.1.0"
+      },
+      "flathub-dev-tchx84-gameeky": {
+        "asset": "dev.tchx84.Gameeky",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "cd5c850e1a8393d4f61bfeb662c8ae3ab6e1d982663a12a48638527fc54c6233",
+        "size": 2833396,
+        "source": "flathub",
+        "tag": "0.7.1"
+      },
+      "flathub-dev-zelikos-rollit": {
+        "asset": "dev.zelikos.rollit",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "9e040b920217bb275ada8b9f52353f73bac02a4185c36437c87e7ba11c4f5607",
+        "size": 1396896,
+        "source": "flathub",
+        "tag": "4.0.3"
+      },
+      "flathub-eu-betterbird-betterbird": {
+        "asset": "eu.betterbird.Betterbird",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "ffd077f52c7e5618cd283372e5ff1a1fb6cfc96b315b7ff4244ca9814cd85d80",
+        "size": 136713827,
+        "source": "flathub",
+        "tag": "153.9.0esr-bb15"
+      },
+      "flathub-eu-jumplink-learn6502": {
+        "asset": "eu.jumplink.Learn6502",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "06087316a507e1294a0012c9f315959e4be4dfa52b6d52961ac53c21fada08b8",
+        "size": 2799134,
+        "source": "flathub",
+        "tag": "0.9.3"
+      },
+      "flathub-fr-arnaudmichel-launcherstudio": {
+        "asset": "fr.arnaudmichel.launcherstudio",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "ff60efe2d6f6c59dffbe9430d316979ecf1ec55b78f17503e35563960fd71e29",
+        "size": 3306767,
+        "source": "flathub",
+        "tag": "0.1.5"
+      },
+      "flathub-im-bernard-parolu": {
+        "asset": "im.bernard.Parolu",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "1b8c726859598472e3eee698975d85d4e5595658e08f5e633ca1316c091eacd6",
+        "size": 186233823,
+        "source": "flathub",
+        "tag": "0.1.2"
+      },
+      "flathub-im-nheko-nheko": {
+        "asset": "im.nheko.Nheko",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "81f9e4b76b6d79d4ffd69e6d9a1fb96ae0a0e40b6aaaba454cccc10be5f72550",
+        "size": 8213767,
+        "source": "flathub",
+        "tag": "0.12.1"
+      },
+      "flathub-in-varb-ausweiskopie": {
+        "asset": "in.varb.Ausweiskopie",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "7f082f036ec42b0f7fa2f20e741c8c5ca0c7458ddc6a5d2888c79fd9c0b04a2b",
+        "size": 137496665,
+        "source": "flathub",
+        "tag": "0.1.4"
+      },
+      "flathub-info-bibletime-bibletime": {
+        "asset": "info.bibletime.BibleTime",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "1be50085ef31e58a14b49d1cb6a57cc55f19fabee33dc3ccc27ccd858c0f0e0f",
+        "size": 20637643,
+        "source": "flathub",
+        "tag": "3.2.0-flatpak1"
+      },
+      "flathub-info-portfolio-performance-portfolioperformance": {
+        "asset": "info.portfolio_performance.PortfolioPerformance",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "21bce0de94cccfdc78118d0ab3d867556859fe3b830bd3c0e0ed93845dfdebdf",
+        "size": 137454469,
+        "source": "flathub",
+        "tag": "0.91.0"
+      },
+      "flathub-io-emeric-toolblex": {
+        "asset": "io.emeric.toolblex",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "68eba70e28a3911614fa475ce442af3387b1570ee425c91d32203c90a69667ad",
+        "size": 87244065,
+        "source": "flathub",
+        "tag": "0.18"
+      },
+      "flathub-io-emeric-watchflower": {
+        "asset": "io.emeric.watchflower",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "6ed802bbf161845087684eb31ba69fcd14297fefcfaa9360199fa5af76fd0458",
+        "size": 84573441,
+        "source": "flathub",
+        "tag": "6.0"
+      },
+      "flathub-io-github-achetagames-epic-asset-manager": {
+        "asset": "io.github.achetagames.epic_asset_manager",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "93c1aaf73ab0d9a8e3bf5e3d385ada99cb844b2747ac013cb8959a4966723271",
+        "size": 21632321,
+        "source": "flathub",
+        "tag": "3.9.4"
+      },
+      "flathub-io-github-alamahant-binauralplayer": {
+        "asset": "io.github.alamahant.BinauralPlayer",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "572de8eb84d5f743b2ffced4d8cdfe6b3dd394e293bdf709812f2aff379e799a",
+        "size": 44771651,
+        "source": "flathub",
+        "tag": "1.7.4"
+      },
+      "flathub-io-github-alamahant-ichingdiviner": {
+        "asset": "io.github.alamahant.IChingDiviner",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "c1785e004dfed6fc7b5282aa60341e90b354d53ae17e5054f6ece2308cc09523",
+        "size": 7262487,
+        "source": "flathub",
+        "tag": "1.0.5"
+      },
+      "flathub-io-github-alamahant-jasmine": {
+        "asset": "io.github.alamahant.Jasmine",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d283f6c3751513cfabb70d03e5b3eae655efd89fa8cc18c8e88256b8cdc4499b",
+        "size": 183912838,
+        "source": "flathub",
+        "tag": "1.3.5"
+      },
+      "flathub-io-github-alamahant-kerveros": {
+        "asset": "io.github.alamahant.Kerveros",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "a90b7e766870a3913de02c8691d4245889f6f91c5f8573aec9ca35f907a669a3",
+        "size": 3397324,
+        "source": "flathub",
+        "tag": "1.0.2"
+      },
+      "flathub-io-github-alamahant-sadhana": {
+        "asset": "io.github.alamahant.Sadhana",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "eb6fdb66042d2444035bc707d083f34f6039835b913d0fe277c3f2e5dbadadec",
+        "size": 58323041,
+        "source": "flathub",
+        "tag": "1.0.2"
+      },
+      "flathub-io-github-alamahant-selene": {
+        "asset": "io.github.alamahant.Selene",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "134d83bc872dd985be37bc469662745009dd109196b7c0376ca065d0e05ffadc",
+        "size": 19675566,
+        "source": "flathub",
+        "tag": "1.1.3"
+      },
+      "flathub-io-github-alamahant-tarotcaster": {
+        "asset": "io.github.alamahant.TarotCaster",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "63684d39cbb6a94359ed977f51e9b51811f10ce9842f2da205107d71c58090fc",
+        "size": 144806614,
+        "source": "flathub",
+        "tag": "1.3.0"
+      },
+      "flathub-io-github-anil-e-codd": {
+        "asset": "io.github.anil_e.Codd",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "87d19805fe3baa7cdb0fc13abbfe14d1e24a28729745811423d1c2e93a4d190a",
+        "size": 14832629,
+        "source": "flathub",
+        "tag": "0.18.0"
+      },
+      "flathub-io-github-avomar-dev-toolbox": {
+        "asset": "io.github.avomar.dev-toolbox",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "174e0334f0a268899fc4edf8bd10aa4cee0b0d260f044c60edccf469cbe09207",
+        "size": 35269121,
+        "source": "flathub",
+        "tag": "3.0.0"
+      },
+      "flathub-io-github-bendik-zodia": {
+        "asset": "io.github.bendik.Zodia",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "15ea3aba555a980637e9acf819bd964ba4990c44484446e952ead1f264eaebde",
+        "size": 27158172,
+        "source": "flathub",
+        "tag": "0.13.4"
+      },
+      "flathub-io-github-brunoanc-eternalmodmanager": {
+        "asset": "io.github.brunoanc.eternalmodmanager",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "38ad4fad1e31ae4ad75872b64632baefdcd8a6bbcf030fa0a7795595349af009",
+        "size": 6739006,
+        "source": "flathub",
+        "tag": "4.2.4"
+      },
+      "flathub-io-github-brunoherbelin-vimix": {
+        "asset": "io.github.brunoherbelin.Vimix",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "a642b43e9e89cf2c3bde476f7d493b2446ca8c7f6f582b770a0bbf8c034ffcb3",
+        "size": 14517313,
+        "source": "flathub",
+        "tag": "0.9.4"
+      },
+      "flathub-io-github-bujjuisabee-shimelinux": {
+        "asset": "io.github.bujjuisabee.shimelinux",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "b0171013ffe6baede7b626ecc0099a0e50fad87d12f81e64807181e06beb8708",
+        "size": 84901259,
+        "source": "flathub",
+        "tag": "1.5.1"
+      },
+      "flathub-io-github-buonhobo-katharsis": {
+        "asset": "io.github.buonhobo.Katharsis",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "05fafb869b2ce4b62d24228f9c768c8dcf3b1cd7a87779586e9fea55077ba22d",
+        "size": 35517737,
+        "source": "flathub",
+        "tag": "0.16.0"
+      },
+      "flathub-io-github-cgueret-scriptorium": {
+        "asset": "io.github.cgueret.Scriptorium",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d710ae9ac6c97c382c8b38a74fbb3bffa29803e6529a20ae25172093689552c3",
+        "size": 341768855,
+        "source": "flathub",
+        "tag": "1.3.2"
+      },
+      "flathub-io-github-chnapy-pkvault": {
+        "asset": "io.github.chnapy.pkvault",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "c08dceb9baa21251d34532bf4b39164d156905e17aec7e6989ac1e2978f43445",
+        "size": 30658411,
+        "source": "flathub",
+        "tag": "2.6.1"
+      },
+      "flathub-io-github-cleomenezesjr-aurea": {
+        "asset": "io.github.cleomenezesjr.aurea",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "7e24b2a73427790be570a31afc62809bc670642a3fe5629000a5616a644426dc",
+        "size": 1874951,
+        "source": "flathub",
+        "tag": "1.7.0"
+      },
+      "flathub-io-github-comicalsoftwares-antimatter": {
+        "asset": "io.github.comicalsoftwares.antimatter",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "555d74f738f0012a7ade0e7231eb33ae306dbe4cd92eccabb6f50a5fc0b07f72",
+        "size": 174968432,
+        "source": "flathub",
+        "tag": "2.1"
+      },
+      "flathub-io-github-cookiiieee-wselector": {
+        "asset": "io.github.Cookiiieee.WSelector",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "52362e23568a3e91dc8211ca20dbeaa710dd3fc2243ffe52766226630b366238",
+        "size": 8300081,
+        "source": "flathub",
+        "tag": "0.2.1"
+      },
+      "flathub-io-github-cosmic-utils-camera": {
+        "asset": "io.github.cosmic_utils.camera",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "7447a56a3b53fc6f13879752920e564f630501425709c72775a3a2b22b95063d",
+        "size": 150492558,
+        "source": "flathub",
+        "tag": "1.12.0"
+      },
+      "flathub-io-github-cosmic-utils-examine": {
+        "asset": "io.github.cosmic_utils.Examine",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "4f348a5b03051604546b925cbe9970711e508669b755d96bc7c11620f2b39ce7",
+        "size": 30478640,
+        "source": "flathub",
+        "tag": "2.0.0"
+      },
+      "flathub-io-github-daniacosta-dev-auroramediaplayer": {
+        "asset": "io.github.daniacosta_dev.AuroraMediaPlayer",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "01a5df670aeeb03d78e0924a1013a6b2224054bf1ac136decedfcacbb77bc1bf",
+        "size": 12735333,
+        "source": "flathub",
+        "tag": "0.4.1"
+      },
+      "flathub-io-github-danst0-passwordgenerator": {
+        "asset": "io.github.danst0.passwordgenerator",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "b67d080749af4f8572657d8ed96cc6cf59b050086ab988b839e8704baa574c57",
+        "size": 4350510,
+        "source": "flathub",
+        "tag": "0.6.6"
+      },
+      "flathub-io-github-ddanilov-soundscape": {
+        "asset": "io.github.ddanilov.soundscape",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "a41c063d8e71d91afbc45d65c905170680a7c448148a996f926ce924bd59daaa",
+        "size": 15476050,
+        "source": "flathub",
+        "tag": "1.6.0-flathub"
+      },
+      "flathub-io-github-denysmb-unify": {
+        "asset": "io.github.denysmb.unify",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "3f91a7472f5275006a4e009f57c98655b69dc1327e199347babc86eca5c76fdb",
+        "size": 141999867,
+        "source": "flathub",
+        "tag": "0.9.2"
+      },
+      "flathub-io-github-denzilferreira-asteroid-shooter": {
+        "asset": "io.github.denzilferreira.asteroid_shooter",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "16cc657edc4dddbd9dc8dbcad3210ff07cd9222d83230dc17c2dd51c1cff5364",
+        "size": 15074265,
+        "source": "flathub",
+        "tag": "1.0.3"
+      },
+      "flathub-io-github-dfandrich-gpscorrelate": {
+        "asset": "io.github.dfandrich.gpscorrelate",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "1a2dca04b9e0b2cfbda362a43af97e60ecf339d211f78bdc07807251ce425454",
+        "size": 2797960,
+        "source": "flathub",
+        "tag": "2.4"
+      },
+      "flathub-io-github-diegopvlk-tomatillo": {
+        "asset": "io.github.diegopvlk.Tomatillo",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d6e1ea1561c0f20215352b12ac6d14b6b1b4649a857c5d0ba547505dd8a85b3d",
+        "size": 1423236,
+        "source": "flathub",
+        "tag": "1.1.1"
+      },
+      "flathub-io-github-doukutsu-rs-doukutsu-rs": {
+        "asset": "io.github.doukutsu_rs.doukutsu-rs",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "f9a1849dbec56c1b0d90d0a2f2009aac8eb69d4623766878a6b2c1300961baf7",
+        "size": 7001748,
+        "source": "flathub",
+        "tag": "1.0.0"
+      },
+      "flathub-io-github-dp0sk-crosspipe": {
+        "asset": "io.github.dp0sk.Crosspipe",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "e9ca02eda529dc12825ed5846c806247dbb6e19da4a6a826d05bef135f1d3078",
+        "size": 980441,
+        "source": "flathub",
+        "tag": "0.1.1"
+      },
+      "flathub-io-github-dtsudo-chesscompstompwithhacks": {
+        "asset": "io.github.dtsudo.ChessCompStompWithHacks",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "943d62b03135b3b0dd0f1104894361a0cde2d85fe8904abc9a462acedb97a503",
+        "size": 102260457,
+        "source": "flathub",
+        "tag": "1.03"
+      },
+      "flathub-io-github-elahpeca-eigen": {
+        "asset": "io.github.elahpeca.Eigen",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "3979e97e12202bf47417e0c7f0f9f1071ecde0d94addd690fdf358bb0d5b81d3",
+        "size": 13563617,
+        "source": "flathub",
+        "tag": "1.0.4"
+      },
+      "flathub-io-github-ellie-commons-sequeler": {
+        "asset": "io.github.ellie_commons.sequeler",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "9f66e652de8ddeb0b78c62d5ab613c7315fbaea6cd3a1994f416e6df40aa8eaf",
+        "size": 33275130,
+        "source": "flathub",
+        "tag": "0.9.1"
+      },
+      "flathub-io-github-eminfedar-vaktisalah-gtk-rs": {
+        "asset": "io.github.eminfedar.vaktisalah-gtk-rs",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8ecd4b5fe874ca79e486cb4b1f33c77f1a3bddfe40ae0767ff65a887b3b33604",
+        "size": 3391233,
+        "source": "flathub",
+        "tag": "2.5.1"
+      },
+      "flathub-io-github-failurepoint-randomnumberfive": {
+        "asset": "io.github.FailurePoint.RandomNumberFive",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "4c1846fbe33fc7b9d8fb1040f35566af5186767fe8e8cfddc9352ce51153cfc5",
+        "size": 197858,
+        "source": "flathub",
+        "tag": "1.2.1"
+      },
+      "flathub-io-github-fastrizwaan-webkitword": {
+        "asset": "io.github.fastrizwaan.WebkitWord",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "359ca69b986a161400c34fea665604a4fa25f7b22e8001e4e3df991a2f0720e2",
+        "size": 330488930,
+        "source": "flathub",
+        "tag": "0.4"
+      },
+      "flathub-io-github-fkinoshita-telegraph": {
+        "asset": "io.github.fkinoshita.Telegraph",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8eceba4ee3686e9155de45680702106fd285a439448ac9e51ec082ec95346d2e",
+        "size": 121205,
+        "source": "flathub",
+        "tag": "0.1.8"
+      },
+      "flathub-io-github-focustimerhq-focustimer": {
+        "asset": "io.github.focustimerhq.FocusTimer",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "136a3c9d2513c021376dee6d25b63d44dd2c6ab62c86e99c9f7483423f1bce42",
+        "size": 2699094,
+        "source": "flathub",
+        "tag": "1.1.6"
+      },
+      "flathub-io-github-foldex-adwsteamgtk": {
+        "asset": "io.github.Foldex.AdwSteamGtk",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "2c0476d445dabe0f87d287b39859244d7c9b91e318f78f65be3bc79378c723a2",
+        "size": 6333409,
+        "source": "flathub",
+        "tag": "0.9.2"
+      },
+      "flathub-io-github-forkgram-tdesktop": {
+        "asset": "io.github.forkgram.tdesktop",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "220bcafbb028ae97c1552db9e0573c8336e4b7d4d01e990dd92c11061d999c34",
+        "size": 112783529,
+        "source": "flathub",
+        "tag": "7.5.2"
+      },
+      "flathub-io-github-fralonra-ppdeditor": {
+        "asset": "io.github.fralonra.PpdEditor",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8ef78b77fbec8564bfdb8110bbfc083c1c4a58bfc90e54f4df4a4a0002b4ce23",
+        "size": 15584282,
+        "source": "flathub",
+        "tag": "0.1.2"
+      },
+      "flathub-io-github-geocld-peasyo4desk": {
+        "asset": "io.github.Geocld.PeaSyo4Desk",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d6210e81f04784c7bec24b8c2283f457a6b63368ee4d8e754bf823808a78f18d",
+        "size": 194662904,
+        "source": "flathub",
+        "tag": "2.1.7"
+      },
+      "flathub-io-github-geocld-xstreamingdesktop": {
+        "asset": "io.github.Geocld.XStreamingDesktop",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "877cfec3570747d6f565ce302b4d33771548fc310145e3049034add0f21b417d",
+        "size": 141003297,
+        "source": "flathub",
+        "tag": "1.10.3"
+      },
+      "flathub-io-github-gerryferdinandus-bittorrent-tracker-editor": {
+        "asset": "io.github.gerryferdinandus.bittorrent-tracker-editor",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "a1eb66a65deced5fc9a2b1bf98cc9abb5e8d426a1193a23123244da3b54c9874",
+        "size": 2812939,
+        "source": "flathub",
+        "tag": "1.33.1"
+      },
+      "flathub-io-github-getnf-embellish": {
+        "asset": "io.github.getnf.embellish",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "81841f4e8705b0d55bcbf7c59a67da4a7e92aeb03659e249b33cd136bedc9c43",
+        "size": 4298661,
+        "source": "flathub",
+        "tag": "v1.2.0"
+      },
+      "flathub-io-github-ggalya1-riscvadventure": {
+        "asset": "io.github.GGalya1.RiscvAdventure",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "5014780b309bea5397a739924910a7f848060d0cdb0233634b51038a299a6528",
+        "size": 80589878,
+        "source": "flathub",
+        "tag": "0.8.6"
+      },
+      "flathub-io-github-hafmed-basic-numerical-methods-qml": {
+        "asset": "io.github.hafmed.Basic-Numerical-Methods-qml",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "e4fe6422206d30ee474a1aa4f1311fbe018fe62a551263ed77cb333611651e13",
+        "size": 1198519,
+        "source": "flathub",
+        "tag": "1.9.1"
+      },
+      "flathub-io-github-hafmed-hydraulics-channel-gvf": {
+        "asset": "io.github.hafmed.Hydraulics-Channel-GVF",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "44f08a959e2030ca6c70182c33775d6658264d2ec5ecd26aa504967e387d967a",
+        "size": 4149387,
+        "source": "flathub",
+        "tag": "4.7.7"
+      },
+      "flathub-io-github-hafmed-tp-labo-hyd": {
+        "asset": "io.github.hafmed.TP-Labo-Hyd",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "801e9b1fc5f274c737176329f69b5bc4deede39fc7664e042a78d4e88fdf7719",
+        "size": 1905250,
+        "source": "flathub",
+        "tag": "2.1.7"
+      },
+      "flathub-io-github-hafmed-water-hammer-simulation": {
+        "asset": "io.github.hafmed.Water-Hammer-Simulation",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "36142917f50aac6d2f4a0fca0b42b370118d30430f4c7ecb9827a29a7fed65e6",
+        "size": 1353527,
+        "source": "flathub",
+        "tag": "4.8.1"
+      },
+      "flathub-io-github-halfmexican-mingle": {
+        "asset": "io.github.halfmexican.Mingle",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "867058f13e55da038616a8185544e3069e19a7a3fbb17e1bbfebc6974cdeb536",
+        "size": 8072352,
+        "source": "flathub",
+        "tag": "0.30"
+      },
+      "flathub-io-github-heidefinnischen-cuneo": {
+        "asset": "io.github.heidefinnischen.cuneo",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "f0a300ff17a2799a6ee0dd45ea55306abab774fe51a31f856722c5115483349c",
+        "size": 1314272,
+        "source": "flathub",
+        "tag": "1.1"
+      },
+      "flathub-io-github-hepfnepf-blutfest": {
+        "asset": "io.github.hepfnepf.blutfest",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "138056aeab1ebe92d654ddc8052b731c0535f423422022b3247c6748cb7adcc2",
+        "size": 126881846,
+        "source": "flathub",
+        "tag": "0.4.3"
+      },
+      "flathub-io-github-herve4m-hexkudo": {
+        "asset": "io.github.herve4m.Hexkudo",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "ed404d0aa023ed5087a93ed14b7d1822b629e03e233fd9c030569dd1babc6f0b",
+        "size": 3739125,
+        "source": "flathub",
+        "tag": "0.1.1"
+      },
+      "flathub-io-github-herve4m-length": {
+        "asset": "io.github.herve4m.Length",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "b6ecd50bade07eb8c40c3a84d2cd3387c506de8a43b5ea7caba7c1b28bbcce0a",
+        "size": 980021,
+        "source": "flathub",
+        "tag": "0.13.0"
+      },
+      "flathub-io-github-hkdb-aerion": {
+        "asset": "io.github.hkdb.Aerion",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "efd60d0bd082cd46aadef8db252923a41fbc839d98b4bd33381b88f88c0530b3",
+        "size": 24511926,
+        "source": "flathub",
+        "tag": "0.3.6"
+      },
+      "flathub-io-github-hrniels-eventix": {
+        "asset": "io.github.hrniels.Eventix",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "367739c49998bc5ea11f92226d4858d381fd691a11602e4a231f57ec458f03fc",
+        "size": 116478943,
+        "source": "flathub",
+        "tag": "2.0.1"
+      },
+      "flathub-io-github-hypengw-qcm": {
+        "asset": "io.github.hypengw.Qcm",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "a661db100caced43ec691f81752503ee240cb3eff5b9757160843f104d675de5",
+        "size": 30780897,
+        "source": "flathub",
+        "tag": "1.4.1"
+      },
+      "flathub-io-github-ishusinghse-aurynk": {
+        "asset": "io.github.IshuSinghSE.aurynk",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "4eac693fed90fd991a6b7e048c59a68b87409d47e5a54d91a913894152310066",
+        "size": 21974827,
+        "source": "flathub",
+        "tag": "1.3.1"
+      },
+      "flathub-io-github-jeffshee-hidamari": {
+        "asset": "io.github.jeffshee.Hidamari",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "cfd2f0f4de8cf84ae03c390fad791c3dfc6ae8ffdfcb3609bbf4d0e749a2bba5",
+        "size": 34186443,
+        "source": "flathub",
+        "tag": "3.7"
+      },
+      "flathub-io-github-jmberesford-retrom": {
+        "asset": "io.github.jmberesford.Retrom",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "263bfebc0f7ff12aeca32c56a27d6bba5cf257616c069d03ba3d540f0e45cfec",
+        "size": 60556780,
+        "source": "flathub",
+        "tag": "0.8.4"
+      },
+      "flathub-io-github-johannesboehler2-bmicalculator": {
+        "asset": "io.github.johannesboehler2.BmiCalculator",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8b12528f4b6afbf4c3a69e0afb0e8e2a52ab9504c4677b766fb781062c143563",
+        "size": 1305318,
+        "source": "flathub",
+        "tag": "1.6.3"
+      },
+      "flathub-io-github-johnfactotum-runemaster": {
+        "asset": "io.github.johnfactotum.Runemaster",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "acbc4faae414d775f51b11fc416c83a84016a7f8c8e778d18fc037b125bd358c",
+        "size": 3832491,
+        "source": "flathub",
+        "tag": "1.2.0"
+      },
+      "flathub-io-github-jorchube-monitorets": {
+        "asset": "io.github.jorchube.monitorets",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "fa6af9ec45402d5d128179aa430a8b22e3bb1a86e3c353358b5fc43d2ec8bdb8",
+        "size": 1352073,
+        "source": "flathub",
+        "tag": "0.10.1"
+      },
+      "flathub-io-github-josephmawa-bella": {
+        "asset": "io.github.josephmawa.Bella",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "2a49b123d8269a7df04653463492a0759d7e22b933111d1ef35bdd01b5914b1e",
+        "size": 259734,
+        "source": "flathub",
+        "tag": "0.1.13"
+      },
+      "flathub-io-github-josephmawa-egghead": {
+        "asset": "io.github.josephmawa.Egghead",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "56213cb7f65150011d7d44c1b4c34cdfc87fb2b944c035d9b24e52df932c492a",
+        "size": 676193,
+        "source": "flathub",
+        "tag": "0.1.5"
+      },
+      "flathub-io-github-josephmawa-spellingbee": {
+        "asset": "io.github.josephmawa.SpellingBee",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "f5cddc6d275b22b4d8132ed34fb481876862943ad447028d7b9a8e2f5eb0332c",
+        "size": 275812,
+        "source": "flathub",
+        "tag": "0.1.8"
+      },
+      "flathub-io-github-josephmawa-textcompare": {
+        "asset": "io.github.josephmawa.TextCompare",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "55ec08feab55a81c4fb565c2528c4042d11158369c178c08e9e132bf56527946",
+        "size": 564977,
+        "source": "flathub",
+        "tag": "0.1.12"
+      },
+      "flathub-io-github-justinrdonnelly-bouncer": {
+        "asset": "io.github.justinrdonnelly.bouncer",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "71303d7a175f849286523bf2edeade621de1435cf697462e6c1e36692d8c5eff",
+        "size": 439923,
+        "source": "flathub",
+        "tag": "51.0.0"
+      },
+      "flathub-io-github-kanglin-serialportassistant": {
+        "asset": "io.github.KangLin.SerialPortAssistant",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "9b3dd5020c204fae4edb6f3dd92e07d38a7cebb2062fb11615595b40726dc1d1",
+        "size": 3037386,
+        "source": "flathub",
+        "tag": "0.5.35"
+      },
+      "flathub-io-github-kriptolix-poliedros": {
+        "asset": "io.github.kriptolix.Poliedros",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "766e16eb795faab68091c71777d7ed54fd91e83f0973fd9d6534b718c34d021a",
+        "size": 91180415,
+        "source": "flathub",
+        "tag": "2.0.0"
+      },
+      "flathub-io-github-kukuruzka165-materialgram": {
+        "asset": "io.github.kukuruzka165.materialgram",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "f01e5ed06767000ce1e71e5265bea6993377cb6aadd0d235ac3ef494432a1e10",
+        "size": 98873463,
+        "source": "flathub",
+        "tag": "7.3.1.1"
+      },
+      "flathub-io-github-kyuyrii-zordeer": {
+        "asset": "io.github.kyuyrii.zordeer",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "09f26da55ad9ff1301943dbe4153335e47c193897692edc7ce280df59de4d7c9",
+        "size": 105501430,
+        "source": "flathub",
+        "tag": "15.1"
+      },
+      "flathub-io-github-lincity-ng-lincity-ng": {
+        "asset": "io.github.lincity_ng.lincity-ng",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "fa7d96cdd9a8e5bc494024335f10b660d23fa285d2af3f54f050ff1f2d174faa",
+        "size": 51728775,
+        "source": "flathub",
+        "tag": "2.15.0"
+      },
+      "flathub-io-github-lloura-duelpy": {
+        "asset": "io.github.lloura.DuelPy",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "42805819fca727a8ca1504d1fa27dd4c69148a4e7fdc80be245bc72729296b05",
+        "size": 520304,
+        "source": "flathub",
+        "tag": "51.0"
+      },
+      "flathub-io-github-lluciocc-shapebound": {
+        "asset": "io.github.Lluciocc.Shapebound",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "c0ce035036fd38db9266a569411a4da019288c042ed8fac2b8ddbe0d4ee3bb89",
+        "size": 625024,
+        "source": "flathub",
+        "tag": "1.2.0"
+      },
+      "flathub-io-github-lullabyx-sone": {
+        "asset": "io.github.lullabyX.sone",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "47c474cb4ad7f8b49514c804c432ae64dc8fef285b33fdb2b2fadee83a20afdf",
+        "size": 22851474,
+        "source": "flathub",
+        "tag": "0.23.0"
+      },
+      "flathub-io-github-masakk1-press": {
+        "asset": "io.github.masakk1.press",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "0c13400744c99a7c7d538052204b371ba28b6aaf335ad8936edf05498b337ee0",
+        "size": 361755,
+        "source": "flathub",
+        "tag": "0.3.0"
+      },
+      "flathub-io-github-mezoahmedii-picker": {
+        "asset": "io.github.mezoahmedii.Picker",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8ffef2c537028d5e046004af3cf4de365bff93ce15ab757582be4104af9686a1",
+        "size": 236364,
+        "source": "flathub",
+        "tag": "1.4.2"
+      },
+      "flathub-io-github-mhhemati0-webarchive": {
+        "asset": "io.github.mhhemati0.WebArchive",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "eb277ed9a6cf63bdeb3d966fb021a28465891ac59fa71d7486dd8fa995bfefdc",
+        "size": 9666757,
+        "source": "flathub",
+        "tag": "1.2.4"
+      },
+      "flathub-io-github-mlm-games-imagot": {
+        "asset": "io.github.mlm_games.imagot",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "0ba4e2bf2c4e12fcd325ba78dfdd629907606f3a458fe57ae146c45c7bb4dcf4",
+        "size": 33779368,
+        "source": "flathub",
+        "tag": "0.2.18"
+      },
+      "flathub-io-github-mlm-games-plutonic": {
+        "asset": "io.github.mlm_games.plutonic",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "df8390cdf1bf43f8d7f807344ad8e0bbd4a30cf386e89f927335a50b2ddf5533",
+        "size": 42005894,
+        "source": "flathub",
+        "tag": "1.0.1"
+      },
+      "flathub-io-github-mlm-games-pomodorot": {
+        "asset": "io.github.mlm_games.pomodorot",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d36dc397442ba95c590370591ea49352bddcc227944e92f159187ef485679503",
+        "size": 38782574,
+        "source": "flathub",
+        "tag": "0.13.3"
+      },
+      "flathub-io-github-mrpiggy92-scriptedjourneys": {
+        "asset": "io.github.MrPiggy92.ScriptedJourneys",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8bf3f9b82c96949406fc2704d785166c0d240c401b4f9280ee76687520021613",
+        "size": 832280,
+        "source": "flathub",
+        "tag": "1.3.0"
+      },
+      "flathub-io-github-mrvladus-list": {
+        "asset": "io.github.mrvladus.List",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "62df3964245a0bdfa22b3a458f30199e360e7fb120a866c42b69f4db1f0abbb0",
+        "size": 4452136,
+        "source": "flathub",
+        "tag": "51.3.1"
+      },
+      "flathub-io-github-myst6re-makoureactor": {
+        "asset": "io.github.myst6re.makoureactor",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "21c74eb07b1981c77d819f5414115b6e008705e49c6d754aa78b1b8bf65f1cab",
+        "size": 10604195,
+        "source": "flathub",
+        "tag": "2.1.0"
+      },
+      "flathub-io-github-nabbisen-logolig": {
+        "asset": "io.github.nabbisen.Logolig",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "f5d9971db0a91bbecd0b67fc44fa1fc23e7557e8c3a729a19c2a709d1a93d321",
+        "size": 12348042,
+        "source": "flathub",
+        "tag": "1.30.0"
+      },
+      "flathub-io-github-nacho-mundi": {
+        "asset": "io.github.nacho.mundi",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "0c7decc45e110392b055191e70c1a601b0ea2b98b9c8bb6f9a8e8cc5162c69c3",
+        "size": 7517633,
+        "source": "flathub",
+        "tag": "1.3.0"
+      },
+      "flathub-io-github-nacho-teclas": {
+        "asset": "io.github.nacho.teclas",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "8e20ec226c06ab52c794b429216b41767f17972001653f4efb87bce31e117407",
+        "size": 1530238,
+        "source": "flathub",
+        "tag": "3.1.1"
+      },
+      "flathub-io-github-nate-xyz-paleta": {
+        "asset": "io.github.nate_xyz.Paleta",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "41388b9322b07eb8eeb45dd957eec71bbe5d0ae335974466f1df7a2b0bbb1ccb",
+        "size": 34426401,
+        "source": "flathub",
+        "tag": "0.3.1"
+      },
+      "flathub-io-github-nickkarpowicz-lightwaveexplorer": {
+        "asset": "io.github.NickKarpowicz.LightwaveExplorer",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "ca72a713b95eb0de04af8903c2d388cdf2a16397776e5222aaf7f05d25d76b62",
+        "size": 253045210,
+        "source": "flathub",
+        "tag": "2026.2"
+      },
+      "flathub-io-github-nokse22-asciidraw": {
+        "asset": "io.github.nokse22.asciidraw",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "a1a9bcb6c5ca283fc2fb4a6d7cbf33d614f009f9bc8a17e36f50ea3e8835e9cd",
+        "size": 3408969,
+        "source": "flathub",
+        "tag": "1.3.0"
+      },
+      "flathub-io-github-nokse22-high-tide": {
+        "asset": "io.github.nokse22.high-tide",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "899d72d6e62c71ca176c78ebbe5b4e56733980b10f2e9bdff2e3c922b24f7d5e",
+        "size": 8150988,
+        "source": "flathub",
+        "tag": "1.16.0"
+      },
+      "flathub-io-github-nokse22-trivia-quiz": {
+        "asset": "io.github.nokse22.trivia-quiz",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "309ee6d674ee82fcb42a4f57b7fb11fa953d03fca23651c1078f34ed7bb7cc10",
+        "size": 1103818,
+        "source": "flathub",
+        "tag": "1.0.1"
+      },
+      "flathub-io-github-orangedrangon-android-messages-desktop": {
+        "asset": "io.github.OrangeDrangon.android-messages-desktop",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "a7096943042542edaf53efee78d75b40b64b785a671d8f239e3223f943c413e1",
+        "size": 129454526,
+        "source": "flathub",
+        "tag": "7.2.0"
+      },
+      "flathub-io-github-phase1geo-outliner": {
+        "asset": "io.github.phase1geo.outliner",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "85113e38d4bb33ec76dde52cb8d4c3b295661c769cceba75d7c281a5cbd547f3",
+        "size": 40656851,
+        "source": "flathub",
+        "tag": "2.0.1"
+      },
+      "flathub-io-github-phase1geo-textshine": {
+        "asset": "io.github.phase1geo.textshine",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "09d68e9746fed02657838c1fccbe69d8ccd229b003360c70dfbf5b370971c49f",
+        "size": 14463786,
+        "source": "flathub",
+        "tag": "3.0.0"
+      },
+      "flathub-io-github-philippkosarev-bmi": {
+        "asset": "io.github.philippkosarev.bmi",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "1f2bf35edbfe4db02169967068ba3c29f55448daf62547a319d3b26682e950ca",
+        "size": 285512,
+        "source": "flathub",
+        "tag": "v5.0"
+      },
+      "flathub-io-github-picocrypt-picocrypt": {
+        "asset": "io.github.picocrypt.Picocrypt",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "1364ef4af378a6e4d0271811685fbf239da9c83f2114aa7c1e92528f2e13a4c2",
+        "size": 3216530,
+        "source": "flathub",
+        "tag": "1.49"
+      },
+      "flathub-io-github-prateekmedia-appimagepool": {
+        "asset": "io.github.prateekmedia.appimagepool",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "4bfd7e42f6d4c8b15a91c15d907aa123fc154271a9c5fd7c245ca85edbc71e74",
+        "size": 14093025,
+        "source": "flathub",
+        "tag": "5.1.0"
+      },
+      "flathub-io-github-q1chenl-fig": {
+        "asset": "io.github.Q1CHENL.fig",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "5e1330c5769f024fd2ff57b31e103fef558d49c58fe0da7c004f0d25dc969262",
+        "size": 13796468,
+        "source": "flathub",
+        "tag": "1.0.7"
+      },
+      "flathub-io-github-qalculate-qalculate-qt": {
+        "asset": "io.github.Qalculate.qalculate-qt",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "4c8df4ef88b23ba6a652ca9431b6798149f6e0d0b5eca35a0a948dce6fb8d94c",
+        "size": 30205094,
+        "source": "flathub",
+        "tag": "5.13.0"
+      },
+      "flathub-io-github-rabbitgramdesktop-rabbitgramdesktop": {
+        "asset": "io.github.rabbitgramdesktop.rabbitgramdesktop",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "ef15c6bd1076fe097fd802ad016b1691ae137df2d66883b2c542fdbe18bc1cfa",
+        "size": 110549918,
+        "source": "flathub",
+        "tag": "7.4.6"
+      },
+      "flathub-io-github-rafatosta-gtasks": {
+        "asset": "io.github.rafatosta.gtasks",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8606ad424adc3ebad5854a3d20c461b82dfc4681b36d95a07b86e1356d5c2cd9",
+        "size": 2328492,
+        "source": "flathub",
+        "tag": "0.1.1"
+      },
+      "flathub-io-github-rdybka-vht": {
+        "asset": "io.github.rdybka.vht",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "675332671a17491b96f279d39b5b7cecda95c6cf86468df4ec2c35ee683cf986",
+        "size": 1532611,
+        "source": "flathub",
+        "tag": "0.4.07"
+      },
+      "flathub-io-github-revisto-drum-machine": {
+        "asset": "io.github.revisto.drum-machine",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "143340bd8e94600c7398019ab472a8e5e99307bf656aee6dee5d0a9e675c1770",
+        "size": 23020304,
+        "source": "flathub",
+        "tag": "2.2.0"
+      },
+      "flathub-io-github-rsvzz-csven": {
+        "asset": "io.github.rsvzz.csven",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "13a179c85854cc2ec1c281b6c4a3dc30e6fe44c381c9476b89c91246b5a07eb2",
+        "size": 363547,
+        "source": "flathub",
+        "tag": "0.1.29"
+      },
+      "flathub-io-github-rsvzz-iconvwadw": {
+        "asset": "io.github.rsvzz.iconvwadw",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "efe1f15db2407c405c04b6700324ee5d878e776db458981fb700c0a97c767c92",
+        "size": 2156404,
+        "source": "flathub",
+        "tag": "0.1.39"
+      },
+      "flathub-io-github-savantsavior-t-crisis4": {
+        "asset": "io.github.savantsavior.t-crisis4",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "56ede12688e26c11ab118d971b8f34eb8fc084efe8e0aebbdb672bd8335bf18b",
+        "size": 51922728,
+        "source": "flathub",
+        "tag": "4.3.1"
+      },
+      "flathub-io-github-savantsavior-t-story": {
+        "asset": "io.github.savantsavior.t-story",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "cb542615a6814f2ba649e242de384658ae3ba0600f644fb6ed54ba6180e44434",
+        "size": 80387217,
+        "source": "flathub",
+        "tag": "5.0.0"
+      },
+      "flathub-io-github-schwarzen-colormydesktop": {
+        "asset": "io.github.schwarzen.colormydesktop",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "4cd48d3c42eaadcb3d28582c797f2d8a82e2c2f8c319235e071424796493fb4d",
+        "size": 17927061,
+        "source": "flathub",
+        "tag": "0.11.1"
+      },
+      "flathub-io-github-seadve-breathing": {
+        "asset": "io.github.seadve.Breathing",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "c8ce1c8582105e3e75eae045d75d0a4a6b3689b0d947535e8c9f5b56f1f420a3",
+        "size": 168661,
+        "source": "flathub",
+        "tag": "0.1.4"
+      },
+      "flathub-io-github-seadve-mousai": {
+        "asset": "io.github.seadve.Mousai",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "89947844f16153700419a186cb0fe20348f529c202c600c0dba1e7d2fe19407e",
+        "size": 3599848,
+        "source": "flathub",
+        "tag": "0.7.10"
+      },
+      "flathub-io-github-shiiion-primehack": {
+        "asset": "io.github.shiiion.primehack",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "470d98176306a6baaa539094bc076202a30c5b6d0d88d6cb58fc2090dfa48957",
+        "size": 35317244,
+        "source": "flathub",
+        "tag": "1.0.9"
+      },
+      "flathub-io-github-shonebinu-defuse": {
+        "asset": "io.github.shonebinu.Defuse",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "0b957f54e7d582d05444fbf01f4d5a754365213d0df68b6e75d6db4eebc58d26",
+        "size": 213887061,
+        "source": "flathub",
+        "tag": "0.1.3"
+      },
+      "flathub-io-github-shonebinu-exchange": {
+        "asset": "io.github.shonebinu.Exchange",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "c8b19e6ed85d1c5e0f05f869fa7238d7555d98361725de8afde4693c2a588132",
+        "size": 2135673,
+        "source": "flathub",
+        "tag": "0.2.2"
+      },
+      "flathub-io-github-shonubot-spruce": {
+        "asset": "io.github.shonubot.Spruce",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "601b8f4d5675cc14c7962439237d8cef9ecba1982fe25084fbfc1fc9d43ac4a5",
+        "size": 673808,
+        "source": "flathub",
+        "tag": "0.2.1"
+      },
+      "flathub-io-github-simoonas-marca": {
+        "asset": "io.github.simoonas.marca",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "9099dbd522cc9423613a2094db420e8d74d6b60909cfa4603247b41282a220f9",
+        "size": 5493441,
+        "source": "flathub",
+        "tag": "0.2.0"
+      },
+      "flathub-io-github-snaggly-ps2-pnacher": {
+        "asset": "io.github.Snaggly.PS2_Pnacher",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "9e697d9aaf704f12aa884ff9c1fc23fcb38bcc270568f75193ff33519f7de6c2",
+        "size": 3227891,
+        "source": "flathub",
+        "tag": "1.1"
+      },
+      "flathub-io-github-sniper1720-khushu": {
+        "asset": "io.github.sniper1720.khushu",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "1b138bcace34b6eb1d260f52418e0fa7a0745f4363b3084c941f9196f57551f2",
+        "size": 30485896,
+        "source": "flathub",
+        "tag": "1.3.5"
+      },
+      "flathub-io-github-subsoundorg-subsound": {
+        "asset": "io.github.subsoundorg.Subsound",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "304a5011f74bf821775dc981f185e84d13d4082e69b204dd127329349fe3264d",
+        "size": 119566180,
+        "source": "flathub",
+        "tag": "0.8.0"
+      },
+      "flathub-io-github-sugarycandybar-crucible": {
+        "asset": "io.github.sugarycandybar.Crucible",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "fe8c8c75105aa93a2c12e4c2eb54b353a0e59c9a43db2fd5eb7edee931a2ba57",
+        "size": 8764724,
+        "source": "flathub",
+        "tag": "1.3.1"
+      },
+      "flathub-io-github-swordpuffin-hunt": {
+        "asset": "io.github.swordpuffin.hunt",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "89651d627973db6bcfcb07a85c6082989a67cf1e7a8a0e69faa7ebb7915df73b",
+        "size": 470260,
+        "source": "flathub",
+        "tag": "1.1.5"
+      },
+      "flathub-io-github-swordpuffin-rewaita": {
+        "asset": "io.github.swordpuffin.rewaita",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "f95829f5d062533f452253b57ece875a71298b72e0ea23e09fbbe4da0b80e3e2",
+        "size": 13073635,
+        "source": "flathub",
+        "tag": "1.1.8c"
+      },
+      "flathub-io-github-swordpuffin-wardrobe": {
+        "asset": "io.github.swordpuffin.wardrobe",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "026b23c68480a8f849fe5556df4373e3e55b4d10e622a35ac1dad3af502916ca",
+        "size": 748776,
+        "source": "flathub",
+        "tag": "1.1.5"
+      },
+      "flathub-io-github-tanaybhomia-deepdive": {
+        "asset": "io.github.tanaybhomia.DeepDive",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "710aff84900cb1cf170dbe2bca5cafef0765c86274291c5d763e4c1838ab2c86",
+        "size": 293906,
+        "source": "flathub",
+        "tag": "1.1.1"
+      },
+      "flathub-io-github-tanmaypatil105-verse": {
+        "asset": "io.github.TanmayPatil105.verse",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "1b924be45c99b1151e94f89fe0a25575666f5aa35adf23a3286caa528ce7218d",
+        "size": 3228946,
+        "source": "flathub",
+        "tag": "0.1.8"
+      },
+      "flathub-io-github-tapscodes-museamp": {
+        "asset": "io.github.tapscodes.MuseAmp",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "503596eb7f2989900e543fe228e5bf9e5a3b25148ec7e73f6b2f59c2aa040d55",
+        "size": 116491461,
+        "source": "flathub",
+        "tag": "1.4.0"
+      },
+      "flathub-io-github-theforceengine-tfe": {
+        "asset": "io.github.theforceengine.tfe",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "90e270174b5646c1b17885f3412af625a9789bf98cc9cb71dfdfe9c70929237a",
+        "size": 27108121,
+        "source": "flathub",
+        "tag": "1.22.420"
+      },
+      "flathub-io-github-tobagin-digger": {
+        "asset": "io.github.tobagin.digger",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "f4f78ab01386d3aaa333e4869200761a9a3d6ae0c3079cc5ae989cd7856ac6aa",
+        "size": 3879279,
+        "source": "flathub",
+        "tag": "2.10.0"
+      },
+      "flathub-io-github-tobagin-scramble": {
+        "asset": "io.github.tobagin.scramble",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "794985653c7e6693036b3d09b2465bf97a9f95386e2a34541a607a6d53895ff5",
+        "size": 5518592,
+        "source": "flathub",
+        "tag": "1.4.6"
+      },
+      "flathub-io-github-tom94-tev": {
+        "asset": "io.github.tom94.tev",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "88e73c62aede980a29ecd70d43ac4112c8d79726104a184e5be5ed535d12b7dc",
+        "size": 14653668,
+        "source": "flathub",
+        "tag": "2.14.0"
+      },
+      "flathub-io-github-torrent-file-editor-torrent-file-editor": {
+        "asset": "io.github.torrent_file_editor.Torrent-file-editor",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "0ce632faefe583b2bb5a2b36785d734ac611beda781a39d7b18b2c3e2fd03015",
+        "size": 1313763,
+        "source": "flathub",
+        "tag": "1.0.3"
+      },
+      "flathub-io-github-vallabhvidy-cubetimer": {
+        "asset": "io.github.vallabhvidy.CubeTimer",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "3099ba6247387c21f7c7795d02d76455a46e4490eca8112066dda02e9d7f14b0",
+        "size": 897965,
+        "source": "flathub",
+        "tag": "0.2.3"
+      },
+      "flathub-io-github-vani-tty1-memerist": {
+        "asset": "io.github.vani_tty1.memerist",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8c4a6ffe8bbfad80ed6d7dd5d2d54d39bfcbaae89b52d34755e9d4ae07df2ba2",
+        "size": 16389324,
+        "source": "flathub",
+        "tag": "2.6.2"
+      },
+      "flathub-io-github-vikdevelop-savedesktop": {
+        "asset": "io.github.vikdevelop.SaveDesktop",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "e5a196a8221dc8ce41583d6001c4b99c813d8f467488c5a4e4a47b8d6b0aec05",
+        "size": 1891255,
+        "source": "flathub",
+        "tag": "4.2"
+      },
+      "flathub-io-github-voxelcubes-deepqt": {
+        "asset": "io.github.voxelcubes.deepqt",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "76f20b07f1bbab3aa848ab8dc83d6cead3fdcc2125035d11fc8f74e2d2c4ca32",
+        "size": 124067062,
+        "source": "flathub",
+        "tag": "1.1.7"
+      },
+      "flathub-io-github-voxelcubes-hand-tex": {
+        "asset": "io.github.voxelcubes.hand-tex",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "deba4eff3fb87181cab5474851100d7734e86c70f111c32ea25a85318fdc0491",
+        "size": 371895370,
+        "source": "flathub",
+        "tag": "1.0.4"
+      },
+      "flathub-io-github-voxelcubes-panelcleaner": {
+        "asset": "io.github.voxelcubes.panelcleaner",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "d4649a0875bef19d1304ca1ebcdc5659b55ce07137947d1ae1bee1f2a55cfef4",
+        "size": 703564106,
+        "source": "flathub",
+        "tag": "2.11.11"
+      },
+      "flathub-io-github-wanglin2-mind-map": {
+        "asset": "io.github.wanglin2.mind-map",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d576335581aa7d63304ae0fce196f20d6826203d2df41931ff2a6d801568d96a",
+        "size": 103587133,
+        "source": "flathub",
+        "tag": "0.13.1"
+      },
+      "flathub-io-github-wesenseged-amharic-bible": {
+        "asset": "io.github.wesenseged.Amharic-bible",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "c4f2d817fa17acb05cbc6ee72857b48d19ef1474c6286c44c1d5af9cfa2a5206",
+        "size": 3348292,
+        "source": "flathub",
+        "tag": "0.3.9"
+      },
+      "flathub-io-github-whelanh-scidcommunity": {
+        "asset": "io.github.whelanh.scidCommunity",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "eb29cbec637297b8dc9216edb239c8255d2b7f90d74af4b5ce865ffbbbe7f00f",
+        "size": 66542010,
+        "source": "flathub",
+        "tag": "5.1.4.89"
+      },
+      "flathub-io-github-wojciech-graj-orbvis": {
+        "asset": "io.github.wojciech_graj.OrbVis",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "55aae33b7a850fa3ff428e1d750fcc616e4377e8ef7505336274d13b9334f50b",
+        "size": 10743397,
+        "source": "flathub",
+        "tag": "v0.3.4"
+      },
+      "flathub-io-github-yairm210-unciv": {
+        "asset": "io.github.yairm210.unciv",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "5fe87c25ed97aca2cb849c8fbb317a4aa02948ad3015577acf09fc13726d55c0",
+        "size": 142032071,
+        "source": "flathub",
+        "tag": "5.0.6"
+      },
+      "flathub-io-github-yshurik-ynotbit": {
+        "asset": "io.github.yshurik.ynotbit",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "88305f9436a828336c97dd348d18016bcdc26539bbc642741a9e675d0a00e6e1",
+        "size": 4686587,
+        "source": "flathub",
+        "tag": "0.8.4"
+      },
+      "flathub-io-m51-gelly": {
+        "asset": "io.m51.Gelly",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "f9ae8db15718367fba38275077416b05e59d3f383bf452cbb1f91cbd7b99cfd0",
+        "size": 10878756,
+        "source": "flathub",
+        "tag": "2.2.0"
+      },
+      "flathub-io-sourceforge-pentobi": {
+        "asset": "io.sourceforge.pentobi",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "917bf06608d75b4ca3e950c2dc7115aaacd03a16e28cf3dc0ce4ee969fd7ed23",
+        "size": 2457329,
+        "source": "flathub",
+        "tag": "31.1"
+      },
+      "flathub-io-welle-welle-gui": {
+        "asset": "io.welle.welle-gui",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "01074cf27ac32b1c34bdd130c064af604eea59e50e016058865a4e111a874c01",
+        "size": 4918673,
+        "source": "flathub",
+        "tag": "2.7-flathub-512558d"
+      },
+      "flathub-ir-nonfree-vcmusic": {
+        "asset": "ir.NonFree.VCMusic",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "12a3a765ea0052bf14cb95f834985d84adaba50cc08e3976c45a8f7b8ffb2bb4",
+        "size": 2350432,
+        "source": "flathub",
+        "tag": "0.1.2-1"
+      },
+      "flathub-it-astrogods-astrogods": {
+        "asset": "it.astrogods.AstroGods",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "ee6ab72083561ced0b5e1f143730c9f705bcff14980c69aae7f12511a35a74d9",
+        "size": 37305301,
+        "source": "flathub",
+        "tag": "6.0.2"
+      },
+      "flathub-it-mijorus-collector": {
+        "asset": "it.mijorus.collector",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "22ee46a840b94c8a7bf9ecbf4b963af4e461180a308b72340cb7d55b8b2b33fe",
+        "size": 11049207,
+        "source": "flathub",
+        "tag": "1.0.3"
+      },
+      "flathub-it-mijorus-gearlever": {
+        "asset": "it.mijorus.gearlever",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "76f4b07aefffc823b3605f9ce11fb9bb9b8beb36e6082ad390408bc7ec778835",
+        "size": 11597114,
+        "source": "flathub",
+        "tag": "4.6.2"
+      },
+      "flathub-land-arcana-tarotcanvas": {
+        "asset": "land.arcana.TarotCanvas",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "05ece6cc1e13b1bc24ddd94b1dfd4b9a9aa40097ed39a51618e99b5d78ab022c",
+        "size": 34267404,
+        "source": "flathub",
+        "tag": "1.10.1"
+      },
+      "flathub-me-timschneeberger-galaxybudsclient": {
+        "asset": "me.timschneeberger.GalaxyBudsClient",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "f94fc9e436beae57757740068b0e16170498c69224947c7d9cd5d845f921f99f",
+        "size": 77153434,
+        "source": "flathub",
+        "tag": "5.2.1.0"
+      },
+      "flathub-me-timschneeberger-jdsp4linux": {
+        "asset": "me.timschneeberger.jdsp4linux",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "e81a7c749d4c31883bc9df966b34d4b2d7fb7bb9728bfc3f14f72cb4c0498941",
+        "size": 8201207,
+        "source": "flathub",
+        "tag": "2.7.0"
+      },
+      "flathub-moe-clover-mm3d": {
+        "asset": "moe.clover.mm3d",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "c648b8786dd403a9b66027fdecf0fec40d40a01c3ceaf110974cf61869a37fa7",
+        "size": 2206229,
+        "source": "flathub",
+        "tag": "1.3.15"
+      },
+      "flathub-moe-launcher-sleepy-launcher": {
+        "asset": "moe.launcher.sleepy-launcher",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "0f4a325e0776fdbaf7867eadf13c45e7ff43bb4d3ad89ef008600f50fa51998e",
+        "size": 43561080,
+        "source": "flathub",
+        "tag": "1.9.4"
+      },
+      "flathub-moe-launcher-the-honkers-railway-launcher": {
+        "asset": "moe.launcher.the-honkers-railway-launcher",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "9d500dca9da5a216f0354b37a21fce14ad2ddcd772957b26d837e08c499085f1",
+        "size": 41903057,
+        "source": "flathub",
+        "tag": "1.15.3"
+      },
+      "flathub-moe-nomm-nomm": {
+        "asset": "moe.nomm.Nomm",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "5910ff5c0b7f641b8ca277cd85b6a38a06644dcff32db26e1153b9884351fcca",
+        "size": 17431569,
+        "source": "flathub",
+        "tag": "0.16.0"
+      },
+      "flathub-moe-tsuna-tsukimi": {
+        "asset": "moe.tsuna.tsukimi",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "25b5190b95e98a80cdf8928cb3baea4741866bef8b13c21bd3fe1cf8082bf04f",
+        "size": 20969775,
+        "source": "flathub",
+        "tag": "26.11.1"
+      },
+      "flathub-net-andyofniall-missingno": {
+        "asset": "net.andyofniall.missingno",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d01e85d68a359b4eedcfa9c16362822d1f6a2afacefada993f4225e7dca4d767",
+        "size": 16550196,
+        "source": "flathub",
+        "tag": "26.11"
+      },
+      "flathub-net-blumia-pineapple-pictures": {
+        "asset": "net.blumia.pineapple-pictures",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "35952acb8cc77dd9b6d125430574ee8c83d2462eab3f9b3dddfa6d64b259ba32",
+        "size": 3706726,
+        "source": "flathub",
+        "tag": "1.6.1"
+      },
+      "flathub-net-jockx-kulki": {
+        "asset": "net.jockx.Kulki",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "69cc080f88a0f0379eca87664257ece0cd788a69086e6638a281751578b2579d",
+        "size": 33798685,
+        "source": "flathub",
+        "tag": "1.1.1"
+      },
+      "flathub-net-mkiol-jupii": {
+        "asset": "net.mkiol.Jupii",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "b29bae4a636256eba53442de88da46115fc3fcd4afb5b659833dd8606b7bb3b8",
+        "size": 67016448,
+        "source": "flathub",
+        "tag": "2.16.3"
+      },
+      "flathub-net-natesales-aviator": {
+        "asset": "net.natesales.Aviator",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "3e40b4b0c50f6b0c6afe5f079b6547295107589b19452493eb4e873335816b25",
+        "size": 31677388,
+        "source": "flathub",
+        "tag": "0.7.0"
+      },
+      "flathub-net-nokyan-resources": {
+        "asset": "net.nokyan.Resources",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8eae4d7bf309a8ab689d68d5d54db6aa6f34f38eebb30b5a49f739e1af7ea0f7",
+        "size": 4998639,
+        "source": "flathub",
+        "tag": "1.10.2"
+      },
+      "flathub-net-odamex-odamex": {
+        "asset": "net.odamex.Odamex",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "5940fbb3aeed704d9c2407415c4de500b8ee3174b5036d47547c27b300415ac1",
+        "size": 44502630,
+        "source": "flathub",
+        "tag": "12.4.0"
+      },
+      "flathub-net-openhabittracker-openhabittracker": {
+        "asset": "net.openhabittracker.OpenHabitTracker",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "6179cd0e17ae9d2cb0232b8c93da9d0775c5c9df59dfd88e8082990f456fbad1",
+        "size": 92361067,
+        "source": "flathub",
+        "tag": "1.2.7"
+      },
+      "flathub-net-retrodeck-retrodeck": {
+        "asset": "net.retrodeck.retrodeck",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "edd2837718838f164bda1bde59ccb94e423f7fce4f349f5f7f585cf5b3b10c51",
+        "size": 2638424616,
+        "source": "flathub",
+        "tag": "0.10.10b"
+      },
+      "flathub-net-supertuxkart-supertuxkart": {
+        "asset": "net.supertuxkart.SuperTuxKart",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "a6969d346d0915bc1f4b2ba2fc4e69475d5bbb8ece84cca59480f214e15bc692",
+        "size": 741255061,
+        "source": "flathub",
+        "tag": "1.5"
+      },
+      "flathub-net-wz2100-wz2100": {
+        "asset": "net.wz2100.wz2100",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "2b6bf7f7dff6d734ccb845f7de63a8e49e0ff0a053ebde93e25cc93c6a22dd71",
+        "size": 960803160,
+        "source": "flathub",
+        "tag": "4.7.0"
+      },
+      "flathub-one-k8ie-identities": {
+        "asset": "one.k8ie.Identities",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "1a043b80e45132efcbc80be858765c1f98f3780d6e2375c4a13b2f1b80afc03d",
+        "size": 438472,
+        "source": "flathub",
+        "tag": "0.2.2"
+      },
+      "flathub-org--3fz-mtoc": {
+        "asset": "org._3fz.mtoc",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "b54640a9af4a7a77d4da23082e9729c3619c499b9db47b67501e5511335a24e1",
+        "size": 6862395,
+        "source": "flathub",
+        "tag": "2.6"
+      },
+      "flathub-org-bluesabre-menulibre": {
+        "asset": "org.bluesabre.MenuLibre",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "0f672c65bf5b11ebc08aef25a2e2059c7b619ddc9f76b185f0df107e6ebb058d",
+        "size": 5981937,
+        "source": "flathub",
+        "tag": "2.4.0"
+      },
+      "flathub-org-bzflag-bzflag": {
+        "asset": "org.bzflag.BZFlag",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "06d04a2ebbb1a7493085d65c12e26391850458c9b4fcd14ab8dd68e53cc9f26d",
+        "size": 28265753,
+        "source": "flathub",
+        "tag": "2.4.32"
+      },
+      "flathub-org-communitybig-ashyterm": {
+        "asset": "org.communitybig.ashyterm",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d1f8e818af6c6508481d1cdbda7f7948458508fb933f03320ff4c8fdfb3344ed",
+        "size": 18050628,
+        "source": "flathub",
+        "tag": "1.17.2"
+      },
+      "flathub-org-cosmic-utils-enroll": {
+        "asset": "org.cosmic_utils.enroll",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "a8bf1d4a6dd53d3f94c4bd6b353a6d06fb9fa99ff7330062814185f9a2b24ff1",
+        "size": 34566892,
+        "source": "flathub",
+        "tag": "1.2.12"
+      },
+      "flathub-org-dupot-beatmatchtopass": {
+        "asset": "org.dupot.beatmatchtopass",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "6edce8587969f6a5436e268ab9c5e8ad8277b1b708ae69e9a4eee410dc55a690",
+        "size": 44172755,
+        "source": "flathub",
+        "tag": "1.16.1"
+      },
+      "flathub-org-dupot-savethesheep": {
+        "asset": "org.dupot.savethesheep",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "a2ef5b3ad43604c91c49aa869235141acaab307ded276dffe3e9f7cd8a52dc75",
+        "size": 39506264,
+        "source": "flathub",
+        "tag": "1.14.1"
+      },
+      "flathub-org-easycoding-tunedswitcher": {
+        "asset": "org.easycoding.TunedSwitcher",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "3027ddfaaf58a1ffcdd1d2d3ebc03bab3e961606743110bf8f0510aa827e1b0d",
+        "size": 2256305,
+        "source": "flathub",
+        "tag": "1.1.3"
+      },
+      "flathub-org-exbin-bined": {
+        "asset": "org.exbin.BinEd",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "0dac7eae3822208b1d0fbb08ec3fd8ce77ea7b99860d97e264d208e70c8b879f",
+        "size": 83323251,
+        "source": "flathub",
+        "tag": "0.2.5"
+      },
+      "flathub-org-goldcoinproject-goldcoin-qt": {
+        "asset": "org.goldcoinproject.goldcoin-qt",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "3cbe066dab12d55aed1ce579f52073f88ae8b23e524fefe6d82bef4720bb610b",
+        "size": 21417139,
+        "source": "flathub",
+        "tag": "0.15.0"
+      },
+      "flathub-org-gtkhash-gtkhash": {
+        "asset": "org.gtkhash.gtkhash",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "0fe97cbd050176ab35fdcdea1ff23482ccb944b00a7bce82f69ca8f061d5c7d8",
+        "size": 918195,
+        "source": "flathub",
+        "tag": "2.1"
+      },
+      "flathub-org-jousse-vincent-pomodorolm": {
+        "asset": "org.jousse.vincent.Pomodorolm",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "fb5ba13e46a85fa91b29b2a057fe62de49cf8a8067b510bb26bba84d0068a14e",
+        "size": 6208319,
+        "source": "flathub",
+        "tag": "1.0.0"
+      },
+      "flathub-org-kryogenix-hushboard": {
+        "asset": "org.kryogenix.hushboard",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "ccc6da5b6540aa10f64dfc50dad5102fc0fcbf6fa0ae8a69e7e9690e23732045",
+        "size": 1011289,
+        "source": "flathub",
+        "tag": "1.60.41"
+      },
+      "flathub-org-learningequality-kolibri": {
+        "asset": "org.learningequality.Kolibri",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "452aa7d99aace56661df92def2c22ed4e5b83831ddd92402db6cbb501aa0a093",
+        "size": 95233801,
+        "source": "flathub",
+        "tag": "3.8"
+      },
+      "flathub-org-luanti-luanti": {
+        "asset": "org.luanti.luanti",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "de84e2adf90613796853ce150c2212718f3c0ab365d47ee71ba459b3522cb0f5",
+        "size": 15752999,
+        "source": "flathub",
+        "tag": "5.18.1"
+      },
+      "flathub-org-mediaharbor-mediaharbor": {
+        "asset": "org.mediaharbor.MediaHarbor",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "a154982db98411ef30925e641d3c720cdcbc5576adcd904ee8d211c3656f5c0f",
+        "size": 20657889,
+        "source": "flathub",
+        "tag": "3.1.1"
+      },
+      "flathub-org-mintguide-webappreader": {
+        "asset": "org.mintguide.WebAppReader",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "ff74d18bdd723841d9158f5a030e1b913177d07177ac68eb774ae946b473c672",
+        "size": 144768072,
+        "source": "flathub",
+        "tag": "1.3.7"
+      },
+      "flathub-org-otfried-ipe": {
+        "asset": "org.otfried.Ipe",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "73e8f81aba7d555f5d204deab284eb74445bfb6ce7eb99db01c1274defe9efc4",
+        "size": 3863348,
+        "source": "flathub",
+        "tag": "7.2.30"
+      },
+      "flathub-org-pjbroad-eternallandsclient": {
+        "asset": "org.pjbroad.EternallandsClient",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d4f318236003b8b586a179ab1fe961d6f44a3f1c5c939f9ce9ee8ce7ac855d16",
+        "size": 220844281,
+        "source": "flathub",
+        "tag": "1.9.7"
+      },
+      "flathub-org-projecttick-meshmc": {
+        "asset": "org.projecttick.MeshMC",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "fd9976c521339d669d9978f156aaf1a4f02bc65d5ea89ea4b29ce8727bdcad61",
+        "size": 374720636,
+        "source": "flathub",
+        "tag": "12.0"
+      },
+      "flathub-org-pwmt-zathura": {
+        "asset": "org.pwmt.zathura",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "88b0dc837e1116f2bfdf14ee7cd3ea53630679b25b376b36a51bae90ede3c2a4",
+        "size": 23103163,
+        "source": "flathub",
+        "tag": "2026.10.23"
+      },
+      "flathub-org-pydpainter-pydpainter": {
+        "asset": "org.pydpainter.PyDPainter",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "e76cb34e4d1ed6eb4c0a3d875577b644b6c6bd1f8b1c2959445f04dd2ea68a06",
+        "size": 21118289,
+        "source": "flathub",
+        "tag": "2.2.1"
+      },
+      "flathub-org-radare-iaito": {
+        "asset": "org.radare.iaito",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "c293c026ef7367026ab1701662ca91ef665286fb6c44c7e0decd622a5ac1a24e",
+        "size": 148137537,
+        "source": "flathub",
+        "tag": "6.2.6"
+      },
+      "flathub-org-telegram-desktop": {
+        "asset": "org.telegram.desktop",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "187db6aa8bea606f003ce813a120afe926306644bd08b3b19689ef1346ff16bb",
+        "size": 126983325,
+        "source": "flathub",
+        "tag": "7.5.2"
+      },
+      "flathub-org-tibirna-qgit": {
+        "asset": "org.tibirna.qgit",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "039cf1522ccb02c2a8906fb838b00b8ee1001d38b562a2789aa5395e7bbd42e2",
+        "size": 16597503,
+        "source": "flathub",
+        "tag": "2.12"
+      },
+      "flathub-org-tropy-tropy": {
+        "asset": "org.tropy.Tropy",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d27b4aa22f82a11bc1e0d205f967cf10d0f59aae013d278a781b113ef5d9b554",
+        "size": 131227545,
+        "source": "flathub",
+        "tag": "1.17.3"
+      },
+      "flathub-org-v1993-nxdumpclient": {
+        "asset": "org.v1993.NXDumpClient",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "3f5768edb6f89b10a6da44590adc7c74fa0111e2838a590ee5816fbb7c3a749e",
+        "size": 282982,
+        "source": "flathub",
+        "tag": "1.1.4"
+      },
+      "flathub-org-zaproxy-zap": {
+        "asset": "org.zaproxy.ZAP",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "fa3beb07dc690ced41ae792812dce5dbd55e0c38241c63024122af55a41eeaee",
+        "size": 319451778,
+        "source": "flathub",
+        "tag": "2.17.1"
+      },
+      "flathub-ru-proninyaroslav-libretrack": {
+        "asset": "ru.proninyaroslav.libretrack",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "19a2a3475a31b306cf439f77eefd1b5115990b5e3bd029dca7ee79d585d4a1e9",
+        "size": 14835361,
+        "source": "flathub",
+        "tag": "1.7.0"
+      },
+      "flathub-ru-toxblh-keeneticmanager": {
+        "asset": "ru.toxblh.KeeneticManager",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8cb1a2a0187afdfa65e19e5d4a98ab084a3d70257f42c7d670acbfb58cdc6b4e",
+        "size": 7001879,
+        "source": "flathub",
+        "tag": "0.6.2"
+      },
+      "flathub-so-libdb-dissent": {
+        "asset": "so.libdb.dissent",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "0c3948b31772751de6ca9b5a7202709215cec40d626e4866400aa3fa8832e8d3",
+        "size": 24477409,
+        "source": "flathub",
+        "tag": "v0.0.50"
+      },
+      "flathub-space-bigrat-mocktail": {
+        "asset": "space.bigrat.mocktail",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "2fd8192b615c1a9b85f657f3ed1bb4ee007c4d70d702740a11f9b2c209c1d8e3",
+        "size": 12837668,
+        "source": "flathub",
+        "tag": "1.0.4"
+      },
+      "flathub-space-f1nn-chorus": {
+        "asset": "space.f1nn.chorus",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "56ef2fb2d8fb4761eb6d0ebad0b8c6eb9a4f377fbc693876e7f7383d24429232",
+        "size": 7142107,
+        "source": "flathub",
+        "tag": "0.7.0"
+      },
+      "flathub-tf-harmony-uncso2": {
+        "asset": "tf.harmony.UnCSO2",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "1ce1e4128f7487fbb5be722bb40475e954359b94e37e3ad74d9930ee8f834440",
+        "size": 1321449,
+        "source": "flathub",
+        "tag": "2.1.1"
+      },
+      "flathub-top-akizip-akizip": {
+        "asset": "top.akizip.akizip",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "d2adc0efcab7cc6389a68bd4ac6b0b1de10b99137c9253501edaf0fc56ef2234",
+        "size": 1810699,
+        "source": "flathub",
+        "tag": "0.4.4"
+      },
+      "flathub-uk-co-studiopond-spiderbro": {
+        "asset": "uk.co.studiopond.spiderbro",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "4a65893b1035be8179c8f7a0d3d84f3799295e77e27c9e802b13f5e585ba2b2f",
+        "size": 74894431,
+        "source": "flathub",
+        "tag": "1.9.2"
+      },
+      "flathub-uk-co-studiopond-spiderbro2": {
+        "asset": "uk.co.studiopond.spiderbro2",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "87f0ccc8e7fb6fcb47446830b7a5e45444a88c3d3febe08557235025a11c90cf",
+        "size": 455046801,
+        "source": "flathub",
+        "tag": "2.1"
+      },
+      "flathub-vn-suika3-engine": {
+        "asset": "vn.suika3.engine",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "a2a3028a84ca6f8a9e9e22081cb0380f4b0131a63f195ebe8319e48c57740300",
+        "size": 2733772,
+        "source": "flathub",
+        "tag": "26.07.12"
+      },
+      "flathub-work-worklog-worklog": {
+        "asset": "work.worklog.worklog",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "137aba2f44c3ee8b8bb0411017f415e03e879e6bc1ce234b7c987120f3f794fe",
+        "size": 677979,
+        "source": "flathub",
+        "tag": "1.0.1"
+      },
+      "flathub-xyz-ketok-speedtest": {
+        "asset": "xyz.ketok.Speedtest",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "7e3e523a24b3cbad54b73d52293f5d3afc51ac9985835193bab6d3bb1be9e220",
+        "size": 1841985,
+        "source": "flathub",
+        "tag": "1.4.0"
+      },
+      "flathub-xyz-z3ntu-razergenie": {
+        "asset": "xyz.z3ntu.razergenie",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "db33395bdfecbd551b15b8ba117848b27315ed2d7ed4debb97d55047867643e4",
+        "size": 779987,
+        "source": "flathub",
+        "tag": "1.3.0"
+      },
       "fluent-reader": {
         "asset": "Fluent.Reader.1.3.2.AppImage",
         "date": "2026-12-12",
@@ -1409,6 +4419,16 @@
         "size": 6106061,
         "source": "digest",
         "tag": "v1.29.0"
+      },
+      "halloy": {
+        "asset": "org.squidowl.halloy",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "45c0f695e572cba76554f5206cdc60a92bf2cbad5e3df8b0f223521c7010876b",
+        "size": 27103154,
+        "source": "flathub",
+        "tag": "2026.10.1"
       },
       "hatchzip": {
         "asset": "HatchZip-x86_64.AppImage",
@@ -2340,6 +5360,16 @@
         "source": "digest",
         "tag": "v2.12.7"
       },
+      "mailspring": {
+        "asset": "com.getmailspring.Mailspring",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "3b315239f87f37805d2661129e470545cc573e9692fe22577a485d82b9631be9",
+        "size": 185044072,
+        "source": "flathub",
+        "tag": "1.26.2"
+      },
       "mailx": {
         "asset": "MailX_0.9.1_linux-x64.AppImage",
         "date": "2026-12-13",
@@ -2359,6 +5389,16 @@
         "size": 97647096,
         "source": "digest",
         "tag": "v3.0.0"
+      },
+      "manuskript": {
+        "asset": "ch.theologeek.Manuskript",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "bc569bef8e72f4479d2f6c077ba978ace2b95c799469a44c0108adf37927d75b",
+        "size": 137134590,
+        "source": "flathub",
+        "tag": "0.17.0"
       },
       "markflowy": {
         "asset": "MarkFlowy_v1.4.2_amd64.AppImage",
@@ -2479,6 +5519,16 @@
         "size": 145361400,
         "source": "digest",
         "tag": "v0.5.0"
+      },
+      "melonds": {
+        "asset": "net.kuribo64.melonDS",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "8acbe95c9c87afb5b2202698bd1d49d5989ada8e03bbd897d2af7cd61f6e20c3",
+        "size": 4420509,
+        "source": "flathub",
+        "tag": "1.1"
       },
       "mindwtr": {
         "asset": "Mindwtr-1.3.9-x86_64.AppImage",
@@ -3124,6 +6174,16 @@
         "source": "digest",
         "tag": "v3.7.0"
       },
+      "pixieditor": {
+        "asset": "net.pixieditor.PixiEditor",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "e528aa8f477bf61f0da299ad81d311b53177858b406d9c044ddc8d1763ea1160",
+        "size": 125226911,
+        "source": "flathub",
+        "tag": "2.1.2.5"
+      },
       "plezy": {
         "asset": "plezy-linux-x64.AppImage",
         "date": "2026-12-13",
@@ -3253,6 +6313,16 @@
         "size": 131770005,
         "source": "digest",
         "tag": "v0.16.11"
+      },
+      "remanager": {
+        "asset": "io.scottlabs.reManager",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "7090d3f1eeab13648b29bc4cce9f4a2137d78a0d4050524fcd7939d787cbbae6",
+        "size": 11002462,
+        "source": "flathub",
+        "tag": "2.0.1"
       },
       "rencal": {
         "asset": "renCal_0.10.1_amd64.AppImage",
@@ -4014,6 +7084,16 @@
         "source": "digest",
         "tag": "v2.5.1"
       },
+      "xbmc": {
+        "asset": "tv.kodi.Kodi",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "e9cf7957de49a20f46b297482072e0759caa9aeee38e0f5e581a4ec77ea3c261",
+        "size": 299987403,
+        "source": "flathub",
+        "tag": "21.3-Omega"
+      },
       "yaak": {
         "asset": "yaak_2026.9.1_amd64.AppImage",
         "date": "2026-12-13",
@@ -4023,6 +7103,16 @@
         "size": 154397176,
         "source": "digest",
         "tag": "v2026.9.1"
+      },
+      "yesplaymusic": {
+        "asset": "io.github.qier222.YesPlayMusic",
+        "date": "2026-12-13",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "3989aa8d9b2b30597a4e4f58c7e1c15154c1d97070bcb3920d1ac68bd91f2bee",
+        "size": 535878118,
+        "source": "flathub",
+        "tag": "3.1.1"
       },
       "yn": {
         "asset": "Yank-Note-linux-x86_64-3.93.1.AppImage",

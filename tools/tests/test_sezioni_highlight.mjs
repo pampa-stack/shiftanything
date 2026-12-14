@@ -1,7 +1,7 @@
 // Run: node --test tools/tests/test_sezioni_highlight.mjs
 // #225 + #226: the section bar of the real pages (frontend/it.html, en.html +
 // catalog.js) in a real browser. The open section is the only one with
-// aria-current="page" (App, Repo, AI, Explain and Creator open their view;
+// aria-current="page" (App, AI, Explain and Creator open their view; the Repo tab is inside AI);
 // the bar has no «In arrivo» voice left, Prompticraft is gone), and at 900/1280/1440 px
 // every section voice stays on one row inside the 46 px bar with nothing
 // scrolling sideways. Needs Chrome or Chromium (CHROME_BIN); without one the
@@ -47,7 +47,7 @@ async function openPage(port, debugPort, language, width) {
   };
   // La pagina pesa 11 MB: la barra è in testa ma il pannello è in fondo, e catalog.js
   // accende la sezione solo dopo il parse. Si aspetta tutto prima di toccare la pagina.
-  for (let i = 0; i < 200 && !(await run("document.querySelectorAll('.sections .section-tab').length === 5 && !!document.querySelector('[data-explain-panel]') && !!document.querySelector('.app').dataset.section")); i++) await sleep(250);
+  for (let i = 0; i < 200 && !(await run("document.querySelectorAll('.sections .section-tab').length === 4 && !!document.querySelector('[data-explain-panel]') && !!document.querySelector('.app').dataset.section")); i++) await sleep(250);
   await sleep(800);
   return {run, send, close: async () => { await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); ws.close(); }};
 }
@@ -124,8 +124,8 @@ for (const language of ['it', 'en']) {
       state = await page.run(stateOf);
       assert.deepEqual([state.count, state.text, state.section], [1, ['App'], 'app'], 'tornati alle App');
       assert.deepEqual([state.panel, state.body, state.bar], [false, true, true]);
-      // niente «In arrivo» nella barra e nessuna voce Prompticraft: cinque voci tutte accese
-      assert.deepEqual(await page.run(`({soon: document.querySelectorAll('.sections .soon-tag, .sections [aria-disabled="true"]').length, prompticraft: !!document.querySelector('[data-section-tab="prompticraft"], [data-prompticraft-panel]'), tabs: [...document.querySelectorAll('.sections .section-tab')].map(t => t.dataset.sectionTab)})`), {soon: 0, prompticraft: false, tabs: ['app', 'repo', 'ai', 'explain', 'creator']});
+      // niente «In arrivo» nella barra e nessuna voce Prompticraft: quattro voci tutte accese
+      assert.deepEqual(await page.run(`({soon: document.querySelectorAll('.sections .soon-tag, .sections [aria-disabled="true"]').length, prompticraft: !!document.querySelector('[data-section-tab="prompticraft"], [data-prompticraft-panel]'), tabs: [...document.querySelectorAll('.sections .section-tab')].map(t => t.dataset.sectionTab)})`), {soon: 0, prompticraft: false, tabs: ['app', 'ai', 'explain', 'creator']});
       const creatorAnnounced = language === 'it' ? 'Sezione Creator' : 'Creator section';
       await page.run(click('[data-section-tab="creator"]'));
       await sleep(400);

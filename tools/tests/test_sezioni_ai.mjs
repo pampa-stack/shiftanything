@@ -35,6 +35,31 @@ aiWithIntermediate.entries[0].level = 'intermedio';
 const programs = read('crates/core/ai-programmi.json').programs;
 const categories = read('crates/core/ai-categorie.json').categories;
 const installable = new Set(read('crates/core/ai-install.json').entries.map(entry => entry.id));
+// Il feed Repo firmato dentro la sezione AI (0.30.1): di base solo doppioni di voci AI
+// (dedup senza rete e senza cambiare le vecchie attese); 'full' aggiunge due voci fresche,
+// 'error' rompe il caricamento per la strada di Riprova.
+let feedMode = 'dedup';
+const feedEntry = (repo, name, category, language, license, stars, updated, it, en, audIt, audEn) =>
+  ({repo, name, category, language, license, stars, updated,
+    description: {it, en}, audience: {it: audIt, en: audEn}});
+const feedDedup = {format: 'shift-repo-v1', entries: [
+  feedEntry(ai.entries[0].repo, 'Duplicata AI', ai.entries[0].category, 'Python', 'MIT', 10, '2026-12-01',
+    'Voce duplicata di una voce AI.', 'Duplicate of an AI entry.', 'Chi prova.', 'Testers.'),
+  feedEntry(ai.entries[1].repo.toUpperCase(), 'Duplicata Maiuscola', ai.entries[1].category, 'Python', 'MIT', 11, '2026-12-01',
+    'Voce duplicata maiuscola di una voce AI.', 'Uppercase duplicate of an AI entry.', 'Chi prova.', 'Testers.'),
+]};
+const feedFull = {format: 'shift-repo-v1', entries: [...feedDedup.entries,
+  feedEntry('https://github.com/prova-esempio/fresco-uno', 'Fresco Uno', 'ufficio', 'Rust', 'MIT', 99999, '2026-12-01',
+    'Genera grafici di prova per il catalogo.', 'Generates test charts for the catalog.', 'Chi verifica il catalogo.', 'Catalog testers.'),
+  feedEntry('https://github.com/prova-esempio/sic-prova', 'Sic Prova', 'sic', 'Go', 'GPL-3.0', 100, '2026-11-01',
+    'Offre strumenti per provare la sicurezza delle reti: da usare solo su sistemi e reti tuoi o con autorizzazione. Il codice è disponibile gratis.',
+    'Offers tools to test network security: to be used only on systems and networks you own or are authorized to test. The code is available free of charge.',
+    'Chi prova la sicurezza: da usare solo su sistemi e reti tuoi o con autorizzazione.',
+    'People testing security: to be used only on systems and networks you own or are authorized to test.'),
+]};
+const feedSlug = url => 'repo-' + url.toLowerCase().replace(/^https:\/\/github\.com\//, '').replace(/\/+$/, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const feedFreshIds = ['https://github.com/prova-esempio/fresco-uno', 'https://github.com/prova-esempio/sic-prova'].map(feedSlug);
 const chrome = [process.env.CHROME_BIN, 'google-chrome', 'chromium', 'chromium-browser'].filter(Boolean)
   .find(name => spawnSync(name, ['--version'], {stdio: 'ignore'}).status === 0);
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -53,6 +78,11 @@ function invoke(cmd, args, intermediateFixture = false) {
   if (cmd === 'set_favorite') { args.favorite ? favorites.add(args.appId) : favorites.delete(args.appId); return [...favorites]; }
   if (cmd === 'discovery_data') return {intents: [], work: {kits: [], rankings: [], confirmed: {checked_on: ai.checked_on, rows: []}}};
   if (cmd === 'ai_install_states') return {};
+  if (cmd === 'repo_catalog') {
+    if (feedMode === 'error') return null;
+    const document = feedMode === 'full' ? feedFull : feedDedup;
+    return Array.from(new TextEncoder().encode(JSON.stringify(document)));
+  }
   return null;
 }
 let fixture = null;  // the AI-active pages the generator produces for the catalog tests
@@ -206,16 +236,17 @@ for (const language of ['it', 'en']) {
     favorites.clear();
     const page = await openPage(language);
     try {
-      // barra: App, Repo, AI, Explain e Creator, tutte accese: una sezione che non funziona non si mostra (0.30).
+      // barra: App, AI, Explain e Creator, tutte accese: la scheda Repo è dentro AI (0.30.1), una sezione
+      // che non funziona non si mostra (0.30).
       const bar = await page.run(`(() => { const nav = document.querySelector('nav.sections'); return {label: nav.getAttribute('aria-label'),
         items: [...nav.querySelectorAll('.section-tab')].map(b => ({text: b.firstChild.textContent, soon: b.querySelector('.soon-tag')?.textContent ?? null, current: b.getAttribute('aria-current'), disabled: b.getAttribute('aria-disabled'), described: b.getAttribute('aria-describedby') && document.getElementById(b.getAttribute('aria-describedby')).textContent.length > 0})),
         }; })()`);
       assert.equal(bar.label, language === 'it' ? 'Sezioni' : 'Sections');
-      assert.deepEqual(bar.items.map(item => item.text), ['App', 'Repo', 'AI', 'Explain', 'Creator']);
-      assert.deepEqual(bar.items.map(item => item.current), ['page', null, null, null, null]);
+      assert.deepEqual(bar.items.map(item => item.text), ['App', 'AI', 'Explain', 'Creator']);
+      assert.deepEqual(bar.items.map(item => item.current), ['page', null, null, null]);
       // AI, Explain e Creator sono accese: nessuna voce è aria-disabled e nessuna porta «In arrivo».
-      assert.deepEqual(bar.items.map(item => item.disabled), [null, null, null, null, null]);
-      assert.deepEqual(bar.items.map(item => item.soon), [null, null, null, null, null]);
+      assert.deepEqual(bar.items.map(item => item.disabled), [null, null, null, null]);
+      assert.deepEqual(bar.items.map(item => item.soon), [null, null, null, null]);
       assert.ok(bar.items.filter(item => item.disabled || item.soon).every(item => item.described), 'il motivo letto dallo screen reader c\'è');
       await page.run(click('[data-section-tab="creator"]'));
       await waitFor(async () => {
@@ -244,7 +275,6 @@ for (const language of ['it', 'en']) {
       // tastiera: le frecce, Home e Fine spostano il fuoco lungo la barra, anche sulle voci spente
       const arrow = key => page.run(`(() => { document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {key: '${key}', bubbles: true, cancelable: true})); return document.activeElement.firstChild.textContent; })()`);
       assert.equal(await page.run("(() => { const b = document.querySelector('[data-section-tab=app]'); b.focus(); return document.activeElement === b; })()"), true);
-      assert.equal(await arrow('ArrowRight'), 'Repo');
       assert.equal(await arrow('ArrowRight'), 'AI');
       assert.equal(await arrow('ArrowRight'), 'Explain');
       assert.equal(await arrow('End'), 'Creator');
@@ -737,6 +767,118 @@ for (const language of ['it', 'en']) {
       }
     } finally {
       await page.close();
+    }
+  });
+
+  test(`${language}: il feed Repo entra in AI con il filtro Repo`, {skip: skipAi(language), timeout: 900000}, async () => {
+    feedMode = 'full';
+    try {
+      favorites.clear();
+      const page = await openPage(language, 1440, true);
+      try {
+        const allIds = ai.entries.map(entry => entry.id);
+        const aiRepoIds = ai.entries.filter(entry => entry.kind === 'repo').map(entry => entry.id);
+        await page.run(click('[data-section-tab="ai"]'));
+        await waitFor(async () => {
+          same(await page.run(visible), [...allIds, ...feedFreshIds], 'AI + feed senza doppioni');
+        });
+        // nessun doppione: la voce AI resta una sola (scheda + riga), niente scheda feed per i suoi repo
+        for (const id of [ai.entries[0].id, ai.entries[1].id]) {
+          assert.equal(await page.run(`document.querySelectorAll('[data-app="${id}"]').length`), 2, `nessun doppione per ${id}`);
+        }
+        assert.equal(await page.run(`document.querySelectorAll('[data-app^="repo-"]').length`), 4, 'due voci del feed, scheda + riga');
+        // filtro Repo: voci AI repo + feed, stesso avviso e stessa ricerca
+        await page.run(click('[data-catalog-kind="repo"]'));
+        await waitFor(async () => {
+          same(await page.run(visible), [...aiRepoIds, ...feedFreshIds], 'filtro Repo');
+        });
+        await page.run(`(()=>{const s=document.querySelector('[data-catalog-search]');s.value='fresco';s.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+        await waitFor(async () => {
+          const matches = await page.run(visible);
+          assert.ok(matches.includes(feedFreshIds[0]), 'la ricerca trova la voce del feed');
+          assert.ok(matches.length < aiRepoIds.length + feedFreshIds.length, 'la ricerca filtra');
+        });
+        await page.run(click('[data-reset-filters]'));
+        await waitFor(async () => {
+          same(await page.run(visible), [...allIds, ...feedFreshIds], 'Azzera filtri');
+        });
+        // categoria del feed (ufficio: categoria App estesa ad AI); lingua e licenza del feed
+        await page.run(click('[data-catalog-kind="repo"]'));
+        await page.run(choose('category', 'ufficio'));
+        await waitFor(async () => {
+          same(await page.run(visible), [feedFreshIds[0]], 'categoria ufficio');
+        });
+        await page.run(choose('category', ''));
+        await page.run(choose('language_ai', 'Rust'));
+        await waitFor(async () => {
+          same(await page.run(visible), [...aiRepoIds, feedFreshIds[0]], 'lingua Rust: il feed si restringe, le voci AI restano');
+        });
+        await page.run(choose('language_ai', ''));
+        await page.run(choose('license_ai', 'GPL-3.0'));
+        await waitFor(async () => {
+          same(await page.run(visible), [...aiRepoIds, feedFreshIds[1]], 'licenza GPL-3.0');
+        });
+        await page.run(click('[data-reset-filters]'));
+        await waitFor(async () => {
+          same(await page.run(visible), [...allIds, ...feedFreshIds], 'Azzera filtri');
+        });
+        // stelle: vale per AI e feed insieme
+        await page.run(choose('stars_min', '50000'));
+        await waitFor(async () => {
+          same(await page.run(visible), [...allIds.filter(id => ai.entries.find(entry => entry.id === id).stars.count > 50000), feedFreshIds[0]], 'stelle oltre 50000');
+        });
+        await page.run(choose('stars_min', ''));
+        // l'avviso sic del feed resta nel dettaglio della voce
+        await page.run(click('[data-catalog-kind="repo"]'));
+        await page.run(click(`[data-app-detail="${feedFreshIds[1]}"]`));
+        await waitFor(async () => {
+          assert.equal(await page.run("document.querySelector('.catalog-detail').hidden"), false, 'dettaglio aperto');
+          const warning = language === 'it' ? 'autorizzazione' : 'authorized to test';
+          assert.match(await page.run("document.querySelector('[data-app-content]').textContent"), new RegExp(warning), 'avviso sic nel dettaglio');
+        });
+      } finally {
+        await page.close();
+      }
+    } finally {
+      feedMode = 'dedup';
+    }
+  });
+
+  test(`${language}: feed rotto, Riprova e vecchio link #repo`, {skip: skipAi(language), timeout: 900000}, async () => {
+    feedMode = 'error';
+    try {
+      const page = await openPage(language, 1440, true);
+      try {
+        await page.run(click('[data-section-tab="ai"]'));
+        await waitFor(async () => {
+          assert.equal(await page.run("document.querySelector('[data-feed-error]').hidden"), false, 'avviso feed visibile in AI');
+        });
+        const message = language === 'it' ? 'Catalogo dei repository non disponibile' : 'Repository catalog unavailable';
+        assert.match(await page.run("document.querySelector('[data-feed-error]').textContent"), new RegExp(message), 'motivo del feed rotto');
+        await page.run(click('[data-section-tab="app"]'));
+        await waitFor(async () => {
+          assert.equal(await page.run("document.querySelector('[data-feed-error]').hidden"), true, 'niente avviso nella sezione App');
+        });
+        // Riprova con il feed a posto: le voci entrano e l'avviso sparisce
+        feedMode = 'full';
+        await page.run(click('[data-section-tab="ai"]'));
+        await page.run(click('[data-feed-retry]'));
+        await waitFor(async () => {
+          same(await page.run(visible), [...ai.entries.map(entry => entry.id), ...feedFreshIds], 'Riprova carica il feed');
+          assert.equal(await page.run("document.querySelector('[data-feed-error]').hidden"), true, 'avviso sparito');
+        });
+        // il vecchio link #repo apre AI con il filtro Repo, senza errori
+        await page.run(click('[data-reset-filters]'));
+        await page.run('location.hash = \'#repo\'');
+        await waitFor(async () => {
+          assert.equal(await page.run("document.querySelector('.app').dataset.section"), 'ai', 'vecchio link in AI');
+          assert.equal(await page.run("document.querySelector('[data-catalog-kind=repo]').getAttribute('aria-pressed')"), 'true', 'filtro Repo attivo');
+        });
+      } finally {
+        await page.close();
+      }
+    } finally {
+      feedMode = 'dedup';
     }
   });
 }

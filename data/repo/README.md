@@ -3,8 +3,9 @@
 Il 13 dicembre 2026 la release `catalogo` conteneva i due feed App e
 zero schede Repo pubblicate. [Il lotto](repo-verificati.jsonl) porta a
 **1.000 le schede pubblicabili** nel formato `shift-repo-v1` della #582.
-Il payload contiene 682.854 byte e ha SHA-256
-`d5fa9ca897fe30434f3ff44ebf6b6fc8ff1e482ea21604e8414e34404b115583`.
+Il payload contiene 682.935 byte e ha SHA-256
+`3b0af53d85b34ca31aeaa5935e054ba4661606c81d3af3db01acc097e14939db`
+(dopo le correzioni di [descrizioni](correzioni-1000.md) e [categorie](correzioni-categorie-680.md)).
 La prova locale di firma e verifica ha usato una chiave Ed25519 effimera.
 La firma di produzione e la distribuzione seguono il [ciclo del catalogo Repo](../../docs/catalogo-repo.md).
 

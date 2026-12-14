@@ -1,0 +1,17 @@
+https://github.com/pingcap/tidb
+https://github.com/go-delve/delve
+https://github.com/ajayyy/SponsorBlock
+https://github.com/quay/clair
+https://github.com/wix/react-native-calendars
+https://github.com/miurla/morphic
+https://github.com/h2non/imaginary
+https://github.com/GoogleCloudPlatform/golang-samples
+https://github.com/MariaLetta/free-gophers-pack
+https://github.com/cortex-docs/cortex
+https://github.com/ml-tooling/opyrator
+https://github.com/afteracademy/nodejs-backend-architecture-typescript
+https://github.com/ogkalu2/comic-translate
+https://github.com/xyproto/algernon
+https://github.com/benedekrozemberczki/pytorch_geometric_temporal
+https://github.com/zenstackhq/zenstack
+https://github.com/oguimbal/pg-mem

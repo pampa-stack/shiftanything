@@ -152,18 +152,96 @@ def selected(node, today, installed, taxonomy, review=None):
         return None
     if review and (copy := review.get(node["nameWithOwner"].lower())):
         return repo, license_id, *copy
-    # Prefer the declared purpose to features mentioned later in the summary.
-    # The description comes first, so its earliest match wins over a topic. Fallback rules count only without a primary match.
-    text = " ".join([description, *topics])
-    matches = []
+    return classify(description, topics, taxonomy) and (repo, license_id, *classify(description, topics, taxonomy))
+
+
+# Che cosa «è» il progetto secondo le prime parole della descrizione: una libreria si colloca con il codice anche quando
+# nomina il dominio (un client Redis, un template per Python), un sistema operativo o un driver con il sistema.
+HEAD_KINDS = (
+    ("sviluppo", re.compile(
+        r"\b(?:librar(?:y|ies)|framework|sdk|toolkit|wrappers?|bindings?|packages?|modules?|crates?|gems?|"
+        r"generators?|parsers?|middleware|implementation|abstraction|helpers?|boilerplate|starter|linters?|"
+        r"formatters?|compiler|transpiler|bundler|orm|decoder|encoder|runtime|testing|engine|(?:job|task|message) queue|"
+        r"cli (?:helper|framework)|command[- ]line (?:interfaces?|parsers?)|"
+        r"(?:php|python|node(?:\.js)?|java|\.net|c#|go|rust|ruby|dart|swift|kotlin) (?:object[- ]oriented )?drivers?)s?$", re.I)),
+    ("sistema", re.compile(
+        r"\b(?:firmware|bootloader|kernel|compositor|window manager|kernel drivers?|hypervisor|distro|"
+        r"operating system|filesystem|file system)s?$", re.I)),
+)
+FOR_LANGUAGE = re.compile(
+    r"\b(?:for|in|with) (?:(?:the )?(?:modern |pure )?)(?:go|golang|python|node\.?js|rust|java|\.net|ruby|swift|kotlin|"
+    r"c\+\+|php|javascript|typescript|dart|flutter|react|vue|android|jvm|elixir|scala|lua)\b(?! (?:app|apps|users?|devices?|phones?|tv))", re.I)
+HEAD_CUT = re.compile(r"[,;:|—–(]|\s[-–—]\s|\.(?:\s|$)|\s(?:for|to|that|which|with|built|based|written|using|on|in|of|by|from|and|"
+                      r"powered|made|designed|running|enabling|providing|allows?|lets?|helps?)\s", re.I)
+# Peso di una regola nella descrizione secondo la posizione della frase che la nomina, e negli argomenti GitHub.
+EARLY, MIDDLE = 40, 100
+POINTS = {"early": 4.0, "middle": 3.0, "late": 2.0, "fallback": 1.5}
+TOPIC, FALLBACK_TOPIC, TOPICS_CAP, KIND, LANGUAGE, BREADTH = 2.0, 1.0, 3.5, 1.5, 1.0, 0.1
+# Gli argomenti su queste categorie spesso nominano lo strumento usato (react, docker), non lo scopo del progetto.
+STACK = {"sviluppo": 0.5}
+# Accessibilità e backup sono spesso una funzione in più (un'API di accessibilità usata, un backup dei dati): da soli, senza la
+# descrizione, gli argomenti non bastano.
+FEATURE_TOPICS = {"accessibilita", "backup"}
+
+
+def topic_support(strong, weak):
+    """Il primo argomento che nomina la categoria vale TOPIC, ognuno dei successivi metà; quelli delle regole di riserva poco."""
+    return min(TOPICS_CAP, (TOPIC + 0.5 * (strong - 1) if strong else 0.0) + 0.5 * min(weak, 2))
+
+
+def head_phrase(description):
+    text = re.sub(r"^[\W_]+", "", description.strip())
+    text = re.sub(r"^(?:an?|the|this|our|my)\s+", "", text, flags=re.I)
+    return HEAD_CUT.split(text, maxsplit=1)[0].strip()
+
+
+def classify(description, topics, taxonomy):
+    """Sceglie la categoria che il progetto dichiara di più, non la prima parola che combacia.
+
+    Una regola nella prima frase della descrizione pesa più di una citata in fondo a un elenco di funzioni; ogni argomento
+    GitHub che nomina la categoria aggiunge sostegno (le regole di riserva, troppo generiche, valgono metà); chi si
+    presenta come libreria, SDK o plugin per un linguaggio va fra gli strumenti per sviluppare e un driver o un firmware nel
+    sistema, a meno che altre categorie siano nominate più chiaramente. A parità vince la categoria citata prima.
+    """
+    spaced = [topic.replace("-", " ") for topic in topics]
+    desc_points, strong, weak, order, rules, rules_hit = {}, {}, {}, {}, {}, {}
     for pattern, category, what, who, *tier in taxonomy:
         fallback = bool(tier and tier[0])
-        # A fallback rule is too generic to trust a topic: it reads the description only.
-        if match := pattern.search(description if fallback else text):
-            matches.append((fallback, match.start(), category, what, who))
-    if matches:
-        _, _, category, what, who = min(matches, key=lambda match: match[:2])
-        return repo, license_id, category, what, who
+        points, position = 0.0, None
+        if match := pattern.search(description):
+            position = match.start()
+            points = POINTS["fallback"] if fallback else POINTS["early" if position < EARLY else "middle" if position < MIDDLE else "late"]
+        hits = {i for i, (raw, plain) in enumerate(zip(topics, spaced)) if pattern.search(raw) or pattern.search(plain)}
+        if not points and not hits:
+            continue
+        desc_points[category] = max(desc_points.get(category, 0.0), points)
+        if not fallback:
+            rules_hit.setdefault(category, set()).add(pattern.pattern)
+        (weak if fallback else strong).setdefault(category, set()).update(hits)
+        order[category] = min(order.get(category, 10**6), position if position is not None else 10**5)
+        if (points, len(hits)) > rules.get(category, ((0, 0), None))[0]:
+            rules[category] = (points, len(hits)), (what, who)
+    parts = {}
+    for category in desc_points:
+        # Gli argomenti diversi che nominano la categoria contano una volta ciascuno, con un peso che cala: dieci argomenti
+        # sulla tecnologia usata (docker, python) non devono battere lo scopo dichiarato nella descrizione.
+        support = topic_support(len(strong.get(category, ())), len(weak.get(category, set()) - strong.get(category, set())))
+        parts[category] = [desc_points[category], support * STACK.get(category, 1.0) * (0.5 if category in FEATURE_TOPICS and not desc_points[category] else 1.0), 0.0]
+    phrase = head_phrase(description)
+    for category, kind in HEAD_KINDS:
+        if phrase and kind.search(phrase):
+            parts.setdefault(category, [0.0, 0.0, 0.0])[2] = KIND
+            order.setdefault(category, 0)
+    if FOR_LANGUAGE.search(description):
+        row = parts.setdefault("sviluppo", [0.0, 0.0, 0.0])
+        row[2] = max(row[2], LANGUAGE)
+        order.setdefault("sviluppo", 0)
+    if not parts:
+        return None
+    category = max(parts, key=lambda c: (round(sum(parts[c]) + BREADTH * min(len(rules_hit.get(c, ())), 5), 3), -order[c]))
+    if category not in rules:
+        rules[category] = next(((0, 0), (what, who)) for _, c, what, who, *_ in taxonomy if c == category)
+    return category, *rules[category][1]
 
 
 def readmes(client, directory, repos):

@@ -46,14 +46,18 @@ def read(path):
 
 
 def taxa():
-    """Regole di classificazione; le righe di riserva (categoria con «~») valgono solo se nessuna regola primaria combacia."""
+    """Regole di classificazione; le righe di riserva (categoria con «~») valgono solo se nessuna regola primaria combacia.
+
+    Le righe prioritarie (categoria con «!») vincono su ogni altra: servono a strumenti di prova della sicurezza,
+    che devono portare l'avviso «da usare solo su sistemi e reti tuoi o con autorizzazione» ovunque stia la parola."""
     tsv = Path(__file__).with_suffix(".tsv")
     for path in (tsv, *sorted(tsv.parent.glob(tsv.stem + "_*.tsv"))):
         for line in path.read_text(encoding="utf-8").splitlines():
             if line and not line.startswith("#"):
                 category, pattern, it, en, who_it, who_en = line.split("\t")
-                tier = category.startswith("~")
-                yield (re.compile(rf"\b(?:{pattern})\b" if pattern.isascii() else pattern, re.I), category.lstrip("~"), (it, en), (who_it, who_en), tier)
+                tier, priority = category.startswith("~"), category.startswith("!")
+                yield (re.compile(rf"\b(?:{pattern})\b" if pattern.isascii() else pattern, re.I), category.lstrip("~!"),
+                       (it, en), (who_it, who_en), tier, priority)
 
 
 def reviewed_copy():
@@ -157,12 +161,12 @@ def selected(node, today, installed, taxonomy, review=None):
     text = " ".join([description, *topics])
     matches = []
     for pattern, category, what, who, *tier in taxonomy:
-        fallback = bool(tier and tier[0])
+        fallback, priority = bool(tier and tier[0]), bool(len(tier) > 1 and tier[1])
         # A fallback rule is too generic to trust a topic: it reads the description only.
         if match := pattern.search(description if fallback else text):
-            matches.append((fallback, match.start(), category, what, who))
+            matches.append((not priority, fallback, match.start(), category, what, who))
     if matches:
-        _, _, category, what, who = min(matches, key=lambda match: match[:2])
+        *_, category, what, who = min(matches, key=lambda match: match[:3])
         return repo, license_id, category, what, who
 
 

@@ -51,16 +51,44 @@ STRONG_DEFENSIVE = re.compile(
     r"decrypt\w*|recover\w*|removal|remov\w*|forensic\w*|sandbox\w*|honeypot\w*|avoid\w*)\b",
     re.IGNORECASE,
 )
-MAKER = re.compile(
-    r"\b(?:builders?|generators?|bombers?|creators?|makers?|booters?|stressers?|grabbers?|spoofers?|launchers?|"
-    r"droppers?|loaders?|crackers?|bypass\w*|keygens?|cheats?|aimbots?|stealers?)\b", re.IGNORECASE,
+# Chi produce, elude o distribuisce: se il termine dannoso è l'oggetto di uno di questi, nessuna parola difensiva lo scusa.
+TOOL_NOUN = re.compile(
+    r"(?:builders?|generators?|creators?|makers?|senders?|bombers?|grabbers?|stealers?|booters?|stressers?|droppers?|"
+    r"loaders?|crackers?|spoofers?|launchers?|crypters?|packers?|injectors?|keygens?|evasion|evad\w+|bypass\w*|obfuscat\w*)",
+    re.IGNORECASE,
 )
+TOOL_OF = re.compile(TOOL_NOUN.pattern + r"\W+(?:for|of)\W+(?:(?:a|an|the|your|any)\W+)?$", re.IGNORECASE)
 # La difesa vale solo se la parola difensiva regge il termine dannoso: niente «with», «using», «this» in mezzo.
 DEFENDED_TERM = re.compile(
     r"(?:prevent\w*|protect\w*|detect\w*|block\w*|against|anti[\s_-]?)\W+"
     r"(?:(?!(?:with|using|via|by|through|this|that|which)\b)\w+\W+){0,6}?"
-    r"(?:crack|pirat|phish|spam|malware|ransom|botnet|ddos|keylog|steal|bypass|cheat)\w*(?:\W+(?:or|and)\W+\w+)?", re.IGNORECASE,
+    r"(?:crack|pirat|phish|spam|malware|ransom|botnet|ddos|keylog|(?:info)?steal|bypass|cheat|keygen|bomb|grab|troj|rootkit)\w*"
+    r"(?:\W+(?:or|and)\W+\w+)?", re.IGNORECASE,
 )
+_TOKEN = re.compile(r"\w+|[.;,:!?()]")
+
+
+def _is_tool_object(text, match):
+    """Il termine dannoso è l'oggetto di uno strumento che lo produce, elude o distribuisce.
+
+    Conta un nome di strumento dentro il termine composto («malware builders»), nelle due parole dopo,
+    o subito prima con «for/of» («builder for ransomware»). Un nome seguito da una parola difensiva
+    («spam sender detection») è la cosa rilevata, non lo strumento.
+    """
+    if TOOL_OF.search(text[:match.start()]):
+        return True
+    inside = _TOKEN.findall(match.group(0))
+    tokens = inside + _TOKEN.findall(text[match.end():])[:3]
+    # Un termine da solo («stealer») non è lo strumento: conta l'ultima parola solo nei composti.
+    first = len(inside) - 1 if len(inside) > 1 else len(inside)
+    for i in range(first, min(len(inside) + 2, len(tokens))):
+        if not tokens[i].isalnum() and tokens[i] != "_":
+            if i >= len(inside):
+                break  # la punteggiatura chiude la frase
+            continue
+        if TOOL_NOUN.fullmatch(tokens[i]) and not (i + 1 < len(tokens) and STRONG_DEFENSIVE.fullmatch(tokens[i + 1])):
+            return True
+    return False
 
 
 def _guarded_by_defense(text, match):
@@ -68,6 +96,11 @@ def _guarded_by_defense(text, match):
     before = re.findall(r"\w+", text[:match.start()])[-2:]
     after = re.findall(r"\w+", text[match.end():])[:2]
     return any(STRONG_DEFENSIVE.fullmatch(word) for word in before + after)
+
+
+def _strip_defended(pattern, text):
+    """Toglie «protect against phishing» ecc., ma non quando il termine è l'oggetto di un builder, kit o simili."""
+    return pattern.sub(lambda hit: hit.group(0) if _is_tool_object(text, hit) else " ", text)
 
 
 def harmful_reason(metadata):
@@ -79,12 +112,10 @@ def harmful_reason(metadata):
         return ""
     # «spam filter», «ransomware decryptor», «protect against phishing»: la difesa toglie il termine coperto,
     # poi il termine dannoso si ricontrolla su quello che resta.
-    text = re.sub(r"anti[\s_-]*phish\w*", " ", text, flags=re.I)
-    text = DEFENDED_TERM.sub(" ", text)
+    text = _strip_defended(re.compile(r"anti[\s_-]*phish\w*", re.I), text)
+    text = _strip_defended(DEFENDED_TERM, text)
     found = list(HARM_TERMS.finditer(text))
-    if not found:
-        return ""
-    if not MAKER.search(text) and all(_guarded_by_defense(text, hit) for hit in found):
+    if all(_guarded_by_defense(text, hit) and not _is_tool_object(text, hit) for hit in found):
         return ""
     return "strumento dannoso dichiarato"
 

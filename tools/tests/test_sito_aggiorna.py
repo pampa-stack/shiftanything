@@ -10,10 +10,16 @@ riserva rigenerata.
 import importlib.util
 import json
 import os
+import struct
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import isola_git  # noqa: E402,F401  (git isolato dalla configurazione dell'utente, #144)
 
 RADICE = Path(__file__).resolve().parents[2]
 SCRIPT = str(RADICE / "packaging" / "pubblica-release.sh")
@@ -47,9 +53,9 @@ def blob(vecchia):
             "commit": "40d15932ca5fece38317101e40ec1c26df9df2bb"}
 
 
-def html_finto(vecchia):
+def html_finto(vecchia, prosa=""):
     return f"""<html><body>
-<p>Scegli il pacchetto per il tuo sistema. I file sono quelli della release del <span data-shift-date>9 dicembre 2026</span>.</p><p data-shift-nota>Sh*ftAnything {vecchia} beta</p>
+<p>Scegli il pacchetto per il tuo sistema. I file sono quelli della release del <span data-shift-date>9 dicembre 2026</span>.</p><p data-shift-nota>Sh*ftAnything {vecchia} beta</p>{prosa}
 <span data-shift-version>v{vecchia}</span>
 <h2>La <em>v{".".join(vecchia.split(".")[:2])} dal vivo.</em></h2>
 <span data-shift-size="mac">50,0 MB</span>
@@ -77,11 +83,20 @@ const RISERVA_FORMATI = {{
 """
 
 
-def release_finta(tag=TAG, bozza=False):
+def release_finta(tag=TAG, bozza=False, checksum=True):
+    attivi = [{"name": f"ShiftAnything-{tag[1:]}-{suffisso}", "size": PESI[chiave], "state": "uploaded"}
+              for chiave, suffisso in SUFFISSI.items()]
+    if checksum:
+        attivi.append({"name": "SHA256SUMS.txt", "size": 600, "state": "uploaded"})
     return {"tagName": tag, "name": f"Sh*ftAnything {tag[1:]} beta",
             "publishedAt": "2026-12-15T10:00:00Z", "isDraft": bozza,
-            "assets": [{"name": f"ShiftAnything-{tag[1:]}-{suffisso}", "size": PESI[chiave], "state": "uploaded"}
-                       for chiave, suffisso in SUFFISSI.items()]}
+            "assets": attivi}
+
+
+def webp_minima():
+    """Una WebP 1x1 che passa tools/controllo_catture.py: firma, misura, niente segni."""
+    corpo = b"\x00\x00\x00\x00" + (0).to_bytes(3, "little") + (0).to_bytes(3, "little")
+    return b"RIFF" + struct.pack("<I", 12 + len(corpo)) + b"WEBP" + b"VP8X" + struct.pack("<I", len(corpo)) + corpo
 
 
 def counts_finti(versione=VERSIONE):
@@ -97,7 +112,18 @@ def scrivi(radice, file):
 
 
 GH_FINTO = """#!/bin/sh
+# Rifiuta qualunque chiamata senza --repo: il comando vero non deve mai
+# girare sul repo sbagliato (di base, `gh` prende quello della cartella).
+case "$*" in
+  *" --repo "*) ;;
+  *) printf 'gh finto: manca --repo in: %s\\n' "$*" >&2; exit 1;;
+esac
 printf '%s\\n' "$*" >> "$GH_LOG"
+testa=""; prec=""
+for a in "$@"; do
+  if [ "$prec" = "--head" ]; then testa="$a"; fi
+  prec="$a"
+done
 case "$1 $2" in
   "release view") cat "$GH_RELEASE_JSON";;
   "release download")
@@ -107,7 +133,14 @@ case "$1 $2" in
       prec="$a"
     done
     cp "$GH_COUNTS" "$dir/counts.json";;
-  "pr create") printf 'https://github.com/pampa-stack/promptica-it/pull/999\\n';;
+  "pr list")
+    if [ -n "$GH_PR_LISTA" ] && [ -f "$GH_PR_LISTA" ]; then cat "$GH_PR_LISTA"; exit 0; fi
+    if [ -f "$GH_PR_DB" ] && grep -qx "$testa" "$GH_PR_DB" 2>/dev/null; then
+      printf 'https://github.com/pampa-stack/promptica-it/pull/999\\n'
+    fi;;
+  "pr create")
+    printf '%s\\n' "$testa" >> "$GH_PR_DB"
+    printf 'https://github.com/pampa-stack/promptica-it/pull/999\\n';;
 esac
 exit 0
 """
@@ -177,7 +210,7 @@ class TestSitoComando(unittest.TestCase):
                      "scheda-handy-480.webp", "scheda-handy-960.webp", "scheda-handy-1440.webp",
                      "mie-app-480.webp", "mie-app-960.webp", "mie-app-1440.webp"):
             (tmp / "catture" / nome).parent.mkdir(parents=True, exist_ok=True)
-            (tmp / "catture" / nome).write_bytes(b"webp-finto")
+            (tmp / "catture" / nome).write_bytes(webp_minima())
         origine = tmp / "origine.git"
         subprocess.run(["git", "init", "--bare", "--quiet", str(origine)], check=True)
         sito_repo = tmp / "sito"
@@ -191,8 +224,11 @@ class TestSitoComando(unittest.TestCase):
         subprocess.run(["git", "-C", str(sito_repo), "commit", "--quiet", "-m", "base"], check=True)
         subprocess.run(["git", "-C", str(sito_repo), "branch", "-M", "main"], check=True)
         subprocess.run(["git", "-C", str(sito_repo), "push", "--quiet", "-u", "origin", "main"], check=True)
+        (tmp / "pr-db.txt").write_text("", encoding="utf-8")
         return {**os.environ, "SHIFT_GH": str(tmp / "gh-finto"), "GH_LOG": str(tmp / "gh.log"),
-                "GH_RELEASE_JSON": str(tmp / "release.json"), "GH_COUNTS": str(tmp / "counts.json")}
+                "GH_RELEASE_JSON": str(tmp / "release.json"), "GH_COUNTS": str(tmp / "counts.json"),
+                "GH_PR_DB": str(tmp / "pr-db.txt"),
+                "SHIFT_NOMI_PERSONE": "Nome Prova, Altra Persona"}
 
     def gh_chiamato(self, tmp):
         log = Path(tmp) / "gh.log"
@@ -257,6 +293,167 @@ class TestSitoComando(unittest.TestCase):
                                    capture_output=True, text=True)
                 self.assertNotEqual(r.returncode, 0, argomenti)
             self.assertEqual(self.gh_chiamato(t), [])
+
+    def test_tutte_le_chiamate_gh_hanno_il_repo_fisso(self):
+        with tempfile.TemporaryDirectory() as t:
+            ambiente = self.ambiente(t)
+            sito_repo = str(Path(t) / "sito")
+            r = subprocess.run([SCRIPT, "sito", TAG, "--promptica", sito_repo,
+                                "--catture", str(Path(t) / "catture")],
+                               env=ambiente, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            chiamate = self.gh_chiamato(t)
+            self.assertGreaterEqual(len(chiamate), 3, chiamate)
+            for chiamata in chiamate:
+                self.assertIn("--repo ", chiamata, chiamata)
+            viste = [c for c in chiamate if c.startswith("release view")]
+            self.assertTrue(all("--repo pampa-stack/shiftanything" in c for c in viste), chiamate)
+            scarichi = [c for c in chiamate if c.startswith("release download")]
+            self.assertTrue(all("--repo pampa-stack/shiftanything" in c for c in scarichi), chiamate)
+
+    def gira(self, t, ambiente, extra=()):
+        return subprocess.run([SCRIPT, "sito", TAG, "--promptica", str(Path(t) / "sito"), *extra],
+                              env=ambiente, capture_output=True, text=True)
+
+    def test_rilancio_stesso_tag_riusa_ramo_e_pr(self):
+        with tempfile.TemporaryDirectory() as t:
+            ambiente = self.ambiente(t)
+            extra = ("--catture", str(Path(t) / "catture"))
+            primo = self.gira(t, ambiente, extra)
+            self.assertEqual(primo.returncode, 0, primo.stderr)
+            secondo = self.gira(t, ambiente, extra)
+            self.assertEqual(secondo.returncode, 0, secondo.stderr)
+            chiamate = self.gh_chiamato(t)
+            creazioni = [c for c in chiamate if c.startswith("pr create")]
+            self.assertEqual(len(creazioni), 1, chiamate)
+            rami = subprocess.run(["git", "--git-dir", str(Path(t) / "origine.git"), "branch"],
+                                  capture_output=True, text=True).stdout
+            self.assertIn("auto/shiftanything-v9.9.9", rami)
+
+    def test_ramo_online_senza_pr_apre_solo_la_pr(self):
+        with tempfile.TemporaryDirectory() as t:
+            ambiente = self.ambiente(t)
+            subprocess.run(["git", "-C", str(Path(t) / "sito"), "push", "--quiet",
+                            "origin", "main:auto/shiftanything-v9.9.9"], check=True)
+            subprocess.run(["git", "-C", str(Path(t) / "sito"), "branch",
+                            "auto/shiftanything-v9.9.9", "main"], check=True)
+            r = self.gira(t, ambiente, ("--catture", str(Path(t) / "catture")))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            chiamate = self.gh_chiamato(t)
+            self.assertEqual(len([c for c in chiamate if c.startswith("pr create")]), 1, chiamate)
+
+    def test_pr_gia_aperta_non_ne_apre_un_altra(self):
+        with tempfile.TemporaryDirectory() as t:
+            ambiente = self.ambiente(t)
+            lista = Path(t) / "pr-lista.txt"
+            lista.write_text("https://github.com/pampa-stack/promptica-it/pull/999\n", encoding="utf-8")
+            ambiente["GH_PR_LISTA"] = str(lista)
+            r = self.gira(t, ambiente, ("--catture", str(Path(t) / "catture")))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            chiamate = self.gh_chiamato(t)
+            self.assertTrue(any(c.startswith("pr list") for c in chiamate), chiamate)
+            self.assertFalse(any(c.startswith("pr create") for c in chiamate), chiamate)
+
+    def test_senza_catture_il_titolo_non_parla_di_schermate(self):
+        with tempfile.TemporaryDirectory() as t:
+            ambiente = self.ambiente(t)
+            sito_repo = str(Path(t) / "sito")
+            secco = subprocess.run([SCRIPT, "sito", TAG, "--promptica", sito_repo, "--dry-run"],
+                                   env=ambiente, capture_output=True, text=True)
+            self.assertEqual(secco.returncode, 0, secco.stderr)
+            self.assertNotIn("schermate aggiornate", secco.stdout)
+            self.assertIn("riserva aggiornata", secco.stdout)
+            pieno = self.gira(t, ambiente)
+            self.assertEqual(pieno.returncode, 0, pieno.stderr)
+            self.assertIn("--repo pampa-stack/promptica-it",
+                          [c for c in self.gh_chiamato(t) if c.startswith("pr create")][0])
+
+    def test_con_catture_il_titolo_le_nomina(self):
+        with tempfile.TemporaryDirectory() as t:
+            ambiente = self.ambiente(t)
+            sito_repo = str(Path(t) / "sito")
+            secco = subprocess.run([SCRIPT, "sito", TAG, "--promptica", sito_repo,
+                                    "--catture", str(Path(t) / "catture"), "--dry-run"],
+                                   env=ambiente, capture_output=True, text=True)
+            self.assertEqual(secco.returncode, 0, secco.stderr)
+            self.assertIn("schermate aggiornate", secco.stdout)
+
+    def test_catture_sospette_fermano_il_comando(self):
+        with tempfile.TemporaryDirectory() as t:
+            ambiente = self.ambiente(t)
+            (Path(t) / "catture" / "catalogo-480.webp").write_bytes(b"webp-finto")
+            r = self.gira(t, ambiente, ("--catture", str(Path(t) / "catture")))
+            self.assertNotEqual(r.returncode, 0)
+            self.assertFalse(any(c.startswith("pr create") for c in self.gh_chiamato(t)))
+
+
+class TestSitoVersioni(TestSitoAggiorna):
+    def test_tag_piu_vecchio_della_pagina_rifiutato(self):
+        with tempfile.TemporaryDirectory() as t:
+            args = self.argomenti(t, release=release_finta(tag="v0.26.0"),
+                                  counts=counts_finti(versione="0.26.0"))
+            self.assertEqual(sito.main(args), 2)
+
+    def test_checksum_solo_se_l_asset_esiste(self):
+        with tempfile.TemporaryDirectory() as t:
+            args = self.argomenti(t, ["--corpo", str(Path(t) / "corpo.md")],
+                                  release=release_finta(checksum=False))
+            self.assertEqual(sito.main(args), 0)
+            html = (Path(t) / "pagina.html").read_text(encoding="utf-8")
+            self.assertNotIn("SHA256SUMS", html)
+
+    def test_checksum_presente_con_l_asset(self):
+        with tempfile.TemporaryDirectory() as t:
+            args = self.argomenti(t)
+            self.assertEqual(sito.main(args), 0)
+            html = (Path(t) / "pagina.html").read_text(encoding="utf-8")
+            self.assertIn("releases/download/v9.9.9/SHA256SUMS.txt", html)
+
+    def test_versione_sostituita_solo_nei_punti_previsti(self):
+        with tempfile.TemporaryDirectory() as t:
+            prosa = "<p>Passa dalla 0.27.1 senza perdere niente, fino alla 0.27.1.</p>"
+            args = self.argomenti(t, vecchia="0.27.1")
+            (Path(t) / "pagina.html").write_text(html_finto("0.27.1", prosa=prosa), encoding="utf-8")
+            self.assertEqual(sito.main(args), 0)
+            html = (Path(t) / "pagina.html").read_text(encoding="utf-8")
+            self.assertIn("fino alla 0.27.1", html)
+            self.assertIn("v9.9.9", html)
+
+    def test_span_col_markup_diverso_ferma_il_comando(self):
+        with tempfile.TemporaryDirectory() as t:
+            args = self.argomenti(t)
+            pagina = Path(t) / "pagina.html"
+            rotto = pagina.read_text(encoding="utf-8").replace(
+                '<span data-shift-count="linux">364</span>',
+                '<span data-shift-count="linux" class="x">364</span>')
+            pagina.write_text(rotto, encoding="utf-8")
+            self.assertEqual(sito.main(args), 2)
+
+    def test_span_ignoto_ferma_il_comando(self):
+        with tempfile.TemporaryDirectory() as t:
+            args = self.argomenti(t)
+            pagina = Path(t) / "pagina.html"
+            rotto = pagina.read_text(encoding="utf-8").replace(
+                '<span data-shift-count="linux">364</span>',
+                '<span data-shift-count="amiga">364</span>')
+            pagina.write_text(rotto, encoding="utf-8")
+            self.assertEqual(sito.main(args), 2)
+
+    def test_nota_con_accenti_e_barre_non_rompe_la_pagina(self):
+        with tempfile.TemporaryDirectory() as t:
+            rotta = release_finta()
+            rotta["name"] = "Sh*ftAnything 9.9.9 bèta \\ novità"
+            args = self.argomenti(t, release=rotta)
+            self.assertEqual(sito.main(args), 0)
+            html = (Path(t) / "pagina.html").read_text(encoding="utf-8")
+            self.assertIn("bèta", html)
+
+    def test_tag_malato_niente_traceback(self):
+        with tempfile.TemporaryDirectory() as t:
+            rotta = release_finta()
+            rotta["tagName"] = None
+            args = self.argomenti(t, release=rotta)
+            self.assertEqual(sito.main(args), 2)
 
 
 if __name__ == "__main__":

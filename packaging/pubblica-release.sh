@@ -78,22 +78,47 @@ case "$comando" in
     pagina_next="$promptica/app/shiftanything/page.tsx"
     [[ -f "$pagina" && -f "$pagina_next" ]] || fail 'Nel checkout indicato manca la pagina (public/sito/shiftanything.html o app/shiftanything/page.tsx).'
     [[ -z "$catture" || -d "$catture" ]] || fail 'La cartella delle catture non esiste.'
-    # La PR apre file pubblici già revisionati nella PR stessa, non carica artefatti:
-    # niente controllo dei percorsi, niente nomi di persona richiesti qui.
+    if [[ -n "$catture" ]]; then
+      titolo="Sh*ftAnything $tag: riserva e schermate aggiornate"
+    else
+      titolo="Sh*ftAnything $tag: riserva aggiornata"
+    fi
+    # Le catture finiscono sul sito pubblico: passano dal controllo delle
+    # immagini e da quello dei percorsi (serve SHIFT_NOMI_PERSONE) prima
+    # della PR.
+    if [[ -n "$catture" ]]; then
+      "$py" "$here/../tools/controllo_catture.py" file "$catture"/* >/dev/null \
+        || fail 'Le catture non passano tools/controllo_catture.py: sistemale prima di aggiornare il sito.'
+      controlla --solo-assets --assets "$catture"
+    fi
     ramo="auto/shiftanything-$tag"
-    titolo="Sh*ftAnything $tag: riserva e schermate aggiornate"
     lavoro="$(mktemp -d)"
     # shellcheck disable=SC2064
     trap "rm -rf '$lavoro'; git -C '$promptica' worktree remove --force '$lavoro/albero' 2>/dev/null || true" EXIT
     # La release deve essere pubblicata: releases/latest la vede solo dopo.
-    "$gh_bin" release view "$tag" --json tagName,name,publishedAt,isDraft,assets > "$lavoro/release.json" \
+    # Ogni chiamata `gh` ha il suo --repo: senza, `gh` prende il repo della
+    # cartella da cui gira e risponde per il repo sbagliato.
+    "$gh_bin" release view --repo pampa-stack/shiftanything "$tag" --json tagName,name,publishedAt,isDraft,assets > "$lavoro/release.json" \
       || fail "Release $tag non trovata: pubblicala prima di aggiornare il sito."
-    "$gh_bin" release download "$tag" --pattern counts.json --dir "$lavoro" --clobber >/dev/null \
+    "$gh_bin" release download --repo pampa-stack/shiftanything "$tag" --pattern counts.json --dir "$lavoro" --clobber >/dev/null \
       || fail "counts.json non è nella release $tag."
     git -C "$promptica" fetch origin main --quiet \
       || fail 'Non riesco a leggere origin/main del checkout del sito.'
-    git -C "$promptica" worktree add --detach "$lavoro/albero" origin/main --quiet \
+    # Rilancio per lo stesso tag: se il ramo è già online si riparte da lì
+    # (ramo locale rimasto, push riuscito ma PR mancante, PR già aperta).
+    base="origin/main"
+    ramo_online="$(git -C "$promptica" ls-remote --heads origin "$ramo" || true)"
+    if [[ -n "$ramo_online" ]]; then
+      git -C "$promptica" fetch origin "$ramo" --quiet \
+        || fail "Non riesco a leggere il ramo online $ramo."
+      base="origin/$ramo"
+    fi
+    git -C "$promptica" worktree add --detach "$lavoro/albero" "$base" --quiet \
       || fail 'Non riesco a preparare il checkout del sito.'
+    if [[ "$base" != "origin/main" ]]; then
+      # Rigenera sopra la pagina pubblicata, non sopra il giro precedente.
+      git -C "$lavoro/albero" checkout "origin/main" -- public/sito/shiftanything.html app/shiftanything/page.tsx
+    fi
     parametri=(--html "$lavoro/albero/public/sito/shiftanything.html" --tsx "$lavoro/albero/app/shiftanything/page.tsx"
       --release-json "$lavoro/release.json" --counts "$lavoro/counts.json" --corpo "$lavoro/corpo.md")
     [[ -z "$catture" ]] || parametri+=(--catture "$catture")
@@ -104,11 +129,35 @@ case "$comando" in
       exit 0
     fi
     "$py" "$here/sito-aggiorna.py" "${parametri[@]}"
-    git -C "$lavoro/albero" checkout -b "$ramo" --quiet
-    git -C "$lavoro/albero" add public/sito/shiftanything.html app/shiftanything/page.tsx public/sito/arte/shiftanything/catture
-    git -C "$lavoro/albero" commit --quiet -m "$titolo"
-    git -C "$lavoro/albero" push --quiet -u origin "$ramo"
-    "$gh_bin" pr create --repo pampa-stack/promptica-it --base main --head "$ramo" --title "$titolo" --body-file "$lavoro/corpo.md"
+    # -B: un ramo locale rimasto dal giro precedente si riparte da qui.
+    git -C "$lavoro/albero" checkout -B "$ramo" --quiet
+    aggiunte=(public/sito/shiftanything.html app/shiftanything/page.tsx)
+    [[ -e "$lavoro/albero/public/sito/arte/shiftanything/catture" ]] \
+      && aggiunte+=(public/sito/arte/shiftanything/catture)
+    git -C "$lavoro/albero" add "${aggiunte[@]}"
+    if git -C "$lavoro/albero" diff --cached --quiet; then
+      nota_commit=' (niente di nuovo da registrare)'
+    else
+      git -C "$lavoro/albero" commit --quiet -m "$titolo"
+      nota_commit=''
+    fi
+    git -C "$lavoro/albero" push --quiet -u origin "$ramo" \
+      || fail "Il push di $ramo non riesce (ramo online con altra storia?): sistemalo a mano e rilancia."
+    # La PR la apre `riprendi`: se c'è già (aperta o unita) la riusa,
+    # se no apre solo quella che manca (tools/pr_automatica.py).
+    mkdir -p "$lavoro/pr-testo"
+    cp "$lavoro/corpo.md" "$lavoro/pr-testo/pr-corpo.md"
+    printf '%s\n' "$ramo" > "$lavoro/pr-testo/ramo.txt"
+    esito_pr="$("$py" - "$here/../tools" "$ramo" "$titolo" "$lavoro/pr-testo" "$lavoro/albero" <<'PYEOF'
+import sys
+sys.path.insert(0, sys.argv[1])
+import pr_automatica
+esito = pr_automatica.riprendi(sys.argv[2], sys.argv[3], sys.argv[4], radice=sys.argv[5],
+                               repo="pampa-stack/promptica-it")
+print((esito["pr"] or "") + "\n" + esito["nota"])
+PYEOF
+)" || fail "La PR non si apre (login di gh scaduto?): il ramo $ramo è online, al prossimo giro si apre solo la PR."
+    printf '%s%s\n' "$esito_pr" "$nota_commit"
     git -C "$promptica" worktree remove --force "$lavoro/albero"
     ;;
   *) usage ;;

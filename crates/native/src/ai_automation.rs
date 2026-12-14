@@ -504,10 +504,16 @@ impl AiAutomationRoots {
         outcome.state = match result {
             Ok(Pinned::Installed) => format!("completed: updated {} to {}", request.entry, source.tag),
             Ok(Pinned::InstalledOldKept(left)) => format!(
-                "completed: updated {} to {}; the previous version could not be deleted and is still in {}",
+                "completed: updated {} to {}; the previous version could not be deleted completely, and what is left of it is in {}",
                 request.entry,
                 source.tag,
                 left.display()
+            ),
+            Ok(Pinned::InstalledYourFilesKept { path, changes }) => format!(
+                "completed: updated {} to {}; the previous folder changed while the update ran ({changes}), so it was not deleted and is in {}",
+                request.entry,
+                source.tag,
+                path.display()
             ),
             Ok(Pinned::AlreadyCurrent) => format!("completed: {} is already at {}", request.entry, source.tag),
             Err(error) => {

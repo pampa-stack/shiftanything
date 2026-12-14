@@ -205,6 +205,10 @@ fn an_untouched_folder_updates_and_a_marker_without_a_list_is_refused() {
         assert!(error.contains("did not record its files") && error.contains("nothing was touched"), "{error}");
     }
     assert_eq!(snapshot(&dest), before);
+    // A marker that can't be read at all is refused the same way.
+    std::fs::write(dest.join(MARKER_FILE), "{ not json").unwrap();
+    assert!(update_pinned(&v2, &source("v1.1.0", &v2), &dest, ENTRY, REPO).is_err());
+    assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "one");
 }
 
 #[test]
@@ -449,7 +453,7 @@ fn when_the_swap_and_the_restore_both_fail_the_old_folder_is_kept_and_named() {
         calls.set(calls.get() + 1);
         if calls.get() == 1 { std::fs::rename(from, to) } else { Err(std::io::Error::other("locked")) }
     };
-    let error = swap(staging, old, &dest, rename).unwrap_err();
+    let error = swap(staging, old, &dest, None, rename).unwrap_err();
     assert!(error.contains("couldn't put the old one back"), "{error}");
     assert!(error.contains(&old_path.display().to_string()), "{error}");
     assert!(!error.contains("the old one is back"), "{error}");
@@ -471,7 +475,7 @@ fn when_only_the_new_version_fails_to_move_in_the_old_one_is_back_and_nothing_is
         calls.set(calls.get() + 1);
         if calls.get() == 2 { Err(std::io::Error::other("locked")) } else { std::fs::rename(from, to) }
     };
-    let error = swap(staging, old, &dest, rename).unwrap_err();
+    let error = swap(staging, old, &dest, None, rename).unwrap_err();
     assert!(error.contains("the old one is back"), "{error}");
     assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "mine");
     assert_eq!(names(project.path()), ["widget"]);
@@ -534,13 +538,13 @@ fn an_old_folder_that_cannot_be_deleted_after_the_swap_is_named() {
     std::fs::set_permissions(&locked, std::fs::Permissions::from_mode(0o500)).unwrap();
     let (staging, old) = swap_parts(project.path());
     let left = old.path().join("previous");
-    let result = swap(staging, old, &dest, |from, to| std::fs::rename(from, to));
+    let result = swap(staging, old, &dest, None, |from, to| std::fs::rename(from, to));
     let _ = std::fs::set_permissions(left.join("locked"), std::fs::Permissions::from_mode(0o700));
     if left.exists() {
-        assert!(matches!(result, Ok(Some(_))), "{result:?}");
+        assert!(matches!(result, Ok(Swapped::NotDeleted(_))), "{result:?}");
         assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "new");
     } else {
-        assert!(matches!(result, Ok(None)), "{result:?}");
+        assert!(matches!(result, Ok(Swapped::Clean)), "{result:?}");
     }
 }
 
@@ -585,4 +589,29 @@ fn only_a_real_pax_size_key_or_a_sparse_entry_is_refused_not_a_path_that_says_si
     }
     let sparse = header_only(tar::EntryType::GNUSparse, 0, "top/s");
     assert!(unpack_small(&sparse, big).unwrap_err().contains("sparse"));
+}
+
+#[test]
+fn a_file_added_between_the_check_and_the_swap_is_kept_with_the_old_folder_and_named() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = installed(project.path());
+    let v2 = archive("widget-v1.1.0", &[("README.md", "two")]);
+    // The user's editor saves `.env` after the first comparison, while the new version is unpacked.
+    let late = |d: &Path| std::fs::write(d.join(".env"), "SECRET=1").unwrap();
+    let done = update(&v2, &source("v1.1.0", &v2), &dest, ENTRY, REPO, true, &late).unwrap();
+    let Pinned::InstalledYourFilesKept { path, changes } = done else { panic!("{done:?}") };
+    assert!(changes.contains("added .env"), "{changes}");
+    // The new version is in place, and the old folder, with the user's file, is where it was said.
+    assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "two");
+    assert_eq!(std::fs::read_to_string(path.join(".env")).unwrap(), "SECRET=1");
+}
+
+#[test]
+fn a_swap_with_nothing_new_in_the_old_folder_deletes_it() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = installed(project.path());
+    let v2 = archive("widget-v1.1.0", &[("README.md", "two")]);
+    let done = update(&v2, &source("v1.1.0", &v2), &dest, ENTRY, REPO, true, &|_| {}).unwrap();
+    assert_eq!(done, Pinned::Installed);
+    assert_eq!(names(project.path()), ["widget"]);
 }

@@ -386,3 +386,215 @@ fn write_atomic_keeps_the_files_permissions() {
     crate::paths::write_atomic(&path, b"{ }").unwrap();
     assert_eq!(std::fs::metadata(&path).unwrap().permissions().mode() & 0o777, 0o640);
 }
+
+/// A git repository with one committed file and an ignore rule, to clone from.
+fn git_source(root: &Path) -> PathBuf {
+    let src = root.join("src");
+    std::fs::create_dir_all(&src).unwrap();
+    std::fs::write(src.join("README.md"), "x").unwrap();
+    std::fs::write(src.join(".gitignore"), "*.log\n").unwrap();
+    let git = |args: &[&str]| assert!(std::process::Command::new("git").args(args).current_dir(&src).output().unwrap().status.success());
+    git(&["init", "-q"]);
+    git(&["add", "."]);
+    git(&["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"]);
+    src
+}
+
+fn names_in(dir: &Path) -> Vec<String> {
+    let mut found: Vec<String> = std::fs::read_dir(dir).unwrap().flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect();
+    found.sort();
+    found
+}
+
+#[test]
+fn a_clone_with_anything_of_the_users_is_never_removed() {
+    let dir = tempfile::tempdir().unwrap();
+    let src = git_source(dir.path());
+    let proj = dir.path().join("proj");
+    let git = |dest: &Path, args: &[&str]| {
+        assert!(
+            std::process::Command::new("git")
+                .args(["-c", "user.email=t@t", "-c", "user.name=t"])
+                .args(args)
+                .current_dir(dest)
+                .output()
+                .unwrap()
+                .status
+                .success()
+        )
+    };
+    type Edit = (&'static str, fn(&Path));
+    let edits: [Edit; 3] = [
+        ("?? .env", |d| std::fs::write(d.join(".env"), "SECRET=1").unwrap()),
+        ("!! build.log", |d| std::fs::write(d.join("build.log"), "log").unwrap()),
+        (" M README.md", |d| std::fs::write(d.join("README.md"), "mine").unwrap()),
+    ];
+    for (n, (seen, edit)) in edits.into_iter().enumerate() {
+        // The marker is the one an earlier version wrote: no list of files.
+        let dest = proj.join(format!("clone-{n}"));
+        clone_repo(&src.to_string_lossy(), &dest, "ai-x--y").unwrap();
+        edit(&dest);
+        let error = remove_clone(&dest, "ai-x--y").unwrap_err();
+        assert!(error.contains(seen) && error.contains("nothing was touched"), "{error}");
+        assert!(dest.join(".git").is_dir() && dest.join(MARKER_FILE).is_file());
+        assert_eq!(names_in(&proj).len(), n + 1, "nothing is left beside the clone: {:?}", names_in(&proj));
+    }
+    // Work kept in a stash is the user's too.
+    let dest = proj.join("stashed");
+    clone_repo(&src.to_string_lossy(), &dest, "ai-x--y").unwrap();
+    std::fs::write(dest.join("README.md"), "mine").unwrap();
+    git(&dest, &["stash"]);
+    let error = remove_clone(&dest, "ai-x--y").unwrap_err();
+    assert!(error.contains("stash entry"), "{error}");
+    assert!(dest.join(".git").is_dir());
+    // Once the user has nothing in it, it goes.
+    git(&dest, &["stash", "drop"]);
+    remove_clone(&dest, "ai-x--y").unwrap();
+    assert!(!dest.exists());
+}
+
+#[test]
+fn a_clone_whose_git_folder_is_gone_cannot_be_proved_ours_and_stays() {
+    let dir = tempfile::tempdir().unwrap();
+    let dest = dir.path().join("proj").join("y");
+    std::fs::create_dir_all(&dest).unwrap();
+    std::fs::write(dest.join("mine.txt"), "mine").unwrap();
+    std::fs::write(dest.join(MARKER_FILE), marker("ai-x--y", "https://github.com/x/y").to_string()).unwrap();
+    let error = remove_clone(&dest, "ai-x--y").unwrap_err();
+    assert!(error.contains("nothing was touched"), "{error}");
+    assert!(dest.join("mine.txt").is_file());
+}
+
+#[test]
+fn a_skill_without_a_list_of_its_files_is_neither_deleted_nor_installed_over() {
+    let dir = tempfile::tempdir().unwrap();
+    let repo = dir.path().join("repo");
+    std::fs::create_dir_all(repo.join("deep")).unwrap();
+    std::fs::write(repo.join("deep/SKILL.md"), "one").unwrap();
+    let skills = dir.path().join("skills");
+    install_skills(&repo, &[], &skills, "ai-x--y", "https://github.com/x/y").unwrap();
+    // As version 0.28/0.29 left it: the marker has no list, and the user has edited SKILL.md.
+    let skill = skills.join("deep");
+    std::fs::write(skill.join(MARKER_FILE), marker("ai-x--y", "https://github.com/x/y").to_string()).unwrap();
+    std::fs::write(skill.join("SKILL.md"), "mine").unwrap();
+    for error in
+        [remove_skill(&skills, "deep", "ai-x--y").unwrap_err(), install_skills(&repo, &[], &skills, "ai-x--y", "https://github.com/x/y").unwrap_err()]
+    {
+        assert!(error.contains("did not record its files") && error.contains("nothing was touched") && error.contains("yourself"), "{error}");
+    }
+    assert_eq!(std::fs::read_to_string(skill.join("SKILL.md")).unwrap(), "mine");
+    assert_eq!(names_in(&skills), ["deep"]);
+}
+
+#[test]
+fn a_skill_changed_by_the_user_is_kept_and_an_untouched_one_is_replaced() {
+    let dir = tempfile::tempdir().unwrap();
+    let repo = dir.path().join("repo");
+    std::fs::create_dir_all(repo.join("deep")).unwrap();
+    std::fs::write(repo.join("deep/SKILL.md"), "one").unwrap();
+    let skills = dir.path().join("skills");
+    install_skills(&repo, &[], &skills, "ai-x--y", "https://github.com/x/y").unwrap();
+    install_skills(&repo, &[], &skills, "ai-x--y", "https://github.com/x/y").unwrap();
+    std::fs::write(skills.join("deep/SKILL.md"), "mine").unwrap();
+    let error = remove_skill(&skills, "deep", "ai-x--y").unwrap_err();
+    assert!(error.contains("changed SKILL.md"), "{error}");
+    assert!(install_skills(&repo, &[], &skills, "ai-x--y", "https://github.com/x/y").is_err());
+    assert_eq!(std::fs::read_to_string(skills.join("deep/SKILL.md")).unwrap(), "mine");
+}
+
+#[test]
+fn a_marker_that_cannot_be_read_stops_the_removal() {
+    let dir = tempfile::tempdir().unwrap();
+    let src = git_source(dir.path());
+    let dest = dir.path().join("proj").join("y");
+    clone_repo(&src.to_string_lossy(), &dest, "ai-x--y").unwrap();
+    // Unreadable as JSON: the folder is no longer ours by entry, so it is kept either way.
+    std::fs::write(dest.join(MARKER_FILE), "{ not json").unwrap();
+    assert!(remove_clone(&dest, "ai-x--y").is_err());
+    // A marker that names the entry but whose list is not a list of hashes is refused by its own words.
+    std::fs::write(dest.join(MARKER_FILE), r#"{"entry":"ai-x--y","files":[1,2]}"#).unwrap();
+    let error = remove_clone(&dest, "ai-x--y").unwrap_err();
+    assert!(error.contains("not readable") && error.contains("nothing was touched"), "{error}");
+    assert!(dest.join("README.md").is_file());
+}
+
+/// A pinned folder as the install writes it: one file and its marker with the list.
+fn pinned_folder(dir: &Path) -> PathBuf {
+    let dest = dir.join("proj").join("widget");
+    std::fs::create_dir_all(&dest).unwrap();
+    std::fs::write(dest.join("README.md"), "one").unwrap();
+    let mut marked = marker("ai-x--y", "https://github.com/x/y");
+    marked["files"] = serde_json::to_value(tree_hashes(&dest).unwrap()).unwrap();
+    std::fs::write(dest.join(MARKER_FILE), marked.to_string()).unwrap();
+    dest
+}
+
+#[test]
+fn an_empty_folder_a_link_or_a_pipe_added_by_the_user_is_a_change() {
+    let dir = tempfile::tempdir().unwrap();
+    let dest = pinned_folder(dir.path());
+    remove_checked(&pinned_folder(&dir.path().join("other")), Folder::Repo, &|_| {}).unwrap();
+    std::fs::create_dir(dest.join("notes")).unwrap();
+    let error = remove_clone(&dest, "ai-x--y").unwrap_err();
+    assert!(error.contains("added notes"), "{error}");
+    std::fs::remove_dir(dest.join("notes")).unwrap();
+    #[cfg(unix)]
+    {
+        std::os::unix::fs::symlink("/nowhere", dest.join("shortcut")).unwrap();
+        assert!(remove_clone(&dest, "ai-x--y").unwrap_err().contains("added shortcut"));
+        std::fs::remove_file(dest.join("shortcut")).unwrap();
+        // A pipe would block a read: it is refused by name, without being opened.
+        if std::process::Command::new("mkfifo").arg(dest.join("pipe")).status().is_ok_and(|s| s.success()) {
+            let error = remove_clone(&dest, "ai-x--y").unwrap_err();
+            assert!(error.contains("not a regular file"), "{error}");
+            std::fs::remove_file(dest.join("pipe")).unwrap();
+        }
+        // A name that is not text is refused, not merged with another by a lossy conversion.
+        use std::os::unix::ffi::OsStrExt;
+        std::fs::write(dest.join(std::ffi::OsStr::from_bytes(b"caf\xe9")), "x").unwrap();
+        assert!(remove_clone(&dest, "ai-x--y").unwrap_err().contains("not valid text"));
+        std::fs::remove_file(dest.join(std::ffi::OsStr::from_bytes(b"caf\xe9"))).unwrap();
+    }
+    remove_clone(&dest, "ai-x--y").unwrap();
+}
+
+#[test]
+fn names_are_compared_before_any_file_is_read() {
+    let dir = tempfile::tempdir().unwrap();
+    let dest = pinned_folder(dir.path());
+    std::fs::write(dest.join("README.md"), "changed too").unwrap();
+    std::fs::write(dest.join(".env"), "x").unwrap();
+    let error = remove_clone(&dest, "ai-x--y").unwrap_err();
+    assert!(error.contains("added .env") && !error.contains("changed README.md"), "{error}");
+}
+
+#[test]
+fn a_file_that_appears_between_the_check_and_the_delete_is_not_deleted() {
+    let dir = tempfile::tempdir().unwrap();
+    let dest = pinned_folder(dir.path());
+    let proj = dest.parent().unwrap().to_path_buf();
+    // The user's editor saves a file after the first check, before the folder is moved aside.
+    let error = remove_checked(&dest, Folder::Repo, &|d| std::fs::write(d.join("draft.md"), "mine").unwrap()).unwrap_err();
+    assert!(error.contains("added draft.md") && error.contains("put back"), "{error}");
+    assert_eq!(std::fs::read_to_string(dest.join("draft.md")).unwrap(), "mine");
+    assert!(dest.join("README.md").is_file() && dest.join(MARKER_FILE).is_file());
+    assert_eq!(names_in(&proj), ["widget"], "no folder set aside is left behind");
+    // Without the late file it goes, and nothing is left beside it.
+    std::fs::remove_file(dest.join("draft.md")).unwrap();
+    remove_checked(&dest, Folder::Repo, &|_| {}).unwrap();
+    assert!(names_in(&proj).is_empty());
+}
+
+#[test]
+fn a_link_at_the_folder_is_kept_by_the_removal() {
+    let dir = tempfile::tempdir().unwrap();
+    let real = pinned_folder(dir.path());
+    let link = dir.path().join("proj").join("link");
+    #[cfg(unix)]
+    {
+        std::os::unix::fs::symlink(&real, &link).unwrap();
+        assert!(remove_checked(&link, Folder::Repo, &|_| {}).unwrap_err().contains("is a link"));
+        assert!(real.join("README.md").is_file());
+    }
+    let _ = (real, link);
+}

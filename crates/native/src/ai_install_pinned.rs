@@ -14,7 +14,7 @@ use std::path::{Component, Path, PathBuf};
 use artcraft_launcher_core::ai_install::{MARKER_FILE, SourceSpec, pinned_marker};
 use serde_json::Value;
 
-use crate::ai_install::{bytes_hash, marker_entry, refuse_user_changes, tree_hashes, valid_github_repo};
+use crate::ai_install::{Folder, Recorded, bytes_hash, changes_since, marker_entry, refuse_user_changes, summary, tree_hashes, valid_github_repo};
 
 /// The largest archive downloaded.
 pub const MAX_ARCHIVE: usize = artcraft_launcher_core::ai_install::MAX_ARCHIVE_BYTES as usize;
@@ -51,8 +51,11 @@ pub enum Pinned {
     /// The folder was written from the fixed tag.
     Installed,
     /// The folder was written from the fixed tag, but the previous version could not be deleted
-    /// afterwards: it is still in this folder.
+    /// completely afterwards: what is left of it is in this folder.
     InstalledOldKept(PathBuf),
+    /// The folder was written from the fixed tag, but the previous version held changes of the
+    /// user's that appeared while the update ran: it was not deleted and is in this folder.
+    InstalledYourFilesKept { path: PathBuf, changes: String },
     /// The folder already holds exactly this tag and hash: nothing was touched.
     AlreadyCurrent,
 }
@@ -126,10 +129,20 @@ pub fn install_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id
 /// is compared with the list of files we wrote: a file the user added, changed or removed stops
 /// the update with nothing touched.
 pub fn update_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo: &str) -> Result<Pinned, String> {
-    update(archive, source, dest, entry_id, repo, true)
+    update(archive, source, dest, entry_id, repo, true, &|_| {})
 }
 
-fn update(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo: &str, guard_user_files: bool) -> Result<Pinned, String> {
+/// `between` runs after the first comparison and the unpacking, before the swap: a test puts a
+/// file there to prove that one added in that window is not deleted.
+fn update(
+    archive: &[u8],
+    source: &SourceSpec,
+    dest: &Path,
+    entry_id: &str,
+    repo: &str,
+    guard_user_files: bool,
+    between: &dyn Fn(&Path),
+) -> Result<Pinned, String> {
     refuse_link(dest)?;
     if !present(dest) {
         return Err(format!("{} is not installed here; install it first", dest.display()));
@@ -138,18 +151,18 @@ fn update(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo
         return Err(format!("{} is not this entry's folder; it is kept", dest.display()));
     }
     check_hash(archive, source)?;
-    if guard_user_files {
-        refuse_user_changes(dest)?;
-    }
+    let recorded = if guard_user_files { Some(refuse_user_changes(dest, Folder::Repo)?) } else { None };
     if marker_sha256(dest).as_deref() == Some(source.sha256.as_str()) {
         return Ok(Pinned::AlreadyCurrent);
     }
     let staging = stage(archive, source, dest, entry_id, repo)?;
     let parent = dest.parent().ok_or("the folder has no parent")?;
     let old = tempfile::Builder::new().prefix(".shiftanything-old-").tempdir_in(parent).map_err(|e| format!("couldn't prepare the swap ({e})"))?;
-    Ok(match swap(staging, old, dest, |from, to| std::fs::rename(from, to))? {
-        None => Pinned::Installed,
-        Some(left) => Pinned::InstalledOldKept(left),
+    between(dest);
+    Ok(match swap(staging, old, dest, recorded.as_ref(), |from, to| std::fs::rename(from, to))? {
+        Swapped::Clean => Pinned::Installed,
+        Swapped::NotDeleted(left) => Pinned::InstalledOldKept(left),
+        Swapped::YourFiles { path, changes } => Pinned::InstalledYourFilesKept { path, changes },
     })
 }
 
@@ -161,23 +174,49 @@ fn place(staging: tempfile::TempDir, dest: &Path, rename: impl Fn(&Path, &Path) 
     Ok(())
 }
 
-/// Move `dest` aside into `old`, put the staged folder in its place, and drop the old one. When
-/// the second step fails the old one is moved back; when that fails too, the old folder is the
+/// How a swap that put the new folder in place ended.
+#[derive(Debug)]
+enum Swapped {
+    /// The old folder is gone.
+    Clean,
+    /// The old folder could not be deleted completely: what is left is here.
+    NotDeleted(PathBuf),
+    /// The old folder, checked again after it was moved aside, is not what we wrote: it was not
+    /// deleted and is here, with what differs.
+    YourFiles { path: PathBuf, changes: String },
+}
+
+/// Move `dest` aside into `old`, put the staged folder in its place, and drop the old one, but
+/// only after it is compared again, there, with what we wrote (`recorded`): a file that appeared
+/// between the first comparison and the move is the user's, so the old folder is kept and named.
+/// When the second step fails the old one is moved back; when that fails too, the old folder is the
 /// user's only copy, so it is kept and the error says where it is. When the swap worked but the old
-/// folder can't be deleted, it is `Ok(Some(where it is))`, not silence.
+/// folder can't be deleted (completely), it is `Ok` with where it is, not silence.
 fn swap(
     staging: tempfile::TempDir,
     old: tempfile::TempDir,
     dest: &Path,
+    recorded: Option<&Recorded>,
     rename: impl Fn(&Path, &Path) -> std::io::Result<()>,
-) -> Result<Option<PathBuf>, String> {
+) -> Result<Swapped, String> {
     let old_path = old.path().join("previous");
     rename(dest, &old_path).map_err(|e| format!("couldn't move the old version away ({e}); it is left unchanged"))?;
     match rename(staging.path(), dest) {
         Ok(()) => {
             let _ = staging.keep();
             let left = old.path().to_path_buf();
-            Ok(old.close().err().map(|_| left))
+            if let Some(recorded) = recorded {
+                let found = match changes_since(&old_path, recorded) {
+                    Ok(changes) if changes.is_empty() => None,
+                    Ok(changes) => Some(summary(&changes)),
+                    Err(e) => Some(e),
+                };
+                if let Some(changes) = found {
+                    let _ = old.keep();
+                    return Ok(Swapped::YourFiles { path: old_path, changes });
+                }
+            }
+            Ok(old.close().map_or(Swapped::NotDeleted(left), |()| Swapped::Clean))
         }
         Err(e) => match rename(&old_path, dest) {
             Ok(()) => Err(format!("couldn't put the new version in place ({e}); the old one is back")),
@@ -211,7 +250,7 @@ fn refuse_link(dest: &Path) -> Result<(), String> {
 /// list of files first.
 pub fn ensure_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo: &str) -> Result<Pinned, String> {
     if present(dest) && marker_entry(dest).as_deref() == Some(entry_id) {
-        update(archive, source, dest, entry_id, repo, false)
+        update(archive, source, dest, entry_id, repo, false, &|_| {})
     } else {
         install_pinned(archive, source, dest, entry_id, repo)
     }

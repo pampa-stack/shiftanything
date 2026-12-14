@@ -550,7 +550,12 @@ pub fn install(auto: AutoChecked) -> bool {
     if TEST_RUN.with(|own| own.borrow().is_some()) {
         return false;
     }
-    let mut run = RUN.write().unwrap_or_else(|poisoned| poisoned.into_inner());
+    install_in(&RUN, auto)
+}
+
+/// The rule of `install` on a given slot: the first choice stands.
+fn install_in(slot: &std::sync::RwLock<Option<AutoChecked>>, auto: AutoChecked) -> bool {
+    let mut run = slot.write().unwrap_or_else(|poisoned| poisoned.into_inner());
     if run.is_some() {
         return false;
     }
@@ -885,9 +890,13 @@ mod tests {
 
     #[test]
     fn the_checks_of_a_run_are_chosen_once() {
+        // The slot is the test's own, so the run's `RUN` that other tests read is never touched.
+        let slot = std::sync::RwLock::new(None);
+        assert!(install_in(&slot, AutoChecked::new()), "the first choice is taken");
+        assert!(!install_in(&slot, auto_with(PackageKind::AppImage, DAY)), "a second choice never replaces the first");
+        let kept = slot.read().unwrap().clone().unwrap();
+        assert!(kept.is_empty(), "the first choice stands");
         reset_for_test(AutoChecked::new());
-        assert!(active().is_empty());
-        assert!(!install(auto_with(PackageKind::AppImage, DAY)), "a second choice never replaces the first");
         assert!(active().is_empty());
         reset_for_test(auto_with(PackageKind::AppImage, DAY));
         assert_eq!(ids(&active(), "linux", "x64").len(), 1, "a test sets the exact state it needs");

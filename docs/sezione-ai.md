@@ -63,6 +63,14 @@ python3 -c "import json,re;ai=json.load(open('crates/core/ai.json'));w=set();[w.
 (`doop_build.py`, `doop_catalogo.py`, `doop_catalogo.js`) non sono nella repo: il test li legge da `SHIFT_DOOP_DIR` o da
 `/mnt/dati/lavori/doop-design` e, se non ci sono, salta la prova sul generatore e lo dice.
 
+## Feed firmato (PR 7)
+
+`tools/catalogo_ai.py build` scrive `shift-ai-v1.json` da `ai.json`: stesse voci, senza `compatible` (si ricava da `kind`), tetto 10.000 voci
+e 16 MiB, controllate con le stesse regole del file incorporato (`ai_catalogo.controlla(..., tetto=10000)`). Si firma e si verifica con
+`catalogo_remoto.py sign|verify` (stessa chiave e stessa busta del feed Repo); in Rust `shift_catalog::verify_ai_payload`. Misura:
+`python3 tools/catalogo_ai.py misura --voci 10000` → 10.000 voci = 10,98 MiB, firma 0,03 s, verifica 0,02 s, lettura JSON 0,13 s (Python, VPS2).
+I client leggono ancora il file incorporato (500 voci al massimo): collegarli al feed è il passo dopo la PR 6.
+
 ## La sentinella
 
 `tools/aggiorna_release.py --ai-baseline tools/ai-baseline.json` (lo stesso timer e la stessa issue `aggiornamenti-app`) segnala

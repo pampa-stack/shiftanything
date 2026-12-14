@@ -25,6 +25,8 @@ pub const ASSET_URL: &str = "https://github.com/pampa-stack/shiftanything/releas
 /// The file that also carries cards (#81). The v1 file stays as it is for the apps that only read it (0.22.0).
 pub const ASSET_URL_V2: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-catalog-v2.signed";
 pub const REPO_ASSET_URL: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-repo-v1.signed";
+/// The AI catalog feed (0.30): up to 10,000 entries in the same envelope and under the same 16 MiB cap as the Repo feed.
+pub const AI_ASSET_URL: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/shift-ai-v1.signed";
 pub const MAX_REPO_BODY_BYTES: usize = 16 << 20;
 pub const MAX_REPO_FILE_BYTES: usize = MAX_REPO_BODY_BYTES + MAX_SIGNATURE_BYTES + 1;
 pub const PUBLIC_KEY_PEM: &str = include_str!("../assets/shift-catalog-public-key.pem");
@@ -355,6 +357,11 @@ pub fn verify_repo_payload(file: &[u8]) -> Result<&[u8], Reject> {
     verified_body(file, &pinned_key()?, MAX_REPO_BODY_BYTES)
 }
 
+/// Authenticates the AI catalog payload: the same envelope, pinned key and cap as the Repo feed.
+pub fn verify_ai_payload(file: &[u8]) -> Result<&[u8], Reject> {
+    verified_body(file, &pinned_key()?, MAX_REPO_BODY_BYTES)
+}
+
 fn verified_body<'a>(file: &'a [u8], key: &VerifyingKey, max_bytes: usize) -> Result<&'a [u8], Reject> {
     let (signature, body) = split_capped(file, max_bytes)?;
     if body.len() > max_bytes {
@@ -587,6 +594,18 @@ mod tests {
         file.push(b' ');
         assert_eq!(verified_body(&file, &key().verifying_key(), MAX_REPO_BODY_BYTES), Err(Reject::BadSignature));
         assert_eq!(verified_body(payload, &key().verifying_key(), MAX_REPO_BODY_BYTES), Err(Reject::MissingSignature));
+    }
+
+    #[test]
+    fn ai_envelope_accepts_ten_thousand_entries_under_the_cap_and_refuses_a_changed_byte() {
+        let entry = r#"{"id":"ai-a--b","text":"x"}"#;
+        let payload = format!(r#"{{"format":"shift-ai-v1","entries":[{}]}}"#, vec![entry; 10_000].join(","));
+        assert!(payload.len() < MAX_REPO_BODY_BYTES);
+        let mut file = signed_with(&key(), payload.as_bytes());
+        assert_eq!(verified_body(&file, &key().verifying_key(), MAX_REPO_BODY_BYTES), Ok(payload.as_bytes()));
+        let last = file.len() - 2;
+        file[last] ^= 1;
+        assert_eq!(verified_body(&file, &key().verifying_key(), MAX_REPO_BODY_BYTES), Err(Reject::BadSignature));
     }
 
     fn none() -> Baseline {

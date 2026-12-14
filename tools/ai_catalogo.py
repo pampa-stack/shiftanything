@@ -271,8 +271,8 @@ def compatibili(tipo, programmi):
 
 # ---------------------------------------------------------------- controllo
 
-def controlla(ai, programmi, categorie, app_curate):
-    """Tutte le regole del file `ai.json`. `app_curate` = [(id, repo)] delle app del catalogo. Fallisce con `Errore`."""
+def controlla(ai, programmi, categorie, app_curate, tetto=TETTO):
+    """Tutte le regole del file `ai.json` (`tetto`: 500 per il file incorporato, 10.000 per il feed firmato). `app_curate` = [(id, repo)] delle app del catalogo. Fallisce con `Errore`."""
     def no(codice, dettaglio):
         raise Errore(f"{codice}: {dettaglio}")
 
@@ -285,8 +285,8 @@ def controlla(ai, programmi, categorie, app_curate):
     voci = ai.get("entries")
     if not isinstance(voci, list):
         no("E_FORMATO", "entries deve essere una lista")
-    if len(voci) > TETTO:
-        no("E_TETTO", f"{len(voci)} voci, al massimo {TETTO}")
+    if len(voci) > tetto:
+        no("E_TETTO", f"{len(voci)} voci, al massimo {tetto}")
     id_app = {identificativo for identificativo, _ in app_curate}
     repo_app = {repo.lower().rstrip("/") for _, repo in app_curate}
     ammessi_categoria = {categoria["id"] for categoria in categorie["categories"]}

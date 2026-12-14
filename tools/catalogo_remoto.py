@@ -44,6 +44,7 @@ EDITION = ROOT / "apps" / "shiftanything-tauri-proof" / "catalog-edition.json"
 FORMAT = 1
 FORMAT_V2 = 2
 FORMAT_REPO = "shift-repo-v1"
+FORMAT_AI = "shift-ai-v1"
 MAX_REPO_BYTES = 16 << 20
 MAX_CARDS = 2000
 # Le chiavi di una scheda che viaggiano nel file (le stesse che `crates/core/src/shift_cards.rs` legge); `functions` resta incorporato.
@@ -370,6 +371,14 @@ def check_document(data):
         except (KeyError, TypeError, ValueError) as error:
             raise Refused(f"catalogo Repo non valido: {error}") from error
         return
+    if document.get("format") == FORMAT_AI:
+        from catalogo_ai import validate_document
+
+        try:
+            validate_document(document)
+        except (KeyError, TypeError, ValueError) as error:
+            raise Refused(f"catalogo AI non valido: {error}") from error
+        return
     if len(data) > MAX_BYTES:
         raise Refused("il file supera il tetto")
     if document.get("format") == FORMAT_V2:
@@ -497,9 +506,9 @@ def main(argv=None):
                 print("catalog-edition.json è cambiato: committalo (e fallo entrare in main) PRIMA di firmare", file=sys.stderr)
         elif args.command == "sign":
             data = Path(args.source).read_bytes()
-            # Repo has its own document and publishing cycle. The v1/v2 app edition
+            # Repo and AI have their own documents and publishing cycle. The v1/v2 app edition
             # must still match the committed edition on main before signing.
-            if read_signed_document(data).get("format") != FORMAT_REPO:
+            if read_signed_document(data).get("format") not in (FORMAT_REPO, FORMAT_AI):
                 check_edition(release=True)
                 if edition_committed() is False:
                     raise Refused("catalog-edition.json ha modifiche non committate: committa l'edizione prima di firmare")

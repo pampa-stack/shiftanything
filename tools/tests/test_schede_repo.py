@@ -51,3 +51,68 @@ class SchedeRepoTest(unittest.TestCase):
         readme = {"README.md": {"text": "Helps present data visually in charts."}}
         with self.assertRaisesRegex(ValueError, "testo coincidente"):
             schede_repo.make_card(node, chosen, {"missing": True}, day, readme)
+
+
+def project(description, topics=(), name="esempio"):
+    day = date.today()
+    return {
+        "name": name, "nameWithOwner": f"prova/{name}", "description": description,
+        "licenseInfo": {"spdxId": "MIT"}, "pushedAt": day.isoformat(), "isArchived": False, "isFork": False,
+        "stargazerCount": 1500, "repositoryTopics": {"nodes": [{"topic": {"name": topic}} for topic in topics]},
+    }
+
+
+class ClassificazioneTest(unittest.TestCase):
+    def choose(self, node):
+        return schede_repo.selected(node, date.today(), set(), list(schede_repo.taxa()))
+
+    def test_uncensored_language_models_are_not_filtered_out(self):
+        chosen = self.choose(project("Fully automatic censorship removal for language models", ["uncensored"]))
+        self.assertEqual(chosen[2], "agenti")
+
+    def test_explicit_adult_projects_stay_out_even_when_a_rule_matches(self):
+        self.assertIsNone(self.choose(project("A hentai image generator built on stable diffusion")))
+        self.assertIsNone(self.choose(project("Local chat client", ["nsfw"])))
+
+    def test_a_specific_rule_beats_a_generic_word_that_comes_first(self):
+        chosen = self.choose(project("Fast and lightweight tools for PostgreSQL"))
+        self.assertEqual(chosen[2], "dati")
+
+    def test_topics_classify_a_project_whose_description_matches_nothing(self):
+        self.assertIsNone(self.choose(project("Our team's notes")))
+        self.assertEqual(self.choose(project("Our team's notes", ["mcp-server"]))[2], "agenti")
+
+
+class StrumentiDannosiTest(unittest.TestCase):
+    def test_declared_harmful_tools_are_excluded(self):
+        for description, topics in (
+            ("A verified tool that lets you bypass discord verification", []),
+            ("Grab cam shots and GPS location from the target's phone camera by sending a link", ["hacking"]),
+            ("Phishing toolkit with ready-made login pages", []),
+            ("The best open source sms bomber", ["spammer"]),
+            ("Remote access trojan builder for Windows", []),
+            ("Cracked software activation keygen", []),
+            ("A free Minecraft hacked client", []),
+        ):
+            with self.subTest(description):
+                node = project(description, topics)
+                self.assertIsNone(schede_repo.selected(node, date.today(), set(), list(schede_repo.taxa())))
+                self.assertTrue(schede_repo.controllo_github.harmful_reason({**node, "topics": topics}))
+
+    def test_defensive_and_neutral_tools_stay_in(self):
+        for description in (
+            "Spam filter for mail servers", "Ransomware decryptor and recovery tool", "Efficient DDoS protection proxy",
+            "Open-source anti-phishing training", "Malware analysis sandbox", "DPI bypass tool to circumvent censorship",
+            "An Android library that prevents your app from being pirated or cracked",
+            "Proxy panel for VLESS, Trojan and Warp configurations",
+        ):
+            with self.subTest(description):
+                self.assertEqual(schede_repo.controllo_github.harmful_reason({"description": description}), "")
+
+    def test_a_platform_name_alone_does_not_make_a_messaging_tool(self):
+        taxonomy = list(schede_repo.taxa())
+        node = project("Scrapes public posts and exports them as spreadsheets for twitter research")
+        chosen = schede_repo.selected(node, date.today(), set(), taxonomy)
+        self.assertNotEqual(chosen and chosen[2], "comm")
+        self.assertEqual(schede_repo.selected(project("A Telegram bot for ticket support"),
+                                              date.today(), set(), taxonomy)[2], "comm")

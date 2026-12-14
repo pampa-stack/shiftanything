@@ -36,6 +36,9 @@ ETICHETTE = {
     "ai_tipo": ("Tipo", "Type"),
     "ai_nessuna_licenza": ("Nessuna licenza dichiarata", "No license declared"),
     "ai_copyleft": ("Copyleft", "Copyleft"),
+    "ai_senza_filtri": ("Senza filtri", "Unfiltered"),
+    "ai_senza_filtri_nota": ("Senza i filtri di rifiuto del modello: risponde anche dove altri rifiutano. Uso a tuo rischio e nel rispetto della legge.",
+                             "Without the model's refusal filters: it answers where others refuse. Use at your own risk and within the law."),
 }
 LIVELLO = {"base": ("Principiante", "Beginner"), "intermedio": ETICHETTE["spiegazioni_intermedio"], "avanz": ("Esperto", "Expert")}  # il livello della voce (etichetta e filtro)
 
@@ -85,6 +88,24 @@ def pulsante_installa(lingua, app, kind):
         f'<button class="btn" type="button" data-ai-install="{escape(app["id"])}" data-ai-kind="{escape(kind)}" '
         f'data-ai-name="{escape(app["name"])}" aria-label="{escape(testo)} · {escape(app["name"])}">{escape(testo)}</button>'
     )
+
+
+def badge_senza_filtri(lingua, voce):
+    """Il badge delle voci senza filtri di rifiuto (0.30): entrano nel catalogo, ma si segnalano."""
+    if not voce.get("senza_filtri"):
+        return ""
+    i = lingua_indice(lingua)
+    nota = escape(ETICHETTE["ai_senza_filtri_nota"][i])
+    # La nota sta nel testo (nascosto alla vista, letto da chi usa uno screen reader) e nel title (per il mouse): un span non si raggiunge con la tastiera.
+    return f'<span class="bdg warn" data-ai-unfiltered="true" title="{nota}">{escape(ETICHETTE["ai_senza_filtri"][i])}<span class="sr-only"> · {nota}</span></span>'
+
+
+def aggiungi_badge(html, voce, lingua):
+    """Mette i badge di AI nella riga della card (alta 19 px, senza andare a capo: il resto si taglia). «Senza filtri» va per primo,
+    perché è quello che l'utente deve vedere: non può finire tagliato dietro livello e licenza."""
+    prima = badge_senza_filtri(lingua, voce)
+    dopo = badge_livello(voce, lingua) + badge_licenza(lingua, voce)
+    return re.sub(r'(<div class="badges"[^>]*>)(.*?)(</div>)', lambda m: m[1] + prima + m[2] + dopo + m[3], html, count=1, flags=re.S)
 
 
 def badge_licenza(lingua, voce):
@@ -144,8 +165,7 @@ def applica(design, ai, lingua, programmi):
         tipo = design.LABELS["ai_" + voce["kind"]][i]
         html, sostituiti = re.subn(r'(<div class="c-tag">)[^<]*(</div>)', lambda m: m[1] + escape(f"{tipo} · {funzione}") + m[2], html, count=1)
         assert sostituiti == 1, "la scheda di Doop non ha più la riga sotto il nome"
-        extra_badge = badge_livello(voce, lang) + badge_licenza(lang, voce)
-        html = re.sub(r'(<div class="badges"[^>]*>.*?)(</div>)', lambda m: m[1] + extra_badge + m[2], html, count=1, flags=re.S)
+        html = aggiungi_badge(html, voce, lang)
         return html
 
     def dettaglio(lang, app, **extra):

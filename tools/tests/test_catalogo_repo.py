@@ -48,6 +48,14 @@ class CatalogoRepoTest(unittest.TestCase):
         self.assertEqual(actual[0]["description"], large["description"])
         self.assertNotIn("pacchetti", actual[0])
 
+    def test_direct_use_precedes_specialist_development(self):
+        office = {**candidate("https://github.com/prova/office", 1000), "category": "ufficio"}
+        development = {**candidate("https://github.com/prova/dev", 3000), "category": "sviluppo"}
+        with tempfile.TemporaryDirectory() as folder:
+            source = self.write(folder, development, office)
+            entries = json.loads(build([source], set()))["entries"]
+        self.assertEqual([entry["repo"] for entry in entries], [office["repo"], development["repo"]])
+
     def test_conflicting_input_is_rejected(self):
         row = candidate("https://github.com/prova/conflict", 1000)
         with tempfile.TemporaryDirectory() as folder:

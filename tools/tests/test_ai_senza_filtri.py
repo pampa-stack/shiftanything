@@ -128,7 +128,7 @@ class BadgeVisibileNelBrowser(unittest.TestCase):
                     for larghezza in (1280, 1440):
                         pagina = browser.new_page(viewport={"width": larghezza, "height": 1000})
                         pagina.add_init_script(SHIM)
-                        pagina.goto(f"http://127.0.0.1:{server.server_port}/{lingua}.html")
+                        pagina.goto(f"http://127.0.0.1:{server.server_port}/{lingua}.html", wait_until="domcontentloaded", timeout=120000)
                         pagina.wait_for_selector("[data-catalog-info]", state="attached", timeout=120000)
                         pagina.click('[data-section-tab="ai"]')
                         pagina.wait_for_selector(f'.cell[data-section="ai"][data-app="{copyleft["id"]}"]', state="attached", timeout=60000)

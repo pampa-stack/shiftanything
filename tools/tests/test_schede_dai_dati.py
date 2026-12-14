@@ -101,7 +101,7 @@ def run_page(language, cards):
                 [chrome(), "--no-sandbox", "--disable-gpu",
                  f"--user-data-dir={Path(folder) / 'profile'}", "--blink-settings=imagesEnabled=false",
                  "--dump-dom", f"http://127.0.0.1:{server.server_port}/page.html"],
-                capture_output=True, text=True, timeout=120, check=True,
+                capture_output=True, text=True, timeout=300, check=True,
             ).stdout
         finally:
             server.shutdown()

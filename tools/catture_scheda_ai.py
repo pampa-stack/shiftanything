@@ -73,7 +73,7 @@ def main():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": a.larghezza, "height": 1000})
-        pg.add_init_script(SHIM); pg.goto(f"http://127.0.0.1:{server.server_port}/{a.lingua}.html")
+        pg.add_init_script(SHIM); pg.goto(f"http://127.0.0.1:{server.server_port}/{a.lingua}.html", wait_until="domcontentloaded", timeout=120000)
         pg.wait_for_selector("[data-catalog-info]", state="attached", timeout=120000)
         pg.screenshot(path=str(out / f"menu-{a.lingua}.png"))
         pg.click('[data-section-tab="ai"]'); pg.wait_for_selector('.cell[data-section="ai"] .btn[data-ai-install]', state="visible", timeout=60000)

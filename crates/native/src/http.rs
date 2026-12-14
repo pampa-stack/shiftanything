@@ -345,11 +345,11 @@ impl Http {
 
     /// GET one large file (a source archive) with the download client, which allows minutes for
     /// the body instead of seconds. `Ok(None)` for a 404; more than `max` bytes is refused.
-    /// Only `https://codeload.github.com/` (or a loopback fixture), never followed to another
+    /// Only `https://codeload.github.com/` (a loopback fixture too, in test builds only), never followed to another
     /// address: a 3xx is an error, and the bytes are asked for exactly as published, so a proxy
     /// can't gzip a `.tar.gz` under the hash.
     pub fn get_archive_bytes(&self, url: &str, max: usize) -> Result<Option<Vec<u8>>, String> {
-        let loopback = is_loopback(url);
+        let loopback = cfg!(test) && is_loopback(url);
         if !loopback && !url.starts_with("https://codeload.github.com/") {
             return Err("source archives must come from https://codeload.github.com".into());
         }

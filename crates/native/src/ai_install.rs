@@ -366,6 +366,85 @@ fn copy_dir(from: &Path, to: &Path) -> Result<(), String> {
     Ok(())
 }
 
+/// What `dir` holds, for the marker: every file's SHA-256 by its path with `/`, a folder as `dir`
+/// and a link as `link`, the marker itself left out. Exec bits and times are not recorded.
+pub(crate) fn tree_hashes(dir: &Path) -> Result<std::collections::BTreeMap<String, String>, String> {
+    fn walk(root: &Path, at: &Path, out: &mut std::collections::BTreeMap<String, String>) -> Result<(), String> {
+        let unreadable = |path: &Path, e: std::io::Error| format!("couldn't read {} ({e})", path.display());
+        for entry in std::fs::read_dir(at).map_err(|e| unreadable(at, e))? {
+            let path = entry.map_err(|e| unreadable(at, e))?.path();
+            let relative = path.strip_prefix(root).unwrap_or(&path);
+            if relative.as_os_str() == MARKER_FILE {
+                continue;
+            }
+            let name = relative.components().map(|part| part.as_os_str().to_string_lossy()).collect::<Vec<_>>().join("/");
+            let kind = std::fs::symlink_metadata(&path).map_err(|e| unreadable(&path, e))?.file_type();
+            if kind.is_symlink() {
+                out.insert(name, "link".into());
+            } else if kind.is_dir() {
+                out.insert(name, "dir".into());
+                walk(root, &path, out)?;
+            } else {
+                use sha2::Digest;
+                let mut hasher = sha2::Sha256::new();
+                let mut file = std::fs::File::open(&path).map_err(|e| unreadable(&path, e))?;
+                std::io::copy(&mut file, &mut hasher).map_err(|e| unreadable(&path, e))?;
+                out.insert(name, format!("{:x}", hasher.finalize()));
+            }
+        }
+        Ok(())
+    }
+    let mut out = std::collections::BTreeMap::new();
+    walk(dir, dir, &mut out)?;
+    Ok(out)
+}
+
+/// How many of the user's changes the error names.
+const NAMED_CHANGES: usize = 10;
+
+/// Refuse to replace or delete `dir` when the user has changed it since we wrote it: the marker
+/// holds the SHA-256 of every file we extracted, and a file added, changed or removed since stops
+/// the operation before anything is touched, naming the first ten so the user decides. A folder
+/// of a fixed tag (its marker has a hash) with no such list was written by an older version and is
+/// refused the same way, never deleted blind. A marker of a git clone or a copied skill without
+/// a list keeps its earlier behaviour.
+pub(crate) fn refuse_user_changes(dir: &Path) -> Result<(), String> {
+    let marker: Value = std::fs::read_to_string(dir.join(MARKER_FILE)).ok().and_then(|text| serde_json::from_str(&text).ok()).unwrap_or(Value::Null);
+    let recorded: Option<std::collections::BTreeMap<String, String>> =
+        marker.get("files").and_then(|files| serde_json::from_value(files.clone()).ok());
+    let Some(recorded) = recorded else {
+        if marker.get("sha256").is_some() {
+            return Err(format!(
+                "{} was installed by an older version that did not record its files, so changes of yours can't be told apart; nothing was touched. Delete the folder yourself if you want it gone",
+                dir.display()
+            ));
+        }
+        return Ok(());
+    };
+    let now = tree_hashes(dir)?;
+    let mut changes: Vec<String> = Vec::new();
+    for (path, hash) in &now {
+        match recorded.get(path) {
+            None => changes.push(format!("added {path}")),
+            Some(before) if before != hash => changes.push(format!("changed {path}")),
+            Some(_) => {}
+        }
+    }
+    changes.extend(recorded.keys().filter(|path| !now.contains_key(*path)).map(|path| format!("removed {path}")));
+    if changes.is_empty() {
+        return Ok(());
+    }
+    let more = changes.len().saturating_sub(NAMED_CHANGES);
+    let mut shown = changes.iter().take(NAMED_CHANGES).cloned().collect::<Vec<_>>().join(", ");
+    if more > 0 {
+        shown.push_str(&format!(" and {more} more"));
+    }
+    Err(format!(
+        "{} has changes of yours since it was installed ({shown}); nothing was touched. Move your files out, or put the folder back as it was, and try again",
+        dir.display()
+    ))
+}
+
 pub(crate) fn marker_entry(dir: &Path) -> Option<String> {
     let text = std::fs::read_to_string(dir.join(MARKER_FILE)).ok()?;
     serde_json::from_str::<Value>(&text).ok()?.get("entry")?.as_str().map(str::to_owned)
@@ -425,13 +504,16 @@ pub fn install_skills(repo_dir: &Path, named: &[String], skills_dir: &Path, entr
         let dest = skills_dir.join(&name);
         if dest.exists() {
             if marker_entry(&dest).as_deref() == Some(entry_id) {
+                refuse_user_changes(&dest)?;
                 std::fs::remove_dir_all(&dest).map_err(|e| format!("couldn't refresh {} ({e})", dest.display()))?;
             } else {
                 return Err(format!("{} already exists and is not this entry's; it is left unchanged", dest.display()));
             }
         }
         copy_dir(&folder, &dest)?;
-        let text = serde_json::to_string_pretty(&marker(entry_id, repo)).map_err(|e| e.to_string())?;
+        let mut marked = marker(entry_id, repo);
+        marked["files"] = serde_json::to_value(tree_hashes(&dest)?).map_err(|e| e.to_string())?;
+        let text = serde_json::to_string_pretty(&marked).map_err(|e| e.to_string())?;
         crate::paths::write_atomic(&dest.join(MARKER_FILE), text.as_bytes())?;
         installed.push(dest);
     }
@@ -462,6 +544,7 @@ pub fn remove_skill(skills_dir: &Path, name: &str, entry_id: &str) -> Result<Det
         Detection::NotInstalled => Ok(Detection::NotInstalled),
         Detection::NameConflict => Err(format!("{} is not this entry's; it is kept", skills_dir.join(name).display())),
         Detection::Installed => {
+            refuse_user_changes(&skills_dir.join(name))?;
             std::fs::remove_dir_all(skills_dir.join(name)).map_err(|e| format!("couldn't remove {} ({e})", skills_dir.join(name).display()))?;
             Ok(Detection::NotInstalled)
         }
@@ -531,6 +614,7 @@ pub fn remove_clone(dest: &Path, entry_id: &str) -> Result<Detection, String> {
     if marker_entry(dest).as_deref() != Some(entry_id) {
         return Err(format!("{} is not this entry's clone; it is kept", dest.display()));
     }
+    refuse_user_changes(dest)?;
     std::fs::remove_dir_all(dest).map_err(|e| format!("couldn't remove {} ({e})", dest.display()))?;
     Ok(Detection::NotInstalled)
 }

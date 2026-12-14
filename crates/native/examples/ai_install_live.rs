@@ -43,7 +43,9 @@ fn tool(id: &str) -> Result<AiTool, String> {
 fn main() -> Result<(), String> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let [action, home, entry_id, scope, project, tools] = args.as_slice() else {
-        return Err("usage: ai_install_live <install|remove|undo> <home> <entry-id> <project|global> <project-dir-or-empty> <tools-csv>".into());
+        return Err(
+            "usage: ai_install_live <install|update|remove|undo> <home> <entry-id> <project|global> <project-dir-or-empty> <tools-csv>".into()
+        );
     };
     let home = PathBuf::from(home);
     let config_dir = if cfg!(target_os = "macos") {
@@ -97,6 +99,15 @@ fn main() -> Result<(), String> {
             }
             other => return Err(format!("unknown kind {other}")),
         },
+        // Aggiorna of a repository to the catalog's tag: refuses, with nothing touched, when the user changed the folder.
+        "update" => {
+            let project = project.as_ref().ok_or("a repo update needs the project directory")?;
+            let name = repo_folder_name(&entry.repo).ok_or("no folder name")?;
+            let fixed = need()?.source.as_ref().ok_or("this repository has no fixed tag with a checked hash")?;
+            let archive = fetch_checked(entry, fixed)?;
+            let done = artcraft_launcher_native::ai_install_pinned::update_pinned(&archive, fixed, &project.join(name), entry_id, &entry.repo)?;
+            println!("repo update: {done:?}");
+        }
         "remove" => match entry.kind.as_str() {
             "mcp" => {
                 let mcp = need()?.mcp.as_ref().ok_or("no verified MCP command")?;

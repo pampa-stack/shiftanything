@@ -19,13 +19,13 @@ import ai_pagine
 ROOT = Path(__file__).resolve().parent.parent
 PAGINE = [ROOT / "apps/shiftanything-tauri-proof/frontend" / nome for nome in ("it.html", "en.html", "index.html")]
 TASTO = re.compile(r'<button class="btn" type="button" data-ai-install="([^"]+)"[^>]*>[^<]*</button>')
-VOCE_AI = re.compile(r'data-app-detail="(ai-[^"]+)"')
 LINGUA = re.compile(r'<html lang="(\w+)"')
 # I tre posti del tasto: la scheda (`c-acts`, prima di «Vedi scheda»), la riga della tabella (dopo il cuore, prima di
 # «Vedi scheda») e il dettaglio (in fondo a `detail-actions`, nel `<template>` della voce).
 SCHEDA = '<div class="c-acts"><button type="button" class="btn" data-app-detail="{id}">'
 RIGA = '</svg></button><button class="btn" type="button" data-app-detail="{id}">'
-FINE_AZIONI = '</svg></button></div></div> <div class="detail-facts">'
+# Il dettaglio finisce le azioni e apre i fatti; nelle pagine vere in mezzo c'è un a capo, non uno spazio.
+FINE_AZIONI = re.compile(r'</svg></button>(</div></div>\s*<div class="detail-facts">)')
 
 
 def riallinea(testo, voci, installabili):
@@ -46,9 +46,9 @@ def riallinea(testo, voci, installabili):
         testo = testo.replace(RIGA.format(id=id_), "</svg></button>" + tasto(id_) + RIGA.format(id=id_)[len("</svg></button>"):], 1)
         inizio = testo.find(f'<template id="app-detail-{id_}">')
         if inizio >= 0:
-            fine = testo.find(FINE_AZIONI, inizio)
-            if 0 <= fine < testo.find("</template>", inizio):
-                testo = testo[:fine] + "</svg></button>" + tasto(id_) + FINE_AZIONI[len("</svg></button>"):] + testo[fine + len(FINE_AZIONI):]
+            fine = FINE_AZIONI.search(testo, inizio)
+            if fine and fine.start() < testo.find("</template>", inizio):
+                testo = testo[: fine.start()] + "</svg></button>" + tasto(id_) + fine[1] + testo[fine.end() :]
     return testo
 
 

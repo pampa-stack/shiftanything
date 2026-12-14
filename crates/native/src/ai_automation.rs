@@ -503,6 +503,12 @@ impl AiAutomationRoots {
         let result = fetch(&entry.repo, source).and_then(|archive| update_pinned(&archive, source, &dest, &request.entry, &entry.repo));
         outcome.state = match result {
             Ok(Pinned::Installed) => format!("completed: updated {} to {}", request.entry, source.tag),
+            Ok(Pinned::InstalledOldKept(left)) => format!(
+                "completed: updated {} to {}; the previous version could not be deleted and is still in {}",
+                request.entry,
+                source.tag,
+                left.display()
+            ),
             Ok(Pinned::AlreadyCurrent) => format!("completed: {} is already at {}", request.entry, source.tag),
             Err(error) => {
                 outcome.errors.push(error);

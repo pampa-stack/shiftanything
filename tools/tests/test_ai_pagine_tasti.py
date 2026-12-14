@@ -61,6 +61,16 @@ class Tasti(unittest.TestCase):
         self.assertEqual(nuovo.count('data-ai-install="ai-a--uno"'), 3)
         self.assertEqual(nuovo.count('data-ai-install="ai-b--due"'), 3)
 
+    def test_il_tasto_torna_nelle_pagine_vere_in_scheda_riga_e_dettaglio(self):
+        """Parte dalle pagine committate (a capo vero prima di `detail-facts`), non da una pagina costruita a mano."""
+        voci, installabili = tasti.carica()
+        for pagina_ in tasti.PAGINE:
+            testo = pagina_.read_text(encoding="utf-8")
+            id_ = sorted(installabili)[0]
+            senza = tasti.riallinea(testo, voci, installabili - {id_})
+            self.assertLess(senza.count(f'data-ai-install="{id_}"'), testo.count(f'data-ai-install="{id_}"'), pagina_.name)
+            self.assertEqual(tasti.riallinea(senza, voci, installabili), testo, pagina_.name)
+
     def test_le_pagine_committate_sono_allineate(self):
         voci, installabili = tasti.carica()
         for pagina_ in tasti.PAGINE:

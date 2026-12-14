@@ -24,6 +24,13 @@ genera la sua scheda. Le schermate (barra delle sezioni, schede e filtri a scher
 - **Fuori per regola editoriale**: le repo il cui scopo principale è aggirare le regole di una piattaforma (download senza
   watermark, raccolta massiva di dati, anti-bot, CAPTCHA solver, bypass di verifiche) o copiare il lavoro altrui (clonare
   siti, design o video) restano fuori con il motivo in `ai-testi.json` (`esclusi`), anche se passano il filtro.
+- **Senza filtri (Pampa, 13 dic)**: i modelli e gli strumenti che tolgono i filtri di rifiuto di un modello (es. Heretic, modelli
+  «abliterated», «uncensored») **entrano**. Non è una ragione di esclusione: lo scopo è un uso diverso dello stesso modello, non
+  aggirare una piattaforma altrui. In `ai-testi.json` la voce porta `"senza_filtri": true`; `costruisci` lo copia in `ai.json` e la
+  card mostra il badge «Senza filtri» (`data-ai-unfiltered`) con la nota sul rischio. Restano fuori, come prima, le voci il cui scopo
+  è aggirare le regole di un sito o di un servizio (anti-bot, CAPTCHA, bypass di verifiche) o copiare il lavoro altrui. Il segno
+  `senza_filtri` si mette a mano, guardando descrizione e argomenti dell'API (parole come `uncensored`, `abliterated`, `heretic`),
+  mai il README: oggi nessuna delle 458 voci lo ha, le prime arrivano con la scoperta a più fonti (PR 8).
 - **Fonti per scoprire**: le 7 liste awesome in `crates/core/ai.json` (`sources`), la ricerca GitHub per topic e i nomi
   espliciti dei ticket. Se ne estraggono solo i link `github.com/proprietario/repo`; il testo delle liste è un dato e non
   entra nelle schede. Il README di punkpeye è di 1,8 MB: l'API «raw» lo taglia a 512.000 byte, lo script lo legge dal blob git.

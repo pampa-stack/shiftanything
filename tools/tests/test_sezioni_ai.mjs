@@ -199,29 +199,21 @@ for (const language of ['it', 'en']) {
     favorites.clear();
     const page = await openPage(language);
     try {
-      // barra: ordine di DESIGN. App, AI, Explain e Prompticraft si aprono.
-      // Prompticraft tiene «In arrivo» (#214). Creator resta spenta.
+      // barra: App, Repo, AI, Explain e Creator, tutte accese: una sezione che non funziona non si mostra (0.30).
       const bar = await page.run(`(() => { const nav = document.querySelector('nav.sections'); return {label: nav.getAttribute('aria-label'),
         items: [...nav.querySelectorAll('.section-tab')].map(b => ({text: b.firstChild.textContent, soon: b.querySelector('.soon-tag')?.textContent ?? null, current: b.getAttribute('aria-current'), disabled: b.getAttribute('aria-disabled'), described: b.getAttribute('aria-describedby') && document.getElementById(b.getAttribute('aria-describedby')).textContent.length > 0})),
-        separatorBefore: nav.querySelector('[role=separator]').nextElementSibling.textContent.startsWith('Prompticraft')}; })()`);
+        }; })()`);
       assert.equal(bar.label, language === 'it' ? 'Sezioni' : 'Sections');
-      assert.deepEqual(bar.items.map(item => item.text), ['App', 'Repo', 'AI', 'Explain', 'Creator', 'Prompticraft']);
-      assert.deepEqual(bar.items.map(item => item.current), ['page', null, null, null, null, null]);
-      // AI è accesa (0.24). Explain è accesa (#226). Creator è accesa (#212).
-      // Prompticraft si apre e tiene «In arrivo» (#214): non è aria-disabled.
-      assert.deepEqual(bar.items.map(item => item.disabled), [null, null, null, null, null, null]);
-      assert.deepEqual(bar.items.map(item => item.soon), [null, null, null, null, null, w.soon]);
+      assert.deepEqual(bar.items.map(item => item.text), ['App', 'Repo', 'AI', 'Explain', 'Creator']);
+      assert.deepEqual(bar.items.map(item => item.current), ['page', null, null, null, null]);
+      // AI, Explain e Creator sono accese: nessuna voce è aria-disabled e nessuna porta «In arrivo».
+      assert.deepEqual(bar.items.map(item => item.disabled), [null, null, null, null, null]);
+      assert.deepEqual(bar.items.map(item => item.soon), [null, null, null, null, null]);
       assert.ok(bar.items.filter(item => item.disabled || item.soon).every(item => item.described), 'il motivo letto dallo screen reader c\'è');
-      assert.equal(bar.separatorBefore, true);
       await page.run(click('[data-section-tab="creator"]'));
       await waitFor(async () => {
         assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').firstChild.textContent"), 'Creator');
         assert.equal(await page.run("document.querySelector('[data-creator-panel]').hidden"), false);
-      });
-      await page.run(click('[data-section-tab="prompticraft"]'));
-      await waitFor(async () => {
-        assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').firstChild.textContent"), 'Prompticraft');
-        assert.equal(await page.run("document.querySelector('[data-prompticraft-panel]').hidden"), false);
       });
       await page.run(click('[data-section-tab="app"]'));
       await waitFor(async () => {
@@ -242,9 +234,9 @@ for (const language of ['it', 'en']) {
       assert.equal(await arrow('ArrowRight'), 'Repo');
       assert.equal(await arrow('ArrowRight'), 'AI');
       assert.equal(await arrow('ArrowRight'), 'Explain');
-      assert.equal(await arrow('End'), 'Prompticraft');
+      assert.equal(await arrow('End'), 'Creator');
       assert.equal(await arrow('ArrowRight'), 'App');
-      assert.equal(await arrow('ArrowLeft'), 'Prompticraft');
+      assert.equal(await arrow('ArrowLeft'), 'Creator');
       assert.equal(await arrow('Home'), 'App');
 
     } finally {
@@ -277,29 +269,32 @@ for (const language of ['it', 'en']) {
         assert.equal(await page.run("document.querySelector('[data-result-count]').closest('[aria-live]') !== null"), true);
         assert.equal(await page.run("document.querySelector('.app').dataset.section"), 'ai');
         // schede della sezione AI: Catalogo e Preferiti attive, le altre tre spente con «in arrivo»; le schede della sezione App sono nascoste
-        assert.deepEqual(await page.run("[...document.querySelectorAll('.bar .seg > *')].filter(e => !e.hidden && !e.classList.contains('sr-only')).map(e => [e.dataset.aiSoon ?? 'on', e.getAttribute('aria-disabled'), e.hasAttribute('aria-pressed') && e.getAttribute('aria-pressed')])").then(rows => rows.map(([a, b]) => [a, b])), [['on', null], ['on', null], ['installed', 'true'], ['starter', 'true'], ['ranking', 'true']]);
-        assert.equal(await page.run("document.querySelectorAll('[data-ai-soon] .soon-tag').length"), 3);
-        assert.equal(await page.run("[...document.querySelectorAll('[data-ai-soon] .soon-tag')].every(e => e.textContent.trim().toLowerCase().includes(" + JSON.stringify(w.soon.toLowerCase().replace('in ', 'in ')) + "))"), true);
+        assert.deepEqual(await page.run("[...document.querySelectorAll('.bar .seg > *')].filter(e => !e.hidden && !e.classList.contains('sr-only')).map(e => [e.dataset.aiSoon ?? 'on', e.getAttribute('aria-disabled'), e.hasAttribute('aria-pressed') && e.getAttribute('aria-pressed')])").then(rows => rows.map(([a, b]) => [a, b])), [['on', null], ['on', null]]);
+        assert.equal(await page.run("document.querySelectorAll('[data-ai-soon]').length"), 0);
         // i tre filtri nuovi e il segmento per tipo si vedono, quello Tutte · Base · Avanzate no
         assert.equal(await page.run("['stars_min','level_ai','program'].every(n => document.querySelector('[data-filter='+n+']').closest('label').getClientRects().length > 0)"), true);
         assert.equal(await page.run("document.querySelector('[data-catalog-level]').closest('.seg').getClientRects().length"), 0);
 
       });
-      // ogni scheda ha il suo tasto Installa: attivo per le voci con installazione verificata (#211), «in arrivo»
-      // per le altre; nessuno porta un comando nativo, anche dopo che il ciclo di native.js ha girato
+      // il tasto Installa c'è solo sulle voci con installazione verificata (#211) ed è attivo; le altre non hanno nessun tasto,
+      // né spento né «in arrivo», in card, riga e dettaglio; nessuno porta un comando nativo, anche dopo che il ciclo di native.js ha girato
       await sleep(3000);
-      const install = await page.run("[...document.querySelectorAll('.cell[data-section=\"ai\"] .c-acts > :first-child')].map(b=>({id:b.dataset.aiInstall,tag:b.tagName,disabled:b.disabled,text:b.textContent,kind:b.dataset.aiKind||null,native:b.hasAttribute('data-native-app')}))");
+      const install = await page.run("[...document.querySelectorAll('.cell[data-section=\"ai\"]')].map(c=>({id:c.dataset.app,buttons:[...c.querySelectorAll('[data-ai-install]')].map(b=>({tag:b.tagName,disabled:b.disabled,text:b.textContent,kind:b.dataset.aiKind||null,native:b.hasAttribute('data-native-app')}))}))");
       assert.equal(install.length, ai.entries.length);
-      assert.ok(install.every(b => b.tag === 'BUTTON' && !b.native), 'nessun comando nativo sui tasti AI');
-      for (const b of install) {
-        if (installable.has(b.id)) {
-          assert.equal(b.disabled, false, b.id);
-          assert.equal(b.text, language === 'it' ? 'Installa' : 'Install', b.id);
-          assert.equal(b.kind, ai.entries.find(entry => entry.id === b.id).kind, b.id);
+      for (const c of install) {
+        if (installable.has(c.id)) {
+          assert.equal(c.buttons.length, 1, c.id);
+          const b = c.buttons[0];
+          assert.ok(b.tag === 'BUTTON' && !b.native, `${c.id}: nessun comando nativo sul tasto AI`);
+          assert.equal(b.disabled, false, c.id);
+          assert.equal(b.text, language === 'it' ? 'Installa' : 'Install', c.id);
+          assert.equal(b.kind, ai.entries.find(entry => entry.id === c.id).kind, c.id);
         } else {
-          assert.ok(b.disabled && w.install.test(b.text), `${b.id}: Installa disattivato con «in arrivo»`);
+          assert.equal(c.buttons.length, 0, `${c.id}: nessun tasto Installa spento`);
         }
       }
+      assert.equal(await page.run("document.querySelectorAll('[data-ai-install][disabled]').length"), 0, 'nessun Installa spento nella pagina');
+      assert.equal(await page.run("/in arrivo|coming soon/i.test([...document.querySelectorAll('.cell[data-section=\"ai\"] button')].map(b=>b.textContent).join(' '))"), false, 'nessun tasto «in arrivo» nelle schede AI');
       // ogni scheda: l'etichetta del livello, il tipo e la funzione sotto il nome
       const cards = await page.run("Object.fromEntries([...document.querySelectorAll('.catalog-grid .cell[data-section=\"ai\"]')].map(c => [c.dataset.app, {level: c.querySelector('[data-ai-level]')?.textContent, tag: c.querySelector('.c-tag').textContent, box: c.querySelector('.ai-explain p')?.textContent}]))");
       for (const entry of ai.entries) {
@@ -329,11 +324,6 @@ for (const language of ['it', 'en']) {
       await page.run("document.querySelector('.cell[data-section=ai] [data-app-detail]').click()");
       await waitFor(async () => {
         assert.equal(await page.run("document.querySelector('.catalog-detail').hidden"), false);
-      });
-      await page.run(click('[data-ai-soon="starter"]'));
-      await observeFor(async () => {
-        assert.equal(await page.run("document.querySelector('.catalog-detail').hidden"), false, 'una scheda spenta non chiude il dettaglio');
-        assert.equal(await page.run("document.querySelector('[data-ai-soon=starter]').hasAttribute('aria-pressed')"), false, 'una scheda spenta non diventa un tasto a due stati');
       });
       // il cambio di sezione con il dettaglio aperto porta il fuoco sulla voce premuta, non sul corpo della pagina
       await page.run(click('[data-section-tab="app"]'));
@@ -677,9 +667,9 @@ for (const language of ['it', 'en']) {
       // testo da 4,5:1 e bordi dei campi da 3:1 (regola 21). Con AI «In arrivo» restano i controlli generici
       // della sezione App, incluso il soon-tag nuovo sulla voce AI; le prove AI-specifiche si riprendono all'accensione.
       const ratioOf = (selector, property) => page.run(`window.__contrast(${JSON.stringify(selector)}, ${JSON.stringify(property)})`);
-      const text = ['.sections .section-tab[aria-current=page]', '.sections [data-section-tab=creator]', '.sections [data-section-tab=prompticraft] .soon-tag', '.catalog-filters label'];
+      const text = ['.sections .section-tab[aria-current=page]', '.sections [data-section-tab=creator]', '.catalog-filters label'];
       if (soon) text.push('.sections [data-section-soon=ai] .soon-tag');
-      else text.push('[data-ai-soon=starter] .soon-tag', '.ai-explain p', '.explain-label', '.catalog-filters label.is-set', '[data-explain=beginner]');
+      else text.push('.ai-explain p', '.explain-label', '.catalog-filters label.is-set', '[data-explain=beginner]');
       for (const selector of text) {
         assert.ok(await ratioOf(selector, 'color') >= 4.5, `contrasto del testo di ${selector}: ${await ratioOf(selector, 'color')}`);
       }
@@ -694,7 +684,7 @@ for (const language of ['it', 'en']) {
       await page.send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'Tab', code: 'Tab'});
       const rings = ['.sections [data-section-tab=explain]'];
       if (soon) rings.push('.sections [data-section-soon=ai]');
-      else rings.push('.sections [data-section-tab=ai]', '[data-ai-soon=installed]', '[data-explain=expert]', '[data-catalog-kind=mcp]');
+      else rings.push('.sections [data-section-tab=ai]', '[data-explain=expert]', '[data-catalog-kind=mcp]');
       for (const selector of rings) {
         const ring = await page.run(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); e.focus(); const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineColor]; })()`);
         assert.deepEqual(ring, ['solid', '2px', 'rgb(233, 255, 116)'], `anello di fuoco di ${selector}`);

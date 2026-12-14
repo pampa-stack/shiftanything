@@ -20,6 +20,16 @@
     if (!link) return;
     event.preventDefault();
     event.stopImmediatePropagation();
+    // Le ancore del feed Repo (data-repo-link, ai-repo.js #717) aprono il repo con
+    // open_repo_link prima del ramo catalogo: i loro id (repo-<owner>-<repo>) non sono
+    // nel catalogo e open_catalog_link li rifiuterebbe.
+    const repoLink = link.dataset.repoLink;
+    if (repoLink) {
+      invoke('open_repo_link', {url: repoLink}).then(() => {
+        status.textContent = it ? 'Link aperto nel browser esterno' : 'Link opened in external browser';
+      }).catch(error => {status.textContent=String(error);});
+      return;
+    }
     const social = new Map([
       ['https://promptica.it/','website'],
       ['https://www.linkedin.com/company/promptica/','linkedin'],

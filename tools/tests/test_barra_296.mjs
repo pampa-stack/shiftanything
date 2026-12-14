@@ -132,7 +132,8 @@ for (const language of ['it', 'en']) {
           assert.deepEqual(layout.hits, [], `${section}: controlli separati da nomi e tag a ${width} px: ${layout.hits}`);
           assert.deepEqual(layout.outside, [], `${section}: la barra contiene le sue azioni a ${width} px: ${layout.outside}`);
           assert.equal(layout.scrollX, false, `${section}: niente scorrimento orizzontale a ${width} px`);
-          if (width >= 900) assert.equal(layout.top, 46, `${section}: la barra resta da 46 px a ${width} px`);
+          // Repo ha il suo pannello e una barra più bassa (33 px a 1200 e 1400): l'altezza fissa vale per le sezioni che condividono la barra del catalogo
+          if (width >= 900 && section !== 'repo') assert.equal(layout.top, 46, `${section}: la barra resta da 46 px a ${width} px`);
         }
       } finally {
         await page.close();

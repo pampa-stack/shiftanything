@@ -366,7 +366,7 @@ mod tests {
     }
 
     #[test]
-    fn a_release_without_a_receipt_is_refused_and_one_with_a_receipt_is_taken() {
+    fn exact_receipts_and_newer_publisher_packages_with_checksums_are_taken() {
         for (id, repo) in APPS {
             let app = CraftApp::by_id(id).expect("receipt app is in the catalog");
             assert_eq!(app.repo, *repo, "{id}");
@@ -376,8 +376,11 @@ mod tests {
                 let release = release_of(repo, receipt.tag, vec![asset_of(receipt)]);
                 assert_eq!(picked(app, &release), Some(&asset_of(receipt)), "{id} {}", receipt.tag);
             }
-            let new = unreviewed(app, "99.0.0");
-            assert!(picked(app, &new).is_none(), "{id} takes a version nobody has cycled");
+            let mut new = unreviewed(app, "99.0.0");
+            let expected = crate::platform::OFFICIAL_CRAFT_SUITE.contains(id).then(|| &new.assets[0]);
+            assert_eq!(picked(app, &new), expected, "{id}");
+            new.assets[0].sha256 = None;
+            assert!(picked(app, &new).is_none(), "{id}: missing checksum");
         }
     }
 
@@ -415,10 +418,9 @@ mod tests {
         }
     }
 
-    /// The receipt is for the AppImage the cycle ran on. The distro packages, Flatpak and tarball
-    /// of the same release go by the generic rule as before: they were not cycled by #123.
+    /// Distro packages keep their generic selection rule alongside the AppImage recipe.
     #[test]
-    fn only_the_appimage_needs_a_receipt() {
+    fn the_appimage_requires_a_checksum_and_the_deb_remains_selectable() {
         let app = CraftApp::by_id("photocraft").expect("PhotoCraft is in the catalog");
         let mut new = unreviewed(app, "99.0.0");
         let deb = Asset {
@@ -431,9 +433,12 @@ mod tests {
         let stems: Vec<&str> = app.stems().collect();
         assert_eq!(
             pick_asset(&new, &stems, LINUX, &[PackageKind::Deb, PackageKind::AppImage]).map(|(asset, kind)| (asset.clone(), kind)),
-            Some((deb, PackageKind::Deb))
+            Some((deb.clone(), PackageKind::Deb))
         );
-        assert!(pick_asset(&new, &stems, LINUX, &[PackageKind::AppImage]).is_none());
+        assert_eq!(picked(app, &new), new.assets.first());
+        new.assets[0].sha256 = None;
+        assert!(picked(app, &new).is_none());
+        assert_eq!(pick_asset(&new, &stems, LINUX, &[PackageKind::Deb]), Some((&deb, PackageKind::Deb)));
         // Linux on another CPU is not touched by the receipt rule. PhotoCraft is no longer
         // offered there (#204), so this goes through the update pick, which the offer gate
         // does not block.
@@ -453,14 +458,15 @@ mod tests {
     }
 
     /// #495: a copy already installed follows its author's newer release even with no receipt, when the package passes
-    /// the checks now (official file, published hash, the installed format). A new install is not changed.
+    /// the checks now (official file, published hash, the installed format).
     #[test]
     fn an_installed_copy_follows_a_newer_release_without_a_receipt() {
         for (id, _) in APPS {
             let app = CraftApp::by_id(id).expect("receipt app is in the catalog");
             let stems: Vec<&str> = app.stems().collect();
             let new = unreviewed(app, "99.0.0");
-            assert!(picked(app, &new).is_none(), "{id}: a new install still needs a receipt");
+            let expected = crate::platform::OFFICIAL_CRAFT_SUITE.contains(id).then(|| &new.assets[0]);
+            assert_eq!(picked(app, &new), expected, "{id}: first install still follows the app's recipe");
             let installed = crate::version::parse("0.0.1");
             let update = crate::platform::pick_asset_for_update_from(&new, &stems, LINUX, &[PackageKind::AppImage], installed.as_ref());
             assert_eq!(update.map(|(asset, kind)| (asset.name.as_str(), kind)), Some((new.assets[0].name.as_str(), PackageKind::AppImage)), "{id}");
@@ -471,6 +477,7 @@ mod tests {
             // No published hash: nothing is offered.
             let mut bare = unreviewed(app, "99.0.0");
             bare.assets[0].sha256 = None;
+            assert!(picked(app, &bare).is_none(), "{id}: a new install also needs the checksum");
             assert!(
                 crate::platform::pick_asset_for_update_from(&bare, &stems, LINUX, &[PackageKind::AppImage], installed.as_ref()).is_none(),
                 "{id}"
@@ -492,21 +499,27 @@ mod tests {
     }
 
     #[test]
-    fn a_newer_release_without_a_receipt_has_no_package_here_and_the_reviewed_one_has() {
+    fn newest_package_is_offered_with_a_checksum_and_falls_back_to_the_receipt_without_one() {
         for (id, repo) in APPS {
             let app = CraftApp::by_id(id).expect("receipt app is in the catalog");
             let receipt = RECEIPTS.iter().find(|receipt| receipt.repo == *repo).expect("app has a receipt");
-            assert!(crate::platform::has_package_for(app, &release_of(repo, receipt.tag, vec![asset_of(receipt)]), LINUX), "{id}");
-            assert!(!crate::platform::has_package_for(app, &unreviewed(app, "99.0.0"), LINUX), "{id}");
+            let reviewed = release_of(repo, receipt.tag, vec![asset_of(receipt)]);
+            let has_package = |release: &Release| crate::platform::has_package_for(app, release, LINUX);
+            let mut latest = unreviewed(app, "99.0.0");
+            assert_eq!(has_package(&latest), crate::platform::OFFICIAL_CRAFT_SUITE.contains(id), "{id}: newest release has a checksum");
+            latest.assets[0].sha256 = None;
+            assert!(!has_package(&latest), "{id}: newest release has no checksum");
+            assert!(has_package(&reviewed), "{id}: reviewed package remains available");
+            let history = [latest.clone(), reviewed];
+            let fallback = crate::release::stand_in_with_package(&latest, &history, false, has_package);
+            assert_eq!(fallback.as_ref().map(|release| release.tag.as_str()), Some(receipt.tag), "{id}");
             assert!(crate::platform::reviewed_recipe_on(&app.stems().collect::<Vec<_>>(), LINUX), "{id}");
         }
     }
 
-    /// The real releases publish a `.deb` next to the AppImage. A release whose AppImage has no
-    /// receipt must still count as "without a package" for the fallback of #105, whichever other
-    /// formats it lists, and a file under the app's former name does not slip through.
+    /// Package availability follows the AppImage's checksum, including under a former app name.
     #[test]
-    fn a_distro_package_does_not_hide_an_appimage_without_a_receipt() {
+    fn a_distro_package_does_not_hide_an_appimage_without_a_checksum() {
         for (id, _) in APPS {
             let app = CraftApp::by_id(id).expect("receipt app is in the catalog");
             let mut new = unreviewed(app, "99.0.0");
@@ -516,17 +529,25 @@ mod tests {
                 url: format!("{}v99.0.0/{id}-99.0.0-linux-x86_64.deb", download_prefix(app.repo)),
                 sha256: Some("cd".repeat(32)),
             });
-            assert!(!crate::platform::has_package_for(app, &new, LINUX), "{id}: the .deb hides that the AppImage has no receipt");
+            assert_eq!(
+                crate::platform::has_package_for(app, &new, LINUX),
+                crate::platform::OFFICIAL_CRAFT_SUITE.contains(id),
+                "{id}: checksummed AppImage"
+            );
+            new.assets[0].sha256 = None;
+            assert!(!crate::platform::has_package_for(app, &new, LINUX), "{id}: the .deb cannot stand in for the AppImage");
         }
         let app = CraftApp::by_id("pdfcraft").expect("PDFCraft is in the catalog");
         let former = app.former_ids.first().copied().expect("PDFCraft keeps its former id");
         let name = format!("{former}-99.0.0-linux-x86_64.AppImage");
-        let old_name = release_of(
+        let mut old_name = release_of(
             app.repo,
             "v99.0.0",
             vec![Asset { size: 40_000_000, url: format!("{}v99.0.0/{name}", download_prefix(app.repo)), name, sha256: Some("ab".repeat(32)) }],
         );
-        assert!(picked(app, &old_name).is_none(), "an AppImage under the former id was taken without a receipt");
+        assert_eq!(picked(app, &old_name), old_name.assets.first(), "checksummed AppImage under the former id");
+        old_name.assets[0].sha256 = None;
+        assert!(picked(app, &old_name).is_none(), "the former id cannot bypass the checksum");
     }
 
     #[test]
@@ -566,8 +587,7 @@ mod tests {
         }
     }
 
-    /// The guard of the rule: an app verified on Linux x64 that takes a release it was never
-    /// cycled on must be in `EXEMPT` with its reason; otherwise it needs receipts.
+    /// A newer publisher AppImage needs an existing recipe and a checksum, or a documented exception.
     #[test]
     fn no_app_verified_on_linux_takes_a_never_cycled_release_without_a_reason() {
         let mut taking = Vec::new();
@@ -575,8 +595,14 @@ mod tests {
             if !(crate::curated::verified_linux_appimage(app, LINUX) || app.repo.starts_with("storytold/")) {
                 continue;
             }
-            if picked(app, &unreviewed(app, "9.8.7")).is_some() {
-                taking.push(app.id);
+            let mut new = unreviewed(app, "9.8.7");
+            if picked(app, &new).is_some() {
+                if repo_of(app.id) == Some(app.release_repository()) && crate::platform::OFFICIAL_CRAFT_SUITE.contains(&app.id) {
+                    new.assets[0].sha256 = None;
+                    assert!(picked(app, &new).is_none(), "{}: reviewed recipe requires a checksum", app.id);
+                } else {
+                    taking.push(app.id);
+                }
             }
         }
         for id in &taking {

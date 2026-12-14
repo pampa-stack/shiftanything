@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3 -B
 """Run one proof command with an unlocked, private Keychain; passwords use stdin only."""
 import sys
 
@@ -20,10 +20,10 @@ import subprocess
 import time
 from system_preferences import (system_preference_name, loaded_launchd_labels,
                                 loaded_preference_label, launchd_notice,
-                                running_launchd_apps, application_still_running)
+                                running_launchd_apps, application_still_running, retry_interrupted)
 
 
-def preference_domain_snapshot(root):
+def preference_domain_snapshot(root, *, include_byhost=True):
     """Names and lstat metadata only; never read a personal preference value."""
     result = {}
     if not root.exists() and not root.is_symlink():
@@ -36,8 +36,8 @@ def preference_domain_snapshot(root):
             if entry.is_symlink():
                 raise RuntimeError(f"STOP: cannot monitor symlinked preference domain {path}")
             if entry.is_dir(follow_symlinks=False):
-                if entry.name == 'ByHost':
-                    result.update(preference_domain_snapshot(path))
+                if include_byhost and entry.name == 'ByHost':
+                    result.update(preference_domain_snapshot(path, include_byhost=False))
                 continue
             value = entry.stat(follow_symlinks=False)
             result[str(path)] = (value.st_dev, value.st_ino, value.st_mode,
@@ -159,19 +159,19 @@ def profile_app_identifiers(home, signature_cache):
 
 
 class PreferenceGuard:
-    def __init__(self, root, home=None):
+    def __init__(self, root, home=None, *, inspect_launchd=True):
         self.root = root
         self.home = home
         self.known_app_domains = set()
-        self.launchd_labels = loaded_launchd_labels()
-        self.launchd_apps = running_launchd_apps(self.launchd_labels)
+        self.launchd_labels = loaded_launchd_labels() if inspect_launchd else frozenset()
+        self.launchd_apps = running_launchd_apps(self.launchd_labels) if inspect_launchd else {}
         self.before = self.snapshot()
 
     def snapshot(self):
         try:
-            return preference_domain_snapshot(self.root)
+            return retry_interrupted(preference_domain_snapshot, self.root)
         except OSError as error:
-            raise RuntimeError(f'STOP: cannot monitor preference domains in {self.root}') from error
+            raise RuntimeError(f'STOP: cannot monitor preference domains in {self.root}: {error}') from error
 
     def check(self):
         self.known_app_domains.update(profile_app_domains(self.home))
@@ -373,7 +373,7 @@ def command_options(argv):
     if not 1 <= timeout <= 1800:
         raise ValueError("command timeout must be from 1 to 1800 seconds")
     if len(argv) < 3 or argv[1] != "--":
-        raise ValueError("usage: keychain-session.py <profile> [--timeout seconds] -- <command> [args]")
+        raise ValueError("usage: keychain-session.py <profile> [--preferences-only] [--timeout seconds] -- <command> [args]")
     return Path(argv[0]), argv[2:], timeout
 
 
@@ -385,6 +385,11 @@ def main(argv):
             raise ValueError('identity guard requires an owned metadata seed path')
         identity_seed = Path(argv[2])
         argv = [argv[0], *argv[3:]]
+    preferences_only = argv[1:2] == ['--preferences-only']
+    if preferences_only:
+        if identity_seed is not None or argv[2:3] in (['--identity-guard'], ['--cleanup-new-entries']):
+            raise ValueError('preference-only and entry inventory modes are distinct')
+        argv = [argv[0], *argv[2:]]
     cleanup_new = argv[1:2] == ['--cleanup-new-entries']
     if identity_seed is not None and cleanup_new:
         raise ValueError('identity guard and legacy cleanup are distinct explicit modes')
@@ -398,9 +403,11 @@ def main(argv):
     preference_paths(before)  # Refuse writes unless both personal values can be restored.
     # The login home comes from the account database, not the proof's HOME override.
     login_home = Path(pwd.getpwuid(os.getuid()).pw_dir)
+    if preferences_only and retry_interrupted((login_home / 'Library').is_symlink):
+        raise RuntimeError('STOP: cannot monitor Preferences under a linked Library')
     guard = (IdentityPreferenceGuard(login_home, home, identity_seed) if identity_seed is not None else
              CleanupPreferenceGuard(login_home, home) if cleanup_new else
-             PreferenceGuard(login_home / 'Library/Preferences', home))
+             PreferenceGuard(login_home / 'Library/Preferences', home, inspect_launchd=not preferences_only))
     try:
         chain, password = configure(home, env)
         if preferences(real_env) != before:

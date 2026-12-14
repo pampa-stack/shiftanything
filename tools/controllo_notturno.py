@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 
+import aggiorna_release
 import controllo_automatico as controllo
 import pr_automatica
 
@@ -26,12 +27,31 @@ FILES = [path.relative_to(ROOT) for path in (
 )]
 
 
-def snapshot(cards, verified, work, today, reader=controllo.releases.github, ref_reader=controllo.standard.flathub_commit):
+class _Releases:
+    """Adatta un lettore per repository all'interfaccia batch di grouped_releases."""
+
+    def __init__(self, reader):
+        self.reader = reader
+        self.calls = 0
+
+    def read(self, repos, save):
+        errors = {}
+        for repo in repos:
+            try:
+                save(repo, self.reader(repo))
+                self.calls += 1
+            except (ValueError, OSError, subprocess.TimeoutExpired) as why:
+                errors[repo] = str(why)[:200]
+        return errors
+
+
+def snapshot(cards, verified, work, today, reader=aggiorna_release.github, ref_reader=controllo.standard.flathub_commit):
     """Rilegge i metadati una volta per fonte. Le impronte non contengono date di osservazione."""
     standard = controllo.standard
     with tempfile.TemporaryDirectory(dir=work) as tmp:
-        cache = standard.Cache(Path(tmp), reader)
-        releases, errors = controllo.read_releases(controllo.to_ask(cards, verified), cache)
+        cache = standard.BatchReleaseCache(Path(tmp), today)
+        github = _Releases(reader)
+        releases, errors = controllo.grouped_releases(controllo.to_ask(cards, verified), cache, github)
         if errors:
             raise controllo.Refused(f"release non disponibili per {len(errors)} schede: {', '.join(sorted(errors))}")
     allowed = standard.flathub_verificati()
@@ -54,7 +74,7 @@ def snapshot(cards, verified, work, today, reader=controllo.releases.github, ref
         age = standard.age_days(release or {}, today)
         payload = [card, systems, identity, age is not None and age > standard.RELEASE_MAX_DAYS, refs.get(flatpak)]
         fingerprints[app_id] = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
-    return {"apps": fingerprints, "releases": releases, "flathub": refs, "calls": cache.calls}
+    return {"apps": fingerprints, "releases": releases, "flathub": refs, "calls": github.calls}
 
 
 def scegli(snapshot, previous, today):

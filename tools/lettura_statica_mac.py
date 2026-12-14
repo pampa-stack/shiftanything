@@ -31,6 +31,9 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from standard_installabile import write_json
+
 MIN_FREE = 6 * 1024**3
 MACHO = (b"\xcf\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"\xca\xfe\xba\xbe", b"\xbe\xba\xfe\xca", b"\xca\xfe\xba\xbf", b"\xce\xfa\xed\xfe")
 ARCHIVES = (".dmg", ".zip", ".tar.gz", ".tgz", ".tar.xz", ".tar.bz2", ".pkg")
@@ -126,6 +129,18 @@ def load_plist(data):
 def read_bundle(bundle, run=command, stage=None):
     """`stage`: una cartella dove fare la copia privata su cui si verifica la firma, come fa il launcher (il pacchetto aperto è in sola lettura e può
     portare attributi del Finder che `codesign --strict` rifiuta). Senza, si verifica il bundle così com'è."""
+    def archs(executable):
+        code, output, _ = run(["/usr/bin/lipo", "-archs", str(executable)])
+        return output.split() if not code else ["script"]
+
+    found = read_bundle_metadata(bundle, archs)
+    if "error" in found:
+        return found
+    found["signature"], found["team"] = signature_of(staged_copy(bundle, stage, run) if stage else bundle, run)
+    return found
+
+
+def read_bundle_metadata(bundle, read_archs):
     info_path = bundle / "Contents/Info.plist"
     if not info_path.is_file() or not info_path.resolve().is_relative_to(bundle.resolve()):
         return {"error": "Info.plist assente o fuori dal bundle"}
@@ -133,18 +148,18 @@ def read_bundle(bundle, run=command, stage=None):
         info = load_plist(info_path.read_bytes())
     except (ValueError, OSError):
         return {"error": "Info.plist illeggibile"}
+    if not isinstance(info, dict):
+        return {"error": "Info.plist illeggibile"}
     executable = bundle / "Contents/MacOS" / str(info.get("CFBundleExecutable") or "")
     found = {"bundle_name": bundle.name.removesuffix(".app"), "bundle_id": info.get("CFBundleIdentifier"),
              "version": info.get("CFBundleShortVersionString"), "minimum_macos": info.get("LSMinimumSystemVersion")}
     if not executable.is_file() or not executable.resolve().is_relative_to(bundle.resolve()):
         return {**found, "error": "eseguibile principale assente"}
-    code, archs, _ = run(["/usr/bin/lipo", "-archs", str(executable)])
-    found["archs"] = archs.split() if not code else ["script"]
-    found["signature"], found["team"] = signature_of(staged_copy(bundle, stage, run) if stage else bundle, run)
+    found["archs"] = read_archs(executable)
     return found
 
 
-def walk(directory):
+def walk(directory, archives=ARCHIVES):
     """Bundles, nested archives and Mach-O files of an opened package; links are never followed."""
     bundles, nested, binaries = [], [], []
     for parent, dirs, files in os.walk(directory, followlinks=False):
@@ -159,7 +174,7 @@ def walk(directory):
             path = Path(parent) / name
             if path.is_symlink() or not path.is_file():
                 continue
-            if name.lower().endswith(ARCHIVES):
+            if name.lower().endswith(archives):
                 nested.append(path)
                 continue
             try:
@@ -262,6 +277,16 @@ def expand_and_read_pkg(package, folder, found, run=command):
     code, _, err = run(["/usr/sbin/pkgutil", "--expand-full", str(package), str(expanded)], 600)
     if code:
         return "pacchetto non espandibile: " + err.strip()[-200:]
+    def read_app(app):
+        stage = folder / "copie" / "pkg-0"
+        reading = read_bundle(app, run, stage=stage)
+        shutil.rmtree(stage, ignore_errors=True)
+        return reading
+
+    return read_expanded_pkg(expanded, found, read_app)
+
+
+def read_expanded_pkg(expanded, found, read_app):
     if expanded.is_symlink() or not expanded.is_dir():
         return "contenuto espanso illeggibile"
     wrappers = sorted(path for path in expanded.iterdir() if path.is_dir() and not path.is_symlink() and path.name.endswith(".pkg"))
@@ -354,12 +379,7 @@ def expand_and_read_pkg(package, folder, found, run=command):
                      programs=sorted(str(path.relative_to(home)) for home, path in binaries
                                      if os.access(path, os.X_OK) and path.suffix not in (".dylib", ".so"))[:20])
         return None
-    app = bundles[0]
-    # La firma si verifica sulla copia privata, come per gli archivi: il contenuto espanso può portare
-    # gli attributi del Finder che `codesign --strict` rifiuta (#506).
-    stage = folder / "copie" / "pkg-0"
-    reading = read_bundle(app, run, stage=stage)
-    shutil.rmtree(stage, ignore_errors=True)
+    reading = read_app(bundles[0])
     found.update(bundles=[{**reading, "depth": 1}], nested=False, binaries=0)
     return None
 
@@ -423,8 +443,11 @@ def inspect(item, work, plan, deadline=None):
     result = {"id": item["id"], "asset": package_name, "sha256": item["sha256"], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     try:
         package = folder / package_name
+        limit = min(2_200_000_000, item["bytes"])
+        if limit <= 0 or limit != item["bytes"]:
+            return {**result, "rule": OUT, "why": "dimensione oltre il limite di lettura"}
         code, _, err = run(["/usr/bin/curl", "--proto", "=https", "--proto-redir", "=https", "-fLsS", "--max-time", "900",
-                                "--max-filesize", "2200000000", "-o", str(package), item["url"]], 920)
+                                "--max-filesize", str(limit), "--limit-rate", "8M", "-o", str(package), item["url"]], 920)
         if code:
             return {**result, "rule": OUT, "why": "download non riuscito: " + err.strip()[-200:], "retry": True}
         digest = hashlib.sha256()
@@ -433,7 +456,7 @@ def inspect(item, work, plan, deadline=None):
                 if deadline is not None and time.monotonic() >= deadline:
                     raise TimeoutError("finestra delle letture Mac terminata")
                 digest.update(block)
-        if digest.hexdigest() != item["sha256"]:
+        if package.stat().st_size != item["bytes"] or digest.hexdigest() != item["sha256"]:
             return {**result, "rule": OUT, "why": "il file scaricato non ha l'hash pubblicato"}
         if package_name.lower().endswith(".pkg"):
             code, out, _ = run(["/usr/sbin/pkgutil", "--check-signature", str(package)])
@@ -563,7 +586,7 @@ def main(argv=None):
     assert (work / ".lettura-statica").is_file(), "la cartella di lavoro non è di questo script"
     done = json.loads(args.esiti.read_text(encoding="utf-8")) if args.esiti.exists() else {}
     for reading in leggi_lotto(json.loads(args.elenco.read_text(encoding="utf-8")), work, done):
-        args.esiti.write_text(json.dumps(done, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+        write_json(args.esiti, done)
         print(len(done), reading["id"], reading["rule"], reading["why"], flush=True)
     print("FINE", flush=True)
     return 0

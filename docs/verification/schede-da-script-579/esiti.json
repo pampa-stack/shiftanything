@@ -1,0 +1,584 @@
+{
+  "candidates": 100,
+  "date": "2026-12-13",
+  "errors": 0,
+  "github_repos": 100,
+  "passes": 52,
+  "points": 4,
+  "repo": 0,
+  "repo_ids": {},
+  "requests": 4,
+  "results": {
+    "homebrew:athas": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:bdash": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:beaver-notes": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:bettercapture": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:chatty": {
+      "systems": {
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:cmd": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:contour": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:dbgate": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:dexed": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:dimble": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:ferdium": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:ftop": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:gitahead": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:gitcomet": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:gittyup": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:greycard": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:hyprmac": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:jellybox": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:mac-sai": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:mailx": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:motty": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:museeks": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:napari": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:notes-better": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:notesnook": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:ob-xf": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:opensuperwhisper": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:oxideterm": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:palmier-pro": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:peel": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:petrichor": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:phoenix-code": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:qtpass": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:quba": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:restfox": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:rio": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:rotki": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:rowel": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:shell360": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:sidex": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:smplayer": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:sourcegit": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:standard-notes": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:tablepro": {
+      "systems": {
+        "macos/arm64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:tabletist": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:tev": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:todometer": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:treesheets": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:vnote": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:weftcut": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:winc": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    },
+    "homebrew:witsy": {
+      "systems": {
+        "linux/x64": {
+          "passes": true
+        },
+        "macos/arm64": {
+          "passes": true
+        },
+        "windows/x64": {
+          "passes": true
+        }
+      }
+    }
+  }
+}

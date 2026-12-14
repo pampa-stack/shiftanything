@@ -145,12 +145,5 @@
     "asset": "Zephium-macOS-arm64.dmg",
     "sha256": "11c35eace71e21af87ccdbc3049f96d028850faf1c2013bcfc36d4b9b7d4bcdc",
     "bytes": 25732209
-  },
-  {
-    "id": "zigzag",
-    "url": "https://github.com/simpsoka/zigzag/releases/download/v0.1.22/ZigZag.dmg",
-    "asset": "ZigZag.dmg",
-    "sha256": "9b7a91ec2dff3c5217121f7843eb2e886a40e866fbc0ffe086350641326ea449",
-    "bytes": 79508897
   }
 ]

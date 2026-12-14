@@ -1,6 +1,9 @@
 {
-  "catalog": 733,
-  "install": {
+  "date": "2026-12-13",
+  "installa": 542,
+  "repo": 0,
+  "repo_classificati": 153,
+  "sistemi": {
     "freebsd/x64": {
       "dopo": 0,
       "prima": 0
@@ -10,11 +13,11 @@
       "prima": 0
     },
     "linux/x64": {
-      "dopo": 403,
+      "dopo": 440,
       "prima": 351
     },
     "macos/arm64": {
-      "dopo": 237,
+      "dopo": 236,
       "prima": 184
     },
     "macos/x64": {
@@ -22,8 +25,12 @@
       "prima": 0
     },
     "windows/x64": {
-      "dopo": 294,
+      "dopo": 350,
       "prima": 130
     }
+  },
+  "traguardi": {
+    "installa": [],
+    "repo": []
   }
 }

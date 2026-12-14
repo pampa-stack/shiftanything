@@ -376,7 +376,7 @@ mod tests {
         assert!(media.fetch(&app.id, Some(1)).is_err());
         write_atomic(&first, &vec![0xff; MAX_SCREENSHOT_BYTES + 1]).unwrap();
         assert!(media.fetch(&app.id, Some(0)).is_err());
-        assert!(media.fetch("wazuh", None).unwrap().starts_with(b"\x89PNG"));
+        assert!(media.fetch("penpot", None).unwrap().starts_with(b"\x89PNG"));
     }
 
     #[test]

@@ -1,0 +1,39 @@
+{
+  "homebrew:container-ps": {
+    "audience": {
+      "en": "People developing or testing software with Docker containers.",
+      "it": "Chi sviluppa o fa prove con container Docker."
+    },
+    "category": "sviluppo",
+    "description": {
+      "en": "Manage Docker containers from a panel. Start, stop or restart them and open a container console.",
+      "it": "Controlla i container Docker da un pannello. Puoi avviarli, fermarli, riavviarli e aprire la loro console."
+    }
+  },
+  "homebrew:macsvg": {
+    "release_license": {
+      "license": "MIT",
+      "source": "https://github.com/dsward2/macSVG#macsvg-13",
+      "tag": "1.2.0"
+    }
+  },
+  "homebrew:napari": {
+    "price": "free",
+    "price_source": "https://napari.org/workshops/intro-gui/block1-welcome/"
+  },
+  "homebrew:notesnook": {
+    "price": "freemium",
+    "price_source": "https://notesnook.com/pricing"
+  },
+  "homebrew:palmier-pro": {
+    "release_license": {
+      "license": "LicenseRef-Proprietary",
+      "source": "https://github.com/palmier-io/palmier-pro/blob/main/BINARY_LICENSE.md",
+      "tag": "1.0.5"
+    }
+  },
+  "homebrew:standard-notes": {
+    "price": "freemium",
+    "price_source": "https://standardnotes.com/plans"
+  }
+}

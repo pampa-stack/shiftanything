@@ -53,7 +53,7 @@ cleanup() {
         fi
     fi
     if [[ "$profile" == "$root/profile-$id."* && -f "$profile/.shift89-cycle" ]]; then
-        python3 -I - "$root" "$profile" "$out" <<'CLEANPY'
+        python3 -I -B - "$root" "$profile" "$out" <<'CLEANPY'
 from pathlib import Path
 import os,shutil,sys
 root,profile,out=map(Path,sys.argv[1:]); planned=set((root/'cleanup-paths.txt').read_text().splitlines())

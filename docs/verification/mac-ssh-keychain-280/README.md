@@ -18,8 +18,10 @@ non dimostra che lo sia anche nella sessione grafica.
 | Chiusura broker | PASS: EOF sul socket termina il processo; nessun broker rimasto |
 | Koharu / Doop | PASS: due cicli completi con broker, ricevute sotto; nessun dialogo di sistema |
 
-`/usr/bin/python3 -B keychain-session.py <profilo-assoluto> -- <comando> [argomenti]` richiede il
-marker `.shift280-profile`. Prima del comando esegue entrambe le verifiche
+`./keychain-session.py <profilo-assoluto> -- <comando> [argomenti]` avvia il Python Apple con
+`-B` e richiede il marker `.shift280-profile`. Chi invoca l'interprete esplicitamente deve usare
+`/usr/bin/python3 -B keychain-session.py` perché Python può scrivere bytecode già durante l'avvio.
+Prima del comando esegue entrambe le verifiche
 Security.framework; il broker resta vivo solo durante la prova. I tre helper
 compilati e `launch-probe.sh` devono essere nella cartella padre del profilo.
 `run-air.sh`/`run-air-inner.sh` riprendono il ciclo precedente, aggiungendo questo
@@ -29,6 +31,7 @@ Su Mac, dalla radice del clone, eseguire i test mirati con:
 
 ```sh
 /usr/bin/python3 -B docs/verification/mac-ssh-keychain-280/test_keychain_session.py
+/usr/bin/python3 -B docs/verification/mac-ssh-keychain-280/test_proof_bytecode.py
 /usr/bin/python3 -B docs/verification/mac-ssh-keychain-280/test_identity_entry_guard.py
 /usr/bin/python3 -B docs/verification/cicli-mac-026/parte-4/test_native_tcc.py
 ```

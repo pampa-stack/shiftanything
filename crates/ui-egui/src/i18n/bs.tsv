@@ -421,6 +421,7 @@ materialcraft	Preview materials in 2D and on 3D models.	Pregledajte materijale u
 	Waiting for another download…	Čeka se drugo preuzimanje…
 	{latest} is out, but Sh*ftAnything can't install it over this copy.	Izašla je verzija {latest}, ali Sh*ftAnything je ne može instalirati preko ove kopije.
 	{latest} has no package for this system yet.	Verzija {latest} još nema paket za ovaj sistem.
+	Update without a checksum: {latest} does not publish a SHA-256 for this package.	Update without a checksum: {latest} does not publish a SHA-256 for this package.
 	{name} launch options	{name}: opcije pokretanja
 	{name} wasn't opened: a quote in its launch options isn't closed.	{name} nije otvoren: navodnik u opcijama pokretanja nije zatvoren.
 

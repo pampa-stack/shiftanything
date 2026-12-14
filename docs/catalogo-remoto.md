@@ -310,6 +310,12 @@ così non le chiede uno per uno. Lo scrive `tools/feed_rilasci.py` con lo schema
   non bozza, non prerelease e non una nightly di canale separato (`separate_channel_nightly`: la versione del tag ha una parte `nightly` anche senza il flag).
   Lo script controlla che il testo di quelle funzioni sia ancora quello che riproduce; se è cambiato scrive le prime 15 release invece di indovinare.
   Misure e tetto: il file è sotto i 24 MiB (`MAX_BYTES`), e sopra il generatore non scrive niente: se succede si avvisa il MAIN prima di tagliare.
+- **Asset che restano fuori (#671, strada 1)**: quelli che il core non sceglie mai e non legge, cioè i nomi che finiscono per `DROPPED_SUFFIXES`
+  in `tools/feed_rilasci.py` (`.sig`, `.blockmap`, `.yml`, `.yaml`, `.zsync`, `.delta`, `.minisig`). Restano i checksum (`SHA256SUMS`, `SHA256SUMS.txt`,
+  `checksums.txt`) e le firme `.asc`. La lista non si copia a mano: il test `the_assets_the_feed_drops_are_never_picked_or_read`
+  (`crates/core/src/shift_releases.rs`) la legge dal generatore e prova contro il core che nessun suffisso sia un pacchetto, un nome rivisto,
+  un checksum o un `.asc`. Il generatore stampa i byte prima e dopo. Il tetto di 24 MiB resta quello della 0.29, scritto nel codice dei client già
+  pubblicati: v1 non si alza.
 - **`sequence`** = quella del file già pubblicato + 1, dopo aver verificato la firma del precedente con la chiave pubblica del catalogo (letto dall'URL
   pubblico, o da `--previous FILE|URL`). Un 404 sul precedente è un errore: solo la prima pubblicazione, con **`--prima`**, parte da 1 (e `--prima` con un feed
   già online è un errore). Una sequenza precedente che porterebbe la nuova a 2^40 o più ferma tutto. `build` e `pubblica` prendono un `flock`

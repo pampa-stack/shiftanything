@@ -198,6 +198,72 @@ mod tests {
 
     use super::*;
 
+    /// The suffixes the generator leaves out of the feed (#671): `DROPPED_SUFFIXES` in `tools/feed_rilasci.py`. Read from there, so the list
+    /// is proven against the core below and never copied by hand.
+    fn dropped_suffixes() -> Vec<String> {
+        let generator = include_str!("../../../tools/feed_rilasci.py");
+        let line = generator.lines().find(|line| line.starts_with("DROPPED_SUFFIXES = (")).expect("the generator names its dropped suffixes");
+        let list: Vec<String> = line.split('"').skip(1).step_by(2).map(str::to_ascii_lowercase).collect();
+        assert!(!list.is_empty(), "no suffix read from: {line}");
+        list
+    }
+
+    fn dropped(name: &str) -> bool {
+        let lower = name.to_ascii_lowercase();
+        dropped_suffixes().iter().any(|suffix| lower.ends_with(suffix.as_str()))
+    }
+
+    #[test]
+    fn the_assets_the_feed_drops_are_never_picked_or_read() {
+        // What the core reads besides the package: the checksum manifests, a nightly's descriptor and its detached `.asc`.
+        let mut read = vec!["SHA256SUMS.txt".to_string(), crate::nightly::MANIFEST_NAME.to_string(), "app-1.0.0-linux-x64.tar.gz.asc".to_string()];
+        read.extend(
+            [
+                crate::curated::KOPIA.repo,
+                crate::curated::TERMIX.repo,
+                crate::curated::OPENCODE.repo,
+                crate::curated::OPEN_PENCIL.repo,
+                crate::curated::MAGPIE.repo,
+            ]
+            .map(|repo| crate::release::checksum_manifest_name(repo).to_string()),
+        );
+        for name in &read {
+            assert!(!dropped(name), "the core reads {name}: the feed cannot drop it");
+        }
+        // What the core picks: every reviewed package and every file name a package kind knows.
+        for (repo, tags) in crate::release::receipt_tags() {
+            for tag in tags {
+                for asset in crate::release::reviewed_assets_of(&repo, &tag) {
+                    assert!(!dropped(&asset.name), "{repo} {tag}: the core picks {}", asset.name);
+                }
+            }
+        }
+        let suffixes = [
+            ".msi",
+            "-portable.zip",
+            "-setup.exe",
+            ".dmg",
+            ".zip",
+            ".pkg",
+            ".AppImage",
+            ".deb",
+            ".rpm",
+            ".pkg.tar.zst",
+            ".flatpak",
+            ".tar.gz",
+            ".tgz",
+            ".tar.xz",
+            ".txz",
+        ];
+        for package in suffixes {
+            assert!(!dropped(&format!("app-1.0.0-linux-x64{package}")), "{package} is a package");
+            for extra in dropped_suffixes() {
+                let name = format!("app-1.0.0-linux-x64{package}{extra}");
+                assert!(crate::platform::parse_asset_name(&name, &["app"]).is_none(), "{name} would be taken for a package");
+            }
+        }
+    }
+
     // A key made inside the test run, never the real one.
     fn key() -> SigningKey {
         SigningKey::from_bytes(&[7; 32])

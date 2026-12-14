@@ -5,6 +5,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -131,6 +132,27 @@ class Shape(unittest.TestCase):
         digests = [a["digest"] for a in json.loads(out.read_text())["releases"]["o/r"][0]["assets"]]
         self.assertEqual(digests, [None, None, DIGEST])
         self.assertIn("asset senza digest 2", log)
+
+    def test_assets_the_core_never_picks_or_reads_stay_out_and_checksums_and_signatures_stay_in(self):
+        names = [
+            "app-1.0.0.AppImage", "app-1.0.0.AppImage.zsync", "app-1.0.0.dmg", "app-1.0.0.dmg.BLOCKMAP", "latest.yml", "latest-mac.yaml",
+            "app-1.0.0.deb.sig", "app-1.0.0.tar.gz.asc", "app-1.0.0.tar.gz.minisig", "app-1.0.0.delta", "SHA256SUMS", "SHA256SUMS.txt",
+            "SHA256SUMS.txt.asc", "checksums.txt", "NIGHTLY.json",
+        ]
+        api = FakeApi({"o/r": [release("o/r", "v1.0.0", assets=[asset("o/r", "v1.0.0", name) for name in names])]})
+        out, log = build_to(self.dir.name, api, self.previous(4), {"o/r": 30})
+        kept = [a["name"] for a in json.loads(out.read_text())["releases"]["o/r"][0]["assets"]]
+        self.assertEqual(kept, ["app-1.0.0.AppImage", "app-1.0.0.dmg", "app-1.0.0.tar.gz.asc", "SHA256SUMS", "SHA256SUMS.txt", "SHA256SUMS.txt.asc", "checksums.txt", "NIGHTLY.json"])
+        self.assertRegex(log, r"asset inerti tolti 7: byte prima (\d+), dopo (\d+)")
+        before, after = map(int, re.search(r"byte prima (\d+), dopo (\d+)", log).groups())
+        self.assertGreater(before, after)
+
+    def test_the_list_of_dropped_suffixes_holds_no_package_checksum_or_asc(self):
+        for suffix in feed.DROPPED_SUFFIXES:
+            for kept in (".asc", ".txt", ".sha256", ".json", ".AppImage", ".dmg", ".msi", ".deb", ".rpm", ".zip", ".exe", ".tar.gz", ".tar.xz", ".flatpak", ".pkg"):
+                self.assertFalse(kept.lower().endswith(suffix), f"{suffix} toglierebbe {kept}")
+        for name in ("SHA256SUMS", "SHA256SUMS.txt", "checksums.txt", "x.tar.gz.asc"):
+            self.assertFalse(feed.is_inert(name), name)
 
     def test_urls_outside_the_repo_are_dropped(self):
         bad = [

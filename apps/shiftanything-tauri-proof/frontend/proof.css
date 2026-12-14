@@ -492,6 +492,8 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
    Field and choice borders use the DESIGN --color-control-line value (#5F6672, 3:1 on the window): the token
    is not a design.css variable yet. The focus ring is the DESIGN brand star (#E9FF74), like the other native controls. */
 .btn[data-ai-install].ai-installed { color:var(--ok); border-color:var(--ok); }
+.btn[data-ai-install]:enabled:not(.ai-installed) { background:#fff; border-color:#fff; color:var(--bg); } /* white like the App card's Installa (.btn[data-native-app].solid) */
+.btn[data-ai-install]:enabled:not(.ai-installed):hover { background:var(--tx); border-color:var(--tx); }
 .ai-install-dialog { max-width:600px; width:calc(100% - 32px); margin:16px auto; padding:20px; background:var(--surf2); color:var(--tx); border:1px solid var(--bd2); border-radius:9px; }
 .ai-install-dialog::backdrop { background:rgba(4,5,6,.86); }
 .ai-install-dialog form { display:grid; gap:14px; margin:0; }

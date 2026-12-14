@@ -484,6 +484,9 @@ const CATEGORIES: &[(&str, &str)] = &[
     ("gis", "Mapping and GIS"),
     ("accessibilita", "Accessibility and reading"),
     ("didattica", "Education and science"),
+    ("giochi", "Games"),
+    ("casa", "Smart home"),
+    ("eventi", "Events"),
 ];
 
 /// The words on a card for one label. A community MCP names its stars and its licence, so a company

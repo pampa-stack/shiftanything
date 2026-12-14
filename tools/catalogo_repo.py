@@ -79,7 +79,7 @@ def validate_entries(entries):
 
 
 def build(files, installed_repos, decisions=None, to_decide=None):
-    """Il feed dai JSONL. Le decisioni per repo si applicano qui, ultima barriera: `fuori` esce, `sic` cambia categoria e frase,
+    """Il feed dai JSONL. Le decisioni per repo si applicano qui, ultima barriera: `fuori` esce, `sic` cambia categoria e frase, `avviso` aggiunge la sua frase,
     e un repo segnalato in `da-decidere.tsv` e non deciso rifiuta la pubblicazione."""
     decisions = decisioni_repo.carica() if decisions is None else decisions
     if undecided := decisioni_repo.senza_decisione(decisions, to_decide):
@@ -95,6 +95,7 @@ def build(files, installed_repos, decisions=None, to_decide=None):
                     entry = card(candidate)
                     if (entry := decisioni_repo.applica(entry, decisions)) is None:
                         continue
+                    validate_entry(entry)
                     key = entry["repo"].lower().rstrip("/")
                     if key in installed_repos:
                         continue

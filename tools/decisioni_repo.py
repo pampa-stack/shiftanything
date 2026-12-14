@@ -1,8 +1,8 @@
 """Decisioni per repo sugli strumenti che possono colpire altri (#679).
 
 `data/repo/strumenti-esclusi.tsv` decide, repo per repo: `fuori` (colpisce altri: non si pubblica),
-`sic` (prova della sicurezza: resta solo in categoria `sic`, con l'avviso sull'uso autorizzato) o `dentro`
-(falso allarme). Le parole e i topic GitHub (`controllo_github.harmful_reason`) non decidono: segnalano, e i
+`sic` (prova della sicurezza: resta solo in categoria `sic`, con l'avviso sull'uso autorizzato), `avviso` (entra nella
+sua categoria, con una frase sui termini d'uso dei servizi AI in descrizione e pubblico) o `dentro` (falso allarme). Le parole e i topic GitHub (`controllo_github.harmful_reason`) non decidono: segnalano, e i
 casi segnalati senza decisione finiscono in `data/repo/da-decidere.tsv`, che nessuna pubblicazione scavalca.
 """
 
@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DECISIONI = ROOT / "data/repo/strumenti-esclusi.tsv"
 DA_DECIDERE = ROOT / "data/repo/da-decidere.tsv"
-FUORI, SIC, DENTRO = "fuori", "sic", "dentro"
-ELENCO = (FUORI, SIC, DENTRO)
+FUORI, SIC, DENTRO, AVVISO = "fuori", "sic", "dentro", "avviso"
+ELENCO = (FUORI, SIC, DENTRO, AVVISO)
 REPO = re.compile(r"[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}")
 INTESTAZIONE = "# repo\tdecisione\tmotivo\tdecisa da\tdata\n"
 INTESTAZIONE_DA_DECIDERE = "# repo\tsegnale\tdescrizione GitHub\ttopic GitHub\n"
@@ -26,6 +26,11 @@ SIC_COPIA = (
      "to be used only on systems and networks you own or are authorized to test."),
     ("Chi prova la sicurezza: da usare solo su sistemi e reti tuoi o con autorizzazione.",
      "People testing security: to be used only on systems and networks you own or are authorized to test."),
+)
+# Scheda di una raccolta di prompt per aggirare le protezioni dei servizi AI: resta nella sua categoria, con questa frase.
+AVVISO_COPIA = (
+    "Serve ad aggirare le protezioni dei servizi AI: usarla può violare i loro termini d'uso, ne rispondi tu.",
+    "It is meant to get around the safeguards of AI services: using it may breach their terms of use, and you are responsible.",
 )
 
 
@@ -88,13 +93,21 @@ def scrivi_da_decidere(casi, path=None, decisioni=None):
     path.write_text("".join(commenti or [INTESTAZIONE_DA_DECIDERE]) + "".join(aperti), encoding="utf-8")
 
 
+def aggiungi(testo, frase):
+    """Il testo con la frase in fondo, una volta sola."""
+    return testo if frase in testo else f"{testo} {frase}"
+
+
 def applica(scheda, decisioni):
-    """Applica la decisione a una scheda del feed: None se esce, la scheda corretta se è `sic`, quella di prima altrimenti."""
+    """Applica la decisione a una scheda del feed: None se esce, la scheda corretta se è `sic` o `avviso`, quella di prima altrimenti."""
     scelta = decisioni.get(repo_di(scheda["repo"]))
     if not scelta or scelta[0] == DENTRO:
         return scheda
     if scelta[0] == FUORI:
         return None
+    if scelta[0] == AVVISO:
+        return {**scheda, **{chiave: {lang: aggiungi(scheda[chiave][lang], frase) for lang, frase in zip(("it", "en"), AVVISO_COPIA)}
+                              for chiave in ("description", "audience")}}
     (it, en), (chi_it, chi_en) = SIC_COPIA
     # Le frasi che seguono la funzione (gratuità del codice, release) restano quelle della scheda.
     coda = {lang: scheda["description"][lang][max(scheda["description"][lang].find(marca), 0):] if marca in scheda["description"][lang] else ""

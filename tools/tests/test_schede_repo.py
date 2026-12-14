@@ -174,6 +174,29 @@ class StrumentiDannosiTest(unittest.TestCase):
         self.assertIn("authorized", sic["description"]["en"] + sic["audience"]["en"])
         self.assertTrue(sic["description"]["it"].endswith("Il codice è disponibile gratis. Nessuna release."))
 
+    def test_an_avviso_card_keeps_its_category_and_gets_the_warning_once(self):
+        card = {"repo": "https://github.com/prova/esempio", "category": "agenti",
+                "description": {"it": "Fa altro.", "en": "Does other."}, "audience": {"it": "Chi vuole.", "en": "People."}}
+        decide = decisions(esempio="avviso")
+        first = schede_repo.decisioni_repo.applica(card, decide)
+        self.assertEqual(first["category"], "agenti")
+        for key in ("description", "audience"):
+            self.assertIn("termini d'uso", first[key]["it"])
+            self.assertIn("terms of use", first[key]["en"])
+            self.assertTrue(first[key]["it"].startswith(card[key]["it"]))
+        self.assertEqual(schede_repo.decisioni_repo.applica(first, decide), first)
+
+    def test_the_feed_refuses_an_avviso_card_that_no_longer_fits_its_limits(self):
+        long = "x" * 380
+        line = {"audience": {"it": "a", "en": "a"}, "category": "agenti", "description": {"it": long, "en": long},
+                "fonte": "f", "id_fonte": "prova/esempio", "language": "—", "licenza": "MIT", "nome": "esempio",
+                "repo": "https://github.com/prova/esempio", "stelle": 1, "updated": "2026-12-01"}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "c.jsonl"
+            path.write_text(__import__("json").dumps(line) + "\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                schede_repo.catalogo_repo.build([path], set(), decisions(esempio="avviso"), FRASI.with_name("non-esiste.tsv"))
+
     def test_the_decision_file_of_the_repository_is_well_formed_and_every_flag_is_decided(self):
         table = schede_repo.decisioni_repo.carica()
         self.assertEqual(schede_repo.decisioni_repo.senza_decisione(table), [])

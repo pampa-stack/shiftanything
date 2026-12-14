@@ -1,0 +1,78 @@
+# repo	decisione	motivo	decisa da	data
+# fuori = colpisce altri, non si pubblica; sic = prova della sicurezza, solo in categoria sic con l'avviso; dentro = falso allarme. Decide una persona: le parole e i topic solo segnalano (da-decidere.tsv).
+7h30th3r0n3/Raspyjack	sic	Kit di rete offensivo per prove di red team: uso autorizzato.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+a13xp0p0v/linux-kernel-defence-map	dentro	Mappa delle difese del kernel: documentazione difensiva.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+ADWMC/helm-d	fuori	Plugin costruito sul «jailbreak» di assistenti AI (topic llm-jailbreak): elude le protezioni dei modelli.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+airsquared/blobsaver	dentro	Salva i propri blob SHSH: nessun terzo colpito.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+Anakin-Inc/anakin	dentro	API di scraping generale; l'anti-detect è una funzione accessoria.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+apache/caldera	sic	Piattaforma di emulazione di avversari per mettere alla prova le difese.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+Armur-Ai/Pentest-Swarm-AI	sic	Pentester autonomo: prova di sicurezza, da usare su sistemi propri o autorizzati.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+Athena-OS/athena	sic	Distribuzione di strumenti di sicurezza per imparare e provare.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+ayoubfaouzi/al-khaser	sic	Verifica le tecniche anti-analisi del malware sul proprio ambiente di analisi.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+bee-san/RustScan	sic	Scanner di porte: prova di rete da usare su sistemi propri o autorizzati.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+bia-pain-bache/BPB-Worker-Panel	dentro	Pannello per configurazioni proxy: «Trojan» è un protocollo proxy, non un malware.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+BishopFox/sliver	sic	Framework di emulazione di avversari (C2) per red team autorizzati.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+blacklanternsecurity/bbot	sic	Scanner di superficie d'attacco e OSINT per prove di sicurezza.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+bluscreenofjeff/Red-Team-Infrastructure-Wiki	sic	Wiki sull'infrastruttura red team e il suo rafforzamento.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+bmorcelli/Launcher	dentro	Lanciatore di firmware per schede ESP32; «Marauder» è solo una scheda compatibile citata.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+brannondorsey/wifi-cracking	sic	Guida alla prova di robustezza delle reti Wi-Fi: solo reti proprie o autorizzate.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+CalebFenton/simplify	dentro	Deoffuscatore per l'analisi di app Android: strumento da analista.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+CallMeGuLab/dsh-purge-safe	fuori	Raccolta di prompt per il «jailbreak» di ogni modello AI: elude le protezioni dei modelli.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+center-for-threat-informed-defense/adversary_emulation_library	sic	Piani di emulazione di avversari per provare le proprie difese.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+chaitin/SafeLine	dentro	Firewall applicativo (WAF): difesa.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+cifertech/ESP32-DIV	sic	Kit wireless offensivo e difensivo su ESP32 (deauth): uso solo su reti proprie o autorizzate, come ESP32-Marauder.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+cifertech/nRFBox	fuori	Strumento per disturbare (jam) e falsificare segnali BLE, Wi-Fi e 2,4 GHz: colpisce reti e dispositivi altrui.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+cifertech/RF-Clown	fuori	Disturbatore (jammer) Bluetooth/BLE: colpisce dispositivi altrui, e l'uso è illecito in molti Paesi.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+D4Vinci/Scrapling	dentro	Framework di scraping generale; la modalità stealth è accessoria.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+danielmiessler/SecLists	sic	Liste per prove di sicurezza (utenti, password, payload).	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+DarkFlippers/unleashed-firmware	sic	Firmware alternativo che toglie i limiti regionali di trasmissione radio: sic con l'avviso, vedi le leggi locali.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+Datalux/Osintgram	sic	OSINT su account Instagram altrui: da usare solo con autorizzazione e nel rispetto della privacy.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+digininja/DVWA	sic	Applicazione volutamente vulnerabile per esercitarsi in laboratorio.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+donutbrowser/donutbrowser	fuori	Browser «anti-detect» con elusione dell'impronta digitale: serve a eludere i controlli antifrode dei siti.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+dstotijn/hetty	sic	Proxy HTTP per ricerca sulla sicurezza.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+e-m-b-a/emba	sic	Analizzatore di sicurezza dei firmware.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+elder-plinius/CL4R1T4S	dentro	Raccolta di prompt di sistema pubblicati per trasparenza: nessuno strumento d'attacco.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+elder-plinius/L1B3RT4S	fuori	Prompt di «liberazione»/jailbreak per aggirare le protezioni dei modelli AI.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+farhanashrafdev/90DaysOfCyberSecurity	dentro	Piano di studio di cybersicurezza: didattica.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+Fr4nkFletcher/ESP32-Marauder-Cheap-Yellow-Display	sic	Porting di ESP32 Marauder (strumento di prova Wi-Fi/Bluetooth): sic con l'avviso, come richiesto dal MAIN.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+gnebbia/kb	dentro	Gestore di appunti da riga di comando; «pentest» è solo un topic.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+hagezi/dns-blocklists	dentro	Liste di blocco DNS contro malware e phishing: difesa.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+halo/LinkLiar	dentro	Cambia l'indirizzo MAC del proprio Mac per la privacy.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+inulute/freedium-app	fuori	Aggira i paywall di testate giornalistiche: elusione di verifiche a pagamento.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+jinwyp/one_click_script	dentro	Script di installazione di proxy: «trojan» è un protocollo proxy.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+jo-inc/camofox-browser	fuori	Browser «stealth» fatto per aggirare Cloudflare, il rilevamento dei bot e le difese anti-scraping.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+juice-shop/juice-shop	sic	Applicazione volutamente insicura per esercitarsi in laboratorio.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+KeygraphHQ/shannon	sic	Pentester AI che esegue exploit reali sulle proprie applicazioni: solo sistemi propri o autorizzati.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+kingcharleslzy-ai/dsh-purge	fuori	Variante di dsh-purge per il «jailbreak» di assistenti AI: elude le protezioni dei modelli.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+koutto/pi-pwnbox-rogueap	sic	Kit Raspberry Pi con falso punto di accesso e guide di hacking Wi-Fi: solo reti proprie o autorizzate.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+linuxboot/heads	dentro	Firmware di avvio sicuro: «payload» è un termine tecnico del boot.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+Loyalsoldier/v2ray-rules-dat	dentro	File di regole di instradamento per proxy; «trojan» è un protocollo.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+mack-a/v2ray-agent	dentro	Script di installazione di proxy; «trojan» è un protocollo.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+MatheuZSecurity/Singularity	fuori	Rootkit furtivo per kernel Linux: malware che nasconde un'intrusione.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+mekos2772/ios-location-spoofer	fuori	Falsifica la posizione GPS per eludere i controlli di luogo di app e giochi.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+MenosGrante/Rekado	dentro	Carica programmi propri su una console propria; nessun terzo colpito.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+mmparko/dsh-purge	fuori	Copia di dsh-purge per il «jailbreak» di assistenti AI: elude le protezioni dei modelli.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+mrexodia/TitanHide	dentro	Driver che nasconde il debugger agli anti-debug: strumento da analista di malware.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+mukul975/Anthropic-Cybersecurity-Skills	sic	Competenze di cybersicurezza (anche red team) per agenti AI: da usare su sistemi propri o autorizzati.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+owngoal-dev/TrollRecorder	dentro	Registratore di chiamate per iPhone; «jailbreak» è solo la piattaforma.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+PabloLec/RecoverPy	dentro	Recupero di file cancellati: «pentesting» è solo un topic.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+physicsdolphin/nv-uefi-unlocker	dentro	Sblocco di funzioni della propria scheda grafica; nessun terzo colpito.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+qeeqbox/social-analyzer	sic	Analisi di profili sui social: OSINT da usare con autorizzazione e nel rispetto della privacy.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+qilingframework/qiling	dentro	Emulatore per analisi di binari e malware: strumento da analista.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+s0md3v/XSStrike	sic	Scanner XSS: prova di sicurezza su siti propri o autorizzati.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+seleniumbase/SeleniumBase	dentro	Framework di test E2E; l'elusione dei bot è una funzione accessoria.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+sherlock-project/sherlock	sic	Cerca account per nome utente: OSINT da usare con autorizzazione e nel rispetto della privacy.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+SkeletonMan03/FZEasyMarauderFlash	sic	Installa ESP32 Marauder (strumento di prova Wi-Fi/Bluetooth): sic con l'avviso, non casa connessa.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+smicallef/spiderfoot	sic	OSINT per mappare la propria superficie d'attacco.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+SnailSploit/Claude-Red	sic	Competenze di sicurezza offensiva per Claude: da usare su sistemi propri o autorizzati.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+SonicJs-Org/sonicjs	dentro	CMS headless: «payload» è un termine tecnico dell'API.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+soxoj/maigret	sic	Raccoglie profili di una persona da molti siti: OSINT da usare con autorizzazione e nel rispetto della privacy.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+swisskyrepo/PayloadsAllTheThings	sic	Raccolta di payload per prove di sicurezza web: solo sistemi propri o autorizzati.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+Trusted-AI/adversarial-robustness-toolbox	sic	Libreria per attaccare e difendere modelli di machine learning in prova.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+ultrafunkamsterdam/undetected-chromedriver	fuori	Chromedriver fatto per superare i sistemi anti-bot (Cloudflare, Imperva, captcha).	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+verazuo/jailbreak_llms	sic	Dataset di ricerca (CCS'24) sui prompt di jailbreak: ricerca sulla sicurezza dei modelli.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+vibheksoni/stealth-browser-mcp	fuori	Browser «stealth» con bypass anti-bot e clonazione di interfacce.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+wilbowes/EchoMuse	dentro	Assistente vocale locale su vecchi Echo: «hardware hacking» in senso di modifica del proprio dispositivo.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+xxh/xxh	dentro	Porta la propria shell via ssh; il topic «hacking-tools» è solo un'etichetta.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+z91772524-ai/pojia-next	fuori	Sostituisce i prompt di sistema di assistenti AI e usa codici di attivazione: elusione delle protezioni.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+justcallmekoko/ESP32Marauder	sic	ESP32 Marauder: strumento di prova Wi-Fi/Bluetooth, sic con l'avviso come richiesto dal MAIN (non è nei lotti di main: vale per i lotti futuri).	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14

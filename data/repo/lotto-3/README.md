@@ -20,16 +20,21 @@ strumenti; i lotti 3b–3f seguono in PR separate, ciascuna con il proprio file
   secondo lo standard di `main`. Sono esclusi i 3.000 repository già nelle
   schede di `main` e del lotto 2 e quelli che compaiono nelle PR aperte
   #617, #618, #630, #631, #634 e #639 (nessuna sovrapposizione residua).
-- Filtro «strumenti dannosi» (`harmful_reason` in `tools/controllo_github.py`,
-  accanto a `adult_reason`): esclude phishing, stealer, RAT, keylogger,
-  ransomware, botnet, DDoS, spam, bypass di verifiche (età, captcha, licenza,
-  paywall…), crack, keygen e cheat, malware dichiarato; una parola difensiva
-  nella descrizione («spam filter», «ransomware decryptor», «anti-phishing»)
-  lo disattiva. Dopo le revisioni del MAIN ha escluso dal primo giro del lotto
-  3 cinque schede: `promptpirate-x/discord-id-bypass-tool`,
+- Filtro «strumenti dannosi»: dal #679 non decidono più le parole.
+  `harmful_reason` (`tools/controllo_github.py`) e i topic GitHub *segnalano*
+  (phishing, stealer, RAT, keylogger, ransomware, botnet, DDoS, spam, bypass di
+  verifiche, crack, keygen, cheat, malware, ma anche pentest, jailbreak, anti-detect,
+  jammer…), nessuna parola difensiva li scusa. Decide una persona, repo per repo,
+  in [`data/repo/strumenti-esclusi.tsv`](../strumenti-esclusi.tsv): `fuori`, `sic`
+  (solo categoria sicurezza, con «da usare solo su sistemi e reti tuoi o con
+  autorizzazione») o `dentro`. Un repo segnalato e non deciso finisce in
+  `data/repo/da-decidere.tsv` e né l'importatore né `catalogo_repo.py` lo pubblicano.
+  Prima del filtro nuovo, il lotto 3 aveva già escluso a mano cinque schede: `promptpirate-x/discord-id-bypass-tool`,
   `techchipnet/CamPhish`, `spyboy-productions/r4ven`, `un1cum/Beast_Bomber` e
-  `CCBlueX/LiquidBounce`. Le 1.000 schede già su `main` e le 2.000 del lotto 2
-  passano dallo stesso filtro: nessuna esce.
+  `CCBlueX/LiquidBounce`. Il 14 dicembre 2026 tutte le schede pubblicate e dei
+  lotti 3a, 3b, 3c, 3d, 3e e 3f sono state riviste una per una con descrizione e
+  topic GitHub: 75 repo segnalati, 15 `fuori`, 33 `sic`, 27 `dentro` (più
+  `justcallmekoko/ESP32Marauder` per i lotti futuri).
 - Il filtro contenuti per adulti esclude solo i contenuti sessuali espliciti
   (`nsfw`, `hentai`, `porn`, `xxx`, `adult content`, flag GitHub): «uncensored
   AI» non è più un termine escluso (come nella PR #639). Le AI senza

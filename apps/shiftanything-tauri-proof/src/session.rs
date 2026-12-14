@@ -52,6 +52,8 @@ pub struct NativeState {
     last_update_check: Instant,
     initial_detection_complete: bool,
     initial_release_check_complete: bool,
+    /// When GitHub's request limit ends, as the last release check reported it: the releases it could not read are asked again then.
+    github_limit_until: Option<i64>,
     restarting: bool,
     enabled: bool,
     isolated: bool,
@@ -92,16 +94,20 @@ pub enum Blocked {
     CheckedFileGone,
     /// The app installs through Flatpak, which cannot do it here now.
     FlatpakUnavailable,
+    /// GitHub's hourly request limit (60 without login) stopped the read of the latest release: it is asked again by itself
+    /// when the limit ends.
+    GithubLimit,
 }
 
 /// The reason for one offered app that is not installable: `latest` is what the release check found (`None` before it
 /// answered), `compatible` whether the release has a package for it, `checked_tag` the release tag its automatic check is bound to, if it has one,
 /// `flatpak` whether it installs through Flatpak (and whether that can).
-fn blocked_by(latest: Option<&LatestRelease>, compatible: bool, checked_tag: Option<&str>, flatpak: Option<bool>) -> Option<Blocked> {
+fn blocked_by(latest: Option<&LatestRelease>, compatible: bool, checked_tag: Option<&str>, flatpak: Option<bool>, limited: bool) -> Option<Blocked> {
     if let Some(can) = flatpak {
         return (!can).then_some(Blocked::FlatpakUnavailable);
     }
     match latest? {
+        LatestRelease::Failed(why) if limited || why.to_lowercase().contains("request limit") => Some(Blocked::GithubLimit),
         LatestRelease::Failed(_) => Some(Blocked::ReleaseUnreadable),
         LatestRelease::None => Some(Blocked::NoRelease),
         LatestRelease::Found(_) if compatible => None,
@@ -329,6 +335,7 @@ impl NativeState {
             last_update_check: Instant::now(),
             initial_detection_complete: false,
             initial_release_check_complete: false,
+            github_limit_until: None,
             restarting: false,
             enabled,
             isolated,
@@ -351,7 +358,10 @@ impl NativeState {
                 }
                 // Stable detection publishes its MCP state after the installed-app scan.
                 Event::Mcp { .. } => self.initial_detection_complete = true,
-                Event::CheckFinished { .. } => self.initial_release_check_complete = true,
+                Event::CheckFinished { rate_limited_until, .. } => {
+                    self.initial_release_check_complete = true;
+                    self.github_limit_until = rate_limited_until;
+                }
                 Event::Progress { app, phase } => {
                     self.jobs.insert(app, phase);
                 }
@@ -581,6 +591,14 @@ impl NativeState {
             {
                 self.last_update_check = Instant::now();
                 self.backend.send(Command::CheckForUpdates { force: false });
+            } else if self.github_limit_until.is_some_and(|until| until <= artcraft_launcher_native::now())
+                && self.pending.is_none()
+                && self.jobs.is_empty()
+            {
+                // GitHub's limit has ended: the releases it stopped are read again now, not at the next quarter of an hour.
+                self.github_limit_until = None;
+                self.last_update_check = Instant::now();
+                self.backend.send(Command::CheckForUpdates { force: false });
             }
             self.poll_automation_bridge();
         }
@@ -607,6 +625,7 @@ impl NativeState {
         } else {
             BTreeSet::new()
         };
+        let limited = self.github_limit_until.is_some_and(|until| until > artcraft_launcher_native::now());
         let install_blocked: BTreeMap<String, Blocked> = if self.enabled {
             inventory
                 .apps
@@ -625,7 +644,7 @@ impl NativeState {
                         && platform.is_some_and(|platform| platform.os == Os::Linux)
                         && !artcraft_launcher_native::process::is_flatpak_available();
                     let flatpak = self.backend.flatpak_status(&app.id).map(|state| state.installable).or(naps2_without_flatpak.then_some(false));
-                    blocked_by(self.latest.get(&app.id), app.compatible, checked_tag, flatpak).map(|why| (app.id.clone(), why))
+                    blocked_by(self.latest.get(&app.id), app.compatible, checked_tag, flatpak, limited).map(|why| (app.id.clone(), why))
                 })
                 .collect()
         } else {
@@ -1017,13 +1036,24 @@ mod tests {
     fn an_offered_app_that_is_not_installable_says_what_was_observed() {
         let found = LatestRelease::Found(Release { tag: "v2".into(), ..Default::default() });
         let failed = LatestRelease::Failed("offline".into());
-        assert_eq!(blocked_by(None, false, None, None), None, "the release check has not answered");
-        assert_eq!(blocked_by(Some(&failed), false, None, None), Some(Blocked::ReleaseUnreadable));
-        assert_eq!(blocked_by(Some(&LatestRelease::None), false, None, None), Some(Blocked::NoRelease));
-        assert_eq!(blocked_by(Some(&found), false, None, None), Some(Blocked::NoPackage));
-        assert_eq!(blocked_by(Some(&found), true, Some("v1"), None), None, "a package it takes: nothing in the way");
-        assert_eq!(blocked_by(None, true, None, Some(false)), Some(Blocked::FlatpakUnavailable));
-        assert_eq!(blocked_by(Some(&found), true, None, Some(true)), None);
+        assert_eq!(blocked_by(None, false, None, None, false), None, "the release check has not answered");
+        assert_eq!(blocked_by(Some(&failed), false, None, None, false), Some(Blocked::ReleaseUnreadable));
+        assert_eq!(blocked_by(Some(&LatestRelease::None), false, None, None, false), Some(Blocked::NoRelease));
+        assert_eq!(blocked_by(Some(&found), false, None, None, false), Some(Blocked::NoPackage));
+        assert_eq!(blocked_by(Some(&found), true, Some("v1"), None, false), None, "a package it takes: nothing in the way");
+        assert_eq!(blocked_by(None, true, None, Some(false), false), Some(Blocked::FlatpakUnavailable));
+        assert_eq!(blocked_by(Some(&found), true, None, Some(true), false), None);
+    }
+
+    /// GitHub's request limit has its own code, from the answer's words or from the limit the last check reported, so the page can say
+    /// «try again later» instead of «cannot be read».
+    #[test]
+    fn a_release_read_stopped_by_githubs_limit_says_so() {
+        let limited = LatestRelease::Failed("GitHub's request limit was reached".into());
+        let offline = LatestRelease::Failed("offline".into());
+        assert_eq!(blocked_by(Some(&limited), false, None, None, false), Some(Blocked::GithubLimit));
+        assert_eq!(blocked_by(Some(&offline), false, None, None, true), Some(Blocked::GithubLimit), "the last check said GitHub is limiting");
+        assert_eq!(blocked_by(Some(&offline), false, None, None, false), Some(Blocked::ReleaseUnreadable));
     }
 
     /// «Not checked yet» is said only when the latest tag is another than the checked one; with the same tag and no
@@ -1031,9 +1061,17 @@ mod tests {
     #[test]
     fn a_checked_app_is_called_unchecked_only_when_the_tag_differs() {
         let found = LatestRelease::Found(Release { tag: "v2".into(), ..Default::default() });
-        assert_eq!(blocked_by(Some(&found), false, Some("v1"), None), Some(Blocked::ReleaseNotChecked), "the check is bound to an older tag");
-        assert_eq!(blocked_by(Some(&found), false, Some("v2"), None), Some(Blocked::CheckedFileGone), "the same tag, but not the approved file");
-        assert_eq!(blocked_by(Some(&found), false, None, None), Some(Blocked::NoPackage), "no check: only the launcher's own rules are in the way");
+        assert_eq!(blocked_by(Some(&found), false, Some("v1"), None, false), Some(Blocked::ReleaseNotChecked), "the check is bound to an older tag");
+        assert_eq!(
+            blocked_by(Some(&found), false, Some("v2"), None, false),
+            Some(Blocked::CheckedFileGone),
+            "the same tag, but not the approved file"
+        );
+        assert_eq!(
+            blocked_by(Some(&found), false, None, None, false),
+            Some(Blocked::NoPackage),
+            "no check: only the launcher's own rules are in the way"
+        );
     }
     use artcraft_launcher_core::Arch;
 

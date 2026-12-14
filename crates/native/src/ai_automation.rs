@@ -281,8 +281,13 @@ impl AiAutomationRoots {
             }
             "repo" => {
                 let project = project.as_ref().ok_or("choose a folder for the repository first")?;
-                let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
-                let dest = project.join(name);
+                let project_text = project.to_string_lossy().into_owned();
+                let dest = if request.operation == Operation::Update {
+                    self.update_dest(entry, project, &project_text)?
+                } else {
+                    let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
+                    project.join(name)
+                };
                 self.check_write(&dest)?;
             }
             other => return Err(format!("unknown entry kind {other}")),
@@ -502,10 +507,21 @@ impl AiAutomationRoots {
         self.update_repo_entry(entry, request, &PinnedSource { source, fetch: &fetch_pinned })
     }
 
+    /// Where an Aggiorna writes: the recorded repository folder when one is known for this
+    /// entry and project (a 0.28/0.29 clone beside it is `<nome>-2`), else `<project>/<nome>`.
+    fn update_dest(&self, entry: &ai_catalog::Entry, project: &Path, project_text: &str) -> Result<PathBuf, String> {
+        let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
+        let Ok(records) = self.load_records() else { return Ok(project.join(name)) };
+        if let Some(record) = records.iter().find(|r| r.entry == entry.id && r.kind == "repo" && r.project.as_deref() == Some(project_text)) {
+            return Ok(PathBuf::from(&record.path));
+        }
+        Ok(project.join(name))
+    }
+
     fn update_repo_entry(&self, entry: &ai_catalog::Entry, request: &AiRequest, source: &PinnedSource<'_>) -> Result<AiOutcome, String> {
         let project = self.validate_project(request.project.as_deref(), true)?.ok_or("choose a folder for the repository first")?;
-        let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
-        let dest = project.join(name);
+        let project_text = project.to_string_lossy().into_owned();
+        let dest = self.update_dest(entry, &project, &project_text)?;
         self.check_write(&dest)?;
         let mut outcome = AiOutcome { id: request.id.clone(), notes: left_behind(&dest), ..Default::default() };
         let PinnedSource { source, fetch } = source;

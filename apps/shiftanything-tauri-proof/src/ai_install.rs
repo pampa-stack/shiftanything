@@ -25,11 +25,24 @@ pub type Record = AiRecord;
 
 /// What one command did: the records it added or removed, and the errors of the parts that
 /// failed. A partial failure keeps what succeeded and says so; the window shows both.
+/// `state` is the backend's own one-line verdict (an update that kept `.shiftanything-old-*`
+/// says so here instead of a plain «aggiornato»); `notes` is what else the user should know.
 #[derive(Default, Serialize)]
 pub struct Outcome {
     pub installed: Vec<Record>,
     pub removed: Vec<Record>,
     pub errors: Vec<String>,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub state: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub notes: Vec<String>,
+}
+
+/// The window-facing outcome of an Aggiorna: the backend's `state` and `notes` are kept, so an
+/// update that could not delete the old folder (`InstalledOldKept`) is never reported as a
+/// plain «aggiornato».
+fn outcome_from_update(done: artcraft_launcher_native::ai_automation::AiOutcome) -> Outcome {
+    Outcome { installed: done.installed, removed: done.removed, errors: done.errors, state: done.state, notes: done.notes }
 }
 
 #[derive(Serialize)]
@@ -70,7 +83,9 @@ fn repo_versions(record: &Record) -> (Option<String>, Option<String>, bool) {
     let dir = Path::new(&record.path);
     let (tag, sha) = (artcraft_launcher_native::ai_install_pinned::marker_tag(dir), artcraft_launcher_native::ai_install_pinned::marker_sha256(dir));
     let source = ai_install::install_spec(&record.entry).and_then(|spec| spec.source.as_ref());
-    let update = dir.is_dir() && source.is_some_and(|source| sha.as_deref() != Some(source.sha256.as_str()));
+    // A marker without a recorded hash (a 0.28/0.29 clone) or a vanished folder is never
+    // «Aggiorna»: there is nothing the update could compare against.
+    let update = dir.is_dir() && sha.as_deref().is_some_and(|sha| source.is_some_and(|source| sha != source.sha256.as_str()));
     (tag, sha, update)
 }
 
@@ -294,25 +309,30 @@ pub fn ai_update_states(state: tauri::State<'_, Mutex<NativeState>>) -> Result<B
 
 /// Aggiorna: bring the recorded repository folder to the tag and hash the catalog pins now. It goes
 /// through the same confined request the headless interface uses, so both do the same thing.
+/// Asynchronous with the download and unpacking on a blocking thread, so the window never freezes.
 #[tauri::command]
-pub fn ai_update(entry_id: String, project: Option<String>, state: tauri::State<'_, Mutex<NativeState>>) -> Result<Outcome, String> {
+pub async fn ai_update(entry_id: String, project: Option<String>, state: tauri::State<'_, Mutex<NativeState>>) -> Result<Outcome, String> {
     let (enabled, isolated, root) = profile(&state)?;
     if !enabled {
         return Err("Read-only proof".into());
     }
-    // Like install, remove and overview: the folder must be absolute, real and inside home,
-    // so a symlink cannot move the update somewhere else after the check.
-    let project_path = validate_project(project.as_deref())?;
-    let request = artcraft_launcher_core::ai_install::AiRequest {
-        id: "ui-update".into(),
-        operation: artcraft_launcher_core::automation::Operation::Update,
-        entry: entry_id,
-        scope: InstallScope::Project,
-        tools: Vec::new(),
-        project: project_path.as_ref().map(|path| path.to_string_lossy().into_owned()),
-    };
-    let done = automation_roots(isolated, &root)?.execute_confirmed(&request)?;
-    Ok(Outcome { installed: Vec::new(), removed: Vec::new(), errors: done.errors })
+    tauri::async_runtime::spawn_blocking(move || {
+        // Like install, remove and overview: the folder must be absolute, real and inside home,
+        // so a symlink cannot move the update somewhere else after the check.
+        let project_path = validate_project(project.as_deref())?;
+        let request = artcraft_launcher_core::ai_install::AiRequest {
+            id: "ui-update".into(),
+            operation: artcraft_launcher_core::automation::Operation::Update,
+            entry: entry_id,
+            scope: InstallScope::Project,
+            tools: Vec::new(),
+            project: project_path.as_ref().map(|path| path.to_string_lossy().into_owned()),
+        };
+        let done = automation_roots(isolated, &root)?.execute_confirmed(&request)?;
+        Ok(outcome_from_update(done))
+    })
+    .await
+    .map_err(|error| error.to_string())?
 }
 
 /// Everything the «dove installare» window shows for one entry at one destination.
@@ -654,6 +674,9 @@ mod tests {
         assert!(tool_found(&roots, AiTool::Cursor));
     }
 
+    // Directory symlinks need developer mode on a normal Windows machine (error 1314), so
+    // like the rest of the repository this control runs on Unix only.
+    #[cfg(unix)]
     #[test]
     fn project_symlinks_cannot_escape_home() {
         // The control `ai_update` shares with install, remove and overview: a folder that
@@ -661,10 +684,7 @@ mod tests {
         let home = tempfile::tempdir().unwrap();
         let outside = tempfile::tempdir().unwrap();
         let link = home.path().join("progetto");
-        #[cfg(unix)]
         std::os::unix::fs::symlink(outside.path(), &link).unwrap();
-        #[cfg(not(unix))]
-        std::os::windows::fs::symlink_dir(outside.path(), &link).unwrap();
         assert!(validate_project_in(Some(&link.to_string_lossy()), home.path()).unwrap_err().contains("inside your home"));
     }
 
@@ -702,6 +722,41 @@ mod tests {
         let mut gone = record();
         gone.path = dest.join("missing").to_string_lossy().into_owned();
         assert_eq!(repo_versions(&gone).2, false);
+        // A 0.28/0.29 clone whose marker has no hash never asks for «Aggiorna»: the update
+        // could not compare anything and the backend would refuse with «earlier version».
+        std::fs::write(dest.join(ai_install::MARKER_FILE), serde_json::json!({"entry": entry, "tag": source.tag}).to_string()).unwrap();
+        assert_eq!(repo_versions(&record()), (Some(source.tag.clone()), None, false));
+        // No marker at all: nothing installed, nothing to update.
+        std::fs::remove_file(dest.join(ai_install::MARKER_FILE)).unwrap();
+        assert_eq!(repo_versions(&record()), (None, None, false));
+    }
+
+    #[test]
+    fn update_outcome_keeps_the_backend_state_and_notes() {
+        // The Windows case from the review: the old folder could not be deleted completely,
+        // `errors` is empty, and the state says where what is left of it is. The window must
+        // show that state and the notes, never a plain «aggiornato».
+        let done = artcraft_launcher_native::ai_automation::AiOutcome {
+            id: "ui-update".into(),
+            state: "completed: updated ai-x--y to v2; the previous version could not be deleted completely, and what is left of it is in /tmp/.shiftanything-old-1".into(),
+            errors: Vec::new(),
+            notes: vec!["/tmp/progetto/repo was installed by an earlier version with git and is not touched; the new copy is in /tmp/progetto/repo-2".into()],
+            ..Default::default()
+        };
+        let outcome = outcome_from_update(done.clone());
+        assert!(outcome.errors.is_empty());
+        assert_eq!(outcome.state, done.state);
+        assert_eq!(outcome.notes, done.notes);
+        // A failed update keeps its reason the same way.
+        let failed = artcraft_launcher_native::ai_automation::AiOutcome {
+            id: "ui-update".into(),
+            state: "failed: the folder changed while the update ran; the old folder is back and nothing was replaced".into(),
+            errors: vec!["the folder changed while the update ran; the old folder is back and nothing was replaced".into()],
+            ..Default::default()
+        };
+        let outcome = outcome_from_update(failed.clone());
+        assert_eq!(outcome.errors, failed.errors);
+        assert_eq!(outcome.state, failed.state);
     }
 
     #[test]

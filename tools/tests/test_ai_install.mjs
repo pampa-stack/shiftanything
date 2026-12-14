@@ -34,6 +34,11 @@ let records = [];
 let installErrors = [];
 let calls = [];
 let repoBehind = false;
+let repoNoHash = false;
+let repoGone = false;
+let updateKeepsOld = false;
+let updateNotes = [];
+let slowRemove = false;
 const PIN = {tag: 'v1.2.3', sha256: 'ab'.repeat(32)};
 const OLD_TAG = 'v1.0.0';
 const entryById = id => ai.entries.find(entry => entry.id === id);
@@ -78,7 +83,11 @@ function invoke(cmd, args) {
         const record = {entry: args.entryId, kind: entry.kind, tool, scope: args.scope, project: args.project,
           path: entry.kind === 'repo' ? `${args.project}/${entry.repo.split('/').pop()}` : tool === 'claude-code' ? (args.scope === 'global' ? '~/.claude.json' : `${args.project}/.mcp.json`) : `${args.project || '~'}/.claude/skills/${entry.id.split('--').pop()}`,
           live: 'installed'};
-        if (entry.kind === 'repo') Object.assign(record, repoBehind ? {tag: OLD_TAG, sha256: 'cd'.repeat(32), update: true} : {tag: PIN.tag, sha256: PIN.sha256, update: false});
+        if (entry.kind === 'repo') Object.assign(record,
+        repoBehind ? {tag: OLD_TAG, sha256: 'cd'.repeat(32), update: true}
+        : repoNoHash ? {tag: OLD_TAG, sha256: null, update: false}
+        : repoGone ? {tag: PIN.tag, sha256: PIN.sha256, update: false, live: 'gone'}
+        : {tag: PIN.tag, sha256: PIN.sha256, update: false});
         records.push(record);
         installed.push(record);
       }
@@ -93,6 +102,9 @@ function invoke(cmd, args) {
   if (cmd === 'ai_update_states') return Object.fromEntries(records.filter(record => record.update).map(record => [record.entry, true]));
   if (cmd === 'ai_update') {
     for (const record of records.filter(record => record.entry === args.entryId)) Object.assign(record, {tag: PIN.tag, sha256: PIN.sha256, update: false});
+    if (updateKeepsOld) return {installed: [], removed: [], errors: [],
+      state: `completed: updated ${args.entryId} to ${PIN.tag}; the previous version could not be deleted completely, and what is left of it is in /tmp/.shiftanything-old-1`,
+      notes: updateNotes};
     return {installed: [], removed: [], errors: []};
   }
   if (cmd === 'ai_undo') return null;
@@ -109,7 +121,10 @@ const server = createServer((request, response) => {
       const {cmd, args} = JSON.parse(body);
       response.setHeader('Content-Type', 'application/json');
       const out = invoke(cmd, args || {});
-      response.end(JSON.stringify(out?.__error ? {error: out.__error} : {ok: out}));
+      const payload = JSON.stringify(out?.__error ? {error: out.__error} : {ok: out});
+      // A slow Elimina, so the test can read the button while it works.
+      if (slowRemove && cmd === 'ai_remove') { setTimeout(() => response.end(payload), 800); return; }
+      response.end(payload);
     });
     return;
   }
@@ -174,6 +189,7 @@ const dialogState = `(() => { const d = document.querySelector('.ai-install-dial
   summary: d.querySelector('[data-ai-summary]').textContent,
   env: d.querySelector('.ai-install-env').hidden ? null : d.querySelector('.ai-install-env').textContent,
   confirm: {text: d.querySelector('[data-ai-confirm]').textContent, disabled: d.querySelector('[data-ai-confirm]').disabled, title: d.querySelector('[data-ai-confirm]').title},
+  status: document.querySelector('.status > span').textContent,
   records: [...d.querySelectorAll('.ai-install-record')].map(r => ({text: r.querySelector('span').textContent, buttons: [...r.querySelectorAll('button')].map(b => ({text: b.textContent, disabled: b.disabled}))})),
 }; })()`;
 
@@ -207,14 +223,14 @@ test.after(async () => {
 });
 if (!chrome && process.env.REQUIRE_CHROME) throw new Error('REQUIRE_CHROME è impostato ma non c\'è nessun Chrome o Chromium');
 const skip = !chrome && 'nessun Chrome o Chromium: prova non eseguita';
-const reset = () => { repoBehind = false; found = new Set(['claude-code', 'cursor']); lifecycle = true; records = []; installErrors = []; calls = []; };
+const reset = () => { repoBehind = false; repoNoHash = false; repoGone = false; updateKeepsOld = false; updateNotes = []; slowRemove = false; found = new Set(['claude-code', 'cursor']); lifecycle = true; records = []; installErrors = []; calls = []; };
 
 for (const language of ['it', 'en']) {
   const words = language === 'it'
     ? {install: 'Installa', installed: 'Installato · Gestisci', global: 'Installa globale', choose: 'Scegli una cartella', noPrograms: 'Installa prima uno di questi programmi', remove: 'Rimuovi', undo: 'Annulla ultima scrittura', open: 'Apri', readOnly: 'Prova di sola lettura',
-      update: 'Aggiorna', updated: 'Aggiornato', erase: 'Elimina', updateManage: 'Aggiorna · Gestisci', unverified: 'Codice non verificato da noi', replaced: 'I file della cartella vengono sostituiti', tag: 'al tag', cancel: 'Annulla'}
+      update: 'Aggiorna', updated: 'Aggiornato', erase: 'Elimina', removing: 'Eliminazione in corso…', updateManage: 'Aggiorna · Gestisci', unverified: 'Codice non verificato da noi', replaced: 'l’aggiornamento rifiuta', tag: 'al tag', cancel: 'Annulla'}
     : {install: 'Install', installed: 'Installed · Manage', global: 'Install globally', choose: 'Choose a folder', noPrograms: 'Install one of these apps first', remove: 'Remove', undo: 'Undo last write', open: 'Open', readOnly: 'Read-only proof',
-      update: 'Update', updated: 'Up to date', erase: 'Delete', updateManage: 'Update · Manage', unverified: 'Code not verified by us', replaced: 'The files in the folder are replaced', tag: 'at tag', cancel: 'Cancel'};
+      update: 'Update', updated: 'Up to date', erase: 'Delete', removing: 'Deleting…', updateManage: 'Update · Manage', unverified: 'Code not verified by us', replaced: 'the update refuses', tag: 'at tag', cancel: 'Cancel'};
 
   test(`${language}: Installa apre la finestra, sceglie progetto e programmi, installa e diventa Gestisci`, {skip, timeout: 900000}, async () => {
     reset();
@@ -572,6 +588,130 @@ for (const language of ['it', 'en']) {
       await page.run(click('.ai-install-dialog [data-ai-cancel]'));
       await waitFor(async () => {
         assert.equal(await page.run(`document.querySelector(${JSON.stringify(cardButton(repoEntry.id))}).textContent`), words.install);
+      });
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(`${language}: Repo: Aggiorna spento senza hash e con cartella sparita, stato vero con note, Elimina che si dice`, {skip, timeout: 900000}, async () => {
+    reset();
+    repoNoHash = true;
+    const page = await openPage(language);
+    try {
+      // Installa una clone 0.28/0.29: il marcatore non ha hash, quindi niente «Aggiorna».
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).open, true); });
+      await page.run(click('.ai-install-choose'));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).confirm.disabled, false); });
+      await page.run(click('[data-ai-confirm]'));
+      await waitFor(async () => {
+        assert.equal(calls.filter(call => call.cmd === 'ai_install' && call.args.entryId === repoEntry.id).length, 1);
+      });
+      // Una installazione pulita chiude la finestra: si riapre solo dopo.
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).open, false); });
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true);
+        assert.equal(state.records.length, 1);
+        // Senza hash il tasto non dice «Aggiornato» e non si preme.
+        assert.deepEqual(state.records[0].buttons.map(b => [b.text, b.disabled]), [[words.open, false], [words.update, true], [words.erase, false]]);
+      });
+      await page.run(click('.ai-install-dialog [data-ai-cancel]'));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).open, false); });
+      // Cartella sparita: il tasto non dice «Aggiornato» accanto a «Non più presente».
+      records[0].live = 'gone';
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true);
+        assert.deepEqual(state.records[0].buttons.map(b => [b.text, b.disabled]), [[words.open, true], [words.update, true], [words.erase, false]]);
+      });
+      await page.run(click('.ai-install-dialog [data-ai-cancel]'));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).open, false); });
+      // Il catalogo ha un tag più nuovo: Aggiorna si preme, e lo stato vero resta nella barra.
+      records[0].live = 'installed';
+      Object.assign(records[0], {tag: OLD_TAG, sha256: 'cd'.repeat(32), update: true});
+      updateKeepsOld = true;
+      updateNotes = ['the new copy is in /tmp/progetto/repo-2'];
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        // Texts AND enabled state: the stale paint has the same texts with Aggiorna off.
+        assert.deepEqual(state.records[0].buttons.map(b => [b.text, b.disabled]), [[words.open, false], [words.update, false], [words.erase, false]]);
+      });
+      await page.run(`document.querySelectorAll('.ai-install-record button')[1].click()`);
+      await waitFor(async () => { assert.ok((await page.run(dialogState)).summary.includes(words.replaced)); });
+      await page.run(click('[data-ai-confirm]'));
+      await waitFor(async () => {
+        assert.equal(calls.filter(call => call.cmd === 'ai_update').length, 1);
+        // The dialog keeps the backend's own verdict: where the kept old folder is,
+        // and its notes — never a plain «aggiornato».
+        const state = await page.run(dialogState);
+        assert.ok(state.summary.includes('could not be deleted completely'), state.summary);
+        assert.ok(state.summary.includes('/tmp/progetto/repo-2'), state.summary);
+      });
+      await page.run(click('.ai-install-dialog [data-ai-cancel]'));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).open, false); });
+      // Elimina lenta: mentre toglie, il tasto dice che sta eliminando.
+      updateKeepsOld = false;
+      slowRemove = true;
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).records.length, 1); });
+      await page.run(`document.querySelectorAll('.ai-install-record button')[2].click()`);
+      await waitFor(async () => { assert.ok((await page.run(dialogState)).summary.includes(words.erase)); });
+      await page.run(click('[data-ai-confirm]'));
+      await waitFor(async () => {
+        assert.equal((await page.run(dialogState)).confirm.text, words.removing);
+      });
+      await waitFor(async () => {
+        assert.equal(calls.filter(call => call.cmd === 'ai_remove').length, 1);
+        assert.equal((await page.run(dialogState)).records.length, 0);
+      });
+      slowRemove = false;
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(`${language}: Repo: la cartella ricordata si dimentica e "~" non si salva`, {skip, timeout: 900000}, async () => {
+    reset();
+    let page = await openPage(language);
+    try {
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).open, true); });
+      await page.run(click('.ai-install-choose'));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).path, CHOSEN); });
+      // Svuotare il campo dimentica la cartella: alla finestra dopo non c'è.
+      await page.run(`{ document.querySelector('.ai-install-path').value = ''; document.querySelector('.ai-install-path').dispatchEvent(new Event('change')); }`);
+      await waitFor(async () => { assert.equal(await page.run(`window.localStorage.getItem('shiftanything.ai.project')`), null); });
+      await page.run(click('.ai-install-dialog [data-ai-cancel]'));
+    } finally {
+      await page.close();
+    }
+    page = await openPage(language, 1440, true);
+    try {
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true);
+        assert.equal(state.path, '', 'dimenticata: la finestra nuova non propone cartelle');
+      });
+      // `~` non è una cartella e non si salva: alla finestra dopo non c'è.
+      await page.run(`{ document.querySelector('.ai-install-path').value = '~'; document.querySelector('.ai-install-path').dispatchEvent(new Event('change')); }`);
+      await waitFor(async () => { assert.equal(await page.run(`window.localStorage.getItem('shiftanything.ai.project')`), null); });
+      await page.run(click('.ai-install-dialog [data-ai-cancel]'));
+    } finally {
+      await page.close();
+    }
+    page = await openPage(language, 1440, true);
+    try {
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true);
+        assert.equal(state.path, '', '`~` non si è salvato');
       });
     } finally {
       await page.close();

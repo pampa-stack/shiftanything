@@ -1260,7 +1260,13 @@ def main(argv=None):
             previous_path = args.out or COUNTS
             previous = read_json(previous_path) if previous_path.exists() else None
             eligible = passing_ids(read_json(args.esiti))
-            repo_catalog = read_json(args.repo_catalog) if args.repo_catalog.exists() else {}
+            if args.repo_catalog.exists():
+                repo_catalog = read_json(args.repo_catalog)
+            else:
+                import catalogo_repo
+
+                feed_source = ROOT / "data" / "repo" / "repo-verificati.jsonl"
+                repo_catalog = catalogo_repo.feed([feed_source], read_json(CARDS)) if feed_source.exists() else {}
             snapshot = count_document(read_json(CARDS), read_json(VERIFIED), auto, read_json(args.repo),
                                       datetime.now(timezone.utc).date(), consent_ids(), previous, repo_catalog, eligible)
             if args.out:

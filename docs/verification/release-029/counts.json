@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-13",
+  "installa": 1179,
+  "repo": 999,
+  "repo_classificati": 153,
+  "traguardi": {
+    "installa": [
+      1000
+    ],
+    "repo": []
+  },
+  "sistemi": {
+    "macos/arm64": {
+      "prima": 184,
+      "dopo": 556
+    },
+    "macos/x64": {
+      "prima": 0,
+      "dopo": 0
+    },
+    "linux/x64": {
+      "prima": 351,
+      "dopo": 768
+    },
+    "linux/arm64": {
+      "prima": 0,
+      "dopo": 0
+    },
+    "windows/x64": {
+      "prima": 130,
+      "dopo": 564
+    },
+    "freebsd/x64": {
+      "prima": 0,
+      "dopo": 0
+    }
+  },
+  "version": "0.29.0",
+  "commit": "<COMMIT-DI-MAIN-DOPO-L-UNIONE>",
+  "catalog": 1728,
+  "install": {
+    "mac": 556,
+    "linux": 768,
+    "windows": 564
+  }
+}

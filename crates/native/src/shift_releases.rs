@@ -135,13 +135,16 @@ impl ReleaseFeed {
         std::fs::read_to_string(&self.sequence).ok().and_then(|text| text.trim().parse().ok()).unwrap_or(0)
     }
 
-    /// The saved file, if it still passes every check. Its age is that of the file on disk.
+    /// The saved file, if it still passes every check. Its age is that of the file on disk, which
+    /// is stamped with the same clock that decides ([`Self::renew`]); a date in the future (the
+    /// clock went back) counts as old, so the file is downloaded again.
     fn read_disk(&self, now: i64) -> Option<Loaded> {
         let bytes = read_capped(&self.cache, MAX_FILE_BYTES)?;
         let feed = verify(&bytes, &self.key, self.last_sequence(), now).ok()?;
         let saved = std::fs::metadata(&self.cache).and_then(|m| m.modified()).ok()?;
         let fetched_at = saved.duration_since(std::time::UNIX_EPOCH).ok().and_then(|d| i64::try_from(d.as_secs()).ok())?;
-        Some(Loaded { feed: Arc::new(feed), fetched_at: fetched_at.min(now) })
+        let fetched_at = if fetched_at > now { 0 } else { fetched_at };
+        Some(Loaded { feed: Arc::new(feed), fetched_at })
     }
 
     fn with_disk<'a>(&self, state: &'a mut State, now: i64) -> &'a mut State {
@@ -227,7 +230,7 @@ impl ReleaseFeed {
         unpack(&gzip, index, MAX_BODY_BYTES)
     }
 
-    /// The saved file is as young as the check: a restart must not ask again before its time.
+    /// The saved file is as young as the check (the time of the clock that decides): a restart must not ask again before its time.
     fn renew(&self, now: i64) {
         let when = UNIX_EPOCH + Duration::from_secs(u64::try_from(now).unwrap_or_default());
         let done = std::fs::OpenOptions::new().write(true).open(&self.cache).and_then(|file| file.set_modified(when));
@@ -269,6 +272,8 @@ impl ReleaseFeed {
         }
         if let Err(why) = write_atomic(&self.cache, bytes) {
             log::warn!("could not save the signed file of releases: {why}");
+        } else {
+            self.renew(now);
         }
         Some(Loaded { feed: Arc::new(feed), fetched_at: now })
     }
@@ -658,6 +663,19 @@ mod tests {
         assert_eq!(tag(&restarted.latest(&query(OPEN), false)), Some("v2.0.0"));
         assert_eq!(host.asked(Part::Index), 2);
         assert_eq!(restarted.inner.asked.load(Ordering::SeqCst), 0);
+    }
+
+    #[test]
+    fn a_saved_file_dated_in_the_future_counts_as_old_and_is_downloaded_again() {
+        let dir = tempfile::tempdir().unwrap();
+        let host = Arc::new(host(3));
+        reading(dir.path(), &host, now).latest(&query(OPEN), false);
+        let path = dir.path().join("shift-releases-v1.signed");
+        let future = UNIX_EPOCH + Duration::from_secs(u64::try_from(NOW + 24 * 3600).unwrap());
+        std::fs::OpenOptions::new().write(true).open(&path).unwrap().set_modified(future).unwrap();
+        let again = reading(dir.path(), &host, now);
+        assert_eq!(tag(&again.latest(&query(OPEN), false)), Some("v2.0.0"));
+        assert_eq!(host.asked(Part::Index), 2, "the file from the future was not trusted as young");
     }
 
     #[test]

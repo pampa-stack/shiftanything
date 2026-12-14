@@ -1,0 +1,71 @@
+# pubblico	a chi serve (it)	a chi serve (en)
+# Elenco chiuso: il modello sceglie la chiave, la frase della scheda è quella scritta qui (le prime sono quelle già presenti nelle schede, riviste).
+# Le ultime (casa-connessa, eventi, giocatori, e le altre nuove) sono scritte per le categorie nuove e per quelle che avevano solo la frase generica.
+dispositivi-collegati	Chi costruisce o gestisce dispositivi collegati.	People building or managing connected devices.
+terminale	Chi lavora spesso al terminale.	People who often work in the terminal.
+studio-lettura	Chi vuole tenere in ordine ciò che studia o legge.	People who want to keep what they study or read in order.
+desktop	Chi vuole un desktop più rapido e personalizzato.	People who want a faster, more customized desktop.
+aspetto-prodotti	Chi cura l'aspetto di siti, programmi o prodotti.	People who care about how sites, programs or products look.
+sistemi-dispositivi	Chi mette a punto o costruisce sistemi e dispositivi.	People tuning or building systems and devices.
+altre-piattaforme	Chi vuole usare software di un'altra piattaforma.	People who want to use software from another platform.
+suoni-filmati	Chi ascolta, registra o monta suoni e filmati.	People who listen to, record or edit sound and video.
+contenuti-multimediali	Chi prepara o archivia contenuti multimediali.	People who prepare or archive multimedia content.
+dati-predittivi	Chi prepara applicazioni predittive o esperimenti sui dati.	People building predictive applications or data experiments.
+immagini-ai	Chi crea immagini con l'intelligenza artificiale.	People who create images with artificial intelligence.
+interfacce	Chi sviluppa interfacce nell'ambiente indicato dal progetto.	People building interfaces in the ecosystem the project supports.
+vendita-online	Chi vende prodotti o servizi in rete.	People selling products or services online.
+voce	Chi lavora con registrazioni, doppiaggi o assistenti vocali.	People who work with recordings, dubbing or voice assistants.
+dispositivi-mobili	Chi usa o gestisce dispositivi mobili.	People who use or manage mobile devices.
+modelli-neurali	Chi sviluppa o valuta modelli neurali.	People developing or evaluating neural models.
+sviluppo-con-ai	Chi sviluppa software con l'aiuto di un assistente AI.	People who build software with the help of an AI assistant.
+ai-privata	Chi vuole usare l'intelligenza artificiale senza inviare i propri testi a terzi.	People who want to use AI without sending their text to a third party.
+comunicazione	Chi comunica con clienti, gruppi o comunità.	People who communicate with customers, groups or communities.
+archivi-dati	Chi gestisce archivi di dati per un'attività.	People managing data stores for a business.
+documenti	Chi prepara o consulta documenti ogni giorno.	People who prepare or read documents every day.
+server-aziendali	Chi gestisce server e servizi aziendali.	People who run company servers and services.
+video-ai	Chi realizza filmati con l'aiuto dell'intelligenza artificiale.	People who make videos with the help of artificial intelligence.
+rete-casa-ufficio	Chi amministra una rete di casa o di ufficio.	People administering a home or office network.
+hosting	Chi ospita applicazioni o dati su servizi in rete.	People who host applications or data on network services.
+archivi-al-sicuro	Chi non vuole perdere i propri archivi.	People who do not want to lose their archives.
+finestre-pulsanti	Chi preferisce programmi con finestre e pulsanti.	People who prefer programs with windows and buttons.
+componenti-interfaccia	Chi sviluppa schermate o mantiene una libreria di componenti.	People building screens or maintaining a set of interface components.
+foto-automatiche	Chi automatizza la trasformazione di fotografie o grafica.	People automating transformations of photographs or graphics.
+guasti-rallentamenti	Chi indaga guasti o rallentamenti nei propri servizi.	People investigating outages or slowdowns in their services.
+qualita-codice	Chi controlla la qualità del codice durante lo sviluppo.	People checking code quality during development.
+sviluppo-web	Chi sviluppa siti con logica applicativa o servizi web.	Developers building interactive sites or web services.
+api	Chi progetta o mantiene API HTTP.	People designing or maintaining HTTP APIs.
+sicurezza-autorizzata	Chi prova la sicurezza: da usare solo su sistemi e reti tuoi o con autorizzazione.	People testing security: to be used only on systems and networks you own or are authorized to test.
+sicurezza-propria	Chi deve controllare la sicurezza dei propri sistemi.	People who need to check the security of their own systems.
+mappe	Chi usa mappe o dati territoriali nelle proprie applicazioni.	People working with maps or geographic data in applications.
+accessibilita	Chi ha esigenze di accessibilità o prepara contenuti accessibili.	People with accessibility needs or who prepare accessible content.
+trascrizioni	Chi prepara trascrizioni o integra l'input vocale.	People preparing transcripts or integrating voice input.
+automazione-ai	Chi vuole affidare a un programma intelligente compiti ripetitivi o complessi.	People who want to hand repetitive or complex tasks to an intelligent program.
+integrazioni	Chi integra dati o operazioni di un altro servizio nel proprio software.	People integrating another service's data or operations into their software.
+modelli-linguistici	Chi sviluppa o sperimenta applicazioni basate su modelli linguistici.	People building or experimenting with applications based on language models.
+videogiochi	Chi prototipa o sviluppa un videogioco.	People prototyping or developing a video game.
+grafici-misure	Chi vuole rendere leggibili serie, confronti o misure.	People making series, comparisons or measurements easier to read.
+monitoraggio	Chi deve accorgersi presto dei guasti di un servizio.	People who need to notice service failures early.
+cloud	Chi amministra ambienti cloud o servizi distribuiti.	People managing cloud environments or distributed services.
+ricerca-scientifica	Chi svolge ricerca o studio in ambito scientifico.	People doing research or study in science.
+componenti-software	Chi sviluppa software e vuole riusare componenti già pronti.	People building software who want to reuse ready-made components.
+giocatori	Chi gioca o sviluppa giochi.	People who play or develop games.
+casa-connessa	Chi vuole automatizzare la propria casa con dispositivi connessi.	People who want to automate their home with connected devices.
+eventi	Chi organizza eventi e gestisce iscrizioni o biglietti.	People organizing events and managing registrations or tickets.
+progetti-gruppo	Chi organizza attività e scadenze di un gruppo.	People organizing a group's tasks and deadlines.
+clienti-processi	Chi segue clienti, contatti e processi aziendali.	People following customers, contacts and business processes.
+contabilita	Chi tiene la contabilità o emette fatture.	People who keep accounts or issue invoices.
+campagne	Chi prepara e misura campagne di comunicazione.	People who prepare and measure communication campaigns.
+imparare-insegnare	Chi insegna o impara una materia.	People who teach or learn a subject.
+analisi-programmi	Chi analizza programmi o firmware di cui non ha i sorgenti.	People analyzing programs or firmware without the source code.
+progettazione-tecnica	Chi progetta edifici, impianti o oggetti tecnici al computer.	People designing buildings, plants or technical objects on a computer.
+accesso-remoto	Chi si collega da remoto a reti e computer in modo protetto.	People who connect to networks and computers remotely and securely.
+# Secondo giro (#680, 14 dic 2026): le voci che la prima misura ha mostrato mancanti, e «generico» quando nessun pubblico è chiaro.
+generico	Non ha un pubblico particolare: serve a chi ne ha bisogno.	No particular audience: it serves whoever needs it.
+temi-app	Chi personalizza l'aspetto dell'app o dell'editor che usa.	People customizing the look of the app or editor they use.
+oggetti-3d	Chi crea, ricostruisce o stampa oggetti e scene 3D.	People creating, reconstructing or printing 3D objects and scenes.
+ascolto	Chi trasforma testi in audio da ascoltare.	People turning text into audio to listen to.
+privacy	Chi naviga senza farsi tracciare.	People who browse without being tracked.
+conversazioni-ai	Chi conversa con un assistente AI.	People who converse with an AI assistant.
+diagrammi	Chi spiega idee, sistemi o processi con diagrammi.	People explaining ideas, systems or processes with diagrams.
+moduli	Chi raccoglie risposte con moduli e sondaggi.	People collecting answers with forms and surveys.
+scrittura	Chi scrive o modifica testi.	People who write or edit text.

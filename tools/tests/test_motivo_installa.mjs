@@ -1,6 +1,8 @@
 // Run: node --test tools/tests/test_motivo_installa.mjs   (CHROME_BIN can point at Chromium)
 // #465: under a card with no «Installa» the page says the real reason, the one the app's own list gave
 // (`install_reasons`); during the check the button is a neutral «Controllo…», never a disabled «Installa».
+// #642: an app the list OFFERS «Installa» on this system keeps a disabled «Installa» with the reason when today's release cannot be installed
+// (`install_blocked`, or no code at all), never a download elsewhere («GitHub releases», «Official source»): the App section lists all offered apps.
 // The Rust side is mocked; its codes are proved by the crate tests (`auto_check::not_offered`).
 import {readFileSync, mkdirSync, mkdtempSync} from 'node:fs';
 import {createServer} from 'node:http';
@@ -22,7 +24,7 @@ const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 // One app per code of `NotOffered`, plus one that can be installed and one still being checked.
 const CODES = ['system', 'unchecked', 'format', 'layout', 'installer_pkg', 'program_without_app', 'nested_archive', 'needs_rule', 'no_identity', 'expired'];
 // What this run observed about an offered app (`install_blocked`).
-const BLOCKED = ['release_unreadable', 'no_release', 'no_package', 'release_not_checked', 'checked_file_gone', 'flatpak_unavailable'];
+const BLOCKED = ['release_unreadable', 'no_release', 'no_package', 'release_not_checked', 'checked_file_gone', 'flatpak_unavailable', 'github_limit'];
 const words = {
   system: ['Install checks are not ready for this system yet.', 'I controlli di installazione non sono ancora pronti per questo sistema.'],
   unchecked: ['No checked package for this system.', 'Nessun pacchetto controllato per questo sistema.'],
@@ -39,6 +41,7 @@ const words = {
   no_package: ['This release has no package this launcher can install on this system.', 'Questa release non ha un pacchetto che questo launcher sa installare per questo sistema.'],
   release_not_checked: ['The latest release has not been checked yet.', 'L’ultima release non è ancora stata controllata.'],
   checked_file_gone: ['The release no longer carries the exact file the check approved.', 'La release non ha più il file esatto approvato dal controllo.'],
+  github_limit: ['GitHub’s request limit was reached: try again later, this button turns on by itself when the limit ends.', 'Limite di richieste di GitHub raggiunto: riprova più tardi, questo pulsante si riattiva da solo quando il limite scade.'],
   flatpak_unavailable: ['Flatpak cannot install this app on this system now.', 'Flatpak non può installare questa app su questo sistema ora.'],
 };
 const desktop = apps.filter(app => app.delivery === 'desktop' && !app.remote && !app.platform_scope_complete).slice(0, CODES.length + BLOCKED.length + 3).map(app => app.id);
@@ -149,18 +152,34 @@ for (const [index, language] of ['en', 'it'].entries()) {
         assert.equal(await page.run(`document.querySelector(${JSON.stringify(card(id) + ' [data-native-app]')}).disabled`), true);
         assert.notEqual(await page.run(buttonText(id)), install);
       }
-      for (const [code, id] of [...Object.entries(reasonIds), ...Object.entries(blockedIds)]) {
+      // An app the list does not offer: the reason, and not «Installa».
+      for (const [code, id] of Object.entries(reasonIds)) {
         await waitFor(async () => assert.equal(await page.run(reasonText(id)), words[code][index]));
         assert.notEqual(await page.run(buttonText(id)), install, `${code}: no «Installa»`);
       }
-      // No code from the backend, no sentence: the page deduces nothing.
-      assert.equal(await page.run(reasonText(quietId)), '');
+      // An app the list offers but today's release cannot be installed: «Installa» turned off with the reason, no download elsewhere.
+      const offeredButOff = async (id, reason, label) => {
+        await waitFor(async () => {
+          assert.equal(await page.run(buttonText(id)), install, `${label}: resta «Installa»`);
+          assert.equal(await page.run(`document.querySelector(${JSON.stringify(card(id) + ' [data-native-app]')}).disabled`), true, `${label}: spento`);
+          assert.equal(await page.run(reasonText(id)), reason, `${label}: dice il motivo`);
+          assert.equal(await page.run(`/^(GitHub|Rilasci|Fonte ufficiale|Official source)/.test(document.querySelector(${JSON.stringify(card(id) + ' [data-native-app]')}).textContent.trim())`), false, `${label}: nessun download altrove`);
+        });
+      };
+      // A reason that does not pass by itself takes the card out of the App section (no package, no card); only GitHub's limit keeps it, turned off.
+      for (const [code, id] of Object.entries(blockedIds)) {
+        if (code === 'github_limit') { await offeredButOff(id, words[code][index], code); continue; }
+        await waitFor(async () => assert.equal(await page.run(`document.querySelector(${JSON.stringify(card(id))}).hidden`), true, `${code}: la scheda esce da App`));
+      }
+      // No code from the backend, no sentence of the backend: the page words a plain «not ready now», and deduces no cause.
+      const notReady = language === 'it' ? 'Il pacchetto di questa release non è pronto ora.' : 'The package of this release is not ready now.';
+      await offeredButOff(quietId, notReady, 'quiet');
       phase = 'ready';
       await waitFor(async () => {
         assert.equal(await page.run(buttonText(readyId)), install);
         assert.equal(await page.run(`document.querySelector(${JSON.stringify(card(readyId) + ' [data-native-app]')}).disabled`), false);
       });
-      assert.notEqual(await page.run(buttonText(checkingId)), install, 'the app with no package is still not offered');
+      await offeredButOff(checkingId, notReady, 'offered, nothing found for it');
     } finally { await page.close(); }
   });
 }

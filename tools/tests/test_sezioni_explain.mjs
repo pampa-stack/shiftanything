@@ -133,7 +133,6 @@ for (const language of ['it', 'en']) {
         const current = [...document.querySelectorAll('.sections .section-tab')].filter(tab => tab.hasAttribute('aria-current'));
         const rail = p.querySelector('.explain-body > .rail');
         const gridStyle = getComputedStyle(p.querySelector('.explain-grid'));
-        const soonTabs = [...p.querySelectorAll('[data-explain-soon]')];
         return {
           cards: p.querySelectorAll('[data-explain-app]').length,
           pending: p.querySelectorAll('[data-explain-pending] li').length,
@@ -147,7 +146,7 @@ for (const language of ['it', 'en']) {
           railWidth: Math.round(rail.getBoundingClientRect().width),
           gridCols: gridStyle.gridTemplateColumns.split(' ').length,
           barHeight: Math.round(p.querySelector('.explain-bar').getBoundingClientRect().height),
-          soonOk: soonTabs.length === 2 && soonTabs.every(b => b.getAttribute('aria-disabled') === 'true' && !b.disabled && !!document.getElementById(b.getAttribute('aria-describedby'))?.textContent),
+          soonTabs: p.querySelectorAll('[data-explain-soon], .soon-tag').length,
           firstSummaryBase: p.querySelector('.explain-summary p')?.textContent || '',
           noScroll: document.documentElement.scrollWidth <= innerWidth && p.scrollWidth <= p.clientWidth,
         };
@@ -163,7 +162,7 @@ for (const language of ['it', 'en']) {
       assert.equal(shown.railWidth, 214, 'colonna sinistra da 214 px come App e AI');
       assert.equal(shown.gridCols, 3, 'griglia a 3 colonne a 1440 px come App e AI');
       assert.ok(shown.barHeight >= 46, `barra strumenti almeno 46 px: ${shown.barHeight}`);
-      assert.equal(shown.soonOk, true, 'Preferiti e Cronologia in arrivo con aria-disabled e motivo');
+      assert.equal(shown.soonTabs, 0, 'Preferiti e Cronologia spenti sono stati tolti: nessuna scheda «in arrivo» in Explain');
       assert.equal(shown.noScroll, true, 'nessuno scorrimento laterale a 1440 px');
 
       // Contrasto >= 3:1 sui bordi di ricerca e menu filtro
@@ -325,15 +324,8 @@ for (const language of ['it', 'en']) {
       assert.equal(search.cards, 1);
       assert.equal(search.pendingEmpty, true);
 
-      // Rimando «Vai a ExplainCraft» apre la sezione Prompticraft
-      const craftNav = await page.run(`(() => {
-        document.querySelector('[data-explain-go-prompticraft]').click();
-        return {
-          section: document.querySelector('.app').dataset.section,
-          pcVisible: !document.querySelector('[data-prompticraft-panel]').hidden,
-        };
-      })()`);
-      assert.deepEqual(craftNav, {section: 'prompticraft', pcVisible: true});
+      // il rimando «Vai a ExplainCraft» e la sezione Prompticraft non ci sono più
+      assert.deepEqual(await page.run(`({go: !!document.querySelector('[data-explain-go-prompticraft]'), panel: !!document.querySelector('[data-prompticraft-panel]'), tab: !!document.querySelector('[data-section-tab="prompticraft"]')})`), {go: false, panel: false, tab: false});
     } finally {
       await page.close();
     }

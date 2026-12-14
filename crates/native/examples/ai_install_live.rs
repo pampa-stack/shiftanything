@@ -14,11 +14,27 @@
 
 use artcraft_launcher_core::ai_catalog;
 use artcraft_launcher_core::ai_install::{self, AiTool, InstallScope};
-use artcraft_launcher_native::ai_install::{
-    AiRoots, install_mcp, install_skills, mcp_state, remove_mcp, remove_skill, repo_folder_name, skill_source, undo,
-};
+use artcraft_launcher_native::ai_install::{AiRoots, install_mcp, install_skills, mcp_state, remove_mcp, remove_skill, repo_folder_name, undo};
+use sha2::Digest;
 use std::collections::BTreeMap;
 use std::path::PathBuf;
+
+/// Download the archive of `entry_id`'s fixed tag and say, before anything is written, the hash the
+/// catalog expects and the one that arrived.
+fn fetch_checked(entry: &ai_catalog::Entry, source: &ai_install::SourceSpec) -> Result<Vec<u8>, String> {
+    let http = artcraft_launcher_native::http::Http::new()?;
+    let archive = artcraft_launcher_native::ai_install_pinned::fetch_archive(&http, &entry.repo, source)?;
+    let received = format!("{:x}", sha2::Sha256::digest(&archive));
+    println!(
+        "{} tag {}: expected {} received {received} ({} bytes, catalog says {})",
+        entry.id,
+        source.tag,
+        source.sha256,
+        archive.len(),
+        source.bytes
+    );
+    Ok(archive)
+}
 
 fn tool(id: &str) -> Result<AiTool, String> {
     AiTool::ALL.into_iter().find(|tool| tool.program_id() == id).ok_or_else(|| format!("unknown tool {id}"))
@@ -27,7 +43,9 @@ fn tool(id: &str) -> Result<AiTool, String> {
 fn main() -> Result<(), String> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let [action, home, entry_id, scope, project, tools] = args.as_slice() else {
-        return Err("usage: ai_install_live <install|remove|undo> <home> <entry-id> <project|global> <project-dir-or-empty> <tools-csv>".into());
+        return Err(
+            "usage: ai_install_live <install|update|remove|undo> <home> <entry-id> <project|global> <project-dir-or-empty> <tools-csv>".into()
+        );
     };
     let home = PathBuf::from(home);
     let config_dir = if cfg!(target_os = "macos") {
@@ -59,8 +77,10 @@ fn main() -> Result<(), String> {
                 }
             }
             "skill" => {
-                let cache = home.join(".cache/ai-install-live");
-                let source = skill_source(&entry.repo, &cache, entry_id)?;
+                let fixed = need()?.source.as_ref().ok_or("this skill has no fixed tag with a checked hash")?;
+                let source = home.join(".cache/ai-install-live").join(entry_id);
+                let archive = fetch_checked(entry, fixed)?;
+                artcraft_launcher_native::ai_install_pinned::ensure_pinned(&archive, fixed, &source, entry_id, &entry.repo)?;
                 for tool in &tools {
                     let dir = roots.skills_dir(*tool, scope)?;
                     for folder in install_skills(&source, &need()?.skills, &dir, entry_id, &entry.repo)? {
@@ -71,15 +91,23 @@ fn main() -> Result<(), String> {
             "repo" => {
                 let project = project.as_ref().ok_or("a repo install needs a project directory")?;
                 let name = repo_folder_name(&entry.repo).ok_or("no folder name")?;
-                let dest = project.join(name);
-                let pin = need()?.pin.as_ref().ok_or("this repository has no fixed tag with a checked hash")?;
-                let http = artcraft_launcher_native::http::Http::new()?;
-                let archive = artcraft_launcher_native::ai_install_pinned::fetch_archive(&http, &entry.repo, pin)?;
-                artcraft_launcher_native::ai_install_pinned::install_pinned(&archive, pin, &dest, entry_id, &entry.repo)?;
-                println!("repo {} ({}) -> {}", pin.tag, pin.sha256, dest.display());
+                let dest = artcraft_launcher_native::ai_install_pinned::install_dest(&project.join(name), entry_id)?;
+                let fixed = need()?.source.as_ref().ok_or("this repository has no fixed tag with a checked hash")?;
+                let archive = fetch_checked(entry, fixed)?;
+                artcraft_launcher_native::ai_install_pinned::install_pinned(&archive, fixed, &dest, entry_id, &entry.repo)?;
+                println!("repo {} ({}) -> {}", fixed.tag, fixed.sha256, dest.display());
             }
             other => return Err(format!("unknown kind {other}")),
         },
+        // Aggiorna of a repository to the catalog's tag: refuses, with nothing touched, when the user changed the folder.
+        "update" => {
+            let project = project.as_ref().ok_or("a repo update needs the project directory")?;
+            let name = repo_folder_name(&entry.repo).ok_or("no folder name")?;
+            let fixed = need()?.source.as_ref().ok_or("this repository has no fixed tag with a checked hash")?;
+            let archive = fetch_checked(entry, fixed)?;
+            let done = artcraft_launcher_native::ai_install_pinned::update_pinned(&archive, fixed, &project.join(name), entry_id, &entry.repo)?;
+            println!("repo update: {done:?}");
+        }
         "remove" => match entry.kind.as_str() {
             "mcp" => {
                 let mcp = need()?.mcp.as_ref().ok_or("no verified MCP command")?;

@@ -375,10 +375,14 @@ fn bridge_queues_polls_approves_and_publishes_ai_snapshot() {
 
 fn tag_archive(tag: &str, readme: &str) -> Vec<u8> {
     use std::io::Write;
-    let mut zip = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
-    zip.start_file(format!("openinterpreter-{tag}/README.md"), zip::write::SimpleFileOptions::default()).unwrap();
-    zip.write_all(readme.as_bytes()).unwrap();
-    zip.finish().unwrap().into_inner()
+    let mut out = tar::Builder::new(Vec::new());
+    let mut header = tar::Header::new_gnu();
+    header.set_size(readme.len() as u64);
+    header.set_mode(0o644);
+    out.append_data(&mut header, format!("openinterpreter-{tag}/README.md"), readme.as_bytes()).unwrap();
+    let mut gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
+    gz.write_all(&out.into_inner().unwrap()).unwrap();
+    gz.finish().unwrap()
 }
 
 /// Installing, updating and removing a repository entry through the confined session path: the
@@ -389,7 +393,13 @@ fn a_repository_installs_updates_and_is_removed_from_its_pinned_tag() {
     let roots = sb.roots();
     let entry = ai_catalog::entry(repo_entry_id()).unwrap();
     let (v1, v2) = (tag_archive("v1", "one"), tag_archive("v2", "two"));
-    let pin = |tag: &str, bytes: &[u8]| RepoPin { tag: tag.into(), sha256: crate::ai_install::bytes_hash(bytes) };
+    let pin = |tag: &str, bytes: &[u8]| SourceSpec {
+        tag: tag.into(),
+        commit: "c".repeat(40),
+        archive: format!("https://codeload.github.com/OpenInterpreter/open-interpreter/tar.gz/refs/tags/{tag}"),
+        sha256: crate::ai_install::bytes_hash(bytes),
+        bytes: bytes.len() as u64,
+    };
     let (pin1, pin2) = (pin("v1", &v1), pin("v2", &v2));
     let request = AiRequest {
         id: "req-pin-1".into(),
@@ -402,9 +412,9 @@ fn a_repository_installs_updates_and_is_removed_from_its_pinned_tag() {
     let project_roots = roots.ai_roots(roots.validate_project(request.project.as_deref(), true).unwrap());
     let mut records = Vec::new();
     let mut outcome = AiOutcome { id: request.id.clone(), ..Default::default() };
-    let serve = |bytes: Vec<u8>| move |_: &str, _: &RepoPin| Ok(bytes.clone());
+    let serve = |bytes: Vec<u8>| move |_: &str, _: &SourceSpec| Ok(bytes.clone());
     roots
-        .install_repo_entry(&project_roots, entry, &request, &PinnedSource { pin: &pin1, fetch: &serve(v1.clone()) }, &mut records, &mut outcome)
+        .install_repo_entry(&project_roots, entry, &request, &PinnedSource { source: &pin1, fetch: &serve(v1.clone()) }, &mut records, &mut outcome)
         .unwrap();
     assert!(outcome.errors.is_empty(), "{:?}", outcome.errors);
     assert_eq!(records.len(), 1);
@@ -412,14 +422,14 @@ fn a_repository_installs_updates_and_is_removed_from_its_pinned_tag() {
     assert_eq!(std::fs::read_to_string(folder.join("README.md")).unwrap(), "one");
 
     let update = AiRequest { id: "req-pin-2".into(), operation: Operation::Update, ..request.clone() };
-    let done = roots.update_repo_entry(entry, &update, &PinnedSource { pin: &pin2, fetch: &serve(v2.clone()) }).unwrap();
+    let done = roots.update_repo_entry(entry, &update, &PinnedSource { source: &pin2, fetch: &serve(v2.clone()) }).unwrap();
     assert!(done.state.starts_with("completed: updated"), "{}", done.state);
     assert_eq!(std::fs::read_to_string(folder.join("README.md")).unwrap(), "two");
-    let again = roots.update_repo_entry(entry, &update, &PinnedSource { pin: &pin2, fetch: &serve(v2.clone()) }).unwrap();
+    let again = roots.update_repo_entry(entry, &update, &PinnedSource { source: &pin2, fetch: &serve(v2.clone()) }).unwrap();
     assert!(again.state.contains("already at v2"), "{}", again.state);
 
     // A download that does not match the pinned hash fails with the reason, and the folder stays.
-    let refused = roots.update_repo_entry(entry, &update, &PinnedSource { pin: &pin("v3", &v1), fetch: &serve(v2.clone()) }).unwrap();
+    let refused = roots.update_repo_entry(entry, &update, &PinnedSource { source: &pin("v3", &v1), fetch: &serve(v2.clone()) }).unwrap();
     assert!(refused.state.starts_with("failed") && refused.state.contains("does not match"), "{}", refused.state);
     assert_eq!(std::fs::read_to_string(folder.join("README.md")).unwrap(), "two");
 
@@ -428,4 +438,106 @@ fn a_repository_installs_updates_and_is_removed_from_its_pinned_tag() {
     assert!(removed.errors.is_empty(), "{:?}", removed.errors);
     assert!(!folder.exists());
     assert!(sb.project.is_dir());
+}
+
+/// A skill comes from the same checked archive as a repository: only the folders the catalog names
+/// are copied, and a download that does not match its hash leaves the client's folder as it was.
+#[test]
+fn a_skill_installs_the_named_folders_from_its_checked_archive_only() {
+    use std::io::Write;
+    let sb = Sandbox::new();
+    let roots = sb.roots();
+    let catalog = artcraft_launcher_core::ai_install::install_catalog().unwrap();
+    let spec = catalog
+        .entries
+        .iter()
+        .find(|s| s.source.is_some() && !s.skills.is_empty() && ai_catalog::entry(&s.id).is_some_and(|e| e.kind == "skill"))
+        .unwrap();
+    let entry = ai_catalog::entry(&spec.id).unwrap();
+    let tool = tools_for(entry)[0];
+    let wanted = &spec.skills[0];
+    let name = wanted.rsplit('/').next().unwrap_or(wanted).to_string();
+
+    let mut out = tar::Builder::new(Vec::new());
+    let files = spec.skills.iter().map(|folder| (format!("{folder}/SKILL.md"), "the skill")).chain([("other/SKILL.md".to_string(), "not asked for")]);
+    for (path, body) in files {
+        let mut header = tar::Header::new_gnu();
+        header.set_size(body.len() as u64);
+        header.set_mode(0o644);
+        out.append_data(&mut header, format!("top-v1/{path}"), body.as_bytes()).unwrap();
+    }
+    let mut gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
+    gz.write_all(&out.into_inner().unwrap()).unwrap();
+    let bytes = gz.finish().unwrap();
+    let good = SourceSpec { sha256: crate::ai_install::bytes_hash(&bytes), bytes: bytes.len() as u64, ..spec.source.clone().unwrap() };
+    let request = AiRequest {
+        id: "req-skill-1".into(),
+        operation: Operation::Install,
+        entry: spec.id.clone(),
+        scope: InstallScope::Global,
+        tools: vec![tool],
+        project: None,
+    };
+    let skills_dir = roots.ai_roots(None).skills_dir(tool, InstallScope::Global).unwrap();
+    let serve = |bytes: Vec<u8>| move |_: &str, _: &SourceSpec| Ok(bytes.clone());
+    let mut outcome = AiOutcome { id: request.id.clone(), ..Default::default() };
+
+    // A hash that is not the archive's: nothing reaches the client's folder.
+    let lying = SourceSpec { sha256: "0".repeat(64), ..good.clone() };
+    let refused = roots.install_skill_entry(
+        &roots.ai_roots(None),
+        &request,
+        spec,
+        &PinnedSource { source: &lying, fetch: &serve(bytes.clone()) },
+        &mut Vec::new(),
+        &mut outcome,
+    );
+    assert!(refused.unwrap_err().contains("does not match"));
+    assert!(!skills_dir.exists());
+
+    let mut records = Vec::new();
+    roots
+        .install_skill_entry(&roots.ai_roots(None), &request, spec, &PinnedSource { source: &good, fetch: &serve(bytes) }, &mut records, &mut outcome)
+        .unwrap();
+    assert!(outcome.errors.is_empty(), "{:?}", outcome.errors);
+    assert_eq!(std::fs::read_to_string(skills_dir.join(&name).join("SKILL.md")).unwrap(), "the skill");
+    assert!(!skills_dir.join("other").exists());
+    assert_eq!(records.len(), spec.skills.len());
+}
+
+/// Aggiorna goes through the session's own validation: it needs a record of an install here, and
+/// a repository that has a fixed tag and hash; without either it is refused with its reason.
+#[test]
+fn update_is_validated_by_the_session_against_its_records() {
+    let sb = Sandbox::new();
+    let roots = sb.roots();
+    let catalog = ai_catalog::catalog().unwrap();
+    let entry = catalog
+        .entries
+        .iter()
+        .find(|e| e.kind == "repo" && artcraft_launcher_core::ai_install::install_spec(&e.id).is_some())
+        .expect("a repository with a fixed tag");
+    let without = catalog.entries.iter().find(|e| e.kind == "repo" && artcraft_launcher_core::ai_install::install_spec(&e.id).is_none()).unwrap();
+    let request = |id: &str| AiRequest {
+        id: "req-upd-1".into(),
+        operation: Operation::Update,
+        entry: id.into(),
+        scope: InstallScope::Project,
+        tools: vec![],
+        project: Some(sb.project.to_string_lossy().into_owned()),
+    };
+    // An entry without a fixed tag is refused before anything is looked at.
+    assert!(roots.validate_request(&request(&without.id)).unwrap_err().contains("fixed tag"));
+    let error = roots.validate_request(&request(&entry.id)).unwrap_err();
+    assert!(error.contains("nothing the launcher installed here to update"), "{error}");
+    let record = AiRecord {
+        entry: entry.id.clone(),
+        kind: "repo".into(),
+        tool: None,
+        scope: InstallScope::Project,
+        project: Some(sb.project.to_string_lossy().into_owned()),
+        path: sb.project.join("x").to_string_lossy().into_owned(),
+    };
+    roots.save_records(&[record]).unwrap();
+    assert!(roots.validate_request(&request(&entry.id)).is_ok(), "{:?}", roots.validate_request(&request(&entry.id)));
 }

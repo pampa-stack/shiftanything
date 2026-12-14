@@ -7,11 +7,24 @@ import re
 import sys
 from pathlib import Path
 
+import decisioni_repo
 from catalogo_remoto import FORMAT_REPO, MAX_REPO_BYTES, Refused, no_duplicate_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = re.compile(r"https://github\.com/[a-zA-Z0-9-]{1,39}/[a-zA-Z0-9._-]{1,100}")
 MAX_ENTRIES = 10_000
+
+# Earlier groups are more directly useful for individual or small-business work.
+UTILITY_GROUPS = (
+    {"accessibilita", "backup", "comm", "contabilita", "crm", "ecommerce", "note", "ufficio"},
+    {"design", "foto", "gis", "sistema", "video", "voce"},
+    {"agenti", "dati", "infra", "rete", "sic"},
+)
+UTILITY_RANK = {category: rank for rank, group in enumerate(UTILITY_GROUPS) for category in group}
+
+
+def utility_order(category, stars, repo):
+    return UTILITY_RANK.get(category, len(UTILITY_GROUPS)), -stars, repo.lower()
 
 
 def checked_text(value, limit):
@@ -65,7 +78,12 @@ def validate_entries(entries):
         seen.add(key)
 
 
-def build(files, installed_repos):
+def build(files, installed_repos, decisions=None, to_decide=None):
+    """Il feed dai JSONL. Le decisioni per repo si applicano qui, ultima barriera: `fuori` esce, `sic` cambia categoria e frase, `avviso` aggiunge la sua frase,
+    e un repo segnalato in `da-decidere.tsv` e non deciso rifiuta la pubblicazione."""
+    decisions = decisioni_repo.carica() if decisions is None else decisions
+    if undecided := decisioni_repo.senza_decisione(decisions, to_decide):
+        raise ValueError(f"{len(undecided)} repo segnalati senza decisione in strumenti-esclusi.tsv, il primo è {undecided[0]}")
     entries = {}
     for path in files:
         with path.open(encoding="utf-8") as source:
@@ -75,7 +93,10 @@ def build(files, installed_repos):
                 try:
                     candidate = json.loads(line, object_pairs_hook=no_duplicate_keys)
                     entry = card(candidate)
-                    key = entry["repo"].lower()
+                    if (entry := decisioni_repo.applica(entry, decisions)) is None:
+                        continue
+                    validate_entry(entry)
+                    key = entry["repo"].lower().rstrip("/")
                     if key in installed_repos:
                         continue
                     if key in entries and entries[key] != entry:
@@ -85,16 +106,25 @@ def build(files, installed_repos):
                     raise ValueError(f"{path.name}:{number}: {error}") from error
     if len(entries) > MAX_ENTRIES:
         raise ValueError("more than 10,000 repository entries")
-    ordered = sorted(entries.values(), key=lambda entry: (-entry["stars"], entry["repo"].lower()))
+    ordered = sorted(entries.values(), key=lambda entry: utility_order(entry["category"], entry["stars"], entry["repo"]))
     blob = (json.dumps({"format": FORMAT_REPO, "entries": ordered}, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
     if len(blob) > MAX_REPO_BYTES:
         raise ValueError("repository catalog exceeds the download limit")
     return blob
 
 
+def shown_repos(apps):
+    """The repositories of the apps the App section shows (those with «Installa» on a system): the Repo feed leaves them out.
+    A card the catalog keeps only for SH*FTER or Explain, with no «Installa» anywhere, is not in the App section, so the feed lists it (#642)."""
+    import installabili_sistema
+
+    shown = installabili_sistema.shown_ids()
+    return {app.get("repo", "").lower().rstrip("/") for app in apps if app.get("id") in shown}
+
+
 def feed(files, apps):
     """The published Repo feed as a dict: the same bytes `main` writes, so a count of it is a count of what the launcher downloads."""
-    return json.loads(build(files, {app.get("repo", "").lower().rstrip("/") for app in apps}))
+    return json.loads(build(files, shown_repos(apps)))
 
 
 def main():
@@ -104,7 +134,7 @@ def main():
     apps = json.loads((ROOT / "crates/core/curated.json").read_text(encoding="utf-8"))
     try:
         # Emit only complete, validated catalogs. The caller can redirect to a staging file.
-        sys.stdout.buffer.write(build(args.reviewed, {app["repo"].lower().rstrip("/") for app in apps}))
+        sys.stdout.buffer.write(build(args.reviewed, shown_repos(apps)))
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
 

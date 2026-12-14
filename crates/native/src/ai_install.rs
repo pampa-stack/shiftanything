@@ -359,11 +359,239 @@ fn copy_dir(from: &Path, to: &Path) -> Result<(), String> {
             if entry.file_name() != ".git" {
                 copy_dir(&src, &dst)?;
             }
-        } else {
+        } else if entry.file_type().map_err(|e| e.to_string())?.is_file() {
             std::fs::copy(&src, &dst).map_err(|e| format!("couldn't copy {} ({e})", src.display()))?;
         }
     }
     Ok(())
+}
+
+/// What `dir` holds, for the marker: every file's SHA-256 by its path with `/`, a folder as `dir`
+/// and a link as `link`, the marker itself left out. Exec bits and times are not recorded. A name
+/// that is not valid text, or anything but a regular file, a folder or a link (a pipe, a socket, a
+/// device), is an error: it can't be recorded, and a pipe would block the read.
+pub(crate) fn tree_hashes(dir: &Path) -> Result<std::collections::BTreeMap<String, String>, String> {
+    tree(dir, true)
+}
+
+/// The same walk as [`tree_hashes`]; without `hash`, a file is just `file`, so the names can be
+/// compared before a single byte is read.
+fn tree(dir: &Path, hash: bool) -> Result<std::collections::BTreeMap<String, String>, String> {
+    fn walk(root: &Path, at: &Path, hash: bool, out: &mut std::collections::BTreeMap<String, String>) -> Result<(), String> {
+        let unreadable = |path: &Path, e: std::io::Error| format!("couldn't read {} ({e})", path.display());
+        for entry in std::fs::read_dir(at).map_err(|e| unreadable(at, e))? {
+            let path = entry.map_err(|e| unreadable(at, e))?.path();
+            let relative = path.strip_prefix(root).unwrap_or(&path);
+            if relative.as_os_str() == MARKER_FILE {
+                continue;
+            }
+            let parts = relative
+                .components()
+                .map(|part| part.as_os_str().to_str().ok_or_else(|| format!("{} has a name that is not valid text", path.display())))
+                .collect::<Result<Vec<_>, _>>()?;
+            let name = parts.join("/");
+            let kind = std::fs::symlink_metadata(&path).map_err(|e| unreadable(&path, e))?.file_type();
+            if kind.is_symlink() {
+                out.insert(name, "link".into());
+            } else if kind.is_dir() {
+                out.insert(name, "dir".into());
+                walk(root, &path, hash, out)?;
+            } else if kind.is_file() {
+                if hash {
+                    use sha2::Digest;
+                    let mut hasher = sha2::Sha256::new();
+                    let mut file = std::fs::File::open(&path).map_err(|e| unreadable(&path, e))?;
+                    std::io::copy(&mut file, &mut hasher).map_err(|e| unreadable(&path, e))?;
+                    out.insert(name, format!("{:x}", hasher.finalize()));
+                } else {
+                    out.insert(name, "file".into());
+                }
+            } else {
+                return Err(format!("{} is not a regular file, a folder or a link", path.display()));
+            }
+        }
+        Ok(())
+    }
+    let mut out = std::collections::BTreeMap::new();
+    walk(dir, dir, hash, &mut out)?;
+    Ok(out)
+}
+
+/// How many of the user's changes the error names.
+const NAMED_CHANGES: usize = 10;
+
+/// What a folder of ours is compared with before it is replaced or deleted: the SHA-256 of every
+/// file we wrote, from the marker.
+pub(crate) type Recorded = std::collections::BTreeMap<String, String>;
+
+/// Which kind of folder a marker without a list of files stands for. The marker alone can't say:
+/// a skill copy and a clone of version 0.28/0.29 carry the same one.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Folder {
+    /// A repository folder: a git clone or an unpacked tag.
+    Repo,
+    /// A skill copied out of a source.
+    Skill,
+}
+
+/// What we can prove `dir` held when we wrote it, or why we can't: nothing is deleted on a guess.
+/// A marker that can't be read, a folder of a fixed tag from a version that recorded no list, and
+/// a skill folder with no list, and a git clone of version 0.28/0.29 are all refused: git is never
+/// asked whether such a clone is clean, because no answer of git proves that nothing of the user's
+/// is in it (local commits, other branches, linked worktrees).
+pub(crate) fn recorded(dir: &Path, folder: Folder) -> Result<Recorded, String> {
+    let unprovable = |why: &str| {
+        format!(
+            "{} {why}, so changes of yours can't be told apart; nothing was touched. Delete the folder yourself if you want it gone",
+            dir.display()
+        )
+    };
+    let old_clone = || {
+        format!(
+            "{} was installed by an earlier version with git: remove it by hand, or install into another folder. It is not touched",
+            dir.display()
+        )
+    };
+    let text = std::fs::read_to_string(dir.join(MARKER_FILE)).map_err(|e| {
+        format!("couldn't read the marker of {} ({e}); nothing was touched. Delete the folder yourself if you want it gone", dir.display())
+    })?;
+    let marker: Value = serde_json::from_str(&text).map_err(|e| {
+        format!("the marker of {} is not readable ({e}); nothing was touched. Delete the folder yourself if you want it gone", dir.display())
+    })?;
+    if let Some(files) = marker.get("files") {
+        return serde_json::from_value(files.clone()).map_err(|_| unprovable("has a marker whose list of files is not readable"));
+    }
+    if marker.get("sha256").is_some() {
+        return Err(unprovable("was installed by an older version that did not record its files"));
+    }
+    match folder {
+        Folder::Skill => Err(unprovable("was installed by an older version that did not record its files")),
+        Folder::Repo if is_old_clone(dir) => Err(old_clone()),
+        Folder::Repo => Err(unprovable("has no list of its files and is not a git clone")),
+    }
+}
+
+/// A git clone left by version 0.28/0.29: a marker with no list of files, and a `.git` beside it.
+/// Only the names are looked at; git is never started.
+pub(crate) fn is_old_clone(dir: &Path) -> bool {
+    let no_list = std::fs::read_to_string(dir.join(MARKER_FILE))
+        .ok()
+        .and_then(|text| serde_json::from_str::<Value>(&text).ok())
+        .is_some_and(|marker| marker.get("files").is_none() && marker.get("sha256").is_none());
+    no_list && std::fs::symlink_metadata(dir.join(".git")).is_ok()
+}
+
+/// What differs between `dir` and what `recorded` says it held: `added x`, `changed x` or
+/// `removed x`. Empty when it is as we left it. The names are
+/// compared first; the files are read only when the names agree.
+pub(crate) fn changes_since(dir: &Path, recorded: &Recorded) -> Result<Vec<String>, String> {
+    let list = recorded;
+    let kinds: std::collections::BTreeMap<String, String> =
+        list.iter().map(|(path, value)| (path.clone(), if value == "dir" || value == "link" { value.clone() } else { "file".into() })).collect();
+    let by_names = diff(&tree(dir, false)?, &kinds);
+    if !by_names.is_empty() {
+        return Ok(by_names);
+    }
+    Ok(diff(&tree(dir, true)?, list))
+}
+
+fn diff(now: &std::collections::BTreeMap<String, String>, before: &std::collections::BTreeMap<String, String>) -> Vec<String> {
+    let mut changes: Vec<String> = Vec::new();
+    for (path, value) in now {
+        match before.get(path) {
+            None => changes.push(format!("added {path}")),
+            Some(was) if was != value => changes.push(format!("changed {path}")),
+            Some(_) => {}
+        }
+    }
+    changes.extend(before.keys().filter(|path| !now.contains_key(*path)).map(|path| format!("removed {path}")));
+    changes
+}
+
+/// The first ten of `changes`, named, and how many more there are.
+pub(crate) fn summary(changes: &[String]) -> String {
+    let more = changes.len().saturating_sub(NAMED_CHANGES);
+    let mut shown = changes.iter().take(NAMED_CHANGES).cloned().collect::<Vec<_>>().join(", ");
+    if more > 0 {
+        shown.push_str(&format!(" and {more} more"));
+    }
+    shown
+}
+
+/// What the changes of `dir` are, in words; the caller adds what was or wasn't done.
+pub(crate) fn changes_text(dir: &Path, changes: &[String]) -> String {
+    format!("{} has changes of yours since it was installed ({})", dir.display(), summary(changes))
+}
+
+/// Refuse to replace or delete `dir` unless it is proved to hold exactly what we put there: a
+/// file added, changed or removed since stops the operation before anything is touched, naming
+/// the first ten so the user decides. See [`recorded`] for the folders that can't be proved.
+pub(crate) fn refuse_user_changes(dir: &Path, folder: Folder) -> Result<Recorded, String> {
+    let recorded = recorded(dir, folder)?;
+    let changes = changes_since(dir, &recorded)?;
+    if changes.is_empty() {
+        Ok(recorded)
+    } else {
+        Err(format!("{}; nothing was touched. Move your files out, or put the folder back as it was, and try again", changes_text(dir, &changes)))
+    }
+}
+
+/// Folders of an operation that was cut short (a crash, a power loss): `.shiftanything-removing-*`
+/// and `.shiftanything-old-*` beside `dir`. They are named, never deleted: they may hold the
+/// user's files.
+pub fn leftovers(dir: &Path) -> Vec<PathBuf> {
+    let Some(parent) = dir.parent() else { return Vec::new() };
+    let Ok(read) = std::fs::read_dir(parent) else { return Vec::new() };
+    let mut found: Vec<PathBuf> = read
+        .flatten()
+        .filter(|entry| {
+            let name = entry.file_name();
+            let name = name.to_string_lossy();
+            name.starts_with(".shiftanything-removing-") || name.starts_with(".shiftanything-old-")
+        })
+        .map(|entry| entry.path())
+        .collect();
+    found.sort();
+    found
+}
+
+/// Delete `dir` only when it is proved to hold what we put there, and still held it when it was
+/// taken out of the way: the first check is not enough, because the folder can change between it
+/// and the delete (an editor saving). So it is moved aside, checked again there, and deleted only
+/// if equal; if not, it is put back and the removal refused, and if it can't be put back it is
+/// kept where it is and the error says where. `between` runs after the first check, before the move.
+pub(crate) fn remove_checked(dir: &Path, folder: Folder, between: &dyn Fn(&Path)) -> Result<(), String> {
+    if std::fs::symlink_metadata(dir).is_ok_and(|meta| meta.file_type().is_symlink()) {
+        return Err(format!("{} is a link; it is kept", dir.display()));
+    }
+    let recorded = refuse_user_changes(dir, folder)?;
+    between(dir);
+    let parent = dir.parent().ok_or_else(|| format!("{} has no parent", dir.display()))?;
+    let aside = tempfile::Builder::new()
+        .prefix(".shiftanything-removing-")
+        .tempdir_in(parent)
+        .map_err(|e| format!("couldn't prepare to remove {} ({e}); nothing was touched", dir.display()))?
+        .keep();
+    let moved = aside.join("previous");
+    if let Err(e) = std::fs::rename(dir, &moved) {
+        let _ = std::fs::remove_dir(&aside);
+        return Err(format!("couldn't move {} out of the way ({e}); nothing was touched", dir.display()));
+    }
+    let why = match changes_since(&moved, &recorded) {
+        Ok(changes) if changes.is_empty() => None,
+        Ok(changes) => Some(format!("{}: it changed while it was being removed", changes_text(dir, &changes))),
+        Err(e) => Some(format!("{e}: the folder could not be checked after it was moved aside")),
+    };
+    if let Some(why) = why {
+        return match std::fs::rename(&moved, dir) {
+            Ok(()) => {
+                let _ = std::fs::remove_dir(&aside);
+                Err(format!("{why}; it was put back and nothing was deleted"))
+            }
+            Err(back) => Err(format!("{why}; it couldn't be put back ({back}) and nothing was deleted: it is kept in {}", moved.display())),
+        };
+    }
+    std::fs::remove_dir_all(&aside).map_err(|e| format!("couldn't remove {} completely ({e}); what is left is in {}", dir.display(), aside.display()))
 }
 
 pub(crate) fn marker_entry(dir: &Path) -> Option<String> {
@@ -425,13 +653,15 @@ pub fn install_skills(repo_dir: &Path, named: &[String], skills_dir: &Path, entr
         let dest = skills_dir.join(&name);
         if dest.exists() {
             if marker_entry(&dest).as_deref() == Some(entry_id) {
-                std::fs::remove_dir_all(&dest).map_err(|e| format!("couldn't refresh {} ({e})", dest.display()))?;
+                remove_checked(&dest, Folder::Skill, &|_| {})?;
             } else {
                 return Err(format!("{} already exists and is not this entry's; it is left unchanged", dest.display()));
             }
         }
         copy_dir(&folder, &dest)?;
-        let text = serde_json::to_string_pretty(&marker(entry_id, repo)).map_err(|e| e.to_string())?;
+        let mut marked = marker(entry_id, repo);
+        marked["files"] = serde_json::to_value(tree_hashes(&dest)?).map_err(|e| e.to_string())?;
+        let text = serde_json::to_string_pretty(&marked).map_err(|e| e.to_string())?;
         crate::paths::write_atomic(&dest.join(MARKER_FILE), text.as_bytes())?;
         installed.push(dest);
     }
@@ -462,7 +692,7 @@ pub fn remove_skill(skills_dir: &Path, name: &str, entry_id: &str) -> Result<Det
         Detection::NotInstalled => Ok(Detection::NotInstalled),
         Detection::NameConflict => Err(format!("{} is not this entry's; it is kept", skills_dir.join(name).display())),
         Detection::Installed => {
-            std::fs::remove_dir_all(skills_dir.join(name)).map_err(|e| format!("couldn't remove {} ({e})", skills_dir.join(name).display()))?;
+            remove_checked(&skills_dir.join(name), Folder::Skill, &|_| {})?;
             Ok(Detection::NotInstalled)
         }
     }
@@ -522,13 +752,16 @@ pub fn clone_repo(repo: &str, dest: &Path, entry_id: &str) -> Result<(), String>
 
 /// Remove a clone this module made; anything else is kept.
 pub fn remove_clone(dest: &Path, entry_id: &str) -> Result<Detection, String> {
+    if std::fs::symlink_metadata(dest).is_ok_and(|meta| meta.file_type().is_symlink()) {
+        return Err(format!("{} is a link; it is kept", dest.display()));
+    }
     if !dest.exists() {
         return Ok(Detection::NotInstalled);
     }
     if marker_entry(dest).as_deref() != Some(entry_id) {
         return Err(format!("{} is not this entry's clone; it is kept", dest.display()));
     }
-    std::fs::remove_dir_all(dest).map_err(|e| format!("couldn't remove {} ({e})", dest.display()))?;
+    remove_checked(dest, Folder::Repo, &|_| {})?;
     Ok(Detection::NotInstalled)
 }
 

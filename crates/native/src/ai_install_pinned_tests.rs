@@ -768,3 +768,35 @@ fn a_swap_with_nothing_new_in_the_old_folder_deletes_it() {
     assert_eq!(done, Pinned::Installed);
     assert_eq!(names(project.path()), ["widget"]);
 }
+
+#[cfg(unix)]
+#[test]
+fn a_link_whose_dotdot_crosses_a_link_is_refused_even_before_its_target() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = project.path().join("widget");
+    // The hostile link comes before its target entries: validation must not depend on order.
+    // `a/l` reads `sub/../../evil.txt`, which stays inside only while `a/sub` is a real
+    // folder; the archive makes it a link to `..`, so the kernel resolves outside the folder.
+    let bytes = build(vec![
+        link("widget-v1/a/l", "sub/../../evil.txt"),
+        dir("widget-v1/"),
+        dir("widget-v1/a/"),
+        link("widget-v1/a/sub", ".."),
+        file("widget-v1/evil.txt", "evil"),
+    ]);
+    let error = install_pinned(&bytes, &source("v1", &bytes), &dest, ENTRY, REPO).unwrap_err();
+    assert!(error.contains("through another link"), "{error}");
+    assert!(names(project.path()).is_empty(), "left {:?}", names(project.path()));
+}
+
+#[test]
+fn a_link_at_the_sentinel_name_is_refused() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = project.path().join("widget");
+    // The marker is written through `write_atomic`, which follows links: an archive link at
+    // the sentinel name would receive the marker instead of the folder. The name stays reserved.
+    let bytes = build(vec![dir("widget-v1/"), file("widget-v1/data.txt", "data"), link(&format!("widget-v1/{MARKER_FILE}"), "data.txt")]);
+    let error = install_pinned(&bytes, &source("v1", &bytes), &dest, ENTRY, REPO).unwrap_err();
+    assert!(error.contains("sentinel"), "{error}");
+    assert!(names(project.path()).is_empty(), "left {:?}", names(project.path()));
+}

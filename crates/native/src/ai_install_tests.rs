@@ -133,8 +133,9 @@ fn clone_marks_and_removes_only_ours() {
     clone_repo(&src.to_string_lossy(), &dest, "ai-x--y").unwrap();
     assert!(dest.join("README.md").is_file());
     assert!(remove_clone(&dest, "ai-other").unwrap_err().contains("kept"));
-    assert_eq!(remove_clone(&dest, "ai-x--y").unwrap(), Detection::NotInstalled);
-    assert!(!dest.exists());
+    // A git clone is never deleted by the launcher: the reason is given and the folder stays.
+    assert!(remove_clone(&dest, "ai-x--y").unwrap_err().contains("earlier version"));
+    assert!(dest.join("README.md").is_file() && dest.join(".git").is_dir());
 }
 
 #[test]
@@ -164,7 +165,7 @@ fn skill_source_reuses_our_clone_and_keeps_other_folders() {
     assert!(source.join("deep-research").join("SKILL.md").is_file());
     // A folder that is not ours is never replaced by the clone.
     let other = cache.join("ai-x--y");
-    remove_clone(&other, "ai-x--y").unwrap();
+    std::fs::remove_dir_all(&other).unwrap();
     std::fs::create_dir_all(&other).unwrap();
     std::fs::write(other.join("mine.txt"), "x").unwrap();
     assert!(skill_source(&src.to_string_lossy(), &cache, "ai-x--y").is_err());
@@ -406,8 +407,32 @@ fn names_in(dir: &Path) -> Vec<String> {
     found
 }
 
+/// Every path under `dir`, `.git` included, with its bytes: what the disk holds, to compare before and after.
+fn disk(dir: &Path) -> std::collections::BTreeMap<String, Vec<u8>> {
+    fn walk(root: &Path, at: &Path, out: &mut std::collections::BTreeMap<String, Vec<u8>>) {
+        for entry in std::fs::read_dir(at).unwrap().flatten() {
+            let path = entry.path();
+            let name = path.strip_prefix(root).unwrap().to_string_lossy().into_owned();
+            if path.is_dir() {
+                out.insert(format!("{name}/"), Vec::new());
+                walk(root, &path, out);
+            } else {
+                out.insert(name, std::fs::read(&path).unwrap());
+            }
+        }
+    }
+    let mut out = std::collections::BTreeMap::new();
+    walk(dir, dir, &mut out);
+    out
+}
+
+/// A clone of an earlier version: git's own clone and the marker that version wrote (no list of files).
+fn old_clone(src: &Path, dest: &Path) {
+    clone_repo(&src.to_string_lossy(), dest, "ai-x--y").unwrap();
+}
+
 #[test]
-fn a_clone_with_anything_of_the_users_is_never_removed() {
+fn an_old_clone_is_never_removed_whatever_it_holds() {
     let dir = tempfile::tempdir().unwrap();
     let src = git_source(dir.path());
     let proj = dir.path().join("proj");
@@ -423,34 +448,35 @@ fn a_clone_with_anything_of_the_users_is_never_removed() {
                 .success()
         )
     };
-    type Edit = (&'static str, fn(&Path));
-    let edits: [Edit; 3] = [
-        ("?? .env", |d| std::fs::write(d.join(".env"), "SECRET=1").unwrap()),
-        ("!! build.log", |d| std::fs::write(d.join("build.log"), "log").unwrap()),
-        (" M README.md", |d| std::fs::write(d.join("README.md"), "mine").unwrap()),
+    type Edit<'a> = Option<&'a dyn Fn(&Path)>;
+    let edits: [(&str, Edit); 4] = [
+        ("untouched", None),
+        ("a file added", Some(&|d| std::fs::write(d.join(".env"), "SECRET=1").unwrap())),
+        ("a file changed", Some(&|d| std::fs::write(d.join("README.md"), "mine").unwrap())),
+        ("an empty folder added", Some(&|d| std::fs::create_dir(d.join("notes")).unwrap())),
     ];
-    for (n, (seen, edit)) in edits.into_iter().enumerate() {
-        // The marker is the one an earlier version wrote: no list of files.
+    for (n, (what, edit)) in edits.into_iter().enumerate() {
         let dest = proj.join(format!("clone-{n}"));
-        clone_repo(&src.to_string_lossy(), &dest, "ai-x--y").unwrap();
-        edit(&dest);
+        old_clone(&src, &dest);
+        if let Some(edit) = edit {
+            edit(&dest);
+        }
+        let before = (disk(&dest), names_in(&proj));
         let error = remove_clone(&dest, "ai-x--y").unwrap_err();
-        assert!(error.contains(seen) && error.contains("nothing was touched"), "{error}");
-        assert!(dest.join(".git").is_dir() && dest.join(MARKER_FILE).is_file());
-        assert_eq!(names_in(&proj).len(), n + 1, "nothing is left beside the clone: {:?}", names_in(&proj));
+        assert!(error.contains("earlier version") && error.contains(&dest.display().to_string()), "{what}: {error}");
+        assert_eq!((disk(&dest), names_in(&proj)), before, "{what}: nothing changes on disk");
     }
-    // Work kept in a stash is the user's too.
-    let dest = proj.join("stashed");
-    clone_repo(&src.to_string_lossy(), &dest, "ai-x--y").unwrap();
-    std::fs::write(dest.join("README.md"), "mine").unwrap();
-    git(&dest, &["stash"]);
-    let error = remove_clone(&dest, "ai-x--y").unwrap_err();
-    assert!(error.contains("stash entry"), "{error}");
-    assert!(dest.join(".git").is_dir());
-    // Once the user has nothing in it, it goes.
-    git(&dest, &["stash", "drop"]);
-    remove_clone(&dest, "ai-x--y").unwrap();
-    assert!(!dest.exists());
+    // A commit that was never pushed is the case git status can't see: the log is the same after.
+    let dest = proj.join("committed");
+    old_clone(&src, &dest);
+    std::fs::write(dest.join("work.txt"), "mine").unwrap();
+    git(&dest, &["add", "work.txt"]);
+    git(&dest, &["commit", "-qm", "local work"]);
+    let log = |d: &Path| std::process::Command::new("git").args(["log", "--oneline"]).current_dir(d).output().unwrap().stdout;
+    let (before, log_before) = (disk(&dest), log(&dest));
+    assert!(remove_clone(&dest, "ai-x--y").unwrap_err().contains("earlier version"));
+    assert_eq!((disk(&dest), log(&dest)), (before, log_before));
+    assert!(String::from_utf8_lossy(&log(&dest)).contains("local work"));
 }
 
 #[test]
@@ -463,6 +489,38 @@ fn a_clone_whose_git_folder_is_gone_cannot_be_proved_ours_and_stays() {
     let error = remove_clone(&dest, "ai-x--y").unwrap_err();
     assert!(error.contains("nothing was touched"), "{error}");
     assert!(dest.join("mine.txt").is_file());
+}
+
+#[test]
+fn the_destination_moves_to_a_new_folder_beside_an_old_clone_only() {
+    let dir = tempfile::tempdir().unwrap();
+    let src = git_source(dir.path());
+    let proj = dir.path().join("proj");
+    // Free name: its own.
+    assert_eq!(repo_destination(&proj, "y", "ai-x--y"), proj.join("y"));
+    old_clone(&src, &proj.join("y"));
+    assert_eq!(repo_destination(&proj, "y", "ai-x--y"), proj.join("y-2"));
+    old_clone(&src, &proj.join("y-2"));
+    assert_eq!(repo_destination(&proj, "y", "ai-x--y"), proj.join("y-3"));
+    // Another entry's folder at that name is not skipped: the install refuses it, as before.
+    assert_eq!(repo_destination(&proj, "y", "ai-other"), proj.join("y"));
+}
+
+#[test]
+fn folders_left_by_an_unfinished_operation_are_named_and_never_deleted() {
+    let dir = tempfile::tempdir().unwrap();
+    assert!(leftovers_note(dir.path()).is_none());
+    for name in [".shiftanything-removing-aaa", ".shiftanything-old-bbb", ".shiftanything-staging-ccc", "widget"] {
+        std::fs::create_dir(dir.path().join(name)).unwrap();
+    }
+    std::fs::write(dir.path().join(".shiftanything-removing-aaa").join("mine.txt"), "mine").unwrap();
+    let note = leftovers_note(dir.path()).unwrap();
+    for named in [".shiftanything-removing-aaa", ".shiftanything-old-bbb", ".shiftanything-staging-ccc"] {
+        assert!(note.contains(named), "{note}");
+    }
+    assert!(!note.contains("widget"), "{note}");
+    assert_eq!(names_in(dir.path()).len(), 4);
+    assert!(dir.path().join(".shiftanything-removing-aaa").join("mine.txt").is_file());
 }
 
 #[test]
@@ -575,7 +633,7 @@ fn a_file_that_appears_between_the_check_and_the_delete_is_not_deleted() {
     let proj = dest.parent().unwrap().to_path_buf();
     // The user's editor saves a file after the first check, before the folder is moved aside.
     let error = remove_checked(&dest, Folder::Repo, &|d| std::fs::write(d.join("draft.md"), "mine").unwrap()).unwrap_err();
-    assert!(error.contains("added draft.md") && error.contains("put back"), "{error}");
+    assert!(error.contains("added draft.md") && error.contains("put back") && !error.contains("nothing was touched"), "{error}");
     assert_eq!(std::fs::read_to_string(dest.join("draft.md")).unwrap(), "mine");
     assert!(dest.join("README.md").is_file() && dest.join(MARKER_FILE).is_file());
     assert_eq!(names_in(&proj), ["widget"], "no folder set aside is left behind");
@@ -597,4 +655,20 @@ fn a_link_at_the_folder_is_kept_by_the_removal() {
         assert!(real.join("README.md").is_file());
     }
     let _ = (real, link);
+}
+
+/// A check that can't be made is not «the folder changed»: the message says what is true, and the
+/// folder is put back.
+#[cfg(unix)]
+#[test]
+fn a_second_check_that_fails_says_so_and_puts_the_folder_back() {
+    let dir = tempfile::tempdir().unwrap();
+    let dest = pinned_folder(dir.path());
+    let proj = dest.parent().unwrap().to_path_buf();
+    let pipe = |d: &Path| assert!(std::process::Command::new("mkfifo").arg(d.join("pipe")).status().unwrap().success());
+    let error = remove_checked(&dest, Folder::Repo, &pipe).unwrap_err();
+    assert!(error.contains("could not be checked again") && error.contains("put back"), "{error}");
+    assert!(!error.contains("changed while") && !error.contains("nothing was touched"), "{error}");
+    assert!(dest.join("README.md").is_file() && dest.join("pipe").exists());
+    assert_eq!(names_in(&proj), ["widget"]);
 }

@@ -10,8 +10,8 @@
 use artcraft_launcher_core::ai_catalog;
 use artcraft_launcher_core::ai_install::{self, AiRecord, AiTool, Detection, InstallScope};
 use artcraft_launcher_native::ai_install::{
-    self as native, AiRoots, install_mcp, install_skills, installed_skill_names, mcp_state, remove_clone, remove_mcp, remove_skill, repo_folder_name,
-    undo,
+    self as native, AiRoots, install_mcp, install_skills, installed_skill_names, mcp_state, remove_clone, remove_mcp, remove_skill, repo_destination,
+    repo_folder_name, undo,
 };
 use serde::Serialize;
 use std::collections::BTreeMap;
@@ -398,7 +398,7 @@ pub fn ai_install(
         "repo" => {
             let project = project_path.as_ref().ok_or("choose a folder for the repository first")?;
             let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
-            let dest = project.join(name);
+            let dest = repo_destination(project, name, &entry_id);
             let fixed = spec.source.as_ref().ok_or("this repository has no fixed tag with a checked hash")?;
             let installed = artcraft_launcher_native::http::Http::new()
                 .and_then(|http| artcraft_launcher_native::ai_install_pinned::fetch_archive(&http, &entry.repo, fixed))

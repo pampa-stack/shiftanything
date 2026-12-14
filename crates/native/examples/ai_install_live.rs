@@ -14,7 +14,9 @@
 
 use artcraft_launcher_core::ai_catalog;
 use artcraft_launcher_core::ai_install::{self, AiTool, InstallScope};
-use artcraft_launcher_native::ai_install::{AiRoots, install_mcp, install_skills, mcp_state, remove_mcp, remove_skill, repo_folder_name, undo};
+use artcraft_launcher_native::ai_install::{
+    AiRoots, install_mcp, install_skills, mcp_state, remove_mcp, remove_skill, repo_destination, repo_folder_name, undo,
+};
 use sha2::Digest;
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -91,7 +93,8 @@ fn main() -> Result<(), String> {
             "repo" => {
                 let project = project.as_ref().ok_or("a repo install needs a project directory")?;
                 let name = repo_folder_name(&entry.repo).ok_or("no folder name")?;
-                let dest = project.join(name);
+                // An old git clone of this entry is never written to: the install goes beside it.
+                let dest = repo_destination(project, name, entry_id);
                 let fixed = need()?.source.as_ref().ok_or("this repository has no fixed tag with a checked hash")?;
                 let archive = fetch_checked(entry, fixed)?;
                 artcraft_launcher_native::ai_install_pinned::install_pinned(&archive, fixed, &dest, entry_id, &entry.repo)?;
@@ -105,7 +108,11 @@ fn main() -> Result<(), String> {
             let name = repo_folder_name(&entry.repo).ok_or("no folder name")?;
             let fixed = need()?.source.as_ref().ok_or("this repository has no fixed tag with a checked hash")?;
             let archive = fetch_checked(entry, fixed)?;
-            let done = artcraft_launcher_native::ai_install_pinned::update_pinned(&archive, fixed, &project.join(name), entry_id, &entry.repo)?;
+            // The folder we installed; when only an old git clone is there, it is the one named, and refused.
+            let first = project.join(name);
+            let found = repo_destination(project, name, entry_id);
+            let dest = if found != first && !found.exists() { first } else { found };
+            let done = artcraft_launcher_native::ai_install_pinned::update_pinned(&archive, fixed, &dest, entry_id, &entry.repo)?;
             println!("repo update: {done:?}");
         }
         "remove" => match entry.kind.as_str() {

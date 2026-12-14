@@ -440,6 +440,135 @@ fn a_repository_installs_updates_and_is_removed_from_its_pinned_tag() {
     assert!(sb.project.is_dir());
 }
 
+/// A clone of 0.28/0.29 in the project: Aggiorna and Elimina answer with the reason and touch
+/// nothing, Installa goes to a new folder beside it, and folders an unfinished operation left are
+/// named in the answer, not deleted.
+#[test]
+fn an_old_clone_is_refused_by_update_and_remove_and_install_goes_beside_it() {
+    let sb = Sandbox::new();
+    let roots = sb.roots();
+    let entry = ai_catalog::entry(repo_entry_id()).unwrap();
+    let name = crate::ai_install::repo_folder_name(&entry.repo).unwrap().to_string();
+    let old = sb.project.join(&name);
+    std::fs::create_dir_all(&old).unwrap();
+    std::fs::write(old.join("README.md"), "one").unwrap();
+    let git = |args: &[&str]| {
+        assert!(
+            std::process::Command::new("git")
+                .args(["-c", "user.email=t@t", "-c", "user.name=t"])
+                .args(args)
+                .current_dir(&old)
+                .output()
+                .unwrap()
+                .status
+                .success()
+        )
+    };
+    git(&["init", "-q"]);
+    git(&["add", "."]);
+    git(&["commit", "-qm", "work that was never pushed"]);
+    std::fs::write(old.join(MARKER_FILE), artcraft_launcher_core::ai_install::marker(repo_entry_id(), &entry.repo).to_string()).unwrap();
+    let leftover = sb.project.join(".shiftanything-removing-crash");
+    std::fs::create_dir(&leftover).unwrap();
+    std::fs::write(leftover.join("mine.txt"), "mine").unwrap();
+    let disk = || {
+        let mut found: Vec<(String, Vec<u8>)> = Vec::new();
+        let mut stack = vec![sb.project.clone()];
+        while let Some(dir) = stack.pop() {
+            for e in std::fs::read_dir(&dir).unwrap().flatten() {
+                let path = e.path();
+                if path.is_dir() {
+                    stack.push(path.clone());
+                    found.push((path.display().to_string(), Vec::new()));
+                } else {
+                    found.push((path.display().to_string(), std::fs::read(&path).unwrap()));
+                }
+            }
+        }
+        found.sort();
+        found
+    };
+    let (v1, v2) = (tag_archive("v1", "one"), tag_archive("v2", "two"));
+    let pin = |tag: &str, bytes: &[u8]| SourceSpec {
+        tag: tag.into(),
+        commit: "c".repeat(40),
+        archive: format!("https://codeload.github.com/OpenInterpreter/open-interpreter/tar.gz/refs/tags/{tag}"),
+        sha256: crate::ai_install::bytes_hash(bytes),
+        bytes: bytes.len() as u64,
+    };
+    let (pin1, pin2) = (pin("v1", &v1), pin("v2", &v2));
+    let request = AiRequest {
+        id: "req-old-1".into(),
+        operation: Operation::Update,
+        entry: repo_entry_id().into(),
+        scope: InstallScope::Project,
+        tools: vec![],
+        project: Some(sb.project.to_string_lossy().into_owned()),
+    };
+    let serve = |bytes: Vec<u8>| move |_: &str, _: &SourceSpec| Ok(bytes.clone());
+    let before = disk();
+
+    // Aggiorna: refused with the reason and the path, never «completed», nothing written.
+    let done = roots.update_repo_entry(entry, &request, &PinnedSource { source: &pin2, fetch: &serve(v2.clone()) }).unwrap();
+    assert!(
+        done.state.starts_with("failed") && done.state.contains("earlier version") && done.state.contains(&old.display().to_string()),
+        "{}",
+        done.state
+    );
+    assert!(done.state.contains(".shiftanything-removing-crash") && done.state.contains("not deleted"), "{}", done.state);
+    assert_eq!(disk(), before);
+
+    // Elimina: the same.
+    roots
+        .save_records(&[AiRecord {
+            entry: repo_entry_id().into(),
+            kind: "repo".into(),
+            tool: None,
+            scope: InstallScope::Project,
+            project: request.project.clone(),
+            path: old.to_string_lossy().into_owned(),
+        }])
+        .unwrap();
+    let removed = roots.execute_remove(&AiRequest { id: "req-old-2".into(), operation: Operation::Remove, ..request.clone() }).unwrap();
+    assert!(
+        removed.state.starts_with("failed") && removed.state.contains("earlier version") && removed.state.contains(".shiftanything-removing-crash"),
+        "{}",
+        removed.state
+    );
+    assert!(removed.removed.is_empty());
+    assert_eq!(disk(), before);
+
+    // Installa: a new folder beside it; the old clone and the leftover are as they were.
+    let project_roots = roots.ai_roots(roots.validate_project(request.project.as_deref(), true).unwrap());
+    let mut records = Vec::new();
+    let mut outcome = AiOutcome { id: "req-old-3".into(), ..Default::default() };
+    roots
+        .install_repo_entry(
+            &project_roots,
+            entry,
+            &AiRequest { operation: Operation::Install, ..request.clone() },
+            &PinnedSource { source: &pin1, fetch: &serve(v1.clone()) },
+            &mut records,
+            &mut outcome,
+        )
+        .unwrap();
+    assert!(outcome.errors.is_empty(), "{:?}", outcome.errors);
+    let beside = sb.project.join(format!("{name}-2"));
+    assert_eq!(records.len(), 1);
+    assert_eq!(PathBuf::from(&records[0].path), beside);
+    assert_eq!(std::fs::read_to_string(beside.join("README.md")).unwrap(), "one");
+    assert!(outcome.notes.iter().any(|n| n.contains(&beside.display().to_string())), "{:?}", outcome.notes);
+    let after = disk();
+    assert!(before.iter().all(|item| after.contains(item)), "the old clone and the leftover are as they were");
+
+    // Aggiorna now follows the new folder, and still leaves the old clone alone.
+    roots.save_records(&records).unwrap();
+    let updated = roots.update_repo_entry(entry, &request, &PinnedSource { source: &pin2, fetch: &serve(v2) }).unwrap();
+    assert!(updated.state.starts_with("completed: updated"), "{}", updated.state);
+    assert_eq!(std::fs::read_to_string(beside.join("README.md")).unwrap(), "two");
+    assert!(before.iter().all(|item| disk().contains(item)));
+}
+
 /// A skill comes from the same checked archive as a repository: only the folders the catalog names
 /// are copied, and a download that does not match its hash leaves the client's folder as it was.
 #[test]

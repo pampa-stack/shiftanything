@@ -420,13 +420,9 @@ fn tree(dir: &Path, hash: bool) -> Result<std::collections::BTreeMap<String, Str
 /// How many of the user's changes the error names.
 const NAMED_CHANGES: usize = 10;
 
-/// What a folder of ours is compared with before it is replaced or deleted.
-pub(crate) enum Recorded {
-    /// The SHA-256 of every file we wrote, from the marker.
-    Files(std::collections::BTreeMap<String, String>),
-    /// A git clone: it is ours only while git sees nothing of the user's in it.
-    Clone,
-}
+/// What a folder of ours is compared with before it is replaced or deleted: the SHA-256 of every
+/// file we wrote, from the marker.
+pub(crate) type Recorded = std::collections::BTreeMap<String, String>;
 
 /// Which kind of folder a marker without a list of files stands for. The marker alone can't say:
 /// a skill copy and a clone of version 0.28/0.29 carry the same one.
@@ -438,9 +434,23 @@ pub(crate) enum Folder {
     Skill,
 }
 
+/// The folder of a repository that version 0.28/0.29 cloned with git: our marker with no list of
+/// files, and a `.git` inside. What such a folder holds (commits, branches, worktrees, stashes,
+/// configuration) can't be told from what we wrote, so it is never deleted, replaced or written to.
+pub(crate) fn is_old_clone(dir: &Path) -> bool {
+    let Ok(text) = std::fs::read_to_string(dir.join(MARKER_FILE)) else { return false };
+    let Ok(marker) = serde_json::from_str::<Value>(&text) else { return false };
+    marker.get("files").is_none() && marker.get("sha256").is_none() && std::fs::symlink_metadata(dir.join(".git")).is_ok()
+}
+
+/// The reason an old clone is refused, with its path.
+pub(crate) fn old_clone_refusal(dir: &Path) -> String {
+    format!("{} was installed by an earlier version with git: remove it by hand, or install into another folder. It was not touched", dir.display())
+}
+
 /// What we can prove `dir` held when we wrote it, or why we can't: nothing is deleted on a guess.
-/// A marker that can't be read, a folder of a fixed tag from a version that recorded no list, and
-/// a skill folder with no list are all refused; only a git clone with no list is checked by git.
+/// A marker that can't be read, a folder of a fixed tag from a version that recorded no list, a
+/// skill folder with no list and a clone of version 0.28/0.29 are all refused.
 pub(crate) fn recorded(dir: &Path, folder: Folder) -> Result<Recorded, String> {
     let unprovable = |why: &str| {
         format!(
@@ -455,28 +465,20 @@ pub(crate) fn recorded(dir: &Path, folder: Folder) -> Result<Recorded, String> {
         format!("the marker of {} is not readable ({e}); nothing was touched. Delete the folder yourself if you want it gone", dir.display())
     })?;
     if let Some(files) = marker.get("files") {
-        return serde_json::from_value(files.clone())
-            .map(Recorded::Files)
-            .map_err(|_| unprovable("has a marker whose list of files is not readable"));
+        return serde_json::from_value(files.clone()).map_err(|_| unprovable("has a marker whose list of files is not readable"));
     }
-    if marker.get("sha256").is_some() {
+    if folder == Folder::Repo && is_old_clone(dir) {
+        return Err(old_clone_refusal(dir));
+    }
+    if marker.get("sha256").is_some() || folder == Folder::Skill {
         return Err(unprovable("was installed by an older version that did not record its files"));
     }
-    match folder {
-        Folder::Skill => Err(unprovable("was installed by an older version that did not record its files")),
-        Folder::Repo if std::fs::symlink_metadata(dir.join(".git")).is_ok_and(|meta| meta.file_type().is_dir()) => Ok(Recorded::Clone),
-        Folder::Repo => Err(unprovable("has no list of its files and is not a git clone")),
-    }
+    Err(unprovable("has no list of its files and is not a git clone"))
 }
 
-/// What differs between `dir` and what `recorded` says it held: `added x`, `changed x`,
-/// `removed x` or, for a clone, what git reports. Empty when it is as we left it. The names are
-/// compared first; the files are read only when the names agree.
-pub(crate) fn changes_since(dir: &Path, recorded: &Recorded) -> Result<Vec<String>, String> {
-    let list = match recorded {
-        Recorded::Clone => return clone_changes(dir),
-        Recorded::Files(list) => list,
-    };
+/// What differs between `dir` and what `recorded` says it held: `added x`, `changed x` or
+/// `removed x`. Empty when it is as we left it. The names are compared first; the files are read only when the names agree.
+pub(crate) fn changes_since(dir: &Path, list: &Recorded) -> Result<Vec<String>, String> {
     let kinds: std::collections::BTreeMap<String, String> =
         list.iter().map(|(path, value)| (path.clone(), if value == "dir" || value == "link" { value.clone() } else { "file".into() })).collect();
     let by_names = diff(&tree(dir, false)?, &kinds);
@@ -497,35 +499,6 @@ fn diff(now: &std::collections::BTreeMap<String, String>, before: &std::collecti
     }
     changes.extend(before.keys().filter(|path| !now.contains_key(*path)).map(|path| format!("removed {path}")));
     changes
-}
-
-/// A clone has changes of the user's when `git status --porcelain --ignored` lists anything but
-/// our own marker, or when a stash holds work.
-fn clone_changes(dir: &Path) -> Result<Vec<String>, String> {
-    let git = |args: &[&str]| -> Result<String, String> {
-        let output = std::process::Command::new("git")
-            .current_dir(dir)
-            .env("GIT_TERMINAL_PROMPT", "0")
-            .env("GIT_OPTIONAL_LOCKS", "0")
-            .env_remove("GIT_DIR")
-            .env_remove("GIT_WORK_TREE")
-            .args(["-c", "core.fsmonitor=false"])
-            .args(args)
-            .output()
-            .map_err(|e| format!("couldn't start git to check {} ({e})", dir.display()))?;
-        if !output.status.success() {
-            return Err(format!("git could not check {}: {}", dir.display(), String::from_utf8_lossy(&output.stderr).trim()));
-        }
-        Ok(String::from_utf8_lossy(&output.stdout).into_owned())
-    };
-    let own_marker = format!("?? {MARKER_FILE}");
-    let mut changes: Vec<String> =
-        git(&["status", "--porcelain", "--ignored"])?.lines().filter(|line| *line != own_marker).map(str::to_owned).collect();
-    let stashes = git(&["stash", "list"])?.lines().count();
-    if stashes > 0 {
-        changes.push(format!("{stashes} stash {}", if stashes == 1 { "entry" } else { "entries" }));
-    }
-    Ok(changes)
 }
 
 /// The first ten of `changes`, named, and how many more there are.
@@ -581,20 +554,51 @@ pub(crate) fn remove_checked(dir: &Path, folder: Folder, between: &dyn Fn(&Path)
     let found = changes_since(&moved, &recorded);
     if !matches!(&found, Ok(changes) if changes.is_empty()) {
         let why = match found {
-            Ok(changes) => refusal(dir, &changes),
-            Err(e) => e,
+            Ok(changes) => format!("{} changed while it was being removed ({})", dir.display(), summary(&changes)),
+            Err(e) => format!("{} could not be checked again after it was moved aside ({e})", dir.display()),
         };
         return match std::fs::rename(&moved, dir) {
             Ok(()) => {
                 let _ = std::fs::remove_dir(&aside);
-                Err(format!("{why} (it changed while it was being removed; it was put back)"))
+                Err(format!("{why}; it was not deleted and was put back"))
             }
-            Err(back) => {
-                Err(format!("{why} (it changed while it was being removed) and couldn't be put back ({back}); it is kept in {}", moved.display()))
-            }
+            Err(back) => Err(format!("{why}; it was not deleted, but it couldn't be put back ({back}): it is in {}", moved.display())),
         };
     }
     std::fs::remove_dir_all(&aside).map_err(|e| format!("couldn't remove {} completely ({e}); what is left is in {}", dir.display(), aside.display()))
+}
+
+/// Folders that an interrupted removal, update or unpacking can leave next to a destination.
+const LEFTOVER_PREFIXES: [&str; 3] = [".shiftanything-removing-", ".shiftanything-old-", ".shiftanything-staging-"];
+
+/// A sentence naming the folders in `parent` that an earlier operation that did not finish may
+/// have left (`.shiftanything-removing-*`, `-old-*`, `-staging-*`), or nothing. They are named,
+/// never deleted: one of them can hold the only copy of a user's files.
+pub fn leftovers_note(parent: &Path) -> Option<String> {
+    let mut found: Vec<PathBuf> = std::fs::read_dir(parent)
+        .ok()?
+        .flatten()
+        .filter(|entry| entry.file_name().to_str().is_some_and(|name| LEFTOVER_PREFIXES.iter().any(|prefix| name.starts_with(prefix))))
+        .map(|entry| entry.path())
+        .collect();
+    found.sort();
+    if found.is_empty() {
+        return None;
+    }
+    let shown = found.iter().map(|path| path.display().to_string()).collect::<Vec<_>>().join(", ");
+    Some(format!("{} holds folders left by an operation that did not finish; they were not deleted: {shown}", parent.display()))
+}
+
+/// The folder a repository entry is installed into inside `project`: its own name, unless that
+/// holds a clone of an earlier version of this entry (never written to), then `<name>-2`, `-3`…
+pub fn repo_destination(project: &Path, name: &str, entry_id: &str) -> PathBuf {
+    let mut candidate = project.join(name);
+    let mut n = 2;
+    while marker_entry(&candidate).as_deref() == Some(entry_id) && is_old_clone(&candidate) {
+        candidate = project.join(format!("{name}-{n}"));
+        n += 1;
+    }
+    candidate
 }
 
 pub(crate) fn marker_entry(dir: &Path) -> Option<String> {

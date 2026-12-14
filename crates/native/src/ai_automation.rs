@@ -20,8 +20,8 @@ use artcraft_launcher_core::automation::{Operation, Snapshot};
 use serde::{Deserialize, Serialize};
 
 use crate::ai_install::{
-    AiRoots, backup_dir, install_mcp, install_skills, installed_skill_names, mcp_state, remove_clone, remove_mcp, remove_skill, repo_folder_name,
-    skill_state, undo,
+    AiRoots, backup_dir, install_mcp, install_skills, installed_skill_names, leftovers_note, mcp_state, remove_clone, remove_mcp, remove_skill,
+    repo_destination, repo_folder_name, skill_state, undo,
 };
 use crate::ai_install_pinned::{Pinned, ensure_pinned, fetch_archive, install_pinned, update_pinned};
 
@@ -282,7 +282,7 @@ impl AiAutomationRoots {
             "repo" => {
                 let project = project.as_ref().ok_or("choose a folder for the repository first")?;
                 let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
-                let dest = project.join(name);
+                let dest = repo_destination(project, name, &request.entry);
                 self.check_write(&dest)?;
             }
             other => return Err(format!("unknown entry kind {other}")),
@@ -373,7 +373,7 @@ impl AiAutomationRoots {
         } else {
             format!("failed: {}", outcome.errors.join("; "))
         };
-        Ok(outcome)
+        Ok(outcome.with_notes_in_state())
     }
 
     fn install_mcp_entry(
@@ -464,8 +464,18 @@ impl AiAutomationRoots {
         let project = roots.project.as_deref().ok_or("choose a folder for the repository first")?;
         let project_text = Some(project.to_string_lossy().into_owned());
         let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
-        let dest = project.join(name);
+        let dest = repo_destination(project, name, &request.entry);
         self.check_write(&dest)?;
+        if let Some(note) = leftovers_note(project) {
+            outcome.notes.push(note);
+        }
+        if dest != project.join(name) {
+            outcome.notes.push(format!(
+                "the folder {} holds a clone from an earlier version and was not touched; installed in {}",
+                project.join(name).display(),
+                dest.display()
+            ));
+        }
         let PinnedSource { source, fetch } = source;
         let result = fetch(&entry.repo, source).and_then(|archive| install_pinned(&archive, source, &dest, &request.entry, &entry.repo));
         match result {
@@ -496,9 +506,16 @@ impl AiAutomationRoots {
     fn update_repo_entry(&self, entry: &ai_catalog::Entry, request: &AiRequest, source: &PinnedSource<'_>) -> Result<AiOutcome, String> {
         let project = self.validate_project(request.project.as_deref(), true)?.ok_or("choose a folder for the repository first")?;
         let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
-        let dest = project.join(name);
+        // The clone of an earlier version is never updated: when it is the only folder, it is the one
+        // named, so the answer says why and where.
+        let first = project.join(name);
+        let mut dest = repo_destination(&project, name, &request.entry);
+        if dest != first && std::fs::symlink_metadata(&dest).is_err() {
+            dest = first;
+        }
         self.check_write(&dest)?;
         let mut outcome = AiOutcome { id: request.id.clone(), ..Default::default() };
+        outcome.notes.extend(leftovers_note(&project));
         let PinnedSource { source, fetch } = source;
         let result = fetch(&entry.repo, source).and_then(|archive| update_pinned(&archive, source, &dest, &request.entry, &entry.repo));
         outcome.state = match result {
@@ -509,19 +526,13 @@ impl AiAutomationRoots {
                 source.tag,
                 left.display()
             ),
-            Ok(Pinned::InstalledYourFilesKept { path, changes }) => format!(
-                "completed: updated {} to {}; the previous folder changed while the update ran ({changes}), so it was not deleted and is in {}",
-                request.entry,
-                source.tag,
-                path.display()
-            ),
             Ok(Pinned::AlreadyCurrent) => format!("completed: {} is already at {}", request.entry, source.tag),
             Err(error) => {
                 outcome.errors.push(error);
                 format!("failed: {}", outcome.errors.join("; "))
             }
         };
-        Ok(outcome)
+        Ok(outcome.with_notes_in_state())
     }
 
     fn execute_remove(&self, request: &AiRequest) -> Result<AiOutcome, String> {
@@ -540,6 +551,10 @@ impl AiAutomationRoots {
                 continue;
             }
             matched_any = true;
+            let note = if record.kind == "repo" { Path::new(&record.path).parent().and_then(leftovers_note) } else { None };
+            if let Some(note) = note.filter(|note| !outcome.notes.contains(note)) {
+                outcome.notes.push(note);
+            }
             match self.remove_one_record(&roots, &record) {
                 Ok(()) => outcome.removed.push(record),
                 Err(error) => {
@@ -557,7 +572,7 @@ impl AiAutomationRoots {
         } else {
             format!("failed: {}", outcome.errors.join("; "))
         };
-        Ok(outcome)
+        Ok(outcome.with_notes_in_state())
     }
 
     fn remove_one_record(&self, roots: &AiRoots, record: &AiRecord) -> Result<(), String> {
@@ -652,6 +667,20 @@ pub struct AiOutcome {
     pub undone: Option<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub errors: Vec<String>,
+    /// Facts the caller should see beside the result: folders left by an operation that did not
+    /// finish, an old clone that was not touched. They are also appended to `state`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub notes: Vec<String>,
+}
+
+impl AiOutcome {
+    /// Add the notes to the end of `state`, so a reader of the state line sees them.
+    fn with_notes_in_state(mut self) -> Self {
+        if !self.notes.is_empty() {
+            self.state = format!("{}; {}", self.state, self.notes.join("; "));
+        }
+        self
+    }
 }
 
 /// Stateful headless confirmation session for AI automation requests.

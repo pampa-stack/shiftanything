@@ -592,18 +592,98 @@ fn only_a_real_pax_size_key_or_a_sparse_entry_is_refused_not_a_path_that_says_si
 }
 
 #[test]
-fn a_file_added_between_the_check_and_the_swap_is_kept_with_the_old_folder_and_named() {
+fn a_file_added_between_the_two_checks_stops_the_update_and_the_old_folder_stays_in_place() {
     let project = tempfile::tempdir().unwrap();
     let dest = installed(project.path());
     let v2 = archive("widget-v1.1.0", &[("README.md", "two")]);
     // The user's editor saves `.env` after the first comparison, while the new version is unpacked.
     let late = |d: &Path| std::fs::write(d.join(".env"), "SECRET=1").unwrap();
-    let done = update(&v2, &source("v1.1.0", &v2), &dest, ENTRY, REPO, true, &late).unwrap();
-    let Pinned::InstalledYourFilesKept { path, changes } = done else { panic!("{done:?}") };
-    assert!(changes.contains("added .env"), "{changes}");
-    // The new version is in place, and the old folder, with the user's file, is where it was said.
-    assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "two");
-    assert_eq!(std::fs::read_to_string(path.join(".env")).unwrap(), "SECRET=1");
+    let error = update(&v2, &source("v1.1.0", &v2), &dest, ENTRY, REPO, true, &late).unwrap_err();
+    assert!(error.contains("added .env") && error.contains("the update was not made"), "{error}");
+    assert!(!error.contains("completed"), "{error}");
+    // The old folder is back where it was, with the user's file; nothing of it was replaced.
+    assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "mine");
+    assert_eq!(std::fs::read_to_string(dest.join(".env")).unwrap(), "SECRET=1");
+    assert_eq!(marker_tag(&dest).as_deref(), Some("v1.0.0"));
+    // The new version is set aside, named in the error, and no old folder is left.
+    let aside = names(project.path()).into_iter().find(|n| n.starts_with(".shiftanything-staging-")).expect("the new folder is kept");
+    assert!(error.contains(&project.path().join(&aside).display().to_string()), "{error}");
+    assert_eq!(std::fs::read_to_string(project.path().join(&aside).join("README.md")).unwrap(), "two");
+    assert!(names(project.path()).iter().all(|n| !n.starts_with(".shiftanything-old-")), "{:?}", names(project.path()));
+}
+
+/// A second comparison that can't be made is told as that, not as «the folder changed», and the
+/// old folder is back.
+#[cfg(unix)]
+#[test]
+fn a_second_comparison_that_fails_is_an_error_and_puts_the_old_folder_back() {
+    let project = tempfile::tempdir().unwrap();
+    let dest = installed(project.path());
+    let v2 = archive("widget-v1.1.0", &[("README.md", "two")]);
+    let pipe = |d: &Path| assert!(std::process::Command::new("mkfifo").arg(d.join("pipe")).status().unwrap().success());
+    let error = update(&v2, &source("v1.1.0", &v2), &dest, ENTRY, REPO, true, &pipe).unwrap_err();
+    assert!(error.contains("could not be checked again") && !error.contains("changed while"), "{error}");
+    assert_eq!(std::fs::read_to_string(dest.join("README.md")).unwrap(), "mine");
+    assert!(dest.join("pipe").exists());
+}
+
+/// A clone made by 0.28/0.29 (a git clone with the marker of that version) is never installed over,
+/// updated or removed, whatever it holds, and git is not asked: the disk is the same afterwards.
+#[test]
+fn an_old_clone_is_neither_installed_over_updated_nor_removed() {
+    let v1 = archive("widget-v1.0.0", &[("README.md", "one")]);
+    let pin = source("v1.0.0", &v1);
+    let git = |dest: &Path, args: &[&str]| {
+        assert!(
+            std::process::Command::new("git")
+                .args(["-c", "user.email=t@t", "-c", "user.name=t"])
+                .args(args)
+                .current_dir(dest)
+                .output()
+                .unwrap()
+                .status
+                .success()
+        )
+    };
+    type Edit = (&'static str, fn(&Path));
+    let edits: [Edit; 3] = [
+        ("untouched", |_| {}),
+        ("a file added", |d| std::fs::write(d.join(".env"), "SECRET=1").unwrap()),
+        ("a commit not pushed", |d| {
+            std::fs::write(d.join("work.txt"), "mine").unwrap();
+            std::process::Command::new("git").args(["add", "work.txt"]).current_dir(d).output().unwrap();
+            std::process::Command::new("git")
+                .args(["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "local work"])
+                .current_dir(d)
+                .output()
+                .unwrap();
+        }),
+    ];
+    for (what, edit) in edits {
+        let project = tempfile::tempdir().unwrap();
+        let dest = project.path().join("widget");
+        std::fs::create_dir_all(&dest).unwrap();
+        std::fs::write(dest.join("README.md"), "one").unwrap();
+        git(&dest, &["init", "-q"]);
+        git(&dest, &["add", "."]);
+        git(&dest, &["commit", "-qm", "first"]);
+        std::fs::write(dest.join(MARKER_FILE), artcraft_launcher_core::ai_install::marker(ENTRY, REPO).to_string()).unwrap();
+        edit(&dest);
+        let before = (snapshot(&dest), names(project.path()));
+        for error in [
+            install_pinned(&v1, &pin, &dest, ENTRY, REPO).unwrap_err(),
+            update_pinned(&v1, &pin, &dest, ENTRY, REPO).unwrap_err(),
+            crate::ai_install::remove_clone(&dest, ENTRY).unwrap_err(),
+        ] {
+            assert!(error.contains("earlier version") && error.contains(&dest.display().to_string()), "{what}: {error}");
+        }
+        assert_eq!((snapshot(&dest), names(project.path())), before, "{what}");
+        // The new folder goes beside it.
+        let beside = crate::ai_install::repo_destination(project.path(), "widget", ENTRY);
+        assert_eq!(beside, project.path().join("widget-2"));
+        assert_eq!(install_pinned(&v1, &pin, &beside, ENTRY, REPO).unwrap(), Pinned::Installed);
+        assert_eq!(snapshot(&dest), before.0, "{what}: the old clone is still as it was");
+    }
 }
 
 #[test]

@@ -20,7 +20,14 @@ import {observeFor, waitFor} from './wait_for.mjs';
 const root = new URL('../../', import.meta.url).pathname;
 const front = join(root, 'apps/shiftanything-tauri-proof/frontend');
 const read = path => JSON.parse(readFileSync(join(root, path), 'utf8'));
-const apps = read('crates/core/curated.json');
+const curated = read('crates/core/curated.json');
+// Dalla 0.29 la sezione App mostra solo le app con «Installa» sul sistema di chi guarda (#642): sulla pagina web la lista di installabili.json per
+// quel sistema; le altre schede di curated.json stanno nel feed Repo. L'attesa segue la regola, non l'intero curated.json (#686).
+const installabili = read('apps/shiftanything-tauri-proof/frontend/installabili.json').systems;
+const systemKey = {linux: 'linux', darwin: 'macos', win32: 'windows'}[process.platform];  // il Chrome del banco gira qui: la pagina ne ricava lo stesso sistema
+const here = new Set(installabili[systemKey]);
+const apps = curated.filter(app => here.has(app.id));
+assert.ok(apps.length > 0 && apps.length < curated.length, `la regola della 0.29 toglie schede alla sezione App su ${systemKey}`);
 const ai = read('crates/core/ai.json');
 // Own test fixture: one entry changes level, without editing the shipped catalog.
 const aiWithIntermediate = structuredClone(ai);
@@ -40,7 +47,7 @@ const snapshot = () => ({lifecycle_enabled: false, platform: {os: 'Linux'}, inve
   install_checks_pending: [], open_for_update: false, quitting_for_update: false});
 function invoke(cmd, args, intermediateFixture = false) {
   const catalog = intermediateFixture ? aiWithIntermediate : ai;
-  if (cmd === 'catalog_snapshot') return apps;
+  if (cmd === 'catalog_snapshot') return curated;  // il launcher legge tutto curated.json; la pagina web ne mostra solo le app con Installa
   if (cmd === 'ai_snapshot') return aiError ? {__error: aiError} : {checked_on: catalog.checked_on, entries: catalog.entries, programs, categories};
   if (cmd === 'native_snapshot') return snapshot();
   if (cmd === 'set_favorite') { args.favorite ? favorites.add(args.appId) : favorites.delete(args.appId); return [...favorites]; }
@@ -223,8 +230,14 @@ for (const language of ['it', 'en']) {
 
       // App: le stesse schede di curated.json nello stesso ordine, gli stessi autori e le stesse categorie di prima; niente di AI visibile
       assert.deepEqual(await page.run(visible), apps.map(app => app.id));
-      same(await page.run(options('provider')), new Set(apps.map(app => app.author)), 'autori della sezione App');
-      same(await page.run(options('category')), new Set(apps.map(app => app.category)), 'categorie della sezione App');
+      // Le opzioni di Autore e Categoria nascono dal catalogo intero (la pagina generata non le restringe alle app con Installa, #686):
+      // coprono gli autori e le categorie delle schede mostrate, e nessuno di AI soltanto.
+      for (const [name, field] of [['provider', 'author'], ['category', 'category']]) {
+        const offered = new Set(await page.run(options(name)));
+        for (const app of apps) assert.ok(offered.has(app[field]), `${name} della sezione App: manca ${app[field]}`);
+        const catalog = new Set(curated.map(app => app[field]));
+        assert.deepEqual([...offered].filter(value => !catalog.has(value)), [], `${name} della sezione App: voci estranee al catalogo`);
+      }
       assert.equal(await page.run("[...document.querySelectorAll('[data-only-section=ai]')].every(e => e.hidden && e.getClientRects().length === 0)"), true, 'niente di AI nella sezione App');
       assert.equal(await page.run("[...document.querySelectorAll('[data-only-section=app]')].every(e => !e.hidden)"), true);
 

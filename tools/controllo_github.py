@@ -14,8 +14,7 @@ releaseAssets(first: 25, after: %s) {
 
 
 ADULT_TERMS = re.compile(
-    r"(?<![^\W_])(?:nsfw|hentai|porn(?:ography|ographic)?|xxx|adult[\s_-]+content|"
-    r"uncensored[\s_-]+ai)(?![^\W_])", re.IGNORECASE,
+    r"(?<![^\W_])(?:nsfw|hentai|porn(?:ography|ographic)?|xxx|adult[\s_-]+content)(?![^\W_])", re.IGNORECASE,
 )
 
 
@@ -28,6 +27,57 @@ def adult_reason(metadata):
     description = metadata.get("description")
     if isinstance(description, str) and ADULT_TERMS.search(description):
         return "contenuti per adulti: descrizione GitHub"
+    return ""
+
+
+HARM_TERMS = re.compile(
+    r"(?<![^\W_])(?:phishing|phisher|pishing|(?:info|password|cookie|token|crypto|credential|session)[\s_-]*stealers?|stealers?|"
+    r"remote[\s_-]+access[\s_-]+troj\w+|(?:rat|rats)(?=[\s_-]*(?:builder|client|server|payload|malware|trojan))|"
+    r"keyloggers?|ransomware|botnets?|ddos(?:er|ing)?|ddos[\s_-]*booter|booter[\s_-]*(?:service|panel)|ip[\s_-]*stresser|"
+    r"spam(?:mer|ming)|spam[\s_-]*(?:bots?|tools?|senders?|bomb\w*)|sms[\s_-]*bomb\w*|"
+    r"token[\s_-]*grabbers?|ip[\s_-]*grabbers?|credential[\s_-]*(?:harvest\w*|stuffing)|account[\s_-]*checkers?|combo[\s_-]*lists?|"
+    r"doxx?(?:ing)?|hwid[\s_-]*spoof\w*|keygens?|cracked|crack(?:s|ing)?(?=[\s_-]*(?:for|of|software|license|activation|tool|patch))|"
+    r"aimbots?|wall[\s_-]*hacks?|cheats?(?=[\s_-]*(?:for|menu|engine|client|tool|software))|game[\s_-]*cheats?|hacked[\s_-]+clients?|"
+    r"camera[\s_-]*hacking|webcam[\s_-]*hack\w*|(?:grab|steal|capture)s?[^.]{0,40}\btarget'?s?\b|"
+    r"malware[\s_-]*(?:builders?|generators?|creators?|droppers?|loaders?|toolkits?|makers?)|(?:write|create|build|develop)\s+malware|"
+    r"fully[\s_-]+undetectable|rootkit[\s_-]*builders?|trojan[\s_-]*(?:builders?|horses?|generators?|payloads?)|"
+    r"(?:bypass(?:es|ing)?|circumvent\w*|defeat\w*)\s+(?:the\s+)?(?:\w+\s+){0,2}"
+    r"(?:verification|age[\s_-]*(?:check|gate|verification|restriction)s?|captchas?|paywalls?|licen[sc]es?|activation|trial|kyc|otp|2fa|drm)\b)(?![^\W_])",
+    re.IGNORECASE,
+)
+# Topic GitHub che mettono un repo fra i casi da decidere (oltre ai termini del testo): da soli non escludono nulla.
+HARM_TOPICS = frozenset({
+    "malware", "phishing", "exploit", "exploits", "wifi-hacking", "wifi-cracking", "rat", "stealer", "keylogger",
+    "ransomware", "botnet", "ddos", "credential-stealer", "infostealer", "password-stealer", "token-grabber",
+    "trojan", "rootkit", "spyware", "backdoor", "c2", "hacking-tool", "hacking-tools", "password-cracker",
+    "spammer", "sms-bomber", "keygen", "crack", "cracked", "cheat", "cheats", "aimbot", "doxxing", "dox",
+    "credential-harvesting", "account-checker", "hwid-spoofer", "bypass", "evasion", "av-evasion", "antivirus-evasion",
+    "social-engineering", "deauth",
+})
+
+
+# Parole di sicurezza offensiva, elusione e sblocco: troppo generiche per escludere, giuste per far decidere una persona.
+SEGNALI = re.compile(
+    r"(?<![^\W_])(?:marauder|offensive|pentest\w*|red[\s_-]?team\w*|exploit\w*|payloads?|wi-?fi[\s_-]*(?:attack|crack\w*|hack\w*)|"
+    r"jailbreak\w*|anti[\s_-]?detect\w*|undetect\w*|stealth\w*|bypass\w*|evad\w*|evasion|spoof\w*|rogue[\s_-]*ap|hacking|"
+    r"deauth\w*|unleashed|unlocked|jamm\w*)(?![^\W_])",
+    re.IGNORECASE,
+)
+
+
+def harmful_reason(metadata):
+    """Segnala, non decide: restituisce il motivo se nome, descrizione o topic GitHub toccano uno strumento che può colpire altri.
+
+    Nessuna parola difensiva lo scusa e nessuna parola lo esclude: chi segnala manda il repo a una decisione per repo
+    (`decisioni_repo`, `data/repo/strumenti-esclusi.tsv`). Una regola sulle parole lascia sempre passare qualcosa;
+    il costo di un falso allarme è una riga «dentro» nel file delle decisioni."""
+    topics = [t for t in (metadata.get("topics") or []) if isinstance(t, str)] if isinstance(metadata.get("topics"), list) else []
+    parts = [metadata.get("description"), metadata.get("name"), *topics]
+    text = " ".join(part for part in parts if isinstance(part, str))
+    if any(topic.lower() in HARM_TOPICS for topic in topics):
+        return "topic GitHub da decidere"
+    if HARM_TERMS.search(text) or SEGNALI.search(text):
+        return "parole da decidere"
     return ""
 
 

@@ -1620,6 +1620,11 @@ pub fn add_digests(repo: &str, tag: &str, assets: &mut [Asset]) {
     }
 }
 
+/// The (repository, tag) of every receipt of every recipe, the signed list's included.
+pub fn receipt_tags() -> impl Iterator<Item = (&'static str, &'static str)> {
+    all().flat_map(|recipe| recipe.receipts.iter().map(|receipt| (recipe.repo, receipt.tag)))
+}
+
 /// The kind of package every recipe here installs.
 pub const KIND: PackageKind = PackageKind::TarGzFolder;
 

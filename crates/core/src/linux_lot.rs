@@ -247,6 +247,11 @@ pub fn receipts<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> 
     })
 }
 
+/// The (repository, tag) of every receipt whose app has a recipe.
+pub fn receipt_tags() -> impl Iterator<Item = (&'static str, &'static str)> {
+    RECEIPTS.iter().filter_map(|&(id, tag, ..)| RECIPES.iter().find(|recipe| recipe.id == id).map(|recipe| (recipe.repo, tag)))
+}
+
 /// Every receipt of the app `id`, oldest listed first, as the assets they describe.
 pub fn receipts_of(id: &str) -> impl Iterator<Item = ReceiptOf> + '_ {
     RECEIPTS.iter().filter(move |receipt| receipt.0 == id).map(|&(_, tag, name, size, sha256)| ReceiptOf {

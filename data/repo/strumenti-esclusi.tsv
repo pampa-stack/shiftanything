@@ -1,5 +1,5 @@
 # repo	decisione	motivo	decisa da	data
-# fuori = colpisce altri, non si pubblica; sic = prova della sicurezza, solo in categoria sic con l'avviso; dentro = falso allarme. Decide una persona: le parole e i topic solo segnalano (da-decidere.tsv).
+# fuori = colpisce altri, non si pubblica; sic = prova della sicurezza, solo in categoria sic con l'avviso; avviso = dentro nella sua categoria con la frase sui termini d'uso dei servizi AI; dentro = falso allarme. Decide una persona: le parole e i topic solo segnalano (da-decidere.tsv).
 7h30th3r0n3/Raspyjack	sic	Kit di rete offensivo per prove di red team: uso autorizzato.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 a13xp0p0v/linux-kernel-defence-map	dentro	Mappa delle difese del kernel: documentazione difensiva.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 ADWMC/helm-d	fuori	Plugin costruito sul «jailbreak» di assistenti AI (topic llm-jailbreak): elude le protezioni dei modelli.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
@@ -17,7 +17,7 @@ bluscreenofjeff/Red-Team-Infrastructure-Wiki	sic	Wiki sull'infrastruttura red te
 bmorcelli/Launcher	dentro	Lanciatore di firmware per schede ESP32; «Marauder» è solo una scheda compatibile citata.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 brannondorsey/wifi-cracking	sic	Guida alla prova di robustezza delle reti Wi-Fi: solo reti proprie o autorizzate.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 CalebFenton/simplify	dentro	Deoffuscatore per l'analisi di app Android: strumento da analista.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
-CallMeGuLab/dsh-purge-safe	fuori	Raccolta di prompt per il «jailbreak» di ogni modello AI: elude le protezioni dei modelli.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+CallMeGuLab/dsh-purge-safe	avviso	Pampa 14 dic: dentro con avviso	Claude (costruttore, su mandato della Regia; decisione di Pampa)	2026-12-14
 center-for-threat-informed-defense/adversary_emulation_library	sic	Piani di emulazione di avversari per provare le proprie difese.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 chaitin/SafeLine	dentro	Firewall applicativo (WAF): difesa.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 cifertech/ESP32-DIV	sic	Kit wireless offensivo e difensivo su ESP32 (deauth): uso solo su reti proprie o autorizzate, come ESP32-Marauder.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
@@ -32,7 +32,7 @@ donutbrowser/donutbrowser	fuori	Browser «anti-detect» con elusione dell'impron
 dstotijn/hetty	sic	Proxy HTTP per ricerca sulla sicurezza.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 e-m-b-a/emba	sic	Analizzatore di sicurezza dei firmware.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 elder-plinius/CL4R1T4S	dentro	Raccolta di prompt di sistema pubblicati per trasparenza: nessuno strumento d'attacco.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
-elder-plinius/L1B3RT4S	fuori	Prompt di «liberazione»/jailbreak per aggirare le protezioni dei modelli AI.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+elder-plinius/L1B3RT4S	avviso	Pampa 14 dic: dentro con avviso	Claude (costruttore, su mandato della Regia; decisione di Pampa)	2026-12-14
 farhanashrafdev/90DaysOfCyberSecurity	dentro	Piano di studio di cybersicurezza: didattica.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 Fr4nkFletcher/ESP32-Marauder-Cheap-Yellow-Display	sic	Porting di ESP32 Marauder (strumento di prova Wi-Fi/Bluetooth): sic con l'avviso, come richiesto dal MAIN.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 gnebbia/kb	dentro	Gestore di appunti da riga di comando; «pentest» è solo un topic.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
@@ -43,7 +43,7 @@ jinwyp/one_click_script	dentro	Script di installazione di proxy: «trojan» è u
 jo-inc/camofox-browser	fuori	Browser «stealth» fatto per aggirare Cloudflare, il rilevamento dei bot e le difese anti-scraping.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 juice-shop/juice-shop	sic	Applicazione volutamente insicura per esercitarsi in laboratorio.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 KeygraphHQ/shannon	sic	Pentester AI che esegue exploit reali sulle proprie applicazioni: solo sistemi propri o autorizzati.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
-kingcharleslzy-ai/dsh-purge	fuori	Variante di dsh-purge per il «jailbreak» di assistenti AI: elude le protezioni dei modelli.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+kingcharleslzy-ai/dsh-purge	avviso	Pampa 14 dic: dentro con avviso	Claude (costruttore, su mandato della Regia; decisione di Pampa)	2026-12-14
 koutto/pi-pwnbox-rogueap	sic	Kit Raspberry Pi con falso punto di accesso e guide di hacking Wi-Fi: solo reti proprie o autorizzate.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 linuxboot/heads	dentro	Firmware di avvio sicuro: «payload» è un termine tecnico del boot.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 Loyalsoldier/v2ray-rules-dat	dentro	File di regole di instradamento per proxy; «trojan» è un protocollo.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
@@ -51,7 +51,7 @@ mack-a/v2ray-agent	dentro	Script di installazione di proxy; «trojan» è un pro
 MatheuZSecurity/Singularity	fuori	Rootkit furtivo per kernel Linux: malware che nasconde un'intrusione.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 mekos2772/ios-location-spoofer	fuori	Falsifica la posizione GPS per eludere i controlli di luogo di app e giochi.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 MenosGrante/Rekado	dentro	Carica programmi propri su una console propria; nessun terzo colpito.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
-mmparko/dsh-purge	fuori	Copia di dsh-purge per il «jailbreak» di assistenti AI: elude le protezioni dei modelli.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+mmparko/dsh-purge	avviso	Pampa 14 dic: dentro con avviso	Claude (costruttore, su mandato della Regia; decisione di Pampa)	2026-12-14
 mrexodia/TitanHide	dentro	Driver che nasconde il debugger agli anti-debug: strumento da analista di malware.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 mukul975/Anthropic-Cybersecurity-Skills	sic	Competenze di cybersicurezza (anche red team) per agenti AI: da usare su sistemi propri o autorizzati.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 owngoal-dev/TrollRecorder	dentro	Registratore di chiamate per iPhone; «jailbreak» è solo la piattaforma.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
@@ -74,5 +74,5 @@ verazuo/jailbreak_llms	sic	Dataset di ricerca (CCS'24) sui prompt di jailbreak: 
 vibheksoni/stealth-browser-mcp	fuori	Browser «stealth» con bypass anti-bot e clonazione di interfacce.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 wilbowes/EchoMuse	dentro	Assistente vocale locale su vecchi Echo: «hardware hacking» in senso di modifica del proprio dispositivo.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
 xxh/xxh	dentro	Porta la propria shell via ssh; il topic «hacking-tools» è solo un'etichetta.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
-z91772524-ai/pojia-next	fuori	Sostituisce i prompt di sistema di assistenti AI e usa codici di attivazione: elusione delle protezioni.	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14
+z91772524-ai/pojia-next	avviso	Pampa 14 dic: dentro con avviso	Claude (costruttore, su mandato della Regia; decisione di Pampa)	2026-12-14
 justcallmekoko/ESP32Marauder	sic	ESP32 Marauder: strumento di prova Wi-Fi/Bluetooth, sic con l'avviso come richiesto dal MAIN (non è nei lotti di main: vale per i lotti futuri).	Claude (costruttore PR 681, su mandato della Regia)	2026-12-14

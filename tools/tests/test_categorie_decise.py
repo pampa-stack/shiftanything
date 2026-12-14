@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import catalogo_repo
 import categorie_decise
 import decidi_categorie_repo as decidi
+import misura_categorie_repo as misura
 import decisioni_repo
 import schede_repo
 from test_schede_repo import project
@@ -232,6 +233,32 @@ class LavoroTest(unittest.TestCase):
         self.assertEqual(len(line["argomenti"]), decidi.ARGOMENTI_MAX)
         system = decidi.sistema(CATEGORIE, PUBBLICI)
         self.assertTrue(all(f"- {key}:" in system for key in (*CATEGORIE, *PUBBLICI)))
+
+
+class MisuraTest(unittest.TestCase):
+    def test_the_sample_is_the_same_for_the_same_seed_and_leaves_out_the_repos_already_seen(self):
+        decided = {f"a/r{i:03}": ("video", "suoni-filmati", "m", "2026-12-14") for i in range(300)}
+        first = misura.campione(decided, 1, 50)
+        self.assertEqual(first, misura.campione(decided, 1, 50))
+        self.assertNotEqual(first, misura.campione(decided, 2, 50))
+        self.assertFalse(set(misura.campione(decided, 1, 50, escludi=first[:10])) & set(first[:10]))
+
+    def test_a_card_is_wrong_when_the_category_or_the_audience_is_wrong(self):
+        outcomes = {"a/1": ("giusta", "giusta", "", ""), "a/2": ("sbagliata", "giusta", "", ""),
+                    "a/3": ("giusta", "sbagliata", "", ""), "a/4": ("giusta", "dubbia", "", "")}
+        self.assertEqual(misura.riepilogo(outcomes, list(outcomes)), {"giusta": 1, "sbagliata": 2, "dubbia": 1})
+
+    def test_a_verdict_outside_the_three_allowed_is_not_accepted(self):
+        text = '{"a/1": ["giusta","giusta","ok","video"], "a/2": ["forse","giusta","ok","video"]}'
+        self.assertEqual(list(misura.leggi(text, ["a/1", "a/2"])), ["a/1"])
+
+
+class TettoDollariTest(unittest.TestCase):
+    def test_the_judge_stops_before_a_call_that_could_pass_the_spending_cap(self):
+        judge = misura.Giudice(tetto=0.001)
+        with self.assertRaises(misura.TettoDollari):
+            judge.chiedi("istruzioni", "una scheda", 3500)
+        self.assertEqual(judge.spesa, 0.0)
 
 
 class TabelleTest(unittest.TestCase):

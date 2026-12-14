@@ -20,6 +20,7 @@ TARGETS = (
 )
 # The notes say how many apps the launcher installs on each system, the "Installa" key: the same number as
 # `python3 tools/controllo_automatico.py counts` ("dopo"), read from the release commit.
+SYSTEM_NAMES = {"Mac": "Mac Apple Silicon", "Linux": "Linux x64", "Windows": "Windows x64"}
 INSTALL_TARGETS = (("Mac", "macos/arm64"), ("Linux", "linux/x64"), ("Windows", "windows/x64"))
 
 
@@ -118,11 +119,21 @@ def install_snapshot(commit, today=None):
                                      stderr=subprocess.DEVNULL).returncode == 0
             return read_json(commit, path) if present else {}
 
+        repo_feed = {}
+        repo_source = "data/repo/repo-verificati.jsonl"
+        if subprocess.run(["git", "cat-file", "-e", f"{commit}:{repo_source}"], cwd=ROOT, stderr=subprocess.DEVNULL).returncode == 0:
+            # The Repo cards are the feed `tools/catalogo_repo.py` publishes (shift-repo-v1), not a file of their own.
+            import catalogo_repo
+
+            with tempfile.TemporaryDirectory() as tmp:
+                source = Path(tmp) / "repo-verificati.jsonl"
+                source.write_bytes(subprocess.check_output(["git", "show", f"{commit}:{repo_source}"], cwd=ROOT))
+                repo_feed = catalogo_repo.feed([source], cards)
         eligible = controllo_automatico.passing_ids(optional(f"{report}/esiti.json"))
         return controllo_automatico.count_document(
             cards, verified, auto, optional(f"{report}/senza-app.json"),
             today or datetime.now(timezone.utc).date(), consent, optional(f"{report}/counts.json"),
-            optional("data/repo.json"), eligible,
+            repo_feed, eligible,
         )
     finally:
         sys.path.remove(str(ROOT / "tools"))
@@ -164,7 +175,7 @@ def main():
     if args.changes:
         print(args.changes.read_text(encoding="utf-8").strip(), end="\n\n")
     print(f"### Catalogo · {catalog_size} schede\n")
-    print("Si installano con un clic: " + ", ".join(f"{label} {count}" for label, count in with_key.items()) + ".")
+    print("Si installano con un clic: " + ", ".join(f"{SYSTEM_NAMES[label]} {count}" for label, count in with_key.items()) + ".")
     print("\nUsa **Si installano qui** per vedere quali app puoi scaricare sul tuo computer.")
     print(f"\nCodice usato per la build: `{commit}`.")
 

@@ -171,6 +171,37 @@ const VERSIONS_PAGE: usize = 100;
 /// [`VERSIONS_PAGE`] releases a page in both the lookup and the version list, so both reach as far.
 const ORDINARY_PAGES: usize = release::ORDINARY_PAGES;
 
+/// Apps whose releases are read from the list, not from `releases/latest`, because the repo holds
+/// other products or channels (Ente Auth, Termix) or a legacy label (OpenCode).
+pub(crate) fn has_named_channel(repo: &str) -> bool {
+    [ENTE_AUTH.repo, TERMIX.repo, OPENCODE.repo].contains(&repo)
+}
+
+/// Whether `repo` is answered by a route of its own (a publisher's index, a redirect, a manifest)
+/// and not by the GitHub API: the signed file of releases never stands in for those.
+pub(crate) fn has_own_route(repo: &str) -> bool {
+    release::publisher_downloads_url(repo).is_some()
+        || [
+            LIBREOFFICE.repo,
+            ZOTERO.repo,
+            BLENDER.repo,
+            GIMP.repo,
+            KRITA.repo,
+            VLC.repo,
+            INKSCAPE.repo,
+            KDENLIVE.repo,
+            ITERM2.repo,
+            ITSYCAL.repo,
+            SIGNAL_DESKTOP.repo,
+            FIREFOX.repo,
+            ELEMENT.repo,
+            NETNEWSWIRE.repo,
+            TERMIX.repo,
+            MAGPIE.repo,
+        ]
+        .contains(&repo)
+}
+
 /// The number of entries GitHub returned on one list page, drafts included.
 fn page_len(text: &str) -> Result<usize, String> {
     let value: serde_json::Value = serde_json::from_str(text).map_err(|e| format!("unreadable answer from GitHub ({e})"))?;
@@ -274,7 +305,7 @@ impl GitHubSource {
         let termix = repo == TERMIX.repo;
         // OpenCode still labels the 1.x channel `Latest` for its legacy updater.
         let opencode = repo == OPENCODE.repo;
-        let named_channel = ente_auth || termix || opencode;
+        let named_channel = has_named_channel(repo);
         let per_page = if separate || named_channel { VERSIONS_PAGE } else { LIST_PAGE };
         let from_list = prereleases || named_channel;
         let url = if from_list {

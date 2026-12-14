@@ -16,6 +16,7 @@ import isola_git  # noqa: E402,F401  (git isolato dalla configurazione dell'uten
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import catalogo_remoto  # noqa: E402
+import catalogo_repo  # noqa: E402,F401  (il rilascio lo importa dalla cartella tools)
 
 SCRIPT = Path(__file__).resolve().parents[2] / "packaging" / "release-notes.py"
 TAURI = "apps/shiftanything-tauri-proof"
@@ -38,8 +39,9 @@ def edition_of(cards, verified, stale=False, auto=None):
     return base
 
 
-def commit(root, version, windows, stale_edition=False, proven=None, auto=None, consent=None):
-    """`proven`: sistema → {id: versione provata} al posto di quella uguale alla scheda (v1.0) per ogni app verificata (#385);
+def commit(root, version, windows, stale_edition=False, proven=None, auto=None, consent=None, repo_lines=None):
+    """`repo_lines`: righe di `data/repo/repo-verificati.jsonl`, il file da cui nasce il feed Repo pubblicato;
+    `proven`: sistema → {id: versione provata} al posto di quella uguale alla scheda (v1.0) per ogni app verificata (#385);
     `False` lascia `verified-versions.json` fuori dal commit."""
     ids = [f"app-{n}" for n in range(30)]
     cards = [{"id": app, "release": {"version": "v1.0"}} for app in ids]
@@ -65,6 +67,10 @@ def commit(root, version, windows, stale_edition=False, proven=None, auto=None, 
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data), encoding="utf-8")
+    if repo_lines is not None:
+        path = root / "data/repo/repo-verificati.jsonl"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("".join(json.dumps(line) + "\n" for line in repo_lines), encoding="utf-8")
     if consent is not None:
         path = root / "crates/core/src/mac_consent.rs"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -91,7 +97,7 @@ class ReleaseNotesTests(unittest.TestCase):
                     notes.main()
                 except SystemExit as exit_:
                     self.fail(f"release-notes.py stopped: exit {exit_.code}")
-        self.assertIn("Si installano con un clic: Mac 2, Linux 2, Windows 2.", out.getvalue())
+        self.assertIn("Si installano con un clic: Mac Apple Silicon 2, Linux x64 2, Windows x64 2.", out.getvalue())
 
     def test_an_app_verified_once_stays_counted_and_the_proven_version_is_only_information(self):
         # #387: every listed app is counted, whatever version it was tested on; the notes do not say how many were tested on the current one.
@@ -102,7 +108,7 @@ class ReleaseNotesTests(unittest.TestCase):
             ref = commit(root, "0.1.0", windows=5, proven={"macos": {"app-1": "v0.9"}, "linux": {"app-1": "sconosciuta"}, "windows": {"app-2": "v0.9", "app-3": "sconosciuta", "app-4": "v1.0"}})
             code, out, err = self.run_notes(notes, root, ref)
         self.assertEqual(code, 0, err)
-        self.assertIn("Si installano con un clic: Mac 2, Linux 2, Windows 5.", out)
+        self.assertIn("Si installano con un clic: Mac Apple Silicon 2, Linux x64 2, Windows x64 5.", out)
         # The version an app was tested on is internal data: the notes carry no quality label and no "tested on" line.
         for dropped in ("precedente", "non nota", "non ancora provata", "Di cui", "verificat", "Verificat", "Installabil"):
             self.assertNotIn(dropped, out)
@@ -132,10 +138,29 @@ class ReleaseNotesTests(unittest.TestCase):
         rows = controllo_automatico.counts(verified, auto, consent=consent)
         line = next(row for row in out.splitlines() if row.startswith("Si installano con un clic:"))
         said = dict(part.rsplit(" ", 1) for part in line.removeprefix("Si installano con un clic: ").rstrip(".").split(", "))
+        said = {label.split()[0]: count for label, count in said.items()}
         self.assertEqual({label: int(count) for label, count in said.items()},
                          {"Mac": rows["macos/arm64"]["dopo"], "Linux": rows["linux/x64"]["dopo"], "Windows": rows["windows/x64"]["dopo"]})
         self.assertGreater(int(said["Linux"]), len(verified["linux"]["x64"]), "a fresh automatic check adds an app")
         self.assertGreater(int(said["Mac"]), len(verified["macos"]["arm64"]), "a consent recipe adds an app")
+
+    def test_counts_json_counts_the_repo_cards_of_the_published_feed(self):
+        # The Repo cards live in data/repo/repo-verificati.jsonl and reach the launcher through the feed `catalogo_repo.py` builds;
+        # a counts.json that says repo 0 while the notes announce a Repo section would be wrong (#641).
+        notes = load_script()
+        def line(name):
+            return {"repo": f"https://github.com/o/{name}", "nome": name, "category": "dati", "language": "Rust", "licenza": "MIT",
+                    "stelle": 10, "updated": "2026-12-01", "fonte": "github-graphql", "id_fonte": name,
+                    "description": {"it": "x", "en": "x"}, "audience": {"it": "y", "en": "y"}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            ref = commit(root, "0.1.0", windows=2, repo_lines=[line("uno"), line("due"), line("tre")])
+            counts = root / "counts.json"
+            code, out, err = self.run_notes(notes, root, ref, "--counts-out", str(counts))
+            written = json.loads(counts.read_text(encoding="utf-8"))
+        self.assertEqual(code, 0, err)
+        self.assertEqual(written["repo"], 3)
 
     def test_a_release_without_the_proven_versions_or_with_other_apps_than_the_list_is_stopped(self):
         notes = load_script()

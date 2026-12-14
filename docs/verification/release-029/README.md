@@ -14,7 +14,7 @@ Release: https://github.com/pampa-stack/shiftanything/releases/tag/v0.29.0 (Late
 | `ShiftAnything-0.29.0-linux-amd64.deb` | `884c90b8e7e339bff2b99f24608b70339f0a472cc0486de53e3f1abdf01f42df` | AX42, `remap-paths`, `check-embedded-catalog.py` PASS |
 | `ShiftAnything-0.29.0-windows-x64-setup.exe` | `31325e37353b475cee50c14926ce362627fd0c2cf88a0833cba0745a972e59a4` | VM Windows su AX42, `release-nsis.ps1`, non firmato Authenticode; [ricevuta](windows-receipt.json) |
 
-Aggiornamenti firmati con la chiave `9BEADA6A1F5971CC` (`package-tauri-updater.sh` con `op run --env-file`, solo riferimenti 1Password). Tutte le firme sono verificate con OpenSSL, i nomi fissi coincidono byte per byte, e il controllo dei percorsi personali e dei nomi è OK su 73 file. `latest.json` è il manifest 0.29.0 (il ponte #497 è chiuso dal 13 dic). `latest-ponte-0.26.0.json` è portato avanti uguale (sha256 `c5be9949…`). [Manifest](latest-9BEADA6A1F5971CC.json), [counts.json](counts.json), [note](release-notes.md).
+Aggiornamenti firmati con la chiave `9BEADA6A1F5971CC` (`package-tauri-updater.sh` con `op run --env-file`, solo riferimenti 1Password). Tutte le firme sono verificate con OpenSSL, i nomi fissi coincidono byte per byte, e il controllo dei percorsi personali e dei nomi è OK su 71 file ([signatures.txt](signatures.txt), uscita del pacchettizzatore). `latest.json` è il manifest 0.29.0 (il ponte #497 è chiuso dal 13 dic). `latest-ponte-0.26.0.json` è portato avanti uguale (sha256 `c5be9949…`). [Manifest](latest-9BEADA6A1F5971CC.json), [counts.json](counts.json), [note](release-notes.md).
 
 ## Prove dal vivo sul candidato (stesso codice dell'app)
 Le ricevute sono nella PR 667:

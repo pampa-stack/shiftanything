@@ -27,11 +27,15 @@ revisionato. Mantiene i campi comuni di #575 (`fonte`, `id_fonte`, `repo`,
 | `audience` | Oggetto `{it, en}` con il pubblico della scheda |
 
 Il comando esclude i repository già in `curated.json`, unifica le righe identiche,
-rifiuta duplicati discordanti e ordina per stelle.
+rifiuta duplicati discordanti e ordina per utilità stimata. Precedono gli
+strumenti per l'ufficio e l'attività quotidiana, seguiti da quelli per il
+lavoro creativo e la gestione dei file, poi da quelli per dati e operazioni
+e infine da quelli per lo sviluppo specialistico. A parità di fascia contano le stelle
+in ordine decrescente e infine l'indirizzo del repository.
 
-Il primo lotto pubblicabile si trova in
+Le 3.000 schede pubblicabili si trovano in
 [`data/repo/repo-verificati.jsonl`](../data/repo/repo-verificati.jsonl).
-Il [referto del lotto](../data/repo/README.md) riporta i conteggi, il confronto
+Il [referto dei due lotti](../data/repo/README.md) riporta i conteggi, il confronto
 con GitHub e le istruzioni per rifare la selezione.
 
 Con i dati già revisionati, il responsabile del catalogo può preparare,
@@ -65,6 +69,13 @@ firmato con una chiave effimera. Misura il tempo dalla navigazione al primo
 risultato e rileva cinque tempi per ricerca, scorrimento e cambio pagina.
 Salva le catture e gli alberi di accessibilità per il web e il frontend Tauri
 servito in locale, in italiano e inglese, a 1440 e 390 px.
+
+Per misurare le schede reali, generare il JSON come sopra e passarlo al
+benchmark con `--payload shift-repo-v1.json`. Il benchmark firma una copia
+temporanea e riporta il peso del JSON, della busta firmata e della busta
+compressa con gzip. Per il frontend Tauri servito in locale riporta anche
+il tempo dal primo clic sulla scheda Repo al primo risultato visibile e la
+mediana di cinque riaperture con il feed già caricato.
 
 Su Chromium si può anche misurare l'effetto della paginazione:
 

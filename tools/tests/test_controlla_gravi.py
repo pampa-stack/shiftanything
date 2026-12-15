@@ -10,7 +10,10 @@ D = "2026-12-14T19:00:00Z"
 
 def c(body, when="2026-12-14T20:00:00Z", **altro):
     # I commenti contano come referti solo con «Revisore:» (#721): l'aiuto lo mette sempre.
-    return {"body": "Revisore: T\n" + body, "createdAt": when, "url": "u", **altro}
+    # Autore di default pampa-stack: le prove ## Prove per l'unione contano solo da altri (#724).
+    base = {"body": "Revisore: T\n" + body, "createdAt": when, "url": "u", "author": {"login": "pampa-stack"}}
+    base.update(altro)
+    return base
 
 
 def r(body, state, when="2026-12-14T20:00:00Z", login="muse", **altro):
@@ -70,7 +73,7 @@ class Gravi(unittest.TestCase):
 
     def test_solo_revisore_come_referto_e_grave_senza_numero_ferma(self):
         prove = {"body": "## Prove per l'unione (testa 9fdef287): dalla 715 risulta Gravi aperti: 1",
-                 "createdAt": "2026-12-14T20:00:00Z", "url": "p"}
+                 "createdAt": "2026-12-14T20:00:00Z", "url": "p", "author": {"login": "pampa-stack"}}
         self.assertFalse(cg.gravi_aperti({"comments": [prove]}, T, D))
         self.assertTrue(cg.gravi_aperti({"comments": [c("Testa 9fdef287: un grave nel login, da correggere")]}, T, D))
 
@@ -79,8 +82,26 @@ class Gravi(unittest.TestCase):
                      "createdAt": "2026-12-14T20:00:00Z", "url": "t"}
         self.assertTrue(cg.gravi_aperti({"comments": [senza_tag]}, T, D))
         prove = {"body": "## Prove per l'unione (testa 9fdef287): riassunto. Gravi aperti: 1 citati altrove",
-                 "createdAt": "2026-12-14T20:00:00Z", "url": "p"}
+                 "createdAt": "2026-12-14T20:00:00Z", "url": "p", "author": {"login": "pampa-stack"}}
         self.assertFalse(cg.gravi_aperti({"comments": [prove]}, T, D))
+
+    def test_prove_ignorate_solo_se_autore_pampa_stack(self):
+        # #724: il prefisso da solo non basta, serve l'autore che unisce.
+        corpo = "## Prove per l'unione (testa 9fdef287): riassunto. Gravi aperti: 1 citati altrove"
+        prove_pampa = {"body": corpo, "createdAt": "2026-12-14T20:00:00Z",
+                       "url": "p", "author": {"login": "pampa-stack"}}
+        self.assertFalse(cg.gravi_aperti({"comments": [prove_pampa]}, T, D))
+        prove_altro = {"body": corpo, "createdAt": "2026-12-14T20:00:00Z",
+                       "url": "p", "author": {"login": "estraneo"}}
+        self.assertTrue(cg.gravi_aperti({"comments": [prove_altro]}, T, D))
+
+    def test_nota_con_parola_grave_senza_referto_non_ferma(self):
+        # #724, scelta: una nota senza Revisore: e senza numeri non ferma, anche con la parola grave.
+        # Solo i referti (commenti con Revisore:) e le revisioni formali fermano sulla parola senza numero.
+        nota = {"body": "ho visto un grave ritardo nella coda ma nessun verdetto, tutto ok",
+                "createdAt": "2026-12-14T20:00:00Z", "url": "n",
+                "author": {"login": "pampa-stack"}}
+        self.assertFalse(cg.gravi_aperti({"comments": [nota]}, T, D))
 
     def test_terzo_controllo_dopo_le_prove(self):
         sh = (PERCORSO.parent / "unisci_pr.sh").read_text()

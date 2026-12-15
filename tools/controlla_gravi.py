@@ -3,7 +3,9 @@
 uso: controlla_gravi.py SHA_TESTA DATA_COMMIT_ISO < pr.json   (gh pr view N --json comments,reviews)
 Un testo conta se nomina la testa (primi 7 caratteri) oppure è stato scritto o modificato dopo il commit della testa.
 Contano TUTTI i commenti e le revisioni formali (reviews), tranne i commenti delle prove che iniziano con
-«## Prove per l'unione» (li pubblica tools/unisci_pr.sh): così un «Gravi aperti: 2» scritto senza «Revisore:» ferma.
+«## Prove per l'unione» e sono scritti dall'account che unisce (pampa-stack, li pubblica tools/unisci_pr.sh):
+un commento uguale di chiunque altro conta, così non si può silenziare un referto copiando il prefisso.
+Così un «Gravi aperti: 2» scritto senza «Revisore:» ferma.
 Ferma (uscita 1): il numero dopo l'ULTIMO «gravi» maggiore di zero («Gravi aperti: 1», «GRAVI: 2»); un «grave»/«gravi»
 come parola intera scritto senza la riga numerica in un referto (commento con «Revisore:» o revisione formale);
 una revisione CHANGES_REQUESTED, a meno che dopo ci sia una APPROVED dello stesso autore.
@@ -14,6 +16,7 @@ from datetime import datetime, timezone
 GRAVI = re.compile(r"gravi(?:\s+aperti)?\W{0,6}(\d+)", re.I)
 PAROLA_GRAVE = re.compile(r"\bgrav[ei]\b", re.I)
 PROVE = "## Prove per l'unione"
+UNIONE_ACCOUNT = "pampa-stack"
 
 DATE_COMMENTO = ("createdAt", "lastEditedAt", "updatedAt")
 DATE_REVISIONE = ("submittedAt", "lastEditedAt", "updatedAt", "createdAt", "publishedAt")
@@ -87,7 +90,7 @@ def gravi_aperti(pr, testa, data_commit):
     approvati = []
     for c in pr.get("comments") or []:
         corpo = c.get("body") or ""
-        if corpo.lstrip().startswith(PROVE):
+        if corpo.lstrip().startswith(PROVE) and autore(c) == UNIONE_ACCOUNT:
             continue
         date = [c.get(k) for k in DATE_COMMENTO if c.get(k)]
         if not riguarda_testa(corpo, date, testa, soglia):

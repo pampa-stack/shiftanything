@@ -1,0 +1,1 @@
+https://github.com/pampa-stack/shiftanything/releases/latest/download/latest.json

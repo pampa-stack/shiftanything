@@ -7,7 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "packaging" / "check-update-channel.py"
-ENDPOINT = b"https://github.com/pampa-stack/shiftanything/releases/latest/download/latest.json"
+ENDPOINT_FILE = ROOT / "packaging" / "updater-endpoint.txt"
+ENDPOINT = ENDPOINT_FILE.read_bytes().strip()
 KEY = (ROOT / "packaging" / "updater-public-key.txt").read_bytes().strip()
 
 
@@ -39,6 +40,38 @@ class CheckUpdateChannel(unittest.TestCase):
 
     def test_one_bad_launcher_among_good_ones_stops_the_whole_package(self):
         self.assertEqual(self.run_on(ENDPOINT + KEY, b"nothing", ENDPOINT + KEY).returncode, 1)
+
+    def test_endpoint_in_posto_unico(self):
+        # #724.4: l'indirizzo sta in packaging/updater-endpoint.txt, letto dallo script.
+        text = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn("updater-endpoint.txt", text)
+        self.assertTrue(ENDPOINT_FILE.is_file())
+        file_bytes = ENDPOINT_FILE.read_bytes().strip()
+        self.assertTrue(file_bytes.startswith(b"https://"))
+        self.assertTrue(file_bytes.endswith(b"/latest.json"))
+        self.assertNotIn("https://github.com/pampa-stack/shiftanything/releases/latest/download/latest.json", text)
+
+    def test_release_dmg_ricontrolla_canale_su_dmg_riusato(self):
+        # #724.1: anche il riuso di un DMG già fatto deve fermarsi senza canale.
+        sh = (ROOT / "packaging" / "macos" / "release-dmg.sh").read_text(encoding="utf-8")
+        start = sh.index('if [[ -f "${released[0]}" ]]')
+        end = sh.index("exit 0", start)
+        self.assertIn("check-update-channel.py", sh[start:end])
+
+    def test_package_updater_esegue_launcher_montato(self):
+        # #724.2: sul Mac il launcher montato gira con --check-update-channel e si confronta l'indirizzo.
+        sh = (ROOT / "packaging" / "package-tauri-updater.sh").read_text(encoding="utf-8")
+        self.assertIn("--check-update-channel", sh)
+        self.assertIn("expected_channel", sh)
+        self.assertIn("updater-endpoint.txt", sh)
+        self.assertIn("darwin-aarch64", sh[sh.index("--check-update-channel") - 2000:])
+
+    def test_release_nsis_rifiuta_variabili_di_soli_spazi(self):
+        # #724.3: endpoint e chiave di soli spazi non passano.
+        ps1 = (ROOT / "packaging" / "windows" / "release-nsis.ps1").read_text(encoding="utf-8")
+        self.assertIn("SHIFT_LAUNCHER_UPDATE_ENDPOINT.Trim()", ps1)
+        self.assertIn("SHIFT_LAUNCHER_UPDATE_PUBKEY.Trim()", ps1)
+        self.assertIn("$value.Trim()", ps1)
 
 
 if __name__ == "__main__":

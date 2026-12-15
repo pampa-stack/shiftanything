@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import dettagli_a_parte
 import etichette_agente as labels
 import etichette_tauri as tauri
 
@@ -91,7 +92,8 @@ class RuleTests(unittest.TestCase):
 
 
 class TauriPageTests(unittest.TestCase):
-    PAGES = {language: (tauri.FRONTEND / f"{language}.html").read_text(encoding="utf-8") for language in ("it", "en")}
+    # Le pagine portano i template nei lotti (#704): si leggono rimesse insieme, come fanno gli strumenti.
+    PAGES = {language: dettagli_a_parte.leggi(tauri.FRONTEND / f"{language}.html") for language in ("it", "en")}
     SHOWN = r'data-agent-label="([^"]+)"(?: title="([^"]*)")?[^>]*>([^<]*)<'
 
     def expected(self, app, language, *, full):

@@ -40,9 +40,33 @@ def token():
     return _TOKEN
 
 
+class _TogliTokenRedirect(urllib.request.HTTPRedirectHandler):
+    """Mai inoltrare il token su un redirect: resta solo verso `api.github.com`."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        redirigida = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if redirigida is None:
+            return None
+        if urllib.parse.urlparse(redirigida.full_url).hostname != "api.github.com":
+            redirigida.remove_header("Authorization")
+        return redirigida
+
+
+_APRITORE = urllib.request.build_opener(_TogliTokenRedirect)
+
+
 def richiesta(url, accetta="application/vnd.github+json"):
-    req = urllib.request.Request(url, headers={"User-Agent": "ShiftAnything ai-install-sorgenti", "Accept": accetta, "Authorization": f"Bearer {token()}"})
-    return urllib.request.urlopen(req, timeout=60)
+    # Il token GitHub va solo verso `api.github.com`, mai verso codeload né altrove.
+    headers = {"User-Agent": "ShiftAnything ai-install-sorgenti", "Accept": accetta}
+    if urllib.parse.urlparse(url).hostname == "api.github.com" and token():
+        headers["Authorization"] = f"Bearer {token()}"
+    return _APRITORE.open(urllib.request.Request(url, headers=headers), timeout=60)
+
+
+def apri_senza_token(url, accetta):
+    # L'archivio di codeload non riceve mai il token, nemmeno al primo invio.
+    req = urllib.request.Request(url, headers={"User-Agent": "ShiftAnything ai-install-sorgenti", "Accept": accetta})
+    return _APRITORE.open(req, timeout=60)
 
 
 def api(path):
@@ -104,12 +128,19 @@ def archivio(owner, repo, tag):
             return blocco
 
     try:
-        with richiesta(url, "*/*") as r:
+        with apri_senza_token(url, "*/*") as r:
             with tarfile.open(fileobj=Misura(r), mode="r|gz") as tar:
                 for membro in tar:
                     parti = membro.name.split("/", 1)
                     if len(parti) == 2 and membro.isfile() and (parti[1] == "SKILL.md" or parti[1].endswith("/SKILL.md")):
-                        skill.add(parti[1][: -len("SKILL.md")].rstrip("/"))
+                        cartella = parti[1][: -len("SKILL.md")].rstrip("/")
+                        # Mai fixture di prova come skill vere: cartelle di test o `site/public`.
+                        segmenti = cartella.split("/") if cartella else []
+                        if any(s in ("tests", "test", "fixtures", "__tests__", "node_modules", ".git") for s in segmenti):
+                            continue
+                        if cartella == "site/public" or cartella.endswith("/site/public") or "/site/public/" in cartella:
+                            continue
+                        skill.add(cartella)
             while Misura(r).read(65536):  # il resto dello stream, per l'hash di tutto il file
                 pass
     except OverflowError:

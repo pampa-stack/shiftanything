@@ -102,11 +102,14 @@ Non esiste più il `git clone` del ramo: un ramo cambia, un tag con hash no.
   (marcatore) porta voce, repo, tag, commit e hash.
 - **Skill, dove**: lo stesso archivio si apre nella cartella `ai-cache/<voce>` del launcher (con lo stesso marcatore) e se ne
   copiano nella cartella del programma **solo** le cartelle elencate in `skills` del catalogo.
-- **Aggiorna** (Repo): porta la cartella al tag e all'hash che il catalogo indica ora; se coincidono già, non tocca niente.
-  Sostituisce il contenuto della cartella: i file aggiunti dall'utente nella cartella si perdono (la finestra di conferma, PR 5,
-  lo dirà).
-- **Elimina**: toglie solo una cartella con il marcatore della stessa voce; ogni altra cartella resta.
-- **Senza tag con hash**: la voce sta in `unavailable` con il motivo scritto; non ha Installa e la scheda scrive il motivo.
+- **Aggiorna** (Repo): porta la cartella al tag e all'hash che il catalogo indica ora; se la cartella è già identica
+  all'elenco scritto nel marcatore, non tocca niente. Se l'utente ha aggiunto, cambiato o tolto un file nella cartella,
+  Aggiorna rifiuta con l'elenco dei primi file e non cambia niente su disco (come Elimina): i file dell'utente non si
+  perdono mai in automatico.
+- **Elimina**: toglie solo una cartella con il marcatore della stessa voce, e solo se è identica all'elenco scritto nel
+  marcatore; ogni altra cartella resta.
+- **Senza tag con hash**: la voce sta in `unavailable` con il motivo scritto in `ai-install.json` (`reasons`, IT e EN);
+  non ha Installa e quindi nessun tasto.
 - **Avviso**: l'hash dice che i byte sono quelli del tag, non che il codice sia sicuro. La finestra «Dove installare» deve dire
   «codice non verificato da noi» sulle voci con `verified_by_us = false` (PR 5).
 

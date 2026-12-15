@@ -25,7 +25,12 @@ permissions:
 
 jobs:
   windows-arm64:
-    # Immutable supporting workflow revision until the new install contract lands upstream.
+    # Pinned by SHA to craft-common-actions 58402f96 (moved from 8bb4e5ab by #698; the pin is
+    # no longer frozen). The install script is identical between the two revisions, so the new
+    # install contract has not landed in this file. Still to check: the new revision resolves
+    # actions/rust-channel, checkout-craft-i18n and install-wix from @main at run time, uses
+    # step-security/dtolnay-rust-toolchain, and exports CRAFT_SIGN_* with CRAFT_ALLOW_UNSIGNED=1,
+    # which packaging/windows/package.ps1 does not read (see #711).
     uses: storytold/craft-common-actions/.github/workflows/windows-arm64.yml@58402f962727a199738cc04d2903f5ceeb03d1b0
     with:
       app-name: craft-launcher

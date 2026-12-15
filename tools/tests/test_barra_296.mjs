@@ -51,7 +51,7 @@ async function openPage(serverPort, debugPort, language, width) {
   // Come nel test della barra: la pagina pesa 11 MB, si aspetta la barra, il pannello,
   // la sezione accesa e i caratteri web prima di misurare, così il risultato non dipende
   // dall'istante del fotogramma.
-  for (let i = 0; i < 200 && !(await run("document.querySelectorAll('.sections .section-tab').length === 5 && !!document.querySelector('[data-explain-panel]') && !!document.querySelector('.app').dataset.section && document.fonts.status === 'loaded'")); i++) await sleep(250);
+  for (let i = 0; i < 200 && !(await run("document.querySelectorAll('.sections .section-tab').length === 4 && !!document.querySelector('[data-explain-panel]') && !!document.querySelector('.app').dataset.section && document.fonts.status === 'loaded'")); i++) await sleep(250);
   await run("document.fonts.ready.then(() => 'ok')");
   await sleep(1500);
   return {run, send, close: async () => { await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); ws.close(); }};
@@ -125,15 +125,15 @@ for (const language of ['it', 'en']) {
       try {
         await page.run(injectOf(false));
         await sleep(300);
-        for (const section of ['app', 'repo', 'ai', 'explain', 'creator']) {
+        for (const section of ['app', 'ai', 'explain', 'creator']) {
           await page.run(`document.querySelector('[data-section-tab="${section}"]').click()`);
           await sleep(500);
           const layout = await page.run(layoutOf);
           assert.deepEqual(layout.hits, [], `${section}: controlli separati da nomi e tag a ${width} px: ${layout.hits}`);
           assert.deepEqual(layout.outside, [], `${section}: la barra contiene le sue azioni a ${width} px: ${layout.outside}`);
           assert.equal(layout.scrollX, false, `${section}: niente scorrimento orizzontale a ${width} px`);
-          // Repo ha il suo pannello e una barra più bassa (33 px a 1200 e 1400): l'altezza fissa vale per le sezioni che condividono la barra del catalogo
-          if (width >= 900 && section !== 'repo') assert.equal(layout.top, 46, `${section}: la barra resta da 46 px a ${width} px`);
+          // La scheda Repo è entrata in AI (0.30.1): tutte le sezioni condividono la barra del catalogo, alta 46 px.
+          if (width >= 900) assert.equal(layout.top, 46, `${section}: la barra resta da 46 px a ${width} px`);
         }
       } finally {
         await page.close();
@@ -171,7 +171,7 @@ for (const language of ['it', 'en']) {
           }
           document.querySelector('[data-section-tab="app"]').focus();
           const order = [document.activeElement.dataset.sectionTab];
-          for (let i = 0; i < 5; i++) {
+          for (let i = 0; i < 4; i++) {
             document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true}));
             order.push(document.activeElement.dataset?.sectionTab || '?');
           }
@@ -181,7 +181,7 @@ for (const language of ['it', 'en']) {
           assert.equal(active, true, `a ${width} px «${name}» prende il fuoco`);
           assert.equal(sized, true, `a ${width} px «${name}» ha un rettangolo visibile`);
         }
-        assert.deepEqual(keyboard.order, ['app', 'repo', 'ai', 'explain', 'creator', 'app'], `a ${width} px le frecce girano fra le cinque voci (App, Repo, AI, Explain, Creator)`);
+        assert.deepEqual(keyboard.order, ['app', 'ai', 'explain', 'creator', 'app'], `a ${width} px le frecce girano fra le quattro voci (App, AI, Explain, Creator)`);
       } finally {
         await page.close();
       }

@@ -7,7 +7,7 @@
 //! in place only when whole, so a refused or broken archive leaves the project as it was. Removal
 //! touches only a folder carrying our marker (`.shiftanything-install.json`).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 use std::io::Read;
 use std::path::{Component, Path, PathBuf};
 
@@ -118,7 +118,10 @@ pub fn install_dest(dest: &Path, entry_id: &str) -> Result<PathBuf, String> {
 }
 
 /// Install `archive` (already downloaded) into `dest`, which must not exist, or be ours at the
-/// same hash. A folder that is not ours is never touched.
+/// same hash. A folder that is not ours is never touched. When the hash matches, a repeated
+/// install is already current and changes nothing: the user's files (a `node_modules` born from
+/// running the repo, a marker of an older version with no list of files) are left alone, and an
+/// update stays the operation that checks them.
 pub fn install_pinned(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo: &str) -> Result<Pinned, String> {
     check_hash(archive, source)?;
     refuse_link(dest)?;
@@ -295,6 +298,12 @@ fn stage(archive: &[u8], source: &SourceSpec, dest: &Path, entry_id: &str, repo:
         .tempdir_in(parent)
         .map_err(|e| format!("couldn't prepare {} ({e})", parent.display()))?;
     unpack(archive, staging.path())?;
+    // The marker is written through `write_atomic`, which follows links: whatever the file
+    // system equates with the sentinel name, a link the archive made must never receive it.
+    let marker = staging.path().join(MARKER_FILE);
+    if std::fs::symlink_metadata(&marker).is_ok_and(|meta| meta.file_type().is_symlink()) {
+        return Err(format!("the archive has a link where the sentinel belongs ({MARKER_FILE}); it is not installed"));
+    }
     let files: BTreeMap<String, String> = tree_hashes(staging.path())?;
     let text = serde_json::to_string_pretty(&pinned_marker(entry_id, repo, source, &files)).map_err(|e| e.to_string())?;
     // Written last, so a file of the archive named like the marker can never stand in for ours.
@@ -394,8 +403,10 @@ fn pax_sets_size(data: &[u8]) -> bool {
 }
 
 /// Unpack a GitHub tag `.tar.gz` into `to`, dropping its single top folder. Refuses a path that
-/// leaves the folder, a link or any entry that is not a plain file or folder, a second top
-/// folder, and an archive of too many or too large files.
+/// leaves the folder, a link that is absolute, leaves the folder, crosses another link on the
+/// way, points at another link, sits where the sentinel belongs, or at nothing, a hard link or
+/// any entry that is not a plain file, folder or link, a second top folder, and an archive of
+/// too many or too large files.
 fn unpack(archive: &[u8], to: &Path) -> Result<(), String> {
     unpack_with(archive, to, &LIMITS)
 }
@@ -406,6 +417,7 @@ fn unpack_with(archive: &[u8], to: &Path, limits: &Limits) -> Result<(), String>
     let mut tarball = tar::Archive::new(stream(archive, limits));
     let entries = tarball.entries().map_err(|e| format!("the archive is not a .tar.gz file ({e})"))?;
     let mut top: Option<std::ffi::OsString> = None;
+    let mut links: Vec<(PathBuf, PathBuf)> = Vec::new();
     let mut count = 0usize;
     let mut written = 0u64;
     for entry in entries {
@@ -441,7 +453,20 @@ fn unpack_with(archive: &[u8], to: &Path, limits: &Limits) -> Result<(), String>
         let is_dir = match kind {
             EntryType::Directory => true,
             EntryType::Regular | EntryType::Continuous => false,
-            EntryType::Symlink | EntryType::Link => return Err(format!("the archive holds a link ({shown}); it is not installed")),
+            EntryType::Symlink => {
+                // Created after every file is written, once the target can be checked.
+                let target = entry
+                    .link_name()
+                    .map_err(|e| format!("the archive has an unreadable link ({e})"))?
+                    .map(std::borrow::Cow::into_owned)
+                    .unwrap_or_default();
+                if relative.as_os_str().is_empty() {
+                    return Err(format!("the archive has a link where its top folder should be: {shown}"));
+                }
+                links.push((relative, target));
+                continue;
+            }
+            EntryType::Link => return Err(format!("the archive holds a hard link ({shown}); it is not installed")),
             _ => return Err(format!("the archive holds something that is not a file or folder ({shown}); it is not installed")),
         };
         if relative.as_os_str().is_empty() {
@@ -478,7 +503,134 @@ fn unpack_with(archive: &[u8], to: &Path, limits: &Limits) -> Result<(), String>
     if top.is_none() {
         return Err("the archive is empty".into());
     }
+    make_links(to, &links)
+}
+
+/// Whether `path` is a link the archive holds, or sits under one: the lexical check against
+/// every link entry, before anything is created, so the order of the entries changes nothing.
+fn under_link(path: &Path, links: &HashSet<&Path>) -> bool {
+    path.ancestors().any(|up| !up.as_os_str().is_empty() && links.contains(up))
+}
+
+/// A link the archive holds, with its target validated: `resolved` is the target as a path
+/// inside the unpacked folder, `written` is the target to create the link with, relative to the
+/// folder holding the link.
+struct ValidLink {
+    resolved: PathBuf,
+    written: PathBuf,
+}
+
+/// The place a relative link at `link` points to, as a path inside the unpacked folder, and the
+/// target to write into the link: no root, no drive, and `..` never above the folder. Every
+/// component the target names is checked against the links the archive holds, including the
+/// ones a later `..` removes: the kernel follows a link before going up, so checking only the
+/// final path would miss a link the walk crosses. Nothing on disk is read.
+fn link_target(link: &Path, target: &Path, links: &HashSet<&Path>) -> Result<ValidLink, String> {
+    let mut at: Vec<&std::ffi::OsStr> = link.parent().into_iter().flat_map(Path::components).filter_map(|c| c.as_os_str().into()).collect();
+    if target.as_os_str().is_empty() || target.to_string_lossy().contains('\\') {
+        return Err(format!("the archive has a link ({}) with no usable target; it is not installed", link.display()));
+    }
+    for part in target.components() {
+        match part {
+            Component::Normal(name) => {
+                at.push(name);
+                let here: PathBuf = at.iter().collect();
+                if under_link(&here, links) {
+                    return Err(format!("the archive has a link ({}) through another link; it is not installed", link.display()));
+                }
+            }
+            Component::CurDir => {}
+            Component::ParentDir if at.pop().is_some() => {}
+            _ => return Err(format!("the archive has a link ({}) that leaves its folder; it is not installed", link.display())),
+        }
+    }
+    let resolved: PathBuf = at.iter().collect();
+    Ok(ValidLink { written: relative_to_link(link, &resolved), resolved })
+}
+
+/// The target to write into the link at `link` so it reads `resolved`: relative to the folder
+/// holding the link, never above the unpacked folder. Both stay inside the folder, so the walk
+/// up ends at the folder itself, never above it. A link that reads its own folder is written
+/// as `.`.
+fn relative_to_link(link: &Path, resolved: &Path) -> PathBuf {
+    let mut from: Vec<&std::ffi::OsStr> =
+        link.parent().map(|parent| parent.components().filter_map(|c| c.as_os_str().into()).collect()).unwrap_or_default();
+    let mut into: Vec<&std::ffi::OsStr> = resolved.components().filter_map(|c| c.as_os_str().into()).collect();
+    let mut shared = 0;
+    while shared < from.len() && shared < into.len() && from[shared] == into[shared] {
+        shared += 1;
+    }
+    from.drain(..shared);
+    into.drain(..shared);
+    let mut out = PathBuf::new();
+    out.extend(from.iter().map(|_| ".."));
+    out.extend(into);
+    if out.as_os_str().is_empty() {
+        out.push(".");
+    }
+    out
+}
+
+/// The parents `rel` has on the disk under `to` hold no link: a name the file system equates
+/// with a written link (another case, another spelling) is refused under the name the archive
+/// uses, without following anything. A parent that is not there yet appears with its own
+/// files; only one that is there and is a link stops the install.
+fn anchor(to: &Path, rel: &Path) -> Result<(), String> {
+    for up in rel.ancestors().skip(1) {
+        if up.as_os_str().is_empty() {
+            continue;
+        }
+        if std::fs::symlink_metadata(to.join(up)).is_ok_and(|meta| meta.file_type().is_symlink()) {
+            return Err(format!("the archive has a link ({}) through another link; it is not installed", rel.display()));
+        }
+    }
     Ok(())
+}
+
+/// Create the links an archive holds, only the relative ones whose target is, once resolved, a
+/// file or folder of the archive itself: not another link, not under or through one, not
+/// missing, and never where the sentinel belongs. Every link is validated against the whole
+/// archive before any is created, so the order of the entries changes nothing; each is then
+/// anchored to the folder as the disk holds it before it is created, so a name the file system
+/// equates with a written link is refused too. A link is written last so nothing is ever
+/// written through it, and with its validated target so the kernel never walks a component the
+/// check did not see.
+fn make_links(to: &Path, links: &[(PathBuf, PathBuf)]) -> Result<(), String> {
+    if links.is_empty() {
+        return Ok(());
+    }
+    let link_paths: HashSet<&Path> = links.iter().map(|(path, _)| path.as_path()).collect();
+    let mut checked: Vec<(PathBuf, ValidLink)> = Vec::with_capacity(links.len());
+    for (path, target) in links {
+        if path.ancestors().skip(1).any(|up| under_link(up, &link_paths)) {
+            return Err(format!("the archive has something inside a link ({}); it is not installed", path.display()));
+        }
+        if path.as_path() == Path::new(MARKER_FILE) {
+            return Err(format!("the archive has a link where the sentinel belongs ({}); it is not installed", path.display()));
+        }
+        checked.push((path.clone(), link_target(path, target, &link_paths)?));
+    }
+    for (path, valid) in &checked {
+        anchor(to, path)?;
+        anchor(to, &valid.resolved)?;
+        let real = to.join(&valid.resolved);
+        let kind = std::fs::symlink_metadata(&real).map(|meta| meta.file_type());
+        if !kind.is_ok_and(|kind| kind.is_file() || kind.is_dir()) {
+            return Err(format!("the archive has a link ({}) to something it does not hold; it is not installed", path.display()));
+        }
+        make_link(&to.join(path), &valid.written)?;
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+fn make_link(at: &Path, target: &Path) -> Result<(), String> {
+    std::os::unix::fs::symlink(target, at).map_err(|e| format!("couldn't create the link {} ({e})", at.display()))
+}
+
+#[cfg(not(unix))]
+fn make_link(at: &Path, _target: &Path) -> Result<(), String> {
+    Err(format!("the archive holds a link ({}); links are not installed on this system", at.display()))
 }
 
 #[cfg(test)]

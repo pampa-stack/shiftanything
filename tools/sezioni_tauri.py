@@ -23,7 +23,7 @@ from pathlib import Path
 
 import dettagli_a_parte
 from catalogo_vista import stable_provider_options
-from repo_panel import pagina_repo, pannello_repo
+from repo_panel import CATEGORIE_RISERVA, TEXT as TESTI_REPO, repo_public_key
 
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND = ROOT / "apps" / "shiftanything-tauri-proof" / "frontend"
@@ -42,7 +42,6 @@ CREATOR = ROOT / "crates" / "core" / "creator.json"
 # finché l'installazione non è vera (#215). Lo decide il MAIN.
 SEZIONI = (
     ("app", {"it": "App", "en": "App"}, True),
-    ("repo", {"it": "Repo", "en": "Repo"}, True),
     ("ai", {"it": "AI", "en": "AI"}, True),
     ("explain", {"it": "Explain", "en": "Explain"}, True),
     ("creator", {"it": "Creator", "en": "Creator"}, True),
@@ -75,6 +74,12 @@ TESTI = {
     "spiegazioni_intermedio": {"it": "Intermedio", "en": "Intermediate"},
     "spiegazioni_esperto": {"it": "Esperto", "en": "Expert"},
     "cerca_ai": {"it": "Cerca repo, MCP o skill…", "en": "Search repos, MCP servers or skills…"},
+    "lingua": {"it": "Linguaggio", "en": "Language"},
+    "licenza": {"it": "Licenza", "en": "License"},
+    "filtro_tutte": {"it": "Tutte", "en": "All"},
+    "stelle_github": {"it": "Stelle GitHub", "en": "GitHub stars"},
+    "tipo_progetto": {"it": "Progetto", "en": "Project"},
+    "vedi_scheda": {"it": "Vedi scheda", "en": "View details"},
     "titolo_ai": {"it": "Tutte le voci", "en": "All entries"},
     "preferiti_ai": {"it": "Salva una voce con il cuore per ritrovarla qui.", "en": "Save an entry with the heart to find it here."},
     "nessuna_ai": {"it": "Nessuna voce corrisponde ai filtri.", "en": "No entries match your filters."},
@@ -84,7 +89,6 @@ TESTI = {
     "ordina_recenti": {"it": "Più recenti", "en": "Most recent"},
     "ordina_nome": {"it": "Nome", "en": "Name"},
     "annuncio_app": {"it": "Sezione App", "en": "Apps section"},
-    "annuncio_repo": {"it": "Sezione Repo", "en": "Repo section"},
     "annuncio_ai": {"it": "Sezione AI", "en": "AI section"},
     "annuncio_explain": {"it": "Sezione Explain", "en": "Explain section"},
     "annuncio_creator": {"it": "Sezione Creator", "en": "Creator section"},
@@ -954,7 +958,7 @@ def pezzo(nome, html):
 
 
 def barra_sezioni(lingua):
-    """Solo le sezioni che funzionano: App, Repo, AI, Explain, Creator. Una sezione che non funziona non si mostra spenta."""
+    """Solo le sezioni che funzionano: App, AI, Explain, Creator. Una sezione che non funziona non si mostra spenta."""
     voci = []
     for identificativo, nomi, attiva in SEZIONI:
         assert attiva, f"la sezione {identificativo} non funziona: non va in SEZIONI"
@@ -1014,8 +1018,45 @@ def filtri_nuovi(lingua, programmi, ai):
         f'<label data-only-section="ai" hidden>{escape(t("livello", lingua))}<select data-filter="level_ai">'
         f'<option value="">{escape(t("livello_tutti", lingua))}</option>{livelli}</select></label>'
         f'<label data-only-section="ai" hidden>{escape(t("programma", lingua))}<select data-filter="program">'
-        f'<option value="">{escape(t("programma_tutti", lingua))}</option>{opzioni_programmi}</select></label>',
+        f'<option value="">{escape(t("programma_tutti", lingua))}</option>{opzioni_programmi}</select></label>'
+        f'<label data-only-section="ai" hidden>{escape(t("lingua", lingua))}<select data-filter="language_ai">'
+        f'<option value="">{escape(t("filtro_tutte", lingua))}</option></select></label>'
+        f'<label data-only-section="ai" hidden>{escape(t("licenza", lingua))}<select data-filter="license_ai">'
+        f'<option value="">{escape(t("filtro_tutte", lingua))}</option></select></label>',
     )
+
+
+def dati_feed(lingua, nomi_categorie):
+    """I nomi delle categorie del pannello Repo (riserva + nomi App, vince l'App) e le parole del feed, per `ai-repo.js`.
+
+    La riserva di `repo_panel` (`giochi`, `casa`, `eventi`) vale quando nessuna app usa quella chiave; il nome della
+    sezione App vince sempre sulla riserva, come faceva il pannello Repo (0.30.1: la scheda Repo entra in AI).
+    """
+    unite = {chiave: nomi[lingua] for chiave, nomi in CATEGORIE_RISERVA.items()}
+    unite.update(nomi_categorie or {})
+
+    def tr(inglese):
+        return TESTI_REPO[inglese] if lingua == "it" else inglese
+
+    return {
+        "key": repo_public_key(),
+        "categories": unite,
+        "labels": {
+            "open": tr("Open repository"),
+            "audience": tr("Who it is for"),
+            "free": tr("Free"),
+            "reason": tr("No installable package is available in the catalog."),
+            "error": tr("Repository catalog unavailable."),
+            "retry": tr("Retry"),
+            "updated": tr("Updated"),
+            "language": t("lingua", lingua),
+            "license": t("licenza", lingua),
+            "type": t("tipo", lingua),
+            "project": t("tipo_progetto", lingua),
+            "stars": t("stelle_github", lingua),
+            "details": t("vedi_scheda", lingua),
+        },
+    }
 
 
 def sezioni_di(valore, in_app, in_ai):
@@ -1142,7 +1183,7 @@ def apply(pagina, lingua, app, ai, programmi, creator=None):
     # un annuncio per chi usa uno screen reader: il cambio di sezione e quello delle spiegazioni
     annunci = " ".join(
         f'data-text-{chiave}="{escape(t("annuncio_" + chiave, lingua))}"'
-        for chiave in ("app", "ai", "explain", "creator", "prompticraft", "repo", "principiante", "intermedio", "esperto")
+        for chiave in ("app", "ai", "explain", "creator", "prompticraft", "principiante", "intermedio", "esperto")
     )
     pagina = pagina.replace(
         '<div class="body">',
@@ -1161,13 +1202,14 @@ def apply(pagina, lingua, app, ai, programmi, creator=None):
     script_native = '<script defer src="native.js"></script>'
     assert pagina.count(script_native) == 1, "i moduli nativi di Doop sono cambiati"
     pagina = pagina.replace(script_native, script_native + pezzo("aiinstall", '<script defer src="ai-install.js"></script>'), 1)
-    # 6. i pannelli di Explain (#213, #271), Creator (#212) e Prompticraft (#214)
+    # 6. i pannelli di Explain (#213, #271) e Creator (#212); le voci del feed Repo entrano in AI a runtime (0.30.1)
     gruppi_cat, nomi_cat = estrai_categorie_app(pagina, app)
     marcatore = '<main class="catalog-detail"'
     assert pagina.count(marcatore) == 1, "il dettaglio del catalogo di Doop è cambiato"
+    dati = json.dumps(dati_feed(lingua, nomi_cat), ensure_ascii=False).replace("</", "<\\/")
     pagina = pagina.replace(
         marcatore,
-        pannello_explain(lingua, app, gruppi_cat, nomi_cat) + pannello_creator(lingua, creator) + pezzo("repopanel", pannello_repo(lingua, nomi_cat)) + marcatore,
+        pannello_explain(lingua, app, gruppi_cat, nomi_cat) + pannello_creator(lingua, creator) + pezzo("feeddata", f'<script type="application/json" data-feed-data>{dati}</script>') + marcatore,
         1,
     )
     assert pagina.count("</body>") == 1, "la pagina di Doop è cambiata"
@@ -1175,7 +1217,7 @@ def apply(pagina, lingua, app, ai, programmi, creator=None):
         "</body>",
         pezzo("explainscript", '<script src="explain.js"></script>')
         + pezzo("creatorscript", '<script src="creator.js"></script>')
-        + pezzo("reposcript", '<script type="module" src="repo.js"></script>')
+        + pezzo("feedscript", '<script type="module" src="ai-repo.js"></script>')
         + "</body>",
         1,
     )
@@ -1205,7 +1247,7 @@ MODIFICHE_JS = (
     ),
     (
         "      return (level === 'all_apps' || data.level === level)\n",
-        "      return (section === 'ai' ? (!levelAi.value || data.level === levelAi.value) && (kind === 'all' || data.kind === kind) : (level === 'all_apps' || data.level === level))\n",
+        "      return (section === 'ai' ? (!levelAi.value || data.level === levelAi.value) && (kind === 'all' || data.kind === kind) && (!languageAi.value || !data.language || data.language === languageAi.value) && (!licenseAi.value || !data.license || data.license === licenseAi.value) : (level === 'all_apps' || data.level === level))\n",
     ),
     (
         "        && (!provider.value || data.provider === provider.value)\n",
@@ -1233,11 +1275,11 @@ MODIFICHE_JS = (
     ),
     (
         "  resetFilters.addEventListener('click', () => {\n    search.value = provider.value = category.value = '';\n    sort.value = 'featured';",
-        "  resetFilters.addEventListener('click', () => {\n    search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = '';\n    kind = 'all';\n    sort.value = section === 'ai' ? 'stars' : 'featured';",
+        "  resetFilters.addEventListener('click', () => {\n    search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = languageAi.value = licenseAi.value = '';\n    kind = 'all';\n    sort.value = section === 'ai' ? 'stars' : 'featured';",
     ),
     (
         "    search.value = provider.value = '';\n    category.value = favoritesOnly ? '' : initialCategory;",
-        "    search.value = provider.value = starsMin.value = levelAi.value = program.value = '';\n    kind = 'all';\n    category.value = favoritesOnly ? '' : initialCategory;",
+        "    search.value = provider.value = starsMin.value = levelAi.value = program.value = languageAi.value = licenseAi.value = '';\n    kind = 'all';\n    category.value = favoritesOnly ? '' : initialCategory;",
     ),
     (
         "  catalog.addEventListener('favorites-changed', () => render());",
@@ -1256,7 +1298,7 @@ MODIFICHE_JS = (
         "  // The scripts of the App tabs set aria-pressed and `on` on every `.bar .seg > *`: an item that is off must not become a toggle.\n"
         "  for (const tab of document.querySelectorAll('[data-ai-soon]')) new MutationObserver(() => { if (tab.hasAttribute('aria-pressed')) tab.removeAttribute('aria-pressed'); if (tab.classList.contains('on')) tab.classList.remove('on'); }).observe(tab, {attributes: true, attributeFilter: ['aria-pressed', 'class']});\n"
         "  filterOptions();\n"
-        "  for (const select of [starsMin, levelAi, program]) select.addEventListener('change', () => render());\n"
+        "  for (const select of [starsMin, levelAi, program, languageAi, licenseAi]) select.addEventListener('change', () => render());\n"
         "  catalog.addEventListener('favorites-changed', () => render());",
     ),
     (CLIC_DETTAGLIO_VECCHIO, CLIC_DETTAGLIO_NUOVO),
@@ -1295,7 +1337,9 @@ SEZIONE_JS = f"""  {MARCA_JS}
   const starsMin = select('stars_min');
   const levelAi = select('level_ai');
   const program = select('program');
-  const filterSelects = [provider, category, starsMin, levelAi, program];
+  const languageAi = select('language_ai');
+  const licenseAi = select('license_ai');
+  const filterSelects = [provider, category, starsMin, levelAi, program, languageAi, licenseAi];
   const sectionTabs = [...document.querySelectorAll('[data-section-tab]')];
   const soonTabs = [...document.querySelectorAll('[data-section-soon]')];
   const kindButtons = [...document.querySelectorAll('[data-catalog-kind]')];
@@ -1312,6 +1356,8 @@ SEZIONE_JS = f"""  {MARCA_JS}
   const allProviders = [...provider.options];
   const allCategories = [...category.options];
   const allSorts = [...sort.options];
+  const allLanguages = [...languageAi.options];
+  const allLicenses = [...licenseAi.options];
   const sectionsOf = option => (option.dataset.sections || '').split(' ');
   const headerLabels = [...table.querySelectorAll('.table-labels span')];
   const counter = count.parentElement;
@@ -1330,7 +1376,6 @@ SEZIONE_JS = f"""  {MARCA_JS}
     }},
   }};
   // Explain, Creator and Prompticraft reuse the App catalog words: their view hides the catalog (#226, #212, #214).
-  sectionText.repo = sectionText.app;
   sectionText.explain = sectionText.app;
   sectionText.creator = sectionText.app;
   sectionText.prompticraft = sectionText.app;
@@ -1341,8 +1386,12 @@ SEZIONE_JS = f"""  {MARCA_JS}
     // Authors, categories and sort orders of the active section only. The browser picks an option by itself when a select is refilled: say «all».
     provider.replaceChildren(...allProviders.filter(option => !option.value || sectionsOf(option).includes(section)));
     category.replaceChildren(...allCategories.filter(option => !option.value || sectionsOf(option).includes(section)));
+    languageAi.replaceChildren(...allLanguages.filter(option => !option.value || sectionsOf(option).includes(section)));
+    licenseAi.replaceChildren(...allLicenses.filter(option => !option.value || sectionsOf(option).includes(section)));
     provider.selectedIndex = 0;
     category.selectedIndex = 0;
+    languageAi.selectedIndex = 0;
+    licenseAi.selectedIndex = 0;
     if (section === 'ai') {{
       const options = ['stars', 'latest', 'name'].map(value => {{
         const option = allSorts.find(candidate => candidate.value === value).cloneNode(true);
@@ -1385,10 +1434,7 @@ SEZIONE_JS = f"""  {MARCA_JS}
     const showingExplain = section === 'explain';
     const showingCreator = section === 'creator';
     const showingPrompticraft = section === 'prompticraft';
-    const showingRepo = section === 'repo';
-    const showingPanel = showingExplain || showingCreator || showingPrompticraft || showingRepo;
-    const repoPanel = document.querySelector('[data-repo-panel]');
-    if (repoPanel) repoPanel.hidden = !showingRepo;
+    const showingPanel = showingExplain || showingCreator || showingPrompticraft;
     if (explainPanel) explainPanel.hidden = !showingExplain;
     if (creatorPanel) creatorPanel.hidden = !showingCreator;
     if (pcPanel) pcPanel.hidden = !showingPrompticraft;
@@ -1408,7 +1454,7 @@ SEZIONE_JS = f"""  {MARCA_JS}
     }}
     favoritesOnly = false;
     installOnly = false;
-    search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = '';
+    search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = languageAi.value = licenseAi.value = '';
     level = initialLevel;
     kind = 'all';
     filterOptions();
@@ -1429,12 +1475,66 @@ SEZIONE_JS = f"""  {MARCA_JS}
     }}
     installFilter.hidden = section === 'ai';
     for (const group of document.querySelectorAll('.category-group')) group.open = section === 'ai';
-    const announceKey = showingRepo ? 'textRepo' : section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : section === 'creator' ? 'textCreator' : section === 'prompticraft' ? 'textPrompticraft' : 'textApp';
+    const announceKey = section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : section === 'creator' ? 'textCreator' : section === 'prompticraft' ? 'textPrompticraft' : 'textApp';
     announce(announcer?.dataset[announceKey]);
     catalog.scrollTop = 0;
-    if (!showingRepo) render({{ reorder: true }});
+    if (!showingPanel) render({{ reorder: true }});
   }}
+  // Le voci del feed Repo firmato entrano nella sezione AI a runtime (0.30.1, `ai-repo.js`): schede, righe
+  // e modelli di dettaglio con `data-section="ai"` e `data-kind="repo"`. Un repo che è già una voce AI
+  // (stesso `https://github.com/<owner>/<repo>`, senza distinguere maiuscole) non entra: resta la voce AI.
+  window.__aiFeedAdd = function(feed) {{
+    const grid = catalog.querySelector('[data-catalog-grid]');
+    const rows = table.querySelector('[data-catalog-rows]');
+    for (const item of feed.items) {{
+      if (document.querySelector(`[data-app="${{CSS.escape(item.id)}}"]`)) continue;
+      grid.append(item.cell); rows.append(item.row); document.body.append(item.template);
+      groups[0].elements.push(item.cell); groups[1].elements.push(item.row);
+      index.set(item.id, index.size); searchById.set(item.id, item.search);
+    }}
+    const ensureOption = (select, options, value, label) => {{
+      let found = options.find(option => option.value === value);
+      if (!found) {{
+        found = new Option(label, value); found.dataset.sections = 'ai'; options.push(found);
+      }} else {{
+        const parts = new Set((found.dataset.sections || '').split(' ').filter(Boolean));
+        parts.add('ai'); found.dataset.sections = [...parts].join(' ');
+      }}
+      if (section === 'ai' && ![...select.options].includes(found)) {{
+        // Aggiungere un'opzione non deve mai cambiare il filtro attivo: l'append sposta la selezione in alcuni casi.
+        const current = select.value;
+        select.append(found);
+        if (select.value !== current) select.value = current;
+      }}
+    }};
+    for (const [value, label] of feed.categories) ensureOption(category, allCategories, value, label);
+    for (const [value, label] of feed.languages) ensureOption(languageAi, allLanguages, value, label);
+    for (const [value, label] of feed.licenses) ensureOption(licenseAi, allLicenses, value, label);
+    render({{ reorder: true }});
+  }};
 """
+
+
+def reindirizzamento(lingua):
+    """La vecchia scheda Repo sul web non c'è più (0.30.1): chi la apre o l'ha salvata arriva al launcher, senza errori."""
+    if lingua == "it":
+        titolo, testo = "Repo · Sh*ftAnything", "La scheda Repo è entrata nella sezione AI dell'app. Torna al launcher."
+    else:
+        titolo, testo = "Repo · Sh*ftAnything", "The Repo tab has moved into the app's AI section. Back to the launcher."
+    return f'''<!DOCTYPE html>
+<html lang="{lingua}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=index.html">
+  <link rel="canonical" href="index.html">
+  <title>{titolo}</title>
+</head>
+<body>
+  <p>{testo} <a href="index.html">Sh*ftAnything</a></p>
+</body>
+</html>
+'''
 
 
 def main(argv):
@@ -1450,9 +1550,7 @@ def main(argv):
                 dettagli_a_parte.scrivi(percorso, nuova)
     for lingua in ("it", "en"):
         percorso = ROOT / "apps" / "artcraft-launcher-web" / f"repo-{lingua}.html"
-        pagina_tauri = (FRONTEND / f"{lingua}.html").read_text(encoding="utf-8")
-        _, nomi_cat = estrai_categorie_app(pulisci(pagina_tauri), app)
-        nuova = pagina_repo(lingua, nomi_cat)
+        nuova = reindirizzamento(lingua)
         if not percorso.exists() or percorso.read_text(encoding="utf-8") != nuova:
             vecchi.append(percorso.name)
             if "--check" not in argv:

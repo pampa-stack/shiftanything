@@ -80,6 +80,7 @@ BAD_TEXT = re.compile(r"https?://|www\.|javascript:|data:text", re.IGNORECASE)
 SECRET_TEXT = re.compile(r"-----BEGIN|\bsk-[A-Za-z0-9]{16,}|\bghp_[A-Za-z0-9]{20,}|\bAKIA[0-9A-Z]{16}|/home/|/Users/|\bssh-(?:rsa|ed25519)")
 LONG_TOKEN = re.compile(r"[A-Za-z0-9+/_=-]{40,}")
 SECRET_QUOTE = re.compile(r"-----BEGIN|\bsk-[A-Za-z0-9]{16,}|\bghp_[A-Za-z0-9]{20,}|\bAKIA[0-9A-Z]{16}")
+PROMO_TEXT = re.compile(r"rivoluzion|all'avanguardia|senza rivali|leader di mercato|migliore sul mercato|migliore del mercato|garantito al 100\s*%?|best-in-class|cutting[ -]edge|game[ -]changer|revolutionary|world[ -]class|unmatched|unparalleled|state-of-the-art|next[ -]generation|blazing|lightning-fast|eccezional|straordinari|incredibil|potentissim|innovativ|ultra[ -]veloce", re.IGNORECASE)
 PERMISSIVE = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MPL-2.0", "Unlicense", "0BSD"}
 LICENSE_FILE = re.compile(r"(?:LICEN[SC]E|COPYING|COPYRIGHT|UNLICENSE|(?:A|L)?GPL)[-_.a-z0-9]*", re.IGNORECASE)
 GPL_HEADING = re.compile(r"GNU\s+(?:AFFERO\s+|LESSER\s+|LIBRARY\s+)?GENERAL\s+PUBLIC\s+LICENSE\s+Version\s+[0-9]", re.IGNORECASE)
@@ -429,6 +430,8 @@ def text_errors(text, where):
         errors.append(f"{where}: contiene un link (i link si costruiscono dalle citazioni)")
     if SECRET_TEXT.search(text) or LONG_TOKEN.search(text):
         errors.append(f"{where}: sembra un segreto, una chiave o un percorso del computer")
+    if PROMO_TEXT.search(text):
+        errors.append(f"{where}: tono promozionale (superlativi da pubblicità): riscrivere in modo neutro")
     return errors
 
 
@@ -683,6 +686,10 @@ def check_claim(claim, where, level, ctx):
     texts = claim["text"]
     for lang in ("it", "en"):
         errors += text_errors(texts.get(lang), f"{where}.{lang}")
+    if level == "base":
+        for lang in ("it", "en"):
+            if isinstance(texts.get(lang), str) and "`" in texts[lang]:
+                errors.append(f"{where}.{lang}: il livello base è per non tecnici: niente nomi tra apici inversi (vanno in advanced)")
     cites = claim.get("cites")
     if not isinstance(cites, list) or not 1 <= len(cites) <= MAX_CITES:
         return [*errors, f"{where}: servono da 1 a {MAX_CITES} citazioni"]
@@ -1456,6 +1463,47 @@ def check_card_match(entries, cards):
             raise Refused(f"{entry['id']}: il repo del codice della scheda è cambiato")
 
 
+def frasi_duplicate(entries, min_len=20):
+    """Frasi uguali (spazi normalizzati, minuscole) in voci diverse. Le domande faq sono escluse: le tre domande tipo tornano uguali per natura."""
+    viste = {}
+    doppie = []
+    segnalate = set()
+    for entry in entries:
+        eid = entry.get("id", "?") if isinstance(entry, dict) else "?"
+        testi = []
+        sections = entry.get("sections") if isinstance(entry, dict) else None
+        if isinstance(sections, dict):
+            for sec in sections.values():
+                if not isinstance(sec, dict):
+                    continue
+                for lvl in LEVELS:
+                    for claim in sec.get(lvl) or []:
+                        if isinstance(claim, dict) and isinstance(claim.get("text"), dict):
+                            testi += [claim["text"].get("it"), claim["text"].get("en")]
+        faq = entry.get("faq") if isinstance(entry, dict) else None
+        if isinstance(faq, list):
+            for item in faq:
+                if isinstance(item, dict) and isinstance(item.get("answer"), dict):
+                    testi += [item["answer"].get("it"), item["answer"].get("en")]
+        none = entry.get("design_none") if isinstance(entry, dict) else None
+        if isinstance(none, dict):
+            testi += [none.get("it"), none.get("en")]
+        for t in testi:
+            if not isinstance(t, str):
+                continue
+            norma = squash(t).lower()
+            if len(norma) < min_len:
+                continue
+            if norma in viste and viste[norma] != eid:
+                chiave = (norma, viste[norma], eid)
+                if chiave not in segnalate:
+                    segnalate.add(chiave)
+                    doppie.append((t[:160], viste[norma], eid))
+            else:
+                viste.setdefault(norma, eid)
+    return doppie
+
+
 ROW_FIELDS = {"id", "release", "repo", "commit", "mode", "model", "generated_at", "file", "sha256", "size"}
 
 
@@ -1532,6 +1580,10 @@ def build(out_dir, today=None, recheck=False):
         check_entry(entry, stored=True)
     cards = cr.read_json(CARDS)
     check_card_match(entries, cards)
+    doppie = frasi_duplicate(entries)
+    if doppie:
+        prime = "; ".join(f"{a} / {b}: {t[:80]}" for t, a, b in doppie[:5])
+        raise Refused(f"{len(doppie)} frasi uguali in voci diverse: {prime}")
     if recheck:
         by_id = {card["id"]: card for card in cards}
         failures = []

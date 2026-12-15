@@ -1,0 +1,45 @@
+"""packaging/check-update-channel.py stops a package whose launcher cannot update itself (0.30.0-0.30.2)."""
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / "packaging" / "check-update-channel.py"
+ENDPOINT = b"https://github.com/pampa-stack/shiftanything/releases/latest/download/latest.json"
+KEY = (ROOT / "packaging" / "updater-public-key.txt").read_bytes().strip()
+
+
+class CheckUpdateChannel(unittest.TestCase):
+    def run_on(self, *contents: bytes) -> subprocess.CompletedProcess:
+        with tempfile.TemporaryDirectory() as folder:
+            paths = []
+            for number, content in enumerate(contents):
+                path = Path(folder, f"launcher-{number}")
+                path.write_bytes(b"\x7fELF padding " + content + b" more code")
+                paths.append(str(path))
+            return subprocess.run([sys.executable, str(SCRIPT), *paths], capture_output=True, text=True)
+
+    def test_a_launcher_with_address_and_key_passes(self):
+        self.assertEqual(self.run_on(ENDPOINT + b"\0" + KEY).returncode, 0)
+
+    def test_a_launcher_built_without_the_two_variables_is_stopped(self):
+        result = self.run_on(b"no channel compiled in")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("never update", result.stderr)
+
+    def test_the_address_alone_or_the_key_alone_is_not_enough(self):
+        self.assertEqual(self.run_on(ENDPOINT).returncode, 1)
+        self.assertEqual(self.run_on(KEY).returncode, 1)
+
+    def test_another_key_is_stopped(self):
+        other = KEY[:-8] + (b"AAAAAAAA" if not KEY.endswith(b"AAAAAAAA") else b"BBBBBBBB")
+        self.assertEqual(self.run_on(ENDPOINT + other).returncode, 1)
+
+    def test_one_bad_launcher_among_good_ones_stops_the_whole_package(self):
+        self.assertEqual(self.run_on(ENDPOINT + KEY, b"nothing", ENDPOINT + KEY).returncode, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

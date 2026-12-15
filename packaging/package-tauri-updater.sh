@@ -164,6 +164,8 @@ verify_app "$mount/$app_name"
 # The app embeds the catalog files of the commit it was built from: they must be those of SHIFT_RELEASE_COMMIT.
 python3 "$here/check-embedded-catalog.py" "$SHIFT_RELEASE_COMMIT" "$mount/$app_name/Contents/MacOS/ShiftAnything" \
   || fail 'The macOS app was not built from SHIFT_RELEASE_COMMIT.'
+python3 "$here/check-update-channel.py" "$mount/$app_name/Contents/MacOS/ShiftAnything" \
+  || fail 'The macOS app cannot update itself: build it with the update address and key.'
 /usr/bin/tar --mac-metadata -czf "$assets/$mac_name" -C "$mount" "$app_name"
 /usr/bin/tar --mac-metadata -xzpf "$assets/$mac_name" -C "$work/extracted"
 verify_app "$work/extracted/$app_name"
@@ -175,6 +177,15 @@ ar -p "$deb" data.tar.zst | tar -xOf - ./usr/bin/shiftanything > "$work/linux-sh
   || fail 'Cannot read the launcher in the Debian package.'
 python3 "$here/check-embedded-catalog.py" "$SHIFT_RELEASE_COMMIT" "$work/linux-shiftanything" \
   || fail 'The Debian package was not built from SHIFT_RELEASE_COMMIT.'
+python3 "$here/check-update-channel.py" "$work/linux-shiftanything" \
+  || fail 'The Debian package cannot update itself: build it with the update address and key.'
+# The NSIS setup is an archive: 7-Zip reads the launcher out of it without running anything.
+command -v 7zz >/dev/null || fail 'Install 7-Zip (7zz) to check the launcher inside the Windows setup.'
+mkdir -p "$work/windows"
+7zz e -y -bso0 -bsp0 -o"$work/windows" "$setup" ShiftAnything.exe >/dev/null \
+  || fail 'Cannot read the launcher in the Windows setup.'
+python3 "$here/check-update-channel.py" "$work/windows/ShiftAnything.exe" \
+  || fail 'The Windows setup cannot update itself: build it with the update address and key.'
 bash "$here/linux/portable-tar.sh" "$version" "$deb" "$expected_deb_hash" "$assets"
 
 TAURI_SIGNING_PRIVATE_KEY="$signing_key" TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$signing_password" \

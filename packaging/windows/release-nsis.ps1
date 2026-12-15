@@ -31,6 +31,8 @@ $remap = @("--remap-path-prefix=$HOME=/build-home", "--remap-path-prefix=$root=/
 $previous = @(if ($env:CARGO_ENCODED_RUSTFLAGS) { $env:CARGO_ENCODED_RUSTFLAGS -split [char]0x1f } elseif ($env:RUSTFLAGS) { $env:RUSTFLAGS -split ' ' })
 if (-not ($previous -match 'remap-path-prefix')) { $env:CARGO_ENCODED_RUSTFLAGS = (@($previous) + $remap) -join [char]0x1f }
 # The check of the built files needs the list of personal names; stop now, not after the build.
+# Without these two the launcher builds and runs but never updates again (0.30.0-0.30.2 on Mac and Linux): stop now.
+if (-not $env:SHIFT_LAUNCHER_UPDATE_ENDPOINT -or -not $env:SHIFT_LAUNCHER_UPDATE_PUBKEY) { throw 'Set SHIFT_LAUNCHER_UPDATE_ENDPOINT and SHIFT_LAUNCHER_UPDATE_PUBKEY before building (packaging/RELEASE.md).' }
 if (-not $env:SHIFT_NOMI_PERSONE -or -not $env:SHIFT_NOMI_PERSONE.Trim()) { throw 'Set SHIFT_NOMI_PERSONE (personal names to look for, comma separated) before building.' }
 if (Test-Path -LiteralPath $OutputDirectory) { throw 'Choose a new output directory.' }
 if (-not [Environment]::Is64BitOperatingSystem -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw 'Build on Windows x64.' }

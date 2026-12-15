@@ -6,10 +6,14 @@ Dalla radice del repo, con le tre variabili impostate:
 
 ```bash
 packaging/macos/release-dmg.sh --check
+export SHIFT_LAUNCHER_UPDATE_ENDPOINT=https://github.com/pampa-stack/shiftanything/releases/latest/download/latest.json
+export SHIFT_LAUNCHER_UPDATE_PUBKEY="$(tr -d '\n' < packaging/updater-public-key.txt)"   # senza, l'app non si aggiorna più
 . packaging/remap-paths.sh   # toglie dal binario i percorsi della macchina di build (#507)
 cargo build --locked --release -p shiftanything-tauri-proof
 packaging/macos/release-dmg.sh /percorso/nuova-cartella-release
 ```
+
+`release-dmg.sh` e `package-tauri-updater.sh` si fermano se il launcher non contiene l'indirizzo e la chiave degli aggiornamenti (`packaging/check-update-channel.py`): le build Mac 0.30.0-0.30.2 erano uscite senza e non si aggiornano più da sole.
 
 `--check` controlla identità, team, presenza della voce del profilo nel portachiavi e Gatekeeper. Il controllo è locale e la validità delle credenziali del profilo si verifica quando lo si configura con Apple. Il confezionamento riusa la struttura `.app` Tauri di `local-app.sh` e usa il binario `release` di `CARGO_TARGET_DIR` se impostato. Il nome del DMG indica le architetture effettive del binario. Per un DMG ARM64 compila su Apple Silicon senza cambiare il target Cargo. Il Mac incaricato deve poter eseguire il binario per il controllo di versione.
 

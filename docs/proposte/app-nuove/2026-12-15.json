@@ -1,0 +1,88 @@
+{
+ "giorno": "2026-12-15",
+ "schede": [
+  {
+   "id": "scrcpy",
+   "name": "scrcpy",
+   "repo": "https://github.com/Genymobile/scrcpy",
+   "author": "Genymobile",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/Genymobile/scrcpy/releases",
+   "stars": 157963,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "scrcpy-macos-aarch64-v5.1.tar.gz",
+      "tag": "v5.1",
+      "sha256": "7b7a3323ab4936bcfee60b4312c58406a8367339f528f5d3a0b871798a8eaa26",
+      "url": "https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-macos-aarch64-v5.1.tar.gz",
+      "release_date": "2026-12-11",
+      "bytes": 12909236
+     },
+     "linux/x64": {
+      "asset": "scrcpy-linux-x86_64-v5.1.tar.gz",
+      "tag": "v5.1",
+      "sha256": "2baf9aa7ce484f23fea9acde48dc9d339a271c04ba36df301a6741ffa96e769e",
+      "url": "https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-linux-x86_64-v5.1.tar.gz",
+      "release_date": "2026-12-11",
+      "bytes": 18210935
+     },
+     "windows/x64": {
+      "asset": "scrcpy-win64-v5.1.zip",
+      "tag": "v5.1",
+      "sha256": "c605b06a5875f54dcceecc499dcee0eca0e3102ecfacf738660c12dbcbdc78d4",
+      "url": "https://github.com/Genymobile/scrcpy/releases/download/v5.1/scrcpy-win64-v5.1.zip",
+      "release_date": "2026-12-11",
+      "bytes": 11573911
+     }
+    },
+    "non_passa": {},
+    "solo_repo": false
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "blender-skills",
+   "name": "blender-skills",
+   "repo": "https://github.com/EL4CTEO/blender-skills",
+   "author": "EL4CTEO",
+   "license": "MIT",
+   "releases": "https://github.com/EL4CTEO/blender-skills/releases",
+   "stars": 6065,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://github.com/trending?since=monthly"
+  }
+ ]
+}

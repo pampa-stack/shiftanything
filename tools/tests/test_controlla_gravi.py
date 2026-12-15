@@ -1,4 +1,5 @@
-import importlib.util, pathlib, subprocess, sys, unittest
+import importlib.util, os, pathlib, subprocess, sys, unittest
+from unittest import mock
 
 PERCORSO = pathlib.Path(__file__).resolve().parents[1] / "controlla_gravi.py"
 spec = importlib.util.spec_from_file_location("controlla_gravi", PERCORSO)
@@ -94,6 +95,26 @@ class Gravi(unittest.TestCase):
         prove_altro = {"body": corpo, "createdAt": "2026-12-14T20:00:00Z",
                        "url": "p", "author": {"login": "estraneo"}}
         self.assertTrue(cg.gravi_aperti({"comments": [prove_altro]}, T, D))
+
+    def test_prove_ignorate_senza_maiuscole(self):
+        # #731: il confronto dell'autore non guarda le maiuscole.
+        corpo = "## Prove per l'unione (testa 9fdef287): riassunto. Gravi aperti: 1 citati altrove"
+        for login in ("Pampa-Stack", "PAMPA-STACK"):
+            prove = {"body": corpo, "createdAt": "2026-12-14T20:00:00Z",
+                     "url": "p", "author": {"login": login}}
+            self.assertFalse(cg.gravi_aperti({"comments": [prove]}, T, D), login)
+
+    def test_prove_autori_ammessi_da_config(self):
+        # #731: gli autori ammessi stanno in CONTROLLA_GRAVI_UNIONE_AUTORI, non nel solo nome esatto.
+        corpo = "## Prove per l'unione (testa 9fdef287): riassunto. Gravi aperti: 1 citati altrove"
+        prove_esterna = {"body": corpo, "createdAt": "2026-12-14T20:00:00Z",
+                         "url": "p", "author": {"login": "revisore-esterno"}}
+        with mock.patch.dict(os.environ, {cg.UNIONE_AUTORI_ENV: "pampa-stack revisore-esterno"}):
+            self.assertFalse(cg.gravi_aperti({"comments": [prove_esterna]}, T, D))
+        prove_pampa = {"body": corpo, "createdAt": "2026-12-14T20:00:00Z",
+                       "url": "p", "author": {"login": "pampa-stack"}}
+        with mock.patch.dict(os.environ, {cg.UNIONE_AUTORI_ENV: "solo-altro"}):
+            self.assertTrue(cg.gravi_aperti({"comments": [prove_pampa]}, T, D))
 
     def test_nota_con_parola_grave_senza_referto_non_ferma(self):
         # #724, scelta: una nota senza Revisore: e senza numeri non ferma, anche con la parola grave.

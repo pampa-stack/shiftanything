@@ -173,16 +173,20 @@ import base64
 import os
 import sys
 from pathlib import Path
-endpoint = (Path(sys.argv[1]) / "updater-endpoint.txt").read_text(encoding="utf-8").strip()
-if not endpoint.endswith("/latest.json"):
-    sys.exit(f"unexpected endpoint {endpoint!r}")
-key = os.environ.get("SHIFT_LAUNCHER_UPDATE_PUBKEY", "")
-lines = base64.b64decode(key.strip(), validate=True).decode("utf-8").splitlines()
-record = base64.b64decode(lines[1], validate=True)
-if len(record) != 42:
-    sys.exit("unexpected updater public key")
-key_id = record[2:10][::-1].hex().upper()
-print(endpoint.replace("latest.json", f"latest-{key_id}.json"))
+try:
+    endpoint = (Path(sys.argv[1]) / "updater-endpoint.txt").read_text(encoding="utf-8").strip()
+    if not endpoint.endswith("/latest.json"):
+        raise ValueError(f"unexpected endpoint {endpoint!r}")
+    key = os.environ.get("SHIFT_LAUNCHER_UPDATE_PUBKEY", "")
+    lines = base64.b64decode(key.strip(), validate=True).decode("utf-8").splitlines()
+    record = base64.b64decode(lines[1], validate=True)
+    if len(record) != 42:
+        raise ValueError("unexpected updater public key")
+    key_id = record[2:10][::-1].hex().upper()
+    print(endpoint.replace("latest.json", f"latest-{key_id}.json"))
+except Exception as error:
+    print(f"error: cannot compute the expected update channel: {error}", file=sys.stderr)
+    sys.exit(1)
 PY
 )" || fail 'Cannot compute the expected update channel.'
 [[ -n "$expected_channel" ]] || fail 'Cannot compute the expected update channel.'

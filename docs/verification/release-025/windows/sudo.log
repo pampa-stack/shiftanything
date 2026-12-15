@@ -1,0 +1,20 @@
+sudo -n tee /var/tmp/shift-win-ax42.QUvioO8u/relay/jobs/rel025-windows-prepare.ps1 (stdin: rapporti/staging/rel025-windows-prepare.ps1)
+sudo -n cat /var/tmp/shift-win-ax42.QUvioO8u/relay/out/rel025-windows-prepare
+sudo -n cat /var/tmp/shift-win-ax42.QUvioO8u/relay/out/rel025-windows-prepare (stdout: docs/verification/release-025/windows/prepare.log)
+sudo -n tee /var/tmp/shift-win-ax42.QUvioO8u/relay/jobs/rel025-windows-install024.ps1 (stdin: rapporti/staging/rel025-windows-install024.ps1)
+sudo -n cat /var/tmp/shift-win-ax42.QUvioO8u/relay/out/rel025-windows-install024
+sudo -n cat /var/tmp/shift-win-ax42.QUvioO8u/relay/out/rel025-windows-install024 (stdout: docs/verification/release-025/windows/install-024.log)
+sudo -n tee /var/tmp/shift-win-ax42.QUvioO8u/relay/jobs/rel025-windows-window-probe.ps1 (stdin: rapporti/staging/rel025-windows-window-probe.ps1)
+sudo -n cat /var/tmp/shift-win-ax42.QUvioO8u/relay/out/rel025-windows-window-probe
+sudo -n tee /var/tmp/shift-win-ax42.QUvioO8u/relay/jobs/rel025-windows-open024.ps1 (stdin: rapporti/staging/rel025-windows-open024.ps1)
+sudo -n cat /var/tmp/shift-win-ax42.QUvioO8u/relay/out/rel025-windows-open024
+sudo -n cat /var/tmp/shift-win-ax42.QUvioO8u/relay/out/rel025-windows-open024
+sudo -n tee /var/tmp/shift-win-ax42.QUvioO8u/relay/jobs/rel025-windows-capture024.ps1 (stdin: rapporti/staging/rel025-windows-capture024.ps1)
+sudo -n cat /var/tmp/shift-win-ax42.QUvioO8u/relay/out/rel025-windows-capture024
+sudo -n tee /var/tmp/shift-win-ax42.QUvioO8u/relay/jobs/rel025-windows-print024.ps1 (stdin: rapporti/staging/rel025-windows-print024.ps1)
+sudo -n cat /var/tmp/shift-win-ax42.QUvioO8u/relay/out/rel025-windows-print024
+sudo -n cat /var/tmp/shift-win-ax42.QUvioO8u/relay/up/rel025-installed-024-print.png (stdout: rapporti/staging/rel025-installed-024-print.png)
+sudo -n cat /var/tmp/shift-win-ax42.QUvioO8u/relay/out/rel025-windows-open024 (stdout: docs/verification/release-025/windows/open-024.log)
+sudo -n tee /var/tmp/shift-win-ax42.QUvioO8u/relay/jobs/rel025-windows-uia024.ps1 (stdin: rapporti/staging/rel025-windows-uia024.ps1)
+sudo -n cat /var/tmp/shift-win-ax42.QUvioO8u/relay/out/rel025-windows-uia024
+sudo -n cat /var/tmp/shift-win-ax42.QUvioO8u/relay/out/rel025-windows-uia024 (stdout: docs/verification/release-025/windows/uia-024.log)

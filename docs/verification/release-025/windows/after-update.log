@@ -1,0 +1,5 @@
+DISPLAYNAME=ShiftAnything
+DISPLAYVERSION=0.25.0
+INSTALLLOCATION="C:\Users\Administrator\AppData\Local\ShiftAnything"
+EXEVERSION=0.25.0
+PROCESS=2696 WINDOW=Sh*ftAnything PATH=C:\Users\Administrator\AppData\Local\ShiftAnything\ShiftAnything.exe

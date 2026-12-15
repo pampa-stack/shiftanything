@@ -12,7 +12,8 @@
   let ids;
   try {
     ids = new Set(JSON.parse(document.querySelector('script[data-detail-ids]')?.textContent || '[]'));
-  } catch {
+  } catch (error) {
+    console.warn('Detail ids not read, no lot will load', error);
     ids = new Set();
   }
   // Same function as `lotto` in tools/dettagli_a_parte.py.
@@ -51,6 +52,7 @@
 
   function materialize(lot) {
     for (const [id, html] of Object.entries(loaded.get(lot))) {
+      if (!ids.has(id) || typeof html !== 'string') continue; // a stale entry or no text is never a detail (#714)
       if (document.getElementById(`app-detail-${id}`)) continue;
       const template = document.createElement('template');
       template.id = `app-detail-${id}`;

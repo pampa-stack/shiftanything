@@ -11,14 +11,15 @@ const source = readFileSync(new URL('details.js', frontend), 'utf8');
 const LOTS = 16;
 
 // A fake page: `scripts` records the lots asked for, `outcome` decides what a lot does ('ok' | 'fail' | 'empty').
-function page({ids, lots, outcome = () => 'ok', language = 'it', present = {}}) {
+function page({ids, lots, outcome = () => 'ok', language = 'it', present = {}, idsRaw, warnings = []}) {
   const appended = [];
   const elements = new Map(Object.entries(present));
   const requested = [];
   const window = {};
+  const fakeConsole = {warn: (...args) => warnings.push(args)};
   const document = {
     documentElement: {lang: language},
-    querySelector: selector => selector === 'script[data-detail-ids]' ? {textContent: JSON.stringify(ids)}
+    querySelector: selector => selector === 'script[data-detail-ids]' ? {textContent: idsRaw !== undefined ? idsRaw : JSON.stringify(ids)}
       : selector === '[data-detail-templates]' ? {append: node => { appended.push(node); elements.set(node.id, node); }} : null,
     getElementById: id => elements.get(id) || null,
     createElement: tag => ({tag, content: {localized: false}, set innerHTML(html) { this.html = html; }}),
@@ -37,7 +38,7 @@ function page({ids, lots, outcome = () => 'ok', language = 'it', present = {}}) 
     body: {append: () => {}},
   };
   window.shiftFormat = {localizeCatalog: content => { content.localized = true; }};
-  vm.runInNewContext(source, {window, document, JSON, Object, Promise, Math, Error, console, queueMicrotask, Set, Map});
+  vm.runInNewContext(source, {window, document, JSON, Object, Promise, Math, Error, console: fakeConsole, queueMicrotask, Set, Map});
   return {window, requested, appended, details: window.shiftDetails};
 }
 
@@ -125,4 +126,31 @@ test('the lot file is the one of the page language', async () => {
   const {details, requested} = page({ids: ['alpha'], lots: lotted('alpha', ''), language: 'en'});
   await details.template('alpha');
   assert.match(requested[0], /^details\/en-\d+\.js$/);
+});
+
+function lotOf(id) {
+  let n = 0;
+  for (let i = 0; i < id.length; i++) n = (Math.imul(n, 31) + id.charCodeAt(i)) >>> 0;
+  return n % LOTS;
+}
+
+test('a lot entry that is not text is ignored: the detail is missing, never "undefined" (#714)', async () => {
+  const {details} = page({ids: ['alpha'], lots: lotted('alpha', undefined)});
+  assert.equal(await details.template('alpha'), null);
+});
+
+test('a lot entry for an id the page does not list is not materialized (#714)', async () => {
+  const lots = lotted('alpha', '<p>a</p>');
+  lots[lotOf('alpha')]['fantasma'] = '<p>x</p>';
+  const {details} = page({ids: ['alpha'], lots});
+  assert.ok(await details.template('alpha'));
+  assert.equal(details.has('fantasma'), false);
+});
+
+test('a corrupt id list warns instead of failing silently (#714)', async () => {
+  const warnings = [];
+  const {details} = page({ids: ['alpha'], lots: lotted('alpha', '<p>a</p>'), idsRaw: '{nope', warnings});
+  assert.equal(warnings.length, 1);
+  assert.match(String(warnings[0][0]), /detail ids/i);
+  assert.equal(details.has('alpha'), false);
 });

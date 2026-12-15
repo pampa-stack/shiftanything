@@ -111,7 +111,7 @@
       heading.textContent = detailProblem.title;
       const text = document.createElement('p');
       text.setAttribute('role', 'alert');
-      text.textContent = detailProblem[kind];
+      text.textContent = detailProblem[kind] ?? detailProblem.missing;
       wrap.append(heading, text);
       return wrap;
     }

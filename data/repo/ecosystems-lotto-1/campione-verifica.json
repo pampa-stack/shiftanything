@@ -1,0 +1,382 @@
+[
+ {
+  "repo": "https://github.com/orhun/gpg-tui",
+  "scheda": {
+   "stelle": 1785,
+   "licenza": "MIT",
+   "aggiornato": "2026-12-11",
+   "categoria": "sic"
+  },
+  "github": {
+   "stelle": 1785,
+   "licenza": "MIT",
+   "push": "2026-12-11",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v0.11.2",
+   "descrizione": "Manage your GnuPG keys with ease! 🔐"
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/cloudflare/workers-sdk",
+  "scheda": {
+   "stelle": 4811,
+   "licenza": "Apache-2.0",
+   "aggiornato": "2026-12-13",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 4811,
+   "licenza": "Apache-2.0",
+   "push": "2026-12-13",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "@cloudflare/vite-plugin@1.72.2",
+   "descrizione": "⛅️ Home to Wrangler, the CLI for Cloudflare Workers®"
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/albertodemichelis/squirrel",
+  "scheda": {
+   "stelle": 1072,
+   "licenza": "MIT",
+   "aggiornato": "2026-02-28",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 1072,
+   "licenza": "MIT",
+   "push": "2026-02-28",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v3.2",
+   "descrizione": "Official repository for the programming language Squirrel"
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/iawia002/lux",
+  "scheda": {
+   "stelle": 31876,
+   "licenza": "MIT",
+   "aggiornato": "2026-03-29",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 31876,
+   "licenza": "MIT",
+   "push": "2026-03-29",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v0.24.1",
+   "descrizione": "👾 Fast and simple video download library and CLI tool written in Go"
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/YiNNx/cmd-wrapped",
+  "scheda": {
+   "stelle": 1287,
+   "licenza": "MIT",
+   "aggiornato": "2025-03-22",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 1287,
+   "licenza": "MIT",
+   "push": "2025-03-22",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v0.4.1",
+   "descrizione": "👩‍💻 A CLI Tool for Command Line Insights"
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/protofire/solhint",
+  "scheda": {
+   "stelle": 1130,
+   "licenza": "MIT",
+   "aggiornato": "2026-12-05",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 1130,
+   "licenza": "MIT",
+   "push": "2026-12-05",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v6.2.5",
+   "descrizione": "Solhint is an open-source project to provide a linting utility for Solidity code."
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/bartobri/no-more-secrets",
+  "scheda": {
+   "stelle": 7853,
+   "licenza": "GPL-3.0",
+   "aggiornato": "2026-11-05",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 7853,
+   "licenza": "GPL-3.0",
+   "push": "2026-11-05",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v1.0.1",
+   "descrizione": "A command line tool that recreates the famous data decryption effect seen in the 1992 movie Sneakers."
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/git-bahn/git-graph",
+  "scheda": {
+   "stelle": 1022,
+   "licenza": "MIT",
+   "aggiornato": "2026-12-07",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 1022,
+   "licenza": "MIT",
+   "push": "2026-12-07",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v0.9.1",
+   "descrizione": "Command line tool to show clear git graphs arranged for your branching model"
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/itsjunetime/tdf",
+  "scheda": {
+   "stelle": 2042,
+   "licenza": "AGPL-3.0",
+   "aggiornato": "2026-08-16",
+   "categoria": "sistema"
+  },
+  "github": {
+   "stelle": 2042,
+   "licenza": "AGPL-3.0",
+   "push": "2026-08-16",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v0.5.0",
+   "descrizione": "A tui-based PDF viewer"
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/zeromicro/go-zero",
+  "scheda": {
+   "stelle": 33466,
+   "licenza": "MIT",
+   "aggiornato": "2026-12-13",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 33466,
+   "licenza": "MIT",
+   "push": "2026-12-13",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v1.11.0",
+   "descrizione": "A cloud-native Go microservices framework with cli tool for productivity."
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/tellerops/teller",
+  "scheda": {
+   "stelle": 3239,
+   "licenza": "Apache-2.0",
+   "aggiornato": "2026-01-27",
+   "categoria": "sic"
+  },
+  "github": {
+   "stelle": 3239,
+   "licenza": "Apache-2.0",
+   "push": "2026-01-27",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v2.0.7",
+   "descrizione": "Cloud native secrets management for developers - never leave your command line for secrets."
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/commitizen/cz-cli",
+  "scheda": {
+   "stelle": 17505,
+   "licenza": "MIT",
+   "aggiornato": "2026-12-13",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 17505,
+   "licenza": "MIT",
+   "push": "2026-12-13",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v6.1.0",
+   "descrizione": "The commitizen command line utility. #BlackLivesMatter"
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/s3tools/s3cmd",
+  "scheda": {
+   "stelle": 4916,
+   "licenza": "GPL-2.0",
+   "aggiornato": "2025-10-22",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 4916,
+   "licenza": "GPL-2.0",
+   "push": "2025-10-22",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v2.4.0",
+   "descrizione": "Official s3cmd repo -- Command line tool for managing S3 compatible storage services (including Amazon S3 and CloudFront)."
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/ARM-software/astc-encoder",
+  "scheda": {
+   "stelle": 1329,
+   "licenza": "Apache-2.0",
+   "aggiornato": "2026-12-09",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 1329,
+   "licenza": "Apache-2.0",
+   "push": "2026-12-09",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "5.7.1",
+   "descrizione": "The Arm ASTC Encoder, a compressor command line tool and codec library for the Adaptive Scalable Texture Compression image format."
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/keystone-engine/keystone",
+  "scheda": {
+   "stelle": 2673,
+   "licenza": "GPL-2.0",
+   "aggiornato": "2026-11-08",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 2673,
+   "licenza": "GPL-2.0",
+   "push": "2026-11-08",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "0.9.2",
+   "descrizione": "Keystone assembler framework: Core (Arm, Arm64, Hexagon, Mips, PowerPC, Sparc, SystemZ & X86) + bindings"
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/libsndfile/libsndfile",
+  "scheda": {
+   "stelle": 1737,
+   "licenza": "LGPL-2.1",
+   "aggiornato": "2026-12-13",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 1737,
+   "licenza": "LGPL-2.1",
+   "push": "2026-12-13",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "1.2.2",
+   "descrizione": "A C library for reading and writing sound files containing sampled audio data."
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/f/mcptools",
+  "scheda": {
+   "stelle": 1637,
+   "licenza": "MIT",
+   "aggiornato": "2025-12-18",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 1637,
+   "licenza": "MIT",
+   "push": "2025-12-18",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v0.7.1",
+   "descrizione": "A command-line interface for interacting with MCP (Model Context Protocol) servers using both stdio and HTTP transport."
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/fortran-lang/fpm",
+  "scheda": {
+   "stelle": 1092,
+   "licenza": "MIT",
+   "aggiornato": "2026-12-12",
+   "categoria": "sviluppo"
+  },
+  "github": {
+   "stelle": 1092,
+   "licenza": "MIT",
+   "push": "2026-12-12",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v0.14.0",
+   "descrizione": "Fortran Package Manager (fpm)"
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/spwhitton/git-remote-gcrypt",
+  "scheda": {
+   "stelle": 1031,
+   "licenza": "GPL-3.0",
+   "aggiornato": "2026-08-15",
+   "categoria": "sic"
+  },
+  "github": {
+   "stelle": 1031,
+   "licenza": "GPL-3.0",
+   "push": "2026-08-15",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/releases/releases#get-the-latest-release\",\"status\":\"404\"}",
+   "descrizione": "PGP-encrypted git remotes"
+  },
+  "esito": "coincide"
+ },
+ {
+  "repo": "https://github.com/AD-Security/AD_Miner",
+  "scheda": {
+   "stelle": 1595,
+   "licenza": "GPL-3.0",
+   "aggiornato": "2026-03-18",
+   "categoria": "dati"
+  },
+  "github": {
+   "stelle": 1595,
+   "licenza": "GPL-3.0",
+   "push": "2026-03-18",
+   "archiviato": false,
+   "fork": false,
+   "ultima_release": "v1.9.0",
+   "descrizione": "AD Miner is an Active Directory audit tool that leverages cypher queries to crunch data from the #Bloodhound graph database to uncover security weaknesses"
+  },
+  "esito": "coincide"
+ }
+]

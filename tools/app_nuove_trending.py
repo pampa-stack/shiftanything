@@ -995,7 +995,7 @@ def importa(argv):
 
     lettori = {
         "ecosyste-repos": fonti.ecos_repos,
-        "ecosyste-awesome": fonti.ecos_repos,
+        "ecosyste-awesome": fonti.ecos_awesome,
         "homebrew": fonti.homebrew,
         "winget": fonti.winget,
         "flathub": fonti.flathub,

@@ -108,6 +108,64 @@ class ImportatoreTest(unittest.TestCase):
         self.assertEqual(p["sha256"], SHA)
         self.assertEqual(p["url"], riga["pacchetti"][0]["url"])
 
+    def test_awesome_legge_solo_i_progetti_con_repository_github_attivo(self):
+        base = fonti.ECOS.format("awesome") + "lists/"
+        repo = {"full_name": "Autore/Editor", "html_url": "https://github.com/Autore/Editor",
+                "license": "MIT", "stargazers_count": 7, "archived": False}
+        for nome in fonti.LISTE_AWESOME:
+            self.grezzi[f"{base}{fonti.quote(nome, safe='')}/projects?per_page=100&page=1"] = HTTPError(
+                "u", 404, "x", None, None)
+        self.grezzi[f"{base}jaywcjlove%2Fawesome-mac/projects?per_page=100&page=1"] = [
+            {"url": "https://krita.org/", "repository": None},
+            {"url": "https://github.com/Autore/Editor", "repository": repo},
+            {"url": "https://github.com/Autore/Vecchio", "repository": {**repo, "archived": True,
+                                                                         "html_url": "https://github.com/Autore/Vecchio"}},
+        ]
+        cache = self.cache()
+        righe = list(fonti.ecos_awesome(cache, "ecosyste-awesome", 0, OGGI))
+        self.assertEqual([r["repo"] for r in righe], ["https://github.com/Autore/Editor"])
+        self.assertEqual(righe[0]["licenza"], "MIT")
+        self.assertEqual(cache.assenti, len(fonti.LISTE_AWESOME) - 1)
+
+    def test_awesome_dichiara_la_fonte_assente_se_nessuna_lista_risponde(self):
+        base = fonti.ECOS.format("awesome") + "lists/"
+        for nome in fonti.LISTE_AWESOME:
+            self.grezzi[f"{base}{fonti.quote(nome, safe='')}/projects?per_page=100&page=1"] = HTTPError(
+                "u", 404, "x", None, None)
+        with self.assertRaises(fonti.FonteAssente):
+            list(fonti.ecos_awesome(self.cache(), "ecosyste-awesome", 0, OGGI))
+
+    def test_nixpkgs_sceglie_il_canale_instabile_e_salta_gli_attributi_annidati(self):
+        base = fonti.ECOS.format("packages")
+        self.grezzi[base + "registries?per_page=100&page=1"] = [
+            {"name": "nixpkgs-24.11", "ecosystem": "nixpkgs", "packages_count": 99},
+            {"name": "nixpkgs-unstable", "ecosystem": "nixpkgs", "packages_count": 10},
+            {"name": "npmjs.org", "ecosystem": "npm", "packages_count": 1},
+        ]
+        self.grezzi[base + "registries/nixpkgs-unstable/packages?sort=created_at&order=asc&per_page=100&page=1"] = [
+            {"name": "python3Packages.requests", "repository_url": "https://github.com/psf/requests"},
+            {"name": "editor", "repository_url": "https://github.com/Autore/Editor",
+             "license_expression": "GPL-3.0-or-later", "latest_release_number": "1.2"},
+        ]
+        self.grezzi[base + "registries/nixpkgs-unstable/packages?sort=created_at&order=desc&per_page=100&page=1"] = (
+            self.grezzi[base + "registries/nixpkgs-unstable/packages?sort=created_at&order=asc&per_page=100&page=1"])
+        righe = list(fonti.ecos_packages(self.cache(), "ecosyste-nixpkgs", 0, OGGI))
+        self.assertEqual([r["id_fonte"] for r in righe], ["editor"])
+        self.assertEqual(righe[0]["ultima_release"]["tag"], "1.2")
+        with self.assertRaises(fonti.FonteAssente):
+            list(fonti.ecos_packages(self.cache(), "ecosyste-scoop", 0, OGGI))
+
+    def test_la_paginazione_si_ferma_al_tetto_dell_api_senza_errore(self):
+        url = "https://x.test/api/v1/lista"
+        self.grezzi[url + "?per_page=100&page=1"] = [{"n": i} for i in range(100)]
+        self.grezzi[url + "?per_page=100&page=2"] = HTTPError("u", 400, "x", None, None)
+        with self.assertRaises(HTTPError):
+            list(fonti.pagine(self.cache(), url, 0))
+        for n in range(2, 101):
+            self.grezzi[f"{url}?per_page=100&page={n}"] = [{"n": i} for i in range(100)]
+        self.grezzi[url + "?per_page=100&page=101"] = HTTPError("u", 400, "x", None, None)
+        self.assertEqual(len(list(fonti.pagine(self.cache(), url, 0))), 10000)
+
     def test_flathub_riusa_solo_testo_con_licenza_esplicita(self):
         base = fonti.studio.URL_FLATHUB
         self.grezzi.update({

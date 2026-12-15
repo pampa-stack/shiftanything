@@ -1,0 +1,50 @@
+{
+ "ecosyste-awesome": {
+  "letti_dopo_dedupe_catalogo": 2422,
+  "con_repo_github": 2422,
+  "con_licenza": 857,
+  "senza_altri_lotti": 819,
+  "con_pacchetto_valido": 343,
+  "per_sistema": {
+   "macos/arm64": 319,
+   "linux/x64": 108,
+   "windows/x64": 127
+  }
+ },
+ "ecosyste-homebrew": {
+  "letti_dopo_dedupe_catalogo": 8664,
+  "con_repo_github": 6308,
+  "con_licenza": 6161,
+  "senza_altri_lotti": 5953,
+  "con_pacchetto_valido": 1826,
+  "per_sistema": {
+   "linux/x64": 1148,
+   "macos/arm64": 1305,
+   "windows/x64": 1389
+  }
+ },
+ "ecosyste-nixpkgs": {
+  "letti_dopo_dedupe_catalogo": 4317,
+  "con_repo_github": 2581,
+  "con_licenza": 2391,
+  "senza_altri_lotti": 2354,
+  "con_pacchetto_valido": 455,
+  "per_sistema": {
+   "linux/x64": 324,
+   "macos/arm64": 287,
+   "windows/x64": 298
+  }
+ },
+ "ecosyste-snap": {
+  "letti_dopo_dedupe_catalogo": 12113,
+  "con_repo_github": 3103,
+  "con_licenza": 2656,
+  "senza_altri_lotti": 2586,
+  "con_pacchetto_valido": 754,
+  "per_sistema": {
+   "linux/x64": 648,
+   "windows/x64": 523,
+   "macos/arm64": 397
+  }
+ }
+}

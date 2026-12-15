@@ -1,0 +1,2946 @@
+[
+ {
+  "repo": "https://github.com/earendil-works/pi",
+  "tag": "v1.10.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/fatedier/frp",
+  "tag": "v0.72.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/google-gemini/gemini-cli",
+  "tag": "v0.73.0",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/opencv/opencv",
+  "tag": "5.1.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/rtk-ai/rtk",
+  "tag": "v1.3.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/jesseduffield/lazygit",
+  "tag": "v0.68.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/aaif-goose/goose",
+  "tag": "v1.63.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/vercel-labs/agent-browser",
+  "tag": "v0.45.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/herdrdev/herdr",
+  "tag": "v0.9.5",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/etcd-io/etcd",
+  "tag": "v3.7.4",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/astral-sh/ruff",
+  "tag": "0.17.7",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/psf/black",
+  "tag": "26.12.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/h4ckf0r0day/obscura",
+  "tag": "v0.2.9",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/musistudio/claude-code-router",
+  "tag": "v3.1.6",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/pnpm/pnpm",
+  "tag": "v12.29.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/derailed/k9s",
+  "tag": "v0.60.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/atuinsh/atuin",
+  "tag": "v18.28.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/micro-editor/micro",
+  "tag": "v2.0.15",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/gastownhall/beads",
+  "tag": "v1.4.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/vercel-labs/agent-desktop",
+  "tag": "v1.4.1",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Schniz/fnm",
+  "tag": "v1.39.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/biomejs/biome",
+  "tag": "@biomejs/biome@2.6.11",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/bazelbuild/bazel",
+  "tag": "9.3.3",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/pulumi/pulumi",
+  "tag": "v3.280.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/asdf-vm/asdf",
+  "tag": "v0.20.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/nextai-translator/nextai-translator",
+  "tag": "v0.6.84",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/FiloSottile/age",
+  "tag": "v1.4.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/argoproj/argo-cd",
+  "tag": "v3.6.6",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/yorukot/superfile",
+  "tag": "v1.6.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/vectordotdev/vector",
+  "tag": "v0.63.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/1jehuang/jcode",
+  "tag": "v1.7.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ai-openshell/openshell",
+  "tag": "v0.1.12",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/charmbracelet/vhs",
+  "tag": "v2.0.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/containerd/containerd",
+  "tag": "v2.4.3",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/bluenviron/mediamtx",
+  "tag": "v1.22.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/crystal-lang/crystal",
+  "tag": "1.22.3",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ahmetb/kubectx",
+  "tag": "v0.11.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/lightgbm-org/LightGBM",
+  "tag": "v4.7.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/bytecodealliance/wasmtime",
+  "tag": "v48.0.11",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/VictoriaMetrics/VictoriaMetrics",
+  "tag": "v1.158.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ast-grep/ast-grep",
+  "tag": "0.51.4",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/cloudflare/cloudflared",
+  "tag": "2026.12.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/jpillora/chisel",
+  "tag": "v1.12.0",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/mikefarah/yq",
+  "tag": "v4.55.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/go-task/task",
+  "tag": "v3.55.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Y2Z/monolith",
+  "tag": "v2.12.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/oauth2-proxy/oauth2-proxy",
+  "tag": "v7.15.6",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/tonhowtf/omniget",
+  "tag": "v1.0.3",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/juicedata/juicefs",
+  "tag": "v1.4.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/semaphoreui/semaphore",
+  "tag": "v2.20.23",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/coredns/coredns",
+  "tag": "v1.15.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/DNSCrypt/dnscrypt-proxy",
+  "tag": "2.1.21",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ninja-build/ninja",
+  "tag": "v1.13.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/max-sixty/worktrunk",
+  "tag": "v0.84.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/fullstorydev/grpcurl",
+  "tag": "v1.9.4",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/icloud-photos-downloader/icloud_photos_downloader",
+  "tag": "v1.36.2",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/hadolint/hadolint",
+  "tag": "v2.16.1",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/future-architect/vuls",
+  "tag": "v0.43.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/google/sentencepiece",
+  "tag": "v0.2.3",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/kubeshark/kubeshark",
+  "tag": "v53.6.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/AnInsomniacy/rayburst",
+  "tag": "v4.1.3",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ekzhang/bore",
+  "tag": "v0.6.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/WasmEdge/WasmEdge",
+  "tag": "0.18.1",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/hatoo/oha",
+  "tag": "v1.17.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/sigoden/aichat",
+  "tag": "v0.30.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/containerd/nerdctl",
+  "tag": "v2.4.3",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/oceanbase/oceanbase",
+  "tag": "v4.6.0_CE_BP1",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/anchore/syft",
+  "tag": "v1.57.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/tidwall/tile38",
+  "tag": "1.39.0",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/sinelaw/fresh",
+  "tag": "v0.5.11",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/gokcehan/lf",
+  "tag": "r42",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/conan-io/conan",
+  "tag": "2.35.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/goplus/xgo",
+  "tag": "v1.8.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/runatlantis/atlantis",
+  "tag": "v0.50.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/async-profiler/async-profiler",
+  "tag": "v4.6",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/subhra74/xdm",
+  "tag": "9.0.12",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/evilmartians/lefthook",
+  "tag": "v2.3.2",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ViRb3/wgcf",
+  "tag": "v2.3.1",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/pdm-project/pdm",
+  "tag": "2.29.8",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/fluxcd/flux2",
+  "tag": "v2.10.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Gentleman-Programming/engram",
+  "tag": "v3.7.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/roadrunner-server/roadrunner",
+  "tag": "v3.4.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/MoonshotAI/kimi-code",
+  "tag": "kimi-code-desktop@1.7.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/pemistahl/grex",
+  "tag": "v1.4.6",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/TomWright/dasel",
+  "tag": "v3.12.1",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/prefix-dev/pixi",
+  "tag": "v0.86.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/yarrick/iodine",
+  "tag": "v0.9.1",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/go-gost/gost",
+  "tag": "v3.3.3",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/elm/compiler",
+  "tag": "0.19.3",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/pimalaya/himalaya",
+  "tag": "v3.0.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/mufeedvh/code2prompt",
+  "tag": "v4.2.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/libfuse/sshfs",
+  "tag": "sshfs-3.7.7",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/chmln/sd",
+  "tag": "v1.1.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/gopasspw/gopass",
+  "tag": "v1.17.8",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/simulot/immich-go",
+  "tag": "v0.32.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/zizmorcore/zizmor",
+  "tag": "v1.33.1",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/erebe/wstunnel",
+  "tag": "v11.1.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/kubernetes-sigs/krew",
+  "tag": "v0.5.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Gaurav-Gosain/tuios",
+  "tag": "v0.13.3",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/steipete/summarize",
+  "tag": "v0.29.1",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/cppcheck-opensource/cppcheck",
+  "tag": "2.23.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ktlint/ktlint",
+  "tag": "2.0.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/aws/aws-sam-cli",
+  "tag": "v1.175.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/sharkdp/pastel",
+  "tag": "v0.12.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/mesonbuild/meson",
+  "tag": "1.12.1",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Arthur-Ficial/apfel",
+  "tag": "v1.20.0",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Tautulli/Tautulli",
+  "tag": "v2.19.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/vale-cli/vale",
+  "tag": "v3.31.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/wazero/wazero",
+  "tag": "v1.12.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/asciimoo/nogon",
+  "tag": "v0.22.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/WyattBlue/auto-editor",
+  "tag": "31.12.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/HelixDB/helix-db",
+  "tag": "v3.10.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ponylang/ponyc",
+  "tag": "0.78.2",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/luau-lang/luau",
+  "tag": "0.750",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Redot-Engine/redot-engine",
+  "tag": "redot-26.3-stable",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/jacklandrin/OnlySwitch",
+  "tag": "release_3.9.1",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/c3lang/c3c",
+  "tag": "v0.8.7",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Michael-A-Kuykendall/shimmy",
+  "tag": "v2.6.7",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/terraform-linters/tflint",
+  "tag": "v0.66.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/SaladDay/cc-switch-cli",
+  "tag": "v5.13.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/openclaw/Peekaboo",
+  "tag": "v4.9.12",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/revive-lint/revive",
+  "tag": "v1.17.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/btwld/fvm",
+  "tag": "4.3.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/fallow-rs/fallow",
+  "tag": "v3.57.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/altair-graphql/altair",
+  "tag": "v8.5.13",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/helmfile/helmfile",
+  "tag": "v1.9.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/jwilder/dockerize",
+  "tag": "v0.16.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/arduino/arduino-cli",
+  "tag": "v1.6.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/mvanhorn/cli-printing-press",
+  "tag": "v4.36.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/sbt/sbt",
+  "tag": "v2.1.2",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/nguyenphutrong/quotio",
+  "tag": "v0.33.1",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/clangen/musikcube",
+  "tag": "3.0.5",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/hledgerorg/hledger",
+  "tag": "2.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/docker/docker-agent",
+  "tag": "v1.171.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/nginx-proxy/docker-gen",
+  "tag": "0.18.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/medialab/xan",
+  "tag": "0.61.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/microsoft/apm",
+  "tag": "v0.40.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/docker/buildx",
+  "tag": "v0.39.1",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/jorgerojas26/lazysql",
+  "tag": "v0.7.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/dvorka/hstr",
+  "tag": "v3.3",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/dotnet/docfx",
+  "tag": "v2.82.0",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/cilium/hubble",
+  "tag": "v1.20.5",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/jtesta/ssh-audit",
+  "tag": "v3.9.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/vercel-labs/fx",
+  "tag": "v0.0.20",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/nextdns/nextdns",
+  "tag": "v1.50.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/txn2/kubefwd",
+  "tag": "v1.25.18",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/google/go-containerregistry",
+  "tag": "v0.22.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/dprint/dprint",
+  "tag": "0.67.1",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/aardappel/goose",
+  "tag": "v2026.6",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/dagger/container-use",
+  "tag": "v0.4.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/YS-L/csvlens",
+  "tag": "v0.15.1",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Adembc/lazyssh",
+  "tag": "v0.3.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/DamascenoRafael/reminders-menubar",
+  "tag": "v2.2.0",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/DNSControl/dnscontrol",
+  "tag": "v5.12.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/version-fox/vfox",
+  "tag": "v1.1.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/marp-team/marp-cli",
+  "tag": "v4.5.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/graykode/abtop",
+  "tag": "v0.5.5",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/xo/dbtpl",
+  "tag": "v1.3.1",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/microsoft/kiota",
+  "tag": "v1.39.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/str4d/rage",
+  "tag": "v0.13.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/agavra/tuicr",
+  "tag": "v0.31.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/grafana/alloy",
+  "tag": "v1.22.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Julien-cpsn/ATAC",
+  "tag": "v0.24.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/fortio/fortio",
+  "tag": "v1.77.0",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/runkids/skillshare",
+  "tag": "v0.38.6",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Ataraxy-Labs/sem",
+  "tag": "v0.30.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/SurgeDM/Surge",
+  "tag": "v0.13.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/antonmedv/walk",
+  "tag": "v1.14.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/terramate-io/terramate",
+  "tag": "v0.17.4",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/okteto/okteto",
+  "tag": "3.26.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/stackrox/kube-linter",
+  "tag": "v0.8.3",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/rustic-rs/rustic",
+  "tag": "v0.12.0",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/digitalocean/doctl",
+  "tag": "v2.17.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ahmetb/kubectl-tree",
+  "tag": "v0.6.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/FairwindsOps/polaris",
+  "tag": "v10.2.8",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/pamburus/hl",
+  "tag": "v0.36.7",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/dlang/dmd",
+  "tag": "v2.114.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/orhun/ratty",
+  "tag": "v0.6.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Genivia/ugrep",
+  "tag": "v7.8.5",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/vifm/vifm",
+  "tag": "v0.14.5",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/saga-soft/novelWriter",
+  "tag": "v26.3",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/moul/assh",
+  "tag": "v2.17.4",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/mikeyobrien/ralph-orchestrator",
+  "tag": "v2.12.0",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/versity/versitygw",
+  "tag": "v1.12.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/veeso/termscp",
+  "tag": "v1.2.3",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/seladb/PcapPlusPlus",
+  "tag": "v26.07",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/gobackup/gobackup",
+  "tag": "v3.1.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/vmware-tanzu/sonobuoy",
+  "tag": "v0.57.6",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/dooit-org/dooit",
+  "tag": "v3.3.4",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/tinysearch/tinysearch",
+  "tag": "v0.11.1",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/altsem/gitu",
+  "tag": "v0.44.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/zzet/gortex",
+  "tag": "v0.64.13",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/acme-dns/acme-dns",
+  "tag": "v2.0.2",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/agentclientprotocol/claude-agent-acp",
+  "tag": "v0.117.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/noahgorstein/jqp",
+  "tag": "v0.9.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/diku-dk/futhark",
+  "tag": "v0.29.1",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/control-theory/gonzo",
+  "tag": "v0.4.3",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/sheeki03/tirith",
+  "tag": "v0.5.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Cleanuparr/Cleanuparr",
+  "tag": "v2.11.3",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/projectdiscovery/vulnx",
+  "tag": "v2.1.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/leepokai/Codync",
+  "tag": "v2.60.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/wxtsky/CodeIsland",
+  "tag": "v1.0.43",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/FairwindsOps/pluto",
+  "tag": "v5.24.7",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/segmentio/chamber",
+  "tag": "v3.1.5",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/redhat-et/ripwire",
+  "tag": "v0.7.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/neurocyte/flow",
+  "tag": "v0.7.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/rbspy/rbspy",
+  "tag": "v0.56.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/vmware/govmomi",
+  "tag": "v0.56.2",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/sparrowapp-dev/sparrow-app",
+  "tag": "v2.39.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/EmbarkStudios/cargo-deny",
+  "tag": "0.22.3",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ramonvermeulen/whosthere",
+  "tag": "v0.9.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/jdx/fnox",
+  "tag": "v1.52.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ayoisaiah/f2",
+  "tag": "v2.3.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/utkuozdemir/pv-migrate",
+  "tag": "v3.9.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/cloudflare/gokey",
+  "tag": "v0.2.1",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/birdayz/kaf",
+  "tag": "v0.2.14",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/loeffel-io/ls-lint",
+  "tag": "v2.3.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/jpsim/SourceKitten",
+  "tag": "0.39.0",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/int128/kubelogin",
+  "tag": "v1.36.5",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/JohnnyMorganz/StyLua",
+  "tag": "v2.6.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/cryfs/cryfs",
+  "tag": "1.0.3",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/kubernetes-sigs/aws-iam-authenticator",
+  "tag": "v0.7.25",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Achno/gowall",
+  "tag": "v0.2.4",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/logdyhq/logdy-core",
+  "tag": "v0.20.2",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/GoogleCloudPlatform/gcsfuse",
+  "tag": "v4.1.0",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Snaipe/Criterion",
+  "tag": "v2.5.0",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/josephburnett/jd",
+  "tag": "v2.5.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/EFForg/apkeep",
+  "tag": "1.1.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/tramhao/termusic",
+  "tag": "v0.13.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/idursun/jjui",
+  "tag": "v0.10.14",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ferronweb/ferron",
+  "tag": "2.8.1",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/kimci86/bkcrack",
+  "tag": "v1.8.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/stripe/stripe-cli",
+  "tag": "v1.56.3",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/vladkens/macmon",
+  "tag": "v0.12.2",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/noborus/trdsql",
+  "tag": "v1.2.3",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/kdheepak/taskwarrior-tui",
+  "tag": "v0.27.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/MordechaiHadad/bob",
+  "tag": "v4.3.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/vapoursynth/vapoursynth",
+  "tag": "R82",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/barnybug/cli53",
+  "tag": "v0.9.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/dotenv-linter/dotenv-linter",
+  "tag": "v4.0.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/mrjackwills/oxker",
+  "tag": "v0.13.4",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/fsprojects/Paket",
+  "tag": "12.0.2",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/aubepkg/aube",
+  "tag": "v2.11.3",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/benhoyt/goawk",
+  "tag": "v1.33.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ms-jpq/sad",
+  "tag": "v0.4.33",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/stefanprodan/timoni",
+  "tag": "v0.38.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/GitGuardian/ggshield",
+  "tag": "v1.57.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/unkn0wn-root/resterm",
+  "tag": "v1.18.4",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/teamtype/teamtype",
+  "tag": "v0.9.3",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ilai-deutel/kibi",
+  "tag": "v0.3.3",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/webstonehq/tuxedo",
+  "tag": "v2026.12.1",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Azure/aztfexport",
+  "tag": "v0.21.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/clj-kondo/clj-kondo",
+  "tag": "v2026.12.07",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/google/yamlfmt",
+  "tag": "v0.21.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/jkfran/killport",
+  "tag": "v2.0.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/vshulcz/deja-vu",
+  "tag": "v0.25.6",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/samwho/spacer",
+  "tag": "v0.5.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/teamclouday/AndroidMic",
+  "tag": "2.2.12",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Twigpine/zero",
+  "tag": "v0.14.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/candid82/joker",
+  "tag": "v1.10.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/arttor/helmify",
+  "tag": "v0.4.20",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/rancher/fleet",
+  "tag": "v0.17.1",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/superfly/flyctl",
+  "tag": "v0.5.33",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/sachaos/todoist",
+  "tag": "v0.25.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/dyoshikawa/rulesync",
+  "tag": "v47.0.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/yamafaktory/jql",
+  "tag": "jql-v9.0.6",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/unhappychoice/gittype",
+  "tag": "v0.10.5",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/huacnlee/autocorrect",
+  "tag": "v2.16.3",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/stripe/stripe-mock",
+  "tag": "v0.207.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/gastownhall/gascity",
+  "tag": "v1.5.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/helm/chart-testing",
+  "tag": "v3.15.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/stepchowfun/toast",
+  "tag": "v0.48.0",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/jacobdeichert/mask",
+  "tag": "mask/0.11.7",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/dimonomid/nerdlog",
+  "tag": "v1.13.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/hcavarsan/kftray",
+  "tag": "v0.37.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/nullclaw/nullhub",
+  "tag": "v2026.5.29",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/lakekeeper/lakekeeper",
+  "tag": "v0.15.3",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/cobalt-org/cobalt.rs",
+  "tag": "v0.20.4",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/tontinton/maki",
+  "tag": "v0.7.4",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/VirusTotal/vt-cli",
+  "tag": "1.3.1",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/bgreenwell/xleak",
+  "tag": "v0.2.6",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/cabinpkg/cabin",
+  "tag": "0.18.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/msoap/shell2http",
+  "tag": "v1.18.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/lance0/ttl",
+  "tag": "v0.27.2",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/oasdiff/oasdiff",
+  "tag": "v1.43.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/kubecolor/kubecolor",
+  "tag": "v0.9.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/warrensbox/terraform-switcher",
+  "tag": "v1.21.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/tofuutils/tenv",
+  "tag": "v4.16.9",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Shopify/ejson",
+  "tag": "v1.7.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/tun2proxy/tun2proxy",
+  "tag": "v0.8.8",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/mactools-app/MacTools",
+  "tag": "v2.2.5",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Lifailon/lazyjournal",
+  "tag": "0.8.8",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/clusternet/clusternet",
+  "tag": "v1.0.0",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/bluetuith-org/bluetuith",
+  "tag": "v0.2.7",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/quarylabs/sqruff",
+  "tag": "v0.44.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/cloudposse/atmos",
+  "tag": "v1.235.1",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/jdx/hk",
+  "tag": "v2.16.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/cloudflare/cf-terraforming",
+  "tag": "v0.33.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/erikjuhani/basalt",
+  "tag": "basalt/v0.14.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/rest-sh/restish",
+  "tag": "v2.3.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/tomasz-tomczyk/crit",
+  "tag": "v0.25.1",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/asheshgoplani/agent-deck",
+  "tag": "v1.16.45",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/humanitas-labs/parrot",
+  "tag": "v0.2.4",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Samsung/netcoredbg",
+  "tag": "3.2.0-1092",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/monosans/proxy-scraper-checker",
+  "tag": "build-4330",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/kubenetworks/kubevpn",
+  "tag": "v2.13.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/c0m4r/kula",
+  "tag": "0.22.0",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/abhimanyu003/sttr",
+  "tag": "v0.2.30",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/pomsky-lang/pomsky",
+  "tag": "v0.12.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/hexdigest/gowrap",
+  "tag": "v1.5.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/mongodb/kingfisher",
+  "tag": "v2.22.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/mxmlnkn/ratarmount",
+  "tag": "v1.3.0",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/JuliaLang/juliaup",
+  "tag": "v1.24.0",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ArcadeData/arcadedb",
+  "tag": "26.12.1",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/minamijoyo/tfmigrate",
+  "tag": "v0.4.6",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/micasa-dev/micasa",
+  "tag": "v2.8.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/containers/podman-tui",
+  "tag": "v2.0.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/suzuki-shunsuke/pinact",
+  "tag": "v5.0.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/floatpane/matcha",
+  "tag": "v1.8.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/libtcod/libtcod",
+  "tag": "2.3.4",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/stabldev/torrra",
+  "tag": "v2.6.1",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Yubico/yubikey-manager",
+  "tag": "5.9.2",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/thomas-mauran/chess-tui",
+  "tag": "2.9.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/checkmake/checkmake",
+  "tag": "v0.3.2",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/stackql/stackql",
+  "tag": "v1.2.1028",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/QuiiBz/sherif",
+  "tag": "v1.13.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/sigoden/argc",
+  "tag": "v1.25.0",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/IJHack/QtPass",
+  "tag": "v1.8.5",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ameshkov/dnslookup",
+  "tag": "v1.12.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/shenwei356/csvtk",
+  "tag": "v0.39.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/daveshanley/vacuum",
+  "tag": "v0.43.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/projectdiscovery/asnmap",
+  "tag": "v1.2.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/aliyun/aliyun-cli",
+  "tag": "v3.6.3",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/gruntwork-io/git-xargs",
+  "tag": "v0.1.19",
+  "systems": [
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/ymtdzzz/otel-tui",
+  "tag": "v0.7.6",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/shenwei356/rush",
+  "tag": "v0.11.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/vladimirvivien/ktop",
+  "tag": "v0.8.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/kavehtehrani/cloudflare-speed-cli",
+  "tag": "v1.0.12",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/pgplex/pgschema",
+  "tag": "v2.0.1",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/msitarzewski/brew-browser",
+  "tag": "v0.7.4",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/semihalev/sdns",
+  "tag": "v1.9.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/boyter/cs",
+  "tag": "v3.2.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/deviceinsight/kafkactl",
+  "tag": "v5.22.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/VocaHQ/vocalinux",
+  "tag": "v0.19.0",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/savedra1/clipse",
+  "tag": "v1.2.1",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/cloudflare/pint",
+  "tag": "v0.90.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/quietvoid/dovi_tool",
+  "tag": "2.3.4",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/mokeyish/smartdns-rs",
+  "tag": "v0.13.1",
+  "systems": [
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/DataDog/pup",
+  "tag": "v3.2.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/env0/terratag",
+  "tag": "v0.8.3",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/cloudamqp/lavinmq",
+  "tag": "v2.12.1",
+  "systems": [
+   "linux/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/k06a/macpow",
+  "tag": "v0.3.0",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/opencrabs/opencrabs",
+  "tag": "v0.6.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/fencesandbox/fence",
+  "tag": "v0.1.70",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/scaleway/scaleway-cli",
+  "tag": "v2.68.0",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/nace-ai/kapitsa",
+  "tag": "v0.2.45",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/westpoint-io/lazyrsync",
+  "tag": "v0.4.0",
+  "systems": [
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/IReaderorg/IReader",
+  "tag": "v2.0.27",
+  "systems": [
+   "linux/x64",
+   "windows/x64"
+  ]
+ },
+ {
+  "repo": "https://github.com/umputun/revdiff",
+  "tag": "v1.15.0",
+  "systems": [
+   "linux/x64",
+   "macos/arm64"
+  ]
+ },
+ {
+  "repo": "https://github.com/Macmod/godap",
+  "tag": "v2.12.2",
+  "systems": [
+   "linux/x64",
+   "macos/arm64",
+   "windows/x64"
+  ]
+ }
+]

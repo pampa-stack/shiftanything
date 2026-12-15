@@ -39,6 +39,8 @@ let repoGone = false;
 let updateKeepsOld = false;
 let updateNotes = [];
 let slowRemove = false;
+let updateStatesFail = false;
+let removeError = null;
 const PIN = {tag: 'v1.2.3', sha256: 'ab'.repeat(32)};
 const OLD_TAG = 'v1.0.0';
 const entryById = id => ai.entries.find(entry => entry.id === id);
@@ -95,11 +97,15 @@ function invoke(cmd, args) {
     return {installed, removed: [], errors: installErrors};
   }
   if (cmd === 'ai_remove') {
+    if (removeError) return {__error: removeError};
     const before = records.length;
     records = records.filter(record => !(record.entry === args.entryId && record.tool === args.tool && record.scope === args.scope && record.project === args.project));
     return {installed: [], removed: Array(before - records.length).fill({}), errors: []};
   }
-  if (cmd === 'ai_update_states') return Object.fromEntries(records.filter(record => record.update).map(record => [record.entry, true]));
+  if (cmd === 'ai_update_states') {
+    if (updateStatesFail) return {__error: 'the records file cannot be read'};
+    return Object.fromEntries(records.filter(record => record.update).map(record => [record.entry, true]));
+  }
   if (cmd === 'ai_update') {
     for (const record of records.filter(record => record.entry === args.entryId)) Object.assign(record, {tag: PIN.tag, sha256: PIN.sha256, update: false});
     if (updateKeepsOld) return {installed: [], removed: [], errors: [],
@@ -223,14 +229,16 @@ test.after(async () => {
 });
 if (!chrome && process.env.REQUIRE_CHROME) throw new Error('REQUIRE_CHROME è impostato ma non c\'è nessun Chrome o Chromium');
 const skip = !chrome && 'nessun Chrome o Chromium: prova non eseguita';
-const reset = () => { repoBehind = false; repoNoHash = false; repoGone = false; updateKeepsOld = false; updateNotes = []; slowRemove = false; found = new Set(['claude-code', 'cursor']); lifecycle = true; records = []; installErrors = []; calls = []; };
+const reset = () => { repoBehind = false; repoNoHash = false; repoGone = false; updateKeepsOld = false; updateNotes = []; slowRemove = false; updateStatesFail = false; removeError = null; found = new Set(['claude-code', 'cursor']); lifecycle = true; records = []; installErrors = []; calls = []; };
 
 for (const language of ['it', 'en']) {
   const words = language === 'it'
     ? {install: 'Installa', installed: 'Installato · Gestisci', global: 'Installa globale', choose: 'Scegli una cartella', noPrograms: 'Installa prima uno di questi programmi', remove: 'Rimuovi', undo: 'Annulla ultima scrittura', open: 'Apri', readOnly: 'Prova di sola lettura',
-      update: 'Aggiorna', updated: 'Aggiornato', erase: 'Elimina', removing: 'Eliminazione in corso…', updateManage: 'Aggiorna · Gestisci', unverified: 'Codice non verificato da noi', replaced: 'l’aggiornamento rifiuta', tag: 'al tag', cancel: 'Annulla'}
+      update: 'Aggiorna', updated: 'Aggiornato', erase: 'Elimina', removing: 'Eliminazione in corso…', updateManage: 'Aggiorna · Gestisci', unverified: 'Codice non verificato da noi', replaced: 'l’aggiornamento rifiuta', tag: 'al tag', cancel: 'Annulla',
+      deleteWarn: 'tutto quello che contiene', statesFailed: 'Non si possono leggere gli aggiornamenti disponibili', nothingToRemove: 'Niente da togliere: il programma non ha installato nulla qui'}
     : {install: 'Install', installed: 'Installed · Manage', global: 'Install globally', choose: 'Choose a folder', noPrograms: 'Install one of these apps first', remove: 'Remove', undo: 'Undo last write', open: 'Open', readOnly: 'Read-only proof',
-      update: 'Update', updated: 'Up to date', erase: 'Delete', removing: 'Deleting…', updateManage: 'Update · Manage', unverified: 'Code not verified by us', replaced: 'the update refuses', tag: 'at tag', cancel: 'Cancel'};
+      update: 'Update', updated: 'Up to date', erase: 'Delete', removing: 'Deleting…', updateManage: 'Update · Manage', unverified: 'Code not verified by us', replaced: 'the update refuses', tag: 'at tag', cancel: 'Cancel',
+      deleteWarn: 'everything inside it', statesFailed: 'Available updates cannot be read', nothingToRemove: 'Nothing to remove: the launcher installed nothing here'};
 
   test(`${language}: Installa apre la finestra, sceglie progetto e programmi, installa e diventa Gestisci`, {skip, timeout: 900000}, async () => {
     reset();
@@ -559,11 +567,14 @@ for (const language of ['it', 'en']) {
         assert.deepEqual(state.records[0].buttons.map(b => [b.text, b.disabled]), [[words.open, false], [words.updated, true], [words.erase, false]]);
         assert.equal(await page.run(`document.querySelector(${JSON.stringify(cardButton(repoEntry.id))}).textContent`), words.installed);
       });
-      // Elimina chiede conferma come Aggiorna: la domanda nomina la cartella, Annulla non toglie nulla
+      // Elimina chiede conferma come Aggiorna: la domanda nomina la cartella e dice che
+      // tutto dentro viene cancellato, Annulla non toglie nulla
       await page.run(`document.querySelectorAll('.ai-install-record button')[2].click()`);
       await waitFor(async () => {
         const state = await page.run(dialogState);
         assert.ok(state.summary.includes(words.erase), state.summary);
+        assert.ok(state.summary.includes(CHOSEN), state.summary);
+        assert.ok(state.summary.includes(words.deleteWarn), state.summary);
         assert.equal(state.confirm.text, words.erase);
         assert.equal(state.confirm.disabled, false);
         assert.equal(await page.run(`document.querySelector('.ai-install-recorded').hidden`), true);
@@ -577,7 +588,11 @@ for (const language of ['it', 'en']) {
       });
       assert.equal(calls.filter(call => call.cmd === 'ai_remove').length, 0);
       await page.run(`document.querySelectorAll('.ai-install-record button')[2].click()`);
-      await waitFor(async () => { assert.ok((await page.run(dialogState)).summary.includes(words.erase)); });
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.ok(state.summary.includes(words.erase), state.summary);
+        assert.ok(state.summary.includes(words.deleteWarn), state.summary);
+      });
       await page.run(click('[data-ai-confirm]'));
       await waitFor(async () => {
         const remove = calls.filter(call => call.cmd === 'ai_remove');
@@ -660,7 +675,11 @@ for (const language of ['it', 'en']) {
       await page.run(click(cardButton(repoEntry.id)));
       await waitFor(async () => { assert.equal((await page.run(dialogState)).records.length, 1); });
       await page.run(`document.querySelectorAll('.ai-install-record button')[2].click()`);
-      await waitFor(async () => { assert.ok((await page.run(dialogState)).summary.includes(words.erase)); });
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.ok(state.summary.includes(words.deleteWarn), state.summary);
+        assert.ok(state.summary.includes(CHOSEN), state.summary);
+      });
       await page.run(click('[data-ai-confirm]'));
       await waitFor(async () => {
         assert.equal((await page.run(dialogState)).confirm.text, words.removing);
@@ -712,6 +731,47 @@ for (const language of ['it', 'en']) {
         const state = await page.run(dialogState);
         assert.equal(state.open, true);
         assert.equal(state.path, '', '`~` non si è salvato');
+      });
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(`${language}: Repo: se gli aggiornamenti non si leggono, la barra lo dice`, {skip, timeout: 900000}, async () => {
+    reset();
+    updateStatesFail = true;
+    const page = await openPage(language);
+    try {
+      await waitFor(async () => {
+        assert.ok((await page.run(dialogState)).status.includes(words.statesFailed), (await page.run(dialogState)).status);
+      });
+    } finally {
+      await page.close();
+    }
+  });
+
+  test(`${language}: Repo: un errore del backend in Elimina arriva in barra tradotto`, {skip, timeout: 900000}, async () => {
+    reset();
+    const page = await openPage(language);
+    try {
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).open, true); });
+      await page.run(click('.ai-install-choose'));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).confirm.disabled, false); });
+      await page.run(click('[data-ai-confirm]'));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).open, false); });
+      removeError = 'nothing the launcher installed here to remove';
+      await page.run(click(cardButton(repoEntry.id)));
+      await waitFor(async () => { assert.equal((await page.run(dialogState)).records.length, 1); });
+      await page.run(`document.querySelectorAll('.ai-install-record button')[2].click()`);
+      await waitFor(async () => { assert.ok((await page.run(dialogState)).summary.includes(words.deleteWarn)); });
+      await page.run(click('[data-ai-confirm]'));
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(calls.filter(call => call.cmd === 'ai_remove').length, 1);
+        assert.notEqual(state.error, null);
+        assert.ok(state.error.includes(words.nothingToRemove), state.error);
+        assert.ok(state.status.includes(words.nothingToRemove), state.status);
       });
     } finally {
       await page.close();

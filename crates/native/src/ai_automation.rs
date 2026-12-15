@@ -528,10 +528,7 @@ impl AiAutomationRoots {
     fn update_repo_entry(&self, entry: &ai_catalog::Entry, request: &AiRequest, source: &PinnedSource<'_>) -> Result<AiOutcome, String> {
         let project = self.validate_project(request.project.as_deref(), true)?.ok_or("choose a folder for the repository first")?;
         let project_text = Some(project.to_string_lossy().into_owned());
-        let dest = self
-            .recorded_repo_dest(request, project_text.as_deref())?
-            .or_else(|| repo_folder_name(&entry.repo).map(|name| project.join(name)))
-            .ok_or("nothing the launcher installed here to update")?;
+        let dest = self.recorded_repo_dest(request, project_text.as_deref())?.ok_or("nothing the launcher installed here to update")?;
         self.check_write(&dest)?;
         let mut outcome = AiOutcome { id: request.id.clone(), notes: left_behind(&dest), ..Default::default() };
         let PinnedSource { source, fetch } = source;

@@ -432,6 +432,7 @@ fn a_repository_installs_updates_and_is_removed_from_its_pinned_tag() {
     assert_eq!(records.len(), 1);
     let folder = PathBuf::from(&records[0].path);
     assert_eq!(std::fs::read_to_string(folder.join("README.md")).unwrap(), "one");
+    roots.save_records(&records).unwrap();
 
     let update = AiRequest { id: "req-pin-2".into(), operation: Operation::Update, ..request.clone() };
     let done = roots.update_repo_entry(entry, &update, &PinnedSource { source: &pin2, fetch: &serve(v2.clone()) }).unwrap();
@@ -445,7 +446,6 @@ fn a_repository_installs_updates_and_is_removed_from_its_pinned_tag() {
     assert!(refused.state.starts_with("failed") && refused.state.contains("does not match"), "{}", refused.state);
     assert_eq!(std::fs::read_to_string(folder.join("README.md")).unwrap(), "two");
 
-    roots.save_records(&records).unwrap();
     let removed = roots.execute_remove(&AiRequest { id: "req-pin-3".into(), operation: Operation::Remove, ..request }).unwrap();
     assert!(removed.errors.is_empty(), "{:?}", removed.errors);
     assert!(!folder.exists());
@@ -620,6 +620,40 @@ fn update_is_validated_by_the_session_against_its_records() {
     };
     roots.save_records(&[record]).unwrap();
     assert!(roots.validate_request(&request(&entry.id)).is_ok(), "{:?}", roots.validate_request(&request(&entry.id)));
+}
+
+/// Aggiorna without a recorded install refuses, like `validate_request` does: it never falls
+/// back to `<project>/<name>`, so an unvalidated path cannot touch a folder never installed.
+#[test]
+fn update_refuses_without_a_recorded_folder() {
+    let sb = Sandbox::new();
+    let roots = sb.roots();
+    let entry = ai_catalog::entry(repo_entry_id()).unwrap();
+    let name = repo_folder_name(&entry.repo).unwrap();
+    // A folder with the install name sits in the project, but nothing was recorded.
+    let decoy = sb.project.join(&name);
+    std::fs::create_dir_all(&decoy).unwrap();
+    std::fs::write(decoy.join("mine.txt"), "mine").unwrap();
+    let update = AiRequest {
+        id: "req-pin-norec".into(),
+        operation: Operation::Update,
+        entry: repo_entry_id().into(),
+        scope: InstallScope::Project,
+        tools: vec![],
+        project: Some(sb.project.to_string_lossy().into_owned()),
+    };
+    let v1 = tag_archive("v1", "one");
+    let pin = SourceSpec {
+        tag: "v1".into(),
+        commit: "c".repeat(40),
+        archive: format!("https://codeload.github.com/OpenInterpreter/open-interpreter/tar.gz/refs/tags/v1"),
+        sha256: crate::ai_install::bytes_hash(&v1),
+        bytes: v1.len() as u64,
+    };
+    let serve = |bytes: Vec<u8>| move |_: &str, _: &SourceSpec| Ok(bytes.clone());
+    let error = roots.update_repo_entry(entry, &update, &PinnedSource { source: &pin, fetch: &serve(v1.clone()) }).unwrap_err();
+    assert!(error.contains("nothing the launcher installed here to update"), "{error}");
+    assert_eq!(std::fs::read_to_string(decoy.join("mine.txt")).unwrap(), "mine");
 }
 
 /// Aggiorna writes to the recorded folder, not `<project>/<nome>`: a 0.28/0.29 clone kept

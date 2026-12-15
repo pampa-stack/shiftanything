@@ -23,6 +23,14 @@
     conflictNote: 'una voce con lo stesso nome c’è già e non viene toccata', soon: 'Installa · in arrivo',
     failed: 'Installazione non riuscita', working: 'Installazione in corso…', removing: 'Eliminazione in corso…',
     update: 'Aggiorna', updated: 'Aggiornato', updateManage: 'Aggiorna · Gestisci', delete: 'Elimina', updateMsg: 'aggiornato',
+    deleteWarn: 'La cartella viene cancellata con tutto quello che contiene, compresi i file che hai aggiunto o cambiato',
+    statesFailed: 'Non si possono leggere gli aggiornamenti disponibili',
+    noCommand: 'Questa voce non ha un comando da installare',
+    nothingToUpdate: 'Niente da aggiornare: il programma non ha installato nulla qui',
+    nothingToRemove: 'Niente da togliere: il programma non ha installato nulla qui',
+    nothingToUndo: 'Niente da annullare: il programma non ha installato nulla qui',
+    folderGone: 'La cartella installata non c’è più',
+    badFolder: 'La cartella non va bene: deve esistere ed essere dentro la tua cartella home',
     fetches: 'Scarica', atTag: 'al tag', unverified: 'Codice non verificato da noi: l’hash dice che i byte sono quelli del tag, non che il codice sia sicuro.',
     updateFrom: 'Aggiorna la cartella', updateTo: 'al tag', replaced: 'Se hai aggiunto, cambiato o tolto file, l’aggiornamento rifiuta: rimetti la cartella come l’hai installata e riprova.',
     installedTag: 'tag installato', working2: 'Aggiornamento in corso…', noPin: 'Questa Repo non ha un tag fisso con hash controllato: non si installa.',
@@ -42,11 +50,42 @@
     conflictNote: 'an entry with the same name is already there and is left unchanged', soon: 'Install · coming soon',
     failed: 'Installation failed', working: 'Installing…', removing: 'Deleting…',
     update: 'Update', updated: 'Up to date', updateManage: 'Update · Manage', delete: 'Delete', updateMsg: 'updated',
+    deleteWarn: 'The folder is deleted with everything inside it, including files you added or changed',
+    statesFailed: 'Available updates cannot be read',
+    noCommand: 'This entry has no command to install',
+    nothingToUpdate: 'Nothing to update: the launcher installed nothing here',
+    nothingToRemove: 'Nothing to remove: the launcher installed nothing here',
+    nothingToUndo: 'Nothing to undo: the launcher installed nothing here',
+    folderGone: 'The installed folder is no longer there',
+    badFolder: 'The folder is not usable: it must exist inside your home folder',
     fetches: 'Downloads', atTag: 'at tag', unverified: 'Code not verified by us: the hash says the bytes are the tag’s, not that the code is safe.',
     updateFrom: 'Updates the folder', updateTo: 'to tag', replaced: 'If you added, changed or removed files, the update refuses: put the folder back as installed and try again.',
     installedTag: 'installed tag', working2: 'Updating…', noPin: 'This repository has no fixed tag with a checked hash: it is not installed.',
   };
   const setText = (element, value) => { if (element && element.textContent !== value) element.textContent = value; };
+  // Backend errors arrive in English; the bar and the dialog show them through this
+  // dictionary, like every other text. Unknown errors are shown as they are.
+  const backendErrors = [
+    ['Read-only proof', W.readOnly],
+    ['choose a folder for the repository first', W.chooseFirst],
+    ['choose a project folder first', W.chooseFirst],
+    ['choose at least one program this entry works with', W.noPrograms],
+    ['this MCP entry has no command', W.noCommand],
+    ['no fixed tag with a checked hash', W.noPin],
+    ['nothing the launcher installed here to update', W.nothingToUpdate],
+    ['nothing the launcher installed here to remove', W.nothingToRemove],
+    ['nothing the launcher installed here to undo', W.nothingToUndo],
+    ['the recorded clone path is not a directory', W.folderGone],
+    ['the clone folder is no longer there', W.folderGone],
+    ['the project folder must be an absolute path', W.badFolder],
+    ['the project folder is not a directory', W.badFolder],
+    ['the project folder must be inside', W.badFolder],
+  ];
+  const backendText = raw => {
+    const text = String(raw ?? '');
+    const hit = backendErrors.find(([fragment]) => text.includes(fragment));
+    return hit ? hit[1] : text;
+  };
   const folderName = path => (path || '').split('/').filter(Boolean).pop() || path;
 
   // The dialog is built once, like native.js's confirmation; data goes in as text.
@@ -184,7 +223,7 @@
     if (updating) {
       parts.push(`${W.updateFrom} ${updating.path} ${W.updateTo} ${current.pin?.tag || ''} (SHA-256 ${current.pin?.sha256 || ''}).`, W.replaced, W.unverified);
     } else if (deleting) {
-      parts.push(`${W.delete}: ${deleting.path}.`);
+      parts.push(`${W.delete}: ${deleting.path}.`, W.deleteWarn);
     } else if (current.kind === 'repo') {
       const pin = current.pin;
       parts.push(`${pin ? W.fetches : W.clones} ${current.repo}${pin ? ` ${W.atTag} ${pin.tag} (SHA-256 ${pin.sha256})` : ''} ${W.into} ${project() || '…'}.`);
@@ -327,7 +366,7 @@
     } catch (error) {
       current = null;
       setText(title, W.failed);
-      fail(String(error));
+      fail(backendText(error));
       setText(summary, '');
       confirmButton.disabled = true;
     }
@@ -342,7 +381,7 @@
     try {
       const outcome = await work();
       const errors = outcome?.errors || [];
-      if (errors.length) fail(`${W.failed}: ${errors.join(' · ')}`);
+      if (errors.length) fail(`${W.failed}: ${errors.map(backendText).join(' · ')}`);
       if (message && !errors.length) {
         // The backend's own verdict wins over a plain message: an update that kept
         // `.shiftanything-old-*` says where, and its notes are shown too. The footer
@@ -355,8 +394,9 @@
       await refreshStates();
       return outcome || null;
     } catch (error) {
-      fail(String(error));
-      setText(status, String(error));
+      const message = backendText(error);
+      fail(message);
+      setText(status, message);
       return null;
     } finally {
       busy = false;
@@ -404,17 +444,17 @@
         remember(folder);
         if (current) await refreshOverview(current.entry);
       }
-    } catch (error) { fail(String(error)); }
+    } catch (error) { fail(backendText(error)); }
   });
   pathInput.addEventListener('change', () => {
     lastProject = pathInput.value.trim();
     remember(lastProject);
-    if (current) refreshOverview(current.entry).catch(error => fail(String(error)));
+    if (current) refreshOverview(current.entry).catch(error => fail(backendText(error)));
   });
   for (const radio of dialog.querySelectorAll('input[name="ai-scope"]')) {
     radio.addEventListener('change', () => {
       folderRow.hidden = scope() !== 'project';
-      if (current) refreshOverview(current.entry).catch(error => fail(String(error)));
+      if (current) refreshOverview(current.entry).catch(error => fail(backendText(error)));
     });
   }
 
@@ -423,7 +463,7 @@
     let states;
     let behind = {};
     try { states = await invoke('ai_install_states'); } catch { return; }
-    try { behind = (await invoke('ai_update_states')) || {}; } catch { behind = {}; }
+    try { behind = (await invoke('ai_update_states')) || {}; } catch { behind = {}; setText(status, W.statesFailed); }
     for (const button of document.querySelectorAll('[data-ai-install][data-ai-kind]')) {
       const installed = Boolean(states[button.dataset.aiInstall]);
       const name = names.get(button.dataset.aiInstall) || button.dataset.aiName || button.dataset.aiInstall;

@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "ShiftAnything",
+  "productName": "Sh*ftAnything",
   "version": "0.30.3",
   "identifier": "it.promptica.shiftanything",
   "build": {

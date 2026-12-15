@@ -208,6 +208,9 @@ app="$work/bundle/$APP_NAME"
 if [[ ! -d "$app" ]]; then
   build="$(mktemp -d "$work/build.XXXXXXXX")"
   "$HERE/local-app.sh" --tauri --release "$build/bundle"
+  # A launcher built without the update address and key never updates again (0.30.0-0.30.2): stop before signing.
+  python3 "$HERE/../check-update-channel.py" "$build/bundle/$APP_NAME/Contents/MacOS/ShiftAnything" \
+    || fail 'Build with SHIFT_LAUNCHER_UPDATE_ENDPOINT and SHIFT_LAUNCHER_UPDATE_PUBKEY set (packaging/RELEASE.md).'
   sign --options runtime "$build/bundle/$APP_NAME"
   mv -- "$build/bundle" "$work/bundle"
   rmdir -- "$build"

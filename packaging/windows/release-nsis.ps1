@@ -32,7 +32,7 @@ $previous = @(if ($env:CARGO_ENCODED_RUSTFLAGS) { $env:CARGO_ENCODED_RUSTFLAGS -
 if (-not ($previous -match 'remap-path-prefix')) { $env:CARGO_ENCODED_RUSTFLAGS = (@($previous) + $remap) -join [char]0x1f }
 # The check of the built files needs the list of personal names; stop now, not after the build.
 # Without these two the launcher builds and runs but never updates again (0.30.0-0.30.2 on Mac and Linux): stop now.
-if (-not $env:SHIFT_LAUNCHER_UPDATE_ENDPOINT -or -not $env:SHIFT_LAUNCHER_UPDATE_PUBKEY) { throw 'Set SHIFT_LAUNCHER_UPDATE_ENDPOINT and SHIFT_LAUNCHER_UPDATE_PUBKEY before building (packaging/RELEASE.md).' }
+if (-not $env:SHIFT_LAUNCHER_UPDATE_ENDPOINT -or -not $env:SHIFT_LAUNCHER_UPDATE_ENDPOINT.Trim() -or -not $env:SHIFT_LAUNCHER_UPDATE_PUBKEY -or -not $env:SHIFT_LAUNCHER_UPDATE_PUBKEY.Trim()) { throw 'Set SHIFT_LAUNCHER_UPDATE_ENDPOINT and SHIFT_LAUNCHER_UPDATE_PUBKEY before building (packaging/RELEASE.md).' }
 if (-not $env:SHIFT_NOMI_PERSONE -or -not $env:SHIFT_NOMI_PERSONE.Trim()) { throw 'Set SHIFT_NOMI_PERSONE (personal names to look for, comma separated) before building.' }
 if (Test-Path -LiteralPath $OutputDirectory) { throw 'Choose a new output directory.' }
 if (-not [Environment]::Is64BitOperatingSystem -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw 'Build on Windows x64.' }
@@ -57,7 +57,8 @@ if (-not $product -or $windows.mainBinaryName -ne $product) { throw 'tauri.windo
 
 # The launcher checks for updates only when both values are compiled in.
 foreach ($name in 'SHIFT_LAUNCHER_UPDATE_ENDPOINT', 'SHIFT_LAUNCHER_UPDATE_PUBKEY') {
-  if (-not [Environment]::GetEnvironmentVariable($name)) { throw "Set $name for the release update channel." }
+  $value = [Environment]::GetEnvironmentVariable($name)
+  if (-not $value -or -not $value.Trim()) { throw "Set $name for the release update channel." }
 }
 # Updater artifacts are signed on the Mac that holds the key, never in this build.
 foreach ($name in 'TAURI_SIGNING_PRIVATE_KEY', 'TAURI_SIGNING_PRIVATE_KEY_PATH', 'TAURI_SIGNING_PRIVATE_KEY_PASSWORD') {

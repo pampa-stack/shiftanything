@@ -166,6 +166,31 @@ python3 "$here/check-embedded-catalog.py" "$SHIFT_RELEASE_COMMIT" "$mount/$app_n
   || fail 'The macOS app was not built from SHIFT_RELEASE_COMMIT.'
 python3 "$here/check-update-channel.py" "$mount/$app_name/Contents/MacOS/ShiftAnything" \
   || fail 'The macOS app cannot update itself: build it with the update address and key.'
+# Byte strings alone do not prove the app uses them: run the mounted launcher and compare what it reports (#724).
+# The single source is packaging/updater-endpoint.txt; the file name carries the ID of the compiled key.
+expected_channel="$(python3 - "$here" <<'PY'
+import base64
+import os
+import sys
+from pathlib import Path
+endpoint = (Path(sys.argv[1]) / "updater-endpoint.txt").read_text(encoding="utf-8").strip()
+if not endpoint.endswith("/latest.json"):
+    sys.exit(f"unexpected endpoint {endpoint!r}")
+key = os.environ.get("SHIFT_LAUNCHER_UPDATE_PUBKEY", "")
+lines = base64.b64decode(key.strip(), validate=True).decode("utf-8").splitlines()
+record = base64.b64decode(lines[1], validate=True)
+if len(record) != 42:
+    sys.exit("unexpected updater public key")
+key_id = record[2:10][::-1].hex().upper()
+print(endpoint.replace("latest.json", f"latest-{key_id}.json"))
+PY
+)" || fail 'Cannot compute the expected update channel.'
+[[ -n "$expected_channel" ]] || fail 'Cannot compute the expected update channel.'
+channel_output="$("$mount/$app_name/Contents/MacOS/ShiftAnything" --check-update-channel)" \
+  || fail 'The mounted macOS app did not report its update channel.'
+[[ "$channel_output" = "darwin-aarch64 $expected_channel" ]] \
+  || fail "The macOS app reports '${channel_output}' instead of 'darwin-aarch64 ${expected_channel}'."
+printf 'PASS macOS app update channel: %s\n' "$channel_output"
 /usr/bin/tar --mac-metadata -czf "$assets/$mac_name" -C "$mount" "$app_name"
 /usr/bin/tar --mac-metadata -xzpf "$assets/$mac_name" -C "$work/extracted"
 verify_app "$work/extracted/$app_name"

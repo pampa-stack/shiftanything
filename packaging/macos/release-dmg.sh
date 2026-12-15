@@ -200,6 +200,8 @@ if [[ -f "${released[0]}" ]]; then
   retry xcrun stapler validate "$completed"
   retry assess --type open --context context:primary-signature "$completed"
   mount_installer "$completed"
+  python3 "$HERE/../check-update-channel.py" "$mount/$APP_NAME/Contents/MacOS/ShiftAnything" \
+    || fail 'The reused DMG cannot update itself: rebuild with SHIFT_LAUNCHER_UPDATE_ENDPOINT and SHIFT_LAUNCHER_UPDATE_PUBKEY set (packaging/RELEASE.md).'
   printf 'PASS verified existing macOS DMG: %s\n' "${released[0]}"
   exit 0
 fi

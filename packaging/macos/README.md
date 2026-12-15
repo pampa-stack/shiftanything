@@ -6,7 +6,7 @@ Dalla radice del repo, con le tre variabili impostate:
 
 ```bash
 packaging/macos/release-dmg.sh --check
-export SHIFT_LAUNCHER_UPDATE_ENDPOINT=https://github.com/pampa-stack/shiftanything/releases/latest/download/latest.json
+export SHIFT_LAUNCHER_UPDATE_ENDPOINT="$(cat packaging/updater-endpoint.txt)"   # unica fonte: packaging/updater-endpoint.txt
 export SHIFT_LAUNCHER_UPDATE_PUBKEY="$(tr -d '\n' < packaging/updater-public-key.txt)"   # senza, l'app non si aggiorna più
 . packaging/remap-paths.sh   # toglie dal binario i percorsi della macchina di build (#507)
 cargo build --locked --release -p shiftanything-tauri-proof

@@ -1126,6 +1126,10 @@ impl<'a> Shell<'a> {
     }
 }
 
+fn name_window_for_accessibility(ctx: &egui::Context) {
+    ctx.accesskit_node_builder(egui::accesskit_root_id(), |node| node.set_label("Sh*ftAnything"));
+}
+
 impl eframe::App for Shell<'_> {
     /// Processes launcher requests, close requests, and macOS system-unhide state each frame.
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
@@ -1170,6 +1174,7 @@ impl eframe::App for Shell<'_> {
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        name_window_for_accessibility(ui.ctx());
         self.launcher.ui.ui(ui, &mut self.launcher.host);
         ui.ctx().output_mut(|o| {
             o.commands.retain(|cmd| {
@@ -1215,6 +1220,18 @@ fn should_hide_app_for_hidden_start(hidden: bool, close_to_tray: bool) -> bool {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn accessibility_window_root_has_the_visible_name() {
+        let ctx = egui::Context::default();
+        ctx.enable_accesskit();
+        let output = ctx.run_ui(egui::RawInput::default(), |ui| super::name_window_for_accessibility(ui.ctx()));
+        let update = output.platform_output.accesskit_update.expect("accessibility tree");
+        let root = update.tree.expect("tree root").root;
+        let (_, node) = update.nodes.iter().find(|(id, _)| *id == root).expect("root node");
+        assert_eq!(node.role(), egui::accesskit::Role::Window);
+        assert_eq!(node.label(), Some("Sh*ftAnything"));
+    }
+
     use std::ptr::NonNull;
     use std::sync::atomic::{AtomicI64, AtomicUsize, Ordering};
     use std::sync::mpsc::Sender;

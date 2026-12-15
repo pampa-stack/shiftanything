@@ -50,10 +50,14 @@ $cargoVersion = @($metadata.packages | Where-Object { $_.name -eq 'shiftanything
 $tauriVersion = (Get-Content -LiteralPath (Join-Path $app 'tauri.conf.json') -Raw | ConvertFrom-Json).version
 if (-not $cargoVersion -or $cargoVersion -ne $tauriVersion) { throw "Cargo ($cargoVersion) and Tauri ($tauriVersion) versions differ." }
 $version = $cargoVersion
-# Windows does not allow * in file names, so tauri.windows.json names the Windows product and binary.
-$windows = Get-Content -LiteralPath (Join-Path $app 'tauri.windows.json') -Raw | ConvertFrom-Json
+# Windows does not allow * in file names, so tauri.windows.conf.json names the Windows product and binary.
+# The CLI auto-loads that platform file, and --config passes it to the bundler; TAURI_CONFIG merges the same
+# productName into the compiled runtime config, which is what the updater plugin uses for its temp names.
+$windows = Get-Content -LiteralPath (Join-Path $app 'tauri.windows.conf.json') -Raw | ConvertFrom-Json
 $product = $windows.productName
-if (-not $product -or $windows.mainBinaryName -ne $product) { throw 'tauri.windows.json must set productName and the same mainBinaryName.' }
+if (-not $product -or $windows.mainBinaryName -ne $product) { throw 'tauri.windows.conf.json must set productName and the same mainBinaryName.' }
+if ($product -match '[<>:"/\\|?*]') { throw 'The Windows productName must be legal in Windows file names.' }
+$env:TAURI_CONFIG = (@{ productName = $product } | ConvertTo-Json -Compress)
 
 # The launcher checks for updates only when both values are compiled in.
 foreach ($name in 'SHIFT_LAUNCHER_UPDATE_ENDPOINT', 'SHIFT_LAUNCHER_UPDATE_PUBKEY') {
@@ -78,7 +82,7 @@ if ($Authenticode -eq 'off') {
 
 New-Item -ItemType Directory -Path $OutputDirectory | Out-Null
 $output = (Resolve-Path -LiteralPath $OutputDirectory).Path
-$bundleArgs = @('tauri', 'build', '--ci', '--target', 'x86_64-pc-windows-msvc', '--bundles', 'nsis', '--features', 'windows-lifecycle', '--config', 'tauri.windows.json')
+$bundleArgs = @('tauri', 'build', '--ci', '--target', 'x86_64-pc-windows-msvc', '--bundles', 'nsis', '--features', 'windows-lifecycle', '--config', 'tauri.windows.conf.json')
 if ($Authenticode -eq 'off') {
   $bundleArgs += '--no-sign'
 } else {

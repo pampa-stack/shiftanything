@@ -465,7 +465,35 @@ fn elevated_error(code: Option<i32>) -> &'static str {
 #[cfg(windows)]
 const UNINSTALL_KEY: &str = concat!(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\", env!("SHIFT_WINDOWS_PRODUCT"));
 
-/// Only the per-user NSIS installation registered for this exact executable and version can update itself.
+/// Whether the DisplayVersion in our uninstall key still names this installation. The update setup leaves the
+/// previous version behind (VM A proofs, #727: the key still says the old version after the files moved on),
+/// so a record older than this binary is still ours: the folder, the binary name and the uninstaller, checked
+/// by the caller, are what bind the key to our NSIS install. A record from the future, or one that is not a
+/// version at all, stays unsupported, so no installation but our own ever passes.
+#[cfg(any(windows, test))]
+fn registered_version_usable(registered: &str, current: &str) -> bool {
+    match (parse_version(registered), parse_version(current)) {
+        (Some(registered), Some(current)) => registered <= current,
+        (None, _) | (_, None) => false,
+    }
+}
+
+/// A plain `major.minor.patch` of numbers, the only form our versions take; anything else is not ours to trust.
+#[cfg(any(windows, test))]
+fn parse_version(version: &str) -> Option<(u64, u64, u64)> {
+    let mut parts = version.split('.');
+    let triple = (next_number(&mut parts)?, next_number(&mut parts)?, next_number(&mut parts)?);
+    parts.next().is_none().then_some(triple)
+}
+
+#[cfg(any(windows, test))]
+fn next_number(parts: &mut std::str::Split<'_, char>) -> Option<u64> {
+    parts.next()?.parse().ok()
+}
+
+/// Only the per-user NSIS installation registered for this exact executable can update itself: the folder,
+/// the binary name and the uninstaller bind our uninstall key to our install, while the recorded version may
+/// lag behind this binary (see `registered_version_usable`).
 #[cfg(windows)]
 fn installed_path() -> Result<PathBuf, &'static str> {
     if !cfg!(target_arch = "x86_64") {
@@ -479,10 +507,22 @@ fn installed_path() -> Result<PathBuf, &'static str> {
     let folder = PathBuf::from(value("InstallLocation")?.trim_matches('"'));
     let registered = std::fs::canonicalize(folder.join(value("MainBinaryName")?)).map_err(|_| "installation_unsupported")?;
     let uninstaller = folder.join("uninstall.exe");
-    if registered != exe || !uninstaller.is_file() || value("DisplayVersion")? != env!("CARGO_PKG_VERSION") {
+    if registered != exe || !uninstaller.is_file() || !registered_version_usable(&value("DisplayVersion")?, env!("CARGO_PKG_VERSION")) {
         return Err("installation_unsupported");
     }
+    heal_display_version();
     Ok(exe)
+}
+
+/// Writes this binary's version back into our own uninstall key when the update setup left the previous one
+/// behind, so «App installate» and the next check see the version that is actually on disk. Best effort: the
+/// install above already proved ours, so a key we cannot rewrite never refuses the update; the next start retries.
+#[cfg(windows)]
+fn heal_display_version() {
+    let key = winreg::RegKey::predef(winreg::enums::HKEY_CURRENT_USER).create_subkey(UNINSTALL_KEY);
+    if let Ok((key, _)) = key {
+        let _ = key.set_value("DisplayVersion", &env!("CARGO_PKG_VERSION"));
+    }
 }
 
 #[cfg(test)]
@@ -543,6 +583,26 @@ mod tests {
 
     const URL: &str = "https://example.invalid/latest.json";
 
+    /// The updater plugin prefixes its temp dir and setup file with the Tauri app name, so a name Windows
+    /// refuses in a file (VM A proof of #727: `Sh*ftAnything` failed every install with OS error 123) means
+    /// no update can ever install on Windows. The brand keeps the asterisk in tauri.conf.json and in the
+    /// window title; the name that is effective on Windows comes from tauri.windows.conf.json (auto-loaded by
+    /// the CLI) and from the TAURI_CONFIG override the Windows release build merges in.
+    #[test]
+    fn the_windows_runtime_product_name_is_a_legal_windows_file_name() {
+        let conf: serde_json::Value = serde_json::from_str(include_str!("../../tauri.windows.conf.json")).expect("tauri.windows.conf.json parses");
+        let name = conf["productName"].as_str().expect("the Windows config names a product");
+        assert!(!name.is_empty(), "the Windows product has a name");
+        for forbidden in ['<', '>', ':', '"', '/', '\\', '|', '?', '*'] {
+            assert!(!name.contains(forbidden), "Windows productName {name:?} holds {forbidden:?}, illegal in Windows file names");
+        }
+        assert!(name.chars().all(|c| !c.is_control()), "Windows productName {name:?} holds control characters");
+        let script = include_str!("../../../../packaging/windows/release-nsis.ps1");
+        assert!(script.contains("tauri.windows.conf.json"), "the Windows release build reads tauri.windows.conf.json");
+        assert!(script.contains("TAURI_CONFIG"), "the Windows release build merges a runtime config override");
+        assert!(script.contains("productName = $product"), "the runtime override carries the Windows product name");
+    }
+
     /// The public key of the minisign-verify test suite: a real key, valid as a channel's key.
     fn real_key() -> String {
         STANDARD.encode("untrusted comment: minisign public key E7620F1842B4E81F\nRWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3\n")
@@ -579,6 +639,20 @@ mod tests {
         assert_eq!(super::compiled_key(Some(RETIRED_KEY)), Some(RECORDED_KEY));
         assert_eq!(super::compiled_key(Some("")), Some(RECORDED_KEY));
         assert_eq!(super::compiled_key(None), None);
+    }
+
+    /// #727: the update setup leaves the previous DisplayVersion behind (VM A, 3 cases out of 3: the key
+    /// still says the old version after the files moved on), so a strict equality would refuse every later
+    /// update. A stale record that is still ours (same folder, binary and uninstaller, checked by the caller)
+    /// stays usable; anything from the future or unreadable stays unsupported.
+    #[test]
+    fn a_stale_display_version_from_our_own_update_stays_usable() {
+        assert!(super::registered_version_usable("0.30.4", "0.30.4"));
+        assert!(super::registered_version_usable("0.30.0", "0.30.4"));
+        assert!(!super::registered_version_usable("0.30.5", "0.30.4"));
+        assert!(!super::registered_version_usable("", "0.30.4"));
+        assert!(!super::registered_version_usable("0.30", "0.30.4"));
+        assert!(!super::registered_version_usable("later", "0.30.4"));
     }
 
     /// Only registered keys sign, and the retired key only the 0.26.0 bridge.

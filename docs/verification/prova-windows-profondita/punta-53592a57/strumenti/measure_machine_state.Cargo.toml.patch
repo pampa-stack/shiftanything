@@ -1,0 +1,16 @@
+diff --git a/crates/native/Cargo.toml b/crates/native/Cargo.toml
+index 0b49ec7d..d0075a2c 100644
+--- a/crates/native/Cargo.toml
++++ b/crates/native/Cargo.toml
+@@ -49,6 +49,11 @@ name = "verify_windows_generic"
+ # Drives the generic per-user install in a disposable VM; the function's own tests are in the crate.
+ test = false
+ 
++[[example]]
++name = "measure_machine_state"
++# Measures the machine-wide comparison of the generic Windows install in a disposable VM; reads only.
++test = false
++
+ [dev-dependencies]
+ # `catalog::EXAMPLE_APP`: the example app of the tests, compiled only for them (#172).
+ artcraft-launcher-core = { workspace = true, features = ["test-support"] }

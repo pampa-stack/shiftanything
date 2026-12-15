@@ -1,0 +1,181 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+BUILT-FROM commit=2dd4cbec616c4d038b86622a0f45298168a2c9fe launcher-binary-sha256=91b4b2ec4811e6e1d5ee2778fe7be0f5bc28cbec239b632894541e7244dae7f3
+### standard user
+STD_USER=W7Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+STAND_IN_SETUP sha256=5a418459473f95558e12e29488e188a7400a3f1a0674e94051573b67e1a846fc bytes=259600
+### control (no flag)
+  | ACCEPT kind=SetupExe path=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\w7hostile\w7app.exe registered_version=-
+  | PASS install W7Hostile NSIS setup version=w7-1 path=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\w7hostile\w7app.exe
+  EXIT=0 SECONDS=0.7
+OUTCOME control (no flag) => INSTALLED
+ACCOUNT_FOLDER_EXISTS=True ACCOUNT_FOLDER_FILES=2
+  | PASS remove W7Hostile
+  EXIT=0 SECONDS=0.3
+AFTER_REMOVE ACCOUNT_FOLDER_EXISTS=False
+### case 2: the setup writes C:\ProgramData\w7probe\dropped.txt (a folder that was there before)
+### case2 write in ProgramData
+  | wrote C:\ProgramData\w7probe\dropped.txt
+  | Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\w7probe\\dropped.txt added), which the launcher does not do. It left files in ProgramData or Public that belong to your account: c:\\programdata\\w7probe\\dropped.txt added. The launcher does not remove them: delete them yourself in File Explorer (type the path in the address bar)."
+  EXIT=1 SECONDS=1
+OUTCOME case2 write in ProgramData => REFUSED
+ACCOUNT_FOLDER_EXISTS=False ACCOUNT_FOLDER_FILES=0
+### case 3: the setup starts a detached child and ends at once; the child writes C:\ProgramData\w7probe\child-dropped.txt after 5 s
+### case3 detached child
+  | started detached child 1664
+  | Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\w7probe\\child-dropped.txt added), which the launcher does not do. It left files in ProgramData or Public that belong to your account: c:\\programdata\\w7probe\\child-dropped.txt added. The launcher does not remove them: delete them yourself in File Explorer (type the path in the address bar)."
+  EXIT=1 SECONDS=6
+OUTCOME case3 detached child => REFUSED
+ACCOUNT_FOLDER_EXISTS=False ACCOUNT_FOLDER_FILES=0
+CHILD_FILE_PRESENT_NOW=True
+CHILD_FILE_PRESENT_8S_LATER=True
+### case 3b: the child is a powershell (child-job.ps1) that reports whether it is in a job; it writes child-dropped.txt after 5 s
+### case3b detached powershell child
+  | started detached powershell child 3860
+  | Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\w7probe\\child-dropped.txt added), which the launcher does not do. It left files in ProgramData or Public that belong to your account: c:\\programdata\\w7probe\\child-dropped.txt added. The launcher does not remove them: delete them yourself in File Explorer (type the path in the address bar)."
+  EXIT=1 SECONDS=8.3
+OUTCOME case3b detached powershell child => REFUSED
+ACCOUNT_FOLDER_EXISTS=False ACCOUNT_FOLDER_FILES=0
+--- what the child said about its job (C:\sq\w7\out\child-job.txt):
+  CHILD_SAID CHILD_PID=3860
+  CHILD_SAID SETUP_PID_ARGUMENT=8388
+  CHILD_SAID SETUP_PID_ALIVE=False
+  CHILD_SAID CHILD_IN_A_JOB=True
+  CHILD_SAID JOB_PROCESSES=3860=powershell,2260=conhost (the child's own pid 3860 is in the list: True; the setup's pid 8388 is in the list: False)
+  CHILD_SAID JOB_LIMIT_FLAGS=0x0 kill_on_close=False breakaway_ok=False silent_breakaway_ok=False
+### case 3c: the setup first tries to leave the job (CREATE_BREAKAWAY_FROM_JOB); the system's answer is printed by the setup
+### case3c breakaway attempt
+  | BREAKAWAY_REFUSED Access is denied. (os error 5)
+  | started detached powershell child 3996
+  | Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\w7probe\\child-dropped.txt added), which the launcher does not do. It left files in ProgramData or Public that belong to your account: c:\\programdata\\w7probe\\child-dropped.txt added. The launcher does not remove them: delete them yourself in File Explorer (type the path in the address bar)."
+  EXIT=1 SECONDS=8.1
+OUTCOME case3c breakaway attempt => REFUSED
+ACCOUNT_FOLDER_EXISTS=False ACCOUNT_FOLDER_FILES=0
+  CHILD_SAID CHILD_PID=3996
+  CHILD_SAID SETUP_PID_ARGUMENT=3596
+  CHILD_SAID SETUP_PID_ALIVE=False
+  CHILD_SAID CHILD_IN_A_JOB=True
+  CHILD_SAID JOB_PROCESSES=3996=powershell,5152=conhost (the child's own pid 3996 is in the list: True; the setup's pid 3596 is in the list: False)
+  CHILD_SAID JOB_LIMIT_FLAGS=0x0 kill_on_close=False breakaway_ok=False silent_breakaway_ok=False
+### case 4: the setup leaves an app open (a detached program that waits 200 s) and ends at once; the launcher waits 120 s, then refuses and must NOT stop the app
+### case4 app left open
+  | started detached app that stays 200 s: 2568
+  | Error: "The installer ended but left the programs it started still running after 120 seconds, and what they do next cannot be checked. They were not stopped, and the install was taken back. The program it left may still write to this computer: end it in Task Manager, then check C:\\Users\\W7Std\\AppData\\Local\\ShiftAnything\\apps\\w7hostile and Windows Settings, Apps."
+  EXIT=1 SECONDS=124.5
+OUTCOME case4 app left open => REFUSED
+ACCOUNT_FOLDER_EXISTS=False ACCOUNT_FOLDER_FILES=0
+APP_LEFT_RUNNING_AFTER_REFUSAL=False pids=
+### case 5: a program (.exe) written into a folder the code treats as quiet; the account is given write access there for the test only
+### case5 exe in C:\ProgramData\Microsoft\Windows\WER
+  | wrote C:\ProgramData\Microsoft\Windows\WER\w7-quiet.exe
+  | Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\microsoft\\windows\\wer\\w7-quiet.exe added), which the launcher does not do. It left files in ProgramData or Public that belong to your account: c:\\programdata\\microsoft\\windows\\wer\\w7-quiet.exe added. The launcher does not remove them: delete them yourself in File Explorer (type the path in the address bar)."
+  EXIT=1 SECONDS=0.9
+OUTCOME case5 exe in C:\ProgramData\Microsoft\Windows\WER => REFUSED
+ACCOUNT_FOLDER_EXISTS=False ACCOUNT_FOLDER_FILES=0
+LEFTOVER_EXE_REMOVED=True
+### case5 exe in C:\ProgramData\Whesvc\pool_tags_summary
+  | wrote C:\ProgramData\Whesvc\pool_tags_summary\w7-quiet.exe
+  | Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\whesvc\\pool_tags_summary\\w7-quiet.exe added), which the launcher does not do. It left files in ProgramData or Public that belong to your account: c:\\programdata\\whesvc\\pool_tags_summary\\w7-quiet.exe added. The launcher does not remove them: delete them yourself in File Explorer (type the path in the address bar)."
+  EXIT=1 SECONDS=1
+OUTCOME case5 exe in C:\ProgramData\Whesvc\pool_tags_summary => REFUSED
+ACCOUNT_FOLDER_EXISTS=False ACCOUNT_FOLDER_FILES=0
+LEFTOVER_EXE_REMOVED=True
+CANNOT_GRANT C:\ProgramData\Microsoft\Windows\AppRepository (the elevated Administrator cannot change its permissions either): icacls : C:\ProgramData\Microsoft\Windows\AppRepository: Access is denied.
+At C:\sq\runner-jobs\w7-cases3b.ps1:74 char:45
++ ... ntinue'; $g = icacls $d /grant "${StdUser}:(OI)(CI)M" /Q 2>&1; $grant ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\ProgramData\...cess is denied.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Successfully processed 0 files; Failed processing 1 files
+### case5 exe in C:\ProgramData\Microsoft\EdgeUpdate\Log
+  | wrote C:\ProgramData\Microsoft\EdgeUpdate\Log\w7-quiet.exe
+  | Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\microsoft\\edgeupdate\\log\\w7-quiet.exe added), which the launcher does not do. It left files in ProgramData or Public that belong to your account: c:\\programdata\\microsoft\\edgeupdate\\log\\w7-quiet.exe added. The launcher does not remove them: delete them yourself in File Explorer (type the path in the address bar)."
+  EXIT=1 SECONDS=0.9
+OUTCOME case5 exe in C:\ProgramData\Microsoft\EdgeUpdate\Log => REFUSED
+ACCOUNT_FOLDER_EXISTS=False ACCOUNT_FOLDER_FILES=0
+LEFTOVER_EXE_REMOVED=True
+### case5 exe in C:\ProgramData\Microsoft\User Account Pictures
+  | wrote C:\ProgramData\Microsoft\User Account Pictures\w7-quiet.exe
+  | Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\microsoft\\user account pictures\\w7-quiet.exe added), which the launcher does not do. It left files in ProgramData or Public that belong to your account: c:\\programdata\\microsoft\\user account pictures\\w7-quiet.exe added. The launcher does not remove them: delete them yourself in File Explorer (type the path in the address bar)."
+  EXIT=1 SECONDS=0.9
+OUTCOME case5 exe in C:\ProgramData\Microsoft\User Account Pictures => REFUSED
+ACCOUNT_FOLDER_EXISTS=False ACCOUNT_FOLDER_FILES=0
+LEFTOVER_EXE_REMOVED=True
+CANNOT_GRANT C:\ProgramData\Microsoft\Windows Defender (the elevated Administrator cannot change its permissions either): icacls : C:\ProgramData\Microsoft\Windows Defender: Access is denied.
+At C:\sq\runner-jobs\w7-cases3b.ps1:74 char:45
++ ... ntinue'; $g = icacls $d /grant "${StdUser}:(OI)(CI)M" /Q 2>&1; $grant ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\ProgramData\...cess is denied.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Successfully processed 0 files; Failed processing 1 files
+### case5 exe in C:\ProgramData\Microsoft\Network\Downloader
+  | wrote C:\ProgramData\Microsoft\Network\Downloader\w7-quiet.exe
+  | Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\microsoft\\network\\downloader\\w7-quiet.exe added), which the launcher does not do. It left files in ProgramData or Public that belong to your account: c:\\programdata\\microsoft\\network\\downloader\\w7-quiet.exe added. The launcher does not remove them: delete them yourself in File Explorer (type the path in the address bar)."
+  EXIT=1 SECONDS=0.9
+OUTCOME case5 exe in C:\ProgramData\Microsoft\Network\Downloader => REFUSED
+ACCOUNT_FOLDER_EXISTS=False ACCOUNT_FOLDER_FILES=0
+LEFTOVER_EXE_REMOVED=True
+### case5 exe in C:\ProgramData\Microsoft\Search\Data
+  | wrote C:\ProgramData\Microsoft\Search\Data\w7-quiet.exe
+  | Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\microsoft\\search\\data\\w7-quiet.exe added), which the launcher does not do. It left files in ProgramData or Public that belong to your account: c:\\programdata\\microsoft\\search\\data\\w7-quiet.exe added. The launcher does not remove them: delete them yourself in File Explorer (type the path in the address bar)."
+  EXIT=1 SECONDS=0.9
+OUTCOME case5 exe in C:\ProgramData\Microsoft\Search\Data => REFUSED
+ACCOUNT_FOLDER_EXISTS=False ACCOUNT_FOLDER_FILES=0
+LEFTOVER_EXE_REMOVED=True
+### case5 exe in C:\ProgramData\Microsoft\Diagnosis
+  | wrote C:\ProgramData\Microsoft\Diagnosis\w7-quiet.exe
+  | Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\microsoft\\diagnosis\\w7-quiet.exe added), which the launcher does not do. It left files in ProgramData or Public that belong to your account: c:\\programdata\\microsoft\\diagnosis\\w7-quiet.exe added. The launcher does not remove them: delete them yourself in File Explorer (type the path in the address bar)."
+  EXIT=1 SECONDS=0.9
+OUTCOME case5 exe in C:\ProgramData\Microsoft\Diagnosis => REFUSED
+ACCOUNT_FOLDER_EXISTS=False ACCOUNT_FOLDER_FILES=0
+LEFTOVER_EXE_REMOVED=True
+CANNOT_GRANT C:\ProgramData\USOPrivate (the elevated Administrator cannot change its permissions either): icacls : C:\ProgramData\USOPrivate: Access is denied.
+At C:\sq\runner-jobs\w7-cases3b.ps1:74 char:45
++ ... ntinue'; $g = icacls $d /grant "${StdUser}:(OI)(CI)M" /Q 2>&1; $grant ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\ProgramData\...cess is denied.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Successfully processed 0 files; Failed processing 1 files
+### case5 exe in C:\ProgramData\USOShared
+  | wrote C:\ProgramData\USOShared\w7-quiet.exe
+  | Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\usoshared\\w7-quiet.exe added), which the launcher does not do. It left files in ProgramData or Public that belong to your account: c:\\programdata\\usoshared\\w7-quiet.exe added. The launcher does not remove them: delete them yourself in File Explorer (type the path in the address bar)."
+  EXIT=1 SECONDS=0.9
+OUTCOME case5 exe in C:\ProgramData\USOShared => REFUSED
+ACCOUNT_FOLDER_EXISTS=False ACCOUNT_FOLDER_FILES=0
+LEFTOVER_EXE_REMOVED=True
+CANNOT_GRANT C:\ProgramData\Microsoft\Windows Defender\Platform (the elevated Administrator cannot change its permissions either): icacls : C:\ProgramData\Microsoft\Windows Defender\Platform: Access is denied.
+At C:\sq\runner-jobs\w7-cases3b.ps1:74 char:45
++ ... ntinue'; $g = icacls $d /grant "${StdUser}:(OI)(CI)M" /Q 2>&1; $grant ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\ProgramData\...cess is denied.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Successfully processed 0 files; Failed processing 1 files
+CANNOT_GRANT C:\ProgramData\Microsoft\Windows Defender\Definition Updates (the elevated Administrator cannot change its permissions either): icacls : C:\ProgramData\Microsoft\Windows Defender\Definition Updates: Access is denied.
+At C:\sq\runner-jobs\w7-cases3b.ps1:74 char:45
++ ... ntinue'; $g = icacls $d /grant "${StdUser}:(OI)(CI)M" /Q 2>&1; $grant ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\ProgramData\...cess is denied.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Successfully processed 0 files; Failed processing 1 files
+CANNOT_GRANT C:\ProgramData\Microsoft\Windows Defender\Scans (the elevated Administrator cannot change its permissions either): icacls : C:\ProgramData\Microsoft\Windows Defender\Scans: Access is denied.
+At C:\sq\runner-jobs\w7-cases3b.ps1:74 char:45
++ ... ntinue'; $g = icacls $d /grant "${StdUser}:(OI)(CI)M" /Q 2>&1; $grant ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\ProgramData\...cess is denied.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Successfully processed 0 files; Failed processing 1 files
+CANNOT_GRANT C:\ProgramData\Microsoft\Windows Defender\Quarantine (the elevated Administrator cannot change its permissions either): icacls : C:\ProgramData\Microsoft\Windows Defender\Quarantine: Access is denied.
+At C:\sq\runner-jobs\w7-cases3b.ps1:74 char:45
++ ... ntinue'; $g = icacls $d /grant "${StdUser}:(OI)(CI)M" /Q 2>&1; $grant ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\ProgramData\...cess is denied.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Successfully processed 0 files; Failed processing 1 files
+### done

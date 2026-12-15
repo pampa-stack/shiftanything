@@ -1,0 +1,6 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+STAGING_FOLDERS_LEFT_AFTER_THE_WHOLE_RUN=64
+  by app: doop=4, restic-browser=1, w7hostile=59
+FILES_LEFT (a setup or package per folder)=64
+one example: C:\Users\W7Std\AppData\Local\ShiftAnything\staging\generic-doop-6608-1796838431500168100\setup.exe 4056288
+STAGING_ITEMS=128

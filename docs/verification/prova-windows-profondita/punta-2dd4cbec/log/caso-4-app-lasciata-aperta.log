@@ -1,0 +1,18 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+BUILT-FROM commit=2dd4cbec616c4d038b86622a0f45298168a2c9fe launcher-binary-sha256=91b4b2ec4811e6e1d5ee2778fe7be0f5bc28cbec239b632894541e7244dae7f3
+### standard user
+STD_USER=W7Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+STAND_IN_SETUP sha256=5a418459473f95558e12e29488e188a7400a3f1a0674e94051573b67e1a846fc bytes=259600
+### case 4: the setup leaves an app open (a detached program that waits 200 s) and ends at once; the launcher waits 120 s, then refuses and must NOT stop the app
+### case4 app left open
+  | started detached app that stays 200 s: 1648
+  | Error: "The installer ended but left the programs it started still running after 120 seconds, and what they do next cannot be checked. They were not stopped, and the install was taken back. The program it left may still write to this computer: end it in Task Manager, then check C:\\Users\\W7Std\\AppData\\Local\\ShiftAnything\\apps\\w7hostile and Windows Settings, Apps."
+  EXIT=1 SECONDS=124.6
+OUTCOME case4 app left open => REFUSED
+ACCOUNT_FOLDER_EXISTS=False ACCOUNT_FOLDER_FILES=0
+APP_PID_FROM_THE_SETUP=1648
+APP_LEFT_RUNNING_AFTER_REFUSAL=True name=setup.exe owner=W7Std path=C:\Users\W7Std\AppData\Local\ShiftAnything\staging\generic-w7hostile-6236-1796838140069284900\setup.exe commandline="C:\Users\W7Std\AppData\Local\ShiftAnything\staging\generic-w7hostile-6236-1796838140069284900\setup.exe" --stay 200
+APP_PARENT_ALIVE=False
+STOPPING_MY_OWN_TEST_APP 1648
+### done

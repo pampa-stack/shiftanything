@@ -1,0 +1,11 @@
+== Whesvc\pool_tags_summary : 10 files; extensions (the part after the LAST dot, as the launcher's code reads it): json=10
+== Microsoft\Windows\AppRepository : 582 files; extensions (the part after the LAST dot, as the launcher's code reads it): xml=207 pckgdep=113 dat=85 log2=84 log1=84 dll=3 srd-wal=2 srd=2 srd-shm=2
+== Microsoft\EdgeUpdate\Log : 1 files; extensions (the part after the LAST dot, as the launcher's code reads it): log=1
+== Microsoft\User Account Pictures : 17 files; extensions (the part after the LAST dot, as the launcher's code reads it): dat=9 png=6 bmp=2
+== Microsoft\Windows Defender : 354 files; extensions (the part after the LAST dot, as the launcher's code reads it): (none)=290 bin=31 vdm=8 log=5 dll=3 db=2 87=1 a0=1 e6=1 lock=1 db-wal=1 db-shm=1 83=1 67=1 6c=1 bin64=1 01=1 7e=1 80=1 79=1 7c=1
+== Microsoft\Windows\WER : 14 files; extensions (the part after the LAST dot, as the launcher's code reads it): wer=12 xml=2
+== Microsoft\Network\Downloader : 8 files; extensions (the part after the LAST dot, as the launcher's code reads it): log=3 jrs=2 jfm=1 db=1 chk=1
+== Microsoft\Search\Data : 28 files; extensions (the part after the LAST dot, as the launcher's code reads it): crwl=10 gthr=5 db=5 db-wal=4 db-shm=4
+== Microsoft\Diagnosis : 25 files; extensions (the part after the LAST dot, as the launcher's code reads it): (none)=6 json=5 db=3 db-shm=3 db-wal=3 etl=2 dat=1 bk=1 txt=1
+== USOPrivate : 3 files; extensions (the part after the LAST dot, as the launcher's code reads it): db=1 bak=1 json=1
+== USOShared : 48 files; extensions (the part after the LAST dot, as the launcher's code reads it): etl=48

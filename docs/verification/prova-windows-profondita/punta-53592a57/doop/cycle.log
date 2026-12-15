@@ -1,0 +1,37 @@
+##### step a 2026-12-09T14:36:45Z
+BUILT-FROM commit=5189aaf042148bf7635a26141ee4d88776cb0706 launcher-binary-sha256=8b22b7a09d3cc34d6f18997676b4a50a1be51233ce06643b2384bbf3245b189c
+### standard user
+STD_USER=W7Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before 389
+### detect
+RECIPE Doop repo=doop-design/doop entry: tag=desktop-v0.15.2 file=doop_0.15.2_x64-setup.exe kind=SetupExe bytes=4056288 sha256=9204924222de5631a3c1426bef22c915f88c2ec7c1af85ce5dc9d976f9fa9000
+BEFORE none
+EXIT=0
+### install
+RECIPE Doop repo=doop-design/doop entry: tag=desktop-v0.15.2 file=doop_0.15.2_x64-setup.exe kind=SetupExe bytes=4056288 sha256=9204924222de5631a3c1426bef22c915f88c2ec7c1af85ce5dc9d976f9fa9000
+BEFORE none
+Error: "install failed after 3.3s: Doop's installer wrote for the whole computer (c:\\programdata\\microsoft\\search\\data\\applications\\windows\\windows-gather.db-wal changed), which the launcher does not do. It also changed the computer itself, outside your account: c:\\programdata\\microsoft\\search\\data\\applications\\windows\\windows-gather.db-wal changed. The launcher cannot remove or put that back, and neither can you without administrator rights: ask whoever looks after this computer."
+EXIT=1
+OUTCOME install REFUSED
+FOLDER_EXISTS=True
+HKCU_ENTRIES=
+RECORD_FILE=True
+SNAP after-install 389
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+##### step b 2026-12-09T14:36:51Z
+BUILT-FROM commit=5189aaf042148bf7635a26141ee4d88776cb0706 launcher-binary-sha256=8b22b7a09d3cc34d6f18997676b4a50a1be51233ce06643b2384bbf3245b189c
+### detect
+RECIPE Doop repo=doop-design/doop entry: tag=desktop-v0.15.2 file=doop_0.15.2_x64-setup.exe kind=SetupExe bytes=4056288 sha256=9204924222de5631a3c1426bef22c915f88c2ec7c1af85ce5dc9d976f9fa9000
+BEFORE none
+EXIT=0
+OUTCOME uninstall NOTHING_TO_REMOVE
+##### step c 2026-12-09T14:36:57Z
+BUILT-FROM commit=5189aaf042148bf7635a26141ee4d88776cb0706 launcher-binary-sha256=8b22b7a09d3cc34d6f18997676b4a50a1be51233ce06643b2384bbf3245b189c
+SNAP after-remove 389
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+FOLDER_LEFT=True
+HKCU_ENTRIES_LEFT=0
+GENERIC_RECORD_LEFT=False
+PROCESSES_LEFT=0
+CYCLE_DONE doop

@@ -3,20 +3,33 @@
 uso: controlla_gravi.py SHA_TESTA DATA_COMMIT_ISO < pr.json   (gh pr view N --json comments,reviews)
 Un testo conta se nomina la testa (primi 7 caratteri) oppure è stato scritto o modificato dopo il commit della testa.
 Contano TUTTI i commenti e le revisioni formali (reviews), tranne i commenti delle prove che iniziano con
-«## Prove per l'unione» e sono scritti dall'account che unisce (pampa-stack, li pubblica tools/unisci_pr.sh):
+«## Prove per l'unione» e sono scritti da un account ammesso a pubblicarle (li pubblica tools/unisci_pr.sh):
 un commento uguale di chiunque altro conta, così non si può silenziare un referto copiando il prefisso.
+Regola autore esplicita (#731): gli account ammessi stanno in CONTROLLA_GRAVI_UNIONE_AUTORI (separati da spazi,
+default «pampa-stack») e il confronto non guarda le maiuscole («Pampa-Stack» vale come «pampa-stack»).
 Così un «Gravi aperti: 2» scritto senza «Revisore:» ferma.
 Ferma (uscita 1): il numero dopo l'ULTIMO «gravi» maggiore di zero («Gravi aperti: 1», «GRAVI: 2»); un «grave»/«gravi»
 come parola intera scritto senza la riga numerica in un referto (commento con «Revisore:» o revisione formale);
 una revisione CHANGES_REQUESTED, a meno che dopo ci sia una APPROVED dello stesso autore.
 Nel dubbio lo script non unisce: input non valido o date illeggibili danno uscita 2, mai un traceback."""
-import json, re, sys
+import json, os, re, sys
 from datetime import datetime, timezone
 
 GRAVI = re.compile(r"gravi(?:\s+aperti)?\W{0,6}(\d+)", re.I)
 PAROLA_GRAVE = re.compile(r"\bgrav[ei]\b", re.I)
 PROVE = "## Prove per l'unione"
 UNIONE_ACCOUNT = "pampa-stack"
+UNIONE_AUTORI_ENV = "CONTROLLA_GRAVI_UNIONE_AUTORI"
+
+
+def autori_unione() -> set:
+    """Chi può pubblicare le prove per l'unione: da CONTROLLA_GRAVI_UNIONE_AUTORI, default pampa-stack."""
+    return {a.casefold() for a in os.environ.get(UNIONE_AUTORI_ENV, UNIONE_ACCOUNT).split() if a}
+
+
+def prova_unione_ignorabile(corpo, login) -> bool:
+    """Una prova si ignora solo se ha il prefisso E l'autore è ammesso (senza guardare le maiuscole)."""
+    return (corpo or "").lstrip().startswith(PROVE) and (login or "").casefold() in autori_unione()
 
 DATE_COMMENTO = ("createdAt", "lastEditedAt", "updatedAt")
 DATE_REVISIONE = ("submittedAt", "lastEditedAt", "updatedAt", "createdAt", "publishedAt")
@@ -90,7 +103,7 @@ def gravi_aperti(pr, testa, data_commit):
     approvati = []
     for c in pr.get("comments") or []:
         corpo = c.get("body") or ""
-        if corpo.lstrip().startswith(PROVE) and autore(c) == UNIONE_ACCOUNT:
+        if prova_unione_ignorabile(corpo, autore(c)):
             continue
         date = [c.get(k) for k in DATE_COMMENTO if c.get(k)]
         if not riguarda_testa(corpo, date, testa, soglia):

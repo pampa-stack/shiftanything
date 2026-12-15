@@ -35,6 +35,15 @@ python3 tools/sezioni_tauri.py --check    # fallisce se una pagina o catalog.js 
 `<!--s:nome-->` e `<!--/s:nome-->`, quindi una seconda passata dà lo stesso risultato. La patch di `catalog.js` porta un'impronta: un file con la patch di un'altra
 versione ferma il generatore (si riparte dal file di Doop).
 
+## I dettagli stanno fuori dalle pagine (#704)
+
+I 1756 `<template id="app-detail-…">` non sono più in `it.html`, `en.html` e `index.html` (pesavano 6,7 MB su 17,2): stanno in 16 file per lingua,
+`frontend/details/<lingua>-<n>.js`, e `details.js` carica quello giusto alla prima apertura di una scheda. La pagina porta solo l'elenco degli id
+(`data-detail-ids`) e un contenitore vuoto. Un file `.js` e non `fetch`: la CSP dell'app non ha `connect-src` per i file.
+Il generatore e gli strumenti che riscrivono le pagine (`export_tauri_proof.py`, `etichette_tauri.py`, `sezioni_tauri.py`, `ai_pagine_tasti.py`,
+`sposta_schede_repo.py`) leggono la pagina intera con `dettagli_a_parte.leggi` e la scrivono con `dettagli_a_parte.scrivi`, che rifà la separazione:
+non cambia niente nei comandi qui sopra. `python3 tools/dettagli_a_parte.py --check` dice se una pagina è rimasta intera.
+
 ## Prove
 
 ```sh

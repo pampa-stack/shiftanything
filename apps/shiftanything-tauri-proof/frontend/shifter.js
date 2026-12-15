@@ -490,7 +490,7 @@
       const appDetail = button(labels.app);
       appDetail.dataset.appDetail = app.id;
       appDetail.setAttribute('aria-label', labels.app + ' · ' + app.name);
-      appDetail.disabled = !document.getElementById('app-detail-' + app.id);
+      appDetail.disabled = !window.shiftDetails?.has(app.id);
       if (selected.some(feature => source?.has(feature.key))) {
         const proofs = button(labels.proofs, event => showProofs(app, selected, event.currentTarget));
         proofs.setAttribute('aria-label', labels.proofs + ' · ' + app.name);

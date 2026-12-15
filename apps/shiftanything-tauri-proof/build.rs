@@ -66,17 +66,26 @@ fn check_catalog() {
         let path = format!("frontend/{name}.html");
         println!("cargo:rerun-if-changed={path}");
         let page = fs::read_to_string(&path).expect("read catalog page");
-        for (prefix, occurrences) in [(" data-app=\"", 2), ("<template id=\"app-detail-", 1)] {
-            let mut actual = BTreeMap::new();
-            for entry in page.split(prefix).skip(1) {
-                let (id, _) = entry.split_once('"').expect("catalog element ID");
-                *actual.entry(id).or_insert(0) += 1;
-            }
-            let expected = ids.iter().map(|&id| (id, occurrences)).collect();
-            assert!(
-                actual == expected,
-                "{path} disagrees with the Rust catalog at {prefix}. Refresh with tools/export_tauri_proof.py <design-dir> --catalog-only."
-            );
+        let prefix = " data-app=\"";
+        let mut actual = BTreeMap::new();
+        for entry in page.split(prefix).skip(1) {
+            let (id, _) = entry.split_once('"').expect("catalog element ID");
+            *actual.entry(id).or_insert(0) += 1;
         }
+        let expected = ids.iter().map(|&id| (id, 2)).collect();
+        assert!(
+            actual == expected,
+            "{path} disagrees with the Rust catalog at {prefix}. Refresh with tools/export_tauri_proof.py <design-dir> --catalog-only."
+        );
+        // The detail templates are not in the page (#704): it lists their IDs, and they load from frontend/details/ when one opens.
+        assert!(!page.contains("<template id=\"app-detail-"), "{path} holds detail templates: run tools/dettagli_a_parte.py");
+        let list_start = page.find("data-detail-ids>").expect("detail ID list in the page") + "data-detail-ids>".len();
+        let list_end = page[list_start..].find("</script>").expect("end of the detail ID list") + list_start;
+        let listed = serde_json::from_str::<Vec<String>>(&page[list_start..list_end]).expect("parse the detail ID list");
+        let listed: BTreeSet<&str> = listed.iter().map(String::as_str).collect();
+        assert!(
+            listed == ids,
+            "{path} lists other detail IDs than the Rust catalog. Refresh with tools/export_tauri_proof.py <design-dir> --catalog-only."
+        );
     }
 }

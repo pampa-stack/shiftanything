@@ -13,8 +13,8 @@
   window.__shiftCardsDrawn = {drawn, failed};
   const grid = document.querySelector('[data-catalog-grid]');
   const rows = document.querySelector('[data-catalog-rows]');
-  const firstTemplate = document.querySelector('template[id^="app-detail-"]');
-  if (!grid || !rows || !firstTemplate) return;
+  const templates = document.querySelector('[data-detail-templates]');
+  if (!grid || !rows || !templates) return;
 
   const T = it ? {
     desktop: 'App desktop', selfHosted: 'Self-hosted', alternative: 'Alternativa a', updated: 'Ultimo aggiornamento', size: 'Dimensione download',
@@ -229,8 +229,11 @@
     link.setAttribute('aria-label', whole);
     link.textContent = link.textContent.startsWith('★') ? `★ ${written.short}` : `${written.short} Flathub`;
   }
-  function patchOne(patch) {
-    const {nodes, detail} = where(patch.id);
+  // `only`: the content of a detail template that has just been loaded (#704); the page's own nodes were done at the start.
+  function patchOne(patch, only) {
+    const found = where(patch.id);
+    const nodes = only ? [] : found.nodes;
+    const detail = only || found.detail;
     const scopes = [...nodes, ...(detail ? [detail] : [])];
     if (patch.search !== undefined) for (const node of nodes) node.setAttribute('data-search', patch.search);
     if (patch.description) {
@@ -265,7 +268,6 @@
   }
 
   // ---- go ---------------------------------------------------------------------------------------------------------
-  const templates = firstTemplate.parentNode;
   for (const card of data.new || []) {
     try {
       const cell = drawCell(card);
@@ -283,6 +285,12 @@
       console.warn('Card from the signed file not drawn', error);
     }
   }
+  // Details come in lots when one opens: the update of a card that is not drawn yet is applied as its template arrives.
+  const patchesOf = new Map();
+  for (const patch of data.patches || []) patchesOf.set(patch.id, [...(patchesOf.get(patch.id) || []), patch]);
+  window.shiftDetails?.onTemplate(template => {
+    for (const patch of patchesOf.get(template.id.slice('app-detail-'.length)) || []) patchOne(patch, template.content);
+  });
   for (const patch of data.patches || []) {
     try {
       patchOne(patch);

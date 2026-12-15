@@ -99,23 +99,54 @@
       event.preventDefault();
       closeDetail(true);
     });
-    document.addEventListener('click', event => {
+    // The detail templates come in lots when a detail opens (#704): a missing or failed one is said in the detail, the grid stays.
+    const detailProblem = {
+      it: {title: 'Scheda non disponibile', missing: 'Questa scheda non è nell’elenco.', failed: 'Non siamo riusciti a caricare la scheda. Torna indietro e riprova.'},
+      en: {title: 'Details unavailable', missing: 'This app is not in the list.', failed: 'The details could not be loaded. Go back and try again.'},
+    }[language];
+    function problemContent(kind) {
+      const wrap = document.createElement('div');
+      wrap.className = 'detail-wrap';
+      const heading = document.createElement('h1');
+      heading.textContent = detailProblem.title;
+      const text = document.createElement('p');
+      text.setAttribute('role', 'alert');
+      text.textContent = detailProblem[kind] ?? detailProblem.missing;
+      wrap.append(heading, text);
+      return wrap;
+    }
+    let opening = 0;
+    document.addEventListener('click', async event => {
       const button = event.target.closest('[data-app-detail]');
       if (!button) return;
-      const template = document.getElementById(`app-detail-${button.dataset.appDetail}`);
-      if (!template) return;
+      const id = button.dataset.appDetail;
+      const mine = ++opening;
+      let template = document.getElementById(`app-detail-${id}`);
+      let problem = '';
+      if (!template) {
+        try {
+          template = await window.shiftDetails?.template(id);
+        } catch (error) {
+          problem = 'failed';
+          console.warn('Detail not loaded', error);
+        }
+        if (!template && !problem) problem = 'missing';
+        if (mine !== opening) return;
+      }
       const surface = button.closest('main');
       origin = {button, surface, scrollTop:surface?.scrollTop ?? 0};
-      detailContent.replaceChildren(template.content.cloneNode(true));
-      renderCapabilities(button.dataset.appDetail);
-      updateHearts();
+      detailContent.replaceChildren(template ? template.content.cloneNode(true) : problemContent(problem));
+      if (template) {
+        renderCapabilities(id);
+        updateHearts();
+      }
       detail.hidden = back.hidden = false;
       app.setAttribute('data-detail-active', '');
       detail.scrollTop = 0;
       const title = detailContent.querySelector('h1');
       title.tabIndex = -1;
       title.focus({preventScroll:true});
-      document.dispatchEvent(new Event('app-detail-open'));
+      if (template) document.dispatchEvent(new Event('app-detail-open'));
     });
     detail.addEventListener('click', event => {
       const shot = event.target.closest('[data-shot]');
@@ -225,7 +256,7 @@
   loadInstallableLists();
   const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-  // sezioni App · AI · Explain · Creator · Prompticraft (#115) 0fa2e74fe3
+  // sezioni App · AI · Explain · Creator · Prompticraft (#115) 7bd4dc621c
   const sectionRoot = document.querySelector('.app');
   sectionRoot.dataset.section = 'app';
   const starsMin = select('stars_min');

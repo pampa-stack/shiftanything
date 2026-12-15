@@ -20,6 +20,7 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dettagli_a_parte
 from etichette_agente import agent_label
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,12 +107,12 @@ def main(argv):
     stale = []
     for language in ("it", "en"):
         path = FRONTEND / f"{language}.html"
-        page = path.read_text(encoding="utf-8")
+        page = dettagli_a_parte.leggi(path)
         updated = apply(page, agents, language)
         if updated != page:
             stale.append(path.name)
             if "--check" not in argv:
-                path.write_text(updated, encoding="utf-8")
+                dettagli_a_parte.scrivi(path, updated)
     if "--check" not in argv:
         (FRONTEND / "index.html").write_text((FRONTEND / "it.html").read_text(encoding="utf-8"), encoding="utf-8")
     print(json.dumps({"stale" if "--check" in argv else "rewritten": stale, "cards": len(agents)}))

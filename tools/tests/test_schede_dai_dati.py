@@ -60,16 +60,16 @@ class Dom(html.parser.HTMLParser):
         return [n for n in self.elements if (tag is None or n["tag"] == tag) and all(n["attrs"].get(k[:-1] if k.endswith("_") else k.replace("_", "-")) == v for k, v in attrs.items())]
 
 
-def run_page(language, cards):
+def run_page(language, cards, probe="", fail_lots=False):
     """Il DOM finale di `{language}.html` con gli script della catena del catalogo e `cards` come file firmato."""
     page = (FRONTEND / f"{language}.html").read_text()
     start, end = page.index('<script src="numbers.js">'), page.index("</body>")
-    scripts = "".join(f'<script src="{name}.js"></script>' for name in ("numbers", "find-match", "activity", "cards", "catalog"))
+    scripts = "".join(f'<script src="{name}.js"></script>' for name in ("numbers", "details", "find-match", "activity", "cards", "catalog"))
     # Nell'app lo script gira come JavaScript (`initialization_script`), non dentro una pagina HTML: qui, per metterlo in una
     # pagina, `</` si scrive `<\/` (stesso valore), altrimenti `</script>` nel testo chiuderebbe il tag e sarebbe un guasto del banco di prova.
     shim = "<script>window.__TAURI__={core:{invoke:()=>Promise.resolve(null)}};window.__shiftCards=" + json.dumps(cards).replace("</", "<\\/") + ";</script>"
     report = "<script>document.body.setAttribute('data-report',JSON.stringify({drawn:[...(window.__shiftCardsDrawn||{drawn:[]}).drawn],failed:(window.__shiftCardsDrawn||{failed:[]}).failed}))</script>"
-    text = page[:start] + shim + scripts + report + page[end:]
+    text = page[:start] + shim + scripts + report + (f"<script>{probe}</script>" if probe else "") + page[end:]
     # Chromium riceve la pagina integrale solo in memoria. I file JS e CSS
     # si leggono dalla stessa directory di prima, tramite l'indirizzo locale.
     payload = gzip.compress(text.encode("utf-8"), compresslevel=1)
@@ -79,6 +79,9 @@ def run_page(language, cards):
             super().__init__(*args, directory=FRONTEND, **kwargs)
 
         def do_GET(self):
+            if fail_lots and self.path.startswith("/details/"):
+                self.send_error(404)
+                return
             if self.path != "/page.html":
                 super().do_GET()
                 return
@@ -100,6 +103,7 @@ def run_page(language, cards):
             out = subprocess.run(
                 [chrome(), "--no-sandbox", "--disable-gpu",
                  f"--user-data-dir={Path(folder) / 'profile'}", "--blink-settings=imagesEnabled=false",
+                 *(["--virtual-time-budget=20000"] if probe else []),
                  "--dump-dom", f"http://127.0.0.1:{server.server_port}/page.html"],
                 capture_output=True, text=True, timeout=300, check=True,
             ).stdout
@@ -231,9 +235,9 @@ class PageTests(unittest.TestCase):
         ids = [card["id"] for card in catalog]
         for language, dom in self.baseline.items():
             apps = [cell["attrs"]["data-app"] for cell in dom.find("div", class_="cell") if cell["attrs"].get("data-section") != "ai"]
-            templates = [tpl["attrs"]["id"] for tpl in dom.find("template") if not tpl["attrs"].get("id", "").startswith("app-detail-ai-")]
             self.assertCountEqual(apps, ids, language)
-            self.assertCountEqual(templates, [f"app-detail-{app_id}" for app_id in ids], language)
+            # The detail templates are not in the page: they load when a detail opens (#704).
+            self.assertEqual(dom.find("template"), [], language)
 
 
 class SourceTests(unittest.TestCase):
@@ -257,6 +261,7 @@ class SourceTests(unittest.TestCase):
             page = (FRONTEND / f"{name}.html").read_text()
             self.assertLess(page.index('<script src="cards.js">'), page.index('<script src="catalog.js">'), name)
             self.assertLess(page.index('<script src="numbers.js">'), page.index('<script src="cards.js">'), name)
+            self.assertLess(page.index('<script src="details.js">'), page.index('<script src="cards.js">'), name)
         exporter = (ROOT / "tools" / "export_tauri_proof.py").read_text()
         self.assertIn('<script src="cards.js"></script><script src="catalog.js"></script>', exporter)
 

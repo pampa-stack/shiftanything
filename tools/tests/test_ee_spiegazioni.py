@@ -1754,6 +1754,17 @@ class PartiTests(unittest.TestCase):
         ):
             self.assertIsNone(ee.base_part_number(bad), bad)
 
+    def test_numeri_di_parte_da_2_in_su_senza_zeri_davanti(self):
+        """Ogni numero da 2 in su va e torna, senza zeri davanti (#713: 10-19 e 100-199 rifiutati)."""
+        for number in (2, 9, 10, 11, 19, 20, 99, 100, 199, 300):
+            self.assertEqual(ee.base_part_number(ee.part_base(number)), number, number)
+        for bad in (
+            f"{ee.RELEASE_DOWNLOAD}/spiegazioni-0",
+            f"{ee.RELEASE_DOWNLOAD}/spiegazioni-1",
+            f"{ee.RELEASE_DOWNLOAD}/spiegazioni-01",
+        ):
+            self.assertIsNone(ee.base_part_number(bad), bad)
+
     def test_mille_voci_stanno_in_una_parte_sola(self):
         document = json.loads(self.built(1000))
         self.assertEqual(document["format"], 3)

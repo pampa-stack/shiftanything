@@ -3,7 +3,8 @@
 # uso: tools/unisci_pr.sh PR SHA_COMPLETO_DELLA_TESTA FILE_PROVE.md
 # 1) la testa deve essere ancora SHA; 2) si ferma se un commento o una revisione GitHub sulla testa ha gravi aperti
 # (#717, #721); 3) tag di rollback sulla punta di main (GraphQL), riusabile se esiste già sullo stesso commit;
-# 4) ricontrolla i gravi; 5) pubblica le prove subito prima del merge; 6) unisce con --match-head-commit.
+# 4) ricontrolla i gravi; 5) pubblica le prove; 6) ricontrolla i gravi una terza volta subito prima del merge;
+# 7) unisce con --match-head-commit.
 set -u
 N=$1; SHA=$2; P=$3
 R=pampa-stack/shiftanything
@@ -35,5 +36,6 @@ else
 fi
 gravi || exit 1
 gh pr comment "$N" --repo "$R" --body-file "$P" >/dev/null || exit 1
+gravi || exit 1
 gh pr merge "$N" --repo "$R" --merge --match-head-commit "$SHA" || exit 1
 gh pr view "$N" --repo "$R" --json state,mergeCommit --jq "\"$N \"+.state+\" \"+(.mergeCommit.oid // \"(commit di unione non ancora disponibile)\")"

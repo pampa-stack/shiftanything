@@ -2,26 +2,32 @@
 """Esce 1 se un commento o una revisione GitHub sulla testa della PR ha gravi aperti; 2 se lo strumento non può decidere.
 uso: controlla_gravi.py SHA_TESTA DATA_COMMIT_ISO < pr.json   (gh pr view N --json comments,reviews)
 Un testo conta se nomina la testa (primi 7 caratteri) oppure è stato scritto o modificato dopo il commit della testa.
-Contano solo i commenti che contengono «Revisore:» e le revisioni GitHub formali (reviews): il commento delle prove,
-che cita altre PR, non ferma più per sbaglio.
+Contano TUTTI i commenti e le revisioni formali (reviews), tranne i commenti delle prove che iniziano con
+«## Prove per l'unione» (li pubblica tools/unisci_pr.sh): così un «Gravi aperti: 2» scritto senza «Revisore:» ferma.
 Ferma (uscita 1): il numero dopo l'ULTIMO «gravi» maggiore di zero («Gravi aperti: 1», «GRAVI: 2»); un «grave»/«gravi»
-scritto senza la riga numerica; una revisione CHANGES_REQUESTED, a meno che dopo ci sia una APPROVED dello stesso autore.
+come parola intera scritto senza la riga numerica in un referto (commento con «Revisore:» o revisione formale);
+una revisione CHANGES_REQUESTED, a meno che dopo ci sia una APPROVED dello stesso autore.
 Nel dubbio lo script non unisce: input non valido o date illeggibili danno uscita 2, mai un traceback."""
 import json, re, sys
-from datetime import datetime
+from datetime import datetime, timezone
 
 GRAVI = re.compile(r"gravi(?:\s+aperti)?\W{0,6}(\d+)", re.I)
-PAROLA_GRAVE = re.compile(r"grav[ei]", re.I)
+PAROLA_GRAVE = re.compile(r"\bgrav[ei]\b", re.I)
+PROVE = "## Prove per l'unione"
 
 DATE_COMMENTO = ("createdAt", "lastEditedAt", "updatedAt")
 DATE_REVISIONE = ("submittedAt", "lastEditedAt", "updatedAt", "createdAt", "publishedAt")
 
 
 def quando(testo):
-    """Data ISO di GitHub o di git (Z, +00:00, millisecondi) in un datetime confrontabile; None se manca."""
+    """Data ISO di GitHub o di git (Z, +00:00, millisecondi) in un datetime confrontabile; None se manca.
+    Una data senza fuso vale come UTC, così non scatta più TypeError nel confronto."""
     if not testo:
         return None
-    return datetime.fromisoformat(testo.replace("Z", "+00:00"))
+    dt = datetime.fromisoformat(testo.replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
 
 
 def quando_sicuro(testo):
@@ -81,7 +87,7 @@ def gravi_aperti(pr, testa, data_commit):
     approvati = []
     for c in pr.get("comments") or []:
         corpo = c.get("body") or ""
-        if "Revisore:" not in corpo:
+        if corpo.lstrip().startswith(PROVE):
             continue
         date = [c.get(k) for k in DATE_COMMENTO if c.get(k)]
         if not riguarda_testa(corpo, date, testa, soglia):
@@ -90,7 +96,8 @@ def gravi_aperti(pr, testa, data_commit):
         if numeri:
             if numeri[-1] > 0:
                 bloccanti.append((data_mostra(date, data_commit), numeri[-1], c.get("url", "")))
-        elif PAROLA_GRAVE.search(corpo):
+        elif "Revisore:" in corpo and PAROLA_GRAVE.search(corpo):
+            # La parola senza numero ferma solo nei referti: una nota nostra senza verdetto non blocca.
             bloccanti.append((data_mostra(date, data_commit), "grave senza riga numerica", c.get("url", "")))
     for r in pr.get("reviews") or []:
         corpo = r.get("body") or ""

@@ -9,7 +9,12 @@ D = "2026-12-14T19:00:00Z"
 
 
 def c(body, when="2026-12-14T20:00:00Z", **altro):
-    return {"body": body, "createdAt": when, "url": "u", **altro}
+    # I commenti contano come referti solo con «Revisore:» (#721): l'aiuto lo mette sempre.
+    return {"body": "Revisore: T\n" + body, "createdAt": when, "url": "u", **altro}
+
+
+def r(body, state, when="2026-12-14T20:00:00Z", login="muse", **altro):
+    return {"body": body, "state": state, "submittedAt": when, "author": {"login": login}, "url": "r", **altro}
 
 
 class Gravi(unittest.TestCase):
@@ -52,6 +57,64 @@ class Gravi(unittest.TestCase):
     def test_ingresso_rotto_esce_2_non_1(self):
         esito = subprocess.run([sys.executable, str(PERCORSO), T, D], input="non json", capture_output=True, text=True)
         self.assertEqual(esito.returncode, 2)
+
+    def test_richiesta_modifiche_ferma_fino_a_approved_stesso_autore(self):
+        sola = {"comments": [], "reviews": [r("tutto ok", "CHANGES_REQUESTED")]}
+        self.assertTrue(cg.gravi_aperti(sola, T, D))
+        dopo = {"comments": [], "reviews": [r("tutto ok", "CHANGES_REQUESTED"),
+                                            r("ora va bene", "APPROVED", when="2026-12-14T21:00:00Z")]}
+        self.assertFalse(cg.gravi_aperti(dopo, T, D))
+        altro = {"comments": [], "reviews": [r("tutto ok", "CHANGES_REQUESTED"),
+                                             r("ok per me", "APPROVED", when="2026-12-14T21:00:00Z", login="altra")]}
+        self.assertTrue(cg.gravi_aperti(altro, T, D))
+
+    def test_solo_revisore_come_referto_e_grave_senza_numero_ferma(self):
+        prove = {"body": "## Prove per l'unione (testa 9fdef287): dalla 715 risulta Gravi aperti: 1",
+                 "createdAt": "2026-12-14T20:00:00Z", "url": "p"}
+        self.assertFalse(cg.gravi_aperti({"comments": [prove]}, T, D))
+        self.assertTrue(cg.gravi_aperti({"comments": [c("Testa 9fdef287: un grave nel login, da correggere")]}, T, D))
+
+    def test_contano_tutti_tranne_prove_per_unione(self):
+        senza_tag = {"body": "Testa: 9fdef287df85 revisione lampo con Gravi aperti: 2",
+                     "createdAt": "2026-12-14T20:00:00Z", "url": "t"}
+        self.assertTrue(cg.gravi_aperti({"comments": [senza_tag]}, T, D))
+        prove = {"body": "## Prove per l'unione (testa 9fdef287): riassunto. Gravi aperti: 1 citati altrove",
+                 "createdAt": "2026-12-14T20:00:00Z", "url": "p"}
+        self.assertFalse(cg.gravi_aperti({"comments": [prove]}, T, D))
+
+    def test_terzo_controllo_dopo_le_prove(self):
+        sh = (PERCORSO.parent / "unisci_pr.sh").read_text()
+        primo = sh.index("gravi || exit 1")
+        secondo = sh.index("gravi || exit 1", primo + 1)
+        terzo = sh.index("gravi || exit 1", secondo + 1)
+        commento = sh.index('gh pr comment "$N"')
+        merge = sh.index('gh pr merge "$N"')
+        self.assertLess(secondo, commento)
+        self.assertLess(commento, terzo)
+        self.assertLess(terzo, merge)
+
+    def test_grave_solo_parola_intera(self):
+        pr = {"comments": [c("Testa 9fdef28: nessuno sgravio ne aggravio, tutto ok")]}
+        self.assertFalse(cg.gravi_aperti(pr, T, D))
+
+    def test_date_senza_fuso_come_utc(self):
+        pr = {"comments": [c("GRAVI: 1", when="2026-12-14T20:00:00")]}
+        self.assertTrue(cg.gravi_aperti(pr, T, D))
+
+    def test_ingresso_lista_vuota_esce_2_senza_traceback(self):
+        esito = subprocess.run([sys.executable, str(PERCORSO), T, D], input="[]", capture_output=True, text=True)
+        self.assertEqual(esito.returncode, 2)
+        self.assertNotIn("Traceback", esito.stderr)
+
+    def test_prove_commentate_dopo_secondo_controllo(self):
+        sh = (PERCORSO.parent / "unisci_pr.sh").read_text()
+        primo = sh.index("gravi || exit 1")
+        secondo = sh.index("gravi || exit 1", primo + 1)
+        commento = sh.index('gh pr comment "$N"')
+        merge = sh.index('gh pr merge "$N"')
+        self.assertLess(primo, secondo)
+        self.assertLess(secondo, commento)
+        self.assertLess(commento, merge)
 
 
 if __name__ == "__main__":

@@ -583,6 +583,26 @@ mod tests {
 
     const URL: &str = "https://example.invalid/latest.json";
 
+    /// The updater plugin prefixes its temp dir and setup file with the Tauri app name, so a name Windows
+    /// refuses in a file (VM A proof of #727: `Sh*ftAnything` failed every install with OS error 123) means
+    /// no update can ever install on Windows. The brand keeps the asterisk in tauri.conf.json and in the
+    /// window title; the name that is effective on Windows comes from tauri.windows.conf.json (auto-loaded by
+    /// the CLI) and from the TAURI_CONFIG override the Windows release build merges in.
+    #[test]
+    fn the_windows_runtime_product_name_is_a_legal_windows_file_name() {
+        let conf: serde_json::Value = serde_json::from_str(include_str!("../../tauri.windows.conf.json")).expect("tauri.windows.conf.json parses");
+        let name = conf["productName"].as_str().expect("the Windows config names a product");
+        assert!(!name.is_empty(), "the Windows product has a name");
+        for forbidden in ['<', '>', ':', '"', '/', '\\', '|', '?', '*'] {
+            assert!(!name.contains(forbidden), "Windows productName {name:?} holds {forbidden:?}, illegal in Windows file names");
+        }
+        assert!(name.chars().all(|c| !c.is_control()), "Windows productName {name:?} holds control characters");
+        let script = include_str!("../../../../packaging/windows/release-nsis.ps1");
+        assert!(script.contains("tauri.windows.conf.json"), "the Windows release build reads tauri.windows.conf.json");
+        assert!(script.contains("TAURI_CONFIG"), "the Windows release build merges a runtime config override");
+        assert!(script.contains("productName = $product"), "the runtime override carries the Windows product name");
+    }
+
     /// The public key of the minisign-verify test suite: a real key, valid as a channel's key.
     fn real_key() -> String {
         STANDARD.encode("untrusted comment: minisign public key E7620F1842B4E81F\nRWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3\n")

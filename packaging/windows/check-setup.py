@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 # The Windows product name has one source: the Tauri Windows config.
-WINDOWS_CONFIG = Path(__file__).resolve().parents[2] / "apps/shiftanything-tauri-proof/tauri.windows.json"
+WINDOWS_CONFIG = Path(__file__).resolve().parents[2] / "apps/shiftanything-tauri-proof/tauri.windows.conf.json"
 
 NSIS_SIGNATURE = b"\xef\xbe\xad\xdeNullsoftInst"
 

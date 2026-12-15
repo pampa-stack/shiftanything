@@ -48,6 +48,18 @@ fn repo_entry_id() -> &'static str {
     "ai-openinterpreter--openinterpreter"
 }
 
+/// A repository entry the catalog pins to a fixed tag with a checked hash.
+fn repo_spec_entry_id() -> String {
+    ai_catalog::catalog()
+        .unwrap()
+        .entries
+        .iter()
+        .find(|entry| entry.kind == "repo" && artcraft_launcher_core::ai_install::install_spec(&entry.id).is_some())
+        .expect("a repository with a fixed tag")
+        .id
+        .clone()
+}
+
 fn mcp_with_env_id() -> String {
     let catalog = ai_catalog::catalog().unwrap();
     catalog
@@ -608,4 +620,141 @@ fn update_is_validated_by_the_session_against_its_records() {
     };
     roots.save_records(&[record]).unwrap();
     assert!(roots.validate_request(&request(&entry.id)).is_ok(), "{:?}", roots.validate_request(&request(&entry.id)));
+}
+
+/// Aggiorna writes to the recorded folder, not `<project>/<nome>`: a 0.28/0.29 clone kept
+/// beside it as `<nome>-2` is updated in place.
+#[test]
+fn update_writes_to_the_recorded_folder_beside_an_old_clone() {
+    let sb = Sandbox::new();
+    let roots = sb.roots();
+    let entry = ai_catalog::entry(repo_entry_id()).unwrap();
+    let name = repo_folder_name(&entry.repo).unwrap();
+    let recorded = sb.project.join(format!("{name}-2"));
+    std::fs::create_dir_all(&recorded).unwrap();
+    let record = AiRecord {
+        entry: entry.id.clone(),
+        kind: "repo".into(),
+        tool: None,
+        scope: InstallScope::Project,
+        project: Some(sb.project.to_string_lossy().into_owned()),
+        path: recorded.to_string_lossy().into_owned(),
+    };
+    roots.save_records(&[record]).unwrap();
+    let project = roots.validate_project(Some(&sb.project.to_string_lossy()), true).unwrap().unwrap();
+    let project_text = Some(project.to_string_lossy().into_owned());
+    let probe = AiRequest {
+        id: "req-pin-probe".into(),
+        operation: Operation::Update,
+        entry: repo_entry_id().into(),
+        scope: InstallScope::Project,
+        tools: vec![],
+        project: project_text.clone(),
+    };
+    assert_eq!(roots.recorded_repo_dest(&probe, project_text.as_deref()).unwrap(), Some(recorded.clone()));
+
+    // The recorded folder is really updated: v1 in, v2 after.
+    let (v1, v2) = (tag_archive("v1", "one"), tag_archive("v2", "two"));
+    let pin = |tag: &str, bytes: &[u8]| SourceSpec {
+        tag: tag.into(),
+        commit: "c".repeat(40),
+        archive: format!("https://codeload.github.com/OpenInterpreter/open-interpreter/tar.gz/refs/tags/{tag}"),
+        sha256: crate::ai_install::bytes_hash(bytes),
+        bytes: bytes.len() as u64,
+    };
+    let (pin1, pin2) = (pin("v1", &v1), pin("v2", &v2));
+    let request = AiRequest {
+        id: "req-pin-2".into(),
+        operation: Operation::Update,
+        entry: repo_entry_id().into(),
+        scope: InstallScope::Project,
+        tools: vec![],
+        project: Some(sb.project.to_string_lossy().into_owned()),
+    };
+    let serve = |bytes: Vec<u8>| move |_: &str, _: &SourceSpec| Ok(bytes.clone());
+    // Seed the recorded folder as ours at v1: marker + files the update compares against.
+    std::fs::write(recorded.join("README.md"), "one").unwrap();
+    let files: std::collections::BTreeMap<String, String> = crate::ai_install::tree_hashes(&recorded).unwrap();
+    let marker = artcraft_launcher_core::ai_install::pinned_marker(&entry.id, &entry.repo, &pin1, &files);
+    std::fs::write(recorded.join(MARKER_FILE), serde_json::to_string_pretty(&marker).unwrap()).unwrap();
+    let done = roots.update_repo_entry(entry, &request, &PinnedSource { source: &pin2, fetch: &serve(v2.clone()) }).unwrap();
+    assert!(done.errors.is_empty(), "{done:?}");
+    assert!(done.state.starts_with("completed: updated"), "{}", done.state);
+    assert_eq!(std::fs::read_to_string(recorded.join("README.md")).unwrap(), "two");
+    assert!(!sb.project.join(&name).exists(), "the `<nome>` folder beside the recorded one is untouched");
+}
+
+/// Aggiorna follows the latest matching record: install, folder deleted by hand, reinstall in
+/// another name — the update targets the live folder, never the deleted first one.
+#[test]
+fn update_uses_the_latest_record_after_reinstall_beside_a_deleted_folder() {
+    let sb = Sandbox::new();
+    let roots = sb.roots();
+    let entry = ai_catalog::entry(repo_entry_id()).unwrap();
+    let name = repo_folder_name(&entry.repo).unwrap();
+    let first = sb.project.join(&name);
+    let live = sb.project.join(format!("{name}-2"));
+    std::fs::create_dir_all(&live).unwrap();
+    // The first folder was deleted by hand; only the reinstall folder is alive.
+    assert!(!first.exists());
+    let project_text = Some(sb.project.to_string_lossy().into_owned());
+    let record = |path: &PathBuf| AiRecord {
+        entry: entry.id.clone(),
+        kind: "repo".into(),
+        tool: None,
+        scope: InstallScope::Project,
+        project: project_text.clone(),
+        path: path.to_string_lossy().into_owned(),
+    };
+    roots.save_records(&[record(&first), record(&live)]).unwrap();
+    let probe = AiRequest {
+        id: "req-pin-latest".into(),
+        operation: Operation::Update,
+        entry: repo_entry_id().into(),
+        scope: InstallScope::Project,
+        tools: vec![],
+        project: project_text.clone(),
+    };
+    assert_eq!(roots.recorded_repo_dest(&probe, project_text.as_deref()).unwrap(), Some(live.clone()));
+
+    let (v1, v2) = (tag_archive("v1", "one"), tag_archive("v2", "two"));
+    let pin = |tag: &str, bytes: &[u8]| SourceSpec {
+        tag: tag.into(),
+        commit: "c".repeat(40),
+        archive: format!("https://codeload.github.com/OpenInterpreter/open-interpreter/tar.gz/refs/tags/{tag}"),
+        sha256: crate::ai_install::bytes_hash(bytes),
+        bytes: bytes.len() as u64,
+    };
+    let (pin1, pin2) = (pin("v1", &v1), pin("v2", &v2));
+    let serve = |bytes: Vec<u8>| move |_: &str, _: &SourceSpec| Ok(bytes.clone());
+    std::fs::write(live.join("README.md"), "one").unwrap();
+    let files: std::collections::BTreeMap<String, String> = crate::ai_install::tree_hashes(&live).unwrap();
+    let marker = artcraft_launcher_core::ai_install::pinned_marker(&entry.id, &entry.repo, &pin1, &files);
+    std::fs::write(live.join(MARKER_FILE), serde_json::to_string_pretty(&marker).unwrap()).unwrap();
+    let done = roots.update_repo_entry(entry, &probe, &PinnedSource { source: &pin2, fetch: &serve(v2.clone()) }).unwrap();
+    assert!(done.errors.is_empty(), "{done:?}");
+    assert!(done.state.starts_with("completed: updated"), "{}", done.state);
+    assert_eq!(std::fs::read_to_string(live.join("README.md")).unwrap(), "two");
+}
+
+/// A broken `ai-installs.json` surfaces its error on Aggiorna instead of silently falling back
+/// to `<project>/<nome>`.
+#[test]
+fn update_shows_record_read_errors_instead_of_swallowing_them() {
+    let sb = Sandbox::new();
+    let roots = sb.roots();
+    std::fs::write(roots.records_path(), "{ not json").unwrap();
+    let project_text = Some(sb.project.to_string_lossy().into_owned());
+    let request = AiRequest {
+        id: "req-pin-broken".into(),
+        operation: Operation::Update,
+        entry: repo_spec_entry_id(),
+        scope: InstallScope::Project,
+        tools: vec![],
+        project: project_text.clone(),
+    };
+    let error = roots.recorded_repo_dest(&request, project_text.as_deref()).unwrap_err();
+    assert!(error.contains("ai-installs.json"), "{error}");
+    let error = roots.validate_request(&request).unwrap_err();
+    assert!(error.contains("ai-installs.json"), "{error}");
 }

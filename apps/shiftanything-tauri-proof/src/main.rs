@@ -320,6 +320,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             ai_snapshot,
             ai_install::ai_install_states,
             ai_install::ai_install_overview,
+            ai_install::ai_update_states,
+            ai_install::ai_update,
             ai_install::ai_install,
             ai_install::ai_remove,
             ai_install::ai_undo,

@@ -282,7 +282,7 @@ impl AiAutomationRoots {
             "repo" => {
                 let project = project.as_ref().ok_or("choose a folder for the repository first")?;
                 if request.operation == Operation::Update {
-                    let dest = self.recorded_repo_dest(request, project_text.as_deref()).ok_or("nothing the launcher installed here to update")?;
+                    let dest = self.recorded_repo_dest(request, project_text.as_deref())?.ok_or("nothing the launcher installed here to update")?;
                     self.check_write(&dest)?;
                 } else {
                     let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
@@ -310,14 +310,14 @@ impl AiAutomationRoots {
     /// The recorded repository folder an update must work on: the `record.path` of the latest
     /// install of this entry in this project, never `project.join(name)`. An entry installed
     /// beside an old clone lives in `<name>-2`, and only the record knows it.
-    fn recorded_repo_dest(&self, request: &AiRequest, project_text: Option<&str>) -> Option<PathBuf> {
+    fn recorded_repo_dest(&self, request: &AiRequest, project_text: Option<&str>) -> Result<Option<PathBuf>, String> {
         let tool = request.tools.first().copied();
-        let records = self.load_records().ok()?;
-        records
+        let records = self.load_records()?;
+        Ok(records
             .iter()
             .rev()
             .find(|r| r.entry == request.entry && r.tool == tool && r.scope == request.scope && r.project.as_deref() == project_text)
-            .map(|r| PathBuf::from(&r.path))
+            .map(|r| PathBuf::from(&r.path)))
     }
 
     /// Resolve the recorded repository clone for `entry_id`, verifying it still exists, stays inside
@@ -529,7 +529,7 @@ impl AiAutomationRoots {
         let project = self.validate_project(request.project.as_deref(), true)?.ok_or("choose a folder for the repository first")?;
         let project_text = Some(project.to_string_lossy().into_owned());
         let dest = self
-            .recorded_repo_dest(request, project_text.as_deref())
+            .recorded_repo_dest(request, project_text.as_deref())?
             .or_else(|| repo_folder_name(&entry.repo).map(|name| project.join(name)))
             .ok_or("nothing the launcher installed here to update")?;
         self.check_write(&dest)?;

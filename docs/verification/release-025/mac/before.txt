@@ -1,0 +1,15 @@
+5 AXGroup | Aggiornamento di Sh*ftAnything | Aggiornamento di Sh*ftAnything |
+6 AXGroup |  |  |
+7 AXStaticText |  |  | Aggiornamento Sh*ftAnything 0.25.0
+7 AXGroup |  |  |
+8 AXStaticText |  |  | Versione in uso: 0.24.0
+6 AXButton | Installa |  |
+{
+  "current": "0.24.0",
+  "status": "available",
+  "available_version": "0.25.0",
+  "last_check": {
+    "outcome": "available",
+    "at": 1796678068
+  }
+}

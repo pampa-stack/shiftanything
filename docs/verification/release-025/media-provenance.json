@@ -1,0 +1,25 @@
+{
+  "catture": [
+    {
+      "file": "linux/before.png",
+      "sha256": "0ee5a991b4675b52e15b8126c044ed178347974894e035c32f68b3f40bbc316e",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb con HOME separato; ImageMagick import -window sull’ID della sola finestra reale dell’app; PNG aperto e letto."
+    },
+    {
+      "file": "linux/after.png",
+      "sha256": "9c59f9949dc3d3e12e3c1b05893674eb2a5ad2a59d857b8e9d6a777208ebf14e",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb con HOME separato; ImageMagick import -window sull’ID della sola finestra reale dell’app; PNG aperto e letto."
+    },
+    {
+      "file": "fedora/window.png",
+      "sha256": "60eff895ff3cd5207822c720f4a03bc90c5fe42cd4cc18e41062f9f0acfb8b48",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb con HOME separato; ImageMagick import -window sull’ID della sola finestra reale dell’app; PNG aperto e letto."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-12-07T21:14:33.649665+00:00",
+  "version": "0.25.0",
+  "platforms": [
+    "darwin-aarch64",
+    "linux-x86_64-deb",
+    "windows-x86_64"
+  ],
+  "latest_url": "https://github.com/pampa-stack/shiftanything/releases/latest/download/latest.json",
+  "files": [
+    {
+      "file": "ShiftAnything-0.25.0-macos-arm64.dmg",
+      "sha256": "988eab227ad6adab5d73289f5e81a36dee63501d7cbaff60e4d395e169b295d5",
+      "size": 56805871,
+      "anonymous": true
+    },
+    {
+      "file": "ShiftAnything-0.25.0-macos-arm64.app.tar.gz",
+      "sha256": "022a4a866a88150c626718b2f021f78e50ca5e01626068e835aa4a0c2d4cf141",
+      "size": 53687131,
+      "anonymous": true
+    },
+    {
+      "file": "ShiftAnything-0.25.0-macos-arm64.app.tar.gz.sig",
+      "sha256": "88c5866ba56546da620ade6fc60ce9223956d4b8b89022daa9d21a5086c9bb6b",
+      "size": 460,
+      "anonymous": true
+    },
+    {
+      "file": "ShiftAnything-0.25.0-linux-amd64.deb",
+      "sha256": "8b825af6c21ac734796ce1896d533a94e67a7608e71ec8b4c1f5d163847df274",
+      "size": 48952086,
+      "anonymous": true
+    },
+    {
+      "file": "ShiftAnything-0.25.0-linux-amd64.deb.sig",
+      "sha256": "934111af69caa33b34cd766654d5786653c3e0869d9e5fa2294e2b4799e805e1",
+      "size": 448,
+      "anonymous": true
+    },
+    {
+      "file": "ShiftAnything-0.25.0-linux-amd64.tar.gz",
+      "sha256": "55a3028ebf784353fe5efa17e696eef6be9640eb8345db92c0a3ce5e462a1d53",
+      "size": 53415372,
+      "anonymous": true
+    },
+    {
+      "file": "ShiftAnything-0.25.0-windows-x64-setup.exe",
+      "sha256": "61c638ac9a91c0d19abb75355393a0e5bf3dd8868af506457011ce9853849a77",
+      "size": 47952554,
+      "anonymous": true
+    },
+    {
+      "file": "ShiftAnything-0.25.0-windows-x64-setup.exe.sig",
+      "sha256": "7a06e64e2ac92536d961b0b6c60d66e0d23f6060757f95e0381e07b2482abe12",
+      "size": 456,
+      "anonymous": true
+    },
+    {
+      "file": "latest.json",
+      "sha256": "aaaaf952ae63683db23ad0398026fa211f065537f50550473c7111dbea64d6fc",
+      "size": 1957,
+      "anonymous": true
+    }
+  ],
+  "checksums_file_sha256": "f0f87cc99de5e17652c9a6f8a5594604f71effebe8a9aa87c55285e396a53f87"
+}

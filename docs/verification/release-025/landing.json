@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "links": [
+    {
+      "href": "https://github.com/pampa-stack/shiftanything/releases/download/v0.25.0/ShiftAnything-0.25.0-macos-arm64.dmg",
+      "text": "Scarica per Mac"
+    },
+    {
+      "href": "https://github.com/pampa-stack/shiftanything/releases/download/v0.25.0/ShiftAnything-0.25.0-linux-amd64.deb",
+      "text": "Scarica per Ubuntu"
+    },
+    {
+      "href": "https://github.com/pampa-stack/shiftanything/releases/download/v0.25.0/ShiftAnything-0.25.0-linux-amd64.tar.gz",
+      "text": "Scarica .tar.gz"
+    },
+    {
+      "href": "https://github.com/pampa-stack/shiftanything/releases/download/v0.25.0/ShiftAnything-0.25.0-windows-x64-setup.exe",
+      "text": "Scarica per Windows"
+    }
+  ],
+  "method": "Observed live DOM after reload; each exact link matches an anonymously downloaded, SHA256-verified release asset."
+}

@@ -1,0 +1,57 @@
+{
+ "giorno": "2026-12-16",
+ "schede": [
+  {
+   "id": "rusty-teams",
+   "name": "rusty-teams",
+   "repo": "https://github.com/danieldaeschle/rusty-teams",
+   "author": "danieldaeschle",
+   "license": "MIT",
+   "releases": "https://github.com/danieldaeschle/rusty-teams/releases",
+   "stars": 2013,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "rusty-teams-0.10.0-macos-arm64.zip",
+      "tag": "v0.10.0",
+      "sha256": "189ea70a44aa19a5a092f574487bca4db85ba6c0c4fc79e38abb8a6488042156",
+      "url": "https://github.com/danieldaeschle/rusty-teams/releases/download/v0.10.0/rusty-teams-0.10.0-macos-arm64.zip",
+      "release_date": "2026-12-15",
+      "bytes": 77472609
+     },
+     "linux/x64": {
+      "asset": "rusty-teams-0.10.0-linux-x86_64.AppImage",
+      "tag": "v0.10.0",
+      "sha256": "61b302f44df5349dcad7ecaea06fc5780d3a7feae0567584f4643e094ac4d8e5",
+      "url": "https://github.com/danieldaeschle/rusty-teams/releases/download/v0.10.0/rusty-teams-0.10.0-linux-x86_64.AppImage",
+      "release_date": "2026-12-15",
+      "bytes": 92305912
+     },
+     "windows/x64": {
+      "asset": "rusty-teams-0.10.0-windows-amd64.exe",
+      "tag": "v0.10.0",
+      "sha256": "1500420bfd2e272cf8474ff555d3a9c786885d4b129d8c31a6c6d975582d8b97",
+      "url": "https://github.com/danieldaeschle/rusty-teams/releases/download/v0.10.0/rusty-teams-0.10.0-windows-amd64.exe",
+      "release_date": "2026-12-15",
+      "bytes": 192606208
+     }
+    },
+    "non_passa": {},
+    "solo_repo": false
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  }
+ ]
+}

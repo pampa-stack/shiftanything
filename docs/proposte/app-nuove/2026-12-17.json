@@ -1,0 +1,220 @@
+{
+ "giorno": "2026-12-17",
+ "schede": [
+  {
+   "id": "passenger",
+   "name": "passenger",
+   "repo": "https://github.com/Zaneris/passenger",
+   "author": "Zaneris",
+   "license": "MIT",
+   "releases": "https://github.com/Zaneris/passenger/releases",
+   "stars": 1960,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "Passenger-macos-arm64.dmg",
+      "tag": "v0.5.7",
+      "sha256": "ede6d8aead86b345790394b874ab1a33185c1d77ab23fc0e920b22f28ba0bb4e",
+      "url": "https://github.com/Zaneris/passenger/releases/download/v0.5.7/Passenger-macos-arm64.dmg",
+      "release_date": "2026-12-16",
+      "bytes": 216731246
+     },
+     "linux/x64": {
+      "asset": "Passenger-linux-x64.tar.gz",
+      "tag": "v0.5.7",
+      "sha256": "8ef94f3d16d13cc84addad39505ce9104cb393a518d9d5925ba86e9a69441f9d",
+      "url": "https://github.com/Zaneris/passenger/releases/download/v0.5.7/Passenger-linux-x64.tar.gz",
+      "release_date": "2026-12-16",
+      "bytes": 282833868
+     },
+     "windows/x64": {
+      "asset": "Passenger-windows-x64.exe",
+      "tag": "v0.5.7",
+      "sha256": "9583d8246aa7302031516045ea960cb8c19eb21e5b42a83f66555c03eb8c4d68",
+      "url": "https://github.com/Zaneris/passenger/releases/download/v0.5.7/Passenger-windows-x64.exe",
+      "release_date": "2026-12-16",
+      "bytes": 316004064
+     }
+    },
+    "non_passa": {},
+    "solo_repo": false
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "production-agentic-rag-course",
+   "name": "production-agentic-rag-course",
+   "repo": "https://github.com/jamwithai/production-agentic-rag-course",
+   "author": "jamwithai",
+   "license": "MIT",
+   "releases": "https://github.com/jamwithai/production-agentic-rag-course/releases",
+   "stars": 11016,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "vllm-ascend",
+   "name": "vllm-ascend",
+   "repo": "https://github.com/vllm-project/vllm-ascend",
+   "author": "vllm-project",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/vllm-project/vllm-ascend/releases",
+   "stars": 3409,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "trivy",
+   "name": "trivy",
+   "repo": "https://github.com/aquasecurity/trivy",
+   "author": "aquasecurity",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/aquasecurity/trivy/releases",
+   "stars": 40573,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "trivy_0.77.0_macOS-ARM64.tar.gz",
+      "tag": "v0.77.0",
+      "sha256": "83a0ed9b360e31c07b9bdfed3dadea01136f83fbe3b7f6f57112b2aa033783c5",
+      "url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_macOS-ARM64.tar.gz",
+      "release_date": "2026-12-01",
+      "bytes": 50112717
+     }
+    },
+    "non_passa": {
+     "linux/x64": "solo pacchetti di un altro componente",
+     "windows/x64": "solo pacchetti di un altro componente"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "fiber",
+   "name": "fiber",
+   "repo": "https://github.com/gofiber/fiber",
+   "author": "gofiber",
+   "license": "MIT",
+   "releases": "https://github.com/gofiber/fiber/releases",
+   "stars": 40762,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "skills",
+   "name": "Skills",
+   "repo": "https://github.com/MengTo/Skills",
+   "author": "MengTo",
+   "license": "MIT",
+   "releases": "https://github.com/MengTo/Skills/releases",
+   "stars": 10711,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://github.com/trending?since=monthly"
+  }
+ ]
+}

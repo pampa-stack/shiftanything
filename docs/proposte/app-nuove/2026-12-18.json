@@ -1,0 +1,82 @@
+{
+ "giorno": "2026-12-18",
+ "schede": [
+  {
+   "id": "openpilot",
+   "name": "openpilot",
+   "repo": "https://github.com/commaai/openpilot",
+   "author": "commaai",
+   "license": "MIT",
+   "releases": "https://github.com/commaai/openpilot/releases",
+   "stars": 65486,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "openbot",
+   "name": "OpenBot",
+   "repo": "https://github.com/CopilotKit/OpenBot",
+   "author": "CopilotKit",
+   "license": "MIT",
+   "releases": "https://github.com/CopilotKit/OpenBot/releases",
+   "stars": 16044,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "OpenBot-mac-arm64.dmg",
+      "tag": "v1.2.25",
+      "sha256": "40dbb505803109c91d60098e33c2a449568af153748127857195a5922b76e664",
+      "url": "https://github.com/CopilotKit/OpenBot/releases/download/v1.2.25/OpenBot-mac-arm64.dmg",
+      "release_date": "2026-12-18",
+      "bytes": 97952078
+     },
+     "windows/x64": {
+      "asset": "OpenBot_1.2.25_x64-setup.exe",
+      "tag": "v1.2.25",
+      "sha256": "eadcc226eee4bd7f3b41ac572e65b2f6aad063617918bdad081186acec7dfdeb",
+      "url": "https://github.com/CopilotKit/OpenBot/releases/download/v1.2.25/OpenBot_1.2.25_x64-setup.exe",
+      "release_date": "2026-12-18",
+      "bytes": 62399080
+     }
+    },
+    "non_passa": {
+     "linux/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://raw.githubusercontent.com/jaywcjlove/awesome-mac/master/README.md"
+  }
+ ]
+}

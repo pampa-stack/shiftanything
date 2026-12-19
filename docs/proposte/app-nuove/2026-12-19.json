@@ -1,0 +1,220 @@
+{
+ "giorno": "2026-12-19",
+ "schede": [
+  {
+   "id": "cinetic",
+   "name": "cinetic",
+   "repo": "https://github.com/Leonxlnx/cinetic",
+   "author": "Leonxlnx",
+   "license": "MIT",
+   "releases": "https://github.com/Leonxlnx/cinetic/releases",
+   "stars": 4252,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "php-src",
+   "name": "php-src",
+   "repo": "https://github.com/php/php-src",
+   "author": "php",
+   "license": "BSD-3-Clause",
+   "releases": "https://github.com/php/php-src/releases",
+   "stars": 42005,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "unitycatalog",
+   "name": "unitycatalog",
+   "repo": "https://github.com/unitycatalog/unitycatalog",
+   "author": "unitycatalog",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/unitycatalog/unitycatalog/releases",
+   "stars": 4095,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "anarlog",
+   "name": "anarlog",
+   "repo": "https://github.com/fastrepl/anarlog",
+   "author": "fastrepl",
+   "license": "MIT",
+   "releases": "https://github.com/fastrepl/anarlog/releases",
+   "stars": 10671,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "macos/arm64": {
+      "asset": "anarlog-macos-aarch64.dmg",
+      "tag": "desktop_v2.0.20",
+      "sha256": "6821e3f1f8afaf54a248ae27b16b04127254273dea5eaa11705b7fa4ecc07021",
+      "url": "https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.20/anarlog-macos-aarch64.dmg",
+      "release_date": "2026-12-18",
+      "bytes": 188557212
+     },
+     "linux/x64": {
+      "asset": "anarlog-linux-x86_64.AppImage",
+      "tag": "desktop_v2.0.20",
+      "sha256": "95321bb9e25943081170fd16ba811d73913222bba6b7517b3faaadb7969f491a",
+      "url": "https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.20/anarlog-linux-x86_64.AppImage",
+      "release_date": "2026-12-18",
+      "bytes": 301832696
+     },
+     "windows/x64": {
+      "asset": "anarlog-windows-x86_64-setup.exe",
+      "tag": "desktop_v2.0.20",
+      "sha256": "923deda899f0c65ed509d7c668f476f2a6fd87f4f6a470db5666a73d295a6d52",
+      "url": "https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.20/anarlog-windows-x86_64-setup.exe",
+      "release_date": "2026-12-18",
+      "bytes": 113392088
+     }
+    },
+    "non_passa": {},
+    "solo_repo": false
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "physicsnemo",
+   "name": "physicsnemo",
+   "repo": "https://github.com/NVIDIA/physicsnemo",
+   "author": "NVIDIA",
+   "license": "Apache-2.0",
+   "releases": "https://github.com/NVIDIA/physicsnemo/releases",
+   "stars": 3869,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {},
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip",
+     "windows/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": true
+   },
+   "fonte": "https://github.com/trending?since=daily"
+  },
+  {
+   "id": "argus",
+   "name": "Argus",
+   "repo": "https://github.com/Ray-lea/Argus",
+   "author": "Ray-lea",
+   "license": "AGPL-3.0",
+   "releases": "https://github.com/Ray-lea/Argus/releases",
+   "stars": 26437,
+   "da_completare": [
+    "description.it",
+    "description.en",
+    "level",
+    "category",
+    "alternatives",
+    "license_url",
+    "website",
+    "functions",
+    "agent",
+    "delivery"
+   ],
+   "proposta": {
+    "sistemi": {
+     "windows/x64": {
+      "asset": "Argus_0.9.1_x64.exe",
+      "tag": "v0.9.1",
+      "sha256": "5a31d747612d70aaa94b4ea3822defb1ca948f0c1aa236446dc56589cd53d541",
+      "url": "https://github.com/Ray-lea/Argus/releases/download/v0.9.1/Argus_0.9.1_x64.exe",
+      "release_date": "2026-12-17",
+      "bytes": 60072448
+     }
+    },
+    "non_passa": {
+     "macos/arm64": "nessun pacchetto per questo sistema e chip",
+     "linux/x64": "nessun pacchetto per questo sistema e chip"
+    },
+    "solo_repo": false
+   },
+   "fonte": "https://github.com/trending?since=weekly"
+  }
+ ]
+}

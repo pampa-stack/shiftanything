@@ -31,7 +31,7 @@ jobs:
     # actions/rust-channel, checkout-craft-i18n and install-wix from @main at run time, uses
     # step-security/dtolnay-rust-toolchain, and exports CRAFT_SIGN_* with CRAFT_ALLOW_UNSIGNED=1,
     # which packaging/windows/package.ps1 does not read (see #711).
-    uses: storytold/craft-common-actions/.github/workflows/windows-arm64.yml@58402f962727a199738cc04d2903f5ceeb03d1b0
+    uses: storytold/craft-common-actions/.github/workflows/windows-arm64.yml@5c6d94042c1d334c751ab24ed46e149043a02acd
     with:
       app-name: craft-launcher
       app-dir: ArtCraft Launcher

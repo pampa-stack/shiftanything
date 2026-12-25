@@ -24,10 +24,10 @@ craft-update = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 log = { workspace = true }
-dirs = "6"
-getrandom = "0.3"
+dirs = "7"
+getrandom = "0.4"
 tempfile = "3"
-sha2 = "0.10"
+sha2 = "0.11"
 # The light signed file of releases is read from its gzip (#661).
 flate2 = "1"
 # Codex's config.toml for AI installs (#211): the same pinned parser as the core.
@@ -56,7 +56,7 @@ test = false
 [dev-dependencies]
 # `catalog::EXAMPLE_APP`: the example app of the tests, compiled only for them (#172).
 artcraft-launcher-core = { workspace = true, features = ["test-support"] }
-base64 = "0.22"
+base64 = "0.23"
 ed25519-dalek = { version = "2.2", default-features = false, features = ["std", "fast", "pem"] }
 # Scoped MCP → egui approval → native installer fixture, without a desktop window.
 artcraft-launcher-ui-egui = { workspace = true }
@@ -74,13 +74,13 @@ zip = { version = "9", default-features = false, features = ["deflate"] }
 
 [target.'cfg(unix)'.dependencies]
 # Held-directory operations for Nightly only; this exact package is already locked transitively.
-rustix = { version = "=1.1.6", features = ["fs", "process"] }
+rustix = { version = "=1.1.7", features = ["fs", "process"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 plist = "1"
 
 [target.'cfg(target_os = "windows")'.dependencies]
-winreg = "0.55"
+winreg = "0.56"
 # Resolves junctions/symlinks without forcing short MSI paths into the verbatim namespace.
 dunce = "1"
 # Pure-Rust MS-SHLINK (.lnk) writer — no PowerShell (see antivirus incident notes).
